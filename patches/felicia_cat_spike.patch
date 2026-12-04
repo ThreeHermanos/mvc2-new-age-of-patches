@@ -1,0 +1,11 @@
+# Felicia Cat Spike: the ball clashed with her own team's projectiles.
+#
+# The ball object (spawned by 0x8C0925B4, handler 0x8C092624, variant 0) copies
+# its owner's side byte (obj+2) at init and then flips it with xor #1, so a P2
+# Felicia's ball is flagged as P1. Projectile clashes happen between objects of
+# different sides, so the ball traded with her partners' assist projectiles and
+# passed through the enemy's. The ball's own code never reads the side again.
+# Its motion is scripted from Felicia's animation, so it doesn't need to be on
+# the other side to be struck. Dropping the flip keeps the ball on Felicia's side.
+file /1ST_READ.BIN
+8C0926D0  01 ca -> 09 00   # xor #1,r0 -> nop   (obj+2 stays = owner's side)

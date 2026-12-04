@@ -1,0 +1,12 @@
+# Colossus: Super Dive landing recovery about 15% shorter.
+#
+# After the dive lands, Colossus plays a 4-frame recovery animation
+# (PL32_DAT animation group 22, anim 2) with durations 40, 4, 4, 4 = 52 ticks,
+# about 41 game frames. An opponent knocked down by the dive could stand up and
+# hit him before it ended (recorded: Ken stood up ~6 frames before Colossus could
+# act). Shorten the first, long hold frame from 40 to 32 ticks: 52 -> 44 (-15%).
+#
+# The animation's frames are used by no other animation in PL32_DAT, and in a
+# recording only the Super Dive's recovery sub-state played them.
+file /PL32_DAT.BIN    # Colossus, section 5 (animations) at 0x12B9A0
+0012FA3A  28 -> 20   # recovery hold frame: 40 -> 32 ticks

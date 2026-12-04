@@ -1,0 +1,27 @@
+# Cammy: air Killer Bee Assault finishes after 3 dive hits instead of 5.
+#
+# After the first hit, Cammy bounces between the edges of the screen and dives
+# at the opponent again; after the 5th counted hit she does the finishing grab,
+# which pulls the opponent onto her. Each dive hit launches the opponent upward,
+# so later hits can pop them above the top of the area Cammy may fly in. She
+# then misses on the way up and on the way down (her aim uses a fixed lead meant
+# for long distances), they land, and the super times out: a dropped combo with
+# a long recovery. Recorded drop: 3 hits landed, then 4 misses until they landed.
+# In 26 good runs the finisher always came within 5 hits; ending after 3 skips
+# the two hits most likely to send them out of reach.
+#
+# Super sub-state 0 (0x8CE330AC in slot A) sets the hits-left counter
+# (+0x2B0 = +0x2A4 work area +12) to 5; sub-state 4 decrements it per counted
+# hit and starts the finisher at 0. Ground supers don't use this counter.
+file /S_PL24A.BIN
+000030AC  05 e0 -> 03 e0   # mov #5,r0 -> mov #3,r0 (hits before the finisher)
+file /S_PL24B.BIN
+000030AC  05 e0 -> 03 e0   # mov #5,r0 -> mov #3,r0 (hits before the finisher)
+file /S_PL24C.BIN
+000030AC  05 e0 -> 03 e0   # mov #5,r0 -> mov #3,r0 (hits before the finisher)
+file /S_PL24D.BIN
+000030AC  05 e0 -> 03 e0   # mov #5,r0 -> mov #3,r0 (hits before the finisher)
+file /S_PL24E.BIN
+000030AC  05 e0 -> 03 e0   # mov #5,r0 -> mov #3,r0 (hits before the finisher)
+file /S_PL24F.BIN
+000030AC  05 e0 -> 03 e0   # mov #5,r0 -> mov #3,r0 (hits before the finisher)

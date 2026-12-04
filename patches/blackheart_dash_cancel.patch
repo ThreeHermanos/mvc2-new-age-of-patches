@@ -1,0 +1,56 @@
+# Blackheart can act after he reappears from a dash teleport.
+#
+# His dash is a teleport: he vanishes, reappears 16 frames later (240 px ahead,
+# or 205 px back), then stands in a ~28-frame pause (or does more teleports while
+# the direction is held) before a 12-frame recovery. The game hard-codes an
+# exception for him (1ST_READ 0x8C048844 forward, 0x8C048938 back): his dash can
+# only be cancelled (crouch, jump, throw, attack, dash) on animation frames whose
+# byte 0 is nonzero, and only the recovery had it. So after flying screen, when he
+# is forced to dash back in from off screen, he could be punished on the way in
+# (e.g. by Cable's Air Hyper Viper Beam) without being able to block.
+#
+# PLxx_DAT.BIN animation group 2 = dashes; frame records are 20 bytes. Byte 0 of
+# every frame from his reappearance up to the recovery: 00 -> 01 (the value his
+# recovery frames use). Byte 0 is only read as this switch for him, in the two
+# dash actions; the only other generic reader acts on negative values (bit 7).
+# The teleport itself and the 16 frames before he reappears are unchanged.
+
+file /PL35_DAT.BIN    # Blackheart
+# forward (2,0): the frame he reappears, 240 px ahead
+00128474  00 -> 01
+# forward (2,4): standing pause after the teleport (forward released)
+0012848C  00 -> 01
+001284A0  00 -> 01
+001284B4  00 -> 01
+001284C8  00 -> 01
+001284DC  00 -> 01
+001284F0  00 -> 01
+00128504  00 -> 01
+00128518  00 -> 01
+# forward (2,5): extra teleports (forward held)
+00128530  00 -> 01
+00128544  00 -> 01
+00128558  00 -> 01
+0012856C  00 -> 01
+00128580  00 -> 01
+00128594  00 -> 01
+001285A8  00 -> 01
+# back (2,1): the frames he reappears, 205 px back
+00128610  00 -> 01
+00128624  00 -> 01
+# back (2,6): standing pause after the teleport (back released)
+0012863C  00 -> 01
+00128650  00 -> 01
+00128664  00 -> 01
+00128678  00 -> 01
+0012868C  00 -> 01
+001286A0  00 -> 01
+001286B4  00 -> 01
+001286C8  00 -> 01
+# back (2,7): extra teleports (back held)
+001286E0  00 -> 01
+001286F4  00 -> 01
+00128708  00 -> 01
+0012871C  00 -> 01
+00128730  00 -> 01
+00128744  00 -> 01

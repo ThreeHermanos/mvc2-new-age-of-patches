@@ -1,0 +1,19 @@
+# Iceman and Spiral can wave dash: their crouch-down animation lasts 8 frames.
+#
+# Wave dash = dash, press down (the dash becomes crouch-down, action 5), dash
+# again. During crouch-down, down + both punches starts a dash; once the
+# crouch-down animation ends (held crouch, action 6) the same input gives a
+# crouching punch instead. Most characters' crouch-down lasts 12 frames (8 to
+# 17 for the rest); Iceman's lasted 3 and Spiral's 6, so the second dash came out
+# as a crouching punch (Iceman: always, in a recording).
+#
+# PLxx_DAT.BIN animation group 3, anim 0 = crouch-down. Frame records are 20
+# bytes; byte 2 = how many game frames the frame is shown. Only the last frame
+# (the fully crouched pose) is held longer, so they still drop into the crouch
+# as fast as before. No other animation uses these frames.
+
+file /PL09_DAT.BIN    # Iceman: crouch-down frames at 0xECF68, 1 + 1 + 1 -> 1 + 1 + 6
+000ECF92  01 -> 06   # last crouch-down frame: shown 1 -> 6 frames
+
+file /PL31_DAT.BIN    # Spiral: crouch-down frames at 0x117E10, 2 + 2 + 2 -> 2 + 2 + 4
+00117E3A  02 -> 04   # last crouch-down frame: shown 2 -> 4 frames

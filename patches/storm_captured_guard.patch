@@ -1,0 +1,39 @@
+# Storm: being captured made the opponent go into proximity guard.
+#
+# Proximity guard (0x8C0526D6) turns "hold back" into guard when the other
+# team's threat list (0x8C287AEC, checked by 0x8C0529EC) has a character with
+# (+0x14A & 0xE0) >= 0x80, i.e. an attack flag. +0x14A is byte 10 of the
+# current 20-byte animation frame (copied to +0x140..+0x153 by 0x8C034DEE).
+#
+# Animation group 0x10 is the 22 single-frame "held" poses used while a
+# character is captured/thrown (action 0x1F: Cable's grenade uses pose 0x12,
+# Magneto's Hyper Grav pose 0x03, recorded in ram/storm.thr). Every character
+# has byte 10 = 0 on these poses except Storm, whose copies have 0x80, so a
+# captured Storm counted as attacking and the capturer guarded when holding
+# back (and couldn't walk back).
+#
+# PL2A_DAT.BIN section 5 = animations (0x10E400); group 0x10 poses start at
+# 0x1145F8, 24 bytes apart (20-byte frame + 4-byte loop pointer).
+file /PL2A_DAT.BIN
+00114602  80 -> 00   # pose 0x00
+0011461A  80 -> 00   # pose 0x01
+00114632  80 -> 00   # pose 0x02
+0011464A  80 -> 00   # pose 0x03
+00114662  80 -> 00   # pose 0x04
+0011467A  80 -> 00   # pose 0x05
+00114692  80 -> 00   # pose 0x06
+001146AA  80 -> 00   # pose 0x07
+001146C2  80 -> 00   # pose 0x08
+001146DA  80 -> 00   # pose 0x09
+001146F2  80 -> 00   # pose 0x0A
+0011470A  80 -> 00   # pose 0x0B
+00114722  80 -> 00   # pose 0x0C
+0011473A  80 -> 00   # pose 0x0D
+00114752  80 -> 00   # pose 0x0E
+0011476A  80 -> 00   # pose 0x0F
+00114782  80 -> 00   # pose 0x10
+0011479A  80 -> 00   # pose 0x11
+001147B2  80 -> 00   # pose 0x12
+001147CA  80 -> 00   # pose 0x13
+001147E2  80 -> 00   # pose 0x14
+001147FA  80 -> 00   # pose 0x15

@@ -1,0 +1,37 @@
+# Your own copy of the game: put it in rom/ (see rom/README.md). Never committed.
+rom/*
+!rom/README.md
+*.bin
+*.BIN
+*.cue
+*.gdi
+*.chd
+*.cdi
+*.zip
+*.7z
+
+# Made by the tools from your disc
+build/
+game/
+mods/
+ram/
+
+# Emulators and their files belong outside this folder
+*.exe
+*.dll
+*.dci
+*.state
+emu.cfg
+autoblock_log.txt
+
+# Tools and editors
+__pycache__/
+*.pyc
+.claude/
+.vscode/
+.idea/
+*.bak*
+*.stackdump
+~$*
+Thumbs.db
+.DS_Store

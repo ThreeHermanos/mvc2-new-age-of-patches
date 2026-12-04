@@ -1,0 +1,147 @@
+# Features: what `python tools/mvc2.py build FEATURE ...` can pick from.
+#
+#   <feature id>: <patch file names, without .patch>
+#
+# [base] features are the New Age of Patches page and are built when no feature
+# is named. [mayhem] features are the Marvelous Mayhem page and are only built
+# when named. Every patches/*.patch must belong to exactly one feature, and the
+# feature ids must match the Feature ID column of patch_notes.xlsx. A "+<feature>"
+# token names another feature that is built along with it. A "!<feature>" token
+# names a feature it can't be built with (both ways; the build refuses the pair
+# and the patch notes page unchecks the other one). "@<name>" means
+# tools/<name>.py generates the feature's edits from settings given to the build
+# as FEATURE.KEY=VALUE (e.g. stamina.ryu=40).
+# `python tools/mvc2.py check` confirms that no two patches touch the same bytes
+# (unless their features conflict), so any allowed combination of features builds.
+
+[base]
+incoming_super_jump: incoming_super_jump
+infinite_rework: infinite_rework
+proximity_guard_backdash: proximity_guard_backdash
+unfly_refill: unfly_refill
+no_preround_movement: no_preround_movement
+ground_normal_weights: ground_normal_weights
+storm_captured_guard: storm_captured_guard
+felicia_cat_spike: felicia_cat_spike
+tron_ring_assist: tron_ring_assist
+juggernaut_powerup_flash: juggernaut_powerup_flash
+cyclops_airthrow: cyclops_airthrow
+medium_stun: morrigan_jmp sonson_cmp strider_bison_smk
+cammy_kba: cammy_kba_three_hits cammy_kba_tall_hitbox
+colossus_superdive_recovery: colossus_superdive_recovery
+damage_taken_cap: damage_taken_cap
+sentinel_laser_guard: sentinel_laser_guard
+wavedash_crouch: wavedash_crouch
+
+[mayhem]
+# >>> magic_rom: written by tools/magic_rom_gen.py
+# magic_rom = the first Magic ROM lineup; magic_rom.all = every character;
+# magic_rom.<character> = one character (any mix). magic_rom.core is the shared
+# code they all need.
+magic_rom: +magic_rom.ryu +magic_rom.guile +magic_rom.cyclops +magic_rom.wolverine +magic_rom.psylocke +magic_rom.iceman +magic_rom.captain_america +magic_rom.jill +magic_rom.hayato +magic_rom.ruby_heart +magic_rom.amingo +magic_rom.marrow +magic_rom.mega_man +magic_rom.roll +magic_rom.akuma +magic_rom.bb_hood +magic_rom.felicia +magic_rom.charlie +magic_rom.sakura +magic_rom.dan +magic_rom.cammy +magic_rom.m_bison +magic_rom.ken +magic_rom.gambit +magic_rom.sabretooth +magic_rom.shuma_gorath +magic_rom.silver_samurai +magic_rom.colossus +magic_rom.thanos +magic_rom.jin +magic_rom.captain_commando +magic_rom.bone_wolverine
+magic_rom.all: +magic_rom.ryu +magic_rom.zangief +magic_rom.guile +magic_rom.strider +magic_rom.cyclops +magic_rom.wolverine +magic_rom.psylocke +magic_rom.iceman +magic_rom.captain_america +magic_rom.hulk +magic_rom.jill +magic_rom.hayato +magic_rom.ruby_heart +magic_rom.amingo +magic_rom.marrow +magic_rom.cable +magic_rom.mega_man +magic_rom.roll +magic_rom.akuma +magic_rom.bb_hood +magic_rom.felicia +magic_rom.charlie +magic_rom.sakura +magic_rom.dan +magic_rom.cammy +magic_rom.m_bison +magic_rom.ken +magic_rom.gambit +magic_rom.juggernaut +magic_rom.sabretooth +magic_rom.shuma_gorath +magic_rom.silver_samurai +magic_rom.spiral +magic_rom.colossus +magic_rom.sentinel +magic_rom.thanos +magic_rom.jin +magic_rom.captain_commando +magic_rom.bone_wolverine +magic_rom.servbot +magic_rom.chun_li +magic_rom.anakaris +magic_rom.morrigan +magic_rom.rogue +magic_rom.tron +magic_rom.omega_red
+magic_rom.core: magic_rom
+magic_rom.ryu: magic_rom/ryu +magic_rom.core
+magic_rom.zangief: magic_rom/zangief +magic_rom.core
+magic_rom.guile: magic_rom/guile +magic_rom.core
+magic_rom.strider: magic_rom/strider +magic_rom.core
+magic_rom.cyclops: magic_rom/cyclops +magic_rom.core
+magic_rom.wolverine: magic_rom/wolverine +magic_rom.core
+magic_rom.psylocke: magic_rom/psylocke +magic_rom.core
+magic_rom.iceman: magic_rom/iceman +magic_rom.core
+magic_rom.captain_america: magic_rom/captain_america +magic_rom.core
+magic_rom.hulk: magic_rom/hulk +magic_rom.core
+magic_rom.jill: magic_rom/jill +magic_rom.core
+magic_rom.hayato: magic_rom/hayato +magic_rom.core
+magic_rom.ruby_heart: magic_rom/ruby_heart +magic_rom.core
+magic_rom.amingo: magic_rom/amingo +magic_rom.core
+magic_rom.marrow: magic_rom/marrow +magic_rom.core
+magic_rom.cable: magic_rom/cable +magic_rom.core
+magic_rom.mega_man: magic_rom/mega_man +magic_rom.core
+magic_rom.roll: magic_rom/roll +magic_rom.core
+magic_rom.akuma: magic_rom/akuma +magic_rom.core
+magic_rom.bb_hood: magic_rom/bb_hood +magic_rom.core
+magic_rom.felicia: magic_rom/felicia +magic_rom.core
+magic_rom.charlie: magic_rom/charlie +magic_rom.core
+magic_rom.sakura: magic_rom/sakura +magic_rom.core
+magic_rom.dan: magic_rom/dan +magic_rom.core
+magic_rom.cammy: magic_rom/cammy +magic_rom.core
+magic_rom.m_bison: magic_rom/m_bison +magic_rom.core
+magic_rom.ken: magic_rom/ken +magic_rom.core
+magic_rom.gambit: magic_rom/gambit +magic_rom.core
+magic_rom.juggernaut: magic_rom/juggernaut +magic_rom.core
+magic_rom.sabretooth: magic_rom/sabretooth +magic_rom.core
+magic_rom.shuma_gorath: magic_rom/shuma_gorath +magic_rom.core
+magic_rom.silver_samurai: magic_rom/silver_samurai +magic_rom.core
+magic_rom.spiral: magic_rom/spiral +magic_rom.core
+magic_rom.colossus: magic_rom/colossus +magic_rom.core
+magic_rom.sentinel: magic_rom/sentinel +magic_rom.core
+magic_rom.thanos: magic_rom/thanos +magic_rom.core
+magic_rom.jin: magic_rom/jin +magic_rom.core
+magic_rom.captain_commando: magic_rom/captain_commando +magic_rom.core
+magic_rom.bone_wolverine: magic_rom/bone_wolverine +magic_rom.core
+magic_rom.servbot: magic_rom/servbot +magic_rom.core
+magic_rom.chun_li: magic_rom/chun_li +magic_rom.core
+magic_rom.anakaris: magic_rom/anakaris +magic_rom.core
+magic_rom.morrigan: magic_rom/morrigan +magic_rom.core
+magic_rom.rogue: magic_rom/rogue +magic_rom.core
+magic_rom.tron: magic_rom/tron +magic_rom.core
+magic_rom.omega_red: magic_rom/omega_red +magic_rom.core
+# <<< magic_rom
+infinite_air: universal_unfly
+blackheart_dash_cancel: blackheart_dash_cancel
+stamina: @stamina !damage_taken_cap
+# >>> flight: written by tools/flight.py
+# flight = every eligible character; flight.<character> = one character (any
+# mix). flight.core is the shared code they all need.
+flight: +flight.ryu +flight.zangief +flight.guile +flight.morrigan +flight.anakaris +flight.strider +flight.cyclops +flight.wolverine +flight.psylocke +flight.iceman +flight.rogue +flight.captain_america +flight.spider_man +flight.hulk +flight.venom +flight.tron +flight.jill +flight.hayato +flight.ruby_heart +flight.sonson +flight.amingo +flight.marrow +flight.cable +flight.chun_li +flight.mega_man +flight.roll +flight.akuma +flight.bb_hood +flight.felicia +flight.charlie +flight.sakura +flight.dan +flight.cammy +flight.ken +flight.gambit +flight.juggernaut +flight.sabretooth +flight.shuma_gorath +flight.silver_samurai +flight.omega_red +flight.spiral +flight.colossus +flight.blackheart +flight.thanos +flight.jin +flight.captain_commando +flight.bone_wolverine +flight.servbot
+flight.core: flight
+flight.ryu: flight/ryu +flight.core
+flight.zangief: flight/zangief +flight.core
+flight.guile: flight/guile +flight.core
+flight.morrigan: flight/morrigan +flight.core
+flight.anakaris: flight/anakaris +flight.core
+flight.strider: flight/strider +flight.core
+flight.cyclops: flight/cyclops +flight.core
+flight.wolverine: flight/wolverine +flight.core
+flight.psylocke: flight/psylocke +flight.core
+flight.iceman: flight/iceman +flight.core
+flight.rogue: flight/rogue +flight.core
+flight.captain_america: flight/captain_america +flight.core
+flight.spider_man: flight/spider_man +flight.core
+flight.hulk: flight/hulk +flight.core
+flight.venom: flight/venom +flight.core
+flight.tron: flight/tron +flight.core
+flight.jill: flight/jill +flight.core
+flight.hayato: flight/hayato +flight.core
+flight.ruby_heart: flight/ruby_heart +flight.core
+flight.sonson: flight/sonson +flight.core
+flight.amingo: flight/amingo +flight.core
+flight.marrow: flight/marrow +flight.core
+flight.cable: flight/cable +flight.core
+flight.chun_li: flight/chun_li +flight.core
+flight.mega_man: flight/mega_man +flight.core
+flight.roll: flight/roll +flight.core
+flight.akuma: flight/akuma +flight.core
+flight.bb_hood: flight/bb_hood +flight.core
+flight.felicia: flight/felicia +flight.core
+flight.charlie: flight/charlie +flight.core
+flight.sakura: flight/sakura +flight.core
+flight.dan: flight/dan +flight.core
+flight.cammy: flight/cammy +flight.core
+flight.ken: flight/ken +flight.core
+flight.gambit: flight/gambit +flight.core
+flight.juggernaut: flight/juggernaut +flight.core
+flight.sabretooth: flight/sabretooth +flight.core
+flight.shuma_gorath: flight/shuma_gorath +flight.core
+flight.silver_samurai: flight/silver_samurai +flight.core
+flight.omega_red: flight/omega_red +flight.core
+flight.spiral: flight/spiral +flight.core
+flight.colossus: flight/colossus +flight.core
+flight.blackheart: flight/blackheart +flight.core
+flight.thanos: flight/thanos +flight.core
+flight.jin: flight/jin +flight.core
+flight.captain_commando: flight/captain_commando +flight.core
+flight.bone_wolverine: flight/bone_wolverine +flight.core
+flight.servbot: flight/servbot +flight.core
+# <<< flight

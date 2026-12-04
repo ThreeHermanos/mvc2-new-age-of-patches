@@ -1,0 +1,29 @@
+# Proximity guard: allow dashing out of it (double-tap back, or two punches).
+#
+# Holding back while an attack is near puts you in guard (action 0x12 stand /
+# 0x13 crouch) even though nothing has been blocked yet. The guard handlers
+# already call the dash check (0x8C053F14), but the dash-input detector
+# (0x8C053E00) runs a guard-only gate first, 0x8C054298:
+#   +0x1DD > 0  (set to 20 when a hit is actually blocked = push-block window):
+#               two punches -> push-block (+0x1DD = -1), anything else -> detect
+#   +0x1DD <= 0 (0 on guard entry, i.e. proximity guard): wipe the dash input
+# So in proximity guard every dash input was thrown away, and the only way back
+# was jumping. The gate now lets +0x1DD == 0 through to normal dash detection
+# (double-tap, or two punches = dash toward the held direction, i.e. back while
+# guarding). Real blockstun (+0x1DD > 0) and push-block (+0x1DD < 0) are
+# unchanged, so two punches while actually blocking is still push-block.
+#
+# 0x8C054298 gate, new code:
+#   cmp/pz r3 ; bf clear        (+0x1DD < 0 -> clear, return 0, as before)
+#   tst r3,r3 ; bt return_1     (+0x1DD == 0 -> allow detection)
+#   (+0x1DD > 0 -> original two-punch push-block check; dropped a redundant
+#    mov r14,r4 and extu.b to make room)
+file /1ST_READ.BIN
+8C0542A4  15 43 10 8b 73 95 00 e7 3e d2 f3 66 0b 42 e3 64 0c 60 08 20 04 8b -> 11 43 10 8b 38 23 06 89 71 95 3e d2 00 e7 0b 42 f3 66 08 20 04 8b
+
+# Guard sub-state 0 (0x8C048F2C, the guard-start pose) checked attacks before
+# the dash, so two punches came out as a punch. Swap the two calls so dash wins,
+# matching standing (0x8C047DEC) and the held-guard sub-state, which already
+# check dash first.
+8C048F3A  3e d3 -> 3f d3   # first call:  0x8C0518A0 (attacks) -> 0x8C053F14 (dash)
+8C048F46  3c d3 -> 3b d3   # second call: 0x8C053F14 (dash) -> 0x8C0518A0 (attacks)

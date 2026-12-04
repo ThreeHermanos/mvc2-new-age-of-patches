@@ -1,0 +1,26 @@
+# Juggernaut: keep the flash on the glitched (permanent) power-up.
+#
+# His power-up routine (0x8CE30398 in S_PL29x, run every frame) uses:
+#   +0x2A9 power-up active, +0x2A8 flash running, +0x205 damage boost (0x30 = 1.5x).
+# While +0x2A8 is set it cycles his palette (the flash) and ends the power-up
+# when he attacks (+0x19E), clearing +0x205 and restoring the palette.
+# Tagging out clears +0x2A8/+0x2A9 but not +0x205, so afterwards the routine
+# returned immediately every frame: the boost stays forever and the flash is gone.
+#
+# Patch: when +0x2A8 and +0x2A9 are both 0 but +0x205 is still set (only
+# possible in the glitched state), jump straight to the palette-cycle code at
+# 0x8CE3041A. The end-of-power-up logic is still skipped, so the glitch itself
+# (permanent power-up) is kept. Space comes from dropping a redundant +0x2A8
+# re-check and the load in "+0x2A8 += 1" (it is always 0 there).
+file /S_PL29A.BIN
+0000039E  0f 8b 5e 90 ec 03 38 23 52 89 59 90 54 94 ec 03 ec 34 01 73 34 0e 55 90 d4 0e d3 60 09 00 46 80 47 80 4d 90 ec 03 38 23 42 89 -> 13 8b 5e 90 ec 03 38 23 05 8b 5f 90 ec 03 38 23 4e 89 33 a0 09 00 53 90 4e 94 01 e3 ec 34 34 0e 50 90 d4 0e d3 60 46 80 47 80
+file /S_PL29B.BIN
+0000039E  0f 8b 5e 90 ec 03 38 23 52 89 59 90 54 94 ec 03 ec 34 01 73 34 0e 55 90 d4 0e d3 60 09 00 46 80 47 80 4d 90 ec 03 38 23 42 89 -> 13 8b 5e 90 ec 03 38 23 05 8b 5f 90 ec 03 38 23 4e 89 33 a0 09 00 53 90 4e 94 01 e3 ec 34 34 0e 50 90 d4 0e d3 60 46 80 47 80
+file /S_PL29C.BIN
+0000039E  0f 8b 5e 90 ec 03 38 23 52 89 59 90 54 94 ec 03 ec 34 01 73 34 0e 55 90 d4 0e d3 60 09 00 46 80 47 80 4d 90 ec 03 38 23 42 89 -> 13 8b 5e 90 ec 03 38 23 05 8b 5f 90 ec 03 38 23 4e 89 33 a0 09 00 53 90 4e 94 01 e3 ec 34 34 0e 50 90 d4 0e d3 60 46 80 47 80
+file /S_PL29D.BIN
+0000039E  0f 8b 5e 90 ec 03 38 23 52 89 59 90 54 94 ec 03 ec 34 01 73 34 0e 55 90 d4 0e d3 60 09 00 46 80 47 80 4d 90 ec 03 38 23 42 89 -> 13 8b 5e 90 ec 03 38 23 05 8b 5f 90 ec 03 38 23 4e 89 33 a0 09 00 53 90 4e 94 01 e3 ec 34 34 0e 50 90 d4 0e d3 60 46 80 47 80
+file /S_PL29E.BIN
+0000039E  0f 8b 5e 90 ec 03 38 23 52 89 59 90 54 94 ec 03 ec 34 01 73 34 0e 55 90 d4 0e d3 60 09 00 46 80 47 80 4d 90 ec 03 38 23 42 89 -> 13 8b 5e 90 ec 03 38 23 05 8b 5f 90 ec 03 38 23 4e 89 33 a0 09 00 53 90 4e 94 01 e3 ec 34 34 0e 50 90 d4 0e d3 60 46 80 47 80
+file /S_PL29F.BIN
+0000039E  0f 8b 5e 90 ec 03 38 23 52 89 59 90 54 94 ec 03 ec 34 01 73 34 0e 55 90 d4 0e d3 60 09 00 46 80 47 80 4d 90 ec 03 38 23 42 89 -> 13 8b 5e 90 ec 03 38 23 05 8b 5f 90 ec 03 38 23 4e 89 33 a0 09 00 53 90 4e 94 01 e3 ec 34 34 0e 50 90 d4 0e d3 60 46 80 47 80

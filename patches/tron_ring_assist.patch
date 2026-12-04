@@ -1,0 +1,13 @@
+# Tron Bonne projectile (gamma) assist: 10 damage per ring instead of 15.
+#
+# The assist fires her c.MP rings (3 hits). The normal c.MP uses hit record #7
+# (5 damage per ring); the assist uses its own copy, record #60, with the damage
+# tripled to 15 (45 total before scaling, vs 14 for Ryu's fireball assist).
+# Both go through normal combo scaling, but the scaling table is 100% for the
+# first 4 hits, so the assist landed nearly full damage early in combos.
+# Record #60 is only used by the assist (set at 0x8CE31AD8 in S_PL10x), so her
+# normal c.MP is unchanged.
+#
+# PLxx_DAT.BIN section 8 = hit records (28 bytes): byte 0 = damage.
+file /PL10_DAT.BIN    # Tron Bonne, section 8 at 0x11fa00, record #60 at 0x120090
+00120090  0f -> 0a

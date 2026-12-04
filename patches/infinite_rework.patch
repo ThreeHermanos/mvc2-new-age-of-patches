@@ -1,0 +1,28 @@
+# Infinite prevention: half as many hits before the spin-out.
+#
+# Each character has an anti-infinite counter at +0x1E1. It is reset to 80 between
+# combos; each hit taken subtracts a weight (byte 4 of the attacker's hit record,
+# PLxx_DAT.BIN section 8, 0 for most supers) plus a random 0-2 bonus; at 0 the
+# victim spins out (+0x233 = 3). Every reset now writes 40 instead of 80
+# (10 'mov #80' sites in the main program; no character code touches it).
+file /1ST_READ.BIN
+# mov #80,r1 -> mov #40,r1 (counter reset)
+8C047BE6  50 e1 -> 28 e1
+# mov #80,r2 -> mov #40,r2 (counter reset)
+8C049E84  50 e2 -> 28 e2
+# mov #80,r3 -> mov #40,r3 (counter reset)
+8C04A056  50 e3 -> 28 e3
+# mov #80,r2 -> mov #40,r2 (counter reset)
+8C04A19A  50 e2 -> 28 e2
+# mov #80,r3 -> mov #40,r3 (counter reset)
+8C04A2E8  50 e3 -> 28 e3
+# mov #80,r2 -> mov #40,r2 (counter reset)
+8C04ECC4  50 e2 -> 28 e2
+# mov #80,r2 -> mov #40,r2 (counter reset)
+8C04EEE0  50 e2 -> 28 e2
+# mov #80,r2 -> mov #40,r2 (counter reset)
+8C04F16A  50 e2 -> 28 e2
+# mov #80,r3 -> mov #40,r3 (counter reset)
+8C057F3A  50 e3 -> 28 e3
+# mov #80,r2 -> mov #40,r2 (counter reset)
+8C0582BA  50 e2 -> 28 e2

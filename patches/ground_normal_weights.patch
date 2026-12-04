@@ -1,0 +1,44 @@
+# Ground normals weigh 1 toward the infinite counter for Wolverine, Rogue, Spiral
+# and Silver Samurai (characters with viable ground infinites).
+#
+# PLxx_DAT.BIN section 8 is the hit-record table: 28-byte records, byte 4 = weight
+# subtracted from the victim's anti-infinite counter. Records 0-11 are the ground
+# normals (standing punch L/M/H, standing kick L/M/H, crouching punch L/M/H,
+# crouching kick L/M/H), originally weighted 4/2/1 for L/M/H. Air normals
+# (records 12+) are 1. This sets records 0-11 to 1. Addresses are file offsets.
+file /PL07_DAT.BIN    # Wolverine, section 8 at 0x102ca0
+00102CA4  04 -> 01   # record  0 (standing punch L)
+00102CC0  02 -> 01   # record  1 (standing punch M)
+00102CF8  04 -> 01   # record  3 (standing kick L)
+00102D14  02 -> 01   # record  4 (standing kick M)
+00102D4C  04 -> 01   # record  6 (crouching punch L)
+00102D68  02 -> 01   # record  7 (crouching punch M)
+00102DA0  04 -> 01   # record  9 (crouching kick L)
+00102DBC  02 -> 01   # record 10 (crouching kick M)
+file /PL0A_DAT.BIN    # Rogue, section 8 at 0xef760
+000EF764  04 -> 01   # record  0 (standing punch L)
+000EF780  02 -> 01   # record  1 (standing punch M)
+000EF7B8  04 -> 01   # record  3 (standing kick L)
+000EF7D4  02 -> 01   # record  4 (standing kick M)
+000EF80C  04 -> 01   # record  6 (crouching punch L)
+000EF828  02 -> 01   # record  7 (crouching punch M)
+000EF860  04 -> 01   # record  9 (crouching kick L)
+000EF87C  02 -> 01   # record 10 (crouching kick M)
+file /PL31_DAT.BIN    # Spiral, section 8 at 0x11d1c0
+0011D1C4  04 -> 01   # record  0 (standing punch L)
+0011D1E0  02 -> 01   # record  1 (standing punch M)
+0011D218  04 -> 01   # record  3 (standing kick L)
+0011D234  02 -> 01   # record  4 (standing kick M)
+0011D26C  04 -> 01   # record  6 (crouching punch L)
+0011D288  02 -> 01   # record  7 (crouching punch M)
+0011D2C0  04 -> 01   # record  9 (crouching kick L)
+0011D2DC  02 -> 01   # record 10 (crouching kick M)
+file /PL2F_DAT.BIN    # Silver Samurai, section 8 at 0x124920
+00124924  04 -> 01   # record  0 (standing punch L)
+00124940  02 -> 01   # record  1 (standing punch M)
+00124978  04 -> 01   # record  3 (standing kick L)
+00124994  02 -> 01   # record  4 (standing kick M)
+001249CC  04 -> 01   # record  6 (crouching punch L)
+001249E8  02 -> 01   # record  7 (crouching punch M)
+00124A20  04 -> 01   # record  9 (crouching kick L)
+00124A3C  02 -> 01   # record 10 (crouching kick M)

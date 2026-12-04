@@ -1,0 +1,8 @@
+# Morrigan's j.MP hits with a medium reaction, like every other character's j.MP.
+#
+# PLxx_DAT.BIN section 8 = hit records (28 bytes): byte 0 damage, byte 3 hit
+# reaction (bits 4-6: 1 light, 2 medium, 3 heavy; bit 7 a flag), byte 4 infinite
+# weight. Record 13 = j.MP. Morrigan's (6 damage, medium timing) had reaction
+# 0x90 = light, so it barely stunned. Ryu/Magneto/Cable/SonSon j.MP use 0xA0.
+file /PL03_DAT.BIN    # Morrigan, section 8 at 0xcdfe0
+000CE14F  90 -> a0   # record 13 (j.MP) byte 3: light reaction -> medium reaction

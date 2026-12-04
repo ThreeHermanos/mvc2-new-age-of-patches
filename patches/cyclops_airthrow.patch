@@ -1,0 +1,20 @@
+# Cyclops: no longer punishable after landing an air throw.
+#
+# After the throw, the thrower does a 'hop' (action 0x1E, sub-step 3): Cyclops's
+# code (S_PL06x.BIN, one copy per slot) sets vy = +21.4286 from a literal at
+# +0x3B04, twice Spider-Man's 10.7143. Released low, he hopped to y~428 and
+# landed ~0.3 s after the victim was already standing (victim +18 frames).
+# Use Spider-Man's hop speed instead: ~23 fewer frames airborne, so Cyclops
+# lands slightly before the victim recovers, like other characters.
+file /S_PL06A.BIN
+00003B04  b6 6d ab 41 -> b6 6d 2b 41   # post-throw hop vy 21.4286 -> 10.7143
+file /S_PL06B.BIN
+00003B04  b6 6d ab 41 -> b6 6d 2b 41   # post-throw hop vy 21.4286 -> 10.7143
+file /S_PL06C.BIN
+00003B04  b6 6d ab 41 -> b6 6d 2b 41   # post-throw hop vy 21.4286 -> 10.7143
+file /S_PL06D.BIN
+00003B04  b6 6d ab 41 -> b6 6d 2b 41   # post-throw hop vy 21.4286 -> 10.7143
+file /S_PL06E.BIN
+00003B04  b6 6d ab 41 -> b6 6d 2b 41   # post-throw hop vy 21.4286 -> 10.7143
+file /S_PL06F.BIN
+00003B04  b6 6d ab 41 -> b6 6d 2b 41   # post-throw hop vy 21.4286 -> 10.7143

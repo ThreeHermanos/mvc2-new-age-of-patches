@@ -1,0 +1,17 @@
+# Your disc goes here
+
+This folder is for **your own dump** of Marvel vs. Capcom 2 (USA). Nothing in it
+except this README is part of the project, and git ignores everything else in it.
+
+Put the Redump-format files here, named exactly like this:
+
+```
+rom/
+├── Marvel vs. Capcom 2 (USA).cue
+├── Marvel vs. Capcom 2 (USA) (Track 1).bin
+├── Marvel vs. Capcom 2 (USA) (Track 2).bin
+└── Marvel vs. Capcom 2 (USA) (Track 3).bin
+```
+
+The tools only read these files; the patched game is written to `build/`. See
+the main [README](../README.md#setup) to check that your dump is the right one.

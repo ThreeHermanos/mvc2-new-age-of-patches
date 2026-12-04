@@ -1,0 +1,15 @@
+# Incoming character (after KO or snapback) enters in SUPER JUMP mode.
+#
+# Routine 0x8C04419C places the incoming character above the screen edge and
+# puts it in action 0x03 (normal jump, airborne) with +0x1FC = 0, so it can
+# only block once in the air before landing. This rewrites the end of that
+# routine (same size, nops removed) to use action 0x0E (super jump, airborne)
+# and set +0x1FC = 2 (super jump flag, falling). Position, velocity, gravity
+# and animation are unchanged.
+file /1ST_READ.BIN
+8C04422A  d3 60 09 00 e4 80 c3 60 09 00 22 d3 03 e5 e5 80 -> d3 60 e4 80 c3 60 e5 80 23 d3 0e e5 0b 43 e3 64
+8C04423A  0b 43 e3 64 d3 60 09 00 e6 80 11 e3 e7 80 02 e2 -> d3 60 e6 80 e7 80 2d 90 11 e3 34 0e fd 70 c4 0e
+8C04424A  28 90 01 e5 0a e6 34 0e fe 70 c4 0e 01 70 d4 0e -> 01 70 c4 0e 01 70 d4 0e 04 70 04 e3 34 0e 12 70
+8C04425A  04 70 04 e3 34 0e 20 70 24 0e fb 70 12 e3 34 0e -> 1e e3 34 0e 07 70 16 e3 34 0e 02 70 12 e3 34 0e
+8C04426A  fe 70 16 e2 24 0e f9 70 1e e3 34 0e e8 70 12 d3 -> 05 70 02 e2 24 0e 03 70 24 0e 01 e5 0a e6 12 d3
+8C04427A  c4 0e 0b 43 e3 64 -> 09 00 0b 43 e3 64

@@ -1,0 +1,13 @@
+# No movement before the round starts.
+#
+# Round phase = byte at 0x8C2895F0:
+#   1-2 = characters appear / intro, 3 = "Ready" (~3.3 s), 4 = "Go" (round live),
+#   5+ = KO and end-of-round sequence.
+#
+# Each character has a top-level mode at +0x004: 0 = intro, 1 = normal play (input
+# is processed). Intro step 1 (0x8C0476B8, via table 0x8C14E5E4) waits every frame
+# until the phase is > 2, then switches the character to mode 1 and calls
+# set_action(p, 0) - which is why players could walk and jump during "Ready".
+# This makes it wait until the phase is > 3, i.e. until "Go".
+file /1ST_READ.BIN
+8C0476C4  02 e1 -> 03 e1   # mov #2,r1 -> mov #3,r1   (phase > 2  ->  phase > 3)

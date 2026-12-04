@@ -1,0 +1,7 @@
+# SonSon's c.MP hits with a medium reaction instead of a light one.
+#
+# PLxx_DAT.BIN section 8 = hit records (28 bytes): byte 3 = hit reaction
+# (bits 4-6: 1 light, 2 medium, 3 heavy; bit 7 a flag). Record 7 = c.MP.
+# SonSon's was 0x90 (light); medium normals normally use 0x20/0xA0.
+file /PL14_DAT.BIN    # SonSon, section 8 at 0x122520
+001225E7  90 -> a0   # record 7 (c.MP) byte 3: light reaction -> medium reaction

@@ -1,0 +1,18 @@
+# Damage taken capped at 112% for every character except Servbot.
+#
+# 1ST_READ.BIN has one byte per character id at 0x8C14F4B6: the damage that
+# character takes, in 1/32 steps (32 = 100%, 36 = 112.5%, 44 = 137.5%).
+# The only code that reads it is the damage calculation at 0x8C0567E0, indexed
+# by the id of the character being hit (struct +0x001). Characters at 112% or
+# below, Servbot (0x3A, stays 137%) and the Abyss boss forms are unchanged.
+file /1ST_READ.BIN
+8C14F4B9  26 -> 24   # 0x03 Morrigan      118% -> 112%
+8C14F4BA  28 -> 24   # 0x04 Anakaris      125% -> 112%
+8C14F4BB  28 -> 24   # 0x05 Strider       125% -> 112%
+8C14F4BD  28 -> 24   # 0x07 Wolverine     125% -> 112%
+8C14F4C2  28 -> 24   # 0x0C Spider-Man    125% -> 112%
+8C14F4CA  26 -> 24   # 0x14 SonSon        118% -> 112%
+8C14F4CC  26 -> 24   # 0x16 Marrow        118% -> 112%
+8C14F4D3  2c -> 24   # 0x1D Roll          137% -> 112%
+8C14F4D4  2c -> 24   # 0x1E Akuma         137% -> 112%
+8C14F4EF  2c -> 24   # 0x39 Bone Wolverine 137% -> 112%

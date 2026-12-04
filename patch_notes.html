@@ -1,0 +1,547 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>MvC2 New Age of Patches</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday, patch notes for players
+   IDEA an arcade operator's patch card taped inside the cabinet
+   PICTURE the cards (pick features) and the full table (read the reasons)
+   COLOUR near-black plum ground, warm white ink, fight red for gameplay, teal for characters, gold for Mayhem
+   TYPE Anton display + Inter text
+   LAYOUT sticky bar (pages, view, command), title, toolbar (search, tags), cards 4 across or the full table
+   Single self-contained file: data and script inline, only the web fonts load from outside. */
+:root{color-scheme:dark;--bg:#120e14;--panel:#1c1720;--line:#2e2633;--ink:#f3eee8;--dim:#b4aab8;--sys:#ff4a3d;--chr:#3fd0c0;--gold:#ffd166}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html{scroll-padding-top:150px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+button,input{font:inherit;color:inherit}
+.band{padding-block:clamp(20px,3vw,40px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1440px;margin:0 auto}
+
+/* sticky bar: pages, view, command */
+.tabs{position:sticky;top:0;z-index:5;display:flex;flex-wrap:wrap;align-items:center;gap:6px;padding:10px max(5vw,16px,env(safe-area-inset-right,0px)) 10px max(5vw,16px,env(safe-area-inset-left,0px));padding-top:calc(env(safe-area-inset-top,0px) + 10px);background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.tabs a{color:var(--dim);text-decoration:none;font-weight:600;font-size:14px;padding:7px 14px;border-radius:99px;border:1px solid transparent}
+.tabs a:hover{color:var(--ink)}
+.tabs a[aria-current]{color:var(--ink);background:var(--panel);border-color:var(--line)}
+.tabs a.mm[aria-current]{color:var(--gold);border-color:color-mix(in srgb,var(--gold) 45%,transparent)}
+.gen{margin-left:auto;display:flex;align-items:center;gap:12px}
+#count{color:var(--dim);font-size:13px}
+.btn{font-weight:600;font-size:14px;cursor:pointer;border-radius:99px;padding:7px 16px;border:1px solid var(--line);background:var(--panel);color:var(--ink)}
+.btn:hover{border-color:var(--dim)}
+#genbtn{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+#genbtn:hover{background:#fff}
+.cmdpanel{flex-basis:100%;margin-top:6px}
+.cmdrow{display:flex;gap:8px;align-items:stretch}
+.cmdrow code{flex:1;font:14px/1.5 ui-monospace,Consolas,monospace;background:#0b080d;border:1px solid var(--line);border-radius:8px;padding:10px 12px;overflow-wrap:anywhere;user-select:all}
+.cmdrow .btn{border-radius:8px}
+.cmdnote{margin:8px 0 2px;color:var(--dim);font-size:13px}
+.cmdnote code{font:13px ui-monospace,Consolas,monospace;color:var(--ink)}
+.link{background:none;border:0;padding:0;color:var(--chr);font-size:13px;text-decoration:underline;cursor:pointer}
+
+/* title */
+.top{background:linear-gradient(180deg,#1f1220,var(--bg));padding-top:2.5rem;padding-bottom:0}
+.top.mmtop{background:linear-gradient(180deg,#2a1a0c,var(--bg))}
+h1{font:400 clamp(40px,6.5vw,72px)/1.02 Anton,Impact,sans-serif;letter-spacing:.01em;margin:0}
+.mmtop h1{color:var(--gold)}
+.lede{color:var(--dim);margin:12px 0 0;font-size:17px}
+
+/* view switch (sticky bar), toolbar: search, tags */
+.toolbar{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px}
+.tabs .seg{margin-left:10px}
+.seg{display:inline-flex;background:var(--panel);border:1px solid var(--line);border-radius:99px;padding:3px}
+.seg button{border:0;background:none;cursor:pointer;font-weight:600;font-size:14px;color:var(--dim);padding:6px 14px;border-radius:99px}
+.seg button[aria-pressed="true"]{background:var(--ink);color:var(--bg)}
+.search{flex:1 1 260px;max-width:420px;position:relative}
+.search input{width:100%;background:var(--panel);border:1px solid var(--line);border-radius:99px;padding:8px 36px 8px 16px;font-size:15px;outline:none}
+.search input:focus{border-color:var(--dim)}
+.search input::placeholder{color:#7d7282}
+.search button{position:absolute;right:6px;top:50%;transform:translateY(-50%);border:0;background:none;color:var(--dim);cursor:pointer;font-size:18px;line-height:1;padding:4px 8px}
+.chips{display:flex;gap:6px;flex-wrap:wrap}
+.chip{cursor:pointer;font-weight:600;font-size:13px;padding:5px 12px;border-radius:99px;border:1px solid var(--line);background:none;color:var(--dim)}
+.chip[aria-pressed="true"]{color:var(--ink);background:var(--panel);border-color:var(--dim)}
+.chip.sys[aria-pressed="true"]{color:#ff8a80;border-color:color-mix(in srgb,var(--sys) 60%,transparent);background:color-mix(in srgb,var(--sys) 14%,transparent)}
+.chip.chr[aria-pressed="true"]{color:var(--chr);border-color:color-mix(in srgb,var(--chr) 60%,transparent);background:color-mix(in srgb,var(--chr) 12%,transparent)}
+.shown{color:var(--dim);font-size:13px;margin-left:auto;display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+.main{padding-top:0}
+.empty{color:var(--dim);text-align:center;padding:48px 0}
+
+/* tags + checkbox */
+.tag{display:inline-block;font-size:13px;font-weight:600;padding:2px 10px;border-radius:99px;white-space:nowrap}
+.tag.sys{background:color-mix(in srgb,var(--sys) 22%,transparent);color:#ff8a80}
+.tag.chr{background:color-mix(in srgb,var(--chr) 20%,transparent);color:var(--chr)}
+input[type=checkbox]{width:20px;height:20px;margin:0;flex:none;accent-color:var(--chr);cursor:pointer}
+.mm-page input[type=checkbox]{accent-color:var(--gold)}
+
+/* card view */
+.cards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+@media(max-width:1100px){.cards{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.cards{grid-template-columns:1fr}}
+.card{display:flex;flex-direction:column;background:var(--panel);border:1px solid var(--line);border-radius:10px;transition:border-color .15s,opacity .15s}
+.card:hover{border-color:#4a3f50}
+.card.on{border-color:color-mix(in srgb,var(--chr) 55%,transparent)}
+.mm-page .card.on{border-color:color-mix(in srgb,var(--gold) 55%,transparent)}
+.card>label{display:flex;flex-direction:column;gap:10px;padding:16px 16px 8px;cursor:pointer;flex:1}
+.card .hd{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.card h3{margin:0;font-size:17px;line-height:1.3}
+.mm-page .card h3{color:var(--gold)}
+.card .sum{margin:0;color:var(--dim);font-size:14px;line-height:1.5;white-space:pre-line;display:-webkit-box;-webkit-line-clamp:8;-webkit-box-orient:vertical;overflow:hidden}
+.card .ft{padding:0 16px 14px}
+.card.off>label{opacity:.55}
+.card.wide{grid-column:1/-1}
+
+/* Magic ROM character roster */
+.rbar{padding:0 16px 8px;font-size:14px;color:var(--dim);display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.roster{margin:0 16px 12px;padding-top:12px;border-top:1px solid var(--line);white-space:normal}
+td .roster{margin:16px 0 0}
+.rhd{display:flex;gap:16px;align-items:center;flex-wrap:wrap;font-size:14px;color:var(--dim);margin-bottom:10px}
+.rset{display:flex;flex-wrap:wrap;gap:6px 14px}
+.rgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:6px 14px}
+.rgrid label{display:flex;gap:8px;align-items:center;cursor:pointer;font-size:14px;line-height:1.3}
+.rgrid input[type=checkbox]{width:16px;height:16px}
+
+/* settings editor of a generated feature (custom stamina) */
+.ghelp{margin:0 0 10px;color:var(--dim);font-size:13px}
+.sgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:6px 18px}
+.sgrid label{display:grid;grid-template-columns:minmax(0,1fr) 64px 54px;gap:8px;align-items:center;font-size:14px;line-height:1.3}
+.sgrid input{width:64px;background:#0b080d;border:1px solid var(--line);border-radius:6px;padding:3px 6px;text-align:right;font-variant-numeric:tabular-nums}
+.sgrid input:focus{outline:none;border-color:var(--gold)}
+.sgrid .pc{color:var(--dim);font-size:13px;text-align:right;font-variant-numeric:tabular-nums}
+.sgrid label.chg .nm{color:var(--gold)}
+.sgrid label.chg .pc{color:var(--ink)}
+/* "can't be combined with" note */
+.clash{margin:0;font-size:13px;line-height:1.45;color:var(--dim)}
+.clash b{color:var(--ink);font-weight:600}
+.card .clash{padding:0 16px 8px}
+td.n .clash{margin-top:8px}
+
+/* detail view */
+.scroll{overflow-x:auto;background:var(--panel);border:1px solid var(--line);border-radius:10px}
+table{width:100%;border-collapse:collapse}
+th{text-align:left;font-size:14px;font-weight:600;color:var(--dim);padding:14px 18px;border-bottom:1px solid var(--line)}
+td{padding:16px 18px;border-bottom:1px solid var(--line);vertical-align:top;font-size:15px}
+tbody>tr:last-child>td{border-bottom:0}
+td.n{width:15%}
+td.f{width:19%}
+td.n b{display:block;font-size:17px;line-height:1.3;margin-top:6px}
+td.p{color:var(--dim);width:26%}
+td.c{width:40%}
+td.p,td.f,td.c,td.ch{white-space:pre-line}
+.mm-page td.n{width:18%}
+.mm-page td.n b{color:var(--gold)}
+td.ch{width:82%}
+label.pick{display:flex;gap:10px;align-items:flex-start;cursor:pointer}
+label.pick input{margin-top:2px}
+tr.off>td:not(.n),tr.off>td.n .t{opacity:.45}
+tr.flash>td{animation:flash 1.6s ease-out}
+@keyframes flash{from{background:color-mix(in srgb,var(--ink) 12%,transparent)}to{background:transparent}}
+table.mini{width:auto;margin-top:10px;border-collapse:collapse;white-space:normal;font-size:14px}
+table.mini tr{display:table-row;padding:0;border:0}
+table.mini th,table.mini td{display:table-cell;padding:5px 14px 5px 0;border:0;border-bottom:1px solid var(--line);vertical-align:top;width:auto}
+table.mini th{font-size:13px;color:var(--dim);font-weight:600}
+table.mini tr:last-child td{border-bottom:0}
+td::before{display:none}
+@media(max-width:700px){
+.gen{margin-left:0;flex-basis:100%;justify-content:space-between}
+.shown{margin-left:0;flex-basis:100%}
+.scroll thead{display:none}
+.scroll tbody>tr{display:grid;gap:10px;padding:16px;border-bottom:1px solid var(--line)}
+.scroll tbody>tr:last-child{border-bottom:0}
+.scroll tbody>tr>td{padding:0;border:0;width:auto!important}
+td.p::before,td.f::before,td.c::before,td.ch::before{display:block;content:attr(data-l);font-size:13px;font-weight:600;color:var(--ink)}}
+</style>
+</head>
+<body>
+
+<nav class="tabs" aria-label="Pages">
+  <a href="#" data-page="nap">New Age of Patches</a>
+  <a href="#mayhem" data-page="mm" class="mm">Marvelous Mayhem</a>
+  <div class="seg" role="group" aria-label="View">
+    <button type="button" data-view="cards" aria-pressed="true">Cards</button>
+    <button type="button" data-view="detail" aria-pressed="false">Details</button>
+  </div>
+  <div class="gen">
+    <span id="count"></span>
+    <button type="button" class="btn" id="genbtn">Generate command</button>
+  </div>
+  <div class="cmdpanel" id="cmdpanel" hidden>
+    <div class="cmdrow"><code id="cmd"></code><button type="button" class="btn" id="copybtn">Copy</button></div>
+    <p class="cmdnote">Run it in the project folder. It rebuilds <code>build/</code> with only the checked features. <button type="button" class="link" id="resetbtn">Reset to the default selection</button></p>
+  </div>
+</nav>
+
+<header class="band top" id="hero-nap">
+  <div class="wrap">
+    <h1>MvC2 New Age of Patches</h1>
+    <p class="lede">Bug fixes and balance changes for Marvel vs. Capcom 2 on Dreamcast. Everything else plays exactly like the original.</p>
+  </div>
+</header>
+<header class="band top mmtop" id="hero-mm" hidden>
+  <div class="wrap">
+    <h1>MvC2 Marvelous Mayhem</h1>
+    <p class="lede">Bigger, louder changes that push the game somewhere new, kept apart from the fixes.</p>
+  </div>
+</header>
+
+<section class="band">
+  <div class="wrap toolbar">
+    <div class="search">
+      <input type="search" id="q" placeholder="Search patches, characters, moves…" aria-label="Search" autocomplete="off">
+      <button type="button" id="qclear" aria-label="Clear search" hidden>&times;</button>
+    </div>
+    <div class="chips" role="group" aria-label="Type">
+      <button type="button" class="chip" data-tag="" aria-pressed="true">All</button>
+      <button type="button" class="chip sys" data-tag="sys" aria-pressed="false">Gameplay</button>
+      <button type="button" class="chip chr" data-tag="chr" aria-pressed="false">Character</button>
+    </div>
+    <div class="shown"><span id="shown"></span><button type="button" class="link" id="checkshown">Check all shown</button><button type="button" class="link" id="uncheckshown">Uncheck all shown</button></div>
+  </div>
+</section>
+
+<main class="band main" id="main">
+  <div class="wrap">
+    <div class="cards" id="cards"></div>
+    <div class="scroll" id="detail" hidden>
+      <table>
+        <thead id="dhead"></thead>
+        <tbody id="drows"></tbody>
+      </table>
+    </div>
+    <p class="empty" id="empty" hidden>No patches match. <button type="button" class="link" id="clearall">Clear the search and filters</button></p>
+  </div>
+</main>
+
+<script>
+{
+/* [kind, type, name, problem, fix, consequences, feature id] */
+const P=/*P*/[
+[
+"sys",
+"Gameplay",
+"Safer entry after a KO or snapback",
+"The incoming character enters in normal jump state, which only allows one block in the air allowing for inescapable guard breaks.",
+"The incoming character drops in with a super jump and can block as many times as needed.",
+"The reward for snap back or killing the point character should be the mixup you get on the incoming character, not a guaranteed guard break. This patch moves the game toward a 2 player game where both characters make choices.",
+"incoming_super_jump"
+],
+[
+"sys",
+"Gameplay",
+"Dizzy sooner, shorter infinites",
+"Infinites are boring and tedious and turn the game into single player training mode.",
+"The opponent spins out in half as many hits.",
+"Still rewards infinite combo knowledge but encourages resets instead of the 100% TODs of boredom. Dizzy sooner also means someone who is being reset a lot may dizzy out, saving their lives. Generally I think this change gives players more time to enjoy 2 player experience where each player makes choices.",
+"infinite_rework"
+],
+[
+"sys",
+"Gameplay",
+"Back dash out of proximity guard",
+"Attacking causes an opponent who holds back to proximity guard. From that pose they can’t back dash or walk backwards. Spamming attacks takes away the other player’s freedom to move backwards easily.",
+"Double-tap back, or press two punches, to dash out of proximity guard. Two punches while actually blocking a hit is still push-block.",
+"Players can reliably move back regardless of the opponent’s attacking state by back dashing. Often when facing a jump in, you cross under the opponent by dashing. A double cross under could be attempted, but if the other player attacks while you try to backdash, cr.HP will probably activate instead of back dashing, making it risky to attempt a double cross under. This patch opens up the reliability of attempting a double cross under or generally using back dash to respond to jump ins and even projectiles.\n\nSkill issue introduced: 1-frame push blocks are riskier, because if you miss, a back dash comes out and you may be hit.",
+"proximity_guard_backdash"
+],
+[
+"sys",
+"Gameplay",
+"Consistent \"unfly\"",
+"It’s annoying that tracking your unfly state is part of the gameplay.",
+"Leaving flight always gives a fresh set of air attacks, unless the flight started from a normal jump.",
+"Flying characters can count on unfly combos working every time, so you don’t have to develop the skill of tracking whether or not you have unfly. I know Sentinel didn’t need a buff, the point is simplifying the game: just make it part of the game.\n\nNote unfly is not awarded from a flight that originated from a normal jump so it doesn’t alter gameplay that much, it simulates having unfly on at all times, but the normal jump one-attack rule still applies",
+"unfly_refill"
+],
+[
+"sys",
+"Gameplay",
+"No moving before \"Go\"",
+"Opening gambit is stupid and so is switch glitch.",
+"Nobody can move until the match actually starts",
+"Now the game starts in neutral rather than having magneto next to you with a glitched 1-frame cr.LK. Certain match ups made the opening gambit give a distinct advantage to one side all the time. Opening gambit was only interesting when it’s a mirror basically because choices start mattering. Now that we start in neutral, its not as action packed, but i think it lets the players choices matter more by removing switch glitch and opening gambit character advantages.",
+"no_preround_movement"
+],
+[
+"chr",
+"Character",
+"Extended ground combos for characters with standing attack infinites",
+"For Wolverine, Rogue, Spiral and Silver Samurai, light and medium ground attacks counted two to four times as much toward the infinite limit as other attacks. With the shorter dizzy limit, their ground combos would end almost immediately.",
+"Their ground attacks count the same as air attacks, so their ground combos keep a fair length under the new limit.",
+"Speed infinites from Rogue, Wolverine and Spiral are gimmicky but why punish these more reasonable infinite combos? Ground hits contribute way more to dizzy, so normally you could only do 20 ground hits before they spin out. These four characters keep working ground combos instead of being hit hardest by the shorter infinite limit.",
+"ground_normal_weights"
+],
+[
+"chr",
+"Character",
+"Storm: capture bug fixed",
+"When Storm was grabbed by a capture move, like Cable’s grenade or Magneto’s Hyper Grav, the game treated her as if she were attacking. Her opponent got stuck in a guard pose any time they held back.",
+"A captured Storm no longer counts as attacking, the same as every other character.",
+"Players who capture Storm can move freely, including walking back, while she is held.",
+"storm_captured_guard"
+],
+[
+"chr",
+"Character",
+"Felicia: Cat Spike fixed",
+"Her Cat Spike ball acted like it belonged to the other team. It cancelled out her own partners’ projectiles and passed straight through the enemy’s.",
+"The ball is on Felicia’s side, so it only clashes with enemy projectiles.",
+"Felicia can use Cat Spike alongside projectile assists, and the ball can stop enemy projectiles like it should.",
+"felicia_cat_spike"
+],
+[
+"chr",
+"Character",
+"Tron Bonne: weaker ring assist",
+"Each ring of her projectile assist did 15 damage, three times her normal version of the same move. That made very easy, very damaging combos.",
+"Each ring does 10 damage, and still scales down in long combos like everything else.",
+"Tron’s assist is still useful for covering and extending combos, but no longer adds big damage for free.",
+"tron_ring_assist"
+],
+[
+"chr",
+"Character",
+"Juggernaut: power-up glow",
+"Tagging out while powered up keeps the power-up forever, but the glow disappears, so nobody can tell he’s still powered up.",
+"The permanent power-up is kept, and he now glows for as long as it lasts.",
+"Both players can see when Juggernaut has the boosted damage and play around it.",
+"juggernaut_powerup_flash"
+],
+[
+"chr",
+"Character",
+"Cyclops: safe air throw",
+"After landing an air throw, Cyclops hopped twice as high as other characters and landed after his opponent had recovered, so he got punished for landing a throw.",
+"His hop matches Spider-Man’s, so he lands in time.",
+"Air throw becomes a real option for Cyclops instead of a risk.",
+"cyclops_airthrow"
+],
+[
+"chr",
+"Character",
+"Medium attacks that stunned like light ones",
+"These medium attacks stunned like a light attack, unlike other characters’. It made it so typical magic series combos would drop due to the low stun duration.",
+"They stun like a medium attack.\n\nCharacter | Move\nMorrigan | Jumping medium punch\nSonSon | Crouching medium punch\nStrider | Standing medium kick\nM. Bison | Standing medium kick",
+"More time to follow up after they hit, so combos from them connect more reliably.",
+"medium_stun"
+],
+[
+"chr",
+"Character",
+"Cammy: air Killer Bee Assault no longer drops",
+"Once her air super connected, the follow-up dives could knock the opponent too high or just barely miss them. The super then whiffed until they landed, and they got up before Cammy could move.",
+"The finishing grab now comes after 3 dive hits instead of 5, and the dives reach twice as far above and below her.",
+"The air super finishes reliably once it connects, for a little less damage. The first dive is also easier to land on an opponent slightly above or below her.",
+"cammy_kba"
+],
+[
+"chr",
+"Character",
+"Colossus: faster Super Dive recovery",
+"After landing his Super Dive, Colossus took so long to recover that an opponent knocked down by it could stand up and hit him first.",
+"His landing recovery is about 15% shorter.",
+"Landing the Super Dive no longer gets him punished by the opponent getting up first. Whiffing it is still risky, just slightly less so. You should not be punished by successfully hitting the opponent.",
+"colossus_superdive_recovery"
+],
+[
+"chr",
+"Character",
+"Damage taken capped at 112%",
+"Some characters took far more damage than others: up to 137% for Akuma, Roll and Bone Wolverine, and 118–125% for Marrow, Morrigan, SonSon, Anakaris, Spider-Man, Strider and Wolverine. A couple of combos could end them.",
+"Nobody takes more than 112% damage, except Servbot, who stays at 137%.",
+"The most fragile characters survive a little longer and are more viable picks. Characters who already took 112% or less are unchanged. For some reason the developers thought Wolverine would be overpowered? But ya, it’s kinda pointless to have such weak characters also have horrible stamina, other than for a joke, i.e. Servbot. Keep them average/weak by upgrading them all to 112%.",
+"damage_taken_cap"
+],
+[
+"chr",
+"Character",
+"Sentinel: last laser hit can be blocked",
+"The final hit of his crouching HP laser could hit an opponent who was holding back, usually one jumping into the beam or blocking the earlier hits. For a split second before the big beam, the game stopped treating Sentinel as attacking, so the opponent dropped out of guard just as it landed.",
+"Sentinel counts as attacking for the whole beam, so an opponent holding back stays in guard and blocks it.",
+"The laser can be blocked all the way through, in the air and on the ground. Nothing else about the move changes. Sentinel doesn’t need this resource to be good, and was already given infinite unfly. Less cheese, more gameplay.",
+"sentinel_laser_guard"
+],
+[
+"chr",
+"Character",
+"Iceman can wave dash; Spiral's wave dash is easier",
+"Iceman couldn't wave dash at all. In a wave dash, the second dash only comes out while the character is still crouching down, and Iceman's crouch-down lasted only 3 frames (most characters: 12), so the second dash always came out as a crouching punch. Spiral could wave dash, but her crouch-down lasted 6 frames, so the window to input each dash was tight.",
+"Their crouch-down lasts 8 frames. They still drop into the crouch as fast as before, then hold the crouched pose a little longer.",
+"Iceman can wave dash now. Spiral could already wave dash; now she has a wider window to input each dash (8 frames instead of 6). For both, pressing both punches right after crouching gives a dash instead of a crouching punch, as it already does for everyone else.",
+"wavedash_crouch"
+]
+]/*P*/;
+/* [kind, type, name, change, feature id] */
+const M=/*M*/[
+[
+"chr",
+"Character",
+"Magic ROM",
+"Make Magic ROM part of any character's kit. Not affected (they already have an air dash): Blackheart, Dhalsim, Doom, Iron Man, Magneto, SonSon, Spider-Man, Storm, Venom, War Machine. Magic ROM adds:\n- An 8-way air dash, the same one Storm, Magneto and Dhalsim use. It plays the jump animation.\n- Air down+LK: Magneto's dive kick hit. It uses their jumping LK animation and hitbox, knocks an airborne opponent slightly downward instead of the usual air reel, and stuns for 14 frames (Akuma and Ken keep their jumping LK's 20).\n- Jumping MP and MK stun for 20 frames, like Magneto's (most were 16).\n\nChun-Li, Anakaris, Morrigan, Rogue, Tron and Omega Red trade their forward-only air dash for the 8-way one (double-tapping forward still dashes).\n\nCyclops, Zangief and Anakaris keep their own air down+LK. Charlie keeps his own down+LK animation and hitbox, with the Magic ROM hit. Zangief's air dash is checked before his other air moves, so his lariat (P+P) doesn't take the input.\n\n\"Recommended 32\" picks the first Magic ROM lineup, which left out Cable, Zangief, Juggernaut, Servbot, Strider, Hulk, Spiral, Sentinel and the six forward dashers.",
+"magic_rom"
+],
+[
+"sys",
+"Gameplay",
+"Infinite air moves",
+"Every character can use as many air attacks as they like in any jump. Normally a normal jump allows only a limited set of air attacks before landing, and only an air recovery or unflying (the \"unfly\" bug) lifts that limit. Now the allotment refills every time the character does anything, so it never runs out: normal jumps, after an air recovery, after unflying, everywhere.\n\nAir specials keep their usual limit. Super jumps already had no limit and are unchanged.",
+"infinite_air"
+],
+[
+"chr",
+"Character",
+"Blackheart: act after his dash teleport",
+"Once Blackheart reappears from his dash teleport (forward or back), the rest of the dash can be cancelled like anyone else's dash: block, crouch, jump, attack or dash again. Before he reappears the dash still can't be interrupted.\n\nIn the original game nothing could interrupt his dash until its last few frames. That made him easy to punish after flying screen: the game forces the attacker back in with a dash, and a fast move such as Cable's Air Hyper Viper Beam hit him while he was stuck in it. Now he can block it.\n\nIt also makes his normal dash much stronger: he can teleport behind the opponent and attack right away.",
+"blackheart_dash_cancel"
+],
+[
+"sys",
+"Gameplay",
+"Custom stamina",
+"Set how much damage each character takes.\n\nCharacters you don't change keep the original game's stamina. The presets set every character to the original values, to the New Age of Patches 112% cap, or to 100%, or scale every character's original value: ½× damage, 2× damage or 3× damage.\n\nCan't be combined with \"Damage taken capped at 112%\" from New Age of Patches, since both set the same values. Checking one unchecks the other.\n\nOriginal stamina | Characters\n137.5% | Akuma, Bone Wolverine, Roll, Servbot\n125% | Anakaris, Spider-Man, Strider, Wolverine\n118.8% | Marrow, Morrigan, SonSon\n112.5% | Cammy, Dan, Dhalsim, Felicia, Iceman, Psylocke, Shuma-Gorath\n106.3% | B.B. Hood, Chun-Li, Hayato, Jill, Ken, Magneto, Mega Man, Sabretooth, Spiral, Storm\n100% | Amingo, Cable, Captain Commando, Charlie, Cyclops, Gambit, Guile, Iron Man, Jin, M. Bison, Ruby Heart, Ryu, Sakura, Venom, War Machine\n93.8% | Captain America, Doom, Omega Red, Rogue, Silver Samurai, Thanos, Tron\n87.5% | Blackheart, Hulk, Juggernaut, Zangief\n81.3% | Colossus\n75% | Sentinel",
+"stamina"
+],
+[
+"sys",
+"Gameplay",
+"Flight",
+"Give flight to characters who can't already fly: pick any of the 48, or all of them. Quarter circle back + LK+HK (Storm's and Magneto's flight command) starts flight, and the same command ends it.\n- Takeoff: like Sentinel's flight start. The character rises in their jump animation for 17 frames before they can steer. From the 9th frame on, pressing a button ends the takeoff early, so an attack can come out.\n- In flight: fly in any direction, using the character's falling animation (the steady loop at the end of a jump). Air attacks are unlimited. There's no time limit: flight lasts until the command is done again or the character is hit.\n- Flight cancels attacks: starting or ending flight interrupts an attack in progress. Ending flight drops the character straight into a fall.\n- The command doesn't also do a special that shares its motion (Ryu's hurricane kick) or a jumping HK.\n\nNot affected (they already fly): Doom, Iron Man, Magneto, Sentinel, Storm, War Machine. Dhalsim and M. Bison are left out because their own moves use the game's flight flag. Mega Man and Roll can't start it during Beat Plane.",
+"flight"
+]
+]/*M*/;
+/* features picked by character (Magic ROM, flight): chars = [key, character], orig = the characters
+   the plain feature id builds, all = the feature id for every character (null: the plain id is every character) */
+const R=/*R*/{"magic_rom": {"chars": [["akuma", "Akuma"], ["amingo", "Amingo"], ["anakaris", "Anakaris"], ["bb_hood", "B.B. Hood"], ["bone_wolverine", "Bone Wolverine"], ["cable", "Cable"], ["cammy", "Cammy"], ["captain_america", "Captain America"], ["captain_commando", "Captain Commando"], ["charlie", "Charlie"], ["chun_li", "Chun-Li"], ["colossus", "Colossus"], ["cyclops", "Cyclops"], ["dan", "Dan"], ["felicia", "Felicia"], ["gambit", "Gambit"], ["guile", "Guile"], ["hayato", "Hayato"], ["hulk", "Hulk"], ["iceman", "Iceman"], ["jill", "Jill"], ["jin", "Jin"], ["juggernaut", "Juggernaut"], ["ken", "Ken"], ["m_bison", "M. Bison"], ["marrow", "Marrow"], ["mega_man", "Mega Man"], ["morrigan", "Morrigan"], ["omega_red", "Omega Red"], ["psylocke", "Psylocke"], ["rogue", "Rogue"], ["roll", "Roll"], ["ruby_heart", "Ruby Heart"], ["ryu", "Ryu"], ["sabretooth", "Sabretooth"], ["sakura", "Sakura"], ["sentinel", "Sentinel"], ["servbot", "Servbot"], ["shuma_gorath", "Shuma-Gorath"], ["silver_samurai", "Silver Samurai"], ["spiral", "Spiral"], ["strider", "Strider"], ["thanos", "Thanos"], ["tron", "Tron"], ["wolverine", "Wolverine"], ["zangief", "Zangief"]], "orig": ["ryu", "guile", "cyclops", "wolverine", "psylocke", "iceman", "captain_america", "jill", "hayato", "ruby_heart", "amingo", "marrow", "mega_man", "roll", "akuma", "bb_hood", "felicia", "charlie", "sakura", "dan", "cammy", "m_bison", "ken", "gambit", "sabretooth", "shuma_gorath", "silver_samurai", "colossus", "thanos", "jin", "captain_commando", "bone_wolverine"], "all": "magic_rom.all"}, "flight": {"chars": [["akuma", "Akuma"], ["amingo", "Amingo"], ["anakaris", "Anakaris"], ["bb_hood", "B.B. Hood"], ["blackheart", "Blackheart"], ["bone_wolverine", "Bone Wolverine"], ["cable", "Cable"], ["cammy", "Cammy"], ["captain_america", "Captain America"], ["captain_commando", "Captain Commando"], ["charlie", "Charlie"], ["chun_li", "Chun-Li"], ["colossus", "Colossus"], ["cyclops", "Cyclops"], ["dan", "Dan"], ["felicia", "Felicia"], ["gambit", "Gambit"], ["guile", "Guile"], ["hayato", "Hayato"], ["hulk", "Hulk"], ["iceman", "Iceman"], ["jill", "Jill"], ["jin", "Jin"], ["juggernaut", "Juggernaut"], ["ken", "Ken"], ["marrow", "Marrow"], ["mega_man", "Mega Man"], ["morrigan", "Morrigan"], ["omega_red", "Omega Red"], ["psylocke", "Psylocke"], ["rogue", "Rogue"], ["roll", "Roll"], ["ruby_heart", "Ruby Heart"], ["ryu", "Ryu"], ["sabretooth", "Sabretooth"], ["sakura", "Sakura"], ["servbot", "Servbot"], ["shuma_gorath", "Shuma-Gorath"], ["silver_samurai", "Silver Samurai"], ["sonson", "SonSon"], ["spider_man", "Spider-Man"], ["spiral", "Spiral"], ["strider", "Strider"], ["thanos", "Thanos"], ["tron", "Tron"], ["venom", "Venom"], ["wolverine", "Wolverine"], ["zangief", "Zangief"]], "orig": ["ryu", "zangief", "guile", "morrigan", "anakaris", "strider", "cyclops", "wolverine", "psylocke", "iceman", "rogue", "captain_america", "spider_man", "hulk", "venom", "tron", "jill", "hayato", "ruby_heart", "sonson", "amingo", "marrow", "cable", "chun_li", "mega_man", "roll", "akuma", "bb_hood", "felicia", "charlie", "sakura", "dan", "cammy", "ken", "gambit", "juggernaut", "sabretooth", "shuma_gorath", "silver_samurai", "omega_red", "spiral", "colossus", "blackheart", "thanos", "jin", "captain_commando", "bone_wolverine", "servbot"], "all": null}}/*R*/;
+
+/* conflicts: feature -> features it can't be built with (both ways) */
+const X=/*X*/{"damage_taken_cap": ["stamina"], "stamina": ["damage_taken_cap"]}/*X*/;
+/* generated features with settings (custom stamina): chars = [key, character, original value],
+   min/max = allowed values, presets = {conflicting feature: its value per character} */
+const G=/*G*/{"stamina": {"chars": [["akuma", "Akuma", 44], ["amingo", "Amingo", 32], ["anakaris", "Anakaris", 40], ["bb_hood", "B.B. Hood", 34], ["blackheart", "Blackheart", 28], ["bone_wolverine", "Bone Wolverine", 44], ["cable", "Cable", 32], ["cammy", "Cammy", 36], ["captain_america", "Captain America", 30], ["captain_commando", "Captain Commando", 32], ["charlie", "Charlie", 32], ["chun_li", "Chun-Li", 34], ["colossus", "Colossus", 26], ["cyclops", "Cyclops", 32], ["dan", "Dan", 36], ["dhalsim", "Dhalsim", 36], ["doom", "Doom", 30], ["felicia", "Felicia", 36], ["gambit", "Gambit", 32], ["guile", "Guile", 32], ["hayato", "Hayato", 34], ["hulk", "Hulk", 28], ["iceman", "Iceman", 36], ["iron_man", "Iron Man", 32], ["jill", "Jill", 34], ["jin", "Jin", 32], ["juggernaut", "Juggernaut", 28], ["ken", "Ken", 34], ["m_bison", "M. Bison", 32], ["magneto", "Magneto", 34], ["marrow", "Marrow", 38], ["mega_man", "Mega Man", 34], ["morrigan", "Morrigan", 38], ["omega_red", "Omega Red", 30], ["psylocke", "Psylocke", 36], ["rogue", "Rogue", 30], ["roll", "Roll", 44], ["ruby_heart", "Ruby Heart", 32], ["ryu", "Ryu", 32], ["sabretooth", "Sabretooth", 34], ["sakura", "Sakura", 32], ["sentinel", "Sentinel", 24], ["servbot", "Servbot", 44], ["shuma_gorath", "Shuma-Gorath", 36], ["silver_samurai", "Silver Samurai", 30], ["sonson", "SonSon", 38], ["spider_man", "Spider-Man", 40], ["spiral", "Spiral", 34], ["storm", "Storm", 34], ["strider", "Strider", 40], ["thanos", "Thanos", 30], ["tron", "Tron", 30], ["venom", "Venom", 32], ["war_machine", "War Machine", 32], ["wolverine", "Wolverine", 40], ["zangief", "Zangief", 28]], "min": 1, "max": 255, "presets": {"damage_taken_cap": [36, 32, 36, 34, 28, 36, 32, 36, 30, 32, 32, 34, 26, 32, 36, 36, 30, 36, 32, 32, 34, 28, 36, 32, 34, 32, 28, 34, 32, 34, 36, 34, 36, 30, 36, 30, 36, 32, 32, 34, 32, 24, 44, 36, 30, 36, 36, 34, 34, 36, 30, 30, 32, 32, 36, 28]}}}/*G*/;
+
+const items=[
+ ...P.map(([kind,type,name,problem,fix,cons,id])=>({page:'nap',kind,type,name,problem,fix,cons,id,summary:fix})),
+ ...M.map(([kind,type,name,change,id])=>({page:'mm',kind,type,name,change,id,summary:change.split(/\n\s*\n/)[0]}))];
+items.forEach(it=>it.text=[it.type,it.name,it.problem,it.fix,it.cons,it.change,it.id,...(R[it.id]?R[it.id].chars.map(c=>c[1]):[]),...(G[it.id]?G[it.id].chars.map(c=>c[1]):[])].filter(Boolean).join('\n').toLowerCase());
+const BYID=Object.fromEntries(items.map(i=>[i.id,i]));
+
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+/* Lines containing "|" form a small table (first line = header); other lines stay as text. */
+const cell=s=>{const out=[];let text=[],rows=[];
+const flushText=()=>{const t=text.join('\n').replace(/^\n+|\n+$/g,'');if(t)out.push(esc(t));text=[]};
+const flushRows=()=>{if(!rows.length)return;out.push('<table class="mini">'+rows.map((r,i)=>'<tr>'+r.map(x=>i?`<td>${esc(x)}</td>`:`<th>${esc(x)}</th>`).join('')+'</tr>').join('')+'</table>');rows=[]};
+for(const line of String(s||'').split('\n')){if(line.includes('|')){flushText();rows.push(line.split('|').map(x=>x.trim()))}else{flushRows();text.push(line)}}
+flushRows();flushText();return out.join('')};
+/* Card summary: plain text; small-table rows become "a: b" lines, their header is dropped. */
+const plain=s=>{const out=[];let head=true;for(const line of String(s||'').split('\n')){if(line.includes('|')){const c=line.split('|').map(x=>x.trim());if(head){head=false;continue}out.push(c.join(': '))}else{head=true;out.push(line)}}return out.join('\n').replace(/\n{3,}/g,'\n\n').trim()};
+
+/* state */
+const ORDER=items.map(i=>i.id);
+const DEFAULT=new Set(items.filter(i=>i.page==='nap').map(i=>i.id));
+const sel=new Set(DEFAULT);
+/* checking a feature unchecks the features it conflicts with */
+const add=f=>{sel.add(f);(X[f]||[]).forEach(c=>sel.delete(c));for(const r in R)if(!sel.has(r))rc[r].clear()};
+const st={page:'nap',view:'cards',q:'',tag:''};
+/* picked by character: the feature is checked while any of its characters is picked */
+const rc=Object.fromEntries(Object.keys(R).map(f=>[f,new Set()]));
+const rOpen=new Set();
+const rSync=f=>{rc[f].size?add(f):sel.delete(f)};
+const fromSel=()=>{for(const f in R){if(!sel.has(f))rc[f].clear();else if(!rc[f].size)R[f].orig.forEach(c=>rc[f].add(c))}};
+const rIds=f=>{const r=R[f],s=r.chars.map(c=>c[0]).filter(c=>rc[f].has(c));
+if(r.all&&s.length===r.chars.length)return[r.all];
+if(s.length===r.orig.length&&r.orig.every(c=>rc[f].has(c)))return[f];
+return s.map(c=>f+'.'+c)};
+const roster=f=>{const r=R[f],n=r.chars.length;return `<div class="roster" data-r="${esc(f)}"><div class="rhd"><span class="rcount" data-r="${esc(f)}"></span><span class="rset">${r.orig.length<n?`<button type="button" class="link" data-rset="orig">Recommended ${r.orig.length}</button>`:''}<button type="button" class="link" data-rset="all">All ${n}</button><button type="button" class="link" data-rset="none">None</button></span></div><div class="rgrid">${r.chars.map(([c,nm])=>`<label><input type="checkbox" data-c="${esc(c)}"><span>${esc(nm)}</span></label>`).join('')}</div></div>`};
+
+/* generated-feature settings: gv[feature][key] = value (starts at the original game's) */
+const gv=Object.fromEntries(Object.entries(G).map(([f,g])=>[f,Object.fromEntries(g.chars.map(c=>[c[0],c[2]]))]));
+const gOpen=new Set();
+const pct=v=>(v*100/32).toFixed(1)+'%';
+const changed=f=>G[f].chars.filter(c=>gv[f][c[0]]!==c[2]);
+const gIds=f=>{const c=changed(f);return c.length?c.map(x=>`${f}.${x[0]}=${gv[f][x[0]]}`):[f]};
+const editor=f=>{const g=G[f];return `<div class="roster" data-g="${esc(f)}"><div class="rhd"><span class="gcount" data-g="${esc(f)}"></span><span class="rset"><button type="button" class="link" data-gset="orig">Original</button>${Object.keys(g.presets).map(p=>`<button type="button" class="link" data-gset="p:${esc(p)}">${esc(BYID[p]?BYID[p].name:p)}</button>`).join('')}<button type="button" class="link" data-gset="32">All 100%</button><button type="button" class="link" data-gset="x:0.5">½× damage</button><button type="button" class="link" data-gset="x:2">2× damage</button><button type="button" class="link" data-gset="x:3">3× damage</button></span></div>
+<p class="ghelp">Damage each character takes, in 1/32 steps: 32 = 100%. Allowed: ${g.min} to ${g.max} (${pct(g.min)} to ${pct(g.max)}). Low values are close to invincible: every hit still does at least 1 point of 144.</p>
+<div class="sgrid">${g.chars.map(([k,n])=>`<label><span class="nm">${esc(n)}</span><input type="number" inputmode="numeric" min="${g.min}" max="${g.max}" step="1" data-gk="${esc(k)}" value="${gv[f][k]}" aria-label="${esc(n)} stamina"><span class="pc"></span></label>`).join('')}</div></div>`};
+const clash=it=>{const c=(X[it.id]||[]).filter(x=>BYID[x]);return c.length?`<p class="clash">Can't be combined with ${c.map(x=>`<b>${esc(BYID[x].name)}</b> (${BYID[x].page==='nap'?'New Age of Patches':'Marvelous Mayhem'})`).join(', ')}. Checking one unchecks the other.</p>`:''};
+
+const visible=()=>{const words=st.q.toLowerCase().split(/\s+/).filter(Boolean);
+return items.filter(it=>it.page===st.page&&(!st.tag||it.kind===st.tag)&&words.every(w=>it.text.includes(w)))};
+
+const card=it=>{const rom=!!R[it.id],rop=rOpen.has(it.id),gen=!!G[it.id],gop=gOpen.has(it.id);return `<article class="card${(rom&&rop)||(gen&&gop)?' wide':''}" data-f="${esc(it.id)}">
+<label><span class="hd"><span class="tag ${it.kind}">${esc(it.type)}</span><input type="checkbox" data-f="${esc(it.id)}" aria-label="${esc(it.name)}"></span>
+<h3>${esc(it.name)}</h3><p class="sum">${esc(plain(it.summary))}</p></label>
+${clash(it)}${rom?`<div class="rbar">${rop?'':`<span class="rcount" data-r="${esc(it.id)}"></span>`}<button type="button" class="link" data-rtoggle="${esc(it.id)}" aria-expanded="${rop}">${rop?'Hide characters':'Choose characters'}</button></div>${rop?roster(it.id):''}`:''}${gen?`<div class="rbar">${gop?'':`<span class="gcount" data-g="${esc(it.id)}"></span>`}<button type="button" class="link" data-gtoggle="${esc(it.id)}" aria-expanded="${gop}">${gop?'Hide values':'Set values'}</button></div>${gop?editor(it.id):''}`:''}
+<div class="ft"><button type="button" class="link" data-more="${esc(it.id)}">Details</button></div></article>`};
+const pick=it=>`<label class="pick"><input type="checkbox" data-f="${esc(it.id)}"><span class="t"><span class="tag ${it.kind}">${esc(it.type)}</span><b>${esc(it.name)}</b></span></label>${clash(it)}`;
+const row=it=>it.page==='nap'
+ ?`<tr data-f="${esc(it.id)}"><td class="n">${pick(it)}</td><td class="p" data-l="Problem">${cell(it.problem)}</td><td class="f" data-l="Fix">${cell(it.fix)}</td><td class="c" data-l="Consequences">${cell(it.cons)}</td></tr>`
+ :`<tr data-f="${esc(it.id)}"><td class="n">${pick(it)}</td><td class="ch" data-l="Description">${cell(it.change)}${R[it.id]?roster(it.id):''}${G[it.id]?editor(it.id):''}</td></tr>`;
+const HEAD={nap:'<tr><th>Patch</th><th>Problem</th><th>Fix</th><th>Consequences</th></tr>',mm:'<tr><th>Patch</th><th>Description</th></tr>'};
+
+const command=()=>{const ids=ORDER.filter(i=>sel.has(i)).flatMap(i=>R[i]?rIds(i):G[i]?gIds(i):[i]);return 'python tools/mvc2.py build '+(ids.length?ids.join(' '):'none')};
+const sync=()=>{
+document.querySelectorAll('input[data-f]').forEach(b=>{const on=sel.has(b.dataset.f);b.checked=on;const box=b.closest('[data-f]:not(input)');if(box){box.classList.toggle('off',!on);box.classList.toggle('on',on)}});
+document.querySelectorAll('[data-r] input[data-c]').forEach(b=>b.checked=rc[b.closest('[data-r]').dataset.r].has(b.dataset.c));
+document.querySelectorAll('.rcount').forEach(e=>{const f=e.dataset.r;e.textContent=`${rc[f].size} of ${R[f].chars.length} characters`});
+document.querySelectorAll('.gcount').forEach(e=>{const f=e.dataset.g,n=changed(f).length;e.textContent=n?`${n} of ${G[f].chars.length} changed from the original`:'Original values'});
+document.querySelectorAll('[data-g] input[data-gk]').forEach(b=>{const f=b.closest('[data-g]').dataset.g,k=b.dataset.gk,v=gv[f][k],o=G[f].chars.find(c=>c[0]===k)[2];
+if(document.activeElement!==b)b.value=v;b.parentNode.classList.toggle('chg',v!==o);b.parentNode.querySelector('.pc').textContent=pct(v);b.title=`Original: ${o} (${pct(o)})`});
+$('count').textContent=`${sel.size} of ${ORDER.length} features checked`;
+if(!$('cmdpanel').hidden)$('cmd').textContent=command();};
+
+const render=()=>{
+const mm=st.page==='mm',list=visible(),all=items.filter(i=>i.page===st.page).length;
+document.body.classList.toggle('mm-page',mm);
+$('hero-nap').hidden=mm;$('hero-mm').hidden=!mm;
+document.querySelectorAll('.tabs a').forEach(a=>{if((a.dataset.page==='mm')===mm)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
+document.title=mm?'MvC2 Marvelous Mayhem':'MvC2 New Age of Patches';
+document.querySelectorAll('.seg button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.view===st.view));
+document.querySelectorAll('.chip').forEach(b=>b.setAttribute('aria-pressed',b.dataset.tag===st.tag));
+$('qclear').hidden=!st.q;
+$('cards').hidden=st.view!=='cards'||!list.length;$('detail').hidden=st.view!=='detail'||!list.length;$('empty').hidden=!!list.length;
+if(st.view==='cards')$('cards').innerHTML=list.map(card).join('');
+else{$('dhead').innerHTML=HEAD[st.page];$('drows').innerHTML=list.map(row).join('')}
+$('shown').textContent=list.length===all?`${all} patches`:`Showing ${list.length} of ${all}`;
+sync();};
+
+/* events */
+document.addEventListener('change',e=>{
+const c=e.target.closest('[data-r] input[data-c]');if(c){const f=c.closest('[data-r]').dataset.r;c.checked?rc[f].add(c.dataset.c):rc[f].delete(c.dataset.c);rSync(f);sync();return}
+const v=e.target.closest('input[data-gk]');if(v){const f=v.closest('[data-g]').dataset.g;if(String(v.value)!==String(gv[f][v.dataset.gk]))v.value=gv[f][v.dataset.gk];sync();return}
+const b=e.target.closest('input[data-f]');if(!b)return;b.checked?add(b.dataset.f):sel.delete(b.dataset.f);fromSel();sync()});
+/* typing a value: keep it if it is a whole number in range (the box snaps back to the kept value when left) */
+document.addEventListener('input',e=>{const v=e.target.closest('input[data-gk]');if(!v)return;const f=v.closest('[data-g]').dataset.g,g=G[f],t=v.value.trim();
+if(/^\d+$/.test(t)&&+t>=g.min&&+t<=g.max){gv[f][v.dataset.gk]=+t;add(f);fromSel()}sync()});
+$('main').addEventListener('click',e=>{const r=e.target.closest('[data-rset]');
+if(r){const f=r.closest('[data-r]').dataset.r,w=r.dataset.rset;rc[f].clear();(w==='all'?R[f].chars.map(c=>c[0]):w==='orig'?R[f].orig:[]).forEach(c=>rc[f].add(c));rSync(f);sync();return}
+const rt=e.target.closest('[data-rtoggle]');if(rt){const f=rt.dataset.rtoggle;rOpen.has(f)?rOpen.delete(f):rOpen.add(f);render();return}
+const gt=e.target.closest('[data-gtoggle]');if(gt){const f=gt.dataset.gtoggle;gOpen.has(f)?gOpen.delete(f):gOpen.add(f);render();return}
+const gs=e.target.closest('[data-gset]');if(gs){const f=gs.closest('[data-g]').dataset.g,g=G[f],w=gs.dataset.gset;
+g.chars.forEach((c,i)=>gv[f][c[0]]=w==='orig'?c[2]:w.startsWith('p:')?g.presets[w.slice(2)][i]
+ :w.startsWith('x:')?Math.min(g.max,Math.max(g.min,Math.round(c[2]*+w.slice(2)))):+w);add(f);fromSel();sync()}});
+$('main').addEventListener('click',e=>{const m=e.target.closest('[data-more]');if(!m)return;st.view='detail';render();
+const tr=$('drows').querySelector(`tr[data-f="${CSS.escape(m.dataset.more)}"]`);if(tr){tr.scrollIntoView({block:'start'});tr.classList.add('flash');setTimeout(()=>tr.classList.remove('flash'),1700)}});
+document.querySelectorAll('.seg button').forEach(b=>b.addEventListener('click',()=>{st.view=b.dataset.view;render()}));
+document.querySelectorAll('.chip').forEach(b=>b.addEventListener('click',()=>{st.tag=b.dataset.tag;render()}));
+$('q').addEventListener('input',e=>{st.q=e.target.value;render()});
+$('qclear').addEventListener('click',()=>{st.q='';$('q').value='';render();$('q').focus()});
+$('clearall').addEventListener('click',()=>{st.q='';st.tag='';$('q').value='';render()});
+$('checkshown').addEventListener('click',()=>{visible().forEach(i=>add(i.id));fromSel();sync()});
+$('uncheckshown').addEventListener('click',()=>{visible().forEach(i=>sel.delete(i.id));fromSel();sync()});
+$('genbtn').addEventListener('click',()=>{$('cmdpanel').hidden=false;sync()});
+$('resetbtn').addEventListener('click',()=>{sel.clear();DEFAULT.forEach(i=>sel.add(i));fromSel();sync()});
+$('copybtn').addEventListener('click',async e=>{const b=e.currentTarget,txt=command();
+try{await navigator.clipboard.writeText(txt);b.textContent='Copied'}catch{const r=document.createRange();r.selectNodeContents($('cmd'));const s=getSelection();s.removeAllRanges();s.addRange(r);b.textContent='Selected, press Ctrl+C'}
+setTimeout(()=>b.textContent='Copy',1800)});
+const fromHash=()=>{st.page=location.hash==='#mayhem'?'mm':'nap';render()};
+document.querySelector('.tabs a[data-page="nap"]').addEventListener('click',e=>{e.preventDefault();history.pushState(null,'',location.pathname+location.search);fromHash();scrollTo(0,0)});
+document.querySelector('.tabs a[data-page="mm"]').addEventListener('click',()=>setTimeout(()=>scrollTo(0,0)));
+addEventListener('hashchange',fromHash);addEventListener('popstate',fromHash);fromHash();
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,25 @@
+# Sentinel: the last hit of his laser (action 0x14) can be blocked.
+#
+# A hit is only blocked if the defender is already in guard (0x8C056920), and
+# guard comes only from proximity guard: holding back while the other team's
+# threat list (checked by 0x8C0529EC) has an entry with (+0x14A & 0xE0) >= 0x80.
+# +0x14A is byte 10 of the current animation frame. Out of blockstun, guard is
+# dropped the first frame no threat is seen (0x8C052974).
+#
+# Through sub-states 0-2 Sentinel's frames have byte 10 = 0x80, so he is a
+# threat and the defender stays in guard. Sub-state 3 (the final beam) uses its
+# own animation (section 5 offset 0x127C68, referenced once) whose frames all
+# have 0x40, which is not a threat. Only the beam projectiles were left, and
+# they are on the list only every other frame, so the defender dropped guard as
+# sub-state 3 began and the final hit could land before guard came back
+# (recorded in ram/sentinel.frm and ram/sentinel2.obj: all 40 guard drops were
+# in sub-state 3, all 10 unblocked hits on the frame guard dropped or the next).
+#
+# Frames 1-4 of that animation are flagged 0x80 like the rest of the laser.
+# All recorded contacts were on frames 1-3; the beam objects last into frame 4.
+# Frames 5-13 are recovery and stay 0x40.
+file /PL34_DAT.BIN    # Sentinel, section 5 (animations) at 0x126160
+00127C72  40 -> 80   # sub-state 3 frame 1 (beam) byte 10
+00127C86  40 -> 80   # sub-state 3 frame 2 (beam) byte 10
+00127C9A  40 -> 80   # sub-state 3 frame 3 (beam) byte 10
+00127CAE  40 -> 80   # sub-state 3 frame 4 (beam) byte 10

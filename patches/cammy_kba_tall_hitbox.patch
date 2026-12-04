@@ -1,0 +1,23 @@
+# Cammy: air Killer Bee Assault dive hitboxes 2x taller.
+#
+# The dive misses when Cammy passes about 100 units over or under the opponent
+# (her aim leads too far at close range, or they are near the top of the area
+# she can fly in). Double the half-height of the 9 dive attack boxes (one per
+# dive direction), keeping their centers, so near misses above/below connect.
+# Also affects the first dive of the super (easier initial connect vertically).
+#
+# PL24_DAT.BIN section 6 (0xA5CC0, 16-byte box sets): sets 0x60-0x68 are used
+# only by animation group 22, anims 3-11 (the dive directions). Their attack box
+# (set field 0) is box 0x66 / 0x68-0x6F, referenced by no other set.
+# Section 7 (0xA63E0, 8-byte boxes, s16): x, half-width, y, half-height,
+# scaled by 15/7 in game. Half-height is at box+6.
+file /PL24_DAT.BIN
+000A6716  22 00 -> 44 00   # box 0x66 half-height 34 -> 68
+000A6726  1d 00 -> 3a 00   # box 0x68 half-height 29 -> 58
+000A672E  1d 00 -> 3a 00   # box 0x69 half-height 29 -> 58
+000A6736  18 00 -> 30 00   # box 0x6a half-height 24 -> 48
+000A673E  15 00 -> 2a 00   # box 0x6b half-height 21 -> 42
+000A6746  17 00 -> 2e 00   # box 0x6c half-height 23 -> 46
+000A674E  1a 00 -> 34 00   # box 0x6d half-height 26 -> 52
+000A6756  20 00 -> 40 00   # box 0x6e half-height 32 -> 64
+000A675E  22 00 -> 44 00   # box 0x6f half-height 34 -> 68
