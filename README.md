@@ -8,11 +8,9 @@ every character, custom stamina and more.
 You choose which patches you want. The tool applies them to **your own copy** of
 the game and writes a new disc image you can play in an emulator.
 
-**[Read the patch notes](https://claude.ai/artifact/DQGLt5NK6jdXenxuuyuu2K)**.
-They cover what every patch does and why, and the page builds the command for
-the patches you tick. The same page is in this repository as
-[`patch_notes.html`](patch_notes.html). GitHub shows that file as code, so open
-your downloaded copy in any browser instead.
+**[Pick your patches at threehermanos.com/mvc2-new-age-of-patches](https://threehermanos.com/mvc2-new-age-of-patches)**.
+The page explains what every patch does and why. Tick the ones you want and it
+gives you the command to build them.
 
 > **No game data or emulator is included.** This repository has only the patch
 > files and the tools that apply them. You supply two things yourself: your own
@@ -57,6 +55,7 @@ your downloaded copy in any browser instead.
    │   ├── Marvel vs. Capcom 2 (USA) (Track 3).bin
    │   └── README.md
    ├── build/                ← yours: the patched game, made by the build
+   ├── docs/                 the build command reference
    ├── patches/              the patches
    ├── tools/                the tools that apply them
    ├── patch_notes.html      the patch notes page
@@ -88,65 +87,34 @@ your downloaded copy in any browser instead.
 
 ## Build the patched game
 
-Open a terminal in the repository folder. On Windows, open the folder in File
-Explorer, then click the address bar, type `powershell` and press Enter. Then
-run one of these commands:
+1. Go to **[threehermanos.com/mvc2-new-age-of-patches](https://threehermanos.com/mvc2-new-age-of-patches)**
+   and tick the patches you want. Marvelous Mayhem has its own tab at the top.
+   Then click **Generate command** and **Copy**.
+2. Open a terminal in the repository folder. On Windows, open the folder in File
+   Explorer, click the address bar, type `powershell` and press Enter.
+3. Paste the command and press Enter.
+
+To skip choosing and just get every bug fix and balance patch (New Age of
+Patches), which is what most people want, run:
 
 ```
 python tools/mvc2.py build
 ```
 
-This builds **New Age of Patches**: every bug fix and balance patch, which is
-what most people want. It takes from a few seconds to a minute. When it
-finishes you'll see:
+The build takes from a few seconds to a minute. When it finishes you'll see:
 
 ```
 build ready: ...\build\Marvel vs. Capcom 2 (USA).cue
 ```
 
 The patched game is in the `build/` folder. Your original files in `rom/` are
-never changed, and every build starts again from them, so you can rebuild with other
-choices whenever you like.
+never changed, and every build starts again from them, so you can come back and
+rebuild with other choices whenever you like.
 
 > On macOS and Linux, use `python3` in place of `python` if `python` isn't found.
 
-### Choosing patches
-
-The easiest way is the **patch notes page**. Tick the patches you want and copy
-the command it shows. To type the command yourself instead:
-
-```
-python tools/mvc2.py features                       # list every feature
-python tools/mvc2.py build                          # New Age of Patches (the default set)
-python tools/mvc2.py build none                     # the original game, unpatched
-python tools/mvc2.py build all                      # every feature that can be combined
-python tools/mvc2.py build medium_stun cammy_kba    # only the features you name
-```
-
-Naming any feature means **only** the named features are built. To add Marvelous
-Mayhem features on top of New Age of Patches, list the New Age features too.
-The patch notes page writes that full list for you.
-
-Marvelous Mayhem features:
-
-```
-python tools/mvc2.py build magic_rom                # Magic ROM, original lineup
-python tools/mvc2.py build magic_rom.all            # Magic ROM for every eligible character
-python tools/mvc2.py build magic_rom.ryu magic_rom.cammy    # Magic ROM for just these
-python tools/mvc2.py build flight                   # flight for all 48 characters who can't fly
-python tools/mvc2.py build flight.ryu flight.guile  # flight for just these
-python tools/mvc2.py build stamina.ryu=40 stamina.akuma=36  # custom stamina
-python tools/mvc2.py build infinite_air             # unlimited air attacks in normal jumps
-python tools/mvc2.py build blackheart_dash_cancel   # Blackheart can act after his dash
-```
-
-Character names are written in lowercase with underscores, such as
-`captain_america`, `bb_hood` and `m_bison`. `python tools/mvc2.py features`
-lists them all.
-
-A few features can't be combined, because they change the same thing (for
-example `stamina` and `damage_taken_cap`). The build tells you if you've picked
-such a pair, and the patch notes page unticks one for you.
+To type or change the command yourself, see the
+[build command reference](docs/command-line.md).
 
 ## Play it
 
@@ -167,13 +135,14 @@ image to a format your setup can load. This project doesn't cover that.
 | `The original disc is needed in ...` | The four disc files aren't in `rom/`, or aren't named exactly as in [Setup](#setup). The message lists which file is missing or the wrong size. |
 | `wrong size: ...` | That isn't the Redump dump of the USA version. Check your files against the table in [Setup](#setup). |
 | `original bytes do not match at offset ...` | Your disc is a different version or is modified. Start from a clean Redump dump. |
-| `unknown feature(s): ...` | Check the spelling against `python tools/mvc2.py features`. |
-| `these features can't be built together` | Leave one of the named pair out. |
+| `unknown feature(s): ...` or another message about features | See [Errors](docs/command-line.md#errors) in the build command reference. |
 | `python` is not recognized | Python isn't installed or isn't on PATH. Reinstall it and tick *Add python.exe to PATH*, or try `py tools/mvc2.py build`. |
 | The game in the emulator is unchanged | Make sure you opened the `.cue` inside `build/`, not your original in `rom/`. |
 
 ## For developers
 
+- [`docs/command-line.md`](docs/command-line.md) covers every build command and
+  option.
 - [`patches/README.md`](patches/README.md) explains the patch file format and
   how features are defined in `patches/features.txt`.
 - [`tools/README.md`](tools/README.md) lists every tool: the builder, the
@@ -183,7 +152,8 @@ image to a format your setup can load. This project doesn't cover that.
   that no two patches touch the same bytes. Run it after changing any patch.
 - The patch notes are edited in `patch_notes.xlsx`. Running
   `python tools/patch_notes.py` rebuilds `patch_notes.html` from it, which
-  needs `pip install openpyxl`.
+  needs `pip install openpyxl`. That file is the page published on the website;
+  saved to your computer, it also works offline in any browser.
 
 ## Legal
 
