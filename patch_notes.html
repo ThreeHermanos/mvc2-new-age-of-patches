@@ -12,7 +12,7 @@
    PICTURE cards to pick features; a card expands across its row to read the reasons
    COLOUR near-black plum ground, warm white ink, fight red for gameplay, teal for characters, gold for Mayhem
    TYPE Anton display + Inter text
-   LAYOUT sticky bar (pages, command), title, toolbar (search, tags, check/expand all), cards 4 across
+   LAYOUT sticky bar (pages, command), title, toolbar (search, check/expand all), cards 4 across
    Single self-contained file: data and script inline, only the web fonts load from outside. */
 :root{color-scheme:dark;--bg:#120e14;--panel:#1c1720;--line:#2e2633;--ink:#f3eee8;--dim:#b4aab8;--sys:#ff4a3d;--chr:#3fd0c0;--gold:#ffd166}
 *{box-sizing:border-box;min-width:0}
@@ -57,18 +57,13 @@ h1{font:400 clamp(40px,6.5vw,72px)/1.02 Anton,Impact,sans-serif;letter-spacing:.
 .foot p{margin:0}
 .foot a{color:var(--chr)}
 
-/* toolbar: search, tags */
+/* toolbar: search */
 .toolbar{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px}
 .search{flex:1 1 260px;max-width:420px;position:relative}
 .search input{width:100%;background:var(--panel);border:1px solid var(--line);border-radius:99px;padding:8px 36px 8px 16px;font-size:15px;outline:none}
 .search input:focus{border-color:var(--dim)}
 .search input::placeholder{color:#7d7282}
 .search button{position:absolute;right:6px;top:50%;transform:translateY(-50%);border:0;background:none;color:var(--dim);cursor:pointer;font-size:18px;line-height:1;padding:4px 8px}
-.chips{display:flex;gap:6px;flex-wrap:wrap}
-.chip{cursor:pointer;font-weight:600;font-size:13px;padding:5px 12px;border-radius:99px;border:1px solid var(--line);background:none;color:var(--dim)}
-.chip[aria-pressed="true"]{color:var(--ink);background:var(--panel);border-color:var(--dim)}
-.chip.sys[aria-pressed="true"]{color:#ff8a80;border-color:color-mix(in srgb,var(--sys) 60%,transparent);background:color-mix(in srgb,var(--sys) 14%,transparent)}
-.chip.chr[aria-pressed="true"]{color:var(--chr);border-color:color-mix(in srgb,var(--chr) 60%,transparent);background:color-mix(in srgb,var(--chr) 12%,transparent)}
 .shown{color:var(--dim);font-size:13px;margin-left:auto;display:flex;gap:12px;align-items:center;flex-wrap:wrap}
 .main{padding-top:0}
 .empty{color:var(--dim);text-align:center;padding:48px 0}
@@ -178,11 +173,6 @@ table.mini tr:last-child td{border-bottom:0}
       <input type="search" id="q" placeholder="Search patches, characters, moves…" aria-label="Search" autocomplete="off">
       <button type="button" id="qclear" aria-label="Clear search" hidden>&times;</button>
     </div>
-    <div class="chips" role="group" aria-label="Type">
-      <button type="button" class="chip" data-tag="" aria-pressed="true">All</button>
-      <button type="button" class="chip sys" data-tag="sys" aria-pressed="false">Gameplay</button>
-      <button type="button" class="chip chr" data-tag="chr" aria-pressed="false">Character</button>
-    </div>
     <div class="shown"><span id="shown"></span><button type="button" class="link" id="checkshown">Check all shown</button><button type="button" class="link" id="uncheckshown">Uncheck all shown</button><button type="button" class="link" id="expandshown">Expand all</button><button type="button" class="link" id="collapseshown">Collapse all</button></div>
   </div>
 </section>
@@ -190,7 +180,7 @@ table.mini tr:last-child td{border-bottom:0}
 <main class="band main" id="main">
   <div class="wrap">
     <div class="cards" id="cards"></div>
-    <p class="empty" id="empty" hidden>No patches match. <button type="button" class="link" id="clearall">Clear the search and filters</button></p>
+    <p class="empty" id="empty" hidden>No patches match. <button type="button" class="link" id="clearall">Clear the search</button></p>
   </div>
 </main>
 
@@ -429,7 +419,7 @@ const DEFAULT=new Set(items.filter(i=>i.page==='nap').map(i=>i.id));
 const sel=new Set(DEFAULT);
 /* checking a feature unchecks the features it conflicts with */
 const add=f=>{sel.add(f);(X[f]||[]).forEach(c=>sel.delete(c));for(const r in R)if(!sel.has(r))rc[r].clear()};
-const st={page:'nap',q:'',tag:''};
+const st={page:'nap',q:''};
 /* expanded cards (feature ids) */
 const xOpen=new Set();
 /* picked by character: the feature is checked while any of its characters is picked */
@@ -455,7 +445,7 @@ const editor=f=>{const g=G[f];return `<div class="roster" data-g="${esc(f)}"><di
 const clash=it=>{const c=(X[it.id]||[]).filter(x=>BYID[x]);return c.length?`<p class="clash">Can't be combined with ${c.map(x=>`<b>${esc(BYID[x].name)}</b> (${BYID[x].page==='nap'?'New Age of Patches':'Marvelous Mayhem'})`).join(', ')}. Checking one unchecks the other.</p>`:''};
 
 const visible=()=>{const words=st.q.toLowerCase().split(/\s+/).filter(Boolean);
-return items.filter(it=>it.page===st.page&&(!st.tag||it.kind===st.tag)&&words.every(w=>it.text.includes(w)))};
+return items.filter(it=>it.page===st.page&&words.every(w=>it.text.includes(w)))};
 
 /* the whole write-up: problem / fix / consequences, or the description */
 const full=it=>it.page==='nap'
@@ -484,7 +474,6 @@ document.body.classList.toggle('mm-page',mm);
 $('hero-nap').hidden=mm;$('hero-mm').hidden=!mm;
 document.querySelectorAll('.tabs a').forEach(a=>{if((a.dataset.page==='mm')===mm)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
 document.title=mm?'MvC2 Marvelous Mayhem':'MvC2 New Age of Patches';
-document.querySelectorAll('.chip').forEach(b=>b.setAttribute('aria-pressed',b.dataset.tag===st.tag));
 $('qclear').hidden=!st.q;
 $('cards').hidden=!list.length;$('empty').hidden=!!list.length;
 $('cards').innerHTML=list.map(card).join('');
@@ -510,10 +499,9 @@ g.chars.forEach((c,i)=>gv[f][c[0]]=w==='orig'?c[2]:w.startsWith('p:')?g.presets[
 $('main').addEventListener('click',e=>{const x=e.target.closest('[data-x]');if(!x)return;const f=x.dataset.x;
 xOpen.has(f)?xOpen.delete(f):xOpen.add(f);render();
 const b=$('cards').querySelector(`[data-x="${CSS.escape(f)}"]`);if(b){b.focus({preventScroll:true});b.closest('.card').scrollIntoView({block:'nearest'})}});
-document.querySelectorAll('.chip').forEach(b=>b.addEventListener('click',()=>{st.tag=b.dataset.tag;render()}));
 $('q').addEventListener('input',e=>{st.q=e.target.value;render()});
 $('qclear').addEventListener('click',()=>{st.q='';$('q').value='';render();$('q').focus()});
-$('clearall').addEventListener('click',()=>{st.q='';st.tag='';$('q').value='';render()});
+$('clearall').addEventListener('click',()=>{st.q='';$('q').value='';render()});
 $('checkshown').addEventListener('click',()=>{visible().forEach(i=>add(i.id));fromSel();sync()});
 $('uncheckshown').addEventListener('click',()=>{visible().forEach(i=>sel.delete(i.id));fromSel();sync()});
 $('expandshown').addEventListener('click',()=>{visible().forEach(i=>xOpen.add(i.id));render()});
