@@ -4,16 +4,15 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>MvC2 New Age of Patches</title>
-<meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
 <style>
 /* VOICE everyday, patch notes for players
    IDEA an arcade operator's patch card taped inside the cabinet
-   PICTURE the cards (pick features) and the full table (read the reasons)
+   PICTURE cards to pick features; a card expands across its row to read the reasons
    COLOUR near-black plum ground, warm white ink, fight red for gameplay, teal for characters, gold for Mayhem
    TYPE Anton display + Inter text
-   LAYOUT sticky bar (pages, view, command), title, toolbar (search, tags), cards 4 across or the full table
+   LAYOUT sticky bar (pages, command), title, toolbar (search, tags, check/expand all), cards 4 across
    Single self-contained file: data and script inline, only the web fonts load from outside. */
 :root{color-scheme:dark;--bg:#120e14;--panel:#1c1720;--line:#2e2633;--ink:#f3eee8;--dim:#b4aab8;--sys:#ff4a3d;--chr:#3fd0c0;--gold:#ffd166}
 *{box-sizing:border-box;min-width:0}
@@ -24,7 +23,7 @@ button,input{font:inherit;color:inherit}
 .band{padding-block:clamp(20px,3vw,40px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
 .wrap{max-width:1440px;margin:0 auto}
 
-/* sticky bar: pages, view, command */
+/* sticky bar: pages, command */
 .tabs{position:sticky;top:0;z-index:5;display:flex;flex-wrap:wrap;align-items:center;gap:6px;padding:10px max(5vw,16px,env(safe-area-inset-right,0px)) 10px max(5vw,16px,env(safe-area-inset-left,0px));padding-top:calc(env(safe-area-inset-top,0px) + 10px);background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
 .tabs a{color:var(--dim);text-decoration:none;font-weight:600;font-size:14px;padding:7px 14px;border-radius:99px;border:1px solid transparent}
 .tabs a:hover{color:var(--ink)}
@@ -50,13 +49,16 @@ button,input{font:inherit;color:inherit}
 h1{font:400 clamp(40px,6.5vw,72px)/1.02 Anton,Impact,sans-serif;letter-spacing:.01em;margin:0}
 .mmtop h1{color:var(--gold)}
 .lede{color:var(--dim);margin:12px 0 0;font-size:17px}
+.src{margin:14px 0 0;color:var(--dim);font-size:15px}
+.src a{color:var(--chr);font-weight:600}
+.mmtop .src a{color:var(--gold)}
+.cmdnote a{color:var(--chr)}
+.foot{color:var(--dim);font-size:14px;border-top:1px solid var(--line);margin-top:24px}
+.foot p{margin:0}
+.foot a{color:var(--chr)}
 
-/* view switch (sticky bar), toolbar: search, tags */
+/* toolbar: search, tags */
 .toolbar{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px}
-.tabs .seg{margin-left:10px}
-.seg{display:inline-flex;background:var(--panel);border:1px solid var(--line);border-radius:99px;padding:3px}
-.seg button{border:0;background:none;cursor:pointer;font-weight:600;font-size:14px;color:var(--dim);padding:6px 14px;border-radius:99px}
-.seg button[aria-pressed="true"]{background:var(--ink);color:var(--bg)}
 .search{flex:1 1 260px;max-width:420px;position:relative}
 .search input{width:100%;background:var(--panel);border:1px solid var(--line);border-radius:99px;padding:8px 36px 8px 16px;font-size:15px;outline:none}
 .search input:focus{border-color:var(--dim)}
@@ -94,11 +96,19 @@ input[type=checkbox]{width:20px;height:20px;margin:0;flex:none;accent-color:var(
 .card .ft{padding:0 16px 14px}
 .card.off>label{opacity:.55}
 .card.wide{grid-column:1/-1}
+/* expanded card: the whole write-up across the row */
+.full{display:grid;gap:16px 32px;padding:4px 16px 14px;font-size:15px}
+.full.nap{grid-template-columns:repeat(3,minmax(0,1fr))}
+.full h4{margin:0 0 6px;font-size:13px;font-weight:600;color:var(--dim);text-transform:uppercase;letter-spacing:.05em}
+.full .tx{white-space:pre-line}
+.full .tx.p{color:var(--dim)}
+.card.open{border-color:#4a3f50}
+.card.open.on{border-color:color-mix(in srgb,var(--chr) 55%,transparent)}
+.mm-page .card.open.on{border-color:color-mix(in srgb,var(--gold) 55%,transparent)}
 
 /* Magic ROM character roster */
 .rbar{padding:0 16px 8px;font-size:14px;color:var(--dim);display:flex;gap:10px;align-items:center;flex-wrap:wrap}
 .roster{margin:0 16px 12px;padding-top:12px;border-top:1px solid var(--line);white-space:normal}
-td .roster{margin:16px 0 0}
 .rhd{display:flex;gap:16px;align-items:center;flex-wrap:wrap;font-size:14px;color:var(--dim);margin-bottom:10px}
 .rset{display:flex;flex-wrap:wrap;gap:6px 14px}
 .rgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:6px 14px}
@@ -118,42 +128,18 @@ td .roster{margin:16px 0 0}
 .clash{margin:0;font-size:13px;line-height:1.45;color:var(--dim)}
 .clash b{color:var(--ink);font-weight:600}
 .card .clash{padding:0 16px 8px}
-td.n .clash{margin-top:8px}
 
-/* detail view */
-.scroll{overflow-x:auto;background:var(--panel);border:1px solid var(--line);border-radius:10px}
-table{width:100%;border-collapse:collapse}
-th{text-align:left;font-size:14px;font-weight:600;color:var(--dim);padding:14px 18px;border-bottom:1px solid var(--line)}
-td{padding:16px 18px;border-bottom:1px solid var(--line);vertical-align:top;font-size:15px}
-tbody>tr:last-child>td{border-bottom:0}
-td.n{width:15%}
-td.f{width:19%}
-td.n b{display:block;font-size:17px;line-height:1.3;margin-top:6px}
-td.p{color:var(--dim);width:26%}
-td.c{width:40%}
-td.p,td.f,td.c,td.ch{white-space:pre-line}
-.mm-page td.n{width:18%}
-.mm-page td.n b{color:var(--gold)}
-td.ch{width:82%}
-label.pick{display:flex;gap:10px;align-items:flex-start;cursor:pointer}
-label.pick input{margin-top:2px}
-tr.off>td:not(.n),tr.off>td.n .t{opacity:.45}
-tr.flash>td{animation:flash 1.6s ease-out}
-@keyframes flash{from{background:color-mix(in srgb,var(--ink) 12%,transparent)}to{background:transparent}}
+/* small tables inside a write-up (e.g. the stamina list) */
+table{border-collapse:collapse}
 table.mini{width:auto;margin-top:10px;border-collapse:collapse;white-space:normal;font-size:14px}
 table.mini tr{display:table-row;padding:0;border:0}
 table.mini th,table.mini td{display:table-cell;padding:5px 14px 5px 0;border:0;border-bottom:1px solid var(--line);vertical-align:top;width:auto}
 table.mini th{font-size:13px;color:var(--dim);font-weight:600}
 table.mini tr:last-child td{border-bottom:0}
-td::before{display:none}
 @media(max-width:700px){
 .gen{margin-left:0;flex-basis:100%;justify-content:space-between}
 .shown{margin-left:0;flex-basis:100%}
-.scroll thead{display:none}
-.scroll tbody>tr{display:grid;gap:10px;padding:16px;border-bottom:1px solid var(--line)}
-.scroll tbody>tr:last-child{border-bottom:0}
-.scroll tbody>tr>td{padding:0;border:0;width:auto!important}
-td.p::before,td.f::before,td.c::before,td.ch::before{display:block;content:attr(data-l);font-size:13px;font-weight:600;color:var(--ink)}}
+.full.nap{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
@@ -161,17 +147,13 @@ td.p::before,td.f::before,td.c::before,td.ch::before{display:block;content:attr(
 <nav class="tabs" aria-label="Pages">
   <a href="#" data-page="nap">New Age of Patches</a>
   <a href="#mayhem" data-page="mm" class="mm">Marvelous Mayhem</a>
-  <div class="seg" role="group" aria-label="View">
-    <button type="button" data-view="cards" aria-pressed="true">Cards</button>
-    <button type="button" data-view="detail" aria-pressed="false">Details</button>
-  </div>
   <div class="gen">
     <span id="count"></span>
     <button type="button" class="btn" id="genbtn">Generate command</button>
   </div>
   <div class="cmdpanel" id="cmdpanel" hidden>
     <div class="cmdrow"><code id="cmd"></code><button type="button" class="btn" id="copybtn">Copy</button></div>
-    <p class="cmdnote">Run it in the project folder. It rebuilds <code>build/</code> with only the checked features. <button type="button" class="link" id="resetbtn">Reset to the default selection</button></p>
+    <p class="cmdnote">Run it in the <a href="https://github.com/ThreeHermanos/mvc2-new-age-of-patches">patcher</a>'s folder. It rebuilds <code>build/</code> with only the checked features. <button type="button" class="link" id="resetbtn">Reset to the default selection</button></p>
   </div>
 </nav>
 
@@ -179,12 +161,14 @@ td.p::before,td.f::before,td.c::before,td.ch::before{display:block;content:attr(
   <div class="wrap">
     <h1>MvC2 New Age of Patches</h1>
     <p class="lede">Bug fixes and balance changes for Marvel vs. Capcom 2 on Dreamcast. Everything else plays exactly like the original.</p>
+    <p class="src"><a href="https://github.com/ThreeHermanos/mvc2-new-age-of-patches">Get the patcher on GitHub</a>. Put your own copy of the game in it, tick the patches you want here, then run the command it gives you.</p>
   </div>
 </header>
 <header class="band top mmtop" id="hero-mm" hidden>
   <div class="wrap">
     <h1>MvC2 Marvelous Mayhem</h1>
     <p class="lede">Bigger, louder changes that push the game somewhere new, kept apart from the fixes.</p>
+    <p class="src"><a href="https://github.com/ThreeHermanos/mvc2-new-age-of-patches">Get the patcher on GitHub</a>. Put your own copy of the game in it, tick the patches you want here, then run the command it gives you.</p>
   </div>
 </header>
 
@@ -199,22 +183,22 @@ td.p::before,td.f::before,td.c::before,td.ch::before{display:block;content:attr(
       <button type="button" class="chip sys" data-tag="sys" aria-pressed="false">Gameplay</button>
       <button type="button" class="chip chr" data-tag="chr" aria-pressed="false">Character</button>
     </div>
-    <div class="shown"><span id="shown"></span><button type="button" class="link" id="checkshown">Check all shown</button><button type="button" class="link" id="uncheckshown">Uncheck all shown</button></div>
+    <div class="shown"><span id="shown"></span><button type="button" class="link" id="checkshown">Check all shown</button><button type="button" class="link" id="uncheckshown">Uncheck all shown</button><button type="button" class="link" id="expandshown">Expand all</button><button type="button" class="link" id="collapseshown">Collapse all</button></div>
   </div>
 </section>
 
 <main class="band main" id="main">
   <div class="wrap">
     <div class="cards" id="cards"></div>
-    <div class="scroll" id="detail" hidden>
-      <table>
-        <thead id="dhead"></thead>
-        <tbody id="drows"></tbody>
-      </table>
-    </div>
     <p class="empty" id="empty" hidden>No patches match. <button type="button" class="link" id="clearall">Clear the search and filters</button></p>
   </div>
 </main>
+
+<footer class="band foot">
+  <div class="wrap">
+    <p>By Three Hermanos Games. Programmed with heavy use of AI (Anthropic's Claude). Unofficial fan project, not affiliated with Capcom, Marvel or Sega. <a href="https://github.com/ThreeHermanos/mvc2-new-age-of-patches">Source on GitHub</a>.</p>
+  </div>
+</footer>
 
 <script>
 {
@@ -380,8 +364,15 @@ const M=/*M*/[
 "chr",
 "Character",
 "Magic ROM",
-"Make Magic ROM part of any character's kit. Not affected (they already have an air dash): Blackheart, Dhalsim, Doom, Iron Man, Magneto, SonSon, Spider-Man, Storm, Venom, War Machine. Magic ROM adds:\n- An 8-way air dash, the same one Storm, Magneto and Dhalsim use. It plays the jump animation.\n- Air down+LK: Magneto's dive kick hit. It uses their jumping LK animation and hitbox, knocks an airborne opponent slightly downward instead of the usual air reel, and stuns for 14 frames (Akuma and Ken keep their jumping LK's 20).\n- Jumping MP and MK stun for 20 frames, like Magneto's (most were 16).\n\nChun-Li, Anakaris, Morrigan, Rogue, Tron and Omega Red trade their forward-only air dash for the 8-way one (double-tapping forward still dashes).\n\nCyclops, Zangief and Anakaris keep their own air down+LK. Charlie keeps his own down+LK animation and hitbox, with the Magic ROM hit. Zangief's air dash is checked before his other air moves, so his lariat (P+P) doesn't take the input.\n\n\"Recommended 32\" picks the first Magic ROM lineup, which left out Cable, Zangief, Juggernaut, Servbot, Strider, Hulk, Spiral, Sentinel and the six forward dashers.",
+"Make Magic ROM part of any character's kit.\n\nNot affected (they already have an air dash): Blackheart, Dhalsim, Doom, Iron Man, Magneto, SonSon, Spider-Man, Storm, Venom, War Machine.\n\nMagic ROM adds:\n- An 8-way air dash, the same one Storm, Magneto and Dhalsim use. It plays the jump animation.\n- Air down+LK: Magneto's dive kick hit. It uses their jumping LK animation and hitbox, knocks an airborne opponent slightly downward instead of the usual air reel, and stuns for 14 frames (Akuma and Ken keep their jumping LK's 20).\n- Jumping MP and MK stun for 20 frames, like Magneto's (most were 16).\n\nChun-Li, Anakaris, Morrigan, Rogue, Tron and Omega Red trade their forward-only air dash for the 8-way one (double-tapping forward still dashes).\n\nCyclops, Zangief and Anakaris keep their own air down+LK. Charlie keeps his own down+LK animation and hitbox, with the Magic ROM hit. Zangief's air dash is checked before his other air moves, so his lariat (P+P) doesn't take the input.\n\n\"Recommended 32\" picks the first Magic ROM lineup, which left out Cable, Zangief, Juggernaut, Servbot, Strider, Hulk, Spiral, Sentinel and the six forward dashers.",
 "magic_rom"
+],
+[
+"sys",
+"Gameplay",
+"Flight",
+"Give flight to characters who can't already fly: pick any of the 48, or all of them. Quarter circle back + LK+HK (Storm's and Magneto's flight command) starts flight, and the same command ends it.\n- Takeoff: like Sentinel's flight start. The character rises in their jump animation for 17 frames before they can steer. From the 9th frame on, pressing a button ends the takeoff early, so an attack can come out.\n- In flight: fly in any direction, using the character's falling animation (the steady loop at the end of a jump). Air attacks are unlimited. There's no time limit: flight lasts until the command is done again or the character is hit.\n- Flight cancels attacks: starting or ending flight interrupts an attack in progress. Ending flight drops the character straight into a fall.\n- The command doesn't also do a special that shares its motion (Ryu's hurricane kick) or a jumping HK.\n\nNot affected (they already fly): Doom, Iron Man, Magneto, Sentinel, Storm, War Machine. Dhalsim and M. Bison are left out because their own moves use the game's flight flag. Mega Man and Roll can't start it during Beat Plane.",
+"flight"
 ],
 [
 "sys",
@@ -403,13 +394,6 @@ const M=/*M*/[
 "Custom stamina",
 "Set how much damage each character takes.\n\nCharacters you don't change keep the original game's stamina. The presets set every character to the original values, to the New Age of Patches 112% cap, or to 100%, or scale every character's original value: ½× damage, 2× damage or 3× damage.\n\nCan't be combined with \"Damage taken capped at 112%\" from New Age of Patches, since both set the same values. Checking one unchecks the other.\n\nOriginal stamina | Characters\n137.5% | Akuma, Bone Wolverine, Roll, Servbot\n125% | Anakaris, Spider-Man, Strider, Wolverine\n118.8% | Marrow, Morrigan, SonSon\n112.5% | Cammy, Dan, Dhalsim, Felicia, Iceman, Psylocke, Shuma-Gorath\n106.3% | B.B. Hood, Chun-Li, Hayato, Jill, Ken, Magneto, Mega Man, Sabretooth, Spiral, Storm\n100% | Amingo, Cable, Captain Commando, Charlie, Cyclops, Gambit, Guile, Iron Man, Jin, M. Bison, Ruby Heart, Ryu, Sakura, Venom, War Machine\n93.8% | Captain America, Doom, Omega Red, Rogue, Silver Samurai, Thanos, Tron\n87.5% | Blackheart, Hulk, Juggernaut, Zangief\n81.3% | Colossus\n75% | Sentinel",
 "stamina"
-],
-[
-"sys",
-"Gameplay",
-"Flight",
-"Give flight to characters who can't already fly: pick any of the 48, or all of them. Quarter circle back + LK+HK (Storm's and Magneto's flight command) starts flight, and the same command ends it.\n- Takeoff: like Sentinel's flight start. The character rises in their jump animation for 17 frames before they can steer. From the 9th frame on, pressing a button ends the takeoff early, so an attack can come out.\n- In flight: fly in any direction, using the character's falling animation (the steady loop at the end of a jump). Air attacks are unlimited. There's no time limit: flight lasts until the command is done again or the character is hit.\n- Flight cancels attacks: starting or ending flight interrupts an attack in progress. Ending flight drops the character straight into a fall.\n- The command doesn't also do a special that shares its motion (Ryu's hurricane kick) or a jumping HK.\n\nNot affected (they already fly): Doom, Iron Man, Magneto, Sentinel, Storm, War Machine. Dhalsim and M. Bison are left out because their own moves use the game's flight flag. Mega Man and Roll can't start it during Beat Plane.",
-"flight"
 ]
 ]/*M*/;
 /* features picked by character (Magic ROM, flight): chars = [key, character], orig = the characters
@@ -445,7 +429,9 @@ const DEFAULT=new Set(items.filter(i=>i.page==='nap').map(i=>i.id));
 const sel=new Set(DEFAULT);
 /* checking a feature unchecks the features it conflicts with */
 const add=f=>{sel.add(f);(X[f]||[]).forEach(c=>sel.delete(c));for(const r in R)if(!sel.has(r))rc[r].clear()};
-const st={page:'nap',view:'cards',q:'',tag:''};
+const st={page:'nap',q:'',tag:''};
+/* expanded cards (feature ids) */
+const xOpen=new Set();
 /* picked by character: the feature is checked while any of its characters is picked */
 const rc=Object.fromEntries(Object.keys(R).map(f=>[f,new Set()]));
 const rOpen=new Set();
@@ -471,16 +457,15 @@ const clash=it=>{const c=(X[it.id]||[]).filter(x=>BYID[x]);return c.length?`<p c
 const visible=()=>{const words=st.q.toLowerCase().split(/\s+/).filter(Boolean);
 return items.filter(it=>it.page===st.page&&(!st.tag||it.kind===st.tag)&&words.every(w=>it.text.includes(w)))};
 
-const card=it=>{const rom=!!R[it.id],rop=rOpen.has(it.id),gen=!!G[it.id],gop=gOpen.has(it.id);return `<article class="card${(rom&&rop)||(gen&&gop)?' wide':''}" data-f="${esc(it.id)}">
+/* the whole write-up: problem / fix / consequences, or the description */
+const full=it=>it.page==='nap'
+ ?`<div class="full nap"><section><h4>Problem</h4><div class="tx p">${cell(it.problem)}</div></section><section><h4>Fix</h4><div class="tx">${cell(it.fix)}</div></section><section><h4>Consequences</h4><div class="tx">${cell(it.cons)}</div></section></div>`
+ :`<div class="full"><div class="tx">${cell(it.change)}</div></div>`;
+const card=it=>{const rom=!!R[it.id],rop=rOpen.has(it.id),gen=!!G[it.id],gop=gOpen.has(it.id),xo=xOpen.has(it.id);return `<article class="card${xo||(rom&&rop)||(gen&&gop)?' wide':''}${xo?' open':''}" data-f="${esc(it.id)}">
 <label><span class="hd"><span class="tag ${it.kind}">${esc(it.type)}</span><input type="checkbox" data-f="${esc(it.id)}" aria-label="${esc(it.name)}"></span>
-<h3>${esc(it.name)}</h3><p class="sum">${esc(plain(it.summary))}</p></label>
-${clash(it)}${rom?`<div class="rbar">${rop?'':`<span class="rcount" data-r="${esc(it.id)}"></span>`}<button type="button" class="link" data-rtoggle="${esc(it.id)}" aria-expanded="${rop}">${rop?'Hide characters':'Choose characters'}</button></div>${rop?roster(it.id):''}`:''}${gen?`<div class="rbar">${gop?'':`<span class="gcount" data-g="${esc(it.id)}"></span>`}<button type="button" class="link" data-gtoggle="${esc(it.id)}" aria-expanded="${gop}">${gop?'Hide values':'Set values'}</button></div>${gop?editor(it.id):''}`:''}
-<div class="ft"><button type="button" class="link" data-more="${esc(it.id)}">Details</button></div></article>`};
-const pick=it=>`<label class="pick"><input type="checkbox" data-f="${esc(it.id)}"><span class="t"><span class="tag ${it.kind}">${esc(it.type)}</span><b>${esc(it.name)}</b></span></label>${clash(it)}`;
-const row=it=>it.page==='nap'
- ?`<tr data-f="${esc(it.id)}"><td class="n">${pick(it)}</td><td class="p" data-l="Problem">${cell(it.problem)}</td><td class="f" data-l="Fix">${cell(it.fix)}</td><td class="c" data-l="Consequences">${cell(it.cons)}</td></tr>`
- :`<tr data-f="${esc(it.id)}"><td class="n">${pick(it)}</td><td class="ch" data-l="Description">${cell(it.change)}${R[it.id]?roster(it.id):''}${G[it.id]?editor(it.id):''}</td></tr>`;
-const HEAD={nap:'<tr><th>Patch</th><th>Problem</th><th>Fix</th><th>Consequences</th></tr>',mm:'<tr><th>Patch</th><th>Description</th></tr>'};
+<h3>${esc(it.name)}</h3>${xo?'':`<p class="sum">${esc(plain(it.summary))}</p>`}</label>
+${xo?full(it):''}${clash(it)}${rom?`<div class="rbar">${rop?'':`<span class="rcount" data-r="${esc(it.id)}"></span>`}<button type="button" class="link" data-rtoggle="${esc(it.id)}" aria-expanded="${rop}">${rop?'Hide characters':'Choose characters'}</button></div>${rop?roster(it.id):''}`:''}${gen?`<div class="rbar">${gop?'':`<span class="gcount" data-g="${esc(it.id)}"></span>`}<button type="button" class="link" data-gtoggle="${esc(it.id)}" aria-expanded="${gop}">${gop?'Hide values':'Set values'}</button></div>${gop?editor(it.id):''}`:''}
+<div class="ft"><button type="button" class="link" data-x="${esc(it.id)}" aria-expanded="${xo}">${xo?'Collapse':'Expand'}</button></div></article>`};
 
 const command=()=>{const ids=ORDER.filter(i=>sel.has(i)).flatMap(i=>R[i]?rIds(i):G[i]?gIds(i):[i]);return 'python tools/mvc2.py build '+(ids.length?ids.join(' '):'none')};
 const sync=()=>{
@@ -499,12 +484,10 @@ document.body.classList.toggle('mm-page',mm);
 $('hero-nap').hidden=mm;$('hero-mm').hidden=!mm;
 document.querySelectorAll('.tabs a').forEach(a=>{if((a.dataset.page==='mm')===mm)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
 document.title=mm?'MvC2 Marvelous Mayhem':'MvC2 New Age of Patches';
-document.querySelectorAll('.seg button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.view===st.view));
 document.querySelectorAll('.chip').forEach(b=>b.setAttribute('aria-pressed',b.dataset.tag===st.tag));
 $('qclear').hidden=!st.q;
-$('cards').hidden=st.view!=='cards'||!list.length;$('detail').hidden=st.view!=='detail'||!list.length;$('empty').hidden=!!list.length;
-if(st.view==='cards')$('cards').innerHTML=list.map(card).join('');
-else{$('dhead').innerHTML=HEAD[st.page];$('drows').innerHTML=list.map(row).join('')}
+$('cards').hidden=!list.length;$('empty').hidden=!!list.length;
+$('cards').innerHTML=list.map(card).join('');
 $('shown').textContent=list.length===all?`${all} patches`:`Showing ${list.length} of ${all}`;
 sync();};
 
@@ -523,15 +506,18 @@ const gt=e.target.closest('[data-gtoggle]');if(gt){const f=gt.dataset.gtoggle;gO
 const gs=e.target.closest('[data-gset]');if(gs){const f=gs.closest('[data-g]').dataset.g,g=G[f],w=gs.dataset.gset;
 g.chars.forEach((c,i)=>gv[f][c[0]]=w==='orig'?c[2]:w.startsWith('p:')?g.presets[w.slice(2)][i]
  :w.startsWith('x:')?Math.min(g.max,Math.max(g.min,Math.round(c[2]*+w.slice(2)))):+w);add(f);fromSel();sync()}});
-$('main').addEventListener('click',e=>{const m=e.target.closest('[data-more]');if(!m)return;st.view='detail';render();
-const tr=$('drows').querySelector(`tr[data-f="${CSS.escape(m.dataset.more)}"]`);if(tr){tr.scrollIntoView({block:'start'});tr.classList.add('flash');setTimeout(()=>tr.classList.remove('flash'),1700)}});
-document.querySelectorAll('.seg button').forEach(b=>b.addEventListener('click',()=>{st.view=b.dataset.view;render()}));
+/* expand / collapse one card; keep it and its button where the reader is */
+$('main').addEventListener('click',e=>{const x=e.target.closest('[data-x]');if(!x)return;const f=x.dataset.x;
+xOpen.has(f)?xOpen.delete(f):xOpen.add(f);render();
+const b=$('cards').querySelector(`[data-x="${CSS.escape(f)}"]`);if(b){b.focus({preventScroll:true});b.closest('.card').scrollIntoView({block:'nearest'})}});
 document.querySelectorAll('.chip').forEach(b=>b.addEventListener('click',()=>{st.tag=b.dataset.tag;render()}));
 $('q').addEventListener('input',e=>{st.q=e.target.value;render()});
 $('qclear').addEventListener('click',()=>{st.q='';$('q').value='';render();$('q').focus()});
 $('clearall').addEventListener('click',()=>{st.q='';st.tag='';$('q').value='';render()});
 $('checkshown').addEventListener('click',()=>{visible().forEach(i=>add(i.id));fromSel();sync()});
 $('uncheckshown').addEventListener('click',()=>{visible().forEach(i=>sel.delete(i.id));fromSel();sync()});
+$('expandshown').addEventListener('click',()=>{visible().forEach(i=>xOpen.add(i.id));render()});
+$('collapseshown').addEventListener('click',()=>{visible().forEach(i=>{xOpen.delete(i.id);rOpen.delete(i.id);gOpen.delete(i.id)});render()});
 $('genbtn').addEventListener('click',()=>{$('cmdpanel').hidden=false;sync()});
 $('resetbtn').addEventListener('click',()=>{sel.clear();DEFAULT.forEach(i=>sel.add(i));fromSel();sync()});
 $('copybtn').addEventListener('click',async e=>{const b=e.currentTarget,txt=command();

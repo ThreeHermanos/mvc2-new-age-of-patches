@@ -155,6 +155,13 @@ image to a format your setup can load. This project doesn't cover that.
   needs `pip install openpyxl`. That file is the page published on the website;
   saved to your computer, it also works offline in any browser.
 
+## Made with AI
+
+This project was programmed with heavy use of AI. Most of the reverse
+engineering of the game, the patch code, the tools and this documentation were
+written by an AI coding assistant (Anthropic's Claude). Three Hermanos Games
+decided what to change and play-tested the results in the game.
+
 ## Legal
 
 This is an unofficial fan project. It isn't affiliated with, endorsed by or
