@@ -4,7 +4,6 @@ file /1ST_READ.BIN
 8C15128A  00 -> 70   # route: 8-way air dash
 8C12078E  2a fe -> 2f 7f   # table entry: down+LK: record 15 -> 127
 file /PL0B_DAT.BIN
-000F2348  c4 05 00 00 -> a4 01 00 00   # dash animation group 26 -> group 1 (jump)
 000FBA24  00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 -> 04 00 02 10 01 0a 0e 00 1a 02 60 00 04 01 00 14 16 96 04 00 00 00 00 00 00 00 00 00   # record 127 = j.LK (record 15) with Magneto's d+LK knockback, hitstun 14
 000FADB2  10 -> 14   # j.MP (record 13) hitstun 16 -> 20
 000FAE06  10 -> 14   # j.MK (record 16) hitstun 16 -> 20

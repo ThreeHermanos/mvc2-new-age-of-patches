@@ -72,9 +72,12 @@ REC_MP = {0x00: 21}                                   # Ryu
 REC_MK = {0x1E: 23, 0x27: 21}                         # Akuma, Ken
 HITSTUN = 20
 
-# M. Bison keeps his own unused group 26. (Captain America's is his 8-direction
-# shield animation: dashing with it showed only the shield.)
-KEEP_GROUP26 = {0x26}
+# These keep their own group 26 instead of the jump. M. Bison's is unused.
+# Captain America's is his thrown shield's 9 animations: swapped for the jump, the
+# shield drew as a jumping Captain America. Kept, his air dash shows the shield
+# animations instead (dash entries 2-17 overlap the shield's 0-8, so no data-only
+# split exists).
+KEEP_GROUP26 = {0x26, 0x0B}                           # M. Bison, Captain America
 
 # Action 0x1A routes (offsets from 0x8C05AD08, the braf base) = the original
 # compare chain's targets. Magic ROM characters get R_8WAY from their own patch.
