@@ -32,6 +32,7 @@ colossus_superdive_recovery: colossus_superdive_recovery
 damage_taken_cap: damage_taken_cap
 sentinel_laser_guard: sentinel_laser_guard
 wavedash_crouch: wavedash_crouch
+amingo_assist: amingo_assist
 
 [mayhem]
 # >>> magic_rom: written by tools/magic_rom_gen.py
