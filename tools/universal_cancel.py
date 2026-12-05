@@ -1,0 +1,300 @@
+"""Universal Cancel (Marvelous Mayhem): writes patches/universal_cancel.patch.
+
+  python tools/universal_cancel.py [OUT]       (OUT defaults to the patch above)
+
+Pressing LP+HK during a normal, special or hyper move cancels it for half a bar of
+meter: on the ground the character goes straight to standing idle (or dashes
+forward, if forward is held); in the air
+they go to the super jump's air state (or back into flight, if flying).
+
+Buttons (+0x340 held, +0x348/+0x34E new this frame, recorded on a pad): LP 0x0200,
+HP 0x0100, LK 0x0040, HK 0x0020, assists 0x0080/0x0010, directions 0x3C00. No
+move's command record or button check uses LP+HK (0x0220).
+
+How it works (1ST_READ.BIN; the new code is in unused library code, three
+blocks nothing on the disc calls, branches to, loads from or points into, and
+which a RAM snapshot of a match shows unchanged):
+
+ 1. Hook. The per-character frame routine (0x8C047758) refreshes the character's
+    input fields by calling 0x8C04FC20 through a literal (0x8C0477F4) that only
+    that call loads. It points at `cancel` instead, which calls 0x8C04FC20 and then
+    checks for a cancel. This runs before the move checks (0x8C053CF4, which
+    Flight and Magic ROM hook) and before the action tick, every frame the
+    character reads input (+0x411 == 0).
+ 2. Check. Both LP and HK held, at least one of them new this frame (so they may
+    land a frame apart), and the current action (+0x1D0) is a normal (0x14), a
+    special (0x15) or a hyper (0x1D). Throws, dashes, hit and block states are
+    left alone.
+ 3. Meter. Half a bar: the fill (u16 at 0x8C289646 + 2*side, 144 a bar) loses 72,
+    borrowing a level (byte at 0x8C28964A + side) when the fill is short. With
+    less than half a bar in all, nothing happens. side = +0x02.
+ 4. Cancel. LP and HK are cleared from this frame's new presses (+0x348, +0x34E),
+    so the move checks later in the frame don't start a new normal with them.
+    Ground (+0x1F9 != 2): with forward held (+0x34A & 0x0800; the input refresh
+    turns +0x34A around for facing, +0x340 stays raw), zero velocity and set_action(0x0A), the forward
+    dash, as the dash input (0x8C053F4E) starts it; otherwise turn to face the
+    opponent (0x8C05218A), zero velocity, set_action(0) (standing idle). Air: unless flying (+0x201), +0x1FC = 2 (super
+    jump); +0x1D6 = 17 (air-normal allowance, its landing value); then the game's
+    own end-of-air-move routine 0x8C05176E, which goes to flight (action 0x18) when
+    +0x201 is set, else to the super jump's air state (action 0x0E). So Flight,
+    Storm and Magneto stay flying, and Magic ROM's air dash is available at once.
+ 5. Flash. Before the cancel, the hyper's flash (0x8C0FFADC, which the hyper start
+    at 0x8C050A18 calls with its position) plays 100 units above the character's
+    feet: a burst, then two rings 15 frames apart (objects 0x8C0FFA2A, 0x8C0FF83C,
+    0x8C0FF93E). It's only the picture: the hyper's darkening and freeze come from
+    another object (0x8C0EFDC0), and its handler doesn't wait for a freeze
+    (its gate, *(0x8C26823C)+0x8D, is 0 in a match).
+"""
+import struct
+import sys
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from magic_rom_gen import Asm  # noqa: E402
+
+ROOT = Path(__file__).resolve().parent.parent
+FILE = '/1ST_READ.BIN'
+LOAD = 0x8C010000
+OUT = ROOT / 'patches' / 'universal_cancel.patch'
+
+HOOK_LIT = 0x8C0477F4          # literal of the frame routine's input-refresh call
+INPUT = 0x8C04FC20             # input refresh (r4 char)
+FACE = 0x8C05218A              # turn to face the opponent (r4 char)
+SET_ACTION = 0x8C0532A8        # (r4 char, r5 action)
+AIR_NEUTRAL = 0x8C05176E       # end of an air move: flight / super jump / jump air
+LEVEL = 0x8C28964A             # meter level, byte per side
+FILL = 0x8C289646              # meter fill, u16 per side, 144 a level
+BUTTONS = 0x0220               # LP + HK
+HALF = 72                      # half a level of fill
+NORMAL, SPECIAL, HYPER = 0x14, 0x15, 0x1D   # actions that can be cancelled
+FORWARD = 0x0800               # forward in +0x34A (held, turned around for facing); back 0x0400
+DASH = 0x0A                    # forward dash action (the dash input's own set_action)
+AIR_ALLOT = 17                 # +0x1D6 on landing
+FLASH = 0x8C0FFADC             # the hyper's flash (burst, then two rings): (r4 &x,y,z)
+RISE = 100                     # flash this far above the character's feet (+0x34 x,y,z)
+
+# Unused library code (see the docstring).
+CODE1 = (0x8C121350, 0x8C1213F0)   # check and meter
+CODE2 = (0x8C123864, 0x8C1238F2)   # cancel
+CODE3 = (0x8C11FC34, 0x8C11FC90)   # flash
+
+
+def code_check():
+    a = Asm(CODE1[0])
+    a.label('cancel')                # r4 = character (the caller's delay slot)
+    a.w(0x4F22)                      # sts.l pr,@-r15
+    a.w(0x2FE6)                      # mov.l r14,@-r15
+    a.movl(0, 'INPUT')               # mov.l INPUT,r0
+    a.w(0x400B)                      # jsr @r0               the input refresh
+    a.w(0x6E43)                      # mov r4,r14
+    a.movw(0, 'K340')                # mov.w 0x340,r0
+    a.w(0x01ED)                      # mov.w @(r0,r14),r1    held
+    a.movw(2, 'KBTN')                # mov.w 0x0220,r2       LP+HK
+    a.w(0x2129)                      # and r2,r1
+    a.w(0x3120)                      # cmp/eq r2,r1
+    a.bf('exit')                     # not both held
+    a.movw(0, 'K34E')                # mov.w 0x34E,r0
+    a.w(0x01ED)                      # mov.w @(r0,r14),r1    new this frame
+    a.w(0x2128)                      # tst r2,r1
+    a.bt('exit')                     # neither is new
+    a.movw(0, 'K1D0')                # mov.w 0x1D0,r0
+    a.w(0x00EC)                      # mov.b @(r0,r14),r0    action
+    a.w(0x600C)                      # extu.b r0,r0
+    a.w(0x8800 | NORMAL)             # cmp/eq #0x14,r0
+    a.bt('move')
+    a.w(0x8800 | SPECIAL)            # cmp/eq #0x15,r0
+    a.bt('move')
+    a.w(0x8800 | HYPER)              # cmp/eq #0x1D,r0
+    a.bf('exit')
+    a.label('move')
+    a.w(0x84E2)                      # mov.b @(2,r14),r0     side
+    a.w(0x600C)                      # extu.b r0,r0
+    a.movl(3, 'LEVEL')               # mov.l LEVEL,r3
+    a.w(0x330C)                      # add r0,r3             &level
+    a.movl(4, 'FILL')                # mov.l FILL,r4
+    a.w(0x4000)                      # shll r0
+    a.w(0x340C)                      # add r0,r4             &fill
+    a.w(0x6141)                      # mov.w @r4,r1
+    a.w(0x611D)                      # extu.w r1,r1
+    a.w(0xE600 | HALF)               # mov #72,r6
+    a.w(0x3162)                      # cmp/hs r6,r1          fill >= 72
+    a.bt('fromfill')
+    a.w(0x6530)                      # mov.b @r3,r5
+    a.w(0x2558)                      # tst r5,r5
+    a.bt('exit')                     # less than half a bar in all
+    a.w(0x75FF)                      # add #-1,r5
+    a.w(0x2350)                      # mov.b r5,@r3          one level less
+    a.f(lambda pc, L: 0xA000 | (((L['store'] - pc - 4) // 2) & 0xFFF))   # bra store
+    a.w(0x7100 | HALF)               # add #72,r1            fill + 144 - 72
+    a.label('fromfill')
+    a.w(0x3168)                      # sub r6,r1
+    a.label('store')
+    a.w(0x2411)                      # mov.w r1,@r4
+    a.movl(0, 'NEXT')                # mov.l CODE3,r0
+    a.w(0x402B)                      # jmp @r0               flash, then the cancel
+    a.w(0x0009)                      # nop
+    a.label('exit')
+    a.w(0x6EF6)                      # mov.l @r15+,r14
+    a.w(0x4F26)                      # lds.l @r15+,pr
+    a.w(0x000B)                      # rts
+    a.w(0x0009)                      # nop
+    a.word('K340', 0x340)
+    a.word('K34E', 0x34E)
+    a.word('K1D0', 0x1D0)
+    a.word('KBTN', BUTTONS)
+    a.long('INPUT', INPUT)
+    a.long('LEVEL', LEVEL)
+    a.long('FILL', FILL)
+    a.long('NEXT', CODE3[0])
+    code = a.build()
+    assert CODE1[0] + len(code) <= CODE1[1], f'check: {len(code)} bytes'
+    return code, a.labels
+
+
+def code_flash():
+    a = Asm(CODE3[0])
+    a.w(0x7FF4)                      # add #-12,r15          x, y, z on the stack
+    a.w(0xE034)                      # mov #52,r0
+    a.w(0xF3E6)                      # fmov.s @(r0,r14),fr3  x
+    a.w(0xFF3A)                      # fmov.s fr3,@r15
+    a.w(0xE038)                      # mov #56,r0
+    a.w(0xF3E6)                      # fmov.s @(r0,r14),fr3  y
+    a.w(0xE100 | RISE)               # mov #RISE,r1
+    a.w(0x415A)                      # lds r1,fpul
+    a.w(0xF42D)                      # float fpul,fr4
+    a.w(0xF340)                      # fadd fr4,fr3
+    a.w(0xE004)                      # mov #4,r0
+    a.w(0xFF37)                      # fmov.s fr3,@(r0,r15)
+    a.w(0xE03C)                      # mov #60,r0
+    a.w(0xF3E6)                      # fmov.s @(r0,r14),fr3  z
+    a.w(0xE008)                      # mov #8,r0
+    a.w(0xFF37)                      # fmov.s fr3,@(r0,r15)
+    a.movl(0, 'FLASH')               # mov.l FLASH,r0
+    a.w(0x400B)                      # jsr @r0
+    a.w(0x64F3)                      # mov r15,r4
+    a.w(0x7F0C)                      # add #12,r15
+    a.movw(2, 'KBTN')                # mov.w 0x0220,r2       LP+HK again
+    a.movl(0, 'CANCEL')              # mov.l CODE2,r0
+    a.w(0x402B)                      # jmp @r0               r2 = LP+HK, r14 = character
+    a.w(0x0009)                      # nop
+    a.word('KBTN', BUTTONS)
+    a.long('FLASH', FLASH)
+    a.long('CANCEL', CODE2[0])
+    code = a.build()
+    assert CODE3[0] + len(code) <= CODE3[1], f'flash: {len(code)} bytes'
+    return code
+
+
+def code_cancel():
+    a = Asm(CODE2[0])
+    a.w(0x6227)                      # not r2,r2
+    a.movw(0, 'K348')                # mov.w 0x348,r0
+    a.w(0x01ED)                      # mov.w @(r0,r14),r1
+    a.w(0x2129)                      # and r2,r1
+    a.w(0x0E15)                      # mov.w r1,@(r0,r14)    LP/HK no longer new
+    a.movw(0, 'K34E')                # mov.w 0x34E,r0
+    a.w(0x01ED)                      # mov.w @(r0,r14),r1
+    a.w(0x2129)                      # and r2,r1
+    a.w(0x0E15)                      # mov.w r1,@(r0,r14)
+    a.movw(0, 'K1F9')                # mov.w 0x1F9,r0
+    a.w(0x00EC)                      # mov.b @(r0,r14),r0
+    a.w(0x8802)                      # cmp/eq #2,r0          airborne
+    a.bt('air')
+    a.movw(0, 'K34A')                # mov.w 0x34A,r0
+    a.w(0x01ED)                      # mov.w @(r0,r14),r1    held, facing-relative
+    a.movw(3, 'KFWD')                # mov.w 0x0800,r3       forward (facing-relative)
+    a.w(0x2138)                      # tst r3,r1
+    a.f(lambda pc, L: 0x8F00 | a._d8(L['still'] - pc - 4))   # bf/s still: forward held
+    a.w(0xE500 | DASH)               # mov #10,r5            forward dash (both paths)
+    a.movl(0, 'FACE')                # mov.l FACE,r0
+    a.w(0x400B)                      # jsr @r0
+    a.w(0x64E3)                      # mov r14,r4
+    a.w(0xE500)                      # mov #0,r5             standing idle
+    a.label('still')
+    a.w(0xF48D)                      # fldi0 fr4
+    for off in (92, 96, 104, 108):   # velocity and acceleration
+        a.w(0xE000 | off)            # mov #off,r0
+        a.w(0xFE47)                  # fmov fr4,@(r0,r14)
+    a.movl(0, 'SET_ACTION')          # mov.l SET_ACTION,r0
+    a.f(lambda pc, L: 0xA000 | (((L['call'] - pc - 4) // 2) & 0xFFF))    # bra call
+    a.w(0x0009)                      # nop
+    a.label('air')
+    a.movw(0, 'K201')                # mov.w 0x201,r0
+    a.w(0x01EC)                      # mov.b @(r0,r14),r1
+    a.w(0x2118)                      # tst r1,r1
+    a.bf('fly')                      # flying: no super jump flag
+    a.movw(0, 'K1FC')                # mov.w 0x1FC,r0
+    a.w(0xE102)                      # mov #2,r1
+    a.w(0x0E14)                      # mov.b r1,@(r0,r14)    super jump
+    a.label('fly')
+    a.movw(0, 'K1D6')                # mov.w 0x1D6,r0
+    a.w(0xE100 | AIR_ALLOT)          # mov #17,r1
+    a.w(0x0E14)                      # mov.b r1,@(r0,r14)    air normals again
+    a.movl(0, 'AIR')                 # mov.l AIR_NEUTRAL,r0
+    a.label('call')
+    a.w(0x400B)                      # jsr @r0
+    a.w(0x64E3)                      # mov r14,r4
+    a.w(0x6EF6)                      # mov.l @r15+,r14
+    a.w(0x4F26)                      # lds.l @r15+,pr
+    a.w(0x000B)                      # rts
+    a.w(0x0009)                      # nop
+    a.word('K348', 0x348)
+    a.word('K34E', 0x34E)
+    a.word('K34A', 0x34A)
+    a.word('KFWD', FORWARD)
+    a.word('K1F9', 0x1F9)
+    a.word('K201', 0x201)
+    a.word('K1FC', 0x1FC)
+    a.word('K1D6', 0x1D6)
+    a.long('FACE', FACE)
+    a.long('SET_ACTION', SET_ACTION)
+    a.long('AIR', AIR_NEUTRAL)
+    code = a.build()
+    assert CODE2[0] + len(code) <= CODE2[1], f'cancel: {len(code)} bytes'
+    return code
+
+
+def hx(b):
+    return ' '.join(f'{x:02x}' for x in b)
+
+
+def lines(d, addr, new, note):
+    """16 bytes a line; the note goes on the first."""
+    out = []
+    for k in range(0, len(new), 16):
+        a, chunk = addr + k, new[k:k + 16]
+        old = d[a - LOAD:a - LOAD + len(chunk)]
+        out.append(f'{a:08X}  {hx(old)} -> {hx(chunk)}' + (f'   # {note}' if k == 0 else ''))
+    return out
+
+
+HEADER = """# Universal Cancel (Marvelous Mayhem). Generated by tools/universal_cancel.py;
+# edit that, not this file.
+#
+# LP+HK during a normal, special or hyper move cancels it for half a bar: standing idle
+# on the ground (a forward dash with forward held), the super jump's air state in
+# the air (flight stays flight), with the hyper's flash.
+# See tools/universal_cancel.py for how it works."""
+
+
+def main():
+    out = Path(sys.argv[1]) if len(sys.argv) > 1 else OUT
+    d = (ROOT / 'game' / '1ST_READ.BIN').read_bytes()
+    assert struct.unpack_from('<I', d, HOOK_LIT - LOAD)[0] == INPUT
+    check, labels = code_check()
+    cancel = code_cancel()
+    flash = code_flash()
+    L = HEADER.splitlines() + ['', 'file ' + FILE]
+    L += lines(d, HOOK_LIT, struct.pack('<I', labels['cancel']),
+               'frame routine: input refresh -> refresh + cancel check')
+    L += lines(d, CODE1[0], check, 'cancel check and meter (unused library code)')
+    L += lines(d, CODE2[0], cancel, 'cancel (unused library code)')
+    L += lines(d, CODE3[0], flash, 'flash (unused library code)')
+    out.write_text('\n'.join(L) + '\n')
+    print(f'wrote {out}: check {len(check)} of {CODE1[1] - CODE1[0]} bytes, '
+          f'cancel {len(cancel)} of {CODE2[1] - CODE2[0]} bytes, '
+          f'flash {len(flash)} of {CODE3[1] - CODE3[0]} bytes')
+
+
+if __name__ == '__main__':
+    main()

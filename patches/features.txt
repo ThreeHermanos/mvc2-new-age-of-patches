@@ -92,6 +92,7 @@ magic_rom.omega_red: magic_rom/omega_red +magic_rom.core
 # <<< magic_rom
 infinite_air: universal_unfly
 blackheart_dash_cancel: blackheart_dash_cancel
+universal_cancel: universal_cancel
 stamina: @stamina !damage_taken_cap
 # >>> flight: written by tools/flight.py
 # flight = every eligible character; flight.<character> = one character (any
