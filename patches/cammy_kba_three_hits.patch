@@ -13,6 +13,15 @@
 # Super sub-state 0 (0x8CE330AC in slot A) sets the hits-left counter
 # (+0x2B0 = +0x2A4 work area +12) to 5; sub-state 4 decrements it per counted
 # hit and starts the finisher at 0. Ground supers don't use this counter.
+#
+# The two skipped dive hits did 4 damage each (records 74-91). To make up most
+# of that, the finishing throw does 40 instead of 34: 2 less than before in raw
+# damage, though landing after fewer hits it is scaled down less. The finisher
+# (0x8CE33CBE in slot A) sets the opponent's +0x1A1 to 38: Cammy's hit record 38
+# (PL24_DAT.BIN section 8 at 0xA6BE0, 28-byte records, byte 0 = damage), used by
+# nothing else.
+file /PL24_DAT.BIN
+000A7008  22 -> 28   # record 38 (finishing throw) damage 34 -> 40
 file /S_PL24A.BIN
 000030AC  05 e0 -> 03 e0   # mov #5,r0 -> mov #3,r0 (hits before the finisher)
 file /S_PL24B.BIN
