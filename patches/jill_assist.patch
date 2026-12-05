@@ -1,0 +1,214 @@
+# Jill: alpha assist does her crouching Heavy Kick (sliding kick) and jumps in
+# closer.
+#
+# Her alpha assist only healed the point character. Assist selection (function-
+# table entry 18, 0x8CE34A64 in slot A) starts special 9 for alpha; special 9 is
+# the heal and only the assist uses it. Beta (special 4) and gamma (special 5)
+# are unchanged, and so are the variable counter and team hyper.
+#
+# 1. Special 9 (0x8CE33926) now plays cr.HK's animation (group 10, index 2). On
+#    its first frame it arms the hit the way a normal cr.HK starts (hit record
+#    11, hit flags cleared, +0x1E8 = 2 heavy) and marks itself started in +7;
+#    every later frame goes to her cr.HK code (0x8CE30F44), which waits for the
+#    animation event, sets the slide speed (14.17, slowing by 0.729 a frame)
+#    and ends the move. That code counts its own steps in +6, which the assist
+#    selection already cleared. The jump is PC-relative (braf), so the same
+#    bytes work in all six code copies. The old heal code after 0x8CE33964 is
+#    no longer reached.
+# 2. 1ST_READ 0x8C14F654 holds each character's assist jump-in distance (alpha,
+#    beta, gamma; signed, x1.67 units in front of the point, negative behind).
+#    Jill's alpha 112 -> 80, where most launcher and anti-air assists land.
+file /S_PL11A.BIN    # Jill, code copy A
+00003926  43 63 -> 47 84   # mov.b @(7,r4),r0      started?
+00003928  2b d1 -> 08 20   # tst r0,r0
+0000392A  46 2f -> 12 8b   # bf tick
+0000392C  36 84 -> 01 70   # add #1,r0             first frame only
+0000392E  0c 60 -> 47 80   # mov.b r0,@(7,r4)      (+6 stays 0 for the slide code)
+00003930  08 40 -> 13 90   # mov.w =0x1E8,r0
+00003932  1e 03 -> 02 e1   # mov #2,r1
+00003934  2b 43 -> 14 04   # mov.b r1,@(r0,r4)     +0x1E8 = 2 (heavy, as a real cr.HK)
+00003936  04 7f -> 00 e2   # mov #0,r2
+00003938  e6 2f -> 10 90   # mov.w =0x1A1,r0
+0000393A  43 6e -> 0b e1   # mov #11,r1
+0000393C  22 4f -> 14 04   # mov.b r1,@(r0,r4)     +0x1A1 = 11: cr.HK hit record
+0000393E  e6 84 -> 0b 70   # add #11,r0
+00003940  26 d3 -> 25 04   # mov.w r2,@(r0,r4)     +0x1AC = 0
+00003942  01 70 -> f2 70   # add #-14,r0
+00003944  e6 80 -> 24 04   # mov.b r2,@(r0,r4)     +0x19E = 0 (attack armed)
+00003946  0b 43 -> 26 70   # add #38,r0
+00003948  e3 64 -> 26 04   # mov.l r2,@(r0,r4)     +0x1C4 = 0
+0000394A  35 90 -> 05 d3   # mov.l =0x8C034E8C,r3  animation setter
+0000394C  00 e3 -> 0a e5   # mov #10,r5            group 10 (crouching kicks)
+0000394E  8d f4 -> 2b 43   # jmp @r3
+00003950  01 e7 -> 02 e6   # mov #2,r6             index 2 = cr.HK
+00003952  e6 f3 -> 01 90   # mov.w =0x2d5ec,r0     tick: every later frame
+00003954  38 e0 -> 23 00   # braf r0               -> 0x8CE30F44, her own cr.HK (slide) code
+00003956  04 e5 -> 09 00   # nop
+00003958  73 66 -> ec d5   # .word 0x2d5ec
+0000395A  37 fe -> e8 01   # .word 0x01E8
+0000395C  2b 90 -> a1 01   # .word 0x01A1
+0000395E  34 0e -> 09 00   # (pad)
+00003960  5c e0 -> 8c 4e   # .long 0x8C034E8C
+00003962  47 fe -> 03 8c
+file /S_PL11B.BIN    # Jill, code copy B
+00003926  43 63 -> 47 84   # mov.b @(7,r4),r0      started?
+00003928  2b d1 -> 08 20   # tst r0,r0
+0000392A  46 2f -> 12 8b   # bf tick
+0000392C  36 84 -> 01 70   # add #1,r0             first frame only
+0000392E  0c 60 -> 47 80   # mov.b r0,@(7,r4)      (+6 stays 0 for the slide code)
+00003930  08 40 -> 13 90   # mov.w =0x1E8,r0
+00003932  1e 03 -> 02 e1   # mov #2,r1
+00003934  2b 43 -> 14 04   # mov.b r1,@(r0,r4)     +0x1E8 = 2 (heavy, as a real cr.HK)
+00003936  04 7f -> 00 e2   # mov #0,r2
+00003938  e6 2f -> 10 90   # mov.w =0x1A1,r0
+0000393A  43 6e -> 0b e1   # mov #11,r1
+0000393C  22 4f -> 14 04   # mov.b r1,@(r0,r4)     +0x1A1 = 11: cr.HK hit record
+0000393E  e6 84 -> 0b 70   # add #11,r0
+00003940  26 d3 -> 25 04   # mov.w r2,@(r0,r4)     +0x1AC = 0
+00003942  01 70 -> f2 70   # add #-14,r0
+00003944  e6 80 -> 24 04   # mov.b r2,@(r0,r4)     +0x19E = 0 (attack armed)
+00003946  0b 43 -> 26 70   # add #38,r0
+00003948  e3 64 -> 26 04   # mov.l r2,@(r0,r4)     +0x1C4 = 0
+0000394A  35 90 -> 05 d3   # mov.l =0x8C034E8C,r3  animation setter
+0000394C  00 e3 -> 0a e5   # mov #10,r5            group 10 (crouching kicks)
+0000394E  8d f4 -> 2b 43   # jmp @r3
+00003950  01 e7 -> 02 e6   # mov #2,r6             index 2 = cr.HK
+00003952  e6 f3 -> 01 90   # mov.w =0x2d5ec,r0     tick: every later frame
+00003954  38 e0 -> 23 00   # braf r0               -> 0x8CE30F44, her own cr.HK (slide) code
+00003956  04 e5 -> 09 00   # nop
+00003958  73 66 -> ec d5   # .word 0x2d5ec
+0000395A  37 fe -> e8 01   # .word 0x01E8
+0000395C  2b 90 -> a1 01   # .word 0x01A1
+0000395E  34 0e -> 09 00   # (pad)
+00003960  5c e0 -> 8c 4e   # .long 0x8C034E8C
+00003962  47 fe -> 03 8c
+file /S_PL11C.BIN    # Jill, code copy C
+00003926  43 63 -> 47 84   # mov.b @(7,r4),r0      started?
+00003928  2b d1 -> 08 20   # tst r0,r0
+0000392A  46 2f -> 12 8b   # bf tick
+0000392C  36 84 -> 01 70   # add #1,r0             first frame only
+0000392E  0c 60 -> 47 80   # mov.b r0,@(7,r4)      (+6 stays 0 for the slide code)
+00003930  08 40 -> 13 90   # mov.w =0x1E8,r0
+00003932  1e 03 -> 02 e1   # mov #2,r1
+00003934  2b 43 -> 14 04   # mov.b r1,@(r0,r4)     +0x1E8 = 2 (heavy, as a real cr.HK)
+00003936  04 7f -> 00 e2   # mov #0,r2
+00003938  e6 2f -> 10 90   # mov.w =0x1A1,r0
+0000393A  43 6e -> 0b e1   # mov #11,r1
+0000393C  22 4f -> 14 04   # mov.b r1,@(r0,r4)     +0x1A1 = 11: cr.HK hit record
+0000393E  e6 84 -> 0b 70   # add #11,r0
+00003940  26 d3 -> 25 04   # mov.w r2,@(r0,r4)     +0x1AC = 0
+00003942  01 70 -> f2 70   # add #-14,r0
+00003944  e6 80 -> 24 04   # mov.b r2,@(r0,r4)     +0x19E = 0 (attack armed)
+00003946  0b 43 -> 26 70   # add #38,r0
+00003948  e3 64 -> 26 04   # mov.l r2,@(r0,r4)     +0x1C4 = 0
+0000394A  35 90 -> 05 d3   # mov.l =0x8C034E8C,r3  animation setter
+0000394C  00 e3 -> 0a e5   # mov #10,r5            group 10 (crouching kicks)
+0000394E  8d f4 -> 2b 43   # jmp @r3
+00003950  01 e7 -> 02 e6   # mov #2,r6             index 2 = cr.HK
+00003952  e6 f3 -> 01 90   # mov.w =0x2d5ec,r0     tick: every later frame
+00003954  38 e0 -> 23 00   # braf r0               -> 0x8CE30F44, her own cr.HK (slide) code
+00003956  04 e5 -> 09 00   # nop
+00003958  73 66 -> ec d5   # .word 0x2d5ec
+0000395A  37 fe -> e8 01   # .word 0x01E8
+0000395C  2b 90 -> a1 01   # .word 0x01A1
+0000395E  34 0e -> 09 00   # (pad)
+00003960  5c e0 -> 8c 4e   # .long 0x8C034E8C
+00003962  47 fe -> 03 8c
+file /S_PL11D.BIN    # Jill, code copy D
+00003926  43 63 -> 47 84   # mov.b @(7,r4),r0      started?
+00003928  2b d1 -> 08 20   # tst r0,r0
+0000392A  46 2f -> 12 8b   # bf tick
+0000392C  36 84 -> 01 70   # add #1,r0             first frame only
+0000392E  0c 60 -> 47 80   # mov.b r0,@(7,r4)      (+6 stays 0 for the slide code)
+00003930  08 40 -> 13 90   # mov.w =0x1E8,r0
+00003932  1e 03 -> 02 e1   # mov #2,r1
+00003934  2b 43 -> 14 04   # mov.b r1,@(r0,r4)     +0x1E8 = 2 (heavy, as a real cr.HK)
+00003936  04 7f -> 00 e2   # mov #0,r2
+00003938  e6 2f -> 10 90   # mov.w =0x1A1,r0
+0000393A  43 6e -> 0b e1   # mov #11,r1
+0000393C  22 4f -> 14 04   # mov.b r1,@(r0,r4)     +0x1A1 = 11: cr.HK hit record
+0000393E  e6 84 -> 0b 70   # add #11,r0
+00003940  26 d3 -> 25 04   # mov.w r2,@(r0,r4)     +0x1AC = 0
+00003942  01 70 -> f2 70   # add #-14,r0
+00003944  e6 80 -> 24 04   # mov.b r2,@(r0,r4)     +0x19E = 0 (attack armed)
+00003946  0b 43 -> 26 70   # add #38,r0
+00003948  e3 64 -> 26 04   # mov.l r2,@(r0,r4)     +0x1C4 = 0
+0000394A  35 90 -> 05 d3   # mov.l =0x8C034E8C,r3  animation setter
+0000394C  00 e3 -> 0a e5   # mov #10,r5            group 10 (crouching kicks)
+0000394E  8d f4 -> 2b 43   # jmp @r3
+00003950  01 e7 -> 02 e6   # mov #2,r6             index 2 = cr.HK
+00003952  e6 f3 -> 01 90   # mov.w =0x2d5ec,r0     tick: every later frame
+00003954  38 e0 -> 23 00   # braf r0               -> 0x8CE30F44, her own cr.HK (slide) code
+00003956  04 e5 -> 09 00   # nop
+00003958  73 66 -> ec d5   # .word 0x2d5ec
+0000395A  37 fe -> e8 01   # .word 0x01E8
+0000395C  2b 90 -> a1 01   # .word 0x01A1
+0000395E  34 0e -> 09 00   # (pad)
+00003960  5c e0 -> 8c 4e   # .long 0x8C034E8C
+00003962  47 fe -> 03 8c
+file /S_PL11E.BIN    # Jill, code copy E
+00003926  43 63 -> 47 84   # mov.b @(7,r4),r0      started?
+00003928  2b d1 -> 08 20   # tst r0,r0
+0000392A  46 2f -> 12 8b   # bf tick
+0000392C  36 84 -> 01 70   # add #1,r0             first frame only
+0000392E  0c 60 -> 47 80   # mov.b r0,@(7,r4)      (+6 stays 0 for the slide code)
+00003930  08 40 -> 13 90   # mov.w =0x1E8,r0
+00003932  1e 03 -> 02 e1   # mov #2,r1
+00003934  2b 43 -> 14 04   # mov.b r1,@(r0,r4)     +0x1E8 = 2 (heavy, as a real cr.HK)
+00003936  04 7f -> 00 e2   # mov #0,r2
+00003938  e6 2f -> 10 90   # mov.w =0x1A1,r0
+0000393A  43 6e -> 0b e1   # mov #11,r1
+0000393C  22 4f -> 14 04   # mov.b r1,@(r0,r4)     +0x1A1 = 11: cr.HK hit record
+0000393E  e6 84 -> 0b 70   # add #11,r0
+00003940  26 d3 -> 25 04   # mov.w r2,@(r0,r4)     +0x1AC = 0
+00003942  01 70 -> f2 70   # add #-14,r0
+00003944  e6 80 -> 24 04   # mov.b r2,@(r0,r4)     +0x19E = 0 (attack armed)
+00003946  0b 43 -> 26 70   # add #38,r0
+00003948  e3 64 -> 26 04   # mov.l r2,@(r0,r4)     +0x1C4 = 0
+0000394A  35 90 -> 05 d3   # mov.l =0x8C034E8C,r3  animation setter
+0000394C  00 e3 -> 0a e5   # mov #10,r5            group 10 (crouching kicks)
+0000394E  8d f4 -> 2b 43   # jmp @r3
+00003950  01 e7 -> 02 e6   # mov #2,r6             index 2 = cr.HK
+00003952  e6 f3 -> 01 90   # mov.w =0x2d5ec,r0     tick: every later frame
+00003954  38 e0 -> 23 00   # braf r0               -> 0x8CE30F44, her own cr.HK (slide) code
+00003956  04 e5 -> 09 00   # nop
+00003958  73 66 -> ec d5   # .word 0x2d5ec
+0000395A  37 fe -> e8 01   # .word 0x01E8
+0000395C  2b 90 -> a1 01   # .word 0x01A1
+0000395E  34 0e -> 09 00   # (pad)
+00003960  5c e0 -> 8c 4e   # .long 0x8C034E8C
+00003962  47 fe -> 03 8c
+file /S_PL11F.BIN    # Jill, code copy F
+00003926  43 63 -> 47 84   # mov.b @(7,r4),r0      started?
+00003928  2b d1 -> 08 20   # tst r0,r0
+0000392A  46 2f -> 12 8b   # bf tick
+0000392C  36 84 -> 01 70   # add #1,r0             first frame only
+0000392E  0c 60 -> 47 80   # mov.b r0,@(7,r4)      (+6 stays 0 for the slide code)
+00003930  08 40 -> 13 90   # mov.w =0x1E8,r0
+00003932  1e 03 -> 02 e1   # mov #2,r1
+00003934  2b 43 -> 14 04   # mov.b r1,@(r0,r4)     +0x1E8 = 2 (heavy, as a real cr.HK)
+00003936  04 7f -> 00 e2   # mov #0,r2
+00003938  e6 2f -> 10 90   # mov.w =0x1A1,r0
+0000393A  43 6e -> 0b e1   # mov #11,r1
+0000393C  22 4f -> 14 04   # mov.b r1,@(r0,r4)     +0x1A1 = 11: cr.HK hit record
+0000393E  e6 84 -> 0b 70   # add #11,r0
+00003940  26 d3 -> 25 04   # mov.w r2,@(r0,r4)     +0x1AC = 0
+00003942  01 70 -> f2 70   # add #-14,r0
+00003944  e6 80 -> 24 04   # mov.b r2,@(r0,r4)     +0x19E = 0 (attack armed)
+00003946  0b 43 -> 26 70   # add #38,r0
+00003948  e3 64 -> 26 04   # mov.l r2,@(r0,r4)     +0x1C4 = 0
+0000394A  35 90 -> 05 d3   # mov.l =0x8C034E8C,r3  animation setter
+0000394C  00 e3 -> 0a e5   # mov #10,r5            group 10 (crouching kicks)
+0000394E  8d f4 -> 2b 43   # jmp @r3
+00003950  01 e7 -> 02 e6   # mov #2,r6             index 2 = cr.HK
+00003952  e6 f3 -> 01 90   # mov.w =0x2d5ec,r0     tick: every later frame
+00003954  38 e0 -> 23 00   # braf r0               -> 0x8CE30F44, her own cr.HK (slide) code
+00003956  04 e5 -> 09 00   # nop
+00003958  73 66 -> ec d5   # .word 0x2d5ec
+0000395A  37 fe -> e8 01   # .word 0x01E8
+0000395C  2b 90 -> a1 01   # .word 0x01A1
+0000395E  34 0e -> 09 00   # (pad)
+00003960  5c e0 -> 8c 4e   # .long 0x8C034E8C
+00003962  47 fe -> 03 8c
+file /1ST_READ.BIN
+8C14F6BA  70 00 -> 50 00   # Jill alpha jump-in distance 112 -> 80
