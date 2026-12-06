@@ -65,13 +65,20 @@ problems += [f'{r[-1]} is not a [base] feature but sits on the Patches sheet'
 if problems:
     sys.exit('patch_notes.xlsx:\n  ' + '\n  '.join(problems))
 
-def roster(ids, orig, all_id):
+def roster(ids, orig, all_id, rec=None):
+    """chars: [key, name]; orig: the characters the plain feature id builds; all: the
+    id for every character (None: the plain id is every character); rec: the
+    'Recommended' button's characters (None: no button); default: picked when the
+    feature is checked (every character)."""
+    keys = lambda c: [mg.slug(i) for i in c]
     return {'chars': [[mg.slug(i), mg.NAMES[i]] for i in sorted(ids, key=lambda i: mg.NAMES[i])],
-            'orig': [mg.slug(i) for i in orig], 'all': all_id}
+            'orig': keys(orig), 'all': all_id, 'rec': keys(rec) if rec else None,
+            'default': keys(ids)}
 
 
-rom = {'magic_rom': roster(mg.CANDIDATES, mg.ORIGINAL, 'magic_rom.all'),
-       'air_dash': roster(mg.CANDIDATES, mg.CANDIDATES, None),
+# Recommended 32 = the first Magic ROM lineup, for Magic ROM and the air dash alike.
+rom = {'magic_rom': roster(mg.CANDIDATES, mg.ORIGINAL, 'magic_rom.all', mg.ORIGINAL),
+       'air_dash': roster(mg.CANDIDATES, mg.CANDIDATES, None, mg.ORIGINAL),
        'flight': roster(flight.IDS, flight.IDS, None)}
 for f, tool in (('magic_rom', 'magic_rom_gen'), ('air_dash', 'magic_rom_gen'), ('flight', 'flight')):
     problems = [f'{f}.{c} is not in patches/features.txt' for c, _ in rom[f]['chars']
