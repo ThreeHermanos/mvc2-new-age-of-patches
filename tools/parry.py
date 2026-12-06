@@ -46,21 +46,27 @@ How it works (1ST_READ.BIN):
     also plays) at the defender's own position (+0x34 x, y, z: the feet), the
     sound (0x8C04223A, the routine the hit sounds use, sound 66), and the hit
     routine's own exit
-    (0x8C0563FC), as a block leaves it. Both freeze for the hit's hitstop (set
+    (0x8C0563FC), as a block leaves it. The defender's freeze press buffer (+0x352,
+    which the frame routine ORs each frozen frame's new presses into, and which the
+    game itself reads only to chain normals) is cleared, so it collects only the
+    presses made during the parry's freeze. Both freeze for the hit's hitstop (set
     before the hit routine gets here).
  4. Out of the pose. On the last frozen frame (hitstop == 1) with no blockstun,
     if the defender is still guarding (0x12, 0x13; not hit by something else
-    meanwhile), the tick ends the guard: on the ground zero the x velocity
-    and acceleration (no pushback) and set_action(0) (standing), in the air the
-    game's end-of-air-move routine (0x8C05176E). It skips the move checks on that
-    frozen frame; from the next frame the defender acts freely.
+    meanwhile), the tick ends the guard and the freeze (hitstop 0, so this frame
+    is already free): the attack buttons pressed during the freeze (+0x352 &
+    0x0360) are added to this frame's new presses (+0x348, +0x34E), then on the
+    ground zero the x velocity and acceleration (no pushback) and set_action(0)
+    (standing), in the air the game's end-of-air-move routine (0x8C05176E), and
+    the move checks (the gate) run this same frame, so a button pressed during the
+    freeze comes out on the first free frame, as in Street Fighter III.
 
 The new code is in unused bytes: blocks of unused library code (nothing on the
-disc calls, branches to, loads from or points into them) and library strings that
-nothing points at ("pd Ver 1.50", "syHw Ver 1.07", "pdLcd Ver 1.04", "bu Ver
-1.47", and "COPYRIGHT (C) SEGA ENTERPRISES,LTD." with "NAOMI LIBRARY Ver 0.9").
-The four version strings are within reach of each other's branches; the other
-pieces are joined by jumps.
+disc calls, branches to, loads from or points into them; the release code's block
+also never ran in a tripwire play test) and library strings that nothing points at
+("pd Ver 1.50", "syHw Ver 1.07", "pdLcd Ver 1.04", "bu Ver 1.47"). The four
+version strings are within reach of each other's branches; the other pieces are
+joined by jumps.
 """
 import struct
 import sys
@@ -92,6 +98,7 @@ AIR_NEUTRAL = 0x8C05176E       # end of an air move: flight / super jump air sta
 FLASH = 0x8C0FFADC             # the hyper's flash (burst, then two rings): (r4 &x,y,z)
 SOUND = 0x8C04223A             # play a sound at a character (r4 char, r5 sound)
 STALL = 8                      # the attacker's extra freeze (+0x1A0 hitstop) on a parry
+BUTTONS = 0x0360               # the four attack buttons in the press words (+0x348, +0x34E)
 SOUND_ID = 66                  # the parry's sound, picked by ear
 
 TICK = (0x8C128928, 0x8C12898E)    # unused library code: the tick
@@ -102,10 +109,10 @@ STRINGS = {                        # library strings nothing points at
     'P2': (0x8C1C437C, 0x8C1C43A8),    # "pd Ver 1.50 ..."
     'P3': (0x8C1C47E0, 0x8C1C480C),    # "pdLcd Ver 1.04 ..."
     'P4': (0x8C1C484C, 0x8C1C48AC),    # "bu Ver 1.47 ... VMS File System ..."
-    'N': (0x8C13F720, 0x8C13F760),     # "COPYRIGHT (C) SEGA ...", "NAOMI LIBRARY Ver 0.9 ..."
 }
 CODE = {                           # unused library code
     'S': (0x8C1237AE, 0x8C1237DA),
+    'N': (0x8C125C08, 0x8C125C88),     # tripwire-tested: never ran in a long play session
 }
 BLOCKS = {**STRINGS, **CODE}
 
@@ -304,6 +311,8 @@ def code_parry():
     a.w(0xE100)                      # mov #0,r1
     a.movw(0, 'P_K1DE')              # mov.w 0x1DE,r0
     a.w(0x0E14)                      # mov.b r1,@(r0,r14)    no blockstun: marks the parry
+    a.movw(0, 'P_K352')              # mov.w 0x352,r0
+    a.w(0x0E15)                      # mov.w r1,@(r0,r14)    freeze buffer: only this freeze's presses
     a.movl(0, 'TO_S')                # mov.l S,r0
     a.w(0x402B)                      # jmp @r0               on to the parry's own effects
     a.w(0x0009)                      # nop
@@ -312,16 +321,31 @@ def code_parry():
     a.w(0x6073)                      # mov r7,r0
     a.word('K420', 0x420)
     a.word('P_K1DE', 0x1DE)
+    a.word('P_K352', 0x352)
     a.long('BLOCK', BLOCK)
     a.long('TO_S', 'S')
 
     a.org('N')                       # from the tick (r4 = character) on a parry's
     a.label('N')                     # last frozen frame: out of the guard pose
-    a.movw(0, 'N_K1D0')                # mov.w 0x1D0,r0
+    a.movw(0, 'N_K1D0')              # mov.w 0x1D0,r0
     a.w(0x004C)                      # mov.b @(r0,r4),r0     action
     a.w(0xC9FE)                      # and #0xFE,r0
     a.w(0x8812)                      # cmp/eq #0x12,r0       still guarding (0x12, 0x13)?
     a.bf('go')                       # hit meanwhile: leave it be
+    a.w(0x4F22)                      # sts.l pr,@-r15
+    a.w(0x2F46)                      # mov.l r4,@-r15
+    a.w(0xE100)                      # mov #0,r1
+    a.movw(0, 'N_K1A0')              # mov.w 0x1A0,r0
+    a.w(0x0414)                      # mov.b r1,@(r0,r4)     the freeze ends now
+    a.movw(0, 'N_K352')              # mov.w 0x352,r0
+    a.w(0x014D)                      # mov.w @(r0,r4),r1     presses during the freeze
+    a.movw(2, 'N_BTN')               # mov.w BUTTONS,r2
+    a.w(0x2129)                      # and r2,r1             attack buttons only
+    for off in ('N_K348', 'N_K34E'): # as new presses this frame (both press words)
+        a.movw(0, off)               # mov.w off,r0
+        a.w(0x024D)                  # mov.w @(r0,r4),r2
+        a.w(0x221B)                  # or r1,r2
+        a.w(0x0425)                  # mov.w r2,@(r0,r4)
     a.movw(0, 'K1F9')                # mov.w 0x1F9,r0
     a.w(0x004C)                      # mov.b @(r0,r4),r0
     a.w(0x8802)                      # cmp/eq #2,r0          in the air
@@ -334,13 +358,20 @@ def code_parry():
         a.w(0xF447)                  # fmov fr4,@(r0,r4)
     a.movl(1, 'SET_ACTION')          # mov.l SET_ACTION,r1
     a.label('call')
-    a.w(0x412B)                      # jmp @r1               returns to the frame routine (no move
-    a.w(0x0009)                      # nop                   checks this frozen frame)
+    a.w(0x410B)                      # jsr @r1
+    a.w(0x0009)                      # nop
+    a.w(0x64F6)                      # mov.l @r15+,r4
+    a.w(0x4F26)                      # lds.l @r15+,pr        then the move checks this same frame
     a.label('go')
     a.movl(0, 'GATE')                # mov.l GATE,r0
     a.w(0x402B)                      # jmp @r0
     a.w(0x0009)                      # nop
     a.word('N_K1D0', 0x1D0)
+    a.word('N_K1A0', 0x1A0)
+    a.word('N_K352', 0x352)
+    a.word('N_BTN', BUTTONS)
+    a.word('N_K348', 0x348)
+    a.word('N_K34E', 0x34E)
     a.word('K1F9', 0x1F9)
     a.long('AIR', AIR_NEUTRAL)
     a.long('SET_ACTION', SET_ACTION)
@@ -417,7 +448,7 @@ def main():
              'P2': 'parry: free action check ("pd Ver" string)',
              'P3': 'parry: unguardable, height, timers ("pdLcd Ver" string)',
              'P4': 'parry: tap checks and the parry ("bu Ver" string)',
-             'N': 'parry: out of the guard pose ("COPYRIGHT (C) SEGA", "NAOMI LIBRARY" strings)',
+             'N': 'parry: out of the guard pose, buffered presses, move checks (unused library code)',
              'S': 'parry: attacker frozen longer, flash, sound (unused library code)'}
     for k, b in frags.items():
         L += lines(d, BLOCKS[k][0], b, notes[k])
