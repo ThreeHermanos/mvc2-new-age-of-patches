@@ -9,8 +9,9 @@ Feature ID) replaces the array between the /*M*/ markers (Marvelous Mayhem page)
 Feature IDs must be the ids in patches/features.txt: the page's checkboxes turn
 them into a `python tools/mvc2.py build FEATURE ...` command. The character lists
 of the features picked by character (between the /*R*/ markers) come from
-tools/magic_rom_gen.py and tools/flight.py; their magic_rom.* and flight.*
-features are picked on the Magic ROM and Flight rows, not rows of their own.
+tools/magic_rom_gen.py and tools/flight.py; their magic_rom.*, air_dash.* and
+flight.* features are picked on the Magic ROM, 8-Way Air Dash and Flight rows,
+not rows of their own.
 Feature conflicts (/*X*/) and the settings of generated features such as stamina
 (/*G*/, from tools/<generator>.py page_data()) come from patches/features.txt.
 """
@@ -56,7 +57,7 @@ problems += [f'"{r[2]}" has no feature id' for r in mayhem if not r[-1]]
 problems += [f'unknown feature id {i} (not in patches/features.txt)' for i in ids if i and i not in feats]
 problems += [f'feature id {i} is on more than one row' for i in sorted(set(ids)) if i and ids.count(i) > 1]
 problems += [f'{i} has no row on either page' for i in order
-             if i not in ids and not i.startswith(('magic_rom.', 'flight.'))]
+             if i not in ids and not i.startswith(('magic_rom.', 'air_dash.', 'flight.'))]
 problems += [f'{r[-1]} is a [base] feature but sits on the Marvelous Mayhem sheet'
              for r in mayhem if r[-1] in default]
 problems += [f'{r[-1]} is not a [base] feature but sits on the Patches sheet'
@@ -70,8 +71,9 @@ def roster(ids, orig, all_id):
 
 
 rom = {'magic_rom': roster(mg.CANDIDATES, mg.ORIGINAL, 'magic_rom.all'),
+       'air_dash': roster(mg.CANDIDATES, mg.CANDIDATES, None),
        'flight': roster(flight.IDS, flight.IDS, None)}
-for f, tool in (('magic_rom', 'magic_rom_gen'), ('flight', 'flight')):
+for f, tool in (('magic_rom', 'magic_rom_gen'), ('air_dash', 'magic_rom_gen'), ('flight', 'flight')):
     problems = [f'{f}.{c} is not in patches/features.txt' for c, _ in rom[f]['chars']
                 if f'{f}.{c}' not in feats]
     if problems:

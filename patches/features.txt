@@ -38,57 +38,107 @@ jill_assist: jill_assist
 [mayhem]
 # >>> magic_rom: written by tools/magic_rom_gen.py
 # magic_rom = the first Magic ROM lineup; magic_rom.all = every character;
-# magic_rom.<character> = one character (any mix). magic_rom.core is the shared
-# code they all need.
+# magic_rom.<character> = one character (any mix), which includes its 8-way
+# air dash. air_dash = the 8-way air dash alone, for every character;
+# air_dash.<character> = one character. The .core features are the shared
+# code they need.
 magic_rom: +magic_rom.ryu +magic_rom.guile +magic_rom.cyclops +magic_rom.wolverine +magic_rom.psylocke +magic_rom.iceman +magic_rom.captain_america +magic_rom.jill +magic_rom.hayato +magic_rom.ruby_heart +magic_rom.amingo +magic_rom.marrow +magic_rom.mega_man +magic_rom.roll +magic_rom.akuma +magic_rom.bb_hood +magic_rom.felicia +magic_rom.charlie +magic_rom.sakura +magic_rom.dan +magic_rom.cammy +magic_rom.m_bison +magic_rom.ken +magic_rom.gambit +magic_rom.sabretooth +magic_rom.shuma_gorath +magic_rom.silver_samurai +magic_rom.colossus +magic_rom.thanos +magic_rom.jin +magic_rom.captain_commando +magic_rom.bone_wolverine
 magic_rom.all: +magic_rom.ryu +magic_rom.zangief +magic_rom.guile +magic_rom.strider +magic_rom.cyclops +magic_rom.wolverine +magic_rom.psylocke +magic_rom.iceman +magic_rom.captain_america +magic_rom.hulk +magic_rom.jill +magic_rom.hayato +magic_rom.ruby_heart +magic_rom.amingo +magic_rom.marrow +magic_rom.cable +magic_rom.mega_man +magic_rom.roll +magic_rom.akuma +magic_rom.bb_hood +magic_rom.felicia +magic_rom.charlie +magic_rom.sakura +magic_rom.dan +magic_rom.cammy +magic_rom.m_bison +magic_rom.ken +magic_rom.gambit +magic_rom.juggernaut +magic_rom.sabretooth +magic_rom.shuma_gorath +magic_rom.silver_samurai +magic_rom.spiral +magic_rom.colossus +magic_rom.sentinel +magic_rom.thanos +magic_rom.jin +magic_rom.captain_commando +magic_rom.bone_wolverine +magic_rom.servbot +magic_rom.chun_li +magic_rom.anakaris +magic_rom.morrigan +magic_rom.rogue +magic_rom.tron +magic_rom.omega_red
-magic_rom.core: magic_rom
-magic_rom.ryu: magic_rom/ryu +magic_rom.core
-magic_rom.zangief: magic_rom/zangief +magic_rom.core
-magic_rom.guile: magic_rom/guile +magic_rom.core
-magic_rom.strider: magic_rom/strider +magic_rom.core
-magic_rom.cyclops: magic_rom/cyclops +magic_rom.core
-magic_rom.wolverine: magic_rom/wolverine +magic_rom.core
-magic_rom.psylocke: magic_rom/psylocke +magic_rom.core
-magic_rom.iceman: magic_rom/iceman +magic_rom.core
-magic_rom.captain_america: magic_rom/captain_america +magic_rom.core
-magic_rom.hulk: magic_rom/hulk +magic_rom.core
-magic_rom.jill: magic_rom/jill +magic_rom.core
-magic_rom.hayato: magic_rom/hayato +magic_rom.core
-magic_rom.ruby_heart: magic_rom/ruby_heart +magic_rom.core
-magic_rom.amingo: magic_rom/amingo +magic_rom.core
-magic_rom.marrow: magic_rom/marrow +magic_rom.core
-magic_rom.cable: magic_rom/cable +magic_rom.core
-magic_rom.mega_man: magic_rom/mega_man +magic_rom.core
-magic_rom.roll: magic_rom/roll +magic_rom.core
-magic_rom.akuma: magic_rom/akuma +magic_rom.core
-magic_rom.bb_hood: magic_rom/bb_hood +magic_rom.core
-magic_rom.felicia: magic_rom/felicia +magic_rom.core
-magic_rom.charlie: magic_rom/charlie +magic_rom.core
-magic_rom.sakura: magic_rom/sakura +magic_rom.core
-magic_rom.dan: magic_rom/dan +magic_rom.core
-magic_rom.cammy: magic_rom/cammy +magic_rom.core
-magic_rom.m_bison: magic_rom/m_bison +magic_rom.core
-magic_rom.ken: magic_rom/ken +magic_rom.core
-magic_rom.gambit: magic_rom/gambit +magic_rom.core
-magic_rom.juggernaut: magic_rom/juggernaut +magic_rom.core
-magic_rom.sabretooth: magic_rom/sabretooth +magic_rom.core
-magic_rom.shuma_gorath: magic_rom/shuma_gorath +magic_rom.core
-magic_rom.silver_samurai: magic_rom/silver_samurai +magic_rom.core
-magic_rom.spiral: magic_rom/spiral +magic_rom.core
-magic_rom.colossus: magic_rom/colossus +magic_rom.core
-magic_rom.sentinel: magic_rom/sentinel +magic_rom.core
-magic_rom.thanos: magic_rom/thanos +magic_rom.core
-magic_rom.jin: magic_rom/jin +magic_rom.core
-magic_rom.captain_commando: magic_rom/captain_commando +magic_rom.core
-magic_rom.bone_wolverine: magic_rom/bone_wolverine +magic_rom.core
-magic_rom.servbot: magic_rom/servbot +magic_rom.core
-magic_rom.chun_li: magic_rom/chun_li +magic_rom.core
-magic_rom.anakaris: magic_rom/anakaris +magic_rom.core
-magic_rom.morrigan: magic_rom/morrigan +magic_rom.core
-magic_rom.rogue: magic_rom/rogue +magic_rom.core
-magic_rom.tron: magic_rom/tron +magic_rom.core
-magic_rom.omega_red: magic_rom/omega_red +magic_rom.core
+magic_rom.core: magic_rom +air_dash.core
+magic_rom.ryu: magic_rom/ryu +magic_rom.core +air_dash.ryu
+magic_rom.zangief: magic_rom/zangief +magic_rom.core +air_dash.zangief
+magic_rom.guile: magic_rom/guile +magic_rom.core +air_dash.guile
+magic_rom.strider: magic_rom/strider +magic_rom.core +air_dash.strider
+magic_rom.cyclops: magic_rom/cyclops +magic_rom.core +air_dash.cyclops
+magic_rom.wolverine: magic_rom/wolverine +magic_rom.core +air_dash.wolverine
+magic_rom.psylocke: magic_rom/psylocke +magic_rom.core +air_dash.psylocke
+magic_rom.iceman: magic_rom/iceman +magic_rom.core +air_dash.iceman
+magic_rom.captain_america: magic_rom/captain_america +magic_rom.core +air_dash.captain_america
+magic_rom.hulk: magic_rom/hulk +magic_rom.core +air_dash.hulk
+magic_rom.jill: magic_rom/jill +magic_rom.core +air_dash.jill
+magic_rom.hayato: magic_rom/hayato +magic_rom.core +air_dash.hayato
+magic_rom.ruby_heart: magic_rom/ruby_heart +magic_rom.core +air_dash.ruby_heart
+magic_rom.amingo: magic_rom/amingo +magic_rom.core +air_dash.amingo
+magic_rom.marrow: magic_rom/marrow +magic_rom.core +air_dash.marrow
+magic_rom.cable: magic_rom/cable +magic_rom.core +air_dash.cable
+magic_rom.mega_man: magic_rom/mega_man +magic_rom.core +air_dash.mega_man
+magic_rom.roll: magic_rom/roll +magic_rom.core +air_dash.roll
+magic_rom.akuma: magic_rom/akuma +magic_rom.core +air_dash.akuma
+magic_rom.bb_hood: magic_rom/bb_hood +magic_rom.core +air_dash.bb_hood
+magic_rom.felicia: magic_rom/felicia +magic_rom.core +air_dash.felicia
+magic_rom.charlie: magic_rom/charlie +magic_rom.core +air_dash.charlie
+magic_rom.sakura: magic_rom/sakura +magic_rom.core +air_dash.sakura
+magic_rom.dan: magic_rom/dan +magic_rom.core +air_dash.dan
+magic_rom.cammy: magic_rom/cammy +magic_rom.core +air_dash.cammy
+magic_rom.m_bison: magic_rom/m_bison +magic_rom.core +air_dash.m_bison
+magic_rom.ken: magic_rom/ken +magic_rom.core +air_dash.ken
+magic_rom.gambit: magic_rom/gambit +magic_rom.core +air_dash.gambit
+magic_rom.juggernaut: magic_rom/juggernaut +magic_rom.core +air_dash.juggernaut
+magic_rom.sabretooth: magic_rom/sabretooth +magic_rom.core +air_dash.sabretooth
+magic_rom.shuma_gorath: magic_rom/shuma_gorath +magic_rom.core +air_dash.shuma_gorath
+magic_rom.silver_samurai: magic_rom/silver_samurai +magic_rom.core +air_dash.silver_samurai
+magic_rom.spiral: magic_rom/spiral +magic_rom.core +air_dash.spiral
+magic_rom.colossus: magic_rom/colossus +magic_rom.core +air_dash.colossus
+magic_rom.sentinel: magic_rom/sentinel +magic_rom.core +air_dash.sentinel
+magic_rom.thanos: magic_rom/thanos +magic_rom.core +air_dash.thanos
+magic_rom.jin: magic_rom/jin +magic_rom.core +air_dash.jin
+magic_rom.captain_commando: magic_rom/captain_commando +magic_rom.core +air_dash.captain_commando
+magic_rom.bone_wolverine: magic_rom/bone_wolverine +magic_rom.core +air_dash.bone_wolverine
+magic_rom.servbot: magic_rom/servbot +magic_rom.core +air_dash.servbot
+magic_rom.chun_li: magic_rom/chun_li +magic_rom.core +air_dash.chun_li
+magic_rom.anakaris: magic_rom/anakaris +magic_rom.core +air_dash.anakaris
+magic_rom.morrigan: magic_rom/morrigan +magic_rom.core +air_dash.morrigan
+magic_rom.rogue: magic_rom/rogue +magic_rom.core +air_dash.rogue
+magic_rom.tron: magic_rom/tron +magic_rom.core +air_dash.tron
+magic_rom.omega_red: magic_rom/omega_red +magic_rom.core +air_dash.omega_red
+air_dash: +air_dash.ryu +air_dash.zangief +air_dash.guile +air_dash.strider +air_dash.cyclops +air_dash.wolverine +air_dash.psylocke +air_dash.iceman +air_dash.captain_america +air_dash.hulk +air_dash.jill +air_dash.hayato +air_dash.ruby_heart +air_dash.amingo +air_dash.marrow +air_dash.cable +air_dash.mega_man +air_dash.roll +air_dash.akuma +air_dash.bb_hood +air_dash.felicia +air_dash.charlie +air_dash.sakura +air_dash.dan +air_dash.cammy +air_dash.m_bison +air_dash.ken +air_dash.gambit +air_dash.juggernaut +air_dash.sabretooth +air_dash.shuma_gorath +air_dash.silver_samurai +air_dash.spiral +air_dash.colossus +air_dash.sentinel +air_dash.thanos +air_dash.jin +air_dash.captain_commando +air_dash.bone_wolverine +air_dash.servbot +air_dash.chun_li +air_dash.anakaris +air_dash.morrigan +air_dash.rogue +air_dash.tron +air_dash.omega_red
+air_dash.core: air_dash
+air_dash.ryu: air_dash/ryu +air_dash.core
+air_dash.zangief: air_dash/zangief +air_dash.core
+air_dash.guile: air_dash/guile +air_dash.core
+air_dash.strider: air_dash/strider +air_dash.core
+air_dash.cyclops: air_dash/cyclops +air_dash.core
+air_dash.wolverine: air_dash/wolverine +air_dash.core
+air_dash.psylocke: air_dash/psylocke +air_dash.core
+air_dash.iceman: air_dash/iceman +air_dash.core
+air_dash.captain_america: air_dash/captain_america +air_dash.core
+air_dash.hulk: air_dash/hulk +air_dash.core
+air_dash.jill: air_dash/jill +air_dash.core
+air_dash.hayato: air_dash/hayato +air_dash.core
+air_dash.ruby_heart: air_dash/ruby_heart +air_dash.core
+air_dash.amingo: air_dash/amingo +air_dash.core
+air_dash.marrow: air_dash/marrow +air_dash.core
+air_dash.cable: air_dash/cable +air_dash.core
+air_dash.mega_man: air_dash/mega_man +air_dash.core
+air_dash.roll: air_dash/roll +air_dash.core
+air_dash.akuma: air_dash/akuma +air_dash.core
+air_dash.bb_hood: air_dash/bb_hood +air_dash.core
+air_dash.felicia: air_dash/felicia +air_dash.core
+air_dash.charlie: air_dash/charlie +air_dash.core
+air_dash.sakura: air_dash/sakura +air_dash.core
+air_dash.dan: air_dash/dan +air_dash.core
+air_dash.cammy: air_dash/cammy +air_dash.core
+air_dash.m_bison: air_dash/m_bison +air_dash.core
+air_dash.ken: air_dash/ken +air_dash.core
+air_dash.gambit: air_dash/gambit +air_dash.core
+air_dash.juggernaut: air_dash/juggernaut +air_dash.core
+air_dash.sabretooth: air_dash/sabretooth +air_dash.core
+air_dash.shuma_gorath: air_dash/shuma_gorath +air_dash.core
+air_dash.silver_samurai: air_dash/silver_samurai +air_dash.core
+air_dash.spiral: air_dash/spiral +air_dash.core
+air_dash.colossus: air_dash/colossus +air_dash.core
+air_dash.sentinel: air_dash/sentinel +air_dash.core
+air_dash.thanos: air_dash/thanos +air_dash.core
+air_dash.jin: air_dash/jin +air_dash.core
+air_dash.captain_commando: air_dash/captain_commando +air_dash.core
+air_dash.bone_wolverine: air_dash/bone_wolverine +air_dash.core
+air_dash.servbot: air_dash/servbot +air_dash.core
+air_dash.chun_li: air_dash/chun_li +air_dash.core
+air_dash.anakaris: air_dash/anakaris +air_dash.core
+air_dash.morrigan: air_dash/morrigan +air_dash.core
+air_dash.rogue: air_dash/rogue +air_dash.core
+air_dash.tron: air_dash/tron +air_dash.core
+air_dash.omega_red: air_dash/omega_red +air_dash.core
 # <<< magic_rom
 infinite_air: universal_unfly
 blackheart_dash_cancel: blackheart_dash_cancel

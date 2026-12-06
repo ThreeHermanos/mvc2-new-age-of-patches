@@ -14,7 +14,7 @@ You only ever run `mvc2.py`. See the main [README](../README.md).
 
 | Tool | What it does | Needs |
 |---|---|---|
-| `magic_rom_gen.py` | Writes `patches/magic_rom.patch`, `patches/magic_rom/*.patch` and the Magic ROM block in `patches/features.txt` | `game/` (extracted files) |
+| `magic_rom_gen.py` | Writes `patches/air_dash.patch`, `patches/air_dash/*.patch` (8-way air dash), `patches/magic_rom.patch`, `patches/magic_rom/*.patch` (Magic ROM, which needs the air dash) and their block in `patches/features.txt` | `game/` (extracted files) |
 | `flight.py` | The same for flight: `patches/flight.patch`, `patches/flight/*.patch` | `game/` |
 | `patch_notes.py` | Rebuilds the tables in `patch_notes.html` from `patch_notes.xlsx` | `openpyxl` |
 

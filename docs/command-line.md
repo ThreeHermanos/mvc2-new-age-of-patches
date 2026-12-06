@@ -31,12 +31,18 @@ features too. The patch notes page writes that full list for you.
 python tools/mvc2.py build magic_rom                # Magic ROM, original lineup
 python tools/mvc2.py build magic_rom.all            # Magic ROM for every eligible character
 python tools/mvc2.py build magic_rom.ryu magic_rom.cammy    # Magic ROM for just these
+python tools/mvc2.py build air_dash                 # 8-way air dash alone, every eligible character
+python tools/mvc2.py build air_dash.ryu air_dash.hulk      # 8-way air dash alone, for just these
 python tools/mvc2.py build flight                   # flight for all 48 characters who can't fly
 python tools/mvc2.py build flight.ryu flight.guile  # flight for just these
 python tools/mvc2.py build stamina.ryu=40 stamina.akuma=36  # custom stamina
 python tools/mvc2.py build infinite_air             # unlimited air attacks in normal jumps
 python tools/mvc2.py build blackheart_dash_cancel   # Blackheart can act after his dash
 ```
+
+Magic ROM includes the 8-way air dash: `magic_rom.ryu` also builds
+`air_dash.ryu`. Use `air_dash` for characters who should get the dash without
+the Magic ROM air attacks.
 
 Character names are written in lowercase with underscores, such as
 `captain_america`, `bb_hood` and `m_bison`. `python tools/mvc2.py features`

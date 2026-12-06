@@ -341,7 +341,8 @@ def cmd_check(_):
     feats, _, _, needs, conflicts, gens = load_features()  # every patch is in exactly one feature
     owner = {s: f for f, ss in feats.items() for s in ss}
     owner.update({'@' + g: f for f, g in gens.items()})
-    family = {s: f.split('.')[0] for s, f in owner.items()}
+    same = {'air_dash': 'magic_rom'}      # one generator, one table: a family together
+    family = {s: same.get(f.split('.')[0], f.split('.')[0]) for s, f in owner.items()}
     orig = HDTrack(TRACKS[2])
     files = orig.files()
     cache, bases, spans, bad = {}, {}, {}, 0
