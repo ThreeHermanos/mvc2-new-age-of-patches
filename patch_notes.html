@@ -243,6 +243,15 @@ const P=/*P*/[
 "no_preround_movement"
 ],
 [
+"sys",
+"Gameplay",
+"Super jump after a teched throw",
+"When a throw is teched, the character who was being thrown is sometimes knocked up into the air, and they came down in normal jump state. Normal jump only allows one block in the air, so they could be guard broken on the way down. Sentinel in the corner got a big advantage from this.",
+"A character knocked into the air by a throw tech comes down in super jump state, the same state an unteched throw already leaves its victim in.",
+"Teching a throw no longer hands the other player a guard break. The teched character falls with super jump gravity, so the arc is slightly different. The thrower and throws that aren't teched are unchanged.",
+"throw_tech_super_jump"
+],
+[
 "chr",
 "Character",
 "Extended ground combos for characters with standing attack infinites",

@@ -34,6 +34,7 @@ sentinel_laser_guard: sentinel_laser_guard
 wavedash_crouch: wavedash_crouch
 amingo_assist: amingo_assist
 jill_assist: jill_assist
+throw_tech_super_jump: throw_tech_super_jump
 
 [mayhem]
 # >>> magic_rom: written by tools/magic_rom_gen.py

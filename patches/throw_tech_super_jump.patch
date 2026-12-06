@@ -1,0 +1,19 @@
+# A character who techs a throw and is knocked into the air is in super jump,
+# not normal jump.
+#
+# The throw-tech routine (0x8C052008, shared by every character) knocks the
+# character who was being thrown away in action 27; +0x20 = 0 picks the
+# airborne knock-away. Action 27 is only started there. Its setup (action-init
+# table 0x8C14EA7C entry 27, 0x8C053B88) sets +0x1F9 = 2 (airborne) and clears
+# +0x1D8, +0x1FC, +0x1D4 and +0x1D5. When the knock-away animation ends, action
+# 27 goes to 0x8C05176E, which picks action 0x03 (normal jump) when the
+# super-jump flag +0x1FC is 0 and action 0x0E (super jump) otherwise, then sets
+# +0x1FC to 1 (rising) or 2 (falling). With +0x1FC cleared, the teched
+# character always came down in normal jump and could be guard broken; an
+# unteched throw already releases its victim in super jump.
+#
+# The airborne setup now stores r3 (still 2 from the +0x1F9 store) into +0x1FC
+# instead of r4 (0). The ground knock-away (+0x20 != 0) has its own copy of the
+# store at 0x8C053C32 and is unchanged, as are the thrower and unteched throws.
+file /1ST_READ.BIN
+8C053BCE  44 0e -> 34 0e   # mov.b r3,@(r0,r14): +0x1FC = 2 (was r4 = 0)
