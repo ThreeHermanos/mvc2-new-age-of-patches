@@ -28,6 +28,7 @@ file /1ST_READ.BIN
 8C1238E4  02 63 d3 52 -> 6e 17 05 8c
 8C11FC34  09 00 09 00 09 00 09 00 09 00 09 00 e6 2f 48 24 -> f4 7f 34 e0 e6 f3 3a ff 38 e0 e6 f3 64 e1 5a 41   # flash (unused library code)
 8C11FC44  0c de e2 5e 0a 8f c0 7e 0b d2 e3 64 2b 42 f6 6e -> 2d f4 40 f3 04 e0 37 ff 3c e0 e6 f3 08 e0 37 ff
-8C11FC54  09 00 09 00 09 00 09 00 09 00 09 00 02 d2 e3 65 -> 06 d0 0b 40 f3 64 0c 7f 06 92 06 90 ed 01 2b 21
-8C11FC64  2b 42 f6 6e 80 fa 11 8c 90 f9 11 8c 00 12 12 8c -> 15 0e 03 d0 2b 40 09 00 20 02 4c 03 dc fa 0f 8c
-8C11FC74  e0 01 12 8c -> 64 38 12 8c
+8C11FC54  09 00 09 00 09 00 09 00 09 00 09 00 02 d2 e3 65 -> 0a d0 0b 40 f3 64 0c 7f e3 64 0d 90 0c 34 00 e5
+8C11FC64  2b 42 f6 6e 80 fa 11 8c 90 f9 11 8c 00 12 12 8c -> 08 d0 0b 40 68 e6 06 92 07 90 ed 01 2b 21 15 0e
+8C11FC74  e0 01 12 8c e8 68 2d 8c 50 02 12 8c 0c 74 fd fb -> 03 d0 2b 40 09 00 20 02 64 03 4c 03 dc fa 0f 8c
+8C11FC84  eb f4 db f4 cb f4 fd fb -> 64 38 12 8c 28 97 12 8c

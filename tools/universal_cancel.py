@@ -1,6 +1,10 @@
-"""Universal Cancel (Marvelous Mayhem): writes patches/universal_cancel.patch.
+"""Universal Cancel (Marvelous Mayhem): writes patches/universal_cancel.patch and
+patches/universal_cancel_pp.patch.
 
-  python tools/universal_cancel.py [OUT]       (OUT defaults to the patch above)
+  python tools/universal_cancel.py [DIR]       (DIR defaults to patches/)
+
+universal_cancel_pp is the same with LP+HP as a second cancel button (step 6); the
+two touch the same bytes, so only one can be built.
 
 Pressing LP+HK during a normal, special or hyper move cancels it for half a bar of
 meter: on the ground the character goes straight to standing idle (or dashes
@@ -38,8 +42,12 @@ which a RAM snapshot of a match shows unchanged):
     step (0x8C054F92) fires on held ^ last held (+0x34A ^ +0x34C), not on new
     presses: after a quarter circle (down-forward held into the cancel) it would
     otherwise start the special on top of the dash. The refresh rewrites +0x34C
-    every frame. (Done in the flash block, which runs first; the cancel block is
-    full.)
+    every frame. The character's command inputs in progress are cleared too
+    (memset +0x364, 104 bytes: the game's own reset, as at 0x8C04F3A4), because the
+    matcher fires on a release as well: a recording had a quarter circle done
+    before the cancel come out as a hyper or a fireball when the buttons were let
+    go a few frames after it. (Both done in the flash block, which runs first; the
+    cancel block is full.)
     Ground (+0x1F9 != 2): with forward held (+0x34A & 0x0800; the input refresh
     turns +0x34A around for facing, +0x340 stays raw), zero velocity and set_action(0x0A), the forward
     dash, as the dash input (0x8C053F4E) starts it; otherwise turn to face the
@@ -54,6 +62,24 @@ which a RAM snapshot of a match shows unchanged):
     0x8C0FF93E). It's only the picture: the hyper's darkening and freeze come from
     another object (0x8C0EFDC0), and its handler doesn't wait for a freeze
     (its gate, *(0x8C26823C)+0x8D, is 0 in a match).
+ 6. LP+HP (universal_cancel_pp only). LP+HP is the button pair of most hypers (a
+    motion plus both punches) and of the dash, so it is checked a frame late: the
+    move checks of the frame the punches land run first and start a hyper if one
+    was input. Right after the input refresh, `cancel` jumps to `pp` (CODE4), which
+    looks at the frame before: LP and HP held and no kick (+0x342), not both held
+    the frame before that (+0x344), neither held the frame before that (+0x346).
+    A table (TABLE, unused library code; a byte per character at (char >> 9) & 15) keeps the action
+    each frame at this point, so `pp` knows the action before last frame's move
+    checks and the action after them:
+      before a normal or special, now a normal or special -> cancel
+      before a normal or special, now a hyper             -> the punches started
+                                                             it: no cancel
+      before a hyper, now a normal, special or hyper      -> cancel
+    Anything else (a dash, a throw, hit) is left alone. A cancel goes to `move`
+    (meter, flash, cancel) with r2 = LP+HP, which the flash keeps across its call
+    and the cancel clears from the presses as it does LP+HK. Otherwise it goes on
+    to the LP+HK check. The cancel lands a frame after the press, and the press
+    may start a normal or special on that frame, which is then cancelled.
 """
 import struct
 import sys
@@ -62,10 +88,12 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from magic_rom_gen import Asm  # noqa: E402
 
+PP = False                     # set by main(): also cancel with LP+HP (the _pp patch)
+
 ROOT = Path(__file__).resolve().parent.parent
 FILE = '/1ST_READ.BIN'
 LOAD = 0x8C010000
-OUT = ROOT / 'patches' / 'universal_cancel.patch'
+OUT = ROOT / 'patches'           # universal_cancel.patch, universal_cancel_pp.patch
 
 HOOK_LIT = 0x8C0477F4          # literal of the frame routine's input-refresh call
 INPUT = 0x8C04FC20             # input refresh (r4 char)
@@ -88,6 +116,11 @@ RISE = 100                     # flash this far above the character's feet (+0x3
 CODE1 = (0x8C121350, 0x8C1213F0)   # check and meter
 CODE2 = (0x8C123864, 0x8C1238F2)   # cancel
 CODE3 = (0x8C11FC34, 0x8C11FC90)   # flash
+CODE4 = (0x8C126B98, 0x8C126C12)   # LP+HP check (_pp only)
+TABLE = (0x8C11E2C0, 0x8C11E2D0)   # _pp: last frame's action, a byte per character (unused library code)
+MEMSET = 0x8C129728                # (r4 dest, r5 byte, r6 count)
+CMDS, CMDS_LEN = 0x364, 104        # command-input states the game itself clears (as at 0x8C04F3A4)
+PUNCHES = 0x0300                   # LP + HP
 
 
 def code_check():
@@ -98,6 +131,11 @@ def code_check():
     a.movl(0, 'INPUT')               # mov.l INPUT,r0
     a.w(0x400B)                      # jsr @r0               the input refresh
     a.w(0x6E43)                      # mov r4,r14
+    if PP:
+        a.movl(0, 'PPCHK')           # mov.l CODE4,r0
+        a.w(0x402B)                  # jmp @r0               LP+HP check, back to lphk
+        a.w(0x0009)                  # nop
+    a.label('lphk')
     a.movw(0, 'K340')                # mov.w 0x340,r0
     a.w(0x01ED)                      # mov.w @(r0,r14),r1    held
     a.movw(2, 'KBTN')                # mov.w 0x0220,r2       LP+HK
@@ -164,6 +202,8 @@ def code_check():
     a.long('LEVEL', LEVEL)
     a.long('FILL', FILL)
     a.long('NEXT', CODE3[0])
+    if PP:
+        a.long('PPCHK', CODE4[0])
     code = a.build()
     assert CODE1[0] + len(code) <= CODE1[1], f'check: {len(code)} bytes'
     return code, a.labels
@@ -171,6 +211,8 @@ def code_check():
 
 def code_flash():
     a = Asm(CODE3[0])
+    if PP:
+        a.w(0x2F26)                  # mov.l r2,@-r15        the cancel's buttons
     a.w(0x7FF4)                      # add #-12,r15          x, y, z on the stack
     a.w(0xE034)                      # mov #52,r0
     a.w(0xF3E6)                      # fmov.s @(r0,r14),fr3  x
@@ -191,7 +233,17 @@ def code_flash():
     a.w(0x400B)                      # jsr @r0
     a.w(0x64F3)                      # mov r15,r4
     a.w(0x7F0C)                      # add #12,r15
-    a.movw(2, 'KBTN')                # mov.w 0x0220,r2       LP+HK again
+    a.w(0x64E3)                      # mov r14,r4
+    a.movw(0, 'KCMDS')               # mov.w 0x364,r0
+    a.w(0x340C)                      # add r0,r4
+    a.w(0xE500)                      # mov #0,r5
+    a.movl(0, 'MEMSET')              # mov.l MEMSET,r0
+    a.w(0x400B)                      # jsr @r0               no command input in progress
+    a.w(0xE600 | CMDS_LEN)           # mov #104,r6
+    if PP:
+        a.w(0x62F6)                  # mov.l @r15+,r2        the cancel's buttons
+    else:
+        a.movw(2, 'KBTN')            # mov.w 0x0220,r2       LP+HK again
     a.movw(0, 'K34C')                # mov.w 0x34C,r0        last frame's held
     a.w(0x01ED)                      # mov.w @(r0,r14),r1
     a.w(0x212B)                      # or r2,r1
@@ -199,12 +251,83 @@ def code_flash():
     a.movl(0, 'CANCEL')              # mov.l CODE2,r0
     a.w(0x402B)                      # jmp @r0               r2 = LP+HK, r14 = character
     a.w(0x0009)                      # nop
-    a.word('KBTN', BUTTONS)
+    if not PP:
+        a.word('KBTN', BUTTONS)
+    a.word('KCMDS', CMDS)
     a.word('K34C', 0x34C)
     a.long('FLASH', FLASH)
     a.long('CANCEL', CODE2[0])
+    a.long('MEMSET', MEMSET)
     code = a.build()
     assert CODE3[0] + len(code) <= CODE3[1], f'flash: {len(code)} bytes'
+    return code
+
+
+def code_pp(L1):
+    """LP+HP, a frame late: pressed last frame, and no hyper started from it."""
+    a = Asm(CODE4[0])
+    a.w(0x61E3)                      # mov r14,r1
+    a.w(0x4119)                      # shlr8 r1
+    a.w(0x4101)                      # shlr r1               char >> 9
+    a.w(0xE00F)                      # mov #15,r0
+    a.w(0x2019)                      # and r1,r0             1, 4, 7, 10, 12, 15
+    a.movl(3, 'TABLE')               # mov.l TABLE,r3
+    a.w(0x330C)                      # add r0,r3
+    a.w(0x6530)                      # mov.b @r3,r5          last frame's action
+    a.movw(0, 'K1D0')                # mov.w 0x1D0,r0
+    a.w(0x06EC)                      # mov.b @(r0,r14),r6    this frame's action
+    a.w(0x2360)                      # mov.b r6,@r3          kept for next frame
+    a.movw(0, 'K342')                # mov.w 0x342,r0
+    a.w(0x01ED)                      # mov.w @(r0,r14),r1    held last frame
+    a.movw(7, 'KATK')                # mov.w 0x0360,r7       LP HP LK HK
+    a.w(0x2179)                      # and r7,r1
+    a.movw(2, 'KPP')                 # mov.w 0x0300,r2       LP+HP
+    a.w(0x3120)                      # cmp/eq r2,r1
+    a.bf('back')                     # not both, or a kick too (mashing)
+    a.w(0x7002)                      # add #2,r0             0x344
+    a.w(0x01ED)                      # mov.w @(r0,r14),r1    held two frames ago
+    a.w(0x2129)                      # and r2,r1
+    a.w(0x3120)                      # cmp/eq r2,r1
+    a.bt('back')                     # both already held: not new last frame
+    a.w(0x7002)                      # add #2,r0             0x346
+    a.w(0x01ED)                      # mov.w @(r0,r14),r1    held three frames ago
+    a.w(0x2128)                      # tst r2,r1
+    a.bf('back')                     # pressed more than a frame apart (mashing)
+    a.w(0x6053)                      # mov r5,r0             last frame's action
+    a.w(0x8800 | HYPER)              # cmp/eq #0x1D,r0
+    a.bt('prevh')
+    a.w(0x8800 | NORMAL)             # cmp/eq #0x14,r0
+    a.bt('cur')
+    a.w(0x8800 | SPECIAL)            # cmp/eq #0x15,r0
+    a.bf('back')
+    a.label('cur')                   # was a normal or special: still one now
+    a.w(0x6063)                      # mov r6,r0
+    a.label('curcmp')
+    a.w(0x8800 | NORMAL)             # cmp/eq #0x14,r0
+    a.bt('go')
+    a.w(0x8800 | SPECIAL)            # cmp/eq #0x15,r0
+    a.bt('go')                       # a hyper now: it started from the punches
+    a.label('back')
+    a.movl(0, 'LPHK')                # mov.l lphk,r0
+    a.w(0x402B)                      # jmp @r0               the LP+HK check
+    a.w(0x0009)                      # nop
+    a.label('prevh')                 # was a hyper: a normal, special or hyper now
+    a.w(0x6063)                      # mov r6,r0
+    a.w(0x8800 | HYPER)              # cmp/eq #0x1D,r0
+    a.bf('curcmp')
+    a.label('go')
+    a.movl(0, 'MOVE')                # mov.l move,r0
+    a.w(0x402B)                      # jmp @r0               meter, flash, cancel (r2 = LP+HP)
+    a.w(0x0009)                      # nop
+    a.word('K1D0', 0x1D0)
+    a.word('K342', 0x342)
+    a.word('KATK', ATTACKS)
+    a.word('KPP', PUNCHES)
+    a.long('TABLE', TABLE[0])
+    a.long('LPHK', L1['lphk'])
+    a.long('MOVE', L1['move'])
+    code = a.build()
+    assert CODE4[0] + len(code) <= CODE4[1], f'pp: {len(code)} bytes'
     return code
 
 
@@ -299,24 +422,44 @@ HEADER = """# Universal Cancel (Marvelous Mayhem). Generated by tools/universal_
 # the air (flight stays flight), with the hyper's flash.
 # See tools/universal_cancel.py for how it works."""
 
+HEADER_PP = """# Universal Cancel, LP+HK or LP+HP (Marvelous Mayhem). Generated by
+# tools/universal_cancel.py; edit that, not this file.
+#
+# Universal Cancel with LP+HP as a second button. LP+HP is checked a frame late,
+# so a hyper started by the punches (most hypers are a motion plus both punches)
+# comes out instead of the cancel. See tools/universal_cancel.py for how it works."""
 
-def main():
-    out = Path(sys.argv[1]) if len(sys.argv) > 1 else OUT
-    d = (ROOT / 'game' / '1ST_READ.BIN').read_bytes()
-    assert struct.unpack_from('<I', d, HOOK_LIT - LOAD)[0] == INPUT
+
+def write(d, out, pp):
+    global PP
+    PP = pp
     check, labels = code_check()
     cancel = code_cancel()
     flash = code_flash()
-    L = HEADER.splitlines() + ['', 'file ' + FILE]
+    L = (HEADER_PP if pp else HEADER).splitlines() + ['', 'file ' + FILE]
     L += lines(d, HOOK_LIT, struct.pack('<I', labels['cancel']),
                'frame routine: input refresh -> refresh + cancel check')
     L += lines(d, CODE1[0], check, 'cancel check and meter (unused library code)')
     L += lines(d, CODE2[0], cancel, 'cancel (unused library code)')
     L += lines(d, CODE3[0], flash, 'flash (unused library code)')
+    sizes = (f'check {len(check)} of {CODE1[1] - CODE1[0]} bytes, '
+             f'cancel {len(cancel)} of {CODE2[1] - CODE2[0]} bytes, '
+             f'flash {len(flash)} of {CODE3[1] - CODE3[0]} bytes')
+    if pp:
+        L += lines(d, TABLE[0], bytes(TABLE[1] - TABLE[0]), "last frame's action, by character (unused library code)")
+        punches = code_pp(labels)
+        L += lines(d, CODE4[0], punches, 'LP+HP check (unused library code)')
+        sizes += f', LP+HP {len(punches)} of {CODE4[1] - CODE4[0]} bytes'
     out.write_text('\n'.join(L) + '\n')
-    print(f'wrote {out}: check {len(check)} of {CODE1[1] - CODE1[0]} bytes, '
-          f'cancel {len(cancel)} of {CODE2[1] - CODE2[0]} bytes, '
-          f'flash {len(flash)} of {CODE3[1] - CODE3[0]} bytes')
+    print(f'wrote {out}: {sizes}')
+
+
+def main():
+    outdir = Path(sys.argv[1]) if len(sys.argv) > 1 else OUT
+    d = (ROOT / 'game' / '1ST_READ.BIN').read_bytes()
+    assert struct.unpack_from('<I', d, HOOK_LIT - LOAD)[0] == INPUT
+    write(d, outdir / 'universal_cancel.patch', False)
+    write(d, outdir / 'universal_cancel_pp.patch', True)
 
 
 if __name__ == '__main__':
