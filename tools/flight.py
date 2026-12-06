@@ -69,6 +69,16 @@ which a RAM snapshot of a match shows unchanged):
     new press (+0x34E), it zeroes both and runs the flight tick. Iron Man's takeoff
     (special 5) ends with his own flight-start animation, which these characters
     don't have.
+ 5. Moves that rise or fall. The frame routine calls 0x8C0506F8 right after the
+    action tick through a literal (0x8C047918) only that call loads; it points at
+    `land`: in our flight, a special (0x15), throw (0x1C) or hyper (0x1D) that has
+    set a vertical speed (+0x60) or acceleration (+0x6C) ends the flight
+    (+0x201 = 0), so an uppercut falls and lands after it, and a move that drops to
+    the ground (Zangief's piledriver) reaches it. Flight holds a flying character
+    above a minimum height, so such a move used to wait for the ground forever.
+    Flight zeroes both at its start; fireballs, hurricane kicks and air normals
+    don't set them and stay in flight. Storm's and Magneto's own flight (+0x201
+    not MARK) is untouched.
 MARK is 0x5A: Storm sets 1, Magneto 0xFF, Mega Man and Roll 1 (Beat Plane).
 """
 import struct
@@ -107,6 +117,9 @@ GATE_EXIT = 0x8C053D1C         # the gate's rts
 TICK_LIT = 0x8C0497D0          # action 0x18 trampoline's literal: the flight tick
 FLIGHT_TICK = 0x8C05AB54
 ANIM_ADV = 0x8C034DEE          # animation advance (r4 char)
+LAND_LIT = 0x8C047918          # frame routine: literal of its call after the action tick
+LAND_ORIG = 0x8C0506F8         # what that call runs (r4 char)
+GROUNDING = (0x15, 0x1C, 0x1D) # special, throw, hyper: these end flight once they move vertically
 RISE, SLOW = 6.4285712242126465, -0.5357142686843872   # Sentinel's (S_PL34A.BIN 0x1F4C)
 END, EARLY = -2.4, 1.9         # rise speed after frame 17 / from frame 9 on
 
@@ -116,6 +129,7 @@ CODE2 = (0x8C11F600, 0x8C11F658)   # init, anim
 CODE3 = (0x8C11D320, 0x8C11D378)   # gate, part 2
 CODE4 = (0x8C11D470, 0x8C11D4AA)   # takeoff start
 CODE5 = (0x8C125A60, 0x8C125AC8)   # takeoff tick
+CODE6 = (0x8C11FAF0, 0x8C11FB64)   # vertical-motion check (never ran in a tripwire play test)
 DATA = (0x8C11EA20, 0x8C11EA72)    # table (one byte per id), command record
 TABLE = DATA[0]
 RECORD = (DATA[0] + 0x3B + 3) & ~3
@@ -332,6 +346,45 @@ def code_tick():
     return out, a.labels
 
 
+def code_land():
+    """Every frame after the action tick (r4 = character): a special, throw or hyper
+    in our flight that has set a vertical speed or gravity ends the flight."""
+    a = Asm(CODE6[0])
+    a.movw(0, 'K201')         # mov.w 0x201,r0
+    a.w(0x004C)               # mov.b @(r0,r4),r0
+    a.w(0x8800 | MARK)        # cmp/eq #MARK,r0
+    a.bf('orig')              #                       not in our flight
+    a.movw(0, 'K1D0')         # mov.w 0x1D0,r0
+    a.w(0x004C)               # mov.b @(r0,r4),r0     action
+    for act in GROUNDING[:-1]:
+        a.w(0x8800 | act)     # cmp/eq #act,r0
+        a.bt('move')
+    a.w(0x8800 | GROUNDING[-1])
+    a.bf('orig')
+    a.label('move')
+    a.w(0xE060)               # mov #96,r0
+    a.w(0x014E)               # mov.l @(r0,r4),r1     vertical speed (float bits)
+    a.w(0xE06C)               # mov #108,r0
+    a.w(0x024E)               # mov.l @(r0,r4),r2     vertical acceleration
+    a.w(0x212B)               # or r2,r1
+    a.w(0x4100)               # shll r1               drop the sign (-0.0 is 0)
+    a.w(0x2118)               # tst r1,r1
+    a.bt('orig')              #                       no vertical motion: keep flying
+    a.movw(0, 'K201')         # mov.w 0x201,r0
+    a.w(0xE100)               # mov #0,r1
+    a.w(0x0414)               # mov.b r1,@(r0,r4)     flight off: the move falls and lands as usual
+    a.label('orig')
+    a.movl(0, 'ORIG')         # mov.l LAND_ORIG,r0
+    a.w(0x402B)               # jmp @r0
+    a.w(0x0009)               #  nop
+    a.word('K201', 0x0201)
+    a.word('K1D0', 0x01D0)
+    a.long('ORIG', LAND_ORIG)
+    out = a.build()
+    assert CODE6[0] + len(out) <= CODE6[1], f'land code {len(out)} bytes'
+    return out, a.labels
+
+
 def code_init():
     a = Asm(CODE2[0])
     # init: action 0x18 start (r4 = character)
@@ -448,6 +501,8 @@ def main():
     gate2, _ = code_gate2()
     start, _ = code_start()
     tick, _ = code_tick()
+    land, _ = code_land()
+    assert struct.unpack_from('<I', d, LAND_LIT - LOAD)[0] == LAND_ORIG
     t = d[TABLE - LOAD:TABLE - LOAD + 0x3B]
     assert MARK not in t, 'a flight table byte on the disc already holds MARK'
     hook = struct.pack('<4H', 0x6020, 0xC804, 0x8B0A, 0xD001) + struct.pack('<2H', 0x402B, 0x0009) \
@@ -457,11 +512,13 @@ def main():
     L += lines(d, INIT_ENTRY, struct.pack('<I', il['init']), 'action 0x18 start -> flight init wrapper')
     L += lines(d, ANIM_LIT, struct.pack('<I', il['anim']), 'flight movement animation -> wrapper')
     L += lines(d, TICK_LIT, struct.pack('<I', CODE5[0]), 'action 0x18 tick -> takeoff check')
+    L += lines(d, LAND_LIT, struct.pack('<I', CODE6[0]), 'frame routine: after the action tick -> vertical-motion check')
     L += lines(d, CODE1[0], gate, 'flight command check (unused library code)')
     L += lines(d, CODE3[0], gate2, 'flight start/end (unused library code)')
     L += lines(d, CODE2[0], init, 'flight start and animation wrappers (unused library code)')
     L += lines(d, CODE4[0], start, 'flight start with takeoff (unused library code)')
     L += lines(d, CODE5[0], tick, "takeoff, like Sentinel's (unused library code)")
+    L += lines(d, CODE6[0], land, 'specials that rise or fall end flight (unused library code)')
     L += lines(d, RECORD, REC_BYTES, "flight command record (Storm's qcb + LK+HK)")
     CORE.write_text('\n'.join(L) + '\n')
 
