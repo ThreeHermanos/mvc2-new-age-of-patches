@@ -411,7 +411,7 @@ const M=/*M*/[
 "sys",
 "Gameplay",
 "Flight",
-"Give flight to characters who can't already fly. Quarter circle back + LK+HK starts flight, and the same command ends it.\n- Takeoff: like Sentinel's flight start. The character rises in their jump animation for 17 frames before they can steer. From the 9th frame on, pressing a button ends the takeoff early, so an attack can come out.\n- In flight: fly in any direction, using the character's falling animation (the steady loop at the end of a jump). Air attacks are unlimited. Flight lasts until the command is done again, the character is hit, they do a move that rises or dives (below), or time runs out.\n- Time limit: like Magneto's, 10 seconds (600 frames) by default, counted from takeoff. Air attacks don't pause it. When it runs out, the character drops straight into a fall, cutting off an air normal; a special, throw or hyper finishes first. The Flight time setting picks another length: Doom, Iron Man and War Machine fly for 8 seconds (480 frames), Magneto 10 (600), Storm and Sentinel 15 (900), or enter any number of frames from 1 to 32767 (60 frames = 1 second).\n- Moves that rise or dive end flight: a special, throw or hyper that moves the character up or down (Guile's flash kick, Zangief's spinning piledriver) ends flight, so it plays out as it would from a jump. Specials that don't (Ryu's fireball and hurricane kick) keep the character flying.\n- Flight cancels attacks: starting or ending flight interrupts an attack in progress. Ending flight drops the character straight into a fall.\n- The command doesn't also do a special that shares its motion (Ryu's hurricane kick) or a jumping HK.\n\nNot affected (they already fly): Doom, Iron Man, Magneto, Sentinel, Storm, War Machine. Dhalsim and M. Bison are left out because their own moves use the game's flight flag. Mega Man and Roll can't start it during Beat Plane.",
+"Give flight to characters who can't already fly. Quarter circle back + LK+HK starts flight, and the same command ends it.\n- Takeoff: like Sentinel's flight start. The character rises in their jump animation for 17 frames before they can steer. From the 9th frame on, pressing a button ends the takeoff early, so an attack can come out.\n- In flight: fly in any direction, using the character's falling animation (the steady loop at the end of a jump). Air attacks are unlimited. Flight lasts until the command is done again, the character is hit, they do a move that rises or dives (below), or time runs out.\n- Time limit: like Magneto's, 600 frames by default (about 8 seconds at turbo speed, which runs about 75 frames a second; about 10 at normal speed), counted from takeoff. Air attacks don't pause it. When it runs out, the character drops straight into a fall, cutting off an air normal; a special, throw or hyper finishes first. The Flight time setting picks another length: Doom, Iron Man and War Machine fly for 480 frames (about 6.4 seconds), Magneto 600 (about 8), Storm and Sentinel 900 (about 12), or enter any number of frames from 1 to 32767. Times are at turbo speed.\n- Moves that rise or dive end flight: a special, throw or hyper that moves the character up or down (Guile's flash kick, Zangief's spinning piledriver) ends flight, so it plays out as it would from a jump. Specials that don't (Ryu's fireball and hurricane kick) keep the character flying.\n- Flight cancels attacks: starting or ending flight interrupts an attack in progress. Ending flight drops the character straight into a fall.\n- The command doesn't also do a special that shares its motion (Ryu's hurricane kick) or a jumping HK.\n\nNot affected (they already fly): Doom, Iron Man, Magneto, Sentinel, Storm, War Machine. Dhalsim and M. Bison are left out because their own moves use the game's flight flag. Mega Man and Roll can't start it during Beat Plane.",
 "flight"
 ],
 [
@@ -463,8 +463,9 @@ const G=/*G*/{"stamina": {"chars": [["akuma", "Akuma", 44], ["amingo", "Amingo",
 /* versions of one feature, picked by a setting on its row: feature -> {name, opts: [[feature id, option], ...]} */
 const V=/*V*/{"universal_cancel": {"name": "Buttons", "opts": [["universal_cancel", "LP+HK"], ["universal_cancel_pp", "LP+HK or LP+HP"]]}}/*V*/;
 /* a number setting of a row, built by a generated feature: row feature -> {feature, key, name, default,
-   min, max, presets: [[label, value], ...]}; a value other than the default adds feature.key=value */
-const S=/*S*/{"flight": {"feature": "flight_time", "key": "frames", "name": "Flight time", "default": 600, "min": 1, "max": 32767, "presets": [["Doom, Iron Man, War Machine", 480], ["Magneto", 600], ["Storm, Sentinel", 900]]}}/*S*/;
+   min, max, fps = game frames a real second (for the estimated time), presets: [[label, value], ...]};
+   a value other than the default adds feature.key=value */
+const S=/*S*/{"flight": {"feature": "flight_time", "key": "frames", "name": "Flight time", "default": 600, "min": 1, "max": 32767, "fps": 75, "presets": [["Doom, Iron Man, War Machine", 480], ["Magneto", 600], ["Storm, Sentinel", 900]]}}/*S*/;
 
 const items=[
  ...P.map(([kind,type,name,problem,fix,cons,id])=>({page:'nap',kind,type,name,problem,fix,cons,id,summary:fix})),
@@ -516,9 +517,10 @@ const vv=Object.fromEntries(Object.keys(V).map(f=>[f,V[f].opts[0][0]]));
 const vbar=f=>`<div class="rbar vbar" data-v="${esc(f)}"><span>${esc(V[f].name)}:</span>${V[f].opts.map(([id,t])=>`<label><input type="radio" name="v-${esc(f)}" value="${esc(id)}"><span>${esc(t)}</span></label>`).join('')}</div>`;
 /* a row's number setting: sv[feature] = its value (starts at the default) */
 const sv=Object.fromEntries(Object.keys(S).map(f=>[f,S[f].default]));
-const secs=v=>(v/60).toFixed(1).replace(/\.0$/,'')+' s';
+/* estimated real time at turbo speed, which most people play: about S[f].fps game frames a second */
+const secs=(f,v)=>'~'+(v/S[f].fps).toFixed(1).replace(/\.0$/,'')+' s';
 const sIds=f=>S[f]&&sv[f]!==S[f].default?[`${S[f].feature}.${S[f].key}=${sv[f]}`]:[];
-const sbar=f=>{const s=S[f];return `<div class="rbar sbar" data-s="${esc(f)}"><span>${esc(s.name)}:</span>${s.presets.map(([t,v])=>`<button type="button" class="link" data-sset="${v}">${esc(t)} (${secs(v)})</button>`).join('')}<label><input type="number" inputmode="numeric" min="${s.min}" max="${s.max}" step="1" data-sv value="${sv[f]}" aria-label="${esc(s.name)} in frames">frames</label><span class="ssec"></span></div>`};
+const sbar=f=>{const s=S[f];return `<div class="rbar sbar" data-s="${esc(f)}"><span>${esc(s.name)}:</span>${s.presets.map(([t,v])=>`<button type="button" class="link" data-sset="${v}">${esc(t)} (${secs(f,v)})</button>`).join('')}<label><input type="number" inputmode="numeric" min="${s.min}" max="${s.max}" step="1" data-sv value="${sv[f]}" aria-label="${esc(s.name)} in frames">frames</label><span class="ssec"></span></div>`};
 const clash=it=>{const c=(X[it.id]||[]).filter(x=>BYID[x]);return c.length?`<p class="clash">Can't be combined with ${c.map(x=>`<b>${esc(BYID[x].name)}</b> (${BYID[x].page==='nap'?'New Age of Patches':'Marvelous Mayhem'})`).join(', ')}. Checking one unchecks the other.</p>`:''};
 
 const visible=()=>{const words=st.q.toLowerCase().split(/\s+/).filter(Boolean);
@@ -540,7 +542,7 @@ document.querySelectorAll('input[data-f]').forEach(b=>{const on=sel.has(b.datase
 document.querySelectorAll('[data-v] input[type=radio]').forEach(b=>b.checked=vv[b.closest('[data-v]').dataset.v]===b.value);
 document.querySelectorAll('[data-s]').forEach(e=>{const f=e.dataset.s,v=sv[f],b=e.querySelector('input[data-sv]');
 if(document.activeElement!==b)b.value=v;e.querySelectorAll('[data-sset]').forEach(p=>{const on=+p.dataset.sset===v;p.classList.toggle('cur',on);p.setAttribute('aria-pressed',on)});
-e.querySelector('.ssec').textContent=secs(v)+(v===S[f].default?' (default)':'')});
+e.querySelector('.ssec').textContent=secs(f,v)+' at turbo speed'+(v===S[f].default?' (default)':'')});
 document.querySelectorAll('[data-r] input[data-c]').forEach(b=>b.checked=rc[b.closest('[data-r]').dataset.r].has(b.dataset.c));
 document.querySelectorAll('.rcount').forEach(e=>{const f=e.dataset.r;e.textContent=`${rc[f].size} of ${R[f].chars.length} characters`});
 document.querySelectorAll('.gcount').forEach(e=>{const f=e.dataset.g,n=changed(f).length;e.textContent=n?`${n} of ${G[f].chars.length} changed from the original`:'Original values'});

@@ -35,7 +35,7 @@ python tools/mvc2.py build air_dash                 # 8-way air dash alone, ever
 python tools/mvc2.py build air_dash.ryu air_dash.hulk      # 8-way air dash alone, for just these
 python tools/mvc2.py build flight                   # flight for all 48 characters who can't fly
 python tools/mvc2.py build flight.ryu flight.guile  # flight for just these
-python tools/mvc2.py build flight flight_time.frames=900  # flight lasts 15 seconds
+python tools/mvc2.py build flight flight_time.frames=900  # Storm's flight length, about 12 seconds
 python tools/mvc2.py build stamina.ryu=40 stamina.akuma=36  # custom stamina
 python tools/mvc2.py build infinite_air             # unlimited air attacks in normal jumps
 python tools/mvc2.py build blackheart_dash_cancel   # Blackheart can act after his dash
@@ -54,10 +54,12 @@ value is the damage that character takes, in 1/32 steps: 32 is 100%, 40 is
 125%, 24 is 75%. The game's own values run from 24 to 44 (Ryu's is 32). Allowed
 values are 1 to 255. Characters you don't name keep the game's own value.
 
-Flight lasts 10 seconds (600 frames), like Magneto's. `flight_time.frames=<frames>`
-sets another length, 60 frames to a second: 480 is Doom's, Iron Man's and War
-Machine's, 900 is Storm's and Sentinel's. Allowed values are 1 to 32767. Add it
-to a command that builds flight (`flight` or `flight.<character>`).
+Flight lasts 600 frames, like Magneto's: about 8 seconds at turbo speed, which
+most people play and which runs about 75 frames a second (about 10 seconds at
+normal speed). Times below are at turbo speed. `flight_time.frames=<frames>` sets another length: 480
+is Doom's, Iron Man's and War Machine's (about 6.4 seconds), 900 is Storm's and
+Sentinel's (about 12 seconds), 1800 is about 24 seconds. Allowed values are 1 to
+32767. Add it to a command that builds flight (`flight` or `flight.<character>`).
 
 ## Features that can't be combined
 
