@@ -21,15 +21,25 @@ which a RAM snapshot of a match shows unchanged):
     checks for a cancel. This runs before the move checks (0x8C053CF4, which
     Flight and Magic ROM hook) and before the action tick, every frame the
     character reads input (+0x411 == 0).
- 2. Check. Both LP and HK held, at least one of them new this frame (so they may
-    land a frame apart), and the current action (+0x1D0) is a normal (0x14), a
-    special (0x15) or a hyper (0x1D). Throws, dashes, hit and block states are
-    left alone.
+ 2. Check. LP and HK held and neither HP nor LK, at least one of them new this
+    frame, and neither held two frames ago (+0x344; the input refresh keeps three
+    frames of history at +0x342/+0x344/+0x346), so the two land at most a frame
+    apart; and the current action (+0x1D0) is a normal (0x14), a special (0x15)
+    or a hyper (0x1D). Throws, dashes, hit and block states are left alone. The
+    button rules keep mashing (hypers that add hits, jab strings) from cancelling:
+    a recording of mashing had HP or LK down with LP+HK, or LP and HK two frames
+    apart, every time it cancelled; deliberate presses are one or the other.
  3. Meter. Half a bar: the fill (u16 at 0x8C289646 + 2*side, 144 a bar) loses 72,
     borrowing a level (byte at 0x8C28964A + side) when the fill is short. With
     less than half a bar in all, nothing happens. side = +0x02.
  4. Cancel. LP and HK are cleared from this frame's new presses (+0x348, +0x34E),
-    so the move checks later in the frame don't start a new normal with them.
+    so the move checks later in the frame don't start a new normal with them, and
+    set in last frame's held (+0x34C), because the special-move matcher's button
+    step (0x8C054F92) fires on held ^ last held (+0x34A ^ +0x34C), not on new
+    presses: after a quarter circle (down-forward held into the cancel) it would
+    otherwise start the special on top of the dash. The refresh rewrites +0x34C
+    every frame. (Done in the flash block, which runs first; the cancel block is
+    full.)
     Ground (+0x1F9 != 2): with forward held (+0x34A & 0x0800; the input refresh
     turns +0x34A around for facing, +0x340 stays raw), zero velocity and set_action(0x0A), the forward
     dash, as the dash input (0x8C053F4E) starts it; otherwise turn to face the
@@ -65,6 +75,7 @@ AIR_NEUTRAL = 0x8C05176E       # end of an air move: flight / super jump / jump 
 LEVEL = 0x8C28964A             # meter level, byte per side
 FILL = 0x8C289646              # meter fill, u16 per side, 144 a level
 BUTTONS = 0x0220               # LP + HK
+ATTACKS = 0x0360               # LP, HP, LK, HK
 HALF = 72                      # half a level of fill
 NORMAL, SPECIAL, HYPER = 0x14, 0x15, 0x1D   # actions that can be cancelled
 FORWARD = 0x0800               # forward in +0x34A (held, turned around for facing); back 0x0400
@@ -90,13 +101,18 @@ def code_check():
     a.movw(0, 'K340')                # mov.w 0x340,r0
     a.w(0x01ED)                      # mov.w @(r0,r14),r1    held
     a.movw(2, 'KBTN')                # mov.w 0x0220,r2       LP+HK
-    a.w(0x2129)                      # and r2,r1
+    a.movw(3, 'KATK')                # mov.w 0x0360,r3       LP HP LK HK
+    a.w(0x2139)                      # and r3,r1
     a.w(0x3120)                      # cmp/eq r2,r1
-    a.bf('exit')                     # not both held
+    a.bf('exit')                     # not both held, or HP/LK held too (mashing)
     a.movw(0, 'K34E')                # mov.w 0x34E,r0
     a.w(0x01ED)                      # mov.w @(r0,r14),r1    new this frame
     a.w(0x2128)                      # tst r2,r1
     a.bt('exit')                     # neither is new
+    a.movw(0, 'K344')                # mov.w 0x344,r0
+    a.w(0x01ED)                      # mov.w @(r0,r14),r1    held two frames ago
+    a.w(0x2128)                      # tst r2,r1
+    a.bf('exit')                     # pressed more than a frame apart (mashing)
     a.movw(0, 'K1D0')                # mov.w 0x1D0,r0
     a.w(0x00EC)                      # mov.b @(r0,r14),r0    action
     a.w(0x600C)                      # extu.b r0,r0
@@ -142,6 +158,8 @@ def code_check():
     a.word('K34E', 0x34E)
     a.word('K1D0', 0x1D0)
     a.word('KBTN', BUTTONS)
+    a.word('KATK', ATTACKS)
+    a.word('K344', 0x344)
     a.long('INPUT', INPUT)
     a.long('LEVEL', LEVEL)
     a.long('FILL', FILL)
@@ -174,10 +192,15 @@ def code_flash():
     a.w(0x64F3)                      # mov r15,r4
     a.w(0x7F0C)                      # add #12,r15
     a.movw(2, 'KBTN')                # mov.w 0x0220,r2       LP+HK again
+    a.movw(0, 'K34C')                # mov.w 0x34C,r0        last frame's held
+    a.w(0x01ED)                      # mov.w @(r0,r14),r1
+    a.w(0x212B)                      # or r2,r1
+    a.w(0x0E15)                      # mov.w r1,@(r0,r14)    LP/HK not a change this frame
     a.movl(0, 'CANCEL')              # mov.l CODE2,r0
     a.w(0x402B)                      # jmp @r0               r2 = LP+HK, r14 = character
     a.w(0x0009)                      # nop
     a.word('KBTN', BUTTONS)
+    a.word('K34C', 0x34C)
     a.long('FLASH', FLASH)
     a.long('CANCEL', CODE2[0])
     code = a.build()
