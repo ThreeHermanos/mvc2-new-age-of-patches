@@ -385,6 +385,13 @@ const M=/*M*/[
 [
 "sys",
 "Gameplay",
+"Universal Cancel",
+"Press LP+HK during any normal, special or hyper move to cancel it, for half a bar of meter. The character flashes with the hyper combo burst as it happens.\n\nOn the ground the character goes straight back to standing, or dashes forward if forward is held. In the air they go to super jump mode, with their air attacks available again; characters who are flying (Flight, Storm, Magneto) stay in flight.\n\nThe two buttons can be pressed a frame apart. Throws and dashes can't be cancelled, and with less than half a bar it does nothing. No move uses LP+HK, so nothing else changes.",
+"universal_cancel"
+],
+[
+"sys",
+"Gameplay",
 "Infinite air moves",
 "Every character can use as many air attacks as they like in any jump. Normally a normal jump allows only a limited set of air attacks before landing, and only an air recovery or unflying (the \"unfly\" bug) lifts that limit. Now the allotment refills every time the character does anything, so it never runs out: normal jumps, after an air recovery, after unflying, everywhere.\n\nAir specials keep their usual limit. Super jumps already had no limit and are unchanged.",
 "infinite_air"
@@ -402,13 +409,6 @@ const M=/*M*/[
 "Custom stamina",
 "Set how much damage each character takes.\n\nCharacters you don't change keep the original game's stamina. The presets set every character to the original values, to the New Age of Patches 112% cap, or to 100%, or scale every character's original value: ½× damage, 2× damage or 3× damage.\n\nCan't be combined with \"Damage taken capped at 112%\" from New Age of Patches, since both set the same values. Checking one unchecks the other.\n\nOriginal stamina | Characters\n137.5% | Akuma, Bone Wolverine, Roll, Servbot\n125% | Anakaris, Spider-Man, Strider, Wolverine\n118.8% | Marrow, Morrigan, SonSon\n112.5% | Cammy, Dan, Dhalsim, Felicia, Iceman, Psylocke, Shuma-Gorath\n106.3% | B.B. Hood, Chun-Li, Hayato, Jill, Ken, Magneto, Mega Man, Sabretooth, Spiral, Storm\n100% | Amingo, Cable, Captain Commando, Charlie, Cyclops, Gambit, Guile, Iron Man, Jin, M. Bison, Ruby Heart, Ryu, Sakura, Venom, War Machine\n93.8% | Captain America, Doom, Omega Red, Rogue, Silver Samurai, Thanos, Tron\n87.5% | Blackheart, Hulk, Juggernaut, Zangief\n81.3% | Colossus\n75% | Sentinel",
 "stamina"
-],
-[
-"sys",
-"Gameplay",
-"Universal Cancel",
-"Press LP+HK during any normal, special or hyper move to cancel it, for half a bar of meter. The character flashes with the hyper combo burst as it happens.\n\nOn the ground the character goes straight back to standing, or dashes forward if forward is held. In the air they go to super jump mode, with their air attacks available again; characters who are flying (Flight, Storm, Magneto) stay in flight.\n\nThe two buttons can be pressed a frame apart. Throws and dashes can't be cancelled, and with less than half a bar it does nothing. No move uses LP+HK, so nothing else changes.",
-"universal_cancel"
 ]
 ]/*M*/;
 /* features picked by character (Magic ROM, flight): chars = [key, character], orig = the characters
