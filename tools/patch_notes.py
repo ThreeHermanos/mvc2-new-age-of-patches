@@ -15,7 +15,9 @@ not rows of their own.
 Feature conflicts (/*X*/) and the settings of generated features such as stamina
 (/*G*/, from tools/<generator>.py page_data()) come from patches/features.txt.
 Features that are versions of one patch (VARIANTS, /*V*/) share a row: the row's
-setting picks which feature id goes into the build command.
+setting picks which feature id goes into the build command. A generated feature
+can also be a number setting of another feature's row (ROW_SETTINGS, /*S*/, from
+tools/<generator>.py row_setting()), such as Flight's flight time.
 """
 import json, re, sys
 from pathlib import Path
@@ -25,6 +27,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 from mvc2 import load_features, parse_patch, generator, PATCHES  # noqa: E402
 import magic_rom_gen as mg  # noqa: E402
 import flight  # noqa: E402
+import flight_time  # noqa: E402
 
 ROOT = Path(__file__).resolve().parent.parent
 xlsx = Path(sys.argv[1]) if len(sys.argv) > 1 else ROOT / 'patch_notes.xlsx'
@@ -60,19 +63,28 @@ VARIANTS = {
                                      ('universal_cancel_pp', 'LP+HK or LP+HP')]),
 }
 
+# Generated features set by a number on another feature's row instead of a row of
+# their own: row feature id -> the generator's row_setting() (feature, key, name,
+# default, min, max, presets [[label, value], ...]).
+ROW_SETTINGS = {'flight': flight_time.row_setting()}
+
 feats, default, order, needs, conflicts, gens = load_features()
 ids = [r[-1] for r in rows] + [r[-1] for r in mayhem]
 vids = {v for f, (_, opts) in VARIANTS.items() for v, _ in opts[1:]}
+sids = {s['feature'] for s in ROW_SETTINGS.values()}
 problems = [f'"{r[2]}" has no feature id' for r in rows if not r[-1]]
 problems += [f'"{r[2]}" has no feature id' for r in mayhem if not r[-1]]
 problems += [f'unknown feature id {i} (not in patches/features.txt)' for i in ids if i and i not in feats]
 problems += [f'feature id {i} is on more than one row' for i in sorted(set(ids)) if i and ids.count(i) > 1]
 problems += [f'{i} has no row on either page' for i in order
-             if i not in ids and i not in vids and not i.startswith(('magic_rom.', 'air_dash.', 'flight.'))]
+             if i not in ids and i not in vids and i not in sids and not i.startswith(('magic_rom.', 'air_dash.', 'flight.'))]
 problems += [f'variant {v} of {f}: not in patches/features.txt' for f, (_, opts) in VARIANTS.items()
              for v, _ in opts if v not in feats]
 problems += [f'{f}: its first option must be its own id' for f, (_, opts) in VARIANTS.items() if opts[0][0] != f]
 problems += [f'{f} has no row for its {name} setting' for f, (name, _) in VARIANTS.items() if f not in ids]
+problems += [f'{f} has no row for its {s["name"]} setting' for f, s in ROW_SETTINGS.items() if f not in ids]
+problems += [f'{s["feature"]} (the {s["name"]} of {f}) is not a generated feature in patches/features.txt'
+             for f, s in ROW_SETTINGS.items() if s['feature'] not in gens]
 problems += [f'{r[-1]} is a [base] feature but sits on the Marvelous Mayhem sheet'
              for r in mayhem if r[-1] in default]
 problems += [f'{r[-1]} is not a [base] feature but sits on the Patches sheet'
@@ -115,8 +127,8 @@ for fid, g in gens.items():
                                   for c in sorted(conflicts[fid])})
 
 src = html.read_text(encoding='utf-8')
-for mark, data in (('P', rows), ('M', mayhem), ('R', rom), ('X', conf), ('G', gen), ('V', var)):
-    new = f'/*{mark}*/' + json.dumps(data, ensure_ascii=False, indent=None if mark in 'RXGV' else 0) + f'/*{mark}*/'
+for mark, data in (('P', rows), ('M', mayhem), ('R', rom), ('X', conf), ('G', gen), ('V', var), ('S', ROW_SETTINGS)):
+    new = f'/*{mark}*/' + json.dumps(data, ensure_ascii=False, indent=None if mark in 'RXGVS' else 0) + f'/*{mark}*/'
     pat = re.escape(f'/*{mark}*/') + r'.*?' + re.escape(f'/*{mark}*/')
     src, k = re.subn(pat, lambda m: new, src, flags=re.S)
     if k != 1:

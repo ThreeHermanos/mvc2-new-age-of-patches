@@ -7,6 +7,7 @@
 | `mvc2.py` | Builds the patched disc (`build`), lists the features (`features`), checks the patches (`check`) | Python 3.8+, the original disc |
 | `gdrom.py` | Reads and writes the GD-ROM image (used by `mvc2.py`) | — |
 | `stamina.py` | Makes the edits for the `stamina` feature (`stamina.ryu=40` …); run through `mvc2.py build` | — |
+| `flight_time.py` | Makes the edit for the `flight_time` feature (`flight_time.frames=900`: how long flight lasts); run through `mvc2.py build` | — |
 
 You only ever run `mvc2.py`. See the main [README](../README.md).
 

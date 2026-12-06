@@ -149,9 +149,11 @@ parry: parry
 stamina: @stamina !damage_taken_cap
 # >>> flight: written by tools/flight.py
 # flight = every eligible character; flight.<character> = one character (any
-# mix). flight.core is the shared code they all need.
+# mix). flight.core is the shared code they all need. flight_time.frames=N sets
+# how long flight lasts (tools/flight_time.py; without it, Magneto's 600).
 flight: +flight.ryu +flight.zangief +flight.guile +flight.morrigan +flight.anakaris +flight.strider +flight.cyclops +flight.wolverine +flight.psylocke +flight.iceman +flight.rogue +flight.captain_america +flight.spider_man +flight.hulk +flight.venom +flight.tron +flight.jill +flight.hayato +flight.ruby_heart +flight.sonson +flight.amingo +flight.marrow +flight.cable +flight.chun_li +flight.mega_man +flight.roll +flight.akuma +flight.bb_hood +flight.felicia +flight.charlie +flight.sakura +flight.dan +flight.cammy +flight.ken +flight.gambit +flight.juggernaut +flight.sabretooth +flight.shuma_gorath +flight.silver_samurai +flight.omega_red +flight.spiral +flight.colossus +flight.blackheart +flight.thanos +flight.jin +flight.captain_commando +flight.bone_wolverine +flight.servbot
 flight.core: flight
+flight_time: @flight_time +flight.core
 flight.ryu: flight/ryu +flight.core
 flight.zangief: flight/zangief +flight.core
 flight.guile: flight/guile +flight.core

@@ -9,8 +9,10 @@
   python tools/mvc2.py build flight.ryu flight.guile      # just these
 
 Quarter circle back + both kicks (Storm's and Magneto's flight command) starts
-flight; the same command again ends it. No timer: flight lasts until the command
-is repeated or the character is hit. Air normals during flight are unlimited.
+flight; the same command again ends it. Flight runs out after DURATION frames
+(Magneto's 600; the feature flight_time, tools/flight_time.py, sets another
+length) and ends as Magneto's does (step 6), unless the command is repeated or
+the character is hit first. Air normals during flight are unlimited.
 The flying animation is the character's neutral falling loop (group 1, index 10,
 what the game's fall action plays); the takeoff plays the jump (group 1, index
 0). These characters have no flight animations (group 26).
@@ -79,6 +81,22 @@ which a RAM snapshot of a match shows unchanged):
     Flight zeroes both at its start; fireballs, hurricane kicks and air normals
     don't set them and stay in flight. Storm's and Magneto's own flight (+0x201
     not MARK) is untouched.
+ 6. Timer, as Magneto's (S_PL2CA.BIN). His flight start (0x8CE31704) sets +0x2AA
+    = 600; his frame routine (function table entry 0, called just before the call
+    `land` replaces) counts it down while +0x201 != 0 and +5 == 0, and at 0 waits
+    a frame at a time while in a special (0x15) or hyper (0x1D), else does what
+    the flight end 0x8C05AC74 does (+0x201 = 0, velocity 0, gravity, straight into
+    the fall, cutting off an air normal). Other flyers set theirs in their flight
+    starts too: Doom, Iron Man, War Machine 480, Storm and Sentinel 900 (Storm's
+    only clears +0x201, and her flight tick ends the flight). Ours: the flight
+    command's start path in step 1 goes through `stamp`, which sets TIMER (+0x568,
+    a word no code on the disc refers to) = DURATION before `start`. In `land`,
+    while +0x201 == MARK and +5 == 0, TIMER counts down; at 0 a special, throw or
+    hyper (GROUNDING; Magneto's list has no throw, but cutting one off could leave
+    the opponent caught) keeps TIMER at 1 until it ends, and anything else calls
+    the flight end, then the original 0x8C0506F8. A play test against Magneto's
+    timer counted the same (both drop ~1.25 per screen frame at the game speed
+    used) and ended the same.
 MARK is 0x5A: Storm sets 1, Magneto 0xFF, Mega Man and Roll 1 (Beat Plane).
 """
 import struct
@@ -120,6 +138,8 @@ ANIM_ADV = 0x8C034DEE          # animation advance (r4 char)
 LAND_LIT = 0x8C047918          # frame routine: literal of its call after the action tick
 LAND_ORIG = 0x8C0506F8         # what that call runs (r4 char)
 GROUNDING = (0x15, 0x1C, 0x1D) # special, throw, hyper: these end flight once they move vertically
+TIMER = 0x568                  # flight time left (word; no code on the disc refers to it)
+DURATION = 600                 # frames: Magneto's (S_PL2CA.BIN 0x171E; Storm and Sentinel 900)
 RISE, SLOW = 6.4285712242126465, -0.5357142686843872   # Sentinel's (S_PL34A.BIN 0x1F4C)
 END, EARLY = -2.4, 1.9         # rise speed after frame 17 / from frame 9 on
 
@@ -129,7 +149,8 @@ CODE2 = (0x8C11F600, 0x8C11F658)   # init, anim
 CODE3 = (0x8C11D320, 0x8C11D378)   # gate, part 2
 CODE4 = (0x8C11D470, 0x8C11D4AA)   # takeoff start
 CODE5 = (0x8C125A60, 0x8C125AC8)   # takeoff tick
-CODE6 = (0x8C11FAF0, 0x8C11FB64)   # vertical-motion check (never ran in a tripwire play test)
+CODE6 = (0x8C11FAF0, 0x8C11FB64)   # flight timer, vertical-motion check (never ran in a tripwire play test)
+CODE7 = (0x8C11F7B0, 0x8C11F7CA)   # flight start: set the timer (never ran in a tripwire play test)
 DATA = (0x8C11EA20, 0x8C11EA72)    # table (one byte per id), command record
 TABLE = DATA[0]
 RECORD = (DATA[0] + 0x3B + 3) & ~3
@@ -225,7 +246,7 @@ def code_gate2():
     a.bf('go')                #                       cancelling any attack
     a.w(0xE100 | MARK)        # mov #MARK,r1
     a.w(0x0E14)               # mov.b r1,@(r0,r14)
-    a.movl(3, 'START')        # mov.l start,r3        takeoff, then flight
+    a.movl(3, 'START')        # mov.l stamp,r3        timer, takeoff, then flight
     a.w(0xE518)               # mov #24,r5
     a.label('go')
     a.w(0x64E3)               # mov r14,r4
@@ -238,7 +259,7 @@ def code_gate2():
     a.word('K348', 0x0348)
     a.long('CONSUME', CONSUME)
     a.long('MEMSET', MEMSET)
-    a.long('START', CODE4[0])
+    a.long('START', CODE7[0])
     a.long('FLYEND', FLY_END)
     out = a.build()
     assert CODE3[0] + len(out) <= CODE3[1], f'gate part 2 {len(out)} bytes'
@@ -346,9 +367,31 @@ def code_tick():
     return out, a.labels
 
 
+def bfs(a, l):
+    a.f(lambda pc, L: 0x8F00 | a._d8(L[l] - pc - 4))
+
+
+def code_stamp():
+    """Flight start (from gate part 2: r4 = character): set the timer, then `start`."""
+    a = Asm(CODE7[0])
+    a.movw(0, 'KT')           # mov.w TIMER,r0
+    a.movw(1, 'KDUR')         # mov.w DURATION,r1
+    a.w(0x0415)               # mov.w r1,@(r0,r4)     flight time left
+    a.movl(0, 'START')        # mov.l start,r0
+    a.w(0x402B)               # jmp @r0
+    a.w(0x0009)               #  nop
+    a.word('KT', TIMER)
+    a.word('KDUR', DURATION)
+    a.long('START', CODE4[0])
+    out = a.build()
+    assert CODE7[0] + len(out) <= CODE7[1], f'stamp code {len(out)} bytes'
+    return out, a.labels
+
+
 def code_land():
-    """Every frame after the action tick (r4 = character): a special, throw or hyper
-    in our flight that has set a vertical speed or gravity ends the flight."""
+    """Every frame after the action tick (r4 = character): the flight timer, as
+    Magneto's; then a special, throw or hyper in our flight that has set a vertical
+    speed or gravity ends the flight."""
     a = Asm(CODE6[0])
     a.movw(0, 'K201')         # mov.w 0x201,r0
     a.w(0x004C)               # mov.b @(r0,r4),r0
@@ -358,10 +401,32 @@ def code_land():
     a.w(0x004C)               # mov.b @(r0,r4),r0     action
     for act in GROUNDING[:-1]:
         a.w(0x8800 | act)     # cmp/eq #act,r0
-        a.bt('move')
+        a.bt('g')
     a.w(0x8800 | GROUNDING[-1])
-    a.bf('orig')
-    a.label('move')
+    a.label('g')
+    a.w(0x0329)               # movt r3               1: special, throw or hyper
+    a.w(0x8445)               # mov.b @(5,r4),r0
+    a.w(0x2008)               # tst r0,r0             not in normal control:
+    a.bf('moves')             #                       the timer holds (Magneto's does)
+    a.movw(0, 'KT')           # mov.w TIMER,r0
+    a.w(0x014D)               # mov.w @(r0,r4),r1
+    a.w(0x4110)               # dt r1
+    bfs(a, 'moves')           # bf/s moves
+    a.w(0x0415)               #  mov.w r1,@(r0,r4)    time left - 1
+    a.w(0x2338)               # tst r3,r3             out of time in a special, throw
+    bfs(a, 'moves')           # bf/s moves            or hyper: 1 frame more, until
+    a.w(0x0435)               #  mov.w r3,@(r0,r4)    it ends (Magneto's waits too)
+    a.w(0x4F22)               # sts.l pr,@-r15
+    a.w(0x2F46)               # mov.l r4,@-r15
+    a.movl(0, 'FLYEND')       # mov.l FLY_END,r0
+    a.w(0x400B)               # jsr @r0               out of time: flight end, straight
+    a.w(0x0009)               #  nop                  into the fall (as Magneto's)
+    a.w(0x64F6)               # mov.l @r15+,r4
+    bra(a, 'orig')
+    a.w(0x4F26)               #  lds.l @r15+,pr
+    a.label('moves')
+    a.w(0x2338)               # tst r3,r3
+    a.bt('orig')              #                       not a special, throw or hyper
     a.w(0xE060)               # mov #96,r0
     a.w(0x014E)               # mov.l @(r0,r4),r1     vertical speed (float bits)
     a.w(0xE06C)               # mov #108,r0
@@ -379,7 +444,9 @@ def code_land():
     a.w(0x0009)               #  nop
     a.word('K201', 0x0201)
     a.word('K1D0', 0x01D0)
+    a.word('KT', TIMER)
     a.long('ORIG', LAND_ORIG)
+    a.long('FLYEND', FLY_END)
     out = a.build()
     assert CODE6[0] + len(out) <= CODE6[1], f'land code {len(out)} bytes'
     return out, a.labels
@@ -479,9 +546,11 @@ def write_features():
     """The flight block of features.txt (between the markers, in [mayhem])."""
     L = [MARK_BEGIN,
          '# flight = every eligible character; flight.<character> = one character (any',
-         '# mix). flight.core is the shared code they all need.',
+         '# mix). flight.core is the shared code they all need. flight_time.frames=N sets',
+         '# how long flight lasts (tools/flight_time.py; without it, Magneto\'s 600).',
          'flight: ' + ' '.join('+flight.' + slug(i) for i in IDS),
-         'flight.core: flight']
+         'flight.core: flight',
+         'flight_time: @flight_time +flight.core']
     L += [f'flight.{slug(i)}: flight/{slug(i)} +flight.core' for i in IDS]
     L.append(MARK_END)
     s = FEATURES.read_text()
@@ -502,6 +571,7 @@ def main():
     start, _ = code_start()
     tick, _ = code_tick()
     land, _ = code_land()
+    stamp, _ = code_stamp()
     assert struct.unpack_from('<I', d, LAND_LIT - LOAD)[0] == LAND_ORIG
     t = d[TABLE - LOAD:TABLE - LOAD + 0x3B]
     assert MARK not in t, 'a flight table byte on the disc already holds MARK'
@@ -518,7 +588,8 @@ def main():
     L += lines(d, CODE2[0], init, 'flight start and animation wrappers (unused library code)')
     L += lines(d, CODE4[0], start, 'flight start with takeoff (unused library code)')
     L += lines(d, CODE5[0], tick, "takeoff, like Sentinel's (unused library code)")
-    L += lines(d, CODE6[0], land, 'specials that rise or fall end flight (unused library code)')
+    L += lines(d, CODE6[0], land, 'flight timer; specials that rise or fall end flight (unused library code)')
+    L += lines(d, CODE7[0], stamp, 'flight start: set the timer (unused library code)')
     L += lines(d, RECORD, REC_BYTES, "flight command record (Storm's qcb + LK+HK)")
     CORE.write_text('\n'.join(L) + '\n')
 

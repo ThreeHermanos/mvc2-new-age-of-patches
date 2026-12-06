@@ -7,7 +7,8 @@
                                              minus those that conflict with an earlier one;
                                              "none": no patches)
                                             a generated feature takes settings as
-                                            FEATURE.KEY=VALUE, e.g. stamina.ryu=40
+                                            FEATURE.KEY=VALUE, e.g. stamina.ryu=40 or
+                                            flight_time.frames=900
   python tools/mvc2.py features             list the features (patches/features.txt)
   python tools/mvc2.py check                check that every patch applies alone and none overlap
   python tools/mvc2.py selftest             check EDC/ECC code against the original disc
@@ -341,7 +342,8 @@ def cmd_check(_):
     feats, _, _, needs, conflicts, gens = load_features()  # every patch is in exactly one feature
     owner = {s: f for f, ss in feats.items() for s in ss}
     owner.update({'@' + g: f for f, g in gens.items()})
-    same = {'air_dash': 'magic_rom'}      # one generator, one table: a family together
+    same = {'air_dash': 'magic_rom',      # one generator, one table: a family together
+            'flight_time': 'flight'}      # flight_time rewrites a literal inside flight's code
     family = {s: same.get(f.split('.')[0], f.split('.')[0]) for s, f in owner.items()}
     orig = HDTrack(TRACKS[2])
     files = orig.files()

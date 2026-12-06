@@ -110,6 +110,12 @@ input[type=checkbox]{width:20px;height:20px;margin:0;flex:none;accent-color:var(
 .rbar{padding:0 16px 8px;font-size:14px;color:var(--dim);display:flex;gap:10px;align-items:center;flex-wrap:wrap}
 .vbar{gap:6px 16px}
 .vbar label{display:inline-flex;gap:6px;align-items:center;color:var(--ink);cursor:pointer}
+/* a number setting of a row (Flight's flight time): presets, then the value */
+.sbar{gap:6px 14px}
+.sbar .link.cur{color:var(--gold);text-decoration:none;font-weight:600}
+.sbar label{display:inline-flex;gap:6px;align-items:center}
+.sbar input{width:76px;background:#0b080d;border:1px solid var(--line);border-radius:6px;padding:3px 6px;text-align:right;font-variant-numeric:tabular-nums;color:var(--ink)}
+.sbar input:focus{outline:none;border-color:var(--gold)}
 .roster{margin:0 16px 12px;padding-top:12px;border-top:1px solid var(--line);white-space:normal}
 .rhd{display:flex;gap:16px;align-items:center;flex-wrap:wrap;font-size:14px;color:var(--dim);margin-bottom:10px}
 .rset{display:flex;flex-wrap:wrap;gap:6px 14px}
@@ -405,7 +411,7 @@ const M=/*M*/[
 "sys",
 "Gameplay",
 "Flight",
-"Give flight to characters who can't already fly. Quarter circle back + LK+HK starts flight, and the same command ends it.\n- Takeoff: like Sentinel's flight start. The character rises in their jump animation for 17 frames before they can steer. From the 9th frame on, pressing a button ends the takeoff early, so an attack can come out.\n- In flight: fly in any direction, using the character's falling animation (the steady loop at the end of a jump). Air attacks are unlimited. There's no time limit: flight lasts until the command is done again, the character is hit, or they do a move that rises or dives (below).\n- Moves that rise or dive end flight: a special, throw or hyper that moves the character up or down (Guile's flash kick, Zangief's spinning piledriver) ends flight, so it plays out as it would from a jump. Specials that don't (Ryu's fireball and hurricane kick) keep the character flying.\n- Flight cancels attacks: starting or ending flight interrupts an attack in progress. Ending flight drops the character straight into a fall.\n- The command doesn't also do a special that shares its motion (Ryu's hurricane kick) or a jumping HK.\n\nNot affected (they already fly): Doom, Iron Man, Magneto, Sentinel, Storm, War Machine. Dhalsim and M. Bison are left out because their own moves use the game's flight flag. Mega Man and Roll can't start it during Beat Plane.",
+"Give flight to characters who can't already fly. Quarter circle back + LK+HK starts flight, and the same command ends it.\n- Takeoff: like Sentinel's flight start. The character rises in their jump animation for 17 frames before they can steer. From the 9th frame on, pressing a button ends the takeoff early, so an attack can come out.\n- In flight: fly in any direction, using the character's falling animation (the steady loop at the end of a jump). Air attacks are unlimited. Flight lasts until the command is done again, the character is hit, they do a move that rises or dives (below), or time runs out.\n- Time limit: like Magneto's, 10 seconds (600 frames) by default, counted from takeoff. Air attacks don't pause it. When it runs out, the character drops straight into a fall, cutting off an air normal; a special, throw or hyper finishes first. The Flight time setting picks another length: Doom, Iron Man and War Machine fly for 8 seconds (480 frames), Magneto 10 (600), Storm and Sentinel 15 (900), or enter any number of frames from 1 to 32767 (60 frames = 1 second).\n- Moves that rise or dive end flight: a special, throw or hyper that moves the character up or down (Guile's flash kick, Zangief's spinning piledriver) ends flight, so it plays out as it would from a jump. Specials that don't (Ryu's fireball and hurricane kick) keep the character flying.\n- Flight cancels attacks: starting or ending flight interrupts an attack in progress. Ending flight drops the character straight into a fall.\n- The command doesn't also do a special that shares its motion (Ryu's hurricane kick) or a jumping HK.\n\nNot affected (they already fly): Doom, Iron Man, Magneto, Sentinel, Storm, War Machine. Dhalsim and M. Bison are left out because their own moves use the game's flight flag. Mega Man and Roll can't start it during Beat Plane.",
 "flight"
 ],
 [
@@ -456,11 +462,14 @@ const X=/*X*/{"damage_taken_cap": ["stamina"], "stamina": ["damage_taken_cap"]}/
 const G=/*G*/{"stamina": {"chars": [["akuma", "Akuma", 44], ["amingo", "Amingo", 32], ["anakaris", "Anakaris", 40], ["bb_hood", "B.B. Hood", 34], ["blackheart", "Blackheart", 28], ["bone_wolverine", "Bone Wolverine", 44], ["cable", "Cable", 32], ["cammy", "Cammy", 36], ["captain_america", "Captain America", 30], ["captain_commando", "Captain Commando", 32], ["charlie", "Charlie", 32], ["chun_li", "Chun-Li", 34], ["colossus", "Colossus", 26], ["cyclops", "Cyclops", 32], ["dan", "Dan", 36], ["dhalsim", "Dhalsim", 36], ["doom", "Doom", 30], ["felicia", "Felicia", 36], ["gambit", "Gambit", 32], ["guile", "Guile", 32], ["hayato", "Hayato", 34], ["hulk", "Hulk", 28], ["iceman", "Iceman", 36], ["iron_man", "Iron Man", 32], ["jill", "Jill", 34], ["jin", "Jin", 32], ["juggernaut", "Juggernaut", 28], ["ken", "Ken", 34], ["m_bison", "M. Bison", 32], ["magneto", "Magneto", 34], ["marrow", "Marrow", 38], ["mega_man", "Mega Man", 34], ["morrigan", "Morrigan", 38], ["omega_red", "Omega Red", 30], ["psylocke", "Psylocke", 36], ["rogue", "Rogue", 30], ["roll", "Roll", 44], ["ruby_heart", "Ruby Heart", 32], ["ryu", "Ryu", 32], ["sabretooth", "Sabretooth", 34], ["sakura", "Sakura", 32], ["sentinel", "Sentinel", 24], ["servbot", "Servbot", 44], ["shuma_gorath", "Shuma-Gorath", 36], ["silver_samurai", "Silver Samurai", 30], ["sonson", "SonSon", 38], ["spider_man", "Spider-Man", 40], ["spiral", "Spiral", 34], ["storm", "Storm", 34], ["strider", "Strider", 40], ["thanos", "Thanos", 30], ["tron", "Tron", 30], ["venom", "Venom", 32], ["war_machine", "War Machine", 32], ["wolverine", "Wolverine", 40], ["zangief", "Zangief", 28]], "min": 1, "max": 255, "presets": {"damage_taken_cap": [36, 32, 36, 34, 28, 36, 32, 36, 30, 32, 32, 34, 26, 32, 36, 36, 30, 36, 32, 32, 34, 28, 36, 32, 34, 32, 28, 34, 32, 34, 36, 34, 36, 30, 36, 30, 36, 32, 32, 34, 32, 24, 44, 36, 30, 36, 36, 34, 34, 36, 30, 30, 32, 32, 36, 28]}}}/*G*/;
 /* versions of one feature, picked by a setting on its row: feature -> {name, opts: [[feature id, option], ...]} */
 const V=/*V*/{"universal_cancel": {"name": "Buttons", "opts": [["universal_cancel", "LP+HK"], ["universal_cancel_pp", "LP+HK or LP+HP"]]}}/*V*/;
+/* a number setting of a row, built by a generated feature: row feature -> {feature, key, name, default,
+   min, max, presets: [[label, value], ...]}; a value other than the default adds feature.key=value */
+const S=/*S*/{"flight": {"feature": "flight_time", "key": "frames", "name": "Flight time", "default": 600, "min": 1, "max": 32767, "presets": [["Doom, Iron Man, War Machine", 480], ["Magneto", 600], ["Storm, Sentinel", 900]]}}/*S*/;
 
 const items=[
  ...P.map(([kind,type,name,problem,fix,cons,id])=>({page:'nap',kind,type,name,problem,fix,cons,id,summary:fix})),
  ...M.map(([kind,type,name,change,id])=>({page:'mm',kind,type,name,change,id,summary:change.split(/\n\s*\n/)[0]}))];
-items.forEach(it=>it.text=[it.type,it.name,it.problem,it.fix,it.cons,it.change,it.id,...(R[it.id]?R[it.id].chars.map(c=>c[1]):[]),...(G[it.id]?G[it.id].chars.map(c=>c[1]):[]),...(V[it.id]?V[it.id].opts.flat():[])].filter(Boolean).join('\n').toLowerCase());
+items.forEach(it=>it.text=[it.type,it.name,it.problem,it.fix,it.cons,it.change,it.id,...(R[it.id]?R[it.id].chars.map(c=>c[1]):[]),...(G[it.id]?G[it.id].chars.map(c=>c[1]):[]),...(V[it.id]?V[it.id].opts.flat():[]),...(S[it.id]?[S[it.id].name]:[])].filter(Boolean).join('\n').toLowerCase());
 const BYID=Object.fromEntries(items.map(i=>[i.id,i]));
 
 const $=id=>document.getElementById(id);
@@ -505,6 +514,11 @@ const editor=f=>{const g=G[f];return `<div class="roster" data-g="${esc(f)}"><di
 /* a row's version setting: vv[feature] = the feature id it builds */
 const vv=Object.fromEntries(Object.keys(V).map(f=>[f,V[f].opts[0][0]]));
 const vbar=f=>`<div class="rbar vbar" data-v="${esc(f)}"><span>${esc(V[f].name)}:</span>${V[f].opts.map(([id,t])=>`<label><input type="radio" name="v-${esc(f)}" value="${esc(id)}"><span>${esc(t)}</span></label>`).join('')}</div>`;
+/* a row's number setting: sv[feature] = its value (starts at the default) */
+const sv=Object.fromEntries(Object.keys(S).map(f=>[f,S[f].default]));
+const secs=v=>(v/60).toFixed(1).replace(/\.0$/,'')+' s';
+const sIds=f=>S[f]&&sv[f]!==S[f].default?[`${S[f].feature}.${S[f].key}=${sv[f]}`]:[];
+const sbar=f=>{const s=S[f];return `<div class="rbar sbar" data-s="${esc(f)}"><span>${esc(s.name)}:</span>${s.presets.map(([t,v])=>`<button type="button" class="link" data-sset="${v}">${esc(t)} (${secs(v)})</button>`).join('')}<label><input type="number" inputmode="numeric" min="${s.min}" max="${s.max}" step="1" data-sv value="${sv[f]}" aria-label="${esc(s.name)} in frames">frames</label><span class="ssec"></span></div>`};
 const clash=it=>{const c=(X[it.id]||[]).filter(x=>BYID[x]);return c.length?`<p class="clash">Can't be combined with ${c.map(x=>`<b>${esc(BYID[x].name)}</b> (${BYID[x].page==='nap'?'New Age of Patches':'Marvelous Mayhem'})`).join(', ')}. Checking one unchecks the other.</p>`:''};
 
 const visible=()=>{const words=st.q.toLowerCase().split(/\s+/).filter(Boolean);
@@ -517,13 +531,16 @@ const full=it=>it.page==='nap'
 const card=it=>{const rom=!!R[it.id],gen=!!G[it.id],gop=gOpen.has(it.id),xo=xOpen.has(it.id);return `<article class="card${xo||(gen&&gop)?' wide':''}${xo?' open':''}" data-f="${esc(it.id)}">
 <label><span class="hd"><span class="tag ${it.kind}">${esc(it.type)}</span><input type="checkbox" data-f="${esc(it.id)}" aria-label="${esc(it.name)}"></span>
 <h3>${esc(it.name)}</h3>${xo?'':`<p class="sum">${esc(plain(it.summary))}</p>`}</label>
-${xo?full(it):''}${clash(it)}${V[it.id]?vbar(it.id):''}${rom?(xo?roster(it.id):`<div class="rbar"><span class="rcount" data-r="${esc(it.id)}"></span></div>`):''}${gen?`<div class="rbar">${gop?'':`<span class="gcount" data-g="${esc(it.id)}"></span>`}<button type="button" class="link" data-gtoggle="${esc(it.id)}" aria-expanded="${gop}">${gop?'Hide values':'Set values'}</button></div>${gop?editor(it.id):''}`:''}
+${xo?full(it):''}${clash(it)}${V[it.id]?vbar(it.id):''}${S[it.id]?sbar(it.id):''}${rom?(xo?roster(it.id):`<div class="rbar"><span class="rcount" data-r="${esc(it.id)}"></span></div>`):''}${gen?`<div class="rbar">${gop?'':`<span class="gcount" data-g="${esc(it.id)}"></span>`}<button type="button" class="link" data-gtoggle="${esc(it.id)}" aria-expanded="${gop}">${gop?'Hide values':'Set values'}</button></div>${gop?editor(it.id):''}`:''}
 <div class="ft"><button type="button" class="link" data-x="${esc(it.id)}" aria-expanded="${xo}">${xo?'Collapse':'Expand'}</button></div></article>`};
 
-const command=()=>{const ids=ORDER.filter(i=>sel.has(i)).flatMap(i=>R[i]?rIds(i):G[i]?gIds(i):[V[i]?vv[i]:i]);return 'python tools/mvc2.py build '+(ids.length?ids.join(' '):'none')};
+const command=()=>{const ids=ORDER.filter(i=>sel.has(i)).flatMap(i=>[...(R[i]?rIds(i):G[i]?gIds(i):[V[i]?vv[i]:i]),...sIds(i)]);return 'python tools/mvc2.py build '+(ids.length?ids.join(' '):'none')};
 const sync=()=>{
 document.querySelectorAll('input[data-f]').forEach(b=>{const on=sel.has(b.dataset.f);b.checked=on;const box=b.closest('[data-f]:not(input)');if(box){box.classList.toggle('off',!on);box.classList.toggle('on',on)}});
 document.querySelectorAll('[data-v] input[type=radio]').forEach(b=>b.checked=vv[b.closest('[data-v]').dataset.v]===b.value);
+document.querySelectorAll('[data-s]').forEach(e=>{const f=e.dataset.s,v=sv[f],b=e.querySelector('input[data-sv]');
+if(document.activeElement!==b)b.value=v;e.querySelectorAll('[data-sset]').forEach(p=>{const on=+p.dataset.sset===v;p.classList.toggle('cur',on);p.setAttribute('aria-pressed',on)});
+e.querySelector('.ssec').textContent=secs(v)+(v===S[f].default?' (default)':'')});
 document.querySelectorAll('[data-r] input[data-c]').forEach(b=>b.checked=rc[b.closest('[data-r]').dataset.r].has(b.dataset.c));
 document.querySelectorAll('.rcount').forEach(e=>{const f=e.dataset.r;e.textContent=`${rc[f].size} of ${R[f].chars.length} characters`});
 document.querySelectorAll('.gcount').forEach(e=>{const f=e.dataset.g,n=changed(f).length;e.textContent=n?`${n} of ${G[f].chars.length} changed from the original`:'Original values'});
@@ -538,13 +555,14 @@ store.set(SKEY.last,snap());};
 const SKEY={last:'mvc2nap.last',pref:'mvc2nap.preferred'};
 const store={get:k=>{try{return JSON.parse(localStorage.getItem(k))}catch{return null}},
  set:(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v));return true}catch{return false}}};
-const snap=()=>({sel:[...sel],rc:Object.fromEntries(Object.entries(rc).map(([f,c])=>[f,[...c]])),vv:{...vv},gv:JSON.parse(JSON.stringify(gv))});
+const snap=()=>({sel:[...sel],rc:Object.fromEntries(Object.entries(rc).map(([f,c])=>[f,[...c]])),vv:{...vv},sv:{...sv},gv:JSON.parse(JSON.stringify(gv))});
 /* a saved selection may be from an older page: anything it names that no longer exists is skipped */
 const restore=s=>{if(!s||!Array.isArray(s.sel))return false;
 sel.clear();s.sel.filter(f=>BYID[f]).forEach(f=>sel.add(f));
 for(const f of [...sel])if(sel.has(f))(X[f]||[]).forEach(c=>sel.delete(c));
 for(const f in R){rc[f].clear();const keys=new Set(R[f].chars.map(c=>c[0]));((s.rc||{})[f]||[]).filter(c=>keys.has(c)).forEach(c=>rc[f].add(c))}
 for(const f in V){const o=(s.vv||{})[f];if(V[f].opts.some(x=>x[0]===o))vv[f]=o}
+for(const f in S){const v=(s.sv||{})[f];sv[f]=Number.isInteger(v)&&v>=S[f].min&&v<=S[f].max?v:S[f].default}
 for(const f in G){const g=G[f],src=(s.gv||{})[f]||{};g.chars.forEach(([k,,o])=>{const v=src[k];gv[f][k]=Number.isInteger(v)&&v>=g.min&&v<=g.max?v:o})}
 fromSel();return true};
 const flash=(b,t)=>{const was=b.dataset.t||(b.dataset.t=b.textContent);b.textContent=t;setTimeout(()=>b.textContent=was,1500)};
@@ -565,13 +583,17 @@ sync();};
 document.addEventListener('change',e=>{
 const vr=e.target.closest('[data-v] input[type=radio]');if(vr){const f=vr.closest('[data-v]').dataset.v;vv[f]=vr.value;add(f);fromSel();sync();return}
 const c=e.target.closest('[data-r] input[data-c]');if(c){const f=c.closest('[data-r]').dataset.r;c.checked?rc[f].add(c.dataset.c):rc[f].delete(c.dataset.c);rSync(f);sync();return}
+const sn=e.target.closest('input[data-sv]');if(sn){const f=sn.closest('[data-s]').dataset.s;if(String(sn.value)!==String(sv[f]))sn.value=sv[f];sync();return}
 const v=e.target.closest('input[data-gk]');if(v){const f=v.closest('[data-g]').dataset.g;if(String(v.value)!==String(gv[f][v.dataset.gk]))v.value=gv[f][v.dataset.gk];sync();return}
 const b=e.target.closest('input[data-f]');if(!b)return;b.checked?add(b.dataset.f):sel.delete(b.dataset.f);fromSel();sync()});
 /* typing a value: keep it if it is a whole number in range (the box snaps back to the kept value when left) */
+document.addEventListener('input',e=>{const sn=e.target.closest('input[data-sv]');if(sn){const f=sn.closest('[data-s]').dataset.s,s=S[f],t=sn.value.trim();
+if(/^\d+$/.test(t)&&+t>=s.min&&+t<=s.max){sv[f]=+t;add(f);fromSel()}sync();return}});
 document.addEventListener('input',e=>{const v=e.target.closest('input[data-gk]');if(!v)return;const f=v.closest('[data-g]').dataset.g,g=G[f],t=v.value.trim();
 if(/^\d+$/.test(t)&&+t>=g.min&&+t<=g.max){gv[f][v.dataset.gk]=+t;add(f);fromSel()}sync()});
 $('main').addEventListener('click',e=>{const r=e.target.closest('[data-rset]');
 if(r){const f=r.closest('[data-r]').dataset.r,w=r.dataset.rset;rc[f].clear();(w==='all'?R[f].chars.map(c=>c[0]):w==='rec'?R[f].rec:[]).forEach(c=>rc[f].add(c));rSync(f);sync();return}
+const ss=e.target.closest('[data-sset]');if(ss){const f=ss.closest('[data-s]').dataset.s;sv[f]=+ss.dataset.sset;add(f);fromSel();sync();return}
 const gt=e.target.closest('[data-gtoggle]');if(gt){const f=gt.dataset.gtoggle;gOpen.has(f)?gOpen.delete(f):gOpen.add(f);render();return}
 const gs=e.target.closest('[data-gset]');if(gs){const f=gs.closest('[data-g]').dataset.g,g=G[f],w=gs.dataset.gset;
 g.chars.forEach((c,i)=>gv[f][c[0]]=w==='orig'?c[2]:w.startsWith('p:')?g.presets[w.slice(2)][i]
