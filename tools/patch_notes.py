@@ -14,6 +14,8 @@ flight.* features are picked on the Magic ROM, 8-Way Air Dash and Flight rows,
 not rows of their own.
 Feature conflicts (/*X*/) and the settings of generated features such as stamina
 (/*G*/, from tools/<generator>.py page_data()) come from patches/features.txt.
+Features that are versions of one patch (VARIANTS, /*V*/) share a row: the row's
+setting picks which feature id goes into the build command.
 """
 import json, re, sys
 from pathlib import Path
@@ -50,14 +52,27 @@ for r in wb['Marvelous Mayhem'].iter_rows(min_row=5, values_only=True):
         kind = 'chr' if t.lower().startswith('char') else 'sys'
         mayhem.append([kind, t or ('Character' if kind == 'chr' else 'Gameplay'), n, ch, fid])
 
+# Versions of one feature shown as a setting of its row instead of rows of their own:
+# row feature id -> (setting name, [(feature id, option), ...]); the first option is
+# the row's own id. The versions are built alone, so they conflict with each other.
+VARIANTS = {
+    'universal_cancel': ('Buttons', [('universal_cancel', 'LP+HK'),
+                                     ('universal_cancel_pp', 'LP+HK or LP+HP')]),
+}
+
 feats, default, order, needs, conflicts, gens = load_features()
 ids = [r[-1] for r in rows] + [r[-1] for r in mayhem]
+vids = {v for f, (_, opts) in VARIANTS.items() for v, _ in opts[1:]}
 problems = [f'"{r[2]}" has no feature id' for r in rows if not r[-1]]
 problems += [f'"{r[2]}" has no feature id' for r in mayhem if not r[-1]]
 problems += [f'unknown feature id {i} (not in patches/features.txt)' for i in ids if i and i not in feats]
 problems += [f'feature id {i} is on more than one row' for i in sorted(set(ids)) if i and ids.count(i) > 1]
 problems += [f'{i} has no row on either page' for i in order
-             if i not in ids and not i.startswith(('magic_rom.', 'air_dash.', 'flight.'))]
+             if i not in ids and i not in vids and not i.startswith(('magic_rom.', 'air_dash.', 'flight.'))]
+problems += [f'variant {v} of {f}: not in patches/features.txt' for f, (_, opts) in VARIANTS.items()
+             for v, _ in opts if v not in feats]
+problems += [f'{f}: its first option must be its own id' for f, (_, opts) in VARIANTS.items() if opts[0][0] != f]
+problems += [f'{f} has no row for its {name} setting' for f, (name, _) in VARIANTS.items() if f not in ids]
 problems += [f'{r[-1]} is a [base] feature but sits on the Marvelous Mayhem sheet'
              for r in mayhem if r[-1] in default]
 problems += [f'{r[-1]} is not a [base] feature but sits on the Patches sheet'
@@ -86,8 +101,10 @@ for f, tool in (('magic_rom', 'magic_rom_gen'), ('air_dash', 'magic_rom_gen'), (
     if problems:
         sys.exit(f'run python tools/{tool}.py:\n  ' + '\n  '.join(problems))
 
-# Conflicting features: the page unchecks one when the other is checked.
-conf = {f: sorted(c) for f, c in conflicts.items() if c}
+# Conflicting features: the page unchecks one when the other is checked. Versions of
+# one row are picked by its setting, so they're left out.
+conf = {f: sorted(c - vids) for f, c in conflicts.items() if f not in vids and c - vids}
+var = {f: {'name': name, 'opts': [list(o) for o in opts]} for f, (name, opts) in VARIANTS.items()}
 # Generated features with a settings editor on the page; presets = the values the
 # patches of conflicting features write (e.g. damage_taken_cap's 112% cap).
 gen = {}
@@ -98,8 +115,8 @@ for fid, g in gens.items():
                                   for c in sorted(conflicts[fid])})
 
 src = html.read_text(encoding='utf-8')
-for mark, data in (('P', rows), ('M', mayhem), ('R', rom), ('X', conf), ('G', gen)):
-    new = f'/*{mark}*/' + json.dumps(data, ensure_ascii=False, indent=None if mark in 'RXG' else 0) + f'/*{mark}*/'
+for mark, data in (('P', rows), ('M', mayhem), ('R', rom), ('X', conf), ('G', gen), ('V', var)):
+    new = f'/*{mark}*/' + json.dumps(data, ensure_ascii=False, indent=None if mark in 'RXGV' else 0) + f'/*{mark}*/'
     pat = re.escape(f'/*{mark}*/') + r'.*?' + re.escape(f'/*{mark}*/')
     src, k = re.subn(pat, lambda m: new, src, flags=re.S)
     if k != 1:
