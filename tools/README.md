@@ -8,6 +8,7 @@
 | `gdrom.py` | Reads and writes the GD-ROM image (used by `mvc2.py`) | — |
 | `stamina.py` | Makes the edits for the `stamina` feature (`stamina.ryu=40` …); run through `mvc2.py build` | — |
 | `flight_time.py` | Makes the edit for the `flight_time` feature (`flight_time.frames=900`: how long flight lasts); run through `mvc2.py build` | — |
+| `caves.py` | The free space in `1ST_READ.BIN` for new code, and the linker the build uses to place the features' code there (see [patches/README.md](../patches/README.md#new-code-pieces)); `python tools/caves.py` shows the space | — |
 
 You only ever run `mvc2.py`. See the main [README](../README.md).
 
@@ -18,11 +19,14 @@ You only ever run `mvc2.py`. See the main [README](../README.md).
 | `magic_rom_gen.py` | Writes `patches/air_dash.patch`, `patches/air_dash/*.patch` (8-way air dash), `patches/magic_rom.patch`, `patches/magic_rom/*.patch` (Magic ROM, which needs the air dash) and their block in `patches/features.txt` | `game/` (extracted files) |
 | `flight.py` | The same for flight: `patches/flight.patch`, `patches/flight/*.patch` | `game/` |
 | `parry.py` | Writes `patches/parry.patch` (Parry, beta) | `game/` |
+| `universal_cancel.py` | Writes `patches/universal_cancel.patch` and `patches/universal_cancel_pp.patch` (the LP+HP version) | `game/` |
 | `patch_notes.py` | Rebuilds the tables in `patch_notes.html` from `patch_notes.xlsx` | `openpyxl` |
 
 The generated patches are committed, so players never run the generators. Before
 running one, extract the disc files with `python tools/mvc2.py extract` (writes
-`game/`, which git ignores). Edit the generator, not the patches it writes.
+`game/`, which git ignores). Edit the generator, not the patches it writes. New
+code goes in pieces, which the build places in free space (`caves.py`), not at
+addresses picked by hand.
 
 ## For research (reverse engineering)
 

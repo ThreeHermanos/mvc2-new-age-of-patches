@@ -83,6 +83,7 @@ python tools/mvc2.py list       # list the files on the disc
 | `unknown feature(s): ...` | Check the spelling against `python tools/mvc2.py features`. |
 | `these features can't be built together` | Leave one of the named pair out. |
 | `only a generated feature takes settings` | Only `stamina` and `flight_time` take `=` values; remove the `=...` from the other feature. |
+| `not enough free space for piece ...` | The Marvelous Mayhem features you picked add more new code than fits in the game's free space. The message lists how much each one takes; leave one out. |
 
 For errors about the disc itself, see
 [Troubleshooting](../README.md#troubleshooting) in the main README.

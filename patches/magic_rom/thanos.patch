@@ -2,7 +2,7 @@
 # Needs patches/magic_rom.patch and patches/air_dash/thanos.patch (the build adds
 # them). See those files for how it works.
 file /1ST_READ.BIN
-8C1207E4  20 00 -> 2f 7f   # table entry: down+LK record 15 -> 127 (on top of the air dash entry)
+air_dash.table+6C  20 00 -> 2f 7f   # table entry: down+LK record 15 -> 127 (on top of the air dash entry)
 file /PL36_DAT.BIN
 000F5124  00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 -> 04 00 02 10 01 0a 0e 00 1a 02 60 00 04 09 00 14 4b ad 04 00 00 00 00 00 00 00 00 00   # record 127 = j.LK (record 15) with Magneto's d+LK knockback, hitstun 14
 000F44B2  0c -> 14   # j.MP (record 13) hitstun 12 -> 20

@@ -3,10 +3,10 @@
   python tools/mvc2.py build flight flight_time.frames=900
 
 How long Flight (tools/flight.py) lasts, in frames. Without this feature it is
-Magneto's 600. The flight start sets the timer from one 16-bit literal (KDUR in
-flight.py's code_stamp), which this feature rewrites; it needs flight.core, whose
-patch puts that literal there. The timer counts down with a 16-bit dt, so 1 to
-32767 frames.
+Magneto's 600. The flight start sets the timer from one 16-bit literal (label
+flight.stamp:duration in flight's piece flight.stamp), which this feature
+rewrites; it needs flight.core, whose patch puts that literal there. The timer
+counts down with a 16-bit dt, so 1 to 32767 frames.
 
 Frames are game frames, the unit the game's own flight timers count in, so a
 length lasts as long as a flyer's with the same number at any game speed. At
@@ -31,7 +31,7 @@ KEY = 'frames'
 MIN, MAX = 1, 32767
 FPS = 75                                       # game frames a real second at turbo speed (see above)
 PRESETS = [['Doom, Iron Man, War Machine', 480], ['Magneto', 600], ['Storm, Sentinel', 900]]
-ADDR = flight.code_stamp()[1]['KDUR']          # the literal flight start loads
+ADDR = flight.Sym('flight.stamp:duration')   # the literal flight start loads (in flight's piece)
 
 
 def edits(params):
@@ -51,7 +51,7 @@ def edits(params):
         sys.exit(f'flight_time.{KEY}={v}: must be {MIN} to {MAX} frames (about 75 a second at turbo speed)')
     if v == flight.DURATION:
         return []
-    return [(flight.FILE, ADDR - flight.LOAD, struct.pack('<H', flight.DURATION), struct.pack('<H', v),
+    return [(flight.FILE, ADDR, struct.pack('<H', flight.DURATION), struct.pack('<H', v),
              f'flight_time.{KEY}={v} (about {v / FPS:.1f} s at turbo speed; Magneto {flight.DURATION})')]
 
 

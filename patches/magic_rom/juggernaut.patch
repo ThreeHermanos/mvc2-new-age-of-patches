@@ -2,7 +2,7 @@
 # Needs patches/magic_rom.patch and patches/air_dash/juggernaut.patch (the build adds
 # them). See those files for how it works.
 file /1ST_READ.BIN
-8C1207CA  20 00 -> 2f 7f   # table entry: down+LK record 15 -> 127 (on top of the air dash entry)
+air_dash.table+52  20 00 -> 2f 7f   # table entry: down+LK record 15 -> 127 (on top of the air dash entry)
 file /PL29_DAT.BIN
 00133CE4  00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 -> 05 00 02 10 01 0b 0e 00 1a 02 60 00 04 09 00 14 6a d8 00 00 00 00 00 00 00 00 00 00   # record 127 = j.LK (record 15) with Magneto's d+LK knockback, hitstun 14
 00133072  10 -> 14   # j.MP (record 13) hitstun 16 -> 20

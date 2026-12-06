@@ -74,6 +74,8 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from magic_rom_gen import Asm  # noqa: E402
+import caves  # noqa: E402
+from caves import Sym  # noqa: E402
 
 ROOT = Path(__file__).resolve().parent.parent
 
@@ -117,37 +119,82 @@ CODE = {                           # unused library code
 BLOCKS = {**STRINGS, **CODE}
 
 
+class _Seen(dict):
+    """Labels, remembering which ones an instruction looked up."""
+
+    def __getitem__(self, k):
+        self.seen.append(k)
+        return dict.__getitem__(self, k)
+
+
 class Frags(Asm):
-    """Asm over several separate blocks: org() starts the next one."""
+    """Asm over several separate blocks, each a piece (parry.<block>) the build
+    places on its own: org() starts the next one. A .long of a label and a bra to a
+    label in another block are left as holes (self.relocs[block]); any other
+    PC-relative use of another block's label is an error."""
 
     def org(self, name):
         self.items.append(('org', name))
 
     def bra(self, l):
-        self.f(lambda pc, L: 0xA000 | (((L[l] - pc - 4) // 2) & 0xFFF))
+        self.items.append(('br', 'bra', l))
+
+    def bt(self, l):
+        self.items.append(('br', 'bt', l))
+
+    def bf(self, l):
+        self.items.append(('br', 'bf', l))
+
+    def sym(self, l):
+        b = self.block_of[l]
+        return Sym('parry.' + b, self.labels[l] - BLOCKS[b][0])
 
     def build(self):
+        self.block_of = {}
         for pass_ in (0, 1):
-            pc, out, cur = None, {}, None
+            pc, out, cur, self.relocs = None, {}, None, {}
             for it in self.items:
                 if it[0] == 'org':
                     cur = it[1]
                     pc = BLOCKS[cur][0]
-                    out[cur] = bytearray()
+                    out[cur], self.relocs[cur] = bytearray(), []
                 elif it[0] == 'label':
                     self.labels[it[1]] = pc
+                    self.block_of[it[1]] = cur
                 elif it[0] == 'align':
                     while pc % 4:
                         out[cur] += b'\x09\x00'
                         pc += 2
                 elif it[0] == 'long':
                     v = it[1]
-                    if isinstance(v, str):
-                        v = self.labels.get(v, 0)
+                    if isinstance(v, str):                 # a label's address
+                        v = self.sym(v) if pass_ else 0
+                    if isinstance(v, Sym):
+                        self.relocs[cur].append((pc - BLOCKS[cur][0], 'abs', v))
+                        v = 0
                     out[cur] += struct.pack('<I', v)
                     pc += 4
+                elif it[0] == 'br':
+                    kind, l, word = it[1], it[2], 0
+                    if pass_ and self.block_of[l] != cur:  # to another piece
+                        self.relocs[cur].append((pc - BLOCKS[cur][0], kind, self.sym(l)))
+                    elif pass_:
+                        op, bits = caves.BRANCH[kind]
+                        d = (self.labels[l] - pc - 4) // 2
+                        assert -(1 << bits - 1) <= d < (1 << bits - 1), (cur, l)
+                        word = op | d & ((1 << bits) - 1)
+                    out[cur] += struct.pack('<H', word)
+                    pc += 2
                 else:
-                    word = it[1] if it[0] == 'w' else (it[1](pc, self.labels) if pass_ else 0)
+                    word = 0
+                    if it[0] == 'w':
+                        word = it[1]
+                    elif pass_:
+                        seen = _Seen(self.labels)
+                        seen.seen = []
+                        word = it[1](pc, seen)
+                        far = [k for k in seen.seen if self.block_of.get(k) != cur]
+                        assert not far, f'{cur}: PC-relative use of {far} in another block'
                     out[cur] += struct.pack('<H', word)
                     pc += 2
         return {k: bytes(v) for k, v in out.items()}
@@ -197,15 +244,15 @@ def code_tick():
     a.word('K34E', 0x34E)
     a.word('K1A0', 0x1A0)
     a.word('K1DE', 0x1DE)
-    a.long('TBL', (table - (CHARS >> 9)) & 0xFFFFFFFF)
+    a.long('TBL', Sym('parry.table', -(CHARS >> 9)))
     a.long('GATE', GATE)
-    a.long('TO_N', BLOCKS['N'][0])
+    a.long('TO_N', Sym('parry.N'))
     code = a.build()
-    assert TICK[0] + len(code) <= TICK[1], f'tick: {len(code)} bytes'
     for k in range(6):
         i = ((CHARS + k * 0x5A4) >> 9) - (CHARS >> 9)
         assert 0 <= i and i + 1 < TABLE_SIZE
-    return code, a.labels['tick'], table
+    assert a.labels['tick'] == TICK[0]
+    return code, a.relocs
 
 
 def code_parry():
@@ -273,7 +320,7 @@ def code_parry():
     a.bra('P4')
     a.w(0xE300 | LOCK)               # mov #23,r3            live: above this
     a.word('K1BC', 0x1BC)
-    a.long('TBL', 'TBLV')
+    a.long('TBL', Sym('parry.table', -(CHARS >> 9)))
 
     a.org('P4')
     a.label('P4')
@@ -401,19 +448,6 @@ def code_parry():
     return a
 
 
-def hx(b):
-    return ' '.join(f'{x:02x}' for x in b)
-
-
-def lines(d, addr, new, note):
-    out = []
-    for k in range(0, len(new), 16):
-        a, chunk = addr + k, new[k:k + 16]
-        old = d[a - LOAD:a - LOAD + len(chunk)]
-        out.append(f'{a:08X}  {hx(old)} -> {hx(chunk)}' + (f'   # {note}' if k == 0 else ''))
-    return out
-
-
 HEADER = """# Parry (Marvelous Mayhem). Generated by tools/parry.py; edit that, not this file.
 #
 # Street Fighter III's parry: tap forward just before a hit to parry a mid or an
@@ -428,33 +462,34 @@ def main():
     d = (ROOT / 'game' / '1ST_READ.BIN').read_bytes()
     assert struct.unpack_from('<I', d, TICK_LIT - LOAD)[0] == GATE
     assert struct.unpack_from('<I', d, HIT_LIT - LOAD)[0] == GROUND
-    tick, tick_at, table = code_tick()
+    tick, tick_relocs = code_tick()
     a = code_parry()
-    a.labels['TBLV'] = (table - (CHARS >> 9)) & 0xFFFFFFFF
     frags = a.build()
+    assert a.labels['parry'] == BLOCKS['P1'][0]
     for k, b in frags.items():
         s, e = BLOCKS[k]
-        assert s + len(b) <= e, f'{k}: {len(b)} of {e - s} bytes'
         if k in STRINGS:
             assert all(c >= 0x20 or c in (0, 10) for c in d[s - LOAD:e - LOAD]), k
     L = HEADER.splitlines() + ['', 'file ' + FILE]
-    L += lines(d, TICK_LIT, struct.pack('<I', tick_at),
-               'frame routine: move-check gate -> tap timers, then the gate')
-    L += lines(d, HIT_LIT, struct.pack('<I', a.labels['parry']),
-               'hit routine: on the ground? -> the same, then the parry check')
-    L += lines(d, TICK[0], tick, 'tap timers (unused library code)')
-    L += lines(d, table, bytes(TABLE_SIZE), 'tap timers (unused library code)')
-    notes = {'P1': 'parry: ground call, hitstun and back checks ("syHw Ver" string)',
-             'P2': 'parry: free action check ("pd Ver" string)',
-             'P3': 'parry: unguardable, height, timers ("pdLcd Ver" string)',
-             'P4': 'parry: tap checks and the parry ("bu Ver" string)',
-             'N': 'parry: out of the guard pose, buffered presses, move checks (unused library code)',
-             'S': 'parry: attacker frozen longer, flash, sound (unused library code)'}
+    L.append(caves.edit_line(TICK_LIT, d[TICK_LIT - LOAD:TICK_LIT - LOAD + 4], '{parry.tick}',
+                             'frame routine: move-check gate -> tap timers, then the gate'))
+    L.append(caves.edit_line(HIT_LIT, d[HIT_LIT - LOAD:HIT_LIT - LOAD + 4], '{parry.P1}',
+                             'hit routine: on the ground? -> the same, then the parry check'))
+    L += ['', '# The code and the tap timers: pieces the build places in free space (tools/caves.py).']
+    L += caves.piece_lines('parry.tick', tick, tick_relocs, at=TICK[0], note='tap timers, then the gate')
+    L += caves.piece_lines('parry.table', bytes(TABLE_SIZE), at=TABLE[0],
+                           note='tap timers: a forward and a down byte per character')
+    notes = {'P1': 'parry: ground call, hitstun and back checks',
+             'P2': 'parry: free action check',
+             'P3': 'parry: unguardable, height, timers',
+             'P4': 'parry: tap checks and the parry',
+             'N': 'parry: out of the guard pose, buffered presses, move checks',
+             'S': 'parry: attacker frozen longer, flash, sound'}
     for k, b in frags.items():
-        L += lines(d, BLOCKS[k][0], b, notes[k])
+        L += caves.piece_lines('parry.' + k, b, a.relocs[k], at=BLOCKS[k][0], note=notes[k])
     out.write_text('\n'.join(L) + '\n')
-    print(f'wrote {out}: tick {len(tick)} of {TICK[1] - TICK[0]}, table {TABLE_SIZE} of {TABLE[1] - TABLE[0]}; '
-          + ', '.join(f'{k} {len(b)} of {BLOCKS[k][1] - BLOCKS[k][0]}' for k, b in frags.items()))
+    print(f'wrote {out}: tick {len(tick)}, table {TABLE_SIZE}, '
+          + ', '.join(f'{k} {len(b)}' for k, b in frags.items()) + ' bytes')
 
 
 if __name__ == '__main__':

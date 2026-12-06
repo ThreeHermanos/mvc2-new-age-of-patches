@@ -2,7 +2,7 @@
 # Needs patches/magic_rom.patch and patches/air_dash/charlie.patch (the build adds
 # them). See those files for how it works.
 file /1ST_READ.BIN
-8C1207BA  20 00 -> 35 7f   # table entry: down+LK record 21 -> 127 (on top of the air dash entry)
+air_dash.table+42  20 00 -> 35 7f   # table entry: down+LK record 21 -> 127 (on top of the air dash entry)
 file /PL21_DAT.BIN
 000737E4  00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 -> 04 00 02 10 01 0a 0e 00 1a 02 60 00 04 09 00 14 27 00 04 00 00 00 00 00 00 00 00 00   # record 127 = own d+LK (record 21) with Magneto's d+LK knockback, hitstun 14
 00072B72  10 -> 14   # j.MP (record 13) hitstun 16 -> 20

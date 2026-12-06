@@ -16,4 +16,4 @@
 
 file /1ST_READ.BIN
 # B3. selector call -> dlk (two nops dropped; mov.l @(2,PC),r2 / jsr @r2 / mov r14,r4 / bra +4 / nop / .long)
-8C052CB2  d3 60 09 00 14 e5 e5 80 0d b2 e3 64 d3 60 09 00 e7 80 e6 80 66 90 d5 0e 02 70 d5 0e 63 90 ee 03 32 52 0b 42 e3 64 -> d3 60 14 e5 e5 80 0e b2 e3 64 d3 60 e7 80 e6 80 68 90 d5 0e 02 70 d5 0e 02 d2 0b 42 e3 64 02 a0 09 00 0c 07 12 8c
+8C052CB2  d3 60 09 00 14 e5 e5 80 0d b2 e3 64 d3 60 09 00 e7 80 e6 80 66 90 d5 0e 02 70 d5 0e 63 90 ee 03 32 52 0b 42 e3 64 -> d3 60 14 e5 e5 80 0e b2 e3 64 d3 60 e7 80 e6 80 68 90 d5 0e 02 70 d5 0e 02 d2 0b 42 e3 64 02 a0 09 00 {air_dash.code:dlk}

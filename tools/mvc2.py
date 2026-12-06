@@ -9,6 +9,9 @@
                                             a generated feature takes settings as
                                             FEATURE.KEY=VALUE, e.g. stamina.ryu=40 or
                                             flight_time.frames=900
+                                            --pack: place the features' new code anew
+                                            instead of at its tested addresses
+                                            (tools/caves.py), e.g. to test the linker
   python tools/mvc2.py features             list the features (patches/features.txt)
   python tools/mvc2.py check                check that every patch applies alone and none overlap
   python tools/mvc2.py selftest             check EDC/ECC code against the original disc
@@ -22,11 +25,12 @@ Inputs for build:
                     tools/<name>.py generates a feature's edits (@name)
   mods/<disc path>  whole-file replacements, e.g. mods/SELTEX.BIN (same size only)
 """
-import hashlib, os, shutil, sys
+import hashlib, os, re, shutil, sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from gdrom import HDTrack, fix_mode1_sector, SECTOR  # noqa: E402
+import caves  # noqa: E402
 
 ROOT = Path(__file__).resolve().parent.parent
 NAME = 'Marvel vs. Capcom 2 (USA)'
@@ -64,36 +68,110 @@ def cmd_extract(names):
     print(f'extracted {len(want)} file(s) to {GAME}')
 
 
-def parse_patch(path):
-    """Patch file format (one per line, '#' comments):
+TOKEN = re.compile(r'\{[^}]*\}|[0-9A-Fa-f]{2}|\S+')
+
+
+def parse_bytes(text, where):
+    """Hex bytes, with {name}, {name+N} (4-byte address) and {bra name} / {bt name} /
+    ... (2-byte branch) holes -> bytes, or a caves.Tmpl if there are holes."""
+    t = caves.Tmpl()
+    for tok in TOKEN.findall(text):
+        if tok.startswith('{'):
+            kind, _, rest = tok[1:-1].strip().partition(' ')
+            if kind in caves.BRANCH:
+                t.add((kind, caves.parse_sym(rest)))
+            else:
+                t.add(('abs', caves.parse_sym(tok[1:-1])))
+        elif len(tok) == 2:
+            t.add(bytes.fromhex(tok))
+        else:
+            sys.exit(f'{where}: "{tok}" is not a hex byte or a {{name}}')
+    plain = t.plain()
+    return plain if plain is not None else t
+
+
+def read_patch(path):
+    """A patch file -> (edits, pieces). Format (one per line, '#' comments):
          file /1ST_READ.BIN
          <address or offset> <original hex bytes> -> <new hex bytes>
          <offset> -- -> <new hex bytes>      append at the end of the file
-       Addresses >= the file's load address are converted to file offsets."""
-    entries, cur = [], None
+         <piece name>[+N] <original> -> <new>  an edit inside a piece
+         piece <name> [@<address>]           a piece (tools/caves.py), then its
+         label <name>:<label> +<offset>      labels and its bytes, as
+         +<offset>  <hex bytes>              lines of offset + bytes
+       New bytes may hold {name} holes (tools/caves.py). Addresses >= the file's
+       load address are converted to file offsets. An edit is (file, offset or
+       caves.Sym, original bytes or None, new bytes or caves.Tmpl, where)."""
+    edits, pieces, cur, pc = [], [], None, None
     for n, line in enumerate(path.read_text().splitlines(), 1):
+        where = f'{path.name}:{n}'
         line = line.split('#', 1)[0].strip()
         if not line:
             continue
         if line.lower().startswith('file '):
-            cur = '/' + line[5:].strip().lstrip('/').upper()
+            cur, pc = '/' + line[5:].strip().lstrip('/').upper(), None
             continue
         if cur is None:
-            sys.exit(f'{path.name}:{n}: "file" line needed first')
+            sys.exit(f'{where}: "file" line needed first')
+        if line.startswith('piece '):
+            f = line.split()
+            at = None
+            if len(f) == 3 and f[2].startswith('@'):
+                at = int(f[2][1:], 16)
+            elif len(f) != 2:
+                sys.exit(f'{where}: expected "piece <name> [@<address>]"')
+            if cur != caves.FILE:
+                sys.exit(f'{where}: pieces go in {caves.FILE}')
+            pc = caves.Piece(f[1], caves.Tmpl(), at=at, where=where)
+            pc.file = cur
+            pieces.append(pc)
+            continue
+        if line.startswith('label '):
+            f = line.split()
+            if pc is None or len(f) != 3 or not f[2].startswith('+') or not f[1].startswith(pc.name + ':'):
+                sys.exit(f'{where}: expected "label {pc.name if pc else "<piece>"}:<label> +<offset>" '
+                         'inside a piece')
+            pc.labels[f[1]] = int(f[2][1:], 16)
+            continue
+        if line.startswith('+'):
+            if pc is None:
+                sys.exit(f'{where}: piece bytes outside a piece')
+            off, _, rest = line[1:].partition(' ')
+            if int(off, 16) != len(pc.data):
+                sys.exit(f'{where}: offset +{off} but the piece has {len(pc.data):#x} bytes so far')
+            b = parse_bytes(rest, where)
+            for part in (b.parts if isinstance(b, caves.Tmpl) else [b]):
+                pc.data.add(part)
+            continue
+        pc = None
         try:
             addr, rest = line.split(None, 1)
             o_txt, n_txt = rest.split('->')
             append = o_txt.strip() == '--'
             orig = None if append else bytes.fromhex(o_txt)
-            new = bytes.fromhex(n_txt)
         except ValueError:
-            sys.exit(f'{path.name}:{n}: expected "<addr> <orig hex> -> <new hex>"')
+            sys.exit(f'{where}: expected "<addr> <orig hex> -> <new hex>"')
+        new = parse_bytes(n_txt, where)
         if not append and len(orig) != len(new):
-            sys.exit(f'{path.name}:{n}: original and new are different lengths')
-        a = int(addr, 16)
-        off = a - LOAD_ADDR.get(cur, 0) if a >= LOAD_ADDR.get(cur, 1 << 40) else a
-        entries.append((cur, off, orig, new, f'{path.name}:{n}'))
-    return entries
+            sys.exit(f'{where}: original and new are different lengths')
+        try:
+            a = int(addr, 16)
+            off = a - LOAD_ADDR.get(cur, 0) if a >= LOAD_ADDR.get(cur, 1 << 40) else a
+        except ValueError:
+            off = caves.parse_sym(addr)       # inside a piece
+            if append or cur != caves.FILE:
+                sys.exit(f'{where}: {addr}: an edit inside a piece must change bytes of {caves.FILE}')
+        edits.append((cur, off, orig, new, where))
+    return edits, pieces
+
+
+def parse_patch(path):
+    """The edits of a patch file (see read_patch) that have plain addresses and bytes.
+    Exits on a patch with pieces or {name} holes: those need the linker (build)."""
+    edits, pieces = read_patch(path)
+    if pieces or any(not isinstance(e[1], int) or not isinstance(e[3], bytes) for e in edits):
+        sys.exit(f'{path.name}: has pieces or {{name}} holes; read it with read_patch')
+    return edits
 
 
 def patch_files():
@@ -220,9 +298,134 @@ def copy_if_needed(src, dst):
     return True
 
 
+class BuildError(Exception):
+    pass
+
+
+def compose(F, chosen, settings, orig, files, mods=None, log=print, read=None, pack=False):
+    """The chosen features' patches, generated edits and pieces applied to the
+    original disc's files -> ({path: bytearray} of the touched files,
+    {piece name: address}, [pieces]). Raises BuildError. pack: ignore the pieces'
+    @addresses and pack them all (tools/caves.py)."""
+    feats, _, order, needs, _, gens = F
+    read = read or (lambda p: orig.read_file(*files[p]))
+    owner = {s: f for f, ss in feats.items() for s in ss}
+    patches = []
+    for st in patch_order({s for f in chosen for s in feats[f]}, feats, needs):
+        edits, ps = read_patch(PATCHES / f'{st}.patch')
+        for pc in ps:
+            pc.feature = owner[st]
+        patches.append((f'{st}.patch', edits, ps))
+    generated = [(f'{f} (tools/{gens[f]}.py)', generator(gens[f]).edits(settings.get(f, {})))
+                 for f in order if f in chosen and f in gens]
+    pieces = [pc for _, _, ps in patches for pc in ps]
+    if pack:
+        for pc in pieces:
+            pc.at = None
+    new_files = {p: bytearray(b) for p, b in (mods or {}).items()}
+
+    def buf(p):
+        if p not in files:
+            raise BuildError(f'{p} is not a file on the disc')
+        if p not in new_files:
+            new_files[p] = bytearray(read(p))
+        return new_files[p]
+
+    placed, mats = {}, {}
+    if pieces:
+        bad = caves.check_disc(read(caves.FILE))
+        if bad:
+            raise BuildError(f'{caves.FILE}: the free ranges {", ".join(bad)} (tools/caves.py) do not '
+                             'hold the original disc\'s bytes: is this the right disc?')
+        try:
+            placed = caves.link(pieces)
+        except caves.LinkError as e:
+            raise BuildError(str(e) + '\n' + space_text(pieces))
+    syms = caves.symbols(pieces, placed)
+    addr_of = caves.resolver(syms)
+    try:
+        for pc in pieces:
+            mats[pc.name] = bytearray(pc.data.resolve(addr_of, placed[pc.name]))
+    except caves.LinkError as e:
+        raise BuildError(f'{pc.where}: {e}')
+    load = LOAD_ADDR[caves.FILE]
+    spans = sorted((placed[pc.name], placed[pc.name] + len(pc), pc.name) for pc in pieces)
+
+    def apply(p, off, o, n, where):
+        try:
+            if isinstance(off, caves.Sym):
+                at = addr_of(off)
+                hit = [x for x in spans if x[0] <= at and at + len(n) <= x[1]]
+                if not hit:
+                    raise BuildError(f'{where}: {off.text()} ({len(n)} bytes) is not inside one piece')
+                b, k = mats[hit[0][2]], at - hit[0][0]
+            else:
+                b, k, at = buf(p), off, off + LOAD_ADDR.get(p, 0)
+                if p == caves.FILE and o is not None and any(
+                        a < at + len(o) and at < e for a, e in caves.free_ranges()):
+                    raise BuildError(f'{where}: writes into free space (tools/caves.py) at {at:08X}; '
+                                     'put new code in a piece instead')
+            if isinstance(n, caves.Tmpl):
+                n = n.resolve(addr_of, at)
+        except caves.LinkError as e:
+            raise BuildError(f'{where}: {e}')
+        if o is None:                           # '--': append at the end of the file
+            if k != len(b):
+                raise BuildError(f'{where}: append offset {k:#x} is not the end of {p} ({len(b):#x})')
+            b += n
+            log(f'  {where}: {p} +{k:#x}: appended {len(n)} byte(s)')
+            return
+        if b[k:k + len(o)] != o:
+            raise BuildError(f'{where}: original bytes do not match at '
+                             + (f'{off.text()}' if isinstance(off, caves.Sym) else f'offset {k:#x}')
+                             + f' (found {b[k:k + len(o)].hex()})')
+        b[k:k + len(n)] = n
+        log(f'  {where}: ' + (f'{off.text()} ({at:08X})' if isinstance(off, caves.Sym) else f'{p} +{k:#x}')
+            + f': {o.hex()} -> {n.hex()}')
+
+    for name, edits, ps in patches:
+        for e in edits:
+            apply(*e)
+        for pc in ps:
+            log(f'  {pc.where}: piece {pc.name}: {len(pc)} bytes at {placed[pc.name]:08X}')
+        log(f'applied {name}')
+    for name, entries in generated:
+        for e in entries:
+            apply(*e)
+        log(f'applied {name}')
+    if pieces:
+        b = buf(caves.FILE)
+        for a, e, name in spans:
+            b[a - load:e - load] = mats[name]
+    return new_files, placed, pieces
+
+
+def space_text(pieces):
+    """How much free space each feature's pieces take."""
+    by = {}
+    for pc in pieces:
+        by[getattr(pc, 'feature', '?')] = by.get(getattr(pc, 'feature', '?'), 0) + len(pc)
+    total = sum(b - a for a, b in caves.free_ranges())
+    L = [f'free space: {sum(by.values())} of {total} bytes used by these features']
+    L += [f'  {n:6d}  {f}' for f, n in sorted(by.items(), key=lambda x: -x[1])]
+    return '\n'.join(L)
+
+
+def layout_text(placed, pieces):
+    L = ['# Where this build put the features\' new code (tools/caves.py).', '']
+    for pc in sorted(pieces, key=lambda p: placed[p.name]):
+        a = placed[pc.name]
+        moved = '' if pc.at in (None, a) else f'   (its @{pc.at:08X} was taken)'
+        L.append(f'{a:08X}-{a + len(pc):08X}  {len(pc):4d}  {pc.name}{moved}')
+    if pieces:
+        L += ['', space_text(pieces)]
+    return '\n'.join(L) + '\n'
+
+
 def cmd_build(args):
     feats, default, order, needs, conflicts, gens = load_features()
-    names = [a for arg in args for a in arg.split(',') if a]
+    pack = '--pack' in args
+    names = [a for arg in args if arg != '--pack' for a in arg.split(',') if a]
     settings = {}                             # generated feature -> {key: value}
     plain = []
     for t in names:
@@ -258,9 +461,9 @@ def cmd_build(args):
     if clash:
         sys.exit('these features can\'t be built together: '
                  + '; '.join(f'{a} and {b}' for a, b in clash))
-    stems = {s for f in chosen for s in feats[f]}
-    generated = {f: generator(gens[f]).edits(settings.get(f, {}))   # checks the settings first
-                 for f in order if f in chosen and f in gens}
+    for f in order:                           # check the settings before anything else
+        if f in chosen and f in gens:
+            generator(gens[f]).edits(settings.get(f, {}))
     print('features: ' + (' '.join(f for f in order if f in chosen) or '(none)'))
 
     BUILD.mkdir(exist_ok=True)
@@ -271,40 +474,22 @@ def cmd_build(args):
     files = orig.files()
 
     # Start every touched file from the ORIGINAL disc so builds are repeatable.
-    new_files = {}
+    mods = {}
     for mod in sorted(MODS.rglob('*')) if MODS.exists() else []:
         if mod.is_file():
             p = '/' + mod.relative_to(MODS).as_posix().upper()
             if p not in files:
                 sys.exit(f'mods/: {p} is not a file on the disc')
-            new_files[p] = bytearray(mod.read_bytes())
-    for pf in [PATCHES / f'{s}.patch' for s in patch_order(stems, feats, needs)]:
-        for p, off, o, n, where in parse_patch(pf):
-            if p not in files:
-                sys.exit(f'{where}: {p} is not a file on the disc')
-            buf = new_files.setdefault(p, bytearray(orig.read_file(*files[p])))
-            if o is None:                       # '--': append at the end of the file
-                if off != len(buf):
-                    sys.exit(f'{where}: append offset {off:#x} is not the end of '
-                             f'{p} ({len(buf):#x})')
-                buf += n
-                print(f'  {where}: {p} +{off:#x}: appended {len(n)} byte(s)')
-                continue
-            if buf[off:off + len(o)] != o:
-                sys.exit(f'{where}: original bytes do not match at offset {off:#x} '
-                         f'(found {buf[off:off+len(o)].hex()})')
-            buf[off:off + len(n)] = n
-            print(f'  {where}: {p} +{off:#x}: {o.hex()} -> {n.hex()}')
-        print(f'applied {pf.name}')
-    for fid, entries in generated.items():
-        for p, off, o, n, where in entries:
-            buf = new_files.setdefault(p, bytearray(orig.read_file(*files[p])))
-            if buf[off:off + len(o)] != o:
-                sys.exit(f'{where}: original bytes do not match at offset {off:#x} '
-                         f'(found {buf[off:off+len(o)].hex()})')
-            buf[off:off + len(n)] = n
-            print(f'  {where}: {p} +{off:#x}: {o.hex()} -> {n.hex()}')
-        print(f'applied {fid} (tools/{gens[fid]}.py)')
+            mods[p] = bytearray(mod.read_bytes())
+    try:
+        new_files, placed, pieces = compose((feats, default, order, needs, conflicts, gens),
+                                            chosen, settings, orig, files, mods, pack=pack)
+    except BuildError as e:
+        sys.exit(str(e))
+    (BUILD / 'layout.txt').write_text(layout_text(placed, pieces))
+    if pieces:
+        print(f'pieces: {sum(len(p) for p in pieces)} bytes in {len(pieces)} pieces placed in free '
+              f'space; map in {BUILD / "layout.txt"}')
 
     # Any file that is NOT modified now must match the original in build/,
     # so restore previously-touched sectors by re-copying the track when needed.
@@ -337,26 +522,38 @@ def cmd_check(_):
     together. A generated feature is checked with settings that touch every byte
     it can write. Edits from
     different patches within NEAR bytes of each other are listed for a human look
-    (e.g. two fields of one hit record)."""
+    (e.g. two fields of one hit record).
+    Pieces (tools/caves.py): every feature is built on its own (with what it
+    needs), which places its pieces and checks the edits inside them; no plain
+    edit may write into free space, and no piece or edit may hold the address of
+    free space as a plain number (it would go stale when pieces move). Then every
+    feature together ("all") is placed, to show how much free space is left."""
     NEAR = 32
-    feats, _, _, needs, conflicts, gens = load_features()  # every patch is in exactly one feature
+    F = load_features()                    # every patch is in exactly one feature
+    feats, _, order, needs, conflicts, gens = F
     owner = {s: f for f, ss in feats.items() for s in ss}
     owner.update({'@' + g: f for f, g in gens.items()})
-    same = {'air_dash': 'magic_rom',      # one generator, one table: a family together
-            'flight_time': 'flight'}      # flight_time rewrites a literal inside flight's code
+    same = {'air_dash': 'magic_rom'}      # one generator, one table: a family together
     family = {s: same.get(f.split('.')[0], f.split('.')[0]) for s, f in owner.items()}
     orig = HDTrack(TRACKS[2])
     files = orig.files()
     cache, bases, spans, bad = {}, {}, {}, 0
+    read = lambda p: cache.setdefault(p, orig.read_file(*files[p]))
+    load = LOAD_ADDR[caves.FILE]
+    free = caves.free_ranges()
+
+    def plain_edits(st):
+        return [e for e in read_patch(PATCHES / f'{st}.patch')[0] if isinstance(e[1], int)]
 
     def base_for(deps):
-        """The touched files of the original disc with the deps' patches applied."""
+        """The touched files of the original disc with the deps' plain edits applied."""
         key = frozenset(deps)
         if key not in bases:
             b = {}
             for st in patch_order([x for f in deps for x in feats[f]], feats, needs):
-                for p, off, o, n, where in parse_patch(PATCHES / f'{st}.patch'):
-                    buf = b.setdefault(p, bytearray(orig.read_file(*files[p])))
+                for p, off, o, n, where in plain_edits(st):
+                    buf = b.setdefault(p, bytearray(read(p)))
+                    n = bytes(len(n)) if isinstance(n, caves.Tmpl) else n
                     if o is None:
                         buf += n
                     else:
@@ -364,16 +561,39 @@ def cmd_check(_):
             bases[key] = b
         return bases[key]
 
-    sources = [(patch_stem(pf), lambda pf=pf: parse_patch(pf)) for pf in patch_files()]
-    sources += [('@' + g, lambda g=g: generator(g).edits(generator(g).check_params()))
+    bad_disc = caves.check_disc(read(caves.FILE))
+    if bad_disc:
+        print(f'CAVES   tools/caves.py: free ranges {", ".join(bad_disc)} don\'t hold the original bytes')
+        bad += 1
+    sources = [(patch_stem(pf), lambda pf=pf: read_patch(pf)) for pf in patch_files()]
+    sources += [('@' + g, lambda g=g: (generator(g).edits(generator(g).check_params()), []))
                 for g in gens.values()]
-    for stem, entries in sources:
+    for stem, contents in sources:
         deps = with_needs([owner[stem]], needs) - {owner[stem]}
         base = base_for(deps)
-        for p, off, o, n, where in entries():
+        edits, pieces = contents()
+        for pc in pieces:
+            data = pc.data.plain() or b''.join(x for x in pc.data.parts if isinstance(x, bytes))
+            for k, v in caves.stray_addresses(data):
+                print(f'STRAY   {pc.where}: piece {pc.name} +{k:#x} holds {v:08X}, an address in free '
+                      'space, as a plain number: use {name} so it follows the piece')
+                bad += 1
+        for p, off, o, n, where in edits:
             if p not in files:
                 sys.exit(f'{where}: {p} is not a file on the disc')
-            buf = base[p] if p in base else cache.setdefault(p, orig.read_file(*files[p]))
+            if not isinstance(off, int):
+                continue                      # inside a piece: checked by building the feature
+            plain = n.plain() if isinstance(n, caves.Tmpl) else n
+            if p == caves.FILE and plain is not None:
+                for k, v in caves.stray_addresses(plain):
+                    print(f'STRAY   {where}: holds {v:08X}, an address in free space, as a plain '
+                          'number: use {name}')
+                    bad += 1
+            if p == caves.FILE and o is not None and any(
+                    a < off + load + len(o) and off + load < e for a, e in free):
+                print(f'CAVE    {where}: writes into free space (tools/caves.py) at {off + load:08X}')
+                bad += 1
+            buf = base[p] if p in base else read(p)
             what = 'original' + (' + ' + ', '.join(sorted(deps)) if deps else '')
             if o is None:
                 if off != len(buf):
@@ -413,10 +633,42 @@ def cmd_check(_):
                     # same family (two magic_rom characters) or conflicting: by design
                     near.append(f'NEAR    {p} +{a[0]:#x}/+{b[0]:#x}: {a[3]} and {b[3]}')
     print('\n'.join(near))
+
+    # Each feature on its own (pieces placed, edits inside them checked), then all of them.
+    params = {f: generator(g).check_params() for f, g in gens.items()}
+    linked = 0
+    for f in order:
+        chosen = with_needs([f], needs)
+        if not any(read_patch(PATCHES / f'{s}.patch')[1] for x in chosen for s in feats[x]) \
+                and not any(x in gens for x in chosen):
+            continue                          # plain patches only: checked above
+        try:
+            compose(F, chosen, params, orig, files, log=lambda *a: None, read=read)
+            linked += 1
+        except BuildError as e:
+            print(f'BUILD   {f}: ' + str(e).splitlines()[0])
+            bad += 1
+    every = []
+    for f in order:
+        if not conflicts[f] & set(every):
+            every.append(f)
+    try:
+        _, placed, pieces = compose(F, with_needs(every, needs), params, orig, files,
+                                    log=lambda *a: None, read=read)
+        kept = sum(1 for pc in pieces if pc.at == placed[pc.name])
+        print(f'free space with every feature ("all"): {sum(len(pc) for pc in pieces)} of '
+              f'{sum(e - a for a, e in free)} bytes in {len(pieces)} pieces ({kept} at their tested '
+              f'@address); tools/caves.py lists the space')
+        compose(F, with_needs(every, needs), params, orig, files, log=lambda *a: None, read=read,
+                pack=True)
+    except BuildError as e:
+        print('NOTE    every feature together ("all") does not fit in the free space; selections '
+              'that leave some out still build:\n        ' + str(e).replace('\n', '\n        '))
     n = len(patch_files())
     print(f'{n} patches + {len(gens)} generated feature(s): {bad} problem(s), '
           f'{len(near)} near pair(s) to look at, {stacked} edit(s) stacked on a needed '
-          f'patch, {shared} shared by conflicting features')
+          f'patch, {shared} shared by conflicting features; {linked} feature(s) with pieces '
+          'built on their own')
     sys.exit(1 if bad else 0)
 
 

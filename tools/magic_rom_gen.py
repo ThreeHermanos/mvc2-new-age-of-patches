@@ -21,7 +21,12 @@ original files in game/; see the headers written into the two core patches for
 how it works. Run the build afterwards.
 """
 import struct
+import sys
 from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import caves  # noqa: E402
+from caves import Sym  # noqa: E402
 
 ROOT = Path(__file__).resolve().parent.parent
 GAME = ROOT / 'game'
@@ -116,10 +121,13 @@ ON, FIRST = 0x20, 0x40                    # table byte 0: J (bits 0-4) | ON | FI
 
 
 class Asm:
-    """Just enough SH-4 to place code with labels and PC-relative literals."""
+    """Just enough SH-4 to place code with labels and PC-relative literals. A
+    .long of a caves.Sym (a piece's address, known only when the build places the
+    pieces) is left as a hole: build() lists them in self.relocs as
+    (offset, 'abs', Sym)."""
 
     def __init__(self, base):
-        self.base, self.items, self.labels = base, [], {}
+        self.base, self.items, self.labels, self.relocs = base, [], {}, []
 
     def label(self, name):
         self.items.append(('label', name))
@@ -169,7 +177,7 @@ class Asm:
 
     def build(self):
         for pass_ in (0, 1):
-            pc, out = self.base, bytearray()
+            pc, out, self.relocs = self.base, bytearray(), []
             for it in self.items:
                 if it[0] == 'label':
                     self.labels[it[1]] = pc
@@ -178,7 +186,11 @@ class Asm:
                         out += b'\x09\x00'
                         pc += 2
                 elif it[0] == 'long':
-                    out += struct.pack('<I', it[1])
+                    v = it[1]
+                    if isinstance(v, Sym):
+                        self.relocs.append((pc - self.base, 'abs', v))
+                        v = 0
+                    out += struct.pack('<I', v)
                     pc += 4
                 else:
                     word = it[1] if it[0] == 'w' else (it[1](pc, self.labels) if pass_ else 0)
@@ -316,10 +328,10 @@ def shared_code():
     a.long('AIRDASH', AIRDASH)
     a.long('RET', DASHBUF + 12)
     a.long('ROUTES', ROUTES)
-    a.long('TBL', TBL)
+    a.long('TBL', Sym('air_dash.table'))
     code = a.build()
     assert CAVE + len(code) <= TBL, f'code {len(code)} bytes runs into the table'
-    return code, a.labels
+    return code, a.labels, a.relocs
 
 
 def u16(b, a):
@@ -430,15 +442,15 @@ def air_patch(i, st):
     dash animation."""
     L = AIR_CHAR_HEADER.format(name=NAMES[i]).splitlines()
     d, rec, gt, J, R = records(i)
-    ra, ta = ROUTES + 2 * i, TBL + 2 * i
+    ra = ROUTES + 2 * i
     assert st[ra - B] == 0
     # route byte as the core leaves it: 0, or the character's own route (stacked on the core)
     was = ROUTE[i] if ROUTE[i] != R_DEFAULT else 0
     L += ['file /1ST_READ.BIN',
           line(ra, bytes([was]), bytes([R_8WAY]), 'route: 8-way air dash' +
                (f' (was {ROUTE_NAME[was]}, set by the core)' if was else '')),
-          line(ta, st[ta - B:ta - B + 2], air_entry(i),
-               'table entry: on' + (', dash first' if i in DASH_FIRST else '')),
+          caves.edit_line(f'air_dash.table+{2 * i:02X}', b'\0\0', hx(air_entry(i)),
+                          'table entry: on' + (', dash first' if i in DASH_FIRST else '')),
           f'file /PL{i:02X}_DAT.BIN']
     g = [struct.unpack_from('<I', d, gt + 4 * k)[0] for k in range(27)]
     if i not in KEEP_GROUP26:
@@ -454,12 +466,11 @@ def char_patch(i, st):
     table entry and PLxx_DAT, air MP/MK hitstun."""
     L = CHAR_HEADER.format(name=NAMES[i], slug=slug(i)).splitlines()
     d, rec, gt, J, R = records(i)
-    ta = TBL + 2 * i
     if J:
         entry = bytes([J | air_entry(i)[0], R])
         L += ['file /1ST_READ.BIN',
-              line(ta, air_entry(i), entry, f'table entry: down+LK record {J} -> {R} '
-                   '(on top of the air dash entry)')]
+              caves.edit_line(f'air_dash.table+{2 * i:02X}', air_entry(i), hx(entry),
+                              f'table entry: down+LK record {J} -> {R} (on top of the air dash entry)')]
     else:
         L.append('# keeps its own down+LK (table entry as the air dash leaves it)')
     L.append(f'file /PL{i:02X}_DAT.BIN')
@@ -546,7 +557,7 @@ def write_features():
 
 def main():
     st = (GAME / '1ST_READ.BIN').read_bytes()
-    code, labels = shared_code()
+    code, labels, relocs = shared_code()
     check_chain_exits()
     old = lambda a, n: st[a - B:a - B + n]
 
@@ -563,24 +574,23 @@ def main():
             assert st[a - B] == 0
             L.append(line(a, b'\0', bytes([ROUTE[i]]), f'{i:02X} {NAMES[i]}: {ROUTE_NAME[ROUTE[i]]}'))
 
-    L.append(f'# B. shared code: look {labels["look"]:08X}, late {labels["late"]:08X}, '
-             f'gate {labels["gate"]:08X}, dlk {labels["dlk"]:08X} ({len(code)} bytes)')
-    for k in range(0, len(code), 16):
-        L.append(line(CAVE + k, old(CAVE + k, len(code[k:k + 16])), code[k:k + 16]))
-    L.append('# B. zero table entries for the 8-way air dashers of their own')
-    for i in NATIVE_8WAY:
-        L.append(line(TBL + 2 * i, old(TBL + 2 * i, 2), b'\0\0', f'{i:02X} {NAMES[i]}'))
+    L.append(f'# B. shared code ({len(code)} bytes) and the Magic ROM table (a u16 per '
+             'character id, 0 = off), placed by the build (tools/caves.py)')
+    L += caves.piece_lines('air_dash.code', code, relocs, at=CAVE, note='shared code',
+                           labels={f'air_dash.code:{k}': labels[k] - CAVE
+                                   for k in ('look', 'late', 'gate', 'dlk')})
+    L += caves.piece_lines('air_dash.table', bytes(2 * 0x3B), at=TBL, note='Magic ROM table')
 
     # B1. 0x8C053E00: mov.l @(1,PC),r0 / jmp @r0 / nop / nop / .long late
-    new = struct.pack('<4HI', 0xD001, 0x402B, 0x0009, 0x0009, labels['late'])
+    new = hx(struct.pack('<4H', 0xD001, 0x402B, 0x0009, 0x0009)) + ' {air_dash.code:late}'
     assert old(DASHBUF, 12) == bytes.fromhex('e62fd62fc62fb62f224ffc7f')
     L += ['# B1. 0x8C053E00 -> late (mov.l @(1,PC),r0 / jmp @r0 / nop / nop / .long)',
-          line(DASHBUF, old(DASHBUF, 12), new)]
+          caves.edit_line(DASHBUF, old(DASHBUF, 12), new)]
     # B2. gate: mov.l @(1,PC),r2 / mov r14,r4 / jmp @r2 / mov.l @r15+,r14 / .long gate
-    new = struct.pack('<4HI', 0xD201, 0x64E3, 0x422B, 0x6EF6, labels['gate'])
+    new = hx(struct.pack('<4H', 0xD201, 0x64E3, 0x422B, 0x6EF6)) + ' {air_dash.code:gate}'
     assert old(GATE, 12) == bytes.fromhex('6a90e364ee0331522b42f66e')
     L += ['# B2. gate tail call -> gate (mov.l @(1,PC),r2 / mov r14,r4 / jmp @r2 / '
-          'mov.l @r15+,r14 / .long)', line(GATE, old(GATE, 12), new)]
+          'mov.l @r15+,r14 / .long)', caves.edit_line(GATE, old(GATE, 12), new)]
     AIR_CORE.write_text('\n'.join(L) + '\n')
     L = HEADER.splitlines() + ['', 'file /1ST_READ.BIN']
     # B3. 0x8C052CB2-CD7 without its two nops, calling dlk through a literal
@@ -589,17 +599,17 @@ def main():
     assert old(SELCALL, 38) == struct.pack('<19H', *orig)
     bsr = 0xB000 | ((0x8C0530D8 - (0x8C052CB8 + 4)) // 2)        # set_act_raw, moved up 4
     movw = 0x9000 | ((0x8C052D96 - (0x8C052CC2 + 4)) // 2)       # mov.w 0x350, moved up 4
-    new = struct.pack('<17HI', 0x60D3, 0xE514, 0x80E5, bsr, 0x64E3, 0x60D3, 0x80E7, 0x80E6,
+    new = struct.pack('<17H', 0x60D3, 0xE514, 0x80E5, bsr, 0x64E3, 0x60D3, 0x80E7, 0x80E6,
                       movw, 0x0ED5, 0x7002, 0x0ED5,
                       0xD202,      # CCA mov.l @(2,PC),r2  (= .long at CD4)
                       0x420B,      # CCC jsr @r2
                       0x64E3,      # CCE  mov r14,r4
                       0xA002,      # CD0 bra 0x8C052CD8
-                      0x0009,      # CD2  nop
-                      labels['dlk'])
-    assert len(new) == 38
+                      0x0009)      # CD2  nop
+    assert len(new) + 4 == 38      # + .long dlk
     L += ['# B3. selector call -> dlk (two nops dropped; mov.l @(2,PC),r2 / jsr @r2 / '
-          'mov r14,r4 / bra +4 / nop / .long)', line(SELCALL, old(SELCALL, 38), new)]
+          'mov r14,r4 / bra +4 / nop / .long)',
+          caves.edit_line(SELCALL, old(SELCALL, 38), hx(new) + ' {air_dash.code:dlk}')]
     CORE.write_text('\n'.join(L) + '\n')
 
     for folder, make in ((AIR_DIR, air_patch), (CHARDIR, char_patch)):

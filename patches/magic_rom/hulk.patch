@@ -2,7 +2,7 @@
 # Needs patches/magic_rom.patch and patches/air_dash/hulk.patch (the build adds
 # them). See those files for how it works.
 file /1ST_READ.BIN
-8C120792  20 00 -> 2f 7f   # table entry: down+LK record 15 -> 127 (on top of the air dash entry)
+air_dash.table+1A  20 00 -> 2f 7f   # table entry: down+LK record 15 -> 127 (on top of the air dash entry)
 file /PL0D_DAT.BIN
 00121084  00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 -> 06 00 82 10 01 0a 0e 00 1a 02 60 00 04 02 00 1e 38 00 04 00 00 00 00 00 00 00 00 00   # record 127 = j.LK (record 15) with Magneto's d+LK knockback, hitstun 14
 00120412  10 -> 14   # j.MP (record 13) hitstun 16 -> 20

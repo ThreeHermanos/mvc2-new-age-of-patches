@@ -61,26 +61,36 @@ file /1ST_READ.BIN
 8C1512D4  00 -> 34   # 30 Omega Red: own code (+0x54)
 8C1512DA  00 -> 48   # 33 Iron Man: flight-type
 8C1512DE  00 -> 76   # 35 Blackheart: Blackheart's
-# B. shared code: look 8C120680, late 8C12069A, gate 8C1206DE, dlk 8C12070C (224 bytes)
-8C120680  22 4f 8d d3 8a d4 0b 43 42 54 e9 af 26 4f 09 00 -> 41 84 35 d1 0c 60 0c 30 1c 02 34 d1 1d 00 70 e3
-8C120690  89 d3 87 d4 2b 43 42 54 09 00 09 00 09 00 09 00 -> 30 32 29 03 3b 63 0b 00 39 20 22 4f f0 bf 46 2f
-8C1206A0  e6 2f fb ff 22 4f c0 7f 0c e0 43 6e e6 f4 10 e0 -> 60 c9 20 88 11 8b 2a d0 0b 40 f2 64 0c 60 08 20
-8C1206B0  9d ff f3 64 4c f3 42 f3 4d f3 f0 f3 3a ff e6 f4 -> 0b 89 f6 64 26 4f 2a 01 45 92 02 71 15 60 20 30
-8C1206C0  14 e0 4c f3 42 f3 4d f3 f0 f3 37 ff 14 e0 e6 f4 -> fc 8b fe 71 2a 41 0b 00 09 00 f6 64 26 4f e6 2f
-8C1206D0  28 e0 4c f3 42 f3 4d f3 f0 f3 37 ff 10 e0 e6 f3 -> d6 2f c6 2f b6 2f 22 4f 1e d0 2b 40 fc 7f 22 4f
-8C1206E0  0c e0 e6 f2 32 f2 4d f2 10 e0 e3 65 27 f4 04 e0 -> ce bf 46 2f 60 c9 60 88 09 8b 19 d0 0b 40 f2 64
-8C1206F0  27 f4 14 e0 e6 f3 0c e0 e6 f2 20 e0 f3 64 6f d3 -> 0c 60 08 20 03 89 f6 64 26 4f 0b 00 09 00 f6 64
-8C120700  32 f2 0c 75 4d f2 27 f4 08 e0 27 f4 14 e0 e6 f3 -> 26 4f 21 90 4e 03 31 52 2b 42 09 00 22 4f 1b 90
-8C120710  10 e0 e6 f2 24 e0 f3 64 32 f2 4d f2 27 f4 18 e0 -> 4e 03 32 52 0b 42 09 00 b2 bf e3 64 26 4f 20 c8
-8C120720  27 f4 0b 43 e3 64 0c e0 0c f2 e6 f3 30 e0 0c f4 -> 0f 89 03 62 1f c9 08 20 0b 89 03 63 0d 90 ec 00
-8C120730  32 f2 63 d3 27 ff 10 e0 e6 f3 34 e0 4c f2 32 f2 -> 10 c8 06 89 0a 90 ec 01 30 31 02 8b 19 42 0b 00
-8C120740  27 ff 14 e0 e6 f3 38 e0 32 f4 47 ff 0c e0 8d f4 -> 24 0e 0b 00 09 00 26 4f 28 04 fb 01 a1 01 09 00
-8C120750  47 ff 1c e0 47 ff 2c e0 47 ff 3c e0 f7 ff 0b 43 -> 84 41 05 8c 0c 3e 05 8c 74 12 15 8c 78 07 12 8c
-# B. zero table entries for the 8-way air dashers of their own
-8C1207C2  0c e0 -> 00 00   # 25 Dhalsim
-8C1207CC  e0 f5 -> 00 00   # 2A Storm
-8C1207D0  04 e0 -> 00 00   # 2C Magneto
+# B. shared code (224 bytes) and the Magic ROM table (a u16 per character id, 0 = off), placed by the build (tools/caves.py)
+piece air_dash.code @8C120680   # shared code
+label air_dash.code:look +0000
+label air_dash.code:late +001A
+label air_dash.code:gate +005E
+label air_dash.code:dlk +008C
++0000  41 84 35 d1 0c 60 0c 30 1c 02 34 d1 1d 00 70 e3
++0010  30 32 29 03 3b 63 0b 00 39 20 22 4f f0 bf 46 2f
++0020  60 c9 20 88 11 8b 2a d0 0b 40 f2 64 0c 60 08 20
++0030  0b 89 f6 64 26 4f 2a 01 45 92 02 71 15 60 20 30
++0040  fc 8b fe 71 2a 41 0b 00 09 00 f6 64 26 4f e6 2f
++0050  d6 2f c6 2f b6 2f 22 4f 1e d0 2b 40 fc 7f 22 4f
++0060  ce bf 46 2f 60 c9 60 88 09 8b 19 d0 0b 40 f2 64
++0070  0c 60 08 20 03 89 f6 64 26 4f 0b 00 09 00 f6 64
++0080  26 4f 21 90 4e 03 31 52 2b 42 09 00 22 4f 1b 90
++0090  4e 03 32 52 0b 42 09 00 b2 bf e3 64 26 4f 20 c8
++00A0  0f 89 03 62 1f c9 08 20 0b 89 03 63 0d 90 ec 00
++00B0  10 c8 06 89 0a 90 ec 01 30 31 02 8b 19 42 0b 00
++00C0  24 0e 0b 00 09 00 26 4f 28 04 fb 01 a1 01 09 00
++00D0  84 41 05 8c 0c 3e 05 8c 74 12 15 8c {air_dash.table}
+piece air_dash.table @8C120778   # Magic ROM table
++0000  00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
++0010  00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
++0020  00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
++0030  00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
++0040  00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
++0050  00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
++0060  00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
++0070  00 00 00 00 00 00
 # B1. 0x8C053E00 -> late (mov.l @(1,PC),r0 / jmp @r0 / nop / nop / .long)
-8C053E00  e6 2f d6 2f c6 2f b6 2f 22 4f fc 7f -> 01 d0 2b 40 09 00 09 00 9a 06 12 8c
+8C053E00  e6 2f d6 2f c6 2f b6 2f 22 4f fc 7f -> 01 d0 2b 40 09 00 09 00 {air_dash.code:late}
 # B2. gate tail call -> gate (mov.l @(1,PC),r2 / mov r14,r4 / jmp @r2 / mov.l @r15+,r14 / .long)
-8C053D10  6a 90 e3 64 ee 03 31 52 2b 42 f6 6e -> 01 d2 e3 64 2b 42 f6 6e de 06 12 8c
+8C053D10  6a 90 e3 64 ee 03 31 52 2b 42 f6 6e -> 01 d2 e3 64 2b 42 f6 6e {air_dash.code:gate}

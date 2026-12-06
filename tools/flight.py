@@ -21,16 +21,16 @@ Characters who already fly are not eligible: Storm, Magneto, Sentinel, Iron Man,
 War Machine, Doctor Doom. Dhalsim and M. Bison are left out too: their own code
 uses the flying flag (+0x201) for their own moves. Abyss is not selectable.
 
-How it works (1ST_READ.BIN; all new code is in unused library code, three
-stretches nothing on the disc calls, branches to, loads from or points into, and
-which a RAM snapshot of a match shows unchanged):
+How it works (1ST_READ.BIN; the new code and the flight table are pieces the
+build places in free space, tools/caves.py; the @addresses in the patch are where
+they were play-tested):
 
  1. Input. The gate 0x8C053CF4 (only caller of each character's move-check chain,
     table entry 1) is entered every frame a character may start a special. Its
     flag test is tightened (a redundant extu.b dropped) to make room for a jump to
     `gate` after it; `gate` does the gate's own +0x411 test, then, for a picked
-    character (their byte in the flight table is MARK; the table sits in unused
-    library code and no other byte there is MARK), runs the game's command reader 0x8C054E58 on a copy of Storm's
+    character (their byte in the flight table is MARK; the table piece starts as
+    zeros), runs the game's command reader 0x8C054E58 on a copy of Storm's
     flight command record (qcb, then LK+HK together) with its state in +0x560
     (8 bytes no code refers to). It is skipped while +0x201 holds another flight's
     value. On a match it consumes the input (0x8C055C3A), clears the character's
@@ -105,6 +105,8 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from magic_rom_gen import NAMES, Asm, slug  # noqa: E402
+import caves  # noqa: E402
+from caves import Sym  # noqa: E402
 
 FILE = '/1ST_READ.BIN'
 LOAD = 0x8C010000
@@ -143,7 +145,8 @@ DURATION = 600                 # frames: Magneto's (S_PL2CA.BIN 0x171E; Storm an
 RISE, SLOW = 6.4285712242126465, -0.5357142686843872   # Sentinel's (S_PL34A.BIN 0x1F4C)
 END, EARLY = -2.4, 1.9         # rise speed after frame 17 / from frame 9 on
 
-# Unused library code (see the docstring).
+# Where each piece was first placed and play-tested (the build keeps them there
+# when that space is free; tools/caves.py). Unused library code.
 CODE1 = (0x8C11FBA0, 0x8C11FC0E)   # gate
 CODE2 = (0x8C11F600, 0x8C11F658)   # init, anim
 CODE3 = (0x8C11D320, 0x8C11D378)   # gate, part 2
@@ -210,14 +213,13 @@ def code_gate():
     a.word('K411', 0x0411)
     a.word('K201', 0x0201)
     a.word('KBUF', BUF)
-    a.long('TABLE', TABLE)
-    a.long('RECORD', RECORD)
+    a.long('TABLE', Sym('flight.data'))
+    a.long('RECORD', Sym('flight.data:record'))
     a.long('READER', READER)
-    a.long('PART2', CODE3[0])
+    a.long('PART2', Sym('flight.gate2'))
     a.long('GATE_ON', GATE_ON)
     out = a.build()
-    assert CODE1[0] + len(out) <= CODE1[1], f'gate code {len(out)} bytes'
-    return out, a.labels
+    return out, a.labels, a.relocs
 
 
 def code_gate2():
@@ -259,11 +261,10 @@ def code_gate2():
     a.word('K348', 0x0348)
     a.long('CONSUME', CONSUME)
     a.long('MEMSET', MEMSET)
-    a.long('START', CODE7[0])
+    a.long('START', Sym('flight.stamp'))
     a.long('FLYEND', FLY_END)
     out = a.build()
-    assert CODE3[0] + len(out) <= CODE3[1], f'gate part 2 {len(out)} bytes'
-    return out, a.labels
+    return out, a.labels, a.relocs
 
 
 def flt(x):
@@ -306,8 +307,7 @@ def code_start():
     a.long('RISE', flt(RISE))
     a.long('SLOW', flt(SLOW))
     out = a.build()
-    assert CODE4[0] + len(out) <= CODE4[1], f'start code {len(out)} bytes'
-    return out, a.labels
+    return out, a.labels, a.relocs
 
 
 def code_tick():
@@ -363,8 +363,7 @@ def code_tick():
     a.long('END', flt(END))
     a.long('EARLY', flt(EARLY))
     out = a.build()
-    assert CODE5[0] + len(out) <= CODE5[1], f'tick code {len(out)} bytes'
-    return out, a.labels
+    return out, a.labels, a.relocs
 
 
 def bfs(a, l):
@@ -382,10 +381,9 @@ def code_stamp():
     a.w(0x0009)               #  nop
     a.word('KT', TIMER)
     a.word('KDUR', DURATION)
-    a.long('START', CODE4[0])
+    a.long('START', Sym('flight.start'))
     out = a.build()
-    assert CODE7[0] + len(out) <= CODE7[1], f'stamp code {len(out)} bytes'
-    return out, a.labels
+    return out, a.labels, a.relocs
 
 
 def code_land():
@@ -448,8 +446,7 @@ def code_land():
     a.long('ORIG', LAND_ORIG)
     a.long('FLYEND', FLY_END)
     out = a.build()
-    assert CODE6[0] + len(out) <= CODE6[1], f'land code {len(out)} bytes'
-    return out, a.labels
+    return out, a.labels, a.relocs
 
 
 def code_init():
@@ -503,8 +500,12 @@ def code_init():
     a.long('INIT', FLIGHT_INIT)
     a.long('ANIM', ANIM)
     out = a.build()
-    assert CODE2[0] + len(out) <= CODE2[1], f'init code {len(out)} bytes'
-    return out, a.labels
+    return out, a.labels, a.relocs
+
+
+def il_init_first():
+    """flight.init's piece starts at its 'init' label (the action-start entry points there)."""
+    return code_init()[1]['init'] == CODE2[0]
 
 
 def disc():
@@ -513,19 +514,6 @@ def disc():
 
 def hx(b):
     return ' '.join(f'{x:02x}' for x in b)
-
-
-def line(addr, old, new, note=''):
-    return f'{addr:08X}  {hx(old)} -> {hx(new)}' + (f'   # {note}' if note else '')
-
-
-def lines(d, addr, new, note):
-    """16 bytes a line; the note goes on the first."""
-    out = []
-    for k in range(0, len(new), 16):
-        a, chunk = addr + k, new[k:k + 16]
-        out.append(line(a, d[a - LOAD:a - LOAD + len(chunk)], chunk, note if k == 0 else ''))
-    return out
 
 
 CORE = ROOT / 'patches' / 'flight.patch'
@@ -537,8 +525,7 @@ HEADER = """# Flight core. Generated by tools/flight.py; edit that, not this fil
 #
 # Shared code only: on its own it changes nothing. Each flight character is a
 # separate patch in patches/flight/ (feature flight.<character>) that needs this
-# one; it sets the character's byte in the flight table to 0x5A. The table's other
-# bytes keep what the disc has there (unused library code), none of which is 0x5A.
+# one; it sets the character's byte in the flight table (piece flight.data) to 0x5A.
 # See tools/flight.py for how it works."""
 
 
@@ -563,45 +550,59 @@ def write_features():
     FEATURES.write_text(s)
 
 
+def pieces():
+    """[(name, bytes, relocs, @address, labels, note)]: flight's code and data."""
+    gate, _, r1 = code_gate()
+    init, il, r2 = code_init()
+    gate2, _, r3 = code_gate2()
+    start, _, r4 = code_start()
+    tick, _, r5 = code_tick()
+    land, _, r6 = code_land()
+    stamp, sl, r7 = code_stamp()
+    data = bytes(RECORD - TABLE) + REC_BYTES       # the table (zeros), then the record
+    return [
+        ('flight.gate', gate, r1, CODE1[0], {}, 'flight command check'),
+        ('flight.gate2', gate2, r3, CODE3[0], {}, 'flight start/end'),
+        ('flight.init', init, r2, CODE2[0], {'flight.init:anim': il['anim'] - CODE2[0]},
+         'flight start and animation wrappers'),
+        ('flight.start', start, r4, CODE4[0], {}, 'flight start with takeoff'),
+        ('flight.tick', tick, r5, CODE5[0], {}, "takeoff, like Sentinel's"),
+        ('flight.land', land, r6, CODE6[0], {}, 'flight timer; specials that rise or fall end flight'),
+        ('flight.stamp', stamp, r7, CODE7[0], {'flight.stamp:duration': sl['KDUR'] - CODE7[0]},
+         'flight start: set the timer'),
+        ('flight.data', data, [], TABLE, {'flight.data:record': RECORD - TABLE},
+         "flight table (a byte per character id, MARK = picked), then the command record "
+         "(Storm's qcb + LK+HK)"),
+    ]
+
+
 def main():
     d = disc()
-    gate, _ = code_gate()
-    init, il = code_init()
-    gate2, _ = code_gate2()
-    start, _ = code_start()
-    tick, _ = code_tick()
-    land, _ = code_land()
-    stamp, _ = code_stamp()
     assert struct.unpack_from('<I', d, LAND_LIT - LOAD)[0] == LAND_ORIG
-    t = d[TABLE - LOAD:TABLE - LOAD + 0x3B]
-    assert MARK not in t, 'a flight table byte on the disc already holds MARK'
-    hook = struct.pack('<4H', 0x6020, 0xC804, 0x8B0A, 0xD001) + struct.pack('<2H', 0x402B, 0x0009) \
-        + struct.pack('<I', CODE1[0])
+    assert il_init_first()
+    hook = hx(struct.pack('<4H', 0x6020, 0xC804, 0x8B0A, 0xD001) + struct.pack('<2H', 0x402B, 0x0009))
     L = HEADER.splitlines() + ['', 'file ' + FILE]
-    L += lines(d, GATE, hook, 'gate: tst #4 / bf exit / jump to the flight check')
-    L += lines(d, INIT_ENTRY, struct.pack('<I', il['init']), 'action 0x18 start -> flight init wrapper')
-    L += lines(d, ANIM_LIT, struct.pack('<I', il['anim']), 'flight movement animation -> wrapper')
-    L += lines(d, TICK_LIT, struct.pack('<I', CODE5[0]), 'action 0x18 tick -> takeoff check')
-    L += lines(d, LAND_LIT, struct.pack('<I', CODE6[0]), 'frame routine: after the action tick -> vertical-motion check')
-    L += lines(d, CODE1[0], gate, 'flight command check (unused library code)')
-    L += lines(d, CODE3[0], gate2, 'flight start/end (unused library code)')
-    L += lines(d, CODE2[0], init, 'flight start and animation wrappers (unused library code)')
-    L += lines(d, CODE4[0], start, 'flight start with takeoff (unused library code)')
-    L += lines(d, CODE5[0], tick, "takeoff, like Sentinel's (unused library code)")
-    L += lines(d, CODE6[0], land, 'flight timer; specials that rise or fall end flight (unused library code)')
-    L += lines(d, CODE7[0], stamp, 'flight start: set the timer (unused library code)')
-    L += lines(d, RECORD, REC_BYTES, "flight command record (Storm's qcb + LK+HK)")
+    L += [caves.edit_line(GATE, d[GATE - LOAD:GATE - LOAD + 16], hook + ' {flight.gate}',
+                          'gate: tst #4 / bf exit / jump to the flight check')]
+    for at, sym, note in ((INIT_ENTRY, 'flight.init', 'action 0x18 start -> flight init wrapper'),
+                          (ANIM_LIT, 'flight.init:anim', 'flight movement animation -> wrapper'),
+                          (TICK_LIT, 'flight.tick', 'action 0x18 tick -> takeoff check'),
+                          (LAND_LIT, 'flight.land', 'frame routine: after the action tick -> flight timer')):
+        L.append(caves.edit_line(at, d[at - LOAD:at - LOAD + 4], '{' + sym + '}', note))
+    L += ['', '# The code and the flight table: pieces the build places in free space (tools/caves.py).']
+    for name, data, relocs, at, labels, note in pieces():
+        L += caves.piece_lines(name, data, relocs, at=at, labels=labels, note=note)
     CORE.write_text('\n'.join(L) + '\n')
 
     CHARDIR.mkdir(exist_ok=True)
     for f in CHARDIR.glob('*.patch'):
         f.unlink()
     for i in IDS:
-        a = TABLE + i
         (CHARDIR / f'{slug(i)}.patch').write_text(
             f'# Flight: {NAMES[i]}. Generated by tools/flight.py; edit that, not this file.\n'
             '# Needs patches/flight.patch (the build adds it).\n'
-            f'file {FILE}\n' + line(a, t[i:i + 1], bytes([MARK]), f'flight table entry {i:02X}') + '\n')
+            f'file {FILE}\n' + caves.edit_line(f'flight.data+{i:02X}', b'\0', f'{MARK:02x}',
+                                               f'flight table entry {i:02X}') + '\n')
     write_features()
     print(f'wrote {CORE.name} and {len(IDS)} character patches in patches/flight/')
 

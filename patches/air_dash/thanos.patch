@@ -2,6 +2,6 @@
 # Needs patches/air_dash.patch (the build adds it). See that file for how it works.
 file /1ST_READ.BIN
 8C1512E0  00 -> 70   # route: 8-way air dash
-8C1207E4  4d f3 -> 20 00   # table entry: on
+air_dash.table+6C  00 00 -> 20 00   # table entry: on
 file /PL36_DAT.BIN
 000EE7E8  a4 05 00 00 -> 98 01 00 00   # dash animation group 26 -> group 1 (jump)
