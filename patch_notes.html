@@ -42,6 +42,9 @@ button,input{font:inherit;color:inherit}
 .cmdnote{margin:8px 0 2px;color:var(--dim);font-size:13px}
 .cmdnote code{font:13px ui-monospace,Consolas,monospace;color:var(--ink)}
 .link{background:none;border:0;padding:0;color:var(--chr);font-size:13px;text-decoration:underline;cursor:pointer}
+.link:disabled{color:var(--dim);text-decoration:none;cursor:default}
+.saves{display:flex;gap:12px}
+.saves .link,#count,.gen .btn{white-space:nowrap}
 
 /* title */
 .top{background:linear-gradient(180deg,#1f1220,var(--bg));padding-top:2.5rem;padding-bottom:0}
@@ -137,6 +140,7 @@ table.mini th{font-size:13px;color:var(--dim);font-weight:600}
 table.mini tr:last-child td{border-bottom:0}
 @media(max-width:700px){
 .gen{margin-left:0;flex-basis:100%;justify-content:space-between}
+.gen{flex-wrap:wrap;row-gap:8px}
 .shown{margin-left:0;flex-basis:100%}
 .full.nap{grid-template-columns:1fr}}
 </style>
@@ -148,6 +152,7 @@ table.mini tr:last-child td{border-bottom:0}
   <a href="#mayhem" data-page="mm" class="mm">Marvelous Mayhem</a>
   <div class="gen">
     <span id="count"></span>
+    <span class="saves"><button type="button" class="link" id="savepref" title="Keep the current selection as your preferred one (in this browser)">Save as preferred</button><button type="button" class="link" id="loadpref" title="Go back to your saved preferred selection">Load preferred</button></span>
     <button type="button" class="btn" id="genbtn">Generate command</button>
   </div>
   <div class="cmdpanel" id="cmdpanel" hidden>
@@ -525,7 +530,24 @@ document.querySelectorAll('.gcount').forEach(e=>{const f=e.dataset.g,n=changed(f
 document.querySelectorAll('[data-g] input[data-gk]').forEach(b=>{const f=b.closest('[data-g]').dataset.g,k=b.dataset.gk,v=gv[f][k],o=G[f].chars.find(c=>c[0]===k)[2];
 if(document.activeElement!==b)b.value=v;b.parentNode.classList.toggle('chg',v!==o);b.parentNode.querySelector('.pc').textContent=pct(v);b.title=`Original: ${o} (${pct(o)})`});
 $('count').textContent=`${sel.size} of ${ORDER.length} features checked`;
-if(!$('cmdpanel').hidden)$('cmd').textContent=command();};
+if(!$('cmdpanel').hidden)$('cmd').textContent=command();
+store.set(SKEY.last,snap());};
+
+/* saved selections, in this browser only: the last one is kept on every change and comes back
+   when the page opens; the preferred one is saved and loaded with the buttons */
+const SKEY={last:'mvc2nap.last',pref:'mvc2nap.preferred'};
+const store={get:k=>{try{return JSON.parse(localStorage.getItem(k))}catch{return null}},
+ set:(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v));return true}catch{return false}}};
+const snap=()=>({sel:[...sel],rc:Object.fromEntries(Object.entries(rc).map(([f,c])=>[f,[...c]])),vv:{...vv},gv:JSON.parse(JSON.stringify(gv))});
+/* a saved selection may be from an older page: anything it names that no longer exists is skipped */
+const restore=s=>{if(!s||!Array.isArray(s.sel))return false;
+sel.clear();s.sel.filter(f=>BYID[f]).forEach(f=>sel.add(f));
+for(const f of [...sel])if(sel.has(f))(X[f]||[]).forEach(c=>sel.delete(c));
+for(const f in R){rc[f].clear();const keys=new Set(R[f].chars.map(c=>c[0]));((s.rc||{})[f]||[]).filter(c=>keys.has(c)).forEach(c=>rc[f].add(c))}
+for(const f in V){const o=(s.vv||{})[f];if(V[f].opts.some(x=>x[0]===o))vv[f]=o}
+for(const f in G){const g=G[f],src=(s.gv||{})[f]||{};g.chars.forEach(([k,,o])=>{const v=src[k];gv[f][k]=Number.isInteger(v)&&v>=g.min&&v<=g.max?v:o})}
+fromSel();return true};
+const flash=(b,t)=>{const was=b.dataset.t||(b.dataset.t=b.textContent);b.textContent=t;setTimeout(()=>b.textContent=was,1500)};
 
 const render=()=>{
 const mm=st.page==='mm',list=visible(),all=items.filter(i=>i.page===st.page).length;
@@ -567,6 +589,10 @@ $('expandshown').addEventListener('click',()=>{visible().forEach(i=>xOpen.add(i.
 $('collapseshown').addEventListener('click',()=>{visible().forEach(i=>{xOpen.delete(i.id);gOpen.delete(i.id)});render()});
 $('genbtn').addEventListener('click',()=>{$('cmdpanel').hidden=false;sync()});
 $('resetbtn').addEventListener('click',()=>{sel.clear();DEFAULT.forEach(i=>sel.add(i));fromSel();sync()});
+$('savepref').addEventListener('click',e=>{const ok=store.set(SKEY.pref,snap());flash(e.currentTarget,ok?'Saved':'Not saved (storage blocked)');$('loadpref').disabled=!store.get(SKEY.pref)});
+$('loadpref').addEventListener('click',e=>{if(restore(store.get(SKEY.pref))){render();flash(e.currentTarget,'Loaded')}});
+$('loadpref').disabled=!store.get(SKEY.pref);
+restore(store.get(SKEY.last));
 /* suggested Marvelous Mayhem: New Age of Patches + Magic ROM (recommended characters) + Universal Cancel */
 const SUGGESTED=['magic_rom','universal_cancel'];
 $('suggestbtn').addEventListener('click',()=>{sel.clear();DEFAULT.forEach(i=>sel.add(i));SUGGESTED.forEach(add);
