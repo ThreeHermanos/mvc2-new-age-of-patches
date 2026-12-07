@@ -1,9 +1,14 @@
-# Installing and building, in detail
+# The patcher program, in detail
 
-The [README](../README.md#quick-start) has the short version. This page covers
-each step in full: the exact file names, checking your disc, the security
-warnings, running the patcher with Python, and what to do when something goes
-wrong.
+This is for players who just want to apply the patches: you download the
+patcher program, add your game and build. The
+[README](../README.md#quick-start-for-players) has the short version; this page
+covers each step in full, with the exact file names, checking your disc, the
+security warnings and what to do when something goes wrong.
+
+Developers, or anyone who'd rather run the source code with Python, should
+follow [Building with Python](install-python.md) instead. Both build exactly the
+same disc.
 
 ## What you need
 
@@ -14,9 +19,9 @@ wrong.
    [Flycast](https://github.com/flyinghead/flycast).
 3. About **1.2 GB of free disk space** for the patched copy.
 
-Nothing else: the patcher is a single program for Windows, macOS (Apple silicon)
-and Linux. On other computers, such as an Intel Mac, you can
-[run it with Python](#run-it-with-python-instead) instead.
+Nothing else: you don't need Python. The patcher is a single program for
+Windows, macOS (Apple silicon) and Linux. On other computers, such as an Intel
+Mac, [build with Python](install-python.md) instead.
 
 ## Setup
 
@@ -93,7 +98,7 @@ and Linux. On other computers, such as an Intel Mac, you can
 The patcher isn't code-signed, so your system may warn about it the first time.
 Every release is built from the code in this repository by
 [GitHub Actions](../.github/workflows/release.yml). If you'd rather not run it,
-[use Python](#run-it-with-python-instead) instead.
+[build with Python](install-python.md) instead.
 
 - **Windows:** SmartScreen may say *Windows protected your PC*: click
   **More info**, then **Run anyway**. Some antivirus programs flag programs
@@ -146,42 +151,10 @@ rebuild with other choices whenever you like.
 To type or change the command yourself, see the
 [build command reference](command-line.md).
 
-## Run it with Python instead
+## Update to the newest patches
 
-The patcher is also a Python script, `tools/mvc2.py`, which does exactly the
-same. Use it on a computer the releases don't cover, or if you'd rather not run
-a downloaded program.
-
-1. Install **Python 3.8 or newer** from [python.org](https://www.python.org/downloads/).
-   On Windows, tick *Add python.exe to PATH* in the installer. No extra Python
-   packages are needed.
-2. Download this repository: use **Code → Download ZIP** on GitHub and unzip it,
-   or `git clone` it.
-3. Copy your disc files into its **`rom/`** folder, named as in [Setup](#setup).
-   The repository folder then looks like this (git never picks up the files
-   marked *yours*):
-
-   ```
-   (repository folder)/
-   ├── rom/                  ← yours: your disc dump goes here
-   ├── build/                ← yours: the patched game, made by the build
-   ├── docs/                 the build command reference
-   ├── patches/              the patches
-   ├── tools/                the tools that apply them
-   ├── patch_notes.html      the patch notes page
-   ├── LICENSE
-   └── README.md
-   ```
-
-4. On the patch notes page, pick **Python** under **Generate command**, or write
-   `python tools/mvc2.py` in place of `./mvc2` in any command, then run it in a
-   terminal opened in the repository folder:
-
-   ```
-   python tools/mvc2.py build
-   ```
-
-   On macOS and Linux, use `python3` in place of `python` if `python` isn't found.
+Download the newest release's zip, unzip it, and move your `rom/` folder into
+the new patcher folder. Then build again.
 
 ## Play it
 
@@ -205,5 +178,4 @@ image to a format your setup can load. This project doesn't cover that.
 | `unknown feature(s): ...` or another message about features | See [Errors](command-line.md#errors) in the build command reference. |
 | `./mvc2` is not recognized, or *no such file or directory* | The terminal isn't in the patcher's folder. Open it there as in [Build the patched game](#build-the-patched-game). In the old Command Prompt (cmd), type `mvc2` without `./`. |
 | `mvc2.exe` vanished, or a warning about it | See [Security warnings on the first run](#security-warnings-on-the-first-run). |
-| `python` is not recognized | Python isn't installed or isn't on PATH. Reinstall it and tick *Add python.exe to PATH*, or try `py tools/mvc2.py build`. |
 | The game in the emulator is unchanged | Make sure you opened the `.cue` inside `build/`, not your original in `rom/`. |

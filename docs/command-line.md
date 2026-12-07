@@ -6,7 +6,7 @@ command for you: tick the patches you want, click **Generate command**, copy
 the command and run it. This page is for typing or changing the command yourself.
 
 Run every command in a terminal opened in the patcher's folder (see
-[Build the patched game](install.md#build-the-patched-game)). The commands
+[Build the patched game](install-program.md#build-the-patched-game)). The commands
 here are for the patcher program, `./mvc2`; in the old Windows Command Prompt
 (cmd), type `mvc2` without `./`.
 
@@ -93,4 +93,5 @@ feature of each such pair.
 | `not enough free space for piece ...` | The Marvelous Mayhem features you picked add more new code than fits in the game's free space. The message lists how much each one takes; leave one out. |
 
 For errors about the disc itself, see
-[Troubleshooting](install.md#troubleshooting) in the install guide.
+[Troubleshooting](install-program.md#troubleshooting) in the patcher program guide
+(or [the Python guide](install-python.md#troubleshooting)).

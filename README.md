@@ -1,23 +1,25 @@
 # MvC2: New Age of Patches
 
-A patch set for **Marvel vs. Capcom 2 (USA)** on the Sega Dreamcast. It fixes
-long-standing bugs and rough edges in the game. A second, optional set called
-**Marvelous Mayhem** adds new mechanics such as Magic ROM air dashes, flight for
-every character, custom stamina and more.
-
-You choose which patches you want. The tool applies them to **your own copy** of
-the game and writes a new disc image you can play in an emulator.
+A patch set for **Marvel vs. Capcom 2 (USA)** on the Sega Dreamcast. It offers gameplay and quality of life bug fixes. Another included patch set called **Marvelous Mayhem** adds new mechanics such as 8 way air dash, ROM, flight, parrying, custom stamina and more.
 
 **[Pick your patches at threehermanos.com/mvc2-new-age-of-patches](https://threehermanos.com/mvc2-new-age-of-patches)**.
-The page explains what every patch does and why. Tick the ones you want and it
-gives you the command to build them.
+The page explains what every patch does and why.
+Tick the ones you want and it gives you the command to build them.
+
+There are two ways to apply them, and both build exactly the same game:
+
+- **[Players: the patcher program](#quick-start-for-players)**. Download it,
+  add your game, build. No Python or other setup.
+- **[Developers: Python](#quick-start-with-python-for-developers)**. Get the
+  code with git and run the patcher as a Python script, to change patches or
+  follow the newest work.
 
 > **No game data or emulator is included.** This repository has only the patch
 > files and the tools that apply them. You supply two things yourself: your own
 > dump of the game disc, which goes in the `rom/` folder, and an emulator, which
 > lives wherever you install it.
 
-## Quick start
+## Quick start for players
 
 <a name="setup"></a>
 
@@ -76,17 +78,53 @@ again.
 <a name="security-warnings-on-the-first-run"></a>
 **If Windows or your antivirus warns about `mvc2.exe`:** that's because the
 patcher isn't code-signed. Click **More info**, then **Run anyway**, or allow it
-in your antivirus. [More about these warnings](docs/install.md#security-warnings-on-the-first-run).
+in your antivirus. [More about these warnings](docs/install-program.md#security-warnings-on-the-first-run).
+
+<a name="troubleshooting"></a>
+**Something went wrong?** See [Troubleshooting](docs/install-program.md#troubleshooting).
+**[The patcher program, in detail](docs/install-program.md)** covers every step
+in full, including how to check your game files.
+
+## Quick start with Python (for developers)
 
 <a name="run-it-with-python-instead"></a>
-<a name="troubleshooting"></a>
-**Something went wrong?** See [Troubleshooting](docs/install.md#troubleshooting).
-The **[detailed install guide](docs/install.md)** covers every step in full,
-including how to check your game files, Intel Macs, and running the patcher with
-Python.
+
+The patcher is also a Python script, `tools/mvc2.py`. Use it to work on the
+patches, to get changes before they're released, or on a computer the program
+doesn't cover, such as an Intel Mac.
+
+1. **Install [Python](https://www.python.org/downloads/) 3.8 or newer.** No
+   extra packages are needed. On Windows, tick *Add python.exe to PATH* in the
+   installer.
+2. **Get the code:**
+
+   ```
+   git clone https://github.com/ThreeHermanos/mvc2-new-age-of-patches.git
+   ```
+
+   Or use **Code → Download ZIP** on this page and unzip it.
+3. **Add your game:** copy your four game files into the repository's `rom`
+   folder, named as in the [players' quick start](#quick-start-for-players).
+4. **Build:** pick your patches on the
+   [website](https://threehermanos.com/mvc2-new-age-of-patches), choose
+   **Python** under **Generate command**, and run the command in a terminal in
+   the repository folder. For every bug fix, run:
+
+   ```
+   python tools/mvc2.py build
+   ```
+
+   On macOS and Linux, use `python3` if `python` isn't found.
+5. **Play:** in Flycast, open `build/Marvel vs. Capcom 2 (USA).cue`.
+
+**[Building with Python, in detail](docs/install-python.md)** covers every step
+in full, with troubleshooting. To change the patches, see
+[For developers](#for-developers).
 
 ## For developers
 
+- [Building with Python](docs/install-python.md) sets up the code and builds
+  with it.
 - [`docs/command-line.md`](docs/command-line.md) covers every build command and
   option.
 - [`patches/README.md`](patches/README.md) explains the patch file format and

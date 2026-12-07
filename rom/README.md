@@ -14,4 +14,5 @@ rom/
 ```
 
 The tools only read these files; the patched game is written to `build/`. See the
-[install guide](../docs/install.md#setup) to check that your dump is the right one.
+[install guide](../docs/install-program.md#setup) to check that your dump is the right one
+(or the [Python guide](../docs/install-python.md#setup)).
