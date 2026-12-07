@@ -147,6 +147,7 @@ universal_cancel: universal_cancel
 universal_cancel_pp: universal_cancel_pp !universal_cancel
 parry: parry
 stamina: @stamina !damage_taken_cap
+short_jump: short_jump
 # >>> flight: written by tools/flight.py
 # flight = every eligible character; flight.<character> = one character (any
 # mix). flight.core is the shared code they all need. flight_time.frames=N sets
