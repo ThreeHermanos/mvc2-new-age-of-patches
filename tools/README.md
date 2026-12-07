@@ -20,6 +20,7 @@ You only ever run `mvc2.py`, or the release's program made from it. See the main
 | `flight.py` | The same for flight: `patches/flight.patch`, `patches/flight/*.patch` | `game/` |
 | `parry.py` | Writes `patches/parry.patch` (Parry, beta) | `game/` |
 | `universal_cancel.py` | Writes `patches/universal_cancel.patch` and `patches/universal_cancel_pp.patch` (the LP+HP version) | `game/` |
+| `short_jump.py` | Writes `patches/short_jump.patch` (Short Jump: tap up for a lower jump) | `game/` |
 | `patch_notes.py` | Rebuilds the tables in `patch_notes.html` from `patch_notes.xlsx` | `openpyxl` |
 | `release.py` | Builds the patcher program for this OS (`mvc2.py`, `gdrom.py`, `caves.py` and the generators named by `@` in `patches/features.txt`, frozen with PyInstaller) and its release zip in `dist/`; [`.github/workflows/release.yml`](../.github/workflows/release.yml) runs it on Windows, macOS and Linux when a `v*` tag is pushed | `pyinstaller` |
 
