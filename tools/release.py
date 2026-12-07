@@ -9,7 +9,7 @@ the same from release to release, so .../releases/latest/download/<zip> links wo
   mvc2.exe (Windows) or mvc2 (macOS, Linux)   tools/mvc2.py frozen with PyInstaller
   patches/          the patches (not patches/archive/), read from beside the executable
   rom/README.md     where the player's disc goes
-  docs/command-line.md, README.md, LICENSE
+  docs/*.md (install guide, command reference), README.md, LICENSE
 
 The executable finds rom/, patches/, build/ and mods/ next to itself (mvc2.py's
 ROOT when frozen), so the patches stay plain files players can read, and a patch
@@ -67,7 +67,8 @@ def main():
     (out / 'rom').mkdir()
     shutil.copy2(ROOT / 'rom' / 'README.md', out / 'rom' / 'README.md')
     (out / 'docs').mkdir()
-    shutil.copy2(ROOT / 'docs' / 'command-line.md', out / 'docs' / 'command-line.md')
+    for doc in sorted((ROOT / 'docs').glob('*.md')):
+        shutil.copy2(doc, out / 'docs' / doc.name)
     for f in ('README.md', 'LICENSE'):
         shutil.copy2(ROOT / f, out / f)
 
