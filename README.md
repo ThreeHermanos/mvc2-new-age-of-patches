@@ -24,8 +24,7 @@ There are two ways to apply them, and both build exactly the same game:
 <a name="setup"></a>
 
 You need your own copy of the game, a dump of **Marvel vs. Capcom 2 (USA)** made
-of one `.cue` file and three `.bin` files, and the
-[Flycast](https://github.com/flyinghead/flycast) emulator to play it.
+of one `.cue` file and three `.bin` files, and the [Flycast](https://github.com/flyinghead/flycast) emulator to play it.
 
 1. **Download the patcher.** On the
    [Releases page](https://github.com/ThreeHermanos/mvc2-new-age-of-patches/releases),
@@ -34,11 +33,10 @@ of one `.cue` file and three `.bin` files, and the
    - Mac (M1 or newer): `mvc2-new-age-of-patches-macos-arm64.zip`
    - Linux: `mvc2-new-age-of-patches-linux-x64.zip`
 
-   Unzip it. On Windows, right-click the zip and choose **Extract All**. On a
-   Mac, double-click it.
+   Unzip it.
 
 2. **Add your game.** Copy your four game files into the `rom` folder inside the
-   patcher's folder. They must be named exactly:
+   patcher's folder. They must be named:
 
    ```
    Marvel vs. Capcom 2 (USA).cue
@@ -47,23 +45,13 @@ of one `.cue` file and three `.bin` files, and the
    Marvel vs. Capcom 2 (USA) (Track 3).bin
    ```
 
-   Windows may hide the `.cue` and `.bin` at the end of the names. That's fine.
-
 3. **Pick your patches** at
    **[threehermanos.com/mvc2-new-age-of-patches](https://threehermanos.com/mvc2-new-age-of-patches)**.
-   Tick what you want, click **Generate command**, then **Copy**.
-
-   Just want every bug fix? Skip the website and use this command instead:
-   `./mvc2 build`
+   Pick what you want, click **Generate command**, then **Copy**.
 
 4. **Open a terminal in the patcher's folder.**
    - **Windows:** open the folder, click the address bar at the top of the
      window, type `powershell` and press Enter.
-   - **Mac:** in Finder, right-click the folder and choose
-     **New Terminal at Folder**. The first time only, paste
-     `xattr -dr com.apple.quarantine .` and press Enter, so macOS lets the
-     patcher run.
-   - **Linux:** right-click inside the folder and choose **Open in Terminal**.
 
 5. **Paste the command and press Enter.** Paste with Ctrl+V (or right-click) on
    Windows, or Cmd+V on a Mac. After a few seconds to a minute, you'll see
@@ -72,8 +60,7 @@ of one `.cue` file and three `.bin` files, and the
 6. **Play.** In Flycast, open `Marvel vs. Capcom 2 (USA).cue` from the `build`
    folder inside the patcher's folder.
 
-Your own game files are never changed. To try different patches, do steps 3 to 5
-again.
+Your own game files are never changed.
 
 <a name="security-warnings-on-the-first-run"></a>
 **If Windows or your antivirus warns about `mvc2.exe`:** that's because the
