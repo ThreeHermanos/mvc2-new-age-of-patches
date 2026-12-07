@@ -13,5 +13,5 @@ rom/
 └── Marvel vs. Capcom 2 (USA) (Track 3).bin
 ```
 
-The tools only read these files; the patched game is written to `build/`. See
-the main [README](../README.md#setup) to check that your dump is the right one.
+The tools only read these files; the patched game is written to `build/`. See the
+[install guide](../docs/install.md#setup) to check that your dump is the right one.
