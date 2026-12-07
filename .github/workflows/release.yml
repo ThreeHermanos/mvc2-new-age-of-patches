@@ -1,0 +1,77 @@
+# Builds the executable release (tools/release.py) on Windows, macOS and Linux.
+#
+# Push a tag such as v1.0: the three zips are attached to a DRAFT release for
+# that tag, which you check and publish on GitHub (Releases -> Edit -> Publish).
+# Run it by hand (Actions -> Release -> Run workflow): with a tag filled in, the
+# same; left empty, it only builds, and the zips are on the run's page.
+name: Release
+
+on:
+  push:
+    tags: ['v*']
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: 'Release tag for a draft release, e.g. v1.0 (empty: build only)'
+        required: false
+        default: ''
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    strategy:
+      fail-fast: false
+      matrix:
+        # macos-latest is Apple silicon (arm64); ubuntu-22.04 for an older glibc,
+        # so the Linux executable runs on more distributions.
+        os: [windows-latest, macos-latest, ubuntu-22.04]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install PyInstaller
+        run: python -m pip install "pyinstaller>=6.10,<7"
+      - name: Build the executable and its zip
+        run: python tools/release.py
+      - name: Smoke test (no disc needed)
+        shell: bash
+        run: |
+          dir=$(find dist -mindepth 1 -maxdepth 1 -type d -name 'mvc2-new-age-of-patches-*')
+          "$dir/mvc2" features | tail -n 1
+          # without a disc, check must stop with the plain explanation
+          out=$("$dir/mvc2" check 2>&1) && { echo "check ran without a disc"; exit 1; }
+          echo "$out" | head -n 1
+          echo "$out" | grep -q 'The original disc is needed'
+      - uses: actions/upload-artifact@v4
+        with:
+          name: zip-${{ matrix.os }}
+          path: dist/*.zip
+          if-no-files-found: error
+
+  release:
+    needs: build
+    if: github.ref_type == 'tag' || inputs.tag != ''
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          path: zips
+          merge-multiple: true
+      - name: Attach the zips to a draft release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ github.ref_type == 'tag' && github.ref_name || inputs.tag }}
+        run: |
+          ls -l zips
+          if gh release view "$TAG" --repo "$GITHUB_REPOSITORY" > /dev/null 2>&1; then
+            gh release upload "$TAG" zips/*.zip --clobber --repo "$GITHUB_REPOSITORY"
+          else
+            gh release create "$TAG" zips/*.zip --draft --generate-notes --title "$TAG" \
+              --target "$GITHUB_SHA" --repo "$GITHUB_REPOSITORY"
+          fi

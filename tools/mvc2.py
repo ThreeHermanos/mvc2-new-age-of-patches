@@ -16,6 +16,9 @@
   python tools/mvc2.py check                check that every patch applies alone and none overlap
   python tools/mvc2.py selftest             check EDC/ECC code against the original disc
 
+The executable release (mvc2.exe, or mvc2 on macOS and Linux; tools/release.py
+builds it) takes the same commands, with its folders next to it.
+
 Inputs for build:
   rom/              your own Redump dump of the game: the .cue and its three .bin tracks
   patches/*.patch   byte patches with original-byte checks (see patches/README.md);
@@ -25,14 +28,18 @@ Inputs for build:
                     tools/<name>.py generates a feature's edits (@name)
   mods/<disc path>  whole-file replacements, e.g. mods/SELTEX.BIN (same size only)
 """
-import hashlib, os, re, shutil, sys
+import hashlib, importlib, importlib.util, os, re, shutil, sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from gdrom import HDTrack, fix_mode1_sector, SECTOR  # noqa: E402
 import caves  # noqa: E402
 
-ROOT = Path(__file__).resolve().parent.parent
+# Frozen (the executable release, tools/release.py): the folders sit next to the
+# executable, patches/ included. Otherwise they are the repository's.
+FROZEN = getattr(sys, 'frozen', False)
+ROOT = Path(sys.executable).resolve().parent if FROZEN else Path(__file__).resolve().parent.parent
+PROG = './' + Path(sys.executable).stem if FROZEN else 'python tools/mvc2.py'   # in messages
 NAME = 'Marvel vs. Capcom 2 (USA)'
 ROM = ROOT / 'rom'                        # your own disc dump goes here (not in git)
 CUE = ROM / f'{NAME}.cue'                 # name of the cue written to build/
@@ -214,7 +221,10 @@ def load_features():
         if len(gs) > 1:
             sys.exit(f'features.txt:{n}: {fid} has more than one @generator')
         if gs:
-            if not (Path(__file__).parent / f'{gs[0]}.py').exists():
+            if FROZEN and importlib.util.find_spec(gs[0]) is None:
+                sys.exit(f'features.txt:{n}: @{gs[0]}: not in this executable; '
+                         'it needs a newer release (or run tools/mvc2.py with Python)')
+            if not FROZEN and not (Path(__file__).parent / f'{gs[0]}.py').exists():
                 sys.exit(f'features.txt:{n}: @{gs[0]}: tools/{gs[0]}.py does not exist')
             gens[fid] = gs[0]
         order.append(fid)
@@ -251,7 +261,6 @@ def load_features():
 def generator(name):
     """tools/<name>.py: edits(settings) -> patch entries, check_params() -> settings
     that touch every byte it can write."""
-    import importlib
     return importlib.import_module(name)
 
 
@@ -455,7 +464,7 @@ def cmd_build(args):
     unknown = [n for n in names if n not in feats]
     if unknown:
         sys.exit(f'unknown feature(s): {", ".join(unknown)}\n'
-                 f'run "python tools/mvc2.py features" for the list')
+                 f'run "{PROG} features" for the list')
     chosen = set() if none else with_needs(names or default, needs)
     clash = sorted({tuple(sorted((f, x))) for f in chosen for x in conflicts[f] & chosen})
     if clash:
@@ -694,6 +703,16 @@ def cmd_hash(_):
         print(h.hexdigest(), p.name)
 
 
+def usage():
+    """The docstring, with the executable's name in place of "python tools/mvc2.py"
+    (descriptions kept in their column)."""
+    if not FROZEN:
+        return __doc__
+    py = 'python tools/mvc2.py'
+    return re.sub(re.escape(py) + r' (\S.*?)( {2,})',
+                  lambda m: f'{PROG} {m[1]}{" " * max(2, len(m[2]) + len(py) - len(PROG))}', __doc__)
+
+
 def need_disc():
     """Stop with a plain explanation if the original disc files aren't in place."""
     files = [CUE] + TRACKS
@@ -714,7 +733,7 @@ if __name__ == '__main__':
             'selftest': cmd_selftest, 'hash': cmd_hash, 'check': cmd_check,
             'features': cmd_features}
     if len(sys.argv) < 2 or sys.argv[1] not in cmds:
-        sys.exit(__doc__)
+        sys.exit(usage())
     if sys.argv[1] not in ('features', 'hash'):
         need_disc()
     cmds[sys.argv[1]](sys.argv[2:])

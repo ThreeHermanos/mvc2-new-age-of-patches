@@ -7,7 +7,8 @@ Feature ID) replaces the data array between the /*P*/ markers (New Age of
 Patches page). Sheet 'Marvelous Mayhem' (header row 4: Type, Patch, Description,
 Feature ID) replaces the array between the /*M*/ markers (Marvelous Mayhem page).
 Feature IDs must be the ids in patches/features.txt: the page's checkboxes turn
-them into a `python tools/mvc2.py build FEATURE ...` command. The character lists
+them into a `./mvc2 build FEATURE ...` command (or `python tools/mvc2.py build
+FEATURE ...`, picked on the page). The character lists
 of the features picked by character (between the /*R*/ markers) come from
 tools/magic_rom_gen.py and tools/flight.py; their magic_rom.*, air_dash.* and
 flight.* features are picked on the Magic ROM, 8-Way Air Dash and Flight rows,

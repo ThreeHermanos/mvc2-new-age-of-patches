@@ -4,13 +4,13 @@
 
 | Tool | What it does | Needs |
 |---|---|---|
-| `mvc2.py` | Builds the patched disc (`build`), lists the features (`features`), checks the patches (`check`) | Python 3.8+, the original disc |
+| `mvc2.py` | Builds the patched disc (`build`), lists the features (`features`), checks the patches (`check`); the releases' `mvc2.exe` / `mvc2` is this script packaged with its modules | Python 3.8+, the original disc |
 | `gdrom.py` | Reads and writes the GD-ROM image (used by `mvc2.py`) | — |
 | `stamina.py` | Makes the edits for the `stamina` feature (`stamina.ryu=40` …); run through `mvc2.py build` | — |
 | `flight_time.py` | Makes the edit for the `flight_time` feature (`flight_time.frames=900`: how long flight lasts); run through `mvc2.py build` | — |
 | `caves.py` | The free space in `1ST_READ.BIN` for new code, and the linker the build uses to place the features' code there (see [patches/README.md](../patches/README.md#new-code-pieces)); `python tools/caves.py` shows the space | — |
 
-You only ever run `mvc2.py`. See the main [README](../README.md).
+You only ever run `mvc2.py`, or the release's program made from it. See the main [README](../README.md).
 
 ## For patch authors
 
@@ -21,6 +21,7 @@ You only ever run `mvc2.py`. See the main [README](../README.md).
 | `parry.py` | Writes `patches/parry.patch` (Parry, beta) | `game/` |
 | `universal_cancel.py` | Writes `patches/universal_cancel.patch` and `patches/universal_cancel_pp.patch` (the LP+HP version) | `game/` |
 | `patch_notes.py` | Rebuilds the tables in `patch_notes.html` from `patch_notes.xlsx` | `openpyxl` |
+| `release.py` | Builds the patcher program for this OS (`mvc2.py`, `gdrom.py`, `caves.py` and the generators named by `@` in `patches/features.txt`, frozen with PyInstaller) and its release zip in `dist/`; [`.github/workflows/release.yml`](../.github/workflows/release.yml) runs it on Windows, macOS and Linux when a `v*` tag is pushed | `pyinstaller` |
 
 The generated patches are committed, so players never run the generators. Before
 running one, extract the disc files with `python tools/mvc2.py extract` (writes
@@ -52,4 +53,5 @@ it. It isn't needed to play.
 
 ```
 pip install capstone openpyxl     # only for sh4.py and patch_notes.py
+pip install pyinstaller           # only for release.py
 ```

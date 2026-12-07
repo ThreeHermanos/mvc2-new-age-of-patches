@@ -35,3 +35,7 @@ __pycache__/
 ~$*
 Thumbs.db
 .DS_Store
+
+# Executable release (tools/release.py)
+dist/
+*.spec
