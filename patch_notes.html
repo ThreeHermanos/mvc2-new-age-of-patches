@@ -25,8 +25,8 @@ button,input{font:inherit;color:inherit}
 
 /* sticky bar: pages, command */
 .tabs{position:sticky;top:0;z-index:5;display:flex;flex-wrap:wrap;align-items:center;gap:6px;padding:10px max(5vw,16px,env(safe-area-inset-right,0px)) 10px max(5vw,16px,env(safe-area-inset-left,0px));padding-top:calc(env(safe-area-inset-top,0px) + 10px);background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
-.tabs a{color:var(--dim);text-decoration:none;font-weight:600;font-size:14px;padding:7px 14px;border-radius:99px;border:1px solid transparent}
-.tabs a:hover{color:var(--ink)}
+.tabs a[data-page]{color:var(--dim);text-decoration:none;font-weight:600;font-size:14px;padding:7px 14px;border-radius:99px;border:1px solid transparent}
+.tabs a[data-page]:hover{color:var(--ink)}
 .tabs a[aria-current]{color:var(--ink);background:var(--panel);border-color:var(--line)}
 .tabs a.mm[aria-current]{color:var(--gold);border-color:color-mix(in srgb,var(--gold) 45%,transparent)}
 .gen{margin-left:auto;display:flex;align-items:center;gap:12px}
@@ -39,6 +39,8 @@ button,input{font:inherit;color:inherit}
 .cmdrow{display:flex;gap:8px;align-items:stretch}
 .cmdrow code{flex:1;font:14px/1.5 ui-monospace,Consolas,monospace;background:#0b080d;border:1px solid var(--line);border-radius:8px;padding:10px 12px;overflow-wrap:anywhere;user-select:all}
 .cmdrow .btn{border-radius:8px}
+.runner{display:flex;flex-wrap:wrap;align-items:center;gap:4px 16px;margin:0 0 8px;color:var(--dim);font-size:13px}
+.runner label{display:inline-flex;gap:6px;align-items:center;color:var(--ink);cursor:pointer}
 .cmdnote{margin:8px 0 2px;color:var(--dim);font-size:13px}
 .cmdnote code{font:13px ui-monospace,Consolas,monospace;color:var(--ink)}
 .link{background:none;border:0;padding:0;color:var(--chr);font-size:13px;text-decoration:underline;cursor:pointer}
@@ -162,8 +164,9 @@ table.mini tr:last-child td{border-bottom:0}
     <button type="button" class="btn" id="genbtn">Generate command</button>
   </div>
   <div class="cmdpanel" id="cmdpanel" hidden>
+    <div class="runner" role="radiogroup" aria-label="Run with"><span>Run with:</span><label><input type="radio" name="runner" value="exe" checked><span>Patcher program (<code>mvc2</code>)</span></label><label><input type="radio" name="runner" value="py"><span>Python (<code>tools/mvc2.py</code>)</span></label></div>
     <div class="cmdrow"><code id="cmd"></code><button type="button" class="btn" id="copybtn">Copy</button></div>
-    <p class="cmdnote">Run it in the <a href="https://github.com/ThreeHermanos/mvc2-new-age-of-patches">patcher</a>'s folder. It rebuilds <code>build/</code> with only the checked features. <button type="button" class="link" id="resetbtn">Reset to the default selection</button></p>
+    <p class="cmdnote">Run it in a terminal in the <a href="https://github.com/ThreeHermanos/mvc2-new-age-of-patches#setup">patcher</a>'s folder. It rebuilds <code>build/</code> with only the checked features. <button type="button" class="link" id="resetbtn">Reset to the default selection</button></p>
   </div>
 </nav>
 
@@ -536,7 +539,7 @@ const card=it=>{const rom=!!R[it.id],gen=!!G[it.id],gop=gOpen.has(it.id),xo=xOpe
 ${xo?full(it):''}${clash(it)}${V[it.id]?vbar(it.id):''}${S[it.id]?sbar(it.id):''}${rom?(xo?roster(it.id):`<div class="rbar"><span class="rcount" data-r="${esc(it.id)}"></span></div>`):''}${gen?`<div class="rbar">${gop?'':`<span class="gcount" data-g="${esc(it.id)}"></span>`}<button type="button" class="link" data-gtoggle="${esc(it.id)}" aria-expanded="${gop}">${gop?'Hide values':'Set values'}</button></div>${gop?editor(it.id):''}`:''}
 <div class="ft"><button type="button" class="link" data-x="${esc(it.id)}" aria-expanded="${xo}">${xo?'Collapse':'Expand'}</button></div></article>`};
 
-const command=()=>{const ids=ORDER.filter(i=>sel.has(i)).flatMap(i=>[...(R[i]?rIds(i):G[i]?gIds(i):[V[i]?vv[i]:i]),...sIds(i)]);return 'python tools/mvc2.py build '+(ids.length?ids.join(' '):'none')};
+const command=()=>{const ids=ORDER.filter(i=>sel.has(i)).flatMap(i=>[...(R[i]?rIds(i):G[i]?gIds(i):[V[i]?vv[i]:i]),...sIds(i)]);return RUNNERS[runner]+' build '+(ids.length?ids.join(' '):'none')};
 const sync=()=>{
 document.querySelectorAll('input[data-f]').forEach(b=>{const on=sel.has(b.dataset.f);b.checked=on;const box=b.closest('[data-f]:not(input)');if(box){box.classList.toggle('off',!on);box.classList.toggle('on',on)}});
 document.querySelectorAll('[data-v] input[type=radio]').forEach(b=>b.checked=vv[b.closest('[data-v]').dataset.v]===b.value);
@@ -554,9 +557,13 @@ store.set(SKEY.last,snap());};
 
 /* saved selections, in this browser only: the last one is kept on every change and comes back
    when the page opens; the preferred one is saved and loaded with the buttons */
-const SKEY={last:'mvc2nap.last',pref:'mvc2nap.preferred'};
+const SKEY={last:'mvc2nap.last',pref:'mvc2nap.preferred',runner:'mvc2nap.runner'};
 const store={get:k=>{try{return JSON.parse(localStorage.getItem(k))}catch{return null}},
  set:(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v));return true}catch{return false}}};
+/* the command runs the patcher program (the release's mvc2.exe / mvc2) or the Python script;
+   the choice is kept in this browser too */
+const RUNNERS={exe:'./mvc2',py:'python tools/mvc2.py'};
+let runner=RUNNERS[store.get(SKEY.runner)]?store.get(SKEY.runner):'exe';
 const snap=()=>({sel:[...sel],rc:Object.fromEntries(Object.entries(rc).map(([f,c])=>[f,[...c]])),vv:{...vv},sv:{...sv},gv:JSON.parse(JSON.stringify(gv))});
 /* a saved selection may be from an older page: anything it names that no longer exists is skipped */
 const restore=s=>{if(!s||!Array.isArray(s.sel))return false;
@@ -573,7 +580,7 @@ const render=()=>{
 const mm=st.page==='mm',list=visible(),all=items.filter(i=>i.page===st.page).length;
 document.body.classList.toggle('mm-page',mm);
 $('hero-nap').hidden=mm;$('hero-mm').hidden=!mm;
-document.querySelectorAll('.tabs a').forEach(a=>{if((a.dataset.page==='mm')===mm)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
+document.querySelectorAll('.tabs a[data-page]').forEach(a=>{if((a.dataset.page==='mm')===mm)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
 document.title=mm?'MvC2 Marvelous Mayhem':'MvC2 New Age of Patches';
 $('qclear').hidden=!st.q;
 $('cards').hidden=!list.length;$('empty').hidden=!!list.length;
@@ -612,6 +619,8 @@ $('uncheckshown').addEventListener('click',()=>{visible().forEach(i=>sel.delete(
 $('expandshown').addEventListener('click',()=>{visible().forEach(i=>xOpen.add(i.id));render()});
 $('collapseshown').addEventListener('click',()=>{visible().forEach(i=>{xOpen.delete(i.id);gOpen.delete(i.id)});render()});
 $('genbtn').addEventListener('click',()=>{$('cmdpanel').hidden=false;sync()});
+document.querySelectorAll('input[name=runner]').forEach(r=>{r.checked=r.value===runner;
+ r.addEventListener('change',()=>{if(!r.checked)return;runner=r.value;store.set(SKEY.runner,runner);sync()})});
 $('resetbtn').addEventListener('click',()=>{sel.clear();DEFAULT.forEach(i=>sel.add(i));fromSel();sync()});
 $('savepref').addEventListener('click',e=>{const ok=store.set(SKEY.pref,snap());flash(e.currentTarget,ok?'Saved':'Not saved (storage blocked)');$('loadpref').disabled=!store.get(SKEY.pref)});
 $('loadpref').addEventListener('click',e=>{if(restore(store.get(SKEY.pref))){render();flash(e.currentTarget,'Loaded')}});
