@@ -19,7 +19,7 @@
 [hidden]{display:none!important}
 html{scroll-padding-top:150px}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
-button,input{font:inherit;color:inherit}
+button,input,select{font:inherit;color:inherit}
 .band{padding-block:clamp(20px,3vw,40px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
 .wrap{max-width:1440px;margin:0 auto}
 
@@ -41,12 +41,23 @@ button,input{font:inherit;color:inherit}
 .cmdrow .btn{border-radius:8px}
 .runner{display:flex;flex-wrap:wrap;align-items:center;gap:4px 16px;margin:0 0 8px;color:var(--dim);font-size:13px}
 .runner label{display:inline-flex;gap:6px;align-items:center;color:var(--ink);cursor:pointer}
-.cmdnote{margin:8px 0 2px;color:var(--dim);font-size:13px}
-.cmdnote code{font:13px ui-monospace,Consolas,monospace;color:var(--ink)}
+.runner .iconbtn{margin-left:auto;width:28px;height:28px;font-size:18px;line-height:1}
+/* round icon buttons (settings, hide the command) */
+.iconbtn{display:inline-grid;place-items:center;width:36px;height:36px;padding:0;border-radius:99px;border:1px solid var(--line);background:var(--panel);color:var(--dim);cursor:pointer;flex:none}
+.iconbtn:hover,.iconbtn[aria-expanded=true]{color:var(--ink);border-color:var(--dim)}
+/* settings menu: selection presets and saved selections */
+.menu{position:relative}
+.menupop{position:absolute;right:0;top:calc(100% + 8px);z-index:10;width:min(320px,calc(100vw - 32px));background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:6px;box-shadow:0 12px 32px rgba(0,0,0,.55)}
+.mi{display:block;width:100%;text-align:left;background:none;border:0;border-radius:8px;padding:8px 10px;cursor:pointer}
+.mi:hover:not(:disabled){background:#2a2230}
+.mi:disabled{opacity:.45;cursor:default}
+.mi b{display:block;font-size:14px;font-weight:600}
+.mi span{display:block;color:var(--dim);font-size:13px;line-height:1.4}
+#suggestbtn b{color:var(--gold)}
+.menupop hr{border:0;border-top:1px solid var(--line);margin:6px 4px}
 .link{background:none;border:0;padding:0;color:var(--chr);font-size:13px;text-decoration:underline;cursor:pointer}
 .link:disabled{color:var(--dim);text-decoration:none;cursor:default}
-.saves{display:flex;gap:12px}
-.saves .link,#count,.gen .btn{white-space:nowrap}
+#count,.gen .btn{white-space:nowrap}
 
 /* title */
 .top{background:linear-gradient(180deg,#1f1220,var(--bg));padding-top:2.5rem;padding-bottom:0}
@@ -54,12 +65,8 @@ button,input{font:inherit;color:inherit}
 h1{font:400 clamp(40px,6.5vw,72px)/1.02 Anton,Impact,sans-serif;letter-spacing:.01em;margin:0}
 .mmtop h1{color:var(--gold)}
 .lede{color:var(--dim);margin:12px 0 0;font-size:17px}
-.src{margin:14px 0 0;color:var(--dim);font-size:15px}
-.src a{color:var(--chr);font-weight:600}
-.mmtop .src a{color:var(--gold)}
-.suggest{margin:16px 0 0;display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;color:var(--dim);font-size:15px}
-.suggest .btn{border-color:var(--gold);color:var(--gold)}
-.cmdnote a{color:var(--chr)}
+.lede a{color:var(--chr);font-weight:600}
+.mmtop .lede a{color:var(--gold)}
 .foot{color:var(--dim);font-size:14px;border-top:1px solid var(--line);margin-top:24px}
 .foot p{margin:0}
 .foot a{color:var(--chr)}
@@ -112,10 +119,11 @@ input[type=checkbox]{width:20px;height:20px;margin:0;flex:none;accent-color:var(
 .rbar{padding:0 16px 8px;font-size:14px;color:var(--dim);display:flex;gap:10px;align-items:center;flex-wrap:wrap}
 .vbar{gap:6px 16px}
 .vbar label{display:inline-flex;gap:6px;align-items:center;color:var(--ink);cursor:pointer}
-/* a number setting of a row (Flight's flight time): presets, then the value */
+/* a number setting of a row (Flight's flight time): a preset picker; Custom shows the number box */
 .sbar{gap:6px 14px}
-.sbar .link.cur{color:var(--gold);text-decoration:none;font-weight:600}
-.sbar label{display:inline-flex;gap:6px;align-items:center}
+.sbar label{display:inline-flex;gap:8px;align-items:center}
+.sbar select{background:#0b080d;border:1px solid var(--line);border-radius:6px;padding:3px 6px;font-size:14px;color:var(--ink);cursor:pointer}
+.sbar select:focus{outline:none;border-color:var(--gold)}
 .sbar input{width:76px;background:#0b080d;border:1px solid var(--line);border-radius:6px;padding:3px 6px;text-align:right;font-variant-numeric:tabular-nums;color:var(--ink)}
 .sbar input:focus{outline:none;border-color:var(--gold)}
 .roster{margin:0 16px 12px;padding-top:12px;border-top:1px solid var(--line);white-space:normal}
@@ -147,8 +155,8 @@ table.mini th,table.mini td{display:table-cell;padding:5px 14px 5px 0;border:0;b
 table.mini th{font-size:13px;color:var(--dim);font-weight:600}
 table.mini tr:last-child td{border-bottom:0}
 @media(max-width:700px){
-.gen{margin-left:0;flex-basis:100%;justify-content:space-between}
-.gen{flex-wrap:wrap;row-gap:8px}
+.gen{margin-left:0;flex-basis:100%;gap:8px}
+#count{white-space:normal;line-height:1.3;margin-right:auto}
 .shown{margin-left:0;flex-basis:100%}
 .full.nap{grid-template-columns:1fr}}
 </style>
@@ -160,29 +168,34 @@ table.mini tr:last-child td{border-bottom:0}
   <a href="#mayhem" data-page="mm" class="mm">Marvelous Mayhem</a>
   <div class="gen">
     <span id="count"></span>
-    <span class="saves"><button type="button" class="link" id="savepref" title="Keep the current selection as your preferred one (in this browser)">Save as preferred</button><button type="button" class="link" id="loadpref" title="Go back to your saved preferred selection">Load preferred</button></span>
-    <button type="button" class="btn" id="genbtn">Generate command</button>
+    <button type="button" class="btn" id="genbtn" aria-controls="cmdpanel" aria-expanded="false">Generate command</button>
+    <div class="menu">
+      <button type="button" class="iconbtn" id="setbtn" aria-haspopup="true" aria-expanded="false" aria-controls="setmenu" title="Selection settings" aria-label="Selection settings"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg></button>
+      <div class="menupop" id="setmenu" hidden>
+        <button type="button" class="mi" id="resetbtn"><b>Default</b><span>New Age of Patches only, with every Marvelous Mayhem patch unchecked.</span></button>
+        <button type="button" class="mi" id="suggestbtn"><b>Suggested Marvelous Mayhem</b><span>New Age of Patches, Magic ROM for the recommended 32 characters, and Universal Cancel.</span></button>
+        <hr>
+        <button type="button" class="mi" id="savepref"><b>Save as preferred</b><span>Keep the current selection in this browser.</span></button>
+        <button type="button" class="mi" id="loadpref"><b>Load preferred</b><span>Go back to your saved selection.</span></button>
+      </div>
+    </div>
   </div>
   <div class="cmdpanel" id="cmdpanel" hidden>
-    <div class="runner" role="radiogroup" aria-label="Run with"><span>Run with:</span><label><input type="radio" name="runner" value="exe" checked><span>Patcher program (<code>mvc2</code>)</span></label><label><input type="radio" name="runner" value="py"><span>Python (<code>tools/mvc2.py</code>)</span></label></div>
+    <div class="runner" role="radiogroup" aria-label="Run with"><span>Run with:</span><label><input type="radio" name="runner" value="exe" checked><span>Patcher program (<code>mvc2</code>)</span></label><label><input type="radio" name="runner" value="py"><span>Python (<code>tools/mvc2.py</code>)</span></label><button type="button" class="iconbtn" id="cmdhide" aria-controls="cmdpanel" title="Hide the command" aria-label="Hide the command">&times;</button></div>
     <div class="cmdrow"><code id="cmd"></code><button type="button" class="btn" id="copybtn">Copy</button></div>
-    <p class="cmdnote">Run it in a terminal in the <a href="https://github.com/ThreeHermanos/mvc2-new-age-of-patches#setup">patcher</a>'s folder. It rebuilds <code>build/</code> with only the checked features. <button type="button" class="link" id="resetbtn">Reset to the default selection</button></p>
   </div>
 </nav>
 
 <header class="band top" id="hero-nap">
   <div class="wrap">
     <h1>MvC2 New Age of Patches</h1>
-    <p class="lede">Bug fixes and balance changes for Marvel vs. Capcom 2 on Dreamcast. Everything else plays exactly like the original.</p>
-    <p class="src"><a href="https://github.com/ThreeHermanos/mvc2-new-age-of-patches">Get the patcher on GitHub</a>. Put your own copy of the game in it, tick the patches you want here, then run the command it gives you.</p>
+    <p class="lede">Bug fixes and balance changes for Marvel vs. Capcom 2 on Dreamcast. <a href="https://github.com/ThreeHermanos/mvc2-new-age-of-patches">Get the patcher on GitHub</a>.</p>
   </div>
 </header>
 <header class="band top mmtop" id="hero-mm" hidden>
   <div class="wrap">
     <h1>MvC2 Marvelous Mayhem</h1>
-    <p class="lede">Bigger, louder changes that push the game somewhere new, kept apart from the fixes.</p>
-    <p class="src"><a href="https://github.com/ThreeHermanos/mvc2-new-age-of-patches">Get the patcher on GitHub</a>. Put your own copy of the game in it, tick the patches you want here, then run the command it gives you.</p>
-    <p class="suggest"><button type="button" class="btn" id="suggestbtn">Suggested Marvelous Mayhem</button><span>New Age of Patches, Magic ROM for the recommended 32 characters, and Universal Cancel.</span></p>
+    <p class="lede">Bigger, louder changes that push the game somewhere new, kept apart from the fixes. <a href="https://github.com/ThreeHermanos/mvc2-new-age-of-patches">Get the patcher on GitHub</a>.</p>
   </div>
 </header>
 
@@ -414,35 +427,35 @@ const M=/*M*/[
 "sys",
 "Gameplay",
 "Flight",
-"Give flight to characters who can't already fly. Quarter circle back + LK+HK starts flight, and the same command ends it.\n- Takeoff: like Sentinel's flight start. The character rises in their jump animation for 17 frames before they can steer. From the 9th frame on, pressing a button ends the takeoff early, so an attack can come out.\n- In flight: fly in any direction, using the character's falling animation (the steady loop at the end of a jump). Air attacks are unlimited. Flight lasts until the command is done again, the character is hit, they do a move that rises or dives (below), or time runs out.\n- Time limit: like Magneto's, 600 frames by default (about 8 seconds at turbo speed, which runs about 75 frames a second; about 10 at normal speed), counted from takeoff. Air attacks don't pause it. When it runs out, the character drops straight into a fall, cutting off an air normal; a special, throw or hyper finishes first. The Flight time setting picks another length: Doom, Iron Man and War Machine fly for 480 frames (about 6.4 seconds), Magneto 600 (about 8), Storm and Sentinel 900 (about 12), or enter any number of frames from 1 to 32767. Times are at turbo speed.\n- Moves that rise or dive end flight: a special, throw or hyper that moves the character up or down (Guile's flash kick, Zangief's spinning piledriver) ends flight, so it plays out as it would from a jump. Specials that don't (Ryu's fireball and hurricane kick) keep the character flying.\n- Flight cancels attacks: starting or ending flight interrupts an attack in progress. Ending flight drops the character straight into a fall.\n- The command doesn't also do a special that shares its motion (Ryu's hurricane kick) or a jumping HK.\n\nNot affected (they already fly): Doom, Iron Man, Magneto, Sentinel, Storm, War Machine. Dhalsim and M. Bison are left out because their own moves use the game's flight flag. Mega Man and Roll can't start it during Beat Plane.",
+"Give flight to characters who can't already fly.\n\nQuarter circle back + LK+HK starts flight, and the same command ends it.\n- Takeoff: like Sentinel's flight start. The character rises in their jump animation for 17 frames before they can steer. From the 9th frame on, pressing a button ends the takeoff early, so an attack can come out.\n- In flight: fly in any direction, using the character's falling animation (the steady loop at the end of a jump). Air attacks are unlimited. Flight lasts until the command is done again, the character is hit, they do a move that rises or dives (below), or time runs out.\n- Time limit: set by Flight time (Magneto's by default), counted from takeoff. Air attacks don't pause it. When it runs out, the character drops straight into a fall, cutting off an air normal; a special, throw or hyper finishes first. Its times are at turbo speed, which runs about 75 frames a second; normal speed is a little slower.\n- Moves that rise or dive end flight: a special, throw or hyper that moves the character up or down (Guile's flash kick, Zangief's spinning piledriver) ends flight, so it plays out as it would from a jump. Specials that don't (Ryu's fireball and hurricane kick) keep the character flying.\n- Flight cancels attacks: starting or ending flight interrupts an attack in progress. Ending flight drops the character straight into a fall.\n- The command doesn't also do a special that shares its motion (Ryu's hurricane kick) or a jumping HK.\n\nNot affected (they already fly): Doom, Iron Man, Magneto, Sentinel, Storm, War Machine. Dhalsim and M. Bison are left out because their own moves use the game's flight flag. Mega Man and Roll can't start it during Beat Plane.",
 "flight"
 ],
 [
 "sys",
 "Gameplay",
 "Universal Cancel",
-"Press LP+HK during any normal, special or hyper move to cancel it, for half a bar of meter. The character flashes with the hyper combo burst as it happens.\n\nOn the ground the character goes straight back to standing, or dashes forward if forward or down-forward is held. In the air they go to super jump mode, with their air attacks available again; characters who are flying (Flight, Storm, Magneto) stay in flight.\n\nThe two buttons have to go down together (a frame apart at most) with the other two attack buttons let go, so mashing doesn't set it off. Throws and dashes can't be cancelled, and with less than half a bar it does nothing. No move uses LP+HK, so nothing else changes.\n\nButtons: LP+HK only, or LP+HK or LP+HP. Most hypers are a motion plus LP+HP, so LP+HP is checked a frame after you press it: if the punches start a hyper, you get the hyper and no cancel. If they don't, the move is cancelled one frame after the press (LP+HK still cancels on the frame you press it). If the punches start a normal or a special on that frame (Zangief's lariat, for one), that gets cancelled; if they start a dash, there's no cancel. A hyper can still be cancelled with LP+HP.",
+"Press LP+HK during any normal, special or hyper move to cancel it, for half a bar of meter.\n\nThe character flashes with the hyper combo burst as it happens. On the ground the character goes straight back to standing, or dashes forward if forward or down-forward is held. In the air they go to super jump mode, with their air attacks available again; characters who are flying (Flight, Storm, Magneto) stay in flight.\n\nThe two buttons have to go down together (a frame apart at most) with the other two attack buttons let go, so mashing doesn't set it off. Throws and dashes can't be cancelled, and with less than half a bar it does nothing. No move uses LP+HK, so nothing else changes.\n\nButtons: LP+HK only, or LP+HK or LP+HP. Most hypers are a motion plus LP+HP, so LP+HP is checked a frame after you press it: if the punches start a hyper, you get the hyper and no cancel. If they don't, the move is cancelled one frame after the press (LP+HK still cancels on the frame you press it). If the punches start a normal or a special on that frame (Zangief's lariat, for one), that gets cancelled; if they start a dash, there's no cancel. A hyper can still be cancelled with LP+HP.",
 "universal_cancel"
 ],
 [
 "sys",
 "Gameplay",
 "Parry (beta)",
-"Beta: Parry is new and still being tuned. Street Fighter III's parry. Tap forward just before a hit lands to parry it, or tap down. You take no damage and no chip: your character flashes and holds the guard pose through the freeze, with a parry sound, and when it ends you're free while the attacker stays frozen a little longer, long enough to punish a light attack. Buttons you press during the freeze come out on your first free frame, as in Street Fighter III.\n\nForward parries mids and overheads, down parries mids and lows, and in the air forward parries anything. The tap counts for 10 frames. Every hit of a multi-hit move needs its own tap.\n\nA tap that parries nothing locks that direction out for 23 frames, so mashing forward doesn't parry everything. You can parry while standing, walking, jumping, crouching or in blockstun, but not in hitstun or during your own attacks and dashes. Holding back still blocks as usual, and unblockable hits can't be parried.",
+"Street Fighter III's parry (Beta - still testing)\n\nTap forward just before a hit lands to parry it, or tap down. You take no damage and no chip: your character flashes and holds the guard pose through the freeze, with a parry sound, and when it ends you're free while the attacker stays frozen a little longer, long enough to punish a light attack. Buttons you press during the freeze come out on your first free frame, as in Street Fighter III.\n\nForward parries mids and overheads, down parries mids and lows, and in the air forward parries anything. The tap counts for 10 frames. Every hit of a multi-hit move needs its own tap.\n\nA tap that parries nothing locks that direction out for 23 frames, so mashing forward doesn't parry everything. You can parry while standing, walking, jumping, crouching or in blockstun, but not in hitstun or during your own attacks and dashes. Holding back still blocks as usual, and unblockable hits can't be parried.",
 "parry"
 ],
 [
 "sys",
 "Gameplay",
 "Infinite Air Moves",
-"Every character can use as many air attacks as they like in any jump. Normally a normal jump allows only a limited set of air attacks before landing, and only an air recovery or unflying (the \"unfly\" bug) lifts that limit. Now the allotment refills every time the character does anything, so it never runs out: normal jumps, after an air recovery, after unflying, everywhere.\n\nAir specials keep their usual limit. Super jumps already had no limit and are unchanged.",
+"Every character can use as many air attacks as they like in any jump.\n\nNormally a normal jump allows only a limited set of air attacks before landing, and only an air recovery or unflying (the \"unfly\" bug) lifts that limit. Now the allotment refills every time the character does anything, so it never runs out: normal jumps, after an air recovery, after unflying, everywhere.\n\nAir specials keep their usual limit. Super jumps already had no limit and are unchanged.",
 "infinite_air"
 ],
 [
 "chr",
 "Character",
 "Blackheart: Act after his dash teleport",
-"Once Blackheart reappears from his dash teleport (forward or back), the rest of the dash can be cancelled like anyone else's dash: block, crouch, jump, attack or dash again. Before he reappears the dash still can't be interrupted.\n\nIn the original game nothing could interrupt his dash until its last few frames. That made him easy to punish after flying screen: the game forces the attacker back in with a dash, and a fast move such as Cable's Air Hyper Viper Beam hit him while he was stuck in it. Now he can block it.\n\nIt also makes his normal dash much stronger: he can teleport behind the opponent and attack right away.",
+"Once Blackheart reappears from his dash teleport (forward or back), the rest of the dash can be cancelled like anyone else's dash: block, crouch, jump, attack or dash again.\n\nIn the original game nothing could interrupt his dash until its last few frames. That made him easy to punish after flying screen: the game forces the attacker back in with a dash, and a fast move such as Cable's Air Hyper Viper Beam hit him while he was stuck in it. Now he can block it.\n\nIt also makes his normal dash much stronger: he can teleport behind the opponent and attack right away.",
 "blackheart_dash_cancel"
 ],
 [
@@ -508,7 +521,6 @@ const roster=f=>{const r=R[f],n=r.chars.length;return `<div class="roster" data-
 
 /* generated-feature settings: gv[feature][key] = value (starts at the original game's) */
 const gv=Object.fromEntries(Object.entries(G).map(([f,g])=>[f,Object.fromEntries(g.chars.map(c=>[c[0],c[2]]))]));
-const gOpen=new Set();
 const pct=v=>(v*100/32).toFixed(1)+'%';
 const changed=f=>G[f].chars.filter(c=>gv[f][c[0]]!==c[2]);
 const gIds=f=>{const c=changed(f);return c.length?c.map(x=>`${f}.${x[0]}=${gv[f][x[0]]}`):[f]};
@@ -523,7 +535,10 @@ const sv=Object.fromEntries(Object.keys(S).map(f=>[f,S[f].default]));
 /* estimated real time at turbo speed, which most people play: about S[f].fps game frames a second */
 const secs=(f,v)=>'~'+(v/S[f].fps).toFixed(1).replace(/\.0$/,'')+' s';
 const sIds=f=>S[f]&&sv[f]!==S[f].default?[`${S[f].feature}.${S[f].key}=${sv[f]}`]:[];
-const sbar=f=>{const s=S[f];return `<div class="rbar sbar" data-s="${esc(f)}"><span>${esc(s.name)}:</span>${s.presets.map(([t,v])=>`<button type="button" class="link" data-sset="${v}">${esc(t)} (${secs(f,v)})</button>`).join('')}<label><input type="number" inputmode="numeric" min="${s.min}" max="${s.max}" step="1" data-sv value="${sv[f]}" aria-label="${esc(s.name)} in frames">frames</label><span class="ssec"></span></div>`};
+/* the picker shows Custom (and its number box) when picked, or when the value is no preset's */
+const sCustom={};
+const isCustom=f=>!!sCustom[f]||!S[f].presets.some(p=>p[1]===sv[f]);
+const sbar=f=>{const s=S[f];return `<div class="rbar sbar" data-s="${esc(f)}"><label><span>${esc(s.name)}:</span><select data-ssel aria-label="${esc(s.name)}">${s.presets.map(([t,v])=>`<option value="${v}">${esc(t)} (${secs(f,v)}${v===s.default?', default':''})</option>`).join('')}<option value="custom">Custom</option></select></label><label class="scust"><input type="number" inputmode="numeric" min="${s.min}" max="${s.max}" step="1" data-sv value="${sv[f]}" aria-label="${esc(s.name)} in frames">frames</label><span class="ssec"></span></div>`};
 const clash=it=>{const c=(X[it.id]||[]).filter(x=>BYID[x]);return c.length?`<p class="clash">Can't be combined with ${c.map(x=>`<b>${esc(BYID[x].name)}</b> (${BYID[x].page==='nap'?'New Age of Patches':'Marvelous Mayhem'})`).join(', ')}. Checking one unchecks the other.</p>`:''};
 
 const visible=()=>{const words=st.q.toLowerCase().split(/\s+/).filter(Boolean);
@@ -533,25 +548,25 @@ return items.filter(it=>it.page===st.page&&words.every(w=>it.text.includes(w)))}
 const full=it=>it.page==='nap'
  ?`<div class="full nap"><section><h4>Problem</h4><div class="tx p">${cell(it.problem)}</div></section><section><h4>Fix</h4><div class="tx">${cell(it.fix)}</div></section><section><h4>Consequences</h4><div class="tx">${cell(it.cons)}</div></section></div>`
  :`<div class="full"><div class="tx">${cell(it.change)}</div></div>`;
-const card=it=>{const rom=!!R[it.id],gen=!!G[it.id],gop=gOpen.has(it.id),xo=xOpen.has(it.id);return `<article class="card${xo||(gen&&gop)?' wide':''}${xo?' open':''}" data-f="${esc(it.id)}">
+const card=it=>{const rom=!!R[it.id],gen=!!G[it.id],xo=xOpen.has(it.id);return `<article class="card${xo?' wide open':''}" data-f="${esc(it.id)}">
 <label><span class="hd"><span class="tag ${it.kind}">${esc(it.type)}</span><input type="checkbox" data-f="${esc(it.id)}" aria-label="${esc(it.name)}"></span>
 <h3>${esc(it.name)}</h3>${xo?'':`<p class="sum">${esc(plain(it.summary))}</p>`}</label>
-${xo?full(it):''}${clash(it)}${V[it.id]?vbar(it.id):''}${S[it.id]?sbar(it.id):''}${rom?(xo?roster(it.id):`<div class="rbar"><span class="rcount" data-r="${esc(it.id)}"></span></div>`):''}${gen?`<div class="rbar">${gop?'':`<span class="gcount" data-g="${esc(it.id)}"></span>`}<button type="button" class="link" data-gtoggle="${esc(it.id)}" aria-expanded="${gop}">${gop?'Hide values':'Set values'}</button></div>${gop?editor(it.id):''}`:''}
+${xo?full(it):''}${clash(it)}${V[it.id]?vbar(it.id):''}${S[it.id]?sbar(it.id):''}${rom?(xo?roster(it.id):`<div class="rbar"><span class="rcount" data-r="${esc(it.id)}"></span></div>`):''}${gen?(xo?editor(it.id):`<div class="rbar"><span class="gcount" data-g="${esc(it.id)}"></span></div>`):''}
 <div class="ft"><button type="button" class="link" data-x="${esc(it.id)}" aria-expanded="${xo}">${xo?'Collapse':'Expand'}</button></div></article>`};
 
 const command=()=>{const ids=ORDER.filter(i=>sel.has(i)).flatMap(i=>[...(R[i]?rIds(i):G[i]?gIds(i):[V[i]?vv[i]:i]),...sIds(i)]);return RUNNERS[runner]+' build '+(ids.length?ids.join(' '):'none')};
 const sync=()=>{
 document.querySelectorAll('input[data-f]').forEach(b=>{const on=sel.has(b.dataset.f);b.checked=on;const box=b.closest('[data-f]:not(input)');if(box){box.classList.toggle('off',!on);box.classList.toggle('on',on)}});
 document.querySelectorAll('[data-v] input[type=radio]').forEach(b=>b.checked=vv[b.closest('[data-v]').dataset.v]===b.value);
-document.querySelectorAll('[data-s]').forEach(e=>{const f=e.dataset.s,v=sv[f],b=e.querySelector('input[data-sv]');
-if(document.activeElement!==b)b.value=v;e.querySelectorAll('[data-sset]').forEach(p=>{const on=+p.dataset.sset===v;p.classList.toggle('cur',on);p.setAttribute('aria-pressed',on)});
-e.querySelector('.ssec').textContent=secs(f,v)+' at turbo speed'+(v===S[f].default?' (default)':'')});
+document.querySelectorAll('[data-s]').forEach(e=>{const f=e.dataset.s,v=sv[f],b=e.querySelector('input[data-sv]'),cu=isCustom(f);
+e.querySelector('select[data-ssel]').value=cu?'custom':String(v);e.querySelector('.scust').hidden=!cu;e.querySelector('.ssec').hidden=!cu;
+if(document.activeElement!==b)b.value=v;e.querySelector('.ssec').textContent=secs(f,v)+' at turbo speed'+(v===S[f].default?' (default)':'')});
 document.querySelectorAll('[data-r] input[data-c]').forEach(b=>b.checked=rc[b.closest('[data-r]').dataset.r].has(b.dataset.c));
 document.querySelectorAll('.rcount').forEach(e=>{const f=e.dataset.r;e.textContent=`${rc[f].size} of ${R[f].chars.length} characters`});
 document.querySelectorAll('.gcount').forEach(e=>{const f=e.dataset.g,n=changed(f).length;e.textContent=n?`${n} of ${G[f].chars.length} changed from the original`:'Original values'});
 document.querySelectorAll('[data-g] input[data-gk]').forEach(b=>{const f=b.closest('[data-g]').dataset.g,k=b.dataset.gk,v=gv[f][k],o=G[f].chars.find(c=>c[0]===k)[2];
 if(document.activeElement!==b)b.value=v;b.parentNode.classList.toggle('chg',v!==o);b.parentNode.querySelector('.pc').textContent=pct(v);b.title=`Original: ${o} (${pct(o)})`});
-$('count').textContent=`${sel.size} of ${ORDER.length} features checked`;
+$('count').textContent=`${sel.size} of ${ORDER.length} patches checked`;
 if(!$('cmdpanel').hidden)$('cmd').textContent=command();
 store.set(SKEY.last,snap());};
 
@@ -592,6 +607,9 @@ sync();};
 document.addEventListener('change',e=>{
 const vr=e.target.closest('[data-v] input[type=radio]');if(vr){const f=vr.closest('[data-v]').dataset.v;vv[f]=vr.value;add(f);fromSel();sync();return}
 const c=e.target.closest('[data-r] input[data-c]');if(c){const f=c.closest('[data-r]').dataset.r;c.checked?rc[f].add(c.dataset.c):rc[f].delete(c.dataset.c);rSync(f);sync();return}
+const sp=e.target.closest('select[data-ssel]');if(sp){const f=sp.closest('[data-s]').dataset.s;
+if(sp.value==='custom'){sCustom[f]=true;add(f);fromSel();sync();const b=sp.closest('[data-s]').querySelector('input[data-sv]');b.focus();b.select();return}
+sCustom[f]=false;sv[f]=+sp.value;add(f);fromSel();sync();return}
 const sn=e.target.closest('input[data-sv]');if(sn){const f=sn.closest('[data-s]').dataset.s;if(String(sn.value)!==String(sv[f]))sn.value=sv[f];sync();return}
 const v=e.target.closest('input[data-gk]');if(v){const f=v.closest('[data-g]').dataset.g;if(String(v.value)!==String(gv[f][v.dataset.gk]))v.value=gv[f][v.dataset.gk];sync();return}
 const b=e.target.closest('input[data-f]');if(!b)return;b.checked?add(b.dataset.f):sel.delete(b.dataset.f);fromSel();sync()});
@@ -602,8 +620,6 @@ document.addEventListener('input',e=>{const v=e.target.closest('input[data-gk]')
 if(/^\d+$/.test(t)&&+t>=g.min&&+t<=g.max){gv[f][v.dataset.gk]=+t;add(f);fromSel()}sync()});
 $('main').addEventListener('click',e=>{const r=e.target.closest('[data-rset]');
 if(r){const f=r.closest('[data-r]').dataset.r,w=r.dataset.rset;rc[f].clear();(w==='all'?R[f].chars.map(c=>c[0]):w==='rec'?R[f].rec:[]).forEach(c=>rc[f].add(c));rSync(f);sync();return}
-const ss=e.target.closest('[data-sset]');if(ss){const f=ss.closest('[data-s]').dataset.s;sv[f]=+ss.dataset.sset;add(f);fromSel();sync();return}
-const gt=e.target.closest('[data-gtoggle]');if(gt){const f=gt.dataset.gtoggle;gOpen.has(f)?gOpen.delete(f):gOpen.add(f);render();return}
 const gs=e.target.closest('[data-gset]');if(gs){const f=gs.closest('[data-g]').dataset.g,g=G[f],w=gs.dataset.gset;
 g.chars.forEach((c,i)=>gv[f][c[0]]=w==='orig'?c[2]:w.startsWith('p:')?g.presets[w.slice(2)][i]
  :w.startsWith('x:')?Math.min(g.max,Math.max(g.min,Math.round(c[2]*+w.slice(2)))):+w);add(f);fromSel();sync()}});
@@ -617,19 +633,28 @@ $('clearall').addEventListener('click',()=>{st.q='';$('q').value='';render()});
 $('checkshown').addEventListener('click',()=>{visible().forEach(i=>add(i.id));fromSel();sync()});
 $('uncheckshown').addEventListener('click',()=>{visible().forEach(i=>sel.delete(i.id));fromSel();sync()});
 $('expandshown').addEventListener('click',()=>{visible().forEach(i=>xOpen.add(i.id));render()});
-$('collapseshown').addEventListener('click',()=>{visible().forEach(i=>{xOpen.delete(i.id);gOpen.delete(i.id)});render()});
-$('genbtn').addEventListener('click',()=>{$('cmdpanel').hidden=false;sync()});
+$('collapseshown').addEventListener('click',()=>{visible().forEach(i=>xOpen.delete(i.id));render()});
+/* the command panel opens with Generate command and closes with its × */
+const showCmd=on=>{$('cmdpanel').hidden=!on;$('genbtn').setAttribute('aria-expanded',on);sync()};
+$('genbtn').addEventListener('click',()=>showCmd(true));
+$('cmdhide').addEventListener('click',()=>{showCmd(false);$('genbtn').focus()});
+/* settings menu: opens from the gear, closes on a choice, a click outside or Escape */
+const menu=on=>{$('setmenu').hidden=!on;$('setbtn').setAttribute('aria-expanded',on)};
+$('setbtn').addEventListener('click',()=>menu($('setmenu').hidden));
+document.addEventListener('click',e=>{if(!$('setmenu').hidden&&!e.target.closest('.menu'))menu(false)});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('setmenu').hidden){menu(false);$('setbtn').focus()}});
 document.querySelectorAll('input[name=runner]').forEach(r=>{r.checked=r.value===runner;
  r.addEventListener('change',()=>{if(!r.checked)return;runner=r.value;store.set(SKEY.runner,runner);sync()})});
-$('resetbtn').addEventListener('click',()=>{sel.clear();DEFAULT.forEach(i=>sel.add(i));fromSel();sync()});
-$('savepref').addEventListener('click',e=>{const ok=store.set(SKEY.pref,snap());flash(e.currentTarget,ok?'Saved':'Not saved (storage blocked)');$('loadpref').disabled=!store.get(SKEY.pref)});
-$('loadpref').addEventListener('click',e=>{if(restore(store.get(SKEY.pref))){render();flash(e.currentTarget,'Loaded')}});
+/* Default: New Age of Patches only, every Marvelous Mayhem patch unchecked */
+$('resetbtn').addEventListener('click',()=>{sel.clear();DEFAULT.forEach(i=>sel.add(i));fromSel();render();menu(false)});
+$('savepref').addEventListener('click',e=>{const ok=store.set(SKEY.pref,snap());flash(e.currentTarget.querySelector('b'),ok?'Saved':'Not saved (storage blocked)');$('loadpref').disabled=!store.get(SKEY.pref);if(ok)setTimeout(()=>menu(false),700)});
+$('loadpref').addEventListener('click',()=>{if(restore(store.get(SKEY.pref))){render();menu(false)}});
 $('loadpref').disabled=!store.get(SKEY.pref);
 restore(store.get(SKEY.last));
 /* suggested Marvelous Mayhem: New Age of Patches + Magic ROM (recommended characters) + Universal Cancel */
 const SUGGESTED=['magic_rom','universal_cancel'];
 $('suggestbtn').addEventListener('click',()=>{sel.clear();DEFAULT.forEach(i=>sel.add(i));SUGGESTED.forEach(add);
-for(const f in R)rc[f].clear();R.magic_rom.rec.forEach(c=>rc.magic_rom.add(c));fromSel();render()});
+for(const f in R)rc[f].clear();R.magic_rom.rec.forEach(c=>rc.magic_rom.add(c));fromSel();render();menu(false)});
 $('copybtn').addEventListener('click',async e=>{const b=e.currentTarget,txt=command();
 try{await navigator.clipboard.writeText(txt);b.textContent='Copied'}catch{const r=document.createRange();r.selectNodeContents($('cmd'));const s=getSelection();s.removeAllRanges();s.addRange(r);b.textContent='Selected, press Ctrl+C'}
 setTimeout(()=>b.textContent='Copy',1800)});
