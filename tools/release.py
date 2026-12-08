@@ -18,8 +18,9 @@ patches/features.txt): generators are imported by name, so each is bundled as a
 hidden import; their own imports (flight, magic_rom_gen, caves) follow.
 
 PyInstaller builds only for the OS it runs on: .github/workflows/release.yml
-runs this on Windows, macOS and Linux. Its work files go in dist/, never in
-build/, which is the patched game's folder.
+runs this on Windows and Linux (macOS is left out of releases for now, but
+this still builds there). Its work files go in dist/, never in build/, which
+is the patched game's folder.
 """
 import platform
 import shutil

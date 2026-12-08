@@ -1,6 +1,8 @@
-# Builds the executable release (tools/release.py) on Windows, macOS and Linux.
+# Builds the executable release (tools/release.py) on Windows and Linux.
+# macOS is left out for now (its runners queue for a long time); Mac players
+# build with Python (docs/install-python.md).
 #
-# Push a tag such as v1.0: the three zips are attached to a DRAFT release for
+# Push a tag such as v1.0: the zips are attached to a DRAFT release for
 # that tag, which you check and publish on GitHub (Releases -> Edit -> Publish).
 # Run it by hand (Actions -> Release -> Run workflow): with a tag filled in, the
 # same; left empty, it only builds, and the zips are on the run's page.
@@ -24,9 +26,9 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        # macos-latest is Apple silicon (arm64); ubuntu-22.04 for an older glibc,
-        # so the Linux executable runs on more distributions.
-        os: [windows-latest, macos-latest, ubuntu-22.04]
+        # ubuntu-22.04 for an older glibc, so the Linux executable runs on more
+        # distributions. To build for Macs again, add macos-latest (Apple silicon).
+        os: [windows-latest, ubuntu-22.04]
     runs-on: ${{ matrix.os }}
     steps:
       - uses: actions/checkout@v4

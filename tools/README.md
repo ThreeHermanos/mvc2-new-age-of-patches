@@ -22,7 +22,7 @@ You only ever run `mvc2.py`, or the release's program made from it. See the main
 | `universal_cancel.py` | Writes `patches/universal_cancel.patch` and `patches/universal_cancel_pp.patch` (the LP+HP version) | `game/` |
 | `short_jump.py` | Writes `patches/short_jump.patch` (Short Jump: tap up for a lower jump) | `game/` |
 | `patch_notes.py` | Rebuilds the tables in `patch_notes.html` from `patch_notes.xlsx` | `openpyxl` |
-| `release.py` | Builds the patcher program for this OS (`mvc2.py`, `gdrom.py`, `caves.py` and the generators named by `@` in `patches/features.txt`, frozen with PyInstaller) and its release zip in `dist/`; [`.github/workflows/release.yml`](../.github/workflows/release.yml) runs it on Windows, macOS and Linux when a `v*` tag is pushed | `pyinstaller` |
+| `release.py` | Builds the patcher program for this OS (`mvc2.py`, `gdrom.py`, `caves.py` and the generators named by `@` in `patches/features.txt`, frozen with PyInstaller) and its release zip in `dist/`; [`.github/workflows/release.yml`](../.github/workflows/release.yml) runs it on Windows and Linux (macOS left out for now) when a `v*` tag is pushed | `pyinstaller` |
 
 The generated patches are committed, so players never run the generators. Before
 running one, extract the disc files with `python tools/mvc2.py extract` (writes
