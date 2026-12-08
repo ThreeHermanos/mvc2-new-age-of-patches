@@ -1,10 +1,11 @@
 # Building with Python, in detail
 
-This is for developers, and for anyone who'd rather run the source code than a
-downloaded program: you get the code with git (or as a zip) and run the patcher
-as a Python script, `tools/mvc2.py`. It builds exactly the same disc as the
-[patcher program](install-program.md), and it runs on any computer with Python,
-including Intel Macs and Linux on ARM.
+This is for developers, for anyone who'd rather run the source code than a
+downloaded program, and for **Mac players**: there's no Mac download for now,
+so this is how to build on a Mac. You get the code with git (or as a zip) and
+run the patcher as a Python script, `tools/mvc2.py`. It builds exactly the same
+disc as the [patcher program](install-program.md), and it runs on any computer
+with Python, including Macs and Linux on ARM.
 
 The [README](../README.md#quick-start-with-python-for-developers) has the short
 version.

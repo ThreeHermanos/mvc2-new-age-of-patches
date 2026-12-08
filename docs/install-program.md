@@ -20,22 +20,21 @@ same disc.
 3. About **1.2 GB of free disk space** for the patched copy.
 
 Nothing else: you don't need Python. The patcher is a single program for
-Windows, macOS (Apple silicon) and Linux. On other computers, such as an Intel
-Mac, [build with Python](install-python.md) instead.
+Windows and Linux. **On a Mac**, or any other computer, there's no program for
+now: [build with Python](install-python.md) instead.
 
 ## Setup
 
 1. Download the patcher from the
    **[Releases page](https://github.com/ThreeHermanos/mvc2-new-age-of-patches/releases)**:
    under the newest release, click the zip for your computer. Then unzip it: on
-   Windows, right-click the zip and choose **Extract All**; on a Mac, double-click
-   it.
+   Windows, right-click the zip and choose **Extract All**.
 
    | Computer | Zip |
    |---|---|
    | Windows | `mvc2-new-age-of-patches-windows-x64.zip` |
-   | Mac with Apple silicon (M1 and later) | `mvc2-new-age-of-patches-macos-arm64.zip` |
    | Linux (x86-64) | `mvc2-new-age-of-patches-linux-x64.zip` |
+   | Mac | none for now: [build with Python](install-python.md) |
 
 2. Copy your disc files into the **`rom/`** folder inside it. Name them exactly
    like this:
@@ -57,7 +56,7 @@ Mac, [build with Python](install-python.md) instead.
 
    ```
    mvc2-new-age-of-patches-windows-x64/
-   ├── mvc2.exe              the patcher (mvc2 on macOS and Linux)
+   ├── mvc2.exe              the patcher (mvc2 on Linux)
    ├── rom/                  ← yours: your disc dump goes here
    │   ├── Marvel vs. Capcom 2 (USA).cue
    │   ├── Marvel vs. Capcom 2 (USA) (Track 1).bin
@@ -87,7 +86,7 @@ Mac, [build with Python](install-python.md) instead.
    Get-FileHash -Algorithm SHA1 rom\*.bin
    ```
 
-   On macOS or Linux, run `shasum rom/*.bin`.
+   On Linux, run `shasum rom/*.bin`.
 
    Each patch also checks the bytes it replaces before changing them. A different
    version of the game makes the build stop with an error; it never produces a
@@ -104,14 +103,6 @@ Every release is built from the code in this repository by
   **More info**, then **Run anyway**. Some antivirus programs flag programs
   packaged with PyInstaller, as this one is, even when they're harmless. If yours
   deletes or blocks `mvc2.exe`, restore it from its quarantine or allow it.
-- **macOS:** if it says *"mvc2" cannot be opened* or *Apple could not verify*,
-  run this once in the patcher's folder, then try again:
-
-  ```
-  xattr -dr com.apple.quarantine .
-  ```
-
-  Or open **System Settings → Privacy & Security** and click **Open Anyway**.
 - **Linux:** if it says *permission denied*, run `chmod +x mvc2`.
 
 ## Build the patched game
@@ -124,12 +115,9 @@ Every release is built from the code in this repository by
    in it):
    - **Windows:** open the folder in File Explorer, click the address bar, type
      `powershell` and press Enter.
-   - **macOS:** in Finder, right-click the folder and choose
-     **New Terminal at Folder** (or open Terminal, type `cd `, drag the folder
-     into the window and press Enter).
    - **Linux:** right-click in the folder and choose **Open in Terminal**.
 3. Paste the command and press Enter. Paste with Ctrl+V or a right-click on
-   Windows, Cmd+V on a Mac, or Ctrl+Shift+V on Linux.
+   Windows, or Ctrl+Shift+V on Linux.
 
 To skip choosing and just get every bug fix and balance patch (New Age of
 Patches), which is what most people want, run:

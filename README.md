@@ -30,10 +30,13 @@ of one `.cue` file and three `.bin` files, and the [Flycast](https://github.com/
    [Releases page](https://github.com/ThreeHermanos/mvc2-new-age-of-patches/releases),
    click the zip for your computer under the newest release:
    - Windows: `mvc2-new-age-of-patches-windows-x64.zip`
-   - Mac (M1 or newer): `mvc2-new-age-of-patches-macos-arm64.zip`
    - Linux: `mvc2-new-age-of-patches-linux-x64.zip`
 
    Unzip it.
+
+   **On a Mac?** There's no Mac download for now: follow the
+   [quick start with Python](#quick-start-with-python-for-developers) instead.
+   It builds exactly the same game.
 
 2. **Add your game.** Copy your four game files into the `rom` folder inside the
    patcher's folder. They must be named:
@@ -54,7 +57,7 @@ of one `.cue` file and three `.bin` files, and the [Flycast](https://github.com/
      window, type `powershell` and press Enter.
 
 5. **Paste the command and press Enter.** Paste with Ctrl+V (or right-click) on
-   Windows, or Cmd+V on a Mac. After a few seconds to a minute, you'll see
+   Windows, or Ctrl+Shift+V on Linux. After a few seconds to a minute, you'll see
    `build ready`.
 
 6. **Play.** In Flycast, open `Marvel vs. Capcom 2 (USA).cue` from the `build`
@@ -78,7 +81,7 @@ in full, including how to check your game files.
 
 The patcher is also a Python script, `tools/mvc2.py`. Use it to work on the
 patches, to get changes before they're released, or on a computer the program
-doesn't cover, such as an Intel Mac.
+doesn't cover: **any Mac**, for now.
 
 1. **Install [Python](https://www.python.org/downloads/) 3.8 or newer.** No
    extra packages are needed. On Windows, tick *Add python.exe to PATH* in the
@@ -123,8 +126,9 @@ in full, with troubleshooting. To change the patches, see
   that no two patches touch the same bytes. Run it after changing any patch.
 - `python tools/release.py` builds the patcher program for the computer it runs
   on (it needs `pip install pyinstaller`). Pushing a tag such as `v1.0` makes
-  [GitHub Actions](.github/workflows/release.yml) build it for Windows, macOS and
-  Linux and attach the zips to a draft release, to check and publish by hand.
+  [GitHub Actions](.github/workflows/release.yml) build it for Windows and Linux
+  and attach the zips to a draft release, to check and publish by hand. (macOS
+  is left out of releases for now; Macs build with Python.)
   The program reads the `patches/` folder shipped beside it in the zip, so make
   a new release after changing patches too.
 - The patch notes are edited in `patch_notes.xlsx`. Running
