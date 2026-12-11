@@ -129,8 +129,10 @@ in full, with troubleshooting. To change the patches, see
   [GitHub Actions](.github/workflows/release.yml) build it for Windows and Linux
   and attach the zips to a draft release, to check and publish by hand. (macOS
   is left out of releases for now; Macs build with Python.)
-  The program reads the `patches/` folder shipped beside it in the zip, so make
-  a new release after changing patches too.
+  The program reads the `patches/` folder shipped beside it in the zip (the
+  hand-written patches and `features.txt`) and writes the generated patches
+  from the player's disc with the generators built into it, so make a new
+  release after changing patches or generators.
 - The patch notes are edited in `patch_notes.xlsx`. Running
   `python tools/patch_notes.py` rebuilds `patch_notes.html` from it, which
   needs `pip install openpyxl` and [Node.js](https://nodejs.org/): the page is a

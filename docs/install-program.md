@@ -64,7 +64,7 @@ now: [build with Python](install-python.md) instead.
    │   ├── Marvel vs. Capcom 2 (USA) (Track 3).bin
    │   └── README.md
    ├── build/                ← yours: the patched game, made by the build
-   ├── patches/              the patches, which the patcher reads from here
+   ├── patches/              the patches, which the patcher reads (and writes) here
    ├── docs/                 the build command reference
    ├── LICENSE
    └── README.md

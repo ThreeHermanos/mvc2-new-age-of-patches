@@ -78,7 +78,8 @@ SHADOW_ALPHAS = (0.6, 0.45, 0.3)    # how solid shadow 1, 2, 3 are (1.0 = solid)
 SHADOW_RGB = (0.3, 0.5, 1.0)        # the colour the sprite is multiplied by
 STALE = 180                         # frames since the slot last ran: off (custom_combo GAP)
 
-ROOT = Path(__file__).resolve().parent.parent
+import game_files  # noqa: E402
+ROOT = game_files.ROOT   # the repository, or the release's folder (tools/game_files.py)
 LOAD = 0x8C010000
 OUT = ROOT / 'patches'
 
@@ -395,7 +396,7 @@ HEADER = f"""# Custom Combo shadows, the picture (Marvelous Mayhem). Generated b
 
 def main():
     outdir = Path(sys.argv[1]) if len(sys.argv) > 1 else OUT
-    d = (ROOT / 'game' / '1ST_READ.BIN').read_bytes()
+    d = game_files.read('1ST_READ.BIN')
 
     def u32(addr):
         return struct.unpack_from('<I', d, addr - LOAD)[0]

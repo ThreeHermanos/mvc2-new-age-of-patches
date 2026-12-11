@@ -69,7 +69,8 @@ from magic_rom_gen import NAMES, Asm, slug  # noqa: E402
 import caves  # noqa: E402
 from caves import Sym  # noqa: E402
 
-ROOT = Path(__file__).resolve().parent.parent
+import game_files  # noqa: E402
+ROOT = game_files.ROOT   # the repository, or the release's folder (tools/game_files.py)
 LOAD = 0x8C010000                      # 1ST_READ.BIN loads here
 OUT = ROOT / 'patches'
 HOOK_LIT = 0x8C0482BC                  # pre-jump tick: the literal its takeoff calls through
@@ -247,7 +248,7 @@ def pick_line(i, note):
 
 def main():
     outdir = Path(sys.argv[1]) if len(sys.argv) > 1 else OUT
-    d = (ROOT / 'game' / '1ST_READ.BIN').read_bytes()
+    d = game_files.read('1ST_READ.BIN')
     word = lambda a: d[a - LOAD:a - LOAD + 4]
     assert struct.unpack('<I', word(HOOK_LIT))[0] == STORE_ACTION
     assert struct.unpack('<I', word(TICK_ENTRY))[0] == AIR_TICK

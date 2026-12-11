@@ -46,7 +46,7 @@ from pathlib import Path
 from openpyxl import load_workbook
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from mvc2 import load_features, parse_patch, generator, PATCHES  # noqa: E402
+from mvc2 import load_features, parse_patch, generator, generate, PATCHES  # noqa: E402
 import magic_rom_gen as mg  # noqa: E402
 import flight  # noqa: E402
 import speed_up  # noqa: E402
@@ -122,6 +122,7 @@ ROSTER_SETTINGS = [flight_takeoff.row_char_settings(), [flight_speed.row_char_se
 CHAR_TABLE = {'infinite_air': 'infinite_air', 'parry': 'parry', 'universal_cancel': 'universal_cancel',
               'extra_jump': 'extra_jump', 'wall_jump': 'wall_jump'}
 
+generate()                       # the generated patches (not committed) are read below
 feats, default, order, needs, conflicts, gens = load_features()
 ids = [r[-1] for r in rows] + [r[-1] for r in mayhem]
 vids = {v for f, (_, opts) in VARIANTS.items() for v, _ in opts[1:]}

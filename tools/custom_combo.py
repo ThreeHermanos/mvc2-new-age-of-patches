@@ -150,7 +150,8 @@ import speed_up  # noqa: E402
 from caves import Sym  # noqa: E402
 import char_table  # noqa: E402
 
-ROOT = Path(__file__).resolve().parent.parent
+import game_files  # noqa: E402
+ROOT = game_files.ROOT   # the repository, or the release's folder (tools/game_files.py)
 LOAD = 0x8C010000
 OUT = ROOT / 'patches'
 
@@ -217,7 +218,7 @@ def hcb_punches(i):
     """Whether character i has a move of their own on half circle back + LP+HP: a
     command record in their S_PLxxA.BIN (n steps, flags with 0x8000) whose steps
     are forward, down-forward, down, down-back, back and whose buttons are LP+HP."""
-    d = (ROOT / 'game' / f'S_PL{i:02X}A.BIN').read_bytes()
+    d = game_files.read(f'S_PL{i:02X}A.BIN')
     steps = struct.pack('<5H', 0x0800, 0x1800, 0x1000, 0x1400, 0x0400)
     at = d.find(steps)
     while at >= 0:
@@ -717,7 +718,7 @@ def write_features():
 
 def main():
     outdir = Path(sys.argv[1]) if len(sys.argv) > 1 else OUT
-    d = (ROOT / 'game' / '1ST_READ.BIN').read_bytes()
+    d = game_files.read('1ST_READ.BIN')
     assert d[HOOK - LOAD:HOOK - LOAD + 12] == HOOK_OLD
     assert struct.unpack_from('<I', d, 0x8C0477F4 - LOAD)[0] == HOOK
     assert d[REST - LOAD - 2:REST - LOAD] == HOOK_OLD[-2:]

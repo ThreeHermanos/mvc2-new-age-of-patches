@@ -68,7 +68,8 @@ import char_table  # noqa: E402
 import custom_combo  # noqa: E402
 from custom_combo_draw import RANGES, ESIZE, RING, RINGB, HDR, CHARS, STRIDE, COUNT, FRAME  # noqa: E402
 
-ROOT = Path(__file__).resolve().parent.parent
+import game_files  # noqa: E402
+ROOT = game_files.ROOT   # the repository, or the release's folder (tools/game_files.py)
 LOAD = 0x8C010000
 OUT = ROOT / 'patches'
 NAME = 'shadow_projectiles'
@@ -156,7 +157,7 @@ def find_creators():
     import custom_combo as cc
     refs = {}
     for i in cc.IDS:
-        p = (ROOT / 'game' / f'S_PL{i:02X}A.BIN').read_bytes()
+        p = game_files.read(f'S_PL{i:02X}A.BIN')
         for o in range(0, len(p) - 3, 4):
             v = struct.unpack_from('<I', p, o)[0]
             if 0x8C010000 <= v < 0x8C200000 and is_creator(v):
@@ -523,7 +524,7 @@ def drop_old_block():
 
 
 def main():
-    d = (ROOT / 'game' / '1ST_READ.BIN').read_bytes()
+    d = game_files.read('1ST_READ.BIN')
 
     def lit(addr):
         return d[addr - LOAD:addr - LOAD + 4]
@@ -558,7 +559,7 @@ def main():
             P += caves.piece_lines(f'{NAME}.{sl}_{r:08X}', code, relocs,
                                    note=f'{nm}: the routine {r:08X} ({len(offs)} call(s)) through record')
         for s in 'ABCDEF':
-            p = (ROOT / 'game' / f'S_PL{i:02X}{s}.BIN').read_bytes()
+            p = game_files.read(f'S_PL{i:02X}{s}.BIN')
             P.append(f'file /S_PL{i:02X}{s}.BIN')
             for r, offs in rs:
                 for o in offs:

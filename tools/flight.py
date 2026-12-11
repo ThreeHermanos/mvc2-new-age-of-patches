@@ -135,7 +135,8 @@ from caves import Sym  # noqa: E402
 
 FILE = '/1ST_READ.BIN'
 LOAD = 0x8C010000
-ROOT = Path(__file__).resolve().parent.parent
+import game_files  # noqa: E402
+ROOT = game_files.ROOT   # the repository, or the release's folder (tools/game_files.py)
 
 MARK = 0x5A
 BUF = 0x560                    # reader state in the character struct
@@ -668,7 +669,7 @@ def il_init_first():
 
 
 def disc():
-    return (ROOT / 'game' / '1ST_READ.BIN').read_bytes()
+    return game_files.read('1ST_READ.BIN')
 
 
 def hx(b):

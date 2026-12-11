@@ -75,7 +75,8 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 from magic_rom_gen import Asm  # noqa: E402
 import caves  # noqa: E402
 
-ROOT = Path(__file__).resolve().parent.parent
+import game_files  # noqa: E402
+ROOT = game_files.ROOT   # the repository, or the release's folder (tools/game_files.py)
 OUT = ROOT / 'patches'
 FILE = '/1ST_READ.BIN'
 LOAD = 0x8C010000
@@ -217,7 +218,7 @@ def human():
 
 def main():
     outdir = Path(sys.argv[1]) if len(sys.argv) > 1 else OUT
-    d = (ROOT / 'game' / '1ST_READ.BIN').read_bytes()
+    d = game_files.read('1ST_READ.BIN')
     word = lambda a: d[a - LOAD:a - LOAD + 4]
     u32 = lambda a: struct.unpack('<I', word(a))[0]
     u16 = lambda a: struct.unpack('<H', d[a - LOAD:a - LOAD + 2])[0]

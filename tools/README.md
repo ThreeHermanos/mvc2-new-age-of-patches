@@ -39,9 +39,12 @@ You only ever run `mvc2.py`, or the release's program made from it. See the main
 | `custom_combo_hits.py` | Writes `patches/custom_combo_hits.patch` (Custom Combo's shadows' hits: each hit or block the character lands comes back once per shadow, through the game's own contact routine) | `game/` |
 | `shadow_projectiles.py` | Writes `patches/shadow_projectiles.patch` and `patches/shadow_projectiles/<character>.patch` (Custom Combo's shadows' projectiles: each shadow throws its own copy of a projectile the character throws, from where the shadow is). Part of Custom Combo, not a feature of its own: the shared patch is in `custom_combo.core` and each character's in `custom_combo.<character>` (`custom_combo.write_features()`, which both tools call) | `game/` |
 
-The generated patches are committed, so players never run the generators. Before
-running one, extract the disc files with `python tools/mvc2.py extract` (writes
-`game/`, which git ignores). Edit the generator, not the patches it writes. New
+The generated patches are not committed: `mvc2.py build`, `mvc2.py check` and
+`patch_notes.py` run the generators listed in `GENERATED` in `mvc2.py` first,
+so every build, the player's included, applies what the current tools write
+(about 3 seconds). The generators read the game's files through `game_files.py`:
+from `game/` when `python tools/mvc2.py extract` has written it, otherwise
+straight from the disc in `rom/`. Edit the generator, not the patches it writes. New
 code goes in pieces, which the build places in free space (`caves.py`), not at
 addresses picked by hand.
 

@@ -19,7 +19,8 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 from magic_rom_gen import NAMES, slug  # noqa: E402
 import caves  # noqa: E402
 
-ROOT = Path(__file__).resolve().parent.parent
+import game_files  # noqa: E402
+ROOT = game_files.ROOT   # the repository, or the release's folder (tools/game_files.py)
 PATCHES = ROOT / 'patches'
 FEATURES = PATCHES / 'features.txt'
 

@@ -101,7 +101,8 @@ from caves import Sym  # noqa: E402
 
 FILE = '/1ST_READ.BIN'
 LOAD = 0x8C010000
-ROOT = Path(__file__).resolve().parent.parent
+import game_files  # noqa: E402
+ROOT = game_files.ROOT   # the repository, or the release's folder (tools/game_files.py)
 
 QCB, RDP = 0x5A, 0x5B           # table values: quarter circle back / back, down, down-back
 OWN = (0x07, 0x31)              # Wolverine, Spiral
@@ -214,7 +215,7 @@ def flight_table_at():
 def kicks_qcb(i):
     """Whether character i has a move on quarter circle back + LK+HK (a record in
     their S_PLxxA.BIN: 3 steps down, down-back, back; LK+HK, all pressed)."""
-    d = (ROOT / 'game' / f'S_PL{i:02X}A.BIN').read_bytes()
+    d = game_files.read(f'S_PL{i:02X}A.BIN')
     steps = struct.pack('<3H', 0x1000, 0x1400, 0x0400)
     at = d.find(steps)
     while at >= 0:
@@ -512,7 +513,7 @@ def write_features():
 
 
 def main():
-    d = (ROOT / 'game' / '1ST_READ.BIN').read_bytes()
+    d = game_files.read('1ST_READ.BIN')
     assert d[HOOK - LOAD:HOOK - LOAD + 12] == HOOK_OLD
     assert struct.unpack_from('<I', d, 0x8C04790C - LOAD)[0] == HOOK
     assert d[THAW_AT - LOAD:THAW_AT - LOAD + len(THAW_OLD)] == THAW_OLD

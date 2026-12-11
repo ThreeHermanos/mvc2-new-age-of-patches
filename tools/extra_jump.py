@@ -81,7 +81,8 @@ import caves  # noqa: E402
 from caves import Sym  # noqa: E402
 import char_table  # noqa: E402
 
-ROOT = Path(__file__).resolve().parent.parent
+import game_files  # noqa: E402
+ROOT = game_files.ROOT   # the repository, or the release's folder (tools/game_files.py)
 FILE = '/1ST_READ.BIN'
 LOAD = 0x8C010000
 BASE = 0x8C000000              # any 4-aligned base: the pieces are placed later
@@ -227,7 +228,7 @@ def native_jumps(d):
 
 
 def main():
-    d = (ROOT / 'game' / '1ST_READ.BIN').read_bytes()
+    d = game_files.read('1ST_READ.BIN')
     word = lambda a: d[a - LOAD:a - LOAD + 4]
     u32 = lambda a: struct.unpack('<I', word(a))[0]
     native = native_jumps(d)

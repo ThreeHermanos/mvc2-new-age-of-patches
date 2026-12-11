@@ -37,8 +37,8 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from magic_rom_gen import NAMES, slug  # noqa: E402
 
-ROOT = Path(__file__).resolve().parent.parent
-GAME = ROOT / 'game'
+import game_files  # noqa: E402
+ROOT = game_files.ROOT   # the repository, or the release's folder (tools/game_files.py)
 OUT = ROOT / 'patches'
 FEATURES = ROOT / 'patches' / 'features.txt'
 
@@ -57,7 +57,7 @@ MARK_END = '# <<< ground_combos'
 
 
 def section8(i):
-    d = (GAME / f'PL{i:02X}_DAT.BIN').read_bytes()
+    d = game_files.read(f'PL{i:02X}_DAT.BIN')
     s8, s9 = struct.unpack_from('<II', d, 8 * 4)
     assert s9 - s8 == RECORDS * RECORD, f'PL{i:02X}_DAT.BIN: section 8 is not {RECORDS} records'
     return d, s8

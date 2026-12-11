@@ -167,7 +167,8 @@ import char_table  # noqa: E402
 
 OPT_PP = 0x3C                  # universal_cancel.chars + this: 1 = also LP+HP (universal_cancel_pp)
 
-ROOT = Path(__file__).resolve().parent.parent
+import game_files  # noqa: E402
+ROOT = game_files.ROOT   # the repository, or the release's folder (tools/game_files.py)
 FILE = '/1ST_READ.BIN'
 LOAD = 0x8C010000
 OUT = ROOT / 'patches'           # universal_cancel.patch, universal_cancel_pp.patch
@@ -747,7 +748,7 @@ def write(d, out):
 
 def main():
     outdir = Path(sys.argv[1]) if len(sys.argv) > 1 else OUT
-    d = (ROOT / 'game' / '1ST_READ.BIN').read_bytes()
+    d = game_files.read('1ST_READ.BIN')
     assert struct.unpack_from('<I', d, HOOK_LIT - LOAD)[0] == INPUT
     assert struct.unpack_from('<I', d, DARK_STATE1 - LOAD)[0] == DARK_RUN
     assert struct.unpack_from('<I', d, DARK1_STATE1 - LOAD)[0] == DARK1_RUN
