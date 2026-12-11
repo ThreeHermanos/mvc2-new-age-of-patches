@@ -3,12 +3,16 @@
 # Street Fighter III's parry: tap forward just before a hit to parry a mid or an
 # overhead, down for a mid or a low, forward in the air. No damage, no chip; the
 # guard pose, a flash and a sound through the freeze, then the parrying character
-# is free while the attacker stays frozen 8 frames longer.
+# is free while the attacker stays frozen 8 frames longer. Ryu shows his raised-arm
+# pose (special animation 18) instead of the guard pose on the ground.
+#
+# The core (feature parry.core): only characters whose byte is set in the table
+# (piece parry.chars) parry; each is a patch in patches/parry/ (parry.<character>).
 # See tools/parry.py for how it works.
 
 file /1ST_READ.BIN
 8C04790C  f4 3c 05 8c -> {parry.tick}   # frame routine: move-check gate -> tap timers, then the gate
-8C0560C0  da 28 05 8c -> {parry.P1}   # hit routine: on the ground? -> the same, then the parry check
+8C0560C0  da 28 05 8c -> {parry.gate}   # hit routine: on the ground? -> the same, then the parry check
 
 # The code and the tap timers: pieces the build places in free space (tools/caves.py).
 piece parry.tick @8C128928   # tap timers, then the gate
@@ -21,6 +25,26 @@ piece parry.tick @8C128928   # tap timers, then the gate
 +0060  {parry.N}
 piece parry.table @8C11E656   # tap timers: a forward and a down byte per character
 +0000  00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+piece parry.gate   # the parry for the characters who have it
++0000  41 84 0c 60 04 d1 1c 00 08 20 02 8b 03 d0 2b 40
++0010  09 00 03 d0 2b 40 09 00 {parry.chars} da 28 05 8c
++0020  {parry.P1}
+piece parry.chars   # a byte per character id: 1 = can parry
++0000  00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
++0010  00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
++0020  00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
++0030  00 00 00 00 00 00 00 00 00 00 00 00
+piece parry.pose   # the parry pose, then the hit routine exit
++0000  e1 84 0c 60 0d d1 1c 06 68 26 12 89 14 90 ec 00
++0010  02 88 0e 89 22 4f e3 64 09 d0 0b 40 15 e5 0c 90
++0020  ec 00 80 c8 04 8b 07 d0 0b 40 e3 64 f7 af 09 00
++0030  26 4f 05 d0 2b 40 09 00 f9 01 43 01 {parry.poses}
++0040  8c 4e 03 8c ee 4d 03 8c fc 63 05 8c
+piece parry.poses   # parry pose by character id: a special-move animation, 0 = guard pose
++0000  11 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
++0010  00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
++0020  00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
++0030  00 00 00 00 00 00 00 00 00 00 00 00
 piece parry.P1 @8C1C44A4   # parry: ground call, hitstun and back checks
 +0000  22 4f 09 d0 0b 40 09 00 26 4f 0c 67 e5 84 08 20
 +0010  06 8b 07 90 ed 00 19 40 04 c8 01 8b {bra parry.P2} 09 00
@@ -48,7 +72,7 @@ piece parry.N @8C125C08   # parry: out of the guard pose, buffered presses, move
 +0040  47 f4 08 d1 0b 41 09 00 f6 64 26 4f 06 d0 2b 40
 +0050  09 00 d0 01 a0 01 52 03 60 03 48 03 4e 03 f9 01
 +0060  6e 17 05 8c a8 32 05 8c f4 3c 05 8c
-piece parry.S @8C1237AE   # parry: attacker frozen longer, flash, sound
+piece parry.S @8C1237AE   # parry: attacker frozen longer, flash, sound, then the pose
 +0000  13 90 dc 01 08 71 14 0d e3 64 04 d0 0b 40 34 74
 +0010  e3 64 03 d0 0b 40 42 e5 03 d0 2b 40 09 00 dc fa
-+0020  0f 8c 3a 22 04 8c fc 63 05 8c a0 01
++0020  0f 8c 3a 22 04 8c {parry.pose} a0 01

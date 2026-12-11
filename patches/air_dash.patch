@@ -13,7 +13,8 @@
 #    character id with a compare chain that had no room. It becomes a table lookup:
 #    route = low byte of the id's entry in the air dash minimum-height table
 #    0x8C151274 (read only by the two dash checks; all low bytes were 0), then
-#    braf to 0x8C05AD08 + route. The chain's old targets are the routes; the
+#    on to 0x8C05AD08 + route (in piece air_dash.route, reached through a literal:
+#    C below). The chain's old targets are the routes; the
 #    characters that already dashed get theirs here, 8-way air dash characters get
 #    the 8-way route from their own patch. Ids with no route never start action
 #    0x1A. Side effect: a minimum air dash height rises by its route byte (52..124
@@ -42,10 +43,21 @@
 #     is skipped. Zangief: his lariat (P+P) is checked early in his chain and took
 #     the dash input. Chun-Li, Anakaris, Morrigan, Rogue, Tron, Omega Red: their
 #     chain starts their own forward-only dash on P+P first (0x8C053F6E).
+#
+# C. Styles (piece air_dash.style, a byte per character id: 0x80 picked, set by the
+#    character's patch, | 1 slow | 2 forward only, set by air_dash_slow/ and
+#    air_dash_forward/). late and gate call air_dash.start, which runs the 8-way
+#    check and, for a forward-only character, sets the dash's direction (+0x22) to
+#    forward. air_dash.route runs every frame of the dash: for a picked character
+#    with 2 it sets that direction on the dash's first frame too (for Storm,
+#    Magneto, Dhalsim, Iron Man, War Machine and Doom, whose own move checks
+#    start the dash, not late or gate); with 4 (back cancel, air_dash_back_cancel/, on top of forward only) a new
+#    press of back after the first frame ends the dash (0x8C05176E); a slow
+#    character takes Iron Man's route (0x48) instead of the 8-way one.
 
 file /1ST_READ.BIN
-# A. mov.l 0x8C151274,r1 / add r0,r0 / mov.b @(r0,r1),r0 / braf r0 / mov r14,r4 / .long
-8C05ACFE  0c 60 03 88 1b 89 0c 88 19 89 0e 88 17 89 -> 02 d1 0c 30 1c 00 23 00 e3 64 74 12 15 8c
+# A. mov.l @(2,PC),r1 / jmp @r1 / nop / nop / nop / .long route
+8C05ACFE  0c 60 03 88 1b 89 0c 88 19 89 0e 88 17 89 -> 02 d1 2b 41 09 00 09 00 09 00 {air_dash.route}
 # route bytes of the characters with an air dash of their own
 8C15127A  00 -> 34   # 03 Morrigan: own code (+0x54)
 8C151288  00 -> 42   # 0A Rogue: Rogue's
@@ -80,8 +92,51 @@ label air_dash.code:dlk +008C
 +00A0  0f 89 03 62 1f c9 08 20 0b 89 03 63 0d 90 ec 00
 +00B0  10 c8 06 89 0a 90 ec 01 30 31 02 8b 19 42 0b 00
 +00C0  24 0e 0b 00 09 00 26 4f 28 04 fb 01 a1 01 09 00
-+00D0  84 41 05 8c 0c 3e 05 8c 74 12 15 8c {air_dash.table}
++00D0  {air_dash.start} 0c 3e 05 8c 74 12 15 8c {air_dash.table}
 piece air_dash.table @8C120778   # Magic ROM table
++0000  00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
++0010  00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
++0020  00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
++0030  00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
++0040  00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
++0050  00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
++0060  00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
++0070  00 00 00 00 00 00
+piece air_dash.route   # action 0x1A: back cancel, then the route (slow style)
++0000  0c 60 53 d1 1c 03 0c 30 52 d1 1c 02 2c 62 33 60
++0010  80 c8 01 8b 8f a0 09 00 02 c8 01 8b 3a a0 09 00
++0020  e6 84 08 20 01 89 35 a0 09 00 22 e0 02 e1 14 0e
++0030  22 4f 26 2f 33 60 04 c8 16 8b e1 84 0c 60 0c 30
++0040  47 d1 1d 05 58 25 00 8b 7a 95 14 e6 01 e0 e6 80
++0050  18 e0 ee 81 43 d0 0b 40 e3 64 22 e0 ec 05 42 d0
++0060  0b 40 e3 64 12 a0 09 00 01 e0 e6 80 0a e0 ee 81
++0070  8d f4 5c e0 47 fe 60 e0 47 fe 68 e0 47 fe 6c e0
++0080  47 fe 22 e0 ec 05 38 d0 0b 40 e3 64 f6 62 26 4f
++0090  51 a0 09 00 33 60 04 c8 34 89 e6 84 08 20 07 89
++00A0  4d 90 ed 00 19 40 04 c8 02 89 8d f4 3a a0 09 00
++00B0  33 60 04 c8 26 89 e6 84 01 88 23 8b ee 85 08 20
++00C0  20 8b 02 e0 e6 80 10 e0 ee 81 e1 84 0c 60 0c 30
++00D0  23 d1 1d 01 18 21 00 8b 33 91 5a 41 2d f3 1a d0
++00E0  5a 40 0d f2 22 f3 19 d0 5a 40 0d f2 2a 90 ec 00
++00F0  08 20 02 8b 4d f3 01 a0 09 00 4d f2 5c e0 37 fe
++0100  68 e0 27 fe 33 60 01 c8 15 89 e6 84 03 88 04 89
++0110  02 88 0f 8b ee 85 01 88 0c 8b 8d f4 60 e0 47 fe
++0120  6c e0 47 fe 5c e0 47 fe 68 e0 47 fe e3 64 0a d0
++0130  2b 40 f6 6e 48 e2 09 d0 2c 30 2b 40 e3 64 4e 03
++0140  e2 04 20 03 d2 01 09 00 89 88 88 3c 00 00 a0 3e
++0150  {air_dash.style} 74 12 15 8c 6e 17 05 8c 08 ad 05 8c
++0160  {air_dash.speed} 18 b3 05 8c 94 ac 05 8c
+piece air_dash.start   # the 8-way check, then forward only
++0000  22 4f 46 2f 09 d0 0b 40 09 00 f6 64 26 4f 0c 60
++0010  08 20 09 89 41 84 0c 60 05 d1 1c 00 02 c8 02 89
++0020  22 e0 02 e1 14 04 01 e0 0b 00 09 00 84 41 05 8c
++0030  {air_dash.style}
+piece air_dash.style   # a byte per character id: PICKED 0x80 | SLOW 1 | FORWARD 2
++0000  00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
++0010  00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
++0020  00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
++0030  00 00 00 00 00 00 00 00 00 00 00 00
+piece air_dash.speed   # u16 per character id: the forward-only dash speed (air_dash_speed)
 +0000  00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
 +0010  00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
 +0020  00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00

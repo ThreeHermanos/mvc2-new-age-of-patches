@@ -1,0 +1,7 @@
+/* The strip of links between the app's pages, on the tool pages (and the patch notes footer
+   when opened from this computer). Each page brings its own colours; these fall back. */
+.site{display:flex;flex-wrap:wrap;gap:4px;padding:8px 24px 0;font:13px/1.4 system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+.site a{color:var(--dim,#a796b3);text-decoration:none;padding:3px 11px;border-radius:999px;border:1px solid transparent}
+.site a:hover{color:var(--ink,#efe7f3);border-color:var(--line,#3a2c44)}
+.site a[aria-current]{color:var(--gold,#f2c14e);border-color:var(--line,#3a2c44)}
+@media(max-width:700px){.site{padding:8px 12px 0}}

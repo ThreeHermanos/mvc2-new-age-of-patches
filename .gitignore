@@ -15,6 +15,7 @@ build/
 game/
 mods/
 ram/
+docs/sprites/
 
 # Emulators and their files belong outside this folder
 *.exe

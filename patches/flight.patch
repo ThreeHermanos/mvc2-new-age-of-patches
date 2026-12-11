@@ -11,6 +11,7 @@ file /1ST_READ.BIN
 8C05AD6C  8c 4e 03 8c -> {flight.init:anim}   # flight movement animation -> wrapper
 8C0497D0  54 ab 05 8c -> {flight.tick}   # action 0x18 tick -> takeoff check
 8C047918  f8 06 05 8c -> {flight.land}   # frame routine: after the action tick -> flight timer
+8C05AC22  0c 60 34 88 02 8b 15 95 01 a0 09 00 13 95 -> 0c 60 01 d5 0c 30 02 a0 5d 05 {flight.speed}   # flight tick: speed 800 for Sentinel, else 600 -> a speed per character id
 
 # The code and the flight table: pieces the build places in free space (tools/caves.py).
 piece flight.gate @8C11FBA0   # flight command check
@@ -29,38 +30,135 @@ piece flight.gate2 @8C11D320   # flight start/end
 +0040  48 03 09 00 3a 5c 05 8c 28 97 12 8c {flight.stamp}
 +0050  74 ac 05 8c
 piece flight.init @8C11F600   # flight start and animation wrappers
-label flight.init:anim +0038
-+0000  23 90 4c 00 5a 88 14 8b 20 90 02 e1 14 04 00 e1
+label flight.init:anim +0048
++0000  32 90 4c 00 5a 88 1c 8b 2f 90 02 e1 14 04 00 e1
 +0010  03 70 14 04 d8 70 15 04 ff 70 14 04 03 70 ff e2
-+0020  24 04 43 62 5c 72 10 12 11 12 13 12 14 12 07 a0
-+0030  09 00 07 d0 2b 40 09 00 07 90 4c 00 5a 88 01 8b
-+0040  01 e5 0a e6 03 d0 2b 40 09 00 01 02 f9 01 09 00
-+0050  c4 36 05 8c 8c 4e 03 8c
-piece flight.start @8C11D470   # flight start with takeoff
-+0000  22 4f 09 d0 46 2f 0b 40 18 e5 f2 64 01 e5 07 d0
-+0010  0b 40 00 e6 f6 64 26 4f 05 c7 09 f2 08 f3 60 e0
-+0020  27 f4 6c e0 0b 00 37 f4 a8 32 05 8c 8c 4e 03 8c
-+0030  db b6 cd 40 92 24 09 bf
-piece flight.tick @8C125A60   # takeoff, like Sentinel's
-+0000  26 90 4c 00 5a 88 1d 8b 6c e0 46 f3 8d f2 24 f3
-+0010  18 89 60 e0 46 f1 38 e0 46 f2 10 f2 27 f4 30 f1
-+0020  60 e0 17 f4 0d c7 09 f2 15 f2 06 89 08 f2 15 f2
-+0030  0b 8b 0e 90 4d 00 08 20 07 89 8d f2 60 e0 27 f4
-+0040  6c e0 27 f4 03 d0 2b 40 09 00 03 d0 2b 40 09 00
-+0050  01 02 4e 03 54 ab 05 8c ee 4d 03 8c 9a 99 19 c0
-+0060  33 33 f3 3f
++0020  24 04 43 62 5c 72 10 12 11 12 13 12 14 12 41 84
++0030  0c 60 0c 30 0f d1 1d 00 08 20 10 89 1a e5 10 a0
++0040  01 e6 0a d0 2b 40 09 00 0e 90 4c 00 5a 88 08 8b
++0050  41 84 0c 60 0c 30 07 d1 1d 00 08 20 01 8b 01 e5
++0060  0a e6 03 d0 2b 40 09 00 01 02 f9 01 c4 36 05 8c
++0070  8c 4e 03 8c {flight.native}
+piece flight.start   # flight start with takeoff
++0000  22 4f 12 d0 46 2f 0b 40 18 e5 f2 64 41 84 0c 60
++0010  08 40 08 40 0f d1 0c 31 16 2f 11 50 08 20 0b 89
++0020  41 84 0c 60 0c 30 0c d1 1d 00 08 20 01 e5 00 89
++0030  1a e5 07 d0 0b 40 00 e6 f6 61 f6 64 26 4f 19 f2
++0040  18 f3 60 e0 27 f4 6c e0 0b 00 37 f4 a8 32 05 8c
++0050  8c 4e 03 8c {flight.takeoff} {flight.native}
+piece flight.tick   # takeoff, like Sentinel's
++0000  3a 90 4c 00 5a 88 31 8b 6c e0 46 f3 8d f2 24 f3
++0010  2c 89 60 e0 46 f1 38 e0 46 f2 10 f2 27 f4 30 f1
++0020  60 e0 17 f4 41 84 0c 60 08 40 08 40 15 d1 1c 30
++0030  09 f2 15 f2 06 89 08 f2 15 f2 1a 8b 1d 90 4d 00
++0040  08 20 16 89 8d f2 60 e0 27 f4 6c e0 27 f4 41 84
++0050  0c 60 0c 30 0d d1 1d 00 08 20 07 89 22 4f 46 2f
++0060  1a e5 09 d0 0b 40 01 e6 f6 64 26 4f 03 d0 2b 40
++0070  09 00 03 d0 2b 40 09 00 01 02 4e 03 54 ab 05 8c
++0080  ee 4d 03 8c {flight.takeoff+0x8} 8c 4e 03 8c {flight.native}
 piece flight.land @8C11FAF0   # flight timer; specials that rise or fall end flight
-+0000  2d 90 4c 00 5a 88 27 8b 2a 90 4c 00 15 88 02 89
-+0010  1c 88 00 89 1d 88 29 03 45 84 08 20 0f 8b 20 90
-+0020  4d 01 10 41 0b 8f 15 04 38 23 08 8f 35 04 22 4f
-+0030  46 2f 0d d0 0b 40 09 00 f6 64 0d a0 26 4f 38 23
-+0040  0a 89 60 e0 4e 01 6c e0 4e 02 2b 21 00 41 18 21
-+0050  02 89 04 90 00 e1 14 04 02 d0 2b 40 09 00 01 02
-+0060  d0 01 68 05 f8 06 05 8c 74 ac 05 8c
++0000  3f 90 4c 00 5a 88 39 8b 41 84 0c 60 0c 30 21 d1
++0010  1d 00 03 67 08 20 07 89 36 92 01 c8 03 89 ff 70
++0020  26 04 01 a0 09 00 25 04 2c 90 4c 00 15 88 02 89
++0030  1c 88 00 89 1d 88 29 03 45 84 08 20 0f 8b 22 90
++0040  4d 01 10 41 0b 8f 15 04 38 23 08 8f 35 04 22 4f
++0050  46 2f 0f d0 0b 40 09 00 f6 64 0f a0 26 4f 38 23
++0060  0c 89 78 27 0a 8b 60 e0 4e 01 6c e0 4e 02 2b 21
++0070  00 41 18 21 02 89 04 90 00 e1 14 04 03 d0 2b 40
++0080  09 00 01 02 d0 01 68 05 ff 7f 09 00 f8 06 05 8c
++0090  74 ac 05 8c {flight.native}
 piece flight.stamp @8C11F7B0   # flight start: set the timer
-label flight.stamp:duration +000E
-+0000  04 90 04 91 15 04 02 d0 2b 40 09 00 68 05 58 02
-+0010  {flight.start}
++0000  41 84 0c 60 0c 30 0c d1 1d 02 0c d1 1d 01 0e 90
++0010  25 04 18 21 08 89 13 60 0a 92 01 c8 03 89 ff 70
++0020  26 04 01 a0 09 00 25 04 02 d0 2b 40 09 00 68 05
++0030  ff 7f 09 00 {flight.start} {flight.time} {flight.native}
+piece flight.takeoff   # takeoff records, 16 bytes a character id: rise, slowdown, END, EARLY (Sentinel's; the flyers' own lengths)
++0000  db b6 cd 40 92 24 09 bf 9a 99 19 c0 33 33 f3 3f
++0010  db b6 cd 40 92 24 09 bf 9a 99 19 c0 33 33 f3 3f
++0020  db b6 cd 40 92 24 09 bf 9a 99 19 c0 33 33 f3 3f
++0030  db b6 cd 40 92 24 09 bf 9a 99 19 c0 33 33 f3 3f
++0040  db b6 cd 40 92 24 09 bf 9a 99 19 c0 33 33 f3 3f
++0050  db b6 cd 40 92 24 09 bf 9a 99 19 c0 33 33 f3 3f
++0060  db b6 cd 40 92 24 09 bf 9a 99 19 c0 33 33 f3 3f
++0070  db b6 cd 40 92 24 09 bf 9a 99 19 c0 33 33 f3 3f
++0080  db b6 cd 40 92 24 09 bf 9a 99 19 c0 33 33 f3 3f
++0090  db b6 cd 40 92 24 09 bf 9a 99 19 c0 33 33 f3 3f
++00A0  db b6 cd 40 92 24 09 bf 9a 99 19 c0 33 33 f3 3f
++00B0  db b6 cd 40 92 24 09 bf 9a 99 19 c0 33 33 f3 3f
++00C0  db b6 cd 40 92 24 09 bf 9a 99 19 c0 33 33 f3 3f
++00D0  db b6 cd 40 92 24 09 bf 9a 99 19 c0 33 33 f3 3f
++00E0  db b6 cd 40 92 24 09 bf 9a 99 19 c0 33 33 f3 3f
++00F0  1f 1a eb 40 18 20 33 bf f9 8a 2f c0 f9 8a 2f c0
++0100  db b6 cd 40 92 24 09 bf 9a 99 19 c0 33 33 f3 3f
++0110  db b6 cd 40 92 24 09 bf 9a 99 19 c0 33 33 f3 3f
++0120  db b6 cd 40 92 24 09 bf 9a 99 19 c0 33 33 f3 3f
++0130  db b6 cd 40 92 24 09 bf 9a 99 19 c0 33 33 f3 3f
++0140  db b6 cd 40 92 24 09 bf 9a 99 19 c0 33 33 f3 3f
++0150  db b6 cd 40 92 24 09 bf 9a 99 19 c0 33 33 f3 3f
++0160  db b6 cd 40 92 24 09 bf 9a 99 19 c0 33 33 f3 3f
++0170  db b6 cd 40 92 24 09 bf 9a 99 19 c0 33 33 f3 3f
++0180  db b6 cd 40 92 24 09 bf 9a 99 19 c0 33 33 f3 3f
++0190  db b6 cd 40 92 24 09 bf 9a 99 19 c0 33 33 f3 3f
++01A0  db b6 cd 40 92 24 09 bf 9a 99 19 c0 33 33 f3 3f
++01B0  db b6 cd 40 92 24 09 bf 9a 99 19 c0 33 33 f3 3f
++01C0  db b6 cd 40 92 24 09 bf 9a 99 19 c0 33 33 f3 3f
++01D0  db b6 cd 40 92 24 09 bf 9a 99 19 c0 33 33 f3 3f
++01E0  db b6 cd 40 92 24 09 bf 9a 99 19 c0 33 33 f3 3f
++01F0  db b6 cd 40 92 24 09 bf 9a 99 19 c0 33 33 f3 3f
++0200  db b6 cd 40 92 24 09 bf 9a 99 19 c0 33 33 f3 3f
++0210  db b6 cd 40 92 24 09 bf 9a 99 19 c0 33 33 f3 3f
++0220  db b6 cd 40 92 24 09 bf 9a 99 19 c0 33 33 f3 3f
++0230  db b6 cd 40 92 24 09 bf 9a 99 19 c0 33 33 f3 3f
++0240  db b6 cd 40 92 24 09 bf 9a 99 19 c0 33 33 f3 3f
++0250  db b6 cd 40 92 24 09 bf 9a 99 19 c0 33 33 f3 3f
++0260  db b6 cd 40 92 24 09 bf 9a 99 19 c0 33 33 f3 3f
++0270  db b6 cd 40 92 24 09 bf 9a 99 19 c0 33 33 f3 3f
++0280  db b6 cd 40 92 24 09 bf 9a 99 19 c0 33 33 f3 3f
++0290  db b6 cd 40 92 24 09 bf 9a 99 19 c0 33 33 f3 3f
++02A0  6d db 36 40 36 b8 d8 bd 89 88 88 bf 89 88 88 bf
++02B0  db b6 cd 40 92 24 09 bf 9a 99 19 c0 33 33 f3 3f
++02C0  92 24 89 40 3c cf 73 be cd cc cc bf cd cc cc bf
++02D0  db b6 cd 40 92 24 09 bf 9a 99 19 c0 33 33 f3 3f
++02E0  d2 2f fd 40 37 be 4f bf d1 0b 3d c0 d1 0b 3d c0
++02F0  db b6 cd 40 92 24 09 bf 9a 99 19 c0 33 33 f3 3f
++0300  db b6 cd 40 92 24 09 bf 9a 99 19 c0 33 33 f3 3f
++0310  db b6 cd 40 92 24 09 bf 9a 99 19 c0 33 33 f3 3f
++0320  db b6 cd 40 92 24 09 bf 9a 99 19 c0 33 33 f3 3f
++0330  49 92 24 41 f8 8a af bf 8f c2 75 c0 8f c2 75 c0
++0340  db b6 cd 40 92 24 09 bf 9a 99 19 c0 33 33 f3 3f
++0350  db b6 cd 40 92 24 09 bf 9a 99 19 c0 33 33 f3 3f
++0360  db b6 cd 40 92 24 09 bf 9a 99 19 c0 33 33 f3 3f
++0370  db b6 cd 40 92 24 09 bf 9a 99 19 c0 33 33 f3 3f
++0380  db b6 cd 40 92 24 09 bf 9a 99 19 c0 33 33 f3 3f
++0390  db b6 cd 40 92 24 09 bf 9a 99 19 c0 33 33 f3 3f
++03A0  db b6 cd 40 92 24 09 bf 9a 99 19 c0 33 33 f3 3f
+piece flight.speed   # flight speed, a u16 per character id (600; Sentinel 800)
++0000  58 02 58 02 58 02 58 02 58 02 58 02 58 02 58 02
++0010  58 02 58 02 58 02 58 02 58 02 58 02 58 02 58 02
++0020  58 02 58 02 58 02 58 02 58 02 58 02 58 02 58 02
++0030  58 02 58 02 58 02 58 02 58 02 58 02 58 02 58 02
++0040  58 02 58 02 58 02 58 02 58 02 58 02 58 02 58 02
++0050  58 02 58 02 58 02 58 02 58 02 58 02 58 02 58 02
++0060  58 02 58 02 58 02 58 02 20 03 58 02 58 02 58 02
++0070  58 02 58 02 58 02 58 02
+piece flight.time   # flight time, a u16 per character id (Magneto's 600; the flyers' own)
++0000  58 02 58 02 58 02 58 02 58 02 58 02 58 02 58 02
++0010  58 02 58 02 58 02 58 02 58 02 58 02 58 02 e0 01
++0020  58 02 58 02 58 02 58 02 58 02 58 02 58 02 58 02
++0030  58 02 58 02 58 02 58 02 58 02 58 02 58 02 58 02
++0040  58 02 58 02 58 02 58 02 58 02 58 02 58 02 58 02
++0050  58 02 58 02 84 03 58 02 58 02 58 02 e0 01 58 02
++0060  58 02 58 02 58 02 e0 01 84 03 58 02 58 02 58 02
++0070  58 02 58 02 58 02 58 02
+piece flight.native   # the flyers' own flight timers, a u16 per character id (offset, +1 a long; 0 not a flyer)
++0000  00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
++0010  00 00 00 00 00 00 00 00 00 00 00 00 00 00 ae 02
++0020  00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
++0030  00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
++0040  00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
++0050  00 00 00 00 b5 02 00 00 aa 02 00 00 a8 02 00 00
++0060  00 00 00 00 00 00 a8 02 a4 02 00 00 00 00 00 00
++0070  00 00 00 00 00 00 00 00
 piece flight.data @8C11EA20   # flight table (a byte per character id, MARK = picked), then the command record (Storm's qcb + LK+HK)
 label flight.data:record +003C
 +0000  00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00

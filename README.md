@@ -133,8 +133,10 @@ in full, with troubleshooting. To change the patches, see
   a new release after changing patches too.
 - The patch notes are edited in `patch_notes.xlsx`. Running
   `python tools/patch_notes.py` rebuilds `patch_notes.html` from it, which
-  needs `pip install openpyxl`. That file is the page published on the website;
-  saved to your computer, it also works offline in any browser.
+  needs `pip install openpyxl` and [Node.js](https://nodejs.org/): the page is a
+  React app in [`web/`](web/README.md), built into that one file. That file is
+  the page published on the website; saved to your computer, it also works
+  offline in any browser.
 
 ## Made with AI
 

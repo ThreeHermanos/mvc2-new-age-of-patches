@@ -7,7 +7,8 @@ Dreamcast (the `[base]` features), plus optional Marvelous Mayhem features
 - **Layout:** `patches/*.patch` (byte patches with original-byte checks),
   `patches/features.txt` (which patches make up each feature), `tools/mvc2.py`
   (build, check), generators in `tools/` that write some of the patches,
-  `patch_notes.xlsx` → `patch_notes.html` (via `tools/patch_notes.py`). See
+  `patch_notes.xlsx` → `patch_notes.html` (via `tools/patch_notes.py`, which writes
+  `web/src/data/notes.json` and builds the React app in `web/` into that one file). See
   `tools/README.md` and `patches/README.md`.
 - **Executable release:** `tools/release.py` freezes `mvc2.py` with PyInstaller
   (`.github/workflows/release.yml` on a `v*` tag); the program reads `patches/`
@@ -26,3 +27,11 @@ Dreamcast (the `[base]` features), plus optional Marvelous Mayhem features
   committed.
 - **Player-facing text** (patch notes) is edited in `patch_notes.xlsx`, then
   `python tools/patch_notes.py` rebuilds the page.
+- **The page's code** is the React app in `web/` (see `web/README.md`): change
+  `web/src`, never `patch_notes.html` or `notes.json` by hand. Rebuild with
+  `python tools/patch_notes.py` or `npm run build` in `web/`, and commit the built
+  `patch_notes.html` with the change. The move viewer and the memory map
+  (`docs/moves.html`, `docs/memory_map.html`) are pages of the same app
+  (`web/src/moves`, `web/src/memory`): rebuild them with `npm run build:tools`,
+  and never edit the built files. Their data (`docs/*.js`, `docs/sprites/`)
+  stays outside the app; `docs/sprites/` is the game's art and is never committed.

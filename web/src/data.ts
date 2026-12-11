@@ -1,0 +1,154 @@
+/* The page's data, written by tools/patch_notes.py from patch_notes.xlsx, the generators
+   and patches/features.txt. Don't edit notes.json by hand: run that script. */
+import raw from './data/notes.json';
+
+/** [kind, type, name, problem, fix, consequences, feature id] (New Age of Patches page) */
+export type PatchRow = [string, string, string, string, string, string, string];
+/** [kind, type, name, brief (the card), details (the Details dialog), feature id] (Marvelous Mayhem page) */
+export type MayhemRow = [string, string, string, string, string, string];
+
+/** A per-character setting of a roster: a menu beside every character (Flight's takeoff,
+ *  speed and flight time). A value other than the character's default adds
+ *  `feature.<character><suffix>=value` to the command. */
+export interface CharSetting {
+  feature: string;
+  suffix: string;
+  name: string;
+  default: string | number;
+  options: [string, string | number][];
+  /** a character's own default (what they start on), where it isn't `default` */
+  own?: Record<string, string | number>;
+  /** [min, max]: any whole number in this range can be typed in too ("Custom…") */
+  custom?: [number, number];
+}
+
+/** A feature picked by character (Magic ROM, Air Dash, Flight, ...). */
+export interface Roster {
+  /** [key, character] that can be picked */
+  chars: [string, string][];
+  /** the characters the plain feature id builds */
+  orig: string[];
+  /** the feature id for every character (null: the plain id is every character) */
+  all: string | null;
+  /** the characters of the Recommended button (null: no button) */
+  rec: string[] | null;
+  /** picked when the feature is checked */
+  default: string[];
+  /** [key, character, why]: already have it, shown checked and locked */
+  fixed?: [string, string, string][];
+  /** [key, character, why]: can't take it, shown unchecked and locked */
+  off?: [string, string, string][];
+  /** [feature prefix, label]: a style per character, the first the row's own */
+  styles?: [string, string][];
+  /** character -> the style index their own ability already is (they start on it, and
+   *  while they stay on it with every setting at its default they are left out of the build) */
+  own?: Record<string, number>;
+  csets?: CharSetting[];
+}
+
+/** A generated feature with a settings editor (custom stamina). */
+export interface Generated {
+  /** [key, character, original value] */
+  chars: [string, string, number][];
+  min: number;
+  max: number;
+  /** conflicting feature -> its value per character */
+  presets: Record<string, number[]>;
+}
+
+/** Versions of one feature, picked by a setting on its row. */
+export interface Variant {
+  name: string;
+  opts: [string, string][];
+}
+
+/** A number setting of a row, built by a generated feature. */
+export interface RowSetting {
+  row: string;
+  feature: string;
+  key: string;
+  name: string;
+  default: number;
+  min: number;
+  max: number;
+  /** game frames a real second, for the estimated time */
+  fps?: number;
+  unit?: string;
+  presets: [string, number][];
+}
+
+/** [feature id, label, explanation, on by default?]: an on/off option of a row, its own feature */
+export type RowOption = [string, string, string, boolean?];
+
+interface Notes {
+  patches: PatchRow[];
+  mayhem: MayhemRow[];
+  rosters: Record<string, Roster>;
+  conflicts: Record<string, string[]>;
+  generated: Record<string, Generated>;
+  variants: Record<string, Variant>;
+  rowSettings: Record<string, RowSetting>;
+  rowOptions: Record<string, RowOption[]>;
+}
+
+const notes = raw as unknown as Notes;
+export const R = notes.rosters;
+export const X = notes.conflicts;
+export const G = notes.generated;
+export const V = notes.variants;
+export const S = notes.rowSettings;
+export const O = notes.rowOptions;
+
+export type Page = 'nap' | 'mm';
+
+export interface Item {
+  page: Page;
+  kind: string;
+  type: string;
+  name: string;
+  id: string;
+  /** the card's short text */
+  summary: string;
+  problem?: string;
+  fix?: string;
+  cons?: string;
+  brief?: string;
+  details?: string;
+  /** everything searchable, lower case */
+  text: string;
+}
+
+/** the number settings of a row (their ids, in order) */
+export const sRow = (row: string) => Object.keys(S).filter(k => S[k].row === row);
+
+export const items: Item[] = [
+  ...notes.patches.map(([kind, type, name, problem, fix, cons, id]) =>
+    ({ page: 'nap' as const, kind, type, name, problem, fix, cons, id, summary: fix, text: '' })),
+  ...notes.mayhem.map(([kind, type, name, brief, details, id]) =>
+    ({ page: 'mm' as const, kind, type, name, brief, details, id, summary: brief, text: '' })),
+];
+for (const it of items) {
+  it.text = [it.type, it.name, it.problem, it.fix, it.cons, it.brief, it.details, it.id,
+    ...(R[it.id] ? R[it.id].chars.map(c => c[1]) : []),
+    ...(G[it.id] ? G[it.id].chars.map(c => c[1]) : []),
+    ...(V[it.id] ? V[it.id].opts.flat() : []),
+    ...sRow(it.id).map(k => S[k].name),
+    ...(O[it.id] ? O[it.id].map(o => o[1]) : []),
+  ].filter(Boolean).join('\n').toLowerCase();
+}
+export const BYID: Record<string, Item> = Object.fromEntries(items.map(i => [i.id, i]));
+/** the build order of feature ids */
+export const ORDER = items.map(i => i.id);
+/** the Default selection: New Age of Patches only */
+export const DEFAULT = items.filter(i => i.page === 'nap').map(i => i.id);
+
+/** every character any roster lists, [key, name], A to Z */
+export const CH: [string, string][] = (() => {
+  const m = new Map<string, string>();
+  for (const f in R) {
+    const r = R[f];
+    for (const [c, n] of [...r.chars, ...(r.fixed ?? []), ...(r.off ?? [])]) m.set(c, n);
+  }
+  return [...m].sort((a, b) => a[1].localeCompare(b[1]));
+})();
+export const CHN: Record<string, string> = Object.fromEntries(CH);

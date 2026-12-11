@@ -3,5 +3,6 @@
 file /1ST_READ.BIN
 8C151274  00 -> 70   # route: 8-way air dash
 air_dash.table+00  00 00 -> 20 00   # table entry: on
+air_dash.style+00  00 -> 80   # style: 8-way
 file /PL00_DAT.BIN
 0007ECC8  00 00 00 00 -> 90 01 00 00   # dash animation group 26 -> group 1 (jump)

@@ -17,9 +17,23 @@ The flying animation is the character's neutral falling loop (group 1, index 10,
 what the game's fall action plays); the takeoff plays the jump (group 1, index
 0). These characters have no flight animations (group 26).
 
-Characters who already fly are not eligible: Storm, Magneto, Sentinel, Iron Man,
-War Machine, Doctor Doom. Dhalsim and M. Bison are left out too: their own code
-uses the flying flag (+0x201) for their own moves. Abyss is not selectable.
+The six characters who already fly (Doom, Storm, Magneto, War Machine, Iron Man,
+Sentinel: NATIVE) can be picked too, to fly with ours instead of their own:
+flight.<character> on its own gives them their own numbers (takeoff, speed, time:
+OWN_TAKEOFF, the speed table, OWN_TIME), so it only matters with a setting changed
+(patch_notes.html leaves them out otherwise). `flight` alone is the others. Their
+own flight command is the same quarter circle back + LK+HK, so step 1 takes it
+before their move chain does. They keep their looks: their takeoff animation (group
+26 index 0) and their hover (group 26 index 1, what the action 0x18 start sets),
+and the flight tick's group 26 movement animations (step 3 swaps those only for the
+others). Their own code tests +0x201 for zero only, so MARK reads as flying to it
+(their flight specials work). Their own flight timer (NATIVE: Doom +0x2AE, War
+Machine and Iron Man +0x2A8, Magneto +0x2AA, Sentinel +0x2A4, words; Storm +0x2B4,
+a long), which their frame routine counts down while +0x201 != 0 and which would
+end our flight, is set to HOLD at our start and every frame in `land` (step 6).
+Their moves aren't ended by step 5: their own flight doesn't need it.
+Dhalsim and M. Bison are left out: their own code uses the flying flag (+0x201)
+for their own moves. Abyss is not selectable.
 
 How it works (1ST_READ.BIN; the new code and the flight table are pieces the
 build places in free space, tools/caves.py; the @addresses in the patch are where
@@ -48,7 +62,8 @@ they were play-tested):
     at `init`: with +0x201 == MARK it does what the flight start does (+0x1F9 = 2,
     +0x1D3..+0x1D5 = 0, velocity 0) plus +0x1D6 = 0xFF (full air-attack allotment:
     the character's own code needs it to start an air normal and counts it down)
-    and sets the falling loop; anything else goes to the original 0x8C0536C4.
+    and sets the falling loop (NATIVE: their hover, group 26 index 1, as the
+    original does); anything else goes to the original 0x8C0536C4.
     It also clears +0x1FC (jump type: set by a super jump), as Sentinel's and Iron
     Man's flight starts do: the flying-screen check (0x8C058BCC) needs it on the
     attacker, and the fall after flight (0x8C05176E) would otherwise be a super
@@ -57,20 +72,29 @@ they were play-tested):
     runs out.
  3. Flight movement animation. The two calls in the flight tick load the animation
     setter from one literal (0x8C05AD6C) only they use; it points at `anim`, which
-    swaps group 26 for the falling loop when +0x201 == MARK.
+    swaps group 26 for the falling loop when +0x201 == MARK (not for NATIVE).
  4. Takeoff (Sentinel's flight start, S_PL34A.BIN special 4: rise at 6.43 a frame,
     slowing by 0.536, 16 frames after its first, an attack allowed once 8 have
     passed). The start path in step 1 goes through `start`: set_action(0x18), the
-    jump animation, then rise speed (+0x60) and slowdown (+0x6C). `init` zeroes both every time flight
+    jump animation (NATIVE: their takeoff, group 26 index 0), then rise speed
+    (+0x60) and slowdown (+0x6C). `init` zeroes both every time flight
     (re)starts and the flight tick never writes +0x6C, so a nonzero +0x6C with
     +0x201 == MARK means "taking off". The action 0x18 tick's only path (the
     trampoline 0x8C049756) loads the flight tick from a literal (0x8C0497D0) only it
     uses; it points at `tick`: while taking off it moves the character up, slows
     the rise and advances the (jump) animation, as Sentinel's takeoff does; when
     the rise speed passes END (17th frame), or past EARLY (9th frame on) with any
-    new press (+0x34E), it zeroes both and runs the flight tick. Iron Man's takeoff
+    new press (+0x34E), it zeroes both (NATIVE: and sets their hover, as their
+    own takeoff does when it ends) and runs the flight tick. Iron Man's takeoff
     (special 5) ends with his own flight-start animation, which these characters
-    don't have.
+    don't have. RISE, SLOW, END and EARLY come from the character's takeoff record
+    (piece flight.takeoff, 16 bytes a character id, Sentinel's by default;
+    tools/flight_takeoff.py changes them: a longer or shorter takeoff, one no press
+    ends, or none, a zero slowdown, which also skips the jump animation).
+ 7. Speed. The flight tick (every flyer's) moved Sentinel 800 a frame and everyone
+    else 600 (0x8C05AC22, passed to 0x8C05B278). It reads a u16 per character id
+    from the piece flight.speed (the same values) instead; tools/flight_speed.py
+    changes a Flight character's.
  5. Moves that rise or fall. The frame routine calls 0x8C0506F8 right after the
     action tick through a literal (0x8C047918) only that call loads; it points at
     `land`: in our flight, a special (0x15), throw (0x1C) or hyper (0x1D) that has
@@ -90,7 +114,8 @@ they were play-tested):
     starts too: Doom, Iron Man, War Machine 480, Storm and Sentinel 900 (Storm's
     only clears +0x201, and her flight tick ends the flight). Ours: the flight
     command's start path in step 1 goes through `stamp`, which sets TIMER (+0x568,
-    a word no code on the disc refers to) = DURATION before `start`. In `land`,
+    a word no code on the disc refers to) = the character's u16 in the piece
+    flight.time (OWN_TIME, else DURATION; tools/flight_time.py) before `start`. In `land`,
     while +0x201 == MARK and +5 == 0, TIMER counts down; at 0 a special, throw or
     hyper (GROUNDING; Magneto's list has no throw, but cutting one off could leave
     the opponent caught) keeps TIMER at 1 until it ends, and anything else calls
@@ -117,8 +142,20 @@ BUF = 0x560                    # reader state in the character struct
 FLYERS = (0x0F, 0x2A, 0x2C, 0x2E, 0x33, 0x34)   # Doom, Storm, Magneto, War Machine, Iron Man, Sentinel
 OWN_FLAG = (0x25, 0x26)        # Dhalsim, M. Bison
 ABYSS = (0x18, 0x19, 0x1A)
-IDS = [i for i in range(0x3B) if i not in FLYERS + OWN_FLAG + ABYSS]
+IDS = [i for i in range(0x3B) if i not in OWN_FLAG + ABYSS]
+NEW_IDS = [i for i in IDS if i not in FLYERS]    # `flight`: the characters who can't fly
 BY_SLUG = {slug(i): i for i in IDS}
+# The flyers' own flight timers (their flight starts and frame routines, S_PLxxA.BIN):
+# the character-struct offset, +1 for a long (Storm's). Piece flight.native, a u16 a
+# character id (0: not a flyer).
+NATIVE = {0x0F: 0x2AE, 0x2A: 0x2B4 + 1, 0x2C: 0x2AA, 0x2E: 0x2A8, 0x33: 0x2A8, 0x34: 0x2A4}
+HOLD = 0x7FFF                  # their timer while in ours: never runs out
+HOVER = 1                      # group 26 index 1: the hover the action 0x18 start sets
+# Their own flight, the defaults of their settings: flight time (their flight starts)
+# and takeoff (kind, length; tools/flight_takeoff.py: only Sentinel's takes a press).
+OWN_TIME = {0x0F: 480, 0x2E: 480, 0x33: 480, 0x2C: 600, 0x2A: 900, 0x34: 900}
+OWN_TAKEOFF = {0x33: ('hold', 10), 0x2E: ('hold', 13), 0x0F: ('hold', 14), 0x34: ('cancel', 16),
+               0x2C: ('hold', 24), 0x2A: ('hold', 36)}
 
 READER = 0x8C054E58            # command reader (r4 char, r5 record, r6 state) -> r0
 CONSUME = 0x8C055C3A           # after a match (r4 char, r5 state)
@@ -144,6 +181,29 @@ TIMER = 0x568                  # flight time left (word; no code on the disc ref
 DURATION = 600                 # frames: Magneto's (S_PL2CA.BIN 0x171E; Storm and Sentinel 900)
 RISE, SLOW = 6.4285712242126465, -0.5357142686843872   # Sentinel's (S_PL34A.BIN 0x1F4C)
 END, EARLY = -2.4, 1.9         # rise speed after frame 17 / from frame 9 on
+TAKEOFF_FRAMES = 16            # Sentinel's takeoff: 16 frames after its first
+# Takeoff kinds (tools/flight_takeoff.py): Sentinel's (a press from about halfway
+# ends it), one no press cuts short, none at all.
+KINDS = {'cancel': "Sentinel's: a button ends it from about halfway",
+         'hold': 'no button ends it', 'instant': 'none: flying at once'}
+# Flight speed: the flight tick (0x8C05AC22) gave 800 to Sentinel (0x34) and 600 to
+# every other flyer, the distance moved a frame (0x8C05B278). It reads a u16 per
+# character id from the piece flight.speed instead (tools/flight_speed.py).
+SPEED_AT = 0x8C05AC22
+SPEED_OLD = bytes.fromhex('0c 60 34 88 02 8b 15 95 01 a0 09 00 13 95')
+SPEED, SENTINEL_SPEED, SENTINEL = 600, 800, 0x34
+
+
+def own_time(i):
+    return OWN_TIME.get(i, DURATION)
+
+
+def own_takeoff(i):
+    return OWN_TAKEOFF.get(i, ('cancel', TAKEOFF_FRAMES))
+
+
+def own_speed(i):
+    return SENTINEL_SPEED if i == SENTINEL else SPEED
 
 # Where each piece was first placed and play-tested (the build keeps them there
 # when that space is free; tools/caves.py). Unused library code.
@@ -162,8 +222,44 @@ RECORD = (DATA[0] + 0x3B + 3) & ~3
 REC_BYTES = bytes.fromhex('03 00 00 80 03 00 00 00 00 10 00 14 00 04 60 00')
 
 
+def takeoff_record(kind='cancel', frames=TAKEOFF_FRAMES):
+    """A character's takeoff record (piece flight.takeoff, 16 bytes a character id):
+    rise speed, slowdown, END, EARLY (floats). Sentinel's numbers scaled by
+    k = 16 / frames (speeds by k, the slowdown by k*k) reach the same height in
+    `frames`; 'hold' puts EARLY at END, so no press ends the takeoff; 'instant'
+    is all zeros (no takeoff: the start sees a zero slowdown)."""
+    if kind == 'instant':
+        return bytes(16)
+    k = TAKEOFF_FRAMES / frames
+    early = END * k if kind == 'hold' else EARLY * k
+    return struct.pack('<4f', RISE * k, SLOW * k * k, END * k, early)
+
+
 def bra(a, l):
     a.f(lambda pc, L: 0xA000 | (((L[l] - pc - 4) // 2) & 0xFFF))
+
+
+def native(a, ch=4):
+    """r0 = the character's u16 in flight.native (0: not a flyer). Uses r1."""
+    a.w(0x8401 | ch << 4)     # mov.b @(1,Rch),r0     character id
+    a.w(0x600C)               # extu.b r0,r0
+    a.w(0x300C)               # add r0,r0
+    a.movl(1, 'NAT')          # mov.l NAT,r1
+    a.w(0x001D)               # mov.w @(r0,r1),r0
+
+
+def hold(a, label):
+    """Their own timer (r0 = flight.native entry, not 0) = HOLD. Uses r0, r2."""
+    a.movw(2, 'KHOLD')        # mov.w HOLD,r2
+    a.w(0xC801)               # tst #1,r0             odd: a long
+    a.bt(label + 'w')
+    a.w(0x70FF)               # add #-1,r0
+    a.w(0x0426)               # mov.l r2,@(r0,r4)
+    bra(a, label)
+    a.w(0x0009)               #  nop
+    a.label(label + 'w')
+    a.w(0x0425)               # mov.w r2,@(r0,r4)
+    a.label(label)
 
 
 def code_gate():
@@ -288,15 +384,31 @@ def code_start():
     a.w(0x400B)               # jsr @r0               action 0x18: flight (init)
     a.w(0xE518)               #  mov #24,r5
     a.w(0x64F2)               # mov.l @r15,r4
-    a.w(0xE501)               # mov #1,r5
+    a.w(0x8441)               # mov.b @(1,r4),r0      character id
+    a.w(0x600C)               # extu.b r0,r0
+    a.w(0x4008)               # shll2 r0
+    a.w(0x4008)               # shll2 r0              16 bytes a character
+    a.movl(1, 'REC')          # mov.l REC,r1
+    a.w(0x310C)               # add r0,r1             its takeoff record
+    a.w(0x2F16)               # mov.l r1,@-r15
+    a.w(0x5011)               # mov.l @(4,r1),r0      slowdown
+    a.w(0x2008)               # tst r0,r0
+    a.bt('noanim')            # 0: no takeoff (flying at once, init's falling loop)
+    native(a)                 # r0 = flyer? (uses r1)
+    a.w(0x2008)               # tst r0,r0
+    a.w(0xE501)               # mov #1,r5             the jump animation (group 1
+    a.bt('jmp')               #                        index 0) for the takeoff,
+    a.w(0xE51A)               # mov #26,r5            a flyer's own (group 26 index 0)
+    a.label('jmp')
     a.movl(0, 'ANIM')         # mov.l ANIM,r0
-    a.w(0x400B)               # jsr @r0               the jump animation (group 1
-    a.w(0xE600)               #  mov #0,r6             index 0) for the takeoff
+    a.w(0x400B)               # jsr @r0
+    a.w(0xE600)               #  mov #0,r6
+    a.label('noanim')
+    a.w(0x61F6)               # mov.l @r15+,r1
     a.w(0x64F6)               # mov.l @r15+,r4
     a.w(0x4F26)               # lds.l @r15+,pr
-    mova(a, 'RISE')           # mova RISE,r0
-    a.w(0xF209)               # fmov @r0+,fr2
-    a.w(0xF308)               # fmov @r0,fr3
+    a.w(0xF219)               # fmov @r1+,fr2
+    a.w(0xF318)               # fmov @r1,fr3
     a.w(0xE060)               # mov #96,r0
     a.w(0xF427)               # fmov fr2,@(r0,r4)     +0x60 = rise speed
     a.w(0xE06C)               # mov #108,r0
@@ -304,8 +416,8 @@ def code_start():
     a.w(0xF437)               #  fmov fr3,@(r0,r4)    +0x6C = slowdown: taking off
     a.long('SETACT', SET_ACTION)
     a.long('ANIM', ANIM)
-    a.long('RISE', flt(RISE))
-    a.long('SLOW', flt(SLOW))
+    a.long('REC', Sym('flight.takeoff'))
+    a.long('NAT', Sym('flight.native'))
     out = a.build()
     return out, a.labels, a.relocs
 
@@ -331,7 +443,12 @@ def code_tick():
     a.w(0xF130)               # fadd fr3,fr1          rise speed += slowdown
     a.w(0xE060)               # mov #96,r0
     a.w(0xF417)               # fmov fr1,@(r0,r4)
-    mova(a, 'END')            # mova END,r0
+    a.w(0x8441)               # mov.b @(1,r4),r0      character id
+    a.w(0x600C)               # extu.b r0,r0
+    a.w(0x4008)               # shll2 r0
+    a.w(0x4008)               # shll2 r0
+    a.movl(1, 'REC8')         # mov.l REC+8,r1
+    a.w(0x301C)               # add r1,r0             its END, then EARLY
     a.w(0xF209)               # fmov @r0+,fr2
     a.w(0xF215)               # fcmp/gt fr1,fr2       END > rise speed: done
     a.bt('finish')
@@ -348,6 +465,17 @@ def code_tick():
     a.w(0xF427)               # fmov fr2,@(r0,r4)     rise speed = 0
     a.w(0xE06C)               # mov #108,r0
     a.w(0xF427)               # fmov fr2,@(r0,r4)     slowdown = 0: flying
+    native(a)                 # r0 = flyer? (uses r1)
+    a.w(0x2008)               # tst r0,r0
+    a.bt('orig')
+    a.w(0x4F22)               # sts.l pr,@-r15
+    a.w(0x2F46)               # mov.l r4,@-r15
+    a.w(0xE51A)               # mov #26,r5
+    a.movl(0, 'ANIM')         # mov.l ANIM,r0
+    a.w(0x400B)               # jsr @r0               a flyer's hover, as at the end
+    a.w(0xE600 | HOVER)       #  mov #HOVER,r6         of their own takeoff
+    a.w(0x64F6)               # mov.l @r15+,r4
+    a.w(0x4F26)               # lds.l @r15+,pr
     a.label('orig')
     a.movl(0, 'TICK')         # mov.l FLIGHT_TICK,r0
     a.w(0x402B)               # jmp @r0
@@ -360,8 +488,9 @@ def code_tick():
     a.word('K34E', 0x034E)
     a.long('TICK', FLIGHT_TICK)
     a.long('ADV', ANIM_ADV)
-    a.long('END', flt(END))
-    a.long('EARLY', flt(EARLY))
+    a.long('REC8', Sym('flight.takeoff', 8))
+    a.long('ANIM', ANIM)
+    a.long('NAT', Sym('flight.native'))
     out = a.build()
     return out, a.labels, a.relocs
 
@@ -371,17 +500,30 @@ def bfs(a, l):
 
 
 def code_stamp():
-    """Flight start (from gate part 2: r4 = character): set the timer, then `start`."""
+    """Flight start (from gate part 2: r4 = character): set the timer (and hold a
+    flyer's own), then `start`."""
     a = Asm(CODE7[0])
+    a.w(0x8441)               # mov.b @(1,r4),r0      character id
+    a.w(0x600C)               # extu.b r0,r0
+    a.w(0x300C)               # add r0,r0
+    a.movl(1, 'TIME')         # mov.l TIME,r1
+    a.w(0x021D)               # mov.w @(r0,r1),r2     the character's flight time
+    a.movl(1, 'NAT')          # mov.l NAT,r1
+    a.w(0x011D)               # mov.w @(r0,r1),r1     flyer?
     a.movw(0, 'KT')           # mov.w TIMER,r0
-    a.movw(1, 'KDUR')         # mov.w DURATION,r1
-    a.w(0x0415)               # mov.w r1,@(r0,r4)     flight time left
+    a.w(0x0425)               # mov.w r2,@(r0,r4)     flight time left
+    a.w(0x2118)               # tst r1,r1
+    a.bt('go')
+    a.w(0x6013)               # mov r1,r0
+    hold(a, 'go')             # a flyer's own timer: never runs out in ours
     a.movl(0, 'START')        # mov.l start,r0
     a.w(0x402B)               # jmp @r0
     a.w(0x0009)               #  nop
     a.word('KT', TIMER)
-    a.word('KDUR', DURATION)
+    a.word('KHOLD', HOLD)
     a.long('START', Sym('flight.start'))
+    a.long('TIME', Sym('flight.time'))
+    a.long('NAT', Sym('flight.native'))
     out = a.build()
     return out, a.labels, a.relocs
 
@@ -395,6 +537,11 @@ def code_land():
     a.w(0x004C)               # mov.b @(r0,r4),r0
     a.w(0x8800 | MARK)        # cmp/eq #MARK,r0
     a.bf('orig')              #                       not in our flight
+    native(a)                 # r0 = flyer? (uses r1)
+    a.w(0x6703)               # mov r0,r7
+    a.w(0x2008)               # tst r0,r0
+    a.bt('act')
+    hold(a, 'act')            # a flyer's own timer: never runs out in ours
     a.movw(0, 'K1D0')         # mov.w 0x1D0,r0
     a.w(0x004C)               # mov.b @(r0,r4),r0     action
     for act in GROUNDING[:-1]:
@@ -425,6 +572,8 @@ def code_land():
     a.label('moves')
     a.w(0x2338)               # tst r3,r3
     a.bt('orig')              #                       not a special, throw or hyper
+    a.w(0x2778)               # tst r7,r7
+    a.bf('orig')              #                       a flyer: their own moves handle flight
     a.w(0xE060)               # mov #96,r0
     a.w(0x014E)               # mov.l @(r0,r4),r1     vertical speed (float bits)
     a.w(0xE06C)               # mov #108,r0
@@ -443,8 +592,10 @@ def code_land():
     a.word('K201', 0x0201)
     a.word('K1D0', 0x01D0)
     a.word('KT', TIMER)
+    a.word('KHOLD', HOLD)
     a.long('ORIG', LAND_ORIG)
     a.long('FLYEND', FLY_END)
+    a.long('NAT', Sym('flight.native'))
     out = a.build()
     return out, a.labels, a.relocs
 
@@ -476,8 +627,12 @@ def code_init():
     a.w(0x1211)               # mov.l r1,@(4,r2)
     a.w(0x1213)               # mov.l r1,@(12,r2)
     a.w(0x1214)               # mov.l r1,@(16,r2)
-    bra(a, 'jump')
-    a.w(0x0009)               #  nop
+    native(a)                 # r0 = flyer? (uses r1)
+    a.w(0x2008)               # tst r0,r0
+    a.bt('jump')
+    a.w(0xE51A)               # mov #26,r5            a flyer's own hover, as the
+    bra(a, 'set')             #                       original start sets
+    a.w(0xE600 | HOVER)       #  mov #HOVER,r6
     a.label('orig')
     a.movl(0, 'INIT')         # mov.l 0x8C0536C4,r0
     a.w(0x402B)               # jmp @r0
@@ -488,6 +643,9 @@ def code_init():
     a.w(0x004C)               # mov.b @(r0,r4),r0
     a.w(0x8800 | MARK)        # cmp/eq #MARK,r0
     a.bf('set')
+    native(a)                 # r0 = flyer? (uses r1)
+    a.w(0x2008)               # tst r0,r0
+    a.bf('set')               #                       a flyer: their own (group 26)
     a.label('jump')
     a.w(0xE501)               # mov #1,r5             group 1 index FALL: the
     a.w(0xE600 | FALL)        # mov #FALL,r6          neutral falling loop
@@ -499,6 +657,7 @@ def code_init():
     a.word('K1F9', 0x01F9)
     a.long('INIT', FLIGHT_INIT)
     a.long('ANIM', ANIM)
+    a.long('NAT', Sym('flight.native'))
     out = a.build()
     return out, a.labels, a.relocs
 
@@ -532,12 +691,19 @@ HEADER = """# Flight core. Generated by tools/flight.py; edit that, not this fil
 def write_features():
     """The flight block of features.txt (between the markers, in [mayhem])."""
     L = [MARK_BEGIN,
-         '# flight = every eligible character; flight.<character> = one character (any',
-         '# mix). flight.core is the shared code they all need. flight_time.frames=N sets',
-         '# how long flight lasts (tools/flight_time.py; without it, Magneto\'s 600).',
-         'flight: ' + ' '.join('+flight.' + slug(i) for i in IDS),
+         '# flight = every character who can\'t fly; flight.<character> = one character',
+         '# (any mix; Doom, Storm, Magneto, War Machine, Iron Man and Sentinel trade their',
+         '# own flight for ours). flight.core is the shared code they all need.',
+         '# flight_time.<character>=N or flight_time.frames=N (everyone) sets how long',
+         '# flight lasts (tools/flight_time.py; Magneto\'s 600, the flyers their own).',
+         'flight: ' + ' '.join('+flight.' + slug(i) for i in NEW_IDS),
          'flight.core: flight',
-         'flight_time: @flight_time +flight.core']
+         'flight_time: @flight_time +flight.core',
+         '# flight_speed.<character>=N (600; Sentinel flies at 800) and',
+         '# flight_takeoff.<character>=cancel|hold|instant, .<character>_frames=N',
+         '# (tools/flight_speed.py, tools/flight_takeoff.py).',
+         'flight_speed: @flight_speed +flight.core',
+         'flight_takeoff: @flight_takeoff +flight.core']
     L += [f'flight.{slug(i)}: flight/{slug(i)} +flight.core' for i in IDS]
     L.append(MARK_END)
     s = FEATURES.read_text()
@@ -558,18 +724,26 @@ def pieces():
     start, _, r4 = code_start()
     tick, _, r5 = code_tick()
     land, _, r6 = code_land()
-    stamp, sl, r7 = code_stamp()
+    stamp, _, r7 = code_stamp()
     data = bytes(RECORD - TABLE) + REC_BYTES       # the table (zeros), then the record
     return [
         ('flight.gate', gate, r1, CODE1[0], {}, 'flight command check'),
         ('flight.gate2', gate2, r3, CODE3[0], {}, 'flight start/end'),
         ('flight.init', init, r2, CODE2[0], {'flight.init:anim': il['anim'] - CODE2[0]},
          'flight start and animation wrappers'),
-        ('flight.start', start, r4, CODE4[0], {}, 'flight start with takeoff'),
-        ('flight.tick', tick, r5, CODE5[0], {}, "takeoff, like Sentinel's"),
+        ('flight.start', start, r4, None, {}, 'flight start with takeoff'),
+        ('flight.tick', tick, r5, None, {}, "takeoff, like Sentinel's"),
         ('flight.land', land, r6, CODE6[0], {}, 'flight timer; specials that rise or fall end flight'),
-        ('flight.stamp', stamp, r7, CODE7[0], {'flight.stamp:duration': sl['KDUR'] - CODE7[0]},
-         'flight start: set the timer'),
+        ('flight.stamp', stamp, r7, CODE7[0], {}, 'flight start: set the timer'),
+        ('flight.takeoff', b''.join(takeoff_record(*own_takeoff(i)) for i in range(0x3B)), [], None, {},
+         "takeoff records, 16 bytes a character id: rise, slowdown, END, EARLY (Sentinel's; "
+         "the flyers' own lengths)"),
+        ('flight.speed', b''.join(struct.pack('<H', own_speed(i)) for i in range(0x3C)), [], None, {},
+         'flight speed, a u16 per character id (600; Sentinel 800)'),
+        ('flight.time', b''.join(struct.pack('<H', own_time(i)) for i in range(0x3C)), [], None, {},
+         "flight time, a u16 per character id (Magneto's 600; the flyers' own)"),
+        ('flight.native', b''.join(struct.pack('<H', NATIVE.get(i, 0)) for i in range(0x3C)), [], None, {},
+         "the flyers' own flight timers, a u16 per character id (offset, +1 a long; 0 not a flyer)"),
         ('flight.data', data, [], TABLE, {'flight.data:record': RECORD - TABLE},
          "flight table (a byte per character id, MARK = picked), then the command record "
          "(Storm's qcb + LK+HK)"),
@@ -589,6 +763,11 @@ def main():
                           (TICK_LIT, 'flight.tick', 'action 0x18 tick -> takeoff check'),
                           (LAND_LIT, 'flight.land', 'frame routine: after the action tick -> flight timer')):
         L.append(caves.edit_line(at, d[at - LOAD:at - LOAD + 4], '{' + sym + '}', note))
+    # extu.b r0,r0 / mov.l @(1,PC),r5 / add r0,r0 / bra +4 / mov.w @(r0,r5),r5 / .long
+    assert d[SPEED_AT - LOAD:SPEED_AT - LOAD + len(SPEED_OLD)] == SPEED_OLD
+    L.append(caves.edit_line(SPEED_AT, SPEED_OLD, hx(struct.pack('<5H', 0x600C, 0xD501, 0x300C, 0xA002, 0x055D))
+                             + ' {flight.speed}', 'flight tick: speed 800 for Sentinel, else 600 -> '
+                             'a speed per character id'))
     L += ['', '# The code and the flight table: pieces the build places in free space (tools/caves.py).']
     for name, data, relocs, at, labels, note in pieces():
         L += caves.piece_lines(name, data, relocs, at=at, labels=labels, note=note)
@@ -604,6 +783,7 @@ def main():
             f'file {FILE}\n' + caves.edit_line(f'flight.data+{i:02X}', b'\0', f'{MARK:02x}',
                                                f'flight table entry {i:02X}') + '\n')
     write_features()
+    assert set(NATIVE) == set(FLYERS) == set(OWN_TIME) == set(OWN_TAKEOFF)
     print(f'wrote {CORE.name} and {len(IDS)} character patches in patches/flight/')
 
 

@@ -7,6 +7,38 @@ per character for each.
   patches/air_dash/<character>.patch   one character's 8-way air dash (data only)
   patches/magic_rom.patch              Magic ROM core: the down+LK hook in 1ST_READ
   patches/magic_rom/<character>.patch  one character's down+LK and air MP/MK (data only)
+  patches/air_dash_slow/<character>.patch     that air dash in the slow style
+  patches/air_dash_forward/<character>.patch  that air dash, forward only
+  patches/air_dash_back_cancel/<character>.patch  forward only, and back ends it
+
+Air dash styles (a byte per character in the piece air_dash.style; the 8-way
+character patch sets PICKED, a style patch adds SLOW or FORWARD on top):
+  8-way         Storm, Magneto and Dhalsim's: any of 8 directions, fast.
+  slow          Iron Man and War Machine's route (0x8C05B0B0): any of 8 directions,
+                slower and longer. The dash starts as the 8-way one does; the
+                action 0x1A routing sends the character to the slow route. The
+                route's states (+6, table 0x8C14EFAC): 0 the start, 1 a 4-frame
+                wind-up, 2 moving for 24 frames (+0x1C counts them), 3 its end
+                animation (group 26 by direction, 0x8C05ACBA) until it is over,
+                then no speeds and air neutral (0x8C05176E). A picked character's
+                group 26 is its jump, where those variants can be anything (some
+                hold forever: stuck in the air), so on the last moving frame the
+                routing ends the dash itself, as state 3 would: no speeds, air
+                neutral.
+  forward only  the 8-way dash with its direction (+0x22) set to forward when it
+                starts, whatever the stick says, as Chun-Li's, Rogue's and
+                Omega Red's go only forward.
+Both routes take their animations from group 26, which the character patch
+points at the jump (group 1).
+  forward + back cancel  Omega Red's dash: still in the air for 10 frames (his
+                dash animation's start), then forward at his 13.33 a frame,
+                slowing 0.3125 a frame and level, for 16 frames (code_route; the
+                8-way route moves it, with state 1 then 2); a fresh press of back
+                after the dash's first frame ends it: the x speed and acceleration
+                (+0x5C, +0x68) are stopped, so the character just falls, then the
+                end-of-air-move routine 0x8C05176E, as the slow route's own end. Its patch goes on top of
+                the forward-only one (feature air_dash_back_cancel.<character>
+                needs air_dash_forward.<character>).
 
 The 8-way air dash (feature air_dash.<character>) is the shared one of Storm,
 Magneto and Dhalsim. A Magic ROM character (magic_rom.<character>) gets that air
@@ -16,8 +48,18 @@ dash (the feature needs air_dash.<character>), plus
   2. 20 frames of hitstun on their air MP and air MK (Magneto's value).
 Every character without an air dash of their own can be picked (40, Sentinel
 included; Abyss is the boss), and six whose air dash only goes forward (Chun-Li,
-Anakaris, Morrigan, Rogue, Tron, Omega Red: it becomes the 8-way one). Reads the
-original files in game/; see the headers written into the two core patches for
+Anakaris, Morrigan, Rogue, Tron, Omega Red: it becomes the 8-way one). The air
+dash (not Magic ROM) also takes the six whose own air dash starts with the 8-way
+check (0x8C054184): Storm, Magneto and Dhalsim (8-way: their air_dash.<character>
+only marks them picked, so a style can go on top) and Iron Man, War Machine and
+Doom (slow: theirs takes the 8-way route). The style each of those twelve's own
+dash already is (OWN_STYLE: 8-way for Storm, Magneto and Dhalsim, slow for Iron Man,
+War Machine and Doom, forward only for Chun-Li, Anakaris, Morrigan, Rogue and Tron,
+forward + back cancel for Omega Red) is what patch_notes.html starts them on; left
+there they are left out of the build and keep their own dash. Any style picked for
+them is ours, on top of their air_dash.<character> like anyone's. The plain air_dash
+is the other 40 (the characters with no air dash of their own); air_dash.all is all
+52, the twelve on the 8-way one. Reads the original files in game/; see the headers written into the two core patches for
 how it works. Run the build afterwards.
 """
 import struct
@@ -101,6 +143,18 @@ ROUTE.update({i: R_FLYER for i in (0x0F, 0x2E, 0x33)})
 NATIVE_8WAY = (0x25, 0x2A, 0x2C)                      # Dhalsim, Storm, Magneto
 ROUTE.update({i: R_8WAY for i in NATIVE_8WAY})
 ROUTE[0x35] = R_BLACKHEART
+# Their own air dash starts with the 8-way check (0x8C054184) like ours, so the
+# styles go on top of it (air_dash.route picks the route).
+NATIVE_SLOW = (0x0F, 0x2E, 0x33)                      # Doom, War Machine, Iron Man
+NATIVE_DASHERS = NATIVE_8WAY + NATIVE_SLOW
+AIR_IDS = CANDIDATES + list(NATIVE_DASHERS)           # the air dash's roster (Magic ROM: CANDIDATES)
+# The style each one's own air dash already is: picking it changes nothing (an
+# empty patch). The 8-way natives' air_dash.<character> only marks them picked.
+OWN_STYLE = {**{i: 'air_dash' for i in NATIVE_8WAY},
+             **{i: 'air_dash_forward' for i in FORWARD_DASH if i != 0x30},
+             0x30: 'air_dash_back_cancel',            # Omega Red: forward, back ends it
+             **{i: 'air_dash_slow' for i in NATIVE_SLOW}}
+OWN_DASH = list(OWN_STYLE)                            # the twelve with an air dash of their own
 ROUTE_NAME = {R_PERCHAR: "own code (+0x54)", R_ROGUE: "Rogue's", R_FLYER: "flight-type",
               R_8WAY: "8-way", R_BLACKHEART: "Blackheart's", R_DEFAULT: "default"}
 ROUTES = 0x8C151274                                   # u16 per id, low byte = route
@@ -118,6 +172,29 @@ SELCALL = 0x8C052CB2        # 0x8C052CA8's call of the normal-attack selector (t
 CAVE, CAVE_END = 0x8C120680, 0x8C1207F0   # unused library code: nothing on the disc refers to it
 TBL = (CAVE_END - 2 * 0x3B) & ~3          # u16 per character id
 ON, FIRST = 0x20, 0x40                    # table byte 0: J (bits 0-4) | ON | FIRST; byte 1: R
+# Styles: piece air_dash.style, a byte per character id.
+PICKED, SLOW, FORWARD, BACK = 0x80, 0x01, 0x02, 0x04
+# feature prefix: (bits, menu label, what, the style it goes on top of: None = 8-way)
+STYLES = {'air_dash_slow': (SLOW, 'Slow', "Iron Man's and War Machine's slow air dash", None),
+          'air_dash_forward': (FORWARD, 'Forward only', 'forward only', None),
+          'air_dash_back_cancel': (FORWARD | BACK, 'Forward + back cancel',
+                                   "Omega Red's: a slow start, then forward; back ends it", 'air_dash_forward')}
+# Styles that can't go together (the rest build on each other).
+STYLE_CLASH = [('air_dash_slow', 'air_dash_forward'), ('air_dash_slow', 'air_dash_back_cancel')]
+ROUTE_BASE = 0x8C05AD08                   # the routes' base (the braf's)
+# The 8-way route's start (0x8C05B1D6, state 0): SET_SPEED(r4, r5 = 1250, r6 = 20)
+# gives x/y speed = speed / 60 by direction (20.8 a frame at 1250) and the
+# acceleration from r6, then 24 frames (+0x1C) and DASH_ANIM(r4, r5 = +0x22).
+# Forward only starts it itself with the character's u16 in air_dash.speed.
+SET_SPEED, DASH_ANIM = 0x8C05B318, 0x8C05AC94
+DASH_SPEED, DASH_ACCEL, DASH_FRAMES = 1250, 20, 24
+# Forward + back cancel is Omega Red's dash (S_PL30A.BIN 0x8CE30F6A): still in the
+# air until his dash animation's flag (10 frames: group 26, five frames of 2), then
+# 13.33 a frame forward (800 here), slowing 0.3125 a frame, level, for 16 frames.
+OMEGA_STARTUP, OMEGA_FRAMES, OMEGA_SPEED, OMEGA_SLOW = 10, 16, 800, 0.3125
+# air_dash.speed: a u16 per character id, 0 = the style's own (1250 forward only,
+# 800 forward + back cancel).
+AIR_NEUTRAL = 0x8C05176E                  # end of an air move (r4 character)
 
 
 class Asm:
@@ -130,6 +207,7 @@ class Asm:
         self.base, self.items, self.labels, self.relocs = base, [], {}, []
 
     def label(self, name):
+        assert ('label', name) not in self.items, f'label {name!r} defined twice'
         self.items.append(('label', name))
 
     def w(self, word):
@@ -325,13 +403,275 @@ def shared_code():
     a.word('K428', 0x0428)
     a.word('K1FB', 0x01FB)
     a.word('K1A1', 0x01A1)
-    a.long('AIRDASH', AIRDASH)
+    a.long('AIRDASH', Sym('air_dash.start'))
     a.long('RET', DASHBUF + 12)
     a.long('ROUTES', ROUTES)
     a.long('TBL', Sym('air_dash.table'))
     code = a.build()
     assert CAVE + len(code) <= TBL, f'code {len(code)} bytes runs into the table'
     return code, a.labels, a.relocs
+
+
+def code_start():
+    """late and gate call this instead of the 8-way check: the check, then for a
+    forward-only character a forward direction (+0x22 = 2). -> r0 nonzero = started."""
+    a = Asm(0x8C000000)
+    a.w(0x4F22)            # sts.l pr,@-r15
+    a.w(0x2F46)            # mov.l r4,@-r15
+    a.movl(0, 'AIRDASH')   # mov.l AIRDASH,r0
+    a.w(0x400B)            # jsr @r0               the 8-way check
+    a.w(0x0009)            #  nop
+    a.w(0x64F6)            # mov.l @r15+,r4
+    a.w(0x4F26)            # lds.l @r15+,pr
+    a.w(0x600C)            # extu.b r0,r0
+    a.w(0x2008)            # tst r0,r0
+    a.bt('ret')            # no dash
+    a.w(0x8441)            # mov.b @(1,r4),r0      character id
+    a.w(0x600C)            # extu.b r0,r0
+    a.movl(1, 'STYLE')     # mov.l STYLE,r1
+    a.w(0x001C)            # mov.b @(r0,r1),r0
+    a.w(0xC800 | FORWARD)  # tst #FORWARD,r0
+    a.bt('one')
+    a.w(0xE022)            # mov #34,r0
+    a.w(0xE102)            # mov #2,r1             forward
+    a.w(0x0414)            # mov.b r1,@(r0,r4)     +0x22 = forward
+    a.label('one')
+    a.w(0xE001)            # mov #1,r0
+    a.label('ret')
+    a.w(0x000B)            # rts
+    a.w(0x0009)            #  nop
+    a.long('AIRDASH', AIRDASH)
+    a.long('STYLE', Sym('air_dash.style'))
+    return a.build(), a.relocs
+
+
+def far(a, cond, l):
+    """bt / bf to a label out of a conditional branch's reach: the other one over a bra."""
+    far.n += 1
+    skip = f'_far{far.n}'
+    (a.bf if cond == 'bt' else a.bt)(skip)
+    a.f(lambda pc, L: 0xA000 | (((L[l] - pc - 4) // 2) & 0xFFF))
+    a.w(0x0009)            #  nop
+    a.label(skip)
+
+
+far.n = 0
+
+
+def code_route():
+    """Action 0x1A, every frame (from 0x8C05ACFE: r0 = character id, r14 = the
+    character, pushed): forward only (the first frame's direction, for a character
+    whose own check started the dash), the back cancel, then the route, slow for a
+    slow character."""
+    a = Asm(0x8C000000)
+    a.w(0x600C)            # extu.b r0,r0
+    a.movl(1, 'STYLE')     # mov.l STYLE,r1
+    a.w(0x031C)            # mov.b @(r0,r1),r3     style
+    a.w(0x300C)            # add r0,r0
+    a.movl(1, 'ROUTES')    # mov.l ROUTES,r1
+    a.w(0x021C)            # mov.b @(r0,r1),r2     route
+    a.w(0x622C)            # extu.b r2,r2
+    a.w(0x6033)            # mov r3,r0
+    a.w(0xC800 | PICKED)   # tst #PICKED,r0
+    far(a, 'bt', 'go')     # not one of ours: its own route
+    a.w(0xC800 | FORWARD)  # tst #FORWARD,r0       forward only?
+    far(a, 'bt', 'back')
+    a.w(0x84E6)            # mov.b @(6,r14),r0     state
+    a.w(0x2008)            # tst r0,r0
+    far(a, 'bf', 'back')   # not the dash's first frame
+    a.w(0xE022)            # mov #34,r0
+    a.w(0xE102)            # mov #2,r1             forward (also for the ones whose own
+    a.w(0x0E14)            # mov.b r1,@(r0,r14)    check started it: +0x22 = forward)
+    # The 8-way route's start (its state 0), with the character's own speed.
+    a.w(0x4F22)            # sts.l pr,@-r15
+    a.w(0x2F26)            # mov.l r2,@-r15        the route
+    a.w(0x6033)            # mov r3,r0
+    a.w(0xC800 | BACK)     # tst #BACK,r0          Omega Red's style?
+    a.bf('ostart')
+    a.w(0x84E1)            # mov.b @(1,r14),r0     character id
+    a.w(0x600C)            # extu.b r0,r0
+    a.w(0x300C)            # add r0,r0
+    a.movl(1, 'SPEED')     # mov.l SPEED,r1
+    a.w(0x051D)            # mov.w @(r0,r1),r5     its speed
+    a.w(0x2558)            # tst r5,r5
+    a.bf('have')
+    a.movw(5, 'KFWD')      # mov.w 1250,r5         0: the 8-way dash's
+    a.label('have')
+    a.w(0xE600 | DASH_ACCEL)  # mov #20,r6
+    a.w(0xE001)            # mov #1,r0
+    a.w(0x80E6)            # mov.b r0,@(6,r14)     moving
+    a.w(0xE000 | DASH_FRAMES)  # mov #24,r0
+    a.w(0x81EE)            # mov.w r0,@(28,r14)    frames
+    a.movl(0, 'SETSPD')    # mov.l SET_SPEED,r0
+    a.w(0x400B)            # jsr @r0               speeds by direction
+    a.w(0x64E3)            #  mov r14,r4
+    a.w(0xE022)            # mov #34,r0
+    a.w(0x05EC)            # mov.b @(r0,r14),r5    direction
+    a.movl(0, 'DIRANIM')   # mov.l DASH_ANIM,r0
+    a.w(0x400B)            # jsr @r0               its animation
+    a.w(0x64E3)            #  mov r14,r4
+    a.f(lambda pc, L: 0xA000 | (((L['started'] - pc - 4) // 2) & 0xFFF))   # bra started
+    a.w(0x0009)            #  nop
+    # Omega Red's start: still in the air (no speeds) for OMEGA_STARTUP frames.
+    a.label('ostart')
+    a.w(0xE001)            # mov #1,r0
+    a.w(0x80E6)            # mov.b r0,@(6,r14)     the route's moving state (its tick
+    a.w(0xE000 | OMEGA_STARTUP)  # mov #10,r0      counts +0x1C down), still
+    a.w(0x81EE)            # mov.w r0,@(28,r14)
+    a.w(0xF48D)            # fldi0 fr4
+    for off in (92, 96, 104, 108):   # no speeds, no gravity
+        a.w(0xE000 | off)  # mov #off,r0
+        a.w(0xFE47)        # fmov fr4,@(r0,r14)
+    a.w(0xE022)            # mov #34,r0
+    a.w(0x05EC)            # mov.b @(r0,r14),r5    direction
+    a.movl(0, 'DIRANIM')   # mov.l DASH_ANIM,r0
+    a.w(0x400B)            # jsr @r0               its animation
+    a.w(0x64E3)            #  mov r14,r4
+    a.label('started')
+    a.w(0x62F6)            # mov.l @r15+,r2
+    a.w(0x4F26)            # lds.l @r15+,pr
+    a.f(lambda pc, L: 0xA000 | (((L['go'] - pc - 4) // 2) & 0xFFF))   # bra go
+    a.w(0x0009)            #  nop                  (moving: the route goes on from state 1)
+    a.label('back')
+    a.w(0x6033)            # mov r3,r0
+    a.w(0xC800 | BACK)     # tst #BACK,r0          back cancel?
+    a.bt('slow')
+    a.w(0x84E6)            # mov.b @(6,r14),r0     state
+    a.w(0x2008)            # tst r0,r0
+    a.bt('omega')          # the dash's first frame
+    a.movw(0, 'K34E')      # mov.w 0x34E,r0
+    a.w(0x00ED)            # mov.w @(r0,r14),r0    new this frame (facing)
+    a.w(0x4019)            # shlr8 r0
+    a.w(0xC804)            # tst #4,r0             back
+    a.bt('omega')
+    a.w(0xF48D)            # fldi0 fr4
+    a.f(lambda pc, L: 0xA000 | (((L['stopx'] - pc - 4) // 2) & 0xFFF))   # bra stopx
+    a.w(0x0009)            #  nop                  the dash ends, the x speed stopped
+    a.label('omega')
+    a.w(0x6033)            # mov r3,r0
+    a.w(0xC800 | BACK)     # tst #BACK,r0          Omega Red's style:
+    a.bt('slow')
+    a.w(0x84E6)            # mov.b @(6,r14),r0
+    a.w(0x8801)            # cmp/eq #1,r0          still in its start
+    a.bf('slow')
+    a.w(0x85EE)            # mov.w @(28,r14),r0
+    a.w(0x2008)            # tst r0,r0             and it is over: off it goes
+    a.bf('slow')
+    a.w(0xE002)            # mov #2,r0
+    a.w(0x80E6)            # mov.b r0,@(6,r14)     (2: the route moves on as in 1)
+    a.w(0xE000 | OMEGA_FRAMES)  # mov #16,r0
+    a.w(0x81EE)            # mov.w r0,@(28,r14)
+    a.w(0x84E1)            # mov.b @(1,r14),r0     character id
+    a.w(0x600C)            # extu.b r0,r0
+    a.w(0x300C)            # add r0,r0
+    a.movl(1, 'SPEED')     # mov.l SPEED,r1
+    a.w(0x011D)            # mov.w @(r0,r1),r1     its speed
+    a.w(0x2118)            # tst r1,r1
+    a.bf('ohave')
+    a.movw(1, 'KOMEGA')    # mov.w 800,r1          0: Omega Red's
+    a.label('ohave')
+    a.w(0x415A)            # lds r1,fpul
+    a.w(0xF32D)            # float fpul,fr3
+    a.movl(0, 'INV60')     # mov.l 1/60,r0
+    a.w(0x405A)            # lds r0,fpul
+    a.w(0xF20D)            # fsts fpul,fr2
+    a.w(0xF322)            # fmul fr2,fr3          a frame's x speed
+    a.movl(0, 'OACC')      # mov.l 0.3125,r0
+    a.w(0x405A)            # lds r0,fpul
+    a.w(0xF20D)            # fsts fpul,fr2         slowing
+    a.movw(0, 'K1D2')      # mov.w 0x1D2,r0
+    a.w(0x00EC)            # mov.b @(r0,r14),r0    facing
+    a.w(0x2008)            # tst r0,r0
+    a.bf('oright')
+    a.w(0xF34D)            # fneg fr3              (as Omega Red's: 0 goes left)
+    a.f(lambda pc, L: 0xA000 | (((L['oset'] - pc - 4) // 2) & 0xFFF))   # bra oset
+    a.w(0x0009)            #  nop
+    a.label('oright')
+    a.w(0xF24D)            # fneg fr2
+    a.label('oset')
+    a.w(0xE05C)            # mov #92,r0
+    a.w(0xFE37)            # fmov fr3,@(r0,r14)    x speed
+    a.w(0xE068)            # mov #104,r0
+    a.w(0xFE27)            # fmov fr2,@(r0,r14)    x acceleration
+    a.label('slow')
+    a.w(0x6033)            # mov r3,r0
+    a.w(0xC800 | SLOW)     # tst #SLOW,r0
+    a.bt('go')
+    a.w(0x84E6)            # mov.b @(6,r14),r0     the slow route's state
+    a.w(0x8803)            # cmp/eq #3,r0          its end animation
+    a.bt('slowend')
+    a.w(0x8802)            # cmp/eq #2,r0          moving
+    a.bf('flyer')
+    a.w(0x85EE)            # mov.w @(28,r14),r0    frames left
+    a.w(0x8801)            # cmp/eq #1,r0          the last: end here, before the
+    a.bf('flyer')          # route's end animation (the flyers' own, not a jump's)
+    a.label('slowend')
+    a.w(0xF48D)            # fldi0 fr4             as the route's own end: no speeds
+    a.w(0xE060)            # mov #96,r0
+    a.w(0xFE47)            # fmov fr4,@(r0,r14)    y speed
+    a.w(0xE06C)            # mov #108,r0
+    a.w(0xFE47)            # fmov fr4,@(r0,r14)    y acceleration
+    a.label('stopx')
+    a.w(0xE05C)            # mov #92,r0
+    a.w(0xFE47)            # fmov fr4,@(r0,r14)    x speed
+    a.w(0xE068)            # mov #104,r0
+    a.w(0xFE47)            # fmov fr4,@(r0,r14)    x acceleration
+    a.w(0x64E3)            # mov r14,r4
+    a.movl(0, 'AIRN')      # mov.l AIR_NEUTRAL,r0
+    a.w(0x402B)            # jmp @r0               air neutral
+    a.w(0x6EF6)            #  mov.l @r15+,r14
+    a.label('flyer')
+    a.w(0xE200 | R_FLYER)  # mov #0x48,r2          the slow route
+    a.label('go')
+    a.movl(0, 'BASE')      # mov.l ROUTE_BASE,r0
+    a.w(0x302C)            # add r2,r0
+    a.w(0x402B)            # jmp @r0               the route (it pops r14)
+    a.w(0x64E3)            #  mov r14,r4
+    a.word('K34E', 0x34E)
+    a.word('KFWD', DASH_SPEED)
+    a.word('KOMEGA', OMEGA_SPEED)
+    a.word('K1D2', 0x1D2)
+    a.long('INV60', struct.unpack('<I', struct.pack('<f', 1 / 60))[0])
+    a.long('OACC', struct.unpack('<I', struct.pack('<f', OMEGA_SLOW))[0])
+    a.long('STYLE', Sym('air_dash.style'))
+    a.long('ROUTES', ROUTES)
+    a.long('AIRN', AIR_NEUTRAL)
+    a.long('BASE', ROUTE_BASE)
+    a.long('SPEED', Sym('air_dash.speed'))
+    a.long('SETSPD', SET_SPEED)
+    a.long('DIRANIM', DASH_ANIM)
+    return a.build(), a.relocs
+
+
+def row_styles():
+    """Air Dash's per-character styles on patch_notes.html: [[feature prefix, label]];
+    the first is the plain air_dash.<character> (8-way)."""
+    return [['air_dash', '8-way']] + [[f, label] for f, (_, label, _, _) in STYLES.items()]
+
+
+def own_styles():
+    """{character key: index in row_styles()} of the style each own-dash character's
+    dash already is: patch_notes.html starts them there and leaves them out of the
+    build while they stay on it."""
+    k = {f: n for n, (f, _) in enumerate(row_styles())}
+    return {slug(i): k[f] for i, f in OWN_STYLE.items()}
+
+
+def style_base(i, f):
+    """The feature prefix a character's style patch goes on top of: the style's base,
+    or the 8-way air dash."""
+    return STYLES[f][3] or 'air_dash'
+
+
+def style_patch(i, f):
+    bits, _, what, _ = STYLES[f]
+    base = style_base(i, f)
+    old = PICKED | (STYLES[base][0] if base != 'air_dash' else 0)
+    return (f'# Air dash style, {what}: {NAMES[i]}. Generated by tools/magic_rom_gen.py; edit that,\n'
+            f'# not this file. Needs patches/{base}/{slug(i)}.patch (the build adds it).\n'
+            'file /1ST_READ.BIN\n' +
+            caves.edit_line(f'air_dash.style+{i:02X}', bytes([old]), f'{PICKED | bits:02x}',
+                            f'style: {what}') + '\n')
 
 
 def u16(b, a):
@@ -361,7 +701,8 @@ AIR_HEADER = """# 8-way air dash core. Generated by tools/magic_rom_gen.py; edit
 #    character id with a compare chain that had no room. It becomes a table lookup:
 #    route = low byte of the id's entry in the air dash minimum-height table
 #    0x8C151274 (read only by the two dash checks; all low bytes were 0), then
-#    braf to 0x8C05AD08 + route. The chain's old targets are the routes; the
+#    on to 0x8C05AD08 + route (in piece air_dash.route, reached through a literal:
+#    C below). The chain's old targets are the routes; the
 #    characters that already dashed get theirs here, 8-way air dash characters get
 #    the 8-way route from their own patch. Ids with no route never start action
 #    0x1A. Side effect: a minimum air dash height rises by its route byte (52..124
@@ -390,6 +731,17 @@ AIR_HEADER = """# 8-way air dash core. Generated by tools/magic_rom_gen.py; edit
 #     is skipped. Zangief: his lariat (P+P) is checked early in his chain and took
 #     the dash input. Chun-Li, Anakaris, Morrigan, Rogue, Tron, Omega Red: their
 #     chain starts their own forward-only dash on P+P first (0x8C053F6E).
+#
+# C. Styles (piece air_dash.style, a byte per character id: 0x80 picked, set by the
+#    character's patch, | 1 slow | 2 forward only, set by air_dash_slow/ and
+#    air_dash_forward/). late and gate call air_dash.start, which runs the 8-way
+#    check and, for a forward-only character, sets the dash's direction (+0x22) to
+#    forward. air_dash.route runs every frame of the dash: for a picked character
+#    with 2 it sets that direction on the dash's first frame too (for Storm,
+#    Magneto, Dhalsim, Iron Man, War Machine and Doom, whose own move checks
+#    start the dash, not late or gate); with 4 (back cancel, air_dash_back_cancel/, on top of forward only) a new
+#    press of back after the first frame ends the dash (0x8C05176E); a slow
+#    character takes Iron Man's route (0x48) instead of the 8-way one.
 """
 
 HEADER = """# Magic ROM core. Generated by tools/magic_rom_gen.py; edit that, not this file.
@@ -441,9 +793,23 @@ def air_patch(i, st):
     """One character's 8-way air dash: route byte, table entry (on, dash first),
     dash animation."""
     L = AIR_CHAR_HEADER.format(name=NAMES[i]).splitlines()
-    d, rec, gt, J, R = records(i)
     ra = ROUTES + 2 * i
     assert st[ra - B] == 0
+    if i in NATIVE_8WAY:
+        L += ['# Its own air dash is this one: nothing changes. It is only marked picked, so',
+              '# a style (air_dash_slow/forward/back_cancel) can go on top.',
+              'file /1ST_READ.BIN',
+              caves.edit_line(f'air_dash.style+{i:02X}', b'\0', f'{PICKED:02x}', 'style: 8-way (its own)')]
+        return '\n'.join(L) + '\n'
+    if i in NATIVE_SLOW:
+        L += ["# Its own air dash (the slow route) starts with the 8-way check, as ours does:",
+              '# it takes the 8-way route instead, keeping its own dash animations (group 26).',
+              'file /1ST_READ.BIN',
+              line(ra, bytes([ROUTE[i]]), bytes([R_8WAY]),
+                   f'route: 8-way air dash (was {ROUTE_NAME[ROUTE[i]]}, set by the core)'),
+              caves.edit_line(f'air_dash.style+{i:02X}', b'\0', f'{PICKED:02x}', 'style: 8-way')]
+        return '\n'.join(L) + '\n'
+    d, rec, gt, J, R = records(i)
     # route byte as the core leaves it: 0, or the character's own route (stacked on the core)
     was = ROUTE[i] if ROUTE[i] != R_DEFAULT else 0
     L += ['file /1ST_READ.BIN',
@@ -451,6 +817,7 @@ def air_patch(i, st):
                (f' (was {ROUTE_NAME[was]}, set by the core)' if was else '')),
           caves.edit_line(f'air_dash.table+{2 * i:02X}', b'\0\0', hx(air_entry(i)),
                           'table entry: on' + (', dash first' if i in DASH_FIRST else '')),
+          caves.edit_line(f'air_dash.style+{i:02X}', b'\0', f'{PICKED:02x}', 'style: 8-way'),
           f'file /PL{i:02X}_DAT.BIN']
     g = [struct.unpack_from('<I', d, gt + 4 * k)[0] for k in range(27)]
     if i not in KEEP_GROUP26:
@@ -533,7 +900,8 @@ def write_features():
     L = [BEGIN,
          '# magic_rom = the first Magic ROM lineup; magic_rom.all = every character;',
          '# magic_rom.<character> = one character (any mix), which includes its 8-way',
-         '# air dash. air_dash = the 8-way air dash alone, for every character;',
+         '# air dash. air_dash = the 8-way air dash alone, for the 40 characters with no',
+         '# air dash of their own; air_dash.all = all 52 (the twelve who have one get ours);',
          '# air_dash.<character> = one character. The .core features are the shared',
          '# code they need.',
          'magic_rom: ' + ' '.join('+magic_rom.' + slug(i) for i in ORIGINAL),
@@ -541,9 +909,25 @@ def write_features():
          'magic_rom.core: magic_rom +air_dash.core']
     L += [f'magic_rom.{slug(i)}: magic_rom/{slug(i)} +magic_rom.core +air_dash.{slug(i)}'
           for i in CANDIDATES]
-    L += ['air_dash: ' + ' '.join('+air_dash.' + slug(i) for i in CANDIDATES),
-          'air_dash.core: air_dash']
-    L += [f'air_dash.{slug(i)}: air_dash/{slug(i)} +air_dash.core' for i in CANDIDATES]
+    L += ['air_dash: ' + ' '.join('+air_dash.' + slug(i) for i in AIR_IDS if i not in OWN_STYLE),
+          'air_dash.all: ' + ' '.join('+air_dash.' + slug(i) for i in AIR_IDS),
+          'air_dash.core: air_dash',
+          '# air_dash_speed.<character>=N: its forward-only dash speed (1250 the 8-way',
+          "# dash's; tools/air_dash_speed.py).",
+          'air_dash_speed: @air_dash_speed +air_dash.core']
+    L += [f'air_dash.{slug(i)}: air_dash/{slug(i)} +air_dash.core' for i in AIR_IDS]
+    L += ['# Styles: air_dash_slow.<character>, air_dash_forward.<character> and',
+          '# air_dash_back_cancel.<character> (forward only, and back ends it) turn that',
+          "# character's air dash slow / forward only (any mix; one style a character);",
+          '# air_dash_slow / air_dash_forward / air_dash_back_cancel = every character.']
+    L += ["# A style for a character with an air dash of their own (Chun-Li, Iron Man...) is",
+          "# ours, even the one theirs already is: to keep their own dash, leave them out."]
+    for f in STYLES:
+        clash = [b for a, b in STYLE_CLASH if a == f]
+        L.append(f'{f}: ' + ' '.join(f'+{f}.{slug(i)}' for i in AIR_IDS) + ''.join(f' !{o}' for o in clash))
+        L += [f'{f}.{slug(i)}: {f}/{slug(i)} '
+              + f'+{style_base(i, f)}.{slug(i)}'
+              + ''.join(f' !{o}.{slug(i)}' for o in clash) for i in AIR_IDS]
     L.append(END)
     s = FEATURES.read_text()
     if BEGIN in s:
@@ -562,11 +946,10 @@ def main():
     old = lambda a, n: st[a - B:a - B + n]
 
     L = AIR_HEADER.splitlines() + ['', 'file /1ST_READ.BIN',
-                               '# A. mov.l 0x8C151274,r1 / add r0,r0 / mov.b @(r0,r1),r0 / '
-                               'braf r0 / mov r14,r4 / .long']
+                               '# A. mov.l @(2,PC),r1 / jmp @r1 / nop / nop / nop / .long route']
     a0 = 0x8C05ACFE
-    new = struct.pack('<5H', 0xD102, 0x300C, 0x001C, 0x0023, 0x64E3) + struct.pack('<I', ROUTES)
-    L.append(line(a0, old(a0, len(new)), new))
+    new = struct.pack('<5H', 0xD102, 0x412B, 0x0009, 0x0009, 0x0009)
+    L.append(caves.edit_line(a0, old(a0, len(new) + 4), hx(new) + ' {air_dash.route}'))
     L.append('# route bytes of the characters with an air dash of their own')
     for i in range(0x3B):
         if ROUTE[i] != R_DEFAULT:
@@ -580,6 +963,14 @@ def main():
                            labels={f'air_dash.code:{k}': labels[k] - CAVE
                                    for k in ('look', 'late', 'gate', 'dlk')})
     L += caves.piece_lines('air_dash.table', bytes(2 * 0x3B), at=TBL, note='Magic ROM table')
+    route, rr = code_route()
+    start, rs = code_start()
+    L += caves.piece_lines('air_dash.route', route, rr, note='action 0x1A: back cancel, then the route (slow style)')
+    L += caves.piece_lines('air_dash.start', start, rs, note='the 8-way check, then forward only')
+    L += caves.piece_lines('air_dash.style', bytes(0x3C),
+                           note='a byte per character id: PICKED 0x80 | SLOW 1 | FORWARD 2')
+    L += caves.piece_lines('air_dash.speed', bytes(2 * 59),
+                           note='u16 per character id: the forward-only dash speed (air_dash_speed)')
 
     # B1. 0x8C053E00: mov.l @(1,PC),r0 / jmp @r0 / nop / nop / .long late
     new = hx(struct.pack('<4H', 0xD001, 0x402B, 0x0009, 0x0009)) + ' {air_dash.code:late}'
@@ -612,12 +1003,22 @@ def main():
           caves.edit_line(SELCALL, old(SELCALL, 38), hx(new) + ' {air_dash.code:dlk}')]
     CORE.write_text('\n'.join(L) + '\n')
 
-    for folder, make in ((AIR_DIR, air_patch), (CHARDIR, char_patch)):
+    for folder, make, ids in ((AIR_DIR, air_patch, AIR_IDS), (CHARDIR, char_patch, CANDIDATES)):
         folder.mkdir(exist_ok=True)
         for f in folder.glob('*.patch'):
             f.unlink()
-        for i in CANDIDATES:
+        for i in ids:
             (folder / f'{slug(i)}.patch').write_text(make(i, st))
+    for f in STYLES:
+        folder = ROOT / 'patches' / f
+        folder.mkdir(exist_ok=True)
+        for x in folder.glob('*.patch'):
+            x.unlink()
+        for i in AIR_IDS:
+            (folder / f'{slug(i)}.patch').write_text(style_patch(i, f))
+    old_option = ROOT / 'patches' / 'air_dash_back_cancel.patch'   # the earlier option for everyone
+    if old_option.exists():
+        old_option.unlink()
     write_features()
     print(f'wrote {AIR_CORE.name} ({len(code)} bytes of shared code), {CORE.name} and '
           f'{len(CANDIDATES)} character patches each in patches/air_dash/ and '
