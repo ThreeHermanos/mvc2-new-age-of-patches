@@ -88,9 +88,157 @@ CHAIN = 4                      # objects one call may make that get their first 
 ARGS = {'r4', 'r5', 'r6', 'r7', 'fr4', 'fr5'}   # what record keeps
 
 
+class _Code:
+    """1ST_READ.BIN's code, read through game_files: words, and one instruction at a
+    time as text in capstone's style ("mov.l r4,@(8,r15)"), which is all
+    reads_first() needs. A small decoder of the standard SH-4 set, so this tool
+    stays standard-library only (it runs on the player's machine when they build)."""
+    BASE = 0x8C010000
+
+    def __init__(self):
+        self.data = game_files.read('1ST_READ.BIN')
+
+    def in_bin(self, a):
+        return self.BASE <= a < self.BASE + len(self.data)
+
+    def u16(self, a):
+        return struct.unpack_from('<H', self.data, a - self.BASE)[0]
+
+    def u32(self, a):
+        return struct.unpack_from('<I', self.data, a - self.BASE)[0]
+
+    def dis_one(self, a):
+        op = self.u16(a)
+        return op, _decode(op, a)
+
+
+_ZERO = {0x0009: 'nop', 0x000B: 'rts', 0x0008: 'clrt', 0x0018: 'sett', 0x0019: 'div0u',
+         0x0028: 'clrmac', 0x001B: 'sleep', 0x002B: 'rte', 0x0048: 'clrs', 0x0058: 'sets'}
+_SYS = {0x0: 'mach', 0x1: 'macl', 0x2: 'pr', 0x5: 'fpul', 0x6: 'fpscr'}
+_G2 = {0: ('mov.b', 'rm,@rn'), 1: ('mov.w', 'rm,@rn'), 2: ('mov.l', 'rm,@rn'),
+       4: ('mov.b', 'rm,@-rn'), 5: ('mov.w', 'rm,@-rn'), 6: ('mov.l', 'rm,@-rn'),
+       7: ('div0s', 'rm,rn'), 8: ('tst', 'rm,rn'), 9: ('and', 'rm,rn'), 0xA: ('xor', 'rm,rn'),
+       0xB: ('or', 'rm,rn'), 0xC: ('cmp/str', 'rm,rn'), 0xD: ('xtrct', 'rm,rn'),
+       0xE: ('mulu.w', 'rm,rn'), 0xF: ('muls.w', 'rm,rn')}
+_G3 = {0: 'cmp/eq', 2: 'cmp/hs', 3: 'cmp/ge', 4: 'div1', 5: 'dmulu.l', 6: 'cmp/hi', 7: 'cmp/gt',
+       8: 'sub', 0xA: 'subc', 0xB: 'subv', 0xC: 'add', 0xD: 'dmuls.l', 0xE: 'addc', 0xF: 'addv'}
+_G4 = {0x00: 'shll', 0x01: 'shlr', 0x04: 'rotl', 0x05: 'rotr', 0x08: 'shll2', 0x18: 'shll8',
+       0x28: 'shll16', 0x09: 'shlr2', 0x19: 'shlr8', 0x29: 'shlr16', 0x10: 'dt', 0x11: 'cmp/pz',
+       0x15: 'cmp/pl', 0x20: 'shal', 0x21: 'shar', 0x24: 'rotcl', 0x25: 'rotcr'}
+_G6 = {0: ('mov.b', '@rm,rn'), 1: ('mov.w', '@rm,rn'), 2: ('mov.l', '@rm,rn'), 3: ('mov', 'rm,rn'),
+       4: ('mov.b', '@rm+,rn'), 5: ('mov.w', '@rm+,rn'), 6: ('mov.l', '@rm+,rn'), 7: ('not', 'rm,rn'),
+       8: ('swap.b', 'rm,rn'), 9: ('swap.w', 'rm,rn'), 0xA: ('negc', 'rm,rn'), 0xB: ('neg', 'rm,rn'),
+       0xC: ('extu.b', 'rm,rn'), 0xD: ('extu.w', 'rm,rn'), 0xE: ('exts.b', 'rm,rn'),
+       0xF: ('exts.w', 'rm,rn')}
+_GF = {0: ('fadd', 'frm,frn'), 1: ('fsub', 'frm,frn'), 2: ('fmul', 'frm,frn'), 3: ('fdiv', 'frm,frn'),
+       4: ('fcmp/eq', 'frm,frn'), 5: ('fcmp/gt', 'frm,frn'), 6: ('fmov', '@(r0,rm),frn'),
+       7: ('fmov', 'frm,@(r0,rn)'), 8: ('fmov', '@rm,frn'), 9: ('fmov', '@rm+,frn'),
+       0xA: ('fmov', 'frm,@rn'), 0xB: ('fmov', 'frm,@-rn'), 0xC: ('fmov', 'frm,frn'),
+       0xE: ('fmac', 'fr0,frm,frn')}
+_GFD = {0x0: ('fsts', 'fpul,frn'), 0x1: ('flds', 'frn,fpul'), 0x2: ('float', 'fpul,frn'),
+        0x3: ('ftrc', 'frn,fpul'), 0x4: ('fneg', 'frn'), 0x5: ('fabs', 'frn'), 0x6: ('fsqrt', 'frn'),
+        0x8: ('fldi0', 'frn'), 0x9: ('fldi1', 'frn')}
+
+
+def _decode(op, a):
+    """One SH-4 instruction at address a as capstone writes it; '.word 0x....' if
+    this decoder doesn't know it."""
+    top, n, m, lo = op >> 12, (op >> 8) & 15, (op >> 4) & 15, op & 15
+    i8 = op & 0xFF
+    s8 = i8 - 0x100 if i8 & 0x80 else i8
+
+    def fill(form):
+        return form.replace('frm', f'fr{m}').replace('frn', f'fr{n}') \
+                   .replace('rm', f'r{m}').replace('rn', f'r{n}')
+    t = None
+    if top == 0:
+        if op in _ZERO:
+            t = _ZERO[op]
+        elif lo in (4, 5, 6):
+            t = f'mov.{"bwl"[lo - 4]} r{m},@(r0,r{n})'
+        elif lo == 7:
+            t = f'mul.l r{m},r{n}'
+        elif lo in (0xC, 0xD, 0xE):
+            t = f'mov.{"bwl"[lo - 0xC]} @(r0,r{m}),r{n}'
+        elif lo == 0xA and m in _SYS:
+            t = f'sts {_SYS[m]},r{n}'
+        elif lo == 9 and m == 2:
+            t = f'movt r{n}'
+        elif lo == 3 and m in (0, 2):
+            t = f'{"bsrf" if m == 0 else "braf"} r{n}'
+    elif top == 1:
+        t = f'mov.l r{m},@({lo * 4},r{n})'
+    elif top == 2 and lo in _G2:
+        t = '{} {}'.format(_G2[lo][0], fill(_G2[lo][1]))
+    elif top == 3 and lo in _G3:
+        t = f'{_G3[lo]} r{m},r{n}'
+    elif top == 4:
+        low = op & 0xFF
+        if low in _G4:
+            t = f'{_G4[low]} r{n}'
+        elif lo == 2 and m in _SYS:
+            t = f'sts.l {_SYS[m]},@-r{n}'
+        elif lo == 6 and m in _SYS:
+            t = f'lds.l @r{n}+,{_SYS[m]}'
+        elif lo == 0xA and m in _SYS:
+            t = f'lds r{n},{_SYS[m]}'
+        elif low == 0x0B:
+            t = f'jsr @r{n}'
+        elif low == 0x2B:
+            t = f'jmp @r{n}'
+        elif lo in (0xC, 0xD):
+            t = f'{"shad" if lo == 0xC else "shld"} r{m},r{n}'
+    elif top == 5:
+        t = f'mov.l @({lo * 4},r{m}),r{n}'
+    elif top == 6:
+        t = '{} {}'.format(_G6[lo][0], fill(_G6[lo][1]))
+    elif top == 7:
+        t = f'add #{s8},r{n}'
+    elif top == 8:
+        d4 = op & 15
+        if n == 0:
+            t = f'mov.b r0,@({d4},r{m})'
+        elif n == 1:
+            t = f'mov.w r0,@({d4 * 2},r{m})'
+        elif n == 4:
+            t = f'mov.b @({d4},r{m}),r0'
+        elif n == 5:
+            t = f'mov.w @({d4 * 2},r{m}),r0'
+        elif n == 8:
+            t = f'cmp/eq #{s8},r0'
+        elif n in (9, 0xB, 0xD, 0xF):
+            t = f'{ {9: "bt", 0xB: "bf", 0xD: "bt/s", 0xF: "bf/s"}[n]} {a + 4 + s8 * 2:#x}'
+    elif top == 9:
+        t = f'mov.w {a + 4 + i8 * 2:#x},r{n}'
+    elif top in (0xA, 0xB):
+        d = op & 0xFFF
+        d = d - 0x1000 if d & 0x800 else d
+        t = f'{"bra" if top == 0xA else "bsr"} {a + 4 + d * 2:#x}'
+    elif top == 0xC:
+        if n == 7:
+            t = f'mova {(a & ~3) + 4 + i8 * 4:#x},r0'
+        elif n in (8, 9, 0xA, 0xB):
+            t = f'{ {8: "tst", 9: "and", 0xA: "xor", 0xB: "or"}[n]} #{i8},r0'
+    elif top == 0xD:
+        t = f'mov.l {(a & ~3) + 4 + i8 * 4:#x},r{n}'
+    elif top == 0xE:
+        t = f'mov #{s8},r{n}'
+    elif top == 0xF:
+        if lo == 0xD and m in _GFD:
+            t = '{} {}'.format(_GFD[m][0], _GFD[m][1].replace('frn', f'fr{n}'))
+        elif lo in _GF:
+            t = '{} {}'.format(_GF[lo][0], fill(_GF[lo][1]))
+    return t if t is not None else f'.word 0x{op:04x}'
+
+
+_code = None
+
+
 def _sh4():
-    import sh4
-    return sh4
+    global _code
+    if _code is None:
+        _code = _Code()
+    return _code
 
 
 def is_creator(f):
