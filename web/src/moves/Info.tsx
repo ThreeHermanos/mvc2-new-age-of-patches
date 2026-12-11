@@ -1,13 +1,37 @@
 /* An ⓘ button that shows a longer explanation in a tooltip (on hover, on focus, or on a tap),
-   so the panels stay short. */
-import { useState, type ReactNode } from 'react';
+   so the panels stay short. The tooltip is fixed to the window, not the panel it sits in, so
+   a scrolling panel's edge never cuts it off: it opens below the button, or above when there
+   is more room there, and is kept inside the window. */
+import { useEffect, useRef, useState, type CSSProperties, type ReactNode } from 'react';
+
+const GAP = 6, EDGE = 8, WIDTH = 320;
 
 export function Info({ children, label = 'More about this' }: { children: ReactNode; label?: string }) {
   const [open, setOpen] = useState(false);
-  return <span className={'info' + (open ? ' open' : '')} onMouseLeave={() => setOpen(false)}>
+  const [at, setAt] = useState<CSSProperties>();
+  const box = useRef<HTMLSpanElement>(null);
+  const place = () => {
+    const b = box.current?.getBoundingClientRect();
+    if (!b) return;
+    const vw = window.innerWidth, vh = window.innerHeight;
+    const w = Math.min(WIDTH, vw * 0.8);
+    const left = Math.max(EDGE, Math.min(b.left - 8, vw - w - EDGE));
+    const below = vh - b.bottom - GAP - EDGE, above = b.top - GAP - EDGE;
+    setAt(below >= 160 || below >= above
+      ? { left, width: w, top: b.bottom + GAP, maxHeight: below }
+      : { left, width: w, bottom: vh - b.top + GAP, maxHeight: above });
+  };
+  // keep it by its button while the page or a panel scrolls
+  useEffect(() => {
+    if (!at) return;
+    window.addEventListener('scroll', place, true); window.addEventListener('resize', place);
+    return () => { window.removeEventListener('scroll', place, true); window.removeEventListener('resize', place); };
+  }, [at !== undefined]);
+  return <span ref={box} className={'info' + (open ? ' open' : '')} onMouseEnter={place} onFocus={place}
+    onMouseLeave={() => { setOpen(false); }}>
     <button type="button" className="ib" aria-label={label} aria-expanded={open}
-      onClick={e => { e.stopPropagation(); setOpen(!open); }} onKeyDown={e => { if (e.key === 'Escape') setOpen(false); }}>i</button>
-    <span role="tooltip" className="tip">{children}</span>
+      onClick={e => { e.stopPropagation(); place(); setOpen(!open); }} onKeyDown={e => { if (e.key === 'Escape') setOpen(false); }}>i</button>
+    <span role="tooltip" className="tip" style={at}>{children}</span>
   </span>;
 }
 

@@ -1,16 +1,16 @@
 /* The dialogs: a Marvelous Mayhem feature's Details, and the character picker. */
 import { useEffect, useRef, useState, type ReactNode } from 'react';
-import { BYID, CH, CHN, ORDER, R } from '../data';
+import { BYID, CH, CHN, ORDER, R, X } from '../data';
 import { useApp } from '../ctx';
-import { SKEY, rSync, store } from '../model';
+import { GROUND_ALL, SKEY, rSync, store } from '../model';
 import { Cell, norm } from '../text';
 
 const CloseIcon = () => <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true">
   <path d="M6 6l12 12M18 6L6 18" stroke="currentColor" strokeWidth="2" strokeLinecap="round" /></svg>;
 
 /** a modal <dialog> that follows `open`; Escape, the close button or a click outside it closes it */
-function Modal({ id, open, onClose, title, children }: {
-  id: string; open: boolean; onClose: () => void; title: ReactNode; children: ReactNode;
+function Modal({ id, open, onClose, title, children, describedBy }: {
+  id: string; open: boolean; onClose: () => void; title: ReactNode; children: ReactNode; describedBy?: string;
 }) {
   const ref = useRef<HTMLDialogElement>(null);
   useEffect(() => {
@@ -18,7 +18,7 @@ function Modal({ id, open, onClose, title, children }: {
     if (open && !d.open) d.showModal();
     else if (!open && d.open) d.close();
   }, [open]);
-  return <dialog ref={ref} id={id} aria-labelledby={id + '-hd'} onClose={onClose}
+  return <dialog ref={ref} id={id} aria-labelledby={id + '-hd'} aria-describedby={describedBy} onClose={onClose}
     onClick={e => { if (e.target === ref.current) onClose(); }}>
     <div className="dhd"><h2 id={id + '-hd'}>{title}</h2>
       <button type="button" className="iconbtn" aria-label="Close" onClick={onClose}><CloseIcon /></button></div>
@@ -32,6 +32,30 @@ export function DetailsDialog({ id, onClose }: { id: string | null; onClose: () 
   useEffect(() => { if (body.current) body.current.scrollTop = 0; }, [id]);
   return <Modal id="detdlg" open={!!it} onClose={onClose} title={it?.name ?? ''}>
     <div className="dbody" ref={body}>{it && <Cell text={it.details} />}</div>
+  </Modal>;
+}
+
+/** Before copying the command with Custom Combo checked: suggest extended ground combos for
+ *  every character. Each button copies; closing it (Escape, ×, a click outside) copies nothing. */
+export function ComboTipDialog({ open, onChoose, onClose }: {
+  open: boolean; onChoose: (addGround: boolean) => void; onClose: () => void;
+}) {
+  const { s } = useApp();
+  const yes = useRef<HTMLButtonElement>(null);
+  /* the Modal's showModal runs first (a child's effect), then the recommended choice takes focus */
+  useEffect(() => { if (open) yes.current?.focus(); }, [open]);
+  const ground = BYID[GROUND_ALL]?.name ?? 'Extended ground combos';
+  const drops = (X[GROUND_ALL] ?? []).filter(f => s.sel.has(f) && BYID[f]).map(f => BYID[f].name);
+  return <Modal id="ccdlg" open={open} onClose={onClose} title="Custom Combo tip" describedBy="ccdlg-body">
+    <div className="dbody" id="ccdlg-body">
+      <p>Custom Combo plays best with extended ground combos for every character, so the shadows have longer ground combos to copy.</p>
+      <p>Check <b>{ground}</b>, with every character picked, before copying the command?</p>
+      {drops.length > 0 && <p className="ghelp">This unchecks {drops.join(', ')}, which can't be built with it.</p>}
+    </div>
+    <div className="pft">
+      <button type="button" className="btn" onClick={() => onChoose(false)}>Copy as it is</button>
+      <button type="button" className="btn" id="ccyes" ref={yes} onClick={() => onChoose(true)}>Turn on for everyone and copy</button>
+    </div>
   </Modal>;
 }
 

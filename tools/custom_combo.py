@@ -131,6 +131,35 @@ pieces the build places in free space, tools/caves.py):
     the 8 bytes at +0x354, so a double tap made during the move is forgotten.
     A character whose byte in custom_combo.dash is set skips this: a cancel with
     LP+HP (or a double tap) dashes out of the move.
+ 8. Repeats cost dizzy. A string is the normals between two cancels: the game's
+    own chains stay in one string, and anything that isn't a normal (action 0x14)
+    ends it too (a special, back to neutral, being hit), but specials don't count
+    in a string, so HP, fireball, HP, fireball is [HP] [HP]. The game starts every
+    normal in nml_atck_set 0x8C052CA8, which its only caller (pl_nml_atck_ck)
+    reaches through the literal 0x8C051A8C: that literal -> `normal`, which runs it
+    and then, while Custom Combo is on, adds the new normal's animation (+0x158,
+    set by it) to the string's checksum. Each hit the character's own body lands
+    in a normal (not a shadow's replay, not a projectile) counts toward the
+    string (`tally`, called by custom_combo_hits.damage, which runs in the hit
+    apply (dm_data_set) before the stun is taken): its first such hit saves the
+    opponent's dizzy meter (+0x1E1: a dizzy at 0; 80 when full, 40 with
+    infinite_rework). When a string ends (`string_end`: from `cancel`, and from
+    `refresh` on any frame that isn't a normal), if it had hits and is the same as
+    the string before it, which ended at most REPEAT_GAP frames before, its repeat
+    count r goes up (to REPEAT_MAX). What the meter lost while the string went on
+    (saved minus now: the character's hits with their random part, the shadows'
+    hits, anything else; 0 if it went up, from a reset or a dizzy) is taken again
+    (2^r - 1) times, as if it counted 2^r times in all: [HP] [HP] counts the
+    second HP's loss twice, a third [HP]'s 4 times, then 8, 16, 32 ... It never
+    dizzies by itself: it stops at 1, so the next hit with any stun dizzies (the
+    game's own rule for small hits), and not at all while the opponent is already
+    dizzy-proof (+0x1DF, +0x1E0) or the meter is at 1 or 0. A string with no hits,
+    a different one, or too long a gap starts the count again. The state is the
+    piece custom_combo.strings, STR_SIZE bytes a slot: +0 the string's base stun
+    (u16, hit data +4; kept, unused), +2 its hits, +3 its normals, +4 the repeat
+    count, +5 the meter as it started, +8 its checksum, +12 the previous string's
+    (0 none), +16 the opponent it last hit, +20 the frame the previous string
+    ended.
 
 Shadows (not built here). The game has no sprite afterimage of a character to
 reuse: the speed-up's effect (0x8C0F0B3E, handler 0x8C0F12B0) is a coloured aura
@@ -210,6 +239,13 @@ CANCEL_BYTES = bytes([AUTO]) * 0x3C
 DASH = 0                       # a cancel never dashes unless set on
 DASH_BYTES = bytes([DASH]) * 0x3C
 DASH_STATE = 0x354             # the dash input's state, 8 bytes (step 7)
+NML_SET = 0x8C052CA8           # nml_atck_set: a normal starts (step 8) ...
+NML_SET_LIT = 0x8C051A8C       # ... through this literal, its only use
+ANIM = 0x158                   # the animation the normal set (char_no)
+STR_SIZE = 24                  # custom_combo.strings, a slot's (step 8)
+REPEAT_GAP = 120               # frames between two strings' ends that still make a repeat
+REPEAT_MAX = 8                 # the repeat count stops here (255 times the stun)
+STUN_NG, STUN_CNT = 0x1DF, 0x1E1   # dizzy-proof flag (+0x1E0 its timer), dizzy meter
 NO_CANCEL = 'custom_combo_no_cancel'   # the earlier option for everyone (now custom_combo_shadows.cancel=0)
 IDS = list(char_table.IDS)
 
@@ -249,6 +285,29 @@ def slot(a, n, lit):
 
 def bra(a, l):
     a.f(lambda pc, L: 0xA000 | (((L[l] - pc - 4) // 2) & 0xFFF))
+
+
+def slot_of(a, n, m):
+    """Rn = ((Rm >> 10) & 7) * 8, the Custom Combo state offset of character Rm. Uses r0."""
+    a.w(0x6003 | n << 8 | m << 4)  # mov Rm,Rn
+    a.w(0x4019 | n << 8)       # shlr8 Rn
+    a.w(0x4009 | n << 8)       # shlr2 Rn
+    a.w(0xE007)                # mov #7,r0
+    a.w(0x2009 | n << 8)       # and r0,Rn
+    a.w(0x4008 | n << 8)       # shll2 Rn
+    a.w(0x4000 | n << 8)       # shll Rn
+
+
+def strings_of(a, n, m):
+    """Rn = custom_combo.strings + ((Rm >> 10) & 7) * STR_SIZE: character Rm's string
+    state (step 8). Uses r0 and the literal 'STRINGS'."""
+    assert STR_SIZE == 24
+    slot_of(a, n, m)           # * 8
+    a.w(0x6003 | n << 4)       # mov Rn,r0
+    a.w(0x300C | n << 8 | n << 4)  # add Rn,Rn          * 16
+    a.w(0x300C | n << 8)       # add r0,Rn             * 24
+    a.movl(0, 'STRINGS')       # mov.l STRINGS,r0
+    a.w(0x300C | n << 8)       # add r0,Rn
 
 
 def pop_return(a):
@@ -309,6 +368,12 @@ def code_refresh():
     a.w(0x71FF)                # add #-1,r1
     a.w(0x2D11)                # mov.w r1,@r13         time left - 1
     a.w(0x6303)                # mov r0,r3             action
+    a.w(0x8800 | NORMAL)       # cmp/eq #0x14,r0
+    a.bt('instr')              # in a normal: the string goes on
+    a.movl(1, 'STREND')        # mov.l STREND,r1
+    a.w(0x410B)                # jsr @r1               not a normal: the string ends (keeps r3)
+    a.w(0x0009)                #  nop
+    a.label('instr')
     # A cancel made in hitstop: its presses go to the first frame after it.
     a.w(0xE000 | PENDING)      # mov #PENDING,r0
     a.w(0x01DD)                # mov.w @(r0,r13),r1    pending presses
@@ -398,6 +463,7 @@ def code_refresh():
     a.long('FRAME', FRAME)
     a.long('START', Sym('custom_combo.start'))
     a.long('CHAIN', Sym('custom_combo.chain'))
+    a.long('STREND', Sym('custom_combo.string_end'))
     return a.build(), a.relocs
 
 
@@ -500,6 +566,10 @@ def code_go():
     a.movl(3, 'GLOW')          # mov.l GLOW,r3
     a.w(0x430B)                # jsr @r3               the aura, until time left is 0
     a.w(0x64E3)                #  mov r14,r4
+    strings_of(a, 2, 14)       # r2 = its string state (step 8)
+    a.w(0xE000)                # mov #0,r0
+    for i in range(STR_SIZE // 4):
+        a.w(0x1200 | i)        # mov.l r0,@(4i,r2)    no string, no previous one
     pop_return(a)
     a.word('KCMDS', CMDS)
     a.word('K348', 0x348)
@@ -510,6 +580,7 @@ def code_go():
     a.long('FLASHAT', speed_up.flt(speed_up.FLASH_AT[0]))
     a.long('FLASHAT1', speed_up.flt(speed_up.FLASH_AT[1]))
     a.long('GLOW', GLOW)
+    a.long('STRINGS', Sym('custom_combo.strings'))
     return a.build(), a.relocs
 
 
@@ -585,8 +656,11 @@ def code_chain():
 def code_cancel():
     """Cancel the move to neutral (r14 = character, r13 = slot state; r13, r14, pr
     pushed), as Universal Cancel does, keeping this frame's presses for the move
-    checks, and for the first frame after hitstop when in it."""
+    checks, and for the first frame after hitstop when in it. The string ends."""
     a = Asm(0x8C000000)
+    a.movl(0, 'STREND')        # mov.l STREND,r0
+    a.w(0x400B)                # jsr @r0               the string ends (step 8)
+    a.w(0x0009)                #  nop
     a.w(0x84E1)                # mov.b @(1,r14),r0     character id
     a.w(0x600C)                # extu.b r0,r0
     a.movl(1, 'DASHOK')        # mov.l DASHOK,r1
@@ -672,6 +746,208 @@ def code_cancel():
     a.long('SET_ACTION', SET_ACTION)
     a.long('AIR', AIR_NEUTRAL)
     a.long('DASHOK', Sym('custom_combo.dash'))
+    a.long('STREND', Sym('custom_combo.string_end'))
+    return a.build(), a.relocs
+
+
+def code_normal():
+    """Entry instead of nml_atck_set (r4 = character): the normal starts, then, while
+    Custom Combo is on, it joins the string's checksum (step 8)."""
+    a = Asm(0x8C000000)
+    a.w(0x4F22)                # sts.l pr,@-r15
+    a.w(0x2FE6)                # mov.l r14,@-r15
+    a.movl(0, 'NMLSET')        # mov.l NML_SET,r0
+    a.w(0x400B)                # jsr @r0               the normal, as it was
+    a.w(0x6E43)                #  mov r4,r14
+    slot_of(a, 1, 14)          # r1 = its Custom Combo state offset
+    a.movl(0, 'STATE')         # mov.l STATE,r0
+    a.w(0x001D)                # mov.w @(r0,r1),r0     time left
+    a.w(0x2008)                # tst r0,r0
+    a.bt('ret')                # Custom Combo is off
+    strings_of(a, 2, 14)       # r2 = its string state
+    a.w(0x5122)                # mov.l @(8,r2),r1      checksum
+    a.w(0x6313)                # mov r1,r3
+    a.w(0x4308)                # shll2 r3
+    a.w(0x4308)                # shll2 r3
+    a.w(0x4300)                # shll r3
+    a.w(0x3318)                # sub r1,r3             * 31
+    a.movw(0, 'KANIM')         # mov.w 0x158,r0
+    a.w(0x00ED)                # mov.w @(r0,r14),r0    the normal's animation
+    a.w(0x600D)                # extu.w r0,r0
+    a.w(0x330C)                # add r0,r3
+    a.w(0x7301)                # add #1,r3
+    a.w(0x1232)                # mov.l r3,@(8,r2)
+    a.w(0x8423)                # mov.b @(3,r2),r0
+    a.w(0x7001)                # add #1,r0
+    a.w(0x8023)                # mov.b r0,@(3,r2)      one more normal
+    a.label('ret')
+    a.w(0x6EF6)                # mov.l @r15+,r14
+    a.w(0x4F26)                # lds.l @r15+,pr
+    a.w(0x000B)                # rts
+    a.w(0x0009)                #  nop
+    a.word('KANIM', ANIM)
+    a.long('NMLSET', NML_SET)
+    a.long('STATE', Sym('custom_combo.state'))
+    a.long('STRINGS', Sym('custom_combo.strings'))
+    return a.build(), a.relocs
+
+
+def code_tally():
+    """From custom_combo_hits.damage, in the hit apply before the stun (r4 victim):
+    a hit by the character's own body in a normal, Custom Combo on, adds its stun
+    to the string (step 8). A leaf: keeps r4, r5; uses r0-r3, r6."""
+    a = Asm(0x8C000000)
+    a.movl(1, 'SHADOW')        # mov.l SHADOW,r1
+    a.w(0x6110)                # mov.b @r1,r1
+    a.w(0x2118)                # tst r1,r1
+    a.bf('ret')                # a shadow's hit
+    a.movw(0, 'K1B4')          # mov.w 0x1B4,r0
+    a.w(0x064E)                # mov.l @(r0,r4),r6     what hit it
+    a.w(0x7004)                # add #4,r0
+    a.w(0x014E)                # mov.l @(r0,r4),r1     whose attack (+0x1B8)
+    a.w(0x3610)                # cmp/eq r1,r6
+    a.bf('ret')                # a projectile or other object
+    a.w(0x2668)                # tst r6,r6
+    a.bt('ret')
+    a.movw(0, 'K1D0')          # mov.w 0x1D0,r0
+    a.w(0x006C)                # mov.b @(r0,r6),r0     its action
+    a.w(0x600C)                # extu.b r0,r0
+    a.w(0x8800 | NORMAL)       # cmp/eq #0x14,r0
+    a.bf('ret')                # not a normal
+    slot_of(a, 1, 6)           # r1 = its Custom Combo state offset
+    a.movl(0, 'STATE')         # mov.l STATE,r0
+    a.w(0x001D)                # mov.w @(r0,r1),r0     time left
+    a.w(0x2008)                # tst r0,r0
+    a.bt('ret')                # Custom Combo is off
+    strings_of(a, 2, 6)        # r2 = its string state
+    a.movw(0, 'K1BC')          # mov.w 0x1BC,r0
+    a.w(0x034E)                # mov.l @(r0,r4),r3     the hit's data
+    a.w(0x8434)                # mov.b @(4,r3),r0      its stun
+    a.w(0x630C)                # extu.b r0,r3
+    a.w(0x8520)                # mov.w @(0,r2),r0
+    a.w(0x303C)                # add r3,r0
+    a.w(0x8120)                # mov.w r0,@(0,r2)      the string's stun
+    a.w(0x8422)                # mov.b @(2,r2),r0
+    a.w(0x2008)                # tst r0,r0
+    a.bf('more')               # not the string's first hit
+    a.movw(0, 'K1E1')          # mov.w 0x1E1,r0
+    a.w(0x004C)                # mov.b @(r0,r4),r0     the opponent's dizzy meter
+    a.w(0x8025)                # mov.b r0,@(5,r2)      as the string starts
+    a.w(0xE000)                # mov #0,r0
+    a.label('more')
+    a.w(0x7001)                # add #1,r0
+    a.w(0x8022)                # mov.b r0,@(2,r2)      and hits
+    a.w(0x1244)                # mov.l r4,@(16,r2)     the opponent
+    a.label('ret')
+    a.w(0x000B)                # rts
+    a.w(0x0009)                #  nop
+    a.word('K1B4', 0x1B4)
+    a.word('K1D0', 0x1D0)
+    a.word('K1BC', 0x1BC)
+    a.word('K1E1', STUN_CNT)
+    a.long('SHADOW', Sym('custom_combo_hits.shadow'))
+    a.long('STATE', Sym('custom_combo.state'))
+    a.long('STRINGS', Sym('custom_combo.strings'))
+    return a.build(), a.relocs
+
+
+def code_string_end():
+    """r14 = character: its string ends; a repeat of the one before costs the
+    opponent dizzy (step 8). A leaf: keeps r3, r13, r14; uses r0-r2, r4-r7."""
+    a = Asm(0x8C000000)
+    a.w(0x2F36)                # mov.l r3,@-r15
+    strings_of(a, 2, 14)       # r2 = its string state
+    a.w(0x8423)                # mov.b @(3,r2),r0      normals in it
+    a.w(0x2008)                # tst r0,r0
+    a.bt('out')                # no string
+    a.movl(7, 'FRAME')         # mov.l FRAME,r7
+    a.w(0x6772)                # mov.l @r7,r7          now
+    a.w(0x5322)                # mov.l @(8,r2),r3      its checksum
+    a.w(0x8422)                # mov.b @(2,r2),r0      hits
+    a.w(0x2008)                # tst r0,r0
+    a.bt('nohit')
+    a.w(0x5123)                # mov.l @(12,r2),r1     the previous string's
+    a.w(0x3310)                # cmp/eq r1,r3
+    a.bf('fresh')              # a different string
+    a.w(0x5125)                # mov.l @(20,r2),r1     when it ended
+    a.w(0x6673)                # mov r7,r6
+    a.w(0x3618)                # sub r1,r6
+    a.movw(1, 'KGAP')          # mov.w REPEAT_GAP,r1
+    a.w(0x3616)                # cmp/hi r1,r6
+    a.bt('fresh')              # too long ago: the combo dropped
+    a.w(0x8424)                # mov.b @(4,r2),r0      repeat count
+    a.w(0x600C)                # extu.b r0,r0
+    a.w(0x8800 | REPEAT_MAX)   # cmp/eq #REPEAT_MAX,r0
+    a.bt('capped')
+    a.w(0x7001)                # add #1,r0
+    a.label('capped')
+    a.w(0x8024)                # mov.b r0,@(4,r2)
+    a.w(0x6103)                # mov r0,r1             repeat count
+    a.w(0x5524)                # mov.l @(16,r2),r5     the opponent
+    a.w(0x2558)                # tst r5,r5
+    a.bt('keep')
+    a.w(0x6050)                # mov.b @r5,r0
+    a.w(0x2008)                # tst r0,r0
+    a.bt('keep')               # out of play
+    a.movw(0, 'KSTUNNG')       # mov.w 0x1DF,r0
+    a.w(0x065C)                # mov.b @(r0,r5),r6     dizzy-proof in this combo
+    a.w(0x2668)                # tst r6,r6
+    a.bf('keep')
+    a.w(0x7001)                # add #1,r0
+    a.w(0x065C)                # mov.b @(r0,r5),r6     dizzy-proof timer
+    a.w(0x2668)                # tst r6,r6
+    a.bf('keep')
+    a.w(0x7001)                # add #1,r0
+    a.w(0x045C)                # mov.b @(r0,r5),r4     the dizzy meter now
+    a.w(0x644C)                # extu.b r4,r4
+    a.w(0xE601)                # mov #1,r6
+    a.w(0x3467)                # cmp/gt r6,r4
+    a.bf('keep')               # at 1 or 0 already
+    a.w(0x8425)                # mov.b @(5,r2),r0      the meter as the string started
+    a.w(0x660C)                # extu.b r0,r6
+    a.w(0x3648)                # sub r4,r6             what the string took from it
+    a.w(0x4611)                # cmp/pz r6
+    a.bt('took')
+    a.w(0xE600)                # mov #0,r6             it went up: reset or dizzied
+    a.label('took')
+    a.w(0x6063)                # mov r6,r0
+    a.w(0x461D)                # shld r1,r6            taken * 2^repeat count
+    a.w(0x3608)                # sub r0,r6             less what it took: the extra
+    a.w(0x3468)                # sub r6,r4
+    a.w(0xE601)                # mov #1,r6
+    a.w(0x3647)                # cmp/gt r4,r6
+    a.bf('stun')
+    a.w(0x6463)                # mov r6,r4             at least 1: the next hit dizzies
+    a.label('stun')
+    a.movw(0, 'K1E1')          # mov.w 0x1E1,r0
+    a.w(0x0544)                # mov.b r4,@(r0,r5)
+    a.label('keep')
+    bra(a, 'prev')
+    a.w(0x0009)                #  nop
+    a.label('fresh')
+    a.w(0xE000)                # mov #0,r0
+    a.w(0x8024)                # mov.b r0,@(4,r2)      repeat count 0
+    a.label('prev')
+    bra(a, 'reset')
+    a.w(0x1233)                #  mov.l r3,@(12,r2)    the previous string: this one
+    a.label('nohit')
+    a.w(0xE000)                # mov #0,r0
+    a.w(0x8024)                # mov.b r0,@(4,r2)      repeat count 0
+    a.w(0x1203)                # mov.l r0,@(12,r2)     no previous string (it didn't hit)
+    a.label('reset')
+    a.w(0x1275)                # mov.l r7,@(20,r2)     when it ended
+    a.w(0xE000)                # mov #0,r0
+    a.w(0x2202)                # mov.l r0,@r2          stun, hits, normals: none
+    a.w(0x1202)                # mov.l r0,@(8,r2)      checksum
+    a.label('out')
+    a.w(0x63F6)                # mov.l @r15+,r3
+    a.w(0x000B)                # rts
+    a.w(0x0009)                #  nop
+    a.word('KGAP', REPEAT_GAP)
+    a.word('KSTUNNG', STUN_NG)
+    a.word('K1E1', STUN_CNT)
+    a.long('FRAME', FRAME)
+    a.long('STRINGS', Sym('custom_combo.strings'))
     return a.build(), a.relocs
 
 
@@ -685,7 +961,8 @@ HEADER = f"""# Custom Combo (Marvelous Mayhem). Generated by tools/custom_combo.
 # Picked by character (custom_combo.chars, patches/custom_combo/); shadows per
 # character (custom_combo.shadows). Zangief, Doom and M. Bison are left out
 # (their hypers use the input). A cancel never dashes, unless the character's
-# custom_combo.dash byte is set. Needs
+# custom_combo.dash byte is set. Repeating the same string of normals between
+# cancels costs the opponent dizzy, more each time in a row. Needs
 # speed_up.freeze (patches/flash_freeze.patch). See tools/custom_combo.py for how
 # it works."""
 
@@ -722,15 +999,22 @@ def main():
     assert d[HOOK - LOAD:HOOK - LOAD + 12] == HOOK_OLD
     assert struct.unpack_from('<I', d, 0x8C0477F4 - LOAD)[0] == HOOK
     assert d[REST - LOAD - 2:REST - LOAD] == HOOK_OLD[-2:]
+    assert struct.unpack_from('<I', d, NML_SET_LIT - LOAD)[0] == NML_SET
+    assert REPEAT_MAX < 128 and REPEAT_GAP < 0x8000
     pieces = [('custom_combo.refresh', code_refresh(), 'refresh, then the Custom Combo frame: time, contact, cancel'),
               ('custom_combo.start', code_start(), 'start command: half circle back + LP+HP, state, bar'),
               ('custom_combo.go', code_go(), 'start: hyper freeze, freeze count, time, aura'),
               ('custom_combo.cancel', code_cancel(), 'cancel the move to neutral, as Universal Cancel'),
-              ('custom_combo.chain', code_chain(), "a press the game's own chain takes is left to it")]
+              ('custom_combo.chain', code_chain(), "a press the game's own chain takes is left to it"),
+              ('custom_combo.normal', code_normal(), 'a normal starts: it joins the string (repeats cost dizzy)'),
+              ('custom_combo.tally', code_tally(), "a hit in a normal: its stun joins the string's"),
+              ('custom_combo.string_end', code_string_end(), 'a string ends: a repeat costs the opponent dizzy')]
     # mov.l @(1,PC),r0 / jmp @r0 / nop / nop / .long refresh
     L = HEADER.splitlines() + ['', 'file /1ST_READ.BIN',
                                caves.edit_line(HOOK, HOOK_OLD, '01 d0 2b 40 09 00 09 00 {custom_combo.refresh}',
                                                "input refresh's first 6 instructions -> refresh, then Custom Combo"),
+                               caves.edit_line(NML_SET_LIT, d[NML_SET_LIT - LOAD:NML_SET_LIT - LOAD + 4],
+                                               '{custom_combo.normal}', 'nml_atck_set -> normal: it, then the string'),
                                '', '# The code and data: pieces the build places in free space (tools/caves.py).']
     for name, (code, relocs), note in pieces:
         L += caves.piece_lines(name, code, relocs, note=note)
@@ -740,6 +1024,8 @@ def main():
     L += caves.piece_lines('custom_combo.state', bytes(STATE_SIZE),
                            note='per character slot: time left, cancel window, last frame run; '
                                 'then pending presses (see the docstring)')
+    L += caves.piece_lines('custom_combo.strings', bytes(SLOTS * STR_SIZE),
+                           note='per character slot: the string of normals and the one before (repeats cost dizzy)')
     L += caves.piece_lines('custom_combo.reader', bytes(64),
                            note='command reader state, 8 bytes per character slot')
     L += caves.piece_lines('custom_combo.chars', bytes(char_table.SIZE),

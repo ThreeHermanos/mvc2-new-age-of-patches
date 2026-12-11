@@ -55,8 +55,11 @@ This patch:
     the attacker's Custom Combo is on (custom_combo.state, below), it queues a
     replay per shadow, due k * DELAY frames later: victim, attacker, the record index
     (+0x1A2), the attack flags (+0x19C), the region (+0x19F), the attacker's box
-    (+0x1A8) and the victim's (+0x1AA). 16 bytes each, QUEUE entries shared by
-    both players; when it is full the replay is lost.
+    (+0x1A8) and the victim's (+0x1AA), and which shadow it is (k = 1 the nearest).
+    ENTRY bytes each, QUEUE entries shared by both players; when it is full the
+    replay is lost. A hit by an object with a shadow's mark (a projectile a shadow
+    threw: tools/shadow_projectiles.py sets its byte +0x117 to k) goes to
+    0x8C055EDC with custom_combo_hits.shadow = k, cleared after, so step 4 scales it.
  2. Tick: 0x8C03E0C4 and 0x8C03E960 -> `tick`: the collision step, then, unless
     the game is frozen, each replay counts down; when due, `check` decides and
     `fire` replays it. Not in a fight (byte 0 of the game block != 4, e.g. the
@@ -68,7 +71,22 @@ This patch:
     attacker's hitstop (+0x1A0) and box (+0x1A8) are put back: the shadow's hit
     doesn't freeze the character (nor open Custom Combo's cancel window, which
     watches that hitstop). The attacker's +0x19E / +0x1B0 are not touched, so
-    the character's current attack can still hit.
+    the character's current attack can still hit. While 0x8C055EDC runs, the
+    byte custom_combo_hits.shadow holds the replay's k (0 the rest of the time).
+ 4. Damage: a shadow's hit does less than the character's. The hit apply
+    0x8C056454 (dm_data_set) gets the damage from 0x8C05671A (dm_calc: the
+    combo's scaling and the other rates), then calls 0x8C05904A (dm_red_set:
+    r4 victim, r5 = &damage, a s16 on its stack) through the literal 0x8C056540,
+    and only then takes the damage off the life (+0x420) and checks for a KO.
+    That literal -> `damage`: the damage is scaled first (`scale`), so the red
+    life, the life, the KO and the damage shown all have it. A guarded hit's chip
+    (0x8C057774, guard_ef_set: dm_calc through the literal 0x8C0577D0, then / 8,
+    at least 1) -> `chip`: dm_calc, then `scale`. Both literals have no other use.
+    `damage` also calls custom_combo.tally (tools/custom_combo.py step 8: a
+    repeated string of normals costs dizzy), which counts the hit's stun.
+    `scale` (custom_combo_hits.shadow = k; 0 leaves it as it is, so the character's
+    own hits and everything else are unchanged): k = 1 half, k = 2 a quarter
+    (rounded down, at least 1), k >= 3 one point; a hit of 0 stays 0.
 
 Rules at the due frame (`check`), as the game's detection would decide, the
 boxes aside (the shadow's hit already connected):
@@ -104,6 +122,7 @@ from magic_rom_gen import Asm  # noqa: E402
 import caves  # noqa: E402
 from caves import Sym  # noqa: E402
 from custom_combo import MAX_SHADOWS, MAX_DELAY  # noqa: E402
+from shadow_projectiles import MARK  # noqa: E402
 
 import game_files  # noqa: E402
 ROOT = game_files.ROOT   # the repository, or the release's folder (tools/game_files.py)
@@ -115,11 +134,18 @@ OUT = ROOT / 'patches'
 ENDS_WITH_COMBO = True         # pending replays are dropped when Custom Combo ends (the shadows go)
 LATE = 8                       # frames a due replay may wait for a victim already hit this frame
 QUEUE = 48                     # pending replays, both players together
+ENTRY = 20                     # bytes a replay (see code_capture)
+SHIFTS = (1, 2)                # shadow k's damage is >> SHIFTS[k - 1] (half, a quarter);
+ONE_FROM = len(SHIFTS) + 1     # from this shadow on, 1 point a hit
 
 COLL = 0x8C045234              # collision step: clashes, detection, resolution
 COLL_LITS = (0x8C03E0C4, 0x8C03E960)   # the two frame routines call it through these
 CONTACT = 0x8C055EDC           # contact routine (r4 victim, r5 attacker)
 CONTACT_LIT = 0x8C045C04       # the resolution loop calls it through this
+DM_RED = 0x8C05904A            # dm_red_set (r4 victim, r5 &damage): the hit apply calls it ...
+DM_RED_LIT = 0x8C056540        # ... through this, after the damage is worked out, before the life
+DM_CALC = 0x8C05671A           # dm_calc: a hit's damage after the rates
+DM_CALC_LIT = 0x8C0577D0       # the guard's chip calls it through this
 GAMEP = 0x8C2896B0             # -> game block: +0 mode (4 = fighting), +6 frozen
 CHARS, STRIDE = 0x8C268340, 0x5A4
 COUNTS = 0x8C287DDE            # this frame's list counts, a byte per side (after the step)
@@ -144,13 +170,14 @@ def slot(a, n, m):
 
 def code_capture():
     """Entry from the resolution loop instead of 0x8C055EDC (r4 victim, r5 attacker):
-    queue the shadows' replays, then on to 0x8C055EDC. Uses r0-r3, r6, r7
+    queue the shadows' replays, then on to 0x8C055EDC. Uses r0-r3, r6, r7, r8 (kept)
     (0x8C055EDC takes only r4 and r5)."""
     a = Asm(0x8C000000)
+    a.w(0x2F86)                # mov.l r8,@-r15
     a.movw(0, 'K1B8')          # mov.w 0x1B8,r0
     a.w(0x014E)                # mov.l @(r0,r4),r1     owner
     a.w(0x3510)                # cmp/eq r1,r5
-    a.bf('go')                 # a projectile or other object's hit
+    a.bf('proj')               # a projectile or other object's hit
     a.movl(1, 'CHARS')         # mov.l CHARS,r1
     a.w(0x6243)                # mov r4,r2
     a.w(0x3218)                # sub r1,r2
@@ -176,6 +203,7 @@ def code_capture():
     a.w(0x207E)                # mulu.w r7,r0
     a.w(0x011A)                # sts macl,r1           the last shadow's delay
     a.w(0x6673)                # mov r7,r6             the first's
+    a.w(0xE801)                # mov #1,r8             shadow k = 1
     a.movl(2, 'QUEUE')         # mov.l QUEUE,r2
     a.movl(3, 'QEND')          # mov.l QEND,r3
     a.label('loop')
@@ -201,16 +229,38 @@ def code_capture():
     a.movw(0, 'K1AA')          # mov.w 0x1AA,r0
     a.w(0x004D)                # mov.w @(r0,r4),r0
     a.w(0x8127)                # mov.w r0,@(14,r2)     victim's box
+    a.w(0x6083)                # mov r8,r0
+    a.w(0x8128)                # mov.w r0,@(16,r2)     which shadow (damage)
     a.w(0x3160)                # cmp/eq r6,r1
     a.bt('go')                 # every shadow queued
     a.w(0x367C)                # add r7,r6             the next shadow's
+    a.w(0x7801)                # add #1,r8
     a.label('next')
-    a.w(0x7210)                # add #16,r2
+    a.w(0x7200 | ENTRY)        # add #ENTRY,r2
     a.w(0x3232)                # cmp/hs r3,r2
     a.bf('loop')
     a.label('go')
+    a.w(0x68F6)                # mov.l @r15+,r8
     a.movl(0, 'CONTACT')       # mov.l CONTACT,r0
     a.w(0x402B)                # jmp @r0               the hit, as it was
+    a.w(0x0009)                #  nop
+    a.label('proj')
+    a.movw(0, 'KMARK')         # mov.w MARK,r0
+    a.w(0x005C)                # mov.b @(r0,r5),r0     the shadow that threw it (0: none)
+    a.w(0x2008)                # tst r0,r0
+    a.bt('go')                 # the character's own, or any other object
+    a.movl(1, 'SHADOW')        # mov.l SHADOW,r1
+    a.w(0x2100)                # mov.b r0,@r1          its damage (`damage`, `chip`)
+    a.w(0x68F6)                # mov.l @r15+,r8
+    a.w(0x4F22)                # sts.l pr,@-r15
+    a.movl(0, 'CONTACT')       # mov.l CONTACT,r0
+    a.w(0x400B)                # jsr @r0               the hit
+    a.w(0x0009)                #  nop
+    a.movl(1, 'SHADOW')        # mov.l SHADOW,r1
+    a.w(0xE000)                # mov #0,r0
+    a.w(0x2100)                # mov.b r0,@r1
+    a.w(0x4F26)                # lds.l @r15+,pr
+    a.w(0x000B)                # rts
     a.w(0x0009)                #  nop
     a.word('K1B8', 0x1B8)
     a.word('KSPAN', 6 * STRIDE)
@@ -219,12 +269,14 @@ def code_capture():
     a.word('K19F', 0x19F)
     a.word('K1A8', 0x1A8)
     a.word('K1AA', 0x1AA)
+    a.word('KMARK', MARK)
     a.long('CHARS', CHARS)
     a.long('STATE', Sym('custom_combo.state'))
     a.long('QUEUE', Sym('custom_combo_hits.queue'))
-    a.long('QEND', Sym('custom_combo_hits.queue', QUEUE * 16))
+    a.long('QEND', Sym('custom_combo_hits.queue', QUEUE * ENTRY))
     a.long('SHAD', Sym('custom_combo.shadows'))
     a.long('CONTACT', CONTACT)
+    a.long('SHADOW', Sym('custom_combo_hits.shadow'))
     return a.build(), a.relocs
 
 
@@ -281,7 +333,7 @@ def code_tick():
     a.w(0xE000)                # mov #0,r0
     a.w(0x2E02)                # mov.l r0,@r14         free
     a.label('next')
-    a.w(0x7E10)                # add #16,r14
+    a.w(0x7E00 | ENTRY)        # add #ENTRY,r14
     a.w(0x3ED2)                # cmp/hs r13,r14
     a.bf('loop')
     a.w(0x6CF6)                # mov.l @r15+,r12
@@ -294,7 +346,7 @@ def code_tick():
     a.long('COLL', COLL)
     a.long('GAMEP', GAMEP)
     a.long('QUEUE', Sym('custom_combo_hits.queue'))
-    a.long('QEND', Sym('custom_combo_hits.queue', QUEUE * 16))
+    a.long('QEND', Sym('custom_combo_hits.queue', QUEUE * ENTRY))
     a.long('CHECK', Sym('custom_combo_hits.check'))
     a.long('FIRE', Sym('custom_combo_hits.fire'))
     return a.build(), a.relocs
@@ -441,9 +493,15 @@ def code_fire():
     a.w(0x6203)                # mov r0,r2
     a.movw(0, 'K1A8')          # mov.w 0x1A8,r0
     a.w(0x0B25)                # mov.w r2,@(r0,r11)    the box that hit (for the spark)
+    a.w(0x85E8)                # mov.w @(16,r14),r0    which shadow
+    a.movl(1, 'SHADOW')        # mov.l SHADOW,r1
+    a.w(0x2100)                # mov.b r0,@r1          its damage (`damage`, `chip`)
     a.movl(0, 'CONTACT')       # mov.l CONTACT,r0
     a.w(0x400B)                # jsr @r0               the hit (or block), as the game does it
     a.w(0x65B3)                #  mov r11,r5
+    a.movl(1, 'SHADOW')        # mov.l SHADOW,r1
+    a.w(0xE000)                # mov #0,r0
+    a.w(0x2100)                # mov.b r0,@r1          the character's own hits: as they are
     a.movw(0, 'K1A0')          # mov.w 0x1A0,r0
     a.w(0x0B84)                # mov.b r8,@(r0,r11)    the character doesn't freeze
     a.w(0x7008)                # add #8,r0
@@ -464,6 +522,73 @@ def code_fire():
     a.word('K1A0', 0x1A0)
     a.word('K1A8', 0x1A8)
     a.long('CONTACT', CONTACT)
+    a.long('SHADOW', Sym('custom_combo_hits.shadow'))
+    return a.build(), a.relocs
+
+
+def code_scale():
+    """r0 = damage -> r0 = what shadow k (custom_combo_hits.shadow) does of it; k = 0
+    leaves it. A leaf: uses r1, r2."""
+    a = Asm(0x8C000000)
+    a.movl(1, 'SHADOW')        # mov.l SHADOW,r1
+    a.w(0x6110)                # mov.b @r1,r1
+    a.w(0x611C)                # extu.b r1,r1          k
+    a.w(0x2118)                # tst r1,r1
+    a.bt('done')               # not a shadow's hit
+    a.w(0x4015)                # cmp/pl r0
+    a.bf('done')               # no damage: none
+    a.w(0xE200 | ONE_FROM)     # mov #ONE_FROM,r2
+    a.w(0x3122)                # cmp/hs r2,r1
+    a.bt('one')                # the third shadow on: 1
+    a.w(0x611B)                # neg r1,r1
+    a.w(0x401C)                # shad r1,r0            >> k: half, a quarter
+    a.w(0x4015)                # cmp/pl r0
+    a.bt('done')
+    a.label('one')
+    a.w(0xE001)                # mov #1,r0             at least 1
+    a.label('done')
+    a.w(0x000B)                # rts
+    a.w(0x0009)                #  nop
+    a.long('SHADOW', Sym('custom_combo_hits.shadow'))
+    return a.build(), a.relocs
+
+
+def code_damage():
+    """Entry instead of dm_red_set (r4 victim, r5 = &damage): scale the damage, then
+    dm_red_set, after which the hit apply takes it off the life."""
+    a = Asm(0x8C000000)
+    a.w(0x4F22)                # sts.l pr,@-r15
+    a.movl(1, 'SCALE')         # mov.l SCALE,r1
+    a.w(0x410B)                # jsr @r1
+    a.w(0x6051)                #  mov.w @r5,r0         the damage
+    a.w(0x2501)                # mov.w r0,@r5          scaled (a shadow's hit)
+    a.movl(1, 'TALLY')         # mov.l TALLY,r1
+    a.w(0x410B)                # jsr @r1               its stun joins Custom Combo's string (keeps r4, r5)
+    a.w(0x0009)                #  nop
+    a.w(0x4F26)                # lds.l @r15+,pr
+    a.movl(0, 'DMRED')         # mov.l DM_RED,r0
+    a.w(0x402B)                # jmp @r0               dm_red_set, as it was
+    a.w(0x0009)                #  nop
+    a.long('SCALE', Sym('custom_combo_hits.scale'))
+    a.long('TALLY', Sym('custom_combo.tally'))
+    a.long('DMRED', DM_RED)
+    return a.build(), a.relocs
+
+
+def code_chip():
+    """Entry instead of dm_calc for a guarded hit's chip (r4-r7 its arguments):
+    dm_calc, then the shadow's scaling of what it returns."""
+    a = Asm(0x8C000000)
+    a.w(0x4F22)                # sts.l pr,@-r15
+    a.movl(0, 'CALC')          # mov.l DM_CALC,r0
+    a.w(0x400B)                # jsr @r0               the damage, as it was
+    a.w(0x0009)                #  nop
+    a.w(0x4F26)                # lds.l @r15+,pr
+    a.movl(1, 'SCALE')         # mov.l SCALE,r1
+    a.w(0x412B)                # jmp @r1               scaled (a shadow's hit), back to the guard
+    a.w(0x0009)                #  nop
+    a.long('CALC', DM_CALC)
+    a.long('SCALE', Sym('custom_combo_hits.scale'))
     return a.build(), a.relocs
 
 
@@ -472,7 +597,9 @@ HEADER = f"""# Custom Combo shadows' hits (Marvelous Mayhem). Generated by
 #
 # While Custom Combo is on, each hit or blocked hit the character lands with its
 # own body comes back once per shadow, DELAY frames apart (custom_combo.shadows), through the
-# game's own contact routine, if the victim can still be hit then. Needs
+# game's own contact routine, if the victim can still be hit then. The first
+# shadow's hits do half the damage, the second's a quarter, the rest 1 a hit; the
+# same for the projectiles a shadow throws (marked by shadow_projectiles). Needs
 # custom_combo.patch (its custom_combo.state). See tools/custom_combo_hits.py."""
 
 
@@ -486,28 +613,39 @@ def main():
     for addr in COLL_LITS:
         assert struct.unpack('<I', lit(addr))[0] == COLL, hex(addr)
     assert struct.unpack('<I', lit(CONTACT_LIT))[0] == CONTACT
+    assert struct.unpack('<I', lit(DM_RED_LIT))[0] == DM_RED
+    assert struct.unpack('<I', lit(DM_CALC_LIT))[0] == DM_CALC
     assert MAX_SHADOWS * MAX_DELAY + LATE < 128     # frames to go, a signed byte
     assert d[TABLE - LOAD:TABLE - LOAD + 16] == bytes.fromhex('00010000000000010000000100010101')
     pieces = [('custom_combo_hits.capture', code_capture(), 'a hit by a character in Custom Combo: queue its replays'),
               ('custom_combo_hits.tick', code_tick(), 'collision step, then the replays that are due'),
               ('custom_combo_hits.check', code_check(), 'can the victim still be hit: drop, wait or fire'),
-              ('custom_combo_hits.fire', code_fire(), "a replay through the game's contact routine")]
+              ('custom_combo_hits.fire', code_fire(), "a replay through the game's contact routine"),
+              ('custom_combo_hits.scale', code_scale(), "a shadow's damage: half, a quarter, then 1"),
+              ('custom_combo_hits.damage', code_damage(), 'a hit: the damage scaled, then dm_red_set'),
+              ('custom_combo_hits.chip', code_chip(), 'a guarded hit: dm_calc, then scaled')]
     L = HEADER.splitlines() + ['', 'file /1ST_READ.BIN']
     for addr in COLL_LITS:
         L.append(caves.edit_line(addr, lit(addr), '{custom_combo_hits.tick}',
                                  'collision step -> tick: it, then the due replays'))
     L.append(caves.edit_line(CONTACT_LIT, lit(CONTACT_LIT), '{custom_combo_hits.capture}',
                              'contact routine -> capture: queue replays, then it'))
+    L.append(caves.edit_line(DM_RED_LIT, lit(DM_RED_LIT), '{custom_combo_hits.damage}',
+                             "dm_red_set -> damage: a shadow's hit scaled, then it"))
+    L.append(caves.edit_line(DM_CALC_LIT, lit(DM_CALC_LIT), '{custom_combo_hits.chip}',
+                             "guard chip's dm_calc -> chip: it, then a shadow's scaled"))
     L += ['', '# The code and data: pieces the build places in free space (tools/caves.py).']
     for name, (code, relocs), note in pieces:
         L += caves.piece_lines(name, code, relocs, note=note)
-    L += caves.piece_lines('custom_combo_hits.queue', bytes(QUEUE * 16),
-                           note='pending replays, 16 bytes each: victim, attacker, frames to go, record, '
-                                'attack flags, region, boxes')
+    L += caves.piece_lines('custom_combo_hits.queue', bytes(QUEUE * ENTRY),
+                           note=f'pending replays, {ENTRY} bytes each: victim, attacker, frames to go, record, '
+                                'attack flags, region, boxes, which shadow')
+    L += caves.piece_lines('custom_combo_hits.shadow', bytes(4),
+                           note="the shadow whose hit is being made (0 = none): its damage scaling")
     out = outdir / 'custom_combo_hits.patch'
     out.write_text('\n'.join(L) + '\n')
     sizes = ', '.join(f'{n.split(".")[1]} {len(c)}' for n, (c, _), _ in pieces)
-    print(f'wrote {out}: {sizes} bytes of code, queue {QUEUE * 16}')
+    print(f'wrote {out}: {sizes} bytes of code, queue {QUEUE * ENTRY}')
 
 
 if __name__ == '__main__':

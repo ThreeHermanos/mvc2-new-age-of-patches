@@ -134,6 +134,16 @@ input[type=checkbox]{width:20px;height:20px;margin:0;flex:none;accent-color:var(
 .pprev input{width:16px;height:16px}
 .pft{display:flex;justify-content:flex-end;gap:8px;padding:12px 20px;border-top:1px solid var(--line)}
 #pickapply{background:var(--gold);color:var(--bg);border-color:var(--gold)}
+#ccdlg{width:min(480px,calc(100vw - 32px));padding:0;background:var(--panel);color:var(--ink);border:1px solid var(--line);border-radius:12px;box-shadow:0 24px 60px rgba(0,0,0,.6)}
+#ccdlg::backdrop{background:rgba(8,6,10,.72)}
+#ccdlg .dhd{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 16px 12px 20px;border-bottom:1px solid var(--line)}
+#ccdlg h2{margin:0;font-size:18px;color:var(--gold)}
+#ccdlg .dbody{padding:14px 20px 4px;font-size:15px;line-height:1.55}
+#ccdlg .dbody p{margin:0 0 10px}
+#ccdlg b{color:var(--gold);font-weight:600}
+#ccdlg .pft{flex-wrap:wrap}
+#ccyes{background:var(--gold);color:var(--bg);border-color:var(--gold)}
+@media(max-width:460px){#ccdlg .pft{flex-direction:column-reverse}#ccdlg .pft .btn{width:100%}}
 #pickapply:disabled{opacity:.45;cursor:default}
 /* "Selected only": beside the search box; hides every feature, character and option that
    isn't checked, on both pages */

@@ -2,16 +2,21 @@
 
   python tools/dramatic.py [OUT]       (OUT defaults to the patch above)
 
-Down, down-back, back + an assist button spends 1 level of meter: a screen
-flash, and that assist's partner (assist 1 the first, assist 2 the second; the
-other if that one is out) jumps in and fights beside the point character for
-SECONDS seconds. Both play from the same controller (it mirrors the player's
+Down, down-back, back + an assist button spends COST_ONE levels of meter: a team hyper
+combo's flash and freeze with the portraits of those coming in, then that
+assist's partner (assist 1 the first, assist 2 the second; the other if that one
+is out) drops in just behind the point character and fights beside it for
+SECONDS seconds. As a team hyper combo, it is done on the ground, can cancel a
+normal attack, and can't be done with a partner on the screen or while the
+partners can't be called. Both play from the same controller (it mirrors the player's
 inputs): they walk, jump, block, attack, and do their special moves and hyper
 combos. While it lasts the background flashes like Black Hayato's and the
 side's hyper combos cost no meter. When the time is up the partner that was
 called stays in as the point character and the others hop out, as from a tag.
-Both assist buttons together spend 3 levels and bring in both partners for the
-same time; the first partner stays in at the end.
+Both assist buttons together spend COST_BOTH levels and bring in both partners for the
+same time (the second from the far edge, its portrait on that side); the first
+partner stays in at the end. If the time runs out during a hyper combo of the
+side's, it ends when the hyper combo does (no new hyper combo can be started then).
 
 It ends at once if the point character is knocked out or the round ends (the
 called partner takes over if it can). A partner knocked out during it leaves the
@@ -27,7 +32,9 @@ build places in free space in 1ST_READ.BIN, tools/caves.py):
    point": reading the controller (pl_move_fight), the command check
    (pl_wait_com_ck), the hit reactions, mashing out. So for the length of its
    own frame a Dramatic Battle partner has team_no 0, the old one kept in
-   `dramatic.saved`:
+   `dramatic.saved`. All play from the point's controller as the point faces:
+   a partner facing the other way has left and right of its pad_sw.now
+   (+0x4DC) swapped for its frame, before pl_sw_set turns them by its own facing.
  - `dramatic.start`: the frame routine's call of the computer's input (em_play,
    0x8C05B440, through the literal 0x8C0477F0, now taken by every character:
    its `bt` at 0x8C047790 is a nop), early in the frame: a living partner's
@@ -51,16 +58,50 @@ build places in free space in 1ST_READ.BIN, tools/caves.py):
    (vs_sys_work.hyper_bg_req +0x76) changing every 4 frames; at its end
    `dramatic.end`. Otherwise `dramatic.activate` on the point. Then
    `dramatic.sync` for each of the six characters, and team_w_set again.
+ - `dramatic.combi`: pl_v_combi_ck (0x8C054508), the first call of every
+   character's command check, before the team hyper combo and the partner calls
+   (pl_assist_ck, pl_change_ck), jumps here: on a side in Dramatic Battle or its
+   freeze nothing; else `dramatic.activate`, and if the command was done that is
+   the command check's result, so no partner is called on the same press; else
+   pl_v_combi_ck as it was (`dramatic.combi_old`: its first instructions, then a
+   jump back).
  - `dramatic.activate`: the command (com_nml_ck on REC with a command work of
-   its own for each character, `dramatic.com`), by a person, in the fight, with
-   nothing stopping a special move (sp_ok_ck, not blocking, team_ng_timer 0) and
-   the partners free (vital left, not on screen or waiting). Then the flash and
-   the first level (pl_hyper_scr_flash 0x8C050AAA), 2 more for both
-   (pl_gauge_sub), the assist calls under way dropped (assist_timer +0x24A,
-   change_timer +0x25A), the time, and `dramatic.enter` for each partner.
- - `dramatic.enter`: the partner jumps in from the screen's edge as the next
-   character does after a knock-out (change_in), but keeping its team_no; the
-   second partner from the other edge.
+   its own for each character, `dramatic.com`), by a person, in the fight, on the
+   ground, with nothing stopping a special move (sp_ok_ck, which lets it cancel a
+   normal; not blocking, team_ng_timer 0), no partner on the screen (be_cnt
+   +0x34) and none of the opponent's assist_dm_cnt (+0x277), as pl_assist_ck
+   asks, and the partners free (vital left, not waiting). Then the levels
+   (pl_gauge_sub), and a team hyper combo's start: pl_hyper_start (0x8C050834)
+   with team_type 4 for its moment (team_hyper_flash: the flash, the sound, the
+   freeze, pl_pic_set's portraits of hyper_team_bit +0x329, laid out by
+   v_combi_cnt +0x259), change_req it sets put back to 0. With both partners the
+   second's portrait is set apart, pl_pic_set again with disp_dir (+0x130) turned,
+   so it shows on the other side. hyper_stop_set as well, the assist calls under
+   way dropped (assist_timer +0x24A, change_timer +0x25A), and the freeze's count.
+ - `dramatic.flash`: the freeze, from `dramatic.frame`. The game lets go of a
+   hyper stop (pl_hyper_stop_ck) once the character is out of N_SUPER, so for the
+   freeze the point's act_st is N_SUPER (kept, and nothing of its own runs while
+   the game is stopped: pl_frame_jump only). After FREEZE frames act_st back,
+   hyper_stop_timer 1 (the stop ends the next frame, the colours back, as a hyper
+   combo's does), the time and its gauge, and `dramatic.enter` for each partner.
+ - `dramatic.enter`: the partner jumps in as the next character does after a
+   knock-out (change_in), but keeping its team_no: the first straight down just
+   behind the point, the second from the screen's edge behind the opponent.
+ - The end waits while the side has a character in N_SUPER or the game is
+   stopped (the time stays at its last frame), and a partner leaving waits
+   for its hyper combo; while it waits the
+   side's characters can start no new one: for each one's own frame
+   (`dramatic.start` to `dramatic.back`, mended by `dramatic.sync`) its
+   gauge_level (+0x40C, a pointer to the side's level that every hyper combo's
+   command reads) points at `dramatic.zero`, so none of them has a level; at the end every
+   character of the side has its hyper_stop_flag (+0x248) cleared. A partner's
+   hyper stop was never let go by the game (game_stop_ck looks at the points
+   only), and kept by the partner that goes on point it froze the fight.
+ - `dramatic.stop`: game_stop_ck (0x8C045DE0, each frame: the stop of the fight
+   for a hyper combo's flash) jumps here. It does as the game's does for the two
+   points (pl_hyper_stop_ck on each stopping, pl_hyper_stop_clr on each if one
+   ended), and for the partners in Dramatic Battle too, so their hyper combos
+   freeze the fight and keep their portraits up as the point's do.
  - `dramatic.end`: the called partner, still in and standing, swaps team_no with
    the point (team_w_set again), and every other partner of the side is marked
    to leave.
@@ -69,6 +110,14 @@ build places in free space in 1ST_READ.BIN, tools/caves.py):
    (act_st_set(N_CHANGE), change_type 2: it hops off the screen).
  - `dramatic.gauge`: pl_gauge_sub (0x8C056F10) jumps here: no cost on a side in
    Dramatic Battle, else as before.
+ - `dramatic.team_end`: team_end_ck_all (0x8C044C4A) jumps here. Each frame the game's
+   team_end_ck sends out any partner standing on the ground and free to act (how an
+   assist leaves when its move is done), so a called partner would hop out as soon as it
+   landed. It runs as before, but not for a side in Dramatic Battle; `dramatic.sync`
+   sends that side's partners out at the end.
+ - The time shows as a timer gauge under the point's vital, as Speed Up's does
+   (Timer_Gauge_Set 0x8C0F047C on the side's time, colour GAUGE_COLOUR); it empties
+   with the time and goes when it ends.
 """
 import struct
 import sys
@@ -84,6 +133,7 @@ ROOT = game_files.ROOT   # the repository, or the release's folder (tools/game_f
 OUT = ROOT / 'patches' / 'dramatic.patch'
 
 SECONDS = 10
+COST_ONE, COST_BOTH = 2, 4    # meter levels: one partner, both
 DURATION = SECONDS * 60
 
 LOAD = 0x8C010000
@@ -98,7 +148,15 @@ ACT_ST_SET = 0x8C0530D8
 PL_DIR_SET = 0x8C05218A
 PL_CHAR_SET = 0x8C034E8C
 PL_COLOR_SET = 0x8C035162
-PL_HYPER_SCR_FLASH = 0x8C050AAA
+PL_HYPER_START = 0x8C050834       # pl_hyper_start(character, &VEC3 ofs, levels)
+PL_PIC_SET = 0x8C0F2A48           # pl_pic_set(character, 1): the team portraits
+HYPER_STOP_SET = 0x8C050FA8
+GAME_STOP_CK = 0x8C045DE0         # the hyper stops of both sides, each frame (the points only)
+GAME_STOP_OLD = 'e6 2f 21 d4 d6 2f c6 2f 3c 90 b6 2f'
+PL_HYPER_STOP_CK = 0x8C05107C
+PL_HYPER_STOP_CLR = 0x8C050FE0
+V_COMBI_CK = 0x8C054508           # pl_v_combi_ck, the first of every command check
+V_COMBI_OLD = 'e6 2f d6 2f c6 2f b6 2f a6 2f 22 4f'
 PL_PUSH_CK = 0x8C04F628
 TEAM_W_SET = 0x8C043EF4
 EM_PLAY = 0x8C05B440
@@ -109,6 +167,11 @@ BACK_LIT = 0x8C047C34                          # the frame routine's call of arm
 ARMOR_BACK_MOVE = 0x8C057694
 GAUGE_SUB = 0x8C056F10
 GAUGE_SUB_OLD = '52 90 4e 03 30 62 58 32 20 23 2e 62'
+TEAM_END_CK_ALL = 0x8C044C4A                   # each frame, for both sides: partners done -> out
+TEAM_END_CK = 0x8C044A16
+TEAM_END_OLD = 'e6 2f 05 e2 10 de 22 4f e0 63'
+TIMER_GAUGE_SET = 0x8C0F047C                   # Timer_Gauge_Set(character, &s16 time, colour)
+GAUGE_COLOUR = 5               # gauge_timer_col_tbl[5], violet (Speed Up's is 2, Custom Combo's 0)
 
 TEAM_NO, SHADOW = 0x0411, 0x0212
 GATES = [                      # literal-pool words holding 0x0411 for "may act as the point"
@@ -122,8 +185,12 @@ GATES = [                      # literal-pool words holding 0x0411 for "may act 
     (0x8C0590CE, 'dm_red_set: red vital'),
 ]
 
-N_JUMP_AIR, N_GUARD, N_AIR_GUARD, N_CHANGE = 3, 18, 19, 28
+N_JUMP_AIR, N_GUARD, N_AIR_GUARD, N_CHANGE, N_SUPER = 3, 18, 19, 28, 29
+STANCE_AIR = 2
+FREEZE = 40                    # frames of the flash and freeze before the partners come in
+NEAR = 40                      # dots behind the point the first partner comes down
 KEY_BACK, KEY_DOWN, KEY_ASSIST = 0x0400, 0x1000, 0x0090
+KEY_LEFT, KEY_RIGHT = 0x0800, 0x0400   # the stick as held (pad_sw +0x4DC, pl_new_lvbt)
 REC = [3, 0, 0, 0, KEY_DOWN, KEY_DOWN | KEY_BACK, KEY_BACK, KEY_ASSIST]
 
 DOT_X, DOT_Y = 1.6666666, 2.142857
@@ -189,6 +256,17 @@ def side_state(a, side_reg, dst):
     a.w(0x300C | dst << 8)     # add r0,rdst   (0x3n0C: add r0,rn)
 
 
+def real_level(a, reg):
+    """The character in rN reads the side's own meter level again (gauge_level +0x40C =
+    &vs_sys_work.gauge_level[pl_no], as pl_sub.c sets it); uses r0, r1."""
+    a.w(0x8402 | reg << 4)     # mov.b @(2,rN),r0      pl_no
+    a.w(0xC901)
+    a.movl(1, 'LEVELS')
+    a.w(0x310C)                # add r0,r1
+    a.movw(0, 'K40C')
+    a.w(0x0016 | reg << 8)     # mov.l r1,@(r0,rN)
+
+
 def code_start():
     """At each character's frame start (r4): a partner on point for its frame, unk_212,
     delay_flag; em_play for the computer."""
@@ -211,6 +289,29 @@ def code_start():
     a.w(0xE200)                # mov #0,r2             on point for its frame
     a.movw(0, 'K411')
     a.w(0x0424)                # mov.b r2,@(r0,r4)     team_no = 0
+    # its stick as the point's: left and right swapped if it faces the other way, so
+    # pl_sw_set, turning them by its own facing, gives the point's forward and back
+    a.w(0x8442)                # mov.b @(2,r4),r0      pl_no
+    a.w(0xC901)
+    a.w(0x4008)
+    a.w(0x4008)
+    a.movl(1, 'STATE')
+    a.w(0x310C)
+    a.w(0x5111)                # mov.l @(4,r1),r1      the point
+    a.movw(0, 'K1D2')
+    a.w(0x011C)                # mov.b @(r0,r1),r1     its pl_dir
+    a.w(0x004C)                # mov.b @(r0,r4),r0     the partner's
+    a.w(0x3010)                # cmp/eq r1,r0
+    a.bt('keep')
+    a.movw(0, 'K4DC')
+    a.w(0x014D)                # mov.w @(r0,r4),r1     pad_sw.now
+    a.movw(3, 'KLR')
+    a.w(0x6513)                # mov r1,r5
+    a.w(0x2539)                # and r3,r5
+    a.w(0x2558)                # tst r5,r5
+    a.bt('keep')
+    a.w(0x213A)                # xor r3,r1
+    a.w(0x0415)                # mov.w r1,@(r0,r4)
     a.label('keep')
     a.movw(0, 'K212')
     a.w(0x0424)                # mov.b r2,@(r0,r4)     unk_212
@@ -223,8 +324,15 @@ def code_start():
     a.w(0x2118)                # tst r1,r1
     a.bt('cpu')
     a.movw(0, 'K3F9')
-    a.w(0xE100)
-    a.w(0x0414)                # mov.b r1,@(r0,r4)     delay_flag = 0
+    a.w(0xE200)
+    a.w(0x0424)                # mov.b r2,@(r0,r4)     delay_flag = 0
+    a.w(0x6013)                # mov r1,r0
+    a.w(0x8801)                # cmp/eq #1,r0          its time over, waiting for a hyper combo
+    a.bf('cpu')
+    a.movl(1, 'ZERO')
+    a.w(0x2120)                # mov.b r2,@r1          0
+    a.movw(0, 'K40C')
+    a.w(0x0416)                # mov.l r1,@(r0,r4)     no meter for its frame: no new hyper combo
     a.label('cpu')
     a.movw(0, 'K525')
     a.w(0x004C)                # mov.b @(r0,r4),r0     cpu_flag
@@ -236,11 +344,13 @@ def code_start():
     a.label('done')
     a.w(0x000B)
     a.w(0x0009)
-    for k in ('K411', 'K420', 'K212', 'K3F9', 'K525'):
+    for k in ('K411', 'K420', 'K212', 'K3F9', 'K525', 'K40C', 'K1D2', 'K4DC'):
         a.word(k, int(k[1:], 16))
+    a.word('KLR', KEY_LEFT | KEY_RIGHT)
     a.long('MEMBER', Sym('dramatic.member'))
     a.long('SAVED', Sym('dramatic.saved'))
     a.long('STATE', Sym('dramatic.state'))
+    a.long('ZERO', Sym('dramatic.zero'))
     a.long('EM_PLAY', EM_PLAY)
     return a
 
@@ -253,6 +363,7 @@ def code_back():
     a.movl(1, 'ARMOR_BACK_MOVE')
     a.w(0x410B)
     a.w(0x0009)
+    real_level(a, 14)
     slot_of(a, 14, 0)
     a.movl(1, 'SAVED')
     a.w(0x021C)                # mov.b @(r0,r1),r2     kept team_no
@@ -267,6 +378,8 @@ def code_back():
     a.label('ret')
     pop_rts(a, 14)
     a.word('K411', 0x411)
+    a.word('K40C', 0x40C)
+    a.long('LEVELS', VS + 0x5A)
     a.long('ARMOR_BACK_MOVE', ARMOR_BACK_MOVE)
     a.long('SAVED', Sym('dramatic.saved'))
     return a
@@ -281,8 +394,9 @@ def code_gauge():
     a.w(0x4008)
     a.movl(1, 'STATE')
     a.w(0x011D)                # mov.w @(r0,r1),r1
-    a.w(0x2118)
-    a.bf('free')
+    a.w(0xE201)
+    a.w(0x3127)                # cmp/gt r2,r1          more than the last frame
+    a.bt('free')
     a.movw(0, 'K40C')
     a.w(0x034E)                # mov.l @(r0,r4),r3     gauge_level
     a.w(0x6230)                # mov.b @r3,r2
@@ -335,10 +449,38 @@ def code_frame():
     a.w(0x4115)                # cmp/pl r1
     a.bf('endnow')
     a.w(0x60C1)                # mov.w @r12,r0
+    a.w(0x8801)                # cmp/eq #1,r0          the last frame?
+    a.bf('dec')
+    a.movl(1, 'VS')
+    a.w(0x8416)                # mov.b @(6,r1),r0      game_stop: a flash
+    a.w(0x2008)
+    a.bf('bg')
+    a.movl(1, 'PL_WORK')
+    a.w(0xE206)
+    a.label('busy')            # one of the side in a hyper combo: wait for it
+    a.w(0x6010)                # mov.b @r1,r0          be_flag
+    a.w(0x2008)
+    a.bt('nb')
+    a.w(0x8412)                # mov.b @(2,r1),r0      pl_no
+    a.w(0xC901)
+    a.w(0x30D0)                # cmp/eq r13,r0
+    a.bf('nb')
+    a.movw(0, 'K1D0')
+    a.w(0x001C)                # mov.b @(r0,r1),r0     act_st
+    a.w(0x8800 | N_SUPER)
+    a.bt('bg')
+    a.label('nb')
+    a.movw(0, 'KSIZE')
+    a.w(0x310C)
+    a.w(0x4210)                # dt r2
+    a.bf('busy')
+    a.w(0xE001)
+    a.label('dec')
     a.w(0x70FF)
     a.w(0x2C01)                # mov.w r0,@r12
     a.w(0x2008)
     a.bt('doend')
+    a.label('bg')
     a.movw(0, 'K328')
     a.w(0xE105)
     a.w(0x0B14)                # mov.b r1,@(r0,r11)    hyper_bg_tm = 5
@@ -369,7 +511,10 @@ def code_frame():
     bra(a, 'next')
     a.w(0x0009)
     a.label('off')
-    jsr(a, 'ACTIVATE', 11)
+    a.w(0x84C2)                # mov.b @(2,r12),r0     the freeze before it
+    a.w(0x2008)
+    a.bt('next')
+    jsr(a, 'FLASH', 13)
     a.label('next')
     a.w(0x7D01)                # add #1,r13
     a.w(0x60D3)
@@ -389,6 +534,7 @@ def code_frame():
     pop_rts(a, 14, 13, 12, 11, 10)
     a.word('K420', 0x420)
     a.word('K328', 0x328)
+    a.word('K1D0', 0x1D0)
     a.word('KSIZE', PL_SIZE)
     a.long('PL_PUSH_CK', PL_PUSH_CK)
     a.long('STATE', Sym('dramatic.state'))
@@ -396,17 +542,61 @@ def code_frame():
     a.long('FRAME', FRAME)
     a.long('PL_WORK', PL_WORK)
     a.long('END', Sym('dramatic.end'))
-    a.long('ACTIVATE', Sym('dramatic.activate'))
+    a.long('FLASH', Sym('dramatic.flash'))
     a.long('SYNC', Sym('dramatic.sync'))
     a.long('TEAM_W_SET', TEAM_W_SET)
     return a
 
 
+def code_team_end():
+    """team_end_ck_all, but not for a side in Dramatic Battle: its partners stay in when
+    they land and stand (team_end_ck sends a partner standing on the ground out)."""
+    a = Asm(0x8C000000)
+    push(a, 14, 13)
+    a.movl(14, 'VS')
+    a.w(0x60E0)                # mov.b @r14,r0         vs_st
+    a.w(0x600C)                # extu.b r0,r0
+    a.w(0xE205)
+    a.w(0x3023)                # cmp/ge r2,r0          VS_END_WAIT or after
+    a.bt('done')
+    a.w(0xED00)                # mov #0,r13            side
+    a.label('side')
+    side_state(a, 13, 1)
+    a.w(0x6011)                # mov.w @r1,r0          the time
+    a.w(0x2008)
+    a.bf('skip')               # in Dramatic Battle
+    a.w(0x60D3)                # mov r13,r0
+    a.w(0x4008)                # x4
+    a.w(0x6103)
+    a.w(0x300C)                # x8
+    a.w(0x301C)                # x12
+    a.w(0x66E3)                # mov r14,r6
+    a.w(0x360C)                # add r0,r6
+    a.w(0x7618)                # add #24,r6            team_w[side]
+    a.w(0x5561)                # mov.l @(4,r6),r5
+    a.w(0x6462)                # mov.l @r6,r4
+    a.movl(1, 'TEAM_END_CK')
+    a.w(0x410B)
+    a.w(0x5662)                #  mov.l @(8,r6),r6
+    a.label('skip')
+    a.w(0x7D01)                # add #1,r13
+    a.w(0x60D3)
+    a.w(0x8802)                # cmp/eq #2,r0
+    a.bf('side')
+    a.label('done')
+    pop_rts(a, 14, 13)
+    a.long('VS', VS)
+    a.long('STATE', Sym('dramatic.state'))
+    a.long('TEAM_END_CK', TEAM_END_CK)
+    return a
+
+
 def code_sync():
-    """r4 = a character: unk_212, and sending out a partner marked to leave."""
+    """r4 = a character: its meter level, unk_212, and sending out a partner marked to leave."""
     a = Asm(0x8C000000)
     push(a, 14, 13)
     a.w(0x6E43)                # mov r4,r14
+    real_level(a, 14)
     slot_of(a, 14, 0)
     a.movl(1, 'SAVED')
     a.w(0x021C)                # mov.b @(r0,r1),r2     a team_no still kept?
@@ -459,6 +649,8 @@ def code_sync():
     a.w(0x600C)
     a.w(0x881C)                # cmp/eq #28,r0         already going
     a.bt('as_team')
+    a.w(0x8800 | N_SUPER)      # in a hyper combo: when it's done
+    a.bt('as_team')
     a.movl(1, 'ACT_ST_SET')
     a.w(0x64E3)
     a.w(0x410B)
@@ -476,8 +668,9 @@ def code_sync():
     a.w(0x0E14)                # unk_212 = team_no
     a.label('ret')
     pop_rts(a, 14, 13)
-    for k in ('K212', 'K420', 'K1A0', 'K1D0', 'K256', 'K411'):
+    for k in ('K212', 'K420', 'K1A0', 'K1D0', 'K256', 'K411', 'K40C'):
         a.word(k, int(k[1:], 16))
+    a.long('LEVELS', VS + 0x5A)
     a.long('MEMBER', Sym('dramatic.member'))
     a.long('SAVED', Sym('dramatic.saved'))
     a.long('ACT_ST_SET', ACT_ST_SET)
@@ -533,6 +726,9 @@ def code_end():
     a.w(0xC901)
     a.w(0x30D0)                # cmp/eq r13,r0
     a.bf('skip')
+    a.movw(0, 'K248')
+    a.w(0xE100)
+    a.w(0x0E14)                # hyper_stop_flag = 0
     slot_of(a, 14, 0)
     a.w(0x01AC)                # mov.b @(r0,r10),r1
     a.w(0x6213)                # mov r1,r2
@@ -550,7 +746,7 @@ def code_end():
     a.w(0x410B)
     a.w(0x0009)
     pop_rts(a, 14, 13, 12, 11, 10)
-    for k in ('K420', 'K411'):
+    for k in ('K420', 'K411', 'K248'):
         a.word(k, int(k[1:], 16))
     a.word('KSIZE', PL_SIZE)
     a.long('STATE', Sym('dramatic.state'))
@@ -575,8 +771,23 @@ def avail(a, reg, fail):
     a.bf(fail)
 
 
+def bit_of(a, reg, dst):
+    """rdst = 1 << (work_no / 2) of the character in rN (uses r0, r1)."""
+    a.movw(0, 'K1A4')
+    a.w(0x000C | reg << 4)     # mov.b @(r0,rN),r0     work_no
+    a.w(0x600C)
+    a.w(0x4001)                # shlr r0
+    a.w(0x6103)                # mov r0,r1
+    a.w(0xE001)
+    a.w(0x401D)                # shld r1,r0
+    if dst != 0:
+        a.w(0x6003 | dst << 8)
+
+
 def code_activate():
-    """r4 = a side's point: the command, and the partners in."""
+    """r4 = the point, in its command check: the command; if it is done, the cost, the
+    flash and the freeze with the portraits, and r0 = 1 (else 0). The partners come in
+    when the freeze ends (`dramatic.flash`)."""
     a = Asm(0x8C000000)
     push(a, 14, 13, 12, 11, 10)
     a.w(0x6E43)                # mov r4,r14
@@ -608,6 +819,10 @@ def code_activate():
     a.w(0x00EC)                # team_ng_timer
     a.w(0x2008)
     a.bf('out_far')
+    a.movw(0, 'K1F9')
+    a.w(0x00EC)                # pl_stance
+    a.w(0x8800 | STANCE_AIR)
+    a.bt('out_far')            # on the ground only, as a team hyper combo
     a.movw(0, 'K1D0')
     a.w(0x00EC)                # act_st
     a.w(0x600C)
@@ -615,6 +830,33 @@ def code_activate():
     a.bt('out_far')
     a.w(0x8800 | N_AIR_GUARD)
     a.bt('out_far')
+    a.w(0x84E2)                # pl_no
+    a.w(0xC901)
+    a.movl(1, 'VS')
+    a.w(0x7134)                # add #0x34,r1          be_cnt
+    a.w(0x001C)                # mov.b @(r0,r1),r0
+    a.w(0xE101)
+    a.w(0x3017)                # cmp/gt r1,r0          a partner on the screen
+    a.bt('out_far')
+    a.w(0x84E2)                # pl_no
+    a.w(0xC901)
+    a.w(0xCA01)                # xor #1,r0             the other side
+    a.w(0x4008)                # x4
+    a.w(0x6103)
+    a.w(0x300C)                # x8
+    a.w(0x301C)                # x12
+    a.movl(1, 'VS')
+    a.w(0x7118)                # add #24,r1
+    a.w(0x310C)                # add r0,r1             its team_w
+    a.w(0xE203)
+    a.label('dm')
+    a.w(0x6316)                # mov.l @r1+,r3
+    a.movw(0, 'K277')
+    a.w(0x003C)                # mov.b @(r0,r3),r0     assist_dm_cnt: no partner can be called
+    a.w(0x2008)
+    a.bf('out_far')
+    a.w(0x4210)                # dt r2
+    a.bf('dm')
     a.movl(1, 'SP_OK_CK')
     a.w(0x410B)
     a.w(0x64E3)
@@ -646,13 +888,13 @@ def code_activate():
     a.w(0x6D13)                # mov r1,r13            held (r13 is free now)
     a.w(0x3120)                # cmp/eq r2,r1          both?
     a.bf('one')
-    a.w(0xE003)                # mov #3,r0
+    a.w(0xE000 | COST_BOTH)    # mov #COST_BOTH,r0
     a.w(0x3A03)                # cmp/ge r0,r10
     a.bf('one')
     avail(a, 11, 'one')
     avail(a, 12, 'one')
     bra(a, 'pay')
-    a.w(0xED03)                #  mov #3,r13           the cost
+    a.w(0xED00 | COST_BOTH)    #  mov #COST_BOTH,r13   the cost
     a.label('one')
     a.w(0x60D3)                # mov r13,r0            held
     a.w(0xC880)                # tst #0x80,r0          assist 1?
@@ -669,21 +911,70 @@ def code_activate():
     a.w(0x6BC3)                # mov r12,r11
     a.label('single')
     a.w(0xEC00)                # r12 = none
-    a.w(0x2AA8)                # tst r10,r10
-    a.bt('out')
-    a.w(0xED01)                # the cost
+    a.w(0xE000 | COST_ONE)
+    a.w(0x3A03)                # cmp/ge r0,r10         the levels for one
+    a.bf('out')
+    a.w(0xED00 | COST_ONE)     # the cost
     a.label('pay')
-    a.movl(1, 'PL_HYPER_SCR_FLASH')
-    a.w(0x410B)
-    a.w(0x64E3)                # the flash and 1 level
-    a.w(0x60D3)
-    a.w(0x8803)
-    a.bf('paid')
     a.movl(1, 'PL_GAUGE_SUB')
     a.w(0x64E3)
     a.w(0x410B)
-    a.w(0xE502)                #  2 more
-    a.label('paid')
+    a.w(0x65D3)                #  mov r13,r5           the levels
+    # the portraits (pl_pic_set reads these): the point and the one called
+    bit_of(a, 14, 10)
+    bit_of(a, 11, 0)
+    a.w(0x2A0B)                # or r0,r10
+    a.movw(0, 'K329')
+    a.w(0x0EA4)                # mov.b r10,@(r0,r14)   hyper_team_bit
+    a.w(0xE102)
+    a.w(0x2CC8)                # tst r12,r12
+    a.bt('cnt')
+    a.w(0xE103)                # 3 with both (the sound)
+    a.label('cnt')
+    a.movw(0, 'K259')
+    a.w(0x0E14)                # v_combi_cnt
+    # a team hyper combo's start: pl_hyper_start with team_type 4 (its flash, the
+    # background, the freeze, the portraits); team_type and change_req put back
+    a.movw(0, 'K255')
+    a.w(0x0AEC)                # mov.b @(r0,r14),r10   team_type, kept
+    a.w(0xE104)
+    a.w(0x0E14)                # team_type = 4
+    a.movl(1, 'PL_HYPER_START')
+    mova(a, 'OFS')
+    a.w(0x6503)                # mov r0,r5
+    a.w(0x64E3)
+    a.w(0x410B)
+    a.w(0xE600)                #  mov #0,r6
+    a.movw(0, 'K255')
+    a.w(0x0EA4)                # team_type back
+    a.movw(0, 'K254')
+    a.w(0xE100)
+    a.w(0x0E14)                # change_req = 0
+    a.w(0x2CC8)                # tst r12,r12
+    a.bt('stop')
+    # the second partner's portrait on the other side of the screen, where it comes in
+    bit_of(a, 12, 0)
+    a.w(0x6103)
+    a.movw(0, 'K329')
+    a.w(0x0E14)                # hyper_team_bit = it alone
+    a.movw(0, 'K259')
+    a.w(0xE102)
+    a.w(0x0E14)                # v_combi_cnt = 2 (the layout for one beside one)
+    for k in range(2):
+        a.movw(0, 'K130')
+        a.w(0x01ED)            # mov.w @(r0,r14),r1    disp_dir
+        a.w(0xE301)
+        a.w(0x213A)            # xor r3,r1
+        a.w(0x0E15)            # mov.w r1,@(r0,r14)    the other way (then back)
+        if k == 0:
+            a.movl(1, 'PL_PIC_SET')
+            a.w(0x64E3)
+            a.w(0x410B)
+            a.w(0xE501)        #  mov #1,r5
+    a.label('stop')
+    a.movl(1, 'HYPER_STOP_SET')
+    a.w(0x410B)                # the freeze, if the flash had no room for its effect
+    a.w(0x64E3)
     a.w(0xE100)
     a.movw(0, 'K24A')
     a.w(0x0E15)                # assist_timer = 0
@@ -695,46 +986,246 @@ def code_activate():
     a.w(0x4008)
     a.movl(1, 'STATE')
     a.w(0x310C)                # add r0,r1
-    a.movw(0, 'KDUR')
-    a.w(0x2101)                # mov.w r0,@r1          the time
+    a.w(0xE000 | FREEZE + 1)
+    a.w(0x8012)                # mov.b r0,@(2,r1)      the freeze
     a.w(0x11E1)                # mov.l r14,@(4,r1)     the point
     a.w(0x11B2)                # mov.l r11,@(8,r1)     the one called
-    a.movl(1, 'ENTER')
-    a.w(0x64B3)                # mov r11,r4
-    a.w(0x410B)
-    a.w(0xE500)                #  from the first edge
-    a.w(0x2CC8)                # tst r12,r12
-    a.bt('out')
-    a.movl(1, 'ENTER')
-    a.w(0x64C3)
-    a.w(0x410B)
-    a.w(0xE501)                #  from the other
+    a.w(0x11C3)                # mov.l r12,@(12,r1)    the other, or 0
+    bra(a, 'fin')
+    a.w(0xE001)                #  r0 = 1
     a.label('out')
+    a.w(0xE000)
+    a.label('fin')
     pop_rts(a, 14, 13, 12, 11, 10)
-    for k in ('K525', 'K1F1', 'K1D0', 'K40C', 'K340', 'K420', 'K2A0', 'K24A', 'K25A'):
+    for k in ('K525', 'K1F1', 'K1F9', 'K1D0', 'K277', 'K40C', 'K340', 'K420', 'K2A0',
+              'K1A4', 'K329', 'K259', 'K255', 'K254', 'K130', 'K24A', 'K25A'):
         a.word(k, int(k[1:], 16))
     a.word('K90', KEY_ASSIST)
-    a.word('KDUR', DURATION)
     a.long('COM', Sym('dramatic.com'))
     a.long('COM_NML_CK', COM_NML_CK)
     a.long('VS', VS)
     a.long('SP_OK_CK', SP_OK_CK)
-    a.long('PL_HYPER_SCR_FLASH', PL_HYPER_SCR_FLASH)
     a.long('PL_GAUGE_SUB', GAUGE_SUB)
+    a.long('PL_HYPER_START', PL_HYPER_START)
+    a.long('PL_PIC_SET', PL_PIC_SET)
+    a.long('HYPER_STOP_SET', HYPER_STOP_SET)
     a.long('STATE', Sym('dramatic.state'))
-    a.long('ENTER', Sym('dramatic.enter'))
+    a.long('OFS', f32(0))
+    for v in (64 * DOT_Y, 0):
+        a.items.append(('long', f32(v)))
     a.label('REC')
     for v in REC:
         a.w(v)
     return a
 
 
-def code_enter():
-    """r4 = a partner, r5 = 0 or 1 (which edge): it jumps in, keeping its team_no."""
+def code_flash():
+    """r4 = a side whose freeze is under way (state +2): on its first frame the point's
+    act_st is kept and set to N_SUPER, which holds the game's hyper stop
+    (pl_hyper_stop_ck) while the point stands still; at its end act_st back, the stop
+    let go, the time and its gauge, and the partners in."""
     a = Asm(0x8C000000)
-    push(a, 14, 13)
+    push(a, 14, 13, 12)
+    a.w(0x6D43)                # mov r4,r13
+    side_state(a, 13, 12)
+    a.w(0x5EC1)                # mov.l @(4,r12),r14    the point
+    a.w(0x84C2)                # mov.b @(2,r12),r0     the freeze
+    a.w(0x600C)
+    a.w(0x8800 | FREEZE + 1)
+    a.bf('count')
+    a.movw(0, 'K1D0')
+    a.w(0x01EC)                # mov.b @(r0,r14),r1    act_st
+    a.w(0x6013)
+    a.w(0x80C3)                # mov.b r0,@(3,r12)     kept
+    a.movw(0, 'K1D0')
+    a.w(0xE100 | N_SUPER)
+    a.w(0x0E14)                # act_st = N_SUPER
+    a.movw(0, 'K249')
+    a.w(0xE164)                # mov #100,r1
+    a.w(0x0E14)                # hyper_stop_timer: longer than the freeze
+    a.w(0xE000 | FREEZE + 1)
+    a.label('count')
+    a.w(0x70FF)                # add #-1,r0
+    a.w(0x80C2)                # mov.b r0,@(2,r12)
+    a.w(0x2008)
+    a.bf('ret')
+    a.w(0x84C3)                # mov.b @(3,r12),r0
+    a.w(0x6103)
+    a.movw(0, 'K1D0')
+    a.w(0x0E14)                # act_st back
+    a.movw(0, 'K249')
+    a.w(0xE101)
+    a.w(0x0E14)                # hyper_stop_timer = 1: the stop ends next frame
+    a.movw(0, 'KDUR')
+    a.w(0x2C01)                # mov.w r0,@r12         the time
+    a.w(0x65C3)                # mov r12,r5            &the time
+    a.movl(3, 'TIMER_GAUGE_SET')
+    a.w(0x64E3)                # the point's timer gauge
+    a.w(0x430B)
+    a.w(0xE600 | GAUGE_COLOUR)
+    a.movl(1, 'ENTER')
+    a.w(0x54C2)                # mov.l @(8,r12),r4     the one called
+    a.w(0x66E3)                # mov r14,r6            beside the point
+    a.w(0x410B)
+    a.w(0xE500)                #  mov #0,r5
+    a.w(0x54C3)                # mov.l @(12,r12),r4    the other
+    a.w(0x2448)
+    a.bt('ret')
+    a.movl(1, 'ENTER')
+    a.w(0x66E3)
+    a.w(0x410B)
+    a.w(0xE501)                #  from the far edge
+    a.label('ret')
+    pop_rts(a, 14, 13, 12)
+    for k in ('K1D0', 'K249'):
+        a.word(k, int(k[1:], 16))
+    a.word('KDUR', DURATION)
+    a.long('STATE', Sym('dramatic.state'))
+    a.long('TIMER_GAUGE_SET', TIMER_GAUGE_SET)
+    a.long('ENTER', Sym('dramatic.enter'))
+    return a
+
+
+def code_stop():
+    """game_stop_ck, the same for the points and for the partners in Dramatic Battle:
+    the hyper stop of each (hyper_stop_flag +0x248) counted down (pl_hyper_stop_ck),
+    and if one ended, each that was stopping let go (pl_hyper_stop_clr); the stop
+    as it was this frame returned."""
+    a = Asm(0x8C000000)
+    push(a, 14, 13, 12, 11, 10)
+    a.movl(11, 'MEMBER')
+    a.w(0xEC00)                # r12 = the stop
+    a.w(0xEA00)                # r10 = the stop after
+    n = [0]
+
+    def each(body):
+        n[0] += 1
+        top, skip = f'top{n[0]}', f'skip{n[0]}'
+        a.movl(14, 'PL_WORK')
+        a.w(0xED06)            # mov #6,r13
+        a.label(top)
+        a.movw(0, 'K411')
+        a.w(0x00EC)            # mov.b @(r0,r14),r0    team_no
+        a.w(0x2008)
+        a.bt(top + 'y')        # a point
+        slot_of(a, 14, 0)
+        a.w(0x00BC)            # mov.b @(r0,r11),r0    member
+        a.w(0x8801)
+        a.bf(skip)             # nor in Dramatic Battle
+        a.label(top + 'y')
+        body(skip)
+        a.label(skip)
+        a.movw(0, 'KSIZE')
+        a.w(0x3E0C)
+        a.w(0x4D10)            # dt r13
+        a.bf(top)
+
+    def flag(skip, dst):
+        a.movw(0, 'K248')
+        a.w(0x01EC)            # mov.b @(r0,r14),r1
+        a.w(0x611C)
+        a.w(0x201B | dst << 8) # or r1,rdst
+
+    def tick(skip):
+        a.movw(0, 'K248')
+        a.w(0x00EC)
+        a.w(0x2008)
+        a.bt(skip)
+        a.movl(1, 'STOP_CK')
+        a.w(0x410B)
+        a.w(0x64E3)
+
+    def clr(skip):
+        a.w(0x84E2)            # pl_no
+        a.w(0xC901)
+        a.w(0xE101)
+        a.w(0x410D)            # shld r0,r1
+        a.w(0x21C8)            # tst r12,r1
+        a.bt(skip)
+        a.movl(1, 'STOP_CLR')
+        a.w(0x410B)
+        a.w(0x64E3)
+
+    each(lambda k: flag(k, 12))
+    each(tick)
+    each(lambda k: flag(k, 10))
+    a.w(0x3CA0)                # cmp/eq r10,r12
+    a.bt('done')
+    each(clr)
+    a.label('done')
+    a.w(0x60C3)                # mov r12,r0
+    pop_rts(a, 14, 13, 12, 11, 10)
+    a.word('K411', 0x411)
+    a.word('K248', 0x248)
+    a.word('KSIZE', PL_SIZE)
+    a.long('MEMBER', Sym('dramatic.member'))
+    a.long('PL_WORK', PL_WORK)
+    a.long('STOP_CK', PL_HYPER_STOP_CK)
+    a.long('STOP_CLR', PL_HYPER_STOP_CLR)
+    return a
+
+
+def code_combi():
+    """pl_v_combi_ck(r4), the first of every command check: nothing on a side in Dramatic
+    Battle or its freeze; else the Dramatic Battle command, before the team hyper combo
+    and the partner calls; else pl_v_combi_ck as it was (`dramatic.combi_old`)."""
+    a = Asm(0x8C000000)
+    push(a, 14)
+    a.w(0x6E43)                # mov r4,r14
+    a.w(0x84E2)                # pl_no
+    a.w(0xC901)
+    a.w(0x4008)
+    a.w(0x4008)
+    a.movl(1, 'STATE')
+    a.w(0x310C)
+    a.w(0x6011)                # mov.w @r1,r0          the time
+    a.w(0x2008)
+    a.bf('none')
+    a.w(0x8412)                # mov.b @(2,r1),r0      the freeze
+    a.w(0x2008)
+    a.bf('none')
+    a.movl(1, 'ACTIVATE')
+    a.w(0x410B)
+    a.w(0x64E3)
+    a.w(0x2008)
+    a.bf('fin')                # done: r0 = 1
+    a.w(0x64E3)                # mov r14,r4
+    a.w(0x4F26)                # lds.l @r15+,pr
+    a.w(0x6EF6)                # mov.l @r15+,r14
+    a.movl(1, 'OLD')
+    a.w(0x412B)                # jmp @r1
+    a.w(0x0009)
+    a.label('none')
+    a.w(0xE000)
+    a.label('fin')
+    pop_rts(a, 14)
+    a.long('STATE', Sym('dramatic.state'))
+    a.long('ACTIVATE', Sym('dramatic.activate'))
+    a.long('OLD', Sym('dramatic.combi_old'))
+    return a
+
+
+def code_combi_old():
+    """pl_v_combi_ck's first instructions, put over by the jump, then the rest of it."""
+    a = Asm(0x8C000000)
+    for r in (14, 13, 12, 11, 10):
+        a.w(0x2F06 | r << 4)
+    a.w(0x4F22)
+    a.movl(1, 'BACK')
+    a.w(0x412B)
+    a.w(0x0009)
+    a.long('BACK', V_COMBI_CK + 12)
+    return a
+
+
+def code_enter():
+    """r4 = a partner, r5 = 0 (just behind the point, r6) or 1 (from the far edge): it
+    jumps in, keeping its team_no."""
+    a = Asm(0x8C000000)
+    push(a, 14, 13, 12)
     a.w(0x6E43)                # mov r4,r14
     a.w(0x6D53)                # mov r5,r13
+    a.w(0x6C63)                # mov r6,r12
     slot_of(a, 14, 0)
     a.movl(1, 'MEMBER')
     a.w(0xE201)
@@ -749,11 +1240,28 @@ def code_enter():
     a.movw(0, 'K212')
     a.w(0xE200)
     a.w(0x0E24)                # unk_212 = 0
+    mova_l = 'FLOATS'
+    a.w(0x2DD8)                # tst r13,r13
+    a.bf('edge')
+    a.w(0xE034)
+    a.w(0xF0C6)                # fmov.s @(r0,r12),fr0  the point's pos.x
+    mova(a, 'NEAR')
+    a.w(0xF108)                # fmov.s @r0,fr1
+    a.movw(0, 'K1D2')
+    a.w(0x00CC)                # mov.b @(r0,r12),r0    its pl_dir: 1 facing right
+    a.w(0x2008)
+    a.bt('behind')
+    a.w(0xF14D)                # fneg fr1              behind it is to the left
+    a.label('behind')
+    a.w(0xF010)                # fadd fr1,fr0
+    bra(a, 'setx')
+    a.w(0x0009)
+    a.label('edge')
     a.movw(0, 'K20C')
     a.w(0x01EE)                # target_w
     a.movw(0, 'K1D2')
     a.w(0x001C)                # mov.b @(r0,r1),r0     its pl_dir
-    a.w(0x20DA)                # xor r13,r0            the other edge for the second
+    a.w(0xCA01)                # xor #1,r0             the edge behind the opponent
     a.w(0xC901)
     a.movl(1, 'SCR')
     mova_l = 'FLOATS'
@@ -800,6 +1308,10 @@ def code_enter():
     a.w(0x0E26)
     a.w(0x7304)
     a.w(0xF038)                # spd.x
+    a.w(0x2DD8)                # tst r13,r13
+    a.bf('drift')
+    a.w(0xF08D)                # fldi0 fr0             beside the point: straight down
+    a.label('drift')
     a.movw(0, 'K1D2')
     a.w(0x00EC)                # pl_dir
     a.w(0x2008)
@@ -836,7 +1348,7 @@ def code_enter():
     a.w(0x64E3)
     a.w(0x410B)
     a.w(0xE501)
-    pop_rts(a, 14, 13)
+    pop_rts(a, 14, 13, 12)
     for k in ('K12C', 'K255', 'K212', 'K20C', 'K1D2', 'K8C', 'K88', 'K41C',
               'K1D6', 'K1D4', 'K1D5', 'K1D9', 'K1F9', 'K1F4', 'K1F2', 'K1EB', 'K1D3'):
         a.word(k, int(k[1:], 16))
@@ -846,6 +1358,7 @@ def code_enter():
     a.long('ACT_ST_SET', ACT_ST_SET)
     a.long('PL_CHAR_SET', PL_CHAR_SET)
     a.long('PL_COLOR_SET', PL_COLOR_SET)
+    a.long('NEAR', f32(NEAR * DOT_X))
     a.long('FLOATS', f32(80 * DOT_X))
     for v in (192 * DOT_Y, -4 * DOT_Y, -0.375 * DOT_Y, 8 * DOT_X):
         a.items.append(('long', f32(v)))
@@ -854,10 +1367,12 @@ def code_enter():
 
 HEADER = '''# Dramatic Battle (Marvelous Mayhem). Generated by tools/dramatic.py; edit that, not this file.
 #
-# Down, down-back, back + an assist (1 level; both assists, 3): the partner (or
+# Down, down-back, back + an assist (2 levels; both assists, 4): the partner (or
 # both) jumps in and fights beside the point from the same controller for 10
 # seconds, the background flashing and hyper combos free; then the partner called
-# stays in as the point. See tools/dramatic.py for how it works.'''
+# stays in as the point. A timer gauge shows the time left. It starts with a team
+# hyper combo's flash and freeze, on the ground only. See tools/dramatic.py
+# for how it works.'''
 
 
 def main():
@@ -868,6 +1383,9 @@ def main():
     assert u32(EM_LIT) == EM_PLAY and at(EM_BT, 2).hex() == '0289'
     assert u32(BACK_LIT) == ARMOR_BACK_MOVE
     assert u32(PUSH_LIT) == PL_PUSH_CK and at(GAUGE_SUB, 12).hex(' ') == GAUGE_SUB_OLD
+    assert at(TEAM_END_CK_ALL, 10).hex(' ') == TEAM_END_OLD and TEAM_END_CK_ALL % 4 == 2
+    assert at(V_COMBI_CK, 12).hex(' ') == V_COMBI_OLD and V_COMBI_CK % 4 == 0
+    assert at(GAME_STOP_CK, 12).hex(' ') == GAME_STOP_OLD and GAME_STOP_CK % 4 == 0
     L = HEADER.splitlines() + ['', 'file /1ST_READ.BIN']
     for addr, note in GATES:
         assert struct.unpack('<H', at(addr, 2))[0] == TEAM_NO, hex(addr)
@@ -879,23 +1397,36 @@ def main():
           caves.edit_line(BACK_LIT, at(BACK_LIT), '{dramatic.back}', "armor_back_move -> it, then a partner's team_no back"),
           caves.edit_line(GAUGE_SUB, at(GAUGE_SUB, 12), '01 d0 2b 40 09 00 09 00 {dramatic.gauge}',
                           'pl_gauge_sub -> free in Dramatic Battle, else as it was'),
+          caves.edit_line(TEAM_END_CK_ALL, at(TEAM_END_CK_ALL, 10), '01 d0 2b 40 09 00 {dramatic.team_end}',
+                          'team_end_ck_all -> the same, but not for a side in Dramatic Battle'),
+          caves.edit_line(GAME_STOP_CK, at(GAME_STOP_CK, 12), '01 d0 2b 40 09 00 09 00 {dramatic.stop}',
+                          "game_stop_ck -> the same, with Dramatic Battle's partners"),
+          caves.edit_line(V_COMBI_CK, at(V_COMBI_CK, 12), '01 d0 2b 40 09 00 09 00 {dramatic.combi}',
+                          'pl_v_combi_ck -> the Dramatic Battle command first, else as it was'),
           '', '# The code and its state: pieces the build places in free space (tools/caves.py).']
     total = 0
     for name, fn, note in (
             ('start', code_start, "each character's frame start: unk_212, no delayed hyper; em_play"),
             ('back', code_back, "after armor_back_move: a partner's team_no back"),
             ('gauge', code_gauge, 'pl_gauge_sub, free in Dramatic Battle'),
+            ('team_end', code_team_end, 'team_end_ck_all, skipping a side in Dramatic Battle'),
             ('frame', code_frame, 'after pl_push_ck: the time, the background, the end, the command'),
             ('sync', code_sync, 'a character: unk_212, and a partner leaving'),
             ('end', code_end, 'the end: the called partner on point, the others out'),
-            ('activate', code_activate, 'the command, the cost, the partners in'),
+            ('stop', code_stop, "game_stop_ck, with Dramatic Battle's partners"),
+            ('combi', code_combi, 'pl_v_combi_ck: the Dramatic Battle command first'),
+            ('combi_old', code_combi_old, "pl_v_combi_ck's first instructions, then the rest"),
+            ('activate', code_activate, 'the command, the cost, the flash and freeze'),
+            ('flash', code_flash, 'the freeze, then the time and the partners in'),
             ('enter', code_enter, 'a partner jumps in')):
         a = fn()
         c = a.build()
         L += caves.piece_lines('dramatic.' + name, c, a.relocs, note=note)
         total += len(c)
     L += caves.piece_lines('dramatic.state', bytes(32),
-                           note='by side: the time left (s16), the point, the partner called')
+                           note='by side: the time left (s16), the freeze (+2), act_st kept (+3), the point, the partner called, the other or 0')
+    L += caves.piece_lines('dramatic.zero', bytes(4),
+                           note="the meter level a side's characters read while its time waits at its end")
     L += caves.piece_lines('dramatic.member', bytes(16),
                            note='by slot (char >> 9 & 15): 1 a partner in it, 2 leaving')
     L += caves.piece_lines('dramatic.saved', b'\xff' * 16,
