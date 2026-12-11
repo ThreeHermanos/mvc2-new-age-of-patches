@@ -4,17 +4,24 @@
 
 A new special move for Silver Samurai, only while his lightning element is on
 (after Toki-Rai: elem 1): forward, down, down-forward + either kick, on the ground
-or once a jump in the air (any number of times in a super jump). He strikes the
-first pose of his unused Bushin (special animation 15) and fades out over VANISH
-frames, is gone for WAIT frames (he can't be hit or thrown then), and fades back
-in with Bushin's closing pose (special animation 16). Where, as Spiral's teleport
-(s_pl31.c tele_wait): the buttons held when he comes back, from the opponent:
+or once a jump in the air (any number of times in a super jump). He dissolves upwards (animation
+ANIM_OUT), is gone for WAIT frames (he can't be hit or thrown then), and forms
+again where he comes back (ANIM_IN, the same frames backwards). These are the two
+animations of the after-images of his Bushin, a hyper combo the game never lets
+him do, so they are seen nowhere else. No fading (an earlier version faded him
+with alpha +0x108, which nothing puts back when the move is cancelled). Where, as
+Spiral's teleport (s_pl31.c tele_wait): the buttons held when he comes back, from the opponent:
   nothing  over the opponent's head
   LP  above, to the left        HP  above, to the right
   LK  on the ground, left       HK  on the ground, right
-(the last of LP, HP, LK, HK held wins, as hers), facing the opponent. After the
-pose he stands, or falls if he is in the air. Like any special it can be
-cancelled into a hyper combo.
+(the last of LP, HP, LK, HK held wins, as hers), facing the opponent. Both
+animations play at SPEED times their own rate, so the whole move is quicker
+than Spiral's. After it he stands, or falls if he is in the air: straight
+down, or drifting DRIFT dots a frame left or right with the stick held that way
+(on screen, not by facing: pl_new_lvbt +0x340 as read, 0x0800 left, 0x0400 right,
+into spd.x +0x5C) as he starts to fall. It can be cancelled like any
+special (with Universal Cancel, say: its stand and fall make him shown again);
+its frames are not attack frames, so not into a hyper combo.
 
 How it works (names are the NAOMI decompilation's; the new code is pieces the
 build places in free space in 1ST_READ.BIN, tools/caves.py):
@@ -38,16 +45,16 @@ build places in free space in 1ST_READ.BIN, tools/caves.py):
    teleport by routine_2 (+6), as Bison's sp_warp does; any other goes on to
    pl2f_sp_atck. 0: face the opponent (pl_dir_set), stop, the special's start
    effect on the ground (pl_sp_ef_set), 2 of meter (pl_gauge_add, as Bison),
-   animation 21/15, voice 30 (Bushin's). 1: alpha (+0x108) down by 1/VANISH a
-   frame. 2: hidden (disp_flag +0x12C = 0), not pushed (+0x1F5) and not
+   animation ANIM_OUT, voice 30 (Bushin's). 1: to the animation's end. 2: hidden
+   (disp_flag +0x12C = 0), not pushed (+0x1F5) and not
    hittable or throwable (catch_ng_timer +0x1ED = 2: the frame routine counts it
    down, then clears dm_flag while it is set). Then the place: the buttons held
    (pl_new_lvbt +0x340; none for the computer, cpu_flag +0x525) pick one of
    Spiral's, added to the opponent's (target_w +0x20C) position; above the floor
    (ground_y +0x41C) he is in the air with a fresh jump, else standing on it.
-   pl_dir_set faces him to the opponent. Animation 21/16, voice 21.
-   3: alpha up by 1/APPEAR a frame; when the animation ends, standing
-   (pl_stand_ret) or falling (pl_jump_ret).
+   pl_dir_set faces him to the opponent. Animation ANIM_IN, voice 21.
+   3: when the animation ends, standing (pl_stand_ret) or falling (pl_jump_ret,
+   which keeps spd.x: the drift). In 1 and 3 pl_char_move runs SPEED times a frame.
 """
 import struct
 import sys
@@ -70,7 +77,12 @@ COM_CK = 0x1C                  # pl2f_com_ck, from the slot's start
 SP_ATCK = 0x11A2               # pl2f_sp_atck
 
 OURS = 0x20                    # pl_sp_type of the teleport (his own are 0-16)
-VANISH, WAIT, APPEAR = 12, 16, 8   # frames: fading out, gone, fading in
+WAIT = 8                       # frames gone, between the two animations (Spiral's: 16)
+SPEED = 3                      # animation frames a game frame: 14 + 9 + 20 = 43 frames in all (Spiral's 24 + 17 + 24)
+DRIFT = 3.0                    # dots a frame sideways, left or right held as he starts to fall
+# Bushin's after-images (shl2f_03, a hyper whose command is never checked) play these:
+ANIM_OUT = (20, 3)             # he dissolves upwards: 7 frames of 6
+ANIM_IN = (20, 4)              # the same frames backwards, then 5 settling (12 of 5)
 VOICE_OUT, VOICE_IN = 30, 21   # Bushin's
 
 COM_NML_CK = 0x8C054E58
@@ -216,6 +228,18 @@ def zero_speed(a):
         a.w(0x0E16)            # mov.l r1,@(r0,r14)
 
 
+def step_anim(a, done, more):
+    """The animation SPEED frames on (pl_char_move each time); at its end on to `done`,
+    else to `more`."""
+    for k in range(SPEED):
+        call(a, 'PL_CHAR_MOVE')
+        a.w(0x600E)            # exts.b r0,r0
+        a.w(0x4011)            # cmp/pz r0
+        a.bf(done)             # past its last frame
+    bra(a, more)
+    a.w(0x0009)                #  nop
+
+
 def code_sp():
     a = Asm(0x8C000000)
     a.movw(0, 'K1E9')          # mov.w 0x1E9,r0
@@ -228,6 +252,9 @@ def code_sp():
     slot_routine(a, 'KSP')     # his own specials
     a.w(0x412B)                # jmp @r1
     a.w(0x6EF6)                #  mov.l @r15+,r14
+    a.word('K1E9', 0x1E9)      # here, near the code that reads them (nothing runs on past the jmp)
+    a.word('KSP', SP_ATCK)
+    a.word('K1A4', 0x1A4)
     a.label('ours')
     a.w(0x2FE6)                # mov.l r14,@-r15
     a.w(0x4F22)                # sts.l pr,@-r15
@@ -258,38 +285,19 @@ def code_sp():
     call(a, 'PL_SP_EF_SET')
     a.label('s0_air')
     call(a, 'PL_GAUGE_ADD', 2)
-    call(a, 'PL_CHAR_SET', 21, 15)
+    call(a, 'PL_CHAR_SET', *ANIM_OUT)
     call(a, 'PL_VOICE_REQ', VOICE_OUT)
-    a.w(0xE000 | VANISH)       # mov #VANISH,r0
-    a.w(0x81EE)                # mov.w r0,@(0x1C,r14)  timer0
-    mova(a, 'ONE')
-    a.w(0xF008)                # fmov.s @r0,fr0
-    a.movw(0, 'K108')          # mov.w 0x108,r0
-    a.w(0xFE07)                # fmov.s fr0,@(r0,r14)  alpha = 1
     bra(a, 'ret')
     a.w(0x0009)                #  nop
 
-    a.label('s1')              # fading out
-    call(a, 'PL_CHAR_MOVE')
-    a.movw(0, 'K108')          # mov.w 0x108,r0
-    a.w(0xF1E6)                # fmov.s @(r0,r14),fr1  alpha
-    mova(a, 'OUT')
-    a.w(0xF208)                # fmov.s @r0,fr2
-    a.w(0xF121)                # fsub fr2,fr1
-    a.movw(0, 'K108')          # mov.w 0x108,r0
-    a.w(0xFE17)                # fmov.s fr1,@(r0,r14)
-    a.w(0x85EE)                # mov.w @(0x1C,r14),r0  timer0
-    a.w(0x70FF)                # add #-1,r0
-    a.w(0x81EE)                # mov.w r0,@(0x1C,r14)
-    a.w(0x4011)                # cmp/pz r0
-    a.bt('ret')
+    a.label('s1')              # vanishing, to the animation's end
+    step_anim(a, 'vanished', 'ret')
+    a.label('vanished')
     a.w(0xE002)                # mov #2,r0
     a.w(0x80E6)                # mov.b r0,@(6,r14)     gone
     a.w(0xE000 | WAIT)         # mov #WAIT,r0
     a.w(0x81EE)                # mov.w r0,@(0x1C,r14)
     a.w(0xE100)                # mov #0,r1
-    a.movw(0, 'K108')          # mov.w 0x108,r0
-    a.w(0x0E16)                # mov.l r1,@(r0,r14)    alpha = 0
     a.movw(0, 'K12C')          # mov.w 0x12C,r0
     a.w(0x0E14)                # mov.b r1,@(r0,r14)    disp_flag = 0
     a.label('ret')
@@ -386,37 +394,36 @@ def code_sp():
     a.w(0x0E14)                # mov.b r1,@(r0,r14)    pl_stance = STANCE_STAND
     a.label('placed')
     call(a, 'PL_DIR_SET')      # face the opponent
-    call(a, 'PL_CHAR_SET', 21, 16)
+    call(a, 'PL_CHAR_SET', *ANIM_IN)
     call(a, 'PL_VOICE_REQ', VOICE_IN)
     bra(a, 'ret')
     a.w(0x0009)                #  nop
 
-    a.label('s3')              # fading in; then stand or fall
-    a.movw(0, 'K108')          # mov.w 0x108,r0
-    a.w(0xF1E6)                # fmov.s @(r0,r14),fr1
-    mova(a, 'IN')
-    a.w(0xF208)                # fmov.s @r0,fr2
-    a.w(0xF120)                # fadd fr2,fr1
-    mova(a, 'ONE')
-    a.w(0xF308)                # fmov.s @r0,fr3
-    a.w(0xF135)                # fcmp/gt fr3,fr1       past 1?
-    a.bf('keep')
-    a.w(0xF13C)                # fmov fr3,fr1
-    a.label('keep')
-    a.movw(0, 'K108')          # mov.w 0x108,r0
-    a.w(0xFE17)                # fmov.s fr1,@(r0,r14)
-    call(a, 'PL_CHAR_MOVE')
-    a.w(0x600E)                # exts.b r0,r0
-    a.w(0x4011)                # cmp/pz r0
-    a.bt('ret2')
-    mova(a, 'ONE')
-    a.w(0xF008)                # fmov.s @r0,fr0
-    a.movw(0, 'K108')          # mov.w 0x108,r0
-    a.w(0xFE07)                # fmov.s fr0,@(r0,r14)  alpha = 1
+    a.label('s3')              # forming; then stand or fall
+    step_anim(a, 'formed', 'ret2')
+    a.label('formed')
     a.movw(0, 'K1F9')          # mov.w 0x1F9,r0
     a.w(0x00EC)                # mov.b @(r0,r14),r0
     a.w(0x8802)                # cmp/eq #2,r0
     a.bf('stand')
+    a.w(0xE200)                # mov #0,r2             0.0f: straight down
+    a.movw(0, 'K340')          # mov.w 0x340,r0
+    a.w(0x01ED)                # mov.w @(r0,r14),r1    held, as read (not turned for facing)
+    a.w(0x6013)                # mov r1,r0
+    a.w(0x4019)                # shlr8 r0
+    a.w(0xC808)                # tst #8,r0             left (0x0800)
+    a.bt('no_left')
+    a.movl(2, 'DRIFT_LEFT')
+    a.label('no_left')
+    a.w(0xC804)                # tst #4,r0             right (0x0400)
+    a.bt('no_right')
+    a.movl(2, 'DRIFT_RIGHT')
+    a.label('no_right')
+    a.w(0xE05C)                # mov #0x5C,r0
+    a.w(0x0E26)                # mov.l r2,@(r0,r14)    spd.x
+    a.w(0xE100)                # mov #0,r1
+    a.w(0xE068)                # mov #0x68,r0
+    a.w(0x0E16)                # mov.l r1,@(r0,r14)    acc.x = 0
     call(a, 'PL_JUMP_RET')
     bra(a, 'ret2')
     a.w(0x0009)                #  nop
@@ -428,18 +435,16 @@ def code_sp():
     a.w(0x000B)                # rts
     a.w(0x6EF6)                #  mov.l @r15+,r14
 
-    for k in ('K1E9', 'K1F9', 'K108', 'K12C', 'K1F5', 'K1ED', 'K20C', 'K41C', 'K1D4', 'K525', 'K340', 'K1A4'):
+    for k in ('K1F9', 'K12C', 'K1F5', 'K1ED', 'K20C', 'K41C', 'K1D4', 'K525', 'K340'):
         a.word(k, int(k[1:], 16))
-    a.word('KSP', SP_ATCK)
     a.long('S_PL_ADRS', SLOT0)
     for k, v in (('PL_DIR_SET', PL_DIR_SET), ('PL_SP_EF_SET', PL_SP_EF_SET), ('PL_GAUGE_ADD', PL_GAUGE_ADD),
                  ('PL_CHAR_SET', PL_CHAR_SET), ('PL_CHAR_MOVE', PL_CHAR_MOVE), ('PL_VOICE_REQ', PL_VOICE_REQ),
                  ('PL_STAND_RET', PL_STAND_RET), ('PL_JUMP_RET', PL_JUMP_RET)):
         a.long(k, v)
     f32 = lambda x: struct.unpack('<I', struct.pack('<f', x))[0]
-    a.long('ONE', f32(1.0))
-    a.long('OUT', f32(1.0 / VANISH))
-    a.long('IN', f32(1.0 / APPEAR))
+    a.long('DRIFT_LEFT', f32(-DRIFT * DOT_X))
+    a.long('DRIFT_RIGHT', f32(DRIFT * DOT_X))
     a.long('PLACES', f32(PLACES[0][0]))
     a.items.append(('long', f32(PLACES[0][1])))
     for x, y in PLACES[1:]:
@@ -450,11 +455,11 @@ def code_sp():
 
 HEADER = '''# Silver Samurai's teleport (Marvelous Mayhem). Generated by tools/samurai_teleport.py; edit that, not this file.
 #
-# With the lightning element on: forward, down, down-forward + kick. He fades out
-# in his unused Bushin pose, can't be hit while gone, and fades back in where the
-# buttons held then say, as Spiral's teleport: nothing over the opponent's head,
-# LP/HP above to the left/right, LK/HK on the ground to the left/right. See
-# tools/samurai_teleport.py for how it works.'''
+# With the lightning element on: forward, down, down-forward + kick. He dissolves
+# (the after-images of his unused Bushin), is gone a moment (he can't be hit then),
+# and forms again where the buttons held then say, as Spiral's teleport: nothing
+# over the opponent's head, LP/HP above to the left/right, LK/HK on the ground to
+# the left/right. See tools/samurai_teleport.py for how it works.'''
 
 
 def main():
