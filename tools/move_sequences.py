@@ -9,23 +9,31 @@ or written: only the decompilation's code.
 
 The animation data links an animation only to its own loop; the move code picks what comes
 next. So this parses each character's C (a small parser for what those files use) and runs
-each move's state routines, frame by frame, recording every pl_char_set(). What only a
-match decides comes from a scenario and a phase:
+each move's state routines, recording every pl_char_set().
+
+With the sprite data (docs/sprites/PLxx.js, made on your own computer by tools/sprite_dump.py)
+each move runs frame by frame against its real animations (FrameSim): pl_char_move() counts
+each frame down and goes on through the animation's frames and its loop, the cg_ fields
+(cg_type, cg_flag1, cg_prm...) are the frame's own, and position, speed and gravity follow
+the code, so landing, timers and repeats happen when they do in the game. A held or
+repeated animation is given in frames. Without the sprite data (or with MVC2_NO_ANIMS=1)
+it falls back to phases:
 
   phase A  the animation is still playing; its events (cg_type) have happened
   phase B  the animation has ended (pl_char_move() returns -1)
   phase C  ended, and the character has landed (position and speed checks are true)
 
-Each frame tries A, then B if nothing that matters changed, then C. The scenario gives the
-strength (L, M, H), ground or air, hit, blocked or missed, a wall ahead, and a button
-pressed; only the ones the move's code reads are tried, and each different sequence becomes
-a variant labelled by the cases that give it. Moves the code plays as one animation (their
-steps are the animation's own events) have no sequence. Throws, whose hold states the
-animation picks, list the animations their routines set, in order.
+The scenario gives the strength (atck_level: L, H, and level 2, which only assists and the
+computer use), ground or air, hit, blocked or missed, a wall ahead, and a button held for a
+number of frames; only the ones the move's code reads are tried, and each different
+sequence becomes a variant labelled by the cases that give it. A move only done in the air
+starts in the air. Moves the code plays as one animation have no sequence. Throws, whose
+hold states the animation picks, list the animations their routines set, in order. A step
+the step before already goes on to (its animation's next) is left out.
 
-Limits: an animation ends as soon as it starts, so a timer that repeats an animation shows
-it once; a move that waits for something outside its code (a projectile, a value set
-elsewhere) stops there. Hand-read corrections go in docs/move_sequences_hand.js.
+Limits: a move that waits for something outside its code (a projectile that catches, a
+value another object sets) stops there, and the air moves start from one fixed height.
+Hand-read corrections go in docs/move_sequences_hand.js.
 """
 import glob, itertools, json, os, re, sys
 
@@ -183,19 +191,23 @@ class P:
             self.eat(';')
             return ('decl', [(m, ('table', init))])
         # ordinary:  type [*] name [= expr] {, [*] name [= expr]} ;
+        ty = None
         while self.peek()[0] == 'id' and (self.v() in TYPEISH or self.peek(1)[0] == 'id' or self.v(1) == '*'):
             if self.v(1) in ('=', ';', ',', '['):
                 break
-            self.eat()
+            ty = self.eat()[1]
+        # a struct held by value (VECTOR v; SHL30_01_VEC2 v;): its type an upper-case name
+        struct = bool(ty and re.match(r'[A-Z][A-Z0-9_]*$', ty))
         while True:
-            while self.v() == '*': self.eat()
+            ptr = False
+            while self.v() == '*': self.eat(); ptr = True
             name = self.eat()[1]
             dims = 0
             while self.v() == '[':
                 self.eat()
                 if self.v() != ']': self.expr()
                 self.eat(']'); dims += 1
-            init = None
+            init = ('struct',) if struct and not ptr and not dims else None
             if self.v() == '=':
                 self.eat()
                 init = ('list', self.init_list()) if self.v() == '{' else self.assign()
@@ -512,6 +524,8 @@ class Sim:
                 return 3 if self.scen.get('hit', 'miss') == 'hit' else 0
             if LAND_FIELDS.match(field): return Op('land')
         if root == 'other' and field == 'vs_st': return 99
+        if root == 'lw' and field in SIGNALS.get(id(self.F), ()):
+            return 1          # said by the effect: at once (the move's own code only clears it)
         if (root, field) in self.mem:
             return self.mem[(root, field)]
         if root == 'pl':
@@ -607,6 +621,14 @@ class Sim:
                     self.G[n] = ('vals', out)
                     return out
                 if g[0] == 'vals': return g[1]
+                if g[0] == 'tree':      # a table of more than one dimension (load())
+                    def val(x):
+                        if x[0] == 'list': return [val(y) for y in x[1]]
+                        try: return self.ev(x, {})
+                        except Exception: return 0
+                    out = [val(x) for x in g[1]]
+                    self.G[n] = ('vals', out)
+                    return out
             c = self.const(n)
             if c is not None: return c
             return 0
@@ -760,6 +782,12 @@ class Sim:
         if HIT_CALLS.search(n): return Op('hit')
         if 'lever' in n.lower(): return 0
         if BUTTON_CALLS.search(n): return Op('button')
+        if re.match(r'(shl|pls)[0-9a-f]{2}_\w*set$', n):
+            # an effect's setter: the work it made (the game has works free; Iron Man's Proton
+            # Cannon stands up at once when shl33_03_set gives none). A run that then waits for
+            # the effect to move the player on (Omega Red's coil_wait) is run again with none
+            self.fx_made = True
+            return 0 if self.scen.get('_nofx') else Ref('fx')
         if n in self.D:     # a function-like macro such as DOT_X( n ): the argument
             return vals[0] if vals else 0
         if re.match(r'^[A-Z_0-9]+$', n):
@@ -806,7 +834,7 @@ class Sim:
             elif s[3] is not None: self.exec(s[3], L)
         elif k == 'decl':
             for n, init in s[1]:
-                if init is None: L[n] = 0
+                if init is None or init[0] == 'struct': L[n] = 0
                 elif init[0] == 'table': L[n] = fn_table(init[1] or [])
                 elif init[0] == 'list': L[n] = [self.ev(x, L) for x in init[1]]
                 else: L[n] = self.ev(init, L)
@@ -901,6 +929,394 @@ class Sim:
         return self.steps, ended
 
 
+# ================================================================ the animation data (optional)
+
+# When the local sprite dump is there (docs/sprites/PLxx.js, made by tools/sprite_dump.py from
+# your own disc; it never leaves the machine), the moves run frame by frame against the
+# animations themselves: each frame's length, its codes for the program (cg_type, cg_prm...),
+# its last frame and where it goes on to, so an animation ends when it really does and the
+# marks the code waits for come on the frame that has them. Only animation numbers are written.
+ANIM_DATA = None          # {character id: Anims}, read once
+ANIM_OF = {}              # id(funcs) -> Anims, for explore()
+
+class Anims:
+    __slots__ = ('groups', 'anims')
+    def __init__(self, groups, anims):
+        self.groups = groups; self.anims = anims
+    def ptr(self, g, i):
+        if not isinstance(g, int) or not isinstance(i, int): return 0
+        if not (0 <= g < len(self.groups)) or not self.groups[g]: return 0
+        l = self.groups[g]
+        return l[i] if 0 <= i < len(l) else 0
+
+ANIM_NODE = r'''
+global.window={};
+const path=require('path'), fs=require('fs'), d=process.argv[1];
+const ix=path.join(d,'docs','sprites','index.js');
+const out={};
+if(fs.existsSync(ix)) require(ix);
+for(const [id] of (window.MVC2_SPRITE_INDEX||[])){
+  const f=path.join(d,'docs','sprites','PL'+id.toString(16).toUpperCase().padStart(2,'0')+'.js');
+  if(!fs.existsSync(f)) continue;
+  require(f);
+  const s=window.MVC2_SPRITES[id];
+  if(s){
+    const a={};
+    for(const [p,[fr,nx]] of Object.entries(s.anims)) a[p]=[fr.map(x=>[x[0],x[2]]),nx];
+    out[id]={g:s.groups.map(g=>g||[]),a};
+  }
+  delete window.MVC2_SPRITES[id];
+}
+process.stdout.write(JSON.stringify(out));
+'''
+
+def anim_data():
+    global ANIM_DATA
+    if ANIM_DATA is None:
+        ANIM_DATA = {}
+        if os.environ.get('MVC2_NO_ANIMS'): return ANIM_DATA
+        try:
+            import subprocess
+            r = subprocess.run(['node', '-e', ANIM_NODE, ROOT], capture_output=True, check=True)
+            raw = json.loads(r.stdout.decode('utf-8') or '{}')
+        except Exception:
+            raw = {}
+        for k, v in raw.items():
+            an = {}
+            for p, (frames, nx) in v['a'].items():
+                fs = []
+                for ctr, hx in frames:
+                    b = bytes.fromhex(hx)
+                    fs.append((b[2], b))
+                an[int(p)] = (fs, nx)
+            ANIM_DATA[int(k)] = Anims(v['g'], an)
+    return ANIM_DATA
+
+def s8(x): return x - 256 if x >= 128 else x
+# the frame record's bytes the code reads (pl_work.h, +0x140 on)
+CG_BYTE = {'cg_prm': (0, True), 'cg_type': (1, True), 'cg_end_flag': (3, True), 'cg_prio': (8, True),
+           'cg_shadow': (9, False), 'cg_atck_flag': (10, False), 'cg_flag1': (11, False), 'cg_se': (12, False),
+           'cg_zoom': (13, False), 'cg_flag2': (15, False)}
+END_MORE = re.compile(r'^pl\w*_(stand|jump|sjump|crouch|fall|down|air|guard|nml|land)_ret$')
+# the screen with the player at its centre (scr.c; as tools/move_effects.py has it)
+SCREEN_AT = {'scr_left': -320.0, 'scr_right': 320.0, 'scr_top': 433.4, 'scr_bottom': -46.6,
+             'stage_left': -1280.0, 'stage_right': 1280.0}
+PHYS = re.compile(r'^(pos|spd|acc)\.[xyz]$|^ground_y$')
+AIR_Y = 2.142857 * 100     # an air move starts this high (DOT_Y( 100 ), a jump's top), still, falling as a jump does
+AIR_ACC = -2.142857 * 0.5
+
+class PtrV:
+    """a pointer into a table: tbl = spd_tbl[ level ] ; x = *tbl++ ;"""
+    __slots__ = ('a', 'i')
+    def __init__(self, a, i): self.a = a; self.i = i
+    def at(self, k=0):
+        j = self.i + k
+        return self.a[j] if 0 <= j < len(self.a) else 0
+
+class FrameSim(Sim):
+    """Sim run frame by frame against the character's animation data: pl_char_set loads the
+    animation, pl_char_move steps it (and returns -1 past its last frame), the frame codes are
+    the frame's own, and the code's own speeds move the character (pos, spd, acc; the floor at 0),
+    so landing comes when the move falls to the floor. Hit, wall and buttons stay scenarios; a
+    hit is seen only once a frame with the attack out has played."""
+    def __init__(self, funcs, glob, defines, scen, anims):
+        Sim.__init__(self, funcs, glob, defines, scen)
+        self.A = anims
+        self.p = None; self.fi = 0; self.ctr = 0; self.cg = {}
+        self.adv = 0            # frames stepped since the last pl_char_set
+        self.set_ptr = 0        # the animation the code last set
+        self.active = False     # a frame with the attack out has played
+        self.phase = 'F'
+        self.air0 = bool(scen.get('air'))
+        self.pending = None     # the tick the set animation last started again
+
+    # ---- the animation
+    def _copy(self):
+        ctr, b = self.A.anims[self.p][0][self.fi]
+        self.ctr = ctr
+        self.cg = {k: (s8(b[o]) if sg else b[o]) for k, (o, sg) in CG_BYTE.items()}
+        self.cg['cg_rival'] = b[16] | b[17] << 8
+        if b[10] & 0x80: self.active = True
+
+    def _advance(self):
+        frames, nx = self.A.anims[self.p]
+        end = False
+        if self.fi + 1 < len(frames):
+            self.fi += 1
+        else:
+            end = True
+            if nx and nx in self.A.anims: self.p, self.fi = nx, 0
+        self._copy()
+        return end
+
+    def _enter(self, p, fi):
+        self.p = p; frames = self.A.anims[p][0]
+        self.fi = max(0, min(int(fi), len(frames) - 1))
+        self._copy()
+        n = 0
+        while self.ctr == 0 and n < 256:
+            self._advance(); n += 1
+
+    def char_move(self):
+        if self.p is None: return 0
+        end = False
+        self.ctr = (self.ctr - 1) & 0xff
+        if self.ctr == 0:
+            n = 0
+            while True:
+                if self._advance(): end = True
+                n += 1
+                if self.ctr or n > 256: break
+        self.adv += 1
+        if self.pending is not None and self.tickno - self.pending >= 2:
+            # the animation the code set started again and the code let it play on: it plays again
+            last = self.steps[-1]
+            snap = dict(last[5]); snap['_t'] = self.pending
+            self.steps.append((last[0], last[1], 0, last[3], 'loop', snap))
+            self.pending = None
+            if len(self.steps) > 150: raise Stall('steps')
+        if end and self.p == self.set_ptr and self.steps and self.steps[-1][0] is not None:
+            self.pending = self.tickno
+        return -1 if end else 0
+
+    # ---- memory
+    def phys_default(self, field):
+        if field == 'pos.y': return AIR_Y if self.air0 else 0.0
+        if field == 'acc.y': return AIR_ACC if self.air0 else 0.0
+        return 0.0
+
+    def read(self, root, field):
+        if root == 'pl':
+            if self.p is not None:
+                if field in CG_BYTE or field == 'cg_rival':
+                    return self.mem.get(('cg', field), self.cg.get(field, 0))
+                if field == 'cg_ctr': return s8(self.ctr)
+            if PHYS.match(field):
+                return self.mem.get((root, field), self.phys_default(field))
+            if field == 'hit_flag':
+                v = Sim.read(self, root, field)
+                return v if self.active else 0
+        if root == 'other' and field in SCREEN_AT:
+            return SCREEN_AT[field]
+        if root == 'em' and field == 'routine_1' and not self.active:
+            self.used.add('hit'); return 0
+        return Sim.read(self, root, field)
+
+    def write(self, root, field, val):
+        if root == 'pl':
+            if self.p is not None and (field in CG_BYTE or field == 'cg_rival'):
+                if isinstance(val, (int, float)) and not isinstance(val, bool):
+                    if field == 'cg_rival': val = int(val) & 0xffff
+                    else: val = s8(int(val) & 0xff) if CG_BYTE[field][1] else int(val) & 0xff
+                self.cg[field] = val; return
+            if field == 'cg_ctr' and self.p is not None:
+                self.ctr = int(as_num(val)) & 0xff; return
+            if PHYS.match(field):
+                self.mem[(root, field)] = val; return
+        Sim.write(self, root, field, val)
+
+    def num(self, f):
+        v = self.read('pl', f)
+        return v if isinstance(v, (int, float)) and not isinstance(v, bool) else 0.0
+
+    def landed(self):
+        return self.num('pos.y') <= self.num('ground_y')
+
+    def policy(self, cat):
+        if cat == 'land':
+            return False
+        if cat == 'hit' and not self.active:
+            self.used.add('hit'); return False
+        return Sim.policy(self, cat)
+
+    def ev(self, e, L):
+        k = e[0]
+        if k in ('pre', 'post'):
+            lv = self.lval(e[2], L); old = self.get(lv)
+            if isinstance(old, (list, PtrV)):
+                p = old if isinstance(old, PtrV) else PtrV(old, 0)
+                new = PtrV(p.a, p.i + (1 if e[1] == '++' else -1))
+                self.put(lv, new)
+                return new if k == 'pre' else p
+            return Sim.ev(self, e, L)
+        if k == 'un' and e[1] == '*':
+            x = e[2]
+            if x[0] in ('pre', 'post') or (x[0] == 'id' and isinstance(L.get(x[1]), (list, PtrV))) or x[0] == 'bin':
+                v = self.ev(x, L)
+                if isinstance(v, PtrV): return v.at()
+                if isinstance(v, list): return v[0] if v else 0
+                if x[0] in ('pre', 'post'): return 0
+            return Sim.ev(self, e, L)
+        if k == 'index':
+            arr = self.ev(e[1], L)
+            if isinstance(arr, PtrV):
+                ix = self.ev(e[2], L)
+                return arr.at(int(as_num(ix))) if not isinstance(ix, Op) else Op(ix.cat)
+            return Sim.ev(self, e, L)
+        if k == 'bin' and e[1] in ('+', '-'):
+            a = self.ev(e[2], L)
+            if isinstance(a, (list, PtrV)):
+                b = self.ev(e[3], L)
+                p = a if isinstance(a, PtrV) else PtrV(a, 0)
+                n = int(as_num(b)) if not isinstance(b, Op) else 0
+                return PtrV(p.a, p.i + (n if e[1] == '+' else -n))
+            b = self.ev(e[3], L)
+            return Sim.ev(self, ('bin', e[1], ('val', a), ('val', b)), L)
+        if k == 'val':
+            return e[1]
+        if k == 'assign' and e[1] in ('+=', '-='):
+            lv = self.lval(e[2], L); old = self.get(lv)
+            if isinstance(old, (list, PtrV)):
+                b = self.ev(e[3], L)
+                p = old if isinstance(old, PtrV) else PtrV(old, 0)
+                n = int(as_num(b)) if not isinstance(b, Op) else 0
+                new = PtrV(p.a, p.i + (n if e[1] == '+=' else -n))
+                self.put(lv, new)
+                return new
+        return Sim.ev(self, e, L)
+
+    def exec(self, s, L):
+        if s[0] == 'decl' and any(init and init[0] == 'list' for n, init in s[1]):
+            def val(x):
+                if x[0] == 'list': return [val(y) for y in x[1]]
+                return self.ev(x, L)
+            for n, init in s[1]:
+                if init and init[0] == 'list': L[n] = [val(x) for x in init[1]]
+                else: Sim.exec(self, ('decl', [(n, init)]), L)
+            return
+        return Sim.exec(self, s, L)
+
+    # ---- HI_BYTE( x ), LO_BYTE( x ): read and written
+    def lval(self, e, L):
+        if e[0] == 'call' and e[1][0] == 'id' and e[1][1] in ('HI_BYTE', 'LO_BYTE') and e[2] and e[1][1] not in self.F:
+            return ('byte', Sim.lval(self, e[2][0], L), e[1][1] == 'HI_BYTE')
+        return Sim.lval(self, e, L)
+
+    def get(self, lv):
+        if lv[0] == 'byte':
+            v = Sim.get(self, lv[1])
+            if isinstance(v, Op): return v
+            return (int(as_num(v)) >> (8 if lv[2] else 0)) & 0xff
+        return Sim.get(self, lv)
+
+    def put(self, lv, v):
+        if lv[0] == 'byte':
+            old = Sim.get(self, lv[1])
+            if isinstance(old, Op) or isinstance(v, Op): return
+            sh = 8 if lv[2] else 0
+            Sim.put(self, lv[1], (int(as_num(old)) & ~(0xff << sh)) | (int(as_num(v)) & 0xff) << sh)
+            return
+        Sim.put(self, lv, v)
+
+    # ---- calls
+    def call(self, e, L):
+        f = e[1]
+        n = f[1] if f[0] == 'id' else None
+        if n in ('HI_BYTE', 'LO_BYTE') and n not in self.F and e[2]:
+            return self.get(self.lval(e, L))
+        if n in ('pl_char_set', 'pl_char_set2'):
+            who = self.ev(e[2][0], L)
+            if not (isinstance(who, Ref) and who.root == 'pl'):
+                return Sim.call(self, e, L)
+            k = len(self.steps)
+            Sim.call(self, e, L)
+            g = self.ev(e[2][1], L); i = self.ev(e[2][2], L)
+            fr = self.ev(e[2][3], L) if n == 'pl_char_set2' and len(e[2]) > 3 else 0
+            g = int(g) if isinstance(g, (int, float)) and not isinstance(g, bool) else None
+            i = int(i) & (0xff if n == 'pl_char_set2' else 0xff) if isinstance(i, (int, float)) and not isinstance(i, bool) else None
+            if g is not None and i is not None: self.mem[('pl', 'char_no.w')] = g << 8 | i
+            p = self.A.ptr(g, i) if g is not None and i is not None else 0
+            if len(self.steps) > k:
+                st = self.steps[-1]
+                snap = dict(st[5]); snap['_t'] = self.tickno
+                self.steps[-1] = st[:5] + (snap,)
+                prev = self.steps[k - 1] if k else None
+                # the same animation set again before a frame has stepped is the same play
+                if prev and prev[:3] == st[:3] and p == self.set_ptr and self.adv == 0:
+                    self.steps.pop()
+            self.pending = None
+            if p in self.A.anims:
+                self._enter(p, as_num(fr)); self.set_ptr = p
+            else:
+                self.p = None; self.set_ptr = 0
+            self.adv = 0
+            return 0
+        if n == 'pl_char_move':
+            return self.char_move()
+        if n is not None and n not in self.F and n not in L and END_MORE.match(n):
+            for a in e[2]: self.ev(a, L)
+            raise EndMove(n)
+        if n in ('DOT_X', 'DOT_Y') and n not in self.F:
+            v = self.ev(e[2][0], L) if e[2] else 0
+            if isinstance(v, Op): return v
+            return as_num(v) * (1.6666666 if n == 'DOT_X' else 2.142857)
+        if n in ('pl_land_ck', 'pl_land_ck3', 'pl_land_y_ck', 'pl_land_ck2') and n not in self.F:
+            for a in e[2]: self.ev(a, L)
+            y = self.ev(e[2][1], L) if n == 'pl_land_y_ck' and len(e[2]) > 1 else self.num('pos.y')
+            y = as_num(y) if not isinstance(y, Op) else self.num('pos.y')
+            if y > self.num('ground_y'):
+                if n != 'pl_land_ck3': self.mem[('pl', 'pl_stance')] = 2
+                return 0
+            self.mem[('pl', 'pos.y')] = self.num('ground_y')
+            if n != 'pl_land_ck3': self.mem[('pl', 'pl_stance')] = 0
+            return 1
+        if n is not None and n not in self.F and n not in L and re.search(r'catch_ck', n):
+            # a grab: a throw box, not the attack frames, so not gated on them
+            for a in e[2]: self.ev(a, L)
+            self.used.add('hit')
+            return Ref('em') if self.scen.get('hit', 'miss') != 'miss' else 0
+        if n == 'pl_air_set' and n not in self.F:
+            self.mem[('pl', 'pl_stance')] = 2; return 0
+        if n == 'pl_jump_move' and n not in self.F:
+            self.mem[('pl', 'pos.y')] = self.num('pos.y') + self.num('spd.y')
+            self.mem[('pl', 'spd.y')] = self.num('spd.y') + self.num('acc.y')
+            self.mem[('pl', 'pos.x')] = self.num('pos.x') + self.num('spd.x')
+            self.mem[('pl', 'spd.x')] = self.num('spd.x') + self.num('acc.x')
+            return 0
+        if n is not None and n not in self.F and n not in L and LAND_CALLS.search(n) and not END_CALLS.match(n):
+            for a in e[2]: self.ev(a, L)
+            return int(self.landed())
+        return Sim.call(self, e, L)
+
+    # ---- a move
+    def sig(self):
+        return (self.mem.get(('pl', 'routine_2')), self.mem.get(('pl', 'routine_3')), sum(1 for x in self.steps if x[4] != 'loop'))
+
+    def play(self, init, root, setup, max_ticks=1500):
+        for (r, f), v in setup.items(): self.mem[(r, f)] = v
+        me = [Ref('pl')]
+        ended = None; seen = set(); idle = 0
+        try:
+            if init:
+                self.run(init, me)
+            for t in range(max_ticks):
+                self.tickno = t
+                before = self.sig()
+                y0 = self.num('pos.y')
+                self.run(root, me)
+                moved = self.sig() != before
+                idle = 0 if moved else idle + 1
+                if idle > 150 and not self.landed() and self.num('pos.y') == y0:
+                    # in the air and nothing moves it: what brings it down is not in the move's code
+                    self.mem[('pl', 'pos.y')] = self.num('ground_y'); self.mem[('pl', 'spd.y')] = -1.0
+                if idle > 400: ended = 'stall'; break
+                if moved:
+                    key = (self.sig()[:2], self.p, self.fi, self.ctr, round(self.num('pos.y'), 1), round(self.num('spd.y'), 2),
+                           tuple(sorted((k, v) for k, v in self.mem.items() if isinstance(v, int) and not isinstance(v, bool))))
+                    if key in seen: ended = 'loop'; break
+                    seen.add(key)
+            else:
+                ended = 'ticks'
+        except EndMove as e:
+            ended = 'end:' + str(e)
+        except Stall:
+            ended = 'stall'
+        except RecursionError:
+            ended = 'recursion'
+        self.end_tick = self.tickno
+        return self.steps, ended
+
+
 # ================================================================ moves
 
 DEC = None; DEFS = None
@@ -926,7 +1342,43 @@ def load(cid):
                 try: names[num(m.group(2))] = m.group(3)
                 except Exception: pass
     funcs, glob_ = parse_file(src, d)
+    # tables of two and three dimensions ( upper_spd[2][2][2] = { { {..}, {..} }, ... } )
+    s2 = re.sub(r'^#[^\n]*$', '', strip_comments(src), flags=re.M)
+    for m in re.finditer(r'(?:^|[;}])\s*(?:static\s+)?(?:const\s+)?\w+\s+(\w+)\s*(?:\[[^\]]*\]\s*){2,}=\s*\{', s2, re.M):
+        if m.group(1) in glob_: continue
+        i = m.end(); dep = 1
+        while dep and i < len(s2):
+            dep += {'{': 1, '}': -1}.get(s2[i], 0); i += 1
+        try: glob_[m.group(1)] = ('tree', P(tokenize(s2[m.end() - 1:i])).init_list())
+        except Exception: pass
+    A = anim_data().get(cid)
+    if A: ANIM_OF[id(funcs)] = A
+    SIGNALS[id(funcs)] = signals_of(h, src)
     return funcs, glob_, d, names, h
+
+SIGNALS = {}              # id(funcs) -> the fields of the character's work only its effects set
+SIGNAL_RE = re.compile(r'ready|_end|end_flag|_near|reach|hold_st|away|warp|double|noki|fire_flag|shot_flag')
+
+def signals_of(h, own):
+    """the fields of the character's local work that only its effects set (to say they are
+    ready, have ended...) and that its states test: the run takes them as set, as the effect
+    would (Iron Man's Proton Cannon waits for lw->ready_flag from its flame). As
+    move_effects.effect_signals."""
+    def writes(text):
+        names = set(re.findall(r'PL%s_LOCAL_W\s*\*\s*(\w+)' % h, text, re.I)) | {'lw'}
+        out = set()
+        for n in names:
+            for m in re.finditer(r'\b%s->(\w+)\s*([+\-|&^]?=(?!=)|\+\+|--)\s*([^;]*)' % n, text):
+                if m.group(2) == '=' and re.match(r'([\w>-]+\s*=\s*)*0$', m.group(3).strip()): continue
+                out.add(m.group(1))
+        return out
+    ef = ''
+    for f in sorted(glob.glob(os.path.join(DEC, 'src', '*.c'))):
+        if re.match(r'(pls|shl)%s_' % h, os.path.basename(f)):
+            ef += open(f, encoding='utf-8', errors='replace').read()
+    own = strip_comments(own)
+    return {f for f in writes(strip_comments(ef)) - writes(own)
+            if SIGNAL_RE.search(f) and re.search(r'if\s*\(\s*!?\s*lw->%s\s*\)' % f, own)}
 
 def table_of(funcs, fname):
     """the first local jump table in a function"""
@@ -944,11 +1396,22 @@ def table_of(funcs, fname):
     return None
 
 def run_one(funcs, glob_, d, init, root, setup, scen):
-    S = Sim(funcs, glob_, d, scen)
+    A = ANIM_OF.get(id(funcs))
+    S = FrameSim(funcs, glob_, d, scen, A) if A else Sim(funcs, glob_, d, scen)
     st = {('pl', k): v for k, v in setup.items()}
     if scen.get('air'):
         st[('pl', 'pl_stance')] = 2
     steps, ended = S.play(init, root, st)
+    if ended == 'stall' and getattr(S, 'fx_made', False) and not scen.get('_nofx'):
+        # it waited for its effect to move it on: the course the code takes without the effect
+        # (Omega Red's coil: shl30_01_set's work sets routine_2 when it catches or misses)
+        steps2, ended2, used2 = run_one(funcs, glob_, d, init, root, setup, dict(scen, _nofx=True))
+        if ended2 != 'stall':
+            return steps2, ended2, used2
+    if A and ended and ended.startswith('end:') and isinstance(getattr(S, 'end_tick', None), int):
+        # when the move ended, for how long its last animation played (Storm's Hail Storm: one
+        # animation, played on while hail_hold's timer runs)
+        steps = list(steps) + [(0, 0, None, '<end>', 'end', {'_t': S.end_tick})]
     return steps, ended, S.used
 
 def explore(funcs, glob_, d, init, root, setup, fixed=None):
@@ -957,6 +1420,8 @@ def explore(funcs, glob_, d, init, root, setup, fixed=None):
     Buttons: 'press' is how many frames from the start of the move they are held (0 never,
     ALWAYS always). Each case is run with 0, 1, 2 ... frames until the result is the same as
     always pressed, so every count of repeats the game can give is seen."""
+    global CUR_A
+    CUR_A = ANIM_OF.get(id(funcs))
     fixed = fixed or {}
     base = {'level': 0, 'air': False, 'hit': 'miss', 'wall': False, 'press': 0}
     base.update(fixed)
@@ -982,13 +1447,21 @@ def explore(funcs, glob_, d, init, root, setup, fixed=None):
         dims = [k for k in DIMS if k in used and k not in fixed]
         for combo in itertools.product(*[DIMS[k] for k in dims]):
             sc = dict(base); sc.update(zip(dims, combo))
-            full = [x[:2] for x in go(dict(sc, press=ALWAYS))[1]]
+            fsteps = go(dict(sc, press=ALWAYS))[1]
+            full = [x[:2] for x in fsteps]
+            if id(funcs) in ANIM_OF:
+                # frame by frame: held until each moment the move changed animation, and a frame on
+                ticks = sorted({x[5].get('_t', 0) for x in fsteps + go(dict(sc, press=0))[1]})
+                cands = sorted({t + k for t in ticks for k in (1, 2, 4)})[:48]
+                for n in cands:
+                    if [x[:2] for x in go(dict(sc, press=n))[1]] == full: break
+                continue
             for n in range(1, 400):
                 if [x[:2] for x in go(dict(sc, press=n))[1]] == full: break
     used.discard('land'); used.discard('press')
     return [r[:3] for r in results.values()], [k for k in DIMS if k in used and k not in fixed], pressed
 
-LV = ['L', 'M', 'H']
+LV = ['L', 'H', 'level 2']     # atck_level: the light buttons, the heavy ones, and 2 (assists, the computer)
 def label(scs, dims):
     parts = []
     for k in dims:
@@ -1000,12 +1473,25 @@ def label(scs, dims):
         elif k == 'wall': parts.append('wall' if vals == [True] else '')
     return ', '.join(p for p in parts if p)
 
+CUR_A = None              # the Anims of the move explore() last ran
+
+def play_len(A, g, i, fr=0):
+    """the frames one play of an animation lasts from frame fr, and whether it loops"""
+    p = A.ptr(g, i) if A else 0
+    t = 0; seen = set(); first = True
+    while p and p not in seen and p in A.anims:
+        seen.add(p); frames, nx = A.anims[p]
+        for ctr, b in frames[(fr if first else 0):]: t += ctr if ctr not in (0, 255) else 1
+        first = False; p = nx
+    return t, bool(p and p in seen)
+
 def items_of(steps):
     """the steps of one run as items, with the routine that set each; a run of one animation
     set again and again becomes a hold: {'hold': step, 'frames': timer} when a field counts
     down by 2 a frame (phase A and B: a timer of frames), else a count kept as it is"""
+    end_t = next((snap.get('_t') for g, i, fr, fn, ph, snap in steps if fn == '<end>'), None)
     raw = [(tuple([g, i] + ([fr] if fr else [])), f'{g}/{i} {fn}', snap) for g, i, fr, fn, ph, snap in steps
-           if g is not None and i is not None]
+           if g is not None and i is not None and fn != '<end>']
     while raw and raw[0][0][0] == 0: raw.pop(0)
     while raw and raw[-1][0][0] == 0: raw.pop()
     items = []; by = []; held = False
@@ -1016,7 +1502,7 @@ def items_of(steps):
         n = j - i + 1
         if n > 3:
             frames = None
-            keys = set(raw[i][2]) & set(raw[j][2])
+            keys = set(raw[i][2]) & set(raw[j][2]) - {'_t'}
             for k in sorted(keys, key=lambda k: (not k.startswith('pl.'), k)):
                 vals = [raw[x][2].get(k) for x in range(i, j + 1)]
                 if None in vals or not all(isinstance(v, int) for v in vals): continue
@@ -1031,18 +1517,33 @@ def items_of(steps):
                     # (the first step can fall by 1: the animation was set before that frame's count)
                     frames = 2 * (len(vals) - 1) + vals[-1] + 1 - (2 - diffs[0] if diffs[0] in (0, 1) else 0)
                     break
+            if frames != 'count' and '_t' in raw[i][2] and '_t' in raw[j][2]:
+                # frame by frame: the frames from the first play to the next animation
+                t0, t1 = raw[i][2]['_t'], raw[j][2]['_t']
+                nxt = raw[j + 1][2].get('_t') if j + 1 < len(raw) else None
+                frames = (nxt - t0) if nxt is not None and nxt > t1 else round((t1 - t0) * n / (n - 1)) if n > 1 else None
             if frames == 'count':
                 items.extend(list(x[0]) for x in raw[i:j + 1]); by.extend(x[1] for x in raw[i:j + 1])
             else:
                 items.append({'hold': list(raw[i][0]), 'frames': frames}); by.append(raw[i][1]); held = True
         else:
-            items.extend(list(x[0]) for x in raw[i:j + 1]); by.extend(x[1] for x in raw[i:j + 1])
+            for x in range(i, j + 1):
+                st = list(raw[x][0])
+                # set once and played on longer than one play (looping, or its last frame held)
+                # while the code waits (Storm's Lightning Storm: 21/4 for timer0's 48 frames)
+                t0 = raw[x][2].get('_t'); t1 = raw[x + 1][2].get('_t') if x + 1 < len(raw) else end_t
+                if CUR_A and isinstance(t0, int) and isinstance(t1, int):
+                    L, loops = play_len(CUR_A, st[0], st[1], st[2] if len(st) > 2 else 0)
+                    if L and t1 - t0 > L + 1:
+                        items.append({'hold': st, 'frames': t1 - t0, 'once': True}); by.append(raw[x][1]); held = True
+                        continue
+                items.append(st); by.append(raw[x][1])
         i = j + 1
     return items, by, held
 
 def shape(items):
     """an item list without the timers' lengths, to compare runs"""
-    return json.dumps([{'hold': x['hold']} if isinstance(x, dict) else x for x in items])
+    return json.dumps([x['hold'] if isinstance(x, dict) and x.get('once') else {'hold': x['hold']} if isinstance(x, dict) else x for x in items])
 
 def period(m):
     for p in range(1, len(m) + 1):
@@ -1064,7 +1565,7 @@ def merge_runs(runs):
         items = json.loads(json.dumps(items))
         for k, x in enumerate(items):
             if isinstance(x, dict):
-                fs = [r[1][k]['frames'] for r in rs if isinstance(r[1][k].get('frames'), int)]
+                fs = [r[1][k]['frames'] for r in rs if isinstance(r[1][k], dict) and isinstance(r[1][k].get('frames'), int)]
                 x['frames'] = [min(fs), max(fs)] if fs else None
         merged.append((press, items, by, ended))
     base = merged[0]
@@ -1115,7 +1616,7 @@ def variants(results, dims):
     out = []
     for info in groups.values():
         flat = flat_steps(info['items'])
-        if len({(x[0], x[1]) for x in flat}) < 2: continue
+        if len({(x[0], x[1]) for x in flat}) < 2 and not any(isinstance(x, dict) and x.get('once') for x in info['items']): continue
         out.append({'label': label(info['scs'], dims), 'steps': info['items'], 'by': info['by'],
                     'ended': info['ended'], 'how': info['how'], 'n': len(info['scs'])})
     out.sort(key=lambda v: (-v['n'], len(v['steps'])))
@@ -1139,7 +1640,11 @@ def character(cid):
     sp = table_of(funcs, P + 'sp_atck') or []
     for k, fn in enumerate(sp):
         if fn == '?' or fn not in funcs: continue
-        res, dims, _ = explore(funcs, glob_, d, None, P + 'sp_atck', {'pl_sp_type': k, 'routine_1': 0})
+        # a move only done in the air (its own routine, which need not read the stance): start
+        # it in the air, or it lands on its first frame
+        air_only = bool(re.search(r'in the air|\(air\b', names.get(k) or '', re.I) or re.match(r'sp_j(?!ump|ust)', fn))
+        res, dims, _ = explore(funcs, glob_, d, None, P + 'sp_atck', {'pl_sp_type': k, 'routine_1': 0},
+                               fixed={'air': True} if air_only else None)
         moves.append(('sp', k, names.get(k) or fn, fn, variants(res, dims)))
     cs = table_of(funcs, P + 'catch_set') or []
     cc = table_of(funcs, P + 'catch') or []
@@ -1266,6 +1771,24 @@ def short(steps):
     s = [f'{x[0]}/{x[1]}' for x in flat_steps(steps)]
     return ' → '.join(s) if len(s) <= 3 else f'{s[0]} … {s[-1]}'
 
+def drop_continued(cid, steps):
+    """with the animation data: drop a step the step before already goes on to (its next
+    pointer), as the viewer plays an animation through what it goes on to"""
+    A = anim_data().get(cid)
+    if not A: return steps
+    def chain(p):
+        out = []
+        while p and p not in out and p in A.anims:
+            out.append(p); p = A.anims[p][1]
+        return out
+    out = []
+    for x in steps:
+        if isinstance(x, list) and len(x) == 2 and out and isinstance(out[-1], list) and len(out[-1]) >= 2:
+            a, b = A.ptr(*out[-1][:2]), A.ptr(*x)
+            if a and b and a != b and b in chain(a)[1:]: continue
+        out.append(x)
+    return out
+
 def build():
     data = {}
     for cid in range(59):
@@ -1274,8 +1797,8 @@ def build():
         for kind, k, name, fn, vs in mv:
             vv = []; seen = set()
             for v in vs:
-                steps, by = v['steps'], v['by']
-                if len({(x[0], x[1]) for x in flat_steps(steps)}) < 2: continue
+                steps, by = drop_continued(cid, v['steps']), v['by']
+                if len({(x[0], x[1]) for x in flat_steps(steps)}) < 2 and not any(isinstance(x, dict) and x.get('once') for x in steps): continue
                 key = json.dumps(steps)
                 if key in seen: continue
                 seen.add(key)

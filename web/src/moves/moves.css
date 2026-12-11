@@ -27,7 +27,7 @@ label{color:var(--dim);display:inline-flex;gap:5px;align-items:center}
 /* desktop: the page fills the window and each column scrolls on its own */
 body{overflow:hidden}
 #root{display:flex;flex-direction:column;height:100vh}
-header,.site{flex:none}
+header{flex:none}
 main{flex:1;min-height:0;display:grid;grid-template-columns:minmax(250px,320px) minmax(0,1fr) minmax(280px,380px);grid-template-rows:minmax(0,1fr);gap:16px;padding:16px 20px;--stage-h:min(58vh,560px)}
 #moves,#mid,#side{min-height:0;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:var(--line) transparent}
 #viewer{background:var(--bg)}
@@ -101,4 +101,92 @@ details summary{cursor:pointer;color:var(--dim);margin:8px 0}
 .audit p{margin:6px 0}
 .audit .key{display:flex;flex-wrap:wrap;gap:4px 12px;font-size:12px;color:var(--dim)}
 .audit .key button{pointer-events:none;margin:0 4px 0 0}
+.timeline div.after{background:repeating-linear-gradient(135deg,#2a2230 0 4px,#1a1420 4px 8px)}
 .timeline div.rp::before{content:"";position:absolute;left:0;right:0;top:0;height:4px;background:var(--gold);opacity:.7}
+
+/* the two views of the left panel */
+.viewtabs{display:flex;gap:0;margin:-2px 0 12px;border:1px solid var(--line);border-radius:8px;overflow:hidden;width:max-content}
+.moves .viewtabs button{margin:0;border:0;border-radius:0;padding:5px 14px;background:transparent}
+.moves .viewtabs button.on{background:var(--gold);color:#140f17;font-weight:700}
+/* the move list */
+.mlrow{display:flex;flex-wrap:wrap;align-items:center;gap:2px 8px;margin-bottom:3px}
+.moves .mlrow button.mlname{margin:0;text-align:left;min-width:0}
+.mlrow .mlname.none{color:var(--dim);font-size:12.5px;padding:3px 8px}
+.mlrow .inp{color:var(--dim);font-size:12px;font-family:ui-monospace,Consolas,monospace}
+.mlrow .lvl{margin-left:6px;font-size:10.5px;color:var(--gold)}
+.moves .mlvars button{margin:0 3px 0 0;padding:2px 6px;font-size:11.5px}
+
+/* colours */
+.colsel{display:flex;flex-wrap:wrap;gap:4px;align-items:center;margin:8px 0}
+.colsel button{display:inline-flex;align-items:center;gap:5px;padding:3px 8px;font-size:12px}
+.colsel button.on{border-color:var(--gold);color:var(--gold)}
+.colsel .chip{width:10px;height:10px;border-radius:2px;display:inline-block}
+.colsel label{font-size:12px;color:var(--dim)}
+.colours details{margin-top:6px}.colours summary{cursor:pointer;color:var(--dim);font-size:12px}
+.palrow{display:flex;align-items:center;gap:6px;width:100%;margin:0 0 2px;padding:3px 6px;text-align:left;font-size:12px;background:transparent}
+.palrow.used{background:#ffffff08}
+.palrow.on{border-color:var(--gold)}
+.palrow .pn{width:26px;color:var(--dim);font-variant-numeric:tabular-nums}
+.palrow .pl{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.palrow .pu{font-size:10.5px;color:var(--gold)}
+.sw{display:inline-flex;border:1px solid var(--line);border-radius:2px;overflow:hidden;flex:none}
+.sw i{width:6px;height:12px;display:block;background-image:none}
+button.link{background:none;border:0;padding:0;color:var(--gold);text-decoration:underline;cursor:pointer;font-size:inherit}
+
+/* effects */
+.fxlist{display:flex;flex-direction:column;gap:3px;margin:6px 0 4px}
+.fxlist button{display:flex;justify-content:space-between;gap:8px;text-align:left;font-size:12px;padding:4px 8px}
+.moves sup{color:var(--gold);margin-left:2px;font-size:9px}
+
+/* ⓘ buttons: the longer explanations, in a tooltip */
+.info{position:relative;display:inline-block;vertical-align:middle;margin-left:6px;line-height:1}
+.info .ib{width:17px;height:17px;padding:0;margin:0;border-radius:50%;font:italic 700 11px Georgia,serif;color:var(--dim);background:transparent;border:1px solid var(--line);cursor:help;text-transform:none;letter-spacing:0}
+.info .ib:hover,.info.open .ib,.info .ib:focus-visible{color:var(--gold);border-color:var(--gold)}
+.info .tip{display:none;position:absolute;z-index:50;top:calc(100% + 6px);left:-8px;width:min(320px,80vw);padding:9px 11px;border:1px solid var(--line);border-radius:8px;background:#1d1622;box-shadow:0 8px 24px #0009;color:var(--ink);font:400 12.5px/1.45 system-ui,sans-serif;text-transform:none;letter-spacing:0;text-align:left;white-space:normal}
+.info:hover .tip,.info:focus-within .tip,.info.open .tip{display:block}
+#side .info .tip{left:auto;right:-8px}
+h2 .info,h3 .info,summary .info{margin-left:6px}
+/* the side panel's tabs */
+.sidetabs{display:flex;flex-wrap:wrap;gap:2px;margin:4px 0 12px;border-bottom:1px solid var(--line)}
+.sidetabs button{margin:0 0 -1px;padding:5px 10px;border:1px solid transparent;border-bottom:0;border-radius:8px 8px 0 0;background:transparent;color:var(--dim);font-size:12.5px}
+.sidetabs button.on{border-color:var(--line);background:var(--panel, #161118);color:var(--gold);font-weight:600}
+.sidetabs .ct{margin-left:4px;font-size:10.5px;color:var(--dim)}
+/* palette rows: the swatch edits, the name draws everything in the line */
+.palrow{border:1px solid transparent;border-radius:6px}
+.palrow .swb{display:inline-flex;align-items:center;gap:4px;margin:0;padding:2px;background:transparent;border:1px solid transparent}
+.palrow .swb:hover,.palrow.editing .swb{border-color:var(--gold)}
+.palrow .swb .ed{font-size:10px;color:var(--gold)}
+.palrow button.pl{flex:1;margin:0;padding:2px 4px;background:transparent;border:0;text-align:left;font-size:12px;color:var(--ink)}
+.palrow button.pl:hover{color:var(--gold)}
+.paled{margin:4px 0 8px;padding:8px 10px;border:1px solid var(--gold);border-radius:8px;background:#1a1420}
+.pehead{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-bottom:6px}.pehead .link{margin-left:auto}
+.pecells{display:grid;grid-template-columns:repeat(8,1fr);gap:3px;margin-bottom:8px}
+.pecells button{height:22px;margin:0;padding:0;border:2px solid var(--line);border-radius:4px;background-image:linear-gradient(45deg,#333 25%,transparent 25%,transparent 75%,#333 75%),linear-gradient(45deg,#333 25%,transparent 25%,transparent 75%,#333 75%);background-size:8px 8px;background-position:0 0,4px 4px}
+.pecells button[style]{background-image:none}
+.pecells button.on{border-color:var(--gold);outline:1px solid #000}
+.pesl{display:flex;flex-wrap:wrap;align-items:center;gap:4px 10px}
+.pesl label{display:flex;align-items:center;gap:4px;font-size:12px;color:var(--dim)}
+.pesl input[type=range]{width:90px;padding:0}.pesl .mono{width:16px}
+.pesl input[type=color]{width:36px;height:26px;padding:1px}
+.pewords{margin:8px 0 6px;color:var(--dim);overflow-wrap:anywhere;font-size:11px}
+.pebtns{display:flex;flex-wrap:wrap;gap:6px}.pebtns button{font-size:12px;padding:3px 8px;margin:0}
+.credits .credit{margin:0 0 10px;font-size:12.5px}.credits .credit div{color:var(--dim)}
+#side tr.cur td{background:#f2c14e1a}
+.layers{display:inline-flex;flex-wrap:wrap;align-items:center;gap:4px 10px;padding:2px 8px;border:1px solid var(--line);border-radius:8px;color:var(--dim)}
+.fxh{margin:10px 0 2px;font-size:12px;color:var(--gold);text-transform:uppercase;letter-spacing:.05em}
+.showcase{margin-top:10px;padding:6px 8px 4px;border:1px dashed var(--gold);border-radius:8px}
+.showbox{margin:0 0 10px;padding:8px 10px;border:1px dashed var(--gold);border-radius:8px;font-size:12.5px;color:var(--dim)}.showbox b{color:var(--gold)}
+
+/* the colour editor's hue, saturation and lightness */
+.pehsl{display:flex;flex-wrap:wrap;align-items:center;gap:4px 12px;margin-top:8px;padding-top:8px;border-top:1px solid var(--line)}
+.pehsl label{display:flex;align-items:center;gap:5px;font-size:12px;color:var(--dim)}
+.pehsl input[type=range]{width:110px;padding:0}.pehsl .mono{width:34px}
+.pehsl input[type=range]:first-of-type{accent-color:var(--gold)}
+.pehsl label:first-child input{background:linear-gradient(90deg,#0ff,#00f,#f0f,#f00,#ff0,#0f0,#0ff);height:6px;border-radius:3px;appearance:none;-webkit-appearance:none;border:0}
+.pehue{display:flex;gap:3px}.pehue button{width:18px;height:18px;margin:0;padding:0;border-radius:50%;border:1px solid var(--line)}
+.pehsl .only{font-size:11.5px}
+
+.pecells button.sel{box-shadow:0 0 0 2px var(--gold) inset}
+.pesel{display:flex;flex-wrap:wrap;align-items:center;gap:4px 10px;margin:-2px 0 6px;font-size:12px}
+/* the Status menu kept narrow: its longest option would make the header wrap */
+header .status select{width:140px}

@@ -1,7 +1,9 @@
 /* Hand-read animation sequences. They replace the generated ones in move_sequences.js for
    the characters listed here. Read from the NAOMI decompilation of Marvel vs. Capcom 2
    (github.com/gibletto/mvc2-naomi-dc, src/s_plXX.c) and checked against the Dreamcast code.
-   Same layout as move_sequences.js. Used by moves.html, loaded after move_sequences.js. */
+   Same layout as move_sequences.js. Used by moves.html, loaded after move_sequences.js.
+   A character in the Object.assign below is replaced whole; fix() below replaces (or adds)
+   one move of a character the generator otherwise gets right. */
 (function(){
 // alternate two animations, n steps in all, starting with a
 const alt=(n,a,b)=>Array.from({length:n},(_,k)=>k&1?b:a);
@@ -33,11 +35,11 @@ normals:[
    variants:[{label:'18/0 → 18/1 → 18/2',steps:[[18,0],[18,1],[18,2]]}]},
 ],
 21:[
-  {name:'Tornado Claw',note:'tornado_*: 21/0 rises; each punch press adds a spin (21/1, then 21/1 and 21/2 in turn, pl_w->type flips each time), up to 2, 4 or 6 for L, M, H (timer1 = strength × 2 + 3); then the last hit 21/3, the fall 21/4, and the landing 21/5, 21/6 or 21/7 by strength. With no presses it goes straight from 21/0 to the last hit.',
+  {name:'Tornado Claw',note:'tornado_*: 21/0 rises; each punch press adds a spin (21/1, then 21/1 and 21/2 in turn, pl_w->type flips each time), up to 2, 4 or 6 for L, H and level 2 (assists, the computer) (timer1 = strength × 2 + 3); then the last hit 21/3, the fall 21/4, and the landing 21/5, 21/6 or 21/7 by strength. With no presses it goes straight from 21/0 to the last hit.',
    variants:[
     {label:'L',steps:[[21,0],{opts:spins(2),counts:[0,1,2],def:0},[21,3],[21,4],[21,5]]},
-    {label:'M',steps:[[21,0],{opts:spins(4),counts:[0,1,2,3,4],def:0},[21,3],[21,4],[21,6]]},
-    {label:'H',steps:[[21,0],{opts:spins(6),counts:[0,1,2,3,4,5,6],def:0},[21,3],[21,4],[21,7]]}]},
+    {label:'H',steps:[[21,0],{opts:spins(4),counts:[0,1,2,3,4],def:0},[21,3],[21,4],[21,6]]},
+    {label:'level 2',steps:[[21,0],{opts:spins(6),counts:[0,1,2,3,4,5,6],def:0},[21,3],[21,4],[21,7]]}]},
   {name:'Drill Claw',note:'drill_*: a start-up (21/8 on the ground, 21/9 in the air), then the dash for the direction (drill_dir_set: 21/10 up, 21/12 up-forward, 21/14 forward, 21/16 down-forward, 21/18 down; the backward directions use the same animations turned round), then that dash\'s recovery, the next number. A hit bounces off with 21/19; a wall stops the dash with 21/20 and the floor with 21/21, and from either a new direction can be dashed (drill_wall, drill_land).',
    variants:[
     {label:'up',steps:[[21,8],[21,10],[21,11]]},
@@ -48,19 +50,19 @@ normals:[
     {label:'hit',steps:[[21,8],[21,14],[21,19]]},
     {label:'wall, then up',steps:[[21,9],[21,14],[21,20],[21,10],[21,11]]},
     {label:'floor, then up-forward',steps:[[21,9],[21,18],[21,21],[21,12],[21,13]]}]},
-  {name:'Berserker Barrage',note:'berserker_*: 21/22 starts, then pairs of slashes (21/25 and 21/28 for L, 26 and 29 for M, 27 and 30 for H) and 21/31 to end. Without punch pressed it stops after one pair; pressing punch during the slashes keeps it going, up to 2, 4 or 6 pairs (timer0 = strength × 4 + 4, one less each slash). Running into a wall ends it after the first slash.',
+  {name:'Berserker Barrage',note:'berserker_*: 21/22 starts, then pairs of slashes (21/25 and 21/28 for L, 26 and 29 for H, 27 and 30 for level 2) and 21/31 to end. Without punch pressed it stops after one pair; pressing punch during the slashes keeps it going, up to 2, 4 or 6 pairs (L, H, level 2) (timer0 = strength × 4 + 4, one less each slash). Running into a wall ends it after the first slash.',
    variants:[
     {label:'L',steps:[[21,22],{rep:[[21,25],[21,28]],counts:[1,2],def:1},[21,31]]},
-    {label:'M',steps:[[21,22],{rep:[[21,26],[21,29]],counts:[1,2,3,4],def:1},[21,31]]},
-    {label:'H',steps:[[21,22],{rep:[[21,27],[21,30]],counts:[1,2,3,4,5,6],def:1},[21,31]]},
+    {label:'H',steps:[[21,22],{rep:[[21,26],[21,29]],counts:[1,2,3,4],def:1},[21,31]]},
+    {label:'level 2',steps:[[21,22],{rep:[[21,27],[21,30]],counts:[1,2,3,4,5,6],def:1},[21,31]]},
     {label:'L, wall',steps:[[21,22],[21,25],[21,31]]},
-    {label:'M, wall',steps:[[21,22],[21,26],[21,31]]},
-    {label:'H, wall',steps:[[21,22],[21,27],[21,31]]}]},
+    {label:'H, wall',steps:[[21,22],[21,26],[21,31]]},
+    {label:'level 2, wall',steps:[[21,22],[21,27],[21,31]]}]},
   {name:'Berserker Slash',note:'slash_*: 21/36 crouches, 21/39 dashes back, 21/40 stops, then 21/41, 42 or 43 by strength.',
    variants:[
     {label:'L',steps:[[21,36],[21,39],[21,40],[21,41]]},
-    {label:'M',steps:[[21,36],[21,39],[21,40],[21,42]]},
-    {label:'H',steps:[[21,36],[21,39],[21,40],[21,43]]}]},
+    {label:'H',steps:[[21,36],[21,39],[21,40],[21,42]]},
+    {label:'level 2',steps:[[21,36],[21,39],[21,40],[21,43]]}]},
   {name:'Team jump-in kick',note:'pl39_t_kick (the partner\'s jump-in attack, hit record 0x4A): 21/34 in the air, 21/35 on landing.',
    variants:[{label:'21/34 → 21/35',steps:[[21,34],[21,35]]}]},
 ],
@@ -81,4 +83,22 @@ normals:[
 ],
 },
 });
+const S=window.MVC2_SEQUENCES;
+// replace the move of that name in a character's group of sequences, or add it
+const fix=(id,group,m)=>{
+  const c=S[id]=S[id]||{}; const l=c[group]=c[group]||[];
+  const k=l.findIndex(x=>x.name===m.name); if(k>=0) l[k]=m; else l.push(m);
+};
+// ---- Spider-Man (s_pl0c.c): the web throws go on when the web (an effect) catches or misses,
+// which the generator cannot see
+fix(12,21,{name:'Web Throw',note:'webthrow_*: 21/18 (L) or 21/19 (H) shoots the web. If the web misses, 21/25 or 21/26 and he stands. If it catches, 21/21 or 21/22 pulls the opponent in, 15/3 swings them round (once, more while the buttons are mashed), 15/4 throws and 21/24 ends.',
+ variants:[
+  {label:'L, hit',steps:[[21,18],[21,21],[15,3],[15,4],[21,24]]},
+  {label:'H, hit',steps:[[21,19],[21,22],[15,3],[15,4],[21,24]]},
+  {label:'L, miss',steps:[[21,18],[21,25]]},
+  {label:'H, miss',steps:[[21,19],[21,26]]}]});
+fix(12,22,{name:'Ultimate Web Throw (hyper)',note:'hwebthrow_*: 22/32 jumps and shoots the web. If it catches, 22/35 pulls, 22/36 throws and he lands with 22/37. If it misses, 22/34 and he lands with 1/3.',
+ variants:[
+  {label:'hit',steps:[[22,32],[22,35],[22,36],[22,37]]},
+  {label:'miss',steps:[[22,32],[22,34],[1,3]]}]});
 })();

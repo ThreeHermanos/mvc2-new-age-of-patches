@@ -24,8 +24,14 @@ The format (PLxx_DAT.BIN starts with a table of 16 u32 section offsets):
   section 1  sprites: u32 offsets to each sprite: u16 count, then count records
              of 8 bytes (dx s16, dy s16, flags u16, part u16). The pen moves by
              (dx, dy) for each record (0x8C0344D4 draws them); flags 0x8000
-             mirror the part left-right, 0x4000 top-bottom.
-  section 2  palettes: 16 colours a row, ARGB4444; colour 0 is clear.
+             mirror the part left-right, 0x4000 top-bottom, and bits 4-9 are the
+             palette line, counted from the character's 8-line window (the
+             colour's sub-palette: line 0 the body, 1-7 its projectiles and props;
+             sprite.c sprite_tex_set adds the window, col_no).
+  section 2  palettes: 16 colours a row, ARGB4444; colour 0 is clear. Six colours of 8 lines
+             (LP 0, LK 8, HP 16, HK 24, A1 32, A2 40: select.c sel_color_get), then 8 status
+             sets of col_cnt lines (burning, shocked, ...; pl_char.c) from line 48, then the
+             character's effect lines (am_load.c pl_data_set).
   section 5  animations (the character's +0x168; every offset below is from
              its start): the group table (+0x132, most often at 0x100), a u32 per group, each
              to a list of u32 animation offsets (0 = none). An animation is
@@ -33,6 +39,13 @@ The format (PLxx_DAT.BIN starts with a table of 16 u32 section offsets):
              +2 frames shown, +3 0x80 = last frame, +4 sprite, +0xA attack phase
              (0x80 hit boxes out, 0x20 no cancel), +0x12 its entry in section 6.
              After the last frame a u32: where the animation goes on (0 = stays).
+             The effects' animations (groups 27 and 28, which the code plays with
+             ef_char_set) have 8-byte frames, the first 8 of these; they are listed in
+             'ef' and given here padded to 20 bytes.
+             Before the group table: the zoom records (SPR_PRM, 16 bytes) a frame's byte
+             +0xD (cg_zoom, 0 none) picks: u16 width and height in thousandths, u16 angle
+             (0x10000 a turn), s16 x and y of the centre it turns about, u16 flip
+             (disp.c ef_disp, sprite.c sprite_put); given as 'zoom'.
   section 6  frame boxes, 16 bytes: attack box, second attack box, four body
              boxes, throw box (low 13 bits each: an entry in section 7).
   section 7  boxes, 8 bytes: centre x, half width, centre y, half height.
@@ -170,6 +183,12 @@ def decode_part(d, a, e, tables):
     return w, h, bytes(px)
 
 
+# groups whose animations the game plays as an effect's (pl_char.c ef_char_set: frames of 8
+# bytes, cg_prm to spr_no, then after the last the u32 to go on from): every ef_char_set in the
+# code is of group 27 or 28, but for Cable's 23/3, 23/4, 23/8, 23/9 (pls17_00.c, pls17_01.c)
+EF_GROUPS = {27, 28}
+EF_ANIMS = {(0x17, 23, 3), (0x17, 23, 4), (0x17, 23, 8), (0x17, 23, 9)}
+
 def character(i, tables):
     d = (GAME / f'PL{i:02X}_DAT.BIN').read_bytes()
     S = struct.unpack_from('<16I', d, 0)
@@ -188,7 +207,8 @@ def character(i, tables):
     if len(pix) & 1:
         pix.append(0)
     packed = bytes((pix[j] | pix[j + 1] << 4) for j in range(0, len(pix), 2))
-    # sprites: [x, y, part, flags] in screen pixels from the character's position
+    # sprites: [x, y, part, flags (1 flip up/down, 2 across), palette line] in screen pixels
+    # from the character's position
     ns = u32(d, s1) // 4
     sprites = []
     for k in range(ns):
@@ -201,7 +221,7 @@ def character(i, tables):
             px -= dx
             py -= dy
             if sel < n and parts[sel][1]:
-                recs.append([px, py, sel, fl >> 14])
+                recs.append([px, py, sel, fl >> 14, (fl >> 4) & 0x3f])
         sprites.append(recs)
     # palettes
     pals = []
@@ -223,11 +243,12 @@ def character(i, tables):
     else:
         raise ValueError('no animation group table')
     gt = s5 + go
+    zoom = [list(struct.unpack_from('<HHHhhH', d, s5 + 16 * k)) for k in range(go // 16)]
     goffs = [u32(d, gt + 4 * k) for k in range(ng)]
     lists = sorted(set(v for v in goffs if v))
     first_anim = min(u32(d, s5 + v) for v in lists if u32(d, s5 + v))
-    anims, groups = {}, []
-    for o in goffs:
+    anims, groups, ef = {}, [], set()
+    for gn, o in enumerate(goffs):
         if not o:
             groups.append([])
             continue
@@ -235,23 +256,28 @@ def character(i, tables):
         ents = [u32(d, s5 + o + 4 * k) for k in range((end - o) // 4)][:64]
         ents = [e if first_anim <= e < limit else 0 for e in ents]
         groups.append(ents)
-        todo = [e for e in ents if e]
+        # the animations the game plays with ef_char_set: 8-byte frames (EF_CHAR_DATA)
+        efs = {e for k, e in enumerate(ents) if e and (gn in EF_GROUPS or (i, gn, k) in EF_ANIMS)}
+        todo = [(e, e in efs) for e in ents if e]
         while todo:
-            p = todo.pop()
+            p, is_ef = todo.pop()
             if p in anims:
                 continue
+            size = 8 if is_ef else 20
             frames, a = [], s5 + p
             for _ in range(128):
-                c = d[a:a + 20]
-                frames.append([c[2], struct.unpack_from('<H', c, 4)[0], c.hex()])
-                a += 20
-                if c[3] & 0x80 or a + 20 > s6:
+                c = d[a:a + size]
+                frames.append([c[2], struct.unpack_from('<H', c, 4)[0], (c + bytes(20 - size)).hex()])
+                a += size
+                if c[3] & 0x80 or a + size > s6:
                     break
+            if is_ef:
+                ef.add(p)
             nxt = u32(d, a)
             nxt = nxt if first_anim <= nxt < limit else 0
             anims[p] = [frames, nxt]
             if nxt:
-                todo.append(nxt)
+                todo.append((nxt, is_ef))
     records = [d[s8 + 28 * r:s8 + 28 * r + 28].hex() for r in range((s9 - s8) // 28)]
     s7 = S[7]
     frame_boxes = [list(struct.unpack_from('<8H', d, s6 + 16 * k)) for k in range((s7 - s6) // 16)]
@@ -259,7 +285,7 @@ def character(i, tables):
     return {'id': i, 'name': NAMES[i], 'sections': [hex(v) for v in S],
             'parts': parts, 'pixels': base64.b64encode(zlib.compress(packed, 9)).decode(),
             'sprites': sprites, 'palettes': pals, 'groups': groups,
-            'anims': {str(k): v for k, v in anims.items()}, 'records': records,
+            'anims': {str(k): v for k, v in anims.items()}, 'ef': sorted(ef), 'zoom': zoom, 'records': records,
             'frame_boxes': frame_boxes, 'boxes': boxes}
 
 

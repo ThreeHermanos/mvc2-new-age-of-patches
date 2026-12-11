@@ -39,6 +39,14 @@ npm run dev            # a live preview while editing: http://localhost:5173/ (t
 Commit the rebuilt `patch_notes.html` with the change. A build writes only its
 own page and touches nothing else (`vite.config.ts` picks the page by `--mode`).
 
+## Publishing the tools as a website
+
+`python tools/build_site.py` (from the top folder) builds all three pages and
+copies the move viewer's data beside them into `site/`, a folder any static
+file host can serve (git ignores it). There the patch notes link to the tools.
+`docs/hosting.md` says how to put it on Amazon S3, and what to think about first:
+the sprites are the game's art.
+
 ## The move viewer's data
 
 The move viewer draws from data made on your computer from your own disc, so it
@@ -50,6 +58,10 @@ is never built into the page: it loads beside the page at run time, from `docs/`
 | `move_names.js` | Special move and hit record names, from the NAOMI decompilation |
 | `move_sequences.js`, `move_sequences_hand.js` | `tools/move_sequences.py` (the animations moves chain, and what each normal's button plays with each stick direction), and hand-read corrections |
 | `anim_audit.js` | `tools/anim_audit.py`: what can play each animation |
+| `move_list.js` | `tools/move_list.py`: each character's arcade move list (names and inputs from the code's command tables, checked against a public move list) and the animations each move plays |
+| `move_effects.js` | `tools/move_effects.py`: the effects each move spawns (projectiles, beams, sparks): their animations, when, where, which way they move, their palette line and layer, and a frame-by-frame timeline from the game's code; and the effects kept with a character all round (Magneto's cape, Ryu's fists) |
+| `anim_groups.js` | `tools/anim_groups.py`: every animation sorted the way a player thinks of the character (standing, jumping, specials, getting hit, projectiles ...), named from the code that plays it: the Animation list |
+| `palette_names.js` | What each palette is for: the six colours of eight lines, the status sets and the effect lines (from the decompilation, names from PalMod) |
 
 `npm run dev` serves those files from `docs/` too, so the preview finds them.
 Without `sprites/index.js` the page says how to make it.
@@ -70,8 +82,14 @@ Without `sprites/index.js` the page says how to make it.
 | `src/styles.css` | The patch notes' styles |
 | `src/site.tsx`, `src/site.css` | The three pages and the links between them |
 | `src/moves/model.ts` | The move viewer's data loading and everything it works out: frame data, the animation audit, sequences, hit records |
-| `src/moves/App.tsx` | The move viewer: moves list, playback, timeline, stats, frames |
-| `src/moves/Stage.tsx` | The canvas the animation is drawn on |
+| `src/moves/App.tsx` | The move viewer: the left panel's three views (Move list, Animation list, Raw: every animation by the data's own numbering), playback, timeline, stats, effects, frames |
+| `src/moves/MoveList.tsx` | The Move list view: the arcade move list |
+| `src/moves/Normals.tsx` | The normals grid both views show |
+| `src/moves/Colours.tsx` | The colours panel: the colour's eight palette lines, which the animation uses, status and effect lines, and the colour editor |
+| `src/moves/showcase.ts` | Showcases: custom moves made of a real move and extra effects from the character's own data (Ryu's electric Hadoukens) |
+| `src/moves/Info.tsx` | The ⓘ buttons that hold longer explanations, and the side panel's tabs |
+| `src/credits.tsx` | Every outside source, credited once: the move viewer's About tab and the memory map's Sources show it |
+| `src/moves/Stage.tsx` | The canvas the animation is drawn on: each sprite piece in its own palette line (a sprite's first piece nearest), sized, turned or mirrored by its frame's zoom record, the move's effects behind or in front |
 | `src/moves/CharPicker.tsx` | The character box (type to filter) |
 | `src/memory/data.ts` | The memory map's data: struct fields, globals, tables, routines, actions, data file layout |
 | `src/memory/items.ts` | Every known place in RAM as a range, and the lookups links use |

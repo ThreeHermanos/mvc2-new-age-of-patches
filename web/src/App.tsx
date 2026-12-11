@@ -7,7 +7,7 @@ import { AppCtx, type Ctx } from './ctx';
 import { RUNNERS, SKEY, blank, clone, command, fromSel, restore, snap, store, suggested, toggle, type Runner, type Sel } from './model';
 import { Card, type Where } from './components/Card';
 import { DetailsDialog, PickerDialog } from './components/Dialogs';
-import { isLocal, siteHref } from './site';
+import { SiteMenu, isLocal, siteHref } from './site';
 
 const GITHUB = 'https://github.com/ThreeHermanos/mvc2-new-age-of-patches';
 const pageOf = (): Page => location.hash === '#mayhem' ? 'mm' : 'nap';
@@ -102,6 +102,7 @@ export function App() {
 
   return <AppCtx.Provider value={ctx}>
     <nav className="tabs" aria-label="Pages">
+      <SiteMenu current="notes" />
       <a href="#" data-page="nap" aria-current={page === 'nap' ? 'page' : undefined} onClick={goNap}>New Age of Patches</a>
       <a href="#mayhem" data-page="mm" className="mm" aria-current={page === 'mm' ? 'page' : undefined}
         onClick={() => setTimeout(() => scrollTo(0, 0))}>Marvelous Mayhem</a>
@@ -193,7 +194,7 @@ export function App() {
       <div className="wrap">
         <p>By Three Hermanos Games. Programmed with heavy use of AI (Anthropic's Claude). Unofficial fan project, not affiliated with Capcom, Marvel or Sega. <a href={GITHUB}>Source on GitHub</a>.</p>
         {/* the developer tools are on this computer only (docs/), not on the website */}
-        {isLocal() ? <p className="tools">Developer tools: <a href={siteHref('moves', 'notes')}>Move viewer</a> · <a href={siteHref('memory', 'notes')}>Memory map</a></p> : null}
+        {isLocal() ? <p className="tools">Developer tools: <a href={siteHref('moves', 'notes')}>Move viewer</a> · <a href={siteHref('memory', 'notes')}>Memory map</a> · <a href={siteHref('sources', 'notes')}>Sources</a></p> : null}
       </div>
     </footer>
   </AppCtx.Provider>;

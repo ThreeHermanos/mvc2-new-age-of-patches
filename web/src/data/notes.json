@@ -55,8 +55,8 @@
    "throw_tech_super_jump"
   ],
   [
-   "chr",
-   "Character",
+   "sys",
+   "Gameplay",
    "Extended ground combos for characters with standing attack infinites",
    "For Wolverine, Rogue, Spiral and Silver Samurai, light and medium ground attacks counted two to four times as much toward the infinite limit as other attacks. With the shorter dizzy limit, their ground combos would end almost immediately.",
    "Their ground attacks count the same as air attacks, so their ground combos keep a fair length under the new limit.",
@@ -179,20 +179,29 @@
    "α is her crouching heavy kick, the sliding kick, and jumps in just in front of the point character, like other launcher assists. β and γ are unchanged.",
    "Jill’s α is an attack that slides in low and can cover a dash in or start a combo. Her team no longer gets the small heal.",
    "jill_assist"
+  ],
+  [
+   "sys",
+   "UX",
+   "Quicker Training Mode",
+   "Getting Training ready takes trips to the training menu: turning the hyper combo gauge to infinite, and setting up the 2P re-pick so a second player can play the other side.",
+   "Training starts with the hyper combo gauge on infinite, and a second player can join at Training's character select by pressing Start.",
+   "Player 2 presses Start on the second controller while player 1 is still picking their three characters, then picks their own team and plays side 2, like the training menu's 2P re-pick; otherwise side 2 is the training dummy as usual. The gauge can still be turned off in the training menu. Only Training mode changes. Unlike the other fixes, this one adds a little new code (about 220 bytes, in the game's free space).",
+   "quick_training"
   ]
  ],
  "mayhem": [
   [
-   "chr",
-   "Character",
+   "sys",
+   "Gameplay",
    "Magic ROM",
    "Make ROM part of any character's kit: the 8-way air dash, Magneto's dive kick on air down+LK, and longer hitstun on jumping MP and MK.",
    "Magneto is in the list, always checked: Magic ROM is his kit. Not affected (they already have an air dash): Blackheart, Dhalsim, Doom, Iron Man, SonSon, Spider-Man, Storm, Venom, War Machine.\n\nMagic ROM adds:\n- The 8-way air dash (the Air Dash feature's 8-way style). Chun-Li, Anakaris, Morrigan, Rogue, Tron and Omega Red trade their own forward-only air dash for it.\n- Air down+LK: Magneto's dive kick hit. It uses their jumping LK animation and hitbox, knocks an airborne opponent slightly downward instead of the usual air reel, and stuns for 14 frames (Akuma and Ken keep their jumping LK's 20).\n- Jumping MP and MK stun for 20 frames, like Magneto's (most were 16).\n\nCyclops, Zangief and Anakaris keep their own air down+LK. Charlie keeps his own down+LK animation and hitbox, with the Magic ROM hit.\n\n\"Recommended 32\" picks the first Magic ROM lineup, which left out Cable, Zangief, Juggernaut, Servbot, Strider, Hulk, Spiral, Sentinel and the six forward dashers.",
    "magic_rom"
   ],
   [
-   "chr",
-   "Character",
+   "sys",
+   "Gameplay",
    "Air Dash",
    "Give characters an air dash, in the style you pick for each: 8-way, Slow, Forward only, or Forward + back cancel. The two forward styles also take a speed.",
    "8-way: Storm, Magneto and Dhalsim's. Any of the 8 directions, fast.\nSlow: Iron Man, War Machine and Doom's. Any of the 8 directions, slower and longer.\nForward only: the dash always goes forward, whatever direction is held, like Chun-Li's and Rogue's.\nForward + back cancel: Omega Red's dash. A short pause in the air (10 frames), then a level dash forward that slows down; pressing back ends it.\n\nForward speed: each character also has a speed menu for the two forward styles, with the game's own speeds to pick from (800 Omega Red and Tron, 950 Chun-Li, Anakaris and Rogue, 1000 Iron Man, War Machine and Doom, 1250 Storm, Magneto and Dhalsim), 1500, or Custom for any number from 300 to 3000. \"Style's own\" keeps 1250 for Forward only and 800 for Forward + back cancel.\n\nIn the expanded row, each character has a style menu and a speed menu, and the buttons beside \"Style for everyone\" set every character to one style.\n\nThe twelve characters with an air dash of their own start on the style theirs already is, marked \"(own)\" in their menu: 8-way for Storm, Magneto and Dhalsim; Slow for Iron Man, War Machine and Doom; Forward only for Chun-Li, Anakaris, Morrigan, Rogue and Tron; Forward + back cancel for Omega Red. Left that way, they keep their own dash and aren't changed at all. Pick another style or a speed for one and they get ours instead: Storm on Slow dashes like Iron Man, Chun-Li on Forward only at 1500 dashes faster, and so on.\n\nNot affected (their own dash works differently): Blackheart, SonSon, Spider-Man, Venom.\n\n\"Recommended 32\" picks the same 32 characters as Magic ROM's Recommended button.\n\nStorm, Magneto, Dhalsim, Iron Man, War Machine and Doom keep their own dash animations. Everyone else's dash plays their jump animation, except Captain America's, which plays his shield's animations, since his flying shield uses the same ones.\n\nChun-Li, Anakaris, Morrigan, Rogue, Tron and Omega Red trade their own air dash for ours whenever they're changed (double-tapping forward still dashes). Zangief's air dash is checked before his other air moves, so his lariat (P+P) doesn't take the input.",
@@ -265,22 +274,14 @@
   [
    "sys",
    "Gameplay",
-   "Quicker Training Mode",
-   "Training starts with the hyper combo gauge on infinite, and a second player can join at Training's character select by pressing Start.",
-   "Training starts with the hyper combo gauge on infinite, so there's no trip to the training menu to turn it on (it can still be turned off there).\n\nPlayer 2 can join at Training's character select: press Start on the second controller while player 1 is still picking their own three characters. Player 2 then picks their own team with their own controller and plays side 2, the same as the training menu's 2P re-pick, and the match starts once both players are done. Otherwise side 2 is the training dummy as usual, and once player 1 has their three characters the dummy's team is theirs to pick.\n\nHandy for testing moves against a person without going through the training menu.",
-   "quick_training"
-  ],
-  [
-   "sys",
-   "Gameplay",
    "Custom Combo",
    "Street Fighter Alpha 3's Custom Combo. Half circle back + LP+HP spends one bar: for 10 seconds, shadows follow the character and repeat their hits and projectiles, and any normal or special that connects can be cancelled into another.",
    "Half circle back + LP+HP spends one bar. It starts like a hyper combo: the screen freezes and darkens and the portrait and flash play, and the character can act the moment the flash ends. Then for 10 seconds (600 frames) the character glows, and blue shadows follow them, repeating their moves: two, 8 and 16 frames behind, unless you change them.\n\nEvery hit or block the character lands with their own attacks lands again as each shadow catches up, so with two shadows one hit becomes three. Shadow hits do damage, push back and count toward the combo and the infinite limit like any hit.\n\nProjectiles too: when the character throws one (a Hadouken, an optic blast), each shadow throws its own as it goes through the motion, from where that shadow is, and it hits like the character's. Captain America's and Ruby Heart's are the exception: their shadows don't throw them. Assists still hit once, as usual.\n\nDuring Custom Combo, any normal or special that hits or is blocked can be cancelled into another normal or special, just by attacking or doing a special's command. The usual chain rules come first: a button the current normal can chain into chains as usual (jab, then jab again gives the medium), and only other buttons cancel. Starting a hyper combo ends Custom Combo at once, shadows and all. A cancel never becomes a dash: pressing both punches together gives the heavy punch instead, and a double tap made during the move is forgotten.\n\nIt can be started from standing, walking, crouching, jumping, dashing, super jumping or flying, but not while being hit or blocking.\n\nZangief, Doom and M. Bison start it with back, down, down-back + LP+HP instead: Doom's and Bison's hyper combos are half circle back + LP+HP, and Zangief's 360 hyper passes through it.\n\nIn the expanded row, pick the characters who get Custom Combo. Each has three menus: how many shadows (none to 3), how many frames apart they are (4 to 16; 1 to 30 with the build command), and whether their hits cancel automatically. \"No auto cancel\" keeps only the shadows and the glow for that character, with the game's own chains and cancels. The \"For everyone\" menus set one for all.",
    "custom_combo"
   ],
   [
-   "chr",
-   "Character",
+   "sys",
+   "Gameplay",
    "Extended ground combos for any character",
    "Pick any characters whose attacks never count more than an air attack toward the infinite limit, so their ground combos can run much longer before the dizzy.",
    "Normally light and medium ground attacks count two to four times as much as air attacks, so ground combos spin the opponent out much sooner than air combos. For the characters you pick, every attack that counts more than an air normal is lowered to an air normal's count: standing and crouching normals, and the few specials and other moves that count extra. Moves that don't count at all (most specials and hypers) still don't. Ground combos can run much longer before the dizzy.\n\nIt's the every-character version of \"Extended ground combos for characters with standing attack infinites\" from New Age of Patches, which does this for the ground normals of Wolverine, Rogue, Spiral and Silver Samurai only. The two can't be combined: checking one unchecks the other, and the characters you pick here replace that patch's four.",
@@ -295,20 +296,52 @@
    "tac"
   ],
   [
-   "chr",
-   "Character",
+   "sys",
+   "Gameplay",
    "Extra Jump",
    "Give the characters you pick a double jump, or a triple jump: press up again in the air to jump again, from wherever they are.",
    "It works out of a normal jump, a super jump (the extra jump stays a super jump) or an air normal once it has finished. Each extra jump is a fresh jump, so the character's air normals and air specials can be used again. Landing gives the jumps back.\n\nPick the characters, and for each one Double (2 jumps in all) or Triple (3).\n\nSome characters already jump in the air: Psylocke and Chun-Li triple jump; Strider, Cyclops, Captain America, Marrow, Roll, B.B. Hood and Cammy double jump. Picking one of them with the jumps they already have changes nothing. Picking another count replaces their own air jump with this one, so Chun-Li on Double has a double jump and Cyclops on Triple a triple.",
    "extra_jump"
   ],
   [
-   "chr",
-   "Character",
+   "sys",
+   "Gameplay",
    "Wall Jump",
    "Give the characters you pick a wall jump: jump toward the edge of the screen, then press away from the wall to kick off it, as Chun-Li, Marrow and Strider do.",
    "A wall jump gives back Extra Jump's jumps, so a double-jump character can jump again after it.\n\nStrider, Wolverine, Spider-Man, Marrow, Chun-Li, Mega Man, Felicia, Sabretooth and Bone Wolverine wall jump in the original game: they're in the list, always checked.",
    "wall_jump"
+  ],
+  [
+   "sys",
+   "Gameplay",
+   "Armor",
+   "Give the characters you pick armour, in one of two styles: Super Armor (the default), like Juggernaut, Hulk and Sentinel get from some of their moves, or Hyper Armor, like Mecha Zangief's.",
+   "Pick the style on the row; it applies to every character you pick (a build has one style or the other).\n\nSuper Armor (the default): on the ground, a hit doesn't stagger the character: they shake, take the damage and a little push back, and carry on with what they were doing. The hits taken add up, and the hit that reaches the armour's limit gets through as usual, and so does the rest of that combo. The count starts again once the character is free, or after a pause in the hits. In the air, in hitstun or dizzy there is no armour.\n\nHyper Armor: no hit staggers the character, on the ground, in the air or in the middle of a move: they take the damage and carry on. They can still be knocked out, and they can still block and be thrown.\n\nEither way it works for the point character only, not for a partner called in as an assist.",
+   "super_armor"
+  ],
+  [
+   "sys",
+   "Gameplay",
+   "True Reversals",
+   "A special move or hyper combo done while getting up comes out on the first frame the character can act, as a reversal does in Street Fighter.",
+   "In the original game a special or hyper can't be done while the character gets up, and a button pressed then is lost, so it had to be pressed on exactly the first free frame.\n\nNow do the motion and press the button in the last frames of the get-up, or of the roll of a quick recovery (the button counts for 10 frames), and the move starts as the get-up ends. Only the attack buttons are buffered, not the assist buttons or Start.",
+   "true_reversal"
+  ],
+  [
+   "sys",
+   "Gameplay",
+   "Dramatic Battle (beta)",
+   "Marvel vs. Capcom's Dramatic Battle. Quarter circle back + an assist button spends a bar: that partner jumps in and fights beside the point character, both copying your inputs, for 10 seconds.",
+   "Quarter circle back + assist 1 brings in the first partner, + assist 2 the second, for 1 bar. Both assist buttons together bring in both partners for 3 bars.\n\nFor 10 seconds (600 frames) the partners fight beside the point character, all playing from your controller: they walk, jump, block, attack, and do their special moves and hyper combos at the same time. While it lasts the background flashes as it does after Black Hayato's hyper combo, and the side's hyper combos cost no meter. Delayed hyper combos don't work then.\n\nWhen the time is up, the partner you called stays in as the point character and the others hop out, as from a tag (with both buttons, the first partner stays in). It ends at once if the point character is knocked out or the round ends; a partner knocked out during it leaves the fight as an assist does.\n\nIt can be started on the ground or in the air, whenever a special move could be, with both partners free (alive and not on screen as an assist). For people only, not the computer.\n\nBeta: still being tested.",
+   "dramatic"
+  ],
+  [
+   "chr",
+   "Character",
+   "Silver Samurai: Teleport",
+   "A new special move for Silver Samurai while his lightning element (Toki-Rai) is on: forward, down, down-forward + a kick. Like Spiral's teleport, he fades out with the poses of his unused Bushin move and comes back where the buttons you hold say.",
+   "Only while his lightning element is on (after Toki-Rai, quarter circle back + a punch). Forward, down, down-forward + LK or HK, on the ground or once per jump in the air. He fades out, is gone for a moment (he can't be hit or thrown then) and fades back in where the buttons you're holding as he comes back say, as Spiral's teleport does:\n\nHeld | Where\nnothing | over the opponent's head\nLP | above, to the opponent's left\nHP | above, to the opponent's right\nLK | on the ground, to the opponent's left\nHK | on the ground, to the opponent's right\n\nHe faces the opponent. After the pose he stands, or falls if he is in the air. Like any special it can be cancelled into a hyper combo.",
+   "samurai_teleport"
   ]
  ],
  "rosters": {
@@ -4826,6 +4859,362 @@
      "Already wall jumps in the original game"
     ]
    ]
+  },
+  "super_armor": {
+   "chars": [
+    [
+     "akuma",
+     "Akuma"
+    ],
+    [
+     "amingo",
+     "Amingo"
+    ],
+    [
+     "anakaris",
+     "Anakaris"
+    ],
+    [
+     "bb_hood",
+     "B.B. Hood"
+    ],
+    [
+     "blackheart",
+     "Blackheart"
+    ],
+    [
+     "bone_wolverine",
+     "Bone Wolverine"
+    ],
+    [
+     "cable",
+     "Cable"
+    ],
+    [
+     "cammy",
+     "Cammy"
+    ],
+    [
+     "captain_america",
+     "Captain America"
+    ],
+    [
+     "captain_commando",
+     "Captain Commando"
+    ],
+    [
+     "charlie",
+     "Charlie"
+    ],
+    [
+     "chun_li",
+     "Chun-Li"
+    ],
+    [
+     "colossus",
+     "Colossus"
+    ],
+    [
+     "cyclops",
+     "Cyclops"
+    ],
+    [
+     "dan",
+     "Dan"
+    ],
+    [
+     "dhalsim",
+     "Dhalsim"
+    ],
+    [
+     "doom",
+     "Doom"
+    ],
+    [
+     "felicia",
+     "Felicia"
+    ],
+    [
+     "gambit",
+     "Gambit"
+    ],
+    [
+     "guile",
+     "Guile"
+    ],
+    [
+     "hayato",
+     "Hayato"
+    ],
+    [
+     "hulk",
+     "Hulk"
+    ],
+    [
+     "iceman",
+     "Iceman"
+    ],
+    [
+     "iron_man",
+     "Iron Man"
+    ],
+    [
+     "jill",
+     "Jill"
+    ],
+    [
+     "jin",
+     "Jin"
+    ],
+    [
+     "juggernaut",
+     "Juggernaut"
+    ],
+    [
+     "ken",
+     "Ken"
+    ],
+    [
+     "m_bison",
+     "M. Bison"
+    ],
+    [
+     "magneto",
+     "Magneto"
+    ],
+    [
+     "marrow",
+     "Marrow"
+    ],
+    [
+     "mega_man",
+     "Mega Man"
+    ],
+    [
+     "morrigan",
+     "Morrigan"
+    ],
+    [
+     "omega_red",
+     "Omega Red"
+    ],
+    [
+     "psylocke",
+     "Psylocke"
+    ],
+    [
+     "rogue",
+     "Rogue"
+    ],
+    [
+     "roll",
+     "Roll"
+    ],
+    [
+     "ruby_heart",
+     "Ruby Heart"
+    ],
+    [
+     "ryu",
+     "Ryu"
+    ],
+    [
+     "sabretooth",
+     "Sabretooth"
+    ],
+    [
+     "sakura",
+     "Sakura"
+    ],
+    [
+     "sentinel",
+     "Sentinel"
+    ],
+    [
+     "servbot",
+     "Servbot"
+    ],
+    [
+     "shuma_gorath",
+     "Shuma-Gorath"
+    ],
+    [
+     "silver_samurai",
+     "Silver Samurai"
+    ],
+    [
+     "sonson",
+     "SonSon"
+    ],
+    [
+     "spider_man",
+     "Spider-Man"
+    ],
+    [
+     "spiral",
+     "Spiral"
+    ],
+    [
+     "storm",
+     "Storm"
+    ],
+    [
+     "strider",
+     "Strider"
+    ],
+    [
+     "thanos",
+     "Thanos"
+    ],
+    [
+     "tron",
+     "Tron"
+    ],
+    [
+     "venom",
+     "Venom"
+    ],
+    [
+     "war_machine",
+     "War Machine"
+    ],
+    [
+     "wolverine",
+     "Wolverine"
+    ],
+    [
+     "zangief",
+     "Zangief"
+    ]
+   ],
+   "orig": [
+    "ryu",
+    "zangief",
+    "guile",
+    "morrigan",
+    "anakaris",
+    "strider",
+    "cyclops",
+    "wolverine",
+    "psylocke",
+    "iceman",
+    "rogue",
+    "captain_america",
+    "spider_man",
+    "hulk",
+    "venom",
+    "doom",
+    "tron",
+    "jill",
+    "hayato",
+    "ruby_heart",
+    "sonson",
+    "amingo",
+    "marrow",
+    "cable",
+    "chun_li",
+    "mega_man",
+    "roll",
+    "akuma",
+    "bb_hood",
+    "felicia",
+    "charlie",
+    "sakura",
+    "dan",
+    "cammy",
+    "dhalsim",
+    "m_bison",
+    "ken",
+    "gambit",
+    "juggernaut",
+    "storm",
+    "sabretooth",
+    "magneto",
+    "shuma_gorath",
+    "war_machine",
+    "silver_samurai",
+    "omega_red",
+    "spiral",
+    "colossus",
+    "iron_man",
+    "sentinel",
+    "blackheart",
+    "thanos",
+    "jin",
+    "captain_commando",
+    "bone_wolverine",
+    "servbot"
+   ],
+   "all": null,
+   "rec": null,
+   "default": [
+    "ryu",
+    "zangief",
+    "guile",
+    "morrigan",
+    "anakaris",
+    "strider",
+    "cyclops",
+    "wolverine",
+    "psylocke",
+    "iceman",
+    "rogue",
+    "captain_america",
+    "spider_man",
+    "hulk",
+    "venom",
+    "doom",
+    "tron",
+    "jill",
+    "hayato",
+    "ruby_heart",
+    "sonson",
+    "amingo",
+    "marrow",
+    "cable",
+    "chun_li",
+    "mega_man",
+    "roll",
+    "akuma",
+    "bb_hood",
+    "felicia",
+    "charlie",
+    "sakura",
+    "dan",
+    "cammy",
+    "dhalsim",
+    "m_bison",
+    "ken",
+    "gambit",
+    "juggernaut",
+    "storm",
+    "sabretooth",
+    "magneto",
+    "shuma_gorath",
+    "war_machine",
+    "silver_samurai",
+    "omega_red",
+    "spiral",
+    "colossus",
+    "iron_man",
+    "sentinel",
+    "blackheart",
+    "thanos",
+    "jin",
+    "captain_commando",
+    "bone_wolverine",
+    "servbot"
+   ],
+   "kinds": [
+    [
+     "super_armor",
+     "Super Armor"
+    ],
+    [
+     "hyper_armor",
+     "Hyper Armor"
+    ]
+   ]
   }
  },
  "conflicts": {
@@ -5594,6 +5983,232 @@
   ],
   "ground_combos.servbot": [
    "ground_normal_weights"
+  ],
+  "super_armor.only": [
+   "hyper_armor.akuma",
+   "hyper_armor.amingo",
+   "hyper_armor.anakaris",
+   "hyper_armor.bb_hood",
+   "hyper_armor.blackheart",
+   "hyper_armor.bone_wolverine",
+   "hyper_armor.cable",
+   "hyper_armor.cammy",
+   "hyper_armor.captain_america",
+   "hyper_armor.captain_commando",
+   "hyper_armor.charlie",
+   "hyper_armor.chun_li",
+   "hyper_armor.colossus",
+   "hyper_armor.cyclops",
+   "hyper_armor.dan",
+   "hyper_armor.dhalsim",
+   "hyper_armor.doom",
+   "hyper_armor.felicia",
+   "hyper_armor.gambit",
+   "hyper_armor.guile",
+   "hyper_armor.hayato",
+   "hyper_armor.hulk",
+   "hyper_armor.iceman",
+   "hyper_armor.iron_man",
+   "hyper_armor.jill",
+   "hyper_armor.jin",
+   "hyper_armor.juggernaut",
+   "hyper_armor.ken",
+   "hyper_armor.m_bison",
+   "hyper_armor.magneto",
+   "hyper_armor.marrow",
+   "hyper_armor.mega_man",
+   "hyper_armor.morrigan",
+   "hyper_armor.omega_red",
+   "hyper_armor.psylocke",
+   "hyper_armor.rogue",
+   "hyper_armor.roll",
+   "hyper_armor.ruby_heart",
+   "hyper_armor.ryu",
+   "hyper_armor.sabretooth",
+   "hyper_armor.sakura",
+   "hyper_armor.sentinel",
+   "hyper_armor.servbot",
+   "hyper_armor.shuma_gorath",
+   "hyper_armor.silver_samurai",
+   "hyper_armor.sonson",
+   "hyper_armor.spider_man",
+   "hyper_armor.spiral",
+   "hyper_armor.storm",
+   "hyper_armor.strider",
+   "hyper_armor.thanos",
+   "hyper_armor.tron",
+   "hyper_armor.venom",
+   "hyper_armor.war_machine",
+   "hyper_armor.wolverine",
+   "hyper_armor.zangief"
+  ],
+  "hyper_armor.ryu": [
+   "super_armor.only"
+  ],
+  "hyper_armor.zangief": [
+   "super_armor.only"
+  ],
+  "hyper_armor.guile": [
+   "super_armor.only"
+  ],
+  "hyper_armor.morrigan": [
+   "super_armor.only"
+  ],
+  "hyper_armor.anakaris": [
+   "super_armor.only"
+  ],
+  "hyper_armor.strider": [
+   "super_armor.only"
+  ],
+  "hyper_armor.cyclops": [
+   "super_armor.only"
+  ],
+  "hyper_armor.wolverine": [
+   "super_armor.only"
+  ],
+  "hyper_armor.psylocke": [
+   "super_armor.only"
+  ],
+  "hyper_armor.iceman": [
+   "super_armor.only"
+  ],
+  "hyper_armor.rogue": [
+   "super_armor.only"
+  ],
+  "hyper_armor.captain_america": [
+   "super_armor.only"
+  ],
+  "hyper_armor.spider_man": [
+   "super_armor.only"
+  ],
+  "hyper_armor.hulk": [
+   "super_armor.only"
+  ],
+  "hyper_armor.venom": [
+   "super_armor.only"
+  ],
+  "hyper_armor.doom": [
+   "super_armor.only"
+  ],
+  "hyper_armor.tron": [
+   "super_armor.only"
+  ],
+  "hyper_armor.jill": [
+   "super_armor.only"
+  ],
+  "hyper_armor.hayato": [
+   "super_armor.only"
+  ],
+  "hyper_armor.ruby_heart": [
+   "super_armor.only"
+  ],
+  "hyper_armor.sonson": [
+   "super_armor.only"
+  ],
+  "hyper_armor.amingo": [
+   "super_armor.only"
+  ],
+  "hyper_armor.marrow": [
+   "super_armor.only"
+  ],
+  "hyper_armor.cable": [
+   "super_armor.only"
+  ],
+  "hyper_armor.chun_li": [
+   "super_armor.only"
+  ],
+  "hyper_armor.mega_man": [
+   "super_armor.only"
+  ],
+  "hyper_armor.roll": [
+   "super_armor.only"
+  ],
+  "hyper_armor.akuma": [
+   "super_armor.only"
+  ],
+  "hyper_armor.bb_hood": [
+   "super_armor.only"
+  ],
+  "hyper_armor.felicia": [
+   "super_armor.only"
+  ],
+  "hyper_armor.charlie": [
+   "super_armor.only"
+  ],
+  "hyper_armor.sakura": [
+   "super_armor.only"
+  ],
+  "hyper_armor.dan": [
+   "super_armor.only"
+  ],
+  "hyper_armor.cammy": [
+   "super_armor.only"
+  ],
+  "hyper_armor.dhalsim": [
+   "super_armor.only"
+  ],
+  "hyper_armor.m_bison": [
+   "super_armor.only"
+  ],
+  "hyper_armor.ken": [
+   "super_armor.only"
+  ],
+  "hyper_armor.gambit": [
+   "super_armor.only"
+  ],
+  "hyper_armor.juggernaut": [
+   "super_armor.only"
+  ],
+  "hyper_armor.storm": [
+   "super_armor.only"
+  ],
+  "hyper_armor.sabretooth": [
+   "super_armor.only"
+  ],
+  "hyper_armor.magneto": [
+   "super_armor.only"
+  ],
+  "hyper_armor.shuma_gorath": [
+   "super_armor.only"
+  ],
+  "hyper_armor.war_machine": [
+   "super_armor.only"
+  ],
+  "hyper_armor.silver_samurai": [
+   "super_armor.only"
+  ],
+  "hyper_armor.omega_red": [
+   "super_armor.only"
+  ],
+  "hyper_armor.spiral": [
+   "super_armor.only"
+  ],
+  "hyper_armor.colossus": [
+   "super_armor.only"
+  ],
+  "hyper_armor.iron_man": [
+   "super_armor.only"
+  ],
+  "hyper_armor.sentinel": [
+   "super_armor.only"
+  ],
+  "hyper_armor.blackheart": [
+   "super_armor.only"
+  ],
+  "hyper_armor.thanos": [
+   "super_armor.only"
+  ],
+  "hyper_armor.jin": [
+   "super_armor.only"
+  ],
+  "hyper_armor.captain_commando": [
+   "super_armor.only"
+  ],
+  "hyper_armor.bone_wolverine": [
+   "super_armor.only"
+  ],
+  "hyper_armor.servbot": [
+   "super_armor.only"
   ]
  },
  "generated": {

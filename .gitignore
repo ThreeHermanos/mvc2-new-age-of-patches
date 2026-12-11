@@ -27,6 +27,7 @@ patches/air_dash_slow/
 patches/custom_combo/
 patches/extra_jump/
 patches/flight/
+patches/hyper_armor/
 patches/ground_combos/
 patches/infinite_air/
 patches/magic_rom/
@@ -34,9 +35,11 @@ patches/parry/
 patches/shadow_projectiles/
 patches/short_jump/
 patches/speed_up/
+patches/super_armor/
 patches/universal_cancel/
 patches/wall_jump/
 patches/air_dash.patch
+patches/armor.patch
 patches/custom_combo.patch
 patches/custom_combo_draw.patch
 patches/custom_combo_hits.patch
@@ -47,12 +50,15 @@ patches/infinite_air.patch
 patches/magic_rom.patch
 patches/parry.patch
 patches/quick_training.patch
+patches/samurai_teleport.patch
+patches/dramatic.patch
 patches/shadow_projectiles.patch
 patches/short_jump.patch
 patches/speed_up.patch
 patches/speed_up_ground_only.patch
 patches/speed_up_pause.patch
 patches/tac.patch
+patches/true_reversal.patch
 patches/universal_cancel.patch
 patches/universal_cancel_pp.patch
 patches/wall_jump.patch
@@ -79,4 +85,17 @@ Thumbs.db
 
 # Executable release (tools/release.py)
 dist/
+
+# The website folder tools/build_site.py writes (it holds the sprites from your disc)
+site/
 *.spec
+
+# Deploying the website (the bucket, the CloudFront distribution, credentials) stays on your
+# own computer, out of this public repo: the publish script lives in a folder of its own
+/publish*.py
+/deploy*
+.env
+.env.*
+.aws/
+*.pem
+credentials*

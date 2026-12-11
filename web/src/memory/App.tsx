@@ -2,9 +2,9 @@
    page's state: #overview, #char+1A1 (a struct byte), #addr-8C268521 (a place on the RAM bar),
    #row-8C14EA7C (a row of a table). Following a link keeps your place (scroll and RAM view), so
    Back returns to it. */
-import { isValidElement, useCallback, useEffect, useRef, useState, type ReactNode } from 'react';
+import { useCallback, useEffect, useRef, useState, type ReactNode } from 'react';
 import { flushSync } from 'react-dom';
-import { SiteNav, siteHref } from '../site';
+import { SiteTitle, siteHref } from '../site';
 import { Linked } from './Linked';
 import { RamBar, type RamHandle } from './RamBar';
 import { ACT, ACTN, BITS, CAT, DAT, DN, F, FILES, FRAME, GB, GRPS, GS, HIT, INS, NAMES, REG, T } from './data';
@@ -21,13 +21,6 @@ const Legend = ({ hide }: { hide: boolean }) => <div className={'legend' + (hide
 
 /** search: a row shows when its text has the query in it */
 const has = (q: string, ...parts: (string | number | undefined)[]) => !q || parts.join(' ').toLowerCase().includes(q.replace(/^0x/, ''));
-
-const textOf = (n: ReactNode): string => typeof n === 'string' || typeof n === 'number' ? String(n)
-  : Array.isArray(n) ? n.map(textOf).join('') : isValidElement<{ children?: ReactNode }>(n) ? textOf(n.props.children) : '';
-/** a card that hides when the search isn't in its text */
-function Card({ q, children }: { q: string; children: ReactNode }) {
-  return <div className={'card' + (has(q, textOf(children)) ? '' : ' hide')}><Linked>{children}</Linked></div>;
-}
 
 function flash(el: Element | null) {
   if (!el) return;
@@ -152,9 +145,8 @@ export function App() {
   const rowCls = (show: boolean) => show ? undefined : 'hide';
 
   return <>
-    <SiteNav current="memory" />
     <header>
-      <h1>MvC2 (Dreamcast, USA) memory map</h1>
+      <SiteTitle current="memory">MvC2 (Dreamcast, USA) memory map</SiteTitle>
       <div className="sub">What this project has worked out about the game's RAM: where things live, the 0x5A4-byte character struct, globals, code and tables in 1ST_READ.BIN, actions and inputs. Built from the notes in <code>tools/*.py</code> and <code>patches/*.patch</code> and the disassembly done for them. Fields marked <span className="conf">guess</span> are inferred and not yet confirmed; everything else is read from the code the patches touch. Addresses are the cached (P1) mirror the game uses, <code>0x8Cxxxxxx</code>.</div>
     </header>
     <nav id="nav" ref={navRef}>
@@ -168,7 +160,7 @@ export function App() {
 
       <section id="overview" className={on('overview')}>
         <h2>Main RAM, 16 MB (0x8C000000–0x8CFFFFFF)</h2>
-        <div className={'note' + (hideStatic ? ' hide' : '')}>Scroll the mouse wheel over the bar to zoom in and out, and drag it to move along. The closer you get, the more shows: regions, then blocks, then every known variable, table, routine and character struct field. Click anything for what it holds and its links. On a touch screen, pinch and drag.</div>
+        <div className={'note' + (hideStatic ? ' hide' : '')}>Scroll the mouse wheel over the bar to zoom in and out, and drag it to move along. The closer you get, the more shows: regions, then blocks, then every known variable, table, routine and character struct field, and at 1 KB or less a grid of every byte in view. Click anything for what it holds and its links. On a touch screen, pinch and drag.</div>
         <div className={'ramx' + (hideStatic ? ' hide' : '')} ref={ramxRef}>
           <RamBar ref={ram} selected={pick} onPick={setPick}
             onGo={a => { keepPlace(); location.hash = 'addr-' + hx(a, 8); }} />
@@ -284,15 +276,6 @@ export function App() {
         </div>
       </section>
 
-      <section id="sources" className={on('sources')}>
-        <h2>Sources</h2>
-        <p>Most of this page comes from this project's own work: disassembling 1ST_READ.BIN and the character code, recording RAM from Flycast (<code>tools/framerec.py</code>) and testing patches. These outside projects filled in a lot, and are credited here:</p>
-        <div className="cards">
-          <Card q={query}><b><a href="https://github.com/gibletto/mvc2-naomi-dc">gibletto/mvc2-naomi-dc</a></b><div>A byte-matching decompilation of the NAOMI (arcade) version. Field names and offsets of the character struct (<code>include/pl_work.h</code>), the hit record, frame box and box layouts (<code>include/pl_data.h</code>), the animation groups and act numbers (<code>include/pl_def.h</code>), and the special move names in the move viewer (<code>include/plXX_def.h</code>). Rows marked "NAOMI decomp" (drawn paler in the byte grid) come from it and haven't been checked on the Dreamcast one by one; the ones this project uses all match. The descriptions here are our own. Its globals live at other addresses on the Dreamcast, so they aren't listed. AGPL-3.0.</div></Card>
-          <Card q={query}><b><a href="https://github.com/t3chnicallyinclined/mvc2-skin-studio">mvc2-skin-studio</a></b><div>Worked out the LZSS compression of the sprite pixels and the sprite record layout first. MIT.</div></Card>
-          <Card q={query}><b><a href="https://github.com/devin-thomas/mvc2-dc">devin-thomas/mvc2-dc</a></b><div>A Dreamcast decompilation project, at an early stage. Its memory map confirms the overall layout (1ST_READ.BIN at 0x8C010000, its data from about 0x8C140000). MIT.</div></Card>
-        </div>
-      </section>
     </Linked></main>
   </>;
 }

@@ -1,5 +1,7 @@
 /* The RAM explorer: one bar over all 16 MB. Wheel to zoom, drag to move, pinch on a touch
-   screen; click an item to pick it, double-click to zoom to it. The bar redraws on every frame
+   screen; click an item to pick it, double-click to zoom to it. Zoomed in to GRID bytes or
+   less, a grid of the bytes in view (16 a row, as on the Struct tab) shows under the bar: each
+   byte coloured by the most specific thing known there; click one to pick it. The bar redraws on every frame
    of a drag or zoom, so it draws itself (like a canvas) rather than through React. */
 import { useEffect, useImperativeHandle, useRef, type Ref } from 'react';
 import { IT, RAM_HI, RAM_LO, col, fmtSize, hx, type Item } from './items';
@@ -15,6 +17,8 @@ export interface RamHandle {
 }
 
 const ROW = 26;
+/** the most bytes the byte grid shows */
+export const GRID = 0x400;
 const esc = (s: string) => s.replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]!);
 
 export function RamBar({ selected, onPick, onGo, ref }: {
@@ -22,7 +26,7 @@ export function RamBar({ selected, onPick, onGo, ref }: {
 }) {
   const barRef = useRef<HTMLDivElement>(null), axisRef = useRef<HTMLDivElement>(null);
   const rangeRef = useRef<HTMLSpanElement>(null), tipRef = useRef<HTMLDivElement>(null);
-  const goRef = useRef<HTMLInputElement>(null);
+  const goRef = useRef<HTMLInputElement>(null), gridRef = useRef<HTMLDivElement>(null);
   const v = useRef({ lo: RAM_LO, hi: RAM_HI, raf: 0, anim: 0, sel: selected });
   const pickRef = useRef(onPick); pickRef.current = onPick;
 
@@ -54,7 +58,35 @@ export function RamBar({ selected, onPick, onGo, ref }: {
       let a = Math.ceil(lo / step) * step, ax = '';
       for (; a <= hi; a += step) { const x = (a - lo) * sc; ax += `<i style="left:${x}px"></i>` + (x > 32 && x < W - 32 ? `<span style="left:${x}px">${hx(a, 8)}</span>` : ''); }
       axis.innerHTML = ax;
+      grid(lo, hi);
       if (rangeRef.current) rangeRef.current.textContent = `${hx(Math.floor(lo), 8)}–${hx(Math.ceil(hi) - 1, 8)} · ${fmtSize(Math.round(hi - lo))}`;
+    };
+    // the byte grid: rows of 16 over the bytes in view, each byte the deepest item on it (a
+    // routine's or table's marker over the range it sits in)
+    let gridKey = '';
+    const grid = (lo: number, hi: number) => {
+      const g = gridRef.current; if (!g) return;
+      if (hi - lo > GRID) { if (gridKey) { g.innerHTML = ''; g.classList.remove('on'); gridKey = ''; } return; }
+      const a0 = Math.floor(lo / 16) * 16, a1 = Math.ceil(hi / 16) * 16, sel = v.current.sel;
+      const key = a0 + ':' + a1 + ':' + (sel ? sel.i : -1); if (key === gridKey) return; gridKey = key;
+      const own: (typeof IT[number] | null)[] = new Array(a1 - a0).fill(null);
+      const better = (x: typeof IT[number], y: typeof IT[number] | null) => !y || (x.mk ? 1 : 0) > (y.mk ? 1 : 0)
+        || ((x.mk ? 1 : 0) === (y.mk ? 1 : 0) && (x.d > y.d || (x.d === y.d && x.b - x.a < y.b - y.a)));
+      for (const x of IT) {
+        if (x.b <= a0 || x.a >= a1) continue;
+        for (let o = Math.max(x.a, a0); o < Math.min(x.b, a1); o++) if (better(x, own[o - a0])) own[o - a0] = x;
+      }
+      let h = '<div></div>' + Array.from({ length: 16 }, (_, k) => `<div class="hd">${hx(k, 1)}</div>`).join('');
+      for (let r = a0; r < a1; r += 16) {
+        h += `<div class="rh">${hx(r, 8)}</div>`;
+        for (let o = r; o < r + 16; o++) {
+          const x = own[o - a0], out = o < lo || o >= hi, on = sel && o >= sel.a && o < sel.b;
+          h += x ? `<div class="b k${x.dc ? ' dc' : ''}${on ? ' sel' : ''}${out ? ' out' : ''}" data-i="${x.i}" style="background:${col(x.c)}" title="${hx(o, 8)}: ${esc(x.n)}${x.b - x.a > 1 ? ` (${hx(x.a, 8)}–${hx(x.b - 1, 8)})` : ''}"></div>`
+            : `<div class="b${out ? ' out' : ''}" title="${hx(o, 8)}: nothing known"></div>`;
+        }
+      }
+      g.innerHTML = `<div class="sub">Each byte from ${hx(a0, 8)} to ${hx(a1 - 1, 8)}: click one for what it is.</div><div class="bytes">${h}</div>`;
+      g.classList.add('on');
     };
     const draw = () => { const s = v.current; if (!s.raf) s.raf = requestAnimationFrame(render); };
     const setView = (a: number, b: number) => {
@@ -131,6 +163,9 @@ export function RamBar({ selected, onPick, onGo, ref }: {
     };
     const leave = () => { tip.style.display = 'none'; };
     const dbl = (e: MouseEvent) => { const x = itemOf(e.target); if (x) c.focus(x); };
+    const g = gridRef.current!;
+    const gridClick = (e: MouseEvent) => { const i = (e.target as HTMLElement).dataset?.i; if (i != null) pickRef.current(IT[+i]); };
+    g.addEventListener('click', gridClick);
     bar.addEventListener('wheel', wheel, { passive: false });
     bar.addEventListener('pointerdown', down); bar.addEventListener('pointermove', move);
     bar.addEventListener('pointerup', up); bar.addEventListener('pointercancel', up);
@@ -141,6 +176,7 @@ export function RamBar({ selected, onPick, onGo, ref }: {
       bar.removeEventListener('wheel', wheel); bar.removeEventListener('pointerdown', down); bar.removeEventListener('pointermove', move);
       bar.removeEventListener('pointerup', up); bar.removeEventListener('pointercancel', up);
       bar.removeEventListener('pointerleave', leave); bar.removeEventListener('dblclick', dbl);
+      g.removeEventListener('click', gridClick);
       removeEventListener('resize', c.draw); cancelAnimationFrame(s.raf); cancelAnimationFrame(s.anim); s.raf = 0;
     };
   }, []);
@@ -159,6 +195,7 @@ export function RamBar({ selected, onPick, onGo, ref }: {
     </div>
     <div className="rambar" ref={barRef} />
     <div className="ramaxis" ref={axisRef} />
+    <div className="ramgrid" ref={gridRef} />
     <div className="tip" ref={tipRef} />
   </>;
 }

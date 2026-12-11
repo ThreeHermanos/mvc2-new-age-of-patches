@@ -3,7 +3,7 @@
    (fixed) or can't take it (off) are listed locked, with the reason as a tooltip. */
 import { R, type CharSetting } from '../data';
 import { useApp } from '../ctx';
-import { csOk, csv, rSync, add, fromSel, styOf } from '../model';
+import { csOk, csv, rSync, add, fromSel, styOf, kindOf } from '../model';
 
 /** "Custom…" asks for a whole number in the setting's range; null: cancelled or not allowed */
 const askCustom = (cs: CharSetting, was: string): string | null => {
@@ -48,6 +48,12 @@ export function Roster({ f }: { f: string }) {
   ].sort((a, b) => a[1].localeCompare(b[1]));
 
   return <div className={'roster' + (r.styles ? ' sty' : '') + (r.csets ? ' cs' : '') + (many ? ' cs1' : '')}>
+    {r.kinds && <div className="rkind" role="radiogroup" aria-label="Style">
+      <span>Style:</span>
+      {r.kinds.map(([, t], k) => <label key={k} className={kindOf(s, f) === k ? 'on' : undefined}>
+        <input type="radio" name={`${f}-kind`} checked={kindOf(s, f) === k} onChange={() => act(d => { d.rkind[f] = k; })} />
+        <span>{t}</span></label>)}
+    </div>}
     <div className="rhd">
       <span className="rcount">{rosterCount(f, picked, false)}</span>
       <span className="rset">
