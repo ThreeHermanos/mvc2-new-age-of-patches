@@ -40,9 +40,20 @@ This patch:
     Dropped: when the character's Custom Combo ends (a hyper ends it), it is out
     of play, the round is over, the history no longer holds that frame, or the
     character wasn't visible then.
+ 3. Mark. After their first frames, each object the shadow's call took from the
+    free list (up to CHAIN, and any those took in their first frame) gets the
+    shadow's number k (1 the nearest) in its byte +MARK. The allocator (work_get
+    0x8C044F12) clears the whole object (0x1D0 bytes) each time it hands one out,
+    so the character's own projectiles and every other object read 0 there. +0x114
+    to +0x12B is a field the game never uses (unk_114 in the decompilation, which
+    rebuilds 1ST_READ.BIN byte for byte; no code on the disc, 1ST_READ.BIN or any
+    S_PLxxA.BIN, loads 0x115-0x117 as an offset). tools/custom_combo_hits.py reads
+    it when the projectile hits: shadow k's damage is scaled as its body hits are.
+    An object a projectile makes later in its flight isn't marked (full damage).
 
-The projectile's owner stays the character: its hits are the character's (damage
-scaling, meter, the combo counter). Only the character's own body hits are
+The projectile's owner stays the character: its hits are the character's (the
+combo's damage scaling, meter, the combo counter), with the shadow's own damage
+scaling on top (step 3). Only the character's own body hits are
 replayed by tools/custom_combo_hits.py, so a projectile's hit isn't doubled.
 
 Characters: find_creators() picks each Custom Combo character's projectile
@@ -85,6 +96,7 @@ ALLOC = 0x8C044F12             # the object allocator
 FREE = 0x8C287A54              # -> the first free object; +8 the next
 REGISTER = 0x8C045748          # an object enters its side's list of what can hit
 CHAIN = 4                      # objects one call may make that get their first frame from the shadow
+MARK = 0x117                   # an object's byte: the shadow that threw it (custom_combo_hits reads it)
 ARGS = {'r4', 'r5', 'r6', 'r7', 'fr4', 'fr5'}   # what record keeps
 
 
@@ -506,9 +518,9 @@ def code_tick():
     a.w(0x000B)                # rts
     a.w(0x0009)                #  nop
 
-    # fire(r4 = a kept call): the owner as the shadow is now, the call again, the
-    # first frame of each object it made (up to CHAIN), the owner put back. Keeps
-    # r8-r14.
+    # fire(r4 = a kept call, r10 = which shadow): the owner as the shadow is now, the
+    # call again, the first frame of each object it made (up to CHAIN), the objects
+    # marked with the shadow, the owner put back. Keeps r8-r14.
     a.label('fire')
     a.w(0x4F22)                # sts.l pr,@-r15
     a.w(0x2FE6)                # mov.l r14,@-r15
@@ -601,6 +613,23 @@ def code_tick():
     a.w(0x4810)                # dt r8
     a.bf('first')
     a.label('back')
+    # Each object it took (and those took in their first frame): shadow k's (r10).
+    a.movl(1, 'FREE')          # mov.l FREE,r1
+    a.w(0x6C12)                # mov.l @r1,r12         the first one still free
+    a.w(0x69B3)                # mov r11,r9
+    a.w(0x7900 | ESIZE)        # add #ESIZE,r9
+    a.w(0xE800 | CHAIN)        # mov #CHAIN,r8
+    a.movw(0, 'KMARK')         # mov.w MARK,r0
+    a.label('mark')
+    a.w(0x6496)                # mov.l @r9+,r4
+    a.w(0x2448)                # tst r4,r4
+    a.bt('marked')             # the list ended
+    a.w(0x34C0)                # cmp/eq r12,r4
+    a.bt('marked')             # not taken
+    a.w(0x04A4)                # mov.b r10,@(r0,r4)    the shadow that threw it
+    a.w(0x4810)                # dt r8
+    a.bf('mark')
+    a.label('marked')
     a.w(0x62B3)                # mov r11,r2
     for off, n in RANGES:      # the owner's own fields back
         if off < 0x80:
@@ -625,6 +654,7 @@ def code_tick():
     a.w(0x0009)                #  nop
     a.word('KRINGB', RINGB)
     a.word('KSTRIDE', STRIDE)
+    a.word('KMARK', MARK)
     for off, _ in RANGES:
         if off >= 0x80:
             a.word(f'K{off:X}', off)
