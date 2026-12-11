@@ -1,6 +1,7 @@
 /* What the memory map draws, worked out once from data.ts: every known place in RAM as an item
    with its range, the struct's byte owners, and the lookups the links use. */
-import { CAT, F, DN, G, T, FN, ACT, ACTN, REG, WORK, CAVES } from './data';
+import { CAT, F, DN, G, T, FN, ACT, ACTN, REG, WORK, PTS } from './data';
+import { MODS, DSYM, PATCHED, CAVEX } from './dcmap';
 
 export const hx = (n: number, w: number) => n.toString(16).toUpperCase().padStart(w, '0');
 export const col = (c: string) => `var(${CAT[c][1]})`;
@@ -46,7 +47,15 @@ export const IT: Item[] = (() => {
     add({ a: a + 0x148000, b: a + 0x150000, c: 'anim', n: 'portrait', t: 'The player\'s portrait (+0x184).' });
     add({ a: 0x8CE30000 + k * 0x8000, b: 0x8CE38000 + k * 0x8000, c: 'team', n: `S_PLxx${'ABCDEF'[k]}`, t: `Character code slot ${k}: the code file is linked to run here (+0x554).` });
   }
-  CAVES.forEach(([a, b]) => add({ a, b, c: 'pos', n: 'free cave', t: `${b - a} bytes of unused library code the build may place new code in (tools/caves.py).` }));
+  // the program's modules and the decomp's data names (dcmap.ts, made by tools/memory_map_data.py)
+  const LIB = /lib|Shinobi|Kamui|CRI|network|NAOMI/;
+  MODS.forEach(([a, b, m, f]) => add({ a, b, c: LIB.test(m) ? 'lib' : 'act', n: m, t: `${LIB.test(m) ? 'Library' : 'Game'} code from ${hx(a, 8)} (first routine: ${f}). Module and routine names from the decomp (gibletto/mvc2-naomi-dc).`, src: 'decomp' }));
+  const SECT: Record<string, [string, string]> = { C: ['anim', 'constant'], D: ['anim', 'initialized data'], B: ['misc', 'zero-filled variable'], 'B$32': ['misc', '32-byte aligned variable'], CSG: ['lib', 'library constant'], DSG: ['lib', 'library data'], BSG: ['lib', 'library variable'] };
+  DSYM.forEach(([a, z, n, s]) => { const [c, k] = SECT[s] || ['misc', s]; add({ a, b: a + Math.max(1, z), c, n, t: `A ${k} (section ${s}), ${fmtSize(z)} up to the next name. Name from the decomp's symbols_dc.txt.`, src: 'decomp' }); });
+  CAVEX.forEach(([a, b, st, ov, ptr, home]) => add({ a, b, c: 'cave', n: home ? `cave: ${home.split(', ')[0]}${home.includes(',') ? ' …' : ''}` : 'free cave',
+    t: `${b - a} bytes the build may place new code in (tools/caves.py: ${st}). Originally ${ov || 'unnamed code'}.` + (ptr ? ` The decomp lists pointers to it from ${ptr}: modem or network code the USA release never runs, or words that only look like addresses (docs/memory-layout.md goes through each).` : ' Nothing outside it points in (decomp pointers_dc.tsv).') + (home ? ` Holds ${home} (placed by address).` : '') + (st.includes('modem') ? ' RAM tripwire tests 2026-12-11 (attract, menus, shop, VMU, arcade, training, 2P versus): never ran.' : ''), src: 'tools/caves.py' }));
+  PATCHED.forEach(([a, b, f, r]) => add({ a, b, c: 'patch', n: `changed: ${f}`, t: `${b - a} bytes of ${r} replaced by the ${f} feature (patches/${f}.patch).`, src: f }));
+  PTS.forEach(([a, c, n, t, src]) => add({ a, b: a + 4, mk: 1, c, n, t, src }));
   for (let k = 0; k < 6; k++) {
     const base = C0 + k * CS;
     add({ a: base, b: base + CS, c: 'hit', n: `character struct ${k}`, t: `0x5A4 bytes. Commonly read as ${['P1 1st', 'P2 1st', 'P1 2nd', 'P2 2nd', 'P1 3rd', 'P2 3rd'][k]} (a guess).`, link: ['#char', 'Struct tab'] });

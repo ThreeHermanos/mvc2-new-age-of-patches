@@ -1,0 +1,50 @@
+/* Every outside source the site's pages and tools draw on, credited in one place: the move
+   viewer's About tab and the memory map's Sources section both show this list. */
+export interface Credit { name: string; url: string; by?: string; license?: string; what: string; pages: ('moves' | 'memory' | 'tools')[] }
+
+export const CREDITS: Credit[] = [
+  { name: 'mvc2-naomi-dc', url: 'https://github.com/gibletto/mvc2-naomi-dc', by: 'gibletto', license: 'AGPL-3.0', pages: ['moves', 'memory', 'tools'],
+    what: 'A byte-matching decompilation of the NAOMI (arcade) version, whose code matches the Dreamcast one, with its docs/HOW_THE_GAME_WORKS.md. The tools read it to work out what each move plays (move_sequences.py, move_list.py, anim_audit.py), the effects each move spawns and where (move_effects.py), how palettes and status colours are used, and the names of fields, structs, animation groups and special moves. Its Dreamcast build matches our 1ST_READ.BIN byte for byte: its symbols_dc.txt, pointers_dc.tsv, mvc2dc.sub, include/load.h and start-up code give the memory map its sections, modules, variable names, buffers, stacks and heap.' },
+  { name: 'mvc2-skin-studio', url: 'https://github.com/t3chnicallyinclined/mvc2-skin-studio', by: 't3chnicallyinclined', license: 'MIT', pages: ['moves', 'memory', 'tools'],
+    what: 'Worked out the LZSS compression of the sprite pixels and the sprite record layout first.' },
+  { name: 'PalMod', url: 'https://github.com/Preppy/PalMod', by: 'Preppy, with DrewDos, Magnetro and eidrian', license: 'BSD 3-Clause', pages: ['moves'],
+    what: 'Its MvC2 palette tables (mvc2_descs.h) name what every palette line is for: the body, and each projectile, effect and super palette. The names in the colours panel.' },
+  { name: 'MvC2: Deconstructed', url: 'https://zachd.com/mvc2/', by: 'Preppy', pages: ['moves'],
+    what: 'Notes on how the game\'s data is laid out, used to check the palette and animation findings.' },
+  { name: 'MvC2 attack and animation data', url: 'https://zachd.com/mvc2/data/anotak/', by: 'anotak, with Preppy, Insanius, mountainmanjed and contributors', pages: ['moves'],
+    what: 'Per-character attack tables (damage, hit stop, element, reactions) and animation group lists read from the game data, used to check the move viewer\'s groups and hit data.' },
+  { name: 'marvelous2', url: 'https://github.com/mountainmanjed/marvelous2', by: 'mountainmanjed', pages: ['moves', 'memory'],
+    what: 'A labelled disassembly of the US Dreamcast build: the sprite and animation format and the draw order. Its memory/work.asm and pl_mem.asm add globals to the memory map (unlocks, game speed, the random number, the move entry tables).' },
+  { name: 'mvc2-port-and-decomp', url: 'https://github.com/g-guthrie/mvc2-port-and-decomp', by: 'g-guthrie', pages: ['moves'],
+    what: 'A PS2 decompilation and port. Its renderer notes confirm that each sprite piece picks its own palette line.' },
+  { name: 'mvc2-dc', url: 'https://github.com/devin-thomas/mvc2-dc', by: 'devin-thomas', license: 'MIT', pages: ['memory'],
+    what: 'A Dreamcast decompilation project at an early stage. Its memory map confirms the overall layout (1ST_READ.BIN at 0x8C010000; it puts the data at about 0x8C140000, the start-up\'s own table says 0x8C143C00), and its notes give the libraries\' versions.' },
+  { name: 'mvc2-oracle', url: 'https://github.com/t3chnicallyinclined/mvc2-oracle', by: 't3chnicallyinclined', pages: ['memory'],
+    what: 'Its memory map (docs/MVC2-MEMORY-MAP.md) of the match state, meter, camera and object pool, checked against the decomp: most agree, and the memory map notes where its names differ.' },
+  { name: 'Marvel vs. Capcom 2 cheat codes', url: 'https://almarsguides.com/retro/walkthroughs/Dreamcast/Games/MarvelVsCapcom2/CodeBreaker/', by: 'Almar\'s Guides', pages: ['memory'],
+    what: 'CodeBreaker codes, read as plain RAM writes: each character\'s health (confirming the structs\' order), the meter levels, the shop\'s points and experience, and the unlock flags.' },
+  { name: 'libretro-database cheats', url: 'https://github.com/libretro/libretro-database/tree/master/cht/Sega%20-%20Dreamcast', by: 'the libretro community', pages: ['memory'],
+    what: 'The same codes in Marvel vs. Capcom 2 (USA).cht, used to check them.' },
+  { name: 'The Cutting Room Floor', url: 'https://tcrf.net/Marvel_vs._Capcom_2:_New_Age_of_Heroes_(Dreamcast)', by: 'its contributors', license: 'CC BY 3.0', pages: ['memory'],
+    what: 'Notes on the Dreamcast version: the US release cut the Japanese online mode, which fits the modem library never running.' },
+  { name: 'Marvel vs. Capcom 2 FAQ (Dreamcast)', url: 'https://www.cheathappens.com/text/mvc2faq.zip.txt', by: 'John Malone', pages: ['moves'],
+    what: 'Move names, inputs and assist types, checked against the names and inputs the move list takes from the game\'s code. Only facts are used; the FAQ\'s text is the author\'s.' },
+  { name: 'Marvel vs. Capcom 2 Move List and Guide', url: 'https://gamefaqs.gamespot.com/arcade/562932-marvel-vs-capcom-2/faqs/7603', by: 'Kao Megura', pages: ['moves'],
+    what: 'The standard move-name reference, used to cross-check names.' },
+  { name: 'Marvel vs Capcom 2 on the SuperCombo wiki', url: 'https://wiki.supercombo.gg/w/Marvel_vs_Capcom_2/System', by: 'the SuperCombo community', license: 'CC BY-SA', pages: ['moves'],
+    what: 'Glossary and frame-data conventions the move viewer\'s terms follow.' },
+  { name: 'MvC2 Cheat Engine trainer', url: 'https://github.com/lord-yoshi/MvC2-CE-Trainer-Script', by: 'Lord_Yoshi', pages: ['moves'],
+    what: 'A hitbox overlay and frame step for checking moves against the running game.' },
+  { name: 'MvC2 Hitbox Viewer & Data Tool (Demul)', url: 'https://archive.supercombo.gg/t/mvc2-hitbox-viewer-data-tool-for-demul-0-7a310715/176626', by: 'Jesuszilla', pages: ['moves'],
+    what: 'An early hitbox viewer; its notes that projectiles and sparks share one object list.' },
+];
+
+/** the credits as cards */
+export function CreditList({ page, Wrap }: { page?: Credit['pages'][number]; Wrap?: (p: { children: React.ReactNode; k: number }) => React.ReactNode }) {
+  const list = CREDITS.filter(c => !page || c.pages.includes(page));
+  return <>{list.map((c, k) => {
+    const body = <><b><a href={c.url}>{c.name}</a></b>{c.by ? <span className="note"> by {c.by}</span> : null}
+      <div>{c.what}{c.license ? ' ' + c.license + '.' : ''}</div></>;
+    return Wrap ? <Wrap key={k} k={k}>{body}</Wrap> : <div className="credit" key={k}>{body}</div>;
+  })}</>;
+}

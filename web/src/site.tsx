@@ -15,9 +15,10 @@ export const siteHref = (to: SitePage, from: SitePage): string => {
   return to === 'notes' ? '../' + FILE.notes : FILE[to];
 };
 
-/** opened from this computer (a file, or a local server), where docs/ is beside the page:
- *  the patch notes link to the tools only then, as the website doesn't have them */
-export const isLocal = () => import.meta.env.DEV || location.protocol === 'file:'
+/** opened from this computer (a file, or a local server), where docs/ is beside the page, or
+ *  built by tools/build_site.py for a website that carries the tools (VITE_SITE_TOOLS=1): the
+ *  patch notes link to the tools only then, as the GitHub website doesn't have them */
+export const isLocal = () => import.meta.env.DEV || import.meta.env.VITE_SITE_TOOLS === '1' || location.protocol === 'file:'
   || /^(localhost|127\.0\.0\.1|\[::1\])$/.test(location.hostname);
 
 /** the strip at the top of the tool pages */

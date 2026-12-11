@@ -244,7 +244,7 @@ class Unit:
             if node[0] == 'assign' and node[1] == '=' and node[2] == ('id', var): src.append(node[3])
             if node[0] == 'decl':
                 for n, init in node[1]:
-                    if n == var and init is not None and init[0] not in ('list', 'table'): src.append(init)
+                    if n == var and init is not None and init[0] not in ('list', 'table', 'struct'): src.append(init)
         walk(body, see)
         if not src: return False
         out = set()
@@ -295,7 +295,7 @@ class Unit:
                 for n, init in node[1]:
                     if n == name:
                         found[0] = True
-                        if init is not None and init[0] not in ('list', 'table'):
+                        if init is not None and init[0] not in ('list', 'table', 'struct'):
                             v = self.vals(init, fn, depth + 1)
                             if v is None: bad[0] = True
                             else: out.update(v)
@@ -445,7 +445,7 @@ class Unit:
                 return expr(node[1], cur) if node[1] is not None else cur
             if k == 'decl':
                 for n, init in node[1]:
-                    if init is not None: cur = expr(init, cur)
+                    if init is not None and init[0] != 'struct': cur = expr(init, cur)
                 return cur
             return cur
         st(self.funcs[fn][2], None)

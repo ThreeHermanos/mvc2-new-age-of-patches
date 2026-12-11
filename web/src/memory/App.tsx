@@ -2,6 +2,7 @@
    page's state: #overview, #char+1A1 (a struct byte), #addr-8C268521 (a place on the RAM bar),
    #row-8C14EA7C (a row of a table). Following a link keeps your place (scroll and RAM view), so
    Back returns to it. */
+import { CreditList } from '../credits';
 import { isValidElement, useCallback, useEffect, useRef, useState, type ReactNode } from 'react';
 import { flushSync } from 'react-dom';
 import { SiteNav, siteHref } from '../site';
@@ -168,7 +169,7 @@ export function App() {
 
       <section id="overview" className={on('overview')}>
         <h2>Main RAM, 16 MB (0x8C000000–0x8CFFFFFF)</h2>
-        <div className={'note' + (hideStatic ? ' hide' : '')}>Scroll the mouse wheel over the bar to zoom in and out, and drag it to move along. The closer you get, the more shows: regions, then blocks, then every known variable, table, routine and character struct field. Click anything for what it holds and its links. On a touch screen, pinch and drag.</div>
+        <div className={'note' + (hideStatic ? ' hide' : '')}>Scroll the mouse wheel over the bar to zoom in and out, and drag it to move along. The closer you get, the more shows: regions, then blocks, then every known variable, table, routine and character struct field, and at 1 KB or less a grid of every byte in view. Click anything for what it holds and its links. On a touch screen, pinch and drag.</div>
         <div className={'ramx' + (hideStatic ? ' hide' : '')} ref={ramxRef}>
           <RamBar ref={ram} selected={pick} onPick={setPick}
             onGo={a => { keepPlace(); location.hash = 'addr-' + hx(a, 8); }} />
@@ -288,10 +289,9 @@ export function App() {
         <h2>Sources</h2>
         <p>Most of this page comes from this project's own work: disassembling 1ST_READ.BIN and the character code, recording RAM from Flycast (<code>tools/framerec.py</code>) and testing patches. These outside projects filled in a lot, and are credited here:</p>
         <div className="cards">
-          <Card q={query}><b><a href="https://github.com/gibletto/mvc2-naomi-dc">gibletto/mvc2-naomi-dc</a></b><div>A byte-matching decompilation of the NAOMI (arcade) version. Field names and offsets of the character struct (<code>include/pl_work.h</code>), the hit record, frame box and box layouts (<code>include/pl_data.h</code>), the animation groups and act numbers (<code>include/pl_def.h</code>), and the special move names in the move viewer (<code>include/plXX_def.h</code>). Rows marked "NAOMI decomp" (drawn paler in the byte grid) come from it and haven't been checked on the Dreamcast one by one; the ones this project uses all match. The descriptions here are our own. Its globals live at other addresses on the Dreamcast, so they aren't listed. AGPL-3.0.</div></Card>
-          <Card q={query}><b><a href="https://github.com/t3chnicallyinclined/mvc2-skin-studio">mvc2-skin-studio</a></b><div>Worked out the LZSS compression of the sprite pixels and the sprite record layout first. MIT.</div></Card>
-          <Card q={query}><b><a href="https://github.com/devin-thomas/mvc2-dc">devin-thomas/mvc2-dc</a></b><div>A Dreamcast decompilation project, at an early stage. Its memory map confirms the overall layout (1ST_READ.BIN at 0x8C010000, its data from about 0x8C140000). MIT.</div></Card>
+          <CreditList Wrap={({ children }) => <Card q={query}>{children}</Card>} />
         </div>
+        <p className="note">Rows marked "NAOMI decomp" (drawn paler in the byte grid) come from mvc2-naomi-dc's <code>include/pl_work.h</code>, <code>pl_data.h</code> and <code>pl_def.h</code> and haven't been checked on the Dreamcast one by one; the ones this project uses all match. The descriptions here are our own. Its Dreamcast build rebuilds our 1ST_READ.BIN byte for byte, so its Dreamcast symbol list (<code>symbols_dc.txt</code>) names the code modules, variables and tables drawn on the RAM bar (<code>tools/memory_map_data.py</code>), and the Globals and Routines rows give its names where they are known. <code>docs/memory-layout.md</code> lists every source and where they disagree.</p>
       </section>
     </Linked></main>
   </>;

@@ -38,7 +38,11 @@ the original disc's bytes there, which the build checks before writing into it.
 Adding space is adding ranges here. The modem library ranges (the US game dropped
 network play; its entry, the network init 0x8C1289B4, is called by nothing, and the
 modem's RAM stays zero) are cleared by a reference closure over the whole file and
-live RAM reads, not yet by a tripwire play test.
+live RAM reads, and by a tripwire play test in RAM: tools/ram_watch.py --tripwire
+filled each range's copy in RAM with a NOP slide into a freeze-and-report stub, and
+on 2026-12-11 none ran through the attract, menus, shop, VMU, arcade, training and 2P
+versus ("tripwire-tested (RAM)"; docs/memory-layout.md). Code run in the moments
+after the program loads, before the stubs go in, is not covered.
 """
 import struct
 import sys
@@ -119,15 +123,15 @@ FREE = [
     (0x8C129BB6, 0x8C129C00, 0x62DF9D9F),   #   74  tripwire-tested
     (0x8C129C10, 0x8C129C44, 0x44C48738),   #   52  tripwire-tested
     (0x8C129C48, 0x8C129C6A, 0xFAF63360),   #   34  tripwire-tested
-    (0x8C18BB2C, 0x8C18C2E8, 0xE056252F),   #  1980  modem library, network glue (modem callbacks): unreferenced (static), unwritten (RAM); not tripwire-tested yet
-    (0x8C198A10, 0x8C1A0226, 0xF236CB95),   # 30742  modem library, modem core: unreferenced (static), unwritten (RAM); not tripwire-tested yet
-    (0x8C1A0244, 0x8C1A041C, 0xFBA3383A),   #   472  modem library, modem driver: unreferenced (static), unwritten (RAM); not tripwire-tested yet
-    (0x8C1A0434, 0x8C1A13E2, 0x15E47621),   #  4014  modem library, modem driver: unreferenced (static), unwritten (RAM); not tripwire-tested yet
-    (0x8C1A13F0, 0x8C1A2218, 0xCB8085C7),   #  3624  modem library, network driver methods: unreferenced (static), unwritten (RAM); not tripwire-tested yet
-    (0x8C1A2292, 0x8C1A252C, 0xAA9ADEC1),   #   666  modem library, network driver methods: unreferenced (static), unwritten (RAM); not tripwire-tested yet
-    (0x8C1AAEDC, 0x8C1B3438, 0xB3F7A7B3),   # 34140  modem library, AT result parser: unreferenced (static), unwritten (RAM); not tripwire-tested yet
-    (0x8C1B3450, 0x8C1B78E0, 0xB8E9B922),   # 17552  modem library, AT+ commands: unreferenced (static), unwritten (RAM); not tripwire-tested yet
-    (0x8C1B7F74, 0x8C1C3F24, 0xA06E84A8),   # 49072  modem library, built-in modem, dialing, softmodem: unreferenced (static), unwritten (RAM); not tripwire-tested yet
+    (0x8C18BB2C, 0x8C18C2E8, 0xE056252F),   #  1980  modem library, network glue (modem callbacks): unreferenced (static), unwritten (RAM); tripwire-tested (RAM)
+    (0x8C198A10, 0x8C1A0226, 0xF236CB95),   # 30742  modem library, modem core: unreferenced (static), unwritten (RAM); tripwire-tested (RAM)
+    (0x8C1A0244, 0x8C1A041C, 0xFBA3383A),   #   472  modem library, modem driver: unreferenced (static), unwritten (RAM); tripwire-tested (RAM)
+    (0x8C1A0434, 0x8C1A13E2, 0x15E47621),   #  4014  modem library, modem driver: unreferenced (static), unwritten (RAM); tripwire-tested (RAM)
+    (0x8C1A13F0, 0x8C1A2218, 0xCB8085C7),   #  3624  modem library, network driver methods: unreferenced (static), unwritten (RAM); tripwire-tested (RAM)
+    (0x8C1A2292, 0x8C1A252C, 0xAA9ADEC1),   #   666  modem library, network driver methods: unreferenced (static), unwritten (RAM); tripwire-tested (RAM)
+    (0x8C1AAEDC, 0x8C1B3438, 0xB3F7A7B3),   # 34140  modem library, AT result parser: unreferenced (static), unwritten (RAM); tripwire-tested (RAM)
+    (0x8C1B3450, 0x8C1B78E0, 0xB8E9B922),   # 17552  modem library, AT+ commands: unreferenced (static), unwritten (RAM); tripwire-tested (RAM)
+    (0x8C1B7F74, 0x8C1C3F24, 0xA06E84A8),   # 49072  modem library, built-in modem, dialing, softmodem: unreferenced (static), unwritten (RAM); tripwire-tested (RAM)
     (0x8C1C437C, 0x8C1C43A8, 0x8EEB1F5E),   #   44  in use: parry P2
     (0x8C1C44A4, 0x8C1C44D0, 0x744FDB9E),   #   44  in use: parry P1
     (0x8C1C47E0, 0x8C1C480C, 0xC5A0329F),   #   44  in use: parry P3
