@@ -280,8 +280,8 @@
    "custom_combo"
   ],
   [
-   "chr",
-   "Character",
+   "sys",
+   "Gameplay",
    "Extended ground combos for any character",
    "Pick any characters whose attacks never count more than an air attack toward the infinite limit, so their ground combos can run much longer before the dizzy.",
    "Normally light and medium ground attacks count two to four times as much as air attacks, so ground combos spin the opponent out much sooner than air combos. For the characters you pick, every attack that counts more than an air normal is lowered to an air normal's count: standing and crouching normals, and the few specials and other moves that count extra. Moves that don't count at all (most specials and hypers) still don't. Ground combos can run much longer before the dizzy.\n\nIt's the every-character version of \"Extended ground combos for characters with standing attack infinites\" from New Age of Patches, which does this for the ground normals of Wolverine, Rogue, Spiral and Silver Samurai only. The two can't be combined: checking one unchecks the other, and the characters you pick here replace that patch's four.",
@@ -296,16 +296,16 @@
    "tac"
   ],
   [
-   "chr",
-   "Character",
+   "sys",
+   "Gameplay",
    "Extra Jump",
    "Give the characters you pick a double jump, or a triple jump: press up again in the air to jump again, from wherever they are.",
    "It works out of a normal jump, a super jump (the extra jump stays a super jump) or an air normal once it has finished. Each extra jump is a fresh jump, so the character's air normals and air specials can be used again. Landing gives the jumps back.\n\nPick the characters, and for each one Double (2 jumps in all) or Triple (3).\n\nSome characters already jump in the air: Psylocke and Chun-Li triple jump; Strider, Cyclops, Captain America, Marrow, Roll, B.B. Hood and Cammy double jump. Picking one of them with the jumps they already have changes nothing. Picking another count replaces their own air jump with this one, so Chun-Li on Double has a double jump and Cyclops on Triple a triple.",
    "extra_jump"
   ],
   [
-   "chr",
-   "Character",
+   "sys",
+   "Gameplay",
    "Wall Jump",
    "Give the characters you pick a wall jump: jump toward the edge of the screen, then press away from the wall to kick off it, as Chun-Li, Marrow and Strider do.",
    "A wall jump gives back Extra Jump's jumps, so a double-jump character can jump again after it.\n\nStrider, Wolverine, Spider-Man, Marrow, Chun-Li, Mega Man, Felicia, Sabretooth and Bone Wolverine wall jump in the original game: they're in the list, always checked.",
