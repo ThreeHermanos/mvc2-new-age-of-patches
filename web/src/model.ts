@@ -68,6 +68,17 @@ export const fromSel = (d: Sel) => {
 };
 export const toggle = (d: Sel, f: string, on: boolean) => { on ? add(d, f) : d.sel.delete(f); fromSel(d); };
 
+/** Custom Combo plays best with extended ground combos for everyone: the copy button suggests
+ *  them while Custom Combo is checked and they aren't on for every character */
+export const GROUND_ALL = 'ground_combos';
+export const groundTip = (s: Sel) => !!R.custom_combo && !!R[GROUND_ALL] && s.sel.has('custom_combo')
+  && !(s.sel.has(GROUND_ALL) && R[GROUND_ALL].chars.every(([c]) => s.rc[GROUND_ALL].has(c)));
+export const groundAll = (d: Sel) => {
+  add(d, GROUND_ALL);
+  R[GROUND_ALL].chars.forEach(([c]) => d.rc[GROUND_ALL].add(c));
+  fromSel(d);
+};
+
 /* ---- reading the selection ---- */
 
 export const styOf = (s: Sel, f: string, c: string): number => {

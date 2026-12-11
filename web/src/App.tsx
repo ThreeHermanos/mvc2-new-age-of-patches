@@ -4,9 +4,9 @@
 import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import { DEFAULT, items, type Page } from './data';
 import { AppCtx, type Ctx } from './ctx';
-import { RUNNERS, SKEY, blank, clone, command, fromSel, restore, snap, store, suggested, toggle, type Runner, type Sel } from './model';
+import { RUNNERS, SKEY, blank, clone, command, fromSel, groundAll, groundTip, restore, snap, store, suggested, toggle, type Runner, type Sel } from './model';
 import { Card, type Where } from './components/Card';
-import { DetailsDialog, PickerDialog } from './components/Dialogs';
+import { ComboTipDialog, DetailsDialog, PickerDialog } from './components/Dialogs';
 import { SiteMenu, isLocal, siteHref } from './site';
 
 const GITHUB = 'https://github.com/ThreeHermanos/mvc2-new-age-of-patches';
@@ -82,8 +82,19 @@ export function App() {
     history.pushState(null, '', location.pathname + location.search);
     setPage('nap'); scrollTo(0, 0);
   };
-  const copy = async () => {
-    try { await navigator.clipboard.writeText(cmd); setCopyNote('Copied'); }
+  /* the copy button: with Custom Combo checked, first suggest ground combos for everyone */
+  const [tipOpen, setTipOpen] = useState(false);
+  const copy = () => groundTip(s) ? setTipOpen(true) : copyText(cmd);
+  const tipChoice = (addGround: boolean) => {
+    setTipOpen(false);
+    if (!addGround) { copyText(cmd); return; }
+    const d = clone(s);
+    groundAll(d);
+    setS(d);
+    copyText(command(d, runner));
+  };
+  const copyText = async (text: string) => {
+    try { await navigator.clipboard.writeText(text); setCopyNote('Copied'); }
     catch {
       const el = document.getElementById('cmd');
       if (el) { const r = document.createRange(); r.selectNodeContents(el); const g = getSelection()!; g.removeAllRanges(); g.addRange(r); }
@@ -139,7 +150,7 @@ export function App() {
           <button type="button" className="iconbtn" aria-controls="cmdpanel" title="Hide the command" aria-label="Hide the command"
             onClick={() => { setCmdOpen(false); document.getElementById('genbtn')?.focus(); }}>&times;</button>
         </div>
-        <div className="cmdrow"><code id="cmd">{cmd}</code><button type="button" className="btn" onClick={copy}>{copyNote}</button></div>
+        <div className="cmdrow"><code id="cmd">{cmd}</code><button type="button" className="btn" id="copybtn" onClick={copy}>{copyNote}</button></div>
       </div>
     </nav>
 
@@ -189,6 +200,7 @@ export function App() {
       document.getElementById('setbtn')?.focus();
     }} />
     <DetailsDialog id={detId} onClose={() => setDetId(null)} />
+    <ComboTipDialog open={tipOpen} onChoose={tipChoice} onClose={() => setTipOpen(false)} />
 
     <footer className="band foot">
       <div className="wrap">
