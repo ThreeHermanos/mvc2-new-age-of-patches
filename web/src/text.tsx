@@ -1,0 +1,44 @@
+/* The notes' text: lines containing "|" form a small table (first line = header); other
+   lines stay as text (shown with white-space: pre-line). */
+import type { ReactNode } from 'react';
+
+export function Cell({ text }: { text?: string }) {
+  const out: ReactNode[] = [];
+  let lines: string[] = [], rows: string[][] = [];
+  const flushText = () => {
+    const t = lines.join('\n').replace(/^\n+|\n+$/g, '');
+    if (t) out.push(t);
+    lines = [];
+  };
+  const flushRows = () => {
+    if (!rows.length) return;
+    out.push(
+      <table className="mini" key={out.length}><tbody>
+        {rows.map((r, i) => <tr key={i}>{r.map((x, k) => i ? <td key={k}>{x}</td> : <th key={k}>{x}</th>)}</tr>)}
+      </tbody></table>);
+    rows = [];
+  };
+  for (const line of String(text ?? '').split('\n')) {
+    if (line.includes('|')) { flushText(); rows.push(line.split('|').map(x => x.trim())); }
+    else { flushRows(); lines.push(line); }
+  }
+  flushRows(); flushText();
+  return <>{out}</>;
+}
+
+/** a card's summary: plain text; small-table rows become "a: b" lines, their header is dropped */
+export const plain = (s?: string) => {
+  const out: string[] = [];
+  let head = true;
+  for (const line of String(s ?? '').split('\n')) {
+    if (line.includes('|')) {
+      const c = line.split('|').map(x => x.trim());
+      if (head) { head = false; continue; }
+      out.push(c.join(': '));
+    } else { head = true; out.push(line); }
+  }
+  return out.join('\n').replace(/\n{3,}/g, '\n\n').trim();
+};
+
+/** names compared loosely: lower case, letters and digits only ("mbis" finds M. Bison) */
+export const norm = (s: string) => s.toLowerCase().replace(/[^a-z0-9]/g, '');

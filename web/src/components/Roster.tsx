@@ -1,0 +1,108 @@
+/* A feature picked by character: its character list, each with a checkbox and any style or
+   settings menus, and buttons that set everyone at once. Characters who already have it
+   (fixed) or can't take it (off) are listed locked, with the reason as a tooltip. */
+import { R, type CharSetting } from '../data';
+import { useApp } from '../ctx';
+import { csOk, csv, rSync, add, fromSel, styOf } from '../model';
+
+/** "Custom…" asks for a whole number in the setting's range; null: cancelled or not allowed */
+const askCustom = (cs: CharSetting, was: string): string | null => {
+  const t = prompt(`${cs.name}: a number from ${cs.custom![0]} to ${cs.custom![1]}`, was);
+  if (t === null) return null;
+  const v = String(parseInt(t, 10));
+  if (csOk(cs, v)) return v;
+  alert(`${cs.name} must be a number from ${cs.custom![0]} to ${cs.custom![1]}.`);
+  return null;
+};
+
+/** a setting's options; c: the character (their own value is marked "(own)"), extra: a typed
+ *  number that isn't an option, shown before "Custom…" */
+function Options({ cs, c, extra }: { cs: CharSetting; c?: string; extra?: string }) {
+  return <>
+    {cs.options.map(([t, v]) => <option key={String(v)} value={String(v)}>
+      {t}{c && cs.own && c in cs.own && String(cs.own[c]) === String(v) ? ' (own)' : ''}</option>)}
+    {extra && !cs.options.some(o => String(o[1]) === extra) && <option value={extra}>{extra}</option>}
+    {cs.custom && <option value="?">Custom…</option>}
+  </>;
+}
+
+export function rosterCount(f: string, picked: Set<string>, names: boolean) {
+  const r = R[f], n = `${picked.size} of ${r.chars.length} characters`;
+  if (!names || !picked.size) return n;
+  return n + ': ' + r.chars.filter(c => picked.has(c[0])).map(c => c[1]).sort((a, b) => a.localeCompare(b)).join(', ');
+}
+
+export function Roster({ f }: { f: string }) {
+  const { s, act, only } = useApp();
+  const r = R[f], picked = s.rc[f];
+  const many = (r.csets?.length ?? 0) > 3;
+  const setAll = (w: 'rec' | 'all' | 'none') => act(d => {
+    d.rc[f].clear();
+    (w === 'all' ? r.chars.map(c => c[0]) : w === 'rec' ? r.rec ?? [] : []).forEach(c => d.rc[f].add(c));
+    rSync(d, f);
+  });
+  const rows: [string, string, string | undefined, boolean][] = [
+    ...r.chars.map(([c, n]) => [c, n, undefined, false] as [string, string, undefined, boolean]),
+    ...(r.fixed ?? []).map(([c, n, why]) => [c, n, why, true] as [string, string, string, boolean]),
+    ...(r.off ?? []).map(([c, n, why]) => [c, n, why, false] as [string, string, string, boolean]),
+  ].sort((a, b) => a[1].localeCompare(b[1]));
+
+  return <div className={'roster' + (r.styles ? ' sty' : '') + (r.csets ? ' cs' : '') + (many ? ' cs1' : '')}>
+    <div className="rhd">
+      <span className="rcount">{rosterCount(f, picked, false)}</span>
+      <span className="rset">
+        {r.rec && <button type="button" className="link" onClick={() => setAll('rec')}>Recommended {r.rec.length}</button>}
+        <button type="button" className="link" onClick={() => setAll('all')}>All {r.chars.length}</button>
+        <button type="button" className="link" onClick={() => setAll('none')}>None</button>
+      </span>
+      {r.styles && <span className="rset"><span>Style for everyone:</span>
+        {r.styles.map(([, t], k) => <button key={k} type="button" className="link" onClick={() => act(d => {
+          r.chars.forEach(([c]) => { d.rsty[f][c] = k; d.rc[f].add(c); });
+          rSync(d, f);
+        })}>{t}</button>)}
+      </span>}
+      {r.csets && <span className="rset"><span>For everyone:</span>
+        {r.csets.map((cs, j) => <select key={j} value="" aria-label={`${cs.name} for everyone`} onChange={e => {
+          let v: string | null = e.target.value;
+          if (v === '?') v = askCustom(cs, String(cs.default));
+          if (v === '' || v === null) return;
+          const val = v;
+          act(d => { r.chars.forEach(([c]) => { d.cv[f][j][c] = val; }); add(d, f); fromSel(d); });
+        }}><option value="">{cs.name}…</option><Options cs={cs} /></select>)}
+      </span>}
+    </div>
+    <div className="rgrid">
+      {rows.map(([c, nm, why, on]) => {
+        if (why !== undefined) {
+          if (only && !on) return null;
+          return <label key={c} className={'fix' + (on ? '' : ' off')} title={why}>
+            <input type="checkbox" checked={on} disabled readOnly aria-label={`${nm}: ${why}`} /><span>{nm}</span>
+          </label>;
+        }
+        if (only && !picked.has(c)) return null;
+        const box = <label key={c}><input type="checkbox" checked={picked.has(c)} onChange={e => {
+          const v = e.target.checked;
+          act(d => { v ? d.rc[f].add(c) : d.rc[f].delete(c); rSync(d, f); });
+        }} /><span>{nm}</span></label>;
+        if (!r.styles && !r.csets) return box;
+        return <div className="rch" key={c}>
+          {box}
+          {r.styles && <select aria-label={`${nm}: style`} title="Style" value={String(styOf(s, f, c))} onChange={e => {
+            const k = +e.target.value;
+            act(d => { d.rsty[f][c] = k; d.rc[f].add(c); rSync(d, f); });
+          }}>{r.styles.map(([, t], k) => <option key={k} value={k}>{t}{r.own && r.own[c] === k ? ' (own)' : ''}</option>)}</select>}
+          {r.csets?.map((cs, j) => {
+            const cur = csv(s, f, j, c);
+            return <select key={j} aria-label={`${nm}: ${cs.name}`} title={cs.name} value={cur} onChange={e => {
+              let v: string | null = e.target.value;
+              if (v === '?') v = askCustom(cs, cur);
+              if (v === null) return;
+              const val = v;
+              act(d => { d.cv[f][j][c] = val; d.rc[f].add(c); rSync(d, f); });
+            }}><Options cs={cs} c={c} extra={cur} /></select>;
+          })}
+        </div>;
+      })}
+    </div>
+  </div>;
+}

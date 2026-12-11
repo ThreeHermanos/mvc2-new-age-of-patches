@@ -1,0 +1,225 @@
+/* VOICE everyday, patch notes for players
+   IDEA an arcade operator's patch card taped inside the cabinet
+   PICTURE cards to pick features; a card expands across its row to read the reasons
+   COLOUR near-black plum ground, warm white ink, fight red for gameplay, teal for characters, gold for Mayhem
+   TYPE Anton display + Inter text
+   LAYOUT sticky bar (pages, command), title, toolbar (search, check/expand all), cards 4 across
+   Built from web/ (React) into one self-contained file: only the web fonts load from outside. */
+:root{color-scheme:dark;--bg:#120e14;--panel:#1c1720;--line:#2e2633;--ink:#f3eee8;--dim:#b4aab8;--sys:#ff4a3d;--chr:#3fd0c0;--gold:#ffd166}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html{scroll-padding-top:150px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+button,input,select{font:inherit;color:inherit}
+.band{padding-block:clamp(20px,3vw,40px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1440px;margin:0 auto}
+
+/* sticky bar: pages, command */
+.tabs{position:sticky;top:0;z-index:5;display:flex;flex-wrap:wrap;align-items:center;gap:6px;padding:10px max(5vw,16px,env(safe-area-inset-right,0px)) 10px max(5vw,16px,env(safe-area-inset-left,0px));padding-top:calc(env(safe-area-inset-top,0px) + 10px);background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.tabs a[data-page]{color:var(--dim);text-decoration:none;font-weight:600;font-size:14px;padding:7px 14px;border-radius:99px;border:1px solid transparent}
+.tabs a[data-page]:hover{color:var(--ink)}
+.tabs a[aria-current]{color:var(--ink);background:var(--panel);border-color:var(--line)}
+.tabs a.mm[aria-current]{color:var(--gold);border-color:color-mix(in srgb,var(--gold) 45%,transparent)}
+.gen{margin-left:auto;display:flex;align-items:center;gap:12px}
+#count{color:var(--dim);font-size:13px}
+.btn{font-weight:600;font-size:14px;cursor:pointer;border-radius:99px;padding:7px 16px;border:1px solid var(--line);background:var(--panel);color:var(--ink)}
+.btn:hover{border-color:var(--dim)}
+#genbtn{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+#genbtn:hover{background:#fff}
+.cmdpanel{flex-basis:100%;margin-top:6px}
+.cmdrow{display:flex;gap:8px;align-items:stretch}
+.cmdrow code{flex:1;font:14px/1.5 ui-monospace,Consolas,monospace;background:#0b080d;border:1px solid var(--line);border-radius:8px;padding:10px 12px;overflow-wrap:anywhere;user-select:all}
+.cmdrow .btn{border-radius:8px}
+.runner{display:flex;flex-wrap:wrap;align-items:center;gap:4px 16px;margin:0 0 8px;color:var(--dim);font-size:13px}
+.runner label{display:inline-flex;gap:6px;align-items:center;color:var(--ink);cursor:pointer}
+.runner .iconbtn{margin-left:auto;width:28px;height:28px;font-size:18px;line-height:1}
+/* round icon buttons (settings, hide the command) */
+.iconbtn{display:inline-grid;place-items:center;width:36px;height:36px;padding:0;border-radius:99px;border:1px solid var(--line);background:var(--panel);color:var(--dim);cursor:pointer;flex:none}
+.iconbtn:hover,.iconbtn[aria-expanded=true]{color:var(--ink);border-color:var(--dim)}
+/* settings menu: selection presets and saved selections */
+.menu{position:relative}
+.menupop{position:absolute;right:0;top:calc(100% + 8px);z-index:10;width:min(320px,calc(100vw - 32px));background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:6px;box-shadow:0 12px 32px rgba(0,0,0,.55)}
+.mi{display:block;width:100%;text-align:left;background:none;border:0;border-radius:8px;padding:8px 10px;cursor:pointer}
+.mi:hover:not(:disabled){background:#2a2230}
+.mi:disabled{opacity:.45;cursor:default}
+.mi b{display:block;font-size:14px;font-weight:600}
+.mi span{display:block;color:var(--dim);font-size:13px;line-height:1.4}
+#suggestbtn b{color:var(--gold)}
+.menupop hr{border:0;border-top:1px solid var(--line);margin:6px 4px}
+.link{background:none;border:0;padding:0;color:var(--chr);font-size:13px;text-decoration:underline;cursor:pointer}
+.link:disabled{color:var(--dim);text-decoration:none;cursor:default}
+#count,.gen .btn{white-space:nowrap}
+
+/* title */
+.top{background:linear-gradient(180deg,#1f1220,var(--bg));padding-top:2.5rem;padding-bottom:0}
+.top.mmtop{background:linear-gradient(180deg,#2a1a0c,var(--bg))}
+h1{font:400 clamp(40px,6.5vw,72px)/1.02 Anton,Impact,sans-serif;letter-spacing:.01em;margin:0}
+.mmtop h1{color:var(--gold)}
+.lede{color:var(--dim);margin:12px 0 0;font-size:17px}
+.lede a{color:var(--chr);font-weight:600}
+.mmtop .lede a{color:var(--gold)}
+.foot{color:var(--dim);font-size:14px;border-top:1px solid var(--line);margin-top:24px}
+.foot p{margin:0}
+.foot p.tools{margin-top:6px;font-size:13px}
+.foot a{color:var(--chr)}
+
+/* toolbar: search */
+.toolbar{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px}
+.search{flex:1 1 260px;max-width:420px;position:relative}
+.search input{width:100%;background:var(--panel);border:1px solid var(--line);border-radius:99px;padding:8px 36px 8px 16px;font-size:15px;outline:none}
+.search input:focus{border-color:var(--dim)}
+.search input::placeholder{color:#7d7282}
+.search button{position:absolute;right:6px;top:50%;transform:translateY(-50%);border:0;background:none;color:var(--dim);cursor:pointer;font-size:18px;line-height:1;padding:4px 8px}
+.shown{color:var(--dim);font-size:13px;margin-left:auto;display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+.main{padding-top:0}
+.empty{color:var(--dim);text-align:center;padding:48px 0}
+
+/* tags + checkbox */
+.tag{display:inline-block;font-size:13px;font-weight:600;padding:2px 10px;border-radius:99px;white-space:nowrap}
+.tag.sys{background:color-mix(in srgb,var(--sys) 22%,transparent);color:#ff8a80}
+.tag.chr{background:color-mix(in srgb,var(--chr) 20%,transparent);color:var(--chr)}
+input[type=checkbox]{width:20px;height:20px;margin:0;flex:none;accent-color:var(--chr);cursor:pointer}
+.mm-page input[type=checkbox]{accent-color:var(--gold)}
+
+/* card view */
+.cards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+@media(max-width:1100px){.cards{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.cards{grid-template-columns:1fr}}
+.card{display:flex;flex-direction:column;background:var(--panel);border:1px solid var(--line);border-radius:10px;transition:border-color .15s,opacity .15s}
+.card:hover{border-color:#4a3f50}
+.card.on{border-color:color-mix(in srgb,var(--chr) 55%,transparent)}
+.mm-page .card.on{border-color:color-mix(in srgb,var(--gold) 55%,transparent)}
+.card>label{display:flex;flex-direction:column;gap:10px;padding:16px 16px 8px;cursor:pointer;flex:1}
+.card .hd{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.card h3{margin:0;font-size:17px;line-height:1.3}
+.mm-page .card h3{color:var(--gold)}
+.card .sum{margin:0;color:var(--dim);font-size:14px;line-height:1.5;white-space:pre-line;display:-webkit-box;-webkit-line-clamp:8;-webkit-box-orient:vertical;overflow:hidden}
+.card .ft{padding:0 12px 10px;display:flex;justify-content:flex-end}
+.hdr{display:flex;align-items:center;gap:10px}
+.xbtn{display:inline-grid;place-items:center;width:30px;height:30px;padding:0;border-radius:99px;border:1px solid transparent;background:none;color:var(--dim);cursor:pointer;flex:none}
+.xbtn:hover,.xbtn:focus-visible{color:var(--ink);border-color:var(--line);background:#ffffff0a}
+.xbtn svg{transition:transform .15s}
+.xbtn.up svg{transform:rotate(180deg)}
+.btn.dbtn{padding:4px 14px;font-size:13px;color:var(--gold);background:transparent;border-color:color-mix(in srgb,var(--gold) 50%,transparent)}
+.btn.dbtn:hover{border-color:var(--gold);background:color-mix(in srgb,var(--gold) 10%,transparent)}
+/* a Marvelous Mayhem feature's full explanation */
+#detdlg{width:min(760px,calc(100vw - 32px));max-height:min(84vh,900px);padding:0;background:var(--panel);color:var(--ink);border:1px solid var(--line);border-radius:12px;box-shadow:0 24px 60px rgba(0,0,0,.6)}
+#detdlg::backdrop{background:rgba(8,6,10,.72)}
+#detdlg[open]{display:flex;flex-direction:column}
+#detdlg .dhd{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 16px 12px 20px;border-bottom:1px solid var(--line)}
+#detdlg h2{margin:0;font-size:18px;color:var(--gold)}
+#detdlg .dbody{padding:16px 20px 20px;overflow-y:auto;font-size:15px;line-height:1.6;white-space:pre-line}
+/* character picker (gear menu): sets every checked feature that picks characters to the same few */
+#pickdlg{width:min(860px,calc(100vw - 32px));max-height:min(88vh,960px);padding:0;background:var(--panel);color:var(--ink);border:1px solid var(--line);border-radius:12px;box-shadow:0 24px 60px rgba(0,0,0,.6)}
+#pickdlg::backdrop{background:rgba(8,6,10,.72)}
+#pickdlg[open]{display:flex;flex-direction:column}
+#pickdlg .dhd{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 16px 12px 20px;border-bottom:1px solid var(--line)}
+#pickdlg h2{margin:0;font-size:18px;color:var(--gold)}
+#pickdlg .pbody{padding:14px 20px 16px;overflow-y:auto}
+#pickdlg h4{margin:16px 0 8px;font-size:13px;font-weight:600;color:var(--dim);text-transform:uppercase;letter-spacing:.05em}
+.ptools{display:flex;gap:8px 16px;align-items:center;flex-wrap:wrap;margin-bottom:12px;font-size:14px;color:var(--dim)}
+.ptools input[type=search]{flex:1 1 220px;max-width:320px;background:#0b080d;border:1px solid var(--line);border-radius:99px;padding:6px 14px;font-size:14px;outline:none}
+.ptools input[type=search]:focus{border-color:var(--gold)}
+.ptools label{display:inline-flex;gap:6px;align-items:center;color:var(--ink);cursor:pointer}
+.ptools input[type=checkbox]{width:16px;height:16px}
+.pgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:6px 14px}
+.pgrid label{display:flex;gap:8px;align-items:center;cursor:pointer;font-size:14px;line-height:1.3}
+.pgrid input{width:16px;height:16px}
+.pgrid label:has(input:checked){color:var(--gold)}
+.pprev{list-style:none;margin:0;padding:0;display:grid;gap:8px;font-size:14px}
+.pprev b{color:var(--gold);font-weight:600}
+.pprev .no{color:var(--dim)}
+.pprev small{display:block;color:var(--dim);font-size:13px;padding-left:24px}
+.pprev label{display:inline-flex;gap:8px;align-items:center;cursor:pointer}
+.pprev input{width:16px;height:16px}
+.pft{display:flex;justify-content:flex-end;gap:8px;padding:12px 20px;border-top:1px solid var(--line)}
+#pickapply{background:var(--gold);color:var(--bg);border-color:var(--gold)}
+#pickapply:disabled{opacity:.45;cursor:default}
+/* "Selected only": beside the search box; hides every feature, character and option that
+   isn't checked, on both pages */
+.btn.tog{display:inline-flex;gap:8px;align-items:center;padding:7px 14px;color:var(--dim);flex:none}
+.btn.tog .dot{width:10px;height:10px;border-radius:99px;border:2px solid currentColor}
+.btn.tog:hover{color:var(--ink)}
+.btn.tog[aria-pressed=true]{color:var(--bg);background:var(--chr);border-color:var(--chr)}
+.mm-page .btn.tog[aria-pressed=true]{background:var(--gold);border-color:var(--gold)}
+.btn.tog[aria-pressed=true] .dot{background:currentColor}
+.card.off>label{opacity:.55}
+.card.wide{grid-column:1/-1}
+/* expanded card: the whole write-up across the row */
+.full{display:grid;gap:12px 32px;padding:4px 16px 14px;font-size:15px}
+.full.nap{grid-template-columns:repeat(3,minmax(0,1fr))}
+.full h4{margin:0 0 6px;font-size:13px;font-weight:600;color:var(--dim);text-transform:uppercase;letter-spacing:.05em}
+.full .tx{white-space:pre-line}
+.full .tx.p{color:var(--dim)}
+.card.open{border-color:#4a3f50}
+.card.open.on{border-color:color-mix(in srgb,var(--chr) 55%,transparent)}
+.mm-page .card.open.on{border-color:color-mix(in srgb,var(--gold) 55%,transparent)}
+
+/* Magic ROM character roster */
+.rbar{padding:0 16px 8px;font-size:14px;color:var(--dim);display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.vbar{gap:6px 16px}
+.vbar label{display:inline-flex;gap:6px;align-items:center;color:var(--ink);cursor:pointer}
+.obar{flex-direction:column;align-items:stretch;gap:8px}
+.obar label{display:grid;grid-template-columns:auto 1fr;gap:2px 8px;align-items:start;color:var(--ink);cursor:pointer}
+.obar label input{margin-top:3px}
+.obar small{grid-column:2;color:var(--dim);font-size:13px;line-height:1.4}
+/* a number setting of a row (Flight's flight time): a preset picker; Custom shows the number box */
+.sbar{gap:6px 14px}
+.sbar label{display:inline-flex;gap:8px;align-items:center}
+.sbar select{background:#0b080d;border:1px solid var(--line);border-radius:6px;padding:3px 6px;font-size:14px;color:var(--ink);cursor:pointer}
+.sbar select:focus{outline:none;border-color:var(--gold)}
+.sbar input{width:76px;background:#0b080d;border:1px solid var(--line);border-radius:6px;padding:3px 6px;text-align:right;font-variant-numeric:tabular-nums;color:var(--ink)}
+.sbar input:focus{outline:none;border-color:var(--gold)}
+.roster{margin:0 16px 12px;padding-top:12px;border-top:1px solid var(--line);white-space:normal}
+.rhd{display:flex;gap:16px;align-items:center;flex-wrap:wrap;font-size:14px;color:var(--dim);margin-bottom:10px}
+.rset{display:flex;flex-wrap:wrap;gap:6px 14px}
+.rgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:6px 14px}
+.rgrid label{display:flex;gap:8px;align-items:center;cursor:pointer;font-size:14px;line-height:1.3}
+.rgrid input[type=checkbox]{width:16px;height:16px}
+/* a character who already has it: always checked, can't be changed */
+.rgrid label.fix{cursor:default;color:var(--dim)}
+.rgrid label.fix input{cursor:default;opacity:.6}
+.rgrid label.fix.off{opacity:.6}
+.roster.sty .rgrid{grid-template-columns:repeat(auto-fill,minmax(230px,1fr))}
+.rgrid .rch{display:flex;gap:6px;align-items:center;min-width:0}
+.rgrid .rch label{flex:1;min-width:0}
+.rgrid select{background:#0b080d;border:1px solid var(--line);border-radius:6px;padding:1px 4px;font-size:12px;color:var(--ink);max-width:110px}
+.rgrid select:focus{outline:none;border-color:var(--gold)}
+.rgrid .rch:has(input:not(:checked)) select{opacity:.45}
+.roster.cs .rgrid{grid-template-columns:repeat(auto-fill,minmax(min(520px,100%),1fr))}
+.roster.cs .rgrid .rch{flex-wrap:wrap}
+.roster.cs .rgrid .rch label{flex:1 1 140px}
+.roster.cs .rgrid select{max-width:160px;min-width:0;flex:0 1 auto}
+/* four or more menus a character (Flight): one character a line */
+.roster.cs1 .rgrid{grid-template-columns:1fr}
+.roster.cs1 .rgrid .rch{display:grid;grid-template-columns:160px repeat(4,minmax(0,220px));gap:6px 8px}
+@media (max-width:760px){.roster.cs1 .rgrid .rch{grid-template-columns:1fr 1fr}.roster.cs1 .rgrid .rch label{grid-column:1/-1}}
+.roster.cs1 .rgrid select{max-width:none;width:100%}
+.rhd select{background:#0b080d;border:1px solid var(--line);border-radius:6px;padding:1px 4px;font-size:12px;color:var(--ink)}
+
+/* settings editor of a generated feature (custom stamina) */
+.ghelp{margin:0 0 10px;color:var(--dim);font-size:13px}
+.sgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:6px 18px}
+.sgrid label{display:grid;grid-template-columns:minmax(0,1fr) 64px 54px;gap:8px;align-items:center;font-size:14px;line-height:1.3}
+.sgrid input{width:64px;background:#0b080d;border:1px solid var(--line);border-radius:6px;padding:3px 6px;text-align:right;font-variant-numeric:tabular-nums}
+.sgrid input:focus{outline:none;border-color:var(--gold)}
+.sgrid .pc{color:var(--dim);font-size:13px;text-align:right;font-variant-numeric:tabular-nums}
+.sgrid label.chg .nm{color:var(--gold)}
+.sgrid label.chg .pc{color:var(--ink)}
+/* "can't be combined with" note */
+.clash{margin:0;font-size:13px;line-height:1.45;color:var(--dim)}
+.clash b{color:var(--ink);font-weight:600}
+.card .clash{padding:0 16px 8px}
+
+/* small tables inside a write-up (e.g. the stamina list) */
+table{border-collapse:collapse}
+table.mini{width:auto;margin-top:10px;border-collapse:collapse;white-space:normal;font-size:14px}
+table.mini tr{display:table-row;padding:0;border:0}
+table.mini th,table.mini td{display:table-cell;padding:5px 14px 5px 0;border:0;border-bottom:1px solid var(--line);vertical-align:top;width:auto}
+table.mini th{font-size:13px;color:var(--dim);font-weight:600}
+table.mini tr:last-child td{border-bottom:0}
+@media(max-width:700px){
+.gen{margin-left:0;flex-basis:100%;gap:8px}
+#count{white-space:normal;line-height:1.3;margin-right:auto}
+.shown{margin-left:0;flex-basis:100%}
+.full.nap{grid-template-columns:1fr}}

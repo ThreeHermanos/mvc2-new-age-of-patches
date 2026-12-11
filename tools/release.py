@@ -7,15 +7,18 @@ writes dist/mvc2-new-age-of-patches-<os>-<cpu>/ and a .zip of it (the names stay
 the same from release to release, so .../releases/latest/download/<zip> links work):
 
   mvc2.exe (Windows) or mvc2 (macOS, Linux)   tools/mvc2.py frozen with PyInstaller
-  patches/          the patches (not patches/archive/), read from beside the executable
+  patches/          features.txt and the hand-written patches (not patches/archive/, and
+                    not the generated ones: the program writes those from the player's disc)
   rom/README.md     where the player's disc goes
   docs/*.md (install guide, command reference), README.md, LICENSE
 
-The executable finds rom/, patches/, build/ and mods/ next to itself (mvc2.py's
-ROOT when frozen), so the patches stay plain files players can read, and a patch
-change needs no new executable unless it adds a generator (@name in
-patches/features.txt): generators are imported by name, so each is bundled as a
-hidden import; their own imports (flight, magic_rom_gen, caves) follow.
+The executable finds rom/, patches/, build/ and mods/ next to itself (ROOT in
+tools/game_files.py when frozen). Every generator is bundled as a hidden import
+(they are imported by name): the tools that write patches (mvc2.GENERATED), which
+build runs on the player's disc before applying the patches, and the ones that
+take settings (@name in patches/features.txt). Their own imports (flight,
+magic_rom_gen, caves, game_files) follow. So a change to a generator needs a new
+executable; a change to a hand-written patch or to features.txt does not.
 
 PyInstaller builds only for the OS it runs on: .github/workflows/release.yml
 runs this on Windows and Linux (macOS is left out of releases for now, but
@@ -43,7 +46,7 @@ def target():
 
 
 def main():
-    gens = sorted(set(mvc2.load_features()[5].values()))
+    gens = sorted(set(mvc2.load_features(files=False)[5].values()) | set(mvc2.GENERATED))
     name = f'mvc2-new-age-of-patches-{target()}'
     out = DIST / name
     work = DIST / '.pyinstaller'
@@ -64,7 +67,9 @@ def main():
     shutil.copy2(work / 'dist' / exe, out / exe)
     shutil.copytree(mvc2.PATCHES, out / 'patches',
                     ignore=lambda d, names: [n for n in names if n == '__pycache__'
-                                             or (Path(d) == mvc2.PATCHES and n == 'archive')])
+                                             or (Path(d) == mvc2.PATCHES and n == 'archive')
+                                             or (n.endswith('.patch')
+                                                 and mvc2.generated_by(Path(d) / n))])
     (out / 'rom').mkdir()
     shutil.copy2(ROOT / 'rom' / 'README.md', out / 'rom' / 'README.md')
     (out / 'docs').mkdir()

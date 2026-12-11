@@ -15,6 +15,47 @@ build/
 game/
 mods/
 ram/
+docs/sprites/
+
+# Generated patches: the tools in mvc2.GENERATED write them from the game's files
+# whenever build, check or patch_notes.py runs, so they are never committed.
+# `python tools/mvc2.py check` names any generated patch missing here.
+patches/air_dash/
+patches/air_dash_back_cancel/
+patches/air_dash_forward/
+patches/air_dash_slow/
+patches/custom_combo/
+patches/extra_jump/
+patches/flight/
+patches/ground_combos/
+patches/infinite_air/
+patches/magic_rom/
+patches/parry/
+patches/shadow_projectiles/
+patches/short_jump/
+patches/speed_up/
+patches/universal_cancel/
+patches/wall_jump/
+patches/air_dash.patch
+patches/custom_combo.patch
+patches/custom_combo_draw.patch
+patches/custom_combo_hits.patch
+patches/extra_jump.patch
+patches/flash_freeze.patch
+patches/flight.patch
+patches/infinite_air.patch
+patches/magic_rom.patch
+patches/parry.patch
+patches/quick_training.patch
+patches/shadow_projectiles.patch
+patches/short_jump.patch
+patches/speed_up.patch
+patches/speed_up_ground_only.patch
+patches/speed_up_pause.patch
+patches/tac.patch
+patches/universal_cancel.patch
+patches/universal_cancel_pp.patch
+patches/wall_jump.patch
 
 # Emulators and their files belong outside this folder
 *.exe

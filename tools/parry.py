@@ -2,6 +2,10 @@
 
   python tools/parry.py [OUT]       (OUT defaults to the patch above)
 
+With no OUT it also writes patches/parry/<character>.patch and the parry block of
+patches/features.txt (tools/char_table.py): parry.core is the code, and
+parry.<character> turns it on for one character (parry = all of them).
+
 Street Fighter III's parry. Tap forward just before a hit lands to parry a mid or
 an overhead, tap down to parry a mid or a low; in the air, tap forward. The tap
 counts for 10 frames. A parry takes no damage and no chip; the parrying character
@@ -26,8 +30,9 @@ How it works (1ST_READ.BIN):
     23 (its first 10 frames) is a live tap; 23 to 1 is the lockout.
  2. Hit. The hit routine asks whether the defender (r14) is on the ground
     (0x8C0528DA) through a literal (0x8C0560C0) that only that call loads, then
-    runs the ground or air guard check. The literal points at `parry` instead,
-    which makes the same call and keeps its answer, then parries when:
+    runs the ground or air guard check. The literal points at `parry.gate`
+    instead: for a defender whose byte in parry.chars (by character id, +0x01)
+    is 0 it jumps to the game's own call; else to `parry`, which makes the same call and keeps its answer, then parries when:
       - the defender is in a free state: +0x05 == 0 (3 in hitstun), back not held
         (+0x34A & 0x0400; holding back is the game's own guard), and the action
         (+0x1D0) is standing, walking, jumping or crouching (0x00-0x06), the super
@@ -51,6 +56,11 @@ How it works (1ST_READ.BIN):
     game itself reads only to chain normals) is cleared, so it collects only the
     presses made during the parry's freeze. Both freeze for the hit's hitstop (set
     before the hit routine gets here).
+    Pose: a character with a byte in parry.poses (POSES: Ryu's raised arm, special
+    animation 18) shows that animation instead of the guard pose when parrying on
+    the ground: set with the game's setter (0x8C034E8C, group 21) and stepped
+    (0x8C034DEE) to its last frame, since the game doesn't step animations in
+    hitstop; that frame holds through the freeze.
  4. Out of the pose. On the last frozen frame (hitstop == 1) with no blockstun,
     if the defender is still guarding (0x12, 0x13; not hit by something else
     meanwhile), the tick ends the guard and the freeze (hitstop 0, so this frame
@@ -76,8 +86,10 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 from magic_rom_gen import Asm  # noqa: E402
 import caves  # noqa: E402
 from caves import Sym  # noqa: E402
+import char_table  # noqa: E402
 
-ROOT = Path(__file__).resolve().parent.parent
+import game_files  # noqa: E402
+ROOT = game_files.ROOT   # the repository, or the release's folder (tools/game_files.py)
 
 FILE = '/1ST_READ.BIN'
 LOAD = 0x8C010000
@@ -102,6 +114,11 @@ SOUND = 0x8C04223A             # play a sound at a character (r4 char, r5 sound)
 STALL = 8                      # the attacker's extra freeze (+0x1A0 hitstop) on a parry
 BUTTONS = 0x0360               # the four attack buttons in the press words (+0x348, +0x34E)
 SOUND_ID = 66                  # the parry's sound, picked by ear
+ANIM = 0x8C034E8C              # set an animation (r4 char, r5 group, r6 index)
+ANIM_ADV = 0x8C034DEE          # step the animation one game frame (r4 char)
+SPECIALS = 21                  # animation group: special moves
+POSES = {0x00: 17}             # parry pose by character id: an animation in SPECIALS
+                               # (Ryu's 17, 18 and 19 are the same: a held raised arm)
 
 TICK = (0x8C128928, 0x8C12898E)    # unused library code: the tick
 TABLE = (0x8C11E656, 0x8C11E680)   # unused library code: the table
@@ -253,6 +270,76 @@ def code_tick():
         assert 0 <= i and i + 1 < TABLE_SIZE
     assert a.labels['tick'] == TICK[0]
     return code, a.relocs
+
+
+def code_gate():
+    """The hit routine's hook: the parry check for a character whose byte is set in
+    the table (piece parry.chars, by character id), else the game's own call."""
+    a = Asm(0x8C000000)              # any 4-aligned base: the piece is placed later
+    a.w(0x8441)                      # mov.b @(1,r4),r0      defender's character id
+    a.w(0x600C)                      # extu.b r0,r0
+    a.movl(1, 'CHT')                 # mov.l CHT,r1
+    a.w(0x001C)                      # mov.b @(r0,r1),r0
+    a.w(0x2008)                      # tst r0,r0
+    a.bf('on')
+    a.movl(0, 'GROUND')              # mov.l GROUND,r0
+    a.w(0x402B)                      # jmp @r0               no parry: the game's own call
+    a.w(0x0009)                      #  nop
+    a.label('on')
+    a.movl(0, 'P1')                  # mov.l P1,r0
+    a.w(0x402B)                      # jmp @r0               the parry check
+    a.w(0x0009)                      #  nop
+    a.long('CHT', Sym('parry.chars'))
+    a.long('GROUND', GROUND)
+    a.long('P1', Sym('parry.P1'))
+    return a.build(), a.relocs
+
+
+def code_pose():
+    """After the flash and sound (r14 = defender): a character with a parry pose
+    (piece parry.poses, a byte per character id: an animation in the special-move
+    group, 0 = none) on the ground shows it instead of the guard pose. The game
+    doesn't step animations in hitstop, so the pose is stepped to its last frame
+    here, which it holds through the freeze. Then the hit routine's exit."""
+    a = Asm(0x8C000000)              # any 4-aligned base: the piece is placed later
+    a.w(0x84E1)                      # mov.b @(1,r14),r0     character id
+    a.w(0x600C)                      # extu.b r0,r0
+    a.movl(1, 'POSES')               # mov.l POSES,r1
+    a.w(0x061C)                      # mov.b @(r0,r1),r6     its pose
+    a.w(0x2668)                      # tst r6,r6
+    a.bt('done')                     # none: the guard pose
+    a.movw(0, 'K1F9')                # mov.w 0x1F9,r0
+    a.w(0x00EC)                      # mov.b @(r0,r14),r0
+    a.w(0x8802)                      # cmp/eq #2,r0
+    a.bt('done')                     # in the air: the air guard pose
+    a.w(0x4F22)                      # sts.l pr,@-r15
+    a.w(0x64E3)                      # mov r14,r4
+    a.movl(0, 'ANIM')                # mov.l ANIM,r0
+    a.w(0x400B)                      # jsr @r0               set the pose
+    a.w(0xE500 | SPECIALS)           # mov #21,r5
+    a.label('step')
+    a.movw(0, 'K143')                # mov.w 0x143,r0
+    a.w(0x00EC)                      # mov.b @(r0,r14),r0    the frame's flags
+    a.w(0xC880)                      # tst #0x80,r0          its last frame?
+    a.bf('held')
+    a.movl(0, 'ADV')                 # mov.l ANIM_ADV,r0
+    a.w(0x400B)                      # jsr @r0
+    a.w(0x64E3)                      # mov r14,r4
+    a.f(lambda pc, L: 0xA000 | ((L['step'] - pc - 4) // 2) & 0xFFF)   # bra step
+    a.w(0x0009)                      # nop
+    a.label('held')
+    a.w(0x4F26)                      # lds.l @r15+,pr
+    a.label('done')
+    a.movl(0, 'EXIT')                # mov.l EXIT,r0
+    a.w(0x402B)                      # jmp @r0               the hit routine's exit
+    a.w(0x0009)                      # nop
+    a.word('K1F9', 0x1F9)
+    a.word('K143', 0x143)
+    a.long('POSES', Sym('parry.poses'))
+    a.long('ANIM', ANIM)
+    a.long('ADV', ANIM_ADV)
+    a.long('EXIT', EXIT)
+    return a.build(), a.relocs
 
 
 def code_parry():
@@ -438,12 +525,12 @@ def code_parry():
     a.movl(0, 'SOUND')               # mov.l SOUND,r0
     a.w(0x400B)                      # jsr @r0               the sound
     a.w(0xE500 | SOUND_ID)           # mov #66,r5
-    a.movl(0, 'EXIT')                # mov.l EXIT,r0
-    a.w(0x402B)                      # jmp @r0               the hit routine's exit
+    a.movl(0, 'EXIT')                # mov.l POSE,r0
+    a.w(0x402B)                      # jmp @r0               the pose, then the hit routine's exit
     a.w(0x0009)                      # nop
     a.long('FLASH', FLASH)
     a.long('SOUND', SOUND)
-    a.long('EXIT', EXIT)
+    a.long('EXIT', Sym('parry.pose'))
     a.word('K1A0', 0x1A0)
     return a
 
@@ -453,16 +540,25 @@ HEADER = """# Parry (Marvelous Mayhem). Generated by tools/parry.py; edit that, 
 # Street Fighter III's parry: tap forward just before a hit to parry a mid or an
 # overhead, down for a mid or a low, forward in the air. No damage, no chip; the
 # guard pose, a flash and a sound through the freeze, then the parrying character
-# is free while the attacker stays frozen 8 frames longer.
+# is free while the attacker stays frozen 8 frames longer. Ryu shows his raised-arm
+# pose (special animation 18) instead of the guard pose on the ground.
+#
+# The core (feature parry.core): only characters whose byte is set in the table
+# (piece parry.chars) parry; each is a patch in patches/parry/ (parry.<character>).
 # See tools/parry.py for how it works."""
 
 
 def main():
     out = Path(sys.argv[1]) if len(sys.argv) > 1 else OUT
-    d = (ROOT / 'game' / '1ST_READ.BIN').read_bytes()
+    d = game_files.read('1ST_READ.BIN')
     assert struct.unpack_from('<I', d, TICK_LIT - LOAD)[0] == GATE
     assert struct.unpack_from('<I', d, HIT_LIT - LOAD)[0] == GROUND
     tick, tick_relocs = code_tick()
+    gate, gate_relocs = code_gate()
+    pose, pose_relocs = code_pose()
+    poses = bytearray(char_table.SIZE)
+    for i, n in POSES.items():
+        poses[i] = n
     a = code_parry()
     frags = a.build()
     assert a.labels['parry'] == BLOCKS['P1'][0]
@@ -473,22 +569,31 @@ def main():
     L = HEADER.splitlines() + ['', 'file ' + FILE]
     L.append(caves.edit_line(TICK_LIT, d[TICK_LIT - LOAD:TICK_LIT - LOAD + 4], '{parry.tick}',
                              'frame routine: move-check gate -> tap timers, then the gate'))
-    L.append(caves.edit_line(HIT_LIT, d[HIT_LIT - LOAD:HIT_LIT - LOAD + 4], '{parry.P1}',
+    L.append(caves.edit_line(HIT_LIT, d[HIT_LIT - LOAD:HIT_LIT - LOAD + 4], '{parry.gate}',
                              'hit routine: on the ground? -> the same, then the parry check'))
     L += ['', '# The code and the tap timers: pieces the build places in free space (tools/caves.py).']
     L += caves.piece_lines('parry.tick', tick, tick_relocs, at=TICK[0], note='tap timers, then the gate')
     L += caves.piece_lines('parry.table', bytes(TABLE_SIZE), at=TABLE[0],
                            note='tap timers: a forward and a down byte per character')
+    L += caves.piece_lines('parry.gate', gate, gate_relocs, note='the parry for the characters who have it')
+    L += caves.piece_lines('parry.chars', bytes(char_table.SIZE),
+                           note='a byte per character id: 1 = can parry')
+    L += caves.piece_lines('parry.pose', pose, pose_relocs, note='the parry pose, then the hit routine exit')
+    L += caves.piece_lines('parry.poses', bytes(poses),
+                           note='parry pose by character id: a special-move animation, 0 = guard pose')
     notes = {'P1': 'parry: ground call, hitstun and back checks',
              'P2': 'parry: free action check',
              'P3': 'parry: unguardable, height, timers',
              'P4': 'parry: tap checks and the parry',
              'N': 'parry: out of the guard pose, buffered presses, move checks',
-             'S': 'parry: attacker frozen longer, flash, sound'}
+             'S': 'parry: attacker frozen longer, flash, sound, then the pose'}
     for k, b in frags.items():
         L += caves.piece_lines('parry.' + k, b, a.relocs[k], at=BLOCKS[k][0], note=notes[k])
     out.write_text('\n'.join(L) + '\n')
-    print(f'wrote {out}: tick {len(tick)}, table {TABLE_SIZE}, '
+    if len(sys.argv) == 1:
+        char_table.char_patches('parry', 'parry.chars', 'Parry', 'parry')
+        char_table.write_features('parry', 'parry', 'parry', old=['parry: parry'])
+    print(f'wrote {out}: gate {len(gate)}, pose {len(pose)}, tick {len(tick)}, table {TABLE_SIZE}, '
           + ', '.join(f'{k} {len(b)}' for k, b in frags.items()) + ' bytes')
 
 

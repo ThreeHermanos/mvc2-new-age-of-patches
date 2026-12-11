@@ -73,7 +73,8 @@ version.
    ├── docs/                 these guides and the build command reference
    ├── patches/              the patches
    ├── tools/                the tools that apply them (mvc2.py is the patcher)
-   ├── patch_notes.html      the patch notes page
+   ├── patch_notes.html      the patch notes page (built from web/)
+   ├── web/                  the patch notes page's source (a React app)
    ├── LICENSE
    └── README.md
    ```

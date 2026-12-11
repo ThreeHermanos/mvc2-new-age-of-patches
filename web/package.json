@@ -1,0 +1,27 @@
+{
+  "name": "mvc2-patch-notes",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "description": "The patch notes page (patch_notes.html) and the developer tools (docs/moves.html, docs/memory_map.html): one React app, each page built into one self-contained file",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build",
+    "build:tools": "tsc --noEmit && vite build --mode moves && vite build --mode memory",
+    "build:all": "npm run build && npm run build:tools",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.12",
+    "@types/react": "^19.3.3",
+    "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "^6.3.1",
+    "typescript": "^7.0.2",
+    "vite": "^8.4.2",
+    "vite-plugin-singlefile": "^2.3.4"
+  }
+}

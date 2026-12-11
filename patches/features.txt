@@ -40,7 +40,8 @@ throw_tech_super_jump: throw_tech_super_jump
 # >>> magic_rom: written by tools/magic_rom_gen.py
 # magic_rom = the first Magic ROM lineup; magic_rom.all = every character;
 # magic_rom.<character> = one character (any mix), which includes its 8-way
-# air dash. air_dash = the 8-way air dash alone, for every character;
+# air dash. air_dash = the 8-way air dash alone, for the 40 characters with no
+# air dash of their own; air_dash.all = all 52 (the twelve who have one get ours);
 # air_dash.<character> = one character. The .core features are the shared
 # code they need.
 magic_rom: +magic_rom.ryu +magic_rom.guile +magic_rom.cyclops +magic_rom.wolverine +magic_rom.psylocke +magic_rom.iceman +magic_rom.captain_america +magic_rom.jill +magic_rom.hayato +magic_rom.ruby_heart +magic_rom.amingo +magic_rom.marrow +magic_rom.mega_man +magic_rom.roll +magic_rom.akuma +magic_rom.bb_hood +magic_rom.felicia +magic_rom.charlie +magic_rom.sakura +magic_rom.dan +magic_rom.cammy +magic_rom.m_bison +magic_rom.ken +magic_rom.gambit +magic_rom.sabretooth +magic_rom.shuma_gorath +magic_rom.silver_samurai +magic_rom.colossus +magic_rom.thanos +magic_rom.jin +magic_rom.captain_commando +magic_rom.bone_wolverine
@@ -92,8 +93,12 @@ magic_rom.morrigan: magic_rom/morrigan +magic_rom.core +air_dash.morrigan
 magic_rom.rogue: magic_rom/rogue +magic_rom.core +air_dash.rogue
 magic_rom.tron: magic_rom/tron +magic_rom.core +air_dash.tron
 magic_rom.omega_red: magic_rom/omega_red +magic_rom.core +air_dash.omega_red
-air_dash: +air_dash.ryu +air_dash.zangief +air_dash.guile +air_dash.strider +air_dash.cyclops +air_dash.wolverine +air_dash.psylocke +air_dash.iceman +air_dash.captain_america +air_dash.hulk +air_dash.jill +air_dash.hayato +air_dash.ruby_heart +air_dash.amingo +air_dash.marrow +air_dash.cable +air_dash.mega_man +air_dash.roll +air_dash.akuma +air_dash.bb_hood +air_dash.felicia +air_dash.charlie +air_dash.sakura +air_dash.dan +air_dash.cammy +air_dash.m_bison +air_dash.ken +air_dash.gambit +air_dash.juggernaut +air_dash.sabretooth +air_dash.shuma_gorath +air_dash.silver_samurai +air_dash.spiral +air_dash.colossus +air_dash.sentinel +air_dash.thanos +air_dash.jin +air_dash.captain_commando +air_dash.bone_wolverine +air_dash.servbot +air_dash.chun_li +air_dash.anakaris +air_dash.morrigan +air_dash.rogue +air_dash.tron +air_dash.omega_red
+air_dash: +air_dash.ryu +air_dash.zangief +air_dash.guile +air_dash.strider +air_dash.cyclops +air_dash.wolverine +air_dash.psylocke +air_dash.iceman +air_dash.captain_america +air_dash.hulk +air_dash.jill +air_dash.hayato +air_dash.ruby_heart +air_dash.amingo +air_dash.marrow +air_dash.cable +air_dash.mega_man +air_dash.roll +air_dash.akuma +air_dash.bb_hood +air_dash.felicia +air_dash.charlie +air_dash.sakura +air_dash.dan +air_dash.cammy +air_dash.m_bison +air_dash.ken +air_dash.gambit +air_dash.juggernaut +air_dash.sabretooth +air_dash.shuma_gorath +air_dash.silver_samurai +air_dash.spiral +air_dash.colossus +air_dash.sentinel +air_dash.thanos +air_dash.jin +air_dash.captain_commando +air_dash.bone_wolverine +air_dash.servbot
+air_dash.all: +air_dash.ryu +air_dash.zangief +air_dash.guile +air_dash.strider +air_dash.cyclops +air_dash.wolverine +air_dash.psylocke +air_dash.iceman +air_dash.captain_america +air_dash.hulk +air_dash.jill +air_dash.hayato +air_dash.ruby_heart +air_dash.amingo +air_dash.marrow +air_dash.cable +air_dash.mega_man +air_dash.roll +air_dash.akuma +air_dash.bb_hood +air_dash.felicia +air_dash.charlie +air_dash.sakura +air_dash.dan +air_dash.cammy +air_dash.m_bison +air_dash.ken +air_dash.gambit +air_dash.juggernaut +air_dash.sabretooth +air_dash.shuma_gorath +air_dash.silver_samurai +air_dash.spiral +air_dash.colossus +air_dash.sentinel +air_dash.thanos +air_dash.jin +air_dash.captain_commando +air_dash.bone_wolverine +air_dash.servbot +air_dash.chun_li +air_dash.anakaris +air_dash.morrigan +air_dash.rogue +air_dash.tron +air_dash.omega_red +air_dash.dhalsim +air_dash.storm +air_dash.magneto +air_dash.doom +air_dash.war_machine +air_dash.iron_man
 air_dash.core: air_dash
+# air_dash_speed.<character>=N: its forward-only dash speed (1250 the 8-way
+# dash's; tools/air_dash_speed.py).
+air_dash_speed: @air_dash_speed +air_dash.core
 air_dash.ryu: air_dash/ryu +air_dash.core
 air_dash.zangief: air_dash/zangief +air_dash.core
 air_dash.guile: air_dash/guile +air_dash.core
@@ -140,21 +145,702 @@ air_dash.morrigan: air_dash/morrigan +air_dash.core
 air_dash.rogue: air_dash/rogue +air_dash.core
 air_dash.tron: air_dash/tron +air_dash.core
 air_dash.omega_red: air_dash/omega_red +air_dash.core
+air_dash.dhalsim: air_dash/dhalsim +air_dash.core
+air_dash.storm: air_dash/storm +air_dash.core
+air_dash.magneto: air_dash/magneto +air_dash.core
+air_dash.doom: air_dash/doom +air_dash.core
+air_dash.war_machine: air_dash/war_machine +air_dash.core
+air_dash.iron_man: air_dash/iron_man +air_dash.core
+# Styles: air_dash_slow.<character>, air_dash_forward.<character> and
+# air_dash_back_cancel.<character> (forward only, and back ends it) turn that
+# character's air dash slow / forward only (any mix; one style a character);
+# air_dash_slow / air_dash_forward / air_dash_back_cancel = every character.
+# A style for a character with an air dash of their own (Chun-Li, Iron Man...) is
+# ours, even the one theirs already is: to keep their own dash, leave them out.
+air_dash_slow: +air_dash_slow.ryu +air_dash_slow.zangief +air_dash_slow.guile +air_dash_slow.strider +air_dash_slow.cyclops +air_dash_slow.wolverine +air_dash_slow.psylocke +air_dash_slow.iceman +air_dash_slow.captain_america +air_dash_slow.hulk +air_dash_slow.jill +air_dash_slow.hayato +air_dash_slow.ruby_heart +air_dash_slow.amingo +air_dash_slow.marrow +air_dash_slow.cable +air_dash_slow.mega_man +air_dash_slow.roll +air_dash_slow.akuma +air_dash_slow.bb_hood +air_dash_slow.felicia +air_dash_slow.charlie +air_dash_slow.sakura +air_dash_slow.dan +air_dash_slow.cammy +air_dash_slow.m_bison +air_dash_slow.ken +air_dash_slow.gambit +air_dash_slow.juggernaut +air_dash_slow.sabretooth +air_dash_slow.shuma_gorath +air_dash_slow.silver_samurai +air_dash_slow.spiral +air_dash_slow.colossus +air_dash_slow.sentinel +air_dash_slow.thanos +air_dash_slow.jin +air_dash_slow.captain_commando +air_dash_slow.bone_wolverine +air_dash_slow.servbot +air_dash_slow.chun_li +air_dash_slow.anakaris +air_dash_slow.morrigan +air_dash_slow.rogue +air_dash_slow.tron +air_dash_slow.omega_red +air_dash_slow.dhalsim +air_dash_slow.storm +air_dash_slow.magneto +air_dash_slow.doom +air_dash_slow.war_machine +air_dash_slow.iron_man !air_dash_forward !air_dash_back_cancel
+air_dash_slow.ryu: air_dash_slow/ryu +air_dash.ryu !air_dash_forward.ryu !air_dash_back_cancel.ryu
+air_dash_slow.zangief: air_dash_slow/zangief +air_dash.zangief !air_dash_forward.zangief !air_dash_back_cancel.zangief
+air_dash_slow.guile: air_dash_slow/guile +air_dash.guile !air_dash_forward.guile !air_dash_back_cancel.guile
+air_dash_slow.strider: air_dash_slow/strider +air_dash.strider !air_dash_forward.strider !air_dash_back_cancel.strider
+air_dash_slow.cyclops: air_dash_slow/cyclops +air_dash.cyclops !air_dash_forward.cyclops !air_dash_back_cancel.cyclops
+air_dash_slow.wolverine: air_dash_slow/wolverine +air_dash.wolverine !air_dash_forward.wolverine !air_dash_back_cancel.wolverine
+air_dash_slow.psylocke: air_dash_slow/psylocke +air_dash.psylocke !air_dash_forward.psylocke !air_dash_back_cancel.psylocke
+air_dash_slow.iceman: air_dash_slow/iceman +air_dash.iceman !air_dash_forward.iceman !air_dash_back_cancel.iceman
+air_dash_slow.captain_america: air_dash_slow/captain_america +air_dash.captain_america !air_dash_forward.captain_america !air_dash_back_cancel.captain_america
+air_dash_slow.hulk: air_dash_slow/hulk +air_dash.hulk !air_dash_forward.hulk !air_dash_back_cancel.hulk
+air_dash_slow.jill: air_dash_slow/jill +air_dash.jill !air_dash_forward.jill !air_dash_back_cancel.jill
+air_dash_slow.hayato: air_dash_slow/hayato +air_dash.hayato !air_dash_forward.hayato !air_dash_back_cancel.hayato
+air_dash_slow.ruby_heart: air_dash_slow/ruby_heart +air_dash.ruby_heart !air_dash_forward.ruby_heart !air_dash_back_cancel.ruby_heart
+air_dash_slow.amingo: air_dash_slow/amingo +air_dash.amingo !air_dash_forward.amingo !air_dash_back_cancel.amingo
+air_dash_slow.marrow: air_dash_slow/marrow +air_dash.marrow !air_dash_forward.marrow !air_dash_back_cancel.marrow
+air_dash_slow.cable: air_dash_slow/cable +air_dash.cable !air_dash_forward.cable !air_dash_back_cancel.cable
+air_dash_slow.mega_man: air_dash_slow/mega_man +air_dash.mega_man !air_dash_forward.mega_man !air_dash_back_cancel.mega_man
+air_dash_slow.roll: air_dash_slow/roll +air_dash.roll !air_dash_forward.roll !air_dash_back_cancel.roll
+air_dash_slow.akuma: air_dash_slow/akuma +air_dash.akuma !air_dash_forward.akuma !air_dash_back_cancel.akuma
+air_dash_slow.bb_hood: air_dash_slow/bb_hood +air_dash.bb_hood !air_dash_forward.bb_hood !air_dash_back_cancel.bb_hood
+air_dash_slow.felicia: air_dash_slow/felicia +air_dash.felicia !air_dash_forward.felicia !air_dash_back_cancel.felicia
+air_dash_slow.charlie: air_dash_slow/charlie +air_dash.charlie !air_dash_forward.charlie !air_dash_back_cancel.charlie
+air_dash_slow.sakura: air_dash_slow/sakura +air_dash.sakura !air_dash_forward.sakura !air_dash_back_cancel.sakura
+air_dash_slow.dan: air_dash_slow/dan +air_dash.dan !air_dash_forward.dan !air_dash_back_cancel.dan
+air_dash_slow.cammy: air_dash_slow/cammy +air_dash.cammy !air_dash_forward.cammy !air_dash_back_cancel.cammy
+air_dash_slow.m_bison: air_dash_slow/m_bison +air_dash.m_bison !air_dash_forward.m_bison !air_dash_back_cancel.m_bison
+air_dash_slow.ken: air_dash_slow/ken +air_dash.ken !air_dash_forward.ken !air_dash_back_cancel.ken
+air_dash_slow.gambit: air_dash_slow/gambit +air_dash.gambit !air_dash_forward.gambit !air_dash_back_cancel.gambit
+air_dash_slow.juggernaut: air_dash_slow/juggernaut +air_dash.juggernaut !air_dash_forward.juggernaut !air_dash_back_cancel.juggernaut
+air_dash_slow.sabretooth: air_dash_slow/sabretooth +air_dash.sabretooth !air_dash_forward.sabretooth !air_dash_back_cancel.sabretooth
+air_dash_slow.shuma_gorath: air_dash_slow/shuma_gorath +air_dash.shuma_gorath !air_dash_forward.shuma_gorath !air_dash_back_cancel.shuma_gorath
+air_dash_slow.silver_samurai: air_dash_slow/silver_samurai +air_dash.silver_samurai !air_dash_forward.silver_samurai !air_dash_back_cancel.silver_samurai
+air_dash_slow.spiral: air_dash_slow/spiral +air_dash.spiral !air_dash_forward.spiral !air_dash_back_cancel.spiral
+air_dash_slow.colossus: air_dash_slow/colossus +air_dash.colossus !air_dash_forward.colossus !air_dash_back_cancel.colossus
+air_dash_slow.sentinel: air_dash_slow/sentinel +air_dash.sentinel !air_dash_forward.sentinel !air_dash_back_cancel.sentinel
+air_dash_slow.thanos: air_dash_slow/thanos +air_dash.thanos !air_dash_forward.thanos !air_dash_back_cancel.thanos
+air_dash_slow.jin: air_dash_slow/jin +air_dash.jin !air_dash_forward.jin !air_dash_back_cancel.jin
+air_dash_slow.captain_commando: air_dash_slow/captain_commando +air_dash.captain_commando !air_dash_forward.captain_commando !air_dash_back_cancel.captain_commando
+air_dash_slow.bone_wolverine: air_dash_slow/bone_wolverine +air_dash.bone_wolverine !air_dash_forward.bone_wolverine !air_dash_back_cancel.bone_wolverine
+air_dash_slow.servbot: air_dash_slow/servbot +air_dash.servbot !air_dash_forward.servbot !air_dash_back_cancel.servbot
+air_dash_slow.chun_li: air_dash_slow/chun_li +air_dash.chun_li !air_dash_forward.chun_li !air_dash_back_cancel.chun_li
+air_dash_slow.anakaris: air_dash_slow/anakaris +air_dash.anakaris !air_dash_forward.anakaris !air_dash_back_cancel.anakaris
+air_dash_slow.morrigan: air_dash_slow/morrigan +air_dash.morrigan !air_dash_forward.morrigan !air_dash_back_cancel.morrigan
+air_dash_slow.rogue: air_dash_slow/rogue +air_dash.rogue !air_dash_forward.rogue !air_dash_back_cancel.rogue
+air_dash_slow.tron: air_dash_slow/tron +air_dash.tron !air_dash_forward.tron !air_dash_back_cancel.tron
+air_dash_slow.omega_red: air_dash_slow/omega_red +air_dash.omega_red !air_dash_forward.omega_red !air_dash_back_cancel.omega_red
+air_dash_slow.dhalsim: air_dash_slow/dhalsim +air_dash.dhalsim !air_dash_forward.dhalsim !air_dash_back_cancel.dhalsim
+air_dash_slow.storm: air_dash_slow/storm +air_dash.storm !air_dash_forward.storm !air_dash_back_cancel.storm
+air_dash_slow.magneto: air_dash_slow/magneto +air_dash.magneto !air_dash_forward.magneto !air_dash_back_cancel.magneto
+air_dash_slow.doom: air_dash_slow/doom +air_dash.doom !air_dash_forward.doom !air_dash_back_cancel.doom
+air_dash_slow.war_machine: air_dash_slow/war_machine +air_dash.war_machine !air_dash_forward.war_machine !air_dash_back_cancel.war_machine
+air_dash_slow.iron_man: air_dash_slow/iron_man +air_dash.iron_man !air_dash_forward.iron_man !air_dash_back_cancel.iron_man
+air_dash_forward: +air_dash_forward.ryu +air_dash_forward.zangief +air_dash_forward.guile +air_dash_forward.strider +air_dash_forward.cyclops +air_dash_forward.wolverine +air_dash_forward.psylocke +air_dash_forward.iceman +air_dash_forward.captain_america +air_dash_forward.hulk +air_dash_forward.jill +air_dash_forward.hayato +air_dash_forward.ruby_heart +air_dash_forward.amingo +air_dash_forward.marrow +air_dash_forward.cable +air_dash_forward.mega_man +air_dash_forward.roll +air_dash_forward.akuma +air_dash_forward.bb_hood +air_dash_forward.felicia +air_dash_forward.charlie +air_dash_forward.sakura +air_dash_forward.dan +air_dash_forward.cammy +air_dash_forward.m_bison +air_dash_forward.ken +air_dash_forward.gambit +air_dash_forward.juggernaut +air_dash_forward.sabretooth +air_dash_forward.shuma_gorath +air_dash_forward.silver_samurai +air_dash_forward.spiral +air_dash_forward.colossus +air_dash_forward.sentinel +air_dash_forward.thanos +air_dash_forward.jin +air_dash_forward.captain_commando +air_dash_forward.bone_wolverine +air_dash_forward.servbot +air_dash_forward.chun_li +air_dash_forward.anakaris +air_dash_forward.morrigan +air_dash_forward.rogue +air_dash_forward.tron +air_dash_forward.omega_red +air_dash_forward.dhalsim +air_dash_forward.storm +air_dash_forward.magneto +air_dash_forward.doom +air_dash_forward.war_machine +air_dash_forward.iron_man
+air_dash_forward.ryu: air_dash_forward/ryu +air_dash.ryu
+air_dash_forward.zangief: air_dash_forward/zangief +air_dash.zangief
+air_dash_forward.guile: air_dash_forward/guile +air_dash.guile
+air_dash_forward.strider: air_dash_forward/strider +air_dash.strider
+air_dash_forward.cyclops: air_dash_forward/cyclops +air_dash.cyclops
+air_dash_forward.wolverine: air_dash_forward/wolverine +air_dash.wolverine
+air_dash_forward.psylocke: air_dash_forward/psylocke +air_dash.psylocke
+air_dash_forward.iceman: air_dash_forward/iceman +air_dash.iceman
+air_dash_forward.captain_america: air_dash_forward/captain_america +air_dash.captain_america
+air_dash_forward.hulk: air_dash_forward/hulk +air_dash.hulk
+air_dash_forward.jill: air_dash_forward/jill +air_dash.jill
+air_dash_forward.hayato: air_dash_forward/hayato +air_dash.hayato
+air_dash_forward.ruby_heart: air_dash_forward/ruby_heart +air_dash.ruby_heart
+air_dash_forward.amingo: air_dash_forward/amingo +air_dash.amingo
+air_dash_forward.marrow: air_dash_forward/marrow +air_dash.marrow
+air_dash_forward.cable: air_dash_forward/cable +air_dash.cable
+air_dash_forward.mega_man: air_dash_forward/mega_man +air_dash.mega_man
+air_dash_forward.roll: air_dash_forward/roll +air_dash.roll
+air_dash_forward.akuma: air_dash_forward/akuma +air_dash.akuma
+air_dash_forward.bb_hood: air_dash_forward/bb_hood +air_dash.bb_hood
+air_dash_forward.felicia: air_dash_forward/felicia +air_dash.felicia
+air_dash_forward.charlie: air_dash_forward/charlie +air_dash.charlie
+air_dash_forward.sakura: air_dash_forward/sakura +air_dash.sakura
+air_dash_forward.dan: air_dash_forward/dan +air_dash.dan
+air_dash_forward.cammy: air_dash_forward/cammy +air_dash.cammy
+air_dash_forward.m_bison: air_dash_forward/m_bison +air_dash.m_bison
+air_dash_forward.ken: air_dash_forward/ken +air_dash.ken
+air_dash_forward.gambit: air_dash_forward/gambit +air_dash.gambit
+air_dash_forward.juggernaut: air_dash_forward/juggernaut +air_dash.juggernaut
+air_dash_forward.sabretooth: air_dash_forward/sabretooth +air_dash.sabretooth
+air_dash_forward.shuma_gorath: air_dash_forward/shuma_gorath +air_dash.shuma_gorath
+air_dash_forward.silver_samurai: air_dash_forward/silver_samurai +air_dash.silver_samurai
+air_dash_forward.spiral: air_dash_forward/spiral +air_dash.spiral
+air_dash_forward.colossus: air_dash_forward/colossus +air_dash.colossus
+air_dash_forward.sentinel: air_dash_forward/sentinel +air_dash.sentinel
+air_dash_forward.thanos: air_dash_forward/thanos +air_dash.thanos
+air_dash_forward.jin: air_dash_forward/jin +air_dash.jin
+air_dash_forward.captain_commando: air_dash_forward/captain_commando +air_dash.captain_commando
+air_dash_forward.bone_wolverine: air_dash_forward/bone_wolverine +air_dash.bone_wolverine
+air_dash_forward.servbot: air_dash_forward/servbot +air_dash.servbot
+air_dash_forward.chun_li: air_dash_forward/chun_li +air_dash.chun_li
+air_dash_forward.anakaris: air_dash_forward/anakaris +air_dash.anakaris
+air_dash_forward.morrigan: air_dash_forward/morrigan +air_dash.morrigan
+air_dash_forward.rogue: air_dash_forward/rogue +air_dash.rogue
+air_dash_forward.tron: air_dash_forward/tron +air_dash.tron
+air_dash_forward.omega_red: air_dash_forward/omega_red +air_dash.omega_red
+air_dash_forward.dhalsim: air_dash_forward/dhalsim +air_dash.dhalsim
+air_dash_forward.storm: air_dash_forward/storm +air_dash.storm
+air_dash_forward.magneto: air_dash_forward/magneto +air_dash.magneto
+air_dash_forward.doom: air_dash_forward/doom +air_dash.doom
+air_dash_forward.war_machine: air_dash_forward/war_machine +air_dash.war_machine
+air_dash_forward.iron_man: air_dash_forward/iron_man +air_dash.iron_man
+air_dash_back_cancel: +air_dash_back_cancel.ryu +air_dash_back_cancel.zangief +air_dash_back_cancel.guile +air_dash_back_cancel.strider +air_dash_back_cancel.cyclops +air_dash_back_cancel.wolverine +air_dash_back_cancel.psylocke +air_dash_back_cancel.iceman +air_dash_back_cancel.captain_america +air_dash_back_cancel.hulk +air_dash_back_cancel.jill +air_dash_back_cancel.hayato +air_dash_back_cancel.ruby_heart +air_dash_back_cancel.amingo +air_dash_back_cancel.marrow +air_dash_back_cancel.cable +air_dash_back_cancel.mega_man +air_dash_back_cancel.roll +air_dash_back_cancel.akuma +air_dash_back_cancel.bb_hood +air_dash_back_cancel.felicia +air_dash_back_cancel.charlie +air_dash_back_cancel.sakura +air_dash_back_cancel.dan +air_dash_back_cancel.cammy +air_dash_back_cancel.m_bison +air_dash_back_cancel.ken +air_dash_back_cancel.gambit +air_dash_back_cancel.juggernaut +air_dash_back_cancel.sabretooth +air_dash_back_cancel.shuma_gorath +air_dash_back_cancel.silver_samurai +air_dash_back_cancel.spiral +air_dash_back_cancel.colossus +air_dash_back_cancel.sentinel +air_dash_back_cancel.thanos +air_dash_back_cancel.jin +air_dash_back_cancel.captain_commando +air_dash_back_cancel.bone_wolverine +air_dash_back_cancel.servbot +air_dash_back_cancel.chun_li +air_dash_back_cancel.anakaris +air_dash_back_cancel.morrigan +air_dash_back_cancel.rogue +air_dash_back_cancel.tron +air_dash_back_cancel.omega_red +air_dash_back_cancel.dhalsim +air_dash_back_cancel.storm +air_dash_back_cancel.magneto +air_dash_back_cancel.doom +air_dash_back_cancel.war_machine +air_dash_back_cancel.iron_man
+air_dash_back_cancel.ryu: air_dash_back_cancel/ryu +air_dash_forward.ryu
+air_dash_back_cancel.zangief: air_dash_back_cancel/zangief +air_dash_forward.zangief
+air_dash_back_cancel.guile: air_dash_back_cancel/guile +air_dash_forward.guile
+air_dash_back_cancel.strider: air_dash_back_cancel/strider +air_dash_forward.strider
+air_dash_back_cancel.cyclops: air_dash_back_cancel/cyclops +air_dash_forward.cyclops
+air_dash_back_cancel.wolverine: air_dash_back_cancel/wolverine +air_dash_forward.wolverine
+air_dash_back_cancel.psylocke: air_dash_back_cancel/psylocke +air_dash_forward.psylocke
+air_dash_back_cancel.iceman: air_dash_back_cancel/iceman +air_dash_forward.iceman
+air_dash_back_cancel.captain_america: air_dash_back_cancel/captain_america +air_dash_forward.captain_america
+air_dash_back_cancel.hulk: air_dash_back_cancel/hulk +air_dash_forward.hulk
+air_dash_back_cancel.jill: air_dash_back_cancel/jill +air_dash_forward.jill
+air_dash_back_cancel.hayato: air_dash_back_cancel/hayato +air_dash_forward.hayato
+air_dash_back_cancel.ruby_heart: air_dash_back_cancel/ruby_heart +air_dash_forward.ruby_heart
+air_dash_back_cancel.amingo: air_dash_back_cancel/amingo +air_dash_forward.amingo
+air_dash_back_cancel.marrow: air_dash_back_cancel/marrow +air_dash_forward.marrow
+air_dash_back_cancel.cable: air_dash_back_cancel/cable +air_dash_forward.cable
+air_dash_back_cancel.mega_man: air_dash_back_cancel/mega_man +air_dash_forward.mega_man
+air_dash_back_cancel.roll: air_dash_back_cancel/roll +air_dash_forward.roll
+air_dash_back_cancel.akuma: air_dash_back_cancel/akuma +air_dash_forward.akuma
+air_dash_back_cancel.bb_hood: air_dash_back_cancel/bb_hood +air_dash_forward.bb_hood
+air_dash_back_cancel.felicia: air_dash_back_cancel/felicia +air_dash_forward.felicia
+air_dash_back_cancel.charlie: air_dash_back_cancel/charlie +air_dash_forward.charlie
+air_dash_back_cancel.sakura: air_dash_back_cancel/sakura +air_dash_forward.sakura
+air_dash_back_cancel.dan: air_dash_back_cancel/dan +air_dash_forward.dan
+air_dash_back_cancel.cammy: air_dash_back_cancel/cammy +air_dash_forward.cammy
+air_dash_back_cancel.m_bison: air_dash_back_cancel/m_bison +air_dash_forward.m_bison
+air_dash_back_cancel.ken: air_dash_back_cancel/ken +air_dash_forward.ken
+air_dash_back_cancel.gambit: air_dash_back_cancel/gambit +air_dash_forward.gambit
+air_dash_back_cancel.juggernaut: air_dash_back_cancel/juggernaut +air_dash_forward.juggernaut
+air_dash_back_cancel.sabretooth: air_dash_back_cancel/sabretooth +air_dash_forward.sabretooth
+air_dash_back_cancel.shuma_gorath: air_dash_back_cancel/shuma_gorath +air_dash_forward.shuma_gorath
+air_dash_back_cancel.silver_samurai: air_dash_back_cancel/silver_samurai +air_dash_forward.silver_samurai
+air_dash_back_cancel.spiral: air_dash_back_cancel/spiral +air_dash_forward.spiral
+air_dash_back_cancel.colossus: air_dash_back_cancel/colossus +air_dash_forward.colossus
+air_dash_back_cancel.sentinel: air_dash_back_cancel/sentinel +air_dash_forward.sentinel
+air_dash_back_cancel.thanos: air_dash_back_cancel/thanos +air_dash_forward.thanos
+air_dash_back_cancel.jin: air_dash_back_cancel/jin +air_dash_forward.jin
+air_dash_back_cancel.captain_commando: air_dash_back_cancel/captain_commando +air_dash_forward.captain_commando
+air_dash_back_cancel.bone_wolverine: air_dash_back_cancel/bone_wolverine +air_dash_forward.bone_wolverine
+air_dash_back_cancel.servbot: air_dash_back_cancel/servbot +air_dash_forward.servbot
+air_dash_back_cancel.chun_li: air_dash_back_cancel/chun_li +air_dash_forward.chun_li
+air_dash_back_cancel.anakaris: air_dash_back_cancel/anakaris +air_dash_forward.anakaris
+air_dash_back_cancel.morrigan: air_dash_back_cancel/morrigan +air_dash_forward.morrigan
+air_dash_back_cancel.rogue: air_dash_back_cancel/rogue +air_dash_forward.rogue
+air_dash_back_cancel.tron: air_dash_back_cancel/tron +air_dash_forward.tron
+air_dash_back_cancel.omega_red: air_dash_back_cancel/omega_red +air_dash_forward.omega_red
+air_dash_back_cancel.dhalsim: air_dash_back_cancel/dhalsim +air_dash_forward.dhalsim
+air_dash_back_cancel.storm: air_dash_back_cancel/storm +air_dash_forward.storm
+air_dash_back_cancel.magneto: air_dash_back_cancel/magneto +air_dash_forward.magneto
+air_dash_back_cancel.doom: air_dash_back_cancel/doom +air_dash_forward.doom
+air_dash_back_cancel.war_machine: air_dash_back_cancel/war_machine +air_dash_forward.war_machine
+air_dash_back_cancel.iron_man: air_dash_back_cancel/iron_man +air_dash_forward.iron_man
 # <<< magic_rom
-infinite_air: universal_unfly
+# >>> infinite_air: written by tools/infinite_air.py
+# infinite_air = every character; infinite_air.<character> = one character (any mix).
+# infinite_air.core is the shared code they all need.
+infinite_air: +infinite_air.ryu +infinite_air.zangief +infinite_air.guile +infinite_air.morrigan +infinite_air.anakaris +infinite_air.strider +infinite_air.cyclops +infinite_air.wolverine +infinite_air.psylocke +infinite_air.iceman +infinite_air.rogue +infinite_air.captain_america +infinite_air.spider_man +infinite_air.hulk +infinite_air.venom +infinite_air.doom +infinite_air.tron +infinite_air.jill +infinite_air.hayato +infinite_air.ruby_heart +infinite_air.sonson +infinite_air.amingo +infinite_air.marrow +infinite_air.cable +infinite_air.chun_li +infinite_air.mega_man +infinite_air.roll +infinite_air.akuma +infinite_air.bb_hood +infinite_air.felicia +infinite_air.charlie +infinite_air.sakura +infinite_air.dan +infinite_air.cammy +infinite_air.dhalsim +infinite_air.m_bison +infinite_air.ken +infinite_air.gambit +infinite_air.juggernaut +infinite_air.storm +infinite_air.sabretooth +infinite_air.magneto +infinite_air.shuma_gorath +infinite_air.war_machine +infinite_air.silver_samurai +infinite_air.omega_red +infinite_air.spiral +infinite_air.colossus +infinite_air.iron_man +infinite_air.sentinel +infinite_air.blackheart +infinite_air.thanos +infinite_air.jin +infinite_air.captain_commando +infinite_air.bone_wolverine +infinite_air.servbot
+infinite_air.core: infinite_air
+infinite_air.ryu: infinite_air/ryu +infinite_air.core
+infinite_air.zangief: infinite_air/zangief +infinite_air.core
+infinite_air.guile: infinite_air/guile +infinite_air.core
+infinite_air.morrigan: infinite_air/morrigan +infinite_air.core
+infinite_air.anakaris: infinite_air/anakaris +infinite_air.core
+infinite_air.strider: infinite_air/strider +infinite_air.core
+infinite_air.cyclops: infinite_air/cyclops +infinite_air.core
+infinite_air.wolverine: infinite_air/wolverine +infinite_air.core
+infinite_air.psylocke: infinite_air/psylocke +infinite_air.core
+infinite_air.iceman: infinite_air/iceman +infinite_air.core
+infinite_air.rogue: infinite_air/rogue +infinite_air.core
+infinite_air.captain_america: infinite_air/captain_america +infinite_air.core
+infinite_air.spider_man: infinite_air/spider_man +infinite_air.core
+infinite_air.hulk: infinite_air/hulk +infinite_air.core
+infinite_air.venom: infinite_air/venom +infinite_air.core
+infinite_air.doom: infinite_air/doom +infinite_air.core
+infinite_air.tron: infinite_air/tron +infinite_air.core
+infinite_air.jill: infinite_air/jill +infinite_air.core
+infinite_air.hayato: infinite_air/hayato +infinite_air.core
+infinite_air.ruby_heart: infinite_air/ruby_heart +infinite_air.core
+infinite_air.sonson: infinite_air/sonson +infinite_air.core
+infinite_air.amingo: infinite_air/amingo +infinite_air.core
+infinite_air.marrow: infinite_air/marrow +infinite_air.core
+infinite_air.cable: infinite_air/cable +infinite_air.core
+infinite_air.chun_li: infinite_air/chun_li +infinite_air.core
+infinite_air.mega_man: infinite_air/mega_man +infinite_air.core
+infinite_air.roll: infinite_air/roll +infinite_air.core
+infinite_air.akuma: infinite_air/akuma +infinite_air.core
+infinite_air.bb_hood: infinite_air/bb_hood +infinite_air.core
+infinite_air.felicia: infinite_air/felicia +infinite_air.core
+infinite_air.charlie: infinite_air/charlie +infinite_air.core
+infinite_air.sakura: infinite_air/sakura +infinite_air.core
+infinite_air.dan: infinite_air/dan +infinite_air.core
+infinite_air.cammy: infinite_air/cammy +infinite_air.core
+infinite_air.dhalsim: infinite_air/dhalsim +infinite_air.core
+infinite_air.m_bison: infinite_air/m_bison +infinite_air.core
+infinite_air.ken: infinite_air/ken +infinite_air.core
+infinite_air.gambit: infinite_air/gambit +infinite_air.core
+infinite_air.juggernaut: infinite_air/juggernaut +infinite_air.core
+infinite_air.storm: infinite_air/storm +infinite_air.core
+infinite_air.sabretooth: infinite_air/sabretooth +infinite_air.core
+infinite_air.magneto: infinite_air/magneto +infinite_air.core
+infinite_air.shuma_gorath: infinite_air/shuma_gorath +infinite_air.core
+infinite_air.war_machine: infinite_air/war_machine +infinite_air.core
+infinite_air.silver_samurai: infinite_air/silver_samurai +infinite_air.core
+infinite_air.omega_red: infinite_air/omega_red +infinite_air.core
+infinite_air.spiral: infinite_air/spiral +infinite_air.core
+infinite_air.colossus: infinite_air/colossus +infinite_air.core
+infinite_air.iron_man: infinite_air/iron_man +infinite_air.core
+infinite_air.sentinel: infinite_air/sentinel +infinite_air.core
+infinite_air.blackheart: infinite_air/blackheart +infinite_air.core
+infinite_air.thanos: infinite_air/thanos +infinite_air.core
+infinite_air.jin: infinite_air/jin +infinite_air.core
+infinite_air.captain_commando: infinite_air/captain_commando +infinite_air.core
+infinite_air.bone_wolverine: infinite_air/bone_wolverine +infinite_air.core
+infinite_air.servbot: infinite_air/servbot +infinite_air.core
+# <<< infinite_air
 blackheart_dash_cancel: blackheart_dash_cancel
-universal_cancel: universal_cancel
-universal_cancel_pp: universal_cancel_pp !universal_cancel
-parry: parry
+# >>> universal_cancel: written by tools/universal_cancel.py
+# universal_cancel = every character; universal_cancel.<character> = one character (any mix).
+# universal_cancel.core is the shared code they all need.
+universal_cancel: +universal_cancel.ryu +universal_cancel.zangief +universal_cancel.guile +universal_cancel.morrigan +universal_cancel.anakaris +universal_cancel.strider +universal_cancel.cyclops +universal_cancel.wolverine +universal_cancel.psylocke +universal_cancel.iceman +universal_cancel.rogue +universal_cancel.captain_america +universal_cancel.spider_man +universal_cancel.hulk +universal_cancel.venom +universal_cancel.doom +universal_cancel.tron +universal_cancel.jill +universal_cancel.hayato +universal_cancel.ruby_heart +universal_cancel.sonson +universal_cancel.amingo +universal_cancel.marrow +universal_cancel.cable +universal_cancel.chun_li +universal_cancel.mega_man +universal_cancel.roll +universal_cancel.akuma +universal_cancel.bb_hood +universal_cancel.felicia +universal_cancel.charlie +universal_cancel.sakura +universal_cancel.dan +universal_cancel.cammy +universal_cancel.dhalsim +universal_cancel.m_bison +universal_cancel.ken +universal_cancel.gambit +universal_cancel.juggernaut +universal_cancel.storm +universal_cancel.sabretooth +universal_cancel.magneto +universal_cancel.shuma_gorath +universal_cancel.war_machine +universal_cancel.silver_samurai +universal_cancel.omega_red +universal_cancel.spiral +universal_cancel.colossus +universal_cancel.iron_man +universal_cancel.sentinel +universal_cancel.blackheart +universal_cancel.thanos +universal_cancel.jin +universal_cancel.captain_commando +universal_cancel.bone_wolverine +universal_cancel.servbot
+universal_cancel.core: universal_cancel
+universal_cancel_pp: universal_cancel_pp +universal_cancel.core
+universal_cancel.ryu: universal_cancel/ryu +universal_cancel.core
+universal_cancel.zangief: universal_cancel/zangief +universal_cancel.core
+universal_cancel.guile: universal_cancel/guile +universal_cancel.core
+universal_cancel.morrigan: universal_cancel/morrigan +universal_cancel.core
+universal_cancel.anakaris: universal_cancel/anakaris +universal_cancel.core
+universal_cancel.strider: universal_cancel/strider +universal_cancel.core
+universal_cancel.cyclops: universal_cancel/cyclops +universal_cancel.core
+universal_cancel.wolverine: universal_cancel/wolverine +universal_cancel.core
+universal_cancel.psylocke: universal_cancel/psylocke +universal_cancel.core
+universal_cancel.iceman: universal_cancel/iceman +universal_cancel.core
+universal_cancel.rogue: universal_cancel/rogue +universal_cancel.core
+universal_cancel.captain_america: universal_cancel/captain_america +universal_cancel.core
+universal_cancel.spider_man: universal_cancel/spider_man +universal_cancel.core
+universal_cancel.hulk: universal_cancel/hulk +universal_cancel.core
+universal_cancel.venom: universal_cancel/venom +universal_cancel.core
+universal_cancel.doom: universal_cancel/doom +universal_cancel.core
+universal_cancel.tron: universal_cancel/tron +universal_cancel.core
+universal_cancel.jill: universal_cancel/jill +universal_cancel.core
+universal_cancel.hayato: universal_cancel/hayato +universal_cancel.core
+universal_cancel.ruby_heart: universal_cancel/ruby_heart +universal_cancel.core
+universal_cancel.sonson: universal_cancel/sonson +universal_cancel.core
+universal_cancel.amingo: universal_cancel/amingo +universal_cancel.core
+universal_cancel.marrow: universal_cancel/marrow +universal_cancel.core
+universal_cancel.cable: universal_cancel/cable +universal_cancel.core
+universal_cancel.chun_li: universal_cancel/chun_li +universal_cancel.core
+universal_cancel.mega_man: universal_cancel/mega_man +universal_cancel.core
+universal_cancel.roll: universal_cancel/roll +universal_cancel.core
+universal_cancel.akuma: universal_cancel/akuma +universal_cancel.core
+universal_cancel.bb_hood: universal_cancel/bb_hood +universal_cancel.core
+universal_cancel.felicia: universal_cancel/felicia +universal_cancel.core
+universal_cancel.charlie: universal_cancel/charlie +universal_cancel.core
+universal_cancel.sakura: universal_cancel/sakura +universal_cancel.core
+universal_cancel.dan: universal_cancel/dan +universal_cancel.core
+universal_cancel.cammy: universal_cancel/cammy +universal_cancel.core
+universal_cancel.dhalsim: universal_cancel/dhalsim +universal_cancel.core
+universal_cancel.m_bison: universal_cancel/m_bison +universal_cancel.core
+universal_cancel.ken: universal_cancel/ken +universal_cancel.core
+universal_cancel.gambit: universal_cancel/gambit +universal_cancel.core
+universal_cancel.juggernaut: universal_cancel/juggernaut +universal_cancel.core
+universal_cancel.storm: universal_cancel/storm +universal_cancel.core
+universal_cancel.sabretooth: universal_cancel/sabretooth +universal_cancel.core
+universal_cancel.magneto: universal_cancel/magneto +universal_cancel.core
+universal_cancel.shuma_gorath: universal_cancel/shuma_gorath +universal_cancel.core
+universal_cancel.war_machine: universal_cancel/war_machine +universal_cancel.core
+universal_cancel.silver_samurai: universal_cancel/silver_samurai +universal_cancel.core
+universal_cancel.omega_red: universal_cancel/omega_red +universal_cancel.core
+universal_cancel.spiral: universal_cancel/spiral +universal_cancel.core
+universal_cancel.colossus: universal_cancel/colossus +universal_cancel.core
+universal_cancel.iron_man: universal_cancel/iron_man +universal_cancel.core
+universal_cancel.sentinel: universal_cancel/sentinel +universal_cancel.core
+universal_cancel.blackheart: universal_cancel/blackheart +universal_cancel.core
+universal_cancel.thanos: universal_cancel/thanos +universal_cancel.core
+universal_cancel.jin: universal_cancel/jin +universal_cancel.core
+universal_cancel.captain_commando: universal_cancel/captain_commando +universal_cancel.core
+universal_cancel.bone_wolverine: universal_cancel/bone_wolverine +universal_cancel.core
+universal_cancel.servbot: universal_cancel/servbot +universal_cancel.core
+# <<< universal_cancel
+# >>> parry: written by tools/parry.py
+# parry = every character; parry.<character> = one character (any mix).
+# parry.core is the shared code they all need.
+parry: +parry.ryu +parry.zangief +parry.guile +parry.morrigan +parry.anakaris +parry.strider +parry.cyclops +parry.wolverine +parry.psylocke +parry.iceman +parry.rogue +parry.captain_america +parry.spider_man +parry.hulk +parry.venom +parry.doom +parry.tron +parry.jill +parry.hayato +parry.ruby_heart +parry.sonson +parry.amingo +parry.marrow +parry.cable +parry.chun_li +parry.mega_man +parry.roll +parry.akuma +parry.bb_hood +parry.felicia +parry.charlie +parry.sakura +parry.dan +parry.cammy +parry.dhalsim +parry.m_bison +parry.ken +parry.gambit +parry.juggernaut +parry.storm +parry.sabretooth +parry.magneto +parry.shuma_gorath +parry.war_machine +parry.silver_samurai +parry.omega_red +parry.spiral +parry.colossus +parry.iron_man +parry.sentinel +parry.blackheart +parry.thanos +parry.jin +parry.captain_commando +parry.bone_wolverine +parry.servbot
+parry.core: parry
+parry.ryu: parry/ryu +parry.core
+parry.zangief: parry/zangief +parry.core
+parry.guile: parry/guile +parry.core
+parry.morrigan: parry/morrigan +parry.core
+parry.anakaris: parry/anakaris +parry.core
+parry.strider: parry/strider +parry.core
+parry.cyclops: parry/cyclops +parry.core
+parry.wolverine: parry/wolverine +parry.core
+parry.psylocke: parry/psylocke +parry.core
+parry.iceman: parry/iceman +parry.core
+parry.rogue: parry/rogue +parry.core
+parry.captain_america: parry/captain_america +parry.core
+parry.spider_man: parry/spider_man +parry.core
+parry.hulk: parry/hulk +parry.core
+parry.venom: parry/venom +parry.core
+parry.doom: parry/doom +parry.core
+parry.tron: parry/tron +parry.core
+parry.jill: parry/jill +parry.core
+parry.hayato: parry/hayato +parry.core
+parry.ruby_heart: parry/ruby_heart +parry.core
+parry.sonson: parry/sonson +parry.core
+parry.amingo: parry/amingo +parry.core
+parry.marrow: parry/marrow +parry.core
+parry.cable: parry/cable +parry.core
+parry.chun_li: parry/chun_li +parry.core
+parry.mega_man: parry/mega_man +parry.core
+parry.roll: parry/roll +parry.core
+parry.akuma: parry/akuma +parry.core
+parry.bb_hood: parry/bb_hood +parry.core
+parry.felicia: parry/felicia +parry.core
+parry.charlie: parry/charlie +parry.core
+parry.sakura: parry/sakura +parry.core
+parry.dan: parry/dan +parry.core
+parry.cammy: parry/cammy +parry.core
+parry.dhalsim: parry/dhalsim +parry.core
+parry.m_bison: parry/m_bison +parry.core
+parry.ken: parry/ken +parry.core
+parry.gambit: parry/gambit +parry.core
+parry.juggernaut: parry/juggernaut +parry.core
+parry.storm: parry/storm +parry.core
+parry.sabretooth: parry/sabretooth +parry.core
+parry.magneto: parry/magneto +parry.core
+parry.shuma_gorath: parry/shuma_gorath +parry.core
+parry.war_machine: parry/war_machine +parry.core
+parry.silver_samurai: parry/silver_samurai +parry.core
+parry.omega_red: parry/omega_red +parry.core
+parry.spiral: parry/spiral +parry.core
+parry.colossus: parry/colossus +parry.core
+parry.iron_man: parry/iron_man +parry.core
+parry.sentinel: parry/sentinel +parry.core
+parry.blackheart: parry/blackheart +parry.core
+parry.thanos: parry/thanos +parry.core
+parry.jin: parry/jin +parry.core
+parry.captain_commando: parry/captain_commando +parry.core
+parry.bone_wolverine: parry/bone_wolverine +parry.core
+parry.servbot: parry/servbot +parry.core
+# <<< parry
 stamina: @stamina !damage_taken_cap
-short_jump: short_jump
+# >>> short_jump: written by tools/short_jump.py
+# short_jump = every character; short_jump.<character> = one character (any
+# mix). short_jump.core is the shared code they all need.
+short_jump: short_jump/abyss +short_jump.ryu +short_jump.zangief +short_jump.guile +short_jump.morrigan +short_jump.anakaris +short_jump.strider +short_jump.cyclops +short_jump.wolverine +short_jump.psylocke +short_jump.iceman +short_jump.rogue +short_jump.captain_america +short_jump.spider_man +short_jump.hulk +short_jump.venom +short_jump.doom +short_jump.tron +short_jump.jill +short_jump.hayato +short_jump.ruby_heart +short_jump.sonson +short_jump.amingo +short_jump.marrow +short_jump.cable +short_jump.chun_li +short_jump.mega_man +short_jump.roll +short_jump.akuma +short_jump.bb_hood +short_jump.felicia +short_jump.charlie +short_jump.sakura +short_jump.dan +short_jump.cammy +short_jump.dhalsim +short_jump.m_bison +short_jump.ken +short_jump.gambit +short_jump.juggernaut +short_jump.storm +short_jump.sabretooth +short_jump.magneto +short_jump.shuma_gorath +short_jump.war_machine +short_jump.silver_samurai +short_jump.omega_red +short_jump.spiral +short_jump.colossus +short_jump.iron_man +short_jump.sentinel +short_jump.blackheart +short_jump.thanos +short_jump.jin +short_jump.captain_commando +short_jump.bone_wolverine +short_jump.servbot
+short_jump.core: short_jump
+short_jump.ryu: short_jump/ryu +short_jump.core
+short_jump.zangief: short_jump/zangief +short_jump.core
+short_jump.guile: short_jump/guile +short_jump.core
+short_jump.morrigan: short_jump/morrigan +short_jump.core
+short_jump.anakaris: short_jump/anakaris +short_jump.core
+short_jump.strider: short_jump/strider +short_jump.core
+short_jump.cyclops: short_jump/cyclops +short_jump.core
+short_jump.wolverine: short_jump/wolverine +short_jump.core
+short_jump.psylocke: short_jump/psylocke +short_jump.core
+short_jump.iceman: short_jump/iceman +short_jump.core
+short_jump.rogue: short_jump/rogue +short_jump.core
+short_jump.captain_america: short_jump/captain_america +short_jump.core
+short_jump.spider_man: short_jump/spider_man +short_jump.core
+short_jump.hulk: short_jump/hulk +short_jump.core
+short_jump.venom: short_jump/venom +short_jump.core
+short_jump.doom: short_jump/doom +short_jump.core
+short_jump.tron: short_jump/tron +short_jump.core
+short_jump.jill: short_jump/jill +short_jump.core
+short_jump.hayato: short_jump/hayato +short_jump.core
+short_jump.ruby_heart: short_jump/ruby_heart +short_jump.core
+short_jump.sonson: short_jump/sonson +short_jump.core
+short_jump.amingo: short_jump/amingo +short_jump.core
+short_jump.marrow: short_jump/marrow +short_jump.core
+short_jump.cable: short_jump/cable +short_jump.core
+short_jump.chun_li: short_jump/chun_li +short_jump.core
+short_jump.mega_man: short_jump/mega_man +short_jump.core
+short_jump.roll: short_jump/roll +short_jump.core
+short_jump.akuma: short_jump/akuma +short_jump.core
+short_jump.bb_hood: short_jump/bb_hood +short_jump.core
+short_jump.felicia: short_jump/felicia +short_jump.core
+short_jump.charlie: short_jump/charlie +short_jump.core
+short_jump.sakura: short_jump/sakura +short_jump.core
+short_jump.dan: short_jump/dan +short_jump.core
+short_jump.cammy: short_jump/cammy +short_jump.core
+short_jump.dhalsim: short_jump/dhalsim +short_jump.core
+short_jump.m_bison: short_jump/m_bison +short_jump.core
+short_jump.ken: short_jump/ken +short_jump.core
+short_jump.gambit: short_jump/gambit +short_jump.core
+short_jump.juggernaut: short_jump/juggernaut +short_jump.core
+short_jump.storm: short_jump/storm +short_jump.core
+short_jump.sabretooth: short_jump/sabretooth +short_jump.core
+short_jump.magneto: short_jump/magneto +short_jump.core
+short_jump.shuma_gorath: short_jump/shuma_gorath +short_jump.core
+short_jump.war_machine: short_jump/war_machine +short_jump.core
+short_jump.silver_samurai: short_jump/silver_samurai +short_jump.core
+short_jump.omega_red: short_jump/omega_red +short_jump.core
+short_jump.spiral: short_jump/spiral +short_jump.core
+short_jump.colossus: short_jump/colossus +short_jump.core
+short_jump.iron_man: short_jump/iron_man +short_jump.core
+short_jump.sentinel: short_jump/sentinel +short_jump.core
+short_jump.blackheart: short_jump/blackheart +short_jump.core
+short_jump.thanos: short_jump/thanos +short_jump.core
+short_jump.jin: short_jump/jin +short_jump.core
+short_jump.captain_commando: short_jump/captain_commando +short_jump.core
+short_jump.bone_wolverine: short_jump/bone_wolverine +short_jump.core
+short_jump.servbot: short_jump/servbot +short_jump.core
+# <<< short_jump
+quick_training: quick_training
+# MvC2 TAC: tag during a normal or special, also in the air (tools/tac.py).
+tac: tac
+# >>> extra_jump: written by tools/extra_jump.py
+# extra_jump = every character; extra_jump.<character> = one character (any mix).
+# extra_jump.core is the shared code they all need.
+extra_jump: +extra_jump.ryu +extra_jump.zangief +extra_jump.guile +extra_jump.morrigan +extra_jump.anakaris +extra_jump.strider +extra_jump.cyclops +extra_jump.wolverine +extra_jump.psylocke +extra_jump.iceman +extra_jump.rogue +extra_jump.captain_america +extra_jump.spider_man +extra_jump.hulk +extra_jump.venom +extra_jump.doom +extra_jump.tron +extra_jump.jill +extra_jump.hayato +extra_jump.ruby_heart +extra_jump.sonson +extra_jump.amingo +extra_jump.marrow +extra_jump.cable +extra_jump.chun_li +extra_jump.mega_man +extra_jump.roll +extra_jump.akuma +extra_jump.bb_hood +extra_jump.felicia +extra_jump.charlie +extra_jump.sakura +extra_jump.dan +extra_jump.cammy +extra_jump.dhalsim +extra_jump.m_bison +extra_jump.ken +extra_jump.gambit +extra_jump.juggernaut +extra_jump.storm +extra_jump.sabretooth +extra_jump.magneto +extra_jump.shuma_gorath +extra_jump.war_machine +extra_jump.silver_samurai +extra_jump.omega_red +extra_jump.spiral +extra_jump.colossus +extra_jump.iron_man +extra_jump.sentinel +extra_jump.blackheart +extra_jump.thanos +extra_jump.jin +extra_jump.captain_commando +extra_jump.bone_wolverine +extra_jump.servbot
+extra_jump.core: extra_jump
+# extra_jump_count.<character>=N: N jumps in all (2, a double jump; 3, a triple) (tools/extra_jump_count.py).
+extra_jump_count: @extra_jump_count +extra_jump.core
+extra_jump.ryu: extra_jump/ryu +extra_jump.core
+extra_jump.zangief: extra_jump/zangief +extra_jump.core
+extra_jump.guile: extra_jump/guile +extra_jump.core
+extra_jump.morrigan: extra_jump/morrigan +extra_jump.core
+extra_jump.anakaris: extra_jump/anakaris +extra_jump.core
+extra_jump.strider: extra_jump/strider +extra_jump.core
+extra_jump.cyclops: extra_jump/cyclops +extra_jump.core
+extra_jump.wolverine: extra_jump/wolverine +extra_jump.core
+extra_jump.psylocke: extra_jump/psylocke +extra_jump.core
+extra_jump.iceman: extra_jump/iceman +extra_jump.core
+extra_jump.rogue: extra_jump/rogue +extra_jump.core
+extra_jump.captain_america: extra_jump/captain_america +extra_jump.core
+extra_jump.spider_man: extra_jump/spider_man +extra_jump.core
+extra_jump.hulk: extra_jump/hulk +extra_jump.core
+extra_jump.venom: extra_jump/venom +extra_jump.core
+extra_jump.doom: extra_jump/doom +extra_jump.core
+extra_jump.tron: extra_jump/tron +extra_jump.core
+extra_jump.jill: extra_jump/jill +extra_jump.core
+extra_jump.hayato: extra_jump/hayato +extra_jump.core
+extra_jump.ruby_heart: extra_jump/ruby_heart +extra_jump.core
+extra_jump.sonson: extra_jump/sonson +extra_jump.core
+extra_jump.amingo: extra_jump/amingo +extra_jump.core
+extra_jump.marrow: extra_jump/marrow +extra_jump.core
+extra_jump.cable: extra_jump/cable +extra_jump.core
+extra_jump.chun_li: extra_jump/chun_li +extra_jump.core
+extra_jump.mega_man: extra_jump/mega_man +extra_jump.core
+extra_jump.roll: extra_jump/roll +extra_jump.core
+extra_jump.akuma: extra_jump/akuma +extra_jump.core
+extra_jump.bb_hood: extra_jump/bb_hood +extra_jump.core
+extra_jump.felicia: extra_jump/felicia +extra_jump.core
+extra_jump.charlie: extra_jump/charlie +extra_jump.core
+extra_jump.sakura: extra_jump/sakura +extra_jump.core
+extra_jump.dan: extra_jump/dan +extra_jump.core
+extra_jump.cammy: extra_jump/cammy +extra_jump.core
+extra_jump.dhalsim: extra_jump/dhalsim +extra_jump.core
+extra_jump.m_bison: extra_jump/m_bison +extra_jump.core
+extra_jump.ken: extra_jump/ken +extra_jump.core
+extra_jump.gambit: extra_jump/gambit +extra_jump.core
+extra_jump.juggernaut: extra_jump/juggernaut +extra_jump.core
+extra_jump.storm: extra_jump/storm +extra_jump.core
+extra_jump.sabretooth: extra_jump/sabretooth +extra_jump.core
+extra_jump.magneto: extra_jump/magneto +extra_jump.core
+extra_jump.shuma_gorath: extra_jump/shuma_gorath +extra_jump.core
+extra_jump.war_machine: extra_jump/war_machine +extra_jump.core
+extra_jump.silver_samurai: extra_jump/silver_samurai +extra_jump.core
+extra_jump.omega_red: extra_jump/omega_red +extra_jump.core
+extra_jump.spiral: extra_jump/spiral +extra_jump.core
+extra_jump.colossus: extra_jump/colossus +extra_jump.core
+extra_jump.iron_man: extra_jump/iron_man +extra_jump.core
+extra_jump.sentinel: extra_jump/sentinel +extra_jump.core
+extra_jump.blackheart: extra_jump/blackheart +extra_jump.core
+extra_jump.thanos: extra_jump/thanos +extra_jump.core
+extra_jump.jin: extra_jump/jin +extra_jump.core
+extra_jump.captain_commando: extra_jump/captain_commando +extra_jump.core
+extra_jump.bone_wolverine: extra_jump/bone_wolverine +extra_jump.core
+extra_jump.servbot: extra_jump/servbot +extra_jump.core
+# <<< extra_jump
+# >>> custom_combo: written by tools/custom_combo.py
+# custom_combo = every character; custom_combo.<character> = one character (any mix).
+# custom_combo.core is the shared code they all need.
+custom_combo: +custom_combo.ryu +custom_combo.zangief +custom_combo.guile +custom_combo.morrigan +custom_combo.anakaris +custom_combo.strider +custom_combo.cyclops +custom_combo.wolverine +custom_combo.psylocke +custom_combo.iceman +custom_combo.rogue +custom_combo.captain_america +custom_combo.spider_man +custom_combo.hulk +custom_combo.venom +custom_combo.doom +custom_combo.tron +custom_combo.jill +custom_combo.hayato +custom_combo.ruby_heart +custom_combo.sonson +custom_combo.amingo +custom_combo.marrow +custom_combo.cable +custom_combo.chun_li +custom_combo.mega_man +custom_combo.roll +custom_combo.akuma +custom_combo.bb_hood +custom_combo.felicia +custom_combo.charlie +custom_combo.sakura +custom_combo.dan +custom_combo.cammy +custom_combo.dhalsim +custom_combo.m_bison +custom_combo.ken +custom_combo.gambit +custom_combo.juggernaut +custom_combo.storm +custom_combo.sabretooth +custom_combo.magneto +custom_combo.shuma_gorath +custom_combo.war_machine +custom_combo.silver_samurai +custom_combo.omega_red +custom_combo.spiral +custom_combo.colossus +custom_combo.iron_man +custom_combo.sentinel +custom_combo.blackheart +custom_combo.thanos +custom_combo.jin +custom_combo.captain_commando +custom_combo.bone_wolverine +custom_combo.servbot
+custom_combo.core: custom_combo custom_combo_hits custom_combo_draw shadow_projectiles +speed_up.freeze
+# Settings: custom_combo_shadows.<character>=0-3 shadows,
+# .<character>_delay=1-32 frames between them, .<character>_cancel=0
+# no automatic cancelling and .<character>_dash=1 a cancel can dash
+# (tools/custom_combo_shadows.py).
+custom_combo_shadows: @custom_combo_shadows +custom_combo.core
+custom_combo.ryu: custom_combo/ryu shadow_projectiles/ryu +custom_combo.core
+custom_combo.zangief: custom_combo/zangief shadow_projectiles/zangief +custom_combo.core
+custom_combo.guile: custom_combo/guile shadow_projectiles/guile +custom_combo.core
+custom_combo.morrigan: custom_combo/morrigan shadow_projectiles/morrigan +custom_combo.core
+custom_combo.anakaris: custom_combo/anakaris shadow_projectiles/anakaris +custom_combo.core
+custom_combo.strider: custom_combo/strider shadow_projectiles/strider +custom_combo.core
+custom_combo.cyclops: custom_combo/cyclops shadow_projectiles/cyclops +custom_combo.core
+custom_combo.wolverine: custom_combo/wolverine shadow_projectiles/wolverine +custom_combo.core
+custom_combo.psylocke: custom_combo/psylocke shadow_projectiles/psylocke +custom_combo.core
+custom_combo.iceman: custom_combo/iceman shadow_projectiles/iceman +custom_combo.core
+custom_combo.rogue: custom_combo/rogue shadow_projectiles/rogue +custom_combo.core
+custom_combo.captain_america: custom_combo/captain_america +custom_combo.core
+custom_combo.spider_man: custom_combo/spider_man shadow_projectiles/spider_man +custom_combo.core
+custom_combo.hulk: custom_combo/hulk shadow_projectiles/hulk +custom_combo.core
+custom_combo.venom: custom_combo/venom shadow_projectiles/venom +custom_combo.core
+custom_combo.doom: custom_combo/doom shadow_projectiles/doom +custom_combo.core
+custom_combo.tron: custom_combo/tron shadow_projectiles/tron +custom_combo.core
+custom_combo.jill: custom_combo/jill shadow_projectiles/jill +custom_combo.core
+custom_combo.hayato: custom_combo/hayato shadow_projectiles/hayato +custom_combo.core
+custom_combo.ruby_heart: custom_combo/ruby_heart +custom_combo.core
+custom_combo.sonson: custom_combo/sonson shadow_projectiles/sonson +custom_combo.core
+custom_combo.amingo: custom_combo/amingo shadow_projectiles/amingo +custom_combo.core
+custom_combo.marrow: custom_combo/marrow shadow_projectiles/marrow +custom_combo.core
+custom_combo.cable: custom_combo/cable shadow_projectiles/cable +custom_combo.core
+custom_combo.chun_li: custom_combo/chun_li shadow_projectiles/chun_li +custom_combo.core
+custom_combo.mega_man: custom_combo/mega_man shadow_projectiles/mega_man +custom_combo.core
+custom_combo.roll: custom_combo/roll shadow_projectiles/roll +custom_combo.core
+custom_combo.akuma: custom_combo/akuma shadow_projectiles/akuma +custom_combo.core
+custom_combo.bb_hood: custom_combo/bb_hood shadow_projectiles/bb_hood +custom_combo.core
+custom_combo.felicia: custom_combo/felicia shadow_projectiles/felicia +custom_combo.core
+custom_combo.charlie: custom_combo/charlie shadow_projectiles/charlie +custom_combo.core
+custom_combo.sakura: custom_combo/sakura shadow_projectiles/sakura +custom_combo.core
+custom_combo.dan: custom_combo/dan shadow_projectiles/dan +custom_combo.core
+custom_combo.cammy: custom_combo/cammy +custom_combo.core
+custom_combo.dhalsim: custom_combo/dhalsim shadow_projectiles/dhalsim +custom_combo.core
+custom_combo.m_bison: custom_combo/m_bison shadow_projectiles/m_bison +custom_combo.core
+custom_combo.ken: custom_combo/ken shadow_projectiles/ken +custom_combo.core
+custom_combo.gambit: custom_combo/gambit shadow_projectiles/gambit +custom_combo.core
+custom_combo.juggernaut: custom_combo/juggernaut shadow_projectiles/juggernaut +custom_combo.core
+custom_combo.storm: custom_combo/storm shadow_projectiles/storm +custom_combo.core
+custom_combo.sabretooth: custom_combo/sabretooth shadow_projectiles/sabretooth +custom_combo.core
+custom_combo.magneto: custom_combo/magneto shadow_projectiles/magneto +custom_combo.core
+custom_combo.shuma_gorath: custom_combo/shuma_gorath shadow_projectiles/shuma_gorath +custom_combo.core
+custom_combo.war_machine: custom_combo/war_machine shadow_projectiles/war_machine +custom_combo.core
+custom_combo.silver_samurai: custom_combo/silver_samurai shadow_projectiles/silver_samurai +custom_combo.core
+custom_combo.omega_red: custom_combo/omega_red shadow_projectiles/omega_red +custom_combo.core
+custom_combo.spiral: custom_combo/spiral shadow_projectiles/spiral +custom_combo.core
+custom_combo.colossus: custom_combo/colossus +custom_combo.core
+custom_combo.iron_man: custom_combo/iron_man shadow_projectiles/iron_man +custom_combo.core
+custom_combo.sentinel: custom_combo/sentinel shadow_projectiles/sentinel +custom_combo.core
+custom_combo.blackheart: custom_combo/blackheart shadow_projectiles/blackheart +custom_combo.core
+custom_combo.thanos: custom_combo/thanos shadow_projectiles/thanos +custom_combo.core
+custom_combo.jin: custom_combo/jin shadow_projectiles/jin +custom_combo.core
+custom_combo.captain_commando: custom_combo/captain_commando shadow_projectiles/captain_commando +custom_combo.core
+custom_combo.bone_wolverine: custom_combo/bone_wolverine shadow_projectiles/bone_wolverine +custom_combo.core
+custom_combo.servbot: custom_combo/servbot shadow_projectiles/servbot +custom_combo.core
+# <<< custom_combo
+# >>> speed_up: written by tools/speed_up.py
+# speed_up = every eligible character; speed_up.<character> = one character
+# (any mix). speed_up.core is the shared code they all need.
+speed_up: +speed_up.ryu +speed_up.zangief +speed_up.guile +speed_up.morrigan +speed_up.anakaris +speed_up.strider +speed_up.cyclops +speed_up.psylocke +speed_up.iceman +speed_up.rogue +speed_up.captain_america +speed_up.spider_man +speed_up.hulk +speed_up.venom +speed_up.doom +speed_up.tron +speed_up.jill +speed_up.hayato +speed_up.ruby_heart +speed_up.sonson +speed_up.amingo +speed_up.marrow +speed_up.cable +speed_up.chun_li +speed_up.mega_man +speed_up.roll +speed_up.akuma +speed_up.bb_hood +speed_up.felicia +speed_up.charlie +speed_up.sakura +speed_up.dan +speed_up.cammy +speed_up.dhalsim +speed_up.m_bison +speed_up.ken +speed_up.gambit +speed_up.juggernaut +speed_up.storm +speed_up.sabretooth +speed_up.magneto +speed_up.shuma_gorath +speed_up.war_machine +speed_up.silver_samurai +speed_up.omega_red +speed_up.colossus +speed_up.iron_man +speed_up.sentinel +speed_up.blackheart +speed_up.thanos +speed_up.jin +speed_up.captain_commando +speed_up.bone_wolverine +speed_up.servbot
+speed_up.core: speed_up +speed_up.freeze
+speed_up.freeze: flash_freeze
+speed_up_pause: speed_up_pause +speed_up.core
+speed_up_ground_only: speed_up_ground_only +speed_up.core
+speed_up.ryu: speed_up/ryu +speed_up.core
+speed_up.zangief: speed_up/zangief +speed_up.core
+speed_up.guile: speed_up/guile +speed_up.core
+speed_up.morrigan: speed_up/morrigan +speed_up.core
+speed_up.anakaris: speed_up/anakaris +speed_up.core
+speed_up.strider: speed_up/strider +speed_up.core
+speed_up.cyclops: speed_up/cyclops +speed_up.core
+speed_up.psylocke: speed_up/psylocke +speed_up.core
+speed_up.iceman: speed_up/iceman +speed_up.core
+speed_up.rogue: speed_up/rogue +speed_up.core
+speed_up.captain_america: speed_up/captain_america +speed_up.core
+speed_up.spider_man: speed_up/spider_man +speed_up.core
+speed_up.hulk: speed_up/hulk +speed_up.core
+speed_up.venom: speed_up/venom +speed_up.core
+speed_up.doom: speed_up/doom +speed_up.core
+speed_up.tron: speed_up/tron +speed_up.core
+speed_up.jill: speed_up/jill +speed_up.core
+speed_up.hayato: speed_up/hayato +speed_up.core
+speed_up.ruby_heart: speed_up/ruby_heart +speed_up.core
+speed_up.sonson: speed_up/sonson +speed_up.core
+speed_up.amingo: speed_up/amingo +speed_up.core
+speed_up.marrow: speed_up/marrow +speed_up.core
+speed_up.cable: speed_up/cable +speed_up.core
+speed_up.chun_li: speed_up/chun_li +speed_up.core
+speed_up.mega_man: speed_up/mega_man +speed_up.core
+speed_up.roll: speed_up/roll +speed_up.core
+speed_up.akuma: speed_up/akuma +speed_up.core
+speed_up.bb_hood: speed_up/bb_hood +speed_up.core
+speed_up.felicia: speed_up/felicia +speed_up.core
+speed_up.charlie: speed_up/charlie +speed_up.core
+speed_up.sakura: speed_up/sakura +speed_up.core
+speed_up.dan: speed_up/dan +speed_up.core
+speed_up.cammy: speed_up/cammy +speed_up.core
+speed_up.dhalsim: speed_up/dhalsim +speed_up.core
+speed_up.m_bison: speed_up/m_bison +speed_up.core
+speed_up.ken: speed_up/ken +speed_up.core
+speed_up.gambit: speed_up/gambit +speed_up.core
+speed_up.juggernaut: speed_up/juggernaut +speed_up.core
+speed_up.storm: speed_up/storm +speed_up.core
+speed_up.sabretooth: speed_up/sabretooth +speed_up.core
+speed_up.magneto: speed_up/magneto +speed_up.core
+speed_up.shuma_gorath: speed_up/shuma_gorath +speed_up.core
+speed_up.war_machine: speed_up/war_machine +speed_up.core
+speed_up.silver_samurai: speed_up/silver_samurai +speed_up.core
+speed_up.omega_red: speed_up/omega_red +speed_up.core
+speed_up.colossus: speed_up/colossus +speed_up.core
+speed_up.iron_man: speed_up/iron_man +speed_up.core
+speed_up.sentinel: speed_up/sentinel +speed_up.core
+speed_up.blackheart: speed_up/blackheart +speed_up.core
+speed_up.thanos: speed_up/thanos +speed_up.core
+speed_up.jin: speed_up/jin +speed_up.core
+speed_up.captain_commando: speed_up/captain_commando +speed_up.core
+speed_up.bone_wolverine: speed_up/bone_wolverine +speed_up.core
+speed_up.servbot: speed_up/servbot +speed_up.core
+# <<< speed_up
+# >>> ground_combos: written by tools/ground_combos.py
+# ground_combos = every character; ground_combos.<character> = one character
+# (any mix). Can't be built with ground_normal_weights ([base]), which does the
+# same for Wolverine, Rogue, Spiral and Silver Samurai.
+ground_combos: +ground_combos.ryu +ground_combos.zangief +ground_combos.guile +ground_combos.morrigan +ground_combos.anakaris +ground_combos.strider +ground_combos.cyclops +ground_combos.wolverine +ground_combos.psylocke +ground_combos.iceman +ground_combos.rogue +ground_combos.captain_america +ground_combos.spider_man +ground_combos.hulk +ground_combos.venom +ground_combos.doom +ground_combos.tron +ground_combos.jill +ground_combos.hayato +ground_combos.ruby_heart +ground_combos.sonson +ground_combos.amingo +ground_combos.marrow +ground_combos.cable +ground_combos.chun_li +ground_combos.mega_man +ground_combos.roll +ground_combos.akuma +ground_combos.bb_hood +ground_combos.felicia +ground_combos.charlie +ground_combos.sakura +ground_combos.dan +ground_combos.cammy +ground_combos.dhalsim +ground_combos.m_bison +ground_combos.ken +ground_combos.gambit +ground_combos.juggernaut +ground_combos.storm +ground_combos.sabretooth +ground_combos.magneto +ground_combos.shuma_gorath +ground_combos.war_machine +ground_combos.silver_samurai +ground_combos.omega_red +ground_combos.spiral +ground_combos.colossus +ground_combos.iron_man +ground_combos.sentinel +ground_combos.blackheart +ground_combos.thanos +ground_combos.jin +ground_combos.captain_commando +ground_combos.bone_wolverine +ground_combos.servbot !ground_normal_weights
+ground_combos.ryu: ground_combos/ryu !ground_normal_weights
+ground_combos.zangief: ground_combos/zangief !ground_normal_weights
+ground_combos.guile: ground_combos/guile !ground_normal_weights
+ground_combos.morrigan: ground_combos/morrigan !ground_normal_weights
+ground_combos.anakaris: ground_combos/anakaris !ground_normal_weights
+ground_combos.strider: ground_combos/strider !ground_normal_weights
+ground_combos.cyclops: ground_combos/cyclops !ground_normal_weights
+ground_combos.wolverine: ground_combos/wolverine !ground_normal_weights
+ground_combos.psylocke: ground_combos/psylocke !ground_normal_weights
+ground_combos.iceman: ground_combos/iceman !ground_normal_weights
+ground_combos.rogue: ground_combos/rogue !ground_normal_weights
+ground_combos.captain_america: ground_combos/captain_america !ground_normal_weights
+ground_combos.spider_man: ground_combos/spider_man !ground_normal_weights
+ground_combos.hulk: ground_combos/hulk !ground_normal_weights
+ground_combos.venom: ground_combos/venom !ground_normal_weights
+ground_combos.doom: ground_combos/doom !ground_normal_weights
+ground_combos.tron: ground_combos/tron !ground_normal_weights
+ground_combos.jill: ground_combos/jill !ground_normal_weights
+ground_combos.hayato: ground_combos/hayato !ground_normal_weights
+ground_combos.ruby_heart: ground_combos/ruby_heart !ground_normal_weights
+ground_combos.sonson: ground_combos/sonson !ground_normal_weights
+ground_combos.amingo: ground_combos/amingo !ground_normal_weights
+ground_combos.marrow: ground_combos/marrow !ground_normal_weights
+ground_combos.cable: ground_combos/cable !ground_normal_weights
+ground_combos.chun_li: ground_combos/chun_li !ground_normal_weights
+ground_combos.mega_man: ground_combos/mega_man !ground_normal_weights
+ground_combos.roll: ground_combos/roll !ground_normal_weights
+ground_combos.akuma: ground_combos/akuma !ground_normal_weights
+ground_combos.bb_hood: ground_combos/bb_hood !ground_normal_weights
+ground_combos.felicia: ground_combos/felicia !ground_normal_weights
+ground_combos.charlie: ground_combos/charlie !ground_normal_weights
+ground_combos.sakura: ground_combos/sakura !ground_normal_weights
+ground_combos.dan: ground_combos/dan !ground_normal_weights
+ground_combos.cammy: ground_combos/cammy !ground_normal_weights
+ground_combos.dhalsim: ground_combos/dhalsim !ground_normal_weights
+ground_combos.m_bison: ground_combos/m_bison !ground_normal_weights
+ground_combos.ken: ground_combos/ken !ground_normal_weights
+ground_combos.gambit: ground_combos/gambit !ground_normal_weights
+ground_combos.juggernaut: ground_combos/juggernaut !ground_normal_weights
+ground_combos.storm: ground_combos/storm !ground_normal_weights
+ground_combos.sabretooth: ground_combos/sabretooth !ground_normal_weights
+ground_combos.magneto: ground_combos/magneto !ground_normal_weights
+ground_combos.shuma_gorath: ground_combos/shuma_gorath !ground_normal_weights
+ground_combos.war_machine: ground_combos/war_machine !ground_normal_weights
+ground_combos.silver_samurai: ground_combos/silver_samurai !ground_normal_weights
+ground_combos.omega_red: ground_combos/omega_red !ground_normal_weights
+ground_combos.spiral: ground_combos/spiral !ground_normal_weights
+ground_combos.colossus: ground_combos/colossus !ground_normal_weights
+ground_combos.iron_man: ground_combos/iron_man !ground_normal_weights
+ground_combos.sentinel: ground_combos/sentinel !ground_normal_weights
+ground_combos.blackheart: ground_combos/blackheart !ground_normal_weights
+ground_combos.thanos: ground_combos/thanos !ground_normal_weights
+ground_combos.jin: ground_combos/jin !ground_normal_weights
+ground_combos.captain_commando: ground_combos/captain_commando !ground_normal_weights
+ground_combos.bone_wolverine: ground_combos/bone_wolverine !ground_normal_weights
+ground_combos.servbot: ground_combos/servbot !ground_normal_weights
+# <<< ground_combos
 # >>> flight: written by tools/flight.py
-# flight = every eligible character; flight.<character> = one character (any
-# mix). flight.core is the shared code they all need. flight_time.frames=N sets
-# how long flight lasts (tools/flight_time.py; without it, Magneto's 600).
+# flight = every character who can't fly; flight.<character> = one character
+# (any mix; Doom, Storm, Magneto, War Machine, Iron Man and Sentinel trade their
+# own flight for ours). flight.core is the shared code they all need.
+# flight_time.<character>=N or flight_time.frames=N (everyone) sets how long
+# flight lasts (tools/flight_time.py; Magneto's 600, the flyers their own).
 flight: +flight.ryu +flight.zangief +flight.guile +flight.morrigan +flight.anakaris +flight.strider +flight.cyclops +flight.wolverine +flight.psylocke +flight.iceman +flight.rogue +flight.captain_america +flight.spider_man +flight.hulk +flight.venom +flight.tron +flight.jill +flight.hayato +flight.ruby_heart +flight.sonson +flight.amingo +flight.marrow +flight.cable +flight.chun_li +flight.mega_man +flight.roll +flight.akuma +flight.bb_hood +flight.felicia +flight.charlie +flight.sakura +flight.dan +flight.cammy +flight.ken +flight.gambit +flight.juggernaut +flight.sabretooth +flight.shuma_gorath +flight.silver_samurai +flight.omega_red +flight.spiral +flight.colossus +flight.blackheart +flight.thanos +flight.jin +flight.captain_commando +flight.bone_wolverine +flight.servbot
 flight.core: flight
 flight_time: @flight_time +flight.core
+# flight_speed.<character>=N (600; Sentinel flies at 800) and
+# flight_takeoff.<character>=cancel|hold|instant, .<character>_frames=N
+# (tools/flight_speed.py, tools/flight_takeoff.py).
+flight_speed: @flight_speed +flight.core
+flight_takeoff: @flight_takeoff +flight.core
 flight.ryu: flight/ryu +flight.core
 flight.zangief: flight/zangief +flight.core
 flight.guile: flight/guile +flight.core
@@ -170,6 +856,7 @@ flight.captain_america: flight/captain_america +flight.core
 flight.spider_man: flight/spider_man +flight.core
 flight.hulk: flight/hulk +flight.core
 flight.venom: flight/venom +flight.core
+flight.doom: flight/doom +flight.core
 flight.tron: flight/tron +flight.core
 flight.jill: flight/jill +flight.core
 flight.hayato: flight/hayato +flight.core
@@ -191,12 +878,17 @@ flight.cammy: flight/cammy +flight.core
 flight.ken: flight/ken +flight.core
 flight.gambit: flight/gambit +flight.core
 flight.juggernaut: flight/juggernaut +flight.core
+flight.storm: flight/storm +flight.core
 flight.sabretooth: flight/sabretooth +flight.core
+flight.magneto: flight/magneto +flight.core
 flight.shuma_gorath: flight/shuma_gorath +flight.core
+flight.war_machine: flight/war_machine +flight.core
 flight.silver_samurai: flight/silver_samurai +flight.core
 flight.omega_red: flight/omega_red +flight.core
 flight.spiral: flight/spiral +flight.core
 flight.colossus: flight/colossus +flight.core
+flight.iron_man: flight/iron_man +flight.core
+flight.sentinel: flight/sentinel +flight.core
 flight.blackheart: flight/blackheart +flight.core
 flight.thanos: flight/thanos +flight.core
 flight.jin: flight/jin +flight.core
@@ -204,3 +896,57 @@ flight.captain_commando: flight/captain_commando +flight.core
 flight.bone_wolverine: flight/bone_wolverine +flight.core
 flight.servbot: flight/servbot +flight.core
 # <<< flight
+# >>> wall_jump: written by tools/wall_jump.py
+# wall_jump = every character; wall_jump.<character> = one character (any mix).
+# wall_jump.core is the shared code they all need.
+wall_jump: +wall_jump.ryu +wall_jump.zangief +wall_jump.guile +wall_jump.morrigan +wall_jump.anakaris +wall_jump.cyclops +wall_jump.psylocke +wall_jump.iceman +wall_jump.rogue +wall_jump.captain_america +wall_jump.hulk +wall_jump.venom +wall_jump.doom +wall_jump.tron +wall_jump.jill +wall_jump.hayato +wall_jump.ruby_heart +wall_jump.sonson +wall_jump.amingo +wall_jump.cable +wall_jump.roll +wall_jump.akuma +wall_jump.bb_hood +wall_jump.charlie +wall_jump.sakura +wall_jump.dan +wall_jump.cammy +wall_jump.dhalsim +wall_jump.m_bison +wall_jump.ken +wall_jump.gambit +wall_jump.juggernaut +wall_jump.storm +wall_jump.magneto +wall_jump.shuma_gorath +wall_jump.war_machine +wall_jump.silver_samurai +wall_jump.omega_red +wall_jump.spiral +wall_jump.colossus +wall_jump.iron_man +wall_jump.sentinel +wall_jump.blackheart +wall_jump.thanos +wall_jump.jin +wall_jump.captain_commando +wall_jump.servbot
+wall_jump.core: wall_jump
+# Strider, Wolverine, Spider-Man, Marrow, Chun-Li, Mega Man, Felicia, Sabretooth and Bone Wolverine have it already (no feature of their own).
+wall_jump.ryu: wall_jump/ryu +wall_jump.core
+wall_jump.zangief: wall_jump/zangief +wall_jump.core
+wall_jump.guile: wall_jump/guile +wall_jump.core
+wall_jump.morrigan: wall_jump/morrigan +wall_jump.core
+wall_jump.anakaris: wall_jump/anakaris +wall_jump.core
+wall_jump.cyclops: wall_jump/cyclops +wall_jump.core
+wall_jump.psylocke: wall_jump/psylocke +wall_jump.core
+wall_jump.iceman: wall_jump/iceman +wall_jump.core
+wall_jump.rogue: wall_jump/rogue +wall_jump.core
+wall_jump.captain_america: wall_jump/captain_america +wall_jump.core
+wall_jump.hulk: wall_jump/hulk +wall_jump.core
+wall_jump.venom: wall_jump/venom +wall_jump.core
+wall_jump.doom: wall_jump/doom +wall_jump.core
+wall_jump.tron: wall_jump/tron +wall_jump.core
+wall_jump.jill: wall_jump/jill +wall_jump.core
+wall_jump.hayato: wall_jump/hayato +wall_jump.core
+wall_jump.ruby_heart: wall_jump/ruby_heart +wall_jump.core
+wall_jump.sonson: wall_jump/sonson +wall_jump.core
+wall_jump.amingo: wall_jump/amingo +wall_jump.core
+wall_jump.cable: wall_jump/cable +wall_jump.core
+wall_jump.roll: wall_jump/roll +wall_jump.core
+wall_jump.akuma: wall_jump/akuma +wall_jump.core
+wall_jump.bb_hood: wall_jump/bb_hood +wall_jump.core
+wall_jump.charlie: wall_jump/charlie +wall_jump.core
+wall_jump.sakura: wall_jump/sakura +wall_jump.core
+wall_jump.dan: wall_jump/dan +wall_jump.core
+wall_jump.cammy: wall_jump/cammy +wall_jump.core
+wall_jump.dhalsim: wall_jump/dhalsim +wall_jump.core
+wall_jump.m_bison: wall_jump/m_bison +wall_jump.core
+wall_jump.ken: wall_jump/ken +wall_jump.core
+wall_jump.gambit: wall_jump/gambit +wall_jump.core
+wall_jump.juggernaut: wall_jump/juggernaut +wall_jump.core
+wall_jump.storm: wall_jump/storm +wall_jump.core
+wall_jump.magneto: wall_jump/magneto +wall_jump.core
+wall_jump.shuma_gorath: wall_jump/shuma_gorath +wall_jump.core
+wall_jump.war_machine: wall_jump/war_machine +wall_jump.core
+wall_jump.silver_samurai: wall_jump/silver_samurai +wall_jump.core
+wall_jump.omega_red: wall_jump/omega_red +wall_jump.core
+wall_jump.spiral: wall_jump/spiral +wall_jump.core
+wall_jump.colossus: wall_jump/colossus +wall_jump.core
+wall_jump.iron_man: wall_jump/iron_man +wall_jump.core
+wall_jump.sentinel: wall_jump/sentinel +wall_jump.core
+wall_jump.blackheart: wall_jump/blackheart +wall_jump.core
+wall_jump.thanos: wall_jump/thanos +wall_jump.core
+wall_jump.jin: wall_jump/jin +wall_jump.core
+wall_jump.captain_commando: wall_jump/captain_commando +wall_jump.core
+wall_jump.servbot: wall_jump/servbot +wall_jump.core
+# <<< wall_jump
