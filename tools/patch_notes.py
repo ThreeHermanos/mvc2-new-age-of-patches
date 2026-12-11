@@ -24,7 +24,8 @@ tools/short_jump.py and tools/char_table.py (Infinite air moves, Parry, Universa
 Cancel); their <row>.<character> features are picked on those rows, not rows of their own.
 A roster can also give each character a style ('styles', [[feature prefix, label]], the
 first the row's own): Air Dash's 8-way, slow and forward only (tools/magic_rom_gen.py
-row_styles()), picked per character with buttons that set it for all. And a roster
+row_styles()), picked per character with buttons that set it for all. Or one style for
+the whole row ('kinds', ROW_KINDS): Armor's Super or Hyper, picked on the row. And a roster
 can have per-character settings of generated features ('csets': feature, key suffix,
 name, default, options [[label, value]]), Flight's takeoff and speed
 (tools/flight_takeoff.py, tools/flight_speed.py) and Custom Combo's shadows
@@ -121,12 +122,18 @@ ROSTER_SETTINGS = [flight_takeoff.row_char_settings(), [flight_speed.row_char_se
 # Rows picked by character through tools/char_table.py: row feature id -> its generator.
 CHAR_TABLE = {'infinite_air': 'infinite_air', 'parry': 'parry', 'universal_cancel': 'universal_cancel',
               'extra_jump': 'extra_jump', 'wall_jump': 'wall_jump',
-              'super_armor': 'armor', 'hyper_armor': 'armor'}
+              'super_armor': 'armor'}
+
+# Roster rows with one style for the whole row ('kinds'): row feature id -> [[feature
+# prefix, label], ...], the first the row's own and the default. The build takes
+# <prefix>.<character> (or the plain <prefix> for every character) of the style picked.
+ROW_KINDS = {'super_armor': [['super_armor', 'Super Armor'], ['hyper_armor', 'Hyper Armor']]}
 
 generate()                       # the generated patches (not committed) are read below
 feats, default, order, needs, conflicts, gens = load_features()
 ids = [r[-1] for r in rows] + [r[-1] for r in mayhem]
 vids = {v for f, (_, opts) in VARIANTS.items() for v, _ in opts[1:]}
+kids = {k for opts in ROW_KINDS.values() for k, _ in opts[1:]}   # the other styles' plain ids
 sids = {s['feature'] for s in ROW_SETTINGS.values()}
 oids = {o[0] for opts in ROW_OPTIONS.values() for o in opts}
 problems = [f'"{r[2]}" has no feature id' for r in rows if not r[-1]]
@@ -134,8 +141,8 @@ problems += [f'"{r[2]}" has no feature id' for r in mayhem if not r[-1]]
 problems += [f'unknown feature id {i} (not in patches/features.txt)' for i in ids if i and i not in feats]
 problems += [f'feature id {i} is on more than one row' for i in sorted(set(ids)) if i and ids.count(i) > 1]
 problems += [f'{i} has no row on either page' for i in order
-             if i not in ids and i not in vids and i not in sids and i not in oids and not i.startswith(('magic_rom.', 'air_dash.', 'flight.', 'speed_up.', 'ground_combos.', 'short_jump.', 'custom_combo.',
-                                    *(f + '.' for f in CHAR_TABLE), *(s for s, _ in mg.row_styles()[1:])))
+             if i not in ids and i not in vids and i not in kids and i not in sids and i not in oids and not i.startswith(('magic_rom.', 'air_dash.', 'flight.', 'speed_up.', 'ground_combos.', 'short_jump.', 'custom_combo.',
+                                    *(f + '.' for f in CHAR_TABLE), *(k + '.' for k in kids), *(s for s, _ in mg.row_styles()[1:])))
              and i not in {s['feature'] for r in ROSTER_SETTINGS for s in r}]
 problems += [f'variant {v} of {f}: not in patches/features.txt' for f, (_, opts) in VARIANTS.items()
              for v, _ in opts if v not in feats]
@@ -199,6 +206,13 @@ rom = {'magic_rom': roster(mg.CANDIDATES, mg.ORIGINAL, 'magic_rom.all', mg.ORIGI
        'short_jump': roster(short_jump.IDS, short_jump.IDS, None),
        **{f: roster(char_table.IDS, char_table.IDS, None) for f in CHAR_TABLE}}
 rom['extra_jump']['csets'] = [extra_jump_count.row_char_setting()]
+for f, kinds in ROW_KINDS.items():
+    rom[f]['kinds'] = kinds
+    problems = [f'{k}.{c} (the {t} style of {f}) is not in patches/features.txt'
+                for k, t in kinds for c, _ in rom[f]['chars'] if f'{k}.{c}' not in feats]
+    problems += [f'{k} (the {t} style of {f}) is not in patches/features.txt' for k, t in kinds if k not in feats]
+    if problems:
+        sys.exit('patch_notes.py ROW_KINDS:\n  ' + '\n  '.join(problems))
 _wall = wall_jump.native((ROOT / 'game' / '1ST_READ.BIN').read_bytes())   # they wall jump already
 rom['wall_jump'] = roster([i for i in char_table.IDS if i not in _wall], [i for i in char_table.IDS if i not in _wall], None,
                           fixed=[(i, 'Already wall jumps in the original game') for i in _wall])
@@ -212,7 +226,7 @@ for f, tool in (('magic_rom', 'magic_rom_gen'), ('air_dash', 'magic_rom_gen'), (
 
 # Conflicting features: the page unchecks one when the other is checked. Versions of
 # one row are picked by its setting, so they're left out.
-conf = {f: sorted(c - vids) for f, c in conflicts.items() if f not in vids and c - vids}
+conf = {f: sorted(c - vids - kids) for f, c in conflicts.items() if f not in vids | kids and c - vids - kids}
 var = {f: {'name': name, 'opts': [list(o) for o in opts]} for f, (name, opts) in VARIANTS.items()}
 # Generated features with a settings editor on the page; presets = the values the
 # patches of conflicting features write (e.g. damage_taken_cap's 112% cap).

@@ -44,6 +44,9 @@ export interface Roster {
    *  while they stay on it with every setting at its default they are left out of the build) */
   own?: Record<string, number>;
   csets?: CharSetting[];
+  /** [feature prefix, label]: one style for the whole row (Armor's Super or Hyper), the first
+   *  the row's own and the default; the build takes the picked one's ids */
+  kinds?: [string, string][];
 }
 
 /** A generated feature with a settings editor (custom stamina). */

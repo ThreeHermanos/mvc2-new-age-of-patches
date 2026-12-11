@@ -171,6 +171,11 @@ input[type=checkbox]{width:20px;height:20px;margin:0;flex:none;accent-color:var(
 .sbar input{width:76px;background:#0b080d;border:1px solid var(--line);border-radius:6px;padding:3px 6px;text-align:right;font-variant-numeric:tabular-nums;color:var(--ink)}
 .sbar input:focus{outline:none;border-color:var(--gold)}
 .roster{margin:0 16px 12px;padding-top:12px;border-top:1px solid var(--line);white-space:normal}
+/* one style for the whole row (Armor's Super or Hyper) */
+.rkind{display:flex;flex-wrap:wrap;gap:8px;align-items:center;font-size:14px;color:var(--dim);margin-bottom:12px}
+.rkind label{display:flex;gap:6px;align-items:center;cursor:pointer;padding:4px 12px;border:1px solid var(--line);border-radius:99px;color:var(--ink)}
+.rkind label.on{border-color:color-mix(in srgb,var(--gold) 60%,transparent);color:var(--gold)}
+.rkind input{accent-color:var(--gold);margin:0}
 .rhd{display:flex;gap:16px;align-items:center;flex-wrap:wrap;font-size:14px;color:var(--dim);margin-bottom:10px}
 .rset{display:flex;flex-wrap:wrap;gap:6px 14px}
 .rgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:6px 14px}

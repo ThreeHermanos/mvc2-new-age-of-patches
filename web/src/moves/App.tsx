@@ -2,7 +2,7 @@
    disc. The address keeps what is shown: #character/group/entry, or
    #character/seq/key-sequence-variant[-counts] for a sequence. */
 import { Fragment, useEffect, useMemo, useRef, useState, type CSSProperties, type ReactNode } from 'react';
-import { SiteNav, siteHref } from '../site';
+import { SiteTitle, siteHref } from '../site';
 import { CharPicker } from './CharPicker';
 import { Stage } from './Stage';
 import { NormalsGrid } from './Normals';
@@ -266,8 +266,7 @@ export function App() {
   const step = (d: number) => { if (!move) return; setPlaying(false); tick.current = 0; setCur((cur + d + move.frames.length) % move.frames.length); };
 
   if (index === null) return <>
-    <SiteNav current="moves" />
-    <header><h1>MvC2 move viewer</h1></header>
+    <header><SiteTitle current="moves">MvC2 move viewer</SiteTitle></header>
     <div id="missing" className="panel" style={{ display: 'block' }}>
       <h2>No sprite data yet</h2>
       <p>This page draws the sprites from your own disc. Run these once, from the project folder:</p>
@@ -292,14 +291,13 @@ export function App() {
   }
 
   return <>
-    <SiteNav current="moves" />
     <header>
-      <h1>MvC2 move viewer</h1>
+      <SiteTitle current="moves">MvC2 move viewer</SiteTitle>
       <CharPicker chars={index ?? []} current={charId} onPick={i => { setCharId(i); }} />
       <label>Colour <select value={col.colour} onChange={e => setCol({ ...col, colour: +e.target.value, force: -1 })}>
         {COLOURS.map((c, k) => C?.palettes[k * 8] ? <option key={k} value={k}>{c}</option> : null)}
       </select></label>
-      <label>Status <StatusSelect col={col} onCol={setCol} /></label>
+      <label className="status">Status <StatusSelect col={col} onCol={setCol} /></label>
       <label><input type="checkbox" checked={boxes} onChange={e => setBoxes(e.target.checked)} /> Boxes</label>
       <span className="layers">Layers
         <label title="Fireballs, beams, shots and helpers the move sends out: they fly or hit"><input type="checkbox" checked={showFx.projectile} onChange={e => setShowFx('projectile', e.target.checked)} /> Projectiles</label>

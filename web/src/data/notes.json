@@ -314,18 +314,10 @@
   [
    "sys",
    "Gameplay",
-   "Super Armor",
-   "Give the characters you pick the armour Juggernaut, Hulk and Sentinel get from some of their moves, all the time: on the ground, hits don't stagger them until enough of them add up.",
-   "On the ground, a hit doesn't stagger the character: they shake, take the damage and a little push back, and carry on with what they were doing. The hits taken add up, and the hit that reaches the armour's limit gets through as usual, and so does the rest of that combo. The count starts again once the character is free, or after a pause in the hits.\n\nIn the air, in hitstun or dizzy there is no armour. It works for the point character only, not for a partner called in as an assist.\n\nIt can't be combined with Hyper Armor: checking one unchecks the other.",
+   "Armor",
+   "Give the characters you pick armour, in one of two styles: Super Armor (the default), like Juggernaut, Hulk and Sentinel get from some of their moves, or Hyper Armor, like Mecha Zangief's.",
+   "Pick the style on the row; it applies to every character you pick (a build has one style or the other).\n\nSuper Armor (the default): on the ground, a hit doesn't stagger the character: they shake, take the damage and a little push back, and carry on with what they were doing. The hits taken add up, and the hit that reaches the armour's limit gets through as usual, and so does the rest of that combo. The count starts again once the character is free, or after a pause in the hits. In the air, in hitstun or dizzy there is no armour.\n\nHyper Armor: no hit staggers the character, on the ground, in the air or in the middle of a move: they take the damage and carry on. They can still be knocked out, and they can still block and be thrown.\n\nEither way it works for the point character only, not for a partner called in as an assist.",
    "super_armor"
-  ],
-  [
-   "sys",
-   "Gameplay",
-   "Hyper Armor",
-   "Give the characters you pick Mecha Zangief's armour: no hit staggers them, anywhere.",
-   "No hit staggers the character, on the ground, in the air or in the middle of a move: they take the damage and carry on. They can still be knocked out, and they can still block and be thrown.\n\nIt works for the point character only, not for a partner called in as an assist.\n\nIt can't be combined with Super Armor: checking one unchecks the other.",
-   "hyper_armor"
   ],
   [
    "sys",
@@ -350,14 +342,6 @@
    "A new special move for Silver Samurai while his lightning element (Toki-Rai) is on: forward, down, down-forward + a kick. Like Spiral's teleport, he fades out with the poses of his unused Bushin move and comes back where the buttons you hold say.",
    "Only while his lightning element is on (after Toki-Rai, quarter circle back + a punch). Forward, down, down-forward + LK or HK, on the ground or once per jump in the air. He fades out, is gone for a moment (he can't be hit or thrown then) and fades back in where the buttons you're holding as he comes back say, as Spiral's teleport does:\n\nHeld | Where\nnothing | over the opponent's head\nLP | above, to the opponent's left\nHP | above, to the opponent's right\nLK | on the ground, to the opponent's left\nHK | on the ground, to the opponent's right\n\nHe faces the opponent. After the pose he stands, or falls if he is in the air. Like any special it can be cancelled into a hyper combo.",
    "samurai_teleport"
-  ],
-  [
-   "chr",
-   "Character",
-   "Ryu: Electricity mode",
-   "A new hyper combo for Ryu: quarter circle back + LP+HP on the ground spends a bar and charges him with lightning for 10 seconds. His Hadouken and Shinkuu Hadouken shock the opponent for 150% damage.",
-   "Quarter circle back + LP+HP, on the ground, for 1 bar. He strikes the Shinkuu Hadouken's pose and the hyper flash goes off, and for 10 seconds (600 frames):\n\n- his Hadouken and Shinkuu Hadouken hit with electricity (the opponent's electric shock reaction) and do 150% damage;\n- a blocked Shinkuu Hadouken does 3 times its usual chip damage.\n\nDoing it again while it's on starts the 10 seconds again, for another bar.",
-   "ryu_electric"
   ]
  ],
  "rosters": {
@@ -5220,352 +5204,16 @@
     "captain_commando",
     "bone_wolverine",
     "servbot"
-   ]
-  },
-  "hyper_armor": {
-   "chars": [
+   ],
+   "kinds": [
     [
-     "akuma",
-     "Akuma"
+     "super_armor",
+     "Super Armor"
     ],
     [
-     "amingo",
-     "Amingo"
-    ],
-    [
-     "anakaris",
-     "Anakaris"
-    ],
-    [
-     "bb_hood",
-     "B.B. Hood"
-    ],
-    [
-     "blackheart",
-     "Blackheart"
-    ],
-    [
-     "bone_wolverine",
-     "Bone Wolverine"
-    ],
-    [
-     "cable",
-     "Cable"
-    ],
-    [
-     "cammy",
-     "Cammy"
-    ],
-    [
-     "captain_america",
-     "Captain America"
-    ],
-    [
-     "captain_commando",
-     "Captain Commando"
-    ],
-    [
-     "charlie",
-     "Charlie"
-    ],
-    [
-     "chun_li",
-     "Chun-Li"
-    ],
-    [
-     "colossus",
-     "Colossus"
-    ],
-    [
-     "cyclops",
-     "Cyclops"
-    ],
-    [
-     "dan",
-     "Dan"
-    ],
-    [
-     "dhalsim",
-     "Dhalsim"
-    ],
-    [
-     "doom",
-     "Doom"
-    ],
-    [
-     "felicia",
-     "Felicia"
-    ],
-    [
-     "gambit",
-     "Gambit"
-    ],
-    [
-     "guile",
-     "Guile"
-    ],
-    [
-     "hayato",
-     "Hayato"
-    ],
-    [
-     "hulk",
-     "Hulk"
-    ],
-    [
-     "iceman",
-     "Iceman"
-    ],
-    [
-     "iron_man",
-     "Iron Man"
-    ],
-    [
-     "jill",
-     "Jill"
-    ],
-    [
-     "jin",
-     "Jin"
-    ],
-    [
-     "juggernaut",
-     "Juggernaut"
-    ],
-    [
-     "ken",
-     "Ken"
-    ],
-    [
-     "m_bison",
-     "M. Bison"
-    ],
-    [
-     "magneto",
-     "Magneto"
-    ],
-    [
-     "marrow",
-     "Marrow"
-    ],
-    [
-     "mega_man",
-     "Mega Man"
-    ],
-    [
-     "morrigan",
-     "Morrigan"
-    ],
-    [
-     "omega_red",
-     "Omega Red"
-    ],
-    [
-     "psylocke",
-     "Psylocke"
-    ],
-    [
-     "rogue",
-     "Rogue"
-    ],
-    [
-     "roll",
-     "Roll"
-    ],
-    [
-     "ruby_heart",
-     "Ruby Heart"
-    ],
-    [
-     "ryu",
-     "Ryu"
-    ],
-    [
-     "sabretooth",
-     "Sabretooth"
-    ],
-    [
-     "sakura",
-     "Sakura"
-    ],
-    [
-     "sentinel",
-     "Sentinel"
-    ],
-    [
-     "servbot",
-     "Servbot"
-    ],
-    [
-     "shuma_gorath",
-     "Shuma-Gorath"
-    ],
-    [
-     "silver_samurai",
-     "Silver Samurai"
-    ],
-    [
-     "sonson",
-     "SonSon"
-    ],
-    [
-     "spider_man",
-     "Spider-Man"
-    ],
-    [
-     "spiral",
-     "Spiral"
-    ],
-    [
-     "storm",
-     "Storm"
-    ],
-    [
-     "strider",
-     "Strider"
-    ],
-    [
-     "thanos",
-     "Thanos"
-    ],
-    [
-     "tron",
-     "Tron"
-    ],
-    [
-     "venom",
-     "Venom"
-    ],
-    [
-     "war_machine",
-     "War Machine"
-    ],
-    [
-     "wolverine",
-     "Wolverine"
-    ],
-    [
-     "zangief",
-     "Zangief"
+     "hyper_armor",
+     "Hyper Armor"
     ]
-   ],
-   "orig": [
-    "ryu",
-    "zangief",
-    "guile",
-    "morrigan",
-    "anakaris",
-    "strider",
-    "cyclops",
-    "wolverine",
-    "psylocke",
-    "iceman",
-    "rogue",
-    "captain_america",
-    "spider_man",
-    "hulk",
-    "venom",
-    "doom",
-    "tron",
-    "jill",
-    "hayato",
-    "ruby_heart",
-    "sonson",
-    "amingo",
-    "marrow",
-    "cable",
-    "chun_li",
-    "mega_man",
-    "roll",
-    "akuma",
-    "bb_hood",
-    "felicia",
-    "charlie",
-    "sakura",
-    "dan",
-    "cammy",
-    "dhalsim",
-    "m_bison",
-    "ken",
-    "gambit",
-    "juggernaut",
-    "storm",
-    "sabretooth",
-    "magneto",
-    "shuma_gorath",
-    "war_machine",
-    "silver_samurai",
-    "omega_red",
-    "spiral",
-    "colossus",
-    "iron_man",
-    "sentinel",
-    "blackheart",
-    "thanos",
-    "jin",
-    "captain_commando",
-    "bone_wolverine",
-    "servbot"
-   ],
-   "all": null,
-   "rec": null,
-   "default": [
-    "ryu",
-    "zangief",
-    "guile",
-    "morrigan",
-    "anakaris",
-    "strider",
-    "cyclops",
-    "wolverine",
-    "psylocke",
-    "iceman",
-    "rogue",
-    "captain_america",
-    "spider_man",
-    "hulk",
-    "venom",
-    "doom",
-    "tron",
-    "jill",
-    "hayato",
-    "ruby_heart",
-    "sonson",
-    "amingo",
-    "marrow",
-    "cable",
-    "chun_li",
-    "mega_man",
-    "roll",
-    "akuma",
-    "bb_hood",
-    "felicia",
-    "charlie",
-    "sakura",
-    "dan",
-    "cammy",
-    "dhalsim",
-    "m_bison",
-    "ken",
-    "gambit",
-    "juggernaut",
-    "storm",
-    "sabretooth",
-    "magneto",
-    "shuma_gorath",
-    "war_machine",
-    "silver_samurai",
-    "omega_red",
-    "spiral",
-    "colossus",
-    "iron_man",
-    "sentinel",
-    "blackheart",
-    "thanos",
-    "jin",
-    "captain_commando",
-    "bone_wolverine",
-    "servbot"
    ]
   }
  },
@@ -6336,11 +5984,7 @@
   "ground_combos.servbot": [
    "ground_normal_weights"
   ],
-  "super_armor": [
-   "hyper_armor"
-  ],
   "super_armor.only": [
-   "hyper_armor",
    "hyper_armor.akuma",
    "hyper_armor.amingo",
    "hyper_armor.anakaris",
@@ -6397,10 +6041,6 @@
    "hyper_armor.war_machine",
    "hyper_armor.wolverine",
    "hyper_armor.zangief"
-  ],
-  "hyper_armor": [
-   "super_armor",
-   "super_armor.only"
   ],
   "hyper_armor.ryu": [
    "super_armor.only"

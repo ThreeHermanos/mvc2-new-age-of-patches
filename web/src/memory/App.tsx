@@ -2,10 +2,9 @@
    page's state: #overview, #char+1A1 (a struct byte), #addr-8C268521 (a place on the RAM bar),
    #row-8C14EA7C (a row of a table). Following a link keeps your place (scroll and RAM view), so
    Back returns to it. */
-import { CreditList } from '../credits';
-import { isValidElement, useCallback, useEffect, useRef, useState, type ReactNode } from 'react';
+import { useCallback, useEffect, useRef, useState, type ReactNode } from 'react';
 import { flushSync } from 'react-dom';
-import { SiteNav, siteHref } from '../site';
+import { SiteTitle, siteHref } from '../site';
 import { Linked } from './Linked';
 import { RamBar, type RamHandle } from './RamBar';
 import { ACT, ACTN, BITS, CAT, DAT, DN, F, FILES, FRAME, GB, GRPS, GS, HIT, INS, NAMES, REG, T } from './data';
@@ -22,13 +21,6 @@ const Legend = ({ hide }: { hide: boolean }) => <div className={'legend' + (hide
 
 /** search: a row shows when its text has the query in it */
 const has = (q: string, ...parts: (string | number | undefined)[]) => !q || parts.join(' ').toLowerCase().includes(q.replace(/^0x/, ''));
-
-const textOf = (n: ReactNode): string => typeof n === 'string' || typeof n === 'number' ? String(n)
-  : Array.isArray(n) ? n.map(textOf).join('') : isValidElement<{ children?: ReactNode }>(n) ? textOf(n.props.children) : '';
-/** a card that hides when the search isn't in its text */
-function Card({ q, children }: { q: string; children: ReactNode }) {
-  return <div className={'card' + (has(q, textOf(children)) ? '' : ' hide')}><Linked>{children}</Linked></div>;
-}
 
 function flash(el: Element | null) {
   if (!el) return;
@@ -153,9 +145,8 @@ export function App() {
   const rowCls = (show: boolean) => show ? undefined : 'hide';
 
   return <>
-    <SiteNav current="memory" />
     <header>
-      <h1>MvC2 (Dreamcast, USA) memory map</h1>
+      <SiteTitle current="memory">MvC2 (Dreamcast, USA) memory map</SiteTitle>
       <div className="sub">What this project has worked out about the game's RAM: where things live, the 0x5A4-byte character struct, globals, code and tables in 1ST_READ.BIN, actions and inputs. Built from the notes in <code>tools/*.py</code> and <code>patches/*.patch</code> and the disassembly done for them. Fields marked <span className="conf">guess</span> are inferred and not yet confirmed; everything else is read from the code the patches touch. Addresses are the cached (P1) mirror the game uses, <code>0x8Cxxxxxx</code>.</div>
     </header>
     <nav id="nav" ref={navRef}>
@@ -285,14 +276,6 @@ export function App() {
         </div>
       </section>
 
-      <section id="sources" className={on('sources')}>
-        <h2>Sources</h2>
-        <p>Most of this page comes from this project's own work: disassembling 1ST_READ.BIN and the character code, recording RAM from Flycast (<code>tools/framerec.py</code>) and testing patches. These outside projects filled in a lot, and are credited here:</p>
-        <div className="cards">
-          <CreditList Wrap={({ children }) => <Card q={query}>{children}</Card>} />
-        </div>
-        <p className="note">Rows marked "NAOMI decomp" (drawn paler in the byte grid) come from mvc2-naomi-dc's <code>include/pl_work.h</code>, <code>pl_data.h</code> and <code>pl_def.h</code> and haven't been checked on the Dreamcast one by one; the ones this project uses all match. The descriptions here are our own. Its Dreamcast build rebuilds our 1ST_READ.BIN byte for byte, so its Dreamcast symbol list (<code>symbols_dc.txt</code>) names the code modules, variables and tables drawn on the RAM bar (<code>tools/memory_map_data.py</code>), and the Globals and Routines rows give its names where they are known. <code>docs/memory-layout.md</code> lists every source and where they disagree.</p>
-      </section>
     </Linked></main>
   </>;
 }

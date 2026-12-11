@@ -1,5 +1,5 @@
-/* Every outside source the site's pages and tools draw on, credited in one place: the move
-   viewer's About tab and the memory map's Sources section both show this list. */
+/* Every outside source the site's pages and tools draw on, credited in one place: the Sources
+   page (docs/sources.html) shows them all, and the move viewer's About tab its own. */
 export interface Credit { name: string; url: string; by?: string; license?: string; what: string; pages: ('moves' | 'memory' | 'tools')[] }
 
 export const CREDITS: Credit[] = [

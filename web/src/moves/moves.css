@@ -27,7 +27,7 @@ label{color:var(--dim);display:inline-flex;gap:5px;align-items:center}
 /* desktop: the page fills the window and each column scrolls on its own */
 body{overflow:hidden}
 #root{display:flex;flex-direction:column;height:100vh}
-header,.site{flex:none}
+header{flex:none}
 main{flex:1;min-height:0;display:grid;grid-template-columns:minmax(250px,320px) minmax(0,1fr) minmax(280px,380px);grid-template-rows:minmax(0,1fr);gap:16px;padding:16px 20px;--stage-h:min(58vh,560px)}
 #moves,#mid,#side{min-height:0;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:var(--line) transparent}
 #viewer{background:var(--bg)}
@@ -188,3 +188,5 @@ h2 .info,h3 .info,summary .info{margin-left:6px}
 
 .pecells button.sel{box-shadow:0 0 0 2px var(--gold) inset}
 .pesel{display:flex;flex-wrap:wrap;align-items:center;gap:4px 10px;margin:-2px 0 6px;font-size:12px}
+/* the Status menu kept narrow: its longest option would make the header wrap */
+header .status select{width:140px}

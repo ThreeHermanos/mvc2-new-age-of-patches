@@ -12,6 +12,8 @@ export interface Sel {
   /** a roster's per-character styles: rsty[feature][character] = the style's index (missing: 0,
    *  or the character's own) */
   rsty: Record<string, Record<string, number>>;
+  /** a roster's one style for the whole row: rkind[feature] = the index into its kinds */
+  rkind: Record<string, number>;
   /** a roster's per-character settings: cv[feature][j][character] = the value picked (missing:
    *  the character's default) */
   cv: Record<string, Record<string, string>[]>;
@@ -34,6 +36,7 @@ export const blank = (): Sel => {
     sel: new Set(DEFAULT),
     rc: mapKeys(R, () => new Set<string>()),
     rsty: Object.fromEntries(Object.keys(R).filter(f => R[f].styles).map(f => [f, {}])),
+    rkind: Object.fromEntries(Object.keys(R).filter(f => R[f].kinds).map(f => [f, 0])),
     cv: Object.fromEntries(Object.keys(R).filter(f => R[f].csets).map(f => [f, R[f].csets!.map(() => ({}))])),
     vv: mapKeys(V, f => V[f].opts[0][0]),
     sv: mapKeys(S, f => S[f].default),
@@ -95,7 +98,10 @@ const csIds = (s: Sel, f: string): string[] => !R[f].csets ? [] :
       .filter(([, v, j]) => v !== csDef(f, j, c))
       .map(([cs, v]) => `${cs.feature}.${c}${cs.suffix}=${v}`));
 
+/** the feature prefix a roster builds: its row's style (kinds), or its own id */
+export const kindOf = (s: Sel, f: string): number => s.rkind[f] ?? 0;
 const rIds = (s: Sel, f: string): string[] => {
+  const p = R[f].kinds ? R[f].kinds![kindOf(s, f)][0] : f;
   const r = R[f], picked = r.chars.map(c => c[0]).filter(c => s.rc[f].has(c) && !isOwn(s, f, c));
   /* the plain id covers r.orig on the first style: when all of them are, it stands for them */
   const base = r.orig.every(c => picked.includes(c) && !styOf(s, f, c));
@@ -106,7 +112,7 @@ const rIds = (s: Sel, f: string): string[] => {
     return [...(base ? [f] : []), ...rest.map(c => r.styles![styOf(s, f, c)][0] + '.' + c)];
   }
   if (r.all && picked.length === r.chars.length) return [r.all];
-  return [...(base ? [f] : []), ...rest.map(c => f + '.' + c)];
+  return [...(base ? [p] : []), ...rest.map(c => p + '.' + c)];
 };
 
 /** a generated feature's characters changed from the original */
@@ -149,13 +155,13 @@ export const store = {
 export const snap = (s: Sel) => ({
   sel: [...s.sel],
   rc: Object.fromEntries(Object.entries(s.rc).map(([f, c]) => [f, [...c]])),
-  rsty: s.rsty, cv: s.cv, vv: s.vv, sv: s.sv,
+  rsty: s.rsty, rkind: s.rkind, cv: s.cv, vv: s.vv, sv: s.sv,
   ov: Object.fromEntries(Object.entries(s.ov).map(([f, c]) => [f, [...c]])),
   gv: s.gv,
 });
 
 type Saved = Partial<{
-  sel: unknown[]; rc: Record<string, unknown[]>; rsty: Record<string, Record<string, unknown>>;
+  sel: unknown[]; rc: Record<string, unknown[]>; rsty: Record<string, Record<string, unknown>>; rkind: Record<string, unknown>;
   cv: Record<string, Record<string, unknown>[]>; vv: Record<string, unknown>; sv: Record<string, unknown>;
   ov: Record<string, unknown[]>; gv: Record<string, Record<string, unknown>>;
 }>;
@@ -183,6 +189,7 @@ export const restore = (raw: unknown): Sel | null => {
     /* 0 counts too: a character whose own style isn't the first can be set to the first */
     R[f].chars.forEach(([c]) => { const v = src[c]; if (Number.isInteger(v) && (v as number) >= 0 && (v as number) < n) d.rsty[f][c] = v as number; });
   }
+  for (const f in d.rkind) { const v = s.rkind?.[f]; if (Number.isInteger(v) && (v as number) >= 0 && (v as number) < R[f].kinds!.length) d.rkind[f] = v as number; }
   for (const f in V) { const o = s.vv?.[f]; if (V[f].opts.some(x => x[0] === o)) d.vv[f] = o as string; }
   for (const f in O) {
     const ok = new Set(O[f].map(o => o[0]));

@@ -106,11 +106,10 @@ export const owner: (number | null)[] = (() => {
   return o;
 })();
 
-export type Tab = 'overview' | 'globals' | 'code' | 'char' | 'datfile' | 'actions' | 'inputs' | 'ids' | 'sources';
+export type Tab = 'overview' | 'globals' | 'code' | 'char' | 'datfile' | 'actions' | 'inputs' | 'ids';
 export const TABS: [string | null, [Tab, string][]][] = [
   ['RAM', [['overview', 'Overview'], ['globals', 'Globals'], ['code', 'Code & tables']]],
   ['Characters', [['char', 'Struct'], ['datfile', 'Data file'], ['actions', 'Actions'], ['inputs', 'Inputs'], ['ids', 'Ids']]],
-  [null, [['sources', 'Sources']]],
 ];
 export const isTab = (t: string): t is Tab => TABS.some(([, l]) => l.some(([k]) => k === t));
 
