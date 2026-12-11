@@ -120,7 +120,8 @@ ROSTER_SETTINGS = [flight_takeoff.row_char_settings(), [flight_speed.row_char_se
 
 # Rows picked by character through tools/char_table.py: row feature id -> its generator.
 CHAR_TABLE = {'infinite_air': 'infinite_air', 'parry': 'parry', 'universal_cancel': 'universal_cancel',
-              'extra_jump': 'extra_jump', 'wall_jump': 'wall_jump'}
+              'extra_jump': 'extra_jump', 'wall_jump': 'wall_jump',
+              'super_armor': 'armor', 'hyper_armor': 'armor'}
 
 generate()                       # the generated patches (not committed) are read below
 feats, default, order, needs, conflicts, gens = load_features()

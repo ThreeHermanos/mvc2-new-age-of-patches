@@ -950,3 +950,132 @@ wall_jump.jin: wall_jump/jin +wall_jump.core
 wall_jump.captain_commando: wall_jump/captain_commando +wall_jump.core
 wall_jump.servbot: wall_jump/servbot +wall_jump.core
 # <<< wall_jump
+true_reversal: true_reversal
+samurai_teleport: samurai_teleport
+ryu_electric: ryu_electric
+dramatic: dramatic
+# >>> super_armor: written by tools/armor.py
+# super_armor = every character; super_armor.<character> = one character (any mix).
+# super_armor.core is the shared code they all need.
+super_armor: +super_armor.ryu +super_armor.zangief +super_armor.guile +super_armor.morrigan +super_armor.anakaris +super_armor.strider +super_armor.cyclops +super_armor.wolverine +super_armor.psylocke +super_armor.iceman +super_armor.rogue +super_armor.captain_america +super_armor.spider_man +super_armor.hulk +super_armor.venom +super_armor.doom +super_armor.tron +super_armor.jill +super_armor.hayato +super_armor.ruby_heart +super_armor.sonson +super_armor.amingo +super_armor.marrow +super_armor.cable +super_armor.chun_li +super_armor.mega_man +super_armor.roll +super_armor.akuma +super_armor.bb_hood +super_armor.felicia +super_armor.charlie +super_armor.sakura +super_armor.dan +super_armor.cammy +super_armor.dhalsim +super_armor.m_bison +super_armor.ken +super_armor.gambit +super_armor.juggernaut +super_armor.storm +super_armor.sabretooth +super_armor.magneto +super_armor.shuma_gorath +super_armor.war_machine +super_armor.silver_samurai +super_armor.omega_red +super_armor.spiral +super_armor.colossus +super_armor.iron_man +super_armor.sentinel +super_armor.blackheart +super_armor.thanos +super_armor.jin +super_armor.captain_commando +super_armor.bone_wolverine +super_armor.servbot
+super_armor.core: armor
+super_armor.only: +super_armor.core   # no patches: marks a Super Armor build
+super_armor.ryu: super_armor/ryu +super_armor.only +super_armor.core
+super_armor.zangief: super_armor/zangief +super_armor.only +super_armor.core
+super_armor.guile: super_armor/guile +super_armor.only +super_armor.core
+super_armor.morrigan: super_armor/morrigan +super_armor.only +super_armor.core
+super_armor.anakaris: super_armor/anakaris +super_armor.only +super_armor.core
+super_armor.strider: super_armor/strider +super_armor.only +super_armor.core
+super_armor.cyclops: super_armor/cyclops +super_armor.only +super_armor.core
+super_armor.wolverine: super_armor/wolverine +super_armor.only +super_armor.core
+super_armor.psylocke: super_armor/psylocke +super_armor.only +super_armor.core
+super_armor.iceman: super_armor/iceman +super_armor.only +super_armor.core
+super_armor.rogue: super_armor/rogue +super_armor.only +super_armor.core
+super_armor.captain_america: super_armor/captain_america +super_armor.only +super_armor.core
+super_armor.spider_man: super_armor/spider_man +super_armor.only +super_armor.core
+super_armor.hulk: super_armor/hulk +super_armor.only +super_armor.core
+super_armor.venom: super_armor/venom +super_armor.only +super_armor.core
+super_armor.doom: super_armor/doom +super_armor.only +super_armor.core
+super_armor.tron: super_armor/tron +super_armor.only +super_armor.core
+super_armor.jill: super_armor/jill +super_armor.only +super_armor.core
+super_armor.hayato: super_armor/hayato +super_armor.only +super_armor.core
+super_armor.ruby_heart: super_armor/ruby_heart +super_armor.only +super_armor.core
+super_armor.sonson: super_armor/sonson +super_armor.only +super_armor.core
+super_armor.amingo: super_armor/amingo +super_armor.only +super_armor.core
+super_armor.marrow: super_armor/marrow +super_armor.only +super_armor.core
+super_armor.cable: super_armor/cable +super_armor.only +super_armor.core
+super_armor.chun_li: super_armor/chun_li +super_armor.only +super_armor.core
+super_armor.mega_man: super_armor/mega_man +super_armor.only +super_armor.core
+super_armor.roll: super_armor/roll +super_armor.only +super_armor.core
+super_armor.akuma: super_armor/akuma +super_armor.only +super_armor.core
+super_armor.bb_hood: super_armor/bb_hood +super_armor.only +super_armor.core
+super_armor.felicia: super_armor/felicia +super_armor.only +super_armor.core
+super_armor.charlie: super_armor/charlie +super_armor.only +super_armor.core
+super_armor.sakura: super_armor/sakura +super_armor.only +super_armor.core
+super_armor.dan: super_armor/dan +super_armor.only +super_armor.core
+super_armor.cammy: super_armor/cammy +super_armor.only +super_armor.core
+super_armor.dhalsim: super_armor/dhalsim +super_armor.only +super_armor.core
+super_armor.m_bison: super_armor/m_bison +super_armor.only +super_armor.core
+super_armor.ken: super_armor/ken +super_armor.only +super_armor.core
+super_armor.gambit: super_armor/gambit +super_armor.only +super_armor.core
+super_armor.juggernaut: super_armor/juggernaut +super_armor.only +super_armor.core
+super_armor.storm: super_armor/storm +super_armor.only +super_armor.core
+super_armor.sabretooth: super_armor/sabretooth +super_armor.only +super_armor.core
+super_armor.magneto: super_armor/magneto +super_armor.only +super_armor.core
+super_armor.shuma_gorath: super_armor/shuma_gorath +super_armor.only +super_armor.core
+super_armor.war_machine: super_armor/war_machine +super_armor.only +super_armor.core
+super_armor.silver_samurai: super_armor/silver_samurai +super_armor.only +super_armor.core
+super_armor.omega_red: super_armor/omega_red +super_armor.only +super_armor.core
+super_armor.spiral: super_armor/spiral +super_armor.only +super_armor.core
+super_armor.colossus: super_armor/colossus +super_armor.only +super_armor.core
+super_armor.iron_man: super_armor/iron_man +super_armor.only +super_armor.core
+super_armor.sentinel: super_armor/sentinel +super_armor.only +super_armor.core
+super_armor.blackheart: super_armor/blackheart +super_armor.only +super_armor.core
+super_armor.thanos: super_armor/thanos +super_armor.only +super_armor.core
+super_armor.jin: super_armor/jin +super_armor.only +super_armor.core
+super_armor.captain_commando: super_armor/captain_commando +super_armor.only +super_armor.core
+super_armor.bone_wolverine: super_armor/bone_wolverine +super_armor.only +super_armor.core
+super_armor.servbot: super_armor/servbot +super_armor.only +super_armor.core
+# <<< super_armor
+# >>> hyper_armor: written by tools/armor.py
+# hyper_armor = every character; hyper_armor.<character> = one character (any mix).
+# hyper_armor.core is the shared code they all need.
+hyper_armor: +hyper_armor.ryu +hyper_armor.zangief +hyper_armor.guile +hyper_armor.morrigan +hyper_armor.anakaris +hyper_armor.strider +hyper_armor.cyclops +hyper_armor.wolverine +hyper_armor.psylocke +hyper_armor.iceman +hyper_armor.rogue +hyper_armor.captain_america +hyper_armor.spider_man +hyper_armor.hulk +hyper_armor.venom +hyper_armor.doom +hyper_armor.tron +hyper_armor.jill +hyper_armor.hayato +hyper_armor.ruby_heart +hyper_armor.sonson +hyper_armor.amingo +hyper_armor.marrow +hyper_armor.cable +hyper_armor.chun_li +hyper_armor.mega_man +hyper_armor.roll +hyper_armor.akuma +hyper_armor.bb_hood +hyper_armor.felicia +hyper_armor.charlie +hyper_armor.sakura +hyper_armor.dan +hyper_armor.cammy +hyper_armor.dhalsim +hyper_armor.m_bison +hyper_armor.ken +hyper_armor.gambit +hyper_armor.juggernaut +hyper_armor.storm +hyper_armor.sabretooth +hyper_armor.magneto +hyper_armor.shuma_gorath +hyper_armor.war_machine +hyper_armor.silver_samurai +hyper_armor.omega_red +hyper_armor.spiral +hyper_armor.colossus +hyper_armor.iron_man +hyper_armor.sentinel +hyper_armor.blackheart +hyper_armor.thanos +hyper_armor.jin +hyper_armor.captain_commando +hyper_armor.bone_wolverine +hyper_armor.servbot !super_armor !super_armor.only
+hyper_armor.core: +super_armor.core
+hyper_armor.ryu: hyper_armor/ryu !super_armor.only +hyper_armor.core
+hyper_armor.zangief: hyper_armor/zangief !super_armor.only +hyper_armor.core
+hyper_armor.guile: hyper_armor/guile !super_armor.only +hyper_armor.core
+hyper_armor.morrigan: hyper_armor/morrigan !super_armor.only +hyper_armor.core
+hyper_armor.anakaris: hyper_armor/anakaris !super_armor.only +hyper_armor.core
+hyper_armor.strider: hyper_armor/strider !super_armor.only +hyper_armor.core
+hyper_armor.cyclops: hyper_armor/cyclops !super_armor.only +hyper_armor.core
+hyper_armor.wolverine: hyper_armor/wolverine !super_armor.only +hyper_armor.core
+hyper_armor.psylocke: hyper_armor/psylocke !super_armor.only +hyper_armor.core
+hyper_armor.iceman: hyper_armor/iceman !super_armor.only +hyper_armor.core
+hyper_armor.rogue: hyper_armor/rogue !super_armor.only +hyper_armor.core
+hyper_armor.captain_america: hyper_armor/captain_america !super_armor.only +hyper_armor.core
+hyper_armor.spider_man: hyper_armor/spider_man !super_armor.only +hyper_armor.core
+hyper_armor.hulk: hyper_armor/hulk !super_armor.only +hyper_armor.core
+hyper_armor.venom: hyper_armor/venom !super_armor.only +hyper_armor.core
+hyper_armor.doom: hyper_armor/doom !super_armor.only +hyper_armor.core
+hyper_armor.tron: hyper_armor/tron !super_armor.only +hyper_armor.core
+hyper_armor.jill: hyper_armor/jill !super_armor.only +hyper_armor.core
+hyper_armor.hayato: hyper_armor/hayato !super_armor.only +hyper_armor.core
+hyper_armor.ruby_heart: hyper_armor/ruby_heart !super_armor.only +hyper_armor.core
+hyper_armor.sonson: hyper_armor/sonson !super_armor.only +hyper_armor.core
+hyper_armor.amingo: hyper_armor/amingo !super_armor.only +hyper_armor.core
+hyper_armor.marrow: hyper_armor/marrow !super_armor.only +hyper_armor.core
+hyper_armor.cable: hyper_armor/cable !super_armor.only +hyper_armor.core
+hyper_armor.chun_li: hyper_armor/chun_li !super_armor.only +hyper_armor.core
+hyper_armor.mega_man: hyper_armor/mega_man !super_armor.only +hyper_armor.core
+hyper_armor.roll: hyper_armor/roll !super_armor.only +hyper_armor.core
+hyper_armor.akuma: hyper_armor/akuma !super_armor.only +hyper_armor.core
+hyper_armor.bb_hood: hyper_armor/bb_hood !super_armor.only +hyper_armor.core
+hyper_armor.felicia: hyper_armor/felicia !super_armor.only +hyper_armor.core
+hyper_armor.charlie: hyper_armor/charlie !super_armor.only +hyper_armor.core
+hyper_armor.sakura: hyper_armor/sakura !super_armor.only +hyper_armor.core
+hyper_armor.dan: hyper_armor/dan !super_armor.only +hyper_armor.core
+hyper_armor.cammy: hyper_armor/cammy !super_armor.only +hyper_armor.core
+hyper_armor.dhalsim: hyper_armor/dhalsim !super_armor.only +hyper_armor.core
+hyper_armor.m_bison: hyper_armor/m_bison !super_armor.only +hyper_armor.core
+hyper_armor.ken: hyper_armor/ken !super_armor.only +hyper_armor.core
+hyper_armor.gambit: hyper_armor/gambit !super_armor.only +hyper_armor.core
+hyper_armor.juggernaut: hyper_armor/juggernaut !super_armor.only +hyper_armor.core
+hyper_armor.storm: hyper_armor/storm !super_armor.only +hyper_armor.core
+hyper_armor.sabretooth: hyper_armor/sabretooth !super_armor.only +hyper_armor.core
+hyper_armor.magneto: hyper_armor/magneto !super_armor.only +hyper_armor.core
+hyper_armor.shuma_gorath: hyper_armor/shuma_gorath !super_armor.only +hyper_armor.core
+hyper_armor.war_machine: hyper_armor/war_machine !super_armor.only +hyper_armor.core
+hyper_armor.silver_samurai: hyper_armor/silver_samurai !super_armor.only +hyper_armor.core
+hyper_armor.omega_red: hyper_armor/omega_red !super_armor.only +hyper_armor.core
+hyper_armor.spiral: hyper_armor/spiral !super_armor.only +hyper_armor.core
+hyper_armor.colossus: hyper_armor/colossus !super_armor.only +hyper_armor.core
+hyper_armor.iron_man: hyper_armor/iron_man !super_armor.only +hyper_armor.core
+hyper_armor.sentinel: hyper_armor/sentinel !super_armor.only +hyper_armor.core
+hyper_armor.blackheart: hyper_armor/blackheart !super_armor.only +hyper_armor.core
+hyper_armor.thanos: hyper_armor/thanos !super_armor.only +hyper_armor.core
+hyper_armor.jin: hyper_armor/jin !super_armor.only +hyper_armor.core
+hyper_armor.captain_commando: hyper_armor/captain_commando !super_armor.only +hyper_armor.core
+hyper_armor.bone_wolverine: hyper_armor/bone_wolverine !super_armor.only +hyper_armor.core
+hyper_armor.servbot: hyper_armor/servbot !super_armor.only +hyper_armor.core
+# <<< hyper_armor
