@@ -485,6 +485,7 @@ class Sim:
         self.pl_char_move_called = False
         self.dcache = {}
         self.tickno = 0
+        self.recs = []         # the hit records (atck_no) the move code sets, in order
 
     # ---- scenario
     def policy(self, cat):
@@ -539,6 +540,9 @@ class Sim:
         return 0
 
     def write(self, root, field, val):
+        if field == 'atck_no' and root in ('pl', 'em') and isinstance(val, int) and not isinstance(val, bool) \
+                and 0 <= val < 0x100 and val not in self.recs:
+            self.recs.append(val)
         if root == 'pl':
             if field in EVENT_FIELDS or LAND_FIELDS.match(field) or field in HIT_FIELDS or field in WALL_FIELDS:
                 return
@@ -1412,7 +1416,12 @@ def run_one(funcs, glob_, d, init, root, setup, scen):
         # when the move ended, for how long its last animation played (Storm's Hail Storm: one
         # animation, played on while hail_hold's timer runs)
         steps = list(steps) + [(0, 0, None, '<end>', 'end', {'_t': S.end_tick})]
+    steps = Steps(steps); steps.recs = list(S.recs)
     return steps, ended, S.used
+
+class Steps(list):
+    """a run's steps, with the hit records (atck_no) its code set"""
+    recs = ()
 
 def explore(funcs, glob_, d, init, root, setup, fixed=None):
     """run every case the code reads; returns ([(scenario, steps, ended)], dims, pressed)
@@ -1461,6 +1470,8 @@ def explore(funcs, glob_, d, init, root, setup, fixed=None):
     used.discard('land'); used.discard('press')
     return [r[:3] for r in results.values()], [k for k in DIMS if k in used and k not in fixed], pressed
 
+ANIM_RECS = {}         # (group, animation) -> [[hit record, cases]]: the current character's
+ALL_ANIM_RECS = {}     # character id -> {'group/animation': [[hit record, cases]]}
 LV = ['L', 'H', 'level 2']     # atck_level: the light buttons, the heavy ones, and 2 (assists, the computer)
 def label(scs, dims):
     parts = []
@@ -1472,6 +1483,19 @@ def label(scs, dims):
         elif k == 'hit': parts.append('/'.join({'miss': 'miss', 'hit': 'hit', 'guard': 'blocked'}[v] for v in vals))
         elif k == 'wall': parts.append('wall' if vals == [True] else '')
     return ', '.join(p for p in parts if p)
+
+def refine(whole, lab):
+    """a variant's label with a narrower case label put in: each part of lab replaces the part
+    of whole about the same thing ('H/level 2' and 'H' give 'H'; 'L' and 'miss' give 'L, miss')"""
+    def dim(x):
+        if x in ('air', 'ground'): return 'air'
+        if x == 'wall': return 'wall'
+        if all(y in ('miss', 'hit', 'blocked') for y in x.split('/')): return 'hit'
+        if all(y in LV for y in x.split('/')): return 'level'
+        return x
+    lp = [x for x in lab.split(', ') if x]
+    ds = {dim(x) for x in lp}
+    return ', '.join([x for x in whole.split(', ') if x and dim(x) not in ds] + lp)
 
 CUR_A = None              # the Anims of the move explore() last ran
 
@@ -1606,18 +1630,38 @@ def variants(results, dims):
     for sc, steps, ended in results:
         items, by, held = items_of(steps)
         ck = tuple((k, sc[k]) for k in dims)
-        cases.setdefault(ck, []).append((sc.get('press', 0), items, by, ended))
+        cases.setdefault(ck, []).append((sc.get('press', 0), items, by, ended, getattr(steps, 'recs', ())))
     groups = {}
     for ck, runs in cases.items():
-        items, by, ended, how = merge_runs(runs)
+        items, by, ended, how = merge_runs([r[:4] for r in runs])
         sc = dict(ck)
-        g = groups.setdefault(json.dumps(items), {'scs': [], 'items': items, 'by': by, 'ended': ended, 'how': how})
+        g = groups.setdefault(json.dumps(items), {'scs': [], 'items': items, 'by': by, 'ended': ended, 'how': how, 'recs': {}})
         g['scs'].append(sc)
+        for r in (x for run in runs for x in run[4]):
+            g['recs'].setdefault(r, []).append(sc)
     out = []
     for info in groups.values():
+        whole = label(info['scs'], dims)
+        # each record with the cases that set it, when that is not every case of the variant
+        recs = [[r, ', '.join(x for x in label(scs, dims).split(', ') if x and x not in whole.split(', '))]
+                for r, scs in info['recs'].items()]
+        # every animation the variant plays, with the records its code sets (single-animation
+        # moves too, which have no sequence below: Ryu's Hadouken)
+        for st in flat_steps(info['items']):
+            if not isinstance(st, (list, tuple)) or len(st) < 2 or not all(isinstance(x, int) for x in st[:2]): continue
+            have = ANIM_RECS.setdefault((st[0], st[1]), [])
+            for r, lab in recs:
+                cases = refine(whole, lab)
+                old = next((h for h in have if h[0] == r), None)
+                if old is None: have.append([r, cases])
+                elif old[1] and cases and cases not in old[1].split('; '):
+                    old[1] += '; ' + cases
+                    # every strength, or every outcome, is no case at all
+                    if set(old[1].split('; ')) in ({'L', 'H', 'level 2'}, {'blocked/miss', 'hit'}, {'miss', 'hit', 'blocked'}): old[1] = ''
+                elif not cases: old[1] = ''
         flat = flat_steps(info['items'])
         if len({(x[0], x[1]) for x in flat}) < 2 and not any(isinstance(x, dict) and x.get('once') for x in info['items']): continue
-        out.append({'label': label(info['scs'], dims), 'steps': info['items'], 'by': info['by'],
+        out.append({'label': whole, 'steps': info['items'], 'by': info['by'], 'recs': recs,
                     'ended': info['ended'], 'how': info['how'], 'n': len(info['scs'])})
     out.sort(key=lambda v: (-v['n'], len(v['steps'])))
     return out
@@ -1792,7 +1836,9 @@ def drop_continued(cid, steps):
 def build():
     data = {}
     for cid in range(59):
+        ANIM_RECS.clear()
         mv = character(cid)
+        if ANIM_RECS: ALL_ANIM_RECS[str(cid)] = {f'{g}/{i}': v for (g, i), v in sorted(ANIM_RECS.items())}
         secs = {}
         for kind, k, name, fn, vs in mv:
             vv = []; seen = set()
@@ -1807,7 +1853,7 @@ def build():
                 if any(isinstance(x, dict) and 'hold' in x for x in steps): note += ' A held animation plays again and again while a timer runs (its length in frames is from the code, so how many times depends on the animation\'s length).'
                 if v['ended'] in ('stall', 'ticks'): note += ' The code goes on to wait for something the move code does not decide (a timer set elsewhere, a projectile, the opponent), so the sequence may continue in a match.'
                 if v['ended'] == 'static': note = 'Set by the throw\'s routines, in the order the code has them: ' + ' → '.join(by) + '. Which hold state runs is picked by the animation, so the second plays when the hold ends.'
-                vv.append({'label': v['label'], 'steps': steps, 'note': note})
+                vv.append({'label': v['label'], 'steps': steps, 'note': note, **({'recs': v['recs']} if v.get('recs') else {})})
             if not vv: continue
             if len(vv) == 1 and not vv[0]['label']: vv[0]['label'] = short(vv[0]['steps'])
             for v in vv:
@@ -1841,7 +1887,7 @@ def main():
    animations they set, trying the cases the code checks (strength, ground or air, hit,
    blocked or missed, a wall, a button pressed).
 
-   MVC2_SEQUENCES[character id][section] = [ {name, note, variants: [{label, steps, note}]} ]
+   MVC2_SEQUENCES[character id][section] = [ {name, note, variants: [{label, steps, note, recs}]} ]
    section: 'normals' or an animation group (15 throws, 18 entrance, 20, 21, 22).
    A step is [group, animation] or [group, animation, first frame], or a part that repeats:
      {hold: step, frames: [least, most] or null}  one animation played again and again while
@@ -1850,6 +1896,12 @@ def main():
          the code allows; pressing buttons gives the higher ones); def without pressing
      {opts: [[steps], ...], counts: [...], def: n}  the same when the part is not one block
          repeated: opts[k] is the part for counts[k] animations
+   recs: [[hit record, cases], ...]  the atck_no values the move code sets, in order; cases
+     names the strengths or cases that set it when not all of the variant's do ('' when all)
+
+   MVC2_ANIM_RECS[character id]['group/animation'] = [[hit record, cases], ...]  for each
+   animation a move plays, the records that move's code sets (cases as in recs, with the
+   variant's own label; '; ' between the variants that differ)
 
    MVC2_NORMALS[character id]['row/pk/strength'] = [[stick, group, animation, hit record], ...]
    what each normal's button plays (row 0 standing, 1 crouching, 2 jumping; pk 0 punch, 1 kick;
@@ -1865,6 +1917,7 @@ window.MVC2_SEQUENCES='''
     for cid in range(59):
         r = normal_buttons(cid)
         if r: nb[str(cid)] = r
+    s += ';\nwindow.MVC2_ANIM_RECS=' + json.dumps(ALL_ANIM_RECS, ensure_ascii=False, separators=(',', ':')).replace('},"', '},\n"')
     s += ';\nwindow.MVC2_NORMALS=' + json.dumps(nb, ensure_ascii=False, separators=(',', ':')).replace('},"', '},\n"')
     open(out, 'w', encoding='utf-8').write(head + s + ';\n')
     n = sum(len(x) for c in data.values() for x in c.values())

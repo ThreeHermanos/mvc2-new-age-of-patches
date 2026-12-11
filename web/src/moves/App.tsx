@@ -12,8 +12,8 @@ import { Info, Tabs, useTab } from './Info';
 import { CreditList } from '../credits';
 import {
   GROUPS, animAt, attackFlag, auditClass, auditLists, auditOf, auditTitle, buildAudit, buildMove, dur, entries, fbox,
-  animGroups, hasHit, hitRows, inflate, loadChar, loadShared, moveList, moveTitle, names, nearest, normalGrid, recName, recOf, repeats, seqCounts,
-  seqList, seqOk, seqPart, COLOURS, palInfo, effectNames, effectsOf, type Aud, type Blk, type CharData, type Col, type Edits, type FxKind, type Move, type Pick,
+  animGroups, hasHit, hitRows, inflate, loadChar, loadShared, moveList, moveTitle, names, nearest, normalGrid, recName, movesRecs, repeats, seqCounts,
+  seqList, seqOk, seqPart, COLOURS, palInfo, effectNames, effectsOf, type Aud, type Blk, type CharData, type Col, type Edits, type FxKind, type Move, type Pick, type RecUse,
 } from './model';
 
 const MM = siteHref('memory', 'moves');
@@ -26,6 +26,27 @@ const Stats = ({ rows, children, style }: { rows: [string, ReactNode][]; childre
     {rows.map(([k, v], j) => <Fragment key={j}><span className="k">{k}</span><span className="v">{v}</span></Fragment>)}
     {children}
   </div>;
+
+/** the hit data of the records a move uses: one record as a list, several side by side */
+function HitData({ C, recs: all }: { C: CharData; recs: RecUse[] }) {
+  const hex = (r: number) => '0x' + r.toString(16).padStart(2, '0');
+  const recs = all.filter(([r]) => /[^0]/.test(C.records[r])), empty = all.filter(x => !recs.includes(x));
+  if (!recs.length) return <div className="stats"><div className="note">{empty.length
+    ? <>The code sets {empty.map(([r]) => hex(r)).join(', ')}, which {empty.length > 1 ? 'are' : 'is'} all zeros in the data file.</>
+    : 'No hit record was found in the code for this animation.'}</div></div>;
+  const rows = recs.map(([r]) => hitRows(C.records[r]));
+  if (recs.length === 1) {
+    const [r, cs] = recs[0], nm = recName(C, r);
+    return <Stats rows={rows[0]}>
+      <div className="note" style={{ gridColumn: '1/-1' }}><b>Record {hex(r)}</b> {nm}{cs && cs !== nm ? <> · {cs}</> : null}
+        <div className="mono" style={{ overflowWrap: 'anywhere' }}>{C.records[r]}</div></div>
+    </Stats>;
+  }
+  return <div className="scroll"><table className="hits">
+    <thead><tr><th />{recs.map(([r, cs]) => <th key={r} title={`${recName(C, r)}: ${C.records[r]}`}>{hex(r)}{cs ? <div className="cs">{cs}</div> : null}</th>)}</tr></thead>
+    <tbody>{rows[0].map(([k], j) => <tr key={j}><td>{String(k).replace(/ \(.*\)$/, '')}</td>{rows.map((rw, c) => <td key={c}>{rw[j][1]}</td>)}</tr>)}</tbody>
+  </table></div>;
+}
 
 function AnimPanel({ L, pick, onPick, raw }: { L: Loaded; pick: Pick | null; onPick: (p: Pick) => void; raw: boolean }) {
   const { C, aud } = L, g = C.groups, fxn = effectNames(C);
@@ -175,9 +196,8 @@ export function App() {
     if (L) try { if (Object.keys(n).length) localStorage.setItem(editKey(L.C.id), JSON.stringify(n)); else localStorage.removeItem(editKey(L.C.id)); } catch { /* private mode */ }
     return n;
   });
-  const SIDE = ['Move', 'Effects', 'Colours', 'Hit data', 'Frames', 'About'] as const;
+  const SIDE = ['Move', 'Effects', 'Colours', 'Frames', 'About'] as const;
   const [side, setSide] = useTab('mvc2moves.side', SIDE, 'Move');
-  const [rec, setRec] = useState(-1);
   // the left panel: the arcade move list, or every animation (kept for next time)
   const [view, setViewState] = useState<'list' | 'anims' | 'raw'>(() => { const v = localStorage.getItem('mvc2moves.view'); return v === 'anims' || v === 'raw' ? v : 'list'; });
   const setView = (v: 'list' | 'anims' | 'raw') => { setViewState(v); try { localStorage.setItem('mvc2moves.view', v); } catch { /* private mode */ } };
@@ -185,7 +205,7 @@ export function App() {
   curRef.current = cur;
 
   const move = useMemo(() => L && pick ? buildMove(L.C, pick) : null, [L, pick]);
-  const choose = (p: Pick, C = L?.C) => { setPick(p); setCur(0); tick.current = 0; setRec(C ? recOf(C, p) : -1); };
+  const choose = (p: Pick) => { setPick(p); setCur(0); tick.current = 0; };
 
   // the data beside the page, then the character in the address (or the first)
   useEffect(() => {
@@ -205,21 +225,21 @@ export function App() {
       try { setEdits(JSON.parse(localStorage.getItem(editKey(C.id)) || '{}')); } catch { setEdits({}); }
       setL(next); setCol(c => ({ colour: C.palettes[c.colour * 8] ? c.colour : 0, status: -1, force: -1 }));
       const [hg, hi] = first.current ?? []; first.current = null;
-      if (hg === 'grp' && hi) { const [g, n] = hi.split('-').map(Number); if (buildMove(C, { t: 'grp', g, n })) return choose({ t: 'grp', g, n }, C); }
-      if (hg === 'show' && hi && buildMove(C, { t: 'show', n: +hi })) return choose({ t: 'show', n: +hi }, C);
+      if (hg === 'grp' && hi) { const [g, n] = hi.split('-').map(Number); if (buildMove(C, { t: 'grp', g, n })) return choose({ t: 'grp', g, n }); }
+      if (hg === 'show' && hi && buildMove(C, { t: 'show', n: +hi })) return choose({ t: 'show', n: +hi });
       if (hg === 'list' && hi) {
         const [n, v, cs] = hi.split('-'); const p: Pick = { t: 'list', n: +n, v: +v || 0, cs };
-        if (buildMove(C, p)) return choose(p, C);
+        if (buildMove(C, p)) return choose(p);
       }
       if (hg === 'seq' && hi) {
         const [key, n, k, cs] = hi.split('-'); const p: Pick = { t: 'seq', key, n: +n, k: +k, cs };
-        if (seqList(C, key).length && buildMove(C, p)) return choose(p, C);
+        if (seqList(C, key).length && buildMove(C, p)) return choose(p);
       }
       const g = +hg, i = +hi;
       const n0 = normalGrid(C)['0/0/0']?.[0];
       const l0 = moveList(C).findIndex(m => m.section === 'Normals');
-      if (hg === undefined && view === 'list' && l0 >= 0 && buildMove(C, { t: 'list', n: l0, v: 0 })) return choose({ t: 'list', n: l0, v: 0 }, C);
-      choose(hg !== undefined && g >= 0 && i >= 0 && C.groups[g]?.[i] ? { t: 'anim', gr: g, ix: i } : n0 ? { t: 'anim', gr: n0[1], ix: n0[2] } : { t: 'anim', gr: 7, ix: 0 }, C);
+      if (hg === undefined && view === 'list' && l0 >= 0 && buildMove(C, { t: 'list', n: l0, v: 0 })) return choose({ t: 'list', n: l0, v: 0 });
+      choose(hg !== undefined && g >= 0 && i >= 0 && C.groups[g]?.[i] ? { t: 'anim', gr: g, ix: i } : n0 ? { t: 'anim', gr: n0[1], ix: n0[2] } : { t: 'anim', gr: 7, ix: 0 });
     })();
     return () => { gone = true; };
   }, [charId]);
@@ -365,7 +385,8 @@ export function App() {
                   onClick={() => choose({ t: 'anim', gr: p.g, ix: p.i })}>{p.g}/{p.i}{p.from ? ' from ' + p.from : ''}</button>{' '}</span>)}</div>
             </div> : null}
           </Stats>
-          <h3>How the numbers are read<Info>Frame data is read from the animation itself: start-up is the first frame with an attack box out, active the frames with one, recovery the rest to the animation's end. Moves the program steers (loops, holds, landings, projectiles, which are their own objects) can run differently in a match. Chain and special cancels are decided by the game's code, not by the animation, so only frames the data marks no-cancel are shown.</Info></h3>
+          <h3>Hit data<Info>Each attack's hit data is a 28-byte record in the hit record table, section 8 of the character's data file (<a href={MM + '#datfile'}>layout</a>), which the character struct points to at <Addr off="174" />. The move's code picks the record in use (<Addr off="1A1" />), so these are the records it sets, read from the code, with the strength or case that sets each when not all do. Normals use records 0–17. Projectiles carry records of their own.</Info></h3>
+          {C && move ? <HitData C={C} recs={movesRecs(C, move)} /> : null}
         </div> : null}
         {side === 'Effects' ? <div>
           {move?.fx?.length ? <>
@@ -384,18 +405,6 @@ export function App() {
           <h3>Colours<Info>A character has six colours of eight palette lines (LP 0–7, LK 8–15, HP 16–23, HK 24–31, A1 32–39, A2 40–47): line 0 is the body, and each sprite piece names the line it is drawn in, so projectiles and props get theirs{C && palInfo(C).col_cnt > 1 ? '; this character has two body lines' : ''}. Then come the status sets and the character's effect lines. Click a line's colours to edit them, or its name to draw everything in it.</Info></h3>
           {C && move ? <Colours C={C} col={col} frames={move.frames} onCol={setCol} edits={edits} onEdit={onEdit} /> : null}
         </div> : null}
-        {side === 'Hit data' ? <div>
-          <h3>Hit record<Info>The hit record table is section 8 of the character's data file (<a href={MM + '#datfile'}>layout</a>), which the character struct points to at <Addr off="174" />; the attack in use is <Addr off="1A1" />. Each frame of the animation is copied to <Addr off="140" />. Hit data is the 28-byte record; normals use records 0–17, and the game's code picks the record for other moves, so choose it from the list.</Info></h3>
-          <label style={{ display: 'flex', maxWidth: '100%' }}><select style={{ minWidth: 0, flex: 1 }} value={rec} onChange={e => setRec(+e.target.value)}>
-            <option value={-1}>none</option>
-            {C?.records.map((r, k) => /[^0]/.test(r) ? <option key={k} value={k}>0x{k.toString(16).padStart(2, '0')} {recName(C, k)}</option> : null)}
-          </select></label>
-          {C && rec >= 0 && C.records[rec]
-            ? <Stats rows={hitRows(C.records[rec])} style={{ marginTop: 8 }}>
-              <div className="note mono" style={{ gridColumn: '1/-1', overflowWrap: 'anywhere' }}>record 0x{rec.toString(16)}: {C.records[rec]}</div>
-            </Stats>
-            : <div className="stats" style={{ marginTop: 8 }}><div className="note">Pick the move's hit record to see its hit data.</div></div>}
-        </div> : null}
         {side === 'Frames' ? <div className="scroll"><table><thead><tr><th>#</th><th>Game frames <Addr off="142" /></th><th>Sprite <Addr off="144" /></th><th>Phase <Addr off="14A" /></th><th>Boxes <Addr off="1C0" /></th></tr></thead>
           <tbody>{C ? F.map((fr, k) => {
             const at = attackFlag(fr), b = fbox(C, fr), p = part(k);
@@ -408,6 +417,7 @@ export function App() {
             </tr>;
           }) : null}</tbody></table></div> : null}
         {side === 'About' ? <div>
+          <h3 style={{ marginTop: 0 }}>How the numbers are read<Info>Frame data is read from the animation itself: start-up is the first frame with an attack box out, active the frames with one, recovery the rest to the animation's end. Moves the program steers (loops, holds, landings, projectiles, which are their own objects) can run differently in a match. Chain and special cancels are decided by the game's code, not by the animation, so only frames the data marks no-cancel are shown.</Info></h3>
           <h3>Names from the decompilation<Info>Special move numbers (pl_sp_type). Group 21 and 22 animations are numbered by the data; a move's number and its animation's are often, not always, the same.</Info></h3>
           <div className="scroll"><table><tbody><tr><th>#</th><th>Special move</th></tr>
             {C ? Object.entries(names(C).sp).map(([k, v]) => <tr key={k}><td>{k}</td><td>{v}</td></tr>) : null}

@@ -18,7 +18,6 @@ export function NormalsGrid({ C, aud, pick, onPick }: { C: CharData; aud: Aud | 
   };
   return <>
     <div className="ngrid">
-      <span />{BTN.map(x => <span key={x} style={{ textAlign: 'center' }}>{x}</span>)}
       {ROWS.map((n, r) => <Fragment key={n}>
         <span>{n}</span>
         {[0, 1].map(pk => [0, 1, 2].map(no => cell(r, pk, no)))}

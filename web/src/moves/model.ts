@@ -55,7 +55,9 @@ export interface ListMove {
   variants?: { label: string; anims: [number, number][] }[] | null;
   source?: string; note?: string;
 }
-export interface Sequence { name: string; note: string; variants: { label: string; note?: string; steps: Part[] }[] }
+/** a hit record the move code sets, and the cases that set it ('' when every case does) */
+export type RecUse = [number, string];
+export interface Sequence { name: string; note: string; variants: { label: string; note?: string; steps: Part[]; recs?: RecUse[] }[] }
 
 declare global {
   interface Window {
@@ -65,6 +67,7 @@ declare global {
     MVC2_SEQUENCES?: Record<number, Record<string, Sequence[]>>;
     MVC2_ANIM_AUDIT?: Audit;
     MVC2_NORMALS?: Record<number, Record<string, NormalPlay[]>>;
+    MVC2_ANIM_RECS?: Record<number, Record<string, RecUse[]>>;
     MVC2_MOVE_LIST?: Record<number, ListMove[]>;
     MVC2_ANIM_GROUPS?: Record<number, AnimGroups>;
     MVC2_PALETTES?: Record<number, PalInfo>;
@@ -760,10 +763,28 @@ export function moveTitle(C: CharData, m: Move) {
   return `${title}  (group ${gr}, ${many ? `entries ${al.lab}` : `animation ${ix}`})`;
 }
 /** the hit record the code sets for the normal that plays this animation, or none */
-export const recOf = (C: CharData, p: Pick) => {
-  const a = p.t === 'anim' ? [p.gr, p.ix] : p.t === 'list' ? moveList(C)[p.n]?.anims[0] : null;
-  return a ? (normalsPlaying(C, a[0], a[1]).find(x => x[1] >= 0)?.[1] ?? -1) : -1;
-};
+/** the hit records the selected move uses, as its code sets them (move_sequences.js): a
+ *  sequence's own, else those of the animation shown (the normal buttons that play it, then the
+ *  moves whose code plays it) */
+export function movesRecs(C: CharData, m: Move): RecUse[] {
+  if (m.seq?.v.recs?.length) return m.seq.v.recs;
+  const a: [number, number] | undefined = m.gr != null && m.ix != null ? [m.gr, m.ix] : m.list?.m.anims[0];
+  if (!a) return [];
+  const out: RecUse[] = [];
+  for (const [nm, r] of normalsPlaying(C, a[0], a[1])) if (r >= 0) {
+    const o = out.find(x => x[0] === r); if (o) o[1] += '; ' + nm; else out.push([r, nm]);
+  }
+  for (const [g, i] of animKeys(C, a[0], a[1]))
+    for (const [r, cs] of window.MVC2_ANIM_RECS?.[C.id]?.[g + '/' + i] || []) if (!out.some(x => x[0] === r)) out.push([r, cs]);
+  return out.filter(([r]) => C.records[r] != null);
+}
+/** every group/index that holds the same animation as g/i (the data shares some) */
+function animKeys(C: CharData, g: number, i: number): [number, number][] {
+  const p = animAt(C, g, i); if (!p) return [[g, i]];
+  const out: [number, number][] = [[g, i]];
+  C.groups.forEach((l, g2) => l?.forEach((q, i2) => { if (q === p && (g2 !== g || i2 !== i)) out.push([g2, i2]); }));
+  return out;
+}
 
 /** how the game sizes, turns and mirrors a frame's sprite (disp.c, sprite.c sprite_put): the
  *  frame's zoom record (byte 13), or null when it has none. The parts scale about the

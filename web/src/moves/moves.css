@@ -138,13 +138,18 @@ button.link{background:none;border:0;padding:0;color:var(--gold);text-decoration
 .fxlist button{display:flex;justify-content:space-between;gap:8px;text-align:left;font-size:12px;padding:4px 8px}
 .moves sup{color:var(--gold);margin-left:2px;font-size:9px}
 
+/* hit data: several records side by side */
+table.hits td,table.hits th{white-space:nowrap;font-variant-numeric:tabular-nums}
+table.hits td:not(:first-child),table.hits th:not(:first-child){text-align:right}
+table.hits td:first-child{color:var(--dim)}
+table.hits th .cs{font-weight:400;font-size:11px;white-space:normal}
+
 /* ⓘ buttons: the longer explanations, in a tooltip */
 .info{position:relative;display:inline-block;vertical-align:middle;margin-left:6px;line-height:1}
 .info .ib{width:17px;height:17px;padding:0;margin:0;border-radius:50%;font:italic 700 11px Georgia,serif;color:var(--dim);background:transparent;border:1px solid var(--line);cursor:help;text-transform:none;letter-spacing:0}
 .info .ib:hover,.info.open .ib,.info .ib:focus-visible{color:var(--gold);border-color:var(--gold)}
-.info .tip{display:none;position:absolute;z-index:50;top:calc(100% + 6px);left:-8px;width:min(320px,80vw);padding:9px 11px;border:1px solid var(--line);border-radius:8px;background:#1d1622;box-shadow:0 8px 24px #0009;color:var(--ink);font:400 12.5px/1.45 system-ui,sans-serif;text-transform:none;letter-spacing:0;text-align:left;white-space:normal}
+.info .tip{display:none;position:fixed;z-index:50;overflow-y:auto;width:min(320px,80vw);padding:9px 11px;border:1px solid var(--line);border-radius:8px;background:#1d1622;box-shadow:0 8px 24px #0009;color:var(--ink);font:400 12.5px/1.45 system-ui,sans-serif;text-transform:none;letter-spacing:0;text-align:left;white-space:normal}
 .info:hover .tip,.info:focus-within .tip,.info.open .tip{display:block}
-#side .info .tip{left:auto;right:-8px}
 h2 .info,h3 .info,summary .info{margin-left:6px}
 /* the side panel's tabs */
 .sidetabs{display:flex;flex-wrap:wrap;gap:2px;margin:4px 0 12px;border-bottom:1px solid var(--line)}
