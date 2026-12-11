@@ -35,6 +35,7 @@ wavedash_crouch: wavedash_crouch
 amingo_assist: amingo_assist
 jill_assist: jill_assist
 throw_tech_super_jump: throw_tech_super_jump
+quick_training: quick_training
 
 [mayhem]
 # >>> magic_rom: written by tools/magic_rom_gen.py
@@ -568,7 +569,6 @@ short_jump.captain_commando: short_jump/captain_commando +short_jump.core
 short_jump.bone_wolverine: short_jump/bone_wolverine +short_jump.core
 short_jump.servbot: short_jump/servbot +short_jump.core
 # <<< short_jump
-quick_training: quick_training
 # MvC2 TAC: tag during a normal or special, also in the air (tools/tac.py).
 tac: tac
 # >>> extra_jump: written by tools/extra_jump.py
