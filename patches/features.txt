@@ -569,7 +569,7 @@ short_jump.captain_commando: short_jump/captain_commando +short_jump.core
 short_jump.bone_wolverine: short_jump/bone_wolverine +short_jump.core
 short_jump.servbot: short_jump/servbot +short_jump.core
 # <<< short_jump
-# MvC2 TAC: tag during a normal or special, also in the air (tools/tac.py).
+# MvC2 TAC: a tag in the air while the opponent is in hitstun (tools/tac.py).
 tac: tac
 # >>> extra_jump: written by tools/extra_jump.py
 # extra_jump = every character; extra_jump.<character> = one character (any mix).

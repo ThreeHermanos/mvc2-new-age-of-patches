@@ -6,12 +6,8 @@
 |---|---|---|
 | `mvc2.py` | Builds the patched disc (`build`), lists the features (`features`), checks the patches (`check`); the releases' `mvc2.exe` / `mvc2` is this script packaged with its modules | Python 3.8+, the original disc |
 | `gdrom.py` | Reads and writes the GD-ROM image (used by `mvc2.py`) | — |
-| `stamina.py` | Makes the edits for the `stamina` feature (`stamina.ryu=40` …); run through `mvc2.py build` | — |
-| `flight_time.py` | Makes the edit for the `flight_time` feature (`flight_time.ryu=900`, or `flight_time.frames=900` for everyone: how long flight lasts); run through `mvc2.py build` | — |
-| `flight_speed.py` | Makes the edits for the `flight_speed` feature (`flight_speed.ryu=800`: a Flight character's flight speed; 600 normal, Sentinel's 800); run through `mvc2.py build` | — |
-| `flight_takeoff.py` | Makes the edits for the `flight_takeoff` feature (`flight_takeoff.ryu=hold`, `.ryu_frames=24`: a Flight character's takeoff: cancellable, no cancel or instant, and its length); run through `mvc2.py build` | — |
-| `extra_jump_count.py` | Makes the edits for the `extra_jump_count` feature (`extra_jump_count.ryu=3`: an Extra Jump character's jumps in all, 2 a double jump, 3 a triple); run through `mvc2.py build` | — |
-| `custom_combo_shadows.py` | Makes the edits for the `custom_combo_shadows` feature (`custom_combo_shadows.shadows=3`, `.delay=6`: how many Custom Combo shadows and how many frames apart); run through `mvc2.py build` | — |
+| `game_files.py` | Where the toolkit's folders are, in the repository and in the release, and the game's files for the generators (from `game/`, or the disc in `rom/`) | — |
+| `stamina.py`, `flight_time.py`, `flight_speed.py`, `flight_takeoff.py`, `extra_jump_count.py`, `custom_combo_shadows.py`, `air_dash_speed.py` | The settings tools: each makes the edits for its feature's `FEATURE.KEY=VALUE` settings (`stamina.ryu=40`, `flight_time.ryu=900`, `custom_combo_shadows.ryu_delay=6` …), run through `mvc2.py build`. The settings and their values are in [docs/command-line.md](../docs/command-line.md#settings) | — |
 | `caves.py` | The free space in `1ST_READ.BIN` for new code, and the linker the build uses to place the features' code there (see [patches/README.md](../patches/README.md#new-code-pieces)); `python tools/caves.py` shows the space | — |
 
 You only ever run `mvc2.py`, or the release's program made from it. See the main [README](../README.md).
@@ -20,33 +16,35 @@ You only ever run `mvc2.py`, or the release's program made from it. See the main
 
 | Tool | What it does | Needs |
 |---|---|---|
-| `magic_rom_gen.py` | Writes `patches/air_dash.patch`, `patches/air_dash/*.patch` (air dash, 8-way), `patches/air_dash_slow/*.patch` and `patches/air_dash_forward/*.patch` (its slow and forward-only styles), `patches/air_dash_back_cancel.patch` (option), `patches/magic_rom.patch`, `patches/magic_rom/*.patch` (Magic ROM, which needs the air dash) and their block in `patches/features.txt` | `game/` (extracted files) |
-| `flight.py` | The same for flight: `patches/flight.patch`, `patches/flight/*.patch` (characters who already fly can take ours instead) | `game/` |
-| `parry.py` | Writes `patches/parry.patch` (Parry, beta: `parry.core`), `patches/parry/<character>.patch` (`parry.<character>`) and the parry block of `features.txt` | `game/` |
-| `universal_cancel.py` | Writes `patches/universal_cancel.patch` (`universal_cancel.core`), `patches/universal_cancel_pp.patch` (the LP+HP option), `patches/universal_cancel/<character>.patch` and the universal_cancel block of `features.txt` | `game/` |
-| `infinite_air.py` | Writes `patches/infinite_air.patch` (Infinite air moves: `infinite_air.core`), `patches/infinite_air/<character>.patch` and the infinite_air block of `features.txt` | `game/` |
-| `extra_jump.py` | Writes `patches/extra_jump.patch` (Extra Jump: `extra_jump.core`), `patches/extra_jump/<character>.patch` and the extra_jump block of `features.txt` | `game/` |
-| `char_table.py` | Shared by `infinite_air.py`, `parry.py`, `universal_cancel.py` and `extra_jump.py`: the per-character patches (a byte per character id in the feature's table) and their `features.txt` block | — |
-| `short_jump.py` | Writes `patches/short_jump.patch` and `patches/short_jump/*.patch` (Short Jump: tap up for a lower jump, per character) | `game/` |
-| `speed_up.py` | Writes `patches/speed_up.patch` and `patches/speed_up/*.patch` (Speed-Up: Wolverine's speed-up for any character) | `game/` |
-| `quick_training.py` | Writes `patches/quick_training.patch` (Quicker Training Mode: infinite gauge on by default; player 2's Start at Training's character select joins them as side 2) | `game/` |
-| `tac.py` | Writes `patches/tac.patch` (MvC2 TAC: tag during a normal or special, also from the air) | `game/` |
-| `custom_combo.py` | Writes `patches/custom_combo.patch` (Custom Combo: half circle back + LP+HP, cancels on impact; whether each character's hits cancel automatically is `custom_combo_shadows.<character>_cancel`) | `game/` |
-| `custom_combo_draw.py` | Writes `patches/custom_combo_draw.patch` (Custom Combo's blue shadows: as many and as far apart as `custom_combo.config` says, 2 and 8 frames by default) | `game/` |
-| `ground_combos.py` | Writes `patches/ground_combos/*.patch` (Extended ground combos for any character: ground normals count like air normals toward the infinite limit) | `game/` |
+| `magic_rom_gen.py` | Magic ROM and Air Dash: `patches/magic_rom.patch`, `patches/magic_rom/`, `patches/air_dash.patch`, `patches/air_dash/` (8-way), `patches/air_dash_slow/`, `patches/air_dash_forward/`, `patches/air_dash_back_cancel/` and their block in `patches/features.txt` | `game/` (extracted files) |
+| `flight.py` | Flight: `patches/flight.patch`, `patches/flight/` | `game/` |
+| `parry.py` | Parry: `patches/parry.patch` (`parry.core`), `patches/parry/` | `game/` |
+| `universal_cancel.py` | Universal Cancel: `patches/universal_cancel.patch` (`universal_cancel.core`), `patches/universal_cancel_pp.patch` (the LP+HP option), `patches/universal_cancel/` | `game/` |
+| `infinite_air.py` | Infinite Air Moves: `patches/infinite_air.patch` (`infinite_air.core`), `patches/infinite_air/` | `game/` |
+| `extra_jump.py` | Extra Jump: `patches/extra_jump.patch` (`extra_jump.core`), `patches/extra_jump/` | `game/` |
+| `wall_jump.py` | Wall Jump: `patches/wall_jump.patch` (`wall_jump.core`), `patches/wall_jump/` | `game/` |
+| `armor.py` | Armor: `patches/armor.patch`, `patches/super_armor/`, `patches/hyper_armor/` | `game/` |
+| `char_table.py` | Shared by `infinite_air.py`, `parry.py`, `universal_cancel.py`, `extra_jump.py`, `wall_jump.py` and `armor.py`: the per-character patches (a byte per character id in the feature's table) and their `features.txt` block | — |
+| `short_jump.py` | Short Jump: `patches/short_jump.patch`, `patches/short_jump/` | `game/` |
+| `speed_up.py` | Speed-Up: `patches/speed_up.patch`, `patches/speed_up/` and its two options | `game/` |
+| `ground_combos.py` | Extended ground combos for any character: `patches/ground_combos/` | `game/` |
+| `custom_combo.py` | Custom Combo: `patches/custom_combo.patch`, `patches/custom_combo/` (the command, the cancels, the dizzy cost of repeats) | `game/` |
+| `custom_combo_hits.py` | Custom Combo's shadows' hits (`patches/custom_combo_hits.patch`): each hit or block lands again once per shadow, with the shadow's lower damage | `game/` |
+| `custom_combo_draw.py` | Custom Combo's blue shadows (`patches/custom_combo_draw.patch`): as many and as far apart as `custom_combo_shadows` sets | `game/` |
+| `shadow_projectiles.py` | Custom Combo's shadows' projectiles: `patches/shadow_projectiles.patch` and `patches/shadow_projectiles/`. Part of Custom Combo, not a feature of its own: the shared patch is in `custom_combo.core` and each character's in `custom_combo.<character>` (`custom_combo.write_features()`, which both tools call) | `game/` |
+| `tac.py` | MvC2 TAC: `patches/tac.patch` | `game/` |
+| `true_reversal.py` | True Reversals: `patches/true_reversal.patch` | `game/` |
+| `dramatic.py` | Dramatic Battle: `patches/dramatic.patch` | `game/` |
+| `samurai_teleport.py` | Silver Samurai: Teleport: `patches/samurai_teleport.patch` | `game/` |
+| `quick_training.py` | Quicker Training Mode: `patches/quick_training.patch` | `game/` |
 | `patch_notes.py` | Writes the page's data (`web/src/data/notes.json`) from `patch_notes.xlsx`, the generators and `patches/features.txt`, then builds the React app in `web/` into `patch_notes.html` (`--no-build`: only the data) | `openpyxl`, Node.js |
+| `build_site.py` | Builds the whole website (the patch notes, the move viewer, the memory map, the sources) into `site/` for a static host; see [docs/hosting.md](../docs/hosting.md) | Node.js |
 | `release.py` | Builds the patcher program for this OS (`mvc2.py`, `gdrom.py`, `caves.py` and the generators named by `@` in `patches/features.txt`, frozen with PyInstaller) and its release zip in `dist/`; [`.github/workflows/release.yml`](../.github/workflows/release.yml) runs it on Windows and Linux (macOS left out for now) when a `v*` tag is pushed | `pyinstaller` |
-| `custom_combo_hits.py` | Writes `patches/custom_combo_hits.patch` (Custom Combo's shadows' hits: each hit or block the character lands comes back once per shadow, through the game's own contact routine) | `game/` |
-| `shadow_projectiles.py` | Writes `patches/shadow_projectiles.patch` and `patches/shadow_projectiles/<character>.patch` (Custom Combo's shadows' projectiles: each shadow throws its own copy of a projectile the character throws, from where the shadow is). Part of Custom Combo, not a feature of its own: the shared patch is in `custom_combo.core` and each character's in `custom_combo.<character>` (`custom_combo.write_features()`, which both tools call) | `game/` |
 
-The generated patches are not committed: `mvc2.py build`, `mvc2.py check` and
-`patch_notes.py` run the generators listed in `GENERATED` in `mvc2.py` first,
-so every build, the player's included, applies what the current tools write
-(about 3 seconds). The generators read the game's files through `game_files.py`:
-from `game/` when `python tools/mvc2.py extract` has written it, otherwise
-straight from the disc in `rom/`. Edit the generator, not the patches it writes. New
-code goes in pieces, which the build places in free space (`caves.py`), not at
-addresses picked by hand.
+The generated patches are not committed: every build runs the generators in
+`GENERATED` (`mvc2.py`) first, about 3 seconds (see
+[patches/README.md](../patches/README.md#new-code-pieces)). Edit the generator,
+not the patches it writes.
 
 ## For research (reverse engineering)
 
@@ -64,7 +62,10 @@ disassemble its code. Recordings go to `ram/`, which git ignores.
 | `analyze.py` | Finds jump-related fields in a `flymem.py` recording | a recording |
 | `aircount.py` | Classifies how each character's code uses the air-attack allotment | `game/` |
 | `vmu.py` | Lists, imports and exports saves in a Flycast VMU image | — |
+| `ram_watch.py` | Watches the RAM the memory map calls unused while you play, to prove it free | as `flymem.py` |
 | `sprite_dump.py` | Writes each character's sprites, palettes, animations, boxes and hit records to `docs/sprites/` for the move viewer (`docs/moves.html`); `docs/sprites/` is the game's art, so git ignores it | `game/` |
+| `move_list.py`, `move_sequences.py`, `move_effects.py`, `anim_audit.py`, `anim_groups.py` | Write the move viewer's data (`docs/move_list.js`, `docs/move_sequences.js`, …) from the game's code | a checkout of the NAOMI decompilation (their `PATH`), `game/` |
+| `memory_map_data.py` | Writes the memory map's bulk data (`web/src/memory/dcmap.ts`) | the decompilation |
 
 `docs/memory_map.html` maps the RAM, the character struct and the character
 data files; `docs/moves.html` plays any character's moves with their boxes and

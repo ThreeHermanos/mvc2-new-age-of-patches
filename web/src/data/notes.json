@@ -5,7 +5,7 @@
    "Gameplay",
    "Protection from guard breaks for incoming characters",
    "Incoming characters after a snapback or point character kill may be guard broken because they are in normal jump state and are only allowed to block once in the air.  Some guard break setups are basically guaranteed unless the person performing the guard break makes a mistake.",
-   "The incoming character drops in with a super jump and can block as many times as needed.",
+   "The incoming character drops in with a super jump: they can block as many times as needed, and attack without the normal-jump limits.",
    "The reward for snap back or killing the point character should be the mixup you get on the incoming character, not a guaranteed guard break. This patch moves the game toward a 2 player game where both characters make choices.",
    "incoming_super_jump"
   ],
@@ -14,8 +14,8 @@
    "Gameplay",
    "Dizzy sooner, shorter infinites",
    "Infinites are boring and tedious and turn the game into single player training mode.",
-   "The opponent spins out in half as many hits.",
-   "Still rewards infinite combo knowledge but encourages resets instead of the 100% TODs of boredom. Dizzy sooner also means someone who is being reset a lot may dizzy out, saving their lives. Generally I think this change gives players more time to enjoy 2 player experience where each player makes choices.",
+   "The opponent spins out in about half as many hits: the dizzy meter starts at 40 instead of 80.",
+   "Still rewards infinite combo knowledge but encourages resets instead of the 100% TODs of boredom. Dizzy sooner also means someone who is being reset a lot may dizzy out, saving their lives.",
    "infinite_rework"
   ],
   [
@@ -32,8 +32,8 @@
    "Gameplay",
    "Permanent Unfly",
    "It’s annoying that tracking your unfly state is part of the gameplay.",
-   "Leaving flight always gives a fresh set of air attacks, unless the flight started from a normal jump.",
-   "Flying characters can count on unfly combos working every time, so you don’t have to develop the skill of tracking whether or not you have unfly. I know Sentinel didn’t need a buff, the point is simplifying the game: just make it part of the game.\n\nNote unfly is not awarded from a flight that originated from a normal jump so it doesn’t alter gameplay that much, it simulates having unfly on at all times, but the normal jump one-attack rule still applies",
+   "Leaving flight always gives a fresh set of air attacks, unless the character hasn't landed since their last normal jump (a flight started from a normal jump, for one).",
+   "Flying characters can count on unfly combos working every time, so you don't have to develop the skill of tracking whether or not you have unfly. I know Sentinel didn't need a buff, the point is simplifying the game: just make it part of the game.\n\nIt simulates having unfly on at all times, but the normal jump one-attack rule still applies (see Basics), so it doesn't alter gameplay that much.",
    "unfly_refill"
   ],
   [
@@ -51,16 +51,16 @@
    "Protection from guard breaks after teched throw",
    "When a throw is teched, the character who was being thrown is sometimes knocked up into the air, and they came down in normal jump state, allowing for guard break set ups. Sentinel in the corner got a big advantage from this.",
    "A character knocked into the air by a throw tech comes down in super jump state, the same state an unteched throw already leaves its victim in.",
-   "Teching a throw no longer allows the other player to try a guard break. The teched character falls with super jump gravity, so the arc is slightly different. The thrower and throws that aren't teched are unchanged.",
+   "Teching a throw no longer allows the other player to try a guard break. The knock-away arc is the same; after it, the teched character can steer, falls no faster than in a super jump, and has a super jump's freedom in the air (see Basics). The thrower and throws that aren't teched are unchanged.",
    "throw_tech_super_jump"
   ],
   [
    "sys",
    "Gameplay",
    "Extended ground combos for characters with standing attack infinites",
-   "For Wolverine, Rogue, Spiral and Silver Samurai, light and medium ground attacks counted two to four times as much toward the infinite limit as other attacks. With the shorter dizzy limit, their ground combos would end almost immediately.",
-   "Their ground attacks count the same as air attacks, so their ground combos keep a fair length under the new limit.",
-   "Speed infinites from Rogue, Wolverine and Spiral are gimmicky but why punish these more reasonable infinite combos? Ground hits contribute way more to dizzy, so normally you could only do 20 ground hits before they spin out. These four characters keep working ground combos instead of being hit hardest by the shorter infinite limit.",
+   "For every character, light and medium ground attacks count four and two times as much toward the infinite limit as heavy and air attacks. With the shorter dizzy limit, about nine light ground hits spin the opponent out. Wolverine, Rogue, Spiral and Silver Samurai have ground infinites, and their ground combos would end almost immediately.",
+   "For these four, ground normals count the same as air attacks (the second hits of a few, such as Wolverine's, still count extra), so their ground combos keep a fair length under the new limit.",
+   "Speed infinites from Rogue, Wolverine and Spiral are gimmicky but why punish these more reasonable infinite combos? These four keep working ground combos under the shorter limit; everyone else's stay short. Marvelous Mayhem's \"Extended ground combos for any character\" does the same for anyone.",
    "ground_normal_weights"
   ],
   [
@@ -77,8 +77,8 @@
    "Character",
    "Felicia: Cat Spike fixed",
    "Her Cat Spike ball acted like it belonged to the other team. It cancelled out her own partners’ projectiles and passed straight through the enemy’s.",
-   "The ball is on Felicia’s side, so it only clashes with enemy projectiles.",
-   "Felicia can use Cat Spike alongside projectile assists, and the ball can stop enemy projectiles like it should.",
+   "The ball is on Felicia's side, so it clashes with the enemy's projectiles and her own side's pass through it. It still doesn't hit the opponent themself.",
+   "Felicia can use Cat Spike alongside projectile assists.",
    "felicia_cat_spike"
   ],
   [
@@ -86,7 +86,7 @@
    "Character",
    "Tron Bonne: weaker ring assist",
    "Each ring of her projectile assist did 15 damage, three times her normal version of the same move. That made very easy, very damaging combos.",
-   "Each ring does 10 damage",
+   "Each ring does 10 damage, still twice her own version's 5.",
    "Damage nerf but its still pretty strong I think",
    "tron_ring_assist"
   ],
@@ -96,14 +96,14 @@
    "Juggernaut: Power-up glow",
    "Tagging out while powered up keeps the power-up forever, but the glow disappears.",
    "The permanent power-up is kept, and he now glows for as long as it lasts.",
-   "Both players can see when Juggernaut has the boosted damage.",
+   "Both players can see when Juggernaut has the boosted damage (1.5 times).",
    "juggernaut_powerup_flash"
   ],
   [
    "chr",
    "Character",
    "Cyclops: Safe air throw",
-   "After landing an air throw, Cyclops hopped twice as high as other characters and landed after his opponent had recovered, so he got punished for landing a throw.",
+   "After landing an air throw, Cyclops hopped up at twice Spider-Man's speed, about four times as high, and landed after his opponent had recovered, so he got punished for landing a throw.",
    "His hop matches Spider-Man’s, so he lands in time.",
    "Air throw becomes a real option for Cyclops instead of a risk.",
    "cyclops_airthrow"
@@ -111,10 +111,10 @@
   [
    "chr",
    "Character",
-   "Normalize stun from medium attacks",
-   "Certain medium attacks stunned like light attacks for no apparent reason. It made it so typical magic series combos would drop due to the low stun duration.",
-   "The following attacks stun like a medium attack now.\n\nCharacter | Move\nMorrigan | Jumping medium punch\nSonSon | Crouching medium punch\nStrider | Standing medium kick\nM. Bison | Standing medium kick",
-   "More time to follow up after they hit, so combos from them connect more reliably.",
+   "Normalize hitstun from medium attacks",
+   "Certain medium attacks had a light attack's hit reaction for no apparent reason. It made it so typical magic series combos would drop due to the low stun duration.",
+   "The following attacks now have a medium attack's hit reaction: 18 frames of hitstun instead of 11, and 14 frames of blockstun instead of 11, with a medium attack's push back. What they add to the dizzy meter doesn't change.\n\nCharacter | Move\nMorrigan | Jumping medium punch\nSonSon | Crouching medium punch\nStrider | Standing medium kick\nM. Bison | Standing medium kick",
+   "More time to follow up after they hit, so combos from them connect more reliably. A few other medium attacks still have a light reaction (SonSon's standing MP and MK, Spider-Man's jumping MP and MK, Shuma-Gorath's crouching MP).",
    "medium_stun"
   ],
   [
@@ -122,8 +122,8 @@
    "Character",
    "Cammy: Air Killer Bee Assault no longer drops",
    "Once her air super connected, the follow-up dives could knock the opponent too high or just barely miss them. The super then whiffed until they landed, and they got up before Cammy could move.",
-   "The finishing grab now comes after 3 dive hits instead of 5, and the dives reach twice as far above and below her. The finishing throw does 40 damage instead of 34, making up most of the two skipped hits.",
-   "The air super finishes reliably once it connects, for slightly less damage. The first dive is also easier to land on an opponent slightly above or below her.",
+   "The finishing grab now comes after 3 dive hits instead of 5, and the dives reach twice as far above and below her. The finishing throw does 40 damage instead of 34, so the super does roughly the same damage: slightly less on its own, with two fewer hits, but it adds two fewer hits to a long combo.",
+   "The air super finishes reliably once it connects, for about the same damage. The first dive is also easier to land on an opponent slightly above or below her.",
    "cammy_kba"
   ],
   [
@@ -131,17 +131,17 @@
    "Character",
    "Colossus: Faster Super Dive recovery",
    "After landing his Super Dive against a grounded opponent, Colossus recovered slower than the opponent, allowing for him to be punished.",
-   "His landing recovery is about 15% shorter.",
-   "Colossus recovers in time to block.  You should not be punished for successfully hitting the opponent.",
+   "His landing recovery is about 15% shorter (44 animation ticks instead of 52), so he can act about 6 frames sooner.",
+   "Colossus recovers in time to block, if only just: in the recording the fix is based on, Ken stood up about 6 frames before him. You should not be punished for successfully hitting the opponent.",
    "colossus_superdive_recovery"
   ],
   [
    "chr",
    "Character",
-   "Damage taken capped at 112%",
-   "Some characters took far more damage than others: up to 137% for Akuma, Roll and Bone Wolverine, and 118–125% for Marrow, Morrigan, SonSon, Anakaris, Spider-Man, Strider and Wolverine. A couple of combos could end them.",
-   "Nobody takes more than 112% damage, except Servbot, who stays at 137%.",
-   "The most fragile characters survive a little longer and are more viable picks. Characters who already took 112% or less are unchanged. For some reason the developers thought Wolverine would be overpowered? But ya, it’s kinda pointless to have such weak characters also have horrible stamina, other than for a joke, i.e. Servbot. Keep them average/weak by upgrading them all to 112%.",
+   "Damage taken capped at 112.5%",
+   "Some characters took far more damage than others: 137.5% for Akuma, Roll, Bone Wolverine and Servbot, and 118.8% to 125% for Marrow, Morrigan, SonSon, Anakaris, Spider-Man, Strider and Wolverine (Marvelous Mayhem's Custom Stamina has everyone's). A couple of combos could end them.",
+   "Nobody takes more than 112.5% damage, except Servbot, who stays at 137.5%.",
+   "The most fragile characters survive a little longer and are more viable picks. Characters who already took 112.5% or less are unchanged. For some reason the developers thought Wolverine would be overpowered? But ya, it’s kinda pointless to have such weak characters also have horrible stamina, other than for a joke, i.e. Servbot. Keep them average/weak by upgrading them all to 112.5%.",
    "damage_taken_cap"
   ],
   [
@@ -150,7 +150,7 @@
    "Sentinel: Blockable Laser",
    "The final hit of his crouching HP laser could hit an opponent who was holding back, usually one jumping into the beam or being hit on wake up. For a split second before the big beam, the game stopped treating Sentinel as attacking, so the opponent dropped out of guard just as it landed.",
    "Sentinel counts as attacking for the whole beam, so an opponent holding back stays in guard and blocks it.",
-   "The laser can be blocked all the way through, in the air and on the ground. Nothing else about the move changes. Sentinel doesn’t need this resource to be good. Less cheese, more gameplay.",
+   "The laser can be blocked all the way through, in the air and on the ground. The computer opponent also sees it as an attack for the whole beam. Sentinel doesn't need this resource to be good. Less cheese, more gameplay.",
    "sentinel_laser_guard"
   ],
   [
@@ -167,7 +167,7 @@
    "Character",
    "Amingo: Useful assists replace heal and defense buff",
    "His α assist (a fruit that heals the point character a little) and β assist (a fruit that raises defense) were the same fruit toss. Neither covers an approach or extends a combo, so Amingo really had one assist (γ, the cactus dash).",
-   "α is his crouching heavy punch and jumps in just in front of the point character, like other launcher assists.\nβ is his anti-air special.\nγ is unchanged.",
+   "α is his crouching heavy punch, and he jumps in just in front of the point character, as launcher assists do.\nβ is his anti-air special (he comes in at the usual distance, twice α's).\nγ is unchanged.",
    "Amingo has three different assists, and α and β are attacks that can cover a dash in or catch a jump-in. His team no longer gets the small heal or defense boost.",
    "amingo_assist"
   ],
@@ -176,8 +176,8 @@
    "Character",
    "Jill: Sliding kick assist instead of a heal",
    "Her α assist only healed the point character a little. A heal doesn’t cover an approach or extend a combo, so it was rarely worth picking.",
-   "α is her crouching heavy kick, the sliding kick, and jumps in just in front of the point character, like other launcher assists. β and γ are unchanged.",
-   "Jill’s α is an attack that slides in low and can cover a dash in or start a combo. Her team no longer gets the small heal.",
+   "α is her crouching heavy kick, the sliding kick, and she jumps in just in front of the point character, as launcher assists do. β and γ are unchanged.",
+   "Jill's α is an attack that slides in low and knocks down, and can cover a dash in. Her team no longer gets the small heal.",
    "jill_assist"
   ],
   [
@@ -186,7 +186,7 @@
    "Quicker Training Mode",
    "Getting Training ready takes trips to the training menu: turning the hyper combo gauge to infinite, and setting up the 2P re-pick so a second player can play the other side.",
    "Training starts with the hyper combo gauge on infinite, and a second player can join at Training's character select by pressing Start.",
-   "Player 2 presses Start on the second controller while player 1 is still picking their three characters, then picks their own team and plays side 2, like the training menu's 2P re-pick; otherwise side 2 is the training dummy as usual. The gauge can still be turned off in the training menu. Only Training mode changes. Unlike the other fixes, this one adds a little new code (about 220 bytes, in the game's free space).",
+   "Player 2 presses Start on the second controller while player 1 is still picking their three characters, then picks their own team and plays side 2, like the training menu's 2P re-pick (if Training was started from the second controller, the joining player takes side 1); otherwise side 2 is the training dummy as usual. Both players stay in for later Training games. The gauge can still be turned off in the training menu. Only Training mode changes. Unlike the other fixes, this one adds a little new code (220 bytes, in the game's free space).",
    "quick_training"
   ]
  ],
@@ -196,7 +196,7 @@
    "Gameplay",
    "Magic ROM",
    "Make ROM part of any character's kit: the 8-way air dash, Magneto's dive kick on air down+LK, and longer hitstun on jumping MP and MK.",
-   "Magneto is in the list, always checked: Magic ROM is his kit. Not affected (they already have an air dash): Blackheart, Dhalsim, Doom, Iron Man, SonSon, Spider-Man, Storm, Venom, War Machine.\n\nMagic ROM adds:\n- The 8-way air dash (the Air Dash feature's 8-way style). Chun-Li, Anakaris, Morrigan, Rogue, Tron and Omega Red trade their own forward-only air dash for it.\n- Air down+LK: Magneto's dive kick hit. It uses their jumping LK animation and hitbox, knocks an airborne opponent slightly downward instead of the usual air reel, and stuns for 14 frames (Akuma and Ken keep their jumping LK's 20).\n- Jumping MP and MK stun for 20 frames, like Magneto's (most were 16).\n\nCyclops, Zangief and Anakaris keep their own air down+LK. Charlie keeps his own down+LK animation and hitbox, with the Magic ROM hit.\n\n\"Recommended 32\" picks the first Magic ROM lineup, which left out Cable, Zangief, Juggernaut, Servbot, Strider, Hulk, Spiral, Sentinel and the six forward dashers.",
+   "Magic ROM adds:\n- The 8-way air dash: Air Dash's 8-way style (see Air Dash). Chun-Li, Anakaris, Morrigan, Rogue and Tron trade their own forward-only air dash for it, and Omega Red his forward + back cancel one.\n- Air down+LK: Magneto's dive kick hit. It uses the character's jumping LK animation, hitbox and damage, knocks an airborne opponent slightly downward instead of the usual air reel, and stuns for 14 frames (Akuma and Ken keep their jumping LK's 20). Cyclops, Zangief and Anakaris keep their own air down+LK. Charlie keeps his own down+LK animation and hitbox, with the Magic ROM hit.\n- Jumping MP and MK stun for 20 frames, like Magneto's (most were 16; Colossus's and Thanos's 12; Akuma's and Ken's were 20 already).\n\n\"Recommended 32\" picks the first Magic ROM lineup, which left out Cable, Zangief, Juggernaut, Servbot, Strider, Hulk, Spiral, Sentinel and the six forward dashers.",
    "magic_rom"
   ],
   [
@@ -204,7 +204,7 @@
    "Gameplay",
    "Air Dash",
    "Give characters an air dash, in the style you pick for each: 8-way, Slow, Forward only, or Forward + back cancel. The two forward styles also take a speed.",
-   "8-way: Storm, Magneto and Dhalsim's. Any of the 8 directions, fast.\nSlow: Iron Man, War Machine and Doom's. Any of the 8 directions, slower and longer.\nForward only: the dash always goes forward, whatever direction is held, like Chun-Li's and Rogue's.\nForward + back cancel: Omega Red's dash. A short pause in the air (10 frames), then a level dash forward that slows down; pressing back ends it.\n\nForward speed: each character also has a speed menu for the two forward styles, with the game's own speeds to pick from (800 Omega Red and Tron, 950 Chun-Li, Anakaris and Rogue, 1000 Iron Man, War Machine and Doom, 1250 Storm, Magneto and Dhalsim), 1500, or Custom for any number from 300 to 3000. \"Style's own\" keeps 1250 for Forward only and 800 for Forward + back cancel.\n\nIn the expanded row, each character has a style menu and a speed menu, and the buttons beside \"Style for everyone\" set every character to one style.\n\nThe twelve characters with an air dash of their own start on the style theirs already is, marked \"(own)\" in their menu: 8-way for Storm, Magneto and Dhalsim; Slow for Iron Man, War Machine and Doom; Forward only for Chun-Li, Anakaris, Morrigan, Rogue and Tron; Forward + back cancel for Omega Red. Left that way, they keep their own dash and aren't changed at all. Pick another style or a speed for one and they get ours instead: Storm on Slow dashes like Iron Man, Chun-Li on Forward only at 1500 dashes faster, and so on.\n\nNot affected (their own dash works differently): Blackheart, SonSon, Spider-Man, Venom.\n\n\"Recommended 32\" picks the same 32 characters as Magic ROM's Recommended button.\n\nStorm, Magneto, Dhalsim, Iron Man, War Machine and Doom keep their own dash animations. Everyone else's dash plays their jump animation, except Captain America's, which plays his shield's animations, since his flying shield uses the same ones.\n\nChun-Li, Anakaris, Morrigan, Rogue, Tron and Omega Red trade their own air dash for ours whenever they're changed (double-tapping forward still dashes). Zangief's air dash is checked before his other air moves, so his lariat (P+P) doesn't take the input.",
+   "Dash with LP+HP and a direction in the air, as the game's own air dashers do.\n\n8-way: Storm, Magneto and Dhalsim's. Any of the 8 directions, fast (1250).\nSlow: Iron Man, War Machine and Doom's. Any of the 8 directions, slower (1000) after a longer start, so it covers less ground.\nForward only: the dash always goes forward, whatever direction is held, like Chun-Li's and Rogue's.\nForward + back cancel: Omega Red's. A short pause in the air (10 frames), then a level dash forward that slows down; pressing back ends it.\n\nThe two forward styles take a speed per character: the game's own speeds (800 Omega Red and Tron, 950 Chun-Li, Anakaris and Rogue, 1000 Iron Man, War Machine and Doom, 1250 Storm, Magneto and Dhalsim), 1500, or Custom for any number from 300 to 3000. \"Style's own\" keeps 1250 for Forward only and 800 for Forward + back cancel.\n\nThe twelve characters whose own air dash is one of these styles start on it, marked \"(own)\": 8-way for Storm, Magneto and Dhalsim; Slow for Iron Man, War Machine and Doom; Forward only for Chun-Li, Anakaris, Morrigan, Rogue and Tron; Forward + back cancel for Omega Red. Left that way, they keep their own dash. Pick another style or a speed for one and they get ours instead: Storm on Slow dashes like Iron Man, Chun-Li on Forward only at 1500 dashes faster, and so on. The six forward dashers can still double-tap forward to dash.\n\n\"Recommended 32\" picks the same characters as Magic ROM's.\n\nStorm, Magneto, Dhalsim, Iron Man, War Machine and Doom keep their own dash animations. Everyone else's dash plays their jump animation, except M. Bison's, which keeps an animation of his own, and Captain America's, which plays his shield's animations, since his flying shield uses the same ones. Zangief's air dash is checked before his other air moves, so his lariat (P+P) doesn't take the input.",
    "air_dash"
   ],
   [
@@ -212,31 +212,31 @@
    "Gameplay",
    "Flight",
    "Give flight to characters who can't already fly, and let the six who can trade theirs for it. Quarter circle back + LK+HK starts flight, and the same command ends it.\n\nSet each character's takeoff, speed and flight time.",
-   "Quarter circle back + LK+HK starts flight, and the same command ends it.\n- Takeoff: like Sentinel's flight start by default. The character rises in their jump animation for 16 frames after the first (Sentinel's takeoff length) before they can steer. From the 9th frame on, pressing a button ends the takeoff early, so an attack can come out.\n- Speed: every flyer in the game moves at the same speed (600) except Sentinel, who is faster (800). Flight characters fly at 600 unless you pick another speed.\n- In flight: fly in any direction, using the character's falling animation (the steady loop at the end of a jump; flyers keep their own flight animations). Air attacks are unlimited. Flight lasts until the command is done again, the character is hit, they do a move that rises or dives (below), or time runs out.\n- Time limit: set per character by Flight time (Magneto's 600 frames by default), counted from takeoff. Air attacks don't pause it. When it runs out, the character drops straight into a fall, cutting off an air normal; a special, throw or hyper finishes first. Its times are at turbo speed, which runs about 75 frames a second; normal speed is a little slower.\n- Moves that rise or dive end flight: a special, throw or hyper that moves the character up or down (Guile's flash kick, Zangief's spinning piledriver) ends flight, so it plays out as it would from a jump. Specials that don't (Ryu's fireball and hurricane kick) keep the character flying.\n- Flight cancels attacks: starting or ending flight interrupts an attack in progress. Ending flight drops the character straight into a fall.\n- The command doesn't also do a special that shares its motion (Ryu's hurricane kick) or a jumping HK.\n\nPer character (in the expanded row, each character has four menus, and \"For everyone\" sets one for all):\n- Takeoff: Cancellable (Sentinel's: a button ends it from about halfway), No cancel (the whole takeoff plays) or Instant (flying at once, no takeoff).\n- Takeoff length: the game's own flyers' takeoffs, 10 to 36 frames: Iron Man 10, War Machine 13, Doom 14, Sentinel 16 (the default), Dhalsim and M. Bison 19, Magneto 24, Storm 36. It rises to the same height either way, just faster or slower.\n- Speed: 400 to 1000 (600 is every flyer's but Sentinel's, which is 800).\n- Flight time: 480 frames (Doom, Iron Man, War Machine), 600 (Magneto, Dhalsim, M. Bison; the default) or 900 (Storm, Sentinel), or Custom for any number from 1 to 32767.\n\nDoom, Iron Man, Magneto, Sentinel, Storm and War Machine already fly. Their menus start on their own flight, marked \"(own)\": takeoff (Sentinel's cancellable, the rest No cancel, at their own lengths), speed and time. Left that way, they keep their own flight and aren't changed at all. Change any of their settings and they fly with Flight instead, on the same command, with those numbers, keeping their own takeoff and flight animations and their flight specials. Unlike the others, their moves that rise or dive don't end flight, just as in their own. Dhalsim and M. Bison are left out because their own moves use the game's flight flag. Mega Man and Roll can't start it during Beat Plane.",
+   "Set each character's takeoff, speed and flight time in the expanded row:\n- Takeoff: the character rises in their jump animation before they can steer. Cancellable (the default, Sentinel's): from about halfway, a button or a new direction ends it early, so an attack can come out. No cancel: the whole takeoff plays. Instant: flying at once.\n- Takeoff length: the game's own flyers' takeoffs, in frames after the first: Iron Man 10, War Machine 13, Doom 14, Sentinel 16 (the default), Dhalsim and M. Bison 19, Magneto 24, Storm 36. It rises to the same height either way, just faster or slower.\n- Speed: 400, 500, 600 (every flyer in the game but Sentinel, and the default), 700, 800 (Sentinel) or 1000.\n- Flight time: 480 frames (Doom, Iron Man, War Machine), 600 (Magneto, Dhalsim, M. Bison; the default) or 900 (Storm, Sentinel), or Custom for any number from 1 to 32767 (see Basics for frames and seconds). It counts from takeoff; air attacks don't pause it, throws do. When it runs out, the character drops straight into a fall, cutting off an air normal; a special, throw or hyper finishes first.\n\nIn flight the character flies in any direction, using their falling animation (the steady loop at the end of a jump), and air attacks are unlimited. Flight ends when the command is done again, the character is hit, time runs out, or they do a special, throw or hyper that moves them up or down (Guile's flash kick, Zangief's spinning piledriver), which then plays out as it would from a jump. Specials that don't (Ryu's fireball and hurricane kick) keep the character flying. Starting or ending flight interrupts an attack in progress; ending it drops the character straight into a fall. The command doesn't also do a special that shares its motion (Ryu's hurricane kick) or a jumping HK, and Speed-Up moves to its other command for characters with Flight.\n\nDoom, Iron Man, Magneto, Sentinel, Storm and War Machine already fly. Their menus start on their own flight, marked \"(own)\": takeoff (Sentinel's cancellable, the rest No cancel, at their own lengths), speed and time. Left that way, they keep their own flight. Change any of their settings and they fly with Flight instead, on the same command, keeping their own takeoff and flight animations and their flight specials. Unlike the others, their moves that rise or dive don't end flight, just as in their own. Mega Man and Roll can't start it during Beat Plane.",
    "flight"
   ],
   [
    "sys",
    "Gameplay",
    "Universal Cancel",
-   "Press LP+HK during any normal, special or hyper move to cancel it, for half a bar of meter. It works during a hyper combo's super flash too.",
-   "The character flashes with the hyper combo burst as it happens. On the ground the character goes straight back to standing, or dashes forward if forward or down-forward is held. In the air they go to super jump mode, with their air attacks available again; characters who are flying, with Flight or their own flight, stay in flight.\n\nThe two buttons have to go down together (a frame apart at most) with the other two attack buttons let go, so mashing doesn't set it off. Throws and dashes can't be cancelled, and with less than half a bar it does nothing. No move uses LP+HK, so nothing else changes.\n\nIt also works in a hyper combo's super flash: press LP+HK during the flash (a Delayed Hyper Combo partner's flash too) and the flash and freeze play out in full, then the hyper is cancelled before any of it comes out. The character is in neutral on their first frame after the freeze (dashing with forward held; in the air, super jump mode), for half a bar on top of the hyper's own, while the opponent stays frozen a moment longer, as after any super flash. Pressing it after the hyper's command but before its flash does nothing. Not during Team Hyper Combos, and in the flash only LP+HK works (LP+HP is the hyper buttons).\n\nOption (in the expanded row): LP+HP too. Most hypers are a motion plus LP+HP, so LP+HP is checked a frame after you press it: if the punches start a hyper, you get the hyper and no cancel. If they don't, the move is cancelled one frame after the press (LP+HK still cancels on the frame you press it). If the punches start a normal or a special on that frame (Zangief's lariat, for one), that gets cancelled; if they start a dash, there's no cancel. A hyper can still be cancelled with LP+HP.\n\nPick which characters get it in the expanded row (all of them by default).",
+   "Press LP+HK during a normal, special or hyper move to cancel it, for half a bar of meter. It works during a hyper combo's super flash too.",
+   "The character flashes with the hyper combo burst as it happens. On the ground the character goes straight back to standing, or dashes forward if forward or down-forward is held. In the air they go to super jump mode, with their air normals available again; characters who are flying, with Flight or their own flight, stay in flight.\n\nThe two buttons have to go down together (a frame apart at most) with the other two attack buttons let go, so mashing doesn't set it off. Throws, dashes and the down-forward attack (down-forward + HP or HK) can't be cancelled, and with less than half a bar it does nothing. No move uses LP+HK, so nothing else changes.\n\nIn a super flash: press LP+HK during the flash (a Delayed Hyper Combo partner's flash too) and the flash and freeze play out in full, then the hyper is cancelled before any of it comes out. The character is in neutral on their first frame after the freeze (dashing with forward held; in the air, super jump mode), for half a bar on top of the hyper's own, while the opponent stays frozen a moment longer, as after any super flash. Pressing it after the hyper's command but before its flash does nothing. Not during a Team Hyper Combo's flash (after it, the point character's part can be cancelled), and in the flash only LP+HK works (LP+HP is the hyper buttons).\n\nOption (in the expanded row): LP+HP too. Most hypers are a motion plus LP+HP, so LP+HP is checked a frame after you press it: if the punches start a hyper, you get the hyper and no cancel. If they don't, the move is cancelled one frame after the press (LP+HK still cancels on the frame you press it). If the punches start a normal or a special on that frame (Zangief's lariat, for one), that gets cancelled; if they start a dash, there's no cancel. A hyper can still be cancelled with LP+HP.",
    "universal_cancel"
   ],
   [
    "sys",
    "Gameplay",
    "Parry (beta)",
-   "Street Fighter III's parry (beta, still being tested).\n\nTap forward (or down, for lows) just before a hit lands to parry it: no damage, no chip, and the attacker stays frozen a little longer than you.",
-   "Tap forward just before a hit lands to parry it, or tap down. You take no damage and no chip: your character flashes and holds the guard pose through the freeze, with a parry sound, and when it ends you're free while the attacker stays frozen a little longer, long enough to punish a light attack. Buttons you press during the freeze come out on your first free frame, as in Street Fighter III.\n\nForward parries mids and overheads, down parries mids and lows, and in the air forward parries anything. The tap counts for 10 frames. Every hit of a multi-hit move needs its own tap.\n\nA tap that parries nothing locks that direction out for 23 frames, so mashing forward doesn't parry everything. You can parry while standing, walking, jumping, crouching or in blockstun, but not in hitstun or during your own attacks and dashes. Holding back still blocks as usual, and unblockable hits can't be parried.\n\nPick which characters get it in the expanded row (all of them by default).",
+   "Street Fighter III's parry: tap forward (or down, for lows) just before a hit lands to take no damage and no chip, and leave the attacker frozen a little longer than you.",
+   "A parried hit flashes and plays a parry sound, and your character holds the guard pose through the freeze (Ryu raises his arm instead). When it ends you're free while the attacker stays frozen 8 frames longer. Buttons you press during the freeze come out on your first free frame, as in Street Fighter III.\n\nForward parries mids and overheads, down parries mids and lows, and in the air forward parries anything (down does nothing there). The tap counts for 10 frames. Every hit of a multi-hit move needs its own tap.\n\nA tap that parries nothing locks that direction out: the next tap with it counts 34 frames after the first, so mashing forward doesn't parry everything. You can parry while standing, walking, crouching, landing, in a jump or super jump, or blocking, but not in hitstun, during your own attacks and dashes, or while flying, air dashing, wall jumping, falling or turning round. Holding back still blocks as usual, and unblockable hits can't be parried.",
    "parry"
   ],
   [
    "sys",
    "Gameplay",
    "Infinite Air Moves",
-   "The characters you pick can use as many air attacks as they like in any jump.",
-   "Normally a normal jump allows only a limited set of air attacks before landing, and only an air recovery or unflying (the \"unfly\" bug) lifts that limit. Now the allotment refills every time the character does anything, so it never runs out: normal jumps, after an air recovery, after unflying, everywhere.\n\nAir specials keep their usual limit. Super jumps already had no limit and are unchanged.\n\nPick which characters get it in the expanded row (all of them by default).",
+   "The characters you pick can use as many air normals as they like in any jump.",
+   "Normally a normal jump allows only a limited set of air normals before landing; an air recovery, a double jump or unflying (the \"unfly\" bug) gives a fresh set. Now the set refills every time the character does anything, so it never runs out: normal jumps, after an air recovery, after unflying, everywhere.\n\nThe game's other normal-jump rules stay: after an air special, or after blocking in the air, no more air normals until landing. Air specials keep their usual limit. Super jumps already had no limit and are unchanged.",
    "infinite_air"
   ],
   [
@@ -244,7 +244,7 @@
    "Character",
    "Blackheart: Act after his dash teleport",
    "Once Blackheart reappears from his dash teleport (forward or back), the rest of the dash can be cancelled like anyone else's dash: block, crouch, jump, attack or dash again.",
-   "In the original game nothing could interrupt his dash until its last few frames. That made him easy to punish after flying screen: the game forces the attacker back in with a dash, and a fast move such as Cable's Air Hyper Viper Beam hit him while he was stuck in it. Now he can block it.\n\nIt also makes his normal dash much stronger: he can teleport behind the opponent and attack right away.",
+   "In the original game nothing could interrupt his dash until its last few frames. That made him easy to punish after flying screen: the game forces the attacker back in with a dash, and a fast move such as Cable's Air Hyper Viper Beam hit him while he was stuck in it. Now he can block it once he has reappeared (while he's gone, about 16 frames, he still can't act).\n\nIt also makes his normal dash much stronger: he can teleport behind the opponent and attack right away.",
    "blackheart_dash_cancel"
   ],
   [
@@ -252,7 +252,7 @@
    "Gameplay",
    "Custom Stamina",
    "Set how much damage each character takes, one by one or with presets. Characters you don't change keep the original game's stamina.",
-   "Characters you don't change keep the original game's stamina. The presets set every character to the original values, to the New Age of Patches 112% cap, or to 100%, or scale every character's original value: ½× damage, 2× damage or 3× damage.\n\nCan't be combined with \"Damage taken capped at 112%\" from New Age of Patches, since both set the same values. Checking one unchecks the other.\n\nOriginal stamina | Characters\n137.5% | Akuma, Bone Wolverine, Roll, Servbot\n125% | Anakaris, Spider-Man, Strider, Wolverine\n118.8% | Marrow, Morrigan, SonSon\n112.5% | Cammy, Dan, Dhalsim, Felicia, Iceman, Psylocke, Shuma-Gorath\n106.3% | B.B. Hood, Chun-Li, Hayato, Jill, Ken, Magneto, Mega Man, Sabretooth, Spiral, Storm\n100% | Amingo, Cable, Captain Commando, Charlie, Cyclops, Gambit, Guile, Iron Man, Jin, M. Bison, Ruby Heart, Ryu, Sakura, Venom, War Machine\n93.8% | Captain America, Doom, Omega Red, Rogue, Silver Samurai, Thanos, Tron\n87.5% | Blackheart, Hulk, Juggernaut, Zangief\n81.3% | Colossus\n75% | Sentinel",
+   "The buttons set every character to the original values, to \"Damage taken capped at 112.5%\" from New Age of Patches (Servbot stays at 137.5%), or to 100%, or scale every character's original value: ½× damage, 2× damage or 3× damage.\n\nDamage taken (original) | Characters\n137.5% | Akuma, Bone Wolverine, Roll, Servbot\n125% | Anakaris, Spider-Man, Strider, Wolverine\n118.8% | Marrow, Morrigan, SonSon\n112.5% | Cammy, Dan, Dhalsim, Felicia, Iceman, Psylocke, Shuma-Gorath\n106.3% | B.B. Hood, Chun-Li, Hayato, Jill, Ken, Magneto, Mega Man, Sabretooth, Spiral, Storm\n100% | Amingo, Cable, Captain Commando, Charlie, Cyclops, Gambit, Guile, Iron Man, Jin, M. Bison, Ruby Heart, Ryu, Sakura, Venom, War Machine\n93.8% | Captain America, Doom, Omega Red, Rogue, Silver Samurai, Thanos, Tron\n87.5% | Blackheart, Hulk, Juggernaut, Zangief\n81.3% | Colossus\n75% | Sentinel",
    "stamina"
   ],
   [
@@ -260,23 +260,23 @@
    "Gameplay",
    "Short Jump",
    "Tap up and let go quickly to do a short jump: it goes about half as high as a normal jump and lands sooner.",
-   "Let go of up before your character leaves the ground (4 frames after the jump starts; 5 for Zangief) or within 3 frames after. Holding up jumps as usual. Up-forward and up-back work the same way, and the short jump covers less distance.\n\nIt works wherever a normal jump does, including jump cancels. Super jumps are unchanged.\n\nEvery character can have it; pick the ones you want.",
+   "Let go of up before your character leaves the ground (4 frames after the jump starts; 5 for Zangief) or within 3 frames after. Holding up jumps as usual. Up-forward and up-back work the same way, and the short jump covers less distance.\n\nIt works wherever a normal jump from the ground does, including jump cancels. Super jumps and double jumps are unchanged.",
    "short_jump"
   ],
   [
    "sys",
    "Gameplay",
    "Speed-Up",
-   "Give any character Adamantium Wolverine's speed-up (his Berserker Charge). Quarter circle back + LK+HK spends one bar (some characters use back, down, down-back + LK+HK), and for 480 frames they walk, dash, jump and attack faster.",
-   "Quarter circle back + LK+HK spends one bar. Characters who fly, or who already have a move on quarter circle back + LK+HK, use back, down, down-back + LK+HK instead, and so do characters given flight by Flight.\n\nIt starts like a hyper combo: the screen freezes and darkens and the portrait and flash play, with everyone frozen. The character can act the moment the flash ends. Then, for as long as Wolverine's lasts (480 frames), they walk, dash, jump and attack faster, and glow as Wolverine does. Like Wolverine, their own attacks build no meter while it lasts (being hit still does). It can't be used again until it runs out.\n\nIt can start on the ground or in the air: from standing, walking, crouching, jumping, a forward dash, a super jump, flight, an air dash or a normal attack. It can't start during a special, throw or hyper, or while being hit or blocking. The command doesn't also do a special that shares its motion, or a kick normal. With no bar, or while already sped up, the command does whatever it would without Speed-Up.\n\nBack, down, down-back + LK+HK: Charlie, Cammy, Dan, Dhalsim, Doom, Felicia, Gambit, Guile, Hayato, Iron Man, Jill, Juggernaut, Ken, M. Bison, Magneto, Mega Man, Psylocke, Roll, Ruby Heart, Ryu, Sakura, Sentinel, Silver Samurai, Storm, Thanos, War Machine.\n\nWolverine and Spiral are in the list, always checked: they have their own (his Berserker Charge, her Speed Dance, which uses the same timer). Rogue can be picked, and the speed-up she steals with a kiss works as before.\n\nOptions (in the expanded row): a pause after the flash, and ground only.",
+   "Give any character Adamantium Wolverine's speed-up (his Berserker Charge): for one bar, they walk, dash, jump and attack faster for 480 frames.",
+   "Quarter circle back + LK+HK. Characters who fly, who already have a move on that command, or who have Flight use back, down, down-back + LK+HK instead: Cammy, Charlie, Dan, Dhalsim, Doom, Felicia, Gambit, Guile, Hayato, Iron Man, Jill, Juggernaut, Ken, M. Bison, Magneto, Mega Man, Psylocke, Roll, Ruby Heart, Ryu, Sakura, Sentinel, Silver Samurai, Storm, Thanos, War Machine.\n\nIt starts with a hyper combo flash (see Basics). Then, for as long as Wolverine's lasts, they walk, dash, jump and attack faster, and glow as Wolverine does. Like Wolverine, their own attacks build no meter while it lasts (being hit still does), and the opponent gains only half the usual meter from their normals. It can't be used again until it runs out.\n\nIt can start on the ground or in the air: from standing, walking, crouching, jumping, a forward dash, a super jump, flight, an air dash or a normal attack. It can't start during a special, throw or hyper, or while being hit or blocking. The command doesn't also do a special that shares its motion, or a kick normal. With no bar, or while already sped up, the command does whatever it would without Speed-Up.\n\nWolverine and Spiral have their own (his Berserker Charge, her Speed Dance, which uses the same timer). Rogue can be picked, and the speed-up she steals with a kiss works as before.\n\nOptions (in the expanded row): a pause after the flash, and ground only.",
    "speed_up"
   ],
   [
    "sys",
    "Gameplay",
    "Custom Combo",
-   "Street Fighter Alpha 3's Custom Combo. Half circle back + LP+HP spends one bar: for 10 seconds, shadows follow the character and repeat their hits and projectiles, and any normal or special that connects can be cancelled into another.",
-   "Half circle back + LP+HP spends one bar. It starts like a hyper combo: the screen freezes and darkens and the portrait and flash play, and the character can act the moment the flash ends. Then for 10 seconds (600 frames) the character glows, and blue shadows follow them, repeating their moves: two, 8 and 16 frames behind, unless you change them.\n\nEvery hit or block the character lands with their own attacks lands again as each shadow catches up, so with two shadows one hit becomes three. Shadow hits do less damage: the first shadow's do half the character's, the second's a quarter, and a third shadow's 1 point each (rounded down, but always at least 1; blocked hits' chip damage too). Otherwise they push back and count toward the combo and the infinite limit like any hit.\n\nProjectiles too: when the character throws one (a Hadouken, an optic blast), each shadow throws its own as it goes through the motion, from where that shadow is, and it hits like the character's, with that shadow's lower damage. Captain America's and Ruby Heart's are the exception: their shadows don't throw them. Assists still hit once, as usual.\n\nDuring Custom Combo, any normal or special that hits or is blocked can be cancelled into another normal or special, just by attacking or doing a special's command. The usual chain rules come first: a button the current normal can chain into chains as usual (jab, then jab again gives the medium), and only other buttons cancel. Starting a hyper combo ends Custom Combo at once, shadows and all. A cancel never becomes a dash: pressing both punches together gives the heavy punch instead, and a double tap made during the move is forgotten.\n\nLooping the same thing costs dizzy. A string is the normals between two cancels (chains stay in one string; specials don't count). When a string that hits is the same as the one before it, like jab, medium punch, cancel, jab, medium punch, what it took from the opponent's dizzy meter (shadows' hits included) counts double when it ends, and doubles again with each repeat in a row: 2 times, then 4, 8, 16, 32, until you do a different string. This never dizzies by itself; it leaves the opponent one hit from dizzy at most. Varied strings like LP, MP, then LK, MP, then LK, MK cost nothing extra. Only the character's own normals make a string.\n\nIt can be started from standing, walking, crouching, jumping, dashing, super jumping or flying, but not while being hit or blocking.\n\nZangief, Doom and M. Bison start it with back, down, down-back + LP+HP instead: Doom's and Bison's hyper combos are half circle back + LP+HP, and Zangief's 360 hyper passes through it.\n\nIn the expanded row, pick the characters who get Custom Combo. Each has three menus: how many shadows (none to 3), how many frames apart they are (4 to 16; 1 to 30 with the build command), and whether their hits cancel automatically. \"No auto cancel\" keeps only the shadows and the glow for that character, with the game's own chains and cancels. The \"For everyone\" menus set one for all.",
+   "Street Fighter Alpha 3's Custom Combo. Half circle back + LP+HP spends one bar: for 600 frames (about 8 seconds at turbo speed), shadows follow the character and repeat their hits and projectiles, and any normal or special that connects can be cancelled into another.",
+   "It starts with a hyper combo flash (see Basics). Then the character glows, and blue shadows follow them, repeating their moves: two shadows, 8 and 16 frames behind, unless you change them. Zangief, Doom and M. Bison start it with back, down, down-back + LP+HP instead: Doom's and Bison's hyper combos are half circle back + LP+HP, and Zangief's 360 hyper passes through it.\n\nEvery hit or block the character lands with their own attacks lands again as each shadow catches up, so with two shadows one hit becomes three. Shadow hits do less damage: the first shadow's do half the character's, the second's a quarter, and a third shadow's 1 point each (rounded down, but always at least 1; blocked hits' chip damage too). Otherwise they push back, build meter and count toward the combo and the infinite limit like any hit.\n\nProjectiles too: when the character throws one (a Hadouken, an optic blast), each shadow throws its own as it goes through the motion, from where that shadow is, and it hits like the character's, with that shadow's lower damage (anything it spawns later in its flight hits for full damage). Captain America's and Ruby Heart's are the exception: their shadows don't throw them. Assists still hit once, as usual.\n\nAny normal or special that hits or is blocked can be cancelled into another normal or special within 30 frames, just by attacking or doing a special's command. The usual chain rules come first: a button the current normal can chain into chains as usual (jab, then jab again gives the medium), and only other buttons cancel. Starting a hyper combo ends Custom Combo at once, shadows and all. Unless \"Dash out\" is picked for the character, a cancel never becomes a dash: pressing both punches together gives the heavy punch instead, and a double tap made during the move is forgotten. With \"Dash out\", both punches or a double tap dash out of the move.\n\nLooping the same thing costs dizzy. A string is the normals the character does without leaving them: a cancel, a special, going back to neutral or being hit ends it (chains stay in one string; specials don't count). When a string that hits is the same as the one before it, ended at most 120 frames earlier, like jab, medium punch, cancel, jab, medium punch, what it took from the opponent's dizzy meter (shadows' hits included) counts double when it ends, and doubles again with each repeat in a row: 2 times, then 4, 8, 16 and so on, up to 256 times. A different string, a string that misses or a longer gap starts the count again. This never dizzies by itself; it leaves the opponent one hit from dizzy at most. Varied strings cost nothing extra. Only the character's own normals make a string.\n\nIt can start from standing, walking, crouching, landing, a jump, a forward dash, a super jump, flight, an air dash or a normal attack, but not during a special, throw, hyper or back dash, or while being hit or blocking. Being tagged out for more than 180 frames ends it.\n\nIn the expanded row each character has four menus: how many shadows (none to 3), how many frames apart they are (4 to 32; any number from 1 to 32 with the build command), whether their hits cancel automatically, and whether a cancel can dash (\"Dash out\"). \"No auto cancel\" keeps the shadows, the glow, the shadows' lower damage and the dizzy cost of repeats for that character, with the game's own chains and cancels.",
    "custom_combo"
   ],
   [
@@ -284,7 +284,7 @@
    "Gameplay",
    "Extended ground combos for any character",
    "Pick any characters whose attacks never count more than an air attack toward the infinite limit, so their ground combos can run much longer before the dizzy.",
-   "Normally light and medium ground attacks count two to four times as much as air attacks, so ground combos spin the opponent out much sooner than air combos. For the characters you pick, every attack that counts more than an air normal is lowered to an air normal's count: standing and crouching normals, and the few specials and other moves that count extra. Moves that don't count at all (most specials and hypers) still don't. Ground combos can run much longer before the dizzy.\n\nIt's the every-character version of \"Extended ground combos for characters with standing attack infinites\" from New Age of Patches, which does this for the ground normals of Wolverine, Rogue, Spiral and Silver Samurai only. The two can't be combined: checking one unchecks the other, and the characters you pick here replace that patch's four.",
+   "For the characters you pick, every attack that counts more than an air normal toward the infinite limit (see Basics) is lowered to an air normal's count: standing and crouching normals, and the few specials and other moves that count extra. Moves that don't count at all (most specials and hypers) still don't.\n\nIt's the every-character version of \"Extended ground combos for characters with standing attack infinites\" from New Age of Patches, which does this for the ground normals of Wolverine, Rogue, Spiral and Silver Samurai only. The characters you pick here replace that patch's four.",
    "ground_combos"
   ],
   [
@@ -292,7 +292,7 @@
    "Gameplay",
    "MvC2 TAC",
    "Tag in a partner in the middle of an air combo, with the usual tag buttons (LP+LK for the first partner, HP+HK for the second), for 1 bar of meter.",
-   "It works in the air only, whenever the opponent is in hitstun: during a jump or super jump, an air normal or special, a flight or an air dash. On the ground the tag buttons do what they always do. Both buttons pressed during the hit's freeze count too.\n\nThe move is cut short and the point character calls their partner straight away and leaves. A tag from the air, even from a super jump, stays at that height. The partner comes in with their usual tag attack, a quarter faster across the screen, as much higher than usual as the opponent is above the floor, so it lines up with a juggled opponent. The tag attack plays out in full, and the partner recovers the moment they land, so the combo can go on.\n\nEach character can be brought in by a TAC once per combo, and never back into the character who started the combo. Not during a flying screen, and not during a hyper combo, so mashing one out never tags by accident. The usual tag rules still apply: the partner has to be alive and not on screen as an assist. For people only, not the computer. It works for every character.",
+   "It works in the air only, whenever the opponent is in hitstun: during a jump or super jump, an air normal or special, a flight or an air dash. On the ground the tag buttons do what they always do. Both buttons pressed during the hit's freeze count too.\n\nThe move is cut short and the point character calls their partner straight away and leaves. A tag from the air, even from a super jump, stays at that height. The partner comes in with their usual tag attack, a quarter faster across the screen, as much higher than usual as the opponent is above the floor, so it lines up with a juggled opponent. The tag attack plays out in full, and the partner recovers the moment they land, so the combo can go on.\n\nNo one who has already been on point in the combo can be brought in by a TAC, so a combo has two TACs at most. Not during a flying screen, and not during a hyper combo, so mashing one out never tags by accident. The usual tag rules still apply: the partner has to be alive and not on screen as an assist. For people only, not the computer. It works for every character.",
    "tac"
   ],
   [
@@ -300,7 +300,7 @@
    "Gameplay",
    "Extra Jump",
    "Give the characters you pick a double jump, or a triple jump: press up again in the air to jump again, from wherever they are.",
-   "It works out of a normal jump, a super jump (the extra jump stays a super jump) or an air normal once it has finished. Each extra jump is a fresh jump, so the character's air normals and air specials can be used again. Landing gives the jumps back.\n\nPick the characters, and for each one Double (2 jumps in all) or Triple (3).\n\nSome characters already jump in the air: Psylocke and Chun-Li triple jump; Strider, Cyclops, Captain America, Marrow, Roll, B.B. Hood and Cammy double jump. Picking one of them with the jumps they already have changes nothing. Picking another count replaces their own air jump with this one, so Chun-Li on Double has a double jump and Cyclops on Triple a triple.",
+   "It works out of a normal jump, a super jump (the extra jump stays a super jump) or an air normal once it has finished. Each extra jump gives the character's air normals back (air specials and an air dash already used stay used). The jumps come back with the next jump off the ground, or a wall jump.\n\nEach character gets Double (2 jumps in all) or Triple (3).\n\nSome characters already jump in the air: Psylocke and Chun-Li triple jump; Strider, Cyclops, Captain America, Marrow, Roll, B.B. Hood and Cammy double jump. Picking one of them with the jumps they already have changes nothing. Picking another count replaces their own air jump with this one, so Chun-Li on Double has a double jump and Cyclops on Triple a triple.",
    "extra_jump"
   ],
   [
@@ -308,7 +308,7 @@
    "Gameplay",
    "Wall Jump",
    "Give the characters you pick a wall jump: jump toward the edge of the screen, then press away from the wall to kick off it, as Chun-Li, Marrow and Strider do.",
-   "A wall jump gives back Extra Jump's jumps, so a double-jump character can jump again after it.\n\nStrider, Wolverine, Spider-Man, Marrow, Chun-Li, Mega Man, Felicia, Sabretooth and Bone Wolverine wall jump in the original game: they're in the list, always checked.",
+   "The game's own wall jump rules apply: once per jump, not after an air dash (and no air dash after it), only when the character is neither too low nor too high, and holding up as well gives a higher kick.\n\nA wall jump gives back Extra Jump's jumps, so a double-jump character can jump again after it.",
    "wall_jump"
   ],
   [
@@ -316,7 +316,7 @@
    "Gameplay",
    "Armor",
    "Give the characters you pick armour, in one of two styles: Super Armor (the default), like Juggernaut, Hulk and Sentinel get from some of their moves, or Hyper Armor, like Mecha Zangief's.",
-   "Pick the style on the row; it applies to every character you pick (a build has one style or the other).\n\nSuper Armor (the default): on the ground, a hit doesn't stagger the character: they shake, take the damage and a little push back, and carry on with what they were doing. The hits taken add up, and the hit that reaches the armour's limit gets through as usual, and so does the rest of that combo. The count starts again once the character is free, or after a pause in the hits. In the air, in hitstun or dizzy there is no armour.\n\nHyper Armor: no hit staggers the character, on the ground, in the air or in the middle of a move: they take the damage and carry on. They can still be knocked out, and they can still block and be thrown.\n\nEither way it works for the point character only, not for a partner called in as an assist.",
+   "Pick the style on the row; it applies to every character you pick (a build has one style or the other).\n\nSuper Armor: on the ground, a hit doesn't stagger the character: they shake, take the damage and a little push back, and carry on with what they were doing. Each hit adds to a count by its strength, usually 20 for a light attack, 40 for a medium and 50 for a heavy (most hyper combos and many specials count 60 or more). The hit that takes the count to 60 gets through as usual, and so does the rest of that combo. The count starts again once the character is free, or 50 frames after the last hit it took. There is no armour in the air, in hitstun, dizzy or knocked down.\n\nHyper Armor: no hit staggers the character, on the ground, in the air or in the middle of a move: they take the damage and carry on. They can still be knocked out, and they can still block and be thrown.\n\nEither way it works for the point character only, not for a partner called in as an assist.",
    "super_armor"
   ],
   [
@@ -331,8 +331,8 @@
    "sys",
    "Gameplay",
    "Dramatic Battle",
-   "Marvel vs. Capcom's Dramatic Battle. Quarter circle back + an assist button spends 2 bars: that partner jumps in and fights beside the point character, both copying your inputs, for 10 seconds.",
-   "Quarter circle back + assist 1 brings in the first partner, + assist 2 the second, for 2 bars. Both assist buttons together bring in both partners for 4 bars (with 2 or 3 bars, they bring in one partner, the first, for 2).\n\nIt starts like a team hyper combo: the screen flashes and freezes and the portraits of the characters coming in slide on, then the partner drops in just behind the point character (with both, the second comes from the far side of the screen, and its portrait shows on that side).\n\nFor 10 seconds (600 frames) the partners fight beside the point character, staying in when they land, all playing from your controller as the point character faces (a partner facing the other way still goes forward when you hold forward): they walk, jump, block, attack, and do their special moves and hyper combos at the same time. A partner's hyper combo freezes the fight and shows its portrait, as the point character's does. While it lasts the background flashes as it does after Black Hayato's hyper combo, and the side's hyper combos cost no meter. Delayed hyper combos don't work then. A violet timer bar under the point character's vital shows the time left, as with Speed Up.\n\nIf the time runs out while one of the side is in a hyper combo, it waits for that to finish, and no new hyper combo can be started while it waits. When the time is up, the partner you called stays in as the point character and the others hop out, as from a tag (with both buttons, the first partner stays in). It ends at once if the point character is knocked out or the round ends; a partner knocked out during it leaves the fight as an assist does.\n\nThe same rules as a team hyper combo: on the ground only, whenever a special move could be done (so it can cancel a normal attack), and not while a partner is on the screen or the assists aren't ready. The command is read before the assist call, so the button doesn't also call an assist, and no assist can be called during it. For people only, not the computer.",
+   "Marvel vs. Capcom's Dramatic Battle. Quarter circle back + an assist button spends 2 bars: that partner jumps in and fights beside the point character, both copying your inputs, for 600 frames (about 8 seconds at turbo speed).",
+   "Quarter circle back + assist 1 brings in the first partner, + assist 2 the second. Both assist buttons together bring in both partners for 4 bars (with 2 or 3 bars, they bring in one partner, the first, for 2). If the partner you call can't come in, the other one comes instead.\n\nIt starts like a team hyper combo: the screen flashes and freezes and the portraits slide on, then the partner drops in just behind the point character (with both, the second comes from the far side of the screen, and its portrait shows on that side).\n\nWhile it lasts the partners fight beside the point character, staying in when they land, all playing from your controller as the point character faces (a partner facing the other way still goes forward when you hold forward): they walk, jump, block, attack, and do their special moves and hyper combos at the same time. A partner's hyper combo freezes the fight and shows its portrait, as the point character's does. The side's hyper combos spend no meter, but starting one still needs the bars it would cost, so with the meter empty there are none until it builds again. Delayed hyper combos, tags and team hyper combos don't work then. The background flashes in changing colours, and a violet timer bar under the point character's vital shows the time left, which runs on through hyper combo freezes.\n\nIf the time runs out while one of the side is in a hyper combo, it waits for that to finish, and no new hyper combo can be started while it waits. When the time is up, the partner you called stays in as the point character and the others hop out, as from a tag (with both buttons, the first partner stays in). It ends at once if the round ends, or if the point character is knocked out (the partner you called takes over); a partner knocked out during it leaves the fight as an assist does.\n\nThe same rules as a team hyper combo: on the ground only, whenever a special move could be done (so it can cancel a normal attack), and not while a partner is on the screen or the assists aren't ready. The command is read before the assist call, so the button doesn't also call an assist, and no assist can be called during it. For people only, not the computer.",
    "dramatic"
   ],
   [
@@ -340,8 +340,38 @@
    "Character",
    "Silver Samurai: Teleport",
    "A new special move for Silver Samurai while his lightning element (Toki-Rai) is on: forward, down, down-forward + a kick. Like Spiral's teleport, he dissolves and forms again where the buttons you hold say, using animations from his Bushin move that the game never lets him do.",
-   "Only while his lightning element is on (after Toki-Rai, quarter circle back + a punch). Forward, down, down-forward + LK or HK, on the ground or once per jump in the air. He dissolves upwards, is gone for a moment (he can't be hit or thrown then) and forms again where the buttons you're holding as he comes back say, as Spiral's teleport does:\n\nHeld | Where\nnothing | over the opponent's head\nLP | above, to the opponent's left\nHP | above, to the opponent's right\nLK | on the ground, to the opponent's left\nHK | on the ground, to the opponent's right\n\nHe faces the opponent. The whole move takes under 3/4 of a second, quicker than Spiral's teleport. Then he stands, or falls if he comes back in the air: hold left or right as he starts to fall to drift that way. It can be cancelled like any special (with Universal Cancel, say), but not into a hyper combo. The dissolving and forming are the after-images of Bushin, a hyper combo left in the game's data that it never lets him do, so they've never been seen in play before.",
+   "Only while his lightning element is on (after Toki-Rai, quarter circle back + a punch, a hyper combo that costs a bar). Forward, down, down-forward + LK or HK, on the ground or in the air: once per normal jump, any number in a super jump, and a teleport that ends in the air gives the next one back. He dissolves upwards, is gone for a moment (he can't be hit or thrown then) and forms again where the buttons you're holding as he comes back say:\n\nHeld | Where\nnothing | over the opponent's head\nLP | above, to the opponent's left\nHP | above, to the opponent's right\nLK | level with the opponent, to their left\nHK | level with the opponent, to their right\n\nHe faces the opponent. The whole move takes about 44 frames, quicker than Spiral's teleport (65). Then he stands, or falls if he comes back in the air: hold left or right as he starts to fall to drift that way. It can be cancelled like any special (with Universal Cancel, say), but not into a hyper combo. Bushin is a hyper combo left in the game's data that it never lets him do, so its after-images have never been seen in play before.",
    "samurai_teleport"
+  ]
+ ],
+ "basics": [
+  [
+   "Commands",
+   "Commands are written for a character facing right. Quarter circle back is down, down-back, back; half circle back is forward, down-forward, down, down-back, back. LP, HP, LK and HK are the four attack buttons (a light button pressed again in a chain gives the medium attack, written MP or MK), and assist 1 and assist 2 the two assist buttons.\n\nWhere a new command's motion and buttons would also do one of the character's own moves, the new command comes out and the other doesn't. Characters whose own moves already use a new command get another one instead (back, down, down-back + the same buttons); each card lists them."
+  ],
+  [
+   "Meter",
+   "Features that cost meter spend bars of the hyper combo gauge, as a hyper combo does:\n\nFeature | Cost\nUniversal Cancel | ½ bar\nSpeed-Up | 1 bar\nCustom Combo | 1 bar\nMvC2 TAC | 1 bar\nDramatic Battle | 2 bars a partner\n\nWithout enough meter they don't start."
+  ],
+  [
+   "Hyper combo flash",
+   "Speed-Up and Custom Combo start like a hyper combo: the screen freezes and darkens, the character's portrait and flash play, and everyone is frozen. The character can act the moment the flash ends. Dramatic Battle starts like a team hyper combo instead."
+  ],
+  [
+   "Frames and seconds",
+   "The game counts time in frames, and so does this page. At normal speed the game runs about 60 frames a second; at turbo speed, which most people play, about 75 (in a play test, Magneto's 600-frame flight took 8 seconds). So 600 frames is about 8 seconds at turbo speed and 10 at normal speed. A number of frames here lasts as long as the game's own timers with the same number, at any speed."
+  ],
+  [
+   "Jumps",
+   "A normal jump has limits a super jump doesn't. In a normal jump a character has a small set of air normals before landing, no more air normals after an air special or after blocking in the air, and only one air block (one string of blocked hits). That one air block is what guard breaks use: an opponent in a normal jump who has blocked once can't block again before landing.\n\nA double jump gives a fresh set of air normals. An air recovery, or leaving flight, gives a much bigger set (15 of each), which lasts until the next normal jump, even through landing: leaving flight for it is the \"unfly\" trick.\n\nIn a super jump the character can block and attack freely, can steer, and falls no faster than a set speed."
+  ],
+  [
+   "Dizzy and the infinite limit",
+   "Every hit takes from the opponent's dizzy meter: a weight from the move's hit data, plus 0 to 2 at random. Light and medium ground normals weigh 4 and 2, heavy normals and air normals 1, and most specials and hyper combos 0. When the meter runs out, the opponent spins out (dizzy); after 60 frames without a hit it fills up again. It holds 80 in the original game and 40 with New Age of Patches' \"Dizzy sooner, shorter infinites\". This is the game's infinite limit: a long loop of hits ends in a dizzy."
+  ],
+  [
+   "Picking characters",
+   "Features picked by character list every character in their expanded card, all checked when you check the feature; uncheck the ones you don't want. Greyed-out characters can't change: they have it already, or can't have it, and the reason is written under the list. \"For everyone\" sets one menu for every character, and \"(own)\" marks a character's own value from the original game, which leaves them unchanged. \"Recommended 32\" picks the first Magic ROM lineup. \"Pick characters…\" in the gear menu sets every checked feature to just the characters you choose.\n\nTwo features that change the same thing can't be combined: the card says so, and checking one unchecks the other."
   ]
  ],
  "rosters": {
