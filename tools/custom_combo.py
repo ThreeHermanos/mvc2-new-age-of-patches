@@ -8,7 +8,7 @@ or blocked) can be cancelled into another normal or special, by attacking or by
 a special command. The game's own chains (the magic series) come first: a press
 the current normal can chain into chains as it always does, and only a press it
 can't chain into cancels. Starting a hyper ends Custom Combo at once (hypers
-can't be cancelled). It starts with a hyper's freeze, as Speed-Up does (both sides
+can't be cancelled), and costs no bars. It starts with a hyper's freeze, as Speed-Up does (both sides
 stop, darkening, flash, voice), and the character glows while it lasts.
 
 Not built here: the two delayed shadows that repeat the character's moves and
@@ -37,7 +37,8 @@ gives 0, 2, 3, 5, 6, 7 for the six character structs 0x8C268340 + k * 0x5A4):
   state + PENDING + slot * 8   second block (added later), 8 bytes a slot:
     +0  attack presses of a cancel made in hitstop (u16), given to the first
         frame after it (step 6)
-    +2..+7 unused
+    +2  the side's bars this frame (u8), before the move checks (step 4)
+    +3..+7 unused
 The command reader keeps its own 8 bytes per slot in another piece
 (custom_combo.reader).
 
@@ -78,7 +79,12 @@ pieces the build places in free space, tools/caves.py):
     +0x1D0 == 0x1D with +0x327 set, which the hyper start (0x8C050962) sets and the
     frame routine clears 16 frames later (+0x328 counts them, 0x8C0479BE). Some
     specials use action 0x1D too without the hyper start (Ken's roll): those count
-    as a special (0x15) here. During a normal (0x14) or special (0x15), the frame the
+    as a special (0x15) here. The hyper is free, as it spends the gauge Custom
+    Combo spent: each frame Custom Combo keeps the side's bars (level byte
+    0x8C28964A + side, second block +2) before the move checks, and when a hyper
+    ends it, the bars the hyper took (pl_gauge_sub 0x8C056F10, from the hyper
+    start) are given back. Its bars must still be there to start it (the game's
+    hyper commands read the level); the fill 0x8C289646 is never touched. During a normal (0x14) or special (0x15), the frame the
     character goes into hitstop (+0x1A0 from 0 to above 0: both sides of a hit or
     a block get it; +3 of the slot state keeps last frame's) opens the cancel
     window for WINDOW frames; any other action closes it. A move started by a
@@ -221,6 +227,7 @@ REC_BYTES = bytes.fromhex('05 00 00 80 03 00 00 00 00 08 00 18 00 10 00 14 00 04
 REC_ALT = bytes.fromhex('03 00 00 80 03 00 00 00 00 04 00 10 00 14 00 03 00 00 00 00')
 SLOTS = 8                      # slot entries of 8 bytes
 PENDING = SLOTS * 8            # second block of the state (64): pending presses at +0
+BARS = PENDING + 2             # and the bars each frame, which a hyper gets back
 STATE_SIZE = PENDING + SLOTS * 8
 # Settings, a character's own, read while the game runs (the generated feature
 # custom_combo_shadows, tools/custom_combo_shadows.py, rewrites them):
@@ -362,12 +369,20 @@ def code_refresh():
     a.movw(0, 'K327')          # mov.w 0x327,r0
     a.w(0x00EC)                # mov.b @(r0,r14),r0    set by the hyper start (16 frames)
     a.w(0x2008)                # tst r0,r0
-    a.bf('off')                # a hyper ends it
+    a.bf('hyper')              # a hyper ends it
     a.w(0xE000 | SPECIAL)      # mov #0x15,r0          else (Ken's roll): as a special
     a.label('live')
+    a.w(0x6303)                # mov r0,r3             action
+    a.w(0x84E2)                # mov.b @(2,r14),r0     side
+    a.w(0x600C)                # extu.b r0,r0
+    a.movl(2, 'LEVEL')         # mov.l LEVEL,r2
+    a.w(0x320C)                # add r0,r2
+    a.w(0x6220)                # mov.b @r2,r2          bars now, before the move checks
+    a.w(0xE000 | BARS)         # mov #BARS,r0
+    a.w(0x0D24)                # mov.b r2,@(r0,r13)    kept: what a hyper started this frame took
+    a.w(0x6033)                # mov r3,r0
     a.w(0x71FF)                # add #-1,r1
     a.w(0x2D11)                # mov.w r1,@r13         time left - 1
-    a.w(0x6303)                # mov r0,r3             action
     a.w(0x8800 | NORMAL)       # cmp/eq #0x14,r0
     a.bt('instr')              # in a normal: the string goes on
     a.movl(1, 'STREND')        # mov.l STREND,r1
@@ -449,6 +464,22 @@ def code_refresh():
     a.w(0x0009)                #  nop
     a.label('ret')
     pop_return(a)
+    # A hyper started in Custom Combo is free: it spends the gauge Custom Combo
+    # spent, so the bars it took (pl_gauge_sub, from the hyper start) come back.
+    a.label('hyper')
+    a.w(0x84E2)                # mov.b @(2,r14),r0     side
+    a.w(0x600C)                # extu.b r0,r0
+    a.movl(2, 'LEVEL')         # mov.l LEVEL,r2
+    a.w(0x320C)                # add r0,r2
+    a.w(0xE000 | BARS)         # mov #BARS,r0
+    a.w(0x00DC)                # mov.b @(r0,r13),r0    bars before the hyper
+    a.w(0x6120)                # mov.b @r2,r1          bars now
+    a.w(0x3017)                # cmp/gt r1,r0
+    a.bf('paid')               # none taken
+    a.w(0x2200)                # mov.b r0,@r2          given back
+    a.label('paid')
+    bra(a, 'off')              # and Custom Combo ends
+    a.w(0x0009)                #  nop
     a.word('K344', 0x344)
     a.long('AUTO', Sym('custom_combo.auto'))
     a.word('KGAP', GAP)
@@ -459,6 +490,7 @@ def code_refresh():
     a.word('K34E', 0x34E)
     a.word('KATK', ATTACKS)
     a.long('REST', REST)
+    a.long('LEVEL', LEVEL)
     a.long('MISC', Sym('custom_combo.state'))
     a.long('FRAME', FRAME)
     a.long('START', Sym('custom_combo.start'))
