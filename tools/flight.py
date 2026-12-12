@@ -341,11 +341,11 @@ def code_gate2():
     a.movw(0, 'K201')         # mov.w 0x201,r0
     a.w(0x02EC)               # mov.b @(r0,r14),r2    flying flag (0 or MARK)
     a.w(0x2228)               # tst r2,r2
-    a.movl(3, 'FLYEND')       # mov.l FLY_END,r3      flying: end flight now,
+    a.movl(3, 'FLYEND')       # mov.l unfly:restore,r3  flying: end flight now,
     a.bf('go')                #                       cancelling any attack
     a.w(0xE100 | MARK)        # mov #MARK,r1
     a.w(0x0E14)               # mov.b r1,@(r0,r14)
-    a.movl(3, 'START')        # mov.l stamp,r3        timer, takeoff, then flight
+    a.movl(3, 'START')        # mov.l unfly,r3        allotment, timer, takeoff, flight
     a.w(0xE518)               # mov #24,r5
     a.label('go')
     a.w(0x64E3)               # mov r14,r4
@@ -358,8 +358,8 @@ def code_gate2():
     a.word('K348', 0x0348)
     a.long('CONSUME', CONSUME)
     a.long('MEMSET', MEMSET)
-    a.long('START', Sym('flight.stamp'))
-    a.long('FLYEND', FLY_END)
+    a.long('START', Sym('flight.unfly'))           # save, then stamp
+    a.long('FLYEND', Sym('flight.unfly:restore'))  # restore, then the flight end
     out = a.build()
     return out, a.labels, a.relocs
 
@@ -564,7 +564,7 @@ def code_land():
     a.w(0x0435)               #  mov.w r3,@(r0,r4)    it ends (Magneto's waits too)
     a.w(0x4F22)               # sts.l pr,@-r15
     a.w(0x2F46)               # mov.l r4,@-r15
-    a.movl(0, 'FLYEND')       # mov.l FLY_END,r0
+    a.movl(0, 'FLYEND')       # mov.l unfly:restore,r0
     a.w(0x400B)               # jsr @r0               out of time: flight end, straight
     a.w(0x0009)               #  nop                  into the fall (as Magneto's)
     a.w(0x64F6)               # mov.l @r15+,r4
@@ -595,7 +595,7 @@ def code_land():
     a.word('KT', TIMER)
     a.word('KHOLD', HOLD)
     a.long('ORIG', LAND_ORIG)
-    a.long('FLYEND', FLY_END)
+    a.long('FLYEND', Sym('flight.unfly:restore'))  # restore, then the flight end
     a.long('NAT', Sym('flight.native'))
     out = a.build()
     return out, a.labels, a.relocs
@@ -663,6 +663,59 @@ def code_init():
     return out, a.labels, a.relocs
 
 
+def code_unfly():
+    """The jump's air-normal allotment across our flight (unfly_refill's mark, +0x1D8).
+    save (gate part 2's start path, r4 = character), then `stamp`: a flight begun in a
+    normal jump (+0x1D8 & 0x1D8: the mark 0x11, or a saved 0x80 | allotment) keeps the
+    jump's allotment, +0x1D8 = 0x80 | +0x1D6 (a normal jump's is within 0x11, so bit 7 is
+    free); one with bit 7 already set (an air recovery's 0xFF) keeps the plain mark 0x11.
+    restore (gate part 2's end path and the flight timer, r4 = character), then the
+    flight end: with a saved allotment (+0x1D8 negative), +0x1D6 = it and +0x1D8 = 0x11,
+    so leaving the flight gives back what the jump had left, not init's 0xFF.
+    Uses r0-r2."""
+    a = Asm(0x8C000000)       # placed by the build (4-aligned)
+    a.label('save')
+    a.movw(0, 'K1D8')         # mov.w 0x1D8,r0
+    a.w(0x014C)               # mov.b @(r0,r4),r1     +0x1D8
+    a.w(0x2108)               # tst r0,r1             the normal-jump mark?
+    a.bt('stamp')             #                       ground or super jump: nothing to keep
+    a.w(0x70FE)               # add #-2,r0
+    a.w(0x014C)               # mov.b @(r0,r4),r1     +0x1D6, the jump's allotment
+    a.w(0x7002)               # add #2,r0
+    a.w(0x4111)               # cmp/pz r1
+    a.w(0xE211)               # mov #0x11,r2          bit 7 set: the plain mark
+    a.bf('keep')
+    a.w(0xE280)               # mov #-128,r2
+    a.w(0x221B)               # or r1,r2              0x80 | allotment
+    a.label('keep')
+    a.w(0x0424)               # mov.b r2,@(r0,r4)     +0x1D8
+    a.label('stamp')
+    a.movl(0, 'STAMP')        # mov.l stamp,r0
+    a.w(0x402B)               # jmp @r0
+    a.w(0x0009)               #  nop
+    a.label('restore')
+    a.movw(0, 'K1D8')         # mov.w 0x1D8,r0
+    a.w(0x014C)               # mov.b @(r0,r4),r1     +0x1D8
+    a.w(0x4111)               # cmp/pz r1
+    a.bt('end')               #                       nothing saved
+    a.w(0xE27F)               # mov #0x7F,r2
+    a.w(0x2219)               # and r1,r2             the saved allotment
+    a.w(0x70FE)               # add #-2,r0
+    a.w(0x0424)               # mov.b r2,@(r0,r4)     +0x1D6 = it
+    a.w(0x7002)               # add #2,r0
+    a.w(0xE211)               # mov #0x11,r2
+    a.w(0x0424)               # mov.b r2,@(r0,r4)     +0x1D8 = 0x11: still a normal jump
+    a.label('end')
+    a.movl(0, 'FLYEND')       # mov.l FLY_END,r0
+    a.w(0x402B)               # jmp @r0
+    a.w(0x0009)               #  nop
+    a.word('K1D8', 0x01D8)
+    a.long('STAMP', Sym('flight.stamp'))
+    a.long('FLYEND', FLY_END)
+    out = a.build()
+    return out, a.labels, a.relocs
+
+
 def il_init_first():
     """flight.init's piece starts at its 'init' label (the action-start entry points there)."""
     return code_init()[1]['init'] == CODE2[0]
@@ -726,6 +779,7 @@ def pieces():
     tick, _, r5 = code_tick()
     land, _, r6 = code_land()
     stamp, _, r7 = code_stamp()
+    unfly, ul, r8 = code_unfly()
     data = bytes(RECORD - TABLE) + REC_BYTES       # the table (zeros), then the record
     return [
         ('flight.gate', gate, r1, CODE1[0], {}, 'flight command check'),
@@ -736,6 +790,8 @@ def pieces():
         ('flight.tick', tick, r5, None, {}, "takeoff, like Sentinel's"),
         ('flight.land', land, r6, CODE6[0], {}, 'flight timer; specials that rise or fall end flight'),
         ('flight.stamp', stamp, r7, CODE7[0], {}, 'flight start: set the timer'),
+        ('flight.unfly', unfly, r8, None, {'flight.unfly:restore': ul['restore'] - ul['save']},
+         "a normal jump's air-normal allotment kept across the flight (unfly_refill)"),
         ('flight.takeoff', b''.join(takeoff_record(*own_takeoff(i)) for i in range(0x3B)), [], None, {},
          "takeoff records, 16 bytes a character id: rise, slowdown, END, EARLY (Sentinel's; "
          "the flyers' own lengths)"),

@@ -60,9 +60,15 @@ Characters: find_creators() picks each Custom Combo character's projectile
 routines from the code: a routine the character's code refers to, that gets an
 object from the allocator, whose code puts an object on a hit list (0x8C045748:
 it can hit; dust and flashes don't), and that takes nothing but r4-r7 / fr4 /
-fr5. A character's patch is a stub per routine and the literal edits in its six
-code copies. Characters with none found: Captain America, Ruby Heart (theirs
-hit some other way), Cammy, Colossus.
+fr5. A short routine whose hit-list literal lies past the next routine (Sentinel's
+Rocket Punch, 0x8C0A9AB4) counts when the handler it installs is one the
+character's other kept routines install (handler_of). Left out: a projectile
+tied to its owner (tethered): each frame one of its states ends it unless the
+owner is still in the move (owner +0x159, Iron Man's Unibeam at 0x8C0A7E78), and
+it takes the owner's place, so a shadow's copy would sit on the character's own
+and add nothing. A character's patch is a stub per routine and the literal edits
+in its six code copies. Characters with none found: Captain America, Ruby Heart
+(theirs hit some other way), Cammy, Colossus.
 
 Not a feature of its own: the patches are part of Custom Combo's (custom_combo.core
 and custom_combo.<character>; see custom_combo.write_features()).
@@ -98,6 +104,10 @@ REGISTER = 0x8C045748          # an object enters its side's list of what can hi
 CHAIN = 4                      # objects one call may make that get their first frame from the shadow
 MARK = 0x117                   # an object's byte: the shadow that threw it (custom_combo_hits reads it)
 ARGS = {'r4', 'r5', 'r6', 'r7', 'fr4', 'fr5'}   # what record keeps
+# Routines find_creators() would keep but leaves out (none). Jin's 0x8C0B2314 (his
+# 214 + LP+HP hyper) is kept: it makes the same object as his 0x8C0B2362, and a
+# hyper ends Custom Combo, so the shadows never replay it. Add it here to leave it out.
+EXCLUDE = set()
 
 
 class _Code:
@@ -332,10 +342,73 @@ def find_creators():
 
     out = {}
     for i, d in refs.items():
-        keep = [(r, tuple(offs)) for r, offs in sorted(d.items()) if hits(r) and reads_first(r) <= ARGS]
+        ok = [r for r in sorted(d) if reads_first(r) <= ARGS]
+        keep = {r for r in ok if hits(r)}
+        mine = {handler_of(r) for r in keep} - {None}
+        keep |= {r for r in ok if handler_of(r) in mine}        # the same object, made by a short routine
+        keep = [(r, tuple(d[r])) for r in sorted(keep) if r not in EXCLUDE and not tethered(handler_of(r))]
         if keep:
             out[i] = keep
     return out
+
+
+def _lit(a):
+    """The word a mov.l @(disp,pc) at a loads, else None."""
+    sh4 = _sh4()
+    op = sh4.u16(a)
+    return sh4.u32((a & ~3) + 4 + (op & 0xFF) * 4) if op >> 12 == 0xD else None
+
+
+def handler_of(r):
+    """The handler a creation routine installs: the literal it stores with mov.l rm,@(16,rn)
+    in its first 40 instructions (None if not found)."""
+    sh4 = _sh4()
+    regs, a = {}, r
+    for _ in range(40):
+        op = sh4.u16(a)
+        v = _lit(a)
+        if v is not None:
+            regs[(op >> 8) & 0xF] = v
+        if op >> 12 == 0x1 and op & 0xF == 4 and regs.get((op >> 4) & 0xF) and sh4.in_bin(regs[(op >> 4) & 0xF]):
+            return regs[(op >> 4) & 0xF]
+        if op == 0x000B:
+            return None
+        a += 2
+    return None
+
+
+def tethered(h):
+    """Whether an object with handler h lives only while its owner is in the move: a state
+    reached through the handler's own dispatch tables (literals 0x8C140000-0x8C1FFFFF holding
+    code addresses) reads the owner's +0x159 with r5 = the owner (mov.w 0x159,r0;
+    mov.b @(r0,r5),r0), as Iron Man's Unibeam does at 0x8C0A7E78."""
+    if h is None:
+        return False
+    sh4 = _sh4()
+    seen, todo = set(), [h]
+    while todo:
+        a0 = todo.pop()
+        if a0 in seen or not sh4.in_bin(a0) or len(seen) > 60:
+            continue
+        seen.add(a0)
+        a, last159 = a0, False
+        for _ in range(0x200):
+            op = sh4.u16(a)
+            v = _lit(a)
+            if v and 0x8C140000 <= v < 0x8C200000 and v % 4 == 0:
+                for k in range(16):
+                    t = sh4.u32(v + 4 * k)
+                    if not (0x8C010000 <= t < 0x8C100000 and t % 2 == 0):
+                        break
+                    todo.append(t)
+            if op == 0x005C and last159:
+                return True
+            last159 = (op >> 12 == 0x9 and (op >> 8) & 0xF == 0 and sh4.u16(a + 4 + (op & 0xFF) * 2) == 0x0159) \
+                or (last159 and op == 0x0009)
+            if op == 0x000B or op & 0xF0FF == 0x402B:
+                break
+            a += 2
+    return False
 
 
 def bra(a, l):
