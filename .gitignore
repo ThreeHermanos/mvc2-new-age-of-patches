@@ -50,6 +50,7 @@ patches/infinite_air.patch
 patches/magic_rom.patch
 patches/parry.patch
 patches/quick_training.patch
+patches/quick_start.patch
 patches/samurai_teleport.patch
 patches/dramatic.patch
 patches/shadow_projectiles.patch

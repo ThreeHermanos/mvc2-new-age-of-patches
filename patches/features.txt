@@ -38,6 +38,10 @@ throw_tech_super_jump: throw_tech_super_jump
 quick_training: quick_training
 
 [mayhem]
+# Quick Start, a testing convenience: boots straight into Training with six
+# characters chosen, both sides played by people (tools/quick_start.py):
+# quick_start.p1=A+B+C quick_start.p2=D+E+F (point first). Built only with them.
+quick_start: quick_start @quick_start +quick_training
 # >>> magic_rom: written by tools/magic_rom_gen.py
 # magic_rom = the first Magic ROM lineup; magic_rom.all = every character;
 # magic_rom.<character> = one character (any mix), which includes its 8-way
