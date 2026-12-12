@@ -1,13 +1,20 @@
 /* The notes' text: lines containing "|" form a small table (first line = header); other
-   lines stay as text (shown with white-space: pre-line). */
+   lines stay as text (shown with white-space: pre-line). "(see Basics)" opens the Basics dialog. */
 import type { ReactNode } from 'react';
+import { useApp } from './ctx';
+
+const SEE = '(see Basics)';
 
 export function Cell({ text }: { text?: string }) {
+  const { showBasics } = useApp();
   const out: ReactNode[] = [];
   let lines: string[] = [], rows: string[][] = [];
   const flushText = () => {
     const t = lines.join('\n').replace(/^\n+|\n+$/g, '');
-    if (t) out.push(t);
+    t.split(SEE).forEach((part, i) => {
+      if (i) out.push(<span key={out.length}>(see <button type="button" className="link see" onClick={showBasics}>Basics</button>)</span>);
+      if (part) out.push(part);
+    });
     lines = [];
   };
   const flushRows = () => {

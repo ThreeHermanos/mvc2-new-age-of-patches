@@ -12,7 +12,9 @@ Feature ID) is 'patches' (/*P*/, the New Age of
 Patches page). Sheet 'Marvelous Mayhem' (header row 4: Type, Patch, Description,
 Details, Feature ID) is 'mayhem' (/*M*/, the Marvelous Mayhem
 page): Description is the short text on the card, Details the full explanation in
-the dialog the expanded card's Details button opens. 'rosters' is /*R*/,
+the dialog the expanded card's Details button opens. Sheet 'Basics' (header row 4:
+Topic, Text) is 'basics': the page's Basics dialog, the facts many cards lean on, which a
+card's "(see Basics)" opens. 'rosters' is /*R*/,
 'conflicts' /*X*/, 'generated' /*G*/, 'variants' /*V*/, 'rowSettings' /*S*/ and
 'rowOptions' /*O*/.
 Feature IDs must be the ids in patches/features.txt: the page's checkboxes turn
@@ -92,6 +94,14 @@ for r in wb['Marvelous Mayhem'].iter_rows(min_row=5, values_only=True):
     if n:
         kind = 'chr' if t.lower().startswith('char') else 'sys'
         mayhem.append([kind, t or ('Character' if kind == 'chr' else 'Gameplay'), n, ch, det, fid])
+
+# The Basics dialog: [topic, text], in the sheet's order.
+basics = []
+if 'Basics' in wb.sheetnames:
+    for r in wb['Basics'].iter_rows(min_row=5, values_only=True):
+        topic, body = [text(v) for v in r[:2]]
+        if topic:
+            basics.append([topic, body])
 
 # Versions of one feature shown as a setting of its row instead of rows of their own:
 # row feature id -> (setting name, [(feature id, option), ...]); the first option is
@@ -237,7 +247,7 @@ for fid, g in gens.items():
         gen[fid] = mod.page_data({c: [e for s in feats[c] for e in parse_patch(PATCHES / f'{s}.patch')]
                                   for c in sorted(conflicts[fid])})
 
-data = {'patches': rows, 'mayhem': mayhem, 'rosters': rom, 'conflicts': conf, 'generated': gen,
+data = {'patches': rows, 'mayhem': mayhem, 'basics': basics, 'rosters': rom, 'conflicts': conf, 'generated': gen,
         'variants': var, 'rowSettings': ROW_SETTINGS, 'rowOptions': ROW_OPTIONS}
 DATA.write_text(json.dumps(data, ensure_ascii=False, indent=1) + '\n', encoding='utf-8')
 print(f'{len(rows)} patches, {len(mayhem)} Marvelous Mayhem rows written to {DATA.relative_to(ROOT).as_posix()}')

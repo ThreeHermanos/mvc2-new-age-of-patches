@@ -77,8 +77,8 @@ Without `sprites/index.js` the page says how to make it.
 | `src/components/Card.tsx` | One feature's card |
 | `src/components/Roster.tsx` | A feature's character list, with each character's style and settings menus |
 | `src/components/RowParts.tsx` | Custom stamina's editor, and a row's versions, number setting and options |
-| `src/components/Dialogs.tsx` | The Details dialog and the character picker |
-| `src/text.tsx` | The notes' text (lines with `|` become small tables) |
+| `src/components/Dialogs.tsx` | The Details dialog, the Basics dialog (sheet 'Basics' of `patch_notes.xlsx`) and the character picker |
+| `src/text.tsx` | The notes' text (lines with `|` become small tables; "(see Basics)" opens the Basics dialog) |
 | `src/styles.css` | The patch notes' styles |
 | `src/site.tsx`, `src/site.css` | The three pages and the links between them |
 | `src/moves/model.ts` | The move viewer's data loading and everything it works out: frame data, the animation audit, sequences, hit records |

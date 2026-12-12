@@ -38,6 +38,10 @@ throw_tech_super_jump: throw_tech_super_jump
 quick_training: quick_training
 
 [mayhem]
+# Quick Start, a testing convenience: boots straight into Training with six
+# characters chosen, both sides played by people (tools/quick_start.py):
+# quick_start.p1=A+B+C quick_start.p2=D+E+F (point first). Built only with them.
+quick_start: quick_start @quick_start +quick_training
 # >>> magic_rom: written by tools/magic_rom_gen.py
 # magic_rom = the first Magic ROM lineup; magic_rom.all = every character;
 # magic_rom.<character> = one character (any mix), which includes its 8-way
@@ -569,7 +573,7 @@ short_jump.captain_commando: short_jump/captain_commando +short_jump.core
 short_jump.bone_wolverine: short_jump/bone_wolverine +short_jump.core
 short_jump.servbot: short_jump/servbot +short_jump.core
 # <<< short_jump
-# MvC2 TAC: tag during a normal or special, also in the air (tools/tac.py).
+# MvC2 TAC: a tag in the air while the opponent is in hitstun (tools/tac.py).
 tac: tac
 # >>> extra_jump: written by tools/extra_jump.py
 # extra_jump = every character; extra_jump.<character> = one character (any mix).
@@ -952,7 +956,7 @@ wall_jump.servbot: wall_jump/servbot +wall_jump.core
 # <<< wall_jump
 true_reversal: true_reversal
 samurai_teleport: samurai_teleport
-dramatic: dramatic
+variable_cross: variable_cross
 # >>> super_armor: written by tools/armor.py
 # super_armor = every character; super_armor.<character> = one character (any mix).
 # super_armor.core is the shared code they all need.

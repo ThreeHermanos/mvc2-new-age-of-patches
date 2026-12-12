@@ -6,7 +6,7 @@ import { DEFAULT, items, type Page } from './data';
 import { AppCtx, type Ctx } from './ctx';
 import { RUNNERS, SKEY, blank, clone, command, fromSel, groundAll, groundTip, restore, snap, store, suggested, toggle, type Runner, type Sel } from './model';
 import { Card, type Where } from './components/Card';
-import { ComboTipDialog, DetailsDialog, PickerDialog } from './components/Dialogs';
+import { BasicsDialog, ComboTipDialog, DetailsDialog, PickerDialog } from './components/Dialogs';
 import { SiteMenu, isLocal, siteHref } from './site';
 
 const GITHUB = 'https://github.com/ThreeHermanos/mvc2-new-age-of-patches';
@@ -30,6 +30,7 @@ export function App() {
   const [menuOpen, setMenuOpen] = useState(false);
   const [pickOpen, setPickOpen] = useState(false);
   const [detId, setDetId] = useState<string | null>(null);
+  const [basicsOpen, setBasicsOpen] = useState(false);
   const [hasPref, setHasPref] = useState(() => !!store.get(SKEY.pref));
   const [saveNote, setSaveNote] = useState<string | null>(null);
   const [copyNote, setCopyNote] = useState('Copy');
@@ -74,7 +75,7 @@ export function App() {
     if (b) { b.focus({ preventScroll: true }); b.closest('.card')!.scrollIntoView({ block: 'nearest' }); }
   }, [xOpen]);
 
-  const ctx: Ctx = useMemo(() => ({ s, act, only, showDetails: setDetId }), [s, act, only]);
+  const ctx: Ctx = useMemo(() => ({ s, act, only, showDetails: setDetId, showBasics: () => setBasicsOpen(true) }), [s, act, only]);
   const cmd = useMemo(() => command(s, runner), [s, runner]);
 
   const goNap = (e: React.MouseEvent) => {
@@ -158,10 +159,12 @@ export function App() {
       ? <header className="band top"><div className="wrap">
           <h1>MvC2 New Age of Patches</h1>
           <p className="lede">Bug fixes and balance changes for Marvel vs. Capcom 2 on Dreamcast. <a href={GITHUB}>Get the patcher on GitHub</a>.</p>
+          <p className="basicsln">Commands, meter, frames, jumps, dizzy and picking characters, said once for every card: <button type="button" className="link" onClick={() => setBasicsOpen(true)}>Basics</button></p>
         </div></header>
       : <header className="band top mmtop"><div className="wrap">
           <h1>MvC2 Marvelous Mayhem</h1>
           <p className="lede">Bigger, louder changes that push the game somewhere new, kept apart from the fixes. <a href={GITHUB}>Get the patcher on GitHub</a>.</p>
+          <p className="basicsln">Commands, meter, frames, jumps, dizzy and picking characters, said once for every card: <button type="button" className="link" onClick={() => setBasicsOpen(true)}>Basics</button></p>
         </div></header>}
 
     <section className="band">
@@ -200,13 +203,14 @@ export function App() {
       document.getElementById('setbtn')?.focus();
     }} />
     <DetailsDialog id={detId} onClose={() => setDetId(null)} />
+    <BasicsDialog open={basicsOpen} onClose={() => setBasicsOpen(false)} />
     <ComboTipDialog open={tipOpen} onChoose={tipChoice} onClose={() => setTipOpen(false)} />
 
     <footer className="band foot">
       <div className="wrap">
-        <p>By Three Hermanos Games. Programmed with heavy use of AI (Anthropic's Claude). Unofficial fan project, not affiliated with Capcom, Marvel or Sega. <a href={GITHUB}>Source on GitHub</a>.</p>
-        {/* the developer tools are on this computer only (docs/), not on the website */}
-        {isLocal() ? <p className="tools">Developer tools: <a href={siteHref('moves', 'notes')}>Move viewer</a> · <a href={siteHref('memory', 'notes')}>Memory map</a> · <a href={siteHref('sources', 'notes')}>Sources</a></p> : null}
+        <p>By Three Hermanos Games. Programmed with heavy use of AI (Anthropic's Claude). Unofficial fan project, not affiliated with Capcom, Marvel or Sega. <a href={GITHUB}>Source on GitHub</a>{isLocal() ? <>; the outside work it draws on is credited in <a href={siteHref('sources', 'notes')}>Sources</a></> : null}.</p>
+        {/* the docs/ pages are built only where they are carried (this computer, or a site built by tools/build_site.py) */}
+        {isLocal() ? <p className="tools">Developer tools: <a href={siteHref('moves', 'notes')}>Move viewer</a> · <a href={siteHref('memory', 'notes')}>Memory map</a></p> : null}
       </div>
     </footer>
   </AppCtx.Provider>;

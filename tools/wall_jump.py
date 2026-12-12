@@ -97,11 +97,11 @@ lasts mostly 30 to 50 frames (up to 94; Iceman's 294), take-off crouch included.
 
 Air jumps after a wall jump: the game clears +0x1D9 itself (action 2's tick, above),
 so the game's own double/triple jumps come back without help. Extra Jump's own
-count (extra_jump.state) is not reset by a wall jump: the wall jump reaches the air
-through action 2's tick, not its start; that reset belongs in Extra Jump, on action
-2's tick (tick table 0x8C14E5FC entry 2, 0x8C14E604), where the game clears +0x1D9.
-In the jump ticks Extra Jump's air jump (on the attack check) comes before the wall
-jump, so up pressed with an extra jump left jumps up rather than off the wall.
+count (extra_jump.state) is reset there too: tools/extra_jump.py hooks action 2's
+tick (tick table 0x8C14E5FC entry 2, 0x8C14E604), which the wall jump's leaving
+runs. In the jump ticks the wall jump comes before Extra Jump's air jump (which
+runs where the game's own does), so a wall jump input with an extra jump left
+still kicks off the wall.
 """
 import struct
 import sys

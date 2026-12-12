@@ -4,11 +4,12 @@ import { viteSingleFile } from 'vite-plugin-singlefile';
 import fs from 'node:fs';
 import path from 'node:path';
 
-/* Four pages, each built into one self-contained file (the script and styles inlined):
+/* Five pages, each built into one self-contained file (the script and styles inlined):
      npm run build        patch_notes.html → ../patch_notes.html (the players' page)
      --mode moves         moves.html       → ../docs/moves.html (move viewer)
      --mode memory        memory_map.html  → ../docs/memory_map.html (memory map)
      --mode sources       sources.html     → ../docs/sources.html (sources)
+     --mode design        design.html      → ../docs/design.html (game mechanics: the design document)
    A build writes its one file and touches nothing else in the repo. With SITE_OUT set
    (tools/build_site.py) the same pages go into that folder instead, for a static website. */
 const PAGES: Record<string, [string, string]> = {
@@ -16,6 +17,7 @@ const PAGES: Record<string, [string, string]> = {
   moves: ['moves.html', '../docs'],
   memory: ['memory_map.html', '../docs'],
   sources: ['sources.html', '../docs'],
+  design: ['design.html', '../docs'],
 };
 
 const DOCS = path.resolve(__dirname, '../docs');
