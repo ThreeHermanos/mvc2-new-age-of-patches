@@ -7,7 +7,7 @@
   "scripts": {
     "dev": "vite",
     "build": "tsc --noEmit && vite build",
-    "build:tools": "tsc --noEmit && vite build --mode moves && vite build --mode memory && vite build --mode sources",
+    "build:tools": "tsc --noEmit && vite build --mode moves && vite build --mode memory && vite build --mode sources && vite build --mode design",
     "build:all": "npm run build && npm run build:tools",
     "typecheck": "tsc --noEmit"
   },

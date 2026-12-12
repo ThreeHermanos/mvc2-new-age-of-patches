@@ -1,6 +1,6 @@
 /* The dialogs: a Marvelous Mayhem feature's Details, and the character picker. */
 import { useEffect, useRef, useState, type ReactNode } from 'react';
-import { BYID, CH, CHN, ORDER, R, X } from '../data';
+import { BASICS, BYID, CH, CHN, ORDER, R, X } from '../data';
 import { useApp } from '../ctx';
 import { GROUND_ALL, SKEY, rSync, store } from '../model';
 import { Cell, norm } from '../text';
@@ -32,6 +32,14 @@ export function DetailsDialog({ id, onClose }: { id: string | null; onClose: () 
   useEffect(() => { if (body.current) body.current.scrollTop = 0; }, [id]);
   return <Modal id="detdlg" open={!!it} onClose={onClose} title={it?.name ?? ''}>
     <div className="dbody" ref={body}>{it && <Cell text={it.details} />}</div>
+  </Modal>;
+}
+
+/** The Basics: the facts many cards lean on (commands, meter, frames, jumps, dizzy, picking characters),
+ *  said once here (sheet 'Basics' of patch_notes.xlsx). */
+export function BasicsDialog({ open, onClose }: { open: boolean; onClose: () => void }) {
+  return <Modal id="basicsdlg" open={open} onClose={onClose} title="Basics">
+    <div className="dbody">{BASICS.map(([topic, body]) => <section key={topic}><h3>{topic}</h3><Cell text={body} /></section>)}</div>
   </Modal>;
 }
 

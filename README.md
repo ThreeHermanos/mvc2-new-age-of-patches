@@ -120,8 +120,8 @@ in full, with troubleshooting. To change the patches, see
 - [`patches/README.md`](patches/README.md) explains the patch file format and
   how features are defined in `patches/features.txt`.
 - [`tools/README.md`](tools/README.md) lists every tool: the builder, the
-  generators for Magic ROM and flight, and the research tools used to study the
-  game in a running Flycast.
+  generators that write most of the patches, and the research tools used to
+  study the game in a running Flycast.
 - `python tools/mvc2.py check` confirms that every patch applies on its own and
   that no two patches touch the same bytes. Run it after changing any patch.
 - `python tools/release.py` builds the patcher program for the computer it runs
@@ -139,6 +139,15 @@ in full, with troubleshooting. To change the patches, see
   React app in [`web/`](web/README.md), built into that one file. That file is
   the page published on the website; saved to your computer, it also works
   offline in any browser.
+
+## Credits
+
+This work stands on other people's. Most of all on gibletto's
+[mvc2-naomi-dc](https://github.com/gibletto/mvc2-naomi-dc), a byte-matching
+decompilation of the game that the patch generators and tools read for how the
+game works. Every outside source is credited on the
+[Sources page](https://threehermanos.com/mvc2-new-age-of-patches/docs/sources.html)
+(`web/src/credits.tsx`).
 
 ## Made with AI
 

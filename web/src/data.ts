@@ -86,6 +86,8 @@ export type RowOption = [string, string, string, boolean?];
 interface Notes {
   patches: PatchRow[];
   mayhem: MayhemRow[];
+  /** the Basics dialog: [topic, text] */
+  basics?: [string, string][];
   rosters: Record<string, Roster>;
   conflicts: Record<string, string[]>;
   generated: Record<string, Generated>;
@@ -96,6 +98,7 @@ interface Notes {
 
 const notes = raw as unknown as Notes;
 export const R = notes.rosters;
+export const BASICS = notes.basics ?? [];
 export const X = notes.conflicts;
 export const G = notes.generated;
 export const V = notes.variants;

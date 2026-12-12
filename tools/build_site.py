@@ -7,6 +7,7 @@
       docs/moves.html       the move viewer
       docs/memory_map.html  the memory map
       docs/sources.html     the sources
+      docs/design.html      the game mechanics (the design document and the wake-up explorer)
       docs/*.js             the move viewer's data (move_list.js, move_effects.js, ...)
       docs/sprites/*.js     the sprites, from your disc (tools/sprite_dump.py)
 
@@ -42,7 +43,7 @@ def build(out):
     npx = 'npx.cmd' if os.name == 'nt' else 'npx'
     env = dict(os.environ, SITE_OUT=out, VITE_SITE_TOOLS='1')
     subprocess.run([npx, 'tsc', '--noEmit'], cwd=WEB, check=True)
-    for mode in ('production', 'moves', 'memory', 'sources'):
+    for mode in ('production', 'moves', 'memory', 'sources', 'design'):
         subprocess.run([npx, 'vite', 'build', '--mode', mode, '--logLevel', 'warn'], cwd=WEB, env=env, check=True)
 
 

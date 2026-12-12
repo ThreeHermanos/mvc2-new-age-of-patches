@@ -109,6 +109,18 @@ input[type=checkbox]{width:20px;height:20px;margin:0;flex:none;accent-color:var(
 #detdlg .dhd{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 16px 12px 20px;border-bottom:1px solid var(--line)}
 #detdlg h2{margin:0;font-size:18px;color:var(--gold)}
 #detdlg .dbody{padding:16px 20px 20px;overflow-y:auto;font-size:15px;line-height:1.6;white-space:pre-line}
+/* the Basics: the facts many cards lean on, said once */
+#basicsdlg{width:min(760px,calc(100vw - 32px));max-height:min(84vh,900px);padding:0;background:var(--panel);color:var(--ink);border:1px solid var(--line);border-radius:12px;box-shadow:0 24px 60px rgba(0,0,0,.6)}
+#basicsdlg::backdrop{background:rgba(8,6,10,.72)}
+#basicsdlg[open]{display:flex;flex-direction:column}
+#basicsdlg .dhd{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 16px 12px 20px;border-bottom:1px solid var(--line)}
+#basicsdlg h2{margin:0;font-size:18px;color:var(--gold)}
+#basicsdlg .dbody{padding:8px 20px 20px;overflow-y:auto;font-size:15px;line-height:1.6;white-space:pre-line}
+#basicsdlg h3{margin:16px 0 4px;font-size:15px;color:var(--ink)}
+.basicsln{color:var(--dim);margin:6px 0 0;font-size:15px}
+.basicsln .link,.link.see{font-size:inherit;padding:0}
+.rwhy{margin-top:10px;font-size:13px;color:var(--dim)}
+.rwhy p{margin:2px 0}
 /* character picker (gear menu): sets every checked feature that picks characters to the same few */
 #pickdlg{width:min(860px,calc(100vw - 32px));max-height:min(88vh,960px);padding:0;background:var(--panel);color:var(--ink);border:1px solid var(--line);border-radius:12px;box-shadow:0 24px 60px rgba(0,0,0,.6)}
 #pickdlg::backdrop{background:rgba(8,6,10,.72)}

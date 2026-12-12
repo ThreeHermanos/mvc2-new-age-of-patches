@@ -46,6 +46,9 @@ export function Roster({ f }: { f: string }) {
     ...(r.fixed ?? []).map(([c, n, why]) => [c, n, why, true] as [string, string, string, boolean]),
     ...(r.off ?? []).map(([c, n, why]) => [c, n, why, false] as [string, string, string, boolean]),
   ].sort((a, b) => a[1].localeCompare(b[1]));
+  /* the locked characters, by reason, written under the list (the tooltips are hover-only) */
+  const why = new Map<string, string[]>();
+  for (const [, nm, w] of rows) if (w !== undefined) why.set(w, [...(why.get(w) ?? []), nm]);
 
   return <div className={'roster' + (r.styles ? ' sty' : '') + (r.csets ? ' cs' : '') + (many ? ' cs1' : '')}>
     {r.kinds && <div className="rkind" role="radiogroup" aria-label="Style">
@@ -110,5 +113,7 @@ export function Roster({ f }: { f: string }) {
         </div>;
       })}
     </div>
+    {why.size > 0 && !only && <div className="rwhy">{[...why].map(([w, names]) =>
+      <p key={w}><b>{names.join(', ')}</b>: {w}.</p>)}</div>}
   </div>;
 }

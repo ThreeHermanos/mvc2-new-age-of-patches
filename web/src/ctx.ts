@@ -10,6 +10,8 @@ export interface Ctx {
   only: boolean;
   /** open a Marvelous Mayhem feature's Details dialog */
   showDetails: (id: string) => void;
+  /** open the Basics dialog (the facts many cards lean on) */
+  showBasics: () => void;
 }
 
 export const AppCtx = createContext<Ctx | null>(null);
