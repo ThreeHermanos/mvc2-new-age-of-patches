@@ -4,11 +4,11 @@
    the sprites from your disc load beside them, from docs/). */
 import { useEffect, useRef, useState } from 'react';
 
-export type SitePage = 'notes' | 'moves' | 'memory' | 'sources';
+export type SitePage = 'notes' | 'moves' | 'memory' | 'design' | 'sources';
 
-const FILE: Record<SitePage, string> = { notes: 'patch_notes.html', moves: 'moves.html', memory: 'memory_map.html', sources: 'sources.html' };
-export const TITLE: Record<SitePage, string> = { notes: 'Patch Notes', moves: 'Move List', memory: 'Memory Map', sources: 'Sources' };
-const ORDER: SitePage[] = ['notes', 'moves', 'memory', 'sources'];
+const FILE: Record<SitePage, string> = { notes: 'patch_notes.html', moves: 'moves.html', memory: 'memory_map.html', design: 'design.html', sources: 'sources.html' };
+export const TITLE: Record<SitePage, string> = { notes: 'Patch Notes', moves: 'Move List', memory: 'Memory Map', design: 'Game Mechanics', sources: 'Sources' };
+const ORDER: SitePage[] = ['notes', 'moves', 'memory', 'design', 'sources'];
 
 /** where `to` is, seen from `from`: all at the root of the dev server; built, the others sit in docs/ */
 export const siteHref = (to: SitePage, from: SitePage): string => {

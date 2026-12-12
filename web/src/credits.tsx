@@ -1,17 +1,17 @@
 /* Every outside source the site's pages and tools draw on, credited in one place: the Sources
    page (docs/sources.html) shows them all, and the move viewer's About tab its own. */
-export interface Credit { name: string; url: string; by?: string; license?: string; what: string; pages: ('moves' | 'memory' | 'tools')[] }
+export interface Credit { name: string; url: string; by?: string; license?: string; what: string; pages: ('moves' | 'memory' | 'tools' | 'design')[] }
 
 export const CREDITS: Credit[] = [
-  { name: 'mvc2-naomi-dc', url: 'https://github.com/gibletto/mvc2-naomi-dc', by: 'gibletto', license: 'AGPL-3.0', pages: ['moves', 'memory', 'tools'],
+  { name: 'mvc2-naomi-dc', url: 'https://github.com/gibletto/mvc2-naomi-dc', by: 'gibletto', license: 'AGPL-3.0', pages: ['moves', 'memory', 'tools', 'design'],
     what: 'A byte-matching decompilation of the NAOMI (arcade) version, whose code matches the Dreamcast one, with its docs/HOW_THE_GAME_WORKS.md. The patch generators read it for how the game\'s systems work before changing them (armor.py, dramatic.py, samurai_teleport.py, true_reversal.py, wall_jump.py, shadow_projectiles.py and others), and the patch notes\' facts are checked against it. The tools read it to work out what each move plays (move_sequences.py, move_list.py, anim_audit.py), the effects each move spawns and where (move_effects.py), how palettes and status colours are used, and the names of fields, structs, animation groups and special moves. Its Dreamcast build matches our 1ST_READ.BIN byte for byte: its symbols_dc.txt, pointers_dc.tsv, mvc2dc.sub, include/load.h and start-up code give the memory map its sections, modules, variable names, buffers, stacks and heap.' },
   { name: 'mvc2-skin-studio', url: 'https://github.com/t3chnicallyinclined/mvc2-skin-studio', by: 't3chnicallyinclined', license: 'MIT', pages: ['moves', 'memory', 'tools'],
     what: 'Worked out the LZSS compression of the sprite pixels and the sprite record layout first.' },
-  { name: 'PalMod', url: 'https://github.com/Preppy/PalMod', by: 'Preppy, with DrewDos, Magnetro and eidrian', license: 'BSD 3-Clause', pages: ['moves'],
+  { name: 'PalMod', url: 'https://github.com/Preppy/PalMod', by: 'Preppy, with DrewDos, Magnetro and eidrian', license: 'BSD 3-Clause', pages: ['moves', 'design'],
     what: 'Its MvC2 palette tables (mvc2_descs.h) name what every palette line is for: the body, and each projectile, effect and super palette. The names in the colours panel.' },
   { name: 'MvC2: Deconstructed', url: 'https://zachd.com/mvc2/', by: 'Preppy', pages: ['moves'],
     what: 'Notes on how the game\'s data is laid out, used to check the palette and animation findings.' },
-  { name: 'MvC2 attack and animation data', url: 'https://zachd.com/mvc2/data/anotak/', by: 'anotak, with Preppy, Insanius, mountainmanjed and contributors', pages: ['moves'],
+  { name: 'MvC2 attack and animation data', url: 'https://zachd.com/mvc2/data/anotak/', by: 'anotak, with Preppy, Insanius, mountainmanjed and contributors', pages: ['moves', 'design'],
     what: 'Per-character attack tables (damage, hit stop, element, reactions) and animation group lists read from the game data, used to check the move viewer\'s groups and hit data.' },
   { name: 'marvelous2', url: 'https://github.com/mountainmanjed/marvelous2', by: 'mountainmanjed', pages: ['moves', 'memory'],
     what: 'A labelled disassembly of the US Dreamcast build: the sprite and animation format and the draw order. Its memory/work.asm and pl_mem.asm add globals to the memory map (unlocks, game speed, the random number, the move entry tables).' },
@@ -31,12 +31,30 @@ export const CREDITS: Credit[] = [
     what: 'Move names, inputs and assist types, checked against the names and inputs the move list takes from the game\'s code. Only facts are used; the FAQ\'s text is the author\'s.' },
   { name: 'Marvel vs. Capcom 2 Move List and Guide', url: 'https://gamefaqs.gamespot.com/arcade/562932-marvel-vs-capcom-2/faqs/7603', by: 'Kao Megura', pages: ['moves'],
     what: 'The standard move-name reference, used to cross-check names.' },
-  { name: 'Marvel vs Capcom 2 on the SuperCombo wiki', url: 'https://wiki.supercombo.gg/w/Marvel_vs_Capcom_2/System', by: 'the SuperCombo community', license: 'CC BY-SA', pages: ['moves'],
+  { name: 'Marvel vs Capcom 2 on the SuperCombo wiki', url: 'https://wiki.supercombo.gg/w/Marvel_vs_Capcom_2/System', by: 'the SuperCombo community', license: 'CC BY-SA', pages: ['moves', 'design'],
     what: 'Glossary and frame-data conventions the move viewer\'s terms follow.' },
   { name: 'MvC2 Cheat Engine trainer', url: 'https://github.com/lord-yoshi/MvC2-CE-Trainer-Script', by: 'Lord_Yoshi', pages: ['moves'],
     what: 'A hitbox overlay and frame step for checking moves against the running game.' },
   { name: 'MvC2 Hitbox Viewer & Data Tool (Demul)', url: 'https://archive.supercombo.gg/t/mvc2-hitbox-viewer-data-tool-for-demul-0-7a310715/176626', by: 'Jesuszilla', pages: ['moves'],
     what: 'An early hitbox viewer; its notes that projectiles and sparks share one object list.' },
+  { name: 'Magnetro Presents: MvC2 Magneto Tech', url: 'https://hitboxarcade.com/blogs/hit-box/magnetro-presents-mvc2-magneto-tech', by: 'Magnetro (David Avila), on the Hit Box blog', pages: ['design'],
+    what: 'Magneto\'s cr.LK start-up, his instant overhead and high/low tricks, compared in the game mechanics page with the disc\'s frame data. His identity from ComboVid\'s interview, Five Questions with David "Magnetro" Avila (combovid.com/?p=4214).' },
+  { name: 'Marvel vs Capcom 2 Magneto FAQ v1.52', url: 'https://www.video-games-museum.com/en/faqs/Dreamcast/8171-Marvel-vs-Capcom-2-New-Age-of-Heroes.pdf', by: '3pwood', pages: ['design'],
+    what: 'Magneto\'s assist types, team hypers and crossover counters, checked against the code (it is right that β is the short Hyper Grav).' },
+  { name: 'Marvel vs Capcom 2 Advanced Strategies', url: 'https://www.video-games-museum.com/en/faqs/Dreamcast/8180-Marvel-vs-Capcom-2-New-Age-of-Heroes.pdf', by: 'Mazroth', pages: ['design'],
+    what: 'The normal-jump guard break and Magneto\'s "triangle jump", compared with the code.' },
+  { name: 'Marvel vs Capcom 2 FAQ, parts 42 to 44', url: 'https://www.ludo.guide/guide/marvel-vs-capcom-2-new-age-of-heroes/marvel-vs-capcom-2-new-age-of-heroes-part-42', by: 'ludo.guide', pages: ['design'],
+    what: 'Throw, tech and roll inputs, air dash types and DHC damage, compared with the code.' },
+  { name: 'The Fighting Game Glossary', url: 'https://glossary.infil.net/', by: 'Infil', pages: ['design'],
+    what: 'The general terms the game mechanics page uses: meaty, reversal, option select, shimmy, tri-jump.' },
+  { name: 'Playing to Win', url: 'https://www.sirlin.net/ptw', by: 'David Sirlin', pages: ['design'],
+    what: 'Yomi, the guessing game the wake-up interaction chart lays out.' },
+  { name: 'Option select explainers', url: 'https://www.youtube.com/watch?v=rBLpz369i7Q', by: 'Sea Leaf Dojo, and Ghetto Shampoo (youtube.com/watch?v=aHHoGHcgK9k)', pages: ['design'],
+    what: 'What an option select is, before the page lists the ones MvC2\'s code makes.' },
+  { name: 'Analysis: What Makes a Move Overpowered?', url: 'https://www.youtube.com/watch?v=uQnfm911Xoc', by: 'Core-A Gaming', pages: ['design'],
+    what: 'General analysis of what makes a move dominate.' },
+  { name: 'Magneto videos', url: 'https://www.youtube.com/watch?v=IWW2IkIsfGk', by: 'magnetro2k (MvC2 - Magneto Tutorial) and Romneto (tri-jump and unfly combos)', pages: ['design'],
+    what: 'Magneto\'s tri-jump, flight and unfly as played, for the movement section.' },
 ];
 
 /** the credits as cards */

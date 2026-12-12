@@ -3,7 +3,7 @@
 import { CREDITS, type Credit } from '../credits';
 import { SiteTitle, TITLE } from '../site';
 
-const USED: Record<Credit['pages'][number], string> = { moves: TITLE.moves, memory: TITLE.memory, tools: 'The patch tools' };
+const USED: Record<Credit['pages'][number], string> = { moves: TITLE.moves, memory: TITLE.memory, design: TITLE.design, tools: 'The patch tools' };
 
 export function App() {
   return <>
