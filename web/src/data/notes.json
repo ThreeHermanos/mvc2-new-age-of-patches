@@ -342,6 +342,14 @@
    "A new special move for Silver Samurai while his lightning element (Toki-Rai) is on: forward, down, down-forward + a kick. Like Spiral's teleport, he dissolves and forms again where the buttons you hold say, using animations from his Bushin move that the game never lets him do.",
    "Only while his lightning element is on (after Toki-Rai, quarter circle back + a punch, a hyper combo that costs a bar). Forward, down, down-forward + LK or HK, on the ground or in the air: once per normal jump, any number in a super jump, and a teleport that ends in the air gives the next one back. He dissolves upwards, is gone for a moment (he can't be hit or thrown then) and forms again where the buttons you're holding as he comes back say:\n\nHeld | Where\nnothing | over the opponent's head\nLP | above, to the opponent's left\nHP | above, to the opponent's right\nLK | level with the opponent, to their left\nHK | level with the opponent, to their right\n\nHe faces the opponent. The whole move takes about 44 frames, quicker than Spiral's teleport (65). Then he stands, or falls if he comes back in the air: hold left or right as he starts to fall to drift that way. It can be cancelled like any special (with Universal Cancel, say), but not into a hyper combo. Bushin is a hyper combo left in the game's data that it never lets him do, so its after-images have never been seen in play before.",
    "samurai_teleport"
+  ],
+  [
+   "sys",
+   "Testing",
+   "Quick Start (testing)",
+   "A testing convenience for checking patches in an emulator, not a gameplay change. The game boots straight into Training with both teams already chosen and both controllers playing: no logo, intro, title, menus or picking.",
+   "Give the six characters on the build command, three a side, point first:\nquick_start.p1=ryu+ken+akuma quick_start.p2=guile+charlie+dan\nAdd :b or :g to a character for its beta or gamma assist (alpha otherwise). Each character gets its LP colour; in a mirror match the game moves the second one to the next colour. The stage is random, as in Training.\n\nThe memory card check at power on still runs. Character select still appears for a few seconds, already filled in, because it loads the fight. The second controller plays side 2, as with the training menu's 2P: HUMAN. It only happens once: after quitting Training or a soft reset, the game is as usual. It brings Quicker Training with it. In a build with it, every character select and VS screen is shorter. Without the six characters the build stops and says what it needs.",
+   "quick_start"
   ]
  ],
  "basics": [
