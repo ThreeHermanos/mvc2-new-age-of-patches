@@ -5,21 +5,28 @@
 # after an air recovery: the 'unfly' bug). Unflying drops the character into
 # normal-jump state, where the allotment applies.
 #
-# Marker: +0x1D8. The normal-jump start (actions 2/3 init) sets it to 0; super
-# jumps count it 1..7; the main program only reads it during super jumps.
+# Marker: +0x1D8. The normal-jump start (0x8C053460) cleared it; it now sets it
+# to 0x11 (r3 there already holds 0x11, the allotment it stores at +0x1D6). Super
+# jumps count it 1..7; the main program only reads it during super jumps (its one
+# direct reader, 0x8C04FF88, is guarded by the super-jump flag +0x1FC).
 #  - Landing (0x8C052DAC) now also sets +0x1D8 = 7 ('landed since the jump').
-#  - Flight init (action 0x18, 0x8C0536C4) sets +0x1D6 = 0xFF only if +0x1D8 != 0,
-#    i.e. the flight did NOT begin in a normal-jump airtime (ground or super jump).
+#  - Flight init (action 0x18, 0x8C0536C4) sets +0x1D6 = 0xFF unless
+#    +0x1D8 & 0x1D8 is set: the normal-jump mark 0x11 (or Mayhem Flight's saved
+#    0x80 | allotment, tools/flight.py). Ground (7), super jumps (1..7) and the
+#    round's first flight (0, nobody has jumped yet) all refill. Before, the test
+#    was +0x1D8 != 0, so the round's first flight from the ground (0) got none.
 # Room: flight init's velocity zeroing uses integer stores through a base pointer
 # and spills into 0x8C0536F2 (the old action-0x19 init, an empty rts;nop, now
 # pointed at the identical 0x8C053A6C). Landing's velocity zeroing is compacted
 # the same way and its 'flag != 0 ? 1 : 0' branch pair became movt/add/neg.
 file /1ST_READ.BIN
+# normal-jump start: +0x1D8 = 0x11 (r3) instead of 0 (r13)
+8C053480  d4 0e -> 34 0e
 # action 0x19 init -> 8C053A6C (same rts;nop), frees 8C0536F2-F5
 8C14EAE0  f2 36 05 8c -> 6c 3a 05 8c
-# flight init: refill only if +1D8 != 0
+# flight init: refill unless +1D8 & 0x1D8 (tst r0,r3 with r0 = 0x1D8; bf/s)
 8C0536C4  a3 90 02 e3 00 e5 8d f4 34 04 db 70 54 04 01 70 -> a3 90 02 e3 34 04 00 e5 db 70 55 04 ff 70 54 04
-8C0536D4  54 04 fe 70 54 04 5c e0 47 f4 60 e0 47 f4 68 e0 -> 05 70 4c 03 38 23 02 8d fe 70 ff e3 34 04 43 61
+8C0536D4  54 04 fe 70 54 04 5c e0 47 f4 60 e0 47 f4 68 e0 -> 05 70 4c 03 08 23 02 8f fe 70 ff e3 34 04 43 61
 8C0536E4  47 f4 6c e0 4f d3 01 e6 47 f4 2b 43 1a e5 0b 00 -> 5c 71 50 11 51 11 53 11 54 11 4e d3 01 e6 2b 43
 8C0536F4  09 00 -> 1a e5
 # landing: also set +1D8 = 7
