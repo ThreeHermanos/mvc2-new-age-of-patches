@@ -1,11 +1,11 @@
 /* One feature's card: check it, read its summary, expand it across its row for the whole
    write-up and its settings. */
-import { BYID, G, O, R, V, X, sRow, type Item } from '../data';
+import { BYID, G, O, R, T, V, X, sRow, type Item } from '../data';
 import { useApp } from '../ctx';
 import { changed, toggle } from '../model';
 import { Cell, plain } from '../text';
 import { Roster, rosterCount } from './Roster';
-import { GenEditor, OptionsBar, SettingBar, VariantBar, genCount } from './RowParts';
+import { GenEditor, OptionsBar, SettingBar, TeamBar, VariantBar, genCount } from './RowParts';
 
 export type Where = 'hx' | 'fx';
 
@@ -60,6 +60,7 @@ export function Card({ it, open, onToggle }: { it: Item; open: boolean; onToggle
     {V[f] && <VariantBar f={f} />}
     {sRow(f).map(k => <SettingBar key={k} f={k} />)}
     {O[f] && open && <OptionsBar f={f} />}
+    {T[f] && (on || open) && <TeamBar f={f} />}
     {R[f] && (open ? <Roster f={f} /> : <div className="rbar"><span className="rcount">{rosterCount(f, s.rc[f], only)}</span></div>)}
     {G[f] && (open ? <GenEditor f={f} /> : <div className="rbar"><span className="gcount">{genCount(f, changed(s, f).length)}</span></div>)}
     <div className="ft"><XBtn it={it} open={open} where="fx" onToggle={tog} /></div>
