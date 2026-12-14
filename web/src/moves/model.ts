@@ -422,8 +422,11 @@ const dots = (v: [number, number]): [number, number] => [v[0] * 3 / 5, v[1] * 7 
 export interface FxLayer { e: Effect; name: string; kind: FxKind; placed: boolean; frames: Frame[]; starts: number[]; total: number; loops: boolean; at: number; pos: [number, number]; spd: [number, number]; pal: number; front: boolean;
   /** played from its timeline: each game frame from `at`, what it shows and where (dots), or null */
   seq?: ({ fr: Frame; x: number; y: number; sx?: number; sy?: number } | null)[] }
-/** a timeline played against the character's animations, for n frames: as pl_char.c steps them */
-export function playTimeline(C: CharData, tl: Timeline, n: number) {
+/** a timeline played against the character's animations, for n frames: as pl_char.c steps them.
+ *  openEnd: a timeline whose recording ended while the piece still showed keeps showing, its
+ *  animation stepping on (a round-long overlay, Magneto's cape, through a stance longer than the
+ *  recording) */
+export function playTimeline(C: CharData, tl: Timeline, n: number, openEnd = false) {
   const ops: [number, number[]][] = [];
   tl.e.forEach(ev => { if (ev.length === 2) { for (let k = 0; k < -ev[1]; k++) ops.push([ev[0] + k, []]); } else ops.push([ev[0], ev]); });
   let p = 0, fi = 0, ctr = 0, oi = 0;
@@ -437,11 +440,15 @@ export function playTimeline(C: CharData, tl: Timeline, n: number) {
   const step = () => { if (!p) return; ctr = (ctr - 1) & 0xff; for (let k = 0; !ctr && k < 256; k++) adv(); };
   const out: ({ fr: Frame; x: number; y: number; sx?: number; sy?: number } | null)[] = [];
   let zi = 0, zv = -1, si = 0, sx = 1, sy = 1;
+  const end = Math.max(0, ...ops.map(o => o[0] + 1), ...tl.v.map(r => r[1]));
+  const vis = tl.v.map(r => [r[0], r[1]]);
+  if (openEnd && vis.length && vis[vis.length - 1][1] >= end) vis[vis.length - 1][1] = Infinity;
   for (let f = 0; f < n; f++) {
     while (oi < ops.length && ops[oi][0] <= f) { const o = ops[oi++][1]; if (o.length) { set(o[1], o[2], o[3]); zv = -1; } else step(); }
+    if (openEnd && f >= end) step();
     while (tl.z && zi < tl.z.length && tl.z[zi][0] <= f) zv = tl.z[zi++][1];
     while (tl.s && si < tl.s.length && tl.s[si][0] <= f) { sx = tl.s[si][1]; sy = tl.s[si++][2]; }
-    const shown = tl.v.some(([a, b]) => f >= a && f < b);
+    const shown = vis.some(([a, b]) => f >= a && f < b);
     let fr = p ? cur() : null;
     if (!shown || !fr) { out.push(null); continue; }
     if (zv >= 0) fr = [fr[0], fr[1], fr[2].slice(0, 26) + zv.toString(16).padStart(2, '0') + fr[2].slice(28)] as Frame;
@@ -507,7 +514,7 @@ export function moveFx(C: CharData, frames: Frame[], starts: number[], total: nu
     // what the character's round-long effects show with this animation (his cape, his flames...)
     (window.MVC2_OVERLAYS?.[C.id] || []).forEach(o => {
       const tl = o.anims[pt.g + '/' + pt.i]; if (!tl) return;
-      const seq = playTimeline(C, tl, Math.max(0, len));
+      const seq = playTimeline(C, tl, Math.max(0, len), true);
       if (!seq.some(Boolean)) return;
       const e: Effect = { move: 'overlay', name: o.label || 'Overlay', player: [[pt.g, pt.i]], at: null, effect: o.effect,
         anims: tl.e.filter(x => x.length > 2).map(x => [x[1], x[2]] as [number, number]).filter((a, k, l) => l.findIndex(b => b[0] === a[0] && b[1] === a[1]) === k),

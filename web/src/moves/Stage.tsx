@@ -1,6 +1,7 @@
 /* The animation, drawn on a canvas from the character's sprite parts, with its boxes. */
 import { useEffect, useLayoutEffect, useMemo, useRef } from 'react';
-import { applyZoom, fbox, flickers, frameZoom, fxFrame, palFor, palHex, type CharData, type Col, type Edits, type Frame, type FxKind, type FxLayer, type Move } from './model';
+import { applyZoom, fbox, flickers, frameZoom, palFor, palHex, type CharData, type Col, type Edits, type Frame, type FxKind, type FxLayer, type Move } from './model';
+import { drawLayers, layersAt, partPainter } from './render';
 
 type View = { x0: number; y0: number; w: number; h: number; sc: number };
 
@@ -23,22 +24,8 @@ export function Stage({ C, pix, move, cur, col, boxes, showFx, edits, speed, pla
   /** each sprite part as a canvas in a palette, made when first drawn; a cell's palette is the
    *  chosen colour's line it names (palFor) */
   const parts = useMemo(() => {
-    const cache = new Map<number, HTMLCanvasElement>(), pals = new Map<number, number[][]>();
-    const colours = (i: number) => {
-      let c = pals.get(i); if (c) return c;
-      const p = palHex(C, edits, i); c = [];
-      for (let k = 0; k < 16; k++) { const h = p.substr(k * 3, 3); c.push([parseInt(h[0], 16) * 17, parseInt(h[1], 16) * 17, parseInt(h[2], 16) * 17, k ? 255 : 0]); }
-      pals.set(i, c); return c;
-    };
-    return (n: number, line = 0, odd = false) => {
-      const pi = palFor(C, col, line, odd), key = n * 2048 + pi;
-      let pc = cache.get(key); if (pc) return pc;
-      const cs = colours(pi);
-      const [off, w, h] = C.parts[n]; pc = document.createElement('canvas'); pc.width = w; pc.height = h;
-      const g = pc.getContext('2d')!, im = g.createImageData(w, h);
-      for (let k = 0; k < w * h; k++) { const q = off + k, b = pix[q >> 1], v = (q & 1) ? b >> 4 : b & 15; im.data.set(cs[v], k * 4); }
-      g.putImageData(im, 0, 0); cache.set(key, pc); return pc;
-    };
+    const pals = new Map<number, string>();
+    return partPainter(C, pix, (line, odd) => palFor(C, col, line, odd), i => { let h = pals.get(i); if (h == null) pals.set(i, h = palHex(C, edits, i)); return h; });
   }, [C, pix, col.colour, col.status, col.force, edits]);
   // the resize handler draws too: it reads the latest of these
   const odd = useRef(false);
@@ -52,25 +39,10 @@ export function Stage({ C, pix, move, cur, col, boxes, showFx, edits, speed, pla
     ctx.setTransform(v.sc, 0, 0, v.sc, -v.x0 * v.sc, -v.y0 * v.sc);
     ctx.fillStyle = '#2a2133'; ctx.fillRect(v.x0, 0, v.w, 1 / v.sc * 2);
     ctx.save(); ctx.scale(-1, 1); // the data faces left: turn it to face right
-    const sprite = (fr: Frame, ox = 0, oy = 0, add = 0, sx = 1, sy = 1) => {
-      const s = C.sprites[fr[1] & 0x7fff]; if (!s) return;
-      // the piece's size (its work's scale), then the frame's zoom record, which sizes, turns or
-      // mirrors the whole sprite about its position
-      ctx.save(); ctx.translate(ox, oy); if (sx !== 1 || sy !== 1) ctx.scale(sx, sy); applyZoom(ctx, frameZoom(C, fr));
-      // the game puts each part a little further back than the one before (sprite.c: spr.z +=
-      // 0.001, the nearer drawn over), so the first part is in front: draw them last to first
-      for (let k = s.length - 1; k >= 0; k--) { const [x, y, p, fl, line] = s[k];
-        const [, w, h] = C.parts[p]; const pc = parts(p, (line ?? 0) + add, odd.current);
-        ctx.save(); ctx.translate(x + (fl & 2 ? w : 0), y + (fl & 1 ? h : 0)); ctx.scale(fl & 2 ? -1 : 1, fl & 1 ? -1 : 1); ctx.drawImage(pc, 0, 0); ctx.restore();
-      }
-      ctx.restore();
-    };
-    // the move's effects at this game frame: behind the character, then the character, then in front
-    const t = move.starts[cur] ?? 0, fx = (move.fx || []).filter(L => L.placed && (L.kind === 'body' || showFx[L.kind])).map(L => ({ L, q: fxFrame(L, t) })).filter(x => x.q);
-    const put = ({ L, q }: (typeof fx)[number]) => sprite(q!.fr, -q!.x, -q!.y, L.pal, 'sx' in q! ? q.sx : 1, 'sy' in q! ? q.sy : 1);
-    fx.filter(x => !x.L.front).forEach(put);
-    sprite(f);
-    fx.filter(x => x.L.front).forEach(put);
+    // the move's layers at this game frame: behind the character, the character, in front
+    parts.odd = odd.current;
+    const t = move.starts[cur] ?? 0;
+    drawLayers(ctx, C, parts, layersAt(C, f, move.fx || [], t, { ...showFx, body: true }));
     if (boxes) {
       const b = fbox(C, f); ctx.lineWidth = 1 / v.sc * 1.5;
       const box = (n: number, c: string) => {
