@@ -1,0 +1,12 @@
+# Iceman's j.HK and down+j.HK hit with a medium reaction: 18 frames of hitstun
+# instead of 11.
+#
+# PLxx_DAT.BIN section 8 = hit records (28 bytes): byte 3 = damage_kind, the
+# strength in bits 4-6 (0x10 light, 0x20 medium, 0x30 heavy), which picks the
+# ground hit reaction (pl_dmg.c dm_char_set: 11, 18 or 24 frames of hitstun), the
+# blockstun (11, 14, 18) and the slide (30, 54, 78 dots). Most jumping HKs are
+# medium; these were light. Medium (0x20) gives 18 frames of hitstun, 14 of
+# blockstun and a medium's slide.
+file /PL09_DAT.BIN    # Iceman, section 8 at 0xf2c40
+000F2E1F  10 -> 20   # record 17 (j.HK) byte 3: strength 0x10 -> 0x20 (medium)
+000F2E3B  10 -> 20   # record 18 (down+j.HK) byte 3: strength 0x10 -> 0x20 (medium)

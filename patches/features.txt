@@ -27,6 +27,7 @@ tron_ring_assist: tron_ring_assist
 juggernaut_powerup_flash: juggernaut_powerup_flash
 cyclops_airthrow: cyclops_airthrow
 medium_stun: morrigan_jmp sonson_cmp strider_bison_smk
+heavy_stun: chun_li_hp_stun bone_wolverine_chp_stun ryu_jhk_stun iceman_jhk_stun
 cammy_kba: cammy_kba_three_hits cammy_kba_tall_hitbox
 colossus_superdive_recovery: colossus_superdive_recovery
 damage_taken_cap: damage_taken_cap

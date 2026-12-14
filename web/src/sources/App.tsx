@@ -10,7 +10,11 @@ export function App() {
     <header>
       <SiteTitle current="sources">Sources</SiteTitle>
       <p className="sub">Most of this project is its own work: disassembling 1ST_READ.BIN and the character code, recording RAM
-        from Flycast (<code>tools/framerec.py</code>) and testing patches. These outside projects and pages filled in a lot,
+        from Flycast (<code>tools/framerec.py</code>), and testing patches in Flycast (<code>tests/autotest/test_hp_stun.py</code>
+        hits and blocks every character's s.HP, c.HP and s.HK on Ryu and jumps in on him, measures his hitstun, blockstun and
+        the advantage against the hit records' figures from <code>tools/hit_data.py</code>, and plays the follow-ups after them;
+        <code>test_heavy_stun_loops.py</code> checks that a sped-up c.HP or s.HP doesn't loop into itself).
+        These outside projects and pages filled in a lot,
         and are credited here. The descriptions are our own.</p>
     </header>
     <main>
