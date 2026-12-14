@@ -6,8 +6,10 @@ them there), else straight from the player's disc in rom/, so a player's build
 needs nothing but the disc.
 
 ROOT is the folder that holds rom/, patches/, build/ and mods/: the repository
-when run with Python, the executable's folder in the release (mvc2.exe).
-Standard library only, like mvc2.py.
+when run with Python, the executable's folder in the release (mvc2-nap.exe).
+The disc is rom/'s, named as Redump names it (TRACK_NAMES), unless use_disc()
+points at a .cue somewhere else (the patcher window does). Standard library
+only, like mvc2.py.
 """
 import sys
 from pathlib import Path
@@ -16,12 +18,47 @@ FROZEN = getattr(sys, 'frozen', False)
 ROOT = Path(sys.executable).resolve().parent if FROZEN else Path(__file__).resolve().parent.parent
 NAME = 'Marvel vs. Capcom 2 (USA)'
 ROM = ROOT / 'rom'                        # the player's own disc dump (not in git)
-TRACKS = [ROM / f'{NAME} (Track {i}).bin' for i in (1, 2, 3)]
+TRACK_NAMES = [f'{NAME} (Track {i}).bin' for i in (1, 2, 3)]   # Redump's names
+TRACKS = [ROM / n for n in TRACK_NAMES]
 GAME = ROOT / 'game'                      # files extracted from the disc (not in git)
 PATCHES = ROOT / 'patches'
 
 _disc = None
 _cache = {}
+
+
+class DiscError(Exception):
+    pass
+
+
+def cue_tracks(cue):
+    """The track files a .cue lists, in order. Raises DiscError if it isn't a
+    .cue of three tracks (the Redump dump of the game)."""
+    cue = Path(cue)
+    if cue.suffix.lower() != '.cue':
+        raise DiscError(f'{cue.name}: the disc is chosen by its .cue file (a Redump dump: '
+                        'one .cue and three .bin tracks).'
+                        + (' .gdi, .cdi and .chd images are not supported.'
+                           if cue.suffix.lower() in ('.gdi', '.cdi', '.chd') else ''))
+    try:
+        text = cue.read_text(encoding='utf-8', errors='replace')
+    except OSError as e:
+        raise DiscError(f'{cue.name}: can\'t be read ({e.strerror})')
+    names = [line.split('"')[1] for line in text.splitlines()
+             if line.strip().upper().startswith('FILE') and line.count('"') >= 2]
+    if len(names) != 3:
+        raise DiscError(f'{cue.name} lists {len(names)} track file(s); the Redump dump of '
+                        f'{NAME} has 3')
+    return [cue.parent / n for n in names]
+
+
+def use_disc(cue):
+    """Read the disc from the tracks this .cue lists, wherever they are."""
+    global ROM, TRACKS, _disc
+    TRACKS = cue_tracks(cue)
+    ROM = Path(cue).parent
+    _disc = None
+    _cache.clear()
 
 
 def read(name):

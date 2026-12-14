@@ -138,8 +138,8 @@ export const oOn = (s: Sel, f: string, id: string) => s.ov[f].has(id) !== oInv(f
 const oIds = (s: Sel, f: string) => O[f] ? O[f].map(o => o[0]).filter(id => s.ov[f].has(id)) : [];
 const sIds = (s: Sel, f: string) => s.sv[f] !== S[f].default ? [`${S[f].feature}.${S[f].key}=${s.sv[f]}`] : [];
 
-/** the command runs the patcher program (the release's mvc2.exe / mvc2) or the Python script */
-export const RUNNERS = { exe: './mvc2', py: 'python tools/mvc2.py' } as const;
+/** the command runs the patcher program (the release's mvc2-nap.exe / mvc2-nap: pasted into its window, or run in a terminal) or the Python script */
+export const RUNNERS = { exe: './mvc2-nap', py: 'python tools/mvc2.py' } as const;
 export type Runner = keyof typeof RUNNERS;
 
 export const command = (s: Sel, runner: Runner): string => {

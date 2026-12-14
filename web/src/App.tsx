@@ -146,12 +146,15 @@ export function App() {
         <div className="runner" role="radiogroup" aria-label="Run with"><span>Run with:</span>
           {(Object.keys(RUNNERS) as Runner[]).map(r => <label key={r}>
             <input type="radio" name="runner" value={r} checked={runner === r} onChange={() => { setRunner(r); store.set(SKEY.runner, r); }} />
-            <span>{r === 'exe' ? <>Patcher program (<code>mvc2</code>)</> : <>Python (<code>tools/mvc2.py</code>)</>}</span>
+            <span>{r === 'exe' ? <>Patcher program (<code>mvc2-nap</code>)</> : <>Python (<code>tools/mvc2.py</code>)</>}</span>
           </label>)}
           <button type="button" className="iconbtn" aria-controls="cmdpanel" title="Hide the command" aria-label="Hide the command"
             onClick={() => { setCmdOpen(false); document.getElementById('genbtn')?.focus(); }}>&times;</button>
         </div>
         <div className="cmdrow"><code id="cmd">{cmd}</code><button type="button" className="btn" id="copybtn" onClick={copy}>{copyNote}</button></div>
+        <p className="cmdhint">{runner === 'exe'
+          ? <>Double-click <code>mvc2-nap.exe</code>, locate your disc, paste this into its window and press PATCH!. It also runs in a terminal in the patcher's folder.</>
+          : <>Run this in a terminal in the repository folder.</>}</p>
       </div>
     </nav>
 

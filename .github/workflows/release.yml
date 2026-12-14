@@ -43,9 +43,9 @@ jobs:
         shell: bash
         run: |
           dir=$(find dist -mindepth 1 -maxdepth 1 -type d -name 'mvc2-new-age-of-patches-*')
-          "$dir/mvc2" features | tail -n 1
+          "$dir/mvc2-nap" features | tail -n 1
           # without a disc, check must stop with the plain explanation
-          out=$("$dir/mvc2" check 2>&1) && { echo "check ran without a disc"; exit 1; }
+          out=$("$dir/mvc2-nap" check 2>&1) && { echo "check ran without a disc"; exit 1; }
           echo "$out" | head -n 1
           echo "$out" | grep -q 'The original disc is needed'
       - uses: actions/upload-artifact@v4

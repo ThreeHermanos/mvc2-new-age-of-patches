@@ -30,6 +30,8 @@ button,input,select{font:inherit;color:inherit}
 .cmdrow{display:flex;gap:8px;align-items:stretch}
 .cmdrow code{flex:1;font:14px/1.5 ui-monospace,Consolas,monospace;background:#0b080d;border:1px solid var(--line);border-radius:8px;padding:10px 12px;overflow-wrap:anywhere;user-select:all}
 .cmdrow .btn{border-radius:8px}
+.cmdhint{margin:8px 0 0;color:var(--dim);font-size:13px}
+.cmdhint code{font:12px ui-monospace,Consolas,monospace;color:var(--ink)}
 .runner{display:flex;flex-wrap:wrap;align-items:center;gap:4px 16px;margin:0 0 8px;color:var(--dim);font-size:13px}
 .runner label{display:inline-flex;gap:6px;align-items:center;color:var(--ink);cursor:pointer}
 .runner .iconbtn{margin-left:auto;width:28px;height:28px;font-size:18px;line-height:1}
