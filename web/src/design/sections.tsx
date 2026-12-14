@@ -149,16 +149,55 @@ export const SECTIONS: Section[] = [
         play="There are no left/right unblockables from an assist: a true unblockable needs a high and a low at once. A cross-up works only by turning the defender's back around (the 14-dot rule above)." />
       <Spec name="Blockstun and hitstun" trigger="A blocked hit sets guard_timer; a hit plays the reaction animation for its strength."
         numbers={<ul><li>Blockstun: the record's byte 0x14 if set; otherwise light normals 11, mediums 14, heavies and every special or hyper 18.</li>
-          <li>Hitstun on the ground: 11, 18 or 24 frames (light, medium, heavy), the same for Ryu and Magneto.</li>
+          <li>Hitstun on the ground (reaction 0: the low 5 bits of the record's byte 1) is the victim's own reaction animation in
+            group 13, 11, 18 or 24 frames (light, medium, heavy), the same for every character. Byte 3's strength (0x70) picks it:
+            dm_char_set adds 1 for 0x20 and 2 for 0x30, and nothing for any other value, so a strength of 0x40 plays the light
+            reaction while the blockstun stays 18 and the slide takes the longest table (Pushback below). Chun-Li's s.HP and c.HP and
+            Wolverine's and Bone Wolverine's c.HP carry 0x40: Ryu can't act for 11 frames after their hit stop, against 24 after every
+            other single-hit s.HP and c.HP that keeps him on the ground (measured, every character on Ryu; <Tool f="tools/hit_data.py">hit_data.py</Tool> reads them).</li>
+          <li>Other heavy buttons with a lighter strength, single hits that keep the victim on the ground: Thanos's s.HK is
+            medium (18 frames, −18 on hit); Ryu's j.HK with up held is light (11), where Ken's is heavy (24) and Akuma's medium;
+            Iceman's j.HK and ↓+j.HK and Marrow's j.HK are light; Ryu's →+s.HK is light where Akuma's, the same animation, is
+            medium. Most j.HP and j.HK are medium (18). Measured on Ryu for Thanos, the jump kicks of Ryu, Ken, Akuma and
+            Iceman.</li>
+          <li>Ryu's, Ken's and Akuma's j.HK is two moves (jump_kick in s_pl00.c, s_pl27.c, s_pl1e.c): with up held at the press,
+            in any jump (up-forward too), the common record 17; otherwise their own record, medium for all three. Ryu's record
+            17 is light (0x10, a value the reaction code knows), byte for byte the record Iceman, Anakaris, SonSon and Amingo use
+            (Amingo's and SonSon's damage aside); Jill, Ruby Heart, Cable, Sabretooth and Spiral have it with 0x30. On Ryu,
+            from an up-forward jump-in: 11 frames of hitstun (12 crouching), −1 hit low and +3 hit high, so a c.LK combos only
+            after a high hit and an s.HP or Hadouken never; the same jump-in without up is medium (18, +5 and +10), and c.LK and
+            s.HP combo after it, a Hadouken after a high hit. Iceman's light kicks leave him +3 (+4 on a crouching Ryu): c.LK
+            and s.HP still combo, Ice Beam doesn't (it doesn't after a medium jump-in either) (measured).</li>
+          <li>Reaction 1 knocks the victim into the air instead (Wolverine's s.HP and many others): he can act once byte 6's frames
+            (24 for most) have run and he is falling, by recovering in the air.</li>
           <li>Both start after the hit stop. Landing in air blockstun gives 8 frames of automatic guard.</li></ul>}
-        code={<><Code f="src/pl_dmg.c" l="527-555" fn="guard_char_set" />, <Code f="src/pl_main.c" l="924-966" fn="act_guard_hold" /></>}
+        code={<><Code f="src/pl_dmg.c" l="527-555" fn="guard_char_set" />, <Code f="src/pl_dmg.c" l="1568-1592" fn="dm_char_set" />, <Code f="src/pl_dm.c" l="298-345" fn="dm_buttobi_fly" />, <Code f="src/pl_main.c" l="924-966" fn="act_guard_hold" /></>}
         play={<>Advantage on block = blockstun − the frames the attacker has left after contact. Magneto's cr.LK blocked on its first
-          active frame: 11 − 12 = −1; on its last, +2.</>}
-        note={<>This project's medium_stun (<Tool f="patches/strider_bison_smk.patch">strider_bison_smk</Tool> and two more patches) makes four normals the data marks light into mediums.</>} />
+          active frame: 11 − 12 = −1; on its last, +2.
+          The light reaction on a heavy costs a combo. Ryu's s.HP is +6 on hit and combos into his Hadouken, Tatsumaki, Shoryuken and
+          Shinkuu Hadouken. Chun-Li's s.HP is −9 on hit (−2 blocked) and slides Ryu 90 dots in its 11 frames: cancelled into Kikou
+          Ken or Sen'en Shuu it doesn't combo, and Tenshoukyaku and Hazan Tenshoukyaku miss; Hyakuretsukyaku, Kikoushou,
+          Senretsukyaku and the chain into her ↘+HK launcher still combo. Wolverine's c.HP is −4 on hit and +3 blocked; Tornado
+          Claw, Berserker Barrage and his hypers still combo after it, Berserker Slash doesn't (measured, each cancelled in the hit stop).</>}
+        note={<>This project's medium_stun (<Tool f="patches/strider_bison_smk.patch">strider_bison_smk</Tool> and two more patches) makes four normals the data marks light into mediums.
+          Its heavy_stun (<Tool f="patches/chun_li_hp_stun.patch">chun_li_hp_stun</Tool>, <Tool f="patches/bone_wolverine_chp_stun.patch">bone_wolverine_chp_stun</Tool>)
+          gives Chun-Li's s.HP and c.HP and Bone Wolverine's c.HP 0x30: 24 frames of hitstun, Chun-Li's +4 on hit and Bone
+          Wolverine's +9, with the blockstun still 18 and a heavy's slide (78 dots). Her s.HP then combos into Kikou Ken and
+          Tenshoukyaku, and his c.HP links into his s.LK and s.HP (measured); Sen'en Shuu still doesn't combo. Wolverine's c.HP keeps 0x40: sped up (his Berserker Charge, or
+          Speed-Up for anyone), a normal's routine runs twice a frame (<Code f="src/pl_main.c" l="1121-1131" fn="act_nml_atck" />),
+          so a heavy c.HP links into itself, its step forward matching the push back, until the speed-up ends: 19 or 20 hits
+          on Zangief and Roll, midscreen and in the corner (measured; <code>tests/autotest/test_heavy_stun_loops.py</code>).
+          Bone Wolverine has no speed-up in the game; with Marvelous Mayhem's Speed-Up his heavy c.HP loops the same way. A
+          sped-up Chun-Li's s.HP and c.HP land twice at most. It also gives Ryu's up-held j.HK and
+          Iceman's j.HK and ↓+j.HK 0x20 (<Tool f="patches/ryu_jhk_stun.patch">ryu_jhk_stun</Tool>, <Tool f="patches/iceman_jhk_stun.patch">iceman_jhk_stun</Tool>):
+          18 frames of hitstun, Ryu's up-forward jump-in +6 hit low and +10 high, Iceman's +10, and Ryu's s.HP and Hadouken
+          combo after it (measured).</>} />
       <Spec name="Pushback" trigger="A ground hit or block slides the defender back by a step table."
         numbers={<table className="grid"><thead><tr><th>Strength</th><th>Distance</th><th>Frames</th></tr></thead><tbody>
           <tr><td>Light</td><td className="num">30 dots</td><td className="num">11</td></tr><tr><td>Medium</td><td className="num">54 dots</td><td className="num">16</td></tr>
-          <tr><td>Heavy</td><td className="num">78 dots</td><td className="num">20</td></tr></tbody></table>}
+          <tr><td>Heavy</td><td className="num">78 dots</td><td className="num">20</td></tr>
+          <tr><td>0x40 (Chun-Li's s.HP and c.HP, Wolverine's c.HP, Hulk)</td><td className="num">110 dots (90 on a hit: the slide stops with the 11-frame reaction)</td><td className="num">20</td></tr>
+          <tr><td>0x08 set, any strength</td><td className="num">68 dots</td><td className="num">12</td></tr></tbody></table>}
         code={<><Code f="src/pl_dmg.c" l="699-720" fn="guard_back_set" />, <Code f="src/pl_dmg.c" l="872-912" fn="dm_back_move" /></>}
         play="In the corner the attacker is pushed back instead (unless the record has NO_ZU), on hit and on block." />
       <h3 id="hits-damage">Damage</h3>

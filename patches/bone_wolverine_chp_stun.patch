@@ -1,0 +1,15 @@
+# Bone Wolverine's c.HP hits with a heavy reaction: 24 frames of hitstun instead of 11.
+#
+# PLxx_DAT.BIN section 8 = hit records (28 bytes): byte 3 = damage_kind, the
+# strength in bits 4-6 (0x10 light, 0x20 medium, 0x30 heavy; 0x80 the lower-body
+# reaction). This had strength 0x40, which the hit reaction code (pl_dmg.c
+# dm_char_set) doesn't know: it played the light reaction, 11 frames of hitstun,
+# while the blockstun was a heavy's 18 and the slide the longest table's. Heavy
+# (0x30) gives the heavy reaction, 24 frames, with a heavy's slide.
+#
+# Wolverine's c.HP (PL07_DAT.BIN record 8) has the same 0x40 and keeps it: in his
+# Berserker Charge a sped-up c.HP recovers in about half the time, and with 24
+# frames of hitstun it links into itself, its step forward matching the push back,
+# until the speed-up ends (measured). Bone Wolverine has no speed-up in the game.
+file /PL39_DAT.BIN    # Bone Wolverine, section 8 at 0x107600
+001076E3  c0 -> b0   # record 8 (c.HP) byte 3: strength 0x40 -> 0x30 (heavy)

@@ -1,0 +1,11 @@
+# Chun-Li's s.HP and c.HP hit with a heavy reaction: 24 frames of hitstun instead of 11.
+#
+# PLxx_DAT.BIN section 8 = hit records (28 bytes): byte 3 = damage_kind, the
+# strength in bits 4-6 (0x10 light, 0x20 medium, 0x30 heavy; 0x80 the lower-body
+# reaction). These had strength 0x40, which the hit reaction code (pl_dmg.c
+# dm_char_set) doesn't know: it played the light reaction, 11 frames of hitstun,
+# while the blockstun was a heavy's 18 and the slide the longest table's. Heavy
+# (0x30) gives the heavy reaction, 24 frames, with a heavy's slide.
+file /PL1B_DAT.BIN    # Chun-Li, section 8 at 0x86fc0
+00086FFB  40 -> 30   # record 2 (s.HP) byte 3: strength 0x40 -> 0x30 (heavy)
+000870A3  c0 -> b0   # record 8 (c.HP) byte 3: strength 0x40 -> 0x30 (heavy)
