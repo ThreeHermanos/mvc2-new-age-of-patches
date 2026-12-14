@@ -53,6 +53,9 @@ patches/quick_training.patch
 patches/quick_start.patch
 patches/samurai_teleport.patch
 patches/variable_cross.patch
+patches/dan_air_buraiken.patch
+patches/chun_li_shichisei.patch
+patches/haru_sfa3.patch
 patches/shadow_projectiles.patch
 patches/short_jump.patch
 patches/speed_up.patch
