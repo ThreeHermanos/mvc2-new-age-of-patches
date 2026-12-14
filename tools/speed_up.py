@@ -19,7 +19,9 @@ down, down-back + LK+HK instead; so do characters who get flight from Flight
 
 Wolverine (who has the move) and Spiral (whose Speed Dance uses the same timers)
 are not eligible. Bone Wolverine is: he has no speed-up a player can use (the game
-only counts him among the speed-up characters for meter, below). Abyss is not selectable. Rogue is: her stolen
+only counts him among the speed-up characters for meter, below). On the ground his speed-up
+starts his own Berserker Charge, a complete hyper combo the game never lets him do
+(step 5): Wolverine's pose and claw thrust, then the same speed-up. Abyss is not selectable. Rogue is: her stolen
 Wolverine speed-up sets the same timer.
 
 How it works (1ST_READ.BIN; the new code, the table and the reader state are
@@ -88,6 +90,35 @@ pieces the build places in free space, tools/caves.py):
     sped-up path), so a character sped up by Speed-Up is treated as Wolverine
     is. Being hit still gains meter (0x8C056F80 calls the gain past
     the test), as for Wolverine.
+ 5. Bone Wolverine's Berserker Charge. His file (S_PL39A.BIN, special 7,
+    sp_charge: sp_atck_jmp[7] 0x8CE33BF4; init 0x8CE33C06, wait 0x8CE33C86, end
+    0x8CE33D4E) holds the adamantium Wolverine's Berserker Charge (S_PL07A.BIN
+    0x8CE33D00) byte for byte, but nothing sets the move: its command (down,
+    down-forward, forward + kick) is never checked. The one difference: his
+    calls the hyper start 0x8C050834 (pl_hyper_start), Wolverine's the flash
+    0x8C050962 (pl_hyper_flash). pl_hyper_start also opens the window for a
+    delayed hyper combo (delay_flag +0x3F9 = 0xFF; the move keeps delay_timer
+    +0x3F8 at 2 to its end): pl_delay_hyper_ck 0x8C053D20 runs the partner's
+    hyper command checks on the point's input, so the partner can come in with
+    a hyper combo of their own (Wolverine's Berserker Barrage X, down,
+    down-forward, forward + LP+HP: the point tags out, action 28). Wolverine's
+    opens no such window. The hyper background is the chain's count. When
+    Bone Wolverine (id BONE) is on the ground (+0x1F9 != 2), `speed_up.go`
+    sets the move up as his Weapon X command check does: routine_1 to 3 (+5,
+    +6, +7) = 0, pl_sp_type +0x1E9 = 7, act_st_set(N_SUPER), and returns.
+    sp_charge then does the rest. It stands him on the ground, sets the attack
+    record 0x60, adds the side's hyper count, and plays animation 22/14
+    (39 frames, 2 with attack boxes). On the animation's first mark comes the
+    hyper start: a bar, the flash at FLASH_AT, the darkening. On the second
+    mark come +0x200 = 1, +0x3EA = 480 and the glow. charge_end would then
+    start the charge effect pls07_00 type 7 (his group 27 entries 5 then 6)
+    while the mark is still there, but it calls pl_char_move first, and the
+    marked cel shows for one frame, so the effect never starts: no pls07_00
+    object exists during the move, his or Wolverine's (measured in Flycast,
+    tests/autotest/test_bonerine_charge.py). At the animation's end he stands
+    (pl_stand_ret). The freeze is a hyper's own
+    (action 29), so neither the freeze count nor the pause option applies. In
+    the air he gets the speed-up above, as everyone does.
 """
 import struct
 import sys
@@ -188,6 +219,12 @@ HITSTOP = 0x1A0                # freeze frames: the frame routine skips the acti
 LEVEL_PTR = 0x40C              # character's pointer to their side's meter level (bars)
 SPED, TIMER = 0x200, 0x3EA     # sped-up flag, speed-up timer (u16)
 DURATION = 480                 # frames: Wolverine's
+# Bone Wolverine's own Berserker Charge (docstring 5)
+BONE = 0x39                    # character id
+BONE_CHARGE = 7                # pl_sp_type of sp_charge (S_PL39A.BIN sp_atck_jmp[7], 0x8CE33BF4)
+SP_TYPE = 0x1E9                # pl_sp_type
+ACT_ST_SET = 0x8C0530D8        # act_st_set (r4 char, r5 action)
+N_SUPER = 29                   # action: hyper combo
 # actions a speed-up may start from (bit per action id, all below 32)
 ALLOWED = [0, 1, 2, 3, 4, 5, 6, 0x0A, 0x0D, 0x0E, 0x14, 0x18, 0x1A]
 MASK = sum(1 << x for x in ALLOWED)
@@ -433,8 +470,31 @@ def code_start():
 
 
 def code_go():
-    """Started (r14 = character; r14 and pr pushed): freeze, then the speed-up."""
+    """Started (r14 = character; r14 and pr pushed): freeze, then the speed-up.
+    Bone Wolverine on the ground starts his own Berserker Charge instead (docstring 5)."""
     a = Asm(0x8C000000)
+    a.w(0x84E1)                # mov.b @(1,r14),r0     character id
+    a.w(0x8800 | BONE)         # cmp/eq #BONE,r0
+    a.bf('plain')
+    a.movw(0, 'K1F9')          # mov.w 0x1F9,r0
+    a.w(0x00EC)                # mov.b @(r0,r14),r0    stance
+    a.w(0x8800 | AIRBORNE)     # cmp/eq #2,r0
+    a.bt('plain')              # in the air: the speed-up as everyone's
+    a.w(0xE000)                # mov #0,r0
+    a.w(0x80E5)                # mov.b r0,@(5,r14)     routine_1 = PL_NORM
+    a.w(0x80E6)                # mov.b r0,@(6,r14)     routine_2
+    a.w(0x80E7)                # mov.b r0,@(7,r14)     routine_3
+    a.movw(0, 'K1E9')          # mov.w 0x1E9,r0
+    a.w(0xE100 | BONE_CHARGE)  # mov #7,r1
+    a.w(0x0E14)                # mov.b r1,@(r0,r14)    pl_sp_type: sp_charge
+    a.movl(1, 'ACTST')         # mov.l act_st_set,r1
+    a.w(0x64E3)                # mov r14,r4
+    a.w(0x410B)                # jsr @r1               a hyper combo, as his Weapon X
+    a.w(0xE500 | N_SUPER)      #  mov #29,r5
+    a.w(0x4F26)                # lds.l @r15+,pr
+    a.w(0x000B)                # rts                   no move checks this frame
+    a.w(0x6EF6)                #  mov.l @r15+,r14
+    a.label('plain')
     mova(a, 'FLASHAT')         # mova FLASHAT,r0
     a.w(0x6503)                # mov r0,r5             flash offset
     a.w(0xE601)                # mov #1,r6             one bar
@@ -469,6 +529,9 @@ def code_go():
     a.long('FLASHAT', flt(FLASH_AT[0]))
     a.long('FLASHAT1', flt(FLASH_AT[1]))
     a.long('GLOW', GLOW)
+    a.word('K1F9', AIR_STATE)
+    a.word('K1E9', SP_TYPE)
+    a.long('ACTST', ACT_ST_SET)
     out = a.build()
     return out, a.relocs
 
