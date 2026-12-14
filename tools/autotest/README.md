@@ -299,6 +299,25 @@ def _(s):
     s.check('hit', lambda r: r.ge(len(r.drops('w', 'hp')), 1, 'hits'))
 ```
 
+- **Inputs.** `s.p1` / `s.p2` are the pads. Directions are numpad (6 = forward,
+  4 = back), relative to facing:
+  - `seq([(dir, [buttons], vblanks), ...])` plays a sequence.
+  - `motion('236', 'LP')` plays a command.
+  - `press(...)`, `jump()` and `dash()` are shorthands.
+  - `hold(d, *buttons)` holds until `release()`. 6 and 4 stay as the point faced
+    when the hold began, even after the other side crosses over. This is on
+    purpose: it tests what a fixed direction does against a cross-up.
+  - `hold(d, *buttons, track=True)` reads both points' x on every frame instead:
+    6 is toward the other point and 4 away from it, switching the frame they
+    cross.
+  - `guard('crouch' | 'stand', track=True)` guards as a player would: ↙ or ←,
+    away from the opponent, so a cross-over is blocked (`track=False` is a plain
+    `hold(1)` or `hold(4)`).
+  - A `seq` that runs while a tracked hold is on uses its own directions, set by
+    facing.
+  - Measured on Akuma's walk-in throw against Ryu's forward jump: Ryu lands
+    behind Akuma and walks in with cr.LK. A plain held ↙ is hit; a tracked one
+    blocks it.
 - **Characters.** `s.pt[side]` is a side's current point; `s.c[slot]` is a fixed
   character struct (slot = member × 2 + side). Their fields come from
   `dsl.FIELDS` (`health`, `act`, `x`, `y`, `stun`, `fly` ...), or use
@@ -355,7 +374,10 @@ def _(s):
     - `approach` is none, `{'kind': 'dash', 'seq', 'frames', 'dist'}` (its inputs,
       the frames from its first input to the move's first press, the distance it
       covers by then), or `{'kind': 'walk', 'speed', 'timeout'}`. A walk holds
-      forward until the move reaches, then plays the move.
+      toward the other point (tracked, as `hold(track=True)`) until the move
+      reaches, then plays the move. A point that has just landed over the other
+      side still faces the old way for a few frames, so forward as faced would
+      walk it away.
   - **The runner reads**, on that frame:
     - the distance;
     - whether the other side is guarding (action 0x12) and its stance (`+0x1F9`:

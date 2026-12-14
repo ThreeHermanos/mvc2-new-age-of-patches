@@ -14,7 +14,7 @@
 --   tests = { {name = 'x', steps = {...}}, ... },
 -- }
 -- Steps (op = ...): wait n | wait_game n | until cond timeout [label] |
---   hold port dir btn | release port | seq port {{d, b, n}...} |
+--   hold port dir btn [track] | release port | seq port {{d, b, n}...} |
 --   pick port cond label yes-seq no-seq |
 --   poke addr size value | pin addr size value | unpin addr |
 --   snap name {{key, expr}...} | watch name {{key, expr}...} | unwatch name |
@@ -96,19 +96,33 @@ local function dir_bits(port, d, right)
   return m
 end
 
+-- A tracked hold (hold ... track): forward and back are toward and away from the
+-- other side's point as it stands on this frame, not as this side faces, so a held
+-- guard switches sides the frame the points cross over. Equal x keeps the last side.
+local function toward_right(p, st)
+  local me, op = PT(p - 1), PT(2 - p)
+  if me ~= 0 and op ~= 0 then
+    local dx = f32(op + 0x34) - f32(me + 0x34)
+    if dx > 0 then st.track_right = true elseif dx < 0 then st.track_right = false end
+  end
+  if st.track_right == nil then st.track_right = facing_right(p) end
+  return st.track_right
+end
+
 local function apply_inputs()
   for p = 1, 2 do
     local st = ports[p]
     local d, btn = st.dir, {}
     for _, b in ipairs(st.btn) do btn[#btn + 1] = b end
-    local right = st.right
+    local right, seq_dir = st.right, false
     if st.seq then
       local e = st.seq[st.si]
       if e then
-        if e.d and e.d ~= 5 then d = e.d end
+        if e.d and e.d ~= 5 then d, seq_dir = e.d, true end
         for _, b in ipairs(e.b or {}) do btn[#btn + 1] = b end
       end
     end
+    if st.track and not seq_dir then right = toward_right(p, st) end
     if right == nil then right = facing_right(p) end
     local mask, axes = dir_bits(p, d, right), {}
     for _, name in ipairs(btn) do
@@ -116,6 +130,9 @@ local function apply_inputs()
       if not m then error('unknown button ' .. name) end
       if m.btn then mask = mask | m.btn end
       if m.axis then axes[m.axis] = true end
+    end
+    if st.seq and st.seq[st.si] and st.seq[st.si].raw then
+      mask = st.seq[st.si].raw          -- a recorded pad: Flycast's own button bits, as pressed
     end
     local off = st.pressed & ~mask
     if off ~= 0 then input.releaseButtons(p, off) end
@@ -144,7 +161,7 @@ end
 local function clear_inputs()
   for p = 1, 2 do
     local st = ports[p]
-    st.dir, st.btn, st.seq, st.right = 5, {}, nil, nil
+    st.dir, st.btn, st.seq, st.right, st.track, st.track_right = 5, {}, nil, nil, nil, nil
   end
 end
 
@@ -202,8 +219,12 @@ function ops.hold(s)
   local st = ports[s.port]
   st.dir, st.btn = s.dir or 5, s.btn or {}
   if s.dir and s.dir ~= 5 then st.right = facing_right(s.port) else st.right = nil end
+  st.track, st.track_right = s.track or nil, nil
 end
-function ops.release(s) local st = ports[s.port]; st.dir, st.btn, st.right = 5, {}, nil end
+function ops.release(s)
+  local st = ports[s.port]
+  st.dir, st.btn, st.right, st.track, st.track_right = 5, {}, nil, nil, nil
+end
 function ops.seq(s)
   local st = ports[s.port]
   st.right = facing_right(s.port)
@@ -461,15 +482,17 @@ function ops.punish(s)
                                 best.approach and (' after a ' .. best.approach.kind) or '', table.concat(why, '; ')))
   local seq, ap = {}, best.approach
   if ap and ap.kind == 'walk' then
-    -- closed loop: forward until the move reaches (or the walk's time is up), then the move
+    -- closed loop: toward the other point until the move reaches (or the walk's time is up),
+    -- then the move. Tracked: a point that has just landed over the other side still faces
+    -- the old way for a few frames, and "forward" as faced walks him away.
     local st = ports[s.port]
-    st.dir, st.btn, st.right = 6, {}, facing_right(s.port)
+    st.dir, st.btn, st.right, st.track, st.track_right = 6, {}, nil, true, nil
     local r = type(best.reach) == 'table' and best.reach[stance] or best.reach
     for _ = 1, ap.timeout or 120 do
       if (val(s.dist) or math.huge) <= r then break end
       yield()
     end
-    st.dir = 5
+    st.dir, st.track, st.track_right = 5, nil, nil
   elseif ap and ap.kind == 'dash' then
     local n = 0
     for _, e in ipairs(ap.seq) do seq[#seq + 1] = e; n = n + e.n end
@@ -481,6 +504,12 @@ end
 
 function ops.clip_start(s) film_start(current) end
 function ops.clip_stop(s) film_stop() end
+-- a file written on this frame (its vblank inside), for a tool outside watching the game in
+-- real time: record_sound.py marks where a clip starts in the sound it records
+function ops.touch(s)
+  local f = io.open(s.path, 'w')
+  if f then f:write(tostring(vbl)); f:close() end
+end
 
 local function at_checkpoint(name)
   for _, w in pairs(watches) do w.last = nil end      -- a full row of every watch from here
@@ -598,23 +627,26 @@ local function main()
     end
     W('BOOTCACHE', from_cache and 'loaded' or 'missed')
   end
-  PRE_MOVE = 0                           -- how far side 1 moved before the round went live
-  PRE_HELD = 0                           -- intro frames side 1 held forward
-  local pre_x = nil
+  -- preround: both sides hold forward from the round intro (phases 1-3) on, through
+  -- the settle after the round goes live. PRE_MOVE / PRE_MOVE2: how far side 1 / 2
+  -- walked before the round went live; PRE_HELD: intro frames held; LIVE_MOVE1 /
+  -- LIVE_MOVE2: vblanks from the round going live to that side's first step (-1: none)
+  PRE_MOVE, PRE_MOVE2, PRE_HELD, LIVE_MOVE1, LIVE_MOVE2 = 0, 0, 0, -1, -1
+  local pre_x = {}
   local function booting()
     if PLAN.preround then
       local ph = u8(0x8C2895F0)
-      if ph >= 1 and ph <= 3 and PT(0) ~= 0 then
+      if ph >= 1 and ph <= 3 and PT(0) ~= 0 and PT(1) ~= 0 then
         -- --video: the round intro itself is filmed, from its first frame on through
         -- the test (one clip, under the session's one test)
         if not film then film_start(PLAN.tests[1].name) end
         PRE_HELD = PRE_HELD + 1
         ports[1].dir, ports[1].right = 6, true
-        local x = f32(PT(0) + 0x34)
-        pre_x = pre_x or x
-        PRE_MOVE = math.max(PRE_MOVE, math.abs(x - pre_x))
-      elseif ph >= 4 then
-        ports[1].dir, ports[1].right = 5, nil
+        ports[2].dir, ports[2].right = 6, false
+        local x1, x2 = f32(PT(0) + 0x34), f32(PT(1) + 0x34)
+        pre_x[1], pre_x[2] = pre_x[1] or x1, pre_x[2] or x2
+        PRE_MOVE = math.max(PRE_MOVE, math.abs(x1 - pre_x[1]))
+        PRE_MOVE2 = math.max(PRE_MOVE2, math.abs(x2 - pre_x[2]))
       end
     end
     if vbl % 100 == 0 then                 -- heartbeat: the game's state while it boots
@@ -648,6 +680,16 @@ local function main()
     if not PLAN.turbo or film then
       pcall(function() flycast.config.video.SkipFrame = 0 end) -- draw every frame again
     end
+  end
+  if PLAN.preround then
+    -- still holding forward: the first frame each side steps once the round is live
+    local live, x0 = vbl, { f32(PT(0) + 0x34), f32(PT(1) + 0x34) }
+    for _ = 1, math.max(PLAN.settle or 30, 60) do
+      yield()
+      if LIVE_MOVE1 < 0 and math.abs(f32(PT(0) + 0x34) - x0[1]) > 0.5 then LIVE_MOVE1 = vbl - live end
+      if LIVE_MOVE2 < 0 and math.abs(f32(PT(1) + 0x34) - x0[2]) > 0.5 then LIVE_MOVE2 = vbl - live end
+    end
+    clear_inputs()
   end
   for _ = 1, PLAN.settle or 30 do yield() end
   -- Where the fight started: each test is put back here (Flycast can't save a
