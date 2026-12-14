@@ -8,6 +8,8 @@ screenshots (s.shot) where the difference can be seen on screen: the report puts
 the original game's and the fix's side by side (build/autotest/shots/pairs). Side 2 is a person who presses
 nothing unless the test says so.
 """
+import os
+
 from dsl import test, manual, nz, GS_PTR, TRAINING
 
 _ctl = {}           # values measured on the original game, for the fixed build's checks
@@ -15,6 +17,34 @@ _ctl = {}           # values measured on the original game, for the fixed build'
 
 def acts_hex(r, key='act'):
     return [hex(a) for a in r.values('w', key)]
+
+
+# --- helpers for the acted-out demos --------------------------------------------
+_soft_n = [0]
+
+
+def soft(s, cond, n, label):
+    """Wait for cond, at most n frames, without failing (the checks still report)."""
+    _soft_n[0] += 1
+    m = f'sw{_soft_n[0]}'
+    s.mark(m)
+    s.until(f'({cond}) or VBL()-MARKS.{m}>{n}', n + 5, label)
+
+
+def until_hit(s, label, timeout=30):
+    """Side 2's hitstop starts again (a new hit or block)."""
+    dz = f'{s.pt[1].dizzy}~=0'
+    s.until(f'{s.pt[1].hitstop}==0 or {dz}', timeout, f'{label}: hitstop over')
+    s.until(f'{s.pt[1].hitstop}>0 or {dz}', timeout, label)
+
+
+def free_spans_rows(rows):
+    """Each time side 2 gets back to standing (action 0) between the first hit and the last."""
+    hit = [i for i in range(1, len(rows)) if rows[i]['hp'] < rows[i - 1]['hp']]
+    if len(hit) < 2:
+        return []
+    return [1 for a, b in zip(rows[hit[0]:hit[-1]], rows[hit[0] + 1:hit[-1] + 1])
+            if b['oact'] == 0 and a['oact'] != 0]
 
 
 # --- quick_training, quick_start (the test set-up itself) -----------------------
@@ -66,6 +96,101 @@ def _(s):
     s.check('entry jump', entry)
 
 
+# Iron Man against the incoming Ken (side 2 in the corner, holding back). A snapback
+# forces Ken in; Iron Man jumps 40 frames after it and does j.u+HP 16 frames after
+# leaving the ground, which Ken blocks in the air as he drops in. Ken's block stun
+# ends with him still falling. Iron Man lands, jumps again and does j.LK at once:
+# it touches Ken in the air. The original brings Ken in with a normal jump (action 3):
+# once his air guard has ended he can't guard again in that jump, and the j.LK hits
+# him. The fix brings him in with a super jump (0x0E): he guards the j.LK too.
+# A second air normal in Iron Man's first jump doesn't come out (one per jump outside
+# a chain), and a chain keeps Ken guarding by proximity on both builds, so the
+# second touch needs the second jump.
+IRON_SNAP_JUMP, IRON_UHP = 40, 16      # frames from the snapback to the jump; from leaving the ground to the j.u+HP
+
+
+def iron_incoming(s, tail=0):
+    s.p1.hold(6)                                         # side 2 into the corner
+    s.until(f'{s.pt[1].x}>1240', 700, 'corner')
+    s.p1.release()
+    s.wait(10)
+    s.watch('w', act=s.c[3].act, y=s.c[3].y, hp=s.c[3].health, be=s.c[3].be, me=s.pt[0].act,
+            my=s.pt[0].y, hs=s.c[3].hitstop)
+    s.p1.motion('236', 'A1')                             # snapback: Ken is forced in
+    s.until(f'{s.pt[1].act}~=0', 60, 'snapped')
+    s.p2.hold(4)                                         # side 2 guards from here on
+    s.wait(IRON_SNAP_JUMP)
+    s.p1.seq([(8, [], 3), (5, [], 1)])                   # jump
+    s.until(f'{s.pt[0].y}>20', 20, 'Iron Man jumps')
+    s.wait(IRON_UHP - 2)
+    s.p1.seq([(8, ['HP'], 2), (5, [], 1)])               # j.u+HP
+    s.until(f'{s.c[3].hitstop}>0', 25, 'j.u+HP touches Ken')
+    s.shot('first_touch')
+    s.until(f'{s.pt[0].y}<=0.01', 60, 'Iron Man lands')
+    s.p1.seq([(9, [], 3), (5, [], 1)])                   # jump again
+    s.until(f'{s.pt[0].y}>0.5', 20, 'Iron Man jumps again')
+    s.p1.seq([(5, ['LK'], 2), (5, [], 1)])               # j.LK
+    s.until(f'{s.c[3].hitstop}>0', 25, 'j.LK touches Ken')
+    s.shot('second_touch')
+    s.wait(2)
+    s.p2.release()
+    s.unwatch('w')
+    s.wait(tail)                                         # the clip runs on after the touch
+
+
+@test('incoming_super_jump', "Iron Man: the incoming Ken blocks j.u+HP in the air, then the j.LK hits him in the air (not with the fix)",
+      p1='iron_man+ken+akuma', original=True, timeout=2400)
+def _(s):
+    iron_incoming(s, tail=180)
+
+    def rows(r):
+        return [d for _, _, d in r.watches.get('w', [])]
+
+    def touches(r):
+        rs = rows(r)
+        return [(i, rs[i]) for i in range(1, len(rs)) if rs[i]['hs'] > 0 and rs[i - 1]['hs'] == 0]
+
+    def entry(r):
+        acts = [d['act'] for d in rows(r) if d['act'] in (3, 0x0E)]
+        want = 3 if s.original else 0x0E
+        return r.true(bool(acts) and acts[0] == want, "Ken's entry jump",
+                      'normal jump (3)' if s.original else 'super jump (0x0E)', acts[:4])
+
+    def first(r):
+        t = touches(r)
+        if not t:
+            return r.true(False, 'the j.u+HP', 'touches Ken', None)
+        i, d = t[0]
+        hp0 = rows(r)[0]['hp']
+        return r.true(d['act'] == 0x13 and d['y'] > 0.5 and d['hp'] == hp0, 'the j.u+HP',
+                      'blocked by Ken in the air (guard 0x13, no damage)', (hex(d['act']), round(d['y']), d['hp']))
+
+    def out_of_guard(r):
+        t = touches(r)
+        if len(t) < 2:
+            return r.true(False, 'the touches', 'two', len(t))
+        rs = rows(r)
+        free = [i for i in range(t[0][0], t[1][0]) if rs[i]['act'] != 0x13 and rs[i]['y'] > 0.5]
+        return r.true(bool(free), "Ken between the touches", 'out of his guard, still in the air',
+                      f'{len(free)} frames')
+
+    def second(r):
+        t = touches(r)
+        if len(t) < 2:
+            return r.true(False, 'the j.LK', 'touches Ken', None)
+        i, d = t[1]
+        before = rows(r)[i - 1]['hp']
+        if s.original:
+            return r.true(d['act'] == 0x20 and d['y'] > 0.5 and d['hp'] < before, 'the j.LK',
+                          'hits Ken in the air (hitstun 0x20, damage)', (hex(d['act']), round(d['y']), before, d['hp']))
+        return r.true(d['act'] == 0x13 and d['y'] > 0.5 and d['hp'] == before, 'the j.LK',
+                      'blocked by Ken in the air (guard 0x13, no damage)', (hex(d['act']), round(d['y']), d['hp']))
+    s.check('entry', entry)
+    s.check('first touch', first)
+    s.check('guard ends in the air', out_of_guard)
+    s.check('second touch', second)
+
+
 # --- infinite_rework ------------------------------------------------------------
 # The anti-infinite (dizzy) counter +0x1E1 is reset between combos to 80 on the
 # original and 40 with the fix, so half as many hits before the spin-out.
@@ -80,6 +205,102 @@ def _(s):
     s.check('the jab took some', lambda r: r.true(bool(r.drops('w', 'stun')), 'dizzy counter',
                                                   'lowered by the hit', r.values('w', 'stun')))
     s.check('reset value', lambda r: r.eq(r.values('w', 'stun')[-1], want, 'counter after the combo'))
+
+
+# Magneto's ROM mid screen, acted out from the user's own play (a recording of them
+# doing it): cr.HP (df+HP); super jump; sj.HK at y ~150; air dash down-forward 3
+# frames after it hits; df+LK 7 later; MK (the LK again) 15 frames after that hits.
+# Then each rep: on landing down, down-forward, up-forward (a super jump 8-9 frames
+# later); LK at once and MK 6 frames after it hits (rising); air dash down 16 frames
+# after the MK hits and d+LK at once; MK 14 frames after the d+LK hits. Every rep is
+# 4 hits in 72 frames, Ryu never out of hitstun. The dizzy counter +0x1E1 falls 1-2 a
+# hit; when it reaches 0 it refills and Ryu spins out. The original refills it to 80
+# (57 hits); the fix to 40 (30 hits).
+def mag_rom(s, reps):
+    s.watch('w', hp=s.pt[1].health, stun=s.pt[1].stun, cc=s.pt[0].combo_cnt, y=s.pt[0].y,
+            oy=s.pt[1].y, act=s.pt[0].act, oact=s.pt[1].act, hs=s.pt[1].hitstop)
+    s.close_in(90)
+    s.p1.seq([(3, ['HP'], 2), (5, [], 1)])                       # cr.HP (df+HP)
+    soft(s, f'{s.pt[1].hitstop}>0', 30, 'cr.HP hits')
+    s.wait(2)
+    s.p1.seq([(6, [], 3), (9, [], 3), (5, [], 1)])               # super jump
+    soft(s, f'{s.pt[0].y}>150', 40, 'up')
+    s.p1.seq([(6, ['HK'], 2), (5, [], 1)])                       # sj.HK
+    soft(s, f'{s.pt[1].hitstop}>0', 30, 'sj.HK hits')
+    s.wait(3)
+    s.p1.seq([(3, ['LP', 'HP'], 2), (5, [], 1)])                 # air dash down-forward
+    s.wait(7)
+    s.p1.seq([(3, ['LK'], 2), (5, [], 1)])                       # df+LK
+    soft(s, f'{s.pt[1].hitstop}>0', 30, 'df+LK hits')
+    s.wait(14)
+    s.p1.seq([(3, ['LK'], 2), (5, [], 1)])                       # MK
+    soft(s, f'{s.pt[1].hitstop}>0', 30, 'MK hits')
+    over = f'{s.pt[0].combo_cnt}==0'                             # the combo has ended: stop pressing
+    idle = [(5, [], 1)]
+
+    def press(seq, label):
+        s.p1.pick(over, idle, seq, label=label)
+
+    for k in range(reps):
+        soft(s, f'{s.pt[0].y}<=0.01 or {over}', 90, f'rep {k}: landed')
+        press([(2, [], 2), (3, [], 2), (9, [], 2), (5, [], 1)], f'sj{k}')     # super jump
+        soft(s, f'{s.pt[0].y}>20 or {over}', 30, f'rep {k}: up')
+        press([(5, ['LK'], 2), (5, [], 1)], f'lk{k}')                        # rising LK
+        soft(s, f'{s.pt[1].hitstop}>0 or {over}', 20, f'rep {k}: LK')
+        s.wait(6)
+        press([(5, ['LK'], 2), (5, [], 1)], f'mk{k}')                        # rising MK
+        soft(s, f'{s.pt[1].hitstop}>0 or {over}', 20, f'rep {k}: MK')
+        s.wait(15)
+        press([(2, [], 1), (2, ['LP', 'HP'], 2), (2, ['LK'], 2), (5, [], 1)], f'dash{k}')   # dash down, d+LK
+        soft(s, f'{s.pt[1].hitstop}>0 or {over}', 20, f'rep {k}: d+LK')
+        s.wait(13)
+        press([(5, ['LK'], 2), (5, [], 1)], f'dmk{k}')                       # MK
+        soft(s, f'{s.pt[1].hitstop}>0 or {over}', 30, f'rep {k}: MK')
+    soft(s, f'{s.pt[1].act}~=32', 300, 'Ryu out of hitstun: the spin-out')
+    s.wait(4)
+    s.shot('spin_out')
+    s.wait(90)
+    s.unwatch('w')
+
+
+@test('infinite_rework', "Magneto's ROM mid screen: Ryu spins out at 57 hits on the original, 30 with the fix",
+      p1='magneto+ken+akuma', original=True, timeout=6000)
+def _(s):
+    mag_rom(s, 15)
+
+    def combo(r):
+        rows = [d for _, _, d in r.watches.get('w', [])]
+        start = next((i for i, d in enumerate(rows) if d['cc'] > 0), None)
+        if start is None:
+            return None
+        end = next((i for i in range(start + 1, len(rows)) if rows[i]['cc'] < rows[i - 1]['cc']), len(rows) - 1)
+        seg = rows[start:end + 1]
+        hits = max(d['cc'] for d in seg)
+        free = sum(1 for d in seg[:-1] if d['oact'] != 32)
+        return hits, min(d['stun'] for d in seg[:-1]), rows[end]['stun'], rows[end]['oact'], free
+
+    def one_combo(r):
+        c = combo(r)
+        if c is None:
+            return r.true(False, 'the combo', 'starts', None)
+        hits, low, after, oact, free = c
+        r.say(f'{hits} hits; dizzy counter lowest {low}, then {after}; Ryu then in action {oact}; '
+              f'Ryu out of hitstun during it: {free} frames')
+        return r.true(hits >= 25 and free == 0, 'the ROM', 'one combo of 25+ hits, Ryu in hitstun throughout',
+                      (hits, free))
+
+    def spin_out(r):
+        c = combo(r)
+        if c is None:
+            return r.true(False, 'the combo', 'starts', None)
+        hits, low, after, oact, free = c
+        want = 80 if s.original else 40
+        lo, hi = (50, 64) if s.original else (24, 36)
+        return r.true(low <= 2 and after == want and oact != 32 and lo <= hits <= hi,
+                      'how the combo ends', f'the counter runs out and refills to {want}, Ryu spins out, '
+                      f'at {lo}-{hi} hits', (hits, low, after, oact))
+    s.check('one combo', one_combo)
+    s.check('spin-out', spin_out)
 
 
 # --- proximity_guard_backdash ---------------------------------------------------
@@ -142,6 +363,130 @@ def _(s):
 def _(s):
     guard_then(s, 'pp')
     check_dash(s)
+
+
+# The consequence, acted out (Ryu on the left, Zangief 260 away): Zangief super
+# jumps forward with his body splash (j.d+HP 20 frames after leaving the ground);
+# Ryu walks under him, then holds screen-left. Zangief's descent puts Ryu in
+# proximity guard (0x12) still facing his starting way (+0x1D2 = 1), and Zangief
+# drifts over to Ryu's back: the guard doesn't turn him. There Ryu presses <- and
+# two punches, a back dash in his own facing, so back under Zangief to his starting
+# side. The original turns the input into his standing HP (action 0x14, animation
+# group 7 index 2): Ryu stays on the far side. The fix back-dashes (0x0B, group 2)
+# and Zangief lands to Ryu's right. Then cr.HP (down + HP, the same input on the same
+# frame on both builds, ZG_CRHP frames after Zangief leaves the ground, about 6
+# before he lands): with the fix Ryu is out of the dash and it hits Zangief just
+# before he lands; on the original Ryu is still in his standing HP and nothing
+# comes out in time. The clip runs on while the hit plays out. Once the original's
+# standing HP is over (about 50 frames after Zangief leaves the ground) its cr.HP
+# reaches him too, except when pressed at 52-54. A double tap doesn't do it: its neutral frame ends the
+# guard and Ryu turns first. A Shoryuken isn't the punish: from the far side the
+# original's lands too, and with the input while Zangief is still high both builds
+# catch him in the air.
+ZG_INPUT = 24      # the <- + two punches, frames after Zangief leaves the ground
+ZG_CRHP = 48       # cr.HP, frames after Zangief leaves the ground
+
+
+def zangief_splash(s, crhp_at):
+    s.close_in(260)
+    s.watch('t', vbl='VBL()', ra=s.pt[0].act, rdir=s.pt[0].field(0x1D2), za=s.pt[1].act,
+            dx=f'{s.pt[1].x}-{s.pt[0].x}', zy=s.pt[1].y, zhp=s.pt[1].health, rhp=s.pt[0].health,
+            grp=s.pt[0].field(0x159), idx=s.pt[0].field(0x158), zhs=s.pt[1].hitstop)
+    s.p2.seq([(2, [], 2), (9, [], 3), (5, [], 1)])                    # Zangief: super jump forward
+    s.until(f'{s.pt[1].y}>20', 20, 'Zangief leaves the ground')
+    s.mark('up')
+    s.p1.hold(6)                                                       # Ryu walks under him
+    s.wait(20)
+    s.p2.seq([(2, ['HP'], 2), (5, [], 1)], wait=False)                # body splash
+    s.until(f'({s.pt[1].x}-{s.pt[0].x})<0', 80, 'Ryu passes under Zangief')
+    s.p1.hold(4)                                                       # screen-left: back in his starting facing
+    s.until(f'{s.pt[0].act}==0x12', 40, 'Ryu in proximity guard')
+    s.until(f'({s.pt[1].x}-{s.pt[0].x})<0 and {s.pt[0].field(0x1D2)}==1', 30,
+            'Zangief at his back, Ryu still facing his starting way')
+    s.until(f'VBL()-MARKS.up>={ZG_INPUT}', 10, 'the input frame')   # the same frame on both builds
+    s.mark('bd')
+    s.shot('guard')
+    s.p1.seq([(4, ['LP', 'HP'], 3)])                                   # <- + two punches: a back dash
+    s.p1.release()
+    s.until(f'VBL()-MARKS.up>={crhp_at}', 60, 'the cr.HP frame')       # the same frame on both builds
+    s.mark('cr')
+    s.p1.seq([(2, ['HP'], 3), (5, [], 1)])                             # cr.HP
+    s.wait(11)                                     # the frame the fix's cr.HP hits: both clips stay frame for frame
+    s.shot('crhp')
+    s.wait(140)                                    # the hit plays out; on the original Zangief lands and stands
+    s.unwatch('t')
+
+    def rows(r):
+        return [d for _, _, d in r.watches.get('t', [])]
+
+    def after(r, mark):
+        m = r.marks.get(mark)
+        return [d for d in rows(r) if m and d['vbl'] >= m[0]]
+
+    def setup(r):
+        d = after(r, 'bd')[:1]
+        return r.true(bool(d) and d[0]['ra'] == 0x12 and d[0]['rdir'] == 1 and d[0]['dx'] < 0 and d[0]['zy'] > 0,
+                      'Ryu at the input', 'proximity guard (0x12), facing his starting way, Zangief at his back in the air',
+                      d[0] if d else None)
+
+    def dash(r):
+        rs = [d for d in after(r, 'bd') if d['vbl'] < r.marks['cr'][0]] if r.marks.get('cr') else []
+        seq = []
+        for d in rs:
+            k = (d['ra'], d['grp'], d['idx'])
+            if not seq or seq[-1] != k:
+                seq.append(k)
+        shown = [f'{a:#x} {g}/{i}' for a, g, i in seq[:4]]
+        when = r.marks['bd'][0] - r.marks['up'][0]
+        if not r.true(when == ZG_INPUT, 'the input', f'{ZG_INPUT} frames after Zangief leaves the ground', when):
+            return False
+        guard = seq[:1] == [(0x12, 5, 0)]                  # standing guard: animations 5/0-5/2
+        nxt = next((k for k in seq if k[:2] != (0x12, 5)), None)
+        if s.original:
+            return r.true(guard and nxt == (0x14, 7, 2) and all(a != 0x0B for a, _, _ in seq),
+                          'Ryu after <- + two punches',
+                          'standing guard (0x12, anim 5), then his standing HP (0x14, anim 7/2); no back dash', shown)
+        return r.true(guard and nxt is not None and nxt[0] == 0x0B and nxt[1] == 2,
+                      'Ryu after <- + two punches', 'standing guard (0x12, anim 5), then the back dash (0x0B, anim 2)',
+                      shown)
+
+    def at_press(r):
+        d = after(r, 'cr')[:1]
+        if not d:
+            return r.true(False, 'the cr.HP press', 'made', None)
+        d = d[0]
+        when = r.marks['cr'][0] - r.marks['up'][0]
+        r.say(f"at the cr.HP press ({when} frames after Zangief leaves the ground): Ryu action {d['ra']:#x}, "
+              f"facing {d['rdir']}, Zangief {round(d['dx'])} to his right, Zangief y {round(d['zy'])}, "
+              f"Zangief action {d['za']:#x}")
+        return r.true(when == crhp_at, 'the cr.HP press', f'{crhp_at} frames after Zangief leaves the ground', when)
+
+    def punish(r):
+        rs = after(r, 'cr')[:31]
+        hit = next((i for i, (a, b) in enumerate(zip(rs, rs[1:])) if b['zhp'] < a['zhp']), None)
+        if s.original:
+            ra = rs[0]['ra'] if rs else None
+            return r.true(hit is None and ra == 0x14, 'the cr.HP',
+                          "doesn't hit Zangief (Ryu still in his standing HP, 0x14, at the press)", (hit, ra))
+        return r.true(hit is not None, 'the cr.HP', 'hits Zangief',
+                      None if hit is None else (hit + 1, round(rs[hit + 1]['zy'])))
+    s.check('set-up', setup)
+    s.check('back dash', dash)
+    s.check('cr.HP press', at_press)
+    s.check('punish', punish)
+
+
+@test('proximity_guard_backdash', "Zangief's body splash: Ryu back-dashes out of proximity guard under him and "
+      "punishes with cr.HP (not on the original)", p2='zangief+ken+akuma', original=True)
+def _(s):
+    zangief_splash(s, ZG_CRHP)
+
+
+ZG_SWEEP = [int(x) for x in os.environ.get('ZG_SWEEP', '').split(',') if x]
+for _t in ZG_SWEEP:
+    @test('proximity_guard_backdash', f'probe zgcr {_t}', p2='zangief+ken+akuma', original=True)
+    def _(s, t=_t):
+        zangief_splash(s, t)
 
 
 # --- unfly_refill ---------------------------------------------------------------
@@ -303,17 +648,30 @@ def _(s):
 
 
 # --- no_preround_movement -------------------------------------------------------
+# Both sides hold forward from the round intro on (the runner's preround hold) and
+# keep holding as the round goes live. The original lets both walk during the intro
+# (173 units each: they meet before the round is live); with the fix neither moves
+# until the round is live, then both step on its first frame.
 @test('no_preround_movement', 'holding forward during the round intro moves nobody', preround=True,
       original=True)
 def _(s):
-    s.shot('fight')                            # where side 1 stands as the round starts
-    s.snap('t', moved='PRE_MOVE', held='PRE_HELD')
-    # the set-up itself: side 1 held forward through the intro (phases 1-3)
+    s.shot('fight')                            # both walked in from where the round went live
+    s.snap('t', moved='PRE_MOVE', moved2='PRE_MOVE2', held='PRE_HELD', live1='LIVE_MOVE1', live2='LIVE_MOVE2')
     s.check('intro seen, forward held', lambda r: r.ge(r['t.held'], 30, 'intro frames with forward held'))
-    if s.original:
-        s.check('walked (the bug)', lambda r: r.ge(r['t.moved'], 5, 'distance walked before the round'))
-    else:
-        s.check('still', lambda r: r.le(r['t.moved'], 0.5, 'distance walked before the round'))
+
+    def intro(r):
+        m = (round(r['t.moved'], 1), round(r['t.moved2'], 1))
+        if s.original:
+            return r.true(min(m) >= 5, 'distance walked during the intro (side 1, side 2)', 'both 5+ (the bug)', m)
+        return r.true(max(m) <= 0.5, 'distance walked during the intro (side 1, side 2)', 'none', m)
+
+    def live(r):
+        lv = (r['t.live1'], r['t.live2'])
+        r.say(f'vblanks from the round going live to the first step (side 1, side 2): {lv}')
+        return r.true(all(0 <= v <= 10 for v in lv), 'once the round is live', 'both walk within 10 frames', lv)
+    s.check('during the intro', intro)
+    if not s.original:                         # the original's pair met during the intro: no step left to take
+        s.check('round live', live)
 
 
 # --- ground_normal_weights ------------------------------------------------------
@@ -331,6 +689,91 @@ def _(s):
     s.check('hit', lambda r: r.true(bool(r.drops('w', 'hp')), 'damage', 'the jab hits', None))
     s.check('weight', lambda r: r.between((r.drops('w', 'stun') or [None])[0], lo, hi,
                                           'dizzy taken by one standing LP'))
+
+
+# Wolverine, acted out (Ryu walked into the corner first, Wolverine backed off 30
+# frames): Berserker Charge (41236 + LK+HK, a bar: +0x200 = 1), then a dash and the
+# magic series s.LP, s.LK, s.MP, s.MK (each the frame the previous one's hitstop
+# ends), a dash whose first tap comes 11 frames after the MK's hit, over and over.
+# Sped up, that keeps Ryu in hitstun: one true combo, 4 hits a rep. The original's
+# dizzy counter runs out at 23 hits; the fix's lighter weights take it to 53.
+WOLV_DASH_AT = 11       # screen frames from the MK's hit to the dash's first tap
+WOLV_CHARGE = [(4, [], 3), (1, [], 3), (2, [], 3), (3, [], 3), (6, [], 3), (6, ['LK', 'HK'], 4), (5, [], 1)]
+WOLV_SERIES = ['LP', 'LK', 'LP', 'LK']   # s.LP, s.LK, s.MP, s.MK (a button pressed again is its medium)
+
+
+def wolv_string(s, btns, dash_at, reps, place=(-300.0, 300.0), near=60, lead_dash=False, gap=1):
+    s.meter(0, bars=3)
+    if place:
+        s.place(*place)
+    s.wait(10)
+    s.p1.seq(WOLV_CHARGE)
+    s.until(f'{s.pt[0].speed_up}==1', 120, 'sped up (+0x200)')
+    s.until(f'{s.pt[0].act}<=1', 200, 'free')
+    s.close_in(near)
+    s.watch('w', hp=s.pt[1].health, stun=s.pt[1].stun, dz=s.pt[1].dizzy, act=s.pt[0].act,
+            oact=s.pt[1].act, cc=s.pt[0].combo_cnt, su=s.pt[0].speed_up)
+    stop = f'{s.pt[1].dizzy}~=0 or {s.pt[0].speed_up}==0'
+    if lead_dash:                                   # the first rep from a dash too, as every later one
+        s.until(f'{s.pt[0].act}==0', 30, 'standing')     # out of the walk-in: a tap then dashes
+        s.wait(2)
+        s.p1.seq([(6, [], 1), (5, [], 1), (6, [], 2), (5, [], 1)])
+        s.until(f'{s.pt[0].act}==0x0A', 10, 'dashing')
+    for k in range(reps):
+        for i, b in enumerate(btns):
+            s.p1.pick(stop, [(5, [], 1)], [(5, [b], 2)], label=f'{b}{k}.{i}')
+            soft(s, f'{s.pt[1].hitstop}>0 or {stop}', 30, f'rep {k}: {b} hits')
+            if i < len(btns) - 1:
+                soft(s, f'{s.pt[1].hitstop}==0 or {stop}', 30, 'hitstop over')
+                if gap:
+                    s.wait(gap)
+        soft(s, stop, dash_at - 1, 'the dash is due')      # dash_at frames, none once it has stopped
+        s.p1.pick(stop, [(5, [], 1)], [(6, [], 1), (5, [], 1), (6, [], 2), (5, [], 1)], label=f'dash{k}')
+    soft(s, stop, 300, 'the dizzy, or the Charge runs out')
+    s.shot('end')
+    s.wait(60)
+    s.unwatch('w')
+
+@test('ground_normal_weights', 'Wolverine: Berserker Charge, dash, s.LP, s.LK, s.MP, s.MK, repeated: dizzy at 23 hits on the original, 53 with the fix',
+      p1='wolverine+ken+akuma', original=True, timeout=3500)
+def _(s):
+    s.p1.hold(6)                                     # Ryu into the corner: no push away from the series
+    s.until(f'{s.pt[1].x}>1240', 700, 'corner')
+    s.p1.hold(4)                                     # back off: the Charge's activation is itself a hit
+    s.wait(30)
+    s.p1.release()
+    s.wait(5)
+    wolv_string(s, WOLV_SERIES, WOLV_DASH_AT, 16, place=None, near=200, lead_dash=True, gap=0)
+
+    def sped_rows(r):
+        rows = [d for _, _, d in r.watches.get('w', [])]
+        return rows[:next((i for i, d in enumerate(rows) if not d['su']), len(rows))]
+
+    def until_dizzy(r):
+        rows = sped_rows(r)
+        dzi = next((i for i, d in enumerate(rows) if d['dz']), None)
+        return rows[:dzi + 1] if dzi is not None else rows, dzi
+
+    def combo(r):
+        upto, dzi = until_dizzy(r)
+        hits = sum(1 for a, b in zip(upto, upto[1:]) if b['hp'] < a['hp'])
+        cc = max((d['cc'] for d in upto), default=0)
+        drops = [a['cc'] for a, b in zip(upto, upto[1:]) if b['cc'] < a['cc']]
+        free = free_spans_rows(upto)
+        r.say(f'sped up, up to the dizzy: {hits} hits, combo counter {cc}, counter drops {drops}, side 2 free {free}, '
+              f'dizzy counter lowest {min((d["stun"] for d in upto), default=None)}')
+        return r.true(hits >= 20 and cc >= hits and not drops and not free, 'the loop while sped up',
+                      'one true combo (counter = hits, side 2 never free)', (hits, cc, drops, free))
+
+    def dizzy(r):
+        upto, dzi = until_dizzy(r)
+        n = sum(1 for a, b in zip(upto, upto[1:]) if b['hp'] < a['hp']) if dzi is not None else None
+        _ctl[('wolv', s.original)] = n
+        lo, hi = (20, 28) if s.original else (46, 60)
+        return r.true(n is not None and lo <= n <= hi, 'the combo', f'ends in a dizzy, at {lo}-{hi} hits, '
+                      'within the Charge', n)
+    s.check('combo', combo)
+    s.check('dizzy', dizzy)
 
 
 # --- tron_ring_assist -----------------------------------------------------------
@@ -394,8 +837,14 @@ _strider = {}
 
 
 def strider_chain(k):
+    last = k == STRIDER_DELAYS[-1]       # the one the parity video shows: hit counter readable
+
     def fn(s):
+        if last:
+            first_attack_away(s)
         s.close_in(80)
+        if last:
+            s.clip_start()
         s.watch('w', act=s.pt[0].act, oact=s.pt[1].act, ohp=s.pt[1].health, or1=s.pt[1].field(0x005))
         s.p1.press('LK', frames=2)
         s.wait(6)
@@ -407,7 +856,7 @@ def strider_chain(k):
         s.p1.press('HK', frames=2)             # the chain's next hit
         s.wait(6)
         s.shot('chain')                        # Ryu hit by the HK, or blocking it
-        s.wait(50)
+        s.wait(90 if last else 50)
         s.p2.release()
         s.unwatch('w')
 
@@ -445,6 +894,86 @@ for _k in STRIDER_DELAYS:
          p1='strider+ken+akuma', original=True)(strider_chain(_k))
 
 
+def first_attack_away(s):
+    """A jab on side 2 first, so the round's FIRST ATTACK banner (where the hit counter
+    shows) is spent before the combo; side 2's health back to full after it."""
+    s.close_in(80)
+    s.p1.press('LP', frames=2)
+    s.until(f'{s.pt[1].hitstop}>0', 30, 'the throwaway jab hits')
+    s.wait(100)
+    s.health(1)
+
+
+# SonSon's crouching MP (sonson_cmp): cr.LP, cr.MP, then s.HK the frame the MP's
+# hit lands, Ryu holding down-back from then on. The original's light reaction
+# leaves Ryu free 10 screen frames after the MP's hitstop and he blocks the s.HK;
+# the fix's medium one holds him 16, and the s.HK combos.
+_sonson = {}
+
+
+@test('medium_stun', "SonSon's cr.MP, then s.HK: blocked on the original, a combo with the fix (medium hitstun)",
+      p1='sonson+ken+akuma', original=True)
+def _(s):
+    first_attack_away(s)
+    s.close_in(80)
+    s.clip_start()
+    s.watch('w', vbl='VBL()', oact=s.pt[1].act, ohp=s.pt[1].health, hs=s.pt[1].hitstop)
+    s.p1.seq([(2, ['LP'], 2), (2, [], 1)])                    # cr.LP
+    s.until(f'{s.pt[1].hitstop}>0', 30, 'cr.LP hits')
+    s.until(f'{s.pt[1].hitstop}==0', 30, 'its stop is over')
+    s.p1.seq([(2, ['LP'], 2), (2, [], 1)])                    # cr.MP (LP again)
+    s.until(f'{s.pt[1].hitstop}>0', 30, 'cr.MP hits')
+    s.mark('mp')
+    s.p2.hold(1)                                              # Ryu blocks low the moment he can
+    s.p1.seq([(5, ['HK'], 2), (5, [], 1)])                    # s.HK
+    s.until(f'{s.pt[1].hitstop}==0', 30, "the MP's stop is over")
+    s.until(f'{s.pt[1].hitstop}>0', 40, 's.HK touches Ryu')
+    s.shot('hk')
+    s.wait(90)                                                # the combo plays out: the hit counter
+    s.p2.release()
+    s.unwatch('w')
+
+    def rows(r):
+        return [d for _, _, d in r.watches.get('w', [])]
+
+    def touches(r):
+        rs = rows(r)
+        return [i for i in range(1, len(rs)) if rs[i]['hs'] > 0 and rs[i - 1]['hs'] == 0]
+
+    def chain(r):
+        rs, t = rows(r), touches(r)
+        if len(t) < 3:
+            return r.true(False, 'touches', 'cr.LP, cr.MP, s.HK', len(t))
+        a, b = rs[t[2] - 1], rs[t[2]]
+        hit = b['ohp'] < a['ohp'] or b['oact'] == 0x20
+        guard = b['oact'] in (0x12, 0x13)
+        if s.original:
+            return r.true(guard and not hit, 'the s.HK', 'blocked (Ryu free after the light reaction)',
+                          (hex(b['oact']), a['ohp'], b['ohp']))
+        return r.true(hit and not guard, 'the s.HK', 'hits: a combo (the medium reaction still holds Ryu)',
+                      (hex(b['oact']), a['ohp'], b['ohp']))
+
+    def hitstun(r):
+        rs, t = rows(r), touches(r)
+        if len(t) < 2:
+            return r.true(False, 'the cr.MP', 'hits', None)
+        i = t[1]
+        end = next((j for j in range(i, len(rs)) if rs[j]['hs'] == 0), None)
+        free = next((j for j in range(end or i, len(rs)) if rs[j]['oact'] != 0x20), None) if end else None
+        if s.original:
+            n = None if free is None else rs[free]['vbl'] - rs[end]['vbl']
+            _sonson['orig'] = n
+            return r.between(n, 6, 12, "cr.MP's hitstun after its stop (screen frames)")
+        # the s.HK lands before Ryu is free: he is in hitstun at least until then
+        upto = free if free is not None and free < t[2] else t[2]
+        n = None if end is None else rs[upto]['vbl'] - rs[end]['vbl']
+        return r.true(n is not None and n > (_sonson.get('orig') or 99) and (free is None or free > t[2]),
+                      "Ryu after the cr.MP's stop", f"still in hitstun when the s.HK lands, past the original's "
+                      f"{_sonson.get('orig')} frames", n)
+    s.check('chain', chain)
+    s.check('hitstun', hitstun)
+
+
 # --- cammy_kba ------------------------------------------------------------------
 # The air Killer Bee Assault counts its dive hits (+0x2B0, hits left) and does the
 # finishing grab after 5; the fix finishes after 3.
@@ -469,6 +998,114 @@ def _(s):
     s.check('hits counted', lambda r: r.true(max(r.values('w', 'left') or [0]) == start,
                                              'hits-left counter +0x2B0 at its start', start,
                                              sorted(set(r.values('w', 'left')))))
+
+
+# Cammy, acted out: cr.HP, super jump (up held) 5 frames later, j.LP, j.LK, j.MP,
+# j.MK, j.HP (each 9 frames after the previous one touches), air Cannon Drill
+# (236+HK) as the HP touches, then the air Killer Bee Assault (214+LP+HP) 13 frames
+# after the Drill touches. The string is one combo into the hyper (the counter
+# never resets) and leaves Ryu about 225 above Cammy, still in hitstun, when the
+# hyper starts. Her first dive reaches him 78 frames into the hyper: with the
+# original's dive box it passes him, a later dive still lands while he is in
+# hitstun, then the combo drops inside the hyper. The fix's taller box hits him
+# there, and the combo holds through the finishing grab. A sweep of the gaps
+# (9 frames between hits, 13 before the hyper) found the band: 1 frame less
+# before the hyper and both builds hit; 2 more and both miss.
+
+def soft_hit(s, label, n=40):
+    """Side 2's hitstop ends, then starts again (a new hit or block), without failing."""
+    dz = f'{s.pt[1].dizzy}~=0'
+    soft(s, f'{s.pt[1].hitstop}==0 or {dz}', n, f'{label}: hitstop over')
+    soft(s, f'{s.pt[1].hitstop}>0 or {dz}', n, label)
+
+
+def cammy_high_route(s, shots):
+    s.meter(0, bars=3)
+    s.close_in(60)
+    s.watch('w', act=s.pt[0].act, left=s.pt[0].field(0x2B0), oact=s.pt[1].act, cc=s.pt[0].combo_cnt,
+            y=s.pt[0].y, oy=s.pt[1].y, hp=s.pt[1].health, x=s.dist(), hs=s.pt[1].hitstop)
+    s.p1.seq([(2, ['HP'], 2)])                       # cr.HP, the launcher
+    until_hit(s, 'launched')
+    s.p1.hold(8)                                     # hold up: super jump
+    s.until(f'{s.pt[0].y}>40', 40, 'up')
+    s.p1.release()
+    s.wait(5)
+    for i, b in enumerate(('LP', 'LK', 'LP', 'LK', 'HP')):   # j.LP, j.LK, j.MP, j.MK, j.HP
+        s.p1.seq([(5, [b], 2), (5, [], 1)])
+        soft_hit(s, f'air {i}', 25)
+        s.wait(0 if i == 4 else 9)                   # the next button 9 frames into the hitstop
+    s.wait(0)
+    s.p1.motion('236', 'HK', step=2)                 # air Cannon Drill, as the HP touches
+    soft_hit(s, 'drill', 30)
+    s.wait(13)
+    s.p1.motion('214', 'LP', 'HP', step=2)           # air Killer Bee Assault
+    soft(s, f'{s.pt[0].act}==0x1D', 40, 'the hyper')
+    at = 0
+    for name, n in shots:                            # screen frames from the hyper's start (the
+        s.wait(n - at)                               # super flash comes first)
+        s.shot(name)
+        at = n
+    soft(s, f'{s.pt[0].act}~=0x1D', 400, 'the hyper over')
+    s.wait(30)
+    s.unwatch('w')
+
+
+@test('cammy_kba', "Cammy: one combo into the air Killer Bee Assault: the first dive misses and the combo drops in the hyper (not with the fix)",
+      p1='cammy+ken+akuma', original=True, timeout=2000)
+def _(s):
+    cammy_high_route(s, shots=[('first_dive', 78), ('drop', 116), ('grab', 167)])
+
+    def hyper(r):
+        rs = r.watches.get('w', [])
+        k0 = next((i for i, (_, _, d) in enumerate(rs) if d['act'] == 0x1D), None)
+        k1 = max((i for i, (_, _, d) in enumerate(rs) if d['act'] == 0x1D), default=None)
+        return rs, k0, k1
+
+    def resets(rs):
+        return [i for i in range(1, len(rs)) if rs[i - 1][2]['cc'] > 0 and rs[i][2]['cc'] == 0]
+
+    def setup(r):
+        rs, k0, _ = hyper(r)
+        if k0 is None:
+            return r.true(False, 'the hyper', 'comes out', None)
+        first = next((i for i, (_, _, d) in enumerate(rs) if d['cc'] > 0), k0)
+        pre = [i for i in resets(rs) if first < i <= k0]
+        d = rs[k0][2]
+        r.say(f'combo {d["cc"]} when the hyper starts; Ryu {d["oy"] - d["y"]:.0f} above Cammy, in hitstun {d["oact"] == 32}')
+        return r.true(not pre and d['cc'] >= 6 and d['oact'] == 32 and d['oy'] - d['y'] > 200,
+                      'the string into the hyper', 'one combo (no reset), 6+ hits, Ryu in hitstun 200+ above Cammy',
+                      (len(pre), d['cc'], d['oact'], round(d['oy'] - d['y'])))
+
+    def first_dive(r):
+        rs, k0, _ = hyper(r)
+        if k0 is None:
+            return r.true(False, 'the hyper', 'comes out', None)
+        v0 = rs[k0][0]
+        t = next((rs[i][0] - v0 for i in range(k0 + 1, len(rs)) if rs[i][2]['hp'] < rs[i - 1][2]['hp']), None)
+        if s.original:
+            return r.true(t is None or t > 82, "the first dive's hit", 'none by frame 82 of the hyper: it passes Ryu', t)
+        return r.true(t is not None and t <= 82, "the first dive's hit", 'by frame 82 of the hyper', t)
+
+    def dives(r):
+        rs, k0, k1 = hyper(r)
+        if k0 is None:
+            return r.true(False, 'the hyper', 'comes out', None)
+        v0 = rs[k0][0]
+        seg = rs[k0:k1 + 1]
+        hits = [(seg[i][0] - v0, seg[i][2]['cc']) for i in range(1, len(seg)) if seg[i][2]['hp'] < seg[i - 1][2]['hp']]
+        drops = [seg[i][0] - v0 for i in resets(seg)]
+        left = min(d['left'] for _, _, d in seg)
+        end = seg[-1][2]['cc']
+        r.say(f'dive hits (frame of the hyper, combo): {hits[:6]}; combo resets in the hyper at {drops}; '
+              f'dives left lowest {left}; combo at the end {end}')
+        if s.original:
+            return r.true(bool(drops) and left > 0, 'the dives', 'the combo drops inside the hyper, no finishing grab',
+                          (drops, left))
+        return r.true(not drops and left == 0 and end >= seg[0][2]['cc'] + 3, 'the dives',
+                      'the combo holds: no reset in the hyper, 3 dives then the grab', (drops, left, end))
+    s.check('set-up', setup)
+    s.check('first dive', first_dive)
+    s.check('dives', dives)
 
 
 # --- colossus_superdive_recovery ------------------------------------------------
@@ -630,6 +1267,34 @@ def _(s):
                                                      'damage (13 at 100%)'))
 
 
+# A whole combo: Ryu's s.HP into Shinku Hadouken (23 hits) on Akuma.
+@test('damage_taken_cap', "Akuma: Ryu's s.HP into Shinku Hadouken does 67 on the original, 54 with the fix",
+      p2='akuma+ken+ryu', original=True)
+def _(s):
+    s.close_in(80)
+    s.watch('w', hp=s.pt[1].health, cc=s.pt[0].combo_cnt)
+    s.p1.seq([(5, ['HP'], 2), (5, [], 1)])
+    s.until(f'{s.pt[1].hitstop}>0', 25, 's.HP hits')
+    s.p1.seq([(2, [], 2), (3, [], 2), (6, ['LP', 'HP'], 3), (5, [], 1)])   # Shinku Hadouken
+    s.until(f'{s.pt[0].act}~=0', 30, 'the hyper starts')
+    s.until(f'{s.pt[0].act}==0', 200, 'Ryu recovers')
+    s.shot('after')                            # Akuma's health bar after the combo
+    s.wait(10)
+    s.unwatch('w')
+
+    def total(r):
+        d = r.drops('w', 'hp')
+        n = sum(d)
+        if s.original:
+            _ctl['dmg_combo'] = n
+            return r.between(n, 64, 70, 'damage of the combo on Akuma (137.5%)')
+        o = _ctl.get('dmg_combo')
+        return r.true(51 <= n <= 57 and bool(o) and 0.78 <= n / o <= 0.85, 'damage of the combo on Akuma (112.5%)',
+                      "51..57, about 36/44 of the original's", (n, o))
+    s.check('one combo', lambda r: r.ge(max(r.values('w', 'cc') or [0]), 20, "the combo's hit count"))
+    s.check('damage', total)
+
+
 @test('damage_taken_cap', 'Servbot still takes 137.5%', p2='servbot+ken+ryu', original=True)
 def _(s):
     hit_point(s, crouch=True)
@@ -735,6 +1400,122 @@ def _(s):
         return r.true(all(x and x[0] == want for x in out), 'action after the knock-away',
                       'normal jump (3), the bug' if s.original else 'super jump (0x0E)', out)
     s.check('jump after the tech', after27)
+
+
+# Sentinel, acted out (corner, Ryu): s.HK, super jump (up held), sj.LP, sj.MP, fly
+# (cancelled by a direction), air throw; Ryu techs it (action 27) and guards. He
+# comes out of the knock-away in a normal jump on the original, a super jump with
+# the fix. Sentinel flies after him, j.LK: Ryu blocks it and push-blocks (two
+# punches: +0x1DD = -1, Sentinel pushed back); Sentinel flies back in, unflies and
+# j.LKs again once Ryu's air guard ends. The original's normal jump has one air
+# guard: the second j.LK hits. The super jump blocks it.
+def sentinel_tech(s, lk_wait, reach, chase, push, push_chase):
+    s.p1.hold(6)                                     # side 2 into the corner
+    s.until(f'{s.pt[1].x}>1240', 700, 'corner')
+    s.p1.release()
+    s.wait(30)                                       # the camera settles
+    s.clip_start()                                   # the clip starts in the corner
+    s.wait(10)
+    s.watch('w', a1=s.pt[0].act, a2=s.pt[1].act, y1=s.pt[0].y, y2=s.pt[1].y, hp=s.pt[1].health,
+            fly=s.pt[0].fly, x=s.dist(), hs=s.pt[1].hitstop, gt=s.pt[1].field(0x1DD, 's8'),
+            x1=s.pt[0].x, x2=s.pt[1].x)
+    s.p1.seq([(5, ['HK'], 2)])                       # s.HK, the launcher
+    until_hit(s, 's.HK hits')
+    s.p1.hold(8)                                     # hold up: super jump
+    s.until(f'{s.pt[0].y}>40', 40, 'up')
+    s.p1.release()
+    s.p1.seq([(5, ['LP'], 2)])
+    until_hit(s, 'sj.LP hits')
+    s.until(f'{s.pt[1].hitstop}==0', 30, 'hitstop over')
+    s.wait(2)
+    s.p1.seq([(5, ['LP'], 2), (5, [], 1)])           # sj.MP (the chained second LP)
+    until_hit(s, 'sj.MP hits')
+    s.p1.motion('214', 'LK', 'HK')                   # fly
+    s.p1.seq([(6, [], 2), (5, [], 1)])               # a direction cancels the start-up
+    s.until(f'{s.pt[1].act}~=32', 90, 'side 2 out of the MP hitstun')
+    s.wait(0)
+    s.p2.seq([(5, [], 1)] + [(4, ['HP'], 2), (5, [], 1)] * 6, wait=False)   # side 2 techs
+    s.p1.seq([(6, ['HP'], 3), (5, [], 1)])           # air throw
+    s.until(f'{s.pt[0].act}==27 or {s.pt[1].act}==27', 40, 'knocked apart (a tech)')
+    s.shot('tech')
+    s.p2.hold(4)                                     # side 2 guards on the way down
+    s.until(f'{s.pt[0].act}~=27', 60, 'Sentinel free')
+    s.until(f'{s.pt[1].act}==3 or {s.pt[1].act}==0x0E', 40, 'side 2 jumping')
+    s.p1.hold(chase)                                 # fly after them
+    s.until(f'{s.pt[1].y}<{s.pt[0].y}+{reach}', 90, 'side 2 in reach')
+    s.p1.release()
+    s.p1.seq([(5, ['LK'], 2), (5, [], 1)])           # j.LK: blocked
+    s.until(f'{s.pt[1].hitstop}>0', 30, 'the j.LK touches (blocked)')
+    s.shot('push_block')
+    s.p2.seq([(4, push, 3), (4, [], 1)], wait=False)   # side 2 push-blocks it
+    s.until(f'{s.pt[1].hitstop}==0', 30, 'blockstop over')
+    s.wait(4)
+    s.p2.hold(4)
+    s.p1.hold(push_chase)                            # fly back in after the push
+    s.until(f'{s.pt[1].act}~=0x13', 80, 'flown back in')
+    s.p1.release()
+    s.wait(0)
+    s.p1.motion('214', 'LK', 'HK')                   # unfly
+    s.until(f'{s.pt[1].act}~=0x13', 60, 'side 2 out of the air guard')
+    s.wait(lk_wait)
+    s.p1.seq([(5, ['LK'], 2), (5, [], 1)])           # another LK
+    s.until(f'{s.pt[1].hitstop}>0', 30, 'the unfly j.LK touches')
+    s.shot('unfly_lk')                               # hit (original) or blocked (fix)
+    s.until(f'{s.pt[1].y}<=0.01', 200, 'side 2 down')
+    s.wait(20)
+    s.p2.release()
+    s.unwatch('w')
+
+
+def contacts(r):
+    """(frame, side 2 action before, after, hp lost) each time side 2's hitstop starts, after the tech."""
+    rows = [(v, d) for v, _, d in r.watches.get('w', [])]
+    i0 = next((i for i, (v, d) in enumerate(rows) if d['a2'] == 27 or d['a1'] == 27), 0)
+    v0 = rows[i0][0]
+    return [(v - v0, rows[j - 1][1]['a2'], d['a2'], rows[j - 1][1]['hp'] - d['hp'])
+            for j, (v, d) in enumerate(rows[i0:], i0) if j and d['hs'] > 0 and rows[j - 1][1]['hs'] == 0]
+
+@test('throw_tech_super_jump', "Sentinel: Ryu techs the air throw and push-blocks a j.LK, then the unfly j.LK guard-breaks him (not with the fix)",
+      p1='sentinel+ken+akuma', features=['throw_tech_super_jump', 'unfly_refill'], original=True, timeout=1500)
+def _(s):
+    sentinel_tech(s, lk_wait=4, reach=160, chase=9, push=['LP', 'HP'], push_chase=6)
+    s.wait(30)
+    s.shot('end')
+
+    def push(r):
+        rows = [d for _, _, d in r.watches.get('w', [])]
+        i1 = next((j for j in range(1, len(rows)) if rows[j]['hs'] > 0 and rows[j - 1]['hs'] == 0
+                   and rows[j]['a2'] == 0x13), None)
+        if i1 is None:
+            return r.true(False, 'the first j.LK', 'blocked', None)
+        gb = [d['gt'] for d in rows[i1:i1 + 20]]
+        back = rows[i1]['x1'] - min(d['x1'] for d in rows[i1:i1 + 30])
+        r.say(f'+0x1DD after the block: {sorted(set(gb))}; Sentinel pushed back {back:.0f} units in 30 frames')
+        return r.true(-1 in gb and back > 60, 'Ryu push-blocks the first j.LK',
+                      'guard_back_flag +0x1DD = -1 (two punches while blocking), Sentinel pushed back 60+',
+                      (sorted(set(gb)), round(back)))
+
+    def tech(r):
+        a2 = r.values('w', 'a2')
+        after = [a for a in a2[a2.index(27):] if a in (3, 0x0E)] if 27 in a2 else []
+        want = 3 if s.original else 0x0E
+        return r.true(bool(after) and after[0] == want, "Ryu after the teched throw",
+                      'normal jump (3)' if s.original else 'super jump (0x0E)', after[:3])
+
+    def guard(r):
+        c = contacts(r)
+        r.say(f'contacts (frame, before, after, damage): {c}')
+        if len(c) < 2:
+            return r.true(False, 'contacts', 'a blocked j.LK, then the unfly j.LK', c)
+        first, second = c[0], c[1]
+        ok1 = first[2] == 0x13
+        if s.original:
+            return r.true(ok1 and second[2] == 32 and second[3] > 1, 'the unfly j.LK',
+                          'first blocked, second hits Ryu in the air', c[:2])
+        return r.true(ok1 and second[2] == 0x13, 'the unfly j.LK', 'both blocked', c[:2])
+    s.check('tech', tech)
+    s.check('push', push)
+    s.check('guard', guard)
 
 
 # --- sentinel_laser_guard -------------------------------------------------------

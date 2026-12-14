@@ -2,7 +2,8 @@
 
 The tests never touch your own Flycast set-up. The first run copies flycast.exe
 into build/autotest/flycast/ (git ignores build/) with an emu.cfg of its own:
-its own VMU and save-state folders, Lua on, sound muted, no Discord, no boxart.
+its own VMU and save-state folders, Lua on, sound muted (AUTOTEST_VOLUME sets it: record_sound.py),
+no Discord, no boxart.
 Your VMU save for the game is copied in once, so the options and unlocks match
 yours; the game's writes go to the copy.
 
@@ -14,6 +15,7 @@ so the mouse and keyboard stay yours; only the window appears.
 """
 from __future__ import annotations
 
+import json
 import os
 import shutil
 import subprocess
@@ -44,7 +46,7 @@ DiscordPresence = no
 UploadCrashLogs = no
 FetchBoxart = no
 BoxartDisplayMode = no
-aica.Volume = 0
+aica.Volume = {volume}
 rend.vsync = {vsync}
 rend.ShowFPS = no
 ta.skip = {skip}
@@ -336,10 +338,80 @@ class _ShotLock:
 
 
 FB_WAIT = float(os.environ.get('AUTOTEST_FB_WAIT', '0.6'))
+FB_LATE = float(os.environ.get('AUTOTEST_FB_LATE', '30'))   # the lock is kept this long for a late picture
+FB_NEWEST = os.environ.get('AUTOTEST_FB_NEWEST', '1') != '0'
+
+
+ORPHANS = Path(os.environ.get('TEMP', '.')) / 'mvc2_autotest_orphans.json'
+
+
+def _orphans_load() -> list:
+    try:
+        return json.loads(ORPHANS.read_text(encoding='utf-8'))
+    except Exception:
+        return []
+
+
+def clean_orphans(folder: Path | None = None) -> int:
+    """Remove the late pictures of taps that gave up waiting (each recorded in
+    ORPHANS with the folder's names before the tap): the one new Flycast picture that
+    came after it. Only those: the user's own pictures in the folder are left alone.
+    Call with the screenshot lock held. Returns how many were removed."""
+    folder = folder or _screenshots_dir()
+    recs, keep, n = _orphans_load(), [], 0
+    for r in recs:
+        new = []
+        for f in folder.glob('Flycast-*.png'):
+            try:
+                m = f.stat().st_mtime
+            except OSError:
+                continue
+            if f.name not in r['before'] and m >= r['t'] - 1:
+                new.append((m, f))
+        if new:
+            new.sort(key=lambda x: x[0])
+            if _unlink(new[0][1]):
+                n += 1
+                continue
+        if time.time() - r['t'] < 600:        # not come yet: keep looking for ten minutes
+            keep.append(r)
+    if recs != keep:
+        ORPHANS.write_text(json.dumps(keep), encoding='utf-8')
+    return n
 
 
 def _fb_new(folder: Path, before: dict) -> list:
-    return [f for f in folder.glob('Flycast-*.png') if before.get(f.name) != f.stat().st_mtime_ns]
+    """The Flycast pictures new since `before`, newest first. The newest is this
+    tap's: an older new one is another sandbox's picture that came after its lock
+    was given up, and taking it would put the other build's frame in this clip (and
+    leave this one for the next tap, so the two keep trading frames)."""
+    out = []
+    for f in folder.glob('Flycast-*.png'):
+        try:
+            m = f.stat().st_mtime_ns
+        except OSError:
+            continue
+        if before.get(f.name) != m:
+            out.append((m, f))
+    if FB_NEWEST:
+        out.sort(key=lambda x: x[0], reverse=True)
+    return [f for _, f in out]
+
+
+def _unlink(f: Path, wait: float = 3.0) -> bool:
+    """Delete f if it exists. A file another process still holds (WinError 32: a
+    Flycast that hasn't let go yet, a virus scanner) is retried for `wait` seconds,
+    then left in place with a warning, so one held file can't abort a batch."""
+    end = time.time() + wait
+    while True:
+        try:
+            f.unlink(missing_ok=True)
+            return True
+        except OSError as e:
+            if time.time() >= end:
+                print(f'  warning: could not delete {f.name} ({e.strerror or e}); left in place', flush=True)
+                return False
+            time.sleep(0.1)
 
 
 def _fb_save(f: Path, path: Path) -> bool:
@@ -356,7 +428,7 @@ def _fb_save(f: Path, path: Path) -> bool:
     else:
         im.convert('RGB').save(path, quality=90)
         im.close()
-        f.unlink()
+        _unlink(f)
     return True
 
 
@@ -371,7 +443,10 @@ def _fb_capture(hwnd: int, path: Path):
     from PIL import Image
     folder = _screenshots_dir()
     lock = _ShotLock().__enter__()
+    if folder.exists():
+        clean_orphans(folder)
     before = {f.name: f.stat().st_mtime_ns for f in folder.glob('Flycast-*.png')} if folder.exists() else {}
+    t_tap = time.time()
     _tap(hwnd, *F10)
     end = time.time() + FB_WAIT
     while time.time() < end:
@@ -384,16 +459,17 @@ def _fb_capture(hwnd: int, path: Path):
         lock.__exit__()
         return True, None
 
-    def finish(wait=5.0):
+    def finish(wait=FB_LATE):
         try:
             end = time.time() + wait
             while time.time() < end:
                 time.sleep(0.005)
                 late = _fb_new(folder, before)
                 if late and _fb_save(late[0], path):
-                    for f in late[1:]:
-                        f.unlink(missing_ok=True)
                     return True
+            recs = _orphans_load()            # its picture may still come: removed when it does
+            recs.append({'t': t_tap, 'before': sorted(before)})
+            ORPHANS.write_text(json.dumps(recs), encoding='utf-8')
             return False
         finally:
             lock.__exit__()
@@ -510,7 +586,8 @@ class Sandbox:
         (d / 'emu.cfg').write_text(CFG.format(vmu=d / 'vmu', states=d / 'states',
                                               saves=d / 'saves',
                                               vsync='yes' if self.vsync else 'no',
-                                              skip=self.skip if self.fast_boot else 0))
+                                              skip=self.skip if self.fast_boot else 0,
+                                              volume=int(os.environ.get('AUTOTEST_VOLUME', '0'))))
 
     def write_session(self, plan_lua: str):
         (self.dir / 'session.lua').write_text(plan_lua + '\n' + RUNNER.read_text(),
@@ -525,8 +602,7 @@ class Sandbox:
         go = self.dir / 'go.txt'
         ack = self.dir / 'ack.txt'
         for f in (res, go, ack):
-            if f.exists():
-                f.unlink()
+            _unlink(f)
         flags, extra = 0, {}
         if os.name == 'nt':
             flags = subprocess.CREATE_NEW_PROCESS_GROUP
@@ -538,9 +614,9 @@ class Sandbox:
             extra = {'startupinfo': si,
                      'env': dict(os.environ, SDL_WINDOW_NO_ACTIVATION_WHEN_SHOWN='1')}
         states = self.dir / 'states'
-        (self.dir / 'captures.jsonl').unlink(missing_ok=True)   # this session's pictures only
+        _unlink(self.dir / 'captures.jsonl')   # this session's pictures only
         for f in list(states.glob('*.state')) + list(states.glob('*.state.tmp')):
-            f.unlink()                       # Flycast's disk slot: empty, or the cached boot
+            _unlink(f)                       # Flycast's disk slot: empty, or the cached boot
         if self.boot_cache_in and self.boot_cache_in.exists():
             shutil.copy2(self.boot_cache_in, states / f'{disc.stem}.state')
         t0 = time.time()

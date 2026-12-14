@@ -41,7 +41,7 @@ sys.path.insert(0, str(HERE))
 sys.path.insert(0, str(TOOLS))
 
 import dsl  # noqa: E402
-from flycast import Sandbox  # noqa: E402
+from flycast import Sandbox, _ShotLock, _unlink, clean_orphans  # noqa: E402
 
 WORK = ROOT / 'build' / 'autotest'
 DISC_DIR = WORK / 'disc'
@@ -423,6 +423,11 @@ def main():
     # Sessions run in parallel, each job with a folder, a disc and a Flycast of its
     # own (job 1 keeps WORK and DISC_DIR, so wrappers that set those still work).
     jobs = 1 if args.dry else max(1, min(args.jobs, len(groups)))
+    if args.video and jobs > 1 and os.environ.get('AUTOTEST_VIDEO_JOBS') != 'any':
+        # Flycast saves its pictures in the user's one Screenshots folder, and a picture
+        # can be taken up by the other sandbox: a clip would show the other build.
+        print('--video: one Flycast at a time (two can swap each other\'s frames)')
+        jobs = 1
     sandboxes = []
     for j in range(jobs):
         root = WORK if j == 0 else WORK / f'job{j + 1}'
@@ -439,7 +444,7 @@ def main():
             sb.boot_shots = root / 'boot'
             shutil.rmtree(sb.boot_shots, ignore_errors=True)
         if not args.dry and sb.shots.exists():
-            shutil.rmtree(sb.shots)
+            shutil.rmtree(sb.shots, ignore_errors=True)     # a held picture stays; the rest go
         sandboxes.append(sb)
     free = queue.Queue()
     for sb in sandboxes:
@@ -452,7 +457,7 @@ def main():
         SOURCES = source_digest()
         for old in BOOT_CACHE.glob('*') if BOOT_CACHE.exists() else []:
             if old.name != SOURCES:          # states of older sources can't be used again
-                shutil.rmtree(old, ignore_errors=True) if old.is_dir() else old.unlink()
+                shutil.rmtree(old, ignore_errors=True) if old.is_dir() else _unlink(old)
 
     def session(n, ts):
         """Build, boot and play one session on a free job: (lines to print, log text,
@@ -524,7 +529,7 @@ def main():
                 say.append('  the fight never started; booting once more')
                 logged.append('\n'.join(lines) + '\n(retry)\n')
                 if sb.boot_cache_in:           # no cache the second time
-                    sb.boot_cache_in.unlink(missing_ok=True)
+                    _unlink(sb.boot_cache_in)
                     sb.boot_cache_in = None
                     sb.write_session(lua.replace("boot_cache_load = true", "boot_cache_load = false"))
                 lines = sb.run(disc, budget)
@@ -848,6 +853,13 @@ def report(rows, secs, pictures=None):
             print(f'{st:6} {t.id}\n       {d[:500]}')
     print('\n' + '\n'.join(md[:3]))
     print(f'report: {WORK / "report.md"}')
+    try:                                       # late Flycast pictures of this run, out of the user's folder
+        with _ShotLock():
+            n = clean_orphans()
+        if n:
+            print(f'removed {n} late Flycast picture(s) of this run from the Screenshots folder')
+    except Exception as e:
+        print('could not tidy the Screenshots folder:', e)
 
 
 if __name__ == '__main__':

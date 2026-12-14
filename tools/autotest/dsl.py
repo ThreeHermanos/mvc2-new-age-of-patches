@@ -159,6 +159,14 @@ class Pad:
         self.s.steps.append({'op': 'seq', 'port': self.port, 'seq': seq, 'async': not wait})
         return self
 
+    def raw(self, entries, wait=True):
+        """A recorded pad: entries [(mask, vblanks)], mask in Flycast's button bits
+        (pressed = 1; record_play.lua's b1 column is the inverse), as pressed: absolute
+        directions, not turned by the facing."""
+        seq = [{'d': 5, 'b': [], 'n': n, 'raw': mask} for mask, n in entries]
+        self.s.steps.append({'op': 'seq', 'port': self.port, 'seq': seq, 'async': not wait})
+        return self
+
     def pick(self, cond: str, yes, no, label='pick', wait=True):
         """Play `yes` if the Lua condition holds on this frame, else `no` (both
         [(dir, [buttons], vblanks)]). The choice is logged as a note: 'pick <label> yes'."""
@@ -177,9 +185,22 @@ class Pad:
         e.append((last, list(buttons), hold))
         return self.seq(e)
 
-    def hold(self, d=5, *buttons):
-        self.s.steps.append({'op': 'hold', 'port': self.port, 'dir': d, 'btn': list(buttons)})
+    def hold(self, d=5, *buttons, track=False):
+        """Hold a direction (and buttons) until release() or the next hold. Plain: 6 and
+        4 stay as the point faced when the hold began, even after a cross-over.
+        track=True: 6 and 4 are toward and away from the other side's point on every
+        frame, switching the frame they cross over."""
+        step = {'op': 'hold', 'port': self.port, 'dir': d, 'btn': list(buttons)}
+        if track:
+            step['track'] = True
+        self.s.steps.append(step)
         return self
+
+    def guard(self, kind='crouch', track=True):
+        """Guard as a player would: hold down-back ('crouch') or back ('stand'), with
+        back away from the opponent's point on every frame (track=True), so a
+        cross-over is blocked. track=False is a plain hold(1) / hold(4)."""
+        return self.hold({'crouch': 1, 'stand': 4}[kind], track=track)
 
     def release(self):
         self.s.steps.append({'op': 'release', 'port': self.port})
@@ -371,6 +392,11 @@ class Script:
 
     def note(self, text: str):
         self.steps.append({'op': 'note', 'text': text})
+
+    def touch(self, path: str):
+        """Write a file on this frame (its vblank inside): a marker for a tool watching the game
+        in real time (record_sound.py, the game's sound for a clip)."""
+        self.steps.append({'op': 'touch', 'path': str(path).replace('\\', '/')})
 
     def shot(self, label: str):
         """A screenshot of the game now (Flycast is paused for it, so it is a few

@@ -38,6 +38,17 @@ def acts_hex(r, key='act'):
     return sorted({hex(a) for a in r.values('w', key) if a is not None})
 
 
+_soft_n = [0]
+
+
+def soft(s, cond, n, label):
+    """Wait for cond, at most n frames, without failing (the checks still report)."""
+    _soft_n[0] += 1
+    m = f'sw{_soft_n[0]}'
+    s.mark(m)
+    s.until(f'({cond}) or VBL()-MARKS.{m}>{n}', n + 5, label)
+
+
 def adjacent(s):
     """Side by side at mid-screen: the push boxes part them to their own distance."""
     s.place(-30.0, 30.0)
@@ -45,6 +56,11 @@ def adjacent(s):
 
 
 # --- air dashes -----------------------------------------------------------------------
+# Frames from the jump to the dash input. Anakaris: P+P before about 20 frames into his
+# jump is a normal, not the dash; the same in the original game with his own forward dash.
+DASH_WAIT = {'anakaris': 24}
+
+
 def air_dash(s, d, wait=10, tag='w'):
     s.watch(tag, act=s.pt[0].act, x=s.pt[0].x, y=s.pt[0].y)
     s.p1.jump(8)
@@ -65,7 +81,7 @@ def dash_motion(r, tag='w'):
 
 
 def check_eight_way(s, who):
-    air_dash(s, 9)
+    air_dash(s, 9, DASH_WAIT.get(who, 10))
 
     def chk(r):
         n, dx, dy, sp = dash_motion(r)
@@ -79,14 +95,14 @@ def check_eight_way(s, who):
 
 
 def check_slow(s, who):
-    air_dash(s, 6)
+    air_dash(s, 6, DASH_WAIT.get(who, 10))
     # test_mayhem.py: slow is 1000 (16.7 a screen frame), under the 8-way 20.8
     s.check('slow dash', lambda r: r.ge(dash_motion(r)[0], 5, 'screen frames in the air dash (0x1A)')
             and r.between(dash_motion(r)[3], 13, 19, 'average speed (slow 1000: 16.7; 8-way 20.8)'))
 
 
 def check_forward(s, who):
-    air_dash(s, 4)                       # back + LP+HP
+    air_dash(s, 4, DASH_WAIT.get(who, 10))   # back + LP+HP
     s.check('forward only', lambda r: r.ge(dash_motion(r)[0], 5, 'screen frames in the air dash (0x1A)')
             and r.ge(dash_motion(r)[1], 15, 'average step toward side 2 with back held (1250: 20.8)'))
 
@@ -95,7 +111,7 @@ def check_back_cancel(s, who):
     def dash(tag, back):
         s.watch(tag, act=s.pt[0].act, x=s.pt[0].x)
         s.p1.jump(8)
-        s.wait(10)
+        s.wait(DASH_WAIT.get(who, 10))
         s.p1.seq([(6, ['LP', 'HP'], 3), (5, [], 1)])
         s.until(f'{s.pt[0].act}==0x1A', 30, 'dashing')
         if back:
@@ -141,9 +157,11 @@ def jab_count(r):
 
 
 def check_infinite_air(s, who):
+    # A super jump: Zangief's, Juggernaut's, Doom's and Silver Samurai's air LP lasts 22
+    # to 25 frames, and their normal jump has room for one.
     s.watch('w', act=s.pt[0].act, y=s.pt[0].y)
-    s.p1.jump(8)
-    s.wait(6)
+    s.p1.super_jump()
+    s.until(f'{s.pt[0].y}>20', 30, 'up')
     for _ in range(3):
         s.p1.press('LP', frames=2)
         s.mark('lp')
@@ -176,10 +194,13 @@ def check_short_jump(s, who):
 
 
 def check_wall_jump(s, who):
+    # At the edge: x still for 20 frames (Sentinel's walk creeps, with still frames between
+    # steps, and the edge flag +0x1FD the check wants comes only at the last one).
+    x = s.pt[0].x
     s.p1.hold(4)
     s.wait(60)
-    s.until(f'math.abs({s.pt[0].x}-(PREV_X or 0))<0.01 or (function() PREV_X={s.pt[0].x} end)()', 900,
-            'stopped at the edge')
+    s.until(f'(function() if math.abs({x}-(PREV_X or 0))<0.01 then SAME=(SAME or 0)+1 else SAME=0 end '
+            f'PREV_X={x} return SAME>=20 end)()', 900, 'stopped at the edge')
     s.p1.release()
     s.watch('w', y=s.pt[0].y, act=s.pt[0].act)
     s.p1.super_jump()
@@ -299,7 +320,7 @@ def check_parry(s, who):
 def check_ground_armor(s, who):
     adjacent(s)
     s.watch('w', act=s.pt[1].act, hp=s.pt[1].health)
-    s.p1.press('LP', frames=2)
+    s.p1.press('LP', frames=2, d=2)      # crouching: Ryu's standing LP passes over Servbot
     s.wait(30)
     s.unwatch('w')
     s.check('hit', lambda r: r.true(bool(r.drops('w', 'hp')), f'damage to {who}', 'the jab hits', None))
@@ -308,22 +329,52 @@ def check_ground_armor(s, who):
 
 
 def check_air_armor(s, who):
-    adjacent(s)
+    # Both jump and Ryu's j.HK meets them in the air. Jump heights and speeds differ, so up
+    # to four tries (all four run); the check reads the first hit:
+    #   1. HK once Ryu is level with them (they come down to him);
+    #   2. Ryu jumps forward at them once they are up;
+    #   3. Ryu jumps once they are near the top;
+    #   4. Ryu jumps once they start down (Gambit tops out near 330, Ryu near 240).
     s.watch('w', act=s.pt[1].act, hp=s.pt[1].health, y=s.pt[1].y)
-    s.p1.jump(8)
-    s.p2.jump(8)
-    s.wait(12)
-    s.p1.press('HK', frames=2)
-    s.wait(60)
+    py = s.pt[1].y
+    for how in ('level', 'fwd', 'late', 'down'):
+        adjacent(s)
+        s.p2.jump(8)
+        if how == 'level':
+            s.p1.jump(8)
+            soft(s, f'{s.pt[0].y}>40 and {s.pt[0].y}>={s.pt[1].y}-10', 40, 'level')
+        elif how == 'fwd':
+            soft(s, f'{s.pt[1].y}>30', 30, 'they are up')
+            s.p1.jump(9)
+            soft(s, f'{s.pt[0].y}>60', 40, 'Ryu is up')
+        elif how == 'late':
+            soft(s, f'{s.pt[1].y}>120', 40, 'near the top')
+            s.p1.jump(8)
+            soft(s, f'{s.pt[0].y}>60', 40, 'Ryu is up')
+        else:
+            soft(s, f'({py}>100 and {py}<(PY or 0)-0.01) or (function() PY={py} end)()', 80, 'coming down')
+            s.p1.jump(8)
+            soft(s, f'{s.pt[0].y}>60', 40, 'Ryu is up')
+        s.p1.press('HK', frames=2)
+        s.wait(60)
+        soft(s, f'{s.pt[0].y}<=0.01 and {s.pt[1].y}<=0.01', 60, 'both down')
+        s.wait(10)
     s.unwatch('w')
 
     def reaction(r):
+        """[(act, in the air)] for 6 screen frames from the first hit taken in the air."""
         rows = [d for _, _, d in r.watches.get('w', [])]
-        hit = next((i for i in range(1, len(rows)) if rows[i]['hp'] < rows[i - 1]['hp']), None)
-        return None if hit is None else [hex(d['act']) for d in rows[hit:hit + 6]]
-    s.check('no stagger in the air', lambda r: r.true(
-        reaction(r) is not None and all(a in ('0x3', '0x4') for a in reaction(r)),
-        f"{who}'s action after the air hit", 'still jumping (0x3/0x4)', reaction(r)))
+        hit = next((i for i in range(1, len(rows))
+                    if rows[i]['hp'] < rows[i - 1]['hp'] and rows[i]['y'] > 0.01), None)
+        return None if hit is None else [(d['act'], d['y'] > 0.01) for d in rows[hit:hit + 6]]
+
+    def no_stagger(r):
+        x = reaction(r)
+        ok = x is not None and all(a in ((3, 4) if air else (0, 3, 4)) for a, air in x)
+        return r.true(ok, f"{who}'s action after the air hit",
+                      'still jumping (0x3/0x4); once down, touching down (0x3), the landing (0x4) or standing (0x0)',
+                      None if x is None else [hex(a) + ('' if air else ' down') for a, air in x])
+    s.check('no stagger in the air', no_stagger)
 
 
 # family -> (check, the character is side 2)
