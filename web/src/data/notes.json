@@ -381,7 +381,7 @@
    "Testing",
    "Quick Start (testing)",
    "A testing convenience for checking patches in an emulator, not a gameplay change. The game boots straight into Training with both teams already chosen and both controllers playing: no logo, intro, title, menus or picking.",
-   "Give the six characters on the build command, three a side, point first:\nquick_start.p1=ryu+ken+akuma quick_start.p2=guile+charlie+dan\nAdd :b or :g to a character for its beta or gamma assist (alpha otherwise). Each character gets its LP colour; in a mirror match the game moves the second one to the next colour. The stage is random, as in Training.\n\nThe memory card check at power on still runs. Character select still appears for a few seconds, already filled in, because it loads the fight. The second controller plays side 2, as with the training menu's 2P: HUMAN. It only happens once: after quitting Training or a soft reset, the game is as usual. It brings Quicker Training with it. In a build with it, every character select and VS screen is shorter. Without the six characters the build stops and says what it needs.",
+   "Pick the six characters on this card, three a side, point first, each with its assist type (α, β or γ); the command then carries them as quick_start.p1=ryu+ken+akuma quick_start.p2=guile+charlie+dan (:b or :g after a character for its beta or gamma assist). Until all six are picked, the command leaves Quick Start out. Each character gets its LP colour; in a mirror match the game moves the second one to the next colour. The stage is random, as in Training.\n\nThe memory card check at power on still runs. Character select still appears for a few seconds, already filled in, because it loads the fight. The second controller plays side 2, as with the training menu's 2P: HUMAN. It only happens once: after quitting Training or a soft reset, the game is as usual. It brings Quicker Training with it. In a build with it, every character select and VS screen is shorter. Without the six characters the build stops and says what it needs.",
    "quick_start"
   ]
  ],
@@ -6650,6 +6650,234 @@
     "universal_cancel_pp",
     "LP+HP too",
     "LP+HP also cancels, a frame later than LP+HK, so a hyper started with both punches comes out instead of the cancel."
+   ]
+  ]
+ },
+ "teams": {
+  "quick_start": [
+   [
+    "akuma",
+    "Akuma"
+   ],
+   [
+    "amingo",
+    "Amingo"
+   ],
+   [
+    "anakaris",
+    "Anakaris"
+   ],
+   [
+    "bb_hood",
+    "B.B. Hood"
+   ],
+   [
+    "blackheart",
+    "Blackheart"
+   ],
+   [
+    "bone_wolverine",
+    "Bone Wolverine"
+   ],
+   [
+    "cable",
+    "Cable"
+   ],
+   [
+    "cammy",
+    "Cammy"
+   ],
+   [
+    "captain_america",
+    "Captain America"
+   ],
+   [
+    "captain_commando",
+    "Captain Commando"
+   ],
+   [
+    "charlie",
+    "Charlie"
+   ],
+   [
+    "chun_li",
+    "Chun-Li"
+   ],
+   [
+    "colossus",
+    "Colossus"
+   ],
+   [
+    "cyclops",
+    "Cyclops"
+   ],
+   [
+    "dan",
+    "Dan"
+   ],
+   [
+    "dhalsim",
+    "Dhalsim"
+   ],
+   [
+    "doom",
+    "Doom"
+   ],
+   [
+    "felicia",
+    "Felicia"
+   ],
+   [
+    "gambit",
+    "Gambit"
+   ],
+   [
+    "guile",
+    "Guile"
+   ],
+   [
+    "hayato",
+    "Hayato"
+   ],
+   [
+    "hulk",
+    "Hulk"
+   ],
+   [
+    "iceman",
+    "Iceman"
+   ],
+   [
+    "iron_man",
+    "Iron Man"
+   ],
+   [
+    "jill",
+    "Jill"
+   ],
+   [
+    "jin",
+    "Jin"
+   ],
+   [
+    "juggernaut",
+    "Juggernaut"
+   ],
+   [
+    "ken",
+    "Ken"
+   ],
+   [
+    "m_bison",
+    "M. Bison"
+   ],
+   [
+    "magneto",
+    "Magneto"
+   ],
+   [
+    "marrow",
+    "Marrow"
+   ],
+   [
+    "mega_man",
+    "Mega Man"
+   ],
+   [
+    "morrigan",
+    "Morrigan"
+   ],
+   [
+    "omega_red",
+    "Omega Red"
+   ],
+   [
+    "psylocke",
+    "Psylocke"
+   ],
+   [
+    "rogue",
+    "Rogue"
+   ],
+   [
+    "roll",
+    "Roll"
+   ],
+   [
+    "ruby_heart",
+    "Ruby Heart"
+   ],
+   [
+    "ryu",
+    "Ryu"
+   ],
+   [
+    "sabretooth",
+    "Sabretooth"
+   ],
+   [
+    "sakura",
+    "Sakura"
+   ],
+   [
+    "sentinel",
+    "Sentinel"
+   ],
+   [
+    "servbot",
+    "Servbot"
+   ],
+   [
+    "shuma_gorath",
+    "Shuma-Gorath"
+   ],
+   [
+    "silver_samurai",
+    "Silver Samurai"
+   ],
+   [
+    "sonson",
+    "SonSon"
+   ],
+   [
+    "spider_man",
+    "Spider-Man"
+   ],
+   [
+    "spiral",
+    "Spiral"
+   ],
+   [
+    "storm",
+    "Storm"
+   ],
+   [
+    "strider",
+    "Strider"
+   ],
+   [
+    "thanos",
+    "Thanos"
+   ],
+   [
+    "tron",
+    "Tron"
+   ],
+   [
+    "venom",
+    "Venom"
+   ],
+   [
+    "war_machine",
+    "War Machine"
+   ],
+   [
+    "wolverine",
+    "Wolverine"
+   ],
+   [
+    "zangief",
+    "Zangief"
    ]
   ]
  }
