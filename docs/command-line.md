@@ -3,14 +3,18 @@
 Most people don't need this page. The
 [patch notes page](https://threehermanos.com/mvc2-new-age-of-patches) builds the
 command for you: tick the patches you want, click **Generate command**, copy
-the command and run it. This page is for typing or changing the command yourself.
+the command and paste it into the patcher's window. This page is for typing or
+changing the command yourself.
 
-Run every command in a terminal opened in the patcher's folder (see
-[Build the patched game](install-program.md#build-the-patched-game)). The commands
-here are for the patcher program, `./mvc2`; in the old Windows Command Prompt
-(cmd), type `mvc2` without `./`.
+A `build` command can be pasted into the window, which reads it exactly as the
+command line does. Every command also runs in a terminal opened in the
+patcher's folder (see
+[Build from a terminal](install-program.md#build-from-a-terminal-advanced)). The
+commands here are for the patcher program, `./mvc2-nap`; in the old Windows
+Command Prompt (cmd), type `mvc2-nap` without `./`. Run with no command, the
+program opens its window (`./mvc2-nap window` does too).
 
-**With Python**, write `python tools/mvc2.py` in place of `./mvc2` and run it
+**With Python**, write `python tools/mvc2.py` in place of `./mvc2-nap` and run it
 in the repository folder: `python tools/mvc2.py build` and so on. On macOS and
 Linux, use `python3` in place of `python` if `python` isn't found. Both do
 exactly the same.
@@ -18,11 +22,11 @@ exactly the same.
 ## The basics
 
 ```
-./mvc2 features                       # list every feature
-./mvc2 build                          # New Age of Patches (the default set)
-./mvc2 build none                     # the original game, unpatched
-./mvc2 build all                      # every feature that can be combined
-./mvc2 build medium_stun cammy_kba    # only the features you name
+./mvc2-nap features                       # list every feature
+./mvc2-nap build                          # New Age of Patches (the default set)
+./mvc2-nap build none                     # the original game, unpatched
+./mvc2-nap build all                      # every feature that can be combined
+./mvc2-nap build medium_stun cammy_kba    # only the features you name
 ```
 
 With no feature named, the build makes **New Age of Patches**: every bug fix
@@ -35,15 +39,15 @@ features too. The patch notes page writes that full list for you.
 ## Marvelous Mayhem features
 
 ```
-./mvc2 build magic_rom                # Magic ROM, original lineup
-./mvc2 build magic_rom.all            # Magic ROM for every eligible character
-./mvc2 build magic_rom.ryu magic_rom.cammy    # Magic ROM for just these
-./mvc2 build air_dash                 # 8-way air dash alone, every eligible character
-./mvc2 build air_dash.ryu air_dash.hulk      # 8-way air dash alone, for just these
-./mvc2 build flight                   # flight for all 48 characters who can't fly
-./mvc2 build flight.ryu flight.guile  # flight for just these
-./mvc2 build infinite_air             # unlimited air normals in normal jumps
-./mvc2 build blackheart_dash_cancel   # Blackheart can act after his dash
+./mvc2-nap build magic_rom                # Magic ROM, original lineup
+./mvc2-nap build magic_rom.all            # Magic ROM for every eligible character
+./mvc2-nap build magic_rom.ryu magic_rom.cammy    # Magic ROM for just these
+./mvc2-nap build air_dash                 # 8-way air dash alone, every eligible character
+./mvc2-nap build air_dash.ryu air_dash.hulk      # 8-way air dash alone, for just these
+./mvc2-nap build flight                   # flight for all 48 characters who can't fly
+./mvc2-nap build flight.ryu flight.guile  # flight for just these
+./mvc2-nap build infinite_air             # unlimited air normals in normal jumps
+./mvc2-nap build blackheart_dash_cancel   # Blackheart can act after his dash
 ```
 
 Magic ROM includes the 8-way air dash: `magic_rom.ryu` also builds
@@ -51,7 +55,7 @@ Magic ROM includes the 8-way air dash: `magic_rom.ryu` also builds
 the Magic ROM air attacks.
 
 Character names are written in lowercase with underscores, such as
-`captain_america`, `bb_hood` and `m_bison`. `./mvc2 features`
+`captain_america`, `bb_hood` and `m_bison`. `./mvc2-nap features`
 lists them all.
 
 ## Settings
@@ -77,9 +81,9 @@ default.
 | `custom_combo_shadows.<character>_dash=1`, `.dash=1` | 1: a cancel can dash | 0 |
 
 ```
-./mvc2 build stamina.ryu=40 stamina.akuma=36
-./mvc2 build flight flight_time.frames=900 flight_speed.ryu=800
-./mvc2 build custom_combo custom_combo_shadows.shadows=3 custom_combo_shadows.ryu_delay=4
+./mvc2-nap build stamina.ryu=40 stamina.akuma=36
+./mvc2-nap build flight flight_time.frames=900 flight_speed.ryu=800
+./mvc2-nap build custom_combo custom_combo_shadows.shadows=3 custom_combo_shadows.ryu_delay=4
 ```
 
 What the numbers mean in play (frames and seconds, each character's own values)
@@ -96,16 +100,16 @@ feature of each such pair.
 ## Other commands
 
 ```
-./mvc2 check      # check that every patch applies on its own and none overlap
-./mvc2 hash       # SHA-1 checksums of the built tracks in build/
-./mvc2 list       # list the files on the disc
+./mvc2-nap check      # check that every patch applies on its own and none overlap
+./mvc2-nap hash       # SHA-1 checksums of the built tracks in build/
+./mvc2-nap list       # list the files on the disc
 ```
 
 ## Errors
 
 | Message | What to do |
 |---|---|
-| `unknown feature(s): ...` | Check the spelling against `./mvc2 features`. |
+| `unknown feature(s): ...` | Check the spelling against `./mvc2-nap features`. |
 | `these features can't be built together` | Leave one of the named pair out. |
 | `only a generated feature takes settings` | Only the settings in [Settings](#settings) take `=` values; remove the `=...` from the other feature. |
 | `not enough free space for piece ...` | The Marvelous Mayhem features you picked add more new code than fits in the game's free space. The message lists how much each one takes; leave one out. |

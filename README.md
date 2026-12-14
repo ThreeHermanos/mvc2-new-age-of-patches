@@ -9,15 +9,15 @@ Tick the ones you want and it gives you the command to build them.
 There are two ways to apply them, and both build exactly the same game:
 
 - **[Players: the patcher program](#quick-start-for-players)**. Download it,
-  add your game, build. No Python or other setup.
+  double-click it, locate your game, paste the command, Patch. No Python, no
+  terminal.
 - **[Developers: Python](#quick-start-with-python-for-developers)**. Get the
   code with git and run the patcher as a Python script, to change patches or
   follow the newest work.
 
 > **No game data or emulator is included.** This repository has only the patch
 > files and the tools that apply them. You supply two things yourself: your own
-> dump of the game disc, which goes in the `rom/` folder, and an emulator, which
-> lives wherever you install it.
+> dump of the game disc and an emulator.
 
 ## Quick start for players
 
@@ -25,6 +25,7 @@ There are two ways to apply them, and both build exactly the same game:
 
 You need your own copy of the game, a dump of **Marvel vs. Capcom 2 (USA)** made
 of one `.cue` file and three `.bin` files, and the [Flycast](https://github.com/flyinghead/flycast) emulator to play it.
+Your disc files can stay wherever they are, under any name.
 
 1. **Download the patcher.** On the
    [Releases page](https://github.com/ThreeHermanos/mvc2-new-age-of-patches/releases),
@@ -32,41 +33,38 @@ of one `.cue` file and three `.bin` files, and the [Flycast](https://github.com/
    - Windows: `mvc2-new-age-of-patches-windows-x64.zip`
    - Linux: `mvc2-new-age-of-patches-linux-x64.zip`
 
-   Unzip it.
+   Unzip it (on Windows, right-click the zip and choose **Extract All**).
 
    **On a Mac?** There's no Mac download for now: follow the
    [quick start with Python](#quick-start-with-python-for-developers) instead.
    It builds exactly the same game.
 
-2. **Add your game.** Copy your four game files into the `rom` folder inside the
-   patcher's folder. They must be named:
+2. **Copy your command.** At
+   **[threehermanos.com/mvc2-new-age-of-patches](https://threehermanos.com/mvc2-new-age-of-patches)**,
+   tick the patches you want, click **Generate command**, then **Copy**.
 
-   ```
-   Marvel vs. Capcom 2 (USA).cue
-   Marvel vs. Capcom 2 (USA) (Track 1).bin
-   Marvel vs. Capcom 2 (USA) (Track 2).bin
-   Marvel vs. Capcom 2 (USA) (Track 3).bin
-   ```
+3. **Open the patcher.** Double-click `mvc2-nap.exe` in the unzipped folder (on
+   Linux, run `./mvc2-nap`). Its window has three steps:
+   1. **Locate your original disc:** click **Browse...** and pick your game's
+      `.cue` file.
+   2. **Paste the command:** click **Paste**.
+   3. **Patch:** the **PATCH!** button turns green when both are right. Click
+      it. After a few seconds to a minute it says *Done*.
 
-3. **Pick your patches** at
-   **[threehermanos.com/mvc2-new-age-of-patches](https://threehermanos.com/mvc2-new-age-of-patches)**.
-   Pick what you want, click **Generate command**, then **Copy**.
+   If something is wrong, a red line under that step says what.
 
-4. **Open a terminal in the patcher's folder.**
-   - **Windows:** open the folder, click the address bar at the top of the
-     window, type `powershell` and press Enter.
+4. **Play.** In Flycast, open `Marvel vs. Capcom 2 (USA).cue` from the `build`
+   folder inside the patcher's folder (**Open folder** in the patcher opens it).
 
-5. **Paste the command and press Enter.** Paste with Ctrl+V (or right-click) on
-   Windows, or Ctrl+Shift+V on Linux. After a few seconds to a minute, you'll see
-   `build ready`.
+Your own game files are never changed, and the patcher remembers your disc and
+command, so rebuilding with other patches is just paste and PATCH! again. To
+update, download the newest zip and patch again with it.
 
-6. **Play.** In Flycast, open `Marvel vs. Capcom 2 (USA).cue` from the `build`
-   folder inside the patcher's folder.
-
-Your own game files are never changed.
+Prefer a terminal? The patcher also takes the command on the command line:
+[Build from a terminal](docs/install-program.md#build-from-a-terminal-advanced).
 
 <a name="security-warnings-on-the-first-run"></a>
-**If Windows or your antivirus warns about `mvc2.exe`:** that's because the
+**If Windows or your antivirus warns about `mvc2-nap.exe`:** that's because the
 patcher isn't code-signed. Click **More info**, then **Run anyway**, or allow it
 in your antivirus. [More about these warnings](docs/install-program.md#security-warnings-on-the-first-run).
 
@@ -94,7 +92,7 @@ doesn't cover: **any Mac**, for now.
 
    Or use **Code → Download ZIP** on this page and unzip it.
 3. **Add your game:** copy your four game files into the repository's `rom`
-   folder, named as in the [players' quick start](#quick-start-for-players).
+   folder, named as in [Build from a terminal](docs/install-program.md#build-from-a-terminal-advanced).
 4. **Build:** pick your patches on the
    [website](https://threehermanos.com/mvc2-new-age-of-patches), choose
    **Python** under **Generate command**, and run the command in a terminal in
@@ -105,6 +103,8 @@ doesn't cover: **any Mac**, for now.
    ```
 
    On macOS and Linux, use `python3` if `python` isn't found.
+   `python tools/mvc2.py window` opens the patcher's window instead, to paste
+   the command into.
 5. **Play:** in Flycast, open `build/Marvel vs. Capcom 2 (USA).cue`.
 
 **[Building with Python, in detail](docs/install-python.md)** covers every step

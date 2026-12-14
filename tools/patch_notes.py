@@ -18,7 +18,7 @@ card's "(see Basics)" opens. 'rosters' is /*R*/,
 'conflicts' /*X*/, 'generated' /*G*/, 'variants' /*V*/, 'rowSettings' /*S*/ and
 'rowOptions' /*O*/.
 Feature IDs must be the ids in patches/features.txt: the page's checkboxes turn
-them into a `./mvc2 build FEATURE ...` command (or `python tools/mvc2.py build
+them into a `./mvc2-nap build FEATURE ...` command (or `python tools/mvc2.py build
 FEATURE ...`, picked on the page). The character lists
 of the features picked by character (between the /*R*/ markers) come from
 tools/magic_rom_gen.py, tools/flight.py, tools/speed_up.py, tools/ground_combos.py,

@@ -4,9 +4,10 @@
 
 | Tool | What it does | Needs |
 |---|---|---|
-| `mvc2.py` | Builds the patched disc (`build`), lists the features (`features`), checks the patches (`check`); the releases' `mvc2.exe` / `mvc2` is this script packaged with its modules | Python 3.8+, the original disc |
+| `mvc2.py` | Builds the patched disc (`build`), lists the features (`features`), checks the patches (`check`), opens the patcher window (`window`); the releases' `mvc2-nap.exe` / `mvc2-nap` is this script packaged with its modules, and opens the window when started with no command | Python 3.8+, the original disc |
+| `patcher.py` | The patcher window (tkinter): locate the disc's `.cue`, paste a build command from the site, PATCH!; it reads the command with `mvc2.py`'s own `build_selection` and builds with `cmd_build`, into `build/` | Python with tkinter |
 | `gdrom.py` | Reads and writes the GD-ROM image (used by `mvc2.py`) | — |
-| `game_files.py` | Where the toolkit's folders are, in the repository and in the release, and the game's files for the generators (from `game/`, or the disc in `rom/`) | — |
+| `game_files.py` | Where the toolkit's folders are, in the repository and in the release, and the game's files for the generators (from `game/`, or the disc in `rom/` or wherever `use_disc` points) | — |
 | `stamina.py`, `flight_time.py`, `flight_speed.py`, `flight_takeoff.py`, `extra_jump_count.py`, `custom_combo_shadows.py`, `air_dash_speed.py` | The settings tools: each makes the edits for its feature's `FEATURE.KEY=VALUE` settings (`stamina.ryu=40`, `flight_time.ryu=900`, `custom_combo_shadows.ryu_delay=6` …), run through `mvc2.py build`. The settings and their values are in [docs/command-line.md](../docs/command-line.md#settings) | — |
 | `caves.py` | The free space in `1ST_READ.BIN` for new code, and the linker the build uses to place the features' code there (see [patches/README.md](../patches/README.md#new-code-pieces)); `python tools/caves.py` shows the space | — |
 
@@ -39,7 +40,7 @@ You only ever run `mvc2.py`, or the release's program made from it. See the main
 | `quick_training.py` | Quicker Training Mode: `patches/quick_training.patch` | `game/` |
 | `patch_notes.py` | Writes the page's data (`web/src/data/notes.json`) from `patch_notes.xlsx`, the generators and `patches/features.txt`, then builds the React app in `web/` into `patch_notes.html` (`--no-build`: only the data) | `openpyxl`, Node.js |
 | `build_site.py` | Builds the whole website (the patch notes, the move viewer, the memory map, the sources) into `site/` for a static host; see [docs/hosting.md](../docs/hosting.md) | Node.js |
-| `release.py` | Builds the patcher program for this OS (`mvc2.py`, `gdrom.py`, `caves.py` and the generators named by `@` in `patches/features.txt`, frozen with PyInstaller) and its release zip in `dist/`; [`.github/workflows/release.yml`](../.github/workflows/release.yml) runs it on Windows and Linux (macOS left out for now) when a `v*` tag is pushed | `pyinstaller` |
+| `release.py` | Builds the patcher program for this OS (`mvc2-nap`: `mvc2.py`, `gdrom.py`, `caves.py`, `patcher.py`, and the generators named by `@` in `patches/features.txt`, frozen with PyInstaller) and its release zip in `dist/`; [`.github/workflows/release.yml`](../.github/workflows/release.yml) runs it on Windows and Linux (macOS left out for now) when a `v*` tag is pushed | `pyinstaller` |
 
 The generated patches are not committed: every build runs the generators in
 `GENERATED` (`mvc2.py`) first, about 3 seconds (see

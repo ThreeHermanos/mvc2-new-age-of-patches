@@ -118,6 +118,10 @@ python tools/mvc2.py build
 On macOS and Linux, use `python3` in place of `python` if `python` isn't found.
 On Windows, `py` works too (`py tools/mvc2.py build`).
 
+`python tools/mvc2.py window` opens the patcher's window instead: locate your
+disc's `.cue`, paste the command there and press **PATCH!**. It needs
+Python's tkinter, which the python.org installers include.
+
 The build takes from a few seconds to a minute. When it finishes you'll see:
 
 ```
