@@ -218,12 +218,15 @@ def motion(points, t):
 
 class _Canvas:
     """Where a mark is drawn: light added (RGB, black where none) and the chips over it (RGBA),
-    `scale` picture pixels a dot, the hit's point at (cx, cy)."""
+    `scale` picture pixels a dot, the hit's point at (cx, cy). The light is kept in two parts:
+    `back`, what lies behind the defender (depth below his), which his sprite hides, and `light`,
+    what is in front of him."""
 
-    def __init__(self, scale, half):
+    def __init__(self, scale, half, split=True):
         size = 2 * half + 1
-        self.scale, self.cx, self.cy = scale, half, half
+        self.scale, self.cx, self.cy, self.split = scale, half, half, split
         self.light = Image.new('RGB', (size, size))
+        self.back = Image.new('RGB', (size, size))
         self.over = Image.new('RGBA', (size, size))
 
     def screen(self, p):
@@ -235,10 +238,13 @@ class _Canvas:
         for g in groups:
             col = [min(1.0, max(0.0, g['face'][1 + k] * fade[k])) for k in range(3)]
             tex = texture(g['texno']) if g['texno'] >= 0 else None
-            self.group = Image.new('RGB', self.light.size)   # a group's light: its triangles' edges once
+            # a group's light, in front and behind: its triangles' edges added once
+            groups_ = {True: Image.new('RGB', self.light.size), False: Image.new('RGB', self.light.size)}
             for tri in g['triangles']:
-                pts = [self.screen(_apply(m, *v[:3])) for v in tri]
+                world = [_apply(m, *v[:3]) for v in tri]
+                pts = [self.screen(p) for p in world]
                 if tex is not None:
+                    self.group = groups_[not self.split or sum(p[2] for p in world) >= 0]
                     self._textured(pts, tri, tex, col, trnsl, g['additive'])
                 else:
                     c = col
@@ -252,7 +258,8 @@ class _Canvas:
                     ImageDraw.Draw(layer).polygon(pts, fill=rgba)
                     self.over.alpha_composite(layer)
             if tex is not None and g['additive']:
-                self.light = ImageChops.add(self.light, self.group)
+                self.light = ImageChops.add(self.light, groups_[True])
+                self.back = ImageChops.add(self.back, groups_[False])
 
     def _textured(self, pts, tri, tex, col, trnsl, additive):
         x0, y0 = math.floor(min(p[0] for p in pts)), math.floor(min(p[1] for p in pts))
@@ -309,14 +316,18 @@ def frames(kind):
     return 12 if kind == 'guard' else 11
 
 
-def draw(kind='hit', e=0, no=0, scale=1.0, face_right=True, seed=0, chips=True):
+def draw(kind='hit', e=0, no=0, scale=1.0, face_right=True, seed=0, chips=True, part='all'):
     """Frame e of a mark -> (light, over, (cx, cy)): `light` (RGB) is added to the picture under it,
     then `over` (RGBA, the chips) is drawn over; (cx, cy) is the hit's point in both. kind 'hit'
     with mark `no` (the hit record's hit_mark: 0 to 3, 8), or 'guard'. scale: picture pixels a
     dot, as in tools/sprites.py. face_right: the side the defender faces, which turns the guard
-    mark."""
+    mark.
+
+    part: 'all'; 'back', the light behind the defender (a mark sits at his depth, and the game's
+    depth test hides what is behind his sprite: the far side of the turned guard ring), to draw
+    before the fighters; 'front', the rest and the chips, to draw after them."""
     rnd = random.Random(seed)
-    cv = _Canvas(scale, math.ceil(32 * DOT_X * scale))
+    cv = _Canvas(scale, math.ceil(32 * DOT_X * scale), split=part != 'all')
     if kind == 'guard':
         turn = _turn(1, 0xa000 if face_right else 0xe001)          # guard_rot_tbl by disp_dir
         if e < 6:
@@ -359,25 +370,31 @@ def draw(kind='hit', e=0, no=0, scale=1.0, face_right=True, seed=0, chips=True):
             _chips(cv, base, e, 20.0 if no == 1 else 30.0, rnd)
     else:
         raise ValueError(f'hit mark {no}: only marks 0 to 3 and 8 are drawn here')
+    if part == 'back':
+        return cv.back, Image.new('RGBA', cv.over.size), (cv.cx, cv.cy)
+    if part == 'front':
+        return cv.light, cv.over, (cv.cx, cv.cy)
     return cv.light, cv.over, (cv.cx, cv.cy)
 
 
-def put(im, x, y, kind='hit', e=0, no=0, scale=1.0, face_right=True, seed=0, chips=True):
-    """Frame e of a mark drawn on picture `im` (RGBA, changed in place) with the hit's point at
-    (x, y): its light added to what is there, its chips over it."""
-    light, over, (cx, cy) = draw(kind, e, no, scale, face_right, seed, chips)
+def put(im, x, y, kind='hit', e=0, no=0, scale=1.0, face_right=True, seed=0, chips=True, part='all'):
+    """Frame e of a mark drawn on picture `im` (RGB or RGBA, changed in place) with the hit's
+    point at (x, y): its light added to what is there, its chips over it. part: as in draw();
+    put(..., part='back') before drawing the fighters and part='front' after hides the far side
+    of the mark behind them as the game does."""
+    light, over, (cx, cy) = draw(kind, e, no, scale, face_right, seed, chips, part)
     box = (round(x) - cx, round(y) - cy)
     l, t = max(0, box[0]), max(0, box[1])
     r, b = min(im.width, box[0] + light.width), min(im.height, box[1] + light.height)
     if r <= l or b <= t:
         return
     src = (l - box[0], t - box[1], r - box[0], b - box[1])
-    region = im.crop((l, t, r, b))
+    region = im.crop((l, t, r, b)).convert('RGBA')
     rgb = ImageChops.add(region.convert('RGB'), light.crop(src))
     alpha = ImageChops.lighter(region.getchannel('A'), light.crop(src).convert('L'))
     region = Image.merge('RGBA', (*rgb.split(), alpha))
     region.alpha_composite(over.crop(src))
-    im.paste(region, (l, t))
+    im.paste(region.convert(im.mode), (l, t))
 
 
 def main():
