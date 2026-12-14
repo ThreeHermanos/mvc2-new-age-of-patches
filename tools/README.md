@@ -63,6 +63,9 @@ disassemble its code. Recordings go to `ram/`, which git ignores.
 | `aircount.py` | Classifies how each character's code uses the air-attack allotment | `game/` |
 | `vmu.py` | Lists, imports and exports saves in a Flycast VMU image | — |
 | `ram_watch.py` | Watches the RAM the memory map calls unused while you play, to prove it free | as `flymem.py` |
+| `sprites.py` | Draws any character's move as the game draws it (body, overlays such as Magneto's cape, projectiles and sparks), or a wake-up explorer scene of Magneto against Ryu, as a GIF, video, contact sheet or frames; also a Python library. See `docs/sprite-rendering.md` | `docs/sprites/`, Node and `npm install` in `web/` |
+| `hit_marks.py` | Draws the game's hit and guard marks (the sparks where a blow lands or is blocked) from its own 3D models, frame by frame, as pictures or from Python; its docstring explains the model files | `game/` (`EFKYPOL.BIN`, `EFKYTEX.BIN`) |
+| `sprite_plan.ts` | What the site draws on each game frame of a move or an explorer scene, as JSON, from the site's own code (`web/src/moves/render.ts`, `web/src/design/scene.ts`); `sprites.py` bundles and runs it | as `sprites.py` |
 | `sprite_dump.py` | Writes each character's sprites, palettes, animations, boxes and hit records to `docs/sprites/` for the move viewer (`docs/moves.html`); `docs/sprites/` is the game's art, so git ignores it | `game/` |
 | `move_list.py`, `move_sequences.py`, `move_effects.py`, `anim_audit.py`, `anim_groups.py` | Write the move viewer's data (`docs/move_list.js`, `docs/move_sequences.js`, …) from the game's code | a checkout of the NAOMI decompilation (their `PATH`), `game/` |
 | `memory_map_data.py` | Writes the memory map's bulk data (`web/src/memory/dcmap.ts`) | the decompilation |
@@ -77,6 +80,13 @@ won't load the sprite files from disk): `python -m http.server --directory docs`
 then http://localhost:8000/moves.html, or `npm run dev` in `web/`, then
 http://localhost:5173/moves.html. The move viewer needs `sprite_dump.py` run
 first.
+
+A character's body sprite is not all the game draws with him: `MVC2_OVERLAYS` in
+`docs/move_effects.js` are round-long pieces (Magneto's cape, Ryu's and Ken's hyper
+fists) and `MVC2_EFFECTS` what a move makes (projectiles, sparks). To draw moves
+outside the site, use `sprites.py`, which gets every frame's layers from the move
+viewer's own code; `docs/sprite-rendering.md` explains the data, the transforms and
+the API.
 
 `flycast.lua` is a Flycast Lua test helper: P2 auto-blocks incoming characters,
 and their state is logged. Flycast runs it when it's in Flycast's own config
