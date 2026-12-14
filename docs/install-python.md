@@ -56,7 +56,9 @@ version.
    ```
 
    If yours are named differently, rename them, and change the track names
-   inside the `.cue` (a text file) to match.
+   inside the `.cue` (a text file) to match. The patcher's window
+   (`python tools/mvc2.py window`, below) doesn't need this step: it asks for
+   your `.cue` wherever it is.
 
    The repository folder then looks like this. Everything marked *yours* comes
    from you or is made on your computer, and git never picks it up:
@@ -120,7 +122,8 @@ On Windows, `py` works too (`py tools/mvc2.py build`).
 
 `python tools/mvc2.py window` opens the patcher's window instead: locate your
 disc's `.cue`, paste the command there and press **PATCH!**. It needs
-Python's tkinter, which the python.org installers include.
+Python's tkinter, which the python.org installers include; on Linux, install
+your distribution's `python3-tk` package if the window doesn't open.
 
 The build takes from a few seconds to a minute. When it finishes you'll see:
 

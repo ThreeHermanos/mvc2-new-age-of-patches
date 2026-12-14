@@ -35,7 +35,6 @@ now: [build with Python](install-python.md) instead.
    |---|---|
    | Windows | `mvc2-new-age-of-patches-windows-x64.zip` |
    | Linux (x86-64) | `mvc2-new-age-of-patches-linux-x64.zip` |
-   | Mac | none for now: [build with Python](install-python.md) |
 
 2. Your disc files can stay wherever they are: the patcher asks for the
    `.cue`. The patcher's folder looks like this. Everything marked *yours* is
@@ -47,7 +46,7 @@ now: [build with Python](install-python.md) instead.
    ├── build/                ← yours: the patched game, made by the patcher
    ├── rom/                  only for building from a terminal (see below)
    ├── patches/              the patches, which the patcher reads (and writes) here
-   ├── docs/                 the build command reference
+   ├── docs/                 the install guides and the build command reference
    ├── LICENSE
    └── README.md
    ```
@@ -97,9 +96,8 @@ Every release is built from the code in this repository by
    `./mvc2-nap` with no command, or double-click it if your file manager
    starts programs.
 3. **Locate your disc** in step 1: click **Browse...** and pick your dump's
-   `.cue` file. If something is wrong with it, a red line under it says what.
-4. **Paste the command** in step 2 with the **Paste** button (or Ctrl+V). A red
-   line under the box says what's wrong with it, if anything.
+   `.cue` file.
+4. **Paste the command** in step 2 with the **Paste** button (or Ctrl+V).
 5. **Press PATCH!** It turns green once the disc and the command are both
    right. The build takes from a few seconds to a minute, and ends with *Done*.
    The patched game is in the `build/` folder beside the patcher (**Open

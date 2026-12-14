@@ -9,8 +9,8 @@ the same from release to release, so .../releases/latest/download/<zip> links wo
   mvc2-nap.exe (Windows) or mvc2-nap (macOS, Linux)   tools/mvc2.py frozen with PyInstaller
   patches/          features.txt and the hand-written patches (not patches/archive/, and
                     not the generated ones: the program writes those from the player's disc)
-  rom/README.md     where the player's disc goes
-  docs/*.md (install guide, command reference), README.md, LICENSE
+  rom/README.md     where the player's disc goes for a terminal build
+  docs/             the install guides and the command reference (PLAYER_DOCS), README.md, LICENSE
 
 The executable finds rom/, patches/, build/ and mods/ next to itself (ROOT in
 tools/game_files.py when frozen). Double-clicked, with no command, it opens the
@@ -42,6 +42,7 @@ sys.path.insert(0, str(TOOLS))
 import mvc2  # noqa: E402
 
 EXE = 'mvc2-nap'                     # the program's name: mvc2-nap.exe on Windows
+PLAYER_DOCS = ('install-program.md', 'install-python.md', 'command-line.md')   # docs/ in the zip
 
 
 def target():
@@ -95,8 +96,8 @@ def main():
     (out / 'rom').mkdir()
     shutil.copy2(ROOT / 'rom' / 'README.md', out / 'rom' / 'README.md')
     (out / 'docs').mkdir()
-    for doc in sorted((ROOT / 'docs').glob('*.md')):
-        shutil.copy2(doc, out / 'docs' / doc.name)
+    for doc in PLAYER_DOCS:
+        shutil.copy2(ROOT / 'docs' / doc, out / 'docs' / doc)
     for f in ('README.md', 'LICENSE'):
         shutil.copy2(ROOT / f, out / f)
 

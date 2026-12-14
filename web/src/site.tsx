@@ -9,6 +9,11 @@ export type SitePage = 'notes' | 'moves' | 'memory' | 'design' | 'sources';
 const FILE: Record<SitePage, string> = { notes: 'patch_notes.html', moves: 'moves.html', memory: 'memory_map.html', design: 'design.html', sources: 'sources.html' };
 export const TITLE: Record<SitePage, string> = { notes: 'Patch Notes', moves: 'Move List', memory: 'Memory Map', design: 'Game Mechanics', sources: 'Sources' };
 const ORDER: SitePage[] = ['notes', 'moves', 'memory', 'design', 'sources'];
+/** pages still being checked against the game: marked EXPERIMENTAL in their title and the menu */
+const EXPERIMENTAL: Partial<Record<SitePage, true>> = { design: true };
+
+/** the EXPERIMENTAL badge */
+export const Experimental = () => <span className="exptag" title="Still being checked against the game: expect gaps and errors">Experimental</span>;
 
 /** where `to` is, seen from `from`: all at the root of the dev server; built, the others sit in docs/ */
 export const siteHref = (to: SitePage, from: SitePage): string => {
@@ -44,7 +49,7 @@ export function SiteMenu({ current }: { current: SitePage }) {
     </button>
     {open && <nav className="sitemenu-list" id="sitemenu-list" aria-label="Pages">
       {pages.map(p => <a key={p} href={siteHref(p, current)} aria-current={p === current ? 'page' : undefined}
-        onClick={() => setOpen(false)}>{TITLE[p]}</a>)}
+        onClick={() => setOpen(false)}>{TITLE[p]}{EXPERIMENTAL[p] && <Experimental />}</a>)}
     </nav>}
   </div>;
 }

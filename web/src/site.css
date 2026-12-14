@@ -3,6 +3,7 @@
 /* the title with the menu before it */
 .sitetitle{display:flex;align-items:center;gap:12px;min-width:0}
 .sitetitle h1{margin:0}
+.exptag{display:inline-block;margin-left:10px;padding:2px 8px;border:1px solid var(--gold,#f2c14e);border-radius:999px;color:var(--gold,#f2c14e);font:700 11px/1.5 system-ui,sans-serif;letter-spacing:.08em;text-transform:uppercase;vertical-align:middle;white-space:nowrap}
 .sitemenu{position:relative;flex:none;font:14px/1.4 system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
 .burger{display:flex;flex-direction:column;justify-content:center;gap:4px;width:36px;height:36px;padding:0 9px;cursor:pointer;
   background:var(--panel,#1b1420);border:1px solid var(--line,#3a2c44);border-radius:10px}
