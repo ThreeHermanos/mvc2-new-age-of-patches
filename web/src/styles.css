@@ -193,6 +193,21 @@ input[type=checkbox]{width:20px;height:20px;margin:0;flex:none;accent-color:var(
 .sbar select:focus{outline:none;border-color:var(--gold)}
 .sbar input{width:76px;background:#0b080d;border:1px solid var(--line);border-radius:6px;padding:3px 6px;text-align:right;font-variant-numeric:tabular-nums;color:var(--ink)}
 .sbar input:focus{outline:none;border-color:var(--gold)}
+/* two teams of three (Quick Start) */
+.tbar{flex-direction:column;align-items:stretch;gap:8px}
+.tside{display:flex;gap:10px;align-items:baseline}
+.tside>span:first-child{flex:none;min-width:62px;color:var(--ink)}
+.tslots{display:flex;flex-wrap:wrap;gap:6px 10px}
+.tslot{display:inline-flex;gap:4px;align-items:center;padding:2px;border:1px dashed transparent;border-radius:8px}
+.tslot.drag{opacity:.45}
+.tslot.over{border-color:var(--gold);background:color-mix(in srgb,var(--gold) 10%,transparent)}
+.thandle{cursor:grab;color:var(--dim);font-size:16px;line-height:1;padding:0 2px;user-select:none}
+.thelp{margin:0;font-size:13px}
+.tslot select:first-of-type{width:12.5em}
+.tbar select{background:#0b080d;border:1px solid var(--line);border-radius:6px;padding:3px 6px;font-size:14px;color:var(--ink);cursor:pointer}
+.tbar select:focus{outline:none;border-color:var(--gold)}
+.tbar select:disabled{opacity:.45;cursor:default}
+.tneed{margin:0;color:#ff8a7a}
 .roster{margin:0 16px 12px;padding-top:12px;border-top:1px solid var(--line);white-space:normal}
 /* one style for the whole row (Armor's Super or Hyper) */
 .rkind{display:flex;flex-wrap:wrap;gap:8px;align-items:center;font-size:14px;color:var(--dim);margin-bottom:12px}

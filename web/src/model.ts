@@ -1,7 +1,7 @@
 /* The selection (what the build command builds) and its rules. Every change goes through
    App's `act`, which hands a fresh copy (a draft) to a function that changes it in place
    with the helpers below. */
-import { BYID, DEFAULT, G, O, ORDER, R, S, V, X, sRow, type CharSetting } from './data';
+import { BYID, DEFAULT, G, O, ORDER, R, S, T, V, X, sRow, type CharSetting } from './data';
 
 export interface Sel {
   /** checked feature ids */
@@ -25,6 +25,9 @@ export interface Sel {
   ov: Record<string, Set<string>>;
   /** generated-feature settings: gv[feature][key] = value (starts at the original game's) */
   gv: Record<string, Record<string, number>>;
+  /** two teams of three (Quick Start): team[feature] = six slots, side 1's point and assists then
+   *  side 2's, each a character id with its assist type ('ryu', 'ryu:b', 'ryu:g'), or '' unpicked */
+  team: Record<string, string[]>;
 }
 
 const mapKeys = <T>(o: object, f: (k: string) => T): Record<string, T> =>
@@ -42,6 +45,7 @@ export const blank = (): Sel => {
     sv: mapKeys(S, f => S[f].default),
     ov: mapKeys(O, () => new Set<string>()),
     gv: mapKeys(G, f => Object.fromEntries(G[f].chars.map(c => [c[0], c[2]]))),
+    team: mapKeys(T, () => ['', '', '', '', '', '']),
   };
   return d;
 };
@@ -66,7 +70,29 @@ export const fromSel = (d: Sel) => {
     else if (!d.rc[f].size) R[f].default.forEach(c => d.rc[f].add(c));
   }
 };
-export const toggle = (d: Sel, f: string, on: boolean) => { on ? add(d, f) : d.sel.delete(f); fromSel(d); };
+export const toggle = (d: Sel, f: string, on: boolean) => {
+  on ? add(d, f) : d.sel.delete(f);
+  /* a team feature checked with no team yet starts from six characters picked with Pick characters */
+  if (on && T[f] && d.team[f].every(x => !x)) { const t = teamFromPick(f, pickedChars()); if (t) d.team[f] = t; }
+  fromSel(d);
+};
+
+/** the characters last picked with Pick characters (gear menu), in the order they were picked */
+export const pickedChars = (): string[] => {
+  const p = store.get(SKEY.pick);
+  return Array.isArray(p) ? p.filter((c): c is string => typeof c === 'string') : [];
+};
+/** a team feature's six slots from exactly six picked characters it accepts, in the order picked:
+ *  side 1's point and assists, then side 2's (assist type alpha); null for any other count */
+export const teamFromPick = (f: string, picked: string[]): string[] | null => {
+  const ok = new Set(T[f].map(c => c[0]));
+  return picked.length === 6 && picked.every(c => ok.has(c)) ? [...picked] : null;
+};
+/** drag and drop on a team row: the two slots trade places (character and assist type) */
+export const teamSwap = (d: Sel, f: string, i: number, j: number) => {
+  const t = d.team[f];
+  [t[i], t[j]] = [t[j], t[i]];
+};
 
 /** Custom Combo plays best with extended ground combos for everyone: the copy button suggests
  *  them while Custom Combo is checked and they aren't on for every character */
@@ -136,6 +162,10 @@ const gIds = (s: Sel, f: string) => {
 export const oInv = (f: string, id: string) => !!(O[f].find(o => o[0] === id) ?? [])[3];
 export const oOn = (s: Sel, f: string, id: string) => s.ov[f].has(id) !== oInv(f, id);
 const oIds = (s: Sel, f: string) => O[f] ? O[f].map(o => o[0]).filter(id => s.ov[f].has(id)) : [];
+/** a team feature goes into the build only with all six picked: FEATURE FEATURE.p1=A+B+C FEATURE.p2=D+E+F */
+export const teamFull = (s: Sel, f: string) => s.team[f].every(Boolean);
+const tIds = (s: Sel, f: string) => teamFull(s, f)
+  ? [f, `${f}.p1=${s.team[f].slice(0, 3).join('+')}`, `${f}.p2=${s.team[f].slice(3).join('+')}`] : [];
 const sIds = (s: Sel, f: string) => s.sv[f] !== S[f].default ? [`${S[f].feature}.${S[f].key}=${s.sv[f]}`] : [];
 
 /** the command runs the patcher program (the release's mvc2-nap.exe / mvc2-nap: pasted into its window, or run in a terminal) or the Python script */
@@ -144,7 +174,7 @@ export type Runner = keyof typeof RUNNERS;
 
 export const command = (s: Sel, runner: Runner): string => {
   const ids = ORDER.filter(i => s.sel.has(i)).flatMap(i => [
-    ...(R[i] ? [...rIds(s, i), ...csIds(s, i)] : G[i] ? gIds(s, i) : [V[i] ? s.vv[i] : i]),
+    ...(R[i] ? [...rIds(s, i), ...csIds(s, i)] : G[i] ? gIds(s, i) : T[i] ? tIds(s, i) : [V[i] ? s.vv[i] : i]),
     ...sRow(i).flatMap(k => sIds(s, k)),
     ...oIds(s, i),
   ]);
@@ -168,13 +198,13 @@ export const snap = (s: Sel) => ({
   rc: Object.fromEntries(Object.entries(s.rc).map(([f, c]) => [f, [...c]])),
   rsty: s.rsty, rkind: s.rkind, cv: s.cv, vv: s.vv, sv: s.sv,
   ov: Object.fromEntries(Object.entries(s.ov).map(([f, c]) => [f, [...c]])),
-  gv: s.gv,
+  gv: s.gv, team: s.team,
 });
 
 type Saved = Partial<{
   sel: unknown[]; rc: Record<string, unknown[]>; rsty: Record<string, Record<string, unknown>>; rkind: Record<string, unknown>;
   cv: Record<string, Record<string, unknown>[]>; vv: Record<string, unknown>; sv: Record<string, unknown>;
-  ov: Record<string, unknown[]>; gv: Record<string, Record<string, unknown>>;
+  ov: Record<string, unknown[]>; gv: Record<string, Record<string, unknown>>; team: Record<string, unknown[]>;
 }>;
 
 /** a saved selection may be from an older page: anything it names that no longer exists is skipped */
@@ -210,6 +240,13 @@ export const restore = (raw: unknown): Sel | null => {
   for (const f in G) {
     const g = G[f], src = s.gv?.[f] ?? {};
     g.chars.forEach(([k, , o]) => { const v = src[k]; d.gv[f][k] = Number.isInteger(v) && (v as number) >= g.min && (v as number) <= g.max ? v as number : o; });
+  }
+  for (const f in T) {
+    const ok = new Set(T[f].map(c => c[0])), src = s.team?.[f] ?? [];
+    d.team[f] = d.team[f].map((_, i) => {
+      const v = src[i];
+      return typeof v === 'string' && ok.has(v.replace(/:[bg]$/, '')) ? v : '';
+    });
   }
   fromSel(d);
   return d;

@@ -1,8 +1,8 @@
 /* The dialogs: a Marvelous Mayhem feature's Details, and the character picker. */
 import { useEffect, useRef, useState, type ReactNode } from 'react';
-import { BASICS, BYID, CH, CHN, ORDER, R, X } from '../data';
+import { BASICS, BYID, CH, CHN, ORDER, R, T, X } from '../data';
 import { useApp } from '../ctx';
-import { GROUND_ALL, SKEY, rSync, store } from '../model';
+import { GROUND_ALL, SKEY, rSync, store, teamFromPick } from '../model';
 import { Cell, norm } from '../text';
 
 const CloseIcon = () => <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true">
@@ -83,6 +83,8 @@ function Picker({ initial, startOnly, onApply, onCancel }: {
   const [pickedOnly, setPickedOnly] = useState(startOnly && initial.length > 0);
   const qn = norm(q);
   const feats = ORDER.filter(f => R[f] && s.sel.has(f));
+  /* checked features that take two teams of three (Quick Start): exactly six picked fill them */
+  const teamFeats = ORDER.filter(f => T[f] && s.sel.has(f));
   const flip = (c: string) => setPw(p => { const n = new Set(p); n.has(c) ? n.delete(c) : n.add(c); return n; });
   const apply = () => {
     const picked = [...pw];
@@ -92,6 +94,7 @@ function Picker({ initial, startOnly, onApply, onCancel }: {
         R[f].chars.forEach(([c]) => { if (pw.has(c)) d.rc[f].add(c); });
         rSync(d, f);
       });
+      teamFeats.filter(f => !skip.has(f)).forEach(f => { const t = teamFromPick(f, picked); if (t) d.team[f] = t; });
     });
     onApply(picked);
   };
@@ -130,12 +133,22 @@ function Picker({ initial, startOnly, onApply, onCancel }: {
             {on && got.length > 0 && <small>Already have it: {got.map(c => c[1]).join(', ')}</small>}
             {on && no.length > 0 && <small>Can't take it: {no.map(([c, n]) => `${n} (${whyNot(f, c)})`).join('; ')}</small>}
           </li>;
-        }) : <li className="no">No checked feature picks characters. Check one first (Magic ROM, Air Dash, Flight, Speed-Up…).</li>}
+        }) : teamFeats.length ? null : <li className="no">No checked feature picks characters. Check one first (Magic ROM, Air Dash, Flight, Speed-Up…).</li>}
+        {teamFeats.map(f => {
+          const on = !skip.has(f), t = teamFromPick(f, [...pw]);
+          const names = (cs: string[]) => cs.map(c => CHN[c] ?? c).join(', ');
+          return <li key={f} className={on && t ? undefined : 'no'}>
+            <label><input type="checkbox" checked={on} onChange={() => setSkip(p => { const n = new Set(p); n.has(f) ? n.delete(f) : n.add(f); return n; })} />
+              <b>{BYID[f].name}:</b></label>{' '}
+            {!on ? 'left as it is' : t ? <>Player 1 {names(t.slice(0, 3))}; Player 2 {names(t.slice(3))}<small>In the order picked: drag them around on its card.</small></>
+              : <span className="no">takes exactly six characters ({pw.size} picked), so its teams are left as they are</span>}
+          </li>;
+        })}
       </ul>
     </div>
     <div className="pft">
       <button type="button" className="btn" onClick={onCancel}>Cancel</button>
-      <button type="button" className="btn" id="pickapply" disabled={!feats.some(f => !skip.has(f))} onClick={apply}>Apply</button>
+      <button type="button" className="btn" id="pickapply" disabled={![...feats, ...teamFeats].some(f => !skip.has(f))} onClick={apply}>Apply</button>
     </div>
   </>;
 }

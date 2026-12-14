@@ -94,6 +94,8 @@ interface Notes {
   variants: Record<string, Variant>;
   rowSettings: Record<string, RowSetting>;
   rowOptions: Record<string, RowOption[]>;
+  /** a feature that takes two teams of three (Quick Start): the characters it accepts, [id, name] */
+  teams?: Record<string, [string, string][]>;
 }
 
 const notes = raw as unknown as Notes;
@@ -104,6 +106,7 @@ export const G = notes.generated;
 export const V = notes.variants;
 export const S = notes.rowSettings;
 export const O = notes.rowOptions;
+export const T = notes.teams ?? {};
 
 export type Page = 'nap' | 'mm';
 

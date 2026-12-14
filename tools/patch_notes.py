@@ -42,7 +42,9 @@ can also be a number setting of another feature's row (ROW_SETTINGS, /*S*/, from
 tools/<generator>.py row_setting()); none does now), and a feature
 can be an on/off option of another row (ROW_OPTIONS, /*O*/, from tools/<generator>.py
 row_options()), such as Speed-Up's pause and ground-only options, shown on the
-row when it is expanded.
+row when it is expanded. 'teams' gives a feature that takes two teams of three (Quick
+Start: FEATURE.p1=A+B+C FEATURE.p2=D+E+F) the characters it accepts, [[id, name]],
+from its generator's BY_SLUG: the row picks the six, each with its assist type.
 """
 import json, shutil, subprocess, sys
 from pathlib import Path
@@ -58,6 +60,7 @@ import short_jump  # noqa: E402
 import flight_time  # noqa: E402
 import custom_combo  # noqa: E402
 import custom_combo_shadows  # noqa: E402
+import quick_start  # noqa: E402
 import universal_cancel  # noqa: E402
 import char_table  # noqa: E402
 import flight_speed  # noqa: E402
@@ -247,8 +250,11 @@ for fid, g in gens.items():
         gen[fid] = mod.page_data({c: [e for s in feats[c] for e in parse_patch(PATCHES / f'{s}.patch')]
                                   for c in sorted(conflicts[fid])})
 
+# Features that take two teams of three, picked on their row: the characters they accept.
+teams = {'quick_start': sorted(([k, mg.NAMES[i]] for k, i in quick_start.BY_SLUG.items()), key=lambda c: c[1])}
+
 data = {'patches': rows, 'mayhem': mayhem, 'basics': basics, 'rosters': rom, 'conflicts': conf, 'generated': gen,
-        'variants': var, 'rowSettings': ROW_SETTINGS, 'rowOptions': ROW_OPTIONS}
+        'variants': var, 'rowSettings': ROW_SETTINGS, 'rowOptions': ROW_OPTIONS, 'teams': teams}
 DATA.write_text(json.dumps(data, ensure_ascii=False, indent=1) + '\n', encoding='utf-8')
 print(f'{len(rows)} patches, {len(mayhem)} Marvelous Mayhem rows written to {DATA.relative_to(ROOT).as_posix()}')
 
