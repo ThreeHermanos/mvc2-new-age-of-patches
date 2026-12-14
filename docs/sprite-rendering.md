@@ -325,7 +325,20 @@ between the attack box's leading edge and the defender's hurt box (`hit_pos_get`
 at the front of the defender's body.
 
 `python tools/hit_marks.py --sheet marks.png` draws every frame of hit marks 0 to 2 and the guard
-mark. In `sprites.py`, `scene()` draws them where its hits and blocks land; a scene's plan doesn't
+mark.
+
+The site draws the same marks. `python tools/hit_marks.py --web` (also run by
+`tools/sprite_dump.py`) writes every frame of hit marks 0 to 2 and of the guard mark, facing
+each way, to `docs/sprites/marks.js`. Like the rest of `docs/sprites/`, that's the game's art,
+made from your disc and never committed. Each frame is cut into its back light, its front light
+(JPEGs, added to what is under them) and its chips (a PNG drawn over), at 2 pixels a dot.
+`design/marks.ts` draws them in `design/Duel.tsx`:
+
+- a hit draws the `hit_mark` of the attacker's hit record, read from the animation he plays at
+  that frame (marks 3 and 8 are mark 2 without its chips; mark 0 when it can't tell);
+- the guard mark is turned by the side the defender faces;
+- the back light goes before the fighters, the rest after them;
+- a tech or a whiff keeps the eight rays, and so does every spark on a page without the file. In `sprites.py`, `scene()` draws them where its hits and blocks land; a scene's plan doesn't
 say which hit mark the attack makes, so its hits draw mark 0.
 
 ### Gotchas

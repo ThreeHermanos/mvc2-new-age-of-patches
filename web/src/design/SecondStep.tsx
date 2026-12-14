@@ -7,12 +7,16 @@
    sub-matrix over the main matrix (SecondOverlay). */
 import { useEffect, useRef, useState } from 'react';
 import type { Loaded } from './frames';
-import { secondScene } from './second';
+import { Info } from './parts';
+import { corridorHits, secondScene } from './second';
 
 type Cell ={ k: string; side: 'M' | 'R' | 'N'; at: number | null; combo?: boolean | null; adv: number | null;
   free: { ryu: number | null; magneto: number | null } | null; blocks?: number[]; dmg: { ryu: number; magneto: number; captain?: number }; score: number;
   /** with the call: the frame Captain Commando's Corridor started (none: he left) */
-  corridor?: number | null };
+  corridor?: number | null;
+  /** with the call: what the Corridor did (wakeup2_results.py corridor_fate): hit or block Magneto, whiff,
+   *  stopped (Captain hit before it was active), leave (it never started); at: that frame */
+  cap?: { start: number | null; fate: 'hit' | 'block' | 'whiff' | 'stopped' | 'leave'; at: number | null } };
 type Game = { value: number; mag: Record<string, number>; ryu: Record<string, number>; mag_dominant: string[]; ryu_dominant: string[]; ryu_safe: string[] };
 type State = { a: string; d: string; call?: boolean; mags?: string[]; contact: number; free: { ryu: number; magneto: number };
   cells: Record<string, Record<string, Cell>>; complete: boolean; game: Game | null };
@@ -65,11 +69,12 @@ export function subVerdict(D: SecondData, st: string): SubVerdict | null {
     text: `A guess: Magneto's best mix wins ${fmt(Math.round(G.value * 100))} in 100 on balance.` };
 }
 
-/** Magneto hit by Captain Commando's Corridor (14 or 15 frames after it starts), not by Ryu */
-const byCorridor = (c: Cell) => c.k === 'hitM' && c.corridor != null && c.at != null && c.at - c.corridor >= 14 && c.at - c.corridor <= 15;
+/** Magneto hit by Captain Commando's Corridor, not by Ryu */
+const byCorridor = corridorHits;
 
 function short(c: Cell) {
   if (byCorridor(c)) return 'Corridor hits';
+  if (c.k === 'mblocked' && c.cap?.fate === 'block') return 'blocks Corridor';
   switch (c.k) {
     case 'hitR': return c.combo ? 'combo' : 'hits';
     case 'thrR': return 'throws';
@@ -83,11 +88,30 @@ function short(c: Cell) {
   }
 }
 
-function sentence(c: Cell, mag: string, ryu: string) {
+/** with the call, what Captain Commando's Corridor did, where the cell's own sentence doesn't say */
+function capNote(c: Cell, call: boolean) {
+  if (!call || byCorridor(c)) return '';
+  const f = c.cap;
+  if (!f) return ' What Captain Commando\'s Corridor did isn\'t measured for this cell.';
+  switch (f.fate) {
+    case 'hit': return ` Captain Commando's Corridor then hits Magneto on frame ${f.at}.`;
+    case 'block': return c.k === 'mblocked' ? '' : ` Magneto blocks Captain Commando's Corridor on frame ${f.at}.`;
+    case 'whiff': return ` Captain Commando's Corridor touches no one.`;
+    case 'stopped': return ` Captain Commando is hit before his Corridor is active.`;
+    case 'leave': return ` Captain Commando leaves without attacking: Ryu was hit or thrown before he landed.`;
+  }
+}
+
+function sentence(c: Cell, mag: string, ryu: string, call = false) {
+  return cellSentence(c, mag, ryu, call) + capNote(c, call);
+}
+
+function cellSentence(c: Cell, mag: string, ryu: string, call: boolean) {
   const at = c.at != null ? ` on frame ${c.at}` : '';
   const after = c.adv == null ? '' : c.adv === 0 ? ' Afterwards both are free on the same frame.'
     : ` Afterwards ${c.adv > 0 ? 'Magneto' : 'Ryu'} is free first, by ${Math.abs(c.adv)}.`;
   if (byCorridor(c)) return `Captain Commando's Corridor hits Magneto${at} (${c.dmg.magneto} damage).${after}`;
+  if (call && c.k === 'mblocked' && c.cap?.fate === 'block') return `Nothing lands on either side: Magneto blocks Captain Commando's Corridor on frame ${c.cap.at}.${after}`;
   switch (c.k) {
     case 'hitR': return `Magneto's ${mag} hits${at}${c.combo ? ', before Ryu was free again: a combo' : ''} (${c.dmg.ryu} damage to Ryu in all).${after}`;
     case 'thrR': return `Magneto throws Ryu${at} (${c.dmg.ryu} damage).`;
@@ -108,7 +132,8 @@ export function SecondOverlay({ D, st, title, onClose, pick, setPick }: { D: Sec
   const box = useRef<HTMLDivElement>(null);
   useEffect(() => { box.current?.focus(); }, [st]);
   useEffect(() => {
-    const esc = (e: KeyboardEvent) => { if (e.key === 'Escape') { e.preventDefault(); onClose(); } };
+    // Escape closes it, unless an ⓘ dialog over it takes the Escape
+    const esc = (e: KeyboardEvent) => { if (e.key === 'Escape' && !document.querySelector('dialog[open]')) { e.preventDefault(); onClose(); } };
     document.addEventListener('keydown', esc);
     return () => document.removeEventListener('keydown', esc);
   }, [onClose]);
@@ -123,13 +148,19 @@ export function SecondOverlay({ D, st, title, onClose, pick, setPick }: { D: Sec
       <h4>The second step <span className="sub">{title}, after the block</span></h4>
       <button type="button" className="ov-close" onClick={onClose} aria-label="Close the second step (Esc)" title="Close (Esc)">✕</button>
     </div>
-    {!S || !Object.keys(S.cells).length ? <p className="sub">Not measured yet.</p> : <>
-    <p className="sub">Both choose again once the light is blocked. Magneto's attacks {['meaty', 'slp'].includes(S.a)
-      ? 'are chained into the light (a light chains into a medium, the same button again, or a heavy, on hit or block; a medium or heavy chains into nothing)'
-      : `start as he lands, on frame ${S.free.magneto}; a medium only comes from a chain, so those are a light and its chain`}.
-      Without a second attack Ryu is free on frame {S.free.ryu} and Magneto on {S.free.magneto}. Every cell was played in Flycast.
-      {S.call && <> Ryu also called Captain Commando as he got up: he lands between them on frame 23 and his Corridor reaches
-      Magneto on 37, unless Ryu is hit or thrown by then. An assist can't guard, so Magneto's last options go after him instead.</>}</p>
+    {!S || !Object.keys(S.cells).length ? <p className="sub">Not measured.</p> : <>
+    <p className="sub">Both choose again once the light is blocked. Without a second attack Ryu is free on frame {S.free.ryu} and
+      Magneto on {S.free.magneto}. Every cell is measured in Flycast.
+      {S.call && <> Captain Commando lands on frame 23; his Corridor reaches Magneto on 37 unless Ryu is hit or thrown first.</>}
+      <Info title="How the second step is played">
+        <p>Magneto's attacks {['meaty', 'slp'].includes(S.a)
+          ? 'are chained into the light (a light chains into a medium, the same button again, or a heavy, on hit or block; a medium or heavy chains into nothing)'
+          : `start as he lands, on frame ${S.free.magneto}; a medium only comes from a chain, so those are a light and its chain`}.</p>
+        {S.call && <p>Ryu called Captain Commando as he got up: he lands between them on frame 23. An assist can't guard, so
+          Magneto's last options go after him instead.</p>}
+        <p>A cell scores who is hit or thrown first after the light. Who is free first afterwards (+ Magneto) is in each cell,
+          not in the verdict.</p>
+      </Info></p>
     {V && <div className={'verdict ' + V.side}>{V.text}</div>}
     <div className="ov-body">
       <div className="ov-table">
@@ -141,12 +172,12 @@ export function SecondOverlay({ D, st, title, onClose, pick, setPick }: { D: Sec
             const on = pick && pick[0] === m && pick[1] === r;
             return <td key={m} className={c.side + (on ? ' sel' : '')} role="button" tabIndex={0} onClick={() => setPick([m, r])}
               onKeyDown={e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); setPick([m, r]); } }}
-              title={sentence(c, D.mag[m].name, D.ryu[r])}>{short(c)}</td>;
+              title={sentence(c, D.mag[m].name, D.ryu[r], !!S.call)}>{short(c)}</td>;
           })}</tr>)}</tbody>
         </table>
         <p className="pick2">{sel && pick
-          ? <><b>{D.ryu[pick[1]]}</b> against <b>{D.mag[pick[0]].name}</b>: {sentence(sel, D.mag[pick[0]].name, D.ryu[pick[1]])}</>
-          : <span className="sub">Pick a cell to read what happened and play it in the scene beside.</span>}</p>
+          ? <><b>{D.ryu[pick[1]]}</b> against <b>{D.mag[pick[0]].name}</b>: {sentence(sel, D.mag[pick[0]].name, D.ryu[pick[1]], !!S.call)}</>
+          : <span className="sub">Pick a cell to read it and play it beside.</span>}</p>
       </div>
       <div className="ov-text">
         {G && !G.mag_dominant.length && <ul className="why">{ryus.map(r => {
@@ -154,7 +185,6 @@ export function SecondOverlay({ D, st, title, onClose, pick, setPick }: { D: Sec
           return <li key={r}><b>{D.ryu[r]}</b>: {beats.length ? <>loses to {list(beats.map(m => D.mag[m].name))}</> : 'loses to nothing'}{loses.length ? <>; beats {list(loses.map(m => D.mag[m].name))}</> : ''}.</li>;
         })}</ul>}
         {G && !G.mag_dominant.length && !G.ryu_dominant.length && !G.ryu_safe.length && <p className="sub">Best mixes (each side's mix that the other can't exploit): Magneto {names(G.mag, k => D.mag[k].name)}; Ryu {names(G.ryu, k => D.ryu[k])}.</p>}
-        <p className="sub">A cell counts who is hit or thrown first after the light. Who is free first afterwards is in each cell (+ Magneto), not in the verdict.</p>
       </div>
     </div>
     </>}

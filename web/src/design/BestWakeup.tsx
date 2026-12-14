@@ -2,6 +2,7 @@
    tests/autotest/wakeup_best.py): each defender against Magneto's setups, Magneto's setups over every
    defender, and each attacker's own setups against Ryu. */
 import { useEffect, useState } from 'react';
+import { Info } from './parts';
 
 type Ref = { a?: string; d?: string; name: string; m: boolean };
 type Opt = { d: string; name: string; short: string; played: number; beatenBy: Ref[]; beats: Ref[]; even: number; taken: number; dealt: number };
@@ -46,24 +47,28 @@ export function BestWakeup() {
   const nTR = B.defenders.filter(d => d.bestTR).length, nTRs = B.defenders.filter(d => d.safestTR).length;
   const tjf = B.magneto[0], losers = B.magneto.filter(g => g.R > 9).sort((x, y) => y.R - x.R);
   return <>
-    <p>From the test results of every pair ({S.cells.toLocaleString()} cells played and passed in the game; {S.measured.toLocaleString()} of them carry
-      a measured verdict, marked <sup className="meas-mark">m</sup> in the lists). "Beaten by" counts the setups that leave the
-      attacker ahead (a hit, a throw or a punish); "beats" the ones that leave the defender ahead. Damage is summed over the setups.</p>
+    <p>The all-pairs test results: {S.cells.toLocaleString()} cells played in the game, {S.measured.toLocaleString()} with a measured
+      verdict (<sup className="meas-mark">m</sup>). <Info title="Reading these results" label="details">
+        <p>Every cell was played and passed in the game. {S.measured.toLocaleString()} of the {S.cells.toLocaleString()} carry a measured
+          verdict, marked <sup className="meas-mark">m</sup> in the lists.</p>
+        <p><b>Beaten by</b> counts the setups that leave the attacker ahead (a hit, a throw or a punish); <b>beats</b>, the ones that
+          leave the defender ahead. Damage is summed over the setups.</p>
+      </Info></p>
     <ul>
-      <li><b>Safest:</b> {cap(gen(safe.d, safe.name))} for {safe.n} of {S.defenders} characters: it guards standing and jumps out of the throws,
-        so it beats nothing and loses only to {tally(B, safe.d, 'beatenBy', 3)} (the number of characters each beats it for).
-        For the rest: {S.safest.slice(1).map(s => `${gen(s.d, s.name)} (${s.n})`).join(', ')}.</li>
+      <li><b>Safest:</b> {cap(gen(safe.d, safe.name))} for {safe.n} of {S.defenders} characters. It guards standing and jumps out of throws:
+        it beats nothing and loses only to {tally(B, safe.d, 'beatenBy', 3)} (characters each beats it for).
+        The rest: {S.safest.slice(1).map(s => `${gen(s.d, s.name)} (${s.n})`).join(', ')}.</li>
       <li><b>Best rewarded:</b> {best.map(b => `${gen(b.d, b.name)} for ${b.n}`).join(', ')}.
-        {best.map(b => ` ${cap(gen(b.d, b.name))} beats ${tally(B, b.d, 'beats', 3)}.`).join('')} Both lose to the meaties on time
-        and the tri-jump. With True Reversals an invincible reversal becomes the best rewarded for {nTR} characters and the safest for {nTRs}.</li>
-      <li><b>Magneto:</b> {tjf.name} beats {tjf.M} of {tjf.M + tjf.N + tjf.R} options and loses to none. The setups that lose most
-        are {losers.map(g => `${g.name} (${g.R})`).join(', ')}: the tech and a mashed normal beat the frame-1 throw and the late meaty,
-        and a push block or a mashed normal beat s.LP. {B.magneto.filter(g => g.lose.some(l => l.d === 'srk')).length} setups lose to
+        {best.map(b => ` ${cap(gen(b.d, b.name))} beats ${tally(B, b.d, 'beats', 3)}.`).join('')} Both lose to on-time meaties
+        and the tri-jump. With True Reversals an invincible reversal is the best rewarded for {nTR} characters and the safest for {nTRs}.</li>
+      <li><b>Magneto:</b> {tjf.name} beats {tjf.M} of {tjf.M + tjf.N + tjf.R} options and loses to none. Most often beaten:
+        {' '}{losers.map(g => `${g.name} (${g.R})`).join(', ')}. The tech and a mashed normal beat the frame-1 throw and the late meaty;
+        a push block or a mashed normal beats s.LP. {B.magneto.filter(g => g.lose.some(l => l.d === 'srk')).length} setups lose to
         the reversals of {[...new Set(B.magneto.flatMap(g => g.lose.filter(l => l.d === 'srk').flatMap(l => l.chars.map(c => c.c))))].join(' and ')}.</li>
     </ul>
 
     <h4>Each defender against Magneto</h4>
-    <p className="dim">Open a character for each option: the setups that beat it, and the ones it beats.</p>
+    <p className="dim">Open a character: per option, the setups that beat it and the ones it beats.</p>
     <div className="chart-scroll"><table className="grid best">
       <thead><tr><th>Defender</th><th>Safest</th><th>Best rewarded</th><th>With True Reversals</th></tr></thead>
       <tbody>{B.defenders.map(D => <DefRow key={D.slug} D={D} />)}</tbody></table></div>
@@ -75,7 +80,7 @@ export function BestWakeup() {
         <td>{g.lose.length ? g.lose.map(l => <div key={l.d}><b>{l.name}</b> ({l.chars.length}): <Names xs={l.chars.map(c => ({ name: c.c, m: c.m }))} /></div>) : <span className="dim">nothing</span>}</td></tr>)}</tbody></table></div>
 
     <h4>Each attacker's own setups against Ryu</h4>
-    <p className="dim">The setup with the best balance of Ryu's options beaten over options lost to; open a character for all of them.</p>
+    <p className="dim">Best setup: the best balance of Ryu's options beaten against options lost to. Open a character for every setup.</p>
     <div className="chart-scroll"><table className="grid best">
       <thead><tr><th>Attacker</th><th>Best setup</th><th>Beats</th><th>Loses to</th></tr></thead>
       <tbody>{B.attackers.map(A => <AttRow key={A.slug} A={A} />)}</tbody></table></div>

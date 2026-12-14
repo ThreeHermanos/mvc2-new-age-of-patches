@@ -1,8 +1,11 @@
 /* The wake-up explorer's scene on a canvas: what design/scene.ts says to draw at each game frame,
-   drawn with the move viewer's drawing (moves/render.ts), and the sparks where hits land. */
-import { useEffect, useLayoutEffect, useMemo, useRef } from 'react';
+   drawn with the move viewer's drawing (moves/render.ts), and where hits and blocks land: the
+   game's own hit and guard marks (design/marks.ts), or, for a tech or a whiff, which the game
+   doesn't mark, eight rays. */
+import { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import { palFor, palHex } from '../moves/model';
 import { drawLayers, partPainter } from '../moves/render';
+import { drawMarks, loadMarks, marksReady } from './marks';
 import { sceneLayers, VIEW, type Scene } from './scene';
 export type { Actor, Scene, Seg, Spark } from './scene';
 export { poseAt, segAt } from './scene';
@@ -12,6 +15,9 @@ export function Duel({ scene, t }: { scene: Scene; t: number }) {
   /** each actor's sprite parts as canvases, made on first use */
   const parts = useMemo(() => scene.actors.map(a =>
     partPainter(a.C, a.pix, line => palFor(a.C, { colour: a.colour, status: -1, force: -1 }, line), i => palHex(a.C, {}, i))), [scene.actors]);
+  // the marks load once, beside the page; until then (or without them) every spark is rays
+  const [, setMarks] = useState(marksReady());
+  useEffect(() => { if (!marksReady()) loadMarks().then(setMarks); }, []);
 
   const draw = () => {
     const c = cv.current; if (!c) return;
@@ -21,6 +27,7 @@ export function Duel({ scene, t }: { scene: Scene; t: number }) {
     ctx.setTransform(sc, 0, 0, sc, -VIEW.x0 * sc, -VIEW.y0 * sc);
     ctx.fillStyle = '#2a2133'; ctx.fillRect(VIEW.x0, 0, VIEW.x1 - VIEW.x0, 2);
     ctx.fillStyle = '#1a1420'; ctx.fillRect(VIEW.x0, 2, VIEW.x1 - VIEW.x0, VIEW.y1);
+    drawMarks(ctx, scene, t, 'back');
     for (const D of sceneLayers(scene, t)) {
       ctx.save(); ctx.translate(D.x, -D.y);
       if (D.glow) { ctx.shadowColor = '#7dcfff'; ctx.shadowBlur = 10; }
@@ -28,8 +35,8 @@ export function Duel({ scene, t }: { scene: Scene; t: number }) {
       drawLayers(ctx, scene.actors[D.k].C, parts[D.k], [D.L], () => D.white);
       ctx.restore();
     }
-    for (const s of scene.sparks) {
-      const e = t - s.at; if (e < 0 || e >= s.n) continue;
+    for (const s of drawMarks(ctx, scene, t, 'front')) {
+      const e = t - s.at;
       const r = 6 + e * 2.2, col = s.kind === 'hit' ? '#ffd166' : s.kind === 'guard' ? '#7dcfff' : s.kind === 'tech' ? '#c3e88d' : '#a796b3';
       ctx.save(); ctx.translate(s.x, -s.y); ctx.globalAlpha = 1 - e / s.n; ctx.strokeStyle = col; ctx.lineWidth = 2.2;
       ctx.beginPath();

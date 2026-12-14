@@ -7,6 +7,7 @@ import type { Measured, MoveInfo, Profile } from './allchars';
 import type { AttackerSet, XCell } from './attackers';
 import { ownSetOf, setOrOwn } from './ownadapter';
 import { NOT_COVERED, type Extras, type OwnMatrix } from './ownsets';
+import { Info } from './parts';
 
 interface Bundle { psy: MoveInfo | null; chars: Profile[]; measured?: Measured }
 let bundled: Promise<Bundle> | null = null;
@@ -15,9 +16,9 @@ let extras: Promise<Extras | null> | null = null;
 const fromExtras = () => extras ??= import('./ownsets.json').then(m => ((m.default ?? m) as unknown as { moves: Extras }).moves, () => null);
 
 const BASIS: Record<XCell['basis'], string> = {
-  data: 'Settled by these two characters\' own frame or box data.',
-  rule: 'Settled by a rule of the game\'s code that is the same for every character.',
-  inferred: 'Theory: a guess from the data, a setup\'s approach that is assumed, or a rule carried over from Magneto and Ryu. Not tested in the game.',
+  data: 'Settled by this pair\'s own frame or box data.',
+  rule: 'Settled by a rule of the game\'s code that holds for every character.',
+  inferred: 'Theory, not tested in the game: a guess from the data, an assumed approach, or a rule carried over from Magneto and Ryu.',
   measured: 'Measured in the game.',
 };
 
@@ -41,7 +42,7 @@ export function OwnExplorer({ att, def, tr }: { att: number; def: number; tr: bo
     const { set } = S;
     return set.defences.map(d => set.attacks.map(a => ({ on: set.judge(a.id, d.id, true), off: set.judge(a.id, d.id, false) })));
   }, [S]);
-  if (S === 'none') return <div className="nodata">The bundled profiles aren't beside this page, so this pair can't be worked out.</div>;
+  if (S === 'none') return <div className="nodata">The bundled profiles aren't available: this pair can't be worked out.</div>;
   if (!S || !grid) return <div className="nodata">Reading both characters…</div>;
   const { set, own } = S, A = set.attacks, D = set.defences, an = set.attacker.name, dn = set.defender.name;
   const di = Math.min(pick[0], D.length - 1), ai = Math.min(pick[1], A.length - 1), c = grid[di][ai], out = tr ? c.on : c.off;
@@ -54,13 +55,13 @@ export function OwnExplorer({ att, def, tr }: { att: number; def: number; tr: bo
   const assumed = new Map((own?.attacks ?? []).filter(o => o.assumed?.length).map(o => [o.id, o]));
   const notCovered = own?.notCovered ?? NOT_COVERED[set.attacker.name.toLowerCase().replace(/[ -]/g, '_').replace(/[^a-z0-9_]/g, '')] ?? [];
   return <div className="own">
-    <p className="lead"><b>{an}'s own setups</b>{own ? ' (theory, not tested in the game)' : ''}. Each column is a setup {an} really has after a
-      knockdown: his flight, teleport, command grab, projectile, dive, air dash or jump-in where he has one, next to the meaties every character has. A
-      setup is kept only if his own knockdown leaves him free in time to start it.</p>
+    <p className="lead"><b>{an}'s own setups</b>{own ? ' (theory, not tested in the game)' : ''}: one column per setup. <Info title={`${an}'s own setups`} label="details">
+      <p>Each column is a setup {an} has after a knockdown: his flight, teleport, command grab, projectile, dive, air dash or jump-in where he has
+        one, beside the meaties every character has. A setup is kept only if his own knockdown leaves him free in time to start it.</p></Info></p>
     <div className="lacks">{set.knockdowns.map(k => <span key={k.id}>{k.note} </span>)}</div>
     {set.lacks.length > 0 && <details className="lacks"><summary>{set.lacks.length} setup{set.lacks.length > 1 ? 's' : ''} {an} can't use here: {set.lacks.map(l => l.name.replace(/:.*/, '')).join(', ')}</summary>
       <ul>{set.lacks.map(l => <li key={l.id}><b>{l.name.replace(/: none.*/, '')}</b>: {l.why}</li>)}</ul></details>}
-    {notCovered.length > 0 && <p className="lacks">Not covered yet (known gaps): {notCovered.join('; ')}.</p>}
+    {notCovered.length > 0 && <p className="lacks">Known gaps, not covered: {notCovered.join('; ')}.</p>}
     {assumed.size > 0 && <details className="lacks"><summary>≈ {assumed.size} setup{assumed.size > 1 ? 's rest' : ' rests'} on assumed values, not measured for {an}: {[...assumed.values()].map(o => o.short).join(', ')}</summary>
       <ul>{[...assumed.values()].map(o => <li key={o.id}><b>{o.short}</b> (timing {o.timing}): {o.assumed!.join('; ')}.</li>)}</ul></details>}
     <div className="legend"><span className="R">{dn} ahead: {counts.R}</span><span className="M">{an} ahead: {counts.M}</span><span className="N">Even, or it depends: {counts.N}</span>
@@ -91,7 +92,8 @@ export function OwnExplorer({ att, def, tr }: { att: number; def: number; tr: bo
       <div className="panel">
         <h3>{D[di].name} <span className="sub">against</span> {A[ai].name}</h3>
         <div className={'verdict ' + out.side}>{out.side === 'N' ? out.title : `${side(out.side)}: ${out.title}`}</div>
-        <div className={'basis ' + out.basis}><b>{out.basis === 'inferred' ? 'theory' : out.basis}</b> {BASIS[out.basis]}</div>
+        <div className={'basis ' + out.basis}><b>{out.basis === 'inferred' ? 'theory' : out.basis}</b> <Info title="How a verdict is settled">
+          <ul>{(Object.keys(BASIS) as XCell['basis'][]).map(k => <li key={k}><b>{k === 'inferred' ? 'theory' : k}</b>: {BASIS[k]}</li>)}</ul></Info></div>
         <ul className="why">{out.why.map((w, k) => <li key={k}>{w}</li>)}</ul>
         {out.ev.why && <p className="sub">{out.ev.why}</p>}
       </div>
@@ -110,8 +112,8 @@ export function PairTabs({ att, def, tr, Shared }: { att: number; def: number; t
         <span className="knob" aria-hidden="true" /> {own ? 'Own setups' : 'Shared setups'}
       </button>
       <span className="sub">{own
-        ? 'Each attacker\'s own setups (flight, teleports, command grabs, projectiles, dives, air dashes, jump-ins), in theory; ≈ marks assumed timing.'
-        : 'The same setups for every attacker, as Magneto\'s; checked in the game against Ryu.'}</span>
+        ? 'Each attacker\'s own setups, in theory; ≈ marks assumed timing.'
+        : 'Magneto\'s setups for every attacker; checked in the game against Ryu.'}</span>
     </div>
     {own ? <OwnExplorer att={att} def={def} tr={tr} /> : Shared({ att, def, tr })}
   </>;

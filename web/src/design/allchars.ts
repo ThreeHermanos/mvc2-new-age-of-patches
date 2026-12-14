@@ -492,7 +492,7 @@ export const DEFENCE_IDS = ['sg', 'cg', 'xg', 'ub', 'nj', 'fj', 'tech', 'pb', 's
 /** the recovery roll is the throw escape: ukemi_flag, which sjump_ukemi_ck needs, is set only by
  *  the throw setters (pl_catch_set, pl_sp_catch_set, pl_ef_catch_set, pl_sp_catch_no_set), so
  *  the knockdowns these setups follow (a sweep) can't be rolled out of */
-export const ROLL_LACK: Lack = { id: 'roll', name: 'Recovery roll', why: 'he rolls as he lands from the sweep, before the attacker has recovered, so no setup can be ready for it (measured)' };
+export const ROLL_LACK: Lack = { id: 'roll', name: 'Recovery roll', why: 'he rolls as he lands from the sweep, before the attacker recovers: no setup is ready for it (measured)' };
 /** the attacker's options against this defender, and the catalogue's options it lacks */
 export function optionsOf(A: Profile, D: Profile): { has: Opt[]; lacks: Lack[] } {
   const all = attacksOf(A), has: Opt[] = [], lacks: Lack[] = [];
@@ -502,7 +502,7 @@ export function optionsOf(A: Profile, D: Profile): { has: Opt[]; lacks: Lack[] }
     // tests hold the defender down for the spacing and timing, never for extra time)
     const at = kdFreeAt(A, D), st = A.kd?.starts[id];
     if (at != null && st != null && st < at)
-      return `n/a after a sweep: ${A.name} is free on frame ${at} after his ${A.sweep?.name ?? 'sweep'} against ${D.name} (measured), and this setup's first input is on frame ${st}`;
+      return `n/a after a sweep: ${A.name} is free on frame ${at} after his ${A.sweep?.name ?? 'sweep'} against ${D.name} (measured); this setup starts on frame ${st}`;
     // a meaty whose hit boxes reach no part of the standing defender, at any spacing
     const g = ({ meaty: P.gLow, late: P.gLow, shk: P.gShk, slp: P.gSlp, ovh: P.gOvh } as Record<string, number | null | undefined>)[id];
     const m = ({ meaty: A.low, late: A.low, shk: A.sHK, slp: A.sLP, ovh: A.ovh } as Record<string, MoveInfo | null>)[id];
@@ -514,23 +514,23 @@ export function optionsOf(A: Profile, D: Profile): { has: Opt[]; lacks: Lack[] }
         // (tjx) needs only the forward dash
         if (id !== 'tjx' && A.slug === 'blackheart') return `a tri-jump is a super jump with an air dash down-forward: ${A.name}'s air dash goes only forward or back, rising 3 dots a frame (fly_start5; measured: every direction gives the same path)`;
         if (id === 'tje' && TJE_NO_LAND[A.slug]) return TJE_NO_LAND[A.slug];
-        if (id === 'tjx' && NO_CROSS.has(A.slug)) return `${A.name}'s forward air dash barely moves him: from 50 dots he was still 43-53 units in front on frame 0, so no spacing the push boxes allow ends behind ${D.name} (measured)`;
+        if (id === 'tjx' && NO_CROSS.has(A.slug)) return `${A.name}'s forward air dash barely moves him: from 50 dots he is still 43-53 units in front on frame 0, so no spacing the push boxes allow ends behind ${D.name} (measured)`;
         return null;
       case 'dashpsy':
         if (A.id === PSYLOCKE) return 'Psylocke can\'t call herself';
-        if (NO_CROSS.has(A.slug)) return `${A.name}'s forward air dash barely moves him: called and dashed as Magneto does, he was still 36 units in front on frame 0 and 5 on frame 2 (measured), so the dash never crosses over before the blade`;
-        return A.airDash === '8way' ? null : 'a cross-up: the explorer only draws it for the 8-way air dashers, and which plain jumps cross up isn\'t in the data';
+        if (NO_CROSS.has(A.slug)) return `${A.name}'s forward air dash barely moves him: called and dashed as Magneto does, he is still 36 units in front on frame 0 and 5 on frame 2 (measured): he never crosses over before the blade`;
+        return A.airDash === '8way' ? null : 'a cross-up: drawn only for 8-way air dashers; which plain jumps cross up isn\'t in the data';
       case 'psy': return A.id === PSYLOCKE ? 'Psylocke can\'t call herself' : null;
       case 'thr4': case 'thr1':
-        if (!A.throwBtn) return `${A.name} has no normal throw (his move list's only throws are specials or hypers)`;
+        if (!A.throwBtn) return `${A.name} has no normal throw (only special or hyper throws)`;
         if (P.thrReach != null && P.touch != null && P.touch > P.thrReach) return `the push boxes stop ${A.name} ${P.touch} dots from ${D.name}, past his throw's reach (${P.thrReach})`;
-        if (A.slug === 'guile') return `n/a after a sweep: Guile's cr.HK leaves the lying defender sliding 10 units a frame into the corner, about 200 units away on frame 0, out of walking reach by frame ${id === 'thr4' ? 4 : 1} (measured)`;
+        if (A.slug === 'guile') return `n/a after a sweep: Guile's cr.HK slides the lying defender 10 units a frame into the corner, about 200 units away on frame 0: out of walking reach by frame ${id === 'thr4' ? 4 : 1} (measured)`;
         return null;
       case 'ovh': return A.ovh ? null : `none of ${A.name}'s ground normals is guarded overhead`;
       case 'ioh': {
         if (!A.ioh) return `none of ${A.name}'s air normals is guarded overhead${A.gaps.some(g => g.startsWith('no jump speed')) ? ' (or no jump speed)' : ''}`;
         // four attack buttons: a medium comes only from pressing the light twice (a chain), after the light itself
-        if (A.ioh.m.input?.chain) return `${A.name}'s overhead air normal is ${A.ioh.m.name}, a medium: only a chain gives it, after the ${A.ioh.m.name.replace('M', 'L')}, so it can't come out first off the jump`;
+        if (A.ioh.m.input?.chain) return `${A.name}'s overhead air normal is ${A.ioh.m.name}, a medium: it comes only from a chain after the ${A.ioh.m.name.replace('M', 'L')}, never first off the jump`;
         if (!P.ioh.c) return `${A.ioh.m.name} comes out ${A.ioh.at} frames into the jump, its hit box ${Math.round(P.iohLow ?? 0)} dots up: above ${D.name}'s crouching guard (top ${P.cTop ?? '?'})${P.gIoh == null ? ', or out of reach' : ''}`;
         return null;
       }
@@ -626,8 +626,8 @@ const LAND = 4;
 /** the empty tri-jump can't land by frame 4 (LAND) after a sweep, however early it starts (measured in
  *  test_wakeup.py and test_wakeup_all.py) */
 const TJE_NO_LAND: Record<string, string> = {
-  magneto: "Magneto's air dash comes out 10 frames into the super jump at the earliest and lasts 23 frames, skimming 16 dots up, then he falls for 10 more: the earliest empty tri-jump after a knockdown lands on frame 19 (measured)",
-  storm: "the air dash comes out 10 frames into the super jump at the earliest, and lands about frame 9 even from Storm's first free frame after her sweep (measured)",
+  magneto: "Magneto's air dash comes out 10 frames into the super jump at the earliest and lasts 23 frames, 16 dots up; he falls for 10 more: the earliest empty tri-jump after a knockdown lands on frame 19 (measured)",
+  storm: "the air dash comes out 10 frames into the super jump at the earliest: even from her first free frame after her sweep, Storm lands about frame 9 (measured)",
   dhalsim: "the air dash comes out 10 frames into the super jump at the earliest (on -14 from his first free frame, -24) and lasts to frame 3; Dhalsim lands on 8 (measured)",
   doom: "the air dash comes out 10 frames into the super jump at the earliest (on -14 from his first free frame, -24) and lasts to frame 3, holding him about 34 units up: a low pressed on 4 comes out in the air (measured)",
   iron_man: "the air dash comes out 10 frames into the super jump at the earliest (on -14 from his first free frame, -24) and lasts to frame 3, holding him about 34 units up: a low pressed on 4 comes out in the air (measured)",
@@ -728,41 +728,41 @@ export const PSY_LATE: Record<string, number> = { amingo: 1, anakaris: 3, cable:
 /** cells whose verdict is measured because the box model gets them wrong: the cell, and why the model is off. Each is a
  *  model gap to fix (sections.tsx lists them) */
 export const MODEL_GAPS: { cells: string; gap: string }[] = [
-  { cells: "psylocke ryu srk shk TR", gap: "The boxes put the Shoryuken's hit on Psylocke on 4, during her meaty s.HK; it lands on 8. Cause not traced: her s.HK's frame-by-frame hurt boxes against the Shoryuken's aren't checked." },
+  { cells: "psylocke ryu srk shk TR", gap: "The boxes put the Shoryuken's hit on Psylocke on 4, during her meaty s.HK; it lands on 8. Not traced: her s.HK's hurt boxes aren't checked frame by frame against the Shoryuken's." },
   { cells: "storm ryu mash tjx", gap: "The model puts the cross-up j.LK on frame 1; Storm's comes down later, and the jab trades with it on 5. Her cross-up's landing time isn't modelled." },
   { cells: "dhalsim ryu mash tjx", gap: "The model puts the cross-up j.LK on frame 1; Dhalsim's comes down later, and the jab hits first on 5. His cross-up's landing time isn't modelled." },
-  { cells: "magneto roll srk thr1 TR", gap: "The model has Magneto's s.HP pass over Roll as she starts her (not invincible) reversal; it hits her on 6. Her start-up's hurt box isn't the crouch box the model uses (not traced)." },
+  { cells: "magneto roll srk thr1 TR", gap: "The model has Magneto's s.HP pass over Roll as she starts her reversal (not invincible); it hits her on 6. Her start-up's hurt box isn't the crouch box the model uses (not traced)." },
   { cells: "magneto roll pb shk", gap: "The boxes say Roll's cr.HP reaches Magneto on 8; it doesn't. The reach is at the edge (not traced)." },
-  { cells: "magneto bb_hood srk slp TR", gap: "When the attack passes over a crouching defender, the model doesn't let a reversal without invincibility hit back; B.B. Hood's hits Magneto on 10." },
+  { cells: "magneto bb_hood srk slp TR", gap: "The model doesn't let a reversal without invincibility hit back once the attack passes over the crouch; B.B. Hood's hits Magneto on 10." },
   { cells: "magneto cable srk psy TR", gap: "The model has Cable's reversal meet Psylocke first; her blade hits him on 5. The assist's arrival against his reversal isn't checked frame by frame." },
-  { cells: "magneto sonson srk dashpsy TR", gap: "The model has the blade hit SonSon's reversal start-up on 2; it rises (airborne on 6) and hits Magneto on 6. The reversal's rising hurt boxes aren't modelled." },
+  { cells: "magneto sonson srk dashpsy TR", gap: "The model has the blade hit SonSon's reversal start-up on 2; it rises (airborne on 6) and hits Magneto on 6. Its rising hurt boxes aren't modelled." },
   { cells: "magneto zangief srk meaty TR", gap: "The model's punish assumes the Double Lariat is over when it misses; it is still out and hits the punisher on 18. Its active frames against the punish's walk-in aren't modelled." },
   { cells: "magneto m_bison srk late TR", gap: "M. Bison has no reversal in the data: the reversal input brings out the Bison Warp (no hurt box from 6, back down on 40), which isn't in the move data." },
   { cells: "magneto m_bison srk thr1 TR", gap: "As above: the Bison Warp isn't in the move data." },
-  { cells: "magneto spiral sg late", gap: "The model raises the guard at once; holding back first walks Spiral 20 units away by frame 4, out of the late cr.LK's reach." },
+  { cells: "magneto spiral sg late", gap: "The model raises the guard at once; holding back walks Spiral 20 units away by frame 4, out of the late cr.LK's reach." },
   { cells: "magneto shuma_gorath pb dashpsy", gap: "The model takes ↙ + LP+HP as a crouch's cr.HP; from Shuma-Gorath's walk it is a back dash (act 11)." },
   { cells: "magneto magneto ub thr4", gap: "The model has the s.HP reach the up-back jump; the jump carries him out of its reach." },
   { cells: "magneto servbot pb bait", gap: "The model has the walking-back Magneto block Servbot's cr.HP; it hits him on 15 (not traced)." },
   { cells: "magneto silver_samurai tech bait", gap: "The model has the walking-back Magneto block Silver Samurai's s.HP; he is out of its reach, and punishes the whiff." },
-  { cells: "sentinel ryu tech bait", gap: "The bait's distance comes from an even walk; Sentinel's walk creeps in steps with still frames, so he is still in Ryu's throw reach on 5." },
+  { cells: "sentinel ryu tech bait", gap: "The bait's distance assumes an even walk; Sentinel's walks in steps with still frames, so he is still in Ryu's throw reach on 5." },
   { cells: "magneto juggernaut mash late", gap: "The model has the late cr.LK reach Juggernaut's crouching jab on 6; it lands on 9 (not traced)." },
   { cells: "servbot ryu mash bait", gap: "The model has Servbot block the jabs; walking back he is out of their reach, and his punish walks into them on 21." },
   { cells: "bb_hood ryu srk bait TR", gap: "The Shoryuken's reach and the walk-back distance are within 3 dots: the boxes can't settle it. Measured: a miss." },
   { cells: "cammy ryu srk bait TR", gap: "Within 3 dots, as above. Measured: a miss." },
   { cells: "roll ryu srk bait TR", gap: "Within 3 dots, as above. Measured: a miss." },
-  { cells: "sentinel ryu sg thr1", gap: "Sentinel's s.HP is the rocket arm (shl34_03.c): a head 88 dots out and 104 up, and parts 32 dots further each. The boxes are as modelled (RAM: the head's box 72 to 104 dots out, 89 to 119 up, over Ryu's head box, 74 to 94), but the head enters the hit check (hit_work_set) only in its init, before it has a box, and the parts only while the head's b is set, on even frames. At the throw spacing only the head overlaps Ryu, so nothing connects; the parts reach the walking-back Magneto. The model doesn't know which pieces are checked." },
-  { cells: "sentinel ryu xg thr1", gap: "Sentinel's s.HP is the rocket arm (shl34_03.c): a head 88 dots out and 104 up, and parts 32 dots further each. The boxes are as modelled (RAM: the head's box 72 to 104 dots out, 89 to 119 up, over Ryu's head box, 74 to 94), but the head enters the hit check (hit_work_set) only in its init, before it has a box, and the parts only while the head's b is set, on even frames. At the throw spacing only the head overlaps Ryu, so nothing connects; the parts reach the walking-back Magneto. The model doesn't know which pieces are checked." },
-  { cells: "sentinel ryu ub thr1", gap: "Sentinel's s.HP is the rocket arm (shl34_03.c): a head 88 dots out and 104 up, and parts 32 dots further each. The boxes are as modelled (RAM: the head's box 72 to 104 dots out, 89 to 119 up, over Ryu's head box, 74 to 94), but the head enters the hit check (hit_work_set) only in its init, before it has a box, and the parts only while the head's b is set, on even frames. At the throw spacing only the head overlaps Ryu, so nothing connects; the parts reach the walking-back Magneto. The model doesn't know which pieces are checked." },
-  { cells: "sentinel ryu ub thr4", gap: "Sentinel's s.HP is the rocket arm (shl34_03.c): a head 88 dots out and 104 up, and parts 32 dots further each. The boxes are as modelled (RAM: the head's box 72 to 104 dots out, 89 to 119 up, over Ryu's head box, 74 to 94), but the head enters the hit check (hit_work_set) only in its init, before it has a box, and the parts only while the head's b is set, on even frames. At the throw spacing only the head overlaps Ryu, so nothing connects; the parts reach the walking-back Magneto. The model doesn't know which pieces are checked." },
-  { cells: "sentinel ryu nj thr1", gap: "Sentinel's s.HP is the rocket arm (shl34_03.c): a head 88 dots out and 104 up, and parts 32 dots further each. The boxes are as modelled (RAM: the head's box 72 to 104 dots out, 89 to 119 up, over Ryu's head box, 74 to 94), but the head enters the hit check (hit_work_set) only in its init, before it has a box, and the parts only while the head's b is set, on even frames. At the throw spacing only the head overlaps Ryu, so nothing connects; the parts reach the walking-back Magneto. The model doesn't know which pieces are checked." },
-  { cells: "sentinel ryu nj thr4", gap: "Sentinel's s.HP is the rocket arm (shl34_03.c): a head 88 dots out and 104 up, and parts 32 dots further each. The boxes are as modelled (RAM: the head's box 72 to 104 dots out, 89 to 119 up, over Ryu's head box, 74 to 94), but the head enters the hit check (hit_work_set) only in its init, before it has a box, and the parts only while the head's b is set, on even frames. At the throw spacing only the head overlaps Ryu, so nothing connects; the parts reach the walking-back Magneto. The model doesn't know which pieces are checked." },
+  { cells: "sentinel ryu sg thr1", gap: "Sentinel's s.HP is the rocket arm (shl34_03.c): a head 88 dots out and 104 up, then parts 32 dots further each. The modelled boxes are right (RAM: the head's box 72 to 104 dots out, 89 to 119 up, over Ryu's head box, 74 to 94). The head enters the hit check (hit_work_set) only in its init, before it has a box; the parts only while the head's b is set, on even frames. At throw spacing only the head overlaps Ryu, so nothing connects; the parts reach the walking-back Magneto. The model doesn't know which pieces are checked." },
+  { cells: "sentinel ryu xg thr1", gap: "Sentinel's s.HP is the rocket arm (shl34_03.c): a head 88 dots out and 104 up, then parts 32 dots further each. The modelled boxes are right (RAM: the head's box 72 to 104 dots out, 89 to 119 up, over Ryu's head box, 74 to 94). The head enters the hit check (hit_work_set) only in its init, before it has a box; the parts only while the head's b is set, on even frames. At throw spacing only the head overlaps Ryu, so nothing connects; the parts reach the walking-back Magneto. The model doesn't know which pieces are checked." },
+  { cells: "sentinel ryu ub thr1", gap: "Sentinel's s.HP is the rocket arm (shl34_03.c): a head 88 dots out and 104 up, then parts 32 dots further each. The modelled boxes are right (RAM: the head's box 72 to 104 dots out, 89 to 119 up, over Ryu's head box, 74 to 94). The head enters the hit check (hit_work_set) only in its init, before it has a box; the parts only while the head's b is set, on even frames. At throw spacing only the head overlaps Ryu, so nothing connects; the parts reach the walking-back Magneto. The model doesn't know which pieces are checked." },
+  { cells: "sentinel ryu ub thr4", gap: "Sentinel's s.HP is the rocket arm (shl34_03.c): a head 88 dots out and 104 up, then parts 32 dots further each. The modelled boxes are right (RAM: the head's box 72 to 104 dots out, 89 to 119 up, over Ryu's head box, 74 to 94). The head enters the hit check (hit_work_set) only in its init, before it has a box; the parts only while the head's b is set, on even frames. At throw spacing only the head overlaps Ryu, so nothing connects; the parts reach the walking-back Magneto. The model doesn't know which pieces are checked." },
+  { cells: "sentinel ryu nj thr1", gap: "Sentinel's s.HP is the rocket arm (shl34_03.c): a head 88 dots out and 104 up, then parts 32 dots further each. The modelled boxes are right (RAM: the head's box 72 to 104 dots out, 89 to 119 up, over Ryu's head box, 74 to 94). The head enters the hit check (hit_work_set) only in its init, before it has a box; the parts only while the head's b is set, on even frames. At throw spacing only the head overlaps Ryu, so nothing connects; the parts reach the walking-back Magneto. The model doesn't know which pieces are checked." },
+  { cells: "sentinel ryu nj thr4", gap: "Sentinel's s.HP is the rocket arm (shl34_03.c): a head 88 dots out and 104 up, then parts 32 dots further each. The modelled boxes are right (RAM: the head's box 72 to 104 dots out, 89 to 119 up, over Ryu's head box, 74 to 94). The head enters the hit check (hit_work_set) only in its init, before it has a box; the parts only while the head's b is set, on even frames. At throw spacing only the head overlaps Ryu, so nothing connects; the parts reach the walking-back Magneto. The model doesn't know which pieces are checked." },
   { cells: "magneto sentinel tech bait", gap: "The model has the walking-back Magneto block Sentinel's s.HP on 19; only the arm's parts, checked on even frames while the head's b is set (shl34_03.c), reach him, on 27." },
   { cells: "magneto cyclops pb slp", gap: "The model has Cyclops's cr.HP beam hit Magneto on 12; Magneto, out of his s.LP, blocks it on 13. His recovery against the beam's arrival isn't checked frame by frame." },
   { cells: "magneto war_machine pb slp", gap: "The model has War Machine's cr.HP hit Magneto on 7; he blocks it on 26. The effect's spawn timing (a timer in its code) isn't modelled right (not traced)." },
   { cells: "magneto mega_man pb thr1", gap: "The model has the s.HP pass over the crouching Mega Man; it hits him on 6 (not traced)." },
   { cells: "magneto iceman pb bait", gap: "The model has the walking-back Magneto block Iceman's cr.HP; its ice reaches and hits him on 11." },
-  { cells: "bb_hood ryu xg shk", gap: "Holding toward, Ryu walks into B.B. Hood's travelling s.HK shot on 9; the model, walking him in at walk speed from frame 1, meets it on 6. His walk's first frames close less (not traced)." },
-  { cells: "bb_hood ryu nj shk", gap: "The model follows the shot 40 frames and has the neutral jump clear it; the shot is still out when Ryu lands and hits him on 50." },
+  { cells: "bb_hood ryu xg shk", gap: "Holding toward, Ryu walks into B.B. Hood's travelling s.HK shot on 9; the model walks him in at full speed from frame 1 and meets it on 6. His walk's first frames cover less ground (not traced)." },
+  { cells: "bb_hood ryu nj shk", gap: "The model follows the shot for 40 frames and has the neutral jump clear it; the shot is still out when Ryu lands, and hits him on 50." },
   { cells: "dan ryu srk bait TR", gap: "Within 3 dots, as above (2 dots inside). Measured: Dan blocks it late, on 13." },
   { cells: "ryu ryu srk bait TR", gap: "Within 3 dots, as above. Measured: a miss." },
   { cells: "magneto zangief ub late", gap: "The model has Zangief's jump off the ground before the late cr.LK on 6; it still hits him then. His pre-jump hurt boxes aren't traced." },
@@ -907,7 +907,7 @@ export function judgeAll(a: string, d: string, tr: boolean, A: Profile, D: Profi
     if (guard) return P.shp.c ? V('N', 'block', `Not thrown; blocks the ${shp.name} crouching`, why, blk(at, true, 'att', THR)) : V('N', 'whiffs', `Not thrown; the ${shp.name} misses`, why, none);
     return P.shp.cr ? V('M', 'hit', `Not thrown; the ${shp.name} hits`, why, hit(at, 'cr')) : V('N', 'whiffs', `Not thrown; the ${shp.name} misses`, why, none);
   };
-  const missing = (what: string) => { guess(`${what}: not in the data`); return V('N', '?', `${what} not found`, [`${what} is missing from the data, so this cell isn't worked out.`], none); };
+  const missing = (what: string) => { guess(`${what}: not in the data`); return V('N', '?', `${what} not found`, [`${what} is missing from the data: not worked out.`], none); };
   /** how far D's throw reaches A when A is k frames into move m (its catch boxes then) */
   const thrDvs = (m: MoveInfo, k: number) => D.reach ? D.reach.f + (m.catchF[Math.min(k, m.catchF.length - 1)] ?? -Infinity) : null;
   /** the nearest the points can be for D's throw box to still meet A's catch boxes on frame k of m (box_ck
@@ -955,20 +955,20 @@ export function judgeAll(a: string, d: string, tr: boolean, A: Profile, D: Profi
     prox: `${dn} only guards once an attack of ${an}'s side is out (proximity guard, pl_guard_req_ck): holding back with nothing out is a walk.`,
     low: 'A low (guard type 4) is only blocked crouching (guard_ck).', ovh: 'An overhead (guard type 2) is only blocked standing (guard_ck).',
     mid: 'A mid is blocked standing or crouching.',
-    thrProt: `${dn} can't be thrown during the get-up nor before nml_catch_ng_timer is 0. It reaches 0 on frame 4 in ${dn}'s own move, and which side moves first swaps every frame (pl_list_set, game_timer0 & 1): a throw on frame 4 grabs only when ${dn}'s side moved first, and the setup makes it so (measured).`,
+    thrProt: `${dn} can't be thrown during the get-up or before nml_catch_ng_timer reaches 0, on frame 4 of his own move. Which side moves first swaps every frame (pl_list_set, game_timer0 & 1): a throw on frame 4 grabs only when ${dn}'s side moves first, and the setup arranges that (measured).`,
     thrFirst: 'Throws are settled before the frame\'s hit check (play_move), so a throw beats an attack that becomes active that frame.',
     thrToHP: `No throw comes out before frame 4 (nor on frame 4 when ${an}'s side moves first): the →+HP is ${an}'s ${shp?.name ?? 's.HP'} (pl_nml_atck_ck).`,
     jumpF1: `Up held as the get-up ends starts the jump on frame 1; its ${D.preJump} pre-jump frames are on the ground but have the jump's hurt boxes.`,
     guardFirst: 'pl_stand_ret checks guard before jump: with an attack out, ↖ is a standing guard.',
     ubGuard: `${dn}'s standing guard lasts only its first picture with ↖ held: then, with nothing blocked, act_guard_hold starts the jump (pl_jump_ck) as an air guard.`,
-    two: `${dn}'s reversal is two buttons together (${D.rev?.input ?? ''}), with no motion. With True Reversals, a press that reaches the game on frame 1 brings it out then, but frame 1 is still the get-up's last, so it runs a frame late (a press during the get-up is lost; measured with Zangief).`,
-    chg: `${dn}'s reversal is a charge (${D.rev?.input ?? ''}). The charge counts through the knockdown (pl_wait_com_ck runs com_tame_hold every frame) and its last step reads the button as held (com_tame_sw, pl_sw_new), so the command is still whole on frame 1, the first frame a special is allowed (sp_ok_ck refuses N_GET_UP), and the special comes out then, True Reversals or not. A motion special's press during the get-up is lost instead. Measured with Charlie.`,
+    two: `${dn}'s reversal is two buttons together (${D.rev?.input ?? ''}), no motion. With True Reversals a press on frame 1 brings it out then, but frame 1 is still the get-up's last, so it runs a frame late; a press during the get-up is lost (measured with Zangief).`,
+    chg: `${dn}'s reversal is a charge (${D.rev?.input ?? ''}). The charge counts through the knockdown (pl_wait_com_ck runs com_tame_hold every frame) and its last step reads the button as held (com_tame_sw, pl_sw_new), so the command is still whole on frame 1, the first frame a special is allowed (sp_ok_ck refuses N_GET_UP): it comes out then, True Reversals or not (measured with Charlie).`,
     van: `In the original game a special pressed during the get-up is refused (sp_ok_ck, N_GET_UP) and the earliest one starts on frame 2: ${dn} stands up holding the motion's last direction, not guarding.`,
     tr: 'True Reversals keeps the press from the get-up\'s last 10 frames and starts the special on frame 1.',
     asst: 'An assist\'s attack counts for proximity guard like the point\'s own.',
-    cross: `${an} lands behind ${dn}: back is now the other way.`,
-    reread: `${dn} turns to face ${an} as the get-up ends, and the stick is read from the new facing (pl_guard_req_ck takes back from the opposing point, wherever it is): a held ↗ is now up-back and a held ↘ is now ↙ (measured with Ryu).`,
-    rollNone: `${dn} can roll after a sweep: ← ↙ ↓ + a button during the knockdown, and he rolls forward (42 frames) as he lands, with no lying state (the sweep's reaction sets ukemi_flag, as a throw does; measured after Ken's and Magneto's sweeps on Ryu). The attacker is still recovering from his sweep then, so no setup here can be ready for it.`,
+    cross: `${an} lands behind ${dn}: back is the other way.`,
+    reread: `${dn} turns to face ${an} as the get-up ends, and the stick is read from the new facing (pl_guard_req_ck takes back from the opposing point): a held ↗ becomes up-back and a held ↘ becomes ↙ (measured with Ryu).`,
+    rollNone: `${dn} can roll after a sweep: ← ↙ ↓ + a button during the knockdown rolls him forward (42 frames) as he lands, with no lying state (the sweep's reaction sets ukemi_flag, as a throw does; measured after Ken's and Magneto's sweeps on Ryu). The attacker is still recovering from his sweep, so no setup is ready for it.`,
   };
   /** guard against a ground attack m whose reach at this spacing is given per posture */
   const guarded = (m: MoveInfo, stand: boolean) => m.guard === 'low' ? !stand : m.guard === 'overhead' ? stand : m.guard !== 'unblockable';
@@ -1227,7 +1227,7 @@ export function judgeAll(a: string, d: string, tr: boolean, A: Profile, D: Profi
     'sentinel ryu ub thr4': () => V('N', 'escapes', `Jumps clear; the arm misses`, [`${dn} is in the air from 4; the s.HP's arm connects with nothing (measured).`], { k: 'esc' }),
     'sentinel ryu nj thr1': () => V('N', 'escapes', `Jumps clear; the arm misses`, [`${dn} is in the air from 4; the s.HP's arm connects with nothing (measured).`], { k: 'esc' }),
     'sentinel ryu nj thr4': () => V('N', 'escapes', `Jumps clear; the arm misses`, [`${dn} is in the air from 4; the s.HP's arm connects with nothing (measured).`], { k: 'esc' }),
-    'magneto sentinel tech bait': () => V('N', 'blocked', `The arm is blocked late, on 27: Magneto +22, out of reach`, [`→+HP is ${dn}'s s.HP: its arm reaches the walking-back ${an} only on 27, where he blocks it. He is free on 57 and ${dn} on 79, but too far away to punish (measured). Attacking before he blocks, from 23, he is hit by the arm on 39.`], { k: 'none' }),
+    'magneto sentinel tech bait': () => V('N', 'blocked', `The arm is blocked late, on 27: Magneto +22, out of reach`, [`→+HP is ${dn}'s s.HP: its arm reaches the walking-back ${an} only on 27, and he blocks it. He is free on 57 and ${dn} on 79, but too far away to punish (measured). Attacking from 23, before the block, he is hit by the arm on 39.`], { k: 'none' }),
     'magneto cyclops pb slp': () => V('N', 'blocked', `Magneto blocks the cr.HP's beam`, [`The s.LP passes over ${dn}; his cr.HP's beam comes out, and ${an}, free again, blocks it on 13 (measured).`], { k: 'none' }),
     'magneto war_machine pb slp': () => V('N', 'blocked', `Magneto blocks the cr.HP`, [`The s.LP passes over ${dn}; ${an}, free again, blocks his cr.HP on 26 (measured).`], { k: 'none' }),
     'magneto mega_man pb thr1': () => V('M', 'hit', `The s.HP hits him first`, [`The s.HP hits ${dn} on 6, before his cr.HP's shot comes out (measured).`], { k: 'hitR', at: 6, how: 'cr', by: 'att' }),
@@ -1302,7 +1302,7 @@ export function judgeAll(a: string, d: string, tr: boolean, A: Profile, D: Profi
       const escaped = (m: MoveInfo, press: number, title: string, why: string[]): Cell => {
         const free = press + m.total, land = landsOn(D), hitAt = land != null && quick ? land + 1 + quick.startup : null;
         data(`${an} free on ${free}; ${dn} lands on ${land ?? '?'}${quick ? `, his ${quick.name} active on ${hitAt ?? '?'}` : ''}`);
-        if (land != null && free < land) return V('N', 'escapes', title, [...why, `${an} has recovered by frame ${free} and ${dn} only lands on about ${land}: escaping gains nothing.`], esc);
+        if (land != null && free < land) return V('N', 'escapes', title, [...why, `${an} is free on ${free} and ${dn} lands only on about ${land}: escaping gains nothing.`], esc);
         if (hitAt != null && hitAt >= free) return V('N', 'escapes', title, [...why, `${dn} lands on ${land}, but his quickest hit (${quick!.name}) is active on ${hitAt}, and ${an} is free on ${free} to guard it: escaping gains nothing.`], esc);
         return V('R', 'escapes', title, why, esc);
       };
@@ -1342,9 +1342,9 @@ export function judgeAll(a: string, d: string, tr: boolean, A: Profile, D: Profi
         case 'tjf': case 'tjx':
           if (!jlk) return missing('j.LK');
           if (ub && aa === 'tjf') return V('N', 'block', 'Guards standing: blocks the air attack', [W.guardFirst, W.ovh], blk(1, false));
-          if (d === 'fj' && aa === 'tjx') return V('N', 'block', '↗ is up-back now: guards standing', [W.reread, W.guardFirst], blk(1, false));
+          if (d === 'fj' && aa === 'tjx') return V('N', 'block', '↗ reads as up-back: guards standing', [W.reread, W.guardFirst], blk(1, false));
           guess('an air attack falling onto the jump start reaches its hurt box (engine.ts\'s rule for Ryu)');
-          return V('M', 'hit', ub ? '↖ points at the attacker now: no guard' : 'The air attack hits the jump start', [W.jumpF1], hit(1, 'hi'));
+          return V('M', 'hit', ub ? '↖ points at the attacker: no guard' : 'The air attack hits the jump start', [W.jumpF1], hit(1, 'hi'));
         case 'thr4': {
           if (!A.reach) return missing('the throw-reach box');
           data(`${dn} is on the ground through frame ${D.preJump}`);
@@ -1402,9 +1402,9 @@ export function judgeAll(a: string, d: string, tr: boolean, A: Profile, D: Profi
         case 'psy': case 'dashpsy':
           if (A.id === PSYLOCKE) { guess('Psylocke can\'t be her own assist'); return V('N', 'n/a', 'Psylocke can\'t call herself', [], none); }
           if (ub && aa === 'psy') return V('N', 'block', 'Blocks the assist standing', [W.asst, W.guardFirst], blk(psyAt, false, 'psy'));
-          if (d === 'fj' && aa === 'dashpsy') { guess('the dash and jump over put the attacker behind on frame 1'); return V('N', 'block', '↗ is up-back now: guards the blade standing', [W.reread, W.guardFirst, W.asst], blk(psyAt, false, 'psy')); }
+          if (d === 'fj' && aa === 'dashpsy') { guess('the dash and jump over put the attacker behind on frame 1'); return V('N', 'block', '↗ reads as up-back: guards the blade standing', [W.reread, W.guardFirst, W.asst], blk(psyAt, false, 'psy')); }
           data(`the Psy-Blade reaches the height of the jump's box: ${P.psy.j}`);
-          return P.psy.j ? V('M', 'hit', ub && aa === 'dashpsy' ? '↖ points at the attacker now: the blade hits the jump' : 'The blade hits the jump start', [...(ub && aa === 'dashpsy' ? [W.reread] : []), W.jumpF1, W.asst], hit(psyAt, 'hi', 'psy')) : V('R', 'escapes', 'The jump clears the blade', [W.jumpF1], esc);
+          return P.psy.j ? V('M', 'hit', ub && aa === 'dashpsy' ? '↖ points at the attacker: the blade hits the jump' : 'The blade hits the jump start', [...(ub && aa === 'dashpsy' ? [W.reread] : []), W.jumpF1, W.asst], hit(psyAt, 'hi', 'psy')) : V('R', 'escapes', 'The jump clears the blade', [W.jumpF1], esc);
       }
       break;
     }
@@ -1488,7 +1488,7 @@ export function judgeAll(a: string, d: string, tr: boolean, A: Profile, D: Profi
             const r = Math.round(maxF(far.hit) + recF);
             data(`${an}'s ${far.name} reaches ${r} dots into ${dn}'s stepping punch recovery; about ${APART} apart once both are free`);
             if (!(A.id === 44 && ryu)) guess(`the two blocks push ${an} about as far as Magneto from Ryu${ryu ? '' : `, and ${dn}'s recovery reaches as far as his ${sName}'s first active frame`}`);
-            const why = `Measured with Magneto against Ryu: the attacker blocks twice (27 and about 40) and ends about 255 units (${APART} dots) away, free 6 frames before ${dn}; the punish has to reach ${dn}'s recovery from there. Magneto's s.LP does: it hits Ryu on 74 from 264 units.`;
+            const why = `Measured with Magneto against Ryu: the attacker blocks twice (27 and about 40) and ends about 255 units (${APART} dots) away, free 6 frames before ${dn}; the punish must reach ${dn}'s recovery from there. Magneto's s.LP does: it hits Ryu on 74 from 264 units.`;
             if (r < APART) return V('N', 'block', `${sName} blocked: ${dn} ${fmt(adv)}, out of reach`, [why, `${an}'s ${far.name} reaches ${r}.`], none);
             return V('M', 'punished', `${sName} blocked: ${dn} ${fmt(adv)}; the ${far.name} reaches his recovery`, [why, `${an}'s ${far.name} reaches ${r}.`], { k: 'punish', at: A.id === 44 && ryu ? 74 : THR + step.total - 6, blocked: THR + step.startup });
           }
@@ -1506,7 +1506,7 @@ export function judgeAll(a: string, d: string, tr: boolean, A: Profile, D: Profi
       // on 3, hits Magneto on 7, its first 3 frames without hurt or throw boxes)
       const lar = D.rev && isTwoButton(D.rev.input) && /P/.test(D.rev.input) ? D.rev.m : null;
       const ch = lar ?? D.crHP, chAt = ch ? PB_PRESS + ch.startup - 1 : 0;
-      const chWhy = lar ? `Nothing was blocked, so LP+HP isn't a push block: it is ${dn}'s ${lar.name} (both punches), pressed on frame ${PB_PRESS} and active on ${chAt} (measured).` : `Nothing was blocked, so LP+HP isn't a push block: in a crouch the game checks normals before the dash (act_crouching), so it is ${dn}'s ${ch?.name ?? 'cr.HP'}, pressed on frame ${PB_PRESS} (frame 1's press is lost in the get-up; measured with Ryu) and active on ${chAt}.`;
+      const chWhy = lar ? `Nothing was blocked, so LP+HP isn't a push block: it is ${dn}'s ${lar.name} (both punches), pressed on frame ${PB_PRESS} and active on ${chAt} (measured).` : `Nothing was blocked, so LP+HP isn't a push block: in a crouch normals are checked before the dash (act_crouching), so it is ${dn}'s ${ch?.name ?? 'cr.HP'}, pressed on frame ${PB_PRESS} (frame 1's press is lost in the get-up; measured with Ryu) and active on ${chAt}.`;
       /** nothing blocked: A's move m, active from `at` and reaching the crouch or not, against the cr.HP */
       const vsCrHP = (m: MoveInfo | null, nm: string, at: number, reaches: boolean, hurtA: Box[], gap: number | null): Cell => {
         if (!m) return missing(nm); if (!ch) return missing('cr.HP');
@@ -1597,7 +1597,7 @@ export function judgeAll(a: string, d: string, tr: boolean, A: Profile, D: Profi
           if (!ch) return missing('cr.HP');
           const adv = blockAdv(ch, D.id); data(`${ch.name} on block: ${fmt(adv)}`);
           guess(`${an}'s punish doesn't reach after the ${ch.name}'s pushback (measured with Ryu's cr.HP: about 285 units)`);
-          return V('N', 'block', `${an} blocks the ${ch.name}, pushed out of reach`, [chWhy, `Blocked it leaves ${dn} ${fmt(adv)}, but the block pushes ${an} away and nothing of his reaches before ${dn} recovers.`], none);
+          return V('N', 'block', `${an} blocks the ${ch.name}, pushed out of reach`, [chWhy, `Blocked, it leaves ${dn} ${fmt(adv)}, but the block pushes ${an} away: nothing of his reaches before ${dn} recovers.`], none);
         }
         case 'psy':
           if (A.id === PSYLOCKE) { guess('Psylocke can\'t be her own assist'); return V('N', 'n/a', 'Psylocke can\'t call herself', [], none); }
@@ -1660,9 +1660,9 @@ export function judgeAll(a: string, d: string, tr: boolean, A: Profile, D: Profi
             { const x = crossReach(false); if (!x) return missing('j.LK');
               data(`${jlk.name} touches the turned crouch from up to ${x.max} dots behind`);
               if (!x.ok) return V('N', 'whiffs', `No reversal; the ${jlk.name} can't reach behind ${an}`, [W.van, `Past ${dn}, the ${jlk.name} box runs away from him: it touches only from ${x.max} dots behind, inside the 14-dot dead zone.`], none);
-              return V('M', 'hit', `No reversal; ↘ is now a crouching guard, and the ${jlk.name} is an overhead`, [W.van, W.reread, `The ${jlk.name} is an overhead: a crouching guard can't stop it. Its box faces away from ${dn} and reaches the front of his turned crouch from up to ${x.max} dots behind, so the spacing decides it (measured with Magneto's j.HK vs Ryu: hit on frame 2 from 15 dots behind, a miss by under a dot from about 30).`], hit(2, 'cr')); }
+              return V('M', 'hit', `No reversal; ↘ reads as a crouching guard, and the ${jlk.name} is an overhead`, [W.van, W.reread, `The ${jlk.name} is an overhead: a crouching guard can't stop it. Its box faces away from ${dn} and reaches the front of his turned crouch from up to ${x.max} dots behind, so the spacing decides it (measured with Magneto's j.HK vs Ryu: hit on frame 2 from 15 dots behind, a miss by under a dot from about 30).`], hit(2, 'cr')); }
           case 'psy': data(`the blade reaches the crouch: ${P.psy.cr}`); if (!P.psy.cr) return V('N', 'whiffs', 'No reversal; the blade passes over', [W.van], none); return V('M', 'hit', 'No reversal: the blade hits', [W.van, W.asst], hit(psyAt, 'cr', 'psy'));
-          case 'dashpsy': guess('the dash and jump over put the attacker behind on frame 1'); return V('N', 'block', 'No reversal; ↘ is now a crouching guard', [W.van, W.reread, W.asst, W.mid], blk(psyAt, true, 'psy'));
+          case 'dashpsy': guess('the dash and jump over put the attacker behind on frame 1'); return V('N', 'block', 'No reversal; ↘ reads as a crouching guard', [W.van, W.reread, W.asst, W.mid], blk(psyAt, true, 'psy'));
         }
         return V('N', '?', '?', [], none);
       };
@@ -1776,7 +1776,7 @@ export function judgeAll(a: string, d: string, tr: boolean, A: Profile, D: Profi
           const why = [WR, `The ${jlk.name} never reaches ${rn}'s hurt boxes before ${an} lands on frame ${land}; ${rn} is active only on ${s}, and ${an} blocks it on the ground (measured: Magneto blocks Cammy's, Guile's and Spider-Man's).`];
           return punishes(adv) ? V('M', 'punished', `${an} lands and blocks; ${dn} ${fmt(adv)}`, why, { k: 'punish', at: end - 4, blocked: s }) : V('N', 'block', `${an} lands and blocks: ${dn} ${fmt(adv)}`, why, none);
         }
-        case 'tjx': if (!jlk) return missing('j.LK'); { const c = vs(1, jlk.active, [], null, true); return { ...c, title: c.title.replace(rn, `${rn} turns to ${an} and`).replace('and goes', 'goes'), why: [`${dn} turns to face ${an}, who is behind, as the get-up ends, so the special comes out toward him (measured with Ryu's Shoryuken).`, ...c.why] }; }
+        case 'tjx': if (!jlk) return missing('j.LK'); { const c = vs(1, jlk.active, [], null, true); return { ...c, title: c.title.replace(rn, `${rn} turns to ${an} and`).replace('and goes', 'goes'), why: [`${dn} turns to face ${an}, behind him, as the get-up ends: the special comes out toward him (measured with Ryu's Shoryuken).`, ...c.why] }; }
         case 'thr4':
           // catch_ck needs a catch box on the frame (frame f shows the special's f-th picture: measured, Sonson's
           // Seiten Rengeki has its first on its 5th and is caught on 5, not 4) and dm_flag set (CODE_INV)
@@ -1802,11 +1802,11 @@ export function judgeAll(a: string, d: string, tr: boolean, A: Profile, D: Profi
           // Magneto, slower, blocks it)
           const far = BAIT_AT5 + walk(A.id, true) * 0.6 * Math.max(0, s - 5), rr = reachOf(rev.hit, A.stand);
           data(`${rn} reaches ${Math.round(rr)} dots; the baiting ${an} is about ${Math.round(far)} dots away on frame ${s}`);
-          if (Math.abs(rr - far) < 4) guess(`within a few dots either way: measured, Ryu's Shoryuken (L) missed Ken and blocked on Akuma at the same 86 against 87`);
+          if (Math.abs(rr - far) < 4) guess(`within a few dots: measured, Ryu's Shoryuken (L) misses Ken and is blocked by Akuma at the same 86 against 87`);
           // reaching by 3 dots or less can't be told from the boxes: measured, Ryu's Shoryuken (L) missed the baiting
           // B.B. Hood, Cammy, Roll and Ryu that its box reaches by 0-3 dots and Dan blocked it 2 dots in, while Akuma,
           // 1 dot out, blocked it
-          if (rr >= far && rr - far <= 3) return V('N', '?', `Too close to call: ${rn} reaches ${Math.round(rr)} dots, ${an} about ${Math.round(far)} away`, [WR, `At the edge of its reach the box data doesn't settle whether ${rn} meets the baiting ${an}: measured, Ryu's Shoryuken (L) missed B.B. Hood, Cammy, Roll and Ryu that its box reaches by 0-3 dots, Dan blocked it 2 dots in, and Akuma blocked it 1 dot out.`], none);
+          if (rr >= far && rr - far <= 3) return V('N', '?', `Too close to call: ${rn} reaches ${Math.round(rr)} dots, ${an} about ${Math.round(far)} away`, [WR, `At the edge of its reach the boxes can't settle whether ${rn} meets the baiting ${an}. Measured: Ryu's Shoryuken (L) misses B.B. Hood, Cammy, Roll and Ryu, whom its box reaches by 0-3 dots; Dan blocks it 2 dots in, Akuma 1 dot out.`], none);
           // Magneto guards from frame 2, as the reversal starts, and stops walking back (measured: act 18 from 2); Mega
           // Man's Mega Uppercut (L, ground) steps him forward (upper_rise 8 dots, upper_step 40 units: 53 units by
           // frame 7) and Magneto blocks it on 12; Hayato's Guren (L) is blocked on 13, its first active frame (measured)
@@ -1834,7 +1834,7 @@ export function judgeAll(a: string, d: string, tr: boolean, A: Profile, D: Profi
             const late = D.slug === 'ryu' ? DASHPSY_REV_HIT[A.slug] : undefined;
             if (late) return V('R', 'reversal', `${rn} turns toward ${an} and hits him coming down`, [WR, W.reread, `${dn} faces ${an}, in the air behind, so ${rn} goes toward him; it hits on frame ${late} (measured with Ryu).`], { k: 'hitM', at: late, by: 'rev', air: true });
             guess(`whether ${rn} reaches ${an} in the air behind (measured with Ryu's Shoryuken: it misses both)`);
-            return V('N', 'whiffs', `${rn} turns toward ${an} and misses`, [WR, W.reread, `${dn} faces ${an}, in the air behind, so ${rn} goes toward him and away from the blade; ${an} lands far off (about 240 units with Ryu: measured), so nothing punishes it.`], none);
+            return V('N', 'whiffs', `${rn} turns toward ${an} and misses`, [WR, W.reread, `${dn} faces ${an}, in the air behind, so ${rn} goes toward him and away from the blade; ${an} lands far off (about 240 units with Ryu: measured), and nothing punishes it.`], none);
           }
           let t = 0; for (let f = psyAt; f < psyAt + psy.active; f++) if (f > inv) { t = f; break; }
           if (t && t < s) return V('M', 'hit', `The blade hits ${rn} before it is active`, [WR, W.asst], hit(t, 'cr', 'psy'));
@@ -1878,7 +1878,7 @@ export function judgeAll(a: string, d: string, tr: boolean, A: Profile, D: Profi
           if (t && t < at) return V('R', 'jab', 'The jab hits first', [`The jab is active on ${s} and reaches ${an} on ${t}, the attack on ${at}.`], { k: 'hitM', at: t, by: 'jab' });
           if (t === at) return V('N', 'trade', 'Trade', [`The jab reaches ${an} on ${t}, as the attack becomes active.`], { k: 'trade', at, then: at }); return V('M', 'hit', 'The jab is short; the attack hits', [], hit(at, 'cr')); }
         if (s === at) return V('N', 'trade', 'Trade', [], { k: 'trade', at, then: at });
-        return V('M', 'hit', 'The attack is active first', ['Normals are not held over from the get-up, so the jab has to be pressed on frame 1 itself; a mash does that.', `It is active on frame ${s}.`], hit(at, 'cr'));
+        return V('M', 'hit', 'The attack is active first', ['Normals aren\'t held over from the get-up: the jab must be pressed on frame 1 itself, as a mash does.', `It is active on frame ${s}.`], hit(at, 'cr'));
       };
       switch (aa) {
         case 'meaty': return L ? first(L, 1, P.low.cr, L.hurtA, P.gLow) : missing('low');
@@ -1919,7 +1919,7 @@ export function judgeAll(a: string, d: string, tr: boolean, A: Profile, D: Profi
           if (!r) return V('N', 'whiffs', 'The jabs miss', [`${an} backs off out of the jab's reach.`], none);
           if (!L) return V('N', 'block', 'The jabs are blocked', [], none);
           if (!(A.id === 44 && D.id === 0)) guess(`${an} is free while ${dn} still jabs, and something of his reaches the crouching jabber (measured with Magneto against Ryu)`);
-          return V('M', 'punished', `The jabs are blocked; ${an} punishes the crouching jabber`, [`${an} blocks the jab and is free before ${dn} stops jabbing. ${dn} crouches as he jabs, so the follow-up is the quickest normal that reaches a crouch (Magneto against Ryu: free on 26, his cr.LP reaches the crouching Ryu from 222 units and hits on 30 with no dash; the s.LP blast passes over a crouch; measured by the runner's s.punish).`], { k: 'punish', at: 30, blocked: 5 });
+          return V('M', 'punished', `The jabs are blocked; ${an} punishes the crouching jabber`, [`${an} blocks the jab and is free before ${dn} stops jabbing. ${dn} crouches as he jabs, so the follow-up is the quickest normal that reaches a crouch (measured with Magneto against Ryu: free on 26, his cr.LP reaches the crouching Ryu from 222 units and hits on 30 with no dash; the s.LP blast passes over a crouch).`], { k: 'punish', at: 30, blocked: 5 });
         }
         case 'psy': case 'dashpsy':
           if (A.id === PSYLOCKE) { guess('Psylocke can\'t be her own assist'); return V('N', 'n/a', 'Psylocke can\'t call herself', [], none); }
@@ -1936,8 +1936,8 @@ export function judgeAll(a: string, d: string, tr: boolean, A: Profile, D: Profi
       // during the sweep's knockdown makes him roll forward as he lands (dm_sweep sets ukemi_flag, as
       // the throws do), with no lying state, while the attacker is still recovering from the sweep.
       // So none of these setups can be in place against it: the cells are not applicable.
-      data('he rolls as he lands from the sweep, before the attacker has recovered from it');
-      return V('N', 'n/a', 'After a sweep he rolls as he lands: no setup is ready', [W.rollNone, 'These cells assume the all-pairs knockdown, the attacker\'s sweep (the launcher, held down, for Hulk, Spiral and Blackheart). The explorer\'s Magneto vs Ryu knocks down with the air-combo slam instead, which gives no roll.'], none);
+      data('he rolls as he lands from the sweep, before the attacker recovers');
+      return V('N', 'n/a', 'After a sweep he rolls as he lands: no setup is ready', [W.rollNone, 'These cells follow the all-pairs knockdown: the attacker\'s sweep (for Hulk, Spiral and Blackheart, the launcher, held down). The explorer\'s Magneto vs Ryu knocks down with the air-combo slam, which gives no roll.'], none);
     }
   }
   return V('N', '?', 'Not worked out', [], none); })();

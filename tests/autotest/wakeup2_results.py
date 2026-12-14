@@ -84,6 +84,39 @@ def solve(A, iters=20000):
     return round((lo + hi) / 2, 3), [round(x / tot_r, 3) for x in rc], [round(x / tot_c, 3) for x in cc]
 
 
+# the Corridor, from the frame it starts: active 14 frames later (on 37 after a start on 23), for
+# 8 frames (a push block's slide puts Magneto in reach a few frames late)
+CORRIDOR_ACTIVE, CORRIDOR_N = 14, 8
+# a snapback's flash stops the game for 55 frames: after a ground light it comes before Captain
+# starts, and his Corridor starts on 78, not 23; after a tri-jump it comes in the Corridor's
+# start-up, and the Corridor is active 55 frames late, on 92 (measured)
+SNAP_FREEZE = 55
+
+
+def corridor_fate(ev, start, m):
+    """What Captain Commando's Corridor did, from a call cell's events:
+      leave    it never started: Ryu was hit or thrown before Captain landed, and he left
+      stopped  Captain was hit after starting it and before it was active (an assist can't guard)
+      hit      Magneto took damage while it was active
+      block    Magneto guarded while it was active
+      whiff    it was active and touched no one
+    with the frame (the hit, the block, or Captain's hit; for a whiff its first active frame)."""
+    if start is None:
+        return {'start': None, 'fate': 'leave', 'at': None}
+    act = start + CORRIDOR_ACTIVE
+    at = lambda kind, lo, hi: next((e[0] for e in ev if e[1] == kind and lo <= e[0] <= hi), None)
+    stop = at('cap_hit', start, act - 1)
+    if stop is not None:
+        return {'start': start, 'fate': 'stopped', 'at': stop}
+    acts = [act] + ([act + SNAP_FREEZE] if m == 'snap' else [])
+    for kind, fate in (('mag_dmg', 'hit'), ('mag_block', 'block')):
+        for a in acts:
+            f = at(kind, a, a + CORRIDOR_N - 1)
+            if f is not None:
+                return {'start': start, 'fate': fate, 'at': f}
+    return {'start': start, 'fate': 'whiff', 'at': act}
+
+
 def main(reports):
     import test_wakeup2 as T
     recs = {}
@@ -119,6 +152,7 @@ def main(reports):
                 if T.CALLED(st):
                     cells[m][r]['corridor'] = res.get('corridor')
                     cells[m][r]['dmg']['captain'] = res.get('cap_dmg') or 0
+                    cells[m][r]['cap'] = corridor_fate(rec.get('events') or [], res.get('corridor'), m)
         full = all(m in cells and all(r in cells[m] for r in T.RYU2) for m in MS)
         game = None
         if full:

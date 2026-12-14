@@ -7,8 +7,13 @@
    free when) is the cell's. How each side's choice was played (when Magneto's chain, walk, jump
    or throw starts, when Ryu's answer comes out) is test_wakeup2.py's inputs, with the start
    frames its runs logged where the input alone doesn't fix them (START). The rest is drawing:
-   positions and distances are a sketch, not measured. */
-import { ATTACKS, DEFENCES, SRK_LAND, Track, planScene, resolve, type Plan } from './engine';
+   positions and distances are a sketch, not measured.
+
+   With Ryu's assist call ('<id>+call' states) Captain Commando jumps in from frame 1, lands on 23
+   and starts the Captain Corridor; what it did in each cell is the cell's measured fate (cap,
+   wakeup2_results.py corridor_fate): it hits Magneto, he blocks it, it touches no one, Captain is
+   hit before it is active, or he leaves without attacking. */
+import { ATTACKS, DEFENCES, SRK_LAND, Track, planScene, resolve, type Plan, type Row } from './engine';
 import { MAGNETO, RYU, fallbackMoves, timing, type Loaded, type MoveData, type Timing } from './frames';
 import type { Scene, Spark } from './Duel';
 import type { SecondCell, SecondData, SecondState } from './SecondStep';
@@ -26,6 +31,9 @@ const DEFS = {
   magJLK: d(MAGNETO, 12, 0, 3, 10, 23),
   ryuCrLP: d(RYU, 9, 0, 4, 3, 15), ryuCrMP: d(RYU, 9, 1, 7, 4, 20), ryuSHP: d(RYU, 7, 2, 9, 3, 27),
   ryuSrk: d(RYU, 21, 2, 4, 14, 40, 13), ryuJump: d(RYU, 1, 0, 0, 0, 46),
+  // Magneto's answers to the assist call
+  magEM: d(MAGNETO, 21, 16, 0, 0, 60), magShock0: d(MAGNETO, 22, 0, 0, 0, 24), magShock1: d(MAGNETO, 22, 1, 0, 0, 12),
+  magShock2: d(MAGNETO, 22, 2, 0, 0, 64), magSnap: d(MAGNETO, 21, 22, 13, 3, 39),
 };
 type K = keyof typeof DEFS;
 function movesOf(L: Loaded | null): Record<K, MoveData> {
@@ -60,6 +68,23 @@ const SRK_TRIES = [0, 2, 8, 10, 16, 18, 24, 26];
  *  the cr.MK input); Ryu's first jab of the mash starts on frame 26 */
 const START = { chain: 12, heavy: 2, light: 3, medium: 12, jab: 26 };
 
+/* ---------- the assist call (test_wakeup2.py MAG2_CALL, mag2()) ---------- */
+/** Captain Commando lands on 23; his Corridor is active 14 frames after it starts */
+const CAP_LAND = 23, CORRIDOR_ACTIVE = 14;
+/** the Corridor's shot is placed this far ahead of him (its effect's data, move_effects.js) */
+const CORRIDOR_REACH = 88;
+/** the drawing's stage edge, dots from the middle (scene.ts VIEW shows ±230) */
+const EDGE = 215;
+/** Magneto guards the Corridor from its first active frame until 31 frames later (blocked on 37,
+ *  free on 68: test_wakeup2.py EM_AT) */
+const CORRIDOR_GUARD = 31;
+/** mag2(): the normal at Captain, pressed as he lands; the Shockwave's motion; the EM Disruptor's
+ *  motion, once the Corridor's guard stun is over (each ends 4 frames later, on the button) */
+const CAP_HIT_AT = 24, SHOCK_AT = 15, EM_AT = 64, MOTION = 4;
+/** the Shockwave's flash (test_wakeup2.py: it flashes on 36) */
+const SHOCK_FLASH = 36;
+const CALL_ANSWERS = new Set(['capmk', 'caphp', 'shock', 'snap', 'guardem']);
+
 /** Magneto's attacks of each choice: animation, move, name, how high it hits (spark height) */
 const ATK: Record<string, { k: K; a: string; name: string; y: number }> = {
   crmk: { k: 'magCrMK', a: 'crMK', name: 'cr.MK', y: 22 }, crhk: { k: 'magCrHK', a: 'crHK', name: 'cr.HK', y: 18 },
@@ -67,19 +92,30 @@ const ATK: Record<string, { k: K; a: string; name: string; y: number }> = {
   shp: { k: 'magSHP', a: 'sHP', name: 's.HP', y: 74 }, crhp: { k: 'magCrHP', a: 'crHP', name: 'cr.HP', y: 70 },
   crlk: { k: 'magCrLK', a: 'crLK', name: 'cr.LK', y: 20 }, slk: { k: 'magSLK', a: 'sLK', name: 's.LK', y: 50 },
   jlk: { k: 'magJLK', a: 'jLK', name: 'j.LK', y: 70 }, shpThrow: { k: 'magSHP', a: 'sHP', name: 's.HP', y: 74 },
+  shockwave: { k: 'magShock0', a: 'shock0', name: 'Magnetic Shockwave', y: 60 }, snapback: { k: 'magSnap', a: 'snap', name: 'snapback', y: 60 },
+  disruptor: { k: 'magEM', a: 'em', name: 'EM Disruptor', y: 60 },
 };
+/** the ATK entries that are parts of other choices, not choices of their own */
+const PARTS = ['crlk', 'slk', 'jlk', 'shpThrow', 'shockwave', 'snapback', 'disruptor'];
+
+/** Magneto hit by Captain Commando's Corridor (its measured fate), not by Ryu */
+export const corridorHits = (c: SecondCell) => c.k === 'hitM' && c.cap?.fate === 'hit' && c.cap.at != null && c.cap.at === c.at;
 
 type Atk = { at: number; k: K; a: string; name: string; y: number; chained?: boolean };
 type Out = { plan: Plan; last: number };
 
 const LEAD = 17;   // the scene starts 16 frames before frame 1: the light on its way in
 
-/** the second step of state `st`: Magneto's choice m against Ryu's r */
-export function secondScene(D: SecondData, st: string, m: string, r: string, L: Loaded): (Scene & { free: number }) | null {
+/** the second step of state `st`: Magneto's choice m against Ryu's r, with its timeline rows
+ *  (each fighter's frames, as resolve() gives the first step's) */
+export function secondScene(D: SecondData, st: string, m: string, r: string, L: Loaded): (Scene & { free: number; rows: Row[] }) | null {
   const S = D.states[st], c = S?.cells[m]?.[r];
   if (!S || !c) return null;
   const o = secondPlan(S, m, r, c, L);
-  return o && planScene(o.plan, L, LEAD, o.last);
+  if (!o) return null;
+  const p = o.plan, rows: Row[] = [{ label: 'Ryu', spans: p.ryu.spans }, { label: 'Magneto', spans: p.mag.spans }];
+  if (p.cap) rows.push({ label: 'Captain Commando', spans: p.cap.spans });
+  return { ...planScene(p, L, LEAD, o.last), rows };
 }
 
 export function secondPlan(S: SecondState, m: string, r: string, c: SecondCell, L: Loaded | null): Out | null {
@@ -100,7 +136,15 @@ export function secondPlan(S: SecondState, m: string, r: string, c: SecondCell, 
   /* ---------- Magneto ---------- */
   const atks: Atk[] = [];
   const A = (at: number, x: keyof typeof ATK, chained?: boolean): Atk => ({ at, ...ATK[x], chained });
-  if (m in ATK && !['crlk', 'slk', 'jlk', 'shpThrow'].includes(m)) {
+  if (m === 'capmk' || m === 'caphp') {
+    // pressed as Captain lands: a cr.HP; the cr.MK chained to the light if Magneto is still in it
+    // (after the meaty cr.LK), else a cr.LK with the s.MK chained to it (measured: the attack
+    // numbers of the runs' logs)
+    const f0 = Math.max(mf, CAP_HIT_AT);
+    if (m === 'caphp') atks.push(A(f0, 'crhp'));
+    else if (mf >= f0) atks.push(A(f0, 'crmk', true));
+    else atks.push(A(f0, 'crlk'), A(f0 + START.medium, 'smk', true));
+  } else if (m in ATK && !PARTS.includes(m)) {
     if (ground) atks.push(A(START.chain, m as keyof typeof ATK, true));
     else if (m === 'crmk' || m === 'smk') {
       const l = mf + START.light;
@@ -136,8 +180,41 @@ export function secondPlan(S: SecondState, m: string, r: string, c: SecondCell, 
       outs.push([k.at, k.at + mv.startup - 1 + mv.active]);
       if (last) M.put(k.at + n, 120, 'crouch', xm, { face: toward });
     });
-    say(optAt, 14, `Frame ${optAt}: ${ground ? `Magneto chains his ${atks[0].name} to the ${LIGHT[S.a]}.` : `Magneto, back on the ground, does his ${atks[0].name}.`}`);
+    say(optAt, 14, `Frame ${optAt}: ${CALL_ANSWERS.has(m) ? `Magneto's ${atks[0].name}, at Captain Commando as he lands.`
+      : ground ? `Magneto chains his ${atks[0].name} to the ${LIGHT[S.a]}.` : `Magneto, back on the ground, does his ${atks[0].name}.`}`);
     if (atks.length > 1) say(atks[1].at, 12, `Frame ${atks[1].at}: the s.MK, chained to it.`);
+  } else if (m === 'shock') {
+    // ↓↘→ + LP+HP: it cancels the light; the flash on 36, then the columns
+    const f0 = (S.a === 'tjx' ? Math.max(SHOCK_AT, mf) : SHOCK_AT) + MOTION;
+    if (f0 > cut) M.put(cut, f0 - cut, 'stand', xm, { face: toward });
+    M.cut(f0);
+    const [s0, s1, s2] = [MV.magShock0, MV.magShock1, MV.magShock2];
+    M.put(f0, s0.total, 'shock0', xm, { face: toward }).put(f0 + s0.total, s1.total, 'shock1', xm, { face: toward })
+      .put(f0 + s0.total + s1.total, s2.total, 'shock2', xm, { face: toward }).put(f0 + s0.total + s1.total + s2.total, 60, 'stand', xm, { face: toward })
+      .span(f0, SHOCK_FLASH, 'su', 'Magnetic Shockwave: start-up').span(SHOCK_FLASH, f0 + s0.total + s1.total + s2.total, 'ac', 'Magnetic Shockwave');
+    outs.push([f0, f0 + s0.total + s1.total + s2.total]);
+    atks.push({ at: f0, ...ATK.shockwave });
+    say(f0, 14, `Frame ${f0}: Magneto's Magnetic Shockwave (↓↘→ + LP+HP), cancelling the ${LIGHT[S.a]}.`);
+    say(SHOCK_FLASH, 14, `Frame ${SHOCK_FLASH}: the Shockwave's flash.`);
+  } else if (m === 'snap') {
+    // ↓↘→ + A1, cancelling the light (after a tri-jump, as he lands)
+    const f0 = (ground ? S.contact : mf) + MOTION, mv = MV.magSnap;
+    if (f0 > cut) M.put(cut, f0 - cut, 'stand', xm, { face: toward });
+    M.cut(f0);
+    M.move(f0, mv, 'snap', xm, 'snapback', { face: toward }).put(f0 + mv.total, 120, 'stand', xm, { face: toward });
+    outs.push([f0, f0 + mv.startup - 1 + mv.active]);
+    atks.push({ at: f0, ...ATK.snapback });
+    say(f0, 14, `Frame ${f0}: Magneto's snapback (↓↘→ + A1), cancelling the ${LIGHT[S.a]}.`);
+  } else if (m === 'guardem') {
+    // walks back from his free frame (← held), guards the Corridor, then the EM Disruptor at Captain
+    const f1 = EM_AT + MOTION, x1 = xm + side * 2 * (f1 - mf), mv = MV.magEM;
+    M.put(mf, f1 - mf, 'walkB', xm, { x1, face: toward }).span(mf, f1, 'wk', 'backs off, ← held');
+    xm = x1;
+    M.put(f1, mv.total, 'em', xm, { face: toward }).put(f1 + mv.total, 60, 'stand', xm, { face: toward }).span(f1, f1 + mv.total, 'ac', 'EM Disruptor');
+    outs.push([f1, f1 + mv.total]);
+    atks.push({ at: f1, ...ATK.disruptor });
+    say(mf, 14, `Frame ${mf}: Magneto backs off holding ←, to guard the Corridor.`);
+    say(f1, 14, `Frame ${f1}: his EM Disruptor (←↙↓↘→ + LP), at Captain Commando.`);
   } else if (m === 'throw') {
     // walks in (→ tracked toward Ryu) from his free frame, →+HP on THROW_AT
     const tp = (ground ? mf : rf) + THROW_AT[S.a], x1 = near(xm + toward * 3.7 * (tp - mf));
@@ -346,6 +423,7 @@ export function secondPlan(S: SecondState, m: string, r: string, c: SecondCell, 
       break;
     }
     case 'hitM': {
+      if (corridorHits(c)) break;           // drawn with Captain Commando, below
       const at = c.at!, q = M.cut(at), dirM = side;
       const by = ryuAct?.a ?? 'jab';
       if (by === 'jab') {
@@ -378,6 +456,7 @@ export function secondPlan(S: SecondState, m: string, r: string, c: SecondCell, 
       break;
     }
     case 'mblocked': {
+      if (S.call && c.cap?.fate === 'block' && r !== 'thr') break;   // the Corridor, drawn below
       // Ryu's ←+HP finds Magneto out of reach: the s.HP, which Magneto blocks crouching
       const h = rf + MV.ryuSHP.startup - 1, q = M.cut(h);
       M.put(h, (c.free?.magneto ?? h + 20) - h, 'cguardHit', q.x, { face: toward, tint: 'guard' }).put(c.free?.magneto ?? h + 20, 120, 'crouch', q.x, { face: toward });
@@ -396,9 +475,12 @@ export function secondPlan(S: SecondState, m: string, r: string, c: SecondCell, 
       end = Math.max(end, t + 30);
       break;
     }
+    case 'hitC': break;                     // drawn with Captain Commando, below
     default:
-      if (!blocks.length) say(Math.max(rf, optAt) + 2, 24, r === 'pb' && atks.length ? `Magneto's ${atks[atks.length - 1].name} doesn't reach: nothing lands.` : 'Nothing lands.');
+      if (!blocks.length && !S.call) say(Math.max(rf, optAt) + 2, 24, r === 'pb' && atks.length ? `Magneto's ${atks[atks.length - 1].name} doesn't reach: nothing lands.` : 'Nothing lands.');
   }
+  const C = S.call ? captain(m, c, M, rx0, side, toward, sparks, say, atks.length ? (f: number) => atkAt(f)?.name : () => undefined) : null;
+  if (C) end = Math.max(end, C.end);
   // who is free first afterwards
   const fr = c.free?.ryu, fm = c.free?.magneto;
   if (fr != null && fm != null) {
@@ -406,7 +488,7 @@ export function secondPlan(S: SecondState, m: string, r: string, c: SecondCell, 
     say(Math.min(fr, fm), at - Math.min(fr, fm) + 24, fr === fm ? `Both are free on frame ${fr}.` : `${fm < fr ? 'Magneto' : 'Ryu'} is free first: frame ${Math.min(fr, fm)}, ${fm < fr ? 'Ryu' : 'Magneto'} on ${at}.`);
     end = Math.max(end, at + 16);
   }
-  return { plan: { ryu: R, mag: M, psy: null, cap: null, sparks, labels }, last: Math.min(110, Math.max(end, rf + 20)) };
+  return { plan: { ryu: R, mag: M, psy: null, cap: C?.T ?? null, sparks, labels }, last: Math.min(C ? 130 : 110, Math.max(end, rf + 20)) };
 }
 
 /** what Magneto's choice does as it starts, for the ones that aren't an attack */
@@ -422,6 +504,7 @@ function labelsOf(m: string) {
 /** Ryu's answer, where it is what decides the cell: what he does and the frame it starts */
 function rAction(c: SecondCell, r: string): { a: string; at: number } | null {
   const at = c.at ?? 0;
+  if (corridorHits(c)) return null;
   if (c.k === 'hitM') {
     if (r === 'srk') return { a: 'srk', at: at - DEFS.ryuSrk.t.startup + 1 };
     if (r === 'thr') return { a: 'sHP', at: at - DEFS.ryuSHP.t.startup + 1 };
@@ -454,4 +537,92 @@ function stunAfter(S: SecondState, m: string) {
 function slide(T: Track, a: number, b: number, dx: number) {
   const off = (t: number) => dx * Math.min(1, Math.max(0, (t - a) / (b - a)));
   T.steps = T.steps.map(s => s.at + s.n <= a ? s : { ...s, x0: s.x0 + off(s.at), x1: (s.x1 ?? s.x0) + off(s.at + s.n) });
+}
+
+/** Ryu's assist call: Captain Commando jumps in from behind Ryu on frame 1 and lands on 23; then
+ *  what his Corridor did in this cell (its measured fate), on Magneto and on him. Where he lands
+ *  is drawing: with a hit or a block, the shot's reach short of where Magneto is when it lands;
+ *  with a whiff, close enough to Magneto that the shot lands past him; else between them */
+function captain(m: string, c: SecondCell, M: Track, rx0: number, side: 1 | -1, toward: 1 | -1,
+  sparks: Spark[], say: (at: number, n: number, text: string) => void, nameAt: (f: number) => string | undefined) {
+  const face = side;                                  // facing Magneto
+  const f = c.cap;
+  const on = f && (f.fate === 'hit' || f.fate === 'block') ? M.pos(f.at!).x : null;
+  const mid = (rx0 + M.pos(CAP_LAND).x) / 2, mw = f?.fate === 'whiff' ? M.pos(f.at!).x : 0;
+  // a whiff: between them, unless that puts the shot on Magneto; then far enough back that it falls short
+  const land = on !== null ? on - side * CORRIDOR_REACH
+    : f?.fate === 'whiff' && Math.abs(mid + side * CORRIDOR_REACH - mw) < 60 ? mw - side * (CORRIDOR_REACH + 60) : mid;
+  const T = new Track(face).put(1, CAP_LAND - 1, 'jumpIn', rx0 - side * 150, { x1: land, y0: 80, y1: 0, arc: 40 })
+    .span(1, CAP_LAND, 'ai', 'Captain Commando jumps in (A1, pressed in the get-up)');
+  say(2, 20, 'Ryu called Captain Commando in the get-up: he jumps in from frame 1.');
+  const dmg = (n: number) => n ? ` (${n} damage)` : '';
+  const leaveAt = (t: number, x: number) => T.put(t, 30, 'leave', x, { x1: x - side * 300, y1: 120 });
+  let end = CAP_LAND + 30;
+  if (!f) {
+    T.put(CAP_LAND, 40, 'stand', land);
+    say(CAP_LAND, 30, 'What Captain Commando\'s Corridor did here isn\'t measured.');
+    return { T, end };
+  }
+  if (f.fate === 'leave') {
+    T.put(CAP_LAND, 8, 'stand', land);
+    leaveAt(CAP_LAND + 8, land).span(CAP_LAND, CAP_LAND + 8, 'wk', 'Ryu is hit: Captain Commando leaves without attacking');
+    say(CAP_LAND, 20, 'Captain Commando lands to find Ryu hit, and leaves without attacking.');
+    return { T, end };
+  }
+  const start = f.start!, act = start + CORRIDOR_ACTIVE;
+  // a hit or block well after the Corridor's first active frame: the game stopped meanwhile (the
+  // snapback's flash); the Corridor is drawn that much later so that it lands where it was measured
+  const late = (f.fate === 'hit' || f.fate === 'block') && f.at! - act > 7 ? f.at! - act : 0;
+  const vs = start + late, n = 73;
+  if (vs > CAP_LAND) T.put(CAP_LAND, vs - CAP_LAND, 'stand', land);
+  T.put(vs, n, 'corridor', land).span(start, vs + CORRIDOR_ACTIVE, 'su', 'Captain Corridor: start-up').span(vs + CORRIDOR_ACTIVE, vs + CORRIDOR_ACTIVE + 8, 'ac', 'Captain Corridor: active');
+  if (start > CAP_LAND) say(CAP_LAND, start - CAP_LAND, `The ${m === 'snap' ? 'snapback\'s flash' : 'game'} stops everything: Captain Commando starts the Corridor on frame ${start}.`);
+  else say(start, late ? 14 : CORRIDOR_ACTIVE, `Frame ${start}: Captain Commando starts the Captain Corridor.`);
+  if (late) say(start + CORRIDOR_ACTIVE, late, `The ${m === 'snap' ? 'snapback\'s flash' : 'game'} stops everything for ${late} frames, the Corridor's start-up with it.`);
+  const capHit = c.k === 'hitC' ? c.at! : f.fate === 'stopped' ? f.at! : null;
+  switch (f.fate) {
+    case 'hit': {
+      // knocked away from Captain, no further than the stage's edge
+      const at = f.at!, q = M.cut(at), dir = side, room = dir > 0 ? EDGE - q.x : q.x + EDGE;
+      M.knock(at, q, dir, toward, { h: 50, d: Math.max(10, Math.min(70, room)) }).span(at, at + 40, 'wk', 'hit by the Corridor');
+      sparks.push({ at, n: 14, x: q.x - side * 14, y: Math.max(44, q.y + 44), kind: 'hit' });
+      say(at, 30, `Frame ${at}: the Captain Corridor hits Magneto${corridorHits(c) ? dmg(c.dmg.magneto) : ''}.`);
+      end = Math.max(end, at + 40);
+      break;
+    }
+    case 'block': {
+      const at = f.at!, crouch = ['crouch', 'cguard', 'cguardHit'].includes(M.steps.filter(s => s.at <= at - 2).pop()?.a ?? '');
+      guardOver(M, at - 2, at + CORRIDOR_GUARD, crouch, toward);
+      sparks.push({ at, n: 10, x: M.pos(at).x - side * 12, y: crouch ? 30 : 50, kind: 'guard' });
+      say(at, 24, `Frame ${at}: Magneto blocks the Captain Corridor.`);
+      end = Math.max(end, at + 30);
+      break;
+    }
+    case 'whiff':
+      sparks.push({ at: act, n: 12, x: land + side * CORRIDOR_REACH, y: 40, kind: 'whiff' });
+      say(act, 24, `Frame ${act}: the Captain Corridor is active and touches no one.`);
+      end = Math.max(end, act + 30);
+      break;
+    case 'stopped': break;
+  }
+  if (capHit !== null) {
+    // an assist can't guard: knocked away from Magneto. The Corridor's own step is kept whole (cut
+    // short, its animation would show the shot it makes later): the knock simply follows it
+    const p = T.pos(capHit), who = nameAt(capHit);
+    T.spans = T.spans.filter(q => q.a < capHit).map(q => q.b > capHit ? { ...q, b: capHit } : q);
+    T.knock(capHit, p, (-side) as 1 | -1, face, { h: 50, d: 60 }).span(capHit, capHit + 40, 'wk', 'hit');
+    sparks.push({ at: capHit, n: 14, x: p.x + side * 14, y: Math.max(44, p.y + 44), kind: 'hit' });
+    say(capHit, 30, `Frame ${capHit}: ${who ? `Magneto's ${who}` : 'Magneto'} hits Captain Commando${dmg(c.dmg.captain ?? 0)}${f.fate === 'stopped' ? ', before his Corridor is active' : ''}.`);
+    end = Math.max(end, capHit + 40);
+  } else leaveAt(vs + n, land);
+  return { T, end };
+}
+
+/** Magneto guards from frame a to b (the Corridor's guard stun); what he was doing goes on after b */
+function guardOver(T: Track, a: number, b: number, crouch: boolean, face: 1 | -1) {
+  const pb = T.pos(b), after = T.steps.filter(s => s.at + s.n > b).map(s => s.at >= b ? s : { ...s, at: b, n: s.at + s.n - b, x0: pb.x, y0: pb.y, arc: 0 });
+  const p = T.cut(a);
+  T.put(a, 2, crouch ? 'cguard' : 'guard', p.x, { face }).put(a + 2, b - a - 2, crouch ? 'cguardHit' : 'guardHit', p.x, { face, tint: 'guard' })
+    .span(a, b, 'gu', 'guards the Corridor');
+  T.steps.push(...after.map(s => ({ ...s, x0: p.x + (s.x0 - pb.x), x1: s.x1 == null ? undefined : p.x + (s.x1 - pb.x) })));
 }

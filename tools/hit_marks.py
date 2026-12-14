@@ -3,6 +3,7 @@ models, for tools/sprites.py and the pictures made with it.
 
   python tools/hit_marks.py --sheet marks.png          every frame of each mark, side by side
   python tools/hit_marks.py hit 2 --frame 3 -o h.png    one frame of hit mark 2
+  python tools/hit_marks.py --web                       every frame, for the site (docs/sprites/marks.js)
 
 The marks aren't sprites. They are small textured 3D models in the effect model file EFKYPOL.BIN,
 with their textures in EFKYTEX.BIN (python tools/mvc2.py extract puts both in game/), drawn over the
@@ -397,6 +398,49 @@ def put(im, x, y, kind='hit', e=0, no=0, scale=1.0, face_right=True, seed=0, chi
     im.paste(region.convert(im.mode), (l, t))
 
 
+WEB_SCALE = 2                                        # picture pixels a dot in docs/sprites/marks.js
+WEB_MARKS = (0, 1, 2)                                # marks 3 and 8 are mark 2's light without the chips
+
+
+def _url(im):
+    """im cut to what it shows -> [x, y, data URL] (x, y: its corner), or None. A light (RGB, added
+    to what is under it, so black adds nothing) goes as a JPEG; the chips (RGBA) as a PNG."""
+    import base64
+    import io
+    box = im.getbbox()
+    if not box:
+        return None
+    buf, rgb = io.BytesIO(), im.mode == 'RGB'
+    im.crop(box).save(buf, 'JPEG', quality=88) if rgb else im.crop(box).save(buf, 'PNG', optimize=True)
+    return [box[0], box[1], f'data:image/{"jpeg" if rgb else "png"};base64,' + base64.b64encode(buf.getvalue()).decode('ascii')]
+
+
+def web(out):
+    """Every frame of hit marks 0-2 and of the guard mark (facing each way), for the site's scenes
+    (design/marks.ts): window.MVC2_MARKS = {scale, hit: {no: [frame]}, guard: {r, l}}. A frame is
+    {b, l, o}, each [x, y, data URL] or null, the corner from the hit's point in picture pixels at
+    `scale` a dot: b the light behind the defender (drawn before the fighters, added), l the light
+    in front (added after them), o the chips (drawn over). The game's own art, made from your disc
+    into docs/sprites/, which is never committed."""
+    import json
+    def frame(kind, e, no=0, face_right=True):
+        if kind == 'guard':
+            back, _, (cx, cy) = draw(kind, e, no, WEB_SCALE, face_right, part='back')
+            light, over, _ = draw(kind, e, no, WEB_SCALE, face_right, part='front')
+        else:
+            back, (light, over, (cx, cy)) = None, draw(kind, e, no, WEB_SCALE)
+        def at(im):
+            p = _url(im) if im is not None else None
+            return p and [p[0] - cx, p[1] - cy, p[2]]
+        return {'b': at(back), 'l': at(light), 'o': at(over)}
+    data = {'scale': WEB_SCALE,
+            'hit': {no: [frame('hit', e, no) for e in range(frames('hit'))] for no in WEB_MARKS},
+            'guard': {side: [frame('guard', e, face_right=side == 'r') for e in range(frames('guard'))] for side in 'rl'}}
+    out.parent.mkdir(parents=True, exist_ok=True)
+    out.write_text('window.MVC2_MARKS=' + json.dumps(data, separators=(',', ':')) + ';\n', encoding='utf-8')
+    return out
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__.split('\n\n')[0])
     ap.add_argument('kind', nargs='?', default='hit', choices=('hit', 'guard'))
@@ -404,8 +448,13 @@ def main():
     ap.add_argument('--frame', type=int, default=3)
     ap.add_argument('--scale', type=float, default=1.0)
     ap.add_argument('--sheet', help='every frame of hit marks 0-2 and the guard mark, in rows')
+    ap.add_argument('--web', action='store_true', help="every frame for the site's scenes: docs/sprites/marks.js")
     ap.add_argument('-o', '--out', default='mark.png')
     a = ap.parse_args()
+    if a.web:
+        out = web(Path(__file__).resolve().parent.parent / 'docs' / 'sprites' / 'marks.js')
+        print(f'{out}: {out.stat().st_size // 1024} KiB')
+        return
     bg = (11, 8, 13, 255)
     if a.sheet:
         rows = [('hit', 0), ('hit', 1), ('hit', 2), ('guard', 0)]

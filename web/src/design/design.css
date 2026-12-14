@@ -103,18 +103,43 @@ table.mx td .chg{display:block;font-size:9.5px;color:var(--gold)}
 .verdict.R{color:var(--win)}.verdict.M{color:var(--lose)}.verdict.N{color:var(--even)}
 .duel{width:100%;border-radius:8px;overflow:hidden;border:1px solid var(--line);background:#0b080d}
 .duel canvas{display:block;image-rendering:pixelated}
-.play{display:flex;gap:8px;align-items:center;margin:8px 0;font-size:13px;color:var(--dim)}
-.play input[type=range]{flex:1}
+.play{display:flex;gap:6px;align-items:center;margin:6px 0 4px;font-size:13px;color:var(--dim)}
+.play button{min-width:34px;padding:4px 8px;line-height:1.2}
+.play .fno{min-width:9ch;font-variant-numeric:tabular-nums;margin-left:4px}
+.play .fno b{color:var(--ink)}
+.play .hint{margin-left:auto;font-size:12px}
 .why{font-size:14px;margin:6px 0 0;padding-left:18px}
 .why li{margin:3px 0}
 .frames{font-size:12.5px;color:var(--dim);margin-top:8px}
-.tl{display:grid;gap:2px;margin-top:6px}
-.tl .row{display:grid;grid-template-columns:78px 1fr;gap:6px;align-items:center;font-size:11.5px;color:var(--dim)}
+/* the player: the scene, its caption strip (a fixed height: nothing below moves as it plays), the
+   timeline as its track (Player.tsx) */
+.player{margin:4px 0 8px}
+.cap{height:4.3em;overflow-y:auto;font-size:13px;line-height:1.4;color:var(--ink);background:var(--panel2);border:1px solid var(--line);border-top:0;border-radius:0 0 8px 8px;padding:3px 9px;scrollbar-width:thin}
+.player .duel{border-radius:8px 8px 0 0}
+.tl{--lw:78px;position:relative;display:grid;gap:2px;margin-top:2px;padding:2px 0;cursor:pointer;touch-action:none;user-select:none;border-radius:6px;outline:none}
+.tl:focus-visible{box-shadow:0 0 0 2px var(--gold)}
+.tl .row{display:grid;grid-template-columns:var(--lw) 1fr;gap:6px;align-items:center;font-size:11.5px;color:var(--dim)}
+.tl .row>span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;cursor:default}
 .tl .bar{position:relative;height:12px;background:#ffffff08;border-radius:3px;overflow:hidden}
 .tl .bar i{position:absolute;top:0;bottom:0}
 .tl .bar i.su{background:#6b7a99}.tl .bar i.ac{background:#f7768e}.tl .bar i.re{background:#7aa2f7}.tl .bar i.iv{background:#7dcfff;opacity:.55;height:4px;top:auto}
 .tl .bar i.gu{background:#9ece6a99}.tl .bar i.ai{background:#e0af6899}.tl .bar i.wk{background:#3a2c44}
-.tl .bar b{position:absolute;top:-2px;bottom:-2px;width:2px;background:var(--gold)}
+.tl .axis .bar{height:16px;background:none;overflow:visible;border-top:1px solid var(--line);border-radius:0}
+.tl .axis .tick{position:absolute;top:0;transform:translateX(-50%);font-size:10px;line-height:1;padding-top:4px;color:var(--dim);font-variant-numeric:tabular-nums}
+.tl .axis .tick::before{content:'';position:absolute;left:50%;top:-1px;height:4px;border-left:1px solid var(--edge)}
+.tl .axis .tick.minor::before{height:2px}
+.tl .axis .tick.one{color:var(--blue);font-weight:700;transform:none;padding-left:2px}
+.tl .axis .spark{position:absolute;top:-4px;width:2px;height:7px;transform:translateX(-50%);border-radius:1px}
+.tl .axis .spark.hit{background:#ffd166}.tl .axis .spark.guard{background:#7dcfff}.tl .axis .spark.tech{background:#c3e88d}.tl .axis .spark.whiff{background:#a796b3}
+.tl-hit{position:absolute;top:0;bottom:0;left:calc(var(--lw) + 6px);right:0;pointer-events:none}
+.tl-hit b{position:absolute;top:0;bottom:0;width:2px;transform:translateX(-50%)}
+.tl-hit b.one{border-left:1px dashed var(--blue);width:0;transform:none;opacity:.8}
+.tl-hit b.head{background:var(--gold);box-shadow:0 0 0 1px #0008}
+.tl-key{font-size:11.5px;margin:4px 0 0}
+.tl-key span::before{width:10px;height:10px}
+.tl-key .k-su::before{background:#6b7a99}.tl-key .k-ac::before{background:#f7768e}.tl-key .k-re::before{background:#7aa2f7}
+.tl-key .k-iv::before{background:#7dcfff}.tl-key .k-gu::before{background:#9ece6a99}.tl-key .k-ai::before{background:#e0af6899}
+@media(max-width:700px){.tl{--lw:58px}.play .hint{display:none}.cap{height:5.7em}}
 .picked{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:10px 0 4px;max-width:880px}
 .picked .o{font-size:13px;background:var(--panel);border:1px solid var(--gold);border-radius:10px;padding:8px 10px}
 .picked .o b{display:block;font-size:13.5px}
@@ -170,3 +195,21 @@ table.mx.sub2 td{width:58px;height:30px;font-size:10.5px}
 table.mx.sub2 td.na{background:none;color:var(--dim);cursor:default}
 table.mx.sub2 tbody th{font-size:11px}
 .second-ov .pick2{font-size:13.5px;margin:6px 0 0;max-width:720px}
+
+/* the ⓘ button and its dialog (parts.tsx Info) */
+button.info{display:inline-flex;align-items:center;gap:2px;vertical-align:baseline;background:none;border:1px solid transparent;border-radius:99px;padding:0 4px;margin:0 2px;color:var(--gold);font-size:13px;line-height:1.3;font-weight:400}
+button.info:hover,button.info:focus-visible{border-color:var(--gold)}
+button.info.info-l{border-color:var(--line);font-size:12px;padding:0 7px}
+.spec h4 button.info{margin-left:auto}
+dialog.info-dlg{background:var(--panel);color:var(--ink);border:1px solid var(--gold);border-radius:12px;padding:0;max-width:min(720px,calc(100vw - 24px));max-height:calc(100vh - 48px);box-shadow:0 8px 30px #000a;font-size:14px;line-height:1.55}
+dialog.info-dlg::backdrop{background:#0008}
+.info-hd{display:flex;gap:10px;align-items:start;justify-content:space-between;padding:12px 14px 4px;position:sticky;top:0;background:var(--panel)}
+.info-hd h4{margin:0;font-size:15.5px}
+.info-x{flex:none;font-size:14px;line-height:1;padding:5px 9px}
+.info-bd{padding:4px 16px 14px}
+.info-bd ul{padding-left:18px;margin:6px 0}
+.info-bd p{margin:6px 0}
+.tl .axis .tick.one::before{left:0}
+.tl-key em{font-style:normal}
+.player .nostage{border:1px dashed var(--line);border-bottom:0;border-radius:8px 8px 0 0;padding:10px;font-size:13px;color:var(--dim)}
+.info-bd h5{margin:12px 0 2px;font-size:13.5px;color:var(--gold)}

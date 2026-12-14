@@ -4861,7 +4861,12 @@
        "captain": 0
       },
       "score": -1,
-      "corridor": 23
+      "corridor": 23,
+      "cap": {
+       "start": 23,
+       "fate": "hit",
+       "at": 37
+      }
      },
      "sg": {
       "k": "hitR",
@@ -4880,7 +4885,12 @@
        "captain": 0
       },
       "score": 1,
-      "corridor": null
+      "corridor": null,
+      "cap": {
+       "start": null,
+       "fate": "leave",
+       "at": null
+      }
      },
      "ub": {
       "k": "hitR",
@@ -4899,7 +4909,12 @@
        "captain": 0
       },
       "score": 1,
-      "corridor": null
+      "corridor": null,
+      "cap": {
+       "start": null,
+       "fate": "leave",
+       "at": null
+      }
      },
      "mash": {
       "k": "hitM",
@@ -4920,7 +4935,12 @@
        "captain": 0
       },
       "score": -1,
-      "corridor": 23
+      "corridor": 23,
+      "cap": {
+       "start": 23,
+       "fate": "hit",
+       "at": 37
+      }
      },
      "thr": {
       "k": "hitR",
@@ -4939,7 +4959,12 @@
        "captain": 0
       },
       "score": 1,
-      "corridor": null
+      "corridor": null,
+      "cap": {
+       "start": null,
+       "fate": "leave",
+       "at": null
+      }
      },
      "srk": {
       "k": "hitM",
@@ -4960,7 +4985,12 @@
        "captain": 0
       },
       "score": -1,
-      "corridor": 23
+      "corridor": 23,
+      "cap": {
+       "start": 23,
+       "fate": "hit",
+       "at": 37
+      }
      },
      "pb": {
       "k": "hitM",
@@ -4981,7 +5011,12 @@
        "captain": 0
       },
       "score": -1,
-      "corridor": 23
+      "corridor": 23,
+      "cap": {
+       "start": 23,
+       "fate": "hit",
+       "at": 37
+      }
      }
     },
     "crhk": {
@@ -5004,7 +5039,12 @@
        "captain": 0
       },
       "score": -1,
-      "corridor": 23
+      "corridor": 23,
+      "cap": {
+       "start": 23,
+       "fate": "hit",
+       "at": 37
+      }
      },
      "sg": {
       "k": "hitR",
@@ -5023,7 +5063,12 @@
        "captain": 0
       },
       "score": 1,
-      "corridor": null
+      "corridor": null,
+      "cap": {
+       "start": null,
+       "fate": "leave",
+       "at": null
+      }
      },
      "ub": {
       "k": "hitR",
@@ -5042,7 +5087,12 @@
        "captain": 0
       },
       "score": 1,
-      "corridor": null
+      "corridor": null,
+      "cap": {
+       "start": null,
+       "fate": "leave",
+       "at": null
+      }
      },
      "mash": {
       "k": "hitM",
@@ -5063,7 +5113,12 @@
        "captain": 0
       },
       "score": -1,
-      "corridor": 23
+      "corridor": 23,
+      "cap": {
+       "start": 23,
+       "fate": "hit",
+       "at": 37
+      }
      },
      "thr": {
       "k": "hitR",
@@ -5082,7 +5137,12 @@
        "captain": 0
       },
       "score": 1,
-      "corridor": null
+      "corridor": null,
+      "cap": {
+       "start": null,
+       "fate": "leave",
+       "at": null
+      }
      },
      "srk": {
       "k": "hitM",
@@ -5103,7 +5163,12 @@
        "captain": 0
       },
       "score": -1,
-      "corridor": 23
+      "corridor": 23,
+      "cap": {
+       "start": 23,
+       "fate": "hit",
+       "at": 37
+      }
      },
      "pb": {
       "k": "hitC",
@@ -5122,7 +5187,12 @@
        "captain": 13
       },
       "score": 1,
-      "corridor": 23
+      "corridor": 23,
+      "cap": {
+       "start": 23,
+       "fate": "stopped",
+       "at": 33
+      }
      }
     },
     "smk": {
@@ -5145,7 +5215,12 @@
        "captain": 0
       },
       "score": -1,
-      "corridor": 23
+      "corridor": 23,
+      "cap": {
+       "start": 23,
+       "fate": "hit",
+       "at": 37
+      }
      },
      "sg": {
       "k": "hitM",
@@ -5166,7 +5241,12 @@
        "captain": 0
       },
       "score": -1,
-      "corridor": 23
+      "corridor": 23,
+      "cap": {
+       "start": 23,
+       "fate": "hit",
+       "at": 37
+      }
      },
      "ub": {
       "k": "hitM",
@@ -5187,7 +5267,12 @@
        "captain": 0
       },
       "score": -1,
-      "corridor": 23
+      "corridor": 23,
+      "cap": {
+       "start": 23,
+       "fate": "hit",
+       "at": 37
+      }
      },
      "mash": {
       "k": "hitM",
@@ -5208,7 +5293,12 @@
        "captain": 0
       },
       "score": -1,
-      "corridor": 23
+      "corridor": 23,
+      "cap": {
+       "start": 23,
+       "fate": "hit",
+       "at": 37
+      }
      },
      "thr": {
       "k": "hitM",
@@ -5229,7 +5319,12 @@
        "captain": 0
       },
       "score": -1,
-      "corridor": 23
+      "corridor": 23,
+      "cap": {
+       "start": 23,
+       "fate": "hit",
+       "at": 37
+      }
      },
      "srk": {
       "k": "hitM",
@@ -5250,7 +5345,12 @@
        "captain": 0
       },
       "score": -1,
-      "corridor": 23
+      "corridor": 23,
+      "cap": {
+       "start": 23,
+       "fate": "hit",
+       "at": 37
+      }
      },
      "pb": {
       "k": "none",
@@ -5269,7 +5369,12 @@
        "captain": 0
       },
       "score": 0,
-      "corridor": 23
+      "corridor": 23,
+      "cap": {
+       "start": 23,
+       "fate": "whiff",
+       "at": 37
+      }
      }
     },
     "shk": {
@@ -5292,7 +5397,12 @@
        "captain": 0
       },
       "score": -1,
-      "corridor": 23
+      "corridor": 23,
+      "cap": {
+       "start": 23,
+       "fate": "hit",
+       "at": 37
+      }
      },
      "sg": {
       "k": "hitM",
@@ -5313,7 +5423,12 @@
        "captain": 0
       },
       "score": -1,
-      "corridor": 23
+      "corridor": 23,
+      "cap": {
+       "start": 23,
+       "fate": "hit",
+       "at": 37
+      }
      },
      "ub": {
       "k": "hitM",
@@ -5334,7 +5449,12 @@
        "captain": 0
       },
       "score": -1,
-      "corridor": 23
+      "corridor": 23,
+      "cap": {
+       "start": 23,
+       "fate": "hit",
+       "at": 37
+      }
      },
      "mash": {
       "k": "hitM",
@@ -5355,7 +5475,12 @@
        "captain": 0
       },
       "score": -1,
-      "corridor": 23
+      "corridor": 23,
+      "cap": {
+       "start": 23,
+       "fate": "hit",
+       "at": 37
+      }
      },
      "thr": {
       "k": "hitM",
@@ -5376,7 +5501,12 @@
        "captain": 0
       },
       "score": -1,
-      "corridor": 23
+      "corridor": 23,
+      "cap": {
+       "start": 23,
+       "fate": "hit",
+       "at": 37
+      }
      },
      "srk": {
       "k": "hitM",
@@ -5397,7 +5527,12 @@
        "captain": 0
       },
       "score": -1,
-      "corridor": 23
+      "corridor": 23,
+      "cap": {
+       "start": 23,
+       "fate": "hit",
+       "at": 37
+      }
      },
      "pb": {
       "k": "hitM",
@@ -5416,7 +5551,12 @@
        "captain": 0
       },
       "score": -1,
-      "corridor": 23
+      "corridor": 23,
+      "cap": {
+       "start": 23,
+       "fate": "hit",
+       "at": 38
+      }
      }
     },
     "shp": {
@@ -5437,7 +5577,12 @@
        "captain": 0
       },
       "score": -1,
-      "corridor": 23
+      "corridor": 23,
+      "cap": {
+       "start": 23,
+       "fate": "hit",
+       "at": 37
+      }
      },
      "sg": {
       "k": "hitM",
@@ -5458,7 +5603,12 @@
        "captain": 0
       },
       "score": -1,
-      "corridor": 23
+      "corridor": 23,
+      "cap": {
+       "start": 23,
+       "fate": "hit",
+       "at": 37
+      }
      },
      "ub": {
       "k": "hitM",
@@ -5479,7 +5629,12 @@
        "captain": 0
       },
       "score": -1,
-      "corridor": 23
+      "corridor": 23,
+      "cap": {
+       "start": 23,
+       "fate": "hit",
+       "at": 37
+      }
      },
      "mash": {
       "k": "hitM",
@@ -5498,7 +5653,12 @@
        "captain": 0
       },
       "score": -1,
-      "corridor": 23
+      "corridor": 23,
+      "cap": {
+       "start": 23,
+       "fate": "hit",
+       "at": 37
+      }
      },
      "thr": {
       "k": "hitM",
@@ -5519,7 +5679,12 @@
        "captain": 0
       },
       "score": -1,
-      "corridor": 23
+      "corridor": 23,
+      "cap": {
+       "start": 23,
+       "fate": "hit",
+       "at": 37
+      }
      },
      "srk": {
       "k": "hitM",
@@ -5540,7 +5705,12 @@
        "captain": 0
       },
       "score": -1,
-      "corridor": 23
+      "corridor": 23,
+      "cap": {
+       "start": 23,
+       "fate": "hit",
+       "at": 37
+      }
      },
      "pb": {
       "k": "hitM",
@@ -5559,7 +5729,12 @@
        "captain": 0
       },
       "score": -1,
-      "corridor": 23
+      "corridor": 23,
+      "cap": {
+       "start": 23,
+       "fate": "hit",
+       "at": 37
+      }
      }
     },
     "crhp": {
@@ -5582,7 +5757,12 @@
        "captain": 0
       },
       "score": -1,
-      "corridor": 23
+      "corridor": 23,
+      "cap": {
+       "start": 23,
+       "fate": "hit",
+       "at": 37
+      }
      },
      "sg": {
       "k": "hitM",
@@ -5603,7 +5783,12 @@
        "captain": 0
       },
       "score": -1,
-      "corridor": 23
+      "corridor": 23,
+      "cap": {
+       "start": 23,
+       "fate": "hit",
+       "at": 37
+      }
      },
      "ub": {
       "k": "hitM",
@@ -5624,7 +5809,12 @@
        "captain": 0
       },
       "score": -1,
-      "corridor": 23
+      "corridor": 23,
+      "cap": {
+       "start": 23,
+       "fate": "hit",
+       "at": 37
+      }
      },
      "mash": {
       "k": "hitM",
@@ -5645,7 +5835,12 @@
        "captain": 0
       },
       "score": -1,
-      "corridor": 23
+      "corridor": 23,
+      "cap": {
+       "start": 23,
+       "fate": "hit",
+       "at": 37
+      }
      },
      "thr": {
       "k": "hitM",
@@ -5666,7 +5861,12 @@
        "captain": 0
       },
       "score": -1,
-      "corridor": 23
+      "corridor": 23,
+      "cap": {
+       "start": 23,
+       "fate": "hit",
+       "at": 37
+      }
      },
      "srk": {
       "k": "hitM",
@@ -5687,7 +5887,12 @@
        "captain": 0
       },
       "score": -1,
-      "corridor": 23
+      "corridor": 23,
+      "cap": {
+       "start": 23,
+       "fate": "hit",
+       "at": 37
+      }
      },
      "pb": {
       "k": "none",
@@ -5706,7 +5911,12 @@
        "captain": 0
       },
       "score": 0,
-      "corridor": 23
+      "corridor": 23,
+      "cap": {
+       "start": 23,
+       "fate": "whiff",
+       "at": 37
+      }
      }
     },
     "throw": {
@@ -5727,7 +5937,12 @@
        "captain": 0
       },
       "score": -1,
-      "corridor": 23
+      "corridor": 23,
+      "cap": {
+       "start": 23,
+       "fate": "hit",
+       "at": 37
+      }
      },
      "sg": {
       "k": "hitM",
@@ -5746,7 +5961,12 @@
        "captain": 0
       },
       "score": -1,
-      "corridor": 23
+      "corridor": 23,
+      "cap": {
+       "start": 23,
+       "fate": "hit",
+       "at": 37
+      }
      },
      "ub": {
       "k": "hitM",
@@ -5765,7 +5985,12 @@
        "captain": 0
       },
       "score": -1,
-      "corridor": 23
+      "corridor": 23,
+      "cap": {
+       "start": 23,
+       "fate": "hit",
+       "at": 37
+      }
      },
      "mash": {
       "k": "hitM",
@@ -5784,7 +6009,12 @@
        "captain": 0
       },
       "score": -1,
-      "corridor": 23
+      "corridor": 23,
+      "cap": {
+       "start": 23,
+       "fate": "hit",
+       "at": 37
+      }
      },
      "thr": {
       "k": "hitM",
@@ -5803,7 +6033,12 @@
        "captain": 0
       },
       "score": -1,
-      "corridor": 23
+      "corridor": 23,
+      "cap": {
+       "start": 23,
+       "fate": "hit",
+       "at": 37
+      }
      },
      "srk": {
       "k": "hitM",
@@ -5822,7 +6057,12 @@
        "captain": 0
       },
       "score": -1,
-      "corridor": 23
+      "corridor": 23,
+      "cap": {
+       "start": 23,
+       "fate": "hit",
+       "at": 37
+      }
      },
      "pb": {
       "k": "hitM",
@@ -5841,7 +6081,12 @@
        "captain": 0
       },
       "score": -1,
-      "corridor": 23
+      "corridor": 23,
+      "cap": {
+       "start": 23,
+       "fate": "hit",
+       "at": 37
+      }
      }
     },
     "shimmy": {
@@ -5862,7 +6107,12 @@
        "captain": 0
       },
       "score": 0,
-      "corridor": 23
+      "corridor": 23,
+      "cap": {
+       "start": 23,
+       "fate": "block",
+       "at": 37
+      }
      },
      "sg": {
       "k": "mblocked",
@@ -5881,7 +6131,12 @@
        "captain": 0
       },
       "score": 0,
-      "corridor": 23
+      "corridor": 23,
+      "cap": {
+       "start": 23,
+       "fate": "block",
+       "at": 37
+      }
      },
      "ub": {
       "k": "mblocked",
@@ -5900,7 +6155,12 @@
        "captain": 0
       },
       "score": 0,
-      "corridor": 23
+      "corridor": 23,
+      "cap": {
+       "start": 23,
+       "fate": "block",
+       "at": 37
+      }
      },
      "mash": {
       "k": "hitM",
@@ -5919,7 +6179,12 @@
        "captain": 0
       },
       "score": -1,
-      "corridor": 23
+      "corridor": 23,
+      "cap": {
+       "start": 23,
+       "fate": "hit",
+       "at": 37
+      }
      },
      "thr": {
       "k": "mblocked",
@@ -5938,7 +6203,12 @@
        "captain": 0
       },
       "score": 0,
-      "corridor": 23
+      "corridor": 23,
+      "cap": {
+       "start": 23,
+       "fate": "block",
+       "at": 37
+      }
      },
      "srk": {
       "k": "hitC",
@@ -5957,7 +6227,12 @@
        "captain": 13
       },
       "score": 1,
-      "corridor": 23
+      "corridor": 23,
+      "cap": {
+       "start": 23,
+       "fate": "block",
+       "at": 37
+      }
      },
      "pb": {
       "k": "none",
@@ -5976,7 +6251,12 @@
        "captain": 0
       },
       "score": 0,
-      "corridor": 23
+      "corridor": 23,
+      "cap": {
+       "start": 23,
+       "fate": "whiff",
+       "at": 37
+      }
      }
     },
     "tj": {
@@ -5997,7 +6277,12 @@
        "captain": 0
       },
       "score": -1,
-      "corridor": 23
+      "corridor": 23,
+      "cap": {
+       "start": 23,
+       "fate": "hit",
+       "at": 38
+      }
      },
      "sg": {
       "k": "hitM",
@@ -6016,7 +6301,12 @@
        "captain": 0
       },
       "score": -1,
-      "corridor": 23
+      "corridor": 23,
+      "cap": {
+       "start": 23,
+       "fate": "hit",
+       "at": 38
+      }
      },
      "ub": {
       "k": "hitM",
@@ -6035,7 +6325,12 @@
        "captain": 0
       },
       "score": -1,
-      "corridor": 23
+      "corridor": 23,
+      "cap": {
+       "start": 23,
+       "fate": "hit",
+       "at": 38
+      }
      },
      "mash": {
       "k": "hitM",
@@ -6054,7 +6349,12 @@
        "captain": 0
       },
       "score": -1,
-      "corridor": 23
+      "corridor": 23,
+      "cap": {
+       "start": 23,
+       "fate": "hit",
+       "at": 38
+      }
      },
      "thr": {
       "k": "hitM",
@@ -6073,7 +6373,12 @@
        "captain": 0
       },
       "score": -1,
-      "corridor": 23
+      "corridor": 23,
+      "cap": {
+       "start": 23,
+       "fate": "hit",
+       "at": 37
+      }
      },
      "srk": {
       "k": "hitM",
@@ -6092,7 +6397,12 @@
        "captain": 0
       },
       "score": -1,
-      "corridor": 23
+      "corridor": 23,
+      "cap": {
+       "start": 23,
+       "fate": "hit",
+       "at": 37
+      }
      },
      "pb": {
       "k": "hitM",
@@ -6111,7 +6421,12 @@
        "captain": 0
       },
       "score": -1,
-      "corridor": 23
+      "corridor": 23,
+      "cap": {
+       "start": 23,
+       "fate": "hit",
+       "at": 37
+      }
      }
     },
     "capmk": {
@@ -6132,7 +6447,12 @@
        "captain": 7
       },
       "score": 1,
-      "corridor": 23
+      "corridor": 23,
+      "cap": {
+       "start": 23,
+       "fate": "stopped",
+       "at": 33
+      }
      },
      "sg": {
       "k": "hitC",
@@ -6151,7 +6471,12 @@
        "captain": 7
       },
       "score": 1,
-      "corridor": 23
+      "corridor": 23,
+      "cap": {
+       "start": 23,
+       "fate": "stopped",
+       "at": 33
+      }
      },
      "ub": {
       "k": "hitC",
@@ -6170,7 +6495,12 @@
        "captain": 7
       },
       "score": 1,
-      "corridor": 23
+      "corridor": 23,
+      "cap": {
+       "start": 23,
+       "fate": "stopped",
+       "at": 33
+      }
      },
      "mash": {
       "k": "hitC",
@@ -6189,7 +6519,12 @@
        "captain": 7
       },
       "score": 1,
-      "corridor": 23
+      "corridor": 23,
+      "cap": {
+       "start": 23,
+       "fate": "stopped",
+       "at": 33
+      }
      },
      "thr": {
       "k": "hitC",
@@ -6208,7 +6543,12 @@
        "captain": 7
       },
       "score": 1,
-      "corridor": 23
+      "corridor": 23,
+      "cap": {
+       "start": 23,
+       "fate": "stopped",
+       "at": 33
+      }
      },
      "srk": {
       "k": "hitC",
@@ -6227,7 +6567,12 @@
        "captain": 7
       },
       "score": 1,
-      "corridor": 23
+      "corridor": 23,
+      "cap": {
+       "start": 23,
+       "fate": "stopped",
+       "at": 33
+      }
      },
      "pb": {
       "k": "hitM",
@@ -6246,7 +6591,12 @@
        "captain": 0
       },
       "score": -1,
-      "corridor": 23
+      "corridor": 23,
+      "cap": {
+       "start": 23,
+       "fate": "hit",
+       "at": 37
+      }
      }
     },
     "caphp": {
@@ -6267,7 +6617,12 @@
        "captain": 13
       },
       "score": 1,
-      "corridor": 23
+      "corridor": 23,
+      "cap": {
+       "start": 23,
+       "fate": "stopped",
+       "at": 33
+      }
      },
      "sg": {
       "k": "hitC",
@@ -6286,7 +6641,12 @@
        "captain": 13
       },
       "score": 1,
-      "corridor": 23
+      "corridor": 23,
+      "cap": {
+       "start": 23,
+       "fate": "stopped",
+       "at": 33
+      }
      },
      "ub": {
       "k": "hitC",
@@ -6305,7 +6665,12 @@
        "captain": 13
       },
       "score": 1,
-      "corridor": 23
+      "corridor": 23,
+      "cap": {
+       "start": 23,
+       "fate": "stopped",
+       "at": 33
+      }
      },
      "mash": {
       "k": "hitR",
@@ -6324,7 +6689,12 @@
        "captain": 0
       },
       "score": 1,
-      "corridor": 23
+      "corridor": 23,
+      "cap": {
+       "start": 23,
+       "fate": "hit",
+       "at": 37
+      }
      },
      "thr": {
       "k": "hitR",
@@ -6343,7 +6713,12 @@
        "captain": 0
       },
       "score": 1,
-      "corridor": 23
+      "corridor": 23,
+      "cap": {
+       "start": 23,
+       "fate": "hit",
+       "at": 37
+      }
      },
      "srk": {
       "k": "hitC",
@@ -6362,7 +6737,12 @@
        "captain": 13
       },
       "score": 1,
-      "corridor": 23
+      "corridor": 23,
+      "cap": {
+       "start": 23,
+       "fate": "stopped",
+       "at": 33
+      }
      },
      "pb": {
       "k": "none",
@@ -6381,7 +6761,12 @@
        "captain": 0
       },
       "score": 0,
-      "corridor": 23
+      "corridor": 23,
+      "cap": {
+       "start": 23,
+       "fate": "whiff",
+       "at": 37
+      }
      }
     },
     "shock": {
@@ -6404,7 +6789,12 @@
        "captain": 14
       },
       "score": 1,
-      "corridor": 23
+      "corridor": 23,
+      "cap": {
+       "start": 23,
+       "fate": "whiff",
+       "at": 37
+      }
      },
      "sg": {
       "k": "hitC",
@@ -6425,7 +6815,12 @@
        "captain": 14
       },
       "score": 1,
-      "corridor": 23
+      "corridor": 23,
+      "cap": {
+       "start": 23,
+       "fate": "whiff",
+       "at": 37
+      }
      },
      "ub": {
       "k": "hitC",
@@ -6444,7 +6839,12 @@
        "captain": 14
       },
       "score": 1,
-      "corridor": 23
+      "corridor": 23,
+      "cap": {
+       "start": 23,
+       "fate": "whiff",
+       "at": 37
+      }
      },
      "mash": {
       "k": "hitR",
@@ -6463,7 +6863,12 @@
        "captain": 14
       },
       "score": 1,
-      "corridor": 23
+      "corridor": 23,
+      "cap": {
+       "start": 23,
+       "fate": "whiff",
+       "at": 37
+      }
      },
      "thr": {
       "k": "hitM",
@@ -6482,7 +6887,12 @@
        "captain": 0
       },
       "score": -1,
-      "corridor": 23
+      "corridor": 23,
+      "cap": {
+       "start": 23,
+       "fate": "hit",
+       "at": 37
+      }
      },
      "srk": {
       "k": "hitR",
@@ -6501,7 +6911,12 @@
        "captain": 14
       },
       "score": 1,
-      "corridor": 23
+      "corridor": 23,
+      "cap": {
+       "start": 23,
+       "fate": "whiff",
+       "at": 37
+      }
      },
      "pb": {
       "k": "none",
@@ -6520,7 +6935,12 @@
        "captain": 0
       },
       "score": 0,
-      "corridor": 23
+      "corridor": 23,
+      "cap": {
+       "start": 23,
+       "fate": "whiff",
+       "at": 37
+      }
      }
     },
     "snap": {
@@ -6541,7 +6961,12 @@
        "captain": 0
       },
       "score": -1,
-      "corridor": 78
+      "corridor": 78,
+      "cap": {
+       "start": 78,
+       "fate": "hit",
+       "at": 92
+      }
      },
      "sg": {
       "k": "hitM",
@@ -6562,7 +6987,12 @@
        "captain": 0
       },
       "score": -1,
-      "corridor": 78
+      "corridor": 78,
+      "cap": {
+       "start": 78,
+       "fate": "hit",
+       "at": 92
+      }
      },
      "ub": {
       "k": "hitM",
@@ -6583,7 +7013,12 @@
        "captain": 0
       },
       "score": -1,
-      "corridor": 78
+      "corridor": 78,
+      "cap": {
+       "start": 78,
+       "fate": "hit",
+       "at": 92
+      }
      },
      "mash": {
       "k": "hitM",
@@ -6602,7 +7037,12 @@
        "captain": 0
       },
       "score": -1,
-      "corridor": 78
+      "corridor": 78,
+      "cap": {
+       "start": 78,
+       "fate": "hit",
+       "at": 92
+      }
      },
      "thr": {
       "k": "hitM",
@@ -6623,7 +7063,12 @@
        "captain": 0
       },
       "score": -1,
-      "corridor": 78
+      "corridor": 78,
+      "cap": {
+       "start": 78,
+       "fate": "hit",
+       "at": 92
+      }
      },
      "srk": {
       "k": "hitM",
@@ -6644,7 +7089,12 @@
        "captain": 0
       },
       "score": -1,
-      "corridor": 78
+      "corridor": 78,
+      "cap": {
+       "start": 78,
+       "fate": "hit",
+       "at": 92
+      }
      },
      "pb": {
       "k": "none",
@@ -6663,7 +7113,12 @@
        "captain": 0
       },
       "score": 0,
-      "corridor": 78
+      "corridor": 78,
+      "cap": {
+       "start": 78,
+       "fate": "whiff",
+       "at": 92
+      }
      }
     },
     "guardem": {
@@ -6684,7 +7139,12 @@
        "captain": 14
       },
       "score": 1,
-      "corridor": 23
+      "corridor": 23,
+      "cap": {
+       "start": 23,
+       "fate": "block",
+       "at": 37
+      }
      },
      "sg": {
       "k": "hitC",
@@ -6703,7 +7163,12 @@
        "captain": 14
       },
       "score": 1,
-      "corridor": 23
+      "corridor": 23,
+      "cap": {
+       "start": 23,
+       "fate": "block",
+       "at": 37
+      }
      },
      "ub": {
       "k": "hitC",
@@ -6722,7 +7187,12 @@
        "captain": 14
       },
       "score": 1,
-      "corridor": 23
+      "corridor": 23,
+      "cap": {
+       "start": 23,
+       "fate": "block",
+       "at": 37
+      }
      },
      "mash": {
       "k": "mblocked",
@@ -6741,7 +7211,12 @@
        "captain": 0
       },
       "score": 0,
-      "corridor": 23
+      "corridor": 23,
+      "cap": {
+       "start": 23,
+       "fate": "block",
+       "at": 37
+      }
      },
      "thr": {
       "k": "hitC",
@@ -6760,7 +7235,12 @@
        "captain": 14
       },
       "score": 1,
-      "corridor": 23
+      "corridor": 23,
+      "cap": {
+       "start": 23,
+       "fate": "block",
+       "at": 37
+      }
      },
      "srk": {
       "k": "mblocked",
@@ -6779,7 +7259,12 @@
        "captain": 0
       },
       "score": 0,
-      "corridor": 23
+      "corridor": 23,
+      "cap": {
+       "start": 23,
+       "fate": "block",
+       "at": 37
+      }
      },
      "pb": {
       "k": "hitC",
@@ -6798,7 +7283,12 @@
        "captain": 14
       },
       "score": 1,
-      "corridor": 23
+      "corridor": 23,
+      "cap": {
+       "start": 23,
+       "fate": "whiff",
+       "at": 37
+      }
      }
     }
    },
@@ -6864,7 +7354,12 @@
        "captain": 0
       },
       "score": -1,
-      "corridor": 23
+      "corridor": 23,
+      "cap": {
+       "start": 23,
+       "fate": "hit",
+       "at": 37
+      }
      },
      "sg": {
       "k": "hitR",
@@ -6883,7 +7378,12 @@
        "captain": 0
       },
       "score": 1,
-      "corridor": null
+      "corridor": null,
+      "cap": {
+       "start": null,
+       "fate": "leave",
+       "at": null
+      }
      },
      "ub": {
       "k": "hitR",
@@ -6902,7 +7402,12 @@
        "captain": 0
       },
       "score": 1,
-      "corridor": null
+      "corridor": null,
+      "cap": {
+       "start": null,
+       "fate": "leave",
+       "at": null
+      }
      },
      "mash": {
       "k": "hitM",
@@ -6923,7 +7428,12 @@
        "captain": 0
       },
       "score": -1,
-      "corridor": 23
+      "corridor": 23,
+      "cap": {
+       "start": 23,
+       "fate": "hit",
+       "at": 37
+      }
      },
      "thr": {
       "k": "hitR",
@@ -6942,7 +7452,12 @@
        "captain": 0
       },
       "score": 1,
-      "corridor": null
+      "corridor": null,
+      "cap": {
+       "start": null,
+       "fate": "leave",
+       "at": null
+      }
      },
      "srk": {
       "k": "hitM",
@@ -6963,7 +7478,12 @@
        "captain": 0
       },
       "score": -1,
-      "corridor": 23
+      "corridor": 23,
+      "cap": {
+       "start": 23,
+       "fate": "hit",
+       "at": 37
+      }
      },
      "pb": {
       "k": "hitM",
@@ -6984,7 +7504,12 @@
        "captain": 0
       },
       "score": -1,
-      "corridor": 23
+      "corridor": 23,
+      "cap": {
+       "start": 23,
+       "fate": "hit",
+       "at": 37
+      }
      }
     },
     "crhk": {
@@ -7007,7 +7532,12 @@
        "captain": 0
       },
       "score": -1,
-      "corridor": 23
+      "corridor": 23,
+      "cap": {
+       "start": 23,
+       "fate": "hit",
+       "at": 37
+      }
      },
      "sg": {
       "k": "hitR",
@@ -7026,7 +7556,12 @@
        "captain": 0
       },
       "score": 1,
-      "corridor": null
+      "corridor": null,
+      "cap": {
+       "start": null,
+       "fate": "leave",
+       "at": null
+      }
      },
      "ub": {
       "k": "hitR",
@@ -7045,7 +7580,12 @@
        "captain": 0
       },
       "score": 1,
-      "corridor": null
+      "corridor": null,
+      "cap": {
+       "start": null,
+       "fate": "leave",
+       "at": null
+      }
      },
      "mash": {
       "k": "hitM",
@@ -7066,7 +7606,12 @@
        "captain": 0
       },
       "score": -1,
-      "corridor": 23
+      "corridor": 23,
+      "cap": {
+       "start": 23,
+       "fate": "hit",
+       "at": 37
+      }
      },
      "thr": {
       "k": "hitR",
@@ -7085,7 +7630,12 @@
        "captain": 0
       },
       "score": 1,
-      "corridor": null
+      "corridor": null,
+      "cap": {
+       "start": null,
+       "fate": "leave",
+       "at": null
+      }
      },
      "srk": {
       "k": "hitM",
@@ -7106,7 +7656,12 @@
        "captain": 0
       },
       "score": -1,
-      "corridor": 23
+      "corridor": 23,
+      "cap": {
+       "start": 23,
+       "fate": "hit",
+       "at": 37
+      }
      },
      "pb": {
       "k": "hitC",
@@ -7125,7 +7680,12 @@
        "captain": 13
       },
       "score": 1,
-      "corridor": 23
+      "corridor": 23,
+      "cap": {
+       "start": 23,
+       "fate": "stopped",
+       "at": 33
+      }
      }
     },
     "smk": {
@@ -7148,7 +7708,12 @@
        "captain": 0
       },
       "score": -1,
-      "corridor": 23
+      "corridor": 23,
+      "cap": {
+       "start": 23,
+       "fate": "hit",
+       "at": 37
+      }
      },
      "sg": {
       "k": "hitM",
@@ -7169,7 +7734,12 @@
        "captain": 0
       },
       "score": -1,
-      "corridor": 23
+      "corridor": 23,
+      "cap": {
+       "start": 23,
+       "fate": "hit",
+       "at": 37
+      }
      },
      "ub": {
       "k": "hitM",
@@ -7190,7 +7760,12 @@
        "captain": 0
       },
       "score": -1,
-      "corridor": 23
+      "corridor": 23,
+      "cap": {
+       "start": 23,
+       "fate": "hit",
+       "at": 37
+      }
      },
      "mash": {
       "k": "hitM",
@@ -7211,7 +7786,12 @@
        "captain": 0
       },
       "score": -1,
-      "corridor": 23
+      "corridor": 23,
+      "cap": {
+       "start": 23,
+       "fate": "hit",
+       "at": 37
+      }
      },
      "thr": {
       "k": "hitM",
@@ -7232,7 +7812,12 @@
        "captain": 0
       },
       "score": -1,
-      "corridor": 23
+      "corridor": 23,
+      "cap": {
+       "start": 23,
+       "fate": "hit",
+       "at": 37
+      }
      },
      "srk": {
       "k": "hitM",
@@ -7253,7 +7838,12 @@
        "captain": 0
       },
       "score": -1,
-      "corridor": 23
+      "corridor": 23,
+      "cap": {
+       "start": 23,
+       "fate": "hit",
+       "at": 37
+      }
      },
      "pb": {
       "k": "none",
@@ -7272,7 +7862,12 @@
        "captain": 0
       },
       "score": 0,
-      "corridor": 23
+      "corridor": 23,
+      "cap": {
+       "start": 23,
+       "fate": "whiff",
+       "at": 37
+      }
      }
     },
     "shk": {
@@ -7295,7 +7890,12 @@
        "captain": 0
       },
       "score": -1,
-      "corridor": 23
+      "corridor": 23,
+      "cap": {
+       "start": 23,
+       "fate": "hit",
+       "at": 37
+      }
      },
      "sg": {
       "k": "hitM",
@@ -7316,7 +7916,12 @@
        "captain": 0
       },
       "score": -1,
-      "corridor": 23
+      "corridor": 23,
+      "cap": {
+       "start": 23,
+       "fate": "hit",
+       "at": 37
+      }
      },
      "ub": {
       "k": "hitM",
@@ -7337,7 +7942,12 @@
        "captain": 0
       },
       "score": -1,
-      "corridor": 23
+      "corridor": 23,
+      "cap": {
+       "start": 23,
+       "fate": "hit",
+       "at": 37
+      }
      },
      "mash": {
       "k": "hitM",
@@ -7358,7 +7968,12 @@
        "captain": 0
       },
       "score": -1,
-      "corridor": 23
+      "corridor": 23,
+      "cap": {
+       "start": 23,
+       "fate": "hit",
+       "at": 37
+      }
      },
      "thr": {
       "k": "hitM",
@@ -7379,7 +7994,12 @@
        "captain": 0
       },
       "score": -1,
-      "corridor": 23
+      "corridor": 23,
+      "cap": {
+       "start": 23,
+       "fate": "hit",
+       "at": 37
+      }
      },
      "srk": {
       "k": "hitM",
@@ -7400,7 +8020,12 @@
        "captain": 0
       },
       "score": -1,
-      "corridor": 23
+      "corridor": 23,
+      "cap": {
+       "start": 23,
+       "fate": "hit",
+       "at": 37
+      }
      },
      "pb": {
       "k": "hitM",
@@ -7419,7 +8044,12 @@
        "captain": 0
       },
       "score": -1,
-      "corridor": 23
+      "corridor": 23,
+      "cap": {
+       "start": 23,
+       "fate": "hit",
+       "at": 38
+      }
      }
     },
     "shp": {
@@ -7440,7 +8070,12 @@
        "captain": 0
       },
       "score": -1,
-      "corridor": 23
+      "corridor": 23,
+      "cap": {
+       "start": 23,
+       "fate": "hit",
+       "at": 37
+      }
      },
      "sg": {
       "k": "hitM",
@@ -7461,7 +8096,12 @@
        "captain": 0
       },
       "score": -1,
-      "corridor": 23
+      "corridor": 23,
+      "cap": {
+       "start": 23,
+       "fate": "hit",
+       "at": 37
+      }
      },
      "ub": {
       "k": "hitM",
@@ -7482,7 +8122,12 @@
        "captain": 0
       },
       "score": -1,
-      "corridor": 23
+      "corridor": 23,
+      "cap": {
+       "start": 23,
+       "fate": "hit",
+       "at": 37
+      }
      },
      "mash": {
       "k": "hitM",
@@ -7501,7 +8146,12 @@
        "captain": 0
       },
       "score": -1,
-      "corridor": 23
+      "corridor": 23,
+      "cap": {
+       "start": 23,
+       "fate": "hit",
+       "at": 37
+      }
      },
      "thr": {
       "k": "hitM",
@@ -7522,7 +8172,12 @@
        "captain": 0
       },
       "score": -1,
-      "corridor": 23
+      "corridor": 23,
+      "cap": {
+       "start": 23,
+       "fate": "hit",
+       "at": 37
+      }
      },
      "srk": {
       "k": "hitM",
@@ -7543,7 +8198,12 @@
        "captain": 0
       },
       "score": -1,
-      "corridor": 23
+      "corridor": 23,
+      "cap": {
+       "start": 23,
+       "fate": "hit",
+       "at": 37
+      }
      },
      "pb": {
       "k": "hitM",
@@ -7562,7 +8222,12 @@
        "captain": 0
       },
       "score": -1,
-      "corridor": 23
+      "corridor": 23,
+      "cap": {
+       "start": 23,
+       "fate": "hit",
+       "at": 37
+      }
      }
     },
     "crhp": {
@@ -7585,7 +8250,12 @@
        "captain": 0
       },
       "score": -1,
-      "corridor": 23
+      "corridor": 23,
+      "cap": {
+       "start": 23,
+       "fate": "hit",
+       "at": 37
+      }
      },
      "sg": {
       "k": "hitM",
@@ -7606,7 +8276,12 @@
        "captain": 0
       },
       "score": -1,
-      "corridor": 23
+      "corridor": 23,
+      "cap": {
+       "start": 23,
+       "fate": "hit",
+       "at": 37
+      }
      },
      "ub": {
       "k": "hitM",
@@ -7627,7 +8302,12 @@
        "captain": 0
       },
       "score": -1,
-      "corridor": 23
+      "corridor": 23,
+      "cap": {
+       "start": 23,
+       "fate": "hit",
+       "at": 37
+      }
      },
      "mash": {
       "k": "hitM",
@@ -7648,7 +8328,12 @@
        "captain": 0
       },
       "score": -1,
-      "corridor": 23
+      "corridor": 23,
+      "cap": {
+       "start": 23,
+       "fate": "hit",
+       "at": 37
+      }
      },
      "thr": {
       "k": "hitM",
@@ -7669,7 +8354,12 @@
        "captain": 0
       },
       "score": -1,
-      "corridor": 23
+      "corridor": 23,
+      "cap": {
+       "start": 23,
+       "fate": "hit",
+       "at": 37
+      }
      },
      "srk": {
       "k": "hitM",
@@ -7690,7 +8380,12 @@
        "captain": 0
       },
       "score": -1,
-      "corridor": 23
+      "corridor": 23,
+      "cap": {
+       "start": 23,
+       "fate": "hit",
+       "at": 37
+      }
      },
      "pb": {
       "k": "none",
@@ -7709,7 +8404,12 @@
        "captain": 0
       },
       "score": 0,
-      "corridor": 23
+      "corridor": 23,
+      "cap": {
+       "start": 23,
+       "fate": "whiff",
+       "at": 37
+      }
      }
     },
     "throw": {
@@ -7730,7 +8430,12 @@
        "captain": 0
       },
       "score": -1,
-      "corridor": 23
+      "corridor": 23,
+      "cap": {
+       "start": 23,
+       "fate": "hit",
+       "at": 37
+      }
      },
      "sg": {
       "k": "hitM",
@@ -7749,7 +8454,12 @@
        "captain": 0
       },
       "score": -1,
-      "corridor": 23
+      "corridor": 23,
+      "cap": {
+       "start": 23,
+       "fate": "hit",
+       "at": 37
+      }
      },
      "ub": {
       "k": "hitM",
@@ -7768,7 +8478,12 @@
        "captain": 0
       },
       "score": -1,
-      "corridor": 23
+      "corridor": 23,
+      "cap": {
+       "start": 23,
+       "fate": "hit",
+       "at": 37
+      }
      },
      "mash": {
       "k": "hitM",
@@ -7787,7 +8502,12 @@
        "captain": 0
       },
       "score": -1,
-      "corridor": 23
+      "corridor": 23,
+      "cap": {
+       "start": 23,
+       "fate": "hit",
+       "at": 37
+      }
      },
      "thr": {
       "k": "hitM",
@@ -7806,7 +8526,12 @@
        "captain": 0
       },
       "score": -1,
-      "corridor": 23
+      "corridor": 23,
+      "cap": {
+       "start": 23,
+       "fate": "hit",
+       "at": 37
+      }
      },
      "srk": {
       "k": "hitM",
@@ -7825,7 +8550,12 @@
        "captain": 0
       },
       "score": -1,
-      "corridor": 23
+      "corridor": 23,
+      "cap": {
+       "start": 23,
+       "fate": "hit",
+       "at": 37
+      }
      },
      "pb": {
       "k": "hitM",
@@ -7844,7 +8574,12 @@
        "captain": 0
       },
       "score": -1,
-      "corridor": 23
+      "corridor": 23,
+      "cap": {
+       "start": 23,
+       "fate": "hit",
+       "at": 40
+      }
      }
     },
     "shimmy": {
@@ -7865,7 +8600,12 @@
        "captain": 0
       },
       "score": 0,
-      "corridor": 23
+      "corridor": 23,
+      "cap": {
+       "start": 23,
+       "fate": "block",
+       "at": 37
+      }
      },
      "sg": {
       "k": "mblocked",
@@ -7884,7 +8624,12 @@
        "captain": 0
       },
       "score": 0,
-      "corridor": 23
+      "corridor": 23,
+      "cap": {
+       "start": 23,
+       "fate": "block",
+       "at": 37
+      }
      },
      "ub": {
       "k": "mblocked",
@@ -7903,7 +8648,12 @@
        "captain": 0
       },
       "score": 0,
-      "corridor": 23
+      "corridor": 23,
+      "cap": {
+       "start": 23,
+       "fate": "block",
+       "at": 37
+      }
      },
      "mash": {
       "k": "hitM",
@@ -7922,7 +8672,12 @@
        "captain": 0
       },
       "score": -1,
-      "corridor": 23
+      "corridor": 23,
+      "cap": {
+       "start": 23,
+       "fate": "hit",
+       "at": 37
+      }
      },
      "thr": {
       "k": "mblocked",
@@ -7941,7 +8696,12 @@
        "captain": 0
       },
       "score": 0,
-      "corridor": 23
+      "corridor": 23,
+      "cap": {
+       "start": 23,
+       "fate": "block",
+       "at": 37
+      }
      },
      "srk": {
       "k": "hitC",
@@ -7960,7 +8720,12 @@
        "captain": 13
       },
       "score": 1,
-      "corridor": 23
+      "corridor": 23,
+      "cap": {
+       "start": 23,
+       "fate": "block",
+       "at": 37
+      }
      },
      "pb": {
       "k": "none",
@@ -7979,7 +8744,12 @@
        "captain": 0
       },
       "score": 0,
-      "corridor": 23
+      "corridor": 23,
+      "cap": {
+       "start": 23,
+       "fate": "whiff",
+       "at": 37
+      }
      }
     },
     "tj": {
@@ -8000,7 +8770,12 @@
        "captain": 0
       },
       "score": -1,
-      "corridor": 23
+      "corridor": 23,
+      "cap": {
+       "start": 23,
+       "fate": "hit",
+       "at": 37
+      }
      },
      "sg": {
       "k": "hitM",
@@ -8019,7 +8794,12 @@
        "captain": 0
       },
       "score": -1,
-      "corridor": 23
+      "corridor": 23,
+      "cap": {
+       "start": 23,
+       "fate": "hit",
+       "at": 37
+      }
      },
      "ub": {
       "k": "hitM",
@@ -8038,7 +8818,12 @@
        "captain": 0
       },
       "score": -1,
-      "corridor": 23
+      "corridor": 23,
+      "cap": {
+       "start": 23,
+       "fate": "hit",
+       "at": 37
+      }
      },
      "mash": {
       "k": "hitM",
@@ -8057,7 +8842,12 @@
        "captain": 0
       },
       "score": -1,
-      "corridor": 23
+      "corridor": 23,
+      "cap": {
+       "start": 23,
+       "fate": "hit",
+       "at": 37
+      }
      },
      "thr": {
       "k": "hitM",
@@ -8076,7 +8866,12 @@
        "captain": 0
       },
       "score": -1,
-      "corridor": 23
+      "corridor": 23,
+      "cap": {
+       "start": 23,
+       "fate": "hit",
+       "at": 37
+      }
      },
      "srk": {
       "k": "hitM",
@@ -8095,7 +8890,12 @@
        "captain": 0
       },
       "score": -1,
-      "corridor": 23
+      "corridor": 23,
+      "cap": {
+       "start": 23,
+       "fate": "hit",
+       "at": 37
+      }
      },
      "pb": {
       "k": "hitM",
@@ -8114,7 +8914,12 @@
        "captain": 0
       },
       "score": -1,
-      "corridor": 23
+      "corridor": 23,
+      "cap": {
+       "start": 23,
+       "fate": "hit",
+       "at": 37
+      }
      }
     },
     "capmk": {
@@ -8135,7 +8940,12 @@
        "captain": 0
       },
       "score": -1,
-      "corridor": 23
+      "corridor": 23,
+      "cap": {
+       "start": 23,
+       "fate": "hit",
+       "at": 37
+      }
      },
      "sg": {
       "k": "hitM",
@@ -8154,7 +8964,12 @@
        "captain": 0
       },
       "score": -1,
-      "corridor": 23
+      "corridor": 23,
+      "cap": {
+       "start": 23,
+       "fate": "hit",
+       "at": 37
+      }
      },
      "ub": {
       "k": "hitM",
@@ -8173,7 +8988,12 @@
        "captain": 0
       },
       "score": -1,
-      "corridor": 23
+      "corridor": 23,
+      "cap": {
+       "start": 23,
+       "fate": "hit",
+       "at": 37
+      }
      },
      "mash": {
       "k": "hitM",
@@ -8192,7 +9012,12 @@
        "captain": 0
       },
       "score": -1,
-      "corridor": 23
+      "corridor": 23,
+      "cap": {
+       "start": 23,
+       "fate": "hit",
+       "at": 37
+      }
      },
      "thr": {
       "k": "hitM",
@@ -8211,7 +9036,12 @@
        "captain": 0
       },
       "score": -1,
-      "corridor": 23
+      "corridor": 23,
+      "cap": {
+       "start": 23,
+       "fate": "hit",
+       "at": 37
+      }
      },
      "srk": {
       "k": "hitM",
@@ -8230,7 +9060,12 @@
        "captain": 0
       },
       "score": -1,
-      "corridor": 23
+      "corridor": 23,
+      "cap": {
+       "start": 23,
+       "fate": "hit",
+       "at": 37
+      }
      },
      "pb": {
       "k": "none",
@@ -8249,7 +9084,12 @@
        "captain": 0
       },
       "score": 0,
-      "corridor": 23
+      "corridor": 23,
+      "cap": {
+       "start": 23,
+       "fate": "whiff",
+       "at": 37
+      }
      }
     },
     "caphp": {
@@ -8270,7 +9110,12 @@
        "captain": 13
       },
       "score": 1,
-      "corridor": 23
+      "corridor": 23,
+      "cap": {
+       "start": 23,
+       "fate": "stopped",
+       "at": 33
+      }
      },
      "sg": {
       "k": "hitC",
@@ -8289,7 +9134,12 @@
        "captain": 13
       },
       "score": 1,
-      "corridor": 23
+      "corridor": 23,
+      "cap": {
+       "start": 23,
+       "fate": "stopped",
+       "at": 33
+      }
      },
      "ub": {
       "k": "hitC",
@@ -8308,7 +9158,12 @@
        "captain": 13
       },
       "score": 1,
-      "corridor": 23
+      "corridor": 23,
+      "cap": {
+       "start": 23,
+       "fate": "stopped",
+       "at": 33
+      }
      },
      "mash": {
       "k": "hitR",
@@ -8327,7 +9182,12 @@
        "captain": 0
       },
       "score": 1,
-      "corridor": 23
+      "corridor": 23,
+      "cap": {
+       "start": 23,
+       "fate": "hit",
+       "at": 37
+      }
      },
      "thr": {
       "k": "hitR",
@@ -8346,7 +9206,12 @@
        "captain": 0
       },
       "score": 1,
-      "corridor": 23
+      "corridor": 23,
+      "cap": {
+       "start": 23,
+       "fate": "hit",
+       "at": 37
+      }
      },
      "srk": {
       "k": "hitC",
@@ -8365,7 +9230,12 @@
        "captain": 13
       },
       "score": 1,
-      "corridor": 23
+      "corridor": 23,
+      "cap": {
+       "start": 23,
+       "fate": "stopped",
+       "at": 33
+      }
      },
      "pb": {
       "k": "none",
@@ -8384,7 +9254,12 @@
        "captain": 0
       },
       "score": 0,
-      "corridor": 23
+      "corridor": 23,
+      "cap": {
+       "start": 23,
+       "fate": "whiff",
+       "at": 37
+      }
      }
     },
     "shock": {
@@ -8407,7 +9282,12 @@
        "captain": 14
       },
       "score": 1,
-      "corridor": 23
+      "corridor": 23,
+      "cap": {
+       "start": 23,
+       "fate": "whiff",
+       "at": 37
+      }
      },
      "sg": {
       "k": "hitC",
@@ -8428,7 +9308,12 @@
        "captain": 14
       },
       "score": 1,
-      "corridor": 23
+      "corridor": 23,
+      "cap": {
+       "start": 23,
+       "fate": "whiff",
+       "at": 37
+      }
      },
      "ub": {
       "k": "hitC",
@@ -8447,7 +9332,12 @@
        "captain": 14
       },
       "score": 1,
-      "corridor": 23
+      "corridor": 23,
+      "cap": {
+       "start": 23,
+       "fate": "whiff",
+       "at": 37
+      }
      },
      "mash": {
       "k": "hitR",
@@ -8466,7 +9356,12 @@
        "captain": 14
       },
       "score": 1,
-      "corridor": 23
+      "corridor": 23,
+      "cap": {
+       "start": 23,
+       "fate": "whiff",
+       "at": 37
+      }
      },
      "thr": {
       "k": "hitM",
@@ -8485,7 +9380,12 @@
        "captain": 0
       },
       "score": -1,
-      "corridor": 23
+      "corridor": 23,
+      "cap": {
+       "start": 23,
+       "fate": "hit",
+       "at": 37
+      }
      },
      "srk": {
       "k": "hitR",
@@ -8504,7 +9404,12 @@
        "captain": 14
       },
       "score": 1,
-      "corridor": 23
+      "corridor": 23,
+      "cap": {
+       "start": 23,
+       "fate": "whiff",
+       "at": 37
+      }
      },
      "pb": {
       "k": "none",
@@ -8523,7 +9428,12 @@
        "captain": 0
       },
       "score": 0,
-      "corridor": 23
+      "corridor": 23,
+      "cap": {
+       "start": 23,
+       "fate": "whiff",
+       "at": 37
+      }
      }
     },
     "snap": {
@@ -8544,7 +9454,12 @@
        "captain": 0
       },
       "score": -1,
-      "corridor": 78
+      "corridor": 78,
+      "cap": {
+       "start": 78,
+       "fate": "hit",
+       "at": 92
+      }
      },
      "sg": {
       "k": "hitM",
@@ -8565,7 +9480,12 @@
        "captain": 0
       },
       "score": -1,
-      "corridor": 78
+      "corridor": 78,
+      "cap": {
+       "start": 78,
+       "fate": "hit",
+       "at": 92
+      }
      },
      "ub": {
       "k": "hitM",
@@ -8586,7 +9506,12 @@
        "captain": 0
       },
       "score": -1,
-      "corridor": 78
+      "corridor": 78,
+      "cap": {
+       "start": 78,
+       "fate": "hit",
+       "at": 92
+      }
      },
      "mash": {
       "k": "hitM",
@@ -8605,7 +9530,12 @@
        "captain": 0
       },
       "score": -1,
-      "corridor": 78
+      "corridor": 78,
+      "cap": {
+       "start": 78,
+       "fate": "hit",
+       "at": 92
+      }
      },
      "thr": {
       "k": "hitM",
@@ -8626,7 +9556,12 @@
        "captain": 0
       },
       "score": -1,
-      "corridor": 78
+      "corridor": 78,
+      "cap": {
+       "start": 78,
+       "fate": "hit",
+       "at": 92
+      }
      },
      "srk": {
       "k": "hitM",
@@ -8647,7 +9582,12 @@
        "captain": 0
       },
       "score": -1,
-      "corridor": 78
+      "corridor": 78,
+      "cap": {
+       "start": 78,
+       "fate": "hit",
+       "at": 92
+      }
      },
      "pb": {
       "k": "none",
@@ -8666,7 +9606,12 @@
        "captain": 0
       },
       "score": 0,
-      "corridor": 78
+      "corridor": 78,
+      "cap": {
+       "start": 78,
+       "fate": "whiff",
+       "at": 92
+      }
      }
     },
     "guardem": {
@@ -8687,7 +9632,12 @@
        "captain": 14
       },
       "score": 1,
-      "corridor": 23
+      "corridor": 23,
+      "cap": {
+       "start": 23,
+       "fate": "block",
+       "at": 37
+      }
      },
      "sg": {
       "k": "hitC",
@@ -8706,7 +9656,12 @@
        "captain": 14
       },
       "score": 1,
-      "corridor": 23
+      "corridor": 23,
+      "cap": {
+       "start": 23,
+       "fate": "block",
+       "at": 37
+      }
      },
      "ub": {
       "k": "hitC",
@@ -8725,7 +9680,12 @@
        "captain": 14
       },
       "score": 1,
-      "corridor": 23
+      "corridor": 23,
+      "cap": {
+       "start": 23,
+       "fate": "block",
+       "at": 37
+      }
      },
      "mash": {
       "k": "hitC",
@@ -8744,7 +9704,12 @@
        "captain": 14
       },
       "score": 1,
-      "corridor": 23
+      "corridor": 23,
+      "cap": {
+       "start": 23,
+       "fate": "block",
+       "at": 37
+      }
      },
      "thr": {
       "k": "hitC",
@@ -8763,7 +9728,12 @@
        "captain": 14
       },
       "score": 1,
-      "corridor": 23
+      "corridor": 23,
+      "cap": {
+       "start": 23,
+       "fate": "block",
+       "at": 37
+      }
      },
      "srk": {
       "k": "hitC",
@@ -8782,7 +9752,12 @@
        "captain": 14
       },
       "score": 1,
-      "corridor": 23
+      "corridor": 23,
+      "cap": {
+       "start": 23,
+       "fate": "block",
+       "at": 37
+      }
      },
      "pb": {
       "k": "hitC",
@@ -8801,7 +9776,12 @@
        "captain": 14
       },
       "score": 1,
-      "corridor": 23
+      "corridor": 23,
+      "cap": {
+       "start": 23,
+       "fate": "whiff",
+       "at": 37
+      }
      }
     }
    },
@@ -8867,7 +9847,12 @@
        "captain": 7
       },
       "score": 1,
-      "corridor": 23
+      "corridor": 23,
+      "cap": {
+       "start": 23,
+       "fate": "stopped",
+       "at": 33
+      }
      },
      "sg": {
       "k": "hitR",
@@ -8886,7 +9871,12 @@
        "captain": 7
       },
       "score": 1,
-      "corridor": null
+      "corridor": null,
+      "cap": {
+       "start": null,
+       "fate": "leave",
+       "at": null
+      }
      },
      "ub": {
       "k": "hitR",
@@ -8905,7 +9895,12 @@
        "captain": 7
       },
       "score": 1,
-      "corridor": null
+      "corridor": null,
+      "cap": {
+       "start": null,
+       "fate": "leave",
+       "at": null
+      }
      },
      "mash": {
       "k": "hitC",
@@ -8926,7 +9921,12 @@
        "captain": 7
       },
       "score": 1,
-      "corridor": 23
+      "corridor": 23,
+      "cap": {
+       "start": 23,
+       "fate": "stopped",
+       "at": 33
+      }
      },
      "thr": {
       "k": "hitR",
@@ -8945,7 +9945,12 @@
        "captain": 7
       },
       "score": 1,
-      "corridor": null
+      "corridor": null,
+      "cap": {
+       "start": null,
+       "fate": "leave",
+       "at": null
+      }
      },
      "srk": {
       "k": "hitC",
@@ -8966,7 +9971,12 @@
        "captain": 7
       },
       "score": 1,
-      "corridor": 23
+      "corridor": 23,
+      "cap": {
+       "start": 23,
+       "fate": "stopped",
+       "at": 33
+      }
      },
      "pb": {
       "k": "none",
@@ -8985,7 +9995,12 @@
        "captain": 0
       },
       "score": 0,
-      "corridor": 23
+      "corridor": 23,
+      "cap": {
+       "start": 23,
+       "fate": "whiff",
+       "at": 37
+      }
      }
     },
     "crhk": {
@@ -9008,7 +10023,12 @@
        "captain": 0
       },
       "score": -1,
-      "corridor": 23
+      "corridor": 23,
+      "cap": {
+       "start": 23,
+       "fate": "hit",
+       "at": 37
+      }
      },
      "sg": {
       "k": "hitR",
@@ -9027,7 +10047,12 @@
        "captain": 0
       },
       "score": 1,
-      "corridor": null
+      "corridor": null,
+      "cap": {
+       "start": null,
+       "fate": "leave",
+       "at": null
+      }
      },
      "ub": {
       "k": "hitR",
@@ -9046,7 +10071,12 @@
        "captain": 0
       },
       "score": 1,
-      "corridor": null
+      "corridor": null,
+      "cap": {
+       "start": null,
+       "fate": "leave",
+       "at": null
+      }
      },
      "mash": {
       "k": "hitM",
@@ -9067,7 +10097,12 @@
        "captain": 0
       },
       "score": -1,
-      "corridor": 23
+      "corridor": 23,
+      "cap": {
+       "start": 23,
+       "fate": "hit",
+       "at": 37
+      }
      },
      "thr": {
       "k": "hitR",
@@ -9086,7 +10121,12 @@
        "captain": 0
       },
       "score": 1,
-      "corridor": null
+      "corridor": null,
+      "cap": {
+       "start": null,
+       "fate": "leave",
+       "at": null
+      }
      },
      "srk": {
       "k": "hitR",
@@ -9105,7 +10145,12 @@
        "captain": 0
       },
       "score": 1,
-      "corridor": null
+      "corridor": null,
+      "cap": {
+       "start": null,
+       "fate": "leave",
+       "at": null
+      }
      },
      "pb": {
       "k": "hitC",
@@ -9124,7 +10169,12 @@
        "captain": 13
       },
       "score": 1,
-      "corridor": 23
+      "corridor": 23,
+      "cap": {
+       "start": 23,
+       "fate": "stopped",
+       "at": 33
+      }
      }
     },
     "smk": {
@@ -9147,7 +10197,12 @@
        "captain": 0
       },
       "score": -1,
-      "corridor": 23
+      "corridor": 23,
+      "cap": {
+       "start": 23,
+       "fate": "hit",
+       "at": 37
+      }
      },
      "sg": {
       "k": "hitM",
@@ -9168,7 +10223,12 @@
        "captain": 0
       },
       "score": -1,
-      "corridor": 23
+      "corridor": 23,
+      "cap": {
+       "start": 23,
+       "fate": "hit",
+       "at": 37
+      }
      },
      "ub": {
       "k": "hitM",
@@ -9189,7 +10249,12 @@
        "captain": 0
       },
       "score": -1,
-      "corridor": 23
+      "corridor": 23,
+      "cap": {
+       "start": 23,
+       "fate": "hit",
+       "at": 37
+      }
      },
      "mash": {
       "k": "hitM",
@@ -9210,7 +10275,12 @@
        "captain": 0
       },
       "score": -1,
-      "corridor": 23
+      "corridor": 23,
+      "cap": {
+       "start": 23,
+       "fate": "hit",
+       "at": 37
+      }
      },
      "thr": {
       "k": "hitM",
@@ -9231,7 +10301,12 @@
        "captain": 0
       },
       "score": -1,
-      "corridor": 23
+      "corridor": 23,
+      "cap": {
+       "start": 23,
+       "fate": "hit",
+       "at": 37
+      }
      },
      "srk": {
       "k": "hitM",
@@ -9252,7 +10327,12 @@
        "captain": 0
       },
       "score": -1,
-      "corridor": 23
+      "corridor": 23,
+      "cap": {
+       "start": 23,
+       "fate": "hit",
+       "at": 37
+      }
      },
      "pb": {
       "k": "none",
@@ -9271,7 +10351,12 @@
        "captain": 0
       },
       "score": 0,
-      "corridor": 23
+      "corridor": 23,
+      "cap": {
+       "start": 23,
+       "fate": "whiff",
+       "at": 37
+      }
      }
     },
     "shk": {
@@ -9294,7 +10379,12 @@
        "captain": 0
       },
       "score": -1,
-      "corridor": 23
+      "corridor": 23,
+      "cap": {
+       "start": 23,
+       "fate": "hit",
+       "at": 37
+      }
      },
      "sg": {
       "k": "hitM",
@@ -9315,7 +10405,12 @@
        "captain": 0
       },
       "score": -1,
-      "corridor": 23
+      "corridor": 23,
+      "cap": {
+       "start": 23,
+       "fate": "hit",
+       "at": 37
+      }
      },
      "ub": {
       "k": "hitM",
@@ -9336,7 +10431,12 @@
        "captain": 0
       },
       "score": -1,
-      "corridor": 23
+      "corridor": 23,
+      "cap": {
+       "start": 23,
+       "fate": "hit",
+       "at": 37
+      }
      },
      "mash": {
       "k": "hitM",
@@ -9357,7 +10457,12 @@
        "captain": 0
       },
       "score": -1,
-      "corridor": 23
+      "corridor": 23,
+      "cap": {
+       "start": 23,
+       "fate": "hit",
+       "at": 37
+      }
      },
      "thr": {
       "k": "hitM",
@@ -9378,7 +10483,12 @@
        "captain": 0
       },
       "score": -1,
-      "corridor": 23
+      "corridor": 23,
+      "cap": {
+       "start": 23,
+       "fate": "hit",
+       "at": 37
+      }
      },
      "srk": {
       "k": "hitM",
@@ -9399,7 +10509,12 @@
        "captain": 0
       },
       "score": -1,
-      "corridor": 23
+      "corridor": 23,
+      "cap": {
+       "start": 23,
+       "fate": "hit",
+       "at": 37
+      }
      },
      "pb": {
       "k": "hitM",
@@ -9418,7 +10533,12 @@
        "captain": 0
       },
       "score": -1,
-      "corridor": 23
+      "corridor": 23,
+      "cap": {
+       "start": 23,
+       "fate": "hit",
+       "at": 40
+      }
      }
     },
     "shp": {
@@ -9439,7 +10559,12 @@
        "captain": 0
       },
       "score": -1,
-      "corridor": 23
+      "corridor": 23,
+      "cap": {
+       "start": 23,
+       "fate": "hit",
+       "at": 37
+      }
      },
      "sg": {
       "k": "hitM",
@@ -9460,7 +10585,12 @@
        "captain": 0
       },
       "score": -1,
-      "corridor": 23
+      "corridor": 23,
+      "cap": {
+       "start": 23,
+       "fate": "hit",
+       "at": 37
+      }
      },
      "ub": {
       "k": "hitM",
@@ -9481,7 +10611,12 @@
        "captain": 0
       },
       "score": -1,
-      "corridor": 23
+      "corridor": 23,
+      "cap": {
+       "start": 23,
+       "fate": "hit",
+       "at": 37
+      }
      },
      "mash": {
       "k": "hitM",
@@ -9500,7 +10635,12 @@
        "captain": 0
       },
       "score": -1,
-      "corridor": 23
+      "corridor": 23,
+      "cap": {
+       "start": 23,
+       "fate": "hit",
+       "at": 37
+      }
      },
      "thr": {
       "k": "hitM",
@@ -9521,7 +10661,12 @@
        "captain": 0
       },
       "score": -1,
-      "corridor": 23
+      "corridor": 23,
+      "cap": {
+       "start": 23,
+       "fate": "hit",
+       "at": 37
+      }
      },
      "srk": {
       "k": "hitM",
@@ -9540,7 +10685,12 @@
        "captain": 0
       },
       "score": -1,
-      "corridor": 23
+      "corridor": 23,
+      "cap": {
+       "start": 23,
+       "fate": "hit",
+       "at": 37
+      }
      },
      "pb": {
       "k": "hitM",
@@ -9559,7 +10709,12 @@
        "captain": 0
       },
       "score": -1,
-      "corridor": 23
+      "corridor": 23,
+      "cap": {
+       "start": 23,
+       "fate": "hit",
+       "at": 37
+      }
      }
     },
     "crhp": {
@@ -9582,7 +10737,12 @@
        "captain": 0
       },
       "score": -1,
-      "corridor": 23
+      "corridor": 23,
+      "cap": {
+       "start": 23,
+       "fate": "hit",
+       "at": 37
+      }
      },
      "sg": {
       "k": "hitM",
@@ -9603,7 +10763,12 @@
        "captain": 0
       },
       "score": -1,
-      "corridor": 23
+      "corridor": 23,
+      "cap": {
+       "start": 23,
+       "fate": "hit",
+       "at": 37
+      }
      },
      "ub": {
       "k": "hitM",
@@ -9624,7 +10789,12 @@
        "captain": 0
       },
       "score": -1,
-      "corridor": 23
+      "corridor": 23,
+      "cap": {
+       "start": 23,
+       "fate": "hit",
+       "at": 37
+      }
      },
      "mash": {
       "k": "hitM",
@@ -9645,7 +10815,12 @@
        "captain": 0
       },
       "score": -1,
-      "corridor": 23
+      "corridor": 23,
+      "cap": {
+       "start": 23,
+       "fate": "hit",
+       "at": 37
+      }
      },
      "thr": {
       "k": "hitM",
@@ -9666,7 +10841,12 @@
        "captain": 0
       },
       "score": -1,
-      "corridor": 23
+      "corridor": 23,
+      "cap": {
+       "start": 23,
+       "fate": "hit",
+       "at": 37
+      }
      },
      "srk": {
       "k": "hitM",
@@ -9687,7 +10867,12 @@
        "captain": 0
       },
       "score": -1,
-      "corridor": 23
+      "corridor": 23,
+      "cap": {
+       "start": 23,
+       "fate": "hit",
+       "at": 37
+      }
      },
      "pb": {
       "k": "hitM",
@@ -9706,7 +10891,12 @@
        "captain": 0
       },
       "score": -1,
-      "corridor": 23
+      "corridor": 23,
+      "cap": {
+       "start": 23,
+       "fate": "hit",
+       "at": 37
+      }
      }
     },
     "throw": {
@@ -9727,7 +10917,12 @@
        "captain": 0
       },
       "score": -1,
-      "corridor": 23
+      "corridor": 23,
+      "cap": {
+       "start": 23,
+       "fate": "hit",
+       "at": 37
+      }
      },
      "sg": {
       "k": "hitM",
@@ -9746,7 +10941,12 @@
        "captain": 0
       },
       "score": -1,
-      "corridor": 23
+      "corridor": 23,
+      "cap": {
+       "start": 23,
+       "fate": "hit",
+       "at": 37
+      }
      },
      "ub": {
       "k": "hitM",
@@ -9765,7 +10965,12 @@
        "captain": 0
       },
       "score": -1,
-      "corridor": 23
+      "corridor": 23,
+      "cap": {
+       "start": 23,
+       "fate": "hit",
+       "at": 37
+      }
      },
      "mash": {
       "k": "hitM",
@@ -9784,7 +10989,12 @@
        "captain": 0
       },
       "score": -1,
-      "corridor": 23
+      "corridor": 23,
+      "cap": {
+       "start": 23,
+       "fate": "hit",
+       "at": 37
+      }
      },
      "thr": {
       "k": "hitM",
@@ -9803,7 +11013,12 @@
        "captain": 0
       },
       "score": -1,
-      "corridor": 23
+      "corridor": 23,
+      "cap": {
+       "start": 23,
+       "fate": "hit",
+       "at": 37
+      }
      },
      "srk": {
       "k": "hitM",
@@ -9822,7 +11037,12 @@
        "captain": 0
       },
       "score": -1,
-      "corridor": 23
+      "corridor": 23,
+      "cap": {
+       "start": 23,
+       "fate": "hit",
+       "at": 37
+      }
      },
      "pb": {
       "k": "hitM",
@@ -9841,7 +11061,12 @@
        "captain": 0
       },
       "score": -1,
-      "corridor": 23
+      "corridor": 23,
+      "cap": {
+       "start": 23,
+       "fate": "hit",
+       "at": 37
+      }
      }
     },
     "shimmy": {
@@ -9862,7 +11087,12 @@
        "captain": 0
       },
       "score": 0,
-      "corridor": 23
+      "corridor": 23,
+      "cap": {
+       "start": 23,
+       "fate": "block",
+       "at": 37
+      }
      },
      "sg": {
       "k": "mblocked",
@@ -9881,7 +11111,12 @@
        "captain": 0
       },
       "score": 0,
-      "corridor": 23
+      "corridor": 23,
+      "cap": {
+       "start": 23,
+       "fate": "block",
+       "at": 37
+      }
      },
      "ub": {
       "k": "mblocked",
@@ -9900,7 +11135,12 @@
        "captain": 0
       },
       "score": 0,
-      "corridor": 23
+      "corridor": 23,
+      "cap": {
+       "start": 23,
+       "fate": "block",
+       "at": 37
+      }
      },
      "mash": {
       "k": "hitM",
@@ -9919,7 +11159,12 @@
        "captain": 0
       },
       "score": -1,
-      "corridor": 23
+      "corridor": 23,
+      "cap": {
+       "start": 23,
+       "fate": "hit",
+       "at": 37
+      }
      },
      "thr": {
       "k": "mblocked",
@@ -9938,7 +11183,12 @@
        "captain": 0
       },
       "score": 0,
-      "corridor": 23
+      "corridor": 23,
+      "cap": {
+       "start": 23,
+       "fate": "block",
+       "at": 37
+      }
      },
      "srk": {
       "k": "hitC",
@@ -9957,7 +11207,12 @@
        "captain": 13
       },
       "score": 1,
-      "corridor": 23
+      "corridor": 23,
+      "cap": {
+       "start": 23,
+       "fate": "block",
+       "at": 37
+      }
      },
      "pb": {
       "k": "none",
@@ -9976,7 +11231,12 @@
        "captain": 0
       },
       "score": 0,
-      "corridor": 23
+      "corridor": 23,
+      "cap": {
+       "start": 23,
+       "fate": "whiff",
+       "at": 37
+      }
      }
     },
     "tj": {
@@ -9997,7 +11257,12 @@
        "captain": 0
       },
       "score": 1,
-      "corridor": 23
+      "corridor": 23,
+      "cap": {
+       "start": 23,
+       "fate": "hit",
+       "at": 37
+      }
      },
      "sg": {
       "k": "hitM",
@@ -10018,7 +11283,12 @@
        "captain": 0
       },
       "score": -1,
-      "corridor": 23
+      "corridor": 23,
+      "cap": {
+       "start": 23,
+       "fate": "hit",
+       "at": 37
+      }
      },
      "ub": {
       "k": "hitM",
@@ -10039,7 +11309,12 @@
        "captain": 0
       },
       "score": -1,
-      "corridor": 23
+      "corridor": 23,
+      "cap": {
+       "start": 23,
+       "fate": "hit",
+       "at": 37
+      }
      },
      "mash": {
       "k": "hitM",
@@ -10058,7 +11333,12 @@
        "captain": 0
       },
       "score": -1,
-      "corridor": 23
+      "corridor": 23,
+      "cap": {
+       "start": 23,
+       "fate": "hit",
+       "at": 37
+      }
      },
      "thr": {
       "k": "hitR",
@@ -10077,7 +11357,12 @@
        "captain": 0
       },
       "score": 1,
-      "corridor": 23
+      "corridor": 23,
+      "cap": {
+       "start": 23,
+       "fate": "hit",
+       "at": 37
+      }
      },
      "srk": {
       "k": "hitM",
@@ -10096,7 +11381,12 @@
        "captain": 0
       },
       "score": -1,
-      "corridor": 23
+      "corridor": 23,
+      "cap": {
+       "start": 23,
+       "fate": "hit",
+       "at": 37
+      }
      },
      "pb": {
       "k": "hitM",
@@ -10115,7 +11405,12 @@
        "captain": 0
       },
       "score": -1,
-      "corridor": 23
+      "corridor": 23,
+      "cap": {
+       "start": 23,
+       "fate": "hit",
+       "at": 37
+      }
      }
     },
     "capmk": {
@@ -10136,7 +11431,12 @@
        "captain": 0
       },
       "score": -1,
-      "corridor": 23
+      "corridor": 23,
+      "cap": {
+       "start": 23,
+       "fate": "hit",
+       "at": 37
+      }
      },
      "sg": {
       "k": "hitM",
@@ -10155,7 +11455,12 @@
        "captain": 0
       },
       "score": -1,
-      "corridor": 23
+      "corridor": 23,
+      "cap": {
+       "start": 23,
+       "fate": "hit",
+       "at": 37
+      }
      },
      "ub": {
       "k": "hitM",
@@ -10174,7 +11479,12 @@
        "captain": 0
       },
       "score": -1,
-      "corridor": 23
+      "corridor": 23,
+      "cap": {
+       "start": 23,
+       "fate": "hit",
+       "at": 37
+      }
      },
      "mash": {
       "k": "hitM",
@@ -10193,7 +11503,12 @@
        "captain": 0
       },
       "score": -1,
-      "corridor": 23
+      "corridor": 23,
+      "cap": {
+       "start": 23,
+       "fate": "hit",
+       "at": 37
+      }
      },
      "thr": {
       "k": "hitM",
@@ -10212,7 +11527,12 @@
        "captain": 0
       },
       "score": -1,
-      "corridor": 23
+      "corridor": 23,
+      "cap": {
+       "start": 23,
+       "fate": "hit",
+       "at": 37
+      }
      },
      "srk": {
       "k": "hitM",
@@ -10231,7 +11551,12 @@
        "captain": 0
       },
       "score": -1,
-      "corridor": 23
+      "corridor": 23,
+      "cap": {
+       "start": 23,
+       "fate": "hit",
+       "at": 37
+      }
      },
      "pb": {
       "k": "none",
@@ -10250,7 +11575,12 @@
        "captain": 0
       },
       "score": 0,
-      "corridor": 23
+      "corridor": 23,
+      "cap": {
+       "start": 23,
+       "fate": "whiff",
+       "at": 37
+      }
      }
     },
     "caphp": {
@@ -10271,7 +11601,12 @@
        "captain": 13
       },
       "score": 1,
-      "corridor": 23
+      "corridor": 23,
+      "cap": {
+       "start": 23,
+       "fate": "stopped",
+       "at": 33
+      }
      },
      "sg": {
       "k": "hitC",
@@ -10290,7 +11625,12 @@
        "captain": 13
       },
       "score": 1,
-      "corridor": 23
+      "corridor": 23,
+      "cap": {
+       "start": 23,
+       "fate": "stopped",
+       "at": 33
+      }
      },
      "ub": {
       "k": "hitC",
@@ -10309,7 +11649,12 @@
        "captain": 13
       },
       "score": 1,
-      "corridor": 23
+      "corridor": 23,
+      "cap": {
+       "start": 23,
+       "fate": "stopped",
+       "at": 33
+      }
      },
      "mash": {
       "k": "hitM",
@@ -10328,7 +11673,12 @@
        "captain": 0
       },
       "score": -1,
-      "corridor": 23
+      "corridor": 23,
+      "cap": {
+       "start": 23,
+       "fate": "hit",
+       "at": 37
+      }
      },
      "thr": {
       "k": "hitR",
@@ -10347,7 +11697,12 @@
        "captain": 0
       },
       "score": 1,
-      "corridor": 23
+      "corridor": 23,
+      "cap": {
+       "start": 23,
+       "fate": "hit",
+       "at": 37
+      }
      },
      "srk": {
       "k": "hitM",
@@ -10366,7 +11721,12 @@
        "captain": 0
       },
       "score": -1,
-      "corridor": 23
+      "corridor": 23,
+      "cap": {
+       "start": 23,
+       "fate": "hit",
+       "at": 37
+      }
      },
      "pb": {
       "k": "hitM",
@@ -10385,7 +11745,12 @@
        "captain": 0
       },
       "score": -1,
-      "corridor": 23
+      "corridor": 23,
+      "cap": {
+       "start": 23,
+       "fate": "hit",
+       "at": 37
+      }
      }
     },
     "shock": {
@@ -10408,7 +11773,12 @@
        "captain": 14
       },
       "score": 1,
-      "corridor": 23
+      "corridor": 23,
+      "cap": {
+       "start": 23,
+       "fate": "whiff",
+       "at": 37
+      }
      },
      "sg": {
       "k": "hitC",
@@ -10429,7 +11799,12 @@
        "captain": 14
       },
       "score": 1,
-      "corridor": 23
+      "corridor": 23,
+      "cap": {
+       "start": 23,
+       "fate": "whiff",
+       "at": 37
+      }
      },
      "ub": {
       "k": "hitC",
@@ -10448,7 +11823,12 @@
        "captain": 14
       },
       "score": 1,
-      "corridor": 23
+      "corridor": 23,
+      "cap": {
+       "start": 23,
+       "fate": "whiff",
+       "at": 37
+      }
      },
      "mash": {
       "k": "hitR",
@@ -10467,7 +11847,12 @@
        "captain": 14
       },
       "score": 1,
-      "corridor": 23
+      "corridor": 23,
+      "cap": {
+       "start": 23,
+       "fate": "whiff",
+       "at": 37
+      }
      },
      "thr": {
       "k": "hitM",
@@ -10486,7 +11871,12 @@
        "captain": 0
       },
       "score": -1,
-      "corridor": 23
+      "corridor": 23,
+      "cap": {
+       "start": 23,
+       "fate": "hit",
+       "at": 37
+      }
      },
      "srk": {
       "k": "hitR",
@@ -10505,7 +11895,12 @@
        "captain": 14
       },
       "score": 1,
-      "corridor": 23
+      "corridor": 23,
+      "cap": {
+       "start": 23,
+       "fate": "whiff",
+       "at": 37
+      }
      },
      "pb": {
       "k": "none",
@@ -10524,7 +11919,12 @@
        "captain": 0
       },
       "score": 0,
-      "corridor": 23
+      "corridor": 23,
+      "cap": {
+       "start": 23,
+       "fate": "whiff",
+       "at": 37
+      }
      }
     },
     "snap": {
@@ -10545,7 +11945,12 @@
        "captain": 0
       },
       "score": -1,
-      "corridor": 23
+      "corridor": 23,
+      "cap": {
+       "start": 23,
+       "fate": "hit",
+       "at": 92
+      }
      },
      "sg": {
       "k": "hitM",
@@ -10566,7 +11971,12 @@
        "captain": 0
       },
       "score": -1,
-      "corridor": 23
+      "corridor": 23,
+      "cap": {
+       "start": 23,
+       "fate": "hit",
+       "at": 92
+      }
      },
      "ub": {
       "k": "hitM",
@@ -10587,7 +11997,12 @@
        "captain": 0
       },
       "score": -1,
-      "corridor": 23
+      "corridor": 23,
+      "cap": {
+       "start": 23,
+       "fate": "hit",
+       "at": 92
+      }
      },
      "mash": {
       "k": "hitM",
@@ -10606,7 +12021,12 @@
        "captain": 0
       },
       "score": -1,
-      "corridor": 23
+      "corridor": 23,
+      "cap": {
+       "start": 23,
+       "fate": "hit",
+       "at": 92
+      }
      },
      "thr": {
       "k": "hitR",
@@ -10625,7 +12045,12 @@
        "captain": 0
       },
       "score": 1,
-      "corridor": 23
+      "corridor": 23,
+      "cap": {
+       "start": 23,
+       "fate": "hit",
+       "at": 92
+      }
      },
      "srk": {
       "k": "hitM",
@@ -10644,7 +12069,12 @@
        "captain": 0
       },
       "score": -1,
-      "corridor": 23
+      "corridor": 23,
+      "cap": {
+       "start": 23,
+       "fate": "hit",
+       "at": 92
+      }
      },
      "pb": {
       "k": "hitM",
@@ -10663,7 +12093,12 @@
        "captain": 0
       },
       "score": -1,
-      "corridor": 23
+      "corridor": 23,
+      "cap": {
+       "start": 23,
+       "fate": "hit",
+       "at": 92
+      }
      }
     },
     "guardem": {
@@ -10684,7 +12119,12 @@
        "captain": 14
       },
       "score": 1,
-      "corridor": 23
+      "corridor": 23,
+      "cap": {
+       "start": 23,
+       "fate": "block",
+       "at": 37
+      }
      },
      "sg": {
       "k": "hitC",
@@ -10703,7 +12143,12 @@
        "captain": 14
       },
       "score": 1,
-      "corridor": 23
+      "corridor": 23,
+      "cap": {
+       "start": 23,
+       "fate": "block",
+       "at": 37
+      }
      },
      "ub": {
       "k": "hitC",
@@ -10722,7 +12167,12 @@
        "captain": 14
       },
       "score": 1,
-      "corridor": 23
+      "corridor": 23,
+      "cap": {
+       "start": 23,
+       "fate": "block",
+       "at": 37
+      }
      },
      "mash": {
       "k": "hitC",
@@ -10741,7 +12191,12 @@
        "captain": 14
       },
       "score": 1,
-      "corridor": 23
+      "corridor": 23,
+      "cap": {
+       "start": 23,
+       "fate": "block",
+       "at": 37
+      }
      },
      "thr": {
       "k": "hitC",
@@ -10760,7 +12215,12 @@
        "captain": 14
       },
       "score": 1,
-      "corridor": 23
+      "corridor": 23,
+      "cap": {
+       "start": 23,
+       "fate": "block",
+       "at": 37
+      }
      },
      "srk": {
       "k": "hitC",
@@ -10779,7 +12239,12 @@
        "captain": 14
       },
       "score": 1,
-      "corridor": 23
+      "corridor": 23,
+      "cap": {
+       "start": 23,
+       "fate": "block",
+       "at": 37
+      }
      },
      "pb": {
       "k": "hitC",
@@ -10798,7 +12263,12 @@
        "captain": 14
       },
       "score": 1,
-      "corridor": 23
+      "corridor": 23,
+      "cap": {
+       "start": 23,
+       "fate": "whiff",
+       "at": 37
+      }
      }
     }
    },
@@ -10865,7 +12335,12 @@
        "captain": 7
       },
       "score": -1,
-      "corridor": 23
+      "corridor": 23,
+      "cap": {
+       "start": 23,
+       "fate": "hit",
+       "at": 37
+      }
      },
      "sg": {
       "k": "hitR",
@@ -10884,7 +12359,12 @@
        "captain": 7
       },
       "score": 1,
-      "corridor": null
+      "corridor": null,
+      "cap": {
+       "start": null,
+       "fate": "leave",
+       "at": null
+      }
      },
      "ub": {
       "k": "hitR",
@@ -10903,7 +12383,12 @@
        "captain": 7
       },
       "score": 1,
-      "corridor": null
+      "corridor": null,
+      "cap": {
+       "start": null,
+       "fate": "leave",
+       "at": null
+      }
      },
      "mash": {
       "k": "hitM",
@@ -10925,7 +12410,12 @@
        "captain": 7
       },
       "score": -1,
-      "corridor": 23
+      "corridor": 23,
+      "cap": {
+       "start": 23,
+       "fate": "hit",
+       "at": 37
+      }
      },
      "thr": {
       "k": "hitR",
@@ -10944,7 +12434,12 @@
        "captain": 7
       },
       "score": 1,
-      "corridor": null
+      "corridor": null,
+      "cap": {
+       "start": null,
+       "fate": "leave",
+       "at": null
+      }
      },
      "srk": {
       "k": "hitM",
@@ -10966,7 +12461,12 @@
        "captain": 7
       },
       "score": -1,
-      "corridor": 23
+      "corridor": 23,
+      "cap": {
+       "start": 23,
+       "fate": "hit",
+       "at": 37
+      }
      },
      "pb": {
       "k": "hitM",
@@ -10987,7 +12487,12 @@
        "captain": 0
       },
       "score": -1,
-      "corridor": 23
+      "corridor": 23,
+      "cap": {
+       "start": 23,
+       "fate": "hit",
+       "at": 37
+      }
      }
     },
     "crhk": {
@@ -11010,7 +12515,12 @@
        "captain": 0
       },
       "score": -1,
-      "corridor": 23
+      "corridor": 23,
+      "cap": {
+       "start": 23,
+       "fate": "hit",
+       "at": 37
+      }
      },
      "sg": {
       "k": "hitR",
@@ -11029,7 +12539,12 @@
        "captain": 0
       },
       "score": 1,
-      "corridor": 23
+      "corridor": 23,
+      "cap": {
+       "start": 23,
+       "fate": "hit",
+       "at": 37
+      }
      },
      "ub": {
       "k": "hitR",
@@ -11048,7 +12563,12 @@
        "captain": 0
       },
       "score": 1,
-      "corridor": 23
+      "corridor": 23,
+      "cap": {
+       "start": 23,
+       "fate": "hit",
+       "at": 37
+      }
      },
      "mash": {
       "k": "hitM",
@@ -11069,7 +12589,12 @@
        "captain": 0
       },
       "score": -1,
-      "corridor": 23
+      "corridor": 23,
+      "cap": {
+       "start": 23,
+       "fate": "hit",
+       "at": 37
+      }
      },
      "thr": {
       "k": "hitR",
@@ -11088,7 +12613,12 @@
        "captain": 0
       },
       "score": 1,
-      "corridor": 23
+      "corridor": 23,
+      "cap": {
+       "start": 23,
+       "fate": "hit",
+       "at": 37
+      }
      },
      "srk": {
       "k": "hitM",
@@ -11109,7 +12639,12 @@
        "captain": 0
       },
       "score": -1,
-      "corridor": 23
+      "corridor": 23,
+      "cap": {
+       "start": 23,
+       "fate": "hit",
+       "at": 37
+      }
      },
      "pb": {
       "k": "hitM",
@@ -11130,7 +12665,12 @@
        "captain": 0
       },
       "score": -1,
-      "corridor": 23
+      "corridor": 23,
+      "cap": {
+       "start": 23,
+       "fate": "hit",
+       "at": 37
+      }
      }
     },
     "smk": {
@@ -11153,7 +12693,12 @@
        "captain": 0
       },
       "score": -1,
-      "corridor": 23
+      "corridor": 23,
+      "cap": {
+       "start": 23,
+       "fate": "hit",
+       "at": 37
+      }
      },
      "sg": {
       "k": "hitM",
@@ -11174,7 +12719,12 @@
        "captain": 0
       },
       "score": -1,
-      "corridor": 23
+      "corridor": 23,
+      "cap": {
+       "start": 23,
+       "fate": "hit",
+       "at": 37
+      }
      },
      "ub": {
       "k": "hitM",
@@ -11195,7 +12745,12 @@
        "captain": 0
       },
       "score": -1,
-      "corridor": 23
+      "corridor": 23,
+      "cap": {
+       "start": 23,
+       "fate": "hit",
+       "at": 37
+      }
      },
      "mash": {
       "k": "hitM",
@@ -11216,7 +12771,12 @@
        "captain": 0
       },
       "score": -1,
-      "corridor": 23
+      "corridor": 23,
+      "cap": {
+       "start": 23,
+       "fate": "hit",
+       "at": 37
+      }
      },
      "thr": {
       "k": "hitM",
@@ -11237,7 +12797,12 @@
        "captain": 0
       },
       "score": -1,
-      "corridor": 23
+      "corridor": 23,
+      "cap": {
+       "start": 23,
+       "fate": "hit",
+       "at": 37
+      }
      },
      "srk": {
       "k": "hitM",
@@ -11258,7 +12823,12 @@
        "captain": 0
       },
       "score": -1,
-      "corridor": 23
+      "corridor": 23,
+      "cap": {
+       "start": 23,
+       "fate": "hit",
+       "at": 37
+      }
      },
      "pb": {
       "k": "hitM",
@@ -11277,7 +12847,12 @@
        "captain": 0
       },
       "score": -1,
-      "corridor": 23
+      "corridor": 23,
+      "cap": {
+       "start": 23,
+       "fate": "hit",
+       "at": 37
+      }
      }
     },
     "shk": {
@@ -11300,7 +12875,12 @@
        "captain": 0
       },
       "score": -1,
-      "corridor": 23
+      "corridor": 23,
+      "cap": {
+       "start": 23,
+       "fate": "hit",
+       "at": 37
+      }
      },
      "sg": {
       "k": "hitM",
@@ -11322,7 +12902,12 @@
        "captain": 0
       },
       "score": -1,
-      "corridor": 23
+      "corridor": 23,
+      "cap": {
+       "start": 23,
+       "fate": "hit",
+       "at": 37
+      }
      },
      "ub": {
       "k": "hitM",
@@ -11344,7 +12929,12 @@
        "captain": 0
       },
       "score": -1,
-      "corridor": 23
+      "corridor": 23,
+      "cap": {
+       "start": 23,
+       "fate": "hit",
+       "at": 37
+      }
      },
      "mash": {
       "k": "hitM",
@@ -11365,7 +12955,12 @@
        "captain": 0
       },
       "score": -1,
-      "corridor": 23
+      "corridor": 23,
+      "cap": {
+       "start": 23,
+       "fate": "hit",
+       "at": 37
+      }
      },
      "thr": {
       "k": "hitM",
@@ -11387,7 +12982,12 @@
        "captain": 0
       },
       "score": -1,
-      "corridor": 23
+      "corridor": 23,
+      "cap": {
+       "start": 23,
+       "fate": "hit",
+       "at": 37
+      }
      },
      "srk": {
       "k": "hitM",
@@ -11408,7 +13008,12 @@
        "captain": 0
       },
       "score": -1,
-      "corridor": 23
+      "corridor": 23,
+      "cap": {
+       "start": 23,
+       "fate": "hit",
+       "at": 37
+      }
      },
      "pb": {
       "k": "hitM",
@@ -11429,7 +13034,12 @@
        "captain": 0
       },
       "score": -1,
-      "corridor": 23
+      "corridor": 23,
+      "cap": {
+       "start": 23,
+       "fate": "hit",
+       "at": 37
+      }
      }
     },
     "shp": {
@@ -11452,7 +13062,12 @@
        "captain": 0
       },
       "score": -1,
-      "corridor": 23
+      "corridor": 23,
+      "cap": {
+       "start": 23,
+       "fate": "hit",
+       "at": 37
+      }
      },
      "sg": {
       "k": "hitM",
@@ -11473,7 +13088,12 @@
        "captain": 0
       },
       "score": -1,
-      "corridor": 23
+      "corridor": 23,
+      "cap": {
+       "start": 23,
+       "fate": "hit",
+       "at": 37
+      }
      },
      "ub": {
       "k": "hitM",
@@ -11494,7 +13114,12 @@
        "captain": 0
       },
       "score": -1,
-      "corridor": 23
+      "corridor": 23,
+      "cap": {
+       "start": 23,
+       "fate": "hit",
+       "at": 37
+      }
      },
      "mash": {
       "k": "hitM",
@@ -11515,7 +13140,12 @@
        "captain": 0
       },
       "score": -1,
-      "corridor": 23
+      "corridor": 23,
+      "cap": {
+       "start": 23,
+       "fate": "hit",
+       "at": 37
+      }
      },
      "thr": {
       "k": "hitM",
@@ -11536,7 +13166,12 @@
        "captain": 0
       },
       "score": -1,
-      "corridor": 23
+      "corridor": 23,
+      "cap": {
+       "start": 23,
+       "fate": "hit",
+       "at": 37
+      }
      },
      "srk": {
       "k": "hitM",
@@ -11557,7 +13192,12 @@
        "captain": 0
       },
       "score": -1,
-      "corridor": 23
+      "corridor": 23,
+      "cap": {
+       "start": 23,
+       "fate": "hit",
+       "at": 37
+      }
      },
      "pb": {
       "k": "hitM",
@@ -11578,7 +13218,12 @@
        "captain": 0
       },
       "score": -1,
-      "corridor": 23
+      "corridor": 23,
+      "cap": {
+       "start": 23,
+       "fate": "hit",
+       "at": 37
+      }
      }
     },
     "crhp": {
@@ -11601,7 +13246,12 @@
        "captain": 0
       },
       "score": -1,
-      "corridor": 23
+      "corridor": 23,
+      "cap": {
+       "start": 23,
+       "fate": "hit",
+       "at": 37
+      }
      },
      "sg": {
       "k": "hitM",
@@ -11622,7 +13272,12 @@
        "captain": 0
       },
       "score": -1,
-      "corridor": 23
+      "corridor": 23,
+      "cap": {
+       "start": 23,
+       "fate": "hit",
+       "at": 37
+      }
      },
      "ub": {
       "k": "hitM",
@@ -11643,7 +13298,12 @@
        "captain": 0
       },
       "score": -1,
-      "corridor": 23
+      "corridor": 23,
+      "cap": {
+       "start": 23,
+       "fate": "hit",
+       "at": 37
+      }
      },
      "mash": {
       "k": "hitM",
@@ -11664,7 +13324,12 @@
        "captain": 0
       },
       "score": -1,
-      "corridor": 23
+      "corridor": 23,
+      "cap": {
+       "start": 23,
+       "fate": "hit",
+       "at": 37
+      }
      },
      "thr": {
       "k": "hitM",
@@ -11685,7 +13350,12 @@
        "captain": 0
       },
       "score": -1,
-      "corridor": 23
+      "corridor": 23,
+      "cap": {
+       "start": 23,
+       "fate": "hit",
+       "at": 37
+      }
      },
      "srk": {
       "k": "hitM",
@@ -11706,7 +13376,12 @@
        "captain": 0
       },
       "score": -1,
-      "corridor": 23
+      "corridor": 23,
+      "cap": {
+       "start": 23,
+       "fate": "hit",
+       "at": 37
+      }
      },
      "pb": {
       "k": "hitM",
@@ -11727,7 +13402,12 @@
        "captain": 0
       },
       "score": -1,
-      "corridor": 23
+      "corridor": 23,
+      "cap": {
+       "start": 23,
+       "fate": "hit",
+       "at": 37
+      }
      }
     },
     "throw": {
@@ -11748,7 +13428,12 @@
        "captain": 0
       },
       "score": 1,
-      "corridor": 23
+      "corridor": 23,
+      "cap": {
+       "start": 23,
+       "fate": "whiff",
+       "at": 37
+      }
      },
      "sg": {
       "k": "thrR",
@@ -11767,7 +13452,12 @@
        "captain": 0
       },
       "score": 1,
-      "corridor": 23
+      "corridor": 23,
+      "cap": {
+       "start": 23,
+       "fate": "whiff",
+       "at": 37
+      }
      },
      "ub": {
       "k": "hitM",
@@ -11786,7 +13476,12 @@
        "captain": 0
       },
       "score": -1,
-      "corridor": 23
+      "corridor": 23,
+      "cap": {
+       "start": 23,
+       "fate": "hit",
+       "at": 37
+      }
      },
      "mash": {
       "k": "hitM",
@@ -11805,7 +13500,12 @@
        "captain": 0
       },
       "score": -1,
-      "corridor": 23
+      "corridor": 23,
+      "cap": {
+       "start": 23,
+       "fate": "hit",
+       "at": 37
+      }
      },
      "thr": {
       "k": "thrM",
@@ -11824,7 +13524,12 @@
        "captain": 0
       },
       "score": -1,
-      "corridor": 23
+      "corridor": 23,
+      "cap": {
+       "start": 23,
+       "fate": "whiff",
+       "at": 37
+      }
      },
      "srk": {
       "k": "hitM",
@@ -11843,7 +13548,12 @@
        "captain": 0
       },
       "score": -1,
-      "corridor": 23
+      "corridor": 23,
+      "cap": {
+       "start": 23,
+       "fate": "hit",
+       "at": 37
+      }
      },
      "pb": {
       "k": "hitM",
@@ -11862,7 +13572,12 @@
        "captain": 0
       },
       "score": -1,
-      "corridor": 23
+      "corridor": 23,
+      "cap": {
+       "start": 23,
+       "fate": "hit",
+       "at": 37
+      }
      }
     },
     "shimmy": {
@@ -11883,7 +13598,12 @@
        "captain": 0
       },
       "score": 0,
-      "corridor": 23
+      "corridor": 23,
+      "cap": {
+       "start": 23,
+       "fate": "block",
+       "at": 37
+      }
      },
      "sg": {
       "k": "mblocked",
@@ -11902,7 +13622,12 @@
        "captain": 0
       },
       "score": 0,
-      "corridor": 23
+      "corridor": 23,
+      "cap": {
+       "start": 23,
+       "fate": "block",
+       "at": 37
+      }
      },
      "ub": {
       "k": "mblocked",
@@ -11921,7 +13646,12 @@
        "captain": 0
       },
       "score": 0,
-      "corridor": 23
+      "corridor": 23,
+      "cap": {
+       "start": 23,
+       "fate": "block",
+       "at": 37
+      }
      },
      "mash": {
       "k": "hitM",
@@ -11940,7 +13670,12 @@
        "captain": 13
       },
       "score": -1,
-      "corridor": 23
+      "corridor": 23,
+      "cap": {
+       "start": 23,
+       "fate": "hit",
+       "at": 37
+      }
      },
      "thr": {
       "k": "thrM",
@@ -11959,7 +13694,12 @@
        "captain": 0
       },
       "score": -1,
-      "corridor": 23
+      "corridor": 23,
+      "cap": {
+       "start": 23,
+       "fate": "whiff",
+       "at": 37
+      }
      },
      "srk": {
       "k": "hitM",
@@ -11978,7 +13718,12 @@
        "captain": 0
       },
       "score": -1,
-      "corridor": 23
+      "corridor": 23,
+      "cap": {
+       "start": 23,
+       "fate": "hit",
+       "at": 37
+      }
      },
      "pb": {
       "k": "mblocked",
@@ -11997,7 +13742,12 @@
        "captain": 0
       },
       "score": 0,
-      "corridor": 23
+      "corridor": 23,
+      "cap": {
+       "start": 23,
+       "fate": "block",
+       "at": 37
+      }
      }
     },
     "tj": {
@@ -12018,7 +13768,12 @@
        "captain": 0
       },
       "score": -1,
-      "corridor": 23
+      "corridor": 23,
+      "cap": {
+       "start": 23,
+       "fate": "hit",
+       "at": 37
+      }
      },
      "sg": {
       "k": "hitM",
@@ -12037,7 +13792,12 @@
        "captain": 0
       },
       "score": -1,
-      "corridor": 23
+      "corridor": 23,
+      "cap": {
+       "start": 23,
+       "fate": "hit",
+       "at": 37
+      }
      },
      "ub": {
       "k": "hitM",
@@ -12056,7 +13816,12 @@
        "captain": 0
       },
       "score": -1,
-      "corridor": 23
+      "corridor": 23,
+      "cap": {
+       "start": 23,
+       "fate": "hit",
+       "at": 37
+      }
      },
      "mash": {
       "k": "hitM",
@@ -12075,7 +13840,12 @@
        "captain": 0
       },
       "score": -1,
-      "corridor": 23
+      "corridor": 23,
+      "cap": {
+       "start": 23,
+       "fate": "hit",
+       "at": 37
+      }
      },
      "thr": {
       "k": "thrM",
@@ -12094,7 +13864,12 @@
        "captain": 0
       },
       "score": -1,
-      "corridor": 23
+      "corridor": 23,
+      "cap": {
+       "start": 23,
+       "fate": "whiff",
+       "at": 37
+      }
      },
      "srk": {
       "k": "hitM",
@@ -12113,7 +13888,12 @@
        "captain": 0
       },
       "score": -1,
-      "corridor": 23
+      "corridor": 23,
+      "cap": {
+       "start": 23,
+       "fate": "hit",
+       "at": 37
+      }
      },
      "pb": {
       "k": "hitM",
@@ -12132,7 +13912,12 @@
        "captain": 0
       },
       "score": -1,
-      "corridor": 23
+      "corridor": 23,
+      "cap": {
+       "start": 23,
+       "fate": "hit",
+       "at": 37
+      }
      }
     },
     "capmk": {
@@ -12155,7 +13940,12 @@
        "captain": 0
       },
       "score": -1,
-      "corridor": 23
+      "corridor": 23,
+      "cap": {
+       "start": 23,
+       "fate": "hit",
+       "at": 37
+      }
      },
      "sg": {
       "k": "hitR",
@@ -12174,7 +13964,12 @@
        "captain": 0
       },
       "score": 1,
-      "corridor": 23
+      "corridor": 23,
+      "cap": {
+       "start": 23,
+       "fate": "hit",
+       "at": 37
+      }
      },
      "ub": {
       "k": "hitR",
@@ -12193,7 +13988,12 @@
        "captain": 0
       },
       "score": 1,
-      "corridor": 23
+      "corridor": 23,
+      "cap": {
+       "start": 23,
+       "fate": "hit",
+       "at": 37
+      }
      },
      "mash": {
       "k": "hitM",
@@ -12214,7 +14014,12 @@
        "captain": 0
       },
       "score": -1,
-      "corridor": 23
+      "corridor": 23,
+      "cap": {
+       "start": 23,
+       "fate": "hit",
+       "at": 37
+      }
      },
      "thr": {
       "k": "hitR",
@@ -12233,7 +14038,12 @@
        "captain": 0
       },
       "score": 1,
-      "corridor": 23
+      "corridor": 23,
+      "cap": {
+       "start": 23,
+       "fate": "hit",
+       "at": 37
+      }
      },
      "srk": {
       "k": "hitM",
@@ -12254,7 +14064,12 @@
        "captain": 0
       },
       "score": -1,
-      "corridor": 23
+      "corridor": 23,
+      "cap": {
+       "start": 23,
+       "fate": "hit",
+       "at": 37
+      }
      },
      "pb": {
       "k": "hitM",
@@ -12273,7 +14088,12 @@
        "captain": 0
       },
       "score": -1,
-      "corridor": 23
+      "corridor": 23,
+      "cap": {
+       "start": 23,
+       "fate": "hit",
+       "at": 37
+      }
      }
     },
     "caphp": {
@@ -12296,7 +14116,12 @@
        "captain": 0
       },
       "score": -1,
-      "corridor": 23
+      "corridor": 23,
+      "cap": {
+       "start": 23,
+       "fate": "hit",
+       "at": 37
+      }
      },
      "sg": {
       "k": "hitM",
@@ -12317,7 +14142,12 @@
        "captain": 0
       },
       "score": -1,
-      "corridor": 23
+      "corridor": 23,
+      "cap": {
+       "start": 23,
+       "fate": "hit",
+       "at": 37
+      }
      },
      "ub": {
       "k": "hitM",
@@ -12338,7 +14168,12 @@
        "captain": 0
       },
       "score": -1,
-      "corridor": 23
+      "corridor": 23,
+      "cap": {
+       "start": 23,
+       "fate": "hit",
+       "at": 37
+      }
      },
      "mash": {
       "k": "hitM",
@@ -12357,7 +14192,12 @@
        "captain": 0
       },
       "score": -1,
-      "corridor": 23
+      "corridor": 23,
+      "cap": {
+       "start": 23,
+       "fate": "hit",
+       "at": 37
+      }
      },
      "thr": {
       "k": "thrM",
@@ -12376,7 +14216,12 @@
        "captain": 0
       },
       "score": -1,
-      "corridor": 23
+      "corridor": 23,
+      "cap": {
+       "start": 23,
+       "fate": "whiff",
+       "at": 37
+      }
      },
      "srk": {
       "k": "hitM",
@@ -12395,7 +14240,12 @@
        "captain": 0
       },
       "score": -1,
-      "corridor": 23
+      "corridor": 23,
+      "cap": {
+       "start": 23,
+       "fate": "hit",
+       "at": 37
+      }
      },
      "pb": {
       "k": "hitM",
@@ -12416,7 +14266,12 @@
        "captain": 0
       },
       "score": -1,
-      "corridor": 23
+      "corridor": 23,
+      "cap": {
+       "start": 23,
+       "fate": "hit",
+       "at": 37
+      }
      }
     },
     "shock": {
@@ -12437,7 +14292,12 @@
        "captain": 0
       },
       "score": 0,
-      "corridor": 23
+      "corridor": 23,
+      "cap": {
+       "start": 23,
+       "fate": "whiff",
+       "at": 37
+      }
      },
      "sg": {
       "k": "none",
@@ -12456,7 +14316,12 @@
        "captain": 0
       },
       "score": 0,
-      "corridor": 23
+      "corridor": 23,
+      "cap": {
+       "start": 23,
+       "fate": "whiff",
+       "at": 37
+      }
      },
      "ub": {
       "k": "none",
@@ -12475,7 +14340,12 @@
        "captain": 0
       },
       "score": 0,
-      "corridor": 23
+      "corridor": 23,
+      "cap": {
+       "start": 23,
+       "fate": "whiff",
+       "at": 37
+      }
      },
      "mash": {
       "k": "none",
@@ -12494,7 +14364,12 @@
        "captain": 0
       },
       "score": 0,
-      "corridor": 23
+      "corridor": 23,
+      "cap": {
+       "start": 23,
+       "fate": "whiff",
+       "at": 37
+      }
      },
      "thr": {
       "k": "none",
@@ -12513,7 +14388,12 @@
        "captain": 0
       },
       "score": 0,
-      "corridor": 23
+      "corridor": 23,
+      "cap": {
+       "start": 23,
+       "fate": "whiff",
+       "at": 37
+      }
      },
      "srk": {
       "k": "none",
@@ -12532,7 +14412,12 @@
        "captain": 0
       },
       "score": 0,
-      "corridor": 23
+      "corridor": 23,
+      "cap": {
+       "start": 23,
+       "fate": "whiff",
+       "at": 37
+      }
      },
      "pb": {
       "k": "hitM",
@@ -12554,7 +14439,12 @@
        "captain": 0
       },
       "score": -1,
-      "corridor": 23
+      "corridor": 23,
+      "cap": {
+       "start": 23,
+       "fate": "whiff",
+       "at": 37
+      }
      }
     },
     "snap": {
@@ -12575,7 +14465,12 @@
        "captain": 0
       },
       "score": -1,
-      "corridor": 23
+      "corridor": 23,
+      "cap": {
+       "start": 23,
+       "fate": "hit",
+       "at": 37
+      }
      },
      "sg": {
       "k": "hitM",
@@ -12594,7 +14489,12 @@
        "captain": 0
       },
       "score": -1,
-      "corridor": 23
+      "corridor": 23,
+      "cap": {
+       "start": 23,
+       "fate": "hit",
+       "at": 37
+      }
      },
      "ub": {
       "k": "hitM",
@@ -12613,7 +14513,12 @@
        "captain": 0
       },
       "score": -1,
-      "corridor": 23
+      "corridor": 23,
+      "cap": {
+       "start": 23,
+       "fate": "hit",
+       "at": 37
+      }
      },
      "mash": {
       "k": "hitM",
@@ -12632,7 +14537,12 @@
        "captain": 0
       },
       "score": -1,
-      "corridor": 23
+      "corridor": 23,
+      "cap": {
+       "start": 23,
+       "fate": "hit",
+       "at": 37
+      }
      },
      "thr": {
       "k": "thrM",
@@ -12651,7 +14561,12 @@
        "captain": 0
       },
       "score": -1,
-      "corridor": 23
+      "corridor": 23,
+      "cap": {
+       "start": 23,
+       "fate": "whiff",
+       "at": 37
+      }
      },
      "srk": {
       "k": "hitM",
@@ -12670,7 +14585,12 @@
        "captain": 0
       },
       "score": -1,
-      "corridor": 23
+      "corridor": 23,
+      "cap": {
+       "start": 23,
+       "fate": "hit",
+       "at": 37
+      }
      },
      "pb": {
       "k": "hitM",
@@ -12691,7 +14611,12 @@
        "captain": 0
       },
       "score": -1,
-      "corridor": 23
+      "corridor": 23,
+      "cap": {
+       "start": 23,
+       "fate": "hit",
+       "at": 92
+      }
      }
     },
     "guardem": {
@@ -12712,7 +14637,12 @@
        "captain": 14
       },
       "score": 1,
-      "corridor": 23
+      "corridor": 23,
+      "cap": {
+       "start": 23,
+       "fate": "block",
+       "at": 37
+      }
      },
      "sg": {
       "k": "hitC",
@@ -12731,7 +14661,12 @@
        "captain": 14
       },
       "score": 1,
-      "corridor": 23
+      "corridor": 23,
+      "cap": {
+       "start": 23,
+       "fate": "block",
+       "at": 37
+      }
      },
      "ub": {
       "k": "hitC",
@@ -12750,7 +14685,12 @@
        "captain": 14
       },
       "score": 1,
-      "corridor": 23
+      "corridor": 23,
+      "cap": {
+       "start": 23,
+       "fate": "block",
+       "at": 37
+      }
      },
      "mash": {
       "k": "mblocked",
@@ -12769,7 +14709,12 @@
        "captain": 0
       },
       "score": 0,
-      "corridor": 23
+      "corridor": 23,
+      "cap": {
+       "start": 23,
+       "fate": "block",
+       "at": 37
+      }
      },
      "thr": {
       "k": "hitC",
@@ -12788,7 +14733,12 @@
        "captain": 14
       },
       "score": 1,
-      "corridor": 23
+      "corridor": 23,
+      "cap": {
+       "start": 23,
+       "fate": "block",
+       "at": 37
+      }
      },
      "srk": {
       "k": "hitR",
@@ -12807,7 +14757,12 @@
        "captain": 14
       },
       "score": 1,
-      "corridor": 23
+      "corridor": 23,
+      "cap": {
+       "start": 23,
+       "fate": "block",
+       "at": 37
+      }
      },
      "pb": {
       "k": "blocked",
@@ -12828,7 +14783,12 @@
        "captain": 0
       },
       "score": 0,
-      "corridor": 23
+      "corridor": 23,
+      "cap": {
+       "start": 23,
+       "fate": "block",
+       "at": 37
+      }
      }
     }
    },
