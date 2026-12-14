@@ -1,7 +1,7 @@
 /* Game Mechanics: the design document (Doc.tsx) and the wake-up explorer (Explorer.tsx), two
    tabs of one page; the address keeps the tab and the place (design.html#explorer, #hits). */
 import { useEffect, useState } from 'react';
-import { SiteTitle } from '../site';
+import { Experimental, SiteTitle } from '../site';
 import { Doc } from './Doc';
 import { Explorer } from './Explorer';
 
@@ -13,15 +13,15 @@ export function App() {
     const on = () => setTab(tabOf());
     addEventListener('hashchange', on); return () => removeEventListener('hashchange', on);
   }, []);
-  useEffect(() => { document.title = 'MvC2 (Dreamcast) game mechanics' + (tab === 'explorer' ? ': wake-up explorer' : ''); }, [tab]);
+  useEffect(() => { document.title = 'MvC2 (Dreamcast) game mechanics' + (tab === 'explorer' ? ': wake-up explorer' : '') + ' (experimental)'; }, [tab]);
   return <>
     <header className="top">
-      <SiteTitle current="design">Game Mechanics</SiteTitle>
+      <SiteTitle current="design">Game Mechanics <Experimental /></SiteTitle>
       <nav className="tabs" aria-label="Views">
         <a href="#top" aria-current={tab === 'doc' ? 'page' : undefined} onClick={() => setTab('doc')}>Design document</a>
         <a href="#explorer" aria-current={tab === 'explorer' ? 'page' : undefined}>Wake-up explorer</a>
       </nav>
-      <p className="sub">Marvel vs. Capcom 2 (Dreamcast) as a fighting game design system, read from the game's code.</p>
+      <p className="sub">Marvel vs. Capcom 2 (Dreamcast) as a fighting game design system, read from the game's code. Experimental: the design document and the wake-up explorer are still being checked against the game, so expect gaps and errors.</p>
     </header>
     {tab === 'doc' ? <Doc /> : <Explorer />}
   </>;

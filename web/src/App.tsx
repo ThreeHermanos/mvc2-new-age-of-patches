@@ -123,7 +123,7 @@ export function App() {
         <button type="button" className="btn" id="genbtn" aria-controls="cmdpanel" aria-expanded={cmdOpen} onClick={() => setCmdOpen(true)}>Generate command</button>
         <div className="menu" ref={menuRef}>
           <button type="button" className="iconbtn" id="setbtn" aria-haspopup="true" aria-expanded={menuOpen} aria-controls="setmenu"
-            title="Selection settings" aria-label="Selection settings" onClick={() => setMenuOpen(o => !o)}><GearIcon /></button>
+            title="Settings" aria-label="Settings" onClick={() => setMenuOpen(o => !o)}><GearIcon /></button>
           <div className="menupop" id="setmenu" hidden={!menuOpen}>
             <button type="button" className="mi" onClick={() => choose(() => act(d => { d.sel = new Set(DEFAULT); fromSel(d); }))}>
               <b>Default</b><span>New Age of Patches only, with every Marvelous Mayhem patch unchecked.</span></button>
@@ -139,6 +139,9 @@ export function App() {
               const r = restore(store.get(SKEY.pref));
               if (r) choose(() => setS(r));
             }}><b>Load preferred</b><span>Go back to your saved selection.</span></button>
+            <hr />
+            <button type="button" className="mi" aria-haspopup="dialog" onClick={() => choose(() => setBasicsOpen(true))}>
+              <b>Basics…</b><span>Commands, meter, frames, jumps, dizzy and picking characters, said once for every card.</span></button>
           </div>
         </div>
       </div>
@@ -162,12 +165,10 @@ export function App() {
       ? <header className="band top"><div className="wrap">
           <h1>MvC2 New Age of Patches</h1>
           <p className="lede">Bug fixes and balance changes for Marvel vs. Capcom 2 on Dreamcast. <a href={GITHUB}>Get the patcher on GitHub</a>.</p>
-          <p className="basicsln">Commands, meter, frames, jumps, dizzy and picking characters, said once for every card: <button type="button" className="link" onClick={() => setBasicsOpen(true)}>Basics</button></p>
         </div></header>
       : <header className="band top mmtop"><div className="wrap">
           <h1>MvC2 Marvelous Mayhem</h1>
           <p className="lede">Bigger, louder changes that push the game somewhere new, kept apart from the fixes. <a href={GITHUB}>Get the patcher on GitHub</a>.</p>
-          <p className="basicsln">Commands, meter, frames, jumps, dizzy and picking characters, said once for every card: <button type="button" className="link" onClick={() => setBasicsOpen(true)}>Basics</button></p>
         </div></header>}
 
     <section className="band">

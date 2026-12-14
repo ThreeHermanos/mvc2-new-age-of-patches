@@ -37,7 +37,6 @@ Your disc files can stay wherever they are, under any name.
 
    **On a Mac?** There's no Mac download for now: follow the
    [quick start with Python](#quick-start-with-python-for-developers) instead.
-   It builds exactly the same game.
 
 2. **Copy your command.** At
    **[threehermanos.com/mvc2-new-age-of-patches](https://threehermanos.com/mvc2-new-age-of-patches)**,
@@ -50,8 +49,6 @@ Your disc files can stay wherever they are, under any name.
    2. **Paste the command:** click **Paste**.
    3. **Patch:** the **PATCH!** button turns green when both are right. Click
       it. After a few seconds to a minute it says *Done*.
-
-   If something is wrong, a red line under that step says what.
 
 4. **Play.** In Flycast, open `Marvel vs. Capcom 2 (USA).cue` from the `build`
    folder inside the patcher's folder (**Open folder** in the patcher opens it).
@@ -77,9 +74,8 @@ in full, including how to check your game files.
 
 <a name="run-it-with-python-instead"></a>
 
-The patcher is also a Python script, `tools/mvc2.py`. Use it to work on the
-patches, to get changes before they're released, or on a computer the program
-doesn't cover: **any Mac**, for now.
+The patcher is also a Python script, `tools/mvc2.py`, which runs on any
+computer with Python, Macs included.
 
 1. **Install [Python](https://www.python.org/downloads/) 3.8 or newer.** No
    extra packages are needed. On Windows, tick *Add python.exe to PATH* in the
@@ -92,7 +88,7 @@ doesn't cover: **any Mac**, for now.
 
    Or use **Code → Download ZIP** on this page and unzip it.
 3. **Add your game:** copy your four game files into the repository's `rom`
-   folder, named as in [Build from a terminal](docs/install-program.md#build-from-a-terminal-advanced).
+   folder, named as in the [Python guide](docs/install-python.md#setup).
 4. **Build:** pick your patches on the
    [website](https://threehermanos.com/mvc2-new-age-of-patches), choose
    **Python** under **Generate command**, and run the command in a terminal in
@@ -108,13 +104,10 @@ doesn't cover: **any Mac**, for now.
 5. **Play:** in Flycast, open `build/Marvel vs. Capcom 2 (USA).cue`.
 
 **[Building with Python, in detail](docs/install-python.md)** covers every step
-in full, with troubleshooting. To change the patches, see
-[For developers](#for-developers).
+in full, with troubleshooting.
 
 ## For developers
 
-- [Building with Python](docs/install-python.md) sets up the code and builds
-  with it.
 - [`docs/command-line.md`](docs/command-line.md) covers every build command and
   option.
 - [`patches/README.md`](patches/README.md) explains the patch file format and
@@ -127,8 +120,8 @@ in full, with troubleshooting. To change the patches, see
 - `python tools/release.py` builds the patcher program for the computer it runs
   on (it needs `pip install pyinstaller`). Pushing a tag such as `v1.0` makes
   [GitHub Actions](.github/workflows/release.yml) build it for Windows and Linux
-  and attach the zips to a draft release, to check and publish by hand. (macOS
-  is left out of releases for now; Macs build with Python.)
+  and attach the zips to a draft release, to check and publish by hand (no
+  macOS build for now).
   The program reads the `patches/` folder shipped beside it in the zip (the
   hand-written patches and `features.txt`) and writes the generated patches
   from the player's disc with the generators built into it, so make a new
@@ -162,8 +155,7 @@ This is an unofficial fan project. It isn't affiliated with, endorsed by or
 sponsored by Capcom, Marvel or Sega. *Marvel vs. Capcom 2* and its characters
 belong to their respective owners.
 
-The repository contains no disc images, graphics or sound. It holds only the
-tools and the patch files. A patch file is a short list of byte changes, each
+A patch file is a short list of byte changes, each
 with the few original bytes it replaces so the build can check them. Use it only
 with a copy of the game you own and dumped yourself.
 

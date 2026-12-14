@@ -119,8 +119,7 @@ input[type=checkbox]{width:20px;height:20px;margin:0;flex:none;accent-color:var(
 #basicsdlg h2{margin:0;font-size:18px;color:var(--gold)}
 #basicsdlg .dbody{padding:8px 20px 20px;overflow-y:auto;font-size:15px;line-height:1.6;white-space:pre-line}
 #basicsdlg h3{margin:16px 0 4px;font-size:15px;color:var(--ink)}
-.basicsln{color:var(--dim);margin:6px 0 0;font-size:15px}
-.basicsln .link,.link.see{font-size:inherit;padding:0}
+.link.see{font-size:inherit;padding:0}
 .rwhy{margin-top:10px;font-size:13px;color:var(--dim)}
 .rwhy p{margin:2px 0}
 /* character picker (gear menu): sets every checked feature that picks characters to the same few */
