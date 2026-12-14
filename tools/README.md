@@ -63,6 +63,7 @@ disassemble its code. Recordings go to `ram/`, which git ignores.
 | `aircount.py` | Classifies how each character's code uses the air-attack allotment | `game/` |
 | `vmu.py` | Lists, imports and exports saves in a Flycast VMU image | — |
 | `ram_watch.py` | Watches the RAM the memory map calls unused while you play, to prove it free | as `flymem.py` |
+| `hit_marks.py` | Draws the game's hit and guard marks (the sparks where a blow lands or is blocked) from its own 3D models, frame by frame, as pictures or from Python; its docstring explains the model files | `game/` (`EFKYPOL.BIN`, `EFKYTEX.BIN`) |
 | `sprite_dump.py` | Writes each character's sprites, palettes, animations, boxes and hit records to `docs/sprites/` for the move viewer (`docs/moves.html`); `docs/sprites/` is the game's art, so git ignores it | `game/` |
 | `move_list.py`, `move_sequences.py`, `move_effects.py`, `anim_audit.py`, `anim_groups.py` | Write the move viewer's data (`docs/move_list.js`, `docs/move_sequences.js`, …) from the game's code | a checkout of the NAOMI decompilation (their `PATH`), `game/` |
 | `memory_map_data.py` | Writes the memory map's bulk data (`web/src/memory/dcmap.ts`) | the decompilation |
