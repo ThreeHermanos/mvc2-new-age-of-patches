@@ -721,17 +721,10 @@ def build(cid, data, dec):
         best = [r for n, r in cands if n == cands[0][0]]
         its = {id(it): it for r in best for it in roots[r]}
         return list(its.values())[0] if len(its) == 1 else None
-    for p, (g, i) in sorted(X.first.items(), key=lambda kv: kv[1]):
-        if p in X.home: continue
-        fns = []
-        for gg, ii in [(gg, ii) for gg, l in enumerate(X.C['groups']) for ii, q in enumerate(l or []) if q == p]:
-            fns += [(fn, gg, ii) for fn in where_fns(gg, ii) if fn not in [x[0] for x in fns]]
-        if not fns: continue
-        # the normals' groups: the button data (MVC2_NORMALS, from running the code) decides
-        # them, and the audit can pair a group with the wrong number there
-        if data['normals'].get(sid):
-            fns = [x for x in fns if not (7 <= x[1] <= 12 or x[1] == 20) or x[0] not in reach(f'pl{hx}_atck_set')]
-            if not fns: continue
+    NORMAL_CASE = ('A case of a normals routine that the button data leaves out: the routine picks '
+                   'it by a held direction, the distance to the opponent, a chain or a state of the '
+                   'character.')
+    def place_routine(fns, extra=None):
         fn, gg, ii = fns[0]
         it = None
         for f2, g2, i2 in fns:
@@ -739,7 +732,7 @@ def build(cid, data, dec):
             if it: fn, gg, ii = f2, g2, i2; break
         if it:
             X.put(it, gg, ii)
-            continue
+            return
         wk = win_kind(gg, ii) if gg == 19 else None
         if wk == 'taunt': wk = 'Taunt'
         if gg == 19 and not wk and re.search(r'win', fn): wk = f'Win pose ({humanize(fn).lower()})'
@@ -757,7 +750,29 @@ def build(cid, data, dec):
             if cat == WIN and re.search(r'appear', fn): name = 'Entrance' + ('' if name.lower() in ('entrance', 'entrance start') else f' ({name.lower()})')
         cmt = funcs.get(fn, (None, ''))[1]
         it = X.add(cat, name, [(gg, ii)], f'{files.get(fn, f"s_pl{hx}.c")} {fn}',
-                   (cmt + '. ' if cmt and not cmt.endswith('.') else cmt + ' ' if cmt else '') + 'Which button or case plays it was not worked out.')
+                   (cmt + '. ' if cmt and not cmt.endswith('.') else cmt + ' ' if cmt else '') + (extra or 'Which button or case plays it was not worked out.'))
+    held = []
+    for p, (g, i) in sorted(X.first.items(), key=lambda kv: kv[1]):
+        if p in X.home: continue
+        fns = []
+        for gg, ii in [(gg, ii) for gg, l in enumerate(X.C['groups']) for ii, q in enumerate(l or []) if q == p]:
+            fns += [(fn, gg, ii) for fn in where_fns(gg, ii) if fn not in [x[0] for x in fns]]
+        if not fns: continue
+        # the normals' groups: the button data (MVC2_NORMALS, from running the code) decides
+        # them first, and the audit can pair a group with the wrong number there. A normals
+        # routine's own setter is held back, not dropped: the button run presses each button
+        # once, so it misses the cases a routine picks by a held direction, the range, a chain
+        # or a state (Doom's down+j.HK, Dhalsim's far normals, Captain America's shieldless HP)
+        if data['normals'].get(sid):
+            kept = [x for x in fns if not (7 <= x[1] <= 12 or x[1] == 20) or x[0] not in reach(f'pl{hx}_atck_set')]
+            if not kept:
+                held.append((p, fns)); continue
+            fns = kept
+        place_routine(fns)
+    follow()
+    # what the button data and the other code left of the held-back normals' setters
+    for p, fns in held:
+        if p not in X.home: place_routine(fns, NORMAL_CASE)
     follow()
 
     # ---- 8. the effects' own code
@@ -766,7 +781,8 @@ def build(cid, data, dec):
         ws = []
         for gg, l in enumerate(X.C['groups']):
             for ii, q in enumerate(l or []):
-                if q == p: ws += [(w, gg, ii) for w in aud('effect', gg, ii)]
+                # an effect's file that the audit lists under the character's own code counts too
+                if q == p: ws += [(w, gg, ii) for w in aud('effect', gg, ii) + [w for w in aud('self', gg, ii) if re.match(r'(pls|shl)', w)]]
         if not ws: continue
         w, gg, ii = ws[0]
         f = w.split('.c')[0]
