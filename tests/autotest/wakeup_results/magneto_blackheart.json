@@ -1,0 +1,4950 @@
+{
+ "note": "Measured by the wake-up tests; written by tests/autotest/wakeup_results.py.",
+ "cells": [
+  {
+   "attacker": "magneto",
+   "assist": "psylocke",
+   "defender": "blackheart",
+   "a": "bait",
+   "d": "cg",
+   "tr": false,
+   "explorer": {
+    "side": "N",
+    "short": "—",
+    "title": "Nothing happens",
+    "ev": {
+     "k": "none"
+    }
+   },
+   "events": [],
+   "damage": {
+    "blackheart": 0,
+    "magneto": 0,
+    "psylocke": 0
+   },
+   "adv": null,
+   "free": null,
+   "consequence": null,
+   "knockdown": "sweep",
+   "pass": true,
+   "on_frame": null,
+   "test": "def blackheart: cg vs bait",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "magneto",
+   "assist": "psylocke",
+   "defender": "blackheart",
+   "a": "late",
+   "d": "cg",
+   "tr": false,
+   "explorer": {
+    "side": "N",
+    "short": "block",
+    "title": "Blocked crouching: Magneto -1",
+    "ev": {
+     "k": "blk",
+     "at": 6,
+     "from": 5,
+     "crouch": true,
+     "by": "att",
+     "why": "measured: blackheart is free 2 frames first after the last contact (frame 6: blackheart free on 27, magneto on 29)"
+    }
+   },
+   "events": [
+    [
+     6,
+     "def_block"
+    ]
+   ],
+   "damage": {
+    "blackheart": 0,
+    "magneto": 0,
+    "psylocke": 0
+   },
+   "adv": -2,
+   "free": {
+    "last_contact": 6,
+    "defender": 27,
+    "attacker": 29,
+    "blackheart": 27,
+    "magneto": 29
+   },
+   "consequence": null,
+   "knockdown": "sweep",
+   "pass": true,
+   "on_frame": true,
+   "test": "def blackheart: cg vs late",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "magneto",
+   "assist": "psylocke",
+   "defender": "blackheart",
+   "a": "meaty",
+   "d": "cg",
+   "tr": false,
+   "explorer": {
+    "side": "N",
+    "short": "block",
+    "title": "Blocked crouching: Magneto -1",
+    "ev": {
+     "k": "blk",
+     "at": 1,
+     "from": 1,
+     "crouch": true,
+     "by": "att",
+     "why": "measured: blackheart is free 2 frames first after the last contact (frame 1: blackheart free on 22, magneto on 24)"
+    }
+   },
+   "events": [
+    [
+     1,
+     "def_block"
+    ]
+   ],
+   "damage": {
+    "blackheart": 0,
+    "magneto": 0,
+    "psylocke": 0
+   },
+   "adv": -2,
+   "free": {
+    "last_contact": 1,
+    "defender": 22,
+    "attacker": 24,
+    "blackheart": 22,
+    "magneto": 24
+   },
+   "consequence": null,
+   "knockdown": "sweep",
+   "pass": true,
+   "on_frame": true,
+   "test": "def blackheart: cg vs meaty",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "magneto",
+   "assist": "psylocke",
+   "defender": "blackheart",
+   "a": "shk",
+   "d": "cg",
+   "tr": false,
+   "explorer": {
+    "side": "N",
+    "short": "block",
+    "title": "Blocked crouching: Magneto -9, out of reach",
+    "ev": {
+     "k": "blk",
+     "at": 1,
+     "from": 1,
+     "crouch": true,
+     "by": "att",
+     "why": "Blackheart is ahead, but Magneto is about 217–255 units away: nothing of Blackheart's reaches him before he is free, and a walk-up throw comes long after (measured with Magneto against Ryu)."
+    }
+   },
+   "events": [
+    [
+     1,
+     "def_block"
+    ]
+   ],
+   "damage": {
+    "blackheart": 0,
+    "magneto": 0,
+    "psylocke": 0
+   },
+   "adv": -12,
+   "free": {
+    "last_contact": 1,
+    "defender": 29,
+    "attacker": 41,
+    "blackheart": 29,
+    "magneto": 41
+   },
+   "consequence": null,
+   "knockdown": "sweep",
+   "pass": true,
+   "on_frame": true,
+   "test": "def blackheart: cg vs shk",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "magneto",
+   "assist": "psylocke",
+   "defender": "blackheart",
+   "a": "slp",
+   "d": "cg",
+   "tr": false,
+   "explorer": {
+    "side": "N",
+    "short": "whiffs",
+    "title": "The s.LP misses the crouching guard",
+    "ev": {
+     "k": "none"
+    }
+   },
+   "events": [],
+   "damage": {
+    "blackheart": 0,
+    "magneto": 0,
+    "psylocke": 0
+   },
+   "adv": null,
+   "free": null,
+   "consequence": null,
+   "knockdown": "sweep",
+   "pass": true,
+   "on_frame": null,
+   "test": "def blackheart: cg vs slp",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "magneto",
+   "assist": "psylocke",
+   "defender": "blackheart",
+   "a": "thr1",
+   "d": "cg",
+   "tr": false,
+   "explorer": {
+    "side": "N",
+    "short": "block",
+    "title": "No throw yet: s.HP is blocked",
+    "ev": {
+     "k": "blk",
+     "at": 6,
+     "from": 2,
+     "crouch": true,
+     "by": "att",
+     "why": "Blackheart is ahead, but Magneto is about 217–255 units away: nothing of Blackheart's reaches him before he is free, and a walk-up throw comes long after (measured with Magneto against Ryu)."
+    }
+   },
+   "events": [
+    [
+     6,
+     "def_block"
+    ]
+   ],
+   "damage": {
+    "blackheart": 0,
+    "magneto": 0,
+    "psylocke": 0
+   },
+   "adv": -10,
+   "free": {
+    "last_contact": 6,
+    "defender": 34,
+    "attacker": 44,
+    "blackheart": 34,
+    "magneto": 44
+   },
+   "consequence": null,
+   "knockdown": "sweep",
+   "pass": true,
+   "on_frame": true,
+   "test": "def blackheart: cg vs thr1",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "magneto",
+   "assist": "psylocke",
+   "defender": "blackheart",
+   "a": "thr4",
+   "d": "cg",
+   "tr": false,
+   "explorer": {
+    "side": "M",
+    "short": "thrown",
+    "title": "Thrown on frame 4",
+    "ev": {
+     "k": "thrR",
+     "at": 4
+    }
+   },
+   "events": [
+    [
+     4,
+     "def_thrown"
+    ],
+    [
+     56,
+     "def_dmg"
+    ],
+    [
+     56,
+     "def_hit"
+    ],
+    [
+     56,
+     "def_stun"
+    ]
+   ],
+   "damage": {
+    "blackheart": 7,
+    "magneto": 0,
+    "psylocke": 0
+   },
+   "adv": 40,
+   "free": {
+    "last_contact": 56,
+    "defender": 118,
+    "attacker": 78,
+    "blackheart": 118,
+    "magneto": 78
+   },
+   "consequence": null,
+   "knockdown": "sweep",
+   "pass": true,
+   "on_frame": true,
+   "test": "def blackheart: cg vs thr4",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "magneto",
+   "assist": "psylocke",
+   "defender": "blackheart",
+   "a": "tjf",
+   "d": "cg",
+   "tr": false,
+   "explorer": {
+    "side": "M",
+    "short": "hit",
+    "title": "The overhead hits a crouching guard",
+    "ev": {
+     "k": "hitR",
+     "at": 1,
+     "how": "cr",
+     "by": "att"
+    }
+   },
+   "events": [
+    [
+     1,
+     "def_dmg"
+    ],
+    [
+     1,
+     "def_hit"
+    ],
+    [
+     1,
+     "def_stun"
+    ]
+   ],
+   "damage": {
+    "blackheart": 3,
+    "magneto": 0,
+    "psylocke": 0
+   },
+   "adv": 11,
+   "free": {
+    "last_contact": 1,
+    "defender": 23,
+    "attacker": 12,
+    "blackheart": 23,
+    "magneto": 12
+   },
+   "consequence": null,
+   "knockdown": "sweep",
+   "pass": true,
+   "on_frame": true,
+   "test": "def blackheart: cg vs tjf",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "magneto",
+   "assist": "psylocke",
+   "defender": "blackheart",
+   "a": "bait",
+   "d": "fj",
+   "tr": false,
+   "explorer": {
+    "side": "N",
+    "short": "—",
+    "title": "Blackheart jumps in on Magneto",
+    "ev": {
+     "k": "esc"
+    }
+   },
+   "events": [
+    [
+     4,
+     "def_airborne"
+    ]
+   ],
+   "damage": {
+    "blackheart": 0,
+    "magneto": 0,
+    "psylocke": 0
+   },
+   "adv": null,
+   "free": null,
+   "consequence": null,
+   "knockdown": "sweep",
+   "pass": true,
+   "on_frame": null,
+   "test": "def blackheart: fj vs bait",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "magneto",
+   "assist": "psylocke",
+   "defender": "blackheart",
+   "a": "late",
+   "d": "fj",
+   "tr": false,
+   "explorer": {
+    "side": "N",
+    "short": "escapes",
+    "title": "The cr.LK passes under the jump",
+    "ev": {
+     "k": "esc"
+    }
+   },
+   "events": [
+    [
+     4,
+     "def_airborne"
+    ]
+   ],
+   "damage": {
+    "blackheart": 0,
+    "magneto": 0,
+    "psylocke": 0
+   },
+   "adv": null,
+   "free": null,
+   "consequence": null,
+   "knockdown": "sweep",
+   "pass": true,
+   "on_frame": null,
+   "test": "def blackheart: fj vs late",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "magneto",
+   "assist": "psylocke",
+   "defender": "blackheart",
+   "a": "meaty",
+   "d": "fj",
+   "tr": false,
+   "explorer": {
+    "side": "N",
+    "short": "escapes",
+    "title": "The cr.LK passes under the jump",
+    "ev": {
+     "k": "esc"
+    }
+   },
+   "events": [
+    [
+     4,
+     "def_airborne"
+    ]
+   ],
+   "damage": {
+    "blackheart": 0,
+    "magneto": 0,
+    "psylocke": 0
+   },
+   "adv": null,
+   "free": null,
+   "consequence": null,
+   "knockdown": "sweep",
+   "pass": true,
+   "on_frame": null,
+   "test": "def blackheart: fj vs meaty",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "magneto",
+   "assist": "psylocke",
+   "defender": "blackheart",
+   "a": "shk",
+   "d": "fj",
+   "tr": false,
+   "explorer": {
+    "side": "M",
+    "short": "hit",
+    "title": "The s.HK catches the jump start",
+    "ev": {
+     "k": "hitR",
+     "at": 1,
+     "how": "hi",
+     "by": "att"
+    }
+   },
+   "events": [
+    [
+     1,
+     "def_dmg"
+    ],
+    [
+     1,
+     "def_hit"
+    ],
+    [
+     1,
+     "def_stun"
+    ],
+    [
+     48,
+     "def_airborne"
+    ]
+   ],
+   "damage": {
+    "blackheart": 10,
+    "magneto": 0,
+    "psylocke": 0
+   },
+   "adv": 6,
+   "free": {
+    "last_contact": 13,
+    "defender": 57,
+    "attacker": 51,
+    "blackheart": 57,
+    "magneto": 51
+   },
+   "consequence": null,
+   "knockdown": "sweep",
+   "pass": true,
+   "on_frame": true,
+   "test": "def blackheart: fj vs shk",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "magneto",
+   "assist": "psylocke",
+   "defender": "blackheart",
+   "a": "slp",
+   "d": "fj",
+   "tr": false,
+   "explorer": {
+    "side": "M",
+    "short": "hit",
+    "title": "The s.LP catches the jump start",
+    "ev": {
+     "k": "hitR",
+     "at": 1,
+     "how": "hi",
+     "by": "att"
+    }
+   },
+   "events": [
+    [
+     1,
+     "def_dmg"
+    ],
+    [
+     1,
+     "def_hit"
+    ],
+    [
+     1,
+     "def_stun"
+    ],
+    [
+     26,
+     "def_airborne"
+    ]
+   ],
+   "damage": {
+    "blackheart": 3,
+    "magneto": 0,
+    "psylocke": 0
+   },
+   "adv": 5,
+   "free": {
+    "last_contact": 1,
+    "defender": 26,
+    "attacker": 21,
+    "blackheart": 26,
+    "magneto": 21
+   },
+   "consequence": null,
+   "knockdown": "sweep",
+   "pass": true,
+   "on_frame": true,
+   "test": "def blackheart: fj vs slp",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "magneto",
+   "assist": "psylocke",
+   "defender": "blackheart",
+   "a": "thr1",
+   "d": "fj",
+   "tr": false,
+   "explorer": {
+    "side": "M",
+    "short": "hit",
+    "title": "s.HP catches the jump",
+    "ev": {
+     "k": "hitR",
+     "at": 9,
+     "how": "air",
+     "by": "att"
+    }
+   },
+   "events": [
+    [
+     4,
+     "def_airborne"
+    ],
+    [
+     9,
+     "def_dmg"
+    ],
+    [
+     9,
+     "def_hit"
+    ],
+    [
+     9,
+     "def_stun"
+    ]
+   ],
+   "damage": {
+    "blackheart": 11,
+    "magneto": 0,
+    "psylocke": 0
+   },
+   "adv": 3,
+   "free": {
+    "last_contact": 9,
+    "defender": 50,
+    "attacker": 47,
+    "blackheart": 50,
+    "magneto": 47
+   },
+   "consequence": null,
+   "knockdown": "sweep",
+   "pass": true,
+   "on_frame": true,
+   "test": "def blackheart: fj vs thr1",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "magneto",
+   "assist": "psylocke",
+   "defender": "blackheart",
+   "a": "thr4",
+   "d": "fj",
+   "tr": false,
+   "explorer": {
+    "side": "M",
+    "short": "hit",
+    "title": "Jumps clear of the throw; the s.HP catches the jump",
+    "ev": {
+     "k": "hitR",
+     "at": 12,
+     "how": "air",
+     "by": "att"
+    }
+   },
+   "events": [
+    [
+     4,
+     "def_airborne"
+    ],
+    [
+     12,
+     "def_dmg"
+    ],
+    [
+     12,
+     "def_hit"
+    ],
+    [
+     12,
+     "def_stun"
+    ]
+   ],
+   "damage": {
+    "blackheart": 11,
+    "magneto": 0,
+    "psylocke": 0
+   },
+   "adv": 4,
+   "free": {
+    "last_contact": 12,
+    "defender": 54,
+    "attacker": 50,
+    "blackheart": 54,
+    "magneto": 50
+   },
+   "consequence": null,
+   "knockdown": "sweep",
+   "pass": true,
+   "on_frame": true,
+   "test": "def blackheart: fj vs thr4",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "magneto",
+   "assist": "psylocke",
+   "defender": "blackheart",
+   "a": "tjf",
+   "d": "fj",
+   "tr": false,
+   "explorer": {
+    "side": "M",
+    "short": "hit",
+    "title": "The air attack hits the jump start",
+    "ev": {
+     "k": "hitR",
+     "at": 1,
+     "how": "hi",
+     "by": "att"
+    }
+   },
+   "events": [
+    [
+     1,
+     "def_dmg"
+    ],
+    [
+     1,
+     "def_hit"
+    ],
+    [
+     1,
+     "def_stun"
+    ],
+    [
+     26,
+     "def_airborne"
+    ]
+   ],
+   "damage": {
+    "blackheart": 3,
+    "magneto": 0,
+    "psylocke": 0
+   },
+   "adv": 14,
+   "free": {
+    "last_contact": 1,
+    "defender": 26,
+    "attacker": 12,
+    "blackheart": 26,
+    "magneto": 12
+   },
+   "consequence": null,
+   "knockdown": "sweep",
+   "pass": true,
+   "on_frame": true,
+   "test": "def blackheart: fj vs tjf",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "magneto",
+   "assist": "psylocke",
+   "defender": "blackheart",
+   "a": "bait",
+   "d": "mash",
+   "tr": false,
+   "explorer": {
+    "side": "N",
+    "short": "no follow-up",
+    "title": "The jabs are blocked; Magneto punishes the crouching jabber",
+    "ev": {
+     "k": "punish",
+     "at": 30,
+     "blocked": 5,
+     "why": "measured: magneto is free 22 frames first (frame 45), but can't use it: tried cr.LK, cr.LK (walked in), s.LP, s.LP (walked in), cr.LP, cr.LP (walked in), s.HP, s.HP (walked in), s.HK, s.HK (walked in), cr.HP, cr.HP (walked in) from frame 9, due by frame None: cr.LP: missed"
+    }
+   },
+   "matrix": {
+    "side": "M",
+    "ev": {
+     "k": "punish",
+     "at": 30,
+     "blocked": 5
+    }
+   },
+   "events": [
+    [
+     2,
+     "def_attacks"
+    ],
+    [
+     4,
+     "att_block"
+    ]
+   ],
+   "damage": {
+    "blackheart": 0,
+    "magneto": 0,
+    "psylocke": 0
+   },
+   "adv": 22,
+   "free": {
+    "last_contact": 4,
+    "defender": 67,
+    "attacker": 45,
+    "blackheart": 67,
+    "magneto": 45
+   },
+   "adv_first": 22,
+   "free_first": {
+    "last_contact": 4,
+    "defender": 67,
+    "attacker": 45,
+    "blackheart": 67,
+    "magneto": 45
+   },
+   "adv_first_after": "the first exchange",
+   "adv_after": "the follow-up",
+   "consequence": {
+    "gainer": "magneto",
+    "from": 9,
+    "hit": null,
+    "damage": 0,
+    "move": "cr.LP",
+    "probe": true,
+    "why_not": "cr.LP: missed",
+    "tried": [
+     "cr.LK",
+     "cr.LK (walked in)",
+     "s.LP",
+     "s.LP (walked in)",
+     "cr.LP",
+     "cr.LP (walked in)",
+     "s.HP",
+     "s.HP (walked in)",
+     "s.HK",
+     "s.HK (walked in)",
+     "cr.HP",
+     "cr.HP (walked in)"
+    ],
+    "by": null
+   },
+   "knockdown": "sweep",
+   "pass": true,
+   "on_frame": null,
+   "test": "def blackheart: mash vs bait",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "magneto",
+   "assist": "psylocke",
+   "defender": "blackheart",
+   "a": "late",
+   "d": "mash",
+   "tr": false,
+   "explorer": {
+    "side": "R",
+    "short": "jab",
+    "title": "The jab hits first",
+    "ev": {
+     "k": "hitM",
+     "at": 4,
+     "by": "jab",
+     "why": "measured: magneto is free 5 frames first after the last contact (frame 19: blackheart free on 67, magneto on 62)"
+    }
+   },
+   "events": [
+    [
+     2,
+     "def_attacks"
+    ],
+    [
+     4,
+     "att_hit"
+    ]
+   ],
+   "damage": {
+    "blackheart": 0,
+    "magneto": 15,
+    "psylocke": 0
+   },
+   "adv": 5,
+   "free": {
+    "last_contact": 19,
+    "defender": 67,
+    "attacker": 62,
+    "blackheart": 67,
+    "magneto": 62
+   },
+   "consequence": null,
+   "knockdown": "sweep",
+   "pass": true,
+   "on_frame": true,
+   "test": "def blackheart: mash vs late",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "magneto",
+   "assist": "psylocke",
+   "defender": "blackheart",
+   "a": "meaty",
+   "d": "mash",
+   "tr": false,
+   "explorer": {
+    "side": "M",
+    "short": "hit",
+    "title": "The attack is active first",
+    "ev": {
+     "k": "hitR",
+     "at": 1,
+     "how": "cr",
+     "by": "att",
+     "why": "measured: blackheart is free 1 frames first after the last contact (frame 1: blackheart free on 23, magneto on 24)"
+    }
+   },
+   "events": [
+    [
+     1,
+     "def_dmg"
+    ],
+    [
+     1,
+     "def_hit"
+    ],
+    [
+     1,
+     "def_stun"
+    ],
+    [
+     24,
+     "def_attacks"
+    ]
+   ],
+   "events_after": [
+    [
+     26,
+     "att_block"
+    ]
+   ],
+   "damage": {
+    "blackheart": 3,
+    "magneto": 0,
+    "psylocke": 0
+   },
+   "adv": -1,
+   "free": {
+    "last_contact": 1,
+    "defender": 23,
+    "attacker": 24,
+    "blackheart": 23,
+    "magneto": 24
+   },
+   "consequence": null,
+   "knockdown": "sweep",
+   "pass": true,
+   "on_frame": true,
+   "test": "def blackheart: mash vs meaty",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "magneto",
+   "assist": "psylocke",
+   "defender": "blackheart",
+   "a": "shk",
+   "d": "mash",
+   "tr": false,
+   "explorer": {
+    "side": "M",
+    "short": "hit",
+    "title": "The attack is active first",
+    "ev": {
+     "k": "hitR",
+     "at": 1,
+     "how": "cr",
+     "by": "att"
+    }
+   },
+   "events": [
+    [
+     1,
+     "def_dmg"
+    ],
+    [
+     1,
+     "def_hit"
+    ],
+    [
+     1,
+     "def_stun"
+    ],
+    [
+     48,
+     "def_airborne"
+    ]
+   ],
+   "damage": {
+    "blackheart": 10,
+    "magneto": 0,
+    "psylocke": 0
+   },
+   "adv": 6,
+   "free": {
+    "last_contact": 13,
+    "defender": 57,
+    "attacker": 51,
+    "blackheart": 57,
+    "magneto": 51
+   },
+   "consequence": null,
+   "knockdown": "sweep",
+   "pass": true,
+   "on_frame": true,
+   "test": "def blackheart: mash vs shk",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "magneto",
+   "assist": "psylocke",
+   "defender": "blackheart",
+   "a": "slp",
+   "d": "mash",
+   "tr": false,
+   "explorer": {
+    "side": "R",
+    "short": "jab",
+    "title": "Under the s.LP, the jab hits",
+    "ev": {
+     "k": "hitM",
+     "at": 4,
+     "by": "jab",
+     "why": "measured: magneto is free 5 frames first after the last contact (frame 19: blackheart free on 67, magneto on 62)"
+    }
+   },
+   "events": [
+    [
+     2,
+     "def_attacks"
+    ],
+    [
+     4,
+     "att_hit"
+    ]
+   ],
+   "damage": {
+    "blackheart": 0,
+    "magneto": 15,
+    "psylocke": 0
+   },
+   "adv": 5,
+   "free": {
+    "last_contact": 19,
+    "defender": 67,
+    "attacker": 62,
+    "blackheart": 67,
+    "magneto": 62
+   },
+   "consequence": null,
+   "knockdown": "sweep",
+   "pass": true,
+   "on_frame": true,
+   "test": "def blackheart: mash vs slp",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "magneto",
+   "assist": "psylocke",
+   "defender": "blackheart",
+   "a": "thr1",
+   "d": "mash",
+   "tr": false,
+   "explorer": {
+    "side": "R",
+    "short": "jab",
+    "title": "The jab hits first",
+    "ev": {
+     "k": "hitM",
+     "at": 4,
+     "by": "jab",
+     "why": "measured: magneto is free 5 frames first after the last contact (frame 19: blackheart free on 67, magneto on 62)"
+    }
+   },
+   "events": [
+    [
+     2,
+     "def_attacks"
+    ],
+    [
+     4,
+     "att_hit"
+    ]
+   ],
+   "damage": {
+    "blackheart": 0,
+    "magneto": 15,
+    "psylocke": 0
+   },
+   "adv": 5,
+   "free": {
+    "last_contact": 19,
+    "defender": 67,
+    "attacker": 62,
+    "blackheart": 67,
+    "magneto": 62
+   },
+   "consequence": null,
+   "knockdown": "sweep",
+   "pass": true,
+   "on_frame": true,
+   "test": "def blackheart: mash vs thr1",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "magneto",
+   "assist": "psylocke",
+   "defender": "blackheart",
+   "a": "thr4",
+   "d": "mash",
+   "tr": false,
+   "explorer": {
+    "side": "M",
+    "short": "thrown",
+    "title": "Thrown as the jab comes out",
+    "ev": {
+     "k": "thrR",
+     "at": 4
+    }
+   },
+   "events": [
+    [
+     2,
+     "def_attacks"
+    ],
+    [
+     4,
+     "def_thrown"
+    ],
+    [
+     56,
+     "def_dmg"
+    ],
+    [
+     56,
+     "def_hit"
+    ],
+    [
+     56,
+     "def_stun"
+    ]
+   ],
+   "damage": {
+    "blackheart": 7,
+    "magneto": 0,
+    "psylocke": 0
+   },
+   "adv": 40,
+   "free": {
+    "last_contact": 56,
+    "defender": 118,
+    "attacker": 78,
+    "blackheart": 118,
+    "magneto": 78
+   },
+   "consequence": null,
+   "knockdown": "sweep",
+   "pass": true,
+   "on_frame": true,
+   "test": "def blackheart: mash vs thr4",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "magneto",
+   "assist": "psylocke",
+   "defender": "blackheart",
+   "a": "tjf",
+   "d": "mash",
+   "tr": false,
+   "explorer": {
+    "side": "M",
+    "short": "hit",
+    "title": "The jump-in is active first",
+    "ev": {
+     "k": "hitR",
+     "at": 1,
+     "how": "cr",
+     "by": "att"
+    }
+   },
+   "events": [
+    [
+     1,
+     "def_dmg"
+    ],
+    [
+     1,
+     "def_hit"
+    ],
+    [
+     1,
+     "def_stun"
+    ]
+   ],
+   "events_after": [
+    [
+     24,
+     "def_attacks"
+    ],
+    [
+     26,
+     "att_block"
+    ]
+   ],
+   "damage": {
+    "blackheart": 3,
+    "magneto": 0,
+    "psylocke": 0
+   },
+   "adv": 11,
+   "free": {
+    "last_contact": 1,
+    "defender": 23,
+    "attacker": 12,
+    "blackheart": 23,
+    "magneto": 12
+   },
+   "consequence": null,
+   "knockdown": "sweep",
+   "pass": true,
+   "on_frame": true,
+   "test": "def blackheart: mash vs tjf",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "magneto",
+   "assist": "psylocke",
+   "defender": "blackheart",
+   "a": "bait",
+   "d": "nj",
+   "tr": false,
+   "explorer": {
+    "side": "N",
+    "short": "—",
+    "title": "Blackheart jumps out; neutral",
+    "ev": {
+     "k": "esc"
+    }
+   },
+   "events": [
+    [
+     4,
+     "def_airborne"
+    ]
+   ],
+   "damage": {
+    "blackheart": 0,
+    "magneto": 0,
+    "psylocke": 0
+   },
+   "adv": null,
+   "free": null,
+   "consequence": null,
+   "knockdown": "sweep",
+   "pass": true,
+   "on_frame": null,
+   "test": "def blackheart: nj vs bait",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "magneto",
+   "assist": "psylocke",
+   "defender": "blackheart",
+   "a": "late",
+   "d": "nj",
+   "tr": false,
+   "explorer": {
+    "side": "N",
+    "short": "escapes",
+    "title": "The cr.LK passes under the jump",
+    "ev": {
+     "k": "esc"
+    }
+   },
+   "events": [
+    [
+     4,
+     "def_airborne"
+    ]
+   ],
+   "damage": {
+    "blackheart": 0,
+    "magneto": 0,
+    "psylocke": 0
+   },
+   "adv": null,
+   "free": null,
+   "consequence": null,
+   "knockdown": "sweep",
+   "pass": true,
+   "on_frame": null,
+   "test": "def blackheart: nj vs late",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "magneto",
+   "assist": "psylocke",
+   "defender": "blackheart",
+   "a": "meaty",
+   "d": "nj",
+   "tr": false,
+   "explorer": {
+    "side": "N",
+    "short": "escapes",
+    "title": "The cr.LK passes under the jump",
+    "ev": {
+     "k": "esc"
+    }
+   },
+   "events": [
+    [
+     4,
+     "def_airborne"
+    ]
+   ],
+   "damage": {
+    "blackheart": 0,
+    "magneto": 0,
+    "psylocke": 0
+   },
+   "adv": null,
+   "free": null,
+   "consequence": null,
+   "knockdown": "sweep",
+   "pass": true,
+   "on_frame": null,
+   "test": "def blackheart: nj vs meaty",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "magneto",
+   "assist": "psylocke",
+   "defender": "blackheart",
+   "a": "shk",
+   "d": "nj",
+   "tr": false,
+   "explorer": {
+    "side": "M",
+    "short": "hit",
+    "title": "The s.HK catches the jump start",
+    "ev": {
+     "k": "hitR",
+     "at": 1,
+     "how": "hi",
+     "by": "att"
+    }
+   },
+   "events": [
+    [
+     1,
+     "def_dmg"
+    ],
+    [
+     1,
+     "def_hit"
+    ],
+    [
+     1,
+     "def_stun"
+    ],
+    [
+     48,
+     "def_airborne"
+    ]
+   ],
+   "damage": {
+    "blackheart": 10,
+    "magneto": 0,
+    "psylocke": 0
+   },
+   "adv": 6,
+   "free": {
+    "last_contact": 13,
+    "defender": 57,
+    "attacker": 51,
+    "blackheart": 57,
+    "magneto": 51
+   },
+   "consequence": null,
+   "knockdown": "sweep",
+   "pass": true,
+   "on_frame": true,
+   "test": "def blackheart: nj vs shk",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "magneto",
+   "assist": "psylocke",
+   "defender": "blackheart",
+   "a": "slp",
+   "d": "nj",
+   "tr": false,
+   "explorer": {
+    "side": "M",
+    "short": "hit",
+    "title": "The s.LP catches the jump start",
+    "ev": {
+     "k": "hitR",
+     "at": 1,
+     "how": "hi",
+     "by": "att"
+    }
+   },
+   "events": [
+    [
+     1,
+     "def_dmg"
+    ],
+    [
+     1,
+     "def_hit"
+    ],
+    [
+     1,
+     "def_stun"
+    ],
+    [
+     26,
+     "def_airborne"
+    ]
+   ],
+   "damage": {
+    "blackheart": 3,
+    "magneto": 0,
+    "psylocke": 0
+   },
+   "adv": 5,
+   "free": {
+    "last_contact": 1,
+    "defender": 26,
+    "attacker": 21,
+    "blackheart": 26,
+    "magneto": 21
+   },
+   "consequence": null,
+   "knockdown": "sweep",
+   "pass": true,
+   "on_frame": true,
+   "test": "def blackheart: nj vs slp",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "magneto",
+   "assist": "psylocke",
+   "defender": "blackheart",
+   "a": "thr1",
+   "d": "nj",
+   "tr": false,
+   "explorer": {
+    "side": "M",
+    "short": "hit",
+    "title": "s.HP catches the jump",
+    "ev": {
+     "k": "hitR",
+     "at": 9,
+     "how": "air",
+     "by": "att"
+    }
+   },
+   "events": [
+    [
+     4,
+     "def_airborne"
+    ],
+    [
+     9,
+     "def_dmg"
+    ],
+    [
+     9,
+     "def_hit"
+    ],
+    [
+     9,
+     "def_stun"
+    ]
+   ],
+   "damage": {
+    "blackheart": 11,
+    "magneto": 0,
+    "psylocke": 0
+   },
+   "adv": 3,
+   "free": {
+    "last_contact": 9,
+    "defender": 50,
+    "attacker": 47,
+    "blackheart": 50,
+    "magneto": 47
+   },
+   "consequence": null,
+   "knockdown": "sweep",
+   "pass": true,
+   "on_frame": true,
+   "test": "def blackheart: nj vs thr1",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "magneto",
+   "assist": "psylocke",
+   "defender": "blackheart",
+   "a": "thr4",
+   "d": "nj",
+   "tr": false,
+   "explorer": {
+    "side": "M",
+    "short": "hit",
+    "title": "Jumps clear of the throw; the s.HP catches the jump",
+    "ev": {
+     "k": "hitR",
+     "at": 12,
+     "how": "air",
+     "by": "att"
+    }
+   },
+   "events": [
+    [
+     4,
+     "def_airborne"
+    ],
+    [
+     12,
+     "def_dmg"
+    ],
+    [
+     12,
+     "def_hit"
+    ],
+    [
+     12,
+     "def_stun"
+    ]
+   ],
+   "damage": {
+    "blackheart": 11,
+    "magneto": 0,
+    "psylocke": 0
+   },
+   "adv": 4,
+   "free": {
+    "last_contact": 12,
+    "defender": 54,
+    "attacker": 50,
+    "blackheart": 54,
+    "magneto": 50
+   },
+   "consequence": null,
+   "knockdown": "sweep",
+   "pass": true,
+   "on_frame": true,
+   "test": "def blackheart: nj vs thr4",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "magneto",
+   "assist": "psylocke",
+   "defender": "blackheart",
+   "a": "tjf",
+   "d": "nj",
+   "tr": false,
+   "explorer": {
+    "side": "M",
+    "short": "hit",
+    "title": "The air attack hits the jump start",
+    "ev": {
+     "k": "hitR",
+     "at": 1,
+     "how": "hi",
+     "by": "att"
+    }
+   },
+   "events": [
+    [
+     1,
+     "def_dmg"
+    ],
+    [
+     1,
+     "def_hit"
+    ],
+    [
+     1,
+     "def_stun"
+    ],
+    [
+     26,
+     "def_airborne"
+    ]
+   ],
+   "damage": {
+    "blackheart": 3,
+    "magneto": 0,
+    "psylocke": 0
+   },
+   "adv": 14,
+   "free": {
+    "last_contact": 1,
+    "defender": 26,
+    "attacker": 12,
+    "blackheart": 26,
+    "magneto": 12
+   },
+   "consequence": null,
+   "knockdown": "sweep",
+   "pass": true,
+   "on_frame": true,
+   "test": "def blackheart: nj vs tjf",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "magneto",
+   "assist": "psylocke",
+   "defender": "blackheart",
+   "a": "bait",
+   "d": "pb",
+   "tr": false,
+   "explorer": {
+    "side": "N",
+    "short": "block",
+    "title": "Magneto blocks the cr.HP, pushed out of reach",
+    "ev": {
+     "k": "none",
+     "why": "Magneto is ahead, but the push leaves him about 285 units away: nothing of his reaches (measured with Magneto against Ryu)."
+    }
+   },
+   "events": [
+    [
+     3,
+     "def_attacks"
+    ],
+    [
+     15,
+     "att_block"
+    ]
+   ],
+   "damage": {
+    "blackheart": 0,
+    "magneto": 0,
+    "psylocke": 0
+   },
+   "adv": null,
+   "free": {
+    "last_contact": 15,
+    "defender": null,
+    "attacker": 43,
+    "blackheart": null,
+    "magneto": 43
+   },
+   "consequence": null,
+   "knockdown": "sweep",
+   "pass": true,
+   "on_frame": null,
+   "test": "def blackheart: pb vs bait",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "magneto",
+   "assist": "psylocke",
+   "defender": "blackheart",
+   "a": "late",
+   "d": "pb",
+   "tr": false,
+   "explorer": {
+    "side": "M",
+    "short": "hit",
+    "title": "The cr.LK hits the cr.HP's start-up",
+    "ev": {
+     "k": "hitR",
+     "at": 6,
+     "how": "cr",
+     "by": "att",
+     "why": "measured: blackheart is free 1 frames first after the last contact (frame 6: blackheart free on 28, magneto on 29)"
+    }
+   },
+   "events": [
+    [
+     3,
+     "def_attacks"
+    ],
+    [
+     6,
+     "def_dmg"
+    ],
+    [
+     6,
+     "def_hit"
+    ],
+    [
+     6,
+     "def_stun"
+    ]
+   ],
+   "events_after": [
+    [
+     49,
+     "att_block"
+    ]
+   ],
+   "damage": {
+    "blackheart": 3,
+    "magneto": 0,
+    "psylocke": 0
+   },
+   "adv": -1,
+   "free": {
+    "last_contact": 6,
+    "defender": 28,
+    "attacker": 29,
+    "blackheart": 28,
+    "magneto": 29
+   },
+   "consequence": null,
+   "knockdown": "sweep",
+   "pass": true,
+   "on_frame": true,
+   "test": "def blackheart: pb vs late",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "magneto",
+   "assist": "psylocke",
+   "defender": "blackheart",
+   "a": "meaty",
+   "d": "pb",
+   "tr": false,
+   "explorer": {
+    "side": "N",
+    "short": "push",
+    "title": "Blocks, then push-blocks Magneto away",
+    "ev": {
+     "k": "blk",
+     "at": 1,
+     "from": 1,
+     "crouch": true,
+     "by": "att",
+     "pb": true,
+     "why": "Magneto is ahead, but nothing he has reaches Blackheart in time (measured with Magneto against Ryu)."
+    }
+   },
+   "events": [
+    [
+     1,
+     "def_block"
+    ]
+   ],
+   "damage": {
+    "blackheart": 0,
+    "magneto": 0,
+    "psylocke": 0
+   },
+   "adv": 16,
+   "free": {
+    "last_contact": 1,
+    "defender": 40,
+    "attacker": 24,
+    "blackheart": 40,
+    "magneto": 24
+   },
+   "consequence": null,
+   "knockdown": "sweep",
+   "pass": true,
+   "on_frame": true,
+   "test": "def blackheart: pb vs meaty",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "magneto",
+   "assist": "psylocke",
+   "defender": "blackheart",
+   "a": "shk",
+   "d": "pb",
+   "tr": false,
+   "explorer": {
+    "side": "N",
+    "short": "push",
+    "title": "Blocks, then push-blocks Magneto away",
+    "ev": {
+     "k": "blk",
+     "at": 1,
+     "from": 1,
+     "crouch": true,
+     "by": "att",
+     "pb": true,
+     "why": "Blackheart is ahead, but Magneto is about 217–255 units away: nothing of Blackheart's reaches him before he is free, and a walk-up throw comes long after (measured with Magneto against Ryu)."
+    }
+   },
+   "events": [
+    [
+     1,
+     "def_block"
+    ]
+   ],
+   "damage": {
+    "blackheart": 0,
+    "magneto": 0,
+    "psylocke": 0
+   },
+   "adv": -1,
+   "free": {
+    "last_contact": 1,
+    "defender": 40,
+    "attacker": 41,
+    "blackheart": 40,
+    "magneto": 41
+   },
+   "consequence": null,
+   "knockdown": "sweep",
+   "pass": true,
+   "on_frame": true,
+   "test": "def blackheart: pb vs shk",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "magneto",
+   "assist": "psylocke",
+   "defender": "blackheart",
+   "a": "slp",
+   "d": "pb",
+   "tr": false,
+   "explorer": {
+    "side": "N",
+    "short": "block",
+    "title": "The s.LP passes over; Magneto is free on 13 and blocks the cr.HP",
+    "ev": {
+     "k": "none"
+    }
+   },
+   "events": [
+    [
+     3,
+     "def_attacks"
+    ],
+    [
+     15,
+     "att_block"
+    ]
+   ],
+   "damage": {
+    "blackheart": 0,
+    "magneto": 0,
+    "psylocke": 0
+   },
+   "adv": null,
+   "free": {
+    "last_contact": 15,
+    "defender": null,
+    "attacker": 43,
+    "blackheart": null,
+    "magneto": 43
+   },
+   "consequence": null,
+   "knockdown": "sweep",
+   "pass": true,
+   "on_frame": null,
+   "test": "def blackheart: pb vs slp",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "magneto",
+   "assist": "psylocke",
+   "defender": "blackheart",
+   "a": "thr1",
+   "d": "pb",
+   "tr": false,
+   "explorer": {
+    "side": "M",
+    "short": "hit",
+    "title": "The s.HP hits the cr.HP's start-up",
+    "ev": {
+     "k": "hitR",
+     "at": 6,
+     "how": "cr",
+     "by": "att"
+    }
+   },
+   "events": [
+    [
+     3,
+     "def_attacks"
+    ],
+    [
+     6,
+     "def_dmg"
+    ],
+    [
+     6,
+     "def_hit"
+    ],
+    [
+     6,
+     "def_stun"
+    ],
+    [
+     44,
+     "def_airborne"
+    ]
+   ],
+   "damage": {
+    "blackheart": 11,
+    "magneto": 0,
+    "psylocke": 0
+   },
+   "adv": 15,
+   "free": {
+    "last_contact": 6,
+    "defender": 59,
+    "attacker": 44,
+    "blackheart": 59,
+    "magneto": 44
+   },
+   "consequence": null,
+   "knockdown": "sweep",
+   "pass": true,
+   "on_frame": true,
+   "test": "def blackheart: pb vs thr1",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "magneto",
+   "assist": "psylocke",
+   "defender": "blackheart",
+   "a": "thr4",
+   "d": "pb",
+   "tr": false,
+   "explorer": {
+    "side": "N",
+    "short": "tech",
+    "title": "Thrown, but the mash breaks it",
+    "ev": {
+     "k": "tech",
+     "at": 27,
+     "grab": 4,
+     "why": "measured: magneto is free 19 frames first after the last contact (frame 4: blackheart free on 46, magneto on 27)"
+    }
+   },
+   "events": [
+    [
+     3,
+     "def_attacks"
+    ],
+    [
+     4,
+     "def_thrown"
+    ],
+    [
+     27,
+     "def_airborne"
+    ],
+    [
+     27,
+     "tech"
+    ]
+   ],
+   "damage": {
+    "blackheart": 0,
+    "magneto": 0,
+    "psylocke": 0
+   },
+   "adv": 19,
+   "free": {
+    "last_contact": 4,
+    "defender": 46,
+    "attacker": 27,
+    "blackheart": 46,
+    "magneto": 27
+   },
+   "consequence": null,
+   "knockdown": "sweep",
+   "pass": true,
+   "on_frame": true,
+   "test": "def blackheart: pb vs thr4",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "magneto",
+   "assist": "psylocke",
+   "defender": "blackheart",
+   "a": "tjf",
+   "d": "pb",
+   "tr": false,
+   "explorer": {
+    "side": "M",
+    "short": "hit",
+    "title": "The overhead hits the crouch",
+    "ev": {
+     "k": "hitR",
+     "at": 1,
+     "how": "cr",
+     "by": "att"
+    }
+   },
+   "events": [
+    [
+     1,
+     "def_dmg"
+    ],
+    [
+     1,
+     "def_hit"
+    ],
+    [
+     1,
+     "def_stun"
+    ]
+   ],
+   "events_after": [
+    [
+     25,
+     "def_attacks"
+    ],
+    [
+     57,
+     "att_block"
+    ]
+   ],
+   "damage": {
+    "blackheart": 3,
+    "magneto": 0,
+    "psylocke": 0
+   },
+   "adv": 11,
+   "free": {
+    "last_contact": 1,
+    "defender": 23,
+    "attacker": 12,
+    "blackheart": 23,
+    "magneto": 12
+   },
+   "consequence": null,
+   "knockdown": "sweep",
+   "pass": true,
+   "on_frame": true,
+   "test": "def blackheart: pb vs tjf",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "magneto",
+   "assist": "psylocke",
+   "defender": "blackheart",
+   "a": "bait",
+   "d": "sg",
+   "tr": false,
+   "explorer": {
+    "side": "N",
+    "short": "—",
+    "title": "Nothing happens",
+    "ev": {
+     "k": "none"
+    }
+   },
+   "events": [],
+   "damage": {
+    "blackheart": 0,
+    "magneto": 0,
+    "psylocke": 0
+   },
+   "adv": null,
+   "free": null,
+   "consequence": null,
+   "knockdown": "sweep",
+   "pass": true,
+   "on_frame": null,
+   "test": "def blackheart: sg vs bait",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "magneto",
+   "assist": "psylocke",
+   "defender": "blackheart",
+   "a": "late",
+   "d": "sg",
+   "tr": false,
+   "explorer": {
+    "side": "M",
+    "short": "hit",
+    "title": "The low hits a standing guard",
+    "ev": {
+     "k": "hitR",
+     "at": 6,
+     "how": "lo",
+     "by": "att",
+     "why": "measured: blackheart is free 1 frames first after the last contact (frame 6: blackheart free on 28, magneto on 29)"
+    }
+   },
+   "events": [
+    [
+     6,
+     "def_dmg"
+    ],
+    [
+     6,
+     "def_hit"
+    ],
+    [
+     6,
+     "def_stun"
+    ]
+   ],
+   "damage": {
+    "blackheart": 3,
+    "magneto": 0,
+    "psylocke": 0
+   },
+   "adv": -1,
+   "free": {
+    "last_contact": 6,
+    "defender": 28,
+    "attacker": 29,
+    "blackheart": 28,
+    "magneto": 29
+   },
+   "consequence": null,
+   "knockdown": "sweep",
+   "pass": true,
+   "on_frame": true,
+   "test": "def blackheart: sg vs late",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "magneto",
+   "assist": "psylocke",
+   "defender": "blackheart",
+   "a": "meaty",
+   "d": "sg",
+   "tr": false,
+   "explorer": {
+    "side": "M",
+    "short": "hit",
+    "title": "The low hits a standing guard",
+    "ev": {
+     "k": "hitR",
+     "at": 1,
+     "how": "lo",
+     "by": "att",
+     "why": "measured: blackheart is free 1 frames first after the last contact (frame 1: blackheart free on 23, magneto on 24)"
+    }
+   },
+   "events": [
+    [
+     1,
+     "def_dmg"
+    ],
+    [
+     1,
+     "def_hit"
+    ],
+    [
+     1,
+     "def_stun"
+    ]
+   ],
+   "damage": {
+    "blackheart": 3,
+    "magneto": 0,
+    "psylocke": 0
+   },
+   "adv": -1,
+   "free": {
+    "last_contact": 1,
+    "defender": 23,
+    "attacker": 24,
+    "blackheart": 23,
+    "magneto": 24
+   },
+   "consequence": null,
+   "knockdown": "sweep",
+   "pass": true,
+   "on_frame": true,
+   "test": "def blackheart: sg vs meaty",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "magneto",
+   "assist": "psylocke",
+   "defender": "blackheart",
+   "a": "shk",
+   "d": "sg",
+   "tr": false,
+   "explorer": {
+    "side": "N",
+    "short": "block",
+    "title": "Blocked standing: Magneto -9, out of reach",
+    "ev": {
+     "k": "blk",
+     "at": 1,
+     "from": 1,
+     "crouch": false,
+     "by": "att",
+     "why": "Blackheart is ahead, but Magneto is about 217–255 units away: nothing of Blackheart's reaches him before he is free, and a walk-up throw comes long after (measured with Magneto against Ryu)."
+    }
+   },
+   "events": [
+    [
+     1,
+     "def_block"
+    ]
+   ],
+   "damage": {
+    "blackheart": 0,
+    "magneto": 0,
+    "psylocke": 0
+   },
+   "adv": -10,
+   "free": {
+    "last_contact": 1,
+    "defender": 41,
+    "attacker": 51,
+    "blackheart": 41,
+    "magneto": 51
+   },
+   "consequence": null,
+   "knockdown": "sweep",
+   "pass": true,
+   "on_frame": true,
+   "test": "def blackheart: sg vs shk",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "magneto",
+   "assist": "psylocke",
+   "defender": "blackheart",
+   "a": "slp",
+   "d": "sg",
+   "tr": false,
+   "explorer": {
+    "side": "N",
+    "short": "blocked",
+    "title": "Blocked standing: +2, then low",
+    "ev": {
+     "k": "blk",
+     "at": 1,
+     "from": 1,
+     "crouch": false,
+     "by": "att",
+     "then": 21,
+     "why": "measured: magneto is free 1 frames first (frame 21), but can't use it: tried cr.LK, cr.LK (walked in), s.LP, s.LP (walked in), cr.LP, cr.LP (walked in), s.HP, s.HP (walked in), s.HK, s.HK (walked in), cr.HP, cr.HP (walked in) from frame 17, due by frame None: cr.LK: missed"
+    }
+   },
+   "matrix": {
+    "side": "M",
+    "ev": {
+     "k": "blk",
+     "at": 1,
+     "from": 1,
+     "crouch": false,
+     "by": "att",
+     "then": 21
+    }
+   },
+   "events": [
+    [
+     1,
+     "def_block"
+    ]
+   ],
+   "damage": {
+    "blackheart": 0,
+    "magneto": 0,
+    "psylocke": 0
+   },
+   "adv": 1,
+   "free": {
+    "last_contact": 1,
+    "defender": 22,
+    "attacker": 21,
+    "blackheart": 22,
+    "magneto": 21
+   },
+   "adv_first": 1,
+   "free_first": {
+    "last_contact": 1,
+    "defender": 22,
+    "attacker": 21,
+    "blackheart": 22,
+    "magneto": 21
+   },
+   "adv_first_after": "the first exchange",
+   "adv_after": "the follow-up",
+   "consequence": {
+    "gainer": "magneto",
+    "from": 17,
+    "hit": null,
+    "damage": 0,
+    "move": "cr.LK",
+    "probe": true,
+    "why_not": "cr.LK: missed",
+    "tried": [
+     "cr.LK",
+     "cr.LK (walked in)",
+     "s.LP",
+     "s.LP (walked in)",
+     "cr.LP",
+     "cr.LP (walked in)",
+     "s.HP",
+     "s.HP (walked in)",
+     "s.HK",
+     "s.HK (walked in)",
+     "cr.HP",
+     "cr.HP (walked in)"
+    ],
+    "by": null
+   },
+   "knockdown": "sweep",
+   "pass": true,
+   "on_frame": true,
+   "test": "def blackheart: sg vs slp",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "magneto",
+   "assist": "psylocke",
+   "defender": "blackheart",
+   "a": "thr1",
+   "d": "sg",
+   "tr": false,
+   "explorer": {
+    "side": "N",
+    "short": "block",
+    "title": "No throw yet: s.HP is blocked",
+    "ev": {
+     "k": "blk",
+     "at": 6,
+     "from": 2,
+     "crouch": false,
+     "by": "att",
+     "why": "Blackheart is ahead, but Magneto is about 217–255 units away: nothing of Blackheart's reaches him before he is free, and a walk-up throw comes long after (measured with Magneto against Ryu)."
+    }
+   },
+   "events": [
+    [
+     6,
+     "def_block"
+    ]
+   ],
+   "damage": {
+    "blackheart": 0,
+    "magneto": 0,
+    "psylocke": 0
+   },
+   "adv": -10,
+   "free": {
+    "last_contact": 6,
+    "defender": 34,
+    "attacker": 44,
+    "blackheart": 34,
+    "magneto": 44
+   },
+   "consequence": null,
+   "knockdown": "sweep",
+   "pass": true,
+   "on_frame": true,
+   "test": "def blackheart: sg vs thr1",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "magneto",
+   "assist": "psylocke",
+   "defender": "blackheart",
+   "a": "thr4",
+   "d": "sg",
+   "tr": false,
+   "explorer": {
+    "side": "M",
+    "short": "thrown",
+    "title": "Thrown on frame 4",
+    "ev": {
+     "k": "thrR",
+     "at": 4
+    }
+   },
+   "events": [
+    [
+     4,
+     "def_thrown"
+    ],
+    [
+     56,
+     "def_dmg"
+    ],
+    [
+     56,
+     "def_hit"
+    ],
+    [
+     56,
+     "def_stun"
+    ]
+   ],
+   "damage": {
+    "blackheart": 7,
+    "magneto": 0,
+    "psylocke": 0
+   },
+   "adv": 40,
+   "free": {
+    "last_contact": 56,
+    "defender": 118,
+    "attacker": 78,
+    "blackheart": 118,
+    "magneto": 78
+   },
+   "consequence": null,
+   "knockdown": "sweep",
+   "pass": true,
+   "on_frame": true,
+   "test": "def blackheart: sg vs thr4",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "magneto",
+   "assist": "psylocke",
+   "defender": "blackheart",
+   "a": "tjf",
+   "d": "sg",
+   "tr": false,
+   "explorer": {
+    "side": "N",
+    "short": "blocked",
+    "title": "Blocked high; Magneto lands first and goes low",
+    "ev": {
+     "k": "blk",
+     "at": 1,
+     "from": 1,
+     "crouch": false,
+     "by": "att",
+     "then": 15,
+     "why": "measured: magneto is free 10 frames first (frame 12), but can't use it: tried cr.LK, cr.LK (walked in), s.LP, s.LP (walked in), cr.LP, cr.LP (walked in), s.HP, s.HP (walked in), s.HK, s.HK (walked in), cr.HP, cr.HP (walked in) from frame 11, due by frame None: cr.LK: missed"
+    }
+   },
+   "matrix": {
+    "side": "M",
+    "ev": {
+     "k": "blk",
+     "at": 1,
+     "from": 1,
+     "crouch": false,
+     "by": "att",
+     "then": 15
+    }
+   },
+   "events": [
+    [
+     1,
+     "def_block"
+    ]
+   ],
+   "damage": {
+    "blackheart": 0,
+    "magneto": 0,
+    "psylocke": 0
+   },
+   "adv": 10,
+   "free": {
+    "last_contact": 1,
+    "defender": 22,
+    "attacker": 12,
+    "blackheart": 22,
+    "magneto": 12
+   },
+   "adv_first": 10,
+   "free_first": {
+    "last_contact": 1,
+    "defender": 22,
+    "attacker": 12,
+    "blackheart": 22,
+    "magneto": 12
+   },
+   "adv_first_after": "the first exchange",
+   "adv_after": "the follow-up",
+   "consequence": {
+    "gainer": "magneto",
+    "from": 11,
+    "hit": null,
+    "damage": 0,
+    "move": "cr.LK",
+    "probe": true,
+    "why_not": "cr.LK: missed",
+    "tried": [
+     "cr.LK",
+     "cr.LK (walked in)",
+     "s.LP",
+     "s.LP (walked in)",
+     "cr.LP",
+     "cr.LP (walked in)",
+     "s.HP",
+     "s.HP (walked in)",
+     "s.HK",
+     "s.HK (walked in)",
+     "cr.HP",
+     "cr.HP (walked in)"
+    ],
+    "by": null
+   },
+   "knockdown": "sweep",
+   "pass": true,
+   "on_frame": true,
+   "test": "def blackheart: sg vs tjf",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "magneto",
+   "assist": "psylocke",
+   "defender": "blackheart",
+   "a": "bait",
+   "d": "srk",
+   "tr": false,
+   "explorer": {
+    "side": "N",
+    "short": "—",
+    "title": "Nothing happens",
+    "ev": {
+     "k": "none"
+    }
+   },
+   "events": [],
+   "damage": {
+    "blackheart": 0,
+    "magneto": 0,
+    "psylocke": 0
+   },
+   "adv": null,
+   "free": null,
+   "consequence": null,
+   "knockdown": "sweep",
+   "pass": true,
+   "on_frame": null,
+   "test": "def blackheart: srk vs bait",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "magneto",
+   "assist": "psylocke",
+   "defender": "blackheart",
+   "a": "late",
+   "d": "srk",
+   "tr": false,
+   "explorer": {
+    "side": "M",
+    "short": "hit",
+    "title": "No reversal: the low hits",
+    "ev": {
+     "k": "hitR",
+     "at": 6,
+     "how": "cr",
+     "by": "att",
+     "why": "measured: blackheart is free 1 frames first after the last contact (frame 6: blackheart free on 28, magneto on 29)"
+    }
+   },
+   "events": [
+    [
+     6,
+     "def_dmg"
+    ],
+    [
+     6,
+     "def_hit"
+    ],
+    [
+     6,
+     "def_stun"
+    ]
+   ],
+   "damage": {
+    "blackheart": 3,
+    "magneto": 0,
+    "psylocke": 0
+   },
+   "adv": -1,
+   "free": {
+    "last_contact": 6,
+    "defender": 28,
+    "attacker": 29,
+    "blackheart": 28,
+    "magneto": 29
+   },
+   "consequence": null,
+   "knockdown": "sweep",
+   "pass": true,
+   "on_frame": true,
+   "test": "def blackheart: srk vs late",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "magneto",
+   "assist": "psylocke",
+   "defender": "blackheart",
+   "a": "meaty",
+   "d": "srk",
+   "tr": false,
+   "explorer": {
+    "side": "M",
+    "short": "hit",
+    "title": "No reversal: the low hits",
+    "ev": {
+     "k": "hitR",
+     "at": 1,
+     "how": "cr",
+     "by": "att",
+     "why": "measured: blackheart is free 1 frames first after the last contact (frame 1: blackheart free on 23, magneto on 24)"
+    }
+   },
+   "events": [
+    [
+     1,
+     "def_dmg"
+    ],
+    [
+     1,
+     "def_hit"
+    ],
+    [
+     1,
+     "def_stun"
+    ]
+   ],
+   "damage": {
+    "blackheart": 3,
+    "magneto": 0,
+    "psylocke": 0
+   },
+   "adv": -1,
+   "free": {
+    "last_contact": 1,
+    "defender": 23,
+    "attacker": 24,
+    "blackheart": 23,
+    "magneto": 24
+   },
+   "consequence": null,
+   "knockdown": "sweep",
+   "pass": true,
+   "on_frame": true,
+   "test": "def blackheart: srk vs meaty",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "magneto",
+   "assist": "psylocke",
+   "defender": "blackheart",
+   "a": "shk",
+   "d": "srk",
+   "tr": false,
+   "explorer": {
+    "side": "M",
+    "short": "hit",
+    "title": "No reversal: the s.HK hits",
+    "ev": {
+     "k": "hitR",
+     "at": 1,
+     "how": "cr",
+     "by": "att"
+    }
+   },
+   "events": [
+    [
+     1,
+     "def_dmg"
+    ],
+    [
+     1,
+     "def_hit"
+    ],
+    [
+     1,
+     "def_stun"
+    ],
+    [
+     48,
+     "def_airborne"
+    ]
+   ],
+   "damage": {
+    "blackheart": 10,
+    "magneto": 0,
+    "psylocke": 0
+   },
+   "adv": 6,
+   "free": {
+    "last_contact": 13,
+    "defender": 57,
+    "attacker": 51,
+    "blackheart": 57,
+    "magneto": 51
+   },
+   "consequence": null,
+   "knockdown": "sweep",
+   "pass": true,
+   "on_frame": true,
+   "test": "def blackheart: srk vs shk",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "magneto",
+   "assist": "psylocke",
+   "defender": "blackheart",
+   "a": "slp",
+   "d": "srk",
+   "tr": false,
+   "explorer": {
+    "side": "N",
+    "short": "whiffs",
+    "title": "No reversal, but the s.LP passes over",
+    "ev": {
+     "k": "none"
+    }
+   },
+   "events": [],
+   "damage": {
+    "blackheart": 0,
+    "magneto": 0,
+    "psylocke": 0
+   },
+   "adv": null,
+   "free": null,
+   "consequence": null,
+   "knockdown": "sweep",
+   "pass": true,
+   "on_frame": null,
+   "test": "def blackheart: srk vs slp",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "magneto",
+   "assist": "psylocke",
+   "defender": "blackheart",
+   "a": "thr1",
+   "d": "srk",
+   "tr": false,
+   "explorer": {
+    "side": "M",
+    "short": "hit",
+    "title": "No reversal: the s.HP hits",
+    "ev": {
+     "k": "hitR",
+     "at": 6,
+     "how": "cr",
+     "by": "att"
+    }
+   },
+   "events": [
+    [
+     6,
+     "def_dmg"
+    ],
+    [
+     6,
+     "def_hit"
+    ],
+    [
+     6,
+     "def_stun"
+    ],
+    [
+     44,
+     "def_airborne"
+    ]
+   ],
+   "damage": {
+    "blackheart": 11,
+    "magneto": 0,
+    "psylocke": 0
+   },
+   "adv": 15,
+   "free": {
+    "last_contact": 6,
+    "defender": 59,
+    "attacker": 44,
+    "blackheart": 59,
+    "magneto": 44
+   },
+   "consequence": null,
+   "knockdown": "sweep",
+   "pass": true,
+   "on_frame": true,
+   "test": "def blackheart: srk vs thr1",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "magneto",
+   "assist": "psylocke",
+   "defender": "blackheart",
+   "a": "thr4",
+   "d": "srk",
+   "tr": false,
+   "explorer": {
+    "side": "M",
+    "short": "thrown",
+    "title": "No reversal: thrown on frame 4",
+    "ev": {
+     "k": "thrR",
+     "at": 4
+    }
+   },
+   "events": [
+    [
+     4,
+     "def_thrown"
+    ],
+    [
+     56,
+     "def_dmg"
+    ],
+    [
+     56,
+     "def_hit"
+    ],
+    [
+     56,
+     "def_stun"
+    ]
+   ],
+   "damage": {
+    "blackheart": 7,
+    "magneto": 0,
+    "psylocke": 0
+   },
+   "adv": 40,
+   "free": {
+    "last_contact": 56,
+    "defender": 118,
+    "attacker": 78,
+    "blackheart": 118,
+    "magneto": 78
+   },
+   "consequence": null,
+   "knockdown": "sweep",
+   "pass": true,
+   "on_frame": true,
+   "test": "def blackheart: srk vs thr4",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "magneto",
+   "assist": "psylocke",
+   "defender": "blackheart",
+   "a": "tjf",
+   "d": "srk",
+   "tr": false,
+   "explorer": {
+    "side": "M",
+    "short": "hit",
+    "title": "No reversal: the jump-in hits",
+    "ev": {
+     "k": "hitR",
+     "at": 1,
+     "how": "cr",
+     "by": "att"
+    }
+   },
+   "events": [
+    [
+     1,
+     "def_dmg"
+    ],
+    [
+     1,
+     "def_hit"
+    ],
+    [
+     1,
+     "def_stun"
+    ]
+   ],
+   "damage": {
+    "blackheart": 3,
+    "magneto": 0,
+    "psylocke": 0
+   },
+   "adv": 11,
+   "free": {
+    "last_contact": 1,
+    "defender": 23,
+    "attacker": 12,
+    "blackheart": 23,
+    "magneto": 12
+   },
+   "consequence": null,
+   "knockdown": "sweep",
+   "pass": true,
+   "on_frame": true,
+   "test": "def blackheart: srk vs tjf",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "magneto",
+   "assist": "psylocke",
+   "defender": "blackheart",
+   "a": "bait",
+   "d": "tech",
+   "tr": false,
+   "explorer": {
+    "side": "N",
+    "short": "block",
+    "title": "s.HP blocked: Blackheart -27, out of reach",
+    "ev": {
+     "k": "none",
+     "why": "measured: blackheart is free 10 frames first after the last contact (frame 42: blackheart free on 61, magneto on 71)"
+    }
+   },
+   "events": [
+    [
+     5,
+     "def_attacks"
+    ],
+    [
+     42,
+     "att_block"
+    ]
+   ],
+   "damage": {
+    "blackheart": 0,
+    "magneto": 0,
+    "psylocke": 0
+   },
+   "adv": -10,
+   "free": {
+    "last_contact": 42,
+    "defender": 61,
+    "attacker": 71,
+    "blackheart": 61,
+    "magneto": 71
+   },
+   "consequence": null,
+   "knockdown": "sweep",
+   "pass": true,
+   "on_frame": null,
+   "test": "def blackheart: tech vs bait",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "magneto",
+   "assist": "psylocke",
+   "defender": "blackheart",
+   "a": "late",
+   "d": "tech",
+   "tr": false,
+   "explorer": {
+    "side": "R",
+    "short": "throws",
+    "title": "Magneto stands inside Blackheart's throw reach: thrown on frame 5",
+    "ev": {
+     "k": "thrM",
+     "at": 5
+    }
+   },
+   "events": [
+    [
+     5,
+     "att_thrown"
+    ],
+    [
+     130,
+     "att_hit"
+    ]
+   ],
+   "damage": {
+    "blackheart": 0,
+    "magneto": 17,
+    "psylocke": 0
+   },
+   "adv": null,
+   "free": {
+    "last_contact": 130,
+    "defender": null,
+    "attacker": null,
+    "blackheart": null,
+    "magneto": null
+   },
+   "consequence": null,
+   "knockdown": "sweep",
+   "pass": true,
+   "on_frame": true,
+   "test": "def blackheart: tech vs late",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "magneto",
+   "assist": "psylocke",
+   "defender": "blackheart",
+   "a": "meaty",
+   "d": "tech",
+   "tr": false,
+   "explorer": {
+    "side": "M",
+    "short": "hit",
+    "title": "Holding → is no guard",
+    "ev": {
+     "k": "hitR",
+     "at": 1,
+     "how": "lo",
+     "by": "att",
+     "why": "measured: blackheart is free 1 frames first after the last contact (frame 1: blackheart free on 23, magneto on 24)"
+    }
+   },
+   "events": [
+    [
+     1,
+     "def_dmg"
+    ],
+    [
+     1,
+     "def_hit"
+    ],
+    [
+     1,
+     "def_stun"
+    ]
+   ],
+   "events_after": [
+    [
+     25,
+     "def_attacks"
+    ]
+   ],
+   "damage": {
+    "blackheart": 3,
+    "magneto": 0,
+    "psylocke": 0
+   },
+   "adv": -1,
+   "free": {
+    "last_contact": 1,
+    "defender": 23,
+    "attacker": 24,
+    "blackheart": 23,
+    "magneto": 24
+   },
+   "consequence": null,
+   "knockdown": "sweep",
+   "pass": true,
+   "on_frame": true,
+   "test": "def blackheart: tech vs meaty",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "magneto",
+   "assist": "psylocke",
+   "defender": "blackheart",
+   "a": "shk",
+   "d": "tech",
+   "tr": false,
+   "explorer": {
+    "side": "M",
+    "short": "hit",
+    "title": "Holding → is no guard",
+    "ev": {
+     "k": "hitR",
+     "at": 1,
+     "how": "hi",
+     "by": "att"
+    }
+   },
+   "events": [
+    [
+     1,
+     "def_dmg"
+    ],
+    [
+     1,
+     "def_hit"
+    ],
+    [
+     1,
+     "def_stun"
+    ],
+    [
+     48,
+     "def_airborne"
+    ]
+   ],
+   "damage": {
+    "blackheart": 10,
+    "magneto": 0,
+    "psylocke": 0
+   },
+   "adv": 6,
+   "free": {
+    "last_contact": 13,
+    "defender": 57,
+    "attacker": 51,
+    "blackheart": 57,
+    "magneto": 51
+   },
+   "consequence": null,
+   "knockdown": "sweep",
+   "pass": true,
+   "on_frame": true,
+   "test": "def blackheart: tech vs shk",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "magneto",
+   "assist": "psylocke",
+   "defender": "blackheart",
+   "a": "slp",
+   "d": "tech",
+   "tr": false,
+   "explorer": {
+    "side": "M",
+    "short": "hit",
+    "title": "Holding → is no guard",
+    "ev": {
+     "k": "hitR",
+     "at": 1,
+     "how": "hi",
+     "by": "att"
+    }
+   },
+   "events": [
+    [
+     1,
+     "def_dmg"
+    ],
+    [
+     1,
+     "def_hit"
+    ],
+    [
+     1,
+     "def_stun"
+    ]
+   ],
+   "events_after": [
+    [
+     25,
+     "def_attacks"
+    ]
+   ],
+   "damage": {
+    "blackheart": 3,
+    "magneto": 0,
+    "psylocke": 0
+   },
+   "adv": 2,
+   "free": {
+    "last_contact": 1,
+    "defender": 23,
+    "attacker": 21,
+    "blackheart": 23,
+    "magneto": 21
+   },
+   "consequence": null,
+   "knockdown": "sweep",
+   "pass": true,
+   "on_frame": true,
+   "test": "def blackheart: tech vs slp",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "magneto",
+   "assist": "psylocke",
+   "defender": "blackheart",
+   "a": "thr1",
+   "d": "tech",
+   "tr": false,
+   "explorer": {
+    "side": "R",
+    "short": "throws",
+    "title": "Blackheart's throw beats the s.HP",
+    "ev": {
+     "k": "thrM",
+     "at": 5
+    }
+   },
+   "events": [
+    [
+     5,
+     "att_thrown"
+    ],
+    [
+     130,
+     "att_hit"
+    ]
+   ],
+   "damage": {
+    "blackheart": 0,
+    "magneto": 17,
+    "psylocke": 0
+   },
+   "adv": null,
+   "free": {
+    "last_contact": 130,
+    "defender": null,
+    "attacker": null,
+    "blackheart": null,
+    "magneto": null
+   },
+   "consequence": null,
+   "knockdown": "sweep",
+   "pass": true,
+   "on_frame": true,
+   "test": "def blackheart: tech vs thr1",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "magneto",
+   "assist": "psylocke",
+   "defender": "blackheart",
+   "a": "thr4",
+   "d": "tech",
+   "tr": false,
+   "explorer": {
+    "side": "N",
+    "short": "tech",
+    "title": "Throw broken: both knocked apart",
+    "ev": {
+     "k": "tech",
+     "at": 27,
+     "grab": 4,
+     "why": "measured: magneto is free 19 frames first after the last contact (frame 4: blackheart free on 46, magneto on 27)"
+    }
+   },
+   "events": [
+    [
+     4,
+     "def_thrown"
+    ],
+    [
+     27,
+     "def_airborne"
+    ],
+    [
+     27,
+     "tech"
+    ]
+   ],
+   "damage": {
+    "blackheart": 0,
+    "magneto": 0,
+    "psylocke": 0
+   },
+   "adv": 19,
+   "free": {
+    "last_contact": 4,
+    "defender": 46,
+    "attacker": 27,
+    "blackheart": 46,
+    "magneto": 27
+   },
+   "consequence": null,
+   "knockdown": "sweep",
+   "pass": true,
+   "on_frame": true,
+   "test": "def blackheart: tech vs thr4",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "magneto",
+   "assist": "psylocke",
+   "defender": "blackheart",
+   "a": "tjf",
+   "d": "tech",
+   "tr": false,
+   "explorer": {
+    "side": "M",
+    "short": "hit",
+    "title": "Holding → is no guard",
+    "ev": {
+     "k": "hitR",
+     "at": 1,
+     "how": "hi",
+     "by": "att"
+    }
+   },
+   "events": [
+    [
+     1,
+     "def_dmg"
+    ],
+    [
+     1,
+     "def_hit"
+    ],
+    [
+     1,
+     "def_stun"
+    ]
+   ],
+   "events_after": [
+    [
+     25,
+     "def_attacks"
+    ]
+   ],
+   "damage": {
+    "blackheart": 3,
+    "magneto": 0,
+    "psylocke": 0
+   },
+   "adv": 11,
+   "free": {
+    "last_contact": 1,
+    "defender": 23,
+    "attacker": 12,
+    "blackheart": 23,
+    "magneto": 12
+   },
+   "consequence": null,
+   "knockdown": "sweep",
+   "pass": true,
+   "on_frame": true,
+   "test": "def blackheart: tech vs tjf",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "magneto",
+   "assist": "psylocke",
+   "defender": "blackheart",
+   "a": "bait",
+   "d": "ub",
+   "tr": false,
+   "explorer": {
+    "side": "N",
+    "short": "—",
+    "title": "Blackheart jumps out; neutral",
+    "ev": {
+     "k": "esc"
+    }
+   },
+   "events": [
+    [
+     4,
+     "def_airborne"
+    ]
+   ],
+   "damage": {
+    "blackheart": 0,
+    "magneto": 0,
+    "psylocke": 0
+   },
+   "adv": null,
+   "free": null,
+   "consequence": null,
+   "knockdown": "sweep",
+   "pass": true,
+   "on_frame": null,
+   "test": "def blackheart: ub vs bait",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "magneto",
+   "assist": "psylocke",
+   "defender": "blackheart",
+   "a": "late",
+   "d": "ub",
+   "tr": false,
+   "explorer": {
+    "side": "N",
+    "short": "escapes",
+    "title": "The cr.LK passes under the jump",
+    "ev": {
+     "k": "esc"
+    }
+   },
+   "events": [
+    [
+     4,
+     "def_airborne"
+    ]
+   ],
+   "damage": {
+    "blackheart": 0,
+    "magneto": 0,
+    "psylocke": 0
+   },
+   "adv": null,
+   "free": null,
+   "consequence": null,
+   "knockdown": "sweep",
+   "pass": true,
+   "on_frame": null,
+   "test": "def blackheart: ub vs late",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "magneto",
+   "assist": "psylocke",
+   "defender": "blackheart",
+   "a": "meaty",
+   "d": "ub",
+   "tr": false,
+   "explorer": {
+    "side": "M",
+    "short": "hit",
+    "title": "Guards standing: the low hits",
+    "ev": {
+     "k": "hitR",
+     "at": 1,
+     "how": "lo",
+     "by": "att"
+    }
+   },
+   "events": [
+    [
+     1,
+     "def_dmg"
+    ],
+    [
+     1,
+     "def_hit"
+    ],
+    [
+     1,
+     "def_stun"
+    ],
+    [
+     26,
+     "def_airborne"
+    ]
+   ],
+   "damage": {
+    "blackheart": 3,
+    "magneto": 0,
+    "psylocke": 0
+   },
+   "adv": 2,
+   "free": {
+    "last_contact": 1,
+    "defender": 26,
+    "attacker": 24,
+    "blackheart": 26,
+    "magneto": 24
+   },
+   "consequence": null,
+   "knockdown": "sweep",
+   "pass": true,
+   "on_frame": true,
+   "test": "def blackheart: ub vs meaty",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "magneto",
+   "assist": "psylocke",
+   "defender": "blackheart",
+   "a": "shk",
+   "d": "ub",
+   "tr": false,
+   "explorer": {
+    "side": "N",
+    "short": "block",
+    "title": "Guards standing: blocks the s.HK, Magneto -9, out of reach",
+    "ev": {
+     "k": "blk",
+     "at": 1,
+     "from": -5,
+     "crouch": false,
+     "by": "att",
+     "why": "Blackheart is ahead, but Magneto is about 217–255 units away: nothing of Blackheart's reaches him before he is free, and a walk-up throw comes long after (measured with Magneto against Ryu)."
+    }
+   },
+   "events": [
+    [
+     1,
+     "def_block"
+    ],
+    [
+     42,
+     "def_airborne"
+    ]
+   ],
+   "damage": {
+    "blackheart": 0,
+    "magneto": 0,
+    "psylocke": 0
+   },
+   "adv": -10,
+   "free": {
+    "last_contact": 1,
+    "defender": 41,
+    "attacker": 51,
+    "blackheart": 41,
+    "magneto": 51
+   },
+   "consequence": null,
+   "knockdown": "sweep",
+   "pass": true,
+   "on_frame": true,
+   "test": "def blackheart: ub vs shk",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "magneto",
+   "assist": "psylocke",
+   "defender": "blackheart",
+   "a": "slp",
+   "d": "ub",
+   "tr": false,
+   "explorer": {
+    "side": "N",
+    "short": "blocked",
+    "title": "Guards standing; Magneto goes low before the jump",
+    "ev": {
+     "k": "blk",
+     "at": 1,
+     "from": -1,
+     "crouch": false,
+     "by": "att",
+     "then": 21,
+     "why": "measured: magneto is free 1 frames first (frame 21), but can't use it: tried cr.LK, cr.LK (walked in), s.LP, s.LP (walked in), cr.LP, cr.LP (walked in), s.HP, s.HP (walked in), s.HK, s.HK (walked in), cr.HP, cr.HP (walked in) from frame 17, due by frame None: cr.LK: missed"
+    }
+   },
+   "matrix": {
+    "side": "M",
+    "ev": {
+     "k": "blk",
+     "at": 1,
+     "from": -1,
+     "crouch": false,
+     "by": "att",
+     "then": 21
+    }
+   },
+   "events": [
+    [
+     1,
+     "def_block"
+    ]
+   ],
+   "events_after": [
+    [
+     23,
+     "def_airborne"
+    ]
+   ],
+   "damage": {
+    "blackheart": 0,
+    "magneto": 0,
+    "psylocke": 0
+   },
+   "adv": 1,
+   "free": {
+    "last_contact": 1,
+    "defender": 22,
+    "attacker": 21,
+    "blackheart": 22,
+    "magneto": 21
+   },
+   "adv_first": 1,
+   "free_first": {
+    "last_contact": 1,
+    "defender": 22,
+    "attacker": 21,
+    "blackheart": 22,
+    "magneto": 21
+   },
+   "adv_first_after": "the first exchange",
+   "adv_after": "the follow-up",
+   "consequence": {
+    "gainer": "magneto",
+    "from": 17,
+    "hit": null,
+    "damage": 0,
+    "move": "cr.LK",
+    "probe": true,
+    "why_not": "cr.LK: missed",
+    "tried": [
+     "cr.LK",
+     "cr.LK (walked in)",
+     "s.LP",
+     "s.LP (walked in)",
+     "cr.LP",
+     "cr.LP (walked in)",
+     "s.HP",
+     "s.HP (walked in)",
+     "s.HK",
+     "s.HK (walked in)",
+     "cr.HP",
+     "cr.HP (walked in)"
+    ],
+    "by": null
+   },
+   "knockdown": "sweep",
+   "pass": true,
+   "on_frame": true,
+   "test": "def blackheart: ub vs slp",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "magneto",
+   "assist": "psylocke",
+   "defender": "blackheart",
+   "a": "thr1",
+   "d": "ub",
+   "tr": false,
+   "explorer": {
+    "side": "N",
+    "short": "block",
+    "title": "Guards standing before the jump leaves",
+    "ev": {
+     "k": "blk",
+     "at": 6,
+     "from": 2,
+     "crouch": false,
+     "by": "att",
+     "why": "Blackheart is ahead, but Magneto is about 217–255 units away: nothing of Blackheart's reaches him before he is free, and a walk-up throw comes long after (measured with Magneto against Ryu)."
+    }
+   },
+   "events": [
+    [
+     6,
+     "def_block"
+    ],
+    [
+     35,
+     "def_airborne"
+    ]
+   ],
+   "damage": {
+    "blackheart": 0,
+    "magneto": 0,
+    "psylocke": 0
+   },
+   "adv": -10,
+   "free": {
+    "last_contact": 6,
+    "defender": 34,
+    "attacker": 44,
+    "blackheart": 34,
+    "magneto": 44
+   },
+   "consequence": null,
+   "knockdown": "sweep",
+   "pass": true,
+   "on_frame": true,
+   "test": "def blackheart: ub vs thr1",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "magneto",
+   "assist": "psylocke",
+   "defender": "blackheart",
+   "a": "thr4",
+   "d": "ub",
+   "tr": false,
+   "explorer": {
+    "side": "N",
+    "short": "block",
+    "title": "Jumps clear of the throw; air-guards the normal",
+    "ev": {
+     "k": "blk",
+     "at": 12,
+     "from": 4,
+     "crouch": false,
+     "by": "att",
+     "why": "Blackheart is ahead, but Magneto is about 217–255 units away: nothing of Blackheart's reaches him before he is free, and a walk-up throw comes long after (measured with Magneto against Ryu)."
+    }
+   },
+   "events": [
+    [
+     4,
+     "def_airborne"
+    ],
+    [
+     12,
+     "def_block"
+    ]
+   ],
+   "damage": {
+    "blackheart": 0,
+    "magneto": 0,
+    "psylocke": 0
+   },
+   "adv": -10,
+   "free": {
+    "last_contact": 12,
+    "defender": 40,
+    "attacker": 50,
+    "blackheart": 40,
+    "magneto": 50
+   },
+   "consequence": null,
+   "knockdown": "sweep",
+   "pass": true,
+   "on_frame": true,
+   "test": "def blackheart: ub vs thr4",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "magneto",
+   "assist": "psylocke",
+   "defender": "blackheart",
+   "a": "tjf",
+   "d": "ub",
+   "tr": false,
+   "explorer": {
+    "side": "N",
+    "short": "blocked",
+    "title": "Blocked high; Magneto lands first and goes low",
+    "ev": {
+     "k": "blk",
+     "at": 1,
+     "from": 1,
+     "crouch": false,
+     "by": "att",
+     "then": 15,
+     "why": "measured: magneto is free 10 frames first (frame 12), but can't use it: tried cr.LK, cr.LK (walked in), s.LP, s.LP (walked in), cr.LP, cr.LP (walked in), s.HP, s.HP (walked in), s.HK, s.HK (walked in), cr.HP, cr.HP (walked in) from frame 11, due by frame None: cr.LK: missed"
+    }
+   },
+   "matrix": {
+    "side": "M",
+    "ev": {
+     "k": "blk",
+     "at": 1,
+     "from": 1,
+     "crouch": false,
+     "by": "att",
+     "then": 15
+    }
+   },
+   "events": [
+    [
+     1,
+     "def_block"
+    ]
+   ],
+   "events_after": [
+    [
+     23,
+     "def_airborne"
+    ]
+   ],
+   "damage": {
+    "blackheart": 0,
+    "magneto": 0,
+    "psylocke": 0
+   },
+   "adv": 10,
+   "free": {
+    "last_contact": 1,
+    "defender": 22,
+    "attacker": 12,
+    "blackheart": 22,
+    "magneto": 12
+   },
+   "adv_first": 10,
+   "free_first": {
+    "last_contact": 1,
+    "defender": 22,
+    "attacker": 12,
+    "blackheart": 22,
+    "magneto": 12
+   },
+   "adv_first_after": "the first exchange",
+   "adv_after": "the follow-up",
+   "consequence": {
+    "gainer": "magneto",
+    "from": 11,
+    "hit": null,
+    "damage": 0,
+    "move": "cr.LK",
+    "probe": true,
+    "why_not": "cr.LK: missed",
+    "tried": [
+     "cr.LK",
+     "cr.LK (walked in)",
+     "s.LP",
+     "s.LP (walked in)",
+     "cr.LP",
+     "cr.LP (walked in)",
+     "s.HP",
+     "s.HP (walked in)",
+     "s.HK",
+     "s.HK (walked in)",
+     "cr.HP",
+     "cr.HP (walked in)"
+    ],
+    "by": null
+   },
+   "knockdown": "sweep",
+   "pass": true,
+   "on_frame": true,
+   "test": "def blackheart: ub vs tjf",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "magneto",
+   "assist": "psylocke",
+   "defender": "blackheart",
+   "a": "bait",
+   "d": "xg",
+   "tr": false,
+   "explorer": {
+    "side": "N",
+    "short": "—",
+    "title": "Nothing happens",
+    "ev": {
+     "k": "none"
+    }
+   },
+   "events": [],
+   "damage": {
+    "blackheart": 0,
+    "magneto": 0,
+    "psylocke": 0
+   },
+   "adv": null,
+   "free": null,
+   "consequence": null,
+   "knockdown": "sweep",
+   "pass": true,
+   "on_frame": null,
+   "test": "def blackheart: xg vs bait",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "magneto",
+   "assist": "psylocke",
+   "defender": "blackheart",
+   "a": "late",
+   "d": "xg",
+   "tr": false,
+   "explorer": {
+    "side": "M",
+    "short": "hit",
+    "title": "Holding toward Magneto is no guard",
+    "ev": {
+     "k": "hitR",
+     "at": 6,
+     "how": "lo",
+     "by": "att",
+     "why": "measured: blackheart is free 1 frames first after the last contact (frame 6: blackheart free on 28, magneto on 29)"
+    }
+   },
+   "events": [
+    [
+     6,
+     "def_dmg"
+    ],
+    [
+     6,
+     "def_hit"
+    ],
+    [
+     6,
+     "def_stun"
+    ]
+   ],
+   "damage": {
+    "blackheart": 3,
+    "magneto": 0,
+    "psylocke": 0
+   },
+   "adv": -1,
+   "free": {
+    "last_contact": 6,
+    "defender": 28,
+    "attacker": 29,
+    "blackheart": 28,
+    "magneto": 29
+   },
+   "consequence": null,
+   "knockdown": "sweep",
+   "pass": true,
+   "on_frame": true,
+   "test": "def blackheart: xg vs late",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "magneto",
+   "assist": "psylocke",
+   "defender": "blackheart",
+   "a": "meaty",
+   "d": "xg",
+   "tr": false,
+   "explorer": {
+    "side": "M",
+    "short": "hit",
+    "title": "Holding toward Magneto is no guard",
+    "ev": {
+     "k": "hitR",
+     "at": 1,
+     "how": "lo",
+     "by": "att",
+     "why": "measured: blackheart is free 1 frames first after the last contact (frame 1: blackheart free on 23, magneto on 24)"
+    }
+   },
+   "events": [
+    [
+     1,
+     "def_dmg"
+    ],
+    [
+     1,
+     "def_hit"
+    ],
+    [
+     1,
+     "def_stun"
+    ]
+   ],
+   "damage": {
+    "blackheart": 3,
+    "magneto": 0,
+    "psylocke": 0
+   },
+   "adv": -1,
+   "free": {
+    "last_contact": 1,
+    "defender": 23,
+    "attacker": 24,
+    "blackheart": 23,
+    "magneto": 24
+   },
+   "consequence": null,
+   "knockdown": "sweep",
+   "pass": true,
+   "on_frame": true,
+   "test": "def blackheart: xg vs meaty",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "magneto",
+   "assist": "psylocke",
+   "defender": "blackheart",
+   "a": "shk",
+   "d": "xg",
+   "tr": false,
+   "explorer": {
+    "side": "M",
+    "short": "hit",
+    "title": "Holding toward Magneto is no guard",
+    "ev": {
+     "k": "hitR",
+     "at": 1,
+     "how": "hi",
+     "by": "att"
+    }
+   },
+   "events": [
+    [
+     1,
+     "def_dmg"
+    ],
+    [
+     1,
+     "def_hit"
+    ],
+    [
+     1,
+     "def_stun"
+    ],
+    [
+     48,
+     "def_airborne"
+    ]
+   ],
+   "damage": {
+    "blackheart": 10,
+    "magneto": 0,
+    "psylocke": 0
+   },
+   "adv": 6,
+   "free": {
+    "last_contact": 13,
+    "defender": 57,
+    "attacker": 51,
+    "blackheart": 57,
+    "magneto": 51
+   },
+   "consequence": null,
+   "knockdown": "sweep",
+   "pass": true,
+   "on_frame": true,
+   "test": "def blackheart: xg vs shk",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "magneto",
+   "assist": "psylocke",
+   "defender": "blackheart",
+   "a": "slp",
+   "d": "xg",
+   "tr": false,
+   "explorer": {
+    "side": "M",
+    "short": "hit",
+    "title": "Holding toward Magneto is no guard",
+    "ev": {
+     "k": "hitR",
+     "at": 1,
+     "how": "hi",
+     "by": "att"
+    }
+   },
+   "events": [
+    [
+     1,
+     "def_dmg"
+    ],
+    [
+     1,
+     "def_hit"
+    ],
+    [
+     1,
+     "def_stun"
+    ]
+   ],
+   "damage": {
+    "blackheart": 3,
+    "magneto": 0,
+    "psylocke": 0
+   },
+   "adv": 2,
+   "free": {
+    "last_contact": 1,
+    "defender": 23,
+    "attacker": 21,
+    "blackheart": 23,
+    "magneto": 21
+   },
+   "consequence": null,
+   "knockdown": "sweep",
+   "pass": true,
+   "on_frame": true,
+   "test": "def blackheart: xg vs slp",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "magneto",
+   "assist": "psylocke",
+   "defender": "blackheart",
+   "a": "thr1",
+   "d": "xg",
+   "tr": false,
+   "explorer": {
+    "side": "M",
+    "short": "hit",
+    "title": "No throw yet: s.HP hits",
+    "ev": {
+     "k": "hitR",
+     "at": 6,
+     "how": "hi",
+     "by": "att"
+    }
+   },
+   "events": [
+    [
+     6,
+     "def_dmg"
+    ],
+    [
+     6,
+     "def_hit"
+    ],
+    [
+     6,
+     "def_stun"
+    ],
+    [
+     44,
+     "def_airborne"
+    ]
+   ],
+   "damage": {
+    "blackheart": 11,
+    "magneto": 0,
+    "psylocke": 0
+   },
+   "adv": 15,
+   "free": {
+    "last_contact": 6,
+    "defender": 59,
+    "attacker": 44,
+    "blackheart": 59,
+    "magneto": 44
+   },
+   "consequence": null,
+   "knockdown": "sweep",
+   "pass": true,
+   "on_frame": true,
+   "test": "def blackheart: xg vs thr1",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "magneto",
+   "assist": "psylocke",
+   "defender": "blackheart",
+   "a": "thr4",
+   "d": "xg",
+   "tr": false,
+   "explorer": {
+    "side": "M",
+    "short": "thrown",
+    "title": "Thrown on frame 4",
+    "ev": {
+     "k": "thrR",
+     "at": 4
+    }
+   },
+   "events": [
+    [
+     4,
+     "def_thrown"
+    ],
+    [
+     56,
+     "def_dmg"
+    ],
+    [
+     56,
+     "def_hit"
+    ],
+    [
+     56,
+     "def_stun"
+    ]
+   ],
+   "damage": {
+    "blackheart": 7,
+    "magneto": 0,
+    "psylocke": 0
+   },
+   "adv": 40,
+   "free": {
+    "last_contact": 56,
+    "defender": 118,
+    "attacker": 78,
+    "blackheart": 118,
+    "magneto": 78
+   },
+   "consequence": null,
+   "knockdown": "sweep",
+   "pass": true,
+   "on_frame": true,
+   "test": "def blackheart: xg vs thr4",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "magneto",
+   "assist": "psylocke",
+   "defender": "blackheart",
+   "a": "tjf",
+   "d": "xg",
+   "tr": false,
+   "explorer": {
+    "side": "M",
+    "short": "hit",
+    "title": "Holding toward Magneto is no guard",
+    "ev": {
+     "k": "hitR",
+     "at": 1,
+     "how": "hi",
+     "by": "att"
+    }
+   },
+   "events": [
+    [
+     1,
+     "def_dmg"
+    ],
+    [
+     1,
+     "def_hit"
+    ],
+    [
+     1,
+     "def_stun"
+    ]
+   ],
+   "damage": {
+    "blackheart": 3,
+    "magneto": 0,
+    "psylocke": 0
+   },
+   "adv": 11,
+   "free": {
+    "last_contact": 1,
+    "defender": 23,
+    "attacker": 12,
+    "blackheart": 23,
+    "magneto": 12
+   },
+   "consequence": null,
+   "knockdown": "sweep",
+   "pass": true,
+   "on_frame": true,
+   "test": "def blackheart: xg vs tjf",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "magneto",
+   "assist": "psylocke",
+   "defender": "blackheart",
+   "a": "bait",
+   "d": "srk",
+   "tr": true,
+   "explorer": {
+    "side": "N",
+    "short": "—",
+    "title": "Nothing happens",
+    "ev": {
+     "k": "none"
+    }
+   },
+   "events": [],
+   "damage": {
+    "blackheart": 0,
+    "magneto": 0,
+    "psylocke": 0
+   },
+   "adv": null,
+   "free": null,
+   "consequence": null,
+   "knockdown": "sweep",
+   "pass": true,
+   "on_frame": null,
+   "test": "def blackheart: srk vs bait (True Reversals)",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "magneto",
+   "assist": "psylocke",
+   "defender": "blackheart",
+   "a": "late",
+   "d": "srk",
+   "tr": true,
+   "explorer": {
+    "side": "M",
+    "short": "hit",
+    "title": "No invincible reversal: the low hits",
+    "ev": {
+     "k": "hitR",
+     "at": 6,
+     "how": "cr",
+     "by": "att",
+     "why": "measured: blackheart is free 1 frames first after the last contact (frame 6: blackheart free on 28, magneto on 29)"
+    }
+   },
+   "events": [
+    [
+     6,
+     "def_dmg"
+    ],
+    [
+     6,
+     "def_hit"
+    ],
+    [
+     6,
+     "def_stun"
+    ]
+   ],
+   "damage": {
+    "blackheart": 3,
+    "magneto": 0,
+    "psylocke": 0
+   },
+   "adv": -1,
+   "free": {
+    "last_contact": 6,
+    "defender": 28,
+    "attacker": 29,
+    "blackheart": 28,
+    "magneto": 29
+   },
+   "consequence": null,
+   "knockdown": "sweep",
+   "pass": true,
+   "on_frame": true,
+   "test": "def blackheart: srk vs late (True Reversals)",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "magneto",
+   "assist": "psylocke",
+   "defender": "blackheart",
+   "a": "meaty",
+   "d": "srk",
+   "tr": true,
+   "explorer": {
+    "side": "M",
+    "short": "hit",
+    "title": "No invincible reversal: the low hits",
+    "ev": {
+     "k": "hitR",
+     "at": 1,
+     "how": "cr",
+     "by": "att",
+     "why": "measured: blackheart is free 1 frames first after the last contact (frame 1: blackheart free on 23, magneto on 24)"
+    }
+   },
+   "events": [
+    [
+     1,
+     "def_dmg"
+    ],
+    [
+     1,
+     "def_hit"
+    ],
+    [
+     1,
+     "def_stun"
+    ]
+   ],
+   "damage": {
+    "blackheart": 3,
+    "magneto": 0,
+    "psylocke": 0
+   },
+   "adv": -1,
+   "free": {
+    "last_contact": 1,
+    "defender": 23,
+    "attacker": 24,
+    "blackheart": 23,
+    "magneto": 24
+   },
+   "consequence": null,
+   "knockdown": "sweep",
+   "pass": true,
+   "on_frame": true,
+   "test": "def blackheart: srk vs meaty (True Reversals)",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "magneto",
+   "assist": "psylocke",
+   "defender": "blackheart",
+   "a": "shk",
+   "d": "srk",
+   "tr": true,
+   "explorer": {
+    "side": "M",
+    "short": "hit",
+    "title": "No invincible reversal: the s.HK hits",
+    "ev": {
+     "k": "hitR",
+     "at": 1,
+     "how": "cr",
+     "by": "att"
+    }
+   },
+   "events": [
+    [
+     1,
+     "def_dmg"
+    ],
+    [
+     1,
+     "def_hit"
+    ],
+    [
+     1,
+     "def_stun"
+    ],
+    [
+     48,
+     "def_airborne"
+    ]
+   ],
+   "damage": {
+    "blackheart": 10,
+    "magneto": 0,
+    "psylocke": 0
+   },
+   "adv": 6,
+   "free": {
+    "last_contact": 13,
+    "defender": 57,
+    "attacker": 51,
+    "blackheart": 57,
+    "magneto": 51
+   },
+   "consequence": null,
+   "knockdown": "sweep",
+   "pass": true,
+   "on_frame": true,
+   "test": "def blackheart: srk vs shk (True Reversals)",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "magneto",
+   "assist": "psylocke",
+   "defender": "blackheart",
+   "a": "slp",
+   "d": "srk",
+   "tr": true,
+   "explorer": {
+    "side": "N",
+    "short": "whiffs",
+    "title": "No invincible reversal, but the s.LP passes over",
+    "ev": {
+     "k": "none"
+    }
+   },
+   "events": [],
+   "damage": {
+    "blackheart": 0,
+    "magneto": 0,
+    "psylocke": 0
+   },
+   "adv": null,
+   "free": null,
+   "consequence": null,
+   "knockdown": "sweep",
+   "pass": true,
+   "on_frame": null,
+   "test": "def blackheart: srk vs slp (True Reversals)",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "magneto",
+   "assist": "psylocke",
+   "defender": "blackheart",
+   "a": "thr1",
+   "d": "srk",
+   "tr": true,
+   "explorer": {
+    "side": "M",
+    "short": "hit",
+    "title": "No invincible reversal: the s.HP hits",
+    "ev": {
+     "k": "hitR",
+     "at": 6,
+     "how": "cr",
+     "by": "att"
+    }
+   },
+   "events": [
+    [
+     6,
+     "def_dmg"
+    ],
+    [
+     6,
+     "def_hit"
+    ],
+    [
+     6,
+     "def_stun"
+    ],
+    [
+     44,
+     "def_airborne"
+    ]
+   ],
+   "damage": {
+    "blackheart": 11,
+    "magneto": 0,
+    "psylocke": 0
+   },
+   "adv": 15,
+   "free": {
+    "last_contact": 6,
+    "defender": 59,
+    "attacker": 44,
+    "blackheart": 59,
+    "magneto": 44
+   },
+   "consequence": null,
+   "knockdown": "sweep",
+   "pass": true,
+   "on_frame": true,
+   "test": "def blackheart: srk vs thr1 (True Reversals)",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "magneto",
+   "assist": "psylocke",
+   "defender": "blackheart",
+   "a": "thr4",
+   "d": "srk",
+   "tr": true,
+   "explorer": {
+    "side": "M",
+    "short": "thrown",
+    "title": "No invincible reversal: thrown on frame 4",
+    "ev": {
+     "k": "thrR",
+     "at": 4
+    }
+   },
+   "events": [
+    [
+     4,
+     "def_thrown"
+    ],
+    [
+     56,
+     "def_dmg"
+    ],
+    [
+     56,
+     "def_hit"
+    ],
+    [
+     56,
+     "def_stun"
+    ]
+   ],
+   "damage": {
+    "blackheart": 7,
+    "magneto": 0,
+    "psylocke": 0
+   },
+   "adv": 40,
+   "free": {
+    "last_contact": 56,
+    "defender": 118,
+    "attacker": 78,
+    "blackheart": 118,
+    "magneto": 78
+   },
+   "consequence": null,
+   "trace": [
+    [
+     -1,
+     116.7,
+     1,
+     17,
+     0,
+     0,
+     0.0,
+     0.0,
+     1.0,
+     1.0,
+     64,
+     64,
+     80,
+     80,
+     0,
+     0,
+     4,
+     0,
+     -32672,
+     0
+    ],
+    [
+     0,
+     116.7,
+     1,
+     17,
+     0,
+     0,
+     0.0,
+     0.0,
+     1.0,
+     1.0,
+     64,
+     64,
+     80,
+     80,
+     0,
+     0,
+     4,
+     0,
+     -32672,
+     0
+    ],
+    [
+     1,
+     116.7,
+     1,
+     5,
+     0,
+     0,
+     0.0,
+     0.0,
+     1.0,
+     1.0,
+     64,
+     64,
+     80,
+     80,
+     240,
+     0,
+     3,
+     -128,
+     -32672,
+     0
+    ],
+    [
+     2,
+     116.7,
+     1,
+     5,
+     0,
+     0,
+     0.0,
+     0.0,
+     1.0,
+     1.0,
+     64,
+     64,
+     80,
+     80,
+     240,
+     0,
+     2,
+     -128,
+     -32672,
+     0
+    ],
+    [
+     3,
+     116.7,
+     1,
+     5,
+     0,
+     0,
+     0.0,
+     0.0,
+     1.0,
+     1.0,
+     64,
+     64,
+     80,
+     80,
+     240,
+     0,
+     1,
+     -128,
+     -32672,
+     0
+    ],
+    [
+     4,
+     100.0,
+     30,
+     31,
+     1,
+     2,
+     0.0,
+     66.4,
+     1.0,
+     1.0,
+     64,
+     64,
+     80,
+     80,
+     0,
+     -32624,
+     0,
+     0,
+     0,
+     0
+    ]
+   ],
+   "knockdown": "sweep",
+   "pass": true,
+   "on_frame": true,
+   "test": "def blackheart: srk vs thr4 (True Reversals)",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "magneto",
+   "assist": "psylocke",
+   "defender": "blackheart",
+   "a": "tjf",
+   "d": "srk",
+   "tr": true,
+   "explorer": {
+    "side": "M",
+    "short": "hit",
+    "title": "No invincible reversal: the jump-in hits",
+    "ev": {
+     "k": "hitR",
+     "at": 1,
+     "how": "cr",
+     "by": "att"
+    }
+   },
+   "events": [
+    [
+     1,
+     "def_dmg"
+    ],
+    [
+     1,
+     "def_hit"
+    ],
+    [
+     1,
+     "def_stun"
+    ]
+   ],
+   "damage": {
+    "blackheart": 3,
+    "magneto": 0,
+    "psylocke": 0
+   },
+   "adv": 11,
+   "free": {
+    "last_contact": 1,
+    "defender": 23,
+    "attacker": 12,
+    "blackheart": 23,
+    "magneto": 12
+   },
+   "consequence": null,
+   "knockdown": "sweep",
+   "pass": true,
+   "on_frame": true,
+   "test": "def blackheart: srk vs tjf (True Reversals)",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  }
+ ]
+}

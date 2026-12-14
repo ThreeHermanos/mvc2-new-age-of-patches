@@ -1,0 +1,6027 @@
+{
+ "note": "Measured by the wake-up tests; written by tests/autotest/wakeup_results.py.",
+ "cells": [
+  {
+   "attacker": "iron_man",
+   "assist": "psylocke",
+   "defender": "ryu",
+   "a": "bait",
+   "d": "cg",
+   "tr": false,
+   "explorer": {
+    "side": "N",
+    "short": "—",
+    "title": "Nothing happens",
+    "ev": {
+     "k": "none"
+    }
+   },
+   "events": [],
+   "damage": {
+    "ryu": 0,
+    "iron_man": 0,
+    "psylocke": 0
+   },
+   "adv": null,
+   "free": null,
+   "consequence": null,
+   "knockdown": "sweep",
+   "pass": true,
+   "on_frame": null,
+   "test": "att iron_man: cg vs bait",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "iron_man",
+   "assist": "psylocke",
+   "defender": "ryu",
+   "a": "ioh",
+   "d": "cg",
+   "tr": false,
+   "explorer": {
+    "side": "M",
+    "short": "hit",
+    "title": "The overhead hits a crouching guard",
+    "ev": {
+     "k": "hitR",
+     "at": 1,
+     "how": "cr",
+     "by": "att",
+     "why": "measured: ryu is free 4 frames first after the last contact (frame 1: ryu free on 23, iron_man on 27)"
+    }
+   },
+   "events": [
+    [
+     1,
+     "def_dmg"
+    ],
+    [
+     1,
+     "def_hit"
+    ],
+    [
+     1,
+     "def_stun"
+    ]
+   ],
+   "damage": {
+    "ryu": 4,
+    "iron_man": 0,
+    "psylocke": 0
+   },
+   "adv": -4,
+   "free": {
+    "last_contact": 1,
+    "defender": 23,
+    "attacker": 27,
+    "ryu": 23,
+    "iron_man": 27
+   },
+   "consequence": null,
+   "knockdown": "sweep",
+   "pass": true,
+   "on_frame": true,
+   "test": "att iron_man: cg vs ioh",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "iron_man",
+   "assist": "psylocke",
+   "defender": "ryu",
+   "a": "late",
+   "d": "cg",
+   "tr": false,
+   "explorer": {
+    "side": "N",
+    "short": "block",
+    "title": "Blocked crouching: Iron Man -1",
+    "ev": {
+     "k": "blk",
+     "at": 8,
+     "from": 5,
+     "crouch": true,
+     "by": "att",
+     "why": "measured: ryu is free 2 frames first after the last contact (frame 8: ryu free on 29, iron_man on 31)"
+    }
+   },
+   "events": [
+    [
+     8,
+     "def_block"
+    ]
+   ],
+   "damage": {
+    "ryu": 0,
+    "iron_man": 0,
+    "psylocke": 0
+   },
+   "adv": -2,
+   "free": {
+    "last_contact": 8,
+    "defender": 29,
+    "attacker": 31,
+    "ryu": 29,
+    "iron_man": 31
+   },
+   "consequence": null,
+   "knockdown": "sweep",
+   "pass": true,
+   "on_frame": true,
+   "test": "att iron_man: cg vs late",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "iron_man",
+   "assist": "psylocke",
+   "defender": "ryu",
+   "a": "meaty",
+   "d": "cg",
+   "tr": false,
+   "explorer": {
+    "side": "N",
+    "short": "block",
+    "title": "Blocked crouching: Iron Man -1",
+    "ev": {
+     "k": "blk",
+     "at": 1,
+     "from": 1,
+     "crouch": true,
+     "by": "att",
+     "why": "measured: ryu is free 2 frames first after the last contact (frame 1: ryu free on 22, iron_man on 24)"
+    }
+   },
+   "events": [
+    [
+     1,
+     "def_block"
+    ]
+   ],
+   "damage": {
+    "ryu": 0,
+    "iron_man": 0,
+    "psylocke": 0
+   },
+   "adv": -2,
+   "free": {
+    "last_contact": 1,
+    "defender": 22,
+    "attacker": 24,
+    "ryu": 22,
+    "iron_man": 24
+   },
+   "consequence": null,
+   "knockdown": "sweep",
+   "pass": true,
+   "on_frame": true,
+   "test": "att iron_man: cg vs meaty",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "iron_man",
+   "assist": "psylocke",
+   "defender": "ryu",
+   "a": "psy",
+   "d": "cg",
+   "tr": false,
+   "explorer": {
+    "side": "N",
+    "short": "block",
+    "title": "Blocks the assist",
+    "ev": {
+     "k": "blk",
+     "at": 2,
+     "from": 2,
+     "crouch": true,
+     "by": "psy",
+     "why": "Iron Man is ahead, but Ryu is crouch-guarding: his lows are blocked and no overhead of his is fast enough (measured with Magneto against Ryu)."
+    }
+   },
+   "events": [
+    [
+     2,
+     "def_block"
+    ],
+    [
+     2,
+     "def_dmg"
+    ]
+   ],
+   "damage": {
+    "ryu": 1,
+    "iron_man": 0,
+    "psylocke": 0
+   },
+   "adv": 21,
+   "free": {
+    "last_contact": 2,
+    "defender": 24,
+    "attacker": 3,
+    "ryu": 24,
+    "iron_man": 3
+   },
+   "consequence": null,
+   "knockdown": "sweep",
+   "pass": true,
+   "on_frame": true,
+   "test": "att iron_man: cg vs psy",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "iron_man",
+   "assist": "psylocke",
+   "defender": "ryu",
+   "a": "shk",
+   "d": "cg",
+   "tr": false,
+   "explorer": {
+    "side": "N",
+    "short": "block",
+    "title": "Blocked crouching: Iron Man -30, out of reach",
+    "ev": {
+     "k": "blk",
+     "at": 1,
+     "from": 1,
+     "crouch": true,
+     "by": "att",
+     "why": "Ryu is ahead, but Iron Man is about 217–255 units away: nothing of Ryu's reaches him before he is free, and a walk-up throw comes long after (measured with Magneto against Ryu)."
+    }
+   },
+   "events": [
+    [
+     1,
+     "def_block"
+    ]
+   ],
+   "damage": {
+    "ryu": 0,
+    "iron_man": 0,
+    "psylocke": 0
+   },
+   "adv": -25,
+   "free": {
+    "last_contact": 1,
+    "defender": 29,
+    "attacker": 54,
+    "ryu": 29,
+    "iron_man": 54
+   },
+   "consequence": null,
+   "knockdown": "sweep",
+   "pass": true,
+   "on_frame": true,
+   "test": "att iron_man: cg vs shk",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "iron_man",
+   "assist": "psylocke",
+   "defender": "ryu",
+   "a": "slp",
+   "d": "cg",
+   "tr": false,
+   "explorer": {
+    "side": "N",
+    "short": "whiffs",
+    "title": "The s.LP misses the crouching guard",
+    "ev": {
+     "k": "none"
+    }
+   },
+   "events": [],
+   "damage": {
+    "ryu": 0,
+    "iron_man": 0,
+    "psylocke": 0
+   },
+   "adv": null,
+   "free": null,
+   "consequence": null,
+   "knockdown": "sweep",
+   "pass": true,
+   "on_frame": null,
+   "test": "att iron_man: cg vs slp",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "iron_man",
+   "assist": "psylocke",
+   "defender": "ryu",
+   "a": "thr1",
+   "d": "cg",
+   "tr": false,
+   "explorer": {
+    "side": "N",
+    "short": "block",
+    "title": "No throw yet: s.HP is blocked",
+    "ev": {
+     "k": "blk",
+     "at": 12,
+     "from": 2,
+     "crouch": true,
+     "by": "att",
+     "why": "Ryu is ahead, but Iron Man is about 217–255 units away: nothing of Ryu's reaches him before he is free, and a walk-up throw comes long after (measured with Magneto against Ryu)."
+    }
+   },
+   "events": [
+    [
+     12,
+     "def_block"
+    ]
+   ],
+   "damage": {
+    "ryu": 0,
+    "iron_man": 0,
+    "psylocke": 0
+   },
+   "adv": -21,
+   "free": {
+    "last_contact": 12,
+    "defender": 40,
+    "attacker": 61,
+    "ryu": 40,
+    "iron_man": 61
+   },
+   "consequence": null,
+   "knockdown": "sweep",
+   "pass": true,
+   "on_frame": true,
+   "test": "att iron_man: cg vs thr1",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "iron_man",
+   "assist": "psylocke",
+   "defender": "ryu",
+   "a": "thr4",
+   "d": "cg",
+   "tr": false,
+   "explorer": {
+    "side": "M",
+    "short": "thrown",
+    "title": "Thrown on frame 4",
+    "ev": {
+     "k": "thrR",
+     "at": 4
+    }
+   },
+   "events": [
+    [
+     4,
+     "def_thrown"
+    ],
+    [
+     56,
+     "def_dmg"
+    ],
+    [
+     56,
+     "def_hit"
+    ]
+   ],
+   "damage": {
+    "ryu": 16,
+    "iron_man": 0,
+    "psylocke": 0
+   },
+   "adv": null,
+   "free": {
+    "last_contact": 56,
+    "defender": null,
+    "attacker": 74,
+    "ryu": null,
+    "iron_man": 74
+   },
+   "consequence": null,
+   "knockdown": "sweep",
+   "pass": true,
+   "on_frame": true,
+   "test": "att iron_man: cg vs thr4",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "iron_man",
+   "assist": "psylocke",
+   "defender": "ryu",
+   "a": "tjf",
+   "d": "cg",
+   "tr": false,
+   "explorer": {
+    "side": "M",
+    "short": "hit",
+    "title": "The overhead hits a crouching guard",
+    "ev": {
+     "k": "hitR",
+     "at": 1,
+     "how": "cr",
+     "by": "att"
+    }
+   },
+   "events": [
+    [
+     1,
+     "def_dmg"
+    ],
+    [
+     1,
+     "def_hit"
+    ],
+    [
+     1,
+     "def_stun"
+    ]
+   ],
+   "damage": {
+    "ryu": 4,
+    "iron_man": 0,
+    "psylocke": 0
+   },
+   "adv": 1,
+   "free": {
+    "last_contact": 1,
+    "defender": 23,
+    "attacker": 22,
+    "ryu": 23,
+    "iron_man": 22
+   },
+   "consequence": null,
+   "knockdown": "sweep",
+   "pass": true,
+   "on_frame": true,
+   "test": "att iron_man: cg vs tjf",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "iron_man",
+   "assist": "psylocke",
+   "defender": "ryu",
+   "a": "bait",
+   "d": "fj",
+   "tr": false,
+   "explorer": {
+    "side": "N",
+    "short": "—",
+    "title": "Ryu jumps in on Iron Man",
+    "ev": {
+     "k": "esc"
+    }
+   },
+   "events": [
+    [
+     4,
+     "def_airborne"
+    ]
+   ],
+   "damage": {
+    "ryu": 0,
+    "iron_man": 0,
+    "psylocke": 0
+   },
+   "adv": null,
+   "free": null,
+   "consequence": null,
+   "knockdown": "sweep",
+   "pass": true,
+   "on_frame": null,
+   "test": "att iron_man: fj vs bait",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "iron_man",
+   "assist": "psylocke",
+   "defender": "ryu",
+   "a": "ioh",
+   "d": "fj",
+   "tr": false,
+   "explorer": {
+    "side": "M",
+    "short": "hit",
+    "title": "The air attack hits the jump start",
+    "ev": {
+     "k": "hitR",
+     "at": 1,
+     "how": "hi",
+     "by": "att",
+     "why": "measured: ryu is free 1 frames first after the last contact (frame 1: ryu free on 26, iron_man on 27)"
+    }
+   },
+   "events": [
+    [
+     1,
+     "def_dmg"
+    ],
+    [
+     1,
+     "def_hit"
+    ],
+    [
+     1,
+     "def_stun"
+    ],
+    [
+     26,
+     "def_airborne"
+    ]
+   ],
+   "damage": {
+    "ryu": 4,
+    "iron_man": 0,
+    "psylocke": 0
+   },
+   "adv": -1,
+   "free": {
+    "last_contact": 1,
+    "defender": 26,
+    "attacker": 27,
+    "ryu": 26,
+    "iron_man": 27
+   },
+   "consequence": null,
+   "knockdown": "sweep",
+   "pass": true,
+   "on_frame": true,
+   "test": "att iron_man: fj vs ioh",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "iron_man",
+   "assist": "psylocke",
+   "defender": "ryu",
+   "a": "late",
+   "d": "fj",
+   "tr": false,
+   "explorer": {
+    "side": "N",
+    "short": "escapes",
+    "title": "The cr.LK passes under the jump",
+    "ev": {
+     "k": "esc"
+    }
+   },
+   "events": [
+    [
+     4,
+     "def_airborne"
+    ]
+   ],
+   "damage": {
+    "ryu": 0,
+    "iron_man": 0,
+    "psylocke": 0
+   },
+   "adv": null,
+   "free": null,
+   "consequence": null,
+   "knockdown": "sweep",
+   "pass": true,
+   "on_frame": null,
+   "test": "att iron_man: fj vs late",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "iron_man",
+   "assist": "psylocke",
+   "defender": "ryu",
+   "a": "meaty",
+   "d": "fj",
+   "tr": false,
+   "explorer": {
+    "side": "N",
+    "short": "escapes",
+    "title": "The cr.LK passes under the jump",
+    "ev": {
+     "k": "esc"
+    }
+   },
+   "events": [
+    [
+     4,
+     "def_airborne"
+    ]
+   ],
+   "damage": {
+    "ryu": 0,
+    "iron_man": 0,
+    "psylocke": 0
+   },
+   "adv": null,
+   "free": null,
+   "consequence": null,
+   "knockdown": "sweep",
+   "pass": true,
+   "on_frame": null,
+   "test": "att iron_man: fj vs meaty",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "iron_man",
+   "assist": "psylocke",
+   "defender": "ryu",
+   "a": "psy",
+   "d": "fj",
+   "tr": false,
+   "explorer": {
+    "side": "M",
+    "short": "hit",
+    "title": "The blade hits the jump start",
+    "ev": {
+     "k": "hitR",
+     "at": 2,
+     "how": "hi",
+     "by": "psy"
+    }
+   },
+   "events": [
+    [
+     2,
+     "def_dmg"
+    ],
+    [
+     2,
+     "def_hit"
+    ],
+    [
+     2,
+     "def_stun"
+    ]
+   ],
+   "damage": {
+    "ryu": 14,
+    "iron_man": 0,
+    "psylocke": 0
+   },
+   "adv": null,
+   "free": {
+    "last_contact": 9,
+    "defender": null,
+    "attacker": 10,
+    "ryu": null,
+    "iron_man": 10
+   },
+   "consequence": null,
+   "knockdown": "sweep",
+   "pass": true,
+   "on_frame": true,
+   "test": "att iron_man: fj vs psy",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "iron_man",
+   "assist": "psylocke",
+   "defender": "ryu",
+   "a": "shk",
+   "d": "fj",
+   "tr": false,
+   "explorer": {
+    "side": "M",
+    "short": "hit",
+    "title": "The s.HK catches the jump start",
+    "ev": {
+     "k": "hitR",
+     "at": 1,
+     "how": "hi",
+     "by": "att",
+     "why": "measured: ryu is free 2 frames first after the last contact (frame 1: ryu free on 52, iron_man on 54)"
+    }
+   },
+   "events": [
+    [
+     1,
+     "def_dmg"
+    ],
+    [
+     1,
+     "def_hit"
+    ],
+    [
+     1,
+     "def_stun"
+    ],
+    [
+     43,
+     "def_airborne"
+    ]
+   ],
+   "damage": {
+    "ryu": 12,
+    "iron_man": 0,
+    "psylocke": 0
+   },
+   "adv": -2,
+   "free": {
+    "last_contact": 1,
+    "defender": 52,
+    "attacker": 54,
+    "ryu": 52,
+    "iron_man": 54
+   },
+   "consequence": null,
+   "knockdown": "sweep",
+   "pass": true,
+   "on_frame": true,
+   "test": "att iron_man: fj vs shk",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "iron_man",
+   "assist": "psylocke",
+   "defender": "ryu",
+   "a": "slp",
+   "d": "fj",
+   "tr": false,
+   "explorer": {
+    "side": "M",
+    "short": "hit",
+    "title": "The s.LP catches the jump start",
+    "ev": {
+     "k": "hitR",
+     "at": 1,
+     "how": "hi",
+     "by": "att"
+    }
+   },
+   "events": [
+    [
+     1,
+     "def_dmg"
+    ],
+    [
+     1,
+     "def_hit"
+    ],
+    [
+     1,
+     "def_stun"
+    ],
+    [
+     26,
+     "def_airborne"
+    ]
+   ],
+   "damage": {
+    "ryu": 4,
+    "iron_man": 0,
+    "psylocke": 0
+   },
+   "adv": 5,
+   "free": {
+    "last_contact": 1,
+    "defender": 26,
+    "attacker": 21,
+    "ryu": 26,
+    "iron_man": 21
+   },
+   "consequence": null,
+   "knockdown": "sweep",
+   "pass": true,
+   "on_frame": true,
+   "test": "att iron_man: fj vs slp",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "iron_man",
+   "assist": "psylocke",
+   "defender": "ryu",
+   "a": "thr1",
+   "d": "fj",
+   "tr": false,
+   "explorer": {
+    "side": "N",
+    "short": "escapes",
+    "title": "s.HP misses the jump",
+    "ev": {
+     "k": "esc"
+    }
+   },
+   "events": [
+    [
+     4,
+     "def_airborne"
+    ]
+   ],
+   "damage": {
+    "ryu": 0,
+    "iron_man": 0,
+    "psylocke": 0
+   },
+   "adv": null,
+   "free": null,
+   "consequence": null,
+   "knockdown": "sweep",
+   "pass": true,
+   "on_frame": null,
+   "test": "att iron_man: fj vs thr1",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "iron_man",
+   "assist": "psylocke",
+   "defender": "ryu",
+   "a": "thr4",
+   "d": "fj",
+   "tr": false,
+   "explorer": {
+    "side": "N",
+    "short": "escapes",
+    "title": "Jumps clear of the throw and the s.HP",
+    "ev": {
+     "k": "esc"
+    }
+   },
+   "events": [
+    [
+     4,
+     "def_airborne"
+    ]
+   ],
+   "damage": {
+    "ryu": 0,
+    "iron_man": 0,
+    "psylocke": 0
+   },
+   "adv": null,
+   "free": null,
+   "consequence": null,
+   "knockdown": "sweep",
+   "pass": true,
+   "on_frame": null,
+   "test": "att iron_man: fj vs thr4",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "iron_man",
+   "assist": "psylocke",
+   "defender": "ryu",
+   "a": "tjf",
+   "d": "fj",
+   "tr": false,
+   "explorer": {
+    "side": "M",
+    "short": "hit",
+    "title": "The air attack hits the jump start",
+    "ev": {
+     "k": "hitR",
+     "at": 1,
+     "how": "hi",
+     "by": "att"
+    }
+   },
+   "events": [
+    [
+     1,
+     "def_dmg"
+    ],
+    [
+     1,
+     "def_hit"
+    ],
+    [
+     1,
+     "def_stun"
+    ],
+    [
+     26,
+     "def_airborne"
+    ]
+   ],
+   "damage": {
+    "ryu": 4,
+    "iron_man": 0,
+    "psylocke": 0
+   },
+   "adv": 4,
+   "free": {
+    "last_contact": 1,
+    "defender": 26,
+    "attacker": 22,
+    "ryu": 26,
+    "iron_man": 22
+   },
+   "consequence": null,
+   "knockdown": "sweep",
+   "pass": true,
+   "on_frame": true,
+   "test": "att iron_man: fj vs tjf",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "iron_man",
+   "assist": "psylocke",
+   "defender": "ryu",
+   "a": "bait",
+   "d": "mash",
+   "tr": false,
+   "explorer": {
+    "side": "M",
+    "short": "punished",
+    "title": "The jabs are blocked; Iron Man punishes the crouching jabber",
+    "ev": {
+     "k": "punish",
+     "at": 30,
+     "blocked": 5,
+     "why": "measured: iron_man is free first and punishes: cr.LK hits on frame 30 for 11"
+    }
+   },
+   "events": [
+    [
+     2,
+     "def_attacks"
+    ],
+    [
+     5,
+     "att_block"
+    ],
+    [
+     30,
+     "def_dmg"
+    ],
+    [
+     30,
+     "def_hit"
+    ],
+    [
+     30,
+     "def_stun"
+    ]
+   ],
+   "damage": {
+    "ryu": 11,
+    "iron_man": 0,
+    "psylocke": 0
+   },
+   "adv": null,
+   "free": {
+    "last_contact": 49,
+    "defender": null,
+    "attacker": 85,
+    "ryu": null,
+    "iron_man": 85
+   },
+   "adv_first": null,
+   "free_first": {
+    "last_contact": 5,
+    "defender": null,
+    "attacker": 26,
+    "hit_by_follow_up": 30,
+    "ryu": null,
+    "iron_man": 26
+   },
+   "adv_first_after": "the first exchange",
+   "adv_after": "the follow-up",
+   "adv_first_why": "the follow-up hit on frame 30, before ryu was free",
+   "consequence": {
+    "gainer": "iron_man",
+    "from": 9,
+    "hit": 30,
+    "damage": 11,
+    "move": "cr.LK",
+    "probe": true,
+    "why_not": null,
+    "tried": [
+     "cr.LK",
+     "cr.LK (walked in)",
+     "s.LP",
+     "s.LP (walked in)",
+     "cr.LP",
+     "cr.LP (walked in)",
+     "s.HK",
+     "s.HK (walked in)"
+    ],
+    "by": null
+   },
+   "knockdown": "sweep",
+   "pass": true,
+   "on_frame": null,
+   "test": "att iron_man: mash vs bait",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "iron_man",
+   "assist": "psylocke",
+   "defender": "ryu",
+   "a": "ioh",
+   "d": "mash",
+   "tr": false,
+   "explorer": {
+    "side": "M",
+    "short": "hit",
+    "title": "The jump-in is active first",
+    "ev": {
+     "k": "hitR",
+     "at": 1,
+     "how": "cr",
+     "by": "att",
+     "why": "measured: ryu is free 4 frames first after the last contact (frame 1: ryu free on 23, iron_man on 27)"
+    }
+   },
+   "events": [
+    [
+     1,
+     "def_dmg"
+    ],
+    [
+     1,
+     "def_hit"
+    ],
+    [
+     1,
+     "def_stun"
+    ],
+    [
+     24,
+     "def_attacks"
+    ]
+   ],
+   "damage": {
+    "ryu": 4,
+    "iron_man": 0,
+    "psylocke": 0
+   },
+   "adv": -4,
+   "free": {
+    "last_contact": 1,
+    "defender": 23,
+    "attacker": 27,
+    "ryu": 23,
+    "iron_man": 27
+   },
+   "consequence": null,
+   "knockdown": "sweep",
+   "pass": true,
+   "on_frame": true,
+   "test": "att iron_man: mash vs ioh",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "iron_man",
+   "assist": "psylocke",
+   "defender": "ryu",
+   "a": "late",
+   "d": "mash",
+   "tr": false,
+   "explorer": {
+    "side": "R",
+    "short": "jab",
+    "title": "The jab hits first",
+    "ev": {
+     "k": "hitM",
+     "at": 5,
+     "by": "jab"
+    }
+   },
+   "events": [
+    [
+     2,
+     "def_attacks"
+    ],
+    [
+     5,
+     "att_hit"
+    ]
+   ],
+   "damage": {
+    "ryu": 0,
+    "iron_man": 11,
+    "psylocke": 0
+   },
+   "adv": -5,
+   "free": {
+    "last_contact": 22,
+    "defender": 47,
+    "attacker": 52,
+    "ryu": 47,
+    "iron_man": 52
+   },
+   "consequence": null,
+   "knockdown": "sweep",
+   "pass": true,
+   "on_frame": true,
+   "test": "att iron_man: mash vs late",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "iron_man",
+   "assist": "psylocke",
+   "defender": "ryu",
+   "a": "meaty",
+   "d": "mash",
+   "tr": false,
+   "explorer": {
+    "side": "M",
+    "short": "hit",
+    "title": "The attack is active first",
+    "ev": {
+     "k": "hitR",
+     "at": 1,
+     "how": "cr",
+     "by": "att",
+     "why": "measured: ryu is free 1 frames first after the last contact (frame 1: ryu free on 23, iron_man on 24)"
+    }
+   },
+   "events": [
+    [
+     1,
+     "def_dmg"
+    ],
+    [
+     1,
+     "def_hit"
+    ],
+    [
+     1,
+     "def_stun"
+    ],
+    [
+     24,
+     "def_attacks"
+    ]
+   ],
+   "events_after": [
+    [
+     27,
+     "att_block"
+    ]
+   ],
+   "damage": {
+    "ryu": 4,
+    "iron_man": 0,
+    "psylocke": 0
+   },
+   "adv": -1,
+   "free": {
+    "last_contact": 1,
+    "defender": 23,
+    "attacker": 24,
+    "ryu": 23,
+    "iron_man": 24
+   },
+   "consequence": null,
+   "knockdown": "sweep",
+   "pass": true,
+   "on_frame": true,
+   "test": "att iron_man: mash vs meaty",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "iron_man",
+   "assist": "psylocke",
+   "defender": "ryu",
+   "a": "psy",
+   "d": "mash",
+   "tr": false,
+   "explorer": {
+    "side": "M",
+    "short": "hit",
+    "title": "The blade is active first",
+    "ev": {
+     "k": "hitR",
+     "at": 2,
+     "how": "cr",
+     "by": "psy"
+    }
+   },
+   "events": [
+    [
+     2,
+     "def_dmg"
+    ],
+    [
+     2,
+     "def_hit"
+    ],
+    [
+     2,
+     "def_stun"
+    ]
+   ],
+   "damage": {
+    "ryu": 14,
+    "iron_man": 0,
+    "psylocke": 0
+   },
+   "adv": null,
+   "free": {
+    "last_contact": 9,
+    "defender": null,
+    "attacker": 10,
+    "ryu": null,
+    "iron_man": 10
+   },
+   "consequence": null,
+   "knockdown": "sweep",
+   "pass": true,
+   "on_frame": true,
+   "test": "att iron_man: mash vs psy",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "iron_man",
+   "assist": "psylocke",
+   "defender": "ryu",
+   "a": "shk",
+   "d": "mash",
+   "tr": false,
+   "explorer": {
+    "side": "M",
+    "short": "hit",
+    "title": "The attack is active first",
+    "ev": {
+     "k": "hitR",
+     "at": 1,
+     "how": "cr",
+     "by": "att",
+     "why": "measured: ryu is free 2 frames first after the last contact (frame 1: ryu free on 52, iron_man on 54)"
+    }
+   },
+   "events": [
+    [
+     1,
+     "def_dmg"
+    ],
+    [
+     1,
+     "def_hit"
+    ],
+    [
+     1,
+     "def_stun"
+    ],
+    [
+     43,
+     "def_airborne"
+    ]
+   ],
+   "damage": {
+    "ryu": 12,
+    "iron_man": 0,
+    "psylocke": 0
+   },
+   "adv": -2,
+   "free": {
+    "last_contact": 1,
+    "defender": 52,
+    "attacker": 54,
+    "ryu": 52,
+    "iron_man": 54
+   },
+   "consequence": null,
+   "knockdown": "sweep",
+   "pass": true,
+   "on_frame": true,
+   "test": "att iron_man: mash vs shk",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "iron_man",
+   "assist": "psylocke",
+   "defender": "ryu",
+   "a": "slp",
+   "d": "mash",
+   "tr": false,
+   "explorer": {
+    "side": "R",
+    "short": "jab",
+    "title": "Under the s.LP, the jab hits",
+    "ev": {
+     "k": "hitM",
+     "at": 5,
+     "by": "jab"
+    }
+   },
+   "events": [
+    [
+     2,
+     "def_attacks"
+    ],
+    [
+     5,
+     "att_hit"
+    ]
+   ],
+   "damage": {
+    "ryu": 0,
+    "iron_man": 11,
+    "psylocke": 0
+   },
+   "adv": -5,
+   "free": {
+    "last_contact": 22,
+    "defender": 47,
+    "attacker": 52,
+    "ryu": 47,
+    "iron_man": 52
+   },
+   "consequence": null,
+   "knockdown": "sweep",
+   "pass": true,
+   "on_frame": true,
+   "test": "att iron_man: mash vs slp",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "iron_man",
+   "assist": "psylocke",
+   "defender": "ryu",
+   "a": "thr1",
+   "d": "mash",
+   "tr": false,
+   "explorer": {
+    "side": "R",
+    "short": "jab",
+    "title": "The jab hits first",
+    "ev": {
+     "k": "hitM",
+     "at": 5,
+     "by": "jab"
+    }
+   },
+   "events": [
+    [
+     2,
+     "def_attacks"
+    ],
+    [
+     5,
+     "att_hit"
+    ]
+   ],
+   "damage": {
+    "ryu": 0,
+    "iron_man": 11,
+    "psylocke": 0
+   },
+   "adv": -5,
+   "free": {
+    "last_contact": 22,
+    "defender": 47,
+    "attacker": 52,
+    "ryu": 47,
+    "iron_man": 52
+   },
+   "consequence": null,
+   "knockdown": "sweep",
+   "pass": true,
+   "on_frame": true,
+   "test": "att iron_man: mash vs thr1",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "iron_man",
+   "assist": "psylocke",
+   "defender": "ryu",
+   "a": "thr4",
+   "d": "mash",
+   "tr": false,
+   "explorer": {
+    "side": "M",
+    "short": "thrown",
+    "title": "Thrown as the jab comes out",
+    "ev": {
+     "k": "thrR",
+     "at": 4
+    }
+   },
+   "events": [
+    [
+     2,
+     "def_attacks"
+    ],
+    [
+     4,
+     "def_thrown"
+    ],
+    [
+     56,
+     "def_dmg"
+    ],
+    [
+     56,
+     "def_hit"
+    ]
+   ],
+   "damage": {
+    "ryu": 16,
+    "iron_man": 0,
+    "psylocke": 0
+   },
+   "adv": null,
+   "free": {
+    "last_contact": 56,
+    "defender": null,
+    "attacker": 74,
+    "ryu": null,
+    "iron_man": 74
+   },
+   "consequence": null,
+   "knockdown": "sweep",
+   "pass": true,
+   "on_frame": true,
+   "test": "att iron_man: mash vs thr4",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "iron_man",
+   "assist": "psylocke",
+   "defender": "ryu",
+   "a": "tjf",
+   "d": "mash",
+   "tr": false,
+   "explorer": {
+    "side": "M",
+    "short": "hit",
+    "title": "The jump-in is active first",
+    "ev": {
+     "k": "hitR",
+     "at": 1,
+     "how": "cr",
+     "by": "att"
+    }
+   },
+   "events": [
+    [
+     1,
+     "def_dmg"
+    ],
+    [
+     1,
+     "def_hit"
+    ],
+    [
+     1,
+     "def_stun"
+    ]
+   ],
+   "events_after": [
+    [
+     24,
+     "def_attacks"
+    ]
+   ],
+   "damage": {
+    "ryu": 4,
+    "iron_man": 0,
+    "psylocke": 0
+   },
+   "adv": 1,
+   "free": {
+    "last_contact": 1,
+    "defender": 23,
+    "attacker": 22,
+    "ryu": 23,
+    "iron_man": 22
+   },
+   "consequence": null,
+   "knockdown": "sweep",
+   "pass": true,
+   "on_frame": true,
+   "test": "att iron_man: mash vs tjf",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "iron_man",
+   "assist": "psylocke",
+   "defender": "ryu",
+   "a": "bait",
+   "d": "nj",
+   "tr": false,
+   "explorer": {
+    "side": "N",
+    "short": "—",
+    "title": "Ryu jumps out; neutral",
+    "ev": {
+     "k": "esc"
+    }
+   },
+   "events": [
+    [
+     4,
+     "def_airborne"
+    ]
+   ],
+   "damage": {
+    "ryu": 0,
+    "iron_man": 0,
+    "psylocke": 0
+   },
+   "adv": null,
+   "free": null,
+   "consequence": null,
+   "knockdown": "sweep",
+   "pass": true,
+   "on_frame": null,
+   "test": "att iron_man: nj vs bait",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "iron_man",
+   "assist": "psylocke",
+   "defender": "ryu",
+   "a": "ioh",
+   "d": "nj",
+   "tr": false,
+   "explorer": {
+    "side": "M",
+    "short": "hit",
+    "title": "The air attack hits the jump start",
+    "ev": {
+     "k": "hitR",
+     "at": 1,
+     "how": "hi",
+     "by": "att",
+     "why": "measured: ryu is free 1 frames first after the last contact (frame 1: ryu free on 26, iron_man on 27)"
+    }
+   },
+   "events": [
+    [
+     1,
+     "def_dmg"
+    ],
+    [
+     1,
+     "def_hit"
+    ],
+    [
+     1,
+     "def_stun"
+    ],
+    [
+     26,
+     "def_airborne"
+    ]
+   ],
+   "damage": {
+    "ryu": 4,
+    "iron_man": 0,
+    "psylocke": 0
+   },
+   "adv": -1,
+   "free": {
+    "last_contact": 1,
+    "defender": 26,
+    "attacker": 27,
+    "ryu": 26,
+    "iron_man": 27
+   },
+   "consequence": null,
+   "knockdown": "sweep",
+   "pass": true,
+   "on_frame": true,
+   "test": "att iron_man: nj vs ioh",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "iron_man",
+   "assist": "psylocke",
+   "defender": "ryu",
+   "a": "late",
+   "d": "nj",
+   "tr": false,
+   "explorer": {
+    "side": "N",
+    "short": "escapes",
+    "title": "The cr.LK passes under the jump",
+    "ev": {
+     "k": "esc"
+    }
+   },
+   "events": [
+    [
+     4,
+     "def_airborne"
+    ]
+   ],
+   "damage": {
+    "ryu": 0,
+    "iron_man": 0,
+    "psylocke": 0
+   },
+   "adv": null,
+   "free": null,
+   "consequence": null,
+   "knockdown": "sweep",
+   "pass": true,
+   "on_frame": null,
+   "test": "att iron_man: nj vs late",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "iron_man",
+   "assist": "psylocke",
+   "defender": "ryu",
+   "a": "meaty",
+   "d": "nj",
+   "tr": false,
+   "explorer": {
+    "side": "N",
+    "short": "escapes",
+    "title": "The cr.LK passes under the jump",
+    "ev": {
+     "k": "esc"
+    }
+   },
+   "events": [
+    [
+     4,
+     "def_airborne"
+    ]
+   ],
+   "damage": {
+    "ryu": 0,
+    "iron_man": 0,
+    "psylocke": 0
+   },
+   "adv": null,
+   "free": null,
+   "consequence": null,
+   "knockdown": "sweep",
+   "pass": true,
+   "on_frame": null,
+   "test": "att iron_man: nj vs meaty",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "iron_man",
+   "assist": "psylocke",
+   "defender": "ryu",
+   "a": "psy",
+   "d": "nj",
+   "tr": false,
+   "explorer": {
+    "side": "M",
+    "short": "hit",
+    "title": "The blade hits the jump start",
+    "ev": {
+     "k": "hitR",
+     "at": 2,
+     "how": "hi",
+     "by": "psy"
+    }
+   },
+   "events": [
+    [
+     2,
+     "def_dmg"
+    ],
+    [
+     2,
+     "def_hit"
+    ],
+    [
+     2,
+     "def_stun"
+    ]
+   ],
+   "damage": {
+    "ryu": 14,
+    "iron_man": 0,
+    "psylocke": 0
+   },
+   "adv": null,
+   "free": {
+    "last_contact": 9,
+    "defender": null,
+    "attacker": 10,
+    "ryu": null,
+    "iron_man": 10
+   },
+   "consequence": null,
+   "knockdown": "sweep",
+   "pass": true,
+   "on_frame": true,
+   "test": "att iron_man: nj vs psy",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "iron_man",
+   "assist": "psylocke",
+   "defender": "ryu",
+   "a": "shk",
+   "d": "nj",
+   "tr": false,
+   "explorer": {
+    "side": "M",
+    "short": "hit",
+    "title": "The s.HK catches the jump start",
+    "ev": {
+     "k": "hitR",
+     "at": 1,
+     "how": "hi",
+     "by": "att",
+     "why": "measured: ryu is free 2 frames first after the last contact (frame 1: ryu free on 52, iron_man on 54)"
+    }
+   },
+   "events": [
+    [
+     1,
+     "def_dmg"
+    ],
+    [
+     1,
+     "def_hit"
+    ],
+    [
+     1,
+     "def_stun"
+    ],
+    [
+     43,
+     "def_airborne"
+    ]
+   ],
+   "damage": {
+    "ryu": 12,
+    "iron_man": 0,
+    "psylocke": 0
+   },
+   "adv": -2,
+   "free": {
+    "last_contact": 1,
+    "defender": 52,
+    "attacker": 54,
+    "ryu": 52,
+    "iron_man": 54
+   },
+   "consequence": null,
+   "knockdown": "sweep",
+   "pass": true,
+   "on_frame": true,
+   "test": "att iron_man: nj vs shk",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "iron_man",
+   "assist": "psylocke",
+   "defender": "ryu",
+   "a": "slp",
+   "d": "nj",
+   "tr": false,
+   "explorer": {
+    "side": "M",
+    "short": "hit",
+    "title": "The s.LP catches the jump start",
+    "ev": {
+     "k": "hitR",
+     "at": 1,
+     "how": "hi",
+     "by": "att"
+    }
+   },
+   "events": [
+    [
+     1,
+     "def_dmg"
+    ],
+    [
+     1,
+     "def_hit"
+    ],
+    [
+     1,
+     "def_stun"
+    ],
+    [
+     26,
+     "def_airborne"
+    ]
+   ],
+   "damage": {
+    "ryu": 4,
+    "iron_man": 0,
+    "psylocke": 0
+   },
+   "adv": 5,
+   "free": {
+    "last_contact": 1,
+    "defender": 26,
+    "attacker": 21,
+    "ryu": 26,
+    "iron_man": 21
+   },
+   "consequence": null,
+   "knockdown": "sweep",
+   "pass": true,
+   "on_frame": true,
+   "test": "att iron_man: nj vs slp",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "iron_man",
+   "assist": "psylocke",
+   "defender": "ryu",
+   "a": "thr1",
+   "d": "nj",
+   "tr": false,
+   "explorer": {
+    "side": "N",
+    "short": "escapes",
+    "title": "s.HP misses the jump",
+    "ev": {
+     "k": "esc"
+    }
+   },
+   "events": [
+    [
+     4,
+     "def_airborne"
+    ]
+   ],
+   "damage": {
+    "ryu": 0,
+    "iron_man": 0,
+    "psylocke": 0
+   },
+   "adv": null,
+   "free": null,
+   "consequence": null,
+   "knockdown": "sweep",
+   "pass": true,
+   "on_frame": null,
+   "test": "att iron_man: nj vs thr1",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "iron_man",
+   "assist": "psylocke",
+   "defender": "ryu",
+   "a": "thr4",
+   "d": "nj",
+   "tr": false,
+   "explorer": {
+    "side": "N",
+    "short": "escapes",
+    "title": "Jumps clear of the throw and the s.HP",
+    "ev": {
+     "k": "esc"
+    }
+   },
+   "events": [
+    [
+     4,
+     "def_airborne"
+    ]
+   ],
+   "damage": {
+    "ryu": 0,
+    "iron_man": 0,
+    "psylocke": 0
+   },
+   "adv": null,
+   "free": null,
+   "consequence": null,
+   "knockdown": "sweep",
+   "pass": true,
+   "on_frame": null,
+   "test": "att iron_man: nj vs thr4",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "iron_man",
+   "assist": "psylocke",
+   "defender": "ryu",
+   "a": "tjf",
+   "d": "nj",
+   "tr": false,
+   "explorer": {
+    "side": "M",
+    "short": "hit",
+    "title": "The air attack hits the jump start",
+    "ev": {
+     "k": "hitR",
+     "at": 1,
+     "how": "hi",
+     "by": "att"
+    }
+   },
+   "events": [
+    [
+     1,
+     "def_dmg"
+    ],
+    [
+     1,
+     "def_hit"
+    ],
+    [
+     1,
+     "def_stun"
+    ],
+    [
+     26,
+     "def_airborne"
+    ]
+   ],
+   "damage": {
+    "ryu": 4,
+    "iron_man": 0,
+    "psylocke": 0
+   },
+   "adv": 4,
+   "free": {
+    "last_contact": 1,
+    "defender": 26,
+    "attacker": 22,
+    "ryu": 26,
+    "iron_man": 22
+   },
+   "consequence": null,
+   "knockdown": "sweep",
+   "pass": true,
+   "on_frame": true,
+   "test": "att iron_man: nj vs tjf",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "iron_man",
+   "assist": "psylocke",
+   "defender": "ryu",
+   "a": "bait",
+   "d": "pb",
+   "tr": false,
+   "explorer": {
+    "side": "N",
+    "short": "block",
+    "title": "Iron Man blocks the cr.HP, pushed out of reach",
+    "ev": {
+     "k": "none",
+     "why": "Iron Man is ahead, but the push leaves him about 285 units away: nothing of his reaches (measured with Magneto against Ryu)."
+    }
+   },
+   "events": [
+    [
+     3,
+     "def_attacks"
+    ],
+    [
+     12,
+     "att_block"
+    ]
+   ],
+   "damage": {
+    "ryu": 0,
+    "iron_man": 0,
+    "psylocke": 0
+   },
+   "adv": 6,
+   "free": {
+    "last_contact": 12,
+    "defender": 46,
+    "attacker": 40,
+    "ryu": 46,
+    "iron_man": 40
+   },
+   "consequence": null,
+   "knockdown": "sweep",
+   "pass": true,
+   "on_frame": null,
+   "test": "att iron_man: pb vs bait",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "iron_man",
+   "assist": "psylocke",
+   "defender": "ryu",
+   "a": "ioh",
+   "d": "pb",
+   "tr": false,
+   "explorer": {
+    "side": "M",
+    "short": "hit",
+    "title": "The overhead hits the crouch",
+    "ev": {
+     "k": "hitR",
+     "at": 1,
+     "how": "cr",
+     "by": "att",
+     "why": "measured: ryu is free 4 frames first after the last contact (frame 1: ryu free on 23, iron_man on 27)"
+    }
+   },
+   "events": [
+    [
+     1,
+     "def_dmg"
+    ],
+    [
+     1,
+     "def_hit"
+    ],
+    [
+     1,
+     "def_stun"
+    ],
+    [
+     25,
+     "def_attacks"
+    ]
+   ],
+   "damage": {
+    "ryu": 4,
+    "iron_man": 0,
+    "psylocke": 0
+   },
+   "adv": -4,
+   "free": {
+    "last_contact": 1,
+    "defender": 23,
+    "attacker": 27,
+    "ryu": 23,
+    "iron_man": 27
+   },
+   "consequence": null,
+   "knockdown": "sweep",
+   "pass": true,
+   "on_frame": true,
+   "test": "att iron_man: pb vs ioh",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "iron_man",
+   "assist": "psylocke",
+   "defender": "ryu",
+   "a": "late",
+   "d": "pb",
+   "tr": false,
+   "explorer": {
+    "side": "M",
+    "short": "hit",
+    "title": "The cr.LK hits the cr.HP's start-up",
+    "ev": {
+     "k": "hitR",
+     "at": 8,
+     "how": "cr",
+     "by": "att",
+     "why": "measured: ryu is free 1 frames first after the last contact (frame 8: ryu free on 30, iron_man on 31)"
+    }
+   },
+   "events": [
+    [
+     3,
+     "def_attacks"
+    ],
+    [
+     8,
+     "def_dmg"
+    ],
+    [
+     8,
+     "def_hit"
+    ],
+    [
+     8,
+     "def_stun"
+    ]
+   ],
+   "damage": {
+    "ryu": 4,
+    "iron_man": 0,
+    "psylocke": 0
+   },
+   "adv": -1,
+   "free": {
+    "last_contact": 8,
+    "defender": 30,
+    "attacker": 31,
+    "ryu": 30,
+    "iron_man": 31
+   },
+   "consequence": null,
+   "knockdown": "sweep",
+   "pass": true,
+   "on_frame": true,
+   "test": "att iron_man: pb vs late",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "iron_man",
+   "assist": "psylocke",
+   "defender": "ryu",
+   "a": "meaty",
+   "d": "pb",
+   "tr": false,
+   "explorer": {
+    "side": "N",
+    "short": "push",
+    "title": "Blocks, then push-blocks Iron Man away",
+    "ev": {
+     "k": "blk",
+     "at": 1,
+     "from": 1,
+     "crouch": true,
+     "by": "att",
+     "pb": true,
+     "why": "Iron Man is ahead, but nothing he has reaches Ryu in time (measured with Magneto against Ryu)."
+    }
+   },
+   "events": [
+    [
+     1,
+     "def_block"
+    ]
+   ],
+   "damage": {
+    "ryu": 0,
+    "iron_man": 0,
+    "psylocke": 0
+   },
+   "adv": 16,
+   "free": {
+    "last_contact": 1,
+    "defender": 40,
+    "attacker": 24,
+    "ryu": 40,
+    "iron_man": 24
+   },
+   "consequence": null,
+   "knockdown": "sweep",
+   "pass": true,
+   "on_frame": true,
+   "test": "att iron_man: pb vs meaty",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "iron_man",
+   "assist": "psylocke",
+   "defender": "ryu",
+   "a": "psy",
+   "d": "pb",
+   "tr": false,
+   "explorer": {
+    "side": "N",
+    "short": "push",
+    "title": "Blocks; the push block moves Psylocke",
+    "ev": {
+     "k": "blk",
+     "at": 2,
+     "from": 2,
+     "crouch": true,
+     "by": "psy",
+     "pb": true,
+     "why": "Iron Man is ahead, but Ryu is crouch-guarding: his lows are blocked and no overhead of his is fast enough (measured with Magneto against Ryu)."
+    }
+   },
+   "events": [
+    [
+     2,
+     "def_block"
+    ],
+    [
+     2,
+     "def_dmg"
+    ]
+   ],
+   "damage": {
+    "ryu": 1,
+    "iron_man": 0,
+    "psylocke": 0
+   },
+   "adv": 32,
+   "free": {
+    "last_contact": 2,
+    "defender": 35,
+    "attacker": 3,
+    "ryu": 35,
+    "iron_man": 3
+   },
+   "consequence": null,
+   "knockdown": "sweep",
+   "pass": true,
+   "on_frame": true,
+   "test": "att iron_man: pb vs psy",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "iron_man",
+   "assist": "psylocke",
+   "defender": "ryu",
+   "a": "shk",
+   "d": "pb",
+   "tr": false,
+   "explorer": {
+    "side": "N",
+    "short": "push",
+    "title": "Blocks, then push-blocks Iron Man away",
+    "ev": {
+     "k": "blk",
+     "at": 1,
+     "from": 1,
+     "crouch": true,
+     "by": "att",
+     "pb": true,
+     "why": "Ryu is ahead, but Iron Man is about 217–255 units away: nothing of Ryu's reaches him before he is free, and a walk-up throw comes long after (measured with Magneto against Ryu)."
+    }
+   },
+   "events": [
+    [
+     1,
+     "def_block"
+    ]
+   ],
+   "damage": {
+    "ryu": 0,
+    "iron_man": 0,
+    "psylocke": 0
+   },
+   "adv": -14,
+   "free": {
+    "last_contact": 1,
+    "defender": 40,
+    "attacker": 54,
+    "ryu": 40,
+    "iron_man": 54
+   },
+   "consequence": null,
+   "knockdown": "sweep",
+   "pass": true,
+   "on_frame": true,
+   "test": "att iron_man: pb vs shk",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "iron_man",
+   "assist": "psylocke",
+   "defender": "ryu",
+   "a": "slp",
+   "d": "pb",
+   "tr": false,
+   "explorer": {
+    "side": "N",
+    "short": "block",
+    "title": "The s.LP passes over; Iron Man is free on 11 and blocks the cr.HP",
+    "ev": {
+     "k": "none",
+     "why": "measured: iron_man is free 6 frames first after the last contact (frame 12: ryu free on 46, iron_man on 40)"
+    }
+   },
+   "events": [
+    [
+     3,
+     "def_attacks"
+    ],
+    [
+     12,
+     "att_block"
+    ]
+   ],
+   "damage": {
+    "ryu": 0,
+    "iron_man": 0,
+    "psylocke": 0
+   },
+   "adv": 6,
+   "free": {
+    "last_contact": 12,
+    "defender": 46,
+    "attacker": 40,
+    "ryu": 46,
+    "iron_man": 40
+   },
+   "consequence": null,
+   "knockdown": "sweep",
+   "pass": true,
+   "on_frame": null,
+   "test": "att iron_man: pb vs slp",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "iron_man",
+   "assist": "psylocke",
+   "defender": "ryu",
+   "a": "thr1",
+   "d": "pb",
+   "tr": false,
+   "explorer": {
+    "side": "N",
+    "short": "trade",
+    "title": "The s.HP and the cr.HP trade",
+    "ev": {
+     "k": "trade",
+     "at": 12,
+     "then": 12,
+     "why": "measured: ryu is free 14 frames first after the last contact (frame 12: ryu free on 55, iron_man on 69); measured damage: ryu 13, iron_man 11, psylocke 0"
+    }
+   },
+   "events": [
+    [
+     3,
+     "def_attacks"
+    ],
+    [
+     12,
+     "att_hit"
+    ],
+    [
+     12,
+     "def_dmg"
+    ],
+    [
+     12,
+     "def_hit"
+    ],
+    [
+     12,
+     "def_stun"
+    ],
+    [
+     46,
+     "def_airborne"
+    ]
+   ],
+   "damage": {
+    "ryu": 13,
+    "iron_man": 11,
+    "psylocke": 0
+   },
+   "adv": -14,
+   "free": {
+    "last_contact": 12,
+    "defender": 55,
+    "attacker": 69,
+    "ryu": 55,
+    "iron_man": 69
+   },
+   "consequence": null,
+   "knockdown": "sweep",
+   "pass": true,
+   "on_frame": true,
+   "test": "att iron_man: pb vs thr1",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "iron_man",
+   "assist": "psylocke",
+   "defender": "ryu",
+   "a": "thr4",
+   "d": "pb",
+   "tr": false,
+   "explorer": {
+    "side": "N",
+    "short": "tech",
+    "title": "Thrown, but the mash breaks it",
+    "ev": {
+     "k": "tech",
+     "at": 27,
+     "grab": 4,
+     "why": "measured: iron_man is free 9 frames first after the last contact (frame 4: ryu free on 36, iron_man on 27)"
+    }
+   },
+   "events": [
+    [
+     3,
+     "def_attacks"
+    ],
+    [
+     4,
+     "def_thrown"
+    ],
+    [
+     27,
+     "def_airborne"
+    ],
+    [
+     27,
+     "tech"
+    ]
+   ],
+   "damage": {
+    "ryu": 0,
+    "iron_man": 0,
+    "psylocke": 0
+   },
+   "adv": 9,
+   "free": {
+    "last_contact": 4,
+    "defender": 36,
+    "attacker": 27,
+    "ryu": 36,
+    "iron_man": 27
+   },
+   "consequence": null,
+   "knockdown": "sweep",
+   "pass": true,
+   "on_frame": true,
+   "test": "att iron_man: pb vs thr4",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "iron_man",
+   "assist": "psylocke",
+   "defender": "ryu",
+   "a": "tjf",
+   "d": "pb",
+   "tr": false,
+   "explorer": {
+    "side": "M",
+    "short": "hit",
+    "title": "The overhead hits the crouch",
+    "ev": {
+     "k": "hitR",
+     "at": 1,
+     "how": "cr",
+     "by": "att"
+    }
+   },
+   "events": [
+    [
+     1,
+     "def_dmg"
+    ],
+    [
+     1,
+     "def_hit"
+    ],
+    [
+     1,
+     "def_stun"
+    ]
+   ],
+   "events_after": [
+    [
+     25,
+     "def_attacks"
+    ]
+   ],
+   "damage": {
+    "ryu": 4,
+    "iron_man": 0,
+    "psylocke": 0
+   },
+   "adv": 1,
+   "free": {
+    "last_contact": 1,
+    "defender": 23,
+    "attacker": 22,
+    "ryu": 23,
+    "iron_man": 22
+   },
+   "consequence": null,
+   "knockdown": "sweep",
+   "pass": true,
+   "on_frame": true,
+   "test": "att iron_man: pb vs tjf",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "iron_man",
+   "assist": "psylocke",
+   "defender": "ryu",
+   "a": "bait",
+   "d": "sg",
+   "tr": false,
+   "explorer": {
+    "side": "N",
+    "short": "—",
+    "title": "Nothing happens",
+    "ev": {
+     "k": "none"
+    }
+   },
+   "events": [],
+   "damage": {
+    "ryu": 0,
+    "iron_man": 0,
+    "psylocke": 0
+   },
+   "adv": null,
+   "free": null,
+   "consequence": null,
+   "knockdown": "sweep",
+   "pass": true,
+   "on_frame": null,
+   "test": "att iron_man: sg vs bait",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "iron_man",
+   "assist": "psylocke",
+   "defender": "ryu",
+   "a": "ioh",
+   "d": "sg",
+   "tr": false,
+   "explorer": {
+    "side": "N",
+    "short": "block",
+    "title": "Blocked standing; Iron Man lands with the turn",
+    "ev": {
+     "k": "blk",
+     "at": 1,
+     "from": 1,
+     "crouch": false,
+     "by": "att",
+     "why": "measured: ryu is free 5 frames first after the last contact (frame 1: ryu free on 22, iron_man on 27)"
+    }
+   },
+   "events": [
+    [
+     1,
+     "def_block"
+    ]
+   ],
+   "damage": {
+    "ryu": 0,
+    "iron_man": 0,
+    "psylocke": 0
+   },
+   "adv": -5,
+   "free": {
+    "last_contact": 1,
+    "defender": 22,
+    "attacker": 27,
+    "ryu": 22,
+    "iron_man": 27
+   },
+   "consequence": null,
+   "knockdown": "sweep",
+   "pass": true,
+   "on_frame": true,
+   "test": "att iron_man: sg vs ioh",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "iron_man",
+   "assist": "psylocke",
+   "defender": "ryu",
+   "a": "late",
+   "d": "sg",
+   "tr": false,
+   "explorer": {
+    "side": "M",
+    "short": "hit",
+    "title": "The low hits a standing guard",
+    "ev": {
+     "k": "hitR",
+     "at": 8,
+     "how": "lo",
+     "by": "att",
+     "why": "measured: ryu is free 1 frames first after the last contact (frame 8: ryu free on 30, iron_man on 31)"
+    }
+   },
+   "events": [
+    [
+     8,
+     "def_dmg"
+    ],
+    [
+     8,
+     "def_hit"
+    ],
+    [
+     8,
+     "def_stun"
+    ]
+   ],
+   "damage": {
+    "ryu": 4,
+    "iron_man": 0,
+    "psylocke": 0
+   },
+   "adv": -1,
+   "free": {
+    "last_contact": 8,
+    "defender": 30,
+    "attacker": 31,
+    "ryu": 30,
+    "iron_man": 31
+   },
+   "consequence": null,
+   "knockdown": "sweep",
+   "pass": true,
+   "on_frame": true,
+   "test": "att iron_man: sg vs late",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "iron_man",
+   "assist": "psylocke",
+   "defender": "ryu",
+   "a": "meaty",
+   "d": "sg",
+   "tr": false,
+   "explorer": {
+    "side": "M",
+    "short": "hit",
+    "title": "The low hits a standing guard",
+    "ev": {
+     "k": "hitR",
+     "at": 1,
+     "how": "lo",
+     "by": "att",
+     "why": "measured: ryu is free 1 frames first after the last contact (frame 1: ryu free on 23, iron_man on 24)"
+    }
+   },
+   "events": [
+    [
+     1,
+     "def_dmg"
+    ],
+    [
+     1,
+     "def_hit"
+    ],
+    [
+     1,
+     "def_stun"
+    ]
+   ],
+   "damage": {
+    "ryu": 4,
+    "iron_man": 0,
+    "psylocke": 0
+   },
+   "adv": -1,
+   "free": {
+    "last_contact": 1,
+    "defender": 23,
+    "attacker": 24,
+    "ryu": 23,
+    "iron_man": 24
+   },
+   "consequence": null,
+   "knockdown": "sweep",
+   "pass": true,
+   "on_frame": true,
+   "test": "att iron_man: sg vs meaty",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "iron_man",
+   "assist": "psylocke",
+   "defender": "ryu",
+   "a": "psy",
+   "d": "sg",
+   "tr": false,
+   "explorer": {
+    "side": "N",
+    "short": "blocked",
+    "title": "Blocks the assist; Iron Man dashes in low",
+    "ev": {
+     "k": "blk",
+     "at": 2,
+     "from": 2,
+     "crouch": false,
+     "by": "psy",
+     "then": 30,
+     "why": "measured: iron_man is free 21 frames first (frame 3), but can't use it: tried cr.LK, cr.LK (walked in), s.LP, s.LP (walked in), cr.LP, cr.LP (walked in), s.HK, s.HK (walked in) from frame 3, due by frame None: cr.LK (walked in): missed"
+    }
+   },
+   "matrix": {
+    "side": "M",
+    "ev": {
+     "k": "blk",
+     "at": 2,
+     "from": 2,
+     "crouch": false,
+     "by": "psy",
+     "then": 30
+    }
+   },
+   "events": [
+    [
+     2,
+     "def_block"
+    ],
+    [
+     2,
+     "def_dmg"
+    ]
+   ],
+   "damage": {
+    "ryu": 1,
+    "iron_man": 0,
+    "psylocke": 0
+   },
+   "adv": 21,
+   "free": {
+    "last_contact": 2,
+    "defender": 24,
+    "attacker": 3,
+    "ryu": 24,
+    "iron_man": 3
+   },
+   "adv_first": 21,
+   "free_first": {
+    "last_contact": 2,
+    "defender": 24,
+    "attacker": 3,
+    "ryu": 24,
+    "iron_man": 3
+   },
+   "adv_first_after": "the first exchange",
+   "adv_after": "the follow-up",
+   "consequence": {
+    "gainer": "iron_man",
+    "from": 3,
+    "hit": null,
+    "damage": 0,
+    "move": "cr.LK (walked in)",
+    "probe": true,
+    "why_not": "cr.LK (walked in): missed",
+    "tried": [
+     "cr.LK",
+     "cr.LK (walked in)",
+     "s.LP",
+     "s.LP (walked in)",
+     "cr.LP",
+     "cr.LP (walked in)",
+     "s.HK",
+     "s.HK (walked in)"
+    ],
+    "by": null
+   },
+   "knockdown": "sweep",
+   "pass": true,
+   "on_frame": true,
+   "test": "att iron_man: sg vs psy",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "iron_man",
+   "assist": "psylocke",
+   "defender": "ryu",
+   "a": "shk",
+   "d": "sg",
+   "tr": false,
+   "explorer": {
+    "side": "N",
+    "short": "block",
+    "title": "Blocked standing: Iron Man -30, out of reach",
+    "ev": {
+     "k": "blk",
+     "at": 1,
+     "from": 1,
+     "crouch": false,
+     "by": "att",
+     "why": "Ryu is ahead, but Iron Man is about 217–255 units away: nothing of Ryu's reaches him before he is free, and a walk-up throw comes long after (measured with Magneto against Ryu)."
+    }
+   },
+   "events": [
+    [
+     1,
+     "def_block"
+    ]
+   ],
+   "damage": {
+    "ryu": 0,
+    "iron_man": 0,
+    "psylocke": 0
+   },
+   "adv": -25,
+   "free": {
+    "last_contact": 1,
+    "defender": 29,
+    "attacker": 54,
+    "ryu": 29,
+    "iron_man": 54
+   },
+   "consequence": null,
+   "knockdown": "sweep",
+   "pass": true,
+   "on_frame": true,
+   "test": "att iron_man: sg vs shk",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "iron_man",
+   "assist": "psylocke",
+   "defender": "ryu",
+   "a": "slp",
+   "d": "sg",
+   "tr": false,
+   "explorer": {
+    "side": "M",
+    "short": "blocked, then low",
+    "title": "Blocked standing: +2, then low",
+    "ev": {
+     "k": "blk",
+     "at": 1,
+     "from": 1,
+     "crouch": false,
+     "by": "att",
+     "then": 23,
+     "why": "measured: iron_man is free 1 frames first (frame 21) and punishes: cr.LK hits on frame 26 for 11"
+    }
+   },
+   "events": [
+    [
+     1,
+     "def_block"
+    ],
+    [
+     26,
+     "def_dmg"
+    ],
+    [
+     26,
+     "def_hit"
+    ],
+    [
+     26,
+     "def_stun"
+    ]
+   ],
+   "damage": {
+    "ryu": 11,
+    "iron_man": 0,
+    "psylocke": 0
+   },
+   "adv": null,
+   "free": {
+    "last_contact": 45,
+    "defender": null,
+    "attacker": 81,
+    "ryu": null,
+    "iron_man": 81
+   },
+   "adv_first": 1,
+   "free_first": {
+    "last_contact": 1,
+    "defender": 22,
+    "attacker": 21,
+    "ryu": 22,
+    "iron_man": 21
+   },
+   "adv_first_after": "the first exchange",
+   "adv_after": "the follow-up",
+   "consequence": {
+    "gainer": "iron_man",
+    "from": 17,
+    "hit": 26,
+    "damage": 11,
+    "move": "cr.LK",
+    "probe": true,
+    "why_not": null,
+    "tried": [
+     "cr.LK",
+     "cr.LK (walked in)",
+     "s.LP",
+     "s.LP (walked in)",
+     "cr.LP",
+     "cr.LP (walked in)",
+     "s.HK",
+     "s.HK (walked in)"
+    ],
+    "by": null
+   },
+   "knockdown": "sweep",
+   "pass": true,
+   "on_frame": true,
+   "test": "att iron_man: sg vs slp",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "iron_man",
+   "assist": "psylocke",
+   "defender": "ryu",
+   "a": "thr1",
+   "d": "sg",
+   "tr": false,
+   "explorer": {
+    "side": "N",
+    "short": "block",
+    "title": "No throw yet: s.HP is blocked",
+    "ev": {
+     "k": "blk",
+     "at": 12,
+     "from": 2,
+     "crouch": false,
+     "by": "att",
+     "why": "Ryu is ahead, but Iron Man is about 217–255 units away: nothing of Ryu's reaches him before he is free, and a walk-up throw comes long after (measured with Magneto against Ryu)."
+    }
+   },
+   "events": [
+    [
+     12,
+     "def_block"
+    ]
+   ],
+   "damage": {
+    "ryu": 0,
+    "iron_man": 0,
+    "psylocke": 0
+   },
+   "adv": -21,
+   "free": {
+    "last_contact": 12,
+    "defender": 40,
+    "attacker": 61,
+    "ryu": 40,
+    "iron_man": 61
+   },
+   "consequence": null,
+   "knockdown": "sweep",
+   "pass": true,
+   "on_frame": true,
+   "test": "att iron_man: sg vs thr1",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "iron_man",
+   "assist": "psylocke",
+   "defender": "ryu",
+   "a": "thr4",
+   "d": "sg",
+   "tr": false,
+   "explorer": {
+    "side": "M",
+    "short": "thrown",
+    "title": "Thrown on frame 4",
+    "ev": {
+     "k": "thrR",
+     "at": 4
+    }
+   },
+   "events": [
+    [
+     4,
+     "def_thrown"
+    ],
+    [
+     56,
+     "def_dmg"
+    ],
+    [
+     56,
+     "def_hit"
+    ]
+   ],
+   "damage": {
+    "ryu": 16,
+    "iron_man": 0,
+    "psylocke": 0
+   },
+   "adv": null,
+   "free": {
+    "last_contact": 56,
+    "defender": null,
+    "attacker": 74,
+    "ryu": null,
+    "iron_man": 74
+   },
+   "consequence": null,
+   "knockdown": "sweep",
+   "pass": true,
+   "on_frame": true,
+   "test": "att iron_man: sg vs thr4",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "iron_man",
+   "assist": "psylocke",
+   "defender": "ryu",
+   "a": "tjf",
+   "d": "sg",
+   "tr": false,
+   "explorer": {
+    "side": "M",
+    "short": "blocked, then low",
+    "title": "Blocked high; Iron Man lands first and goes low",
+    "ev": {
+     "k": "blk",
+     "at": 1,
+     "from": 1,
+     "crouch": false,
+     "by": "att",
+     "then": 17,
+     "why": "measured: iron_man is free first and punishes: cr.LK (walked in) hits on frame 30 for 11"
+    }
+   },
+   "events": [
+    [
+     1,
+     "def_block"
+    ],
+    [
+     30,
+     "def_dmg"
+    ],
+    [
+     30,
+     "def_hit"
+    ],
+    [
+     30,
+     "def_stun"
+    ]
+   ],
+   "damage": {
+    "ryu": 11,
+    "iron_man": 0,
+    "psylocke": 0
+   },
+   "adv": null,
+   "free": {
+    "last_contact": 49,
+    "defender": null,
+    "attacker": 85,
+    "ryu": null,
+    "iron_man": 85
+   },
+   "adv_first": 0,
+   "free_first": {
+    "last_contact": 1,
+    "defender": 22,
+    "attacker": 22,
+    "ryu": 22,
+    "iron_man": 22
+   },
+   "adv_first_after": "the first exchange",
+   "adv_after": "the follow-up",
+   "consequence": {
+    "gainer": "iron_man",
+    "from": 11,
+    "hit": 30,
+    "damage": 11,
+    "move": "cr.LK (walked in)",
+    "probe": true,
+    "why_not": null,
+    "tried": [
+     "cr.LK",
+     "cr.LK (walked in)",
+     "s.LP",
+     "s.LP (walked in)",
+     "cr.LP",
+     "cr.LP (walked in)",
+     "s.HK",
+     "s.HK (walked in)"
+    ],
+    "by": null
+   },
+   "knockdown": "sweep",
+   "pass": true,
+   "on_frame": true,
+   "test": "att iron_man: sg vs tjf",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "iron_man",
+   "assist": "psylocke",
+   "defender": "ryu",
+   "a": "bait",
+   "d": "srk",
+   "tr": false,
+   "explorer": {
+    "side": "N",
+    "short": "—",
+    "title": "Nothing happens",
+    "ev": {
+     "k": "none"
+    }
+   },
+   "events": [],
+   "damage": {
+    "ryu": 0,
+    "iron_man": 0,
+    "psylocke": 0
+   },
+   "adv": null,
+   "free": null,
+   "consequence": null,
+   "knockdown": "sweep",
+   "pass": true,
+   "on_frame": null,
+   "test": "att iron_man: srk vs bait",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "iron_man",
+   "assist": "psylocke",
+   "defender": "ryu",
+   "a": "ioh",
+   "d": "srk",
+   "tr": false,
+   "explorer": {
+    "side": "M",
+    "short": "hit",
+    "title": "No reversal: the jump-in hits",
+    "ev": {
+     "k": "hitR",
+     "at": 1,
+     "how": "cr",
+     "by": "att",
+     "why": "measured: ryu is free 4 frames first after the last contact (frame 1: ryu free on 23, iron_man on 27)"
+    }
+   },
+   "events": [
+    [
+     1,
+     "def_dmg"
+    ],
+    [
+     1,
+     "def_hit"
+    ],
+    [
+     1,
+     "def_stun"
+    ]
+   ],
+   "damage": {
+    "ryu": 4,
+    "iron_man": 0,
+    "psylocke": 0
+   },
+   "adv": -4,
+   "free": {
+    "last_contact": 1,
+    "defender": 23,
+    "attacker": 27,
+    "ryu": 23,
+    "iron_man": 27
+   },
+   "consequence": null,
+   "knockdown": "sweep",
+   "pass": true,
+   "on_frame": true,
+   "test": "att iron_man: srk vs ioh",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "iron_man",
+   "assist": "psylocke",
+   "defender": "ryu",
+   "a": "late",
+   "d": "srk",
+   "tr": false,
+   "explorer": {
+    "side": "M",
+    "short": "hit",
+    "title": "No reversal: the low hits",
+    "ev": {
+     "k": "hitR",
+     "at": 8,
+     "how": "cr",
+     "by": "att",
+     "why": "measured: ryu is free 1 frames first after the last contact (frame 8: ryu free on 30, iron_man on 31)"
+    }
+   },
+   "events": [
+    [
+     8,
+     "def_dmg"
+    ],
+    [
+     8,
+     "def_hit"
+    ],
+    [
+     8,
+     "def_stun"
+    ]
+   ],
+   "damage": {
+    "ryu": 4,
+    "iron_man": 0,
+    "psylocke": 0
+   },
+   "adv": -1,
+   "free": {
+    "last_contact": 8,
+    "defender": 30,
+    "attacker": 31,
+    "ryu": 30,
+    "iron_man": 31
+   },
+   "consequence": null,
+   "knockdown": "sweep",
+   "pass": true,
+   "on_frame": true,
+   "test": "att iron_man: srk vs late",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "iron_man",
+   "assist": "psylocke",
+   "defender": "ryu",
+   "a": "meaty",
+   "d": "srk",
+   "tr": false,
+   "explorer": {
+    "side": "M",
+    "short": "hit",
+    "title": "No reversal: the low hits",
+    "ev": {
+     "k": "hitR",
+     "at": 1,
+     "how": "cr",
+     "by": "att",
+     "why": "measured: ryu is free 1 frames first after the last contact (frame 1: ryu free on 23, iron_man on 24)"
+    }
+   },
+   "events": [
+    [
+     1,
+     "def_dmg"
+    ],
+    [
+     1,
+     "def_hit"
+    ],
+    [
+     1,
+     "def_stun"
+    ]
+   ],
+   "damage": {
+    "ryu": 4,
+    "iron_man": 0,
+    "psylocke": 0
+   },
+   "adv": -1,
+   "free": {
+    "last_contact": 1,
+    "defender": 23,
+    "attacker": 24,
+    "ryu": 23,
+    "iron_man": 24
+   },
+   "consequence": null,
+   "knockdown": "sweep",
+   "pass": true,
+   "on_frame": true,
+   "test": "att iron_man: srk vs meaty",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "iron_man",
+   "assist": "psylocke",
+   "defender": "ryu",
+   "a": "psy",
+   "d": "srk",
+   "tr": false,
+   "explorer": {
+    "side": "M",
+    "short": "hit",
+    "title": "No reversal: the blade hits",
+    "ev": {
+     "k": "hitR",
+     "at": 2,
+     "how": "cr",
+     "by": "psy"
+    }
+   },
+   "events": [
+    [
+     2,
+     "def_dmg"
+    ],
+    [
+     2,
+     "def_hit"
+    ],
+    [
+     2,
+     "def_stun"
+    ]
+   ],
+   "damage": {
+    "ryu": 14,
+    "iron_man": 0,
+    "psylocke": 0
+   },
+   "adv": null,
+   "free": {
+    "last_contact": 9,
+    "defender": null,
+    "attacker": 10,
+    "ryu": null,
+    "iron_man": 10
+   },
+   "consequence": null,
+   "knockdown": "sweep",
+   "pass": true,
+   "on_frame": true,
+   "test": "att iron_man: srk vs psy",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "iron_man",
+   "assist": "psylocke",
+   "defender": "ryu",
+   "a": "shk",
+   "d": "srk",
+   "tr": false,
+   "explorer": {
+    "side": "M",
+    "short": "hit",
+    "title": "No reversal: the s.HK hits",
+    "ev": {
+     "k": "hitR",
+     "at": 1,
+     "how": "cr",
+     "by": "att",
+     "why": "measured: ryu is free 2 frames first after the last contact (frame 1: ryu free on 52, iron_man on 54)"
+    }
+   },
+   "events": [
+    [
+     1,
+     "def_dmg"
+    ],
+    [
+     1,
+     "def_hit"
+    ],
+    [
+     1,
+     "def_stun"
+    ],
+    [
+     43,
+     "def_airborne"
+    ]
+   ],
+   "damage": {
+    "ryu": 12,
+    "iron_man": 0,
+    "psylocke": 0
+   },
+   "adv": -2,
+   "free": {
+    "last_contact": 1,
+    "defender": 52,
+    "attacker": 54,
+    "ryu": 52,
+    "iron_man": 54
+   },
+   "consequence": null,
+   "knockdown": "sweep",
+   "pass": true,
+   "on_frame": true,
+   "test": "att iron_man: srk vs shk",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "iron_man",
+   "assist": "psylocke",
+   "defender": "ryu",
+   "a": "slp",
+   "d": "srk",
+   "tr": false,
+   "explorer": {
+    "side": "N",
+    "short": "whiffs",
+    "title": "No reversal, but the s.LP passes over",
+    "ev": {
+     "k": "none"
+    }
+   },
+   "events": [],
+   "damage": {
+    "ryu": 0,
+    "iron_man": 0,
+    "psylocke": 0
+   },
+   "adv": null,
+   "free": null,
+   "consequence": null,
+   "knockdown": "sweep",
+   "pass": true,
+   "on_frame": null,
+   "test": "att iron_man: srk vs slp",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "iron_man",
+   "assist": "psylocke",
+   "defender": "ryu",
+   "a": "thr1",
+   "d": "srk",
+   "tr": false,
+   "explorer": {
+    "side": "M",
+    "short": "hit",
+    "title": "No reversal: the s.HP hits",
+    "ev": {
+     "k": "hitR",
+     "at": 12,
+     "how": "cr",
+     "by": "att",
+     "why": "measured: ryu is free 6 frames first after the last contact (frame 12: ryu free on 55, iron_man on 61)"
+    }
+   },
+   "events": [
+    [
+     12,
+     "def_dmg"
+    ],
+    [
+     12,
+     "def_hit"
+    ],
+    [
+     12,
+     "def_stun"
+    ],
+    [
+     46,
+     "def_airborne"
+    ]
+   ],
+   "damage": {
+    "ryu": 13,
+    "iron_man": 0,
+    "psylocke": 0
+   },
+   "adv": -6,
+   "free": {
+    "last_contact": 12,
+    "defender": 55,
+    "attacker": 61,
+    "ryu": 55,
+    "iron_man": 61
+   },
+   "consequence": null,
+   "knockdown": "sweep",
+   "pass": true,
+   "on_frame": true,
+   "test": "att iron_man: srk vs thr1",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "iron_man",
+   "assist": "psylocke",
+   "defender": "ryu",
+   "a": "thr4",
+   "d": "srk",
+   "tr": false,
+   "explorer": {
+    "side": "M",
+    "short": "thrown",
+    "title": "No reversal: thrown on frame 4",
+    "ev": {
+     "k": "thrR",
+     "at": 4
+    }
+   },
+   "events": [
+    [
+     4,
+     "def_thrown"
+    ],
+    [
+     56,
+     "def_dmg"
+    ],
+    [
+     56,
+     "def_hit"
+    ]
+   ],
+   "damage": {
+    "ryu": 16,
+    "iron_man": 0,
+    "psylocke": 0
+   },
+   "adv": null,
+   "free": {
+    "last_contact": 56,
+    "defender": null,
+    "attacker": 74,
+    "ryu": null,
+    "iron_man": 74
+   },
+   "consequence": null,
+   "knockdown": "sweep",
+   "pass": true,
+   "on_frame": true,
+   "test": "att iron_man: srk vs thr4",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "iron_man",
+   "assist": "psylocke",
+   "defender": "ryu",
+   "a": "tjf",
+   "d": "srk",
+   "tr": false,
+   "explorer": {
+    "side": "M",
+    "short": "hit",
+    "title": "No reversal: the jump-in hits",
+    "ev": {
+     "k": "hitR",
+     "at": 1,
+     "how": "cr",
+     "by": "att"
+    }
+   },
+   "events": [
+    [
+     1,
+     "def_dmg"
+    ],
+    [
+     1,
+     "def_hit"
+    ],
+    [
+     1,
+     "def_stun"
+    ]
+   ],
+   "damage": {
+    "ryu": 4,
+    "iron_man": 0,
+    "psylocke": 0
+   },
+   "adv": 1,
+   "free": {
+    "last_contact": 1,
+    "defender": 23,
+    "attacker": 22,
+    "ryu": 23,
+    "iron_man": 22
+   },
+   "consequence": null,
+   "knockdown": "sweep",
+   "pass": true,
+   "on_frame": true,
+   "test": "att iron_man: srk vs tjf",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "iron_man",
+   "assist": "psylocke",
+   "defender": "ryu",
+   "a": "bait",
+   "d": "tech",
+   "tr": false,
+   "explorer": {
+    "side": "N",
+    "short": "block",
+    "title": "→+s.HP blocked: Ryu -13, out of reach",
+    "ev": {
+     "k": "none"
+    }
+   },
+   "events": [
+    [
+     5,
+     "def_attacks"
+    ],
+    [
+     27,
+     "att_block"
+    ]
+   ],
+   "damage": {
+    "ryu": 0,
+    "iron_man": 0,
+    "psylocke": 0
+   },
+   "adv": null,
+   "free": {
+    "last_contact": 27,
+    "defender": null,
+    "attacker": 71,
+    "ryu": null,
+    "iron_man": 71
+   },
+   "consequence": null,
+   "knockdown": "sweep",
+   "pass": true,
+   "on_frame": null,
+   "test": "att iron_man: tech vs bait",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "iron_man",
+   "assist": "psylocke",
+   "defender": "ryu",
+   "a": "ioh",
+   "d": "tech",
+   "tr": false,
+   "explorer": {
+    "side": "M",
+    "short": "hit",
+    "title": "Holding → is no guard",
+    "ev": {
+     "k": "hitR",
+     "at": 1,
+     "how": "hi",
+     "by": "att",
+     "why": "measured: ryu is free 4 frames first after the last contact (frame 1: ryu free on 23, iron_man on 27)"
+    }
+   },
+   "events": [
+    [
+     1,
+     "def_dmg"
+    ],
+    [
+     1,
+     "def_hit"
+    ],
+    [
+     1,
+     "def_stun"
+    ],
+    [
+     25,
+     "def_attacks"
+    ]
+   ],
+   "damage": {
+    "ryu": 4,
+    "iron_man": 0,
+    "psylocke": 0
+   },
+   "adv": -4,
+   "free": {
+    "last_contact": 1,
+    "defender": 23,
+    "attacker": 27,
+    "ryu": 23,
+    "iron_man": 27
+   },
+   "consequence": null,
+   "knockdown": "sweep",
+   "pass": true,
+   "on_frame": true,
+   "test": "att iron_man: tech vs ioh",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "iron_man",
+   "assist": "psylocke",
+   "defender": "ryu",
+   "a": "late",
+   "d": "tech",
+   "tr": false,
+   "explorer": {
+    "side": "R",
+    "short": "throws",
+    "title": "Iron Man stands inside Ryu's throw reach: thrown on frame 5",
+    "ev": {
+     "k": "thrM",
+     "at": 5
+    }
+   },
+   "events": [
+    [
+     5,
+     "att_thrown"
+    ],
+    [
+     37,
+     "att_hit"
+    ]
+   ],
+   "damage": {
+    "ryu": 0,
+    "iron_man": 16,
+    "psylocke": 0
+   },
+   "adv": -14,
+   "free": {
+    "last_contact": 37,
+    "defender": 65,
+    "attacker": 79,
+    "ryu": 65,
+    "iron_man": 79
+   },
+   "consequence": null,
+   "knockdown": "sweep",
+   "pass": true,
+   "on_frame": true,
+   "test": "att iron_man: tech vs late",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "iron_man",
+   "assist": "psylocke",
+   "defender": "ryu",
+   "a": "meaty",
+   "d": "tech",
+   "tr": false,
+   "explorer": {
+    "side": "M",
+    "short": "hit",
+    "title": "Holding → is no guard",
+    "ev": {
+     "k": "hitR",
+     "at": 1,
+     "how": "lo",
+     "by": "att",
+     "why": "measured: ryu is free 1 frames first after the last contact (frame 1: ryu free on 23, iron_man on 24)"
+    }
+   },
+   "events": [
+    [
+     1,
+     "def_dmg"
+    ],
+    [
+     1,
+     "def_hit"
+    ],
+    [
+     1,
+     "def_stun"
+    ]
+   ],
+   "events_after": [
+    [
+     25,
+     "def_attacks"
+    ],
+    [
+     47,
+     "att_block"
+    ]
+   ],
+   "damage": {
+    "ryu": 4,
+    "iron_man": 0,
+    "psylocke": 0
+   },
+   "adv": -1,
+   "free": {
+    "last_contact": 1,
+    "defender": 23,
+    "attacker": 24,
+    "ryu": 23,
+    "iron_man": 24
+   },
+   "consequence": null,
+   "knockdown": "sweep",
+   "pass": true,
+   "on_frame": true,
+   "test": "att iron_man: tech vs meaty",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "iron_man",
+   "assist": "psylocke",
+   "defender": "ryu",
+   "a": "psy",
+   "d": "tech",
+   "tr": false,
+   "explorer": {
+    "side": "M",
+    "short": "hit",
+    "title": "Holding → is no guard",
+    "ev": {
+     "k": "hitR",
+     "at": 2,
+     "how": "hi",
+     "by": "psy"
+    }
+   },
+   "events": [
+    [
+     2,
+     "def_dmg"
+    ],
+    [
+     2,
+     "def_hit"
+    ],
+    [
+     2,
+     "def_stun"
+    ]
+   ],
+   "damage": {
+    "ryu": 14,
+    "iron_man": 0,
+    "psylocke": 0
+   },
+   "adv": null,
+   "free": {
+    "last_contact": 9,
+    "defender": null,
+    "attacker": 10,
+    "ryu": null,
+    "iron_man": 10
+   },
+   "consequence": null,
+   "knockdown": "sweep",
+   "pass": true,
+   "on_frame": true,
+   "test": "att iron_man: tech vs psy",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "iron_man",
+   "assist": "psylocke",
+   "defender": "ryu",
+   "a": "shk",
+   "d": "tech",
+   "tr": false,
+   "explorer": {
+    "side": "M",
+    "short": "hit",
+    "title": "Holding → is no guard",
+    "ev": {
+     "k": "hitR",
+     "at": 1,
+     "how": "hi",
+     "by": "att",
+     "why": "measured: ryu is free 2 frames first after the last contact (frame 1: ryu free on 52, iron_man on 54)"
+    }
+   },
+   "events": [
+    [
+     1,
+     "def_dmg"
+    ],
+    [
+     1,
+     "def_hit"
+    ],
+    [
+     1,
+     "def_stun"
+    ],
+    [
+     43,
+     "def_airborne"
+    ]
+   ],
+   "damage": {
+    "ryu": 12,
+    "iron_man": 0,
+    "psylocke": 0
+   },
+   "adv": -2,
+   "free": {
+    "last_contact": 1,
+    "defender": 52,
+    "attacker": 54,
+    "ryu": 52,
+    "iron_man": 54
+   },
+   "consequence": null,
+   "knockdown": "sweep",
+   "pass": true,
+   "on_frame": true,
+   "test": "att iron_man: tech vs shk",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "iron_man",
+   "assist": "psylocke",
+   "defender": "ryu",
+   "a": "slp",
+   "d": "tech",
+   "tr": false,
+   "explorer": {
+    "side": "M",
+    "short": "hit",
+    "title": "Holding → is no guard",
+    "ev": {
+     "k": "hitR",
+     "at": 1,
+     "how": "hi",
+     "by": "att"
+    }
+   },
+   "events": [
+    [
+     1,
+     "def_dmg"
+    ],
+    [
+     1,
+     "def_hit"
+    ],
+    [
+     1,
+     "def_stun"
+    ]
+   ],
+   "events_after": [
+    [
+     25,
+     "def_attacks"
+    ],
+    [
+     47,
+     "att_block"
+    ]
+   ],
+   "damage": {
+    "ryu": 4,
+    "iron_man": 0,
+    "psylocke": 0
+   },
+   "adv": 2,
+   "free": {
+    "last_contact": 1,
+    "defender": 23,
+    "attacker": 21,
+    "ryu": 23,
+    "iron_man": 21
+   },
+   "consequence": null,
+   "knockdown": "sweep",
+   "pass": true,
+   "on_frame": true,
+   "test": "att iron_man: tech vs slp",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "iron_man",
+   "assist": "psylocke",
+   "defender": "ryu",
+   "a": "thr1",
+   "d": "tech",
+   "tr": false,
+   "explorer": {
+    "side": "R",
+    "short": "throws",
+    "title": "Ryu's throw beats the s.HP",
+    "ev": {
+     "k": "thrM",
+     "at": 5
+    }
+   },
+   "events": [
+    [
+     5,
+     "att_thrown"
+    ],
+    [
+     37,
+     "att_hit"
+    ]
+   ],
+   "damage": {
+    "ryu": 0,
+    "iron_man": 16,
+    "psylocke": 0
+   },
+   "adv": -14,
+   "free": {
+    "last_contact": 37,
+    "defender": 65,
+    "attacker": 79,
+    "ryu": 65,
+    "iron_man": 79
+   },
+   "consequence": null,
+   "knockdown": "sweep",
+   "pass": true,
+   "on_frame": true,
+   "test": "att iron_man: tech vs thr1",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "iron_man",
+   "assist": "psylocke",
+   "defender": "ryu",
+   "a": "thr4",
+   "d": "tech",
+   "tr": false,
+   "explorer": {
+    "side": "N",
+    "short": "tech",
+    "title": "Throw broken: both knocked apart",
+    "ev": {
+     "k": "tech",
+     "at": 27,
+     "grab": 4,
+     "why": "measured: iron_man is free 9 frames first after the last contact (frame 4: ryu free on 36, iron_man on 27)"
+    }
+   },
+   "events": [
+    [
+     4,
+     "def_thrown"
+    ],
+    [
+     27,
+     "def_airborne"
+    ],
+    [
+     27,
+     "tech"
+    ]
+   ],
+   "damage": {
+    "ryu": 0,
+    "iron_man": 0,
+    "psylocke": 0
+   },
+   "adv": 9,
+   "free": {
+    "last_contact": 4,
+    "defender": 36,
+    "attacker": 27,
+    "ryu": 36,
+    "iron_man": 27
+   },
+   "consequence": null,
+   "knockdown": "sweep",
+   "pass": true,
+   "on_frame": true,
+   "test": "att iron_man: tech vs thr4",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "iron_man",
+   "assist": "psylocke",
+   "defender": "ryu",
+   "a": "tjf",
+   "d": "tech",
+   "tr": false,
+   "explorer": {
+    "side": "M",
+    "short": "hit",
+    "title": "Holding → is no guard",
+    "ev": {
+     "k": "hitR",
+     "at": 1,
+     "how": "hi",
+     "by": "att"
+    }
+   },
+   "events": [
+    [
+     1,
+     "def_dmg"
+    ],
+    [
+     1,
+     "def_hit"
+    ],
+    [
+     1,
+     "def_stun"
+    ]
+   ],
+   "events_after": [
+    [
+     25,
+     "def_attacks"
+    ],
+    [
+     48,
+     "att_block"
+    ]
+   ],
+   "damage": {
+    "ryu": 4,
+    "iron_man": 0,
+    "psylocke": 0
+   },
+   "adv": 1,
+   "free": {
+    "last_contact": 1,
+    "defender": 23,
+    "attacker": 22,
+    "ryu": 23,
+    "iron_man": 22
+   },
+   "consequence": null,
+   "knockdown": "sweep",
+   "pass": true,
+   "on_frame": true,
+   "test": "att iron_man: tech vs tjf",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "iron_man",
+   "assist": "psylocke",
+   "defender": "ryu",
+   "a": "bait",
+   "d": "ub",
+   "tr": false,
+   "explorer": {
+    "side": "N",
+    "short": "—",
+    "title": "Ryu jumps out; neutral",
+    "ev": {
+     "k": "esc"
+    }
+   },
+   "events": [
+    [
+     4,
+     "def_airborne"
+    ]
+   ],
+   "damage": {
+    "ryu": 0,
+    "iron_man": 0,
+    "psylocke": 0
+   },
+   "adv": null,
+   "free": null,
+   "consequence": null,
+   "knockdown": "sweep",
+   "pass": true,
+   "on_frame": null,
+   "test": "att iron_man: ub vs bait",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "iron_man",
+   "assist": "psylocke",
+   "defender": "ryu",
+   "a": "ioh",
+   "d": "ub",
+   "tr": false,
+   "explorer": {
+    "side": "N",
+    "short": "block",
+    "title": "Guards standing: blocks the air attack",
+    "ev": {
+     "k": "blk",
+     "at": 1,
+     "from": 1,
+     "crouch": false,
+     "by": "att",
+     "why": "measured: ryu is free 5 frames first after the last contact (frame 1: ryu free on 22, iron_man on 27)"
+    }
+   },
+   "events": [
+    [
+     1,
+     "def_block"
+    ],
+    [
+     23,
+     "def_airborne"
+    ]
+   ],
+   "damage": {
+    "ryu": 0,
+    "iron_man": 0,
+    "psylocke": 0
+   },
+   "adv": -5,
+   "free": {
+    "last_contact": 1,
+    "defender": 22,
+    "attacker": 27,
+    "ryu": 22,
+    "iron_man": 27
+   },
+   "consequence": null,
+   "knockdown": "sweep",
+   "pass": true,
+   "on_frame": true,
+   "test": "att iron_man: ub vs ioh",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "iron_man",
+   "assist": "psylocke",
+   "defender": "ryu",
+   "a": "late",
+   "d": "ub",
+   "tr": false,
+   "explorer": {
+    "side": "N",
+    "short": "escapes",
+    "title": "The cr.LK passes under the jump",
+    "ev": {
+     "k": "esc"
+    }
+   },
+   "events": [
+    [
+     4,
+     "def_airborne"
+    ]
+   ],
+   "damage": {
+    "ryu": 0,
+    "iron_man": 0,
+    "psylocke": 0
+   },
+   "adv": null,
+   "free": null,
+   "consequence": null,
+   "knockdown": "sweep",
+   "pass": true,
+   "on_frame": null,
+   "test": "att iron_man: ub vs late",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "iron_man",
+   "assist": "psylocke",
+   "defender": "ryu",
+   "a": "meaty",
+   "d": "ub",
+   "tr": false,
+   "explorer": {
+    "side": "M",
+    "short": "hit",
+    "title": "Guards standing: the low hits",
+    "ev": {
+     "k": "hitR",
+     "at": 1,
+     "how": "lo",
+     "by": "att"
+    }
+   },
+   "events": [
+    [
+     1,
+     "def_dmg"
+    ],
+    [
+     1,
+     "def_hit"
+    ],
+    [
+     1,
+     "def_stun"
+    ],
+    [
+     26,
+     "def_airborne"
+    ]
+   ],
+   "damage": {
+    "ryu": 4,
+    "iron_man": 0,
+    "psylocke": 0
+   },
+   "adv": 2,
+   "free": {
+    "last_contact": 1,
+    "defender": 26,
+    "attacker": 24,
+    "ryu": 26,
+    "iron_man": 24
+   },
+   "consequence": null,
+   "knockdown": "sweep",
+   "pass": true,
+   "on_frame": true,
+   "test": "att iron_man: ub vs meaty",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "iron_man",
+   "assist": "psylocke",
+   "defender": "ryu",
+   "a": "psy",
+   "d": "ub",
+   "tr": false,
+   "explorer": {
+    "side": "N",
+    "short": "blocked",
+    "title": "Blocks the assist; Iron Man dashes in low",
+    "ev": {
+     "k": "blk",
+     "at": 2,
+     "from": 2,
+     "crouch": false,
+     "by": "psy",
+     "then": 30,
+     "why": "measured: iron_man is free 21 frames first (frame 3), but can't use it: tried cr.LK, cr.LK (walked in), s.LP, s.LP (walked in), cr.LP, cr.LP (walked in), s.HK, s.HK (walked in) from frame 3, due by frame None: cr.LK (walked in): missed"
+    }
+   },
+   "matrix": {
+    "side": "M",
+    "ev": {
+     "k": "blk",
+     "at": 2,
+     "from": 2,
+     "crouch": false,
+     "by": "psy",
+     "then": 30
+    }
+   },
+   "events": [
+    [
+     2,
+     "def_block"
+    ],
+    [
+     2,
+     "def_dmg"
+    ]
+   ],
+   "events_after": [
+    [
+     25,
+     "def_airborne"
+    ]
+   ],
+   "damage": {
+    "ryu": 1,
+    "iron_man": 0,
+    "psylocke": 0
+   },
+   "adv": 21,
+   "free": {
+    "last_contact": 2,
+    "defender": 24,
+    "attacker": 3,
+    "ryu": 24,
+    "iron_man": 3
+   },
+   "adv_first": 21,
+   "free_first": {
+    "last_contact": 2,
+    "defender": 24,
+    "attacker": 3,
+    "ryu": 24,
+    "iron_man": 3
+   },
+   "adv_first_after": "the first exchange",
+   "adv_after": "the follow-up",
+   "consequence": {
+    "gainer": "iron_man",
+    "from": 3,
+    "hit": null,
+    "damage": 0,
+    "move": "cr.LK (walked in)",
+    "probe": true,
+    "why_not": "cr.LK (walked in): missed",
+    "tried": [
+     "cr.LK",
+     "cr.LK (walked in)",
+     "s.LP",
+     "s.LP (walked in)",
+     "cr.LP",
+     "cr.LP (walked in)",
+     "s.HK",
+     "s.HK (walked in)"
+    ],
+    "by": null
+   },
+   "knockdown": "sweep",
+   "pass": true,
+   "on_frame": true,
+   "test": "att iron_man: ub vs psy",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "iron_man",
+   "assist": "psylocke",
+   "defender": "ryu",
+   "a": "shk",
+   "d": "ub",
+   "tr": false,
+   "explorer": {
+    "side": "N",
+    "short": "block",
+    "title": "Guards standing: blocks the s.HK, Iron Man -30, out of reach",
+    "ev": {
+     "k": "blk",
+     "at": 1,
+     "from": -2,
+     "crouch": false,
+     "by": "att",
+     "why": "Ryu is ahead, but Iron Man is about 217–255 units away: nothing of Ryu's reaches him before he is free, and a walk-up throw comes long after (measured with Magneto against Ryu)."
+    }
+   },
+   "events": [
+    [
+     1,
+     "def_block"
+    ],
+    [
+     30,
+     "def_airborne"
+    ]
+   ],
+   "damage": {
+    "ryu": 0,
+    "iron_man": 0,
+    "psylocke": 0
+   },
+   "adv": -25,
+   "free": {
+    "last_contact": 1,
+    "defender": 29,
+    "attacker": 54,
+    "ryu": 29,
+    "iron_man": 54
+   },
+   "consequence": null,
+   "knockdown": "sweep",
+   "pass": true,
+   "on_frame": true,
+   "test": "att iron_man: ub vs shk",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "iron_man",
+   "assist": "psylocke",
+   "defender": "ryu",
+   "a": "slp",
+   "d": "ub",
+   "tr": false,
+   "explorer": {
+    "side": "N",
+    "short": "block",
+    "title": "Guards standing: blocks the s.LP, Iron Man +2",
+    "ev": {
+     "k": "blk",
+     "at": 1,
+     "from": -2,
+     "crouch": false,
+     "by": "att",
+     "why": "measured: iron_man is free 1 frames first after the last contact (frame 1: ryu free on 22, iron_man on 21)"
+    }
+   },
+   "events": [
+    [
+     1,
+     "def_block"
+    ]
+   ],
+   "events_after": [
+    [
+     23,
+     "def_airborne"
+    ]
+   ],
+   "damage": {
+    "ryu": 0,
+    "iron_man": 0,
+    "psylocke": 0
+   },
+   "adv": 1,
+   "free": {
+    "last_contact": 1,
+    "defender": 22,
+    "attacker": 21,
+    "ryu": 22,
+    "iron_man": 21
+   },
+   "consequence": null,
+   "knockdown": "sweep",
+   "pass": true,
+   "on_frame": true,
+   "test": "att iron_man: ub vs slp",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "iron_man",
+   "assist": "psylocke",
+   "defender": "ryu",
+   "a": "thr1",
+   "d": "ub",
+   "tr": false,
+   "explorer": {
+    "side": "N",
+    "short": "whiffs",
+    "title": "Jumps out of the guard; the s.HP misses",
+    "ev": {
+     "k": "none",
+     "why": "measured: ryu is free 22 frames first after the last contact (frame 12: ryu free on 39, iron_man on 61)"
+    }
+   },
+   "events": [
+    [
+     7,
+     "def_airborne"
+    ],
+    [
+     12,
+     "def_block"
+    ]
+   ],
+   "damage": {
+    "ryu": 0,
+    "iron_man": 0,
+    "psylocke": 0
+   },
+   "adv": -22,
+   "free": {
+    "last_contact": 12,
+    "defender": 39,
+    "attacker": 61,
+    "ryu": 39,
+    "iron_man": 61
+   },
+   "consequence": null,
+   "knockdown": "sweep",
+   "pass": true,
+   "on_frame": null,
+   "test": "att iron_man: ub vs thr1",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "iron_man",
+   "assist": "psylocke",
+   "defender": "ryu",
+   "a": "thr4",
+   "d": "ub",
+   "tr": false,
+   "explorer": {
+    "side": "N",
+    "short": "whiffs",
+    "title": "Jumps clear of the throw; the s.HP misses",
+    "ev": {
+     "k": "none"
+    }
+   },
+   "events": [
+    [
+     4,
+     "def_airborne"
+    ]
+   ],
+   "damage": {
+    "ryu": 0,
+    "iron_man": 0,
+    "psylocke": 0
+   },
+   "adv": null,
+   "free": null,
+   "consequence": null,
+   "knockdown": "sweep",
+   "pass": true,
+   "on_frame": null,
+   "test": "att iron_man: ub vs thr4",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "iron_man",
+   "assist": "psylocke",
+   "defender": "ryu",
+   "a": "tjf",
+   "d": "ub",
+   "tr": false,
+   "explorer": {
+    "side": "N",
+    "short": "blocked",
+    "title": "Blocked high; Iron Man lands first and goes low",
+    "ev": {
+     "k": "blk",
+     "at": 1,
+     "from": 1,
+     "crouch": false,
+     "by": "att",
+     "then": 17,
+     "why": "measured: iron_man is free first, but can't use it: tried cr.LK, cr.LK (walked in), s.LP, s.LP (walked in), cr.LP, cr.LP (walked in), s.HK, s.HK (walked in) from frame 11, due by frame None: cr.LK (walked in): missed"
+    }
+   },
+   "matrix": {
+    "side": "M",
+    "ev": {
+     "k": "blk",
+     "at": 1,
+     "from": 1,
+     "crouch": false,
+     "by": "att",
+     "then": 17
+    }
+   },
+   "events": [
+    [
+     1,
+     "def_block"
+    ]
+   ],
+   "events_after": [
+    [
+     23,
+     "def_airborne"
+    ]
+   ],
+   "damage": {
+    "ryu": 0,
+    "iron_man": 0,
+    "psylocke": 0
+   },
+   "adv": 0,
+   "free": {
+    "last_contact": 1,
+    "defender": 22,
+    "attacker": 22,
+    "ryu": 22,
+    "iron_man": 22
+   },
+   "adv_first": 0,
+   "free_first": {
+    "last_contact": 1,
+    "defender": 22,
+    "attacker": 22,
+    "ryu": 22,
+    "iron_man": 22
+   },
+   "adv_first_after": "the first exchange",
+   "adv_after": "the follow-up",
+   "consequence": {
+    "gainer": "iron_man",
+    "from": 11,
+    "hit": null,
+    "damage": 0,
+    "move": "cr.LK (walked in)",
+    "probe": true,
+    "why_not": "cr.LK (walked in): missed",
+    "tried": [
+     "cr.LK",
+     "cr.LK (walked in)",
+     "s.LP",
+     "s.LP (walked in)",
+     "cr.LP",
+     "cr.LP (walked in)",
+     "s.HK",
+     "s.HK (walked in)"
+    ],
+    "by": null
+   },
+   "knockdown": "sweep",
+   "pass": true,
+   "on_frame": true,
+   "test": "att iron_man: ub vs tjf",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "iron_man",
+   "assist": "psylocke",
+   "defender": "ryu",
+   "a": "bait",
+   "d": "xg",
+   "tr": false,
+   "explorer": {
+    "side": "N",
+    "short": "—",
+    "title": "Nothing happens",
+    "ev": {
+     "k": "none"
+    }
+   },
+   "events": [],
+   "damage": {
+    "ryu": 0,
+    "iron_man": 0,
+    "psylocke": 0
+   },
+   "adv": null,
+   "free": null,
+   "consequence": null,
+   "knockdown": "sweep",
+   "pass": true,
+   "on_frame": null,
+   "test": "att iron_man: xg vs bait",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "iron_man",
+   "assist": "psylocke",
+   "defender": "ryu",
+   "a": "ioh",
+   "d": "xg",
+   "tr": false,
+   "explorer": {
+    "side": "M",
+    "short": "hit",
+    "title": "Holding toward Iron Man is no guard",
+    "ev": {
+     "k": "hitR",
+     "at": 1,
+     "how": "hi",
+     "by": "att",
+     "why": "measured: ryu is free 4 frames first after the last contact (frame 1: ryu free on 23, iron_man on 27)"
+    }
+   },
+   "events": [
+    [
+     1,
+     "def_dmg"
+    ],
+    [
+     1,
+     "def_hit"
+    ],
+    [
+     1,
+     "def_stun"
+    ]
+   ],
+   "damage": {
+    "ryu": 4,
+    "iron_man": 0,
+    "psylocke": 0
+   },
+   "adv": -4,
+   "free": {
+    "last_contact": 1,
+    "defender": 23,
+    "attacker": 27,
+    "ryu": 23,
+    "iron_man": 27
+   },
+   "consequence": null,
+   "knockdown": "sweep",
+   "pass": true,
+   "on_frame": true,
+   "test": "att iron_man: xg vs ioh",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "iron_man",
+   "assist": "psylocke",
+   "defender": "ryu",
+   "a": "late",
+   "d": "xg",
+   "tr": false,
+   "explorer": {
+    "side": "M",
+    "short": "hit",
+    "title": "Holding toward Iron Man is no guard",
+    "ev": {
+     "k": "hitR",
+     "at": 8,
+     "how": "lo",
+     "by": "att",
+     "why": "measured: ryu is free 1 frames first after the last contact (frame 8: ryu free on 30, iron_man on 31)"
+    }
+   },
+   "events": [
+    [
+     8,
+     "def_dmg"
+    ],
+    [
+     8,
+     "def_hit"
+    ],
+    [
+     8,
+     "def_stun"
+    ]
+   ],
+   "damage": {
+    "ryu": 4,
+    "iron_man": 0,
+    "psylocke": 0
+   },
+   "adv": -1,
+   "free": {
+    "last_contact": 8,
+    "defender": 30,
+    "attacker": 31,
+    "ryu": 30,
+    "iron_man": 31
+   },
+   "consequence": null,
+   "knockdown": "sweep",
+   "pass": true,
+   "on_frame": true,
+   "test": "att iron_man: xg vs late",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "iron_man",
+   "assist": "psylocke",
+   "defender": "ryu",
+   "a": "meaty",
+   "d": "xg",
+   "tr": false,
+   "explorer": {
+    "side": "M",
+    "short": "hit",
+    "title": "Holding toward Iron Man is no guard",
+    "ev": {
+     "k": "hitR",
+     "at": 1,
+     "how": "lo",
+     "by": "att",
+     "why": "measured: ryu is free 1 frames first after the last contact (frame 1: ryu free on 23, iron_man on 24)"
+    }
+   },
+   "events": [
+    [
+     1,
+     "def_dmg"
+    ],
+    [
+     1,
+     "def_hit"
+    ],
+    [
+     1,
+     "def_stun"
+    ]
+   ],
+   "damage": {
+    "ryu": 4,
+    "iron_man": 0,
+    "psylocke": 0
+   },
+   "adv": -1,
+   "free": {
+    "last_contact": 1,
+    "defender": 23,
+    "attacker": 24,
+    "ryu": 23,
+    "iron_man": 24
+   },
+   "consequence": null,
+   "knockdown": "sweep",
+   "pass": true,
+   "on_frame": true,
+   "test": "att iron_man: xg vs meaty",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "iron_man",
+   "assist": "psylocke",
+   "defender": "ryu",
+   "a": "psy",
+   "d": "xg",
+   "tr": false,
+   "explorer": {
+    "side": "M",
+    "short": "hit",
+    "title": "Holding toward the assist is no guard",
+    "ev": {
+     "k": "hitR",
+     "at": 2,
+     "how": "hi",
+     "by": "psy"
+    }
+   },
+   "events": [
+    [
+     2,
+     "def_dmg"
+    ],
+    [
+     2,
+     "def_hit"
+    ],
+    [
+     2,
+     "def_stun"
+    ]
+   ],
+   "damage": {
+    "ryu": 14,
+    "iron_man": 0,
+    "psylocke": 0
+   },
+   "adv": null,
+   "free": {
+    "last_contact": 9,
+    "defender": null,
+    "attacker": 10,
+    "ryu": null,
+    "iron_man": 10
+   },
+   "consequence": null,
+   "knockdown": "sweep",
+   "pass": true,
+   "on_frame": true,
+   "test": "att iron_man: xg vs psy",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "iron_man",
+   "assist": "psylocke",
+   "defender": "ryu",
+   "a": "shk",
+   "d": "xg",
+   "tr": false,
+   "explorer": {
+    "side": "M",
+    "short": "hit",
+    "title": "Holding toward Iron Man is no guard",
+    "ev": {
+     "k": "hitR",
+     "at": 1,
+     "how": "hi",
+     "by": "att",
+     "why": "measured: ryu is free 2 frames first after the last contact (frame 1: ryu free on 52, iron_man on 54)"
+    }
+   },
+   "events": [
+    [
+     1,
+     "def_dmg"
+    ],
+    [
+     1,
+     "def_hit"
+    ],
+    [
+     1,
+     "def_stun"
+    ],
+    [
+     43,
+     "def_airborne"
+    ]
+   ],
+   "damage": {
+    "ryu": 12,
+    "iron_man": 0,
+    "psylocke": 0
+   },
+   "adv": -2,
+   "free": {
+    "last_contact": 1,
+    "defender": 52,
+    "attacker": 54,
+    "ryu": 52,
+    "iron_man": 54
+   },
+   "consequence": null,
+   "knockdown": "sweep",
+   "pass": true,
+   "on_frame": true,
+   "test": "att iron_man: xg vs shk",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "iron_man",
+   "assist": "psylocke",
+   "defender": "ryu",
+   "a": "slp",
+   "d": "xg",
+   "tr": false,
+   "explorer": {
+    "side": "M",
+    "short": "hit",
+    "title": "Holding toward Iron Man is no guard",
+    "ev": {
+     "k": "hitR",
+     "at": 1,
+     "how": "hi",
+     "by": "att"
+    }
+   },
+   "events": [
+    [
+     1,
+     "def_dmg"
+    ],
+    [
+     1,
+     "def_hit"
+    ],
+    [
+     1,
+     "def_stun"
+    ]
+   ],
+   "damage": {
+    "ryu": 4,
+    "iron_man": 0,
+    "psylocke": 0
+   },
+   "adv": 2,
+   "free": {
+    "last_contact": 1,
+    "defender": 23,
+    "attacker": 21,
+    "ryu": 23,
+    "iron_man": 21
+   },
+   "consequence": null,
+   "knockdown": "sweep",
+   "pass": true,
+   "on_frame": true,
+   "test": "att iron_man: xg vs slp",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "iron_man",
+   "assist": "psylocke",
+   "defender": "ryu",
+   "a": "thr1",
+   "d": "xg",
+   "tr": false,
+   "explorer": {
+    "side": "M",
+    "short": "hit",
+    "title": "No throw yet: s.HP hits",
+    "ev": {
+     "k": "hitR",
+     "at": 12,
+     "how": "hi",
+     "by": "att",
+     "why": "measured: ryu is free 6 frames first after the last contact (frame 12: ryu free on 55, iron_man on 61)"
+    }
+   },
+   "events": [
+    [
+     12,
+     "def_dmg"
+    ],
+    [
+     12,
+     "def_hit"
+    ],
+    [
+     12,
+     "def_stun"
+    ],
+    [
+     46,
+     "def_airborne"
+    ]
+   ],
+   "damage": {
+    "ryu": 13,
+    "iron_man": 0,
+    "psylocke": 0
+   },
+   "adv": -6,
+   "free": {
+    "last_contact": 12,
+    "defender": 55,
+    "attacker": 61,
+    "ryu": 55,
+    "iron_man": 61
+   },
+   "consequence": null,
+   "knockdown": "sweep",
+   "pass": true,
+   "on_frame": true,
+   "test": "att iron_man: xg vs thr1",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "iron_man",
+   "assist": "psylocke",
+   "defender": "ryu",
+   "a": "thr4",
+   "d": "xg",
+   "tr": false,
+   "explorer": {
+    "side": "M",
+    "short": "thrown",
+    "title": "Thrown on frame 4",
+    "ev": {
+     "k": "thrR",
+     "at": 4
+    }
+   },
+   "events": [
+    [
+     4,
+     "def_thrown"
+    ],
+    [
+     56,
+     "def_dmg"
+    ],
+    [
+     56,
+     "def_hit"
+    ]
+   ],
+   "damage": {
+    "ryu": 16,
+    "iron_man": 0,
+    "psylocke": 0
+   },
+   "adv": null,
+   "free": {
+    "last_contact": 56,
+    "defender": null,
+    "attacker": 74,
+    "ryu": null,
+    "iron_man": 74
+   },
+   "consequence": null,
+   "knockdown": "sweep",
+   "pass": true,
+   "on_frame": true,
+   "test": "att iron_man: xg vs thr4",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "iron_man",
+   "assist": "psylocke",
+   "defender": "ryu",
+   "a": "tjf",
+   "d": "xg",
+   "tr": false,
+   "explorer": {
+    "side": "M",
+    "short": "hit",
+    "title": "Holding toward Iron Man is no guard",
+    "ev": {
+     "k": "hitR",
+     "at": 1,
+     "how": "hi",
+     "by": "att"
+    }
+   },
+   "events": [
+    [
+     1,
+     "def_dmg"
+    ],
+    [
+     1,
+     "def_hit"
+    ],
+    [
+     1,
+     "def_stun"
+    ]
+   ],
+   "damage": {
+    "ryu": 4,
+    "iron_man": 0,
+    "psylocke": 0
+   },
+   "adv": 1,
+   "free": {
+    "last_contact": 1,
+    "defender": 23,
+    "attacker": 22,
+    "ryu": 23,
+    "iron_man": 22
+   },
+   "consequence": null,
+   "knockdown": "sweep",
+   "pass": true,
+   "on_frame": true,
+   "test": "att iron_man: xg vs tjf",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "iron_man",
+   "assist": "psylocke",
+   "defender": "ryu",
+   "a": "bait",
+   "d": "srk",
+   "tr": true,
+   "explorer": {
+    "side": "M",
+    "short": "punished",
+    "title": "Blocked: Ryu -18",
+    "ev": {
+     "k": "punish",
+     "at": 36,
+     "blocked": 4,
+     "why": "measured: iron_man is free first and punishes: cr.LK hits on frame 54 for 11"
+    }
+   },
+   "events": [
+    [
+     1,
+     "def_attacks"
+    ],
+    [
+     4,
+     "att_block"
+    ],
+    [
+     19,
+     "def_airborne"
+    ],
+    [
+     54,
+     "def_dmg"
+    ],
+    [
+     54,
+     "def_hit"
+    ],
+    [
+     54,
+     "def_stun"
+    ]
+   ],
+   "damage": {
+    "ryu": 11,
+    "iron_man": 2,
+    "psylocke": 0
+   },
+   "adv": null,
+   "free": {
+    "last_contact": 73,
+    "defender": null,
+    "attacker": 109,
+    "ryu": null,
+    "iron_man": 109
+   },
+   "adv_first": null,
+   "free_first": {
+    "last_contact": 4,
+    "defender": null,
+    "attacker": 32,
+    "hit_by_follow_up": 54,
+    "ryu": null,
+    "iron_man": 32
+   },
+   "adv_first_after": "the first exchange",
+   "adv_after": "the follow-up",
+   "adv_first_why": "the follow-up hit on frame 54, before ryu was free",
+   "consequence": {
+    "gainer": "iron_man",
+    "from": 8,
+    "hit": 54,
+    "damage": 11,
+    "move": "cr.LK",
+    "probe": true,
+    "why_not": null,
+    "tried": [
+     "cr.LK",
+     "cr.LK (walked in)",
+     "s.LP",
+     "s.LP (walked in)",
+     "cr.LP",
+     "cr.LP (walked in)",
+     "s.HK",
+     "s.HK (walked in)"
+    ],
+    "by": 39
+   },
+   "knockdown": "sweep",
+   "pass": true,
+   "on_frame": null,
+   "test": "att iron_man: srk vs bait (True Reversals)",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "iron_man",
+   "assist": "psylocke",
+   "defender": "ryu",
+   "a": "ioh",
+   "d": "srk",
+   "tr": true,
+   "explorer": {
+    "side": "R",
+    "short": "reversal",
+    "title": "Shoryuken (L) goes through and hits",
+    "ev": {
+     "k": "hitM",
+     "at": 4,
+     "by": "rev",
+     "air": true
+    }
+   },
+   "events": [
+    [
+     1,
+     "def_attacks"
+    ],
+    [
+     4,
+     "att_hit"
+    ],
+    [
+     19,
+     "def_airborne"
+    ]
+   ],
+   "damage": {
+    "ryu": 0,
+    "iron_man": 20,
+    "psylocke": 0
+   },
+   "adv": -4,
+   "free": {
+    "last_contact": 4,
+    "defender": 66,
+    "attacker": 70,
+    "ryu": 66,
+    "iron_man": 70
+   },
+   "consequence": null,
+   "knockdown": "sweep",
+   "pass": true,
+   "on_frame": true,
+   "test": "att iron_man: srk vs ioh (True Reversals)",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "iron_man",
+   "assist": "psylocke",
+   "defender": "ryu",
+   "a": "late",
+   "d": "srk",
+   "tr": true,
+   "explorer": {
+    "side": "R",
+    "short": "reversal",
+    "title": "Shoryuken (L) goes through and hits",
+    "ev": {
+     "k": "hitM",
+     "at": 4,
+     "by": "rev"
+    }
+   },
+   "events": [
+    [
+     1,
+     "def_attacks"
+    ],
+    [
+     4,
+     "att_hit"
+    ],
+    [
+     19,
+     "def_airborne"
+    ]
+   ],
+   "damage": {
+    "ryu": 0,
+    "iron_man": 20,
+    "psylocke": 0
+   },
+   "adv": -1,
+   "free": {
+    "last_contact": 4,
+    "defender": 66,
+    "attacker": 67,
+    "ryu": 66,
+    "iron_man": 67
+   },
+   "consequence": null,
+   "knockdown": "sweep",
+   "pass": true,
+   "on_frame": true,
+   "test": "att iron_man: srk vs late (True Reversals)",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "iron_man",
+   "assist": "psylocke",
+   "defender": "ryu",
+   "a": "meaty",
+   "d": "srk",
+   "tr": true,
+   "explorer": {
+    "side": "R",
+    "short": "reversal",
+    "title": "Shoryuken (L) goes through and hits",
+    "ev": {
+     "k": "hitM",
+     "at": 4,
+     "by": "rev"
+    }
+   },
+   "events": [
+    [
+     1,
+     "def_attacks"
+    ],
+    [
+     4,
+     "att_hit"
+    ],
+    [
+     19,
+     "def_airborne"
+    ]
+   ],
+   "damage": {
+    "ryu": 0,
+    "iron_man": 20,
+    "psylocke": 0
+   },
+   "adv": -1,
+   "free": {
+    "last_contact": 4,
+    "defender": 66,
+    "attacker": 67,
+    "ryu": 66,
+    "iron_man": 67
+   },
+   "consequence": null,
+   "knockdown": "sweep",
+   "pass": true,
+   "on_frame": true,
+   "test": "att iron_man: srk vs meaty (True Reversals)",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "iron_man",
+   "assist": "psylocke",
+   "defender": "ryu",
+   "a": "psy",
+   "d": "srk",
+   "tr": true,
+   "explorer": {
+    "side": "R",
+    "short": "hits the assist",
+    "title": "Hits Psylocke; Iron Man answers from afar",
+    "ev": {
+     "k": "hitPsy",
+     "at": 4,
+     "then": 36,
+     "why": "A trade in Ryu's favour: Psylocke loses far more than Ryu (measured with Magneto against Ryu: 23 against 4)."
+    }
+   },
+   "events": [
+    [
+     1,
+     "def_attacks"
+    ],
+    [
+     4,
+     "psy_hit"
+    ],
+    [
+     19,
+     "def_airborne"
+    ]
+   ],
+   "damage": {
+    "ryu": 0,
+    "iron_man": 0,
+    "psylocke": 23
+   },
+   "adv": 61,
+   "free": {
+    "last_contact": 4,
+    "defender": 66,
+    "attacker": 5,
+    "ryu": 66,
+    "iron_man": 5
+   },
+   "consequence": null,
+   "knockdown": "sweep",
+   "pass": true,
+   "on_frame": true,
+   "test": "att iron_man: srk vs psy (True Reversals)",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "iron_man",
+   "assist": "psylocke",
+   "defender": "ryu",
+   "a": "shk",
+   "d": "srk",
+   "tr": true,
+   "explorer": {
+    "side": "R",
+    "short": "reversal",
+    "title": "Shoryuken (L) goes through and hits",
+    "ev": {
+     "k": "hitM",
+     "at": 4,
+     "by": "rev"
+    }
+   },
+   "events": [
+    [
+     1,
+     "def_attacks"
+    ],
+    [
+     4,
+     "att_hit"
+    ],
+    [
+     19,
+     "def_airborne"
+    ]
+   ],
+   "damage": {
+    "ryu": 0,
+    "iron_man": 20,
+    "psylocke": 0
+   },
+   "adv": -1,
+   "free": {
+    "last_contact": 4,
+    "defender": 66,
+    "attacker": 67,
+    "ryu": 66,
+    "iron_man": 67
+   },
+   "consequence": null,
+   "knockdown": "sweep",
+   "pass": true,
+   "on_frame": true,
+   "test": "att iron_man: srk vs shk (True Reversals)",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "iron_man",
+   "assist": "psylocke",
+   "defender": "ryu",
+   "a": "slp",
+   "d": "srk",
+   "tr": true,
+   "explorer": {
+    "side": "R",
+    "short": "reversal",
+    "title": "Shoryuken (L) goes through and hits",
+    "ev": {
+     "k": "hitM",
+     "at": 4,
+     "by": "rev"
+    }
+   },
+   "events": [
+    [
+     1,
+     "def_attacks"
+    ],
+    [
+     4,
+     "att_hit"
+    ],
+    [
+     19,
+     "def_airborne"
+    ]
+   ],
+   "damage": {
+    "ryu": 0,
+    "iron_man": 20,
+    "psylocke": 0
+   },
+   "adv": -1,
+   "free": {
+    "last_contact": 4,
+    "defender": 66,
+    "attacker": 67,
+    "ryu": 66,
+    "iron_man": 67
+   },
+   "consequence": null,
+   "knockdown": "sweep",
+   "pass": true,
+   "on_frame": true,
+   "test": "att iron_man: srk vs slp (True Reversals)",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "iron_man",
+   "assist": "psylocke",
+   "defender": "ryu",
+   "a": "thr1",
+   "d": "srk",
+   "tr": true,
+   "explorer": {
+    "side": "R",
+    "short": "reversal",
+    "title": "Shoryuken (L) goes through and hits",
+    "ev": {
+     "k": "hitM",
+     "at": 4,
+     "by": "rev"
+    }
+   },
+   "events": [
+    [
+     1,
+     "def_attacks"
+    ],
+    [
+     4,
+     "att_hit"
+    ],
+    [
+     19,
+     "def_airborne"
+    ]
+   ],
+   "damage": {
+    "ryu": 0,
+    "iron_man": 20,
+    "psylocke": 0
+   },
+   "adv": -1,
+   "free": {
+    "last_contact": 4,
+    "defender": 66,
+    "attacker": 67,
+    "ryu": 66,
+    "iron_man": 67
+   },
+   "consequence": null,
+   "knockdown": "sweep",
+   "pass": true,
+   "on_frame": true,
+   "test": "att iron_man: srk vs thr1 (True Reversals)",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "iron_man",
+   "assist": "psylocke",
+   "defender": "ryu",
+   "a": "thr4",
+   "d": "srk",
+   "tr": true,
+   "explorer": {
+    "side": "R",
+    "short": "reversal",
+    "title": "Shoryuken (L) can't be thrown",
+    "ev": {
+     "k": "hitM",
+     "at": 4,
+     "by": "rev"
+    }
+   },
+   "events": [
+    [
+     1,
+     "def_attacks"
+    ],
+    [
+     4,
+     "att_hit"
+    ],
+    [
+     19,
+     "def_airborne"
+    ]
+   ],
+   "damage": {
+    "ryu": 0,
+    "iron_man": 20,
+    "psylocke": 0
+   },
+   "adv": -1,
+   "free": {
+    "last_contact": 4,
+    "defender": 66,
+    "attacker": 67,
+    "ryu": 66,
+    "iron_man": 67
+   },
+   "consequence": null,
+   "knockdown": "sweep",
+   "pass": true,
+   "on_frame": true,
+   "test": "att iron_man: srk vs thr4 (True Reversals)",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "iron_man",
+   "assist": "psylocke",
+   "defender": "ryu",
+   "a": "tjf",
+   "d": "srk",
+   "tr": true,
+   "explorer": {
+    "side": "R",
+    "short": "reversal",
+    "title": "Shoryuken (L) goes through and hits",
+    "ev": {
+     "k": "hitM",
+     "at": 4,
+     "by": "rev",
+     "air": true
+    }
+   },
+   "events": [
+    [
+     1,
+     "def_attacks"
+    ],
+    [
+     4,
+     "att_hit"
+    ],
+    [
+     19,
+     "def_airborne"
+    ]
+   ],
+   "damage": {
+    "ryu": 0,
+    "iron_man": 20,
+    "psylocke": 0
+   },
+   "adv": -3,
+   "free": {
+    "last_contact": 4,
+    "defender": 66,
+    "attacker": 69,
+    "ryu": 66,
+    "iron_man": 69
+   },
+   "consequence": null,
+   "knockdown": "sweep",
+   "pass": true,
+   "on_frame": true,
+   "test": "att iron_man: srk vs tjf (True Reversals)",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  }
+ ]
+}

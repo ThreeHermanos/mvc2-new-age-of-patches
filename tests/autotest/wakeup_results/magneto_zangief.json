@@ -1,0 +1,6633 @@
+{
+ "note": "Measured by the wake-up tests; written by tests/autotest/wakeup_results.py.",
+ "cells": [
+  {
+   "attacker": "magneto",
+   "assist": "psylocke",
+   "defender": "zangief",
+   "a": "bait",
+   "d": "cg",
+   "tr": false,
+   "explorer": {
+    "side": "N",
+    "short": "—",
+    "title": "Nothing happens",
+    "ev": {
+     "k": "none"
+    }
+   },
+   "events": [],
+   "damage": {
+    "zangief": 0,
+    "magneto": 0,
+    "psylocke": 0
+   },
+   "adv": null,
+   "free": null,
+   "consequence": null,
+   "knockdown": "sweep",
+   "pass": true,
+   "on_frame": null,
+   "test": "def zangief: cg vs bait",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "magneto",
+   "assist": "psylocke",
+   "defender": "zangief",
+   "a": "dashpsy",
+   "d": "cg",
+   "tr": false,
+   "explorer": {
+    "side": "M",
+    "short": "hit",
+    "title": "The cross-up turns the guard around: the blade hits",
+    "ev": {
+     "k": "hitR",
+     "at": 4,
+     "how": "cr",
+     "by": "psy"
+    }
+   },
+   "events": [
+    [
+     4,
+     "def_dmg"
+    ],
+    [
+     4,
+     "def_hit"
+    ],
+    [
+     4,
+     "def_stun"
+    ]
+   ],
+   "damage": {
+    "zangief": 12,
+    "magneto": 0,
+    "psylocke": 0
+   },
+   "adv": null,
+   "free": {
+    "last_contact": 11,
+    "defender": null,
+    "attacker": 13,
+    "zangief": null,
+    "magneto": 13
+   },
+   "consequence": null,
+   "knockdown": "slam",
+   "pass": true,
+   "on_frame": true,
+   "test": "def zangief: cg vs dashpsy",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "magneto",
+   "assist": "psylocke",
+   "defender": "zangief",
+   "a": "late",
+   "d": "cg",
+   "tr": false,
+   "explorer": {
+    "side": "N",
+    "short": "block",
+    "title": "Blocked crouching: Magneto -1",
+    "ev": {
+     "k": "blk",
+     "at": 6,
+     "from": 5,
+     "crouch": true,
+     "by": "att",
+     "why": "measured: zangief is free 2 frames first after the last contact (frame 6: zangief free on 27, magneto on 29)"
+    }
+   },
+   "events": [
+    [
+     6,
+     "def_block"
+    ]
+   ],
+   "damage": {
+    "zangief": 0,
+    "magneto": 0,
+    "psylocke": 0
+   },
+   "adv": -2,
+   "free": {
+    "last_contact": 6,
+    "defender": 27,
+    "attacker": 29,
+    "zangief": 27,
+    "magneto": 29
+   },
+   "consequence": null,
+   "knockdown": "sweep",
+   "pass": true,
+   "on_frame": true,
+   "test": "def zangief: cg vs late",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "magneto",
+   "assist": "psylocke",
+   "defender": "zangief",
+   "a": "meaty",
+   "d": "cg",
+   "tr": false,
+   "explorer": {
+    "side": "N",
+    "short": "block",
+    "title": "Blocked crouching: Magneto -1",
+    "ev": {
+     "k": "blk",
+     "at": 1,
+     "from": 1,
+     "crouch": true,
+     "by": "att",
+     "why": "measured: zangief is free 2 frames first after the last contact (frame 1: zangief free on 22, magneto on 24)"
+    }
+   },
+   "events": [
+    [
+     1,
+     "def_block"
+    ]
+   ],
+   "damage": {
+    "zangief": 0,
+    "magneto": 0,
+    "psylocke": 0
+   },
+   "adv": -2,
+   "free": {
+    "last_contact": 1,
+    "defender": 22,
+    "attacker": 24,
+    "zangief": 22,
+    "magneto": 24
+   },
+   "consequence": null,
+   "knockdown": "sweep",
+   "pass": true,
+   "on_frame": true,
+   "test": "def zangief: cg vs meaty",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "magneto",
+   "assist": "psylocke",
+   "defender": "zangief",
+   "a": "psy",
+   "d": "cg",
+   "tr": false,
+   "explorer": {
+    "side": "N",
+    "short": "block",
+    "title": "Blocks the assist",
+    "ev": {
+     "k": "blk",
+     "at": 4,
+     "from": 4,
+     "crouch": true,
+     "by": "psy",
+     "why": "measured: magneto is free 21 frames first (frame 12), but can't use it: tried cr.LK, cr.LK (walked in), s.LP, s.LP (walked in), cr.LP, cr.LP (walked in), s.HP, s.HP (walked in), s.HK, s.HK (walked in), cr.HP, cr.HP (walked in) from frame 11, due by frame 33: none of his normals reaches in time (out of reach or too slow)"
+    }
+   },
+   "events": [
+    [
+     4,
+     "def_block"
+    ],
+    [
+     4,
+     "def_dmg"
+    ]
+   ],
+   "damage": {
+    "zangief": 2,
+    "magneto": 0,
+    "psylocke": 0
+   },
+   "adv": 21,
+   "free": {
+    "last_contact": 11,
+    "defender": 33,
+    "attacker": 12,
+    "zangief": 33,
+    "magneto": 12
+   },
+   "adv_first": 21,
+   "free_first": {
+    "last_contact": 11,
+    "defender": 33,
+    "attacker": 12,
+    "zangief": 33,
+    "magneto": 12
+   },
+   "adv_first_after": "the first exchange",
+   "adv_after": "the follow-up",
+   "consequence": {
+    "gainer": "magneto",
+    "from": 11,
+    "hit": null,
+    "damage": 0,
+    "move": "none fitted: the quickest, mashed",
+    "probe": true,
+    "why_not": "none of his normals reaches in time (out of reach or too slow)",
+    "tried": [
+     "cr.LK",
+     "cr.LK (walked in)",
+     "s.LP",
+     "s.LP (walked in)",
+     "cr.LP",
+     "cr.LP (walked in)",
+     "s.HP",
+     "s.HP (walked in)",
+     "s.HK",
+     "s.HK (walked in)",
+     "cr.HP",
+     "cr.HP (walked in)"
+    ],
+    "by": 33
+   },
+   "knockdown": "slam",
+   "pass": true,
+   "on_frame": true,
+   "test": "def zangief: cg vs psy",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "magneto",
+   "assist": "psylocke",
+   "defender": "zangief",
+   "a": "shk",
+   "d": "cg",
+   "tr": false,
+   "explorer": {
+    "side": "N",
+    "short": "block",
+    "title": "Blocked crouching: Magneto -9, out of reach",
+    "ev": {
+     "k": "blk",
+     "at": 1,
+     "from": 1,
+     "crouch": true,
+     "by": "att",
+     "why": "Zangief is ahead, but Magneto is about 217–255 units away: nothing of Zangief's reaches him before he is free, and a walk-up throw comes long after (measured with Magneto against Ryu)."
+    }
+   },
+   "events": [
+    [
+     1,
+     "def_block"
+    ]
+   ],
+   "damage": {
+    "zangief": 0,
+    "magneto": 0,
+    "psylocke": 0
+   },
+   "adv": -12,
+   "free": {
+    "last_contact": 1,
+    "defender": 29,
+    "attacker": 41,
+    "zangief": 29,
+    "magneto": 41
+   },
+   "consequence": null,
+   "knockdown": "sweep",
+   "pass": true,
+   "on_frame": true,
+   "test": "def zangief: cg vs shk",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "magneto",
+   "assist": "psylocke",
+   "defender": "zangief",
+   "a": "slp",
+   "d": "cg",
+   "tr": false,
+   "explorer": {
+    "side": "N",
+    "short": "whiffs",
+    "title": "The s.LP misses the crouching guard",
+    "ev": {
+     "k": "none"
+    }
+   },
+   "events": [],
+   "damage": {
+    "zangief": 0,
+    "magneto": 0,
+    "psylocke": 0
+   },
+   "adv": null,
+   "free": null,
+   "consequence": null,
+   "knockdown": "sweep",
+   "pass": true,
+   "on_frame": null,
+   "test": "def zangief: cg vs slp",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "magneto",
+   "assist": "psylocke",
+   "defender": "zangief",
+   "a": "thr1",
+   "d": "cg",
+   "tr": false,
+   "explorer": {
+    "side": "N",
+    "short": "block",
+    "title": "No throw yet: s.HP is blocked",
+    "ev": {
+     "k": "blk",
+     "at": 6,
+     "from": 2,
+     "crouch": true,
+     "by": "att",
+     "why": "Zangief is ahead, but Magneto is about 217–255 units away: nothing of Zangief's reaches him before he is free, and a walk-up throw comes long after (measured with Magneto against Ryu)."
+    }
+   },
+   "events": [
+    [
+     6,
+     "def_block"
+    ]
+   ],
+   "damage": {
+    "zangief": 0,
+    "magneto": 0,
+    "psylocke": 0
+   },
+   "adv": -10,
+   "free": {
+    "last_contact": 6,
+    "defender": 34,
+    "attacker": 44,
+    "zangief": 34,
+    "magneto": 44
+   },
+   "consequence": null,
+   "knockdown": "sweep",
+   "pass": true,
+   "on_frame": true,
+   "test": "def zangief: cg vs thr1",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "magneto",
+   "assist": "psylocke",
+   "defender": "zangief",
+   "a": "thr4",
+   "d": "cg",
+   "tr": false,
+   "explorer": {
+    "side": "M",
+    "short": "thrown",
+    "title": "Thrown on frame 4",
+    "ev": {
+     "k": "thrR",
+     "at": 4
+    }
+   },
+   "events": [
+    [
+     4,
+     "def_thrown"
+    ],
+    [
+     56,
+     "def_dmg"
+    ],
+    [
+     56,
+     "def_hit"
+    ],
+    [
+     56,
+     "def_stun"
+    ]
+   ],
+   "damage": {
+    "zangief": 7,
+    "magneto": 0,
+    "psylocke": 0
+   },
+   "adv": null,
+   "free": {
+    "last_contact": 56,
+    "defender": null,
+    "attacker": 78,
+    "zangief": null,
+    "magneto": 78
+   },
+   "consequence": null,
+   "knockdown": "sweep",
+   "pass": true,
+   "on_frame": true,
+   "test": "def zangief: cg vs thr4",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "magneto",
+   "assist": "psylocke",
+   "defender": "zangief",
+   "a": "tjf",
+   "d": "cg",
+   "tr": false,
+   "explorer": {
+    "side": "M",
+    "short": "hit",
+    "title": "The overhead hits a crouching guard",
+    "ev": {
+     "k": "hitR",
+     "at": 1,
+     "how": "cr",
+     "by": "att"
+    }
+   },
+   "events": [
+    [
+     1,
+     "def_dmg"
+    ],
+    [
+     1,
+     "def_hit"
+    ],
+    [
+     1,
+     "def_stun"
+    ]
+   ],
+   "damage": {
+    "zangief": 3,
+    "magneto": 0,
+    "psylocke": 0
+   },
+   "adv": 11,
+   "free": {
+    "last_contact": 1,
+    "defender": 23,
+    "attacker": 12,
+    "zangief": 23,
+    "magneto": 12
+   },
+   "consequence": null,
+   "knockdown": "sweep",
+   "pass": true,
+   "on_frame": true,
+   "test": "def zangief: cg vs tjf",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "magneto",
+   "assist": "psylocke",
+   "defender": "zangief",
+   "a": "bait",
+   "d": "fj",
+   "tr": false,
+   "explorer": {
+    "side": "N",
+    "short": "—",
+    "title": "Zangief jumps in on Magneto",
+    "ev": {
+     "k": "esc"
+    }
+   },
+   "events": [
+    [
+     5,
+     "def_airborne"
+    ]
+   ],
+   "damage": {
+    "zangief": 0,
+    "magneto": 0,
+    "psylocke": 0
+   },
+   "adv": null,
+   "free": null,
+   "consequence": null,
+   "knockdown": "sweep",
+   "pass": true,
+   "on_frame": null,
+   "test": "def zangief: fj vs bait",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "magneto",
+   "assist": "psylocke",
+   "defender": "zangief",
+   "a": "dashpsy",
+   "d": "fj",
+   "tr": false,
+   "explorer": {
+    "side": "N",
+    "short": "block",
+    "title": "↗ is up-back now: guards the blade standing",
+    "ev": {
+     "k": "blk",
+     "at": 4,
+     "from": 4,
+     "crouch": false,
+     "by": "psy",
+     "why": "measured: magneto is free 20 frames first (frame 13), but can't use it: tried cr.LK, cr.LK (walked in), s.LP, s.LP (walked in), cr.LP, cr.LP (walked in), s.HP, s.HP (walked in), s.HK, s.HK (walked in), cr.HP, cr.HP (walked in) from frame 12, due by frame 33: none of his normals reaches in time (out of reach or too slow)"
+    }
+   },
+   "events": [
+    [
+     4,
+     "def_block"
+    ],
+    [
+     4,
+     "def_dmg"
+    ]
+   ],
+   "damage": {
+    "zangief": 2,
+    "magneto": 0,
+    "psylocke": 0
+   },
+   "adv": 20,
+   "free": {
+    "last_contact": 11,
+    "defender": 33,
+    "attacker": 13,
+    "zangief": 33,
+    "magneto": 13
+   },
+   "adv_first": 20,
+   "free_first": {
+    "last_contact": 11,
+    "defender": 33,
+    "attacker": 13,
+    "zangief": 33,
+    "magneto": 13
+   },
+   "adv_first_after": "the first exchange",
+   "adv_after": "the follow-up",
+   "consequence": {
+    "gainer": "magneto",
+    "from": 12,
+    "hit": null,
+    "damage": 0,
+    "move": "none fitted: the quickest, mashed",
+    "probe": true,
+    "why_not": "none of his normals reaches in time (out of reach or too slow)",
+    "tried": [
+     "cr.LK",
+     "cr.LK (walked in)",
+     "s.LP",
+     "s.LP (walked in)",
+     "cr.LP",
+     "cr.LP (walked in)",
+     "s.HP",
+     "s.HP (walked in)",
+     "s.HK",
+     "s.HK (walked in)",
+     "cr.HP",
+     "cr.HP (walked in)"
+    ],
+    "by": 33
+   },
+   "knockdown": "slam",
+   "pass": true,
+   "on_frame": true,
+   "test": "def zangief: fj vs dashpsy",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "magneto",
+   "assist": "psylocke",
+   "defender": "zangief",
+   "a": "late",
+   "d": "fj",
+   "tr": false,
+   "explorer": {
+    "side": "N",
+    "short": "escapes",
+    "title": "The cr.LK passes under the jump",
+    "ev": {
+     "k": "esc"
+    }
+   },
+   "events": [
+    [
+     5,
+     "def_airborne"
+    ]
+   ],
+   "damage": {
+    "zangief": 0,
+    "magneto": 0,
+    "psylocke": 0
+   },
+   "adv": null,
+   "free": null,
+   "consequence": null,
+   "knockdown": "sweep",
+   "pass": true,
+   "on_frame": null,
+   "test": "def zangief: fj vs late",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "magneto",
+   "assist": "psylocke",
+   "defender": "zangief",
+   "a": "meaty",
+   "d": "fj",
+   "tr": false,
+   "explorer": {
+    "side": "N",
+    "short": "escapes",
+    "title": "The cr.LK passes under the jump",
+    "ev": {
+     "k": "esc"
+    }
+   },
+   "events": [
+    [
+     5,
+     "def_airborne"
+    ]
+   ],
+   "damage": {
+    "zangief": 0,
+    "magneto": 0,
+    "psylocke": 0
+   },
+   "adv": null,
+   "free": null,
+   "consequence": null,
+   "knockdown": "sweep",
+   "pass": true,
+   "on_frame": null,
+   "test": "def zangief: fj vs meaty",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "magneto",
+   "assist": "psylocke",
+   "defender": "zangief",
+   "a": "psy",
+   "d": "fj",
+   "tr": false,
+   "explorer": {
+    "side": "M",
+    "short": "hit",
+    "title": "The blade hits the jump start",
+    "ev": {
+     "k": "hitR",
+     "at": 4,
+     "how": "hi",
+     "by": "psy"
+    }
+   },
+   "events": [
+    [
+     4,
+     "def_dmg"
+    ],
+    [
+     4,
+     "def_hit"
+    ],
+    [
+     4,
+     "def_stun"
+    ]
+   ],
+   "damage": {
+    "zangief": 12,
+    "magneto": 0,
+    "psylocke": 0
+   },
+   "adv": null,
+   "free": {
+    "last_contact": 11,
+    "defender": null,
+    "attacker": 12,
+    "zangief": null,
+    "magneto": 12
+   },
+   "consequence": null,
+   "knockdown": "slam",
+   "pass": true,
+   "on_frame": true,
+   "test": "def zangief: fj vs psy",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "magneto",
+   "assist": "psylocke",
+   "defender": "zangief",
+   "a": "shk",
+   "d": "fj",
+   "tr": false,
+   "explorer": {
+    "side": "M",
+    "short": "hit",
+    "title": "The s.HK catches the jump start",
+    "ev": {
+     "k": "hitR",
+     "at": 1,
+     "how": "hi",
+     "by": "att"
+    }
+   },
+   "events": [
+    [
+     1,
+     "def_dmg"
+    ],
+    [
+     1,
+     "def_hit"
+    ],
+    [
+     1,
+     "def_stun"
+    ],
+    [
+     54,
+     "def_airborne"
+    ]
+   ],
+   "damage": {
+    "zangief": 10,
+    "magneto": 0,
+    "psylocke": 0
+   },
+   "adv": 16,
+   "free": {
+    "last_contact": 13,
+    "defender": 67,
+    "attacker": 51,
+    "zangief": 67,
+    "magneto": 51
+   },
+   "consequence": null,
+   "knockdown": "sweep",
+   "pass": true,
+   "on_frame": true,
+   "test": "def zangief: fj vs shk",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "magneto",
+   "assist": "psylocke",
+   "defender": "zangief",
+   "a": "slp",
+   "d": "fj",
+   "tr": false,
+   "explorer": {
+    "side": "M",
+    "short": "hit",
+    "title": "The s.LP catches the jump start",
+    "ev": {
+     "k": "hitR",
+     "at": 1,
+     "how": "hi",
+     "by": "att"
+    }
+   },
+   "events": [
+    [
+     1,
+     "def_dmg"
+    ],
+    [
+     1,
+     "def_hit"
+    ],
+    [
+     1,
+     "def_stun"
+    ],
+    [
+     27,
+     "def_airborne"
+    ]
+   ],
+   "damage": {
+    "zangief": 3,
+    "magneto": 0,
+    "psylocke": 0
+   },
+   "adv": 6,
+   "free": {
+    "last_contact": 1,
+    "defender": 27,
+    "attacker": 21,
+    "zangief": 27,
+    "magneto": 21
+   },
+   "consequence": null,
+   "knockdown": "sweep",
+   "pass": true,
+   "on_frame": true,
+   "test": "def zangief: fj vs slp",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "magneto",
+   "assist": "psylocke",
+   "defender": "zangief",
+   "a": "thr1",
+   "d": "fj",
+   "tr": false,
+   "explorer": {
+    "side": "M",
+    "short": "hit",
+    "title": "s.HP catches the jump",
+    "ev": {
+     "k": "hitR",
+     "at": 6,
+     "how": "air",
+     "by": "att"
+    }
+   },
+   "events": [
+    [
+     5,
+     "def_airborne"
+    ],
+    [
+     6,
+     "def_dmg"
+    ],
+    [
+     6,
+     "def_hit"
+    ],
+    [
+     6,
+     "def_stun"
+    ]
+   ],
+   "damage": {
+    "zangief": 11,
+    "magneto": 0,
+    "psylocke": 0
+   },
+   "adv": 9,
+   "free": {
+    "last_contact": 6,
+    "defender": 53,
+    "attacker": 44,
+    "zangief": 53,
+    "magneto": 44
+   },
+   "consequence": null,
+   "knockdown": "sweep",
+   "pass": true,
+   "on_frame": true,
+   "test": "def zangief: fj vs thr1",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "magneto",
+   "assist": "psylocke",
+   "defender": "zangief",
+   "a": "thr4",
+   "d": "fj",
+   "tr": false,
+   "explorer": {
+    "side": "M",
+    "short": "hit",
+    "title": "Jumps clear of the throw; the s.HP catches the jump",
+    "ev": {
+     "k": "hitR",
+     "at": 12,
+     "how": "air",
+     "by": "att"
+    }
+   },
+   "events": [
+    [
+     5,
+     "def_airborne"
+    ],
+    [
+     12,
+     "def_dmg"
+    ],
+    [
+     12,
+     "def_hit"
+    ],
+    [
+     12,
+     "def_stun"
+    ]
+   ],
+   "damage": {
+    "zangief": 11,
+    "magneto": 0,
+    "psylocke": 0
+   },
+   "adv": 12,
+   "free": {
+    "last_contact": 12,
+    "defender": 62,
+    "attacker": 50,
+    "zangief": 62,
+    "magneto": 50
+   },
+   "consequence": null,
+   "knockdown": "sweep",
+   "pass": true,
+   "on_frame": true,
+   "test": "def zangief: fj vs thr4",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "magneto",
+   "assist": "psylocke",
+   "defender": "zangief",
+   "a": "tjf",
+   "d": "fj",
+   "tr": false,
+   "explorer": {
+    "side": "M",
+    "short": "hit",
+    "title": "The air attack hits the jump start",
+    "ev": {
+     "k": "hitR",
+     "at": 1,
+     "how": "hi",
+     "by": "att"
+    }
+   },
+   "events": [
+    [
+     1,
+     "def_dmg"
+    ],
+    [
+     1,
+     "def_hit"
+    ],
+    [
+     1,
+     "def_stun"
+    ],
+    [
+     27,
+     "def_airborne"
+    ]
+   ],
+   "damage": {
+    "zangief": 3,
+    "magneto": 0,
+    "psylocke": 0
+   },
+   "adv": 15,
+   "free": {
+    "last_contact": 1,
+    "defender": 27,
+    "attacker": 12,
+    "zangief": 27,
+    "magneto": 12
+   },
+   "consequence": null,
+   "knockdown": "sweep",
+   "pass": true,
+   "on_frame": true,
+   "test": "def zangief: fj vs tjf",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "magneto",
+   "assist": "psylocke",
+   "defender": "zangief",
+   "a": "bait",
+   "d": "mash",
+   "tr": false,
+   "explorer": {
+    "side": "M",
+    "short": "punished",
+    "title": "The jabs are blocked; Magneto punishes the crouching jabber",
+    "ev": {
+     "k": "punish",
+     "at": 30,
+     "blocked": 5,
+     "why": "measured: magneto is free 14 frames first (frame 50) and punishes: cr.LP (walked in) hits on frame 68 for 9"
+    }
+   },
+   "events": [
+    [
+     2,
+     "def_attacks"
+    ],
+    [
+     6,
+     "att_block"
+    ],
+    [
+     68,
+     "def_dmg"
+    ],
+    [
+     68,
+     "def_hit"
+    ],
+    [
+     68,
+     "def_stun"
+    ],
+    [
+     123,
+     "def_airborne"
+    ]
+   ],
+   "damage": {
+    "zangief": 9,
+    "magneto": 0,
+    "psylocke": 0
+   },
+   "adv": null,
+   "free": {
+    "last_contact": 91,
+    "defender": 127,
+    "attacker": null,
+    "zangief": 127,
+    "magneto": null
+   },
+   "adv_first": 14,
+   "free_first": {
+    "last_contact": 6,
+    "defender": 64,
+    "attacker": 50,
+    "zangief": 64,
+    "magneto": 50
+   },
+   "adv_first_after": "the first exchange",
+   "adv_after": "the follow-up",
+   "consequence": {
+    "gainer": "magneto",
+    "from": 9,
+    "hit": 68,
+    "damage": 9,
+    "move": "cr.LP (walked in)",
+    "probe": true,
+    "why_not": null,
+    "tried": [
+     "cr.LK",
+     "cr.LK (walked in)",
+     "s.LP",
+     "s.LP (walked in)",
+     "cr.LP",
+     "cr.LP (walked in)",
+     "s.HP",
+     "s.HP (walked in)",
+     "s.HK",
+     "s.HK (walked in)",
+     "cr.HP",
+     "cr.HP (walked in)"
+    ],
+    "by": null
+   },
+   "knockdown": "sweep",
+   "pass": true,
+   "on_frame": null,
+   "test": "def zangief: mash vs bait",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "magneto",
+   "assist": "psylocke",
+   "defender": "zangief",
+   "a": "dashpsy",
+   "d": "mash",
+   "tr": false,
+   "explorer": {
+    "side": "M",
+    "short": "hit",
+    "title": "The blade is active first",
+    "ev": {
+     "k": "hitR",
+     "at": 4,
+     "how": "cr",
+     "by": "psy"
+    }
+   },
+   "events": [
+    [
+     2,
+     "def_attacks"
+    ],
+    [
+     4,
+     "def_dmg"
+    ],
+    [
+     4,
+     "def_hit"
+    ],
+    [
+     4,
+     "def_stun"
+    ]
+   ],
+   "damage": {
+    "zangief": 12,
+    "magneto": 0,
+    "psylocke": 0
+   },
+   "adv": null,
+   "free": {
+    "last_contact": 11,
+    "defender": null,
+    "attacker": 13,
+    "zangief": null,
+    "magneto": 13
+   },
+   "consequence": null,
+   "knockdown": "slam",
+   "pass": true,
+   "on_frame": true,
+   "test": "def zangief: mash vs dashpsy",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "magneto",
+   "assist": "psylocke",
+   "defender": "zangief",
+   "a": "late",
+   "d": "mash",
+   "tr": false,
+   "explorer": {
+    "side": "N",
+    "short": "trade",
+    "title": "Trade",
+    "ev": {
+     "k": "trade",
+     "at": 6,
+     "then": 6,
+     "why": "measured damage: zangief 3, magneto 6, psylocke 0"
+    }
+   },
+   "events": [
+    [
+     2,
+     "def_attacks"
+    ],
+    [
+     6,
+     "att_hit"
+    ],
+    [
+     6,
+     "def_dmg"
+    ],
+    [
+     6,
+     "def_hit"
+    ],
+    [
+     6,
+     "def_stun"
+    ]
+   ],
+   "events_after": [
+    [
+     34,
+     "att_block"
+    ]
+   ],
+   "damage": {
+    "zangief": 3,
+    "magneto": 6,
+    "psylocke": 0
+   },
+   "adv": 0,
+   "free": {
+    "last_contact": 6,
+    "defender": 28,
+    "attacker": 28,
+    "zangief": 28,
+    "magneto": 28
+   },
+   "consequence": null,
+   "knockdown": "sweep",
+   "pass": true,
+   "on_frame": true,
+   "test": "def zangief: mash vs late",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "magneto",
+   "assist": "psylocke",
+   "defender": "zangief",
+   "a": "meaty",
+   "d": "mash",
+   "tr": false,
+   "explorer": {
+    "side": "M",
+    "short": "hit",
+    "title": "The attack is active first",
+    "ev": {
+     "k": "hitR",
+     "at": 1,
+     "how": "cr",
+     "by": "att",
+     "why": "measured: zangief is free 1 frames first after the last contact (frame 1: zangief free on 23, magneto on 24)"
+    }
+   },
+   "events": [
+    [
+     1,
+     "def_dmg"
+    ],
+    [
+     1,
+     "def_hit"
+    ],
+    [
+     1,
+     "def_stun"
+    ],
+    [
+     24,
+     "def_attacks"
+    ]
+   ],
+   "events_after": [
+    [
+     28,
+     "att_block"
+    ]
+   ],
+   "damage": {
+    "zangief": 3,
+    "magneto": 0,
+    "psylocke": 0
+   },
+   "adv": -1,
+   "free": {
+    "last_contact": 1,
+    "defender": 23,
+    "attacker": 24,
+    "zangief": 23,
+    "magneto": 24
+   },
+   "consequence": null,
+   "knockdown": "sweep",
+   "pass": true,
+   "on_frame": true,
+   "test": "def zangief: mash vs meaty",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "magneto",
+   "assist": "psylocke",
+   "defender": "zangief",
+   "a": "psy",
+   "d": "mash",
+   "tr": false,
+   "explorer": {
+    "side": "M",
+    "short": "hit",
+    "title": "The blade is active first",
+    "ev": {
+     "k": "hitR",
+     "at": 4,
+     "how": "cr",
+     "by": "psy"
+    }
+   },
+   "events": [
+    [
+     2,
+     "def_attacks"
+    ],
+    [
+     4,
+     "def_dmg"
+    ],
+    [
+     4,
+     "def_hit"
+    ],
+    [
+     4,
+     "def_stun"
+    ]
+   ],
+   "damage": {
+    "zangief": 12,
+    "magneto": 0,
+    "psylocke": 0
+   },
+   "adv": null,
+   "free": {
+    "last_contact": 11,
+    "defender": null,
+    "attacker": 12,
+    "zangief": null,
+    "magneto": 12
+   },
+   "consequence": null,
+   "knockdown": "slam",
+   "pass": true,
+   "on_frame": true,
+   "test": "def zangief: mash vs psy",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "magneto",
+   "assist": "psylocke",
+   "defender": "zangief",
+   "a": "shk",
+   "d": "mash",
+   "tr": false,
+   "explorer": {
+    "side": "M",
+    "short": "hit",
+    "title": "The attack is active first",
+    "ev": {
+     "k": "hitR",
+     "at": 1,
+     "how": "cr",
+     "by": "att"
+    }
+   },
+   "events": [
+    [
+     1,
+     "def_dmg"
+    ],
+    [
+     1,
+     "def_hit"
+    ],
+    [
+     1,
+     "def_stun"
+    ],
+    [
+     54,
+     "def_airborne"
+    ]
+   ],
+   "damage": {
+    "zangief": 10,
+    "magneto": 0,
+    "psylocke": 0
+   },
+   "adv": 16,
+   "free": {
+    "last_contact": 13,
+    "defender": 67,
+    "attacker": 51,
+    "zangief": 67,
+    "magneto": 51
+   },
+   "consequence": null,
+   "knockdown": "sweep",
+   "pass": true,
+   "on_frame": true,
+   "test": "def zangief: mash vs shk",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "magneto",
+   "assist": "psylocke",
+   "defender": "zangief",
+   "a": "slp",
+   "d": "mash",
+   "tr": false,
+   "explorer": {
+    "side": "R",
+    "short": "jab",
+    "title": "Under the s.LP, the jab hits",
+    "ev": {
+     "k": "hitM",
+     "at": 6,
+     "by": "jab"
+    }
+   },
+   "events": [
+    [
+     2,
+     "def_attacks"
+    ],
+    [
+     6,
+     "att_hit"
+    ]
+   ],
+   "damage": {
+    "zangief": 0,
+    "magneto": 16,
+    "psylocke": 0
+   },
+   "adv": null,
+   "free": {
+    "last_contact": 26,
+    "defender": 64,
+    "attacker": null,
+    "zangief": 64,
+    "magneto": null
+   },
+   "consequence": null,
+   "knockdown": "sweep",
+   "pass": true,
+   "on_frame": true,
+   "test": "def zangief: mash vs slp",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "magneto",
+   "assist": "psylocke",
+   "defender": "zangief",
+   "a": "thr1",
+   "d": "mash",
+   "tr": false,
+   "explorer": {
+    "side": "N",
+    "short": "trade",
+    "title": "Trade",
+    "ev": {
+     "k": "trade",
+     "at": 6,
+     "then": 6,
+     "why": "measured: magneto is free 24 frames first after the last contact (frame 6: zangief free on 52, magneto on 28); measured damage: zangief 11, magneto 6, psylocke 0"
+    }
+   },
+   "events": [
+    [
+     2,
+     "def_attacks"
+    ],
+    [
+     6,
+     "att_hit"
+    ],
+    [
+     6,
+     "def_dmg"
+    ],
+    [
+     6,
+     "def_hit"
+    ],
+    [
+     6,
+     "def_stun"
+    ],
+    [
+     47,
+     "def_airborne"
+    ]
+   ],
+   "damage": {
+    "zangief": 11,
+    "magneto": 6,
+    "psylocke": 0
+   },
+   "adv": 24,
+   "free": {
+    "last_contact": 6,
+    "defender": 52,
+    "attacker": 28,
+    "zangief": 52,
+    "magneto": 28
+   },
+   "consequence": null,
+   "knockdown": "sweep",
+   "pass": true,
+   "on_frame": true,
+   "test": "def zangief: mash vs thr1",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "magneto",
+   "assist": "psylocke",
+   "defender": "zangief",
+   "a": "thr4",
+   "d": "mash",
+   "tr": false,
+   "explorer": {
+    "side": "M",
+    "short": "thrown",
+    "title": "Thrown as the jab comes out",
+    "ev": {
+     "k": "thrR",
+     "at": 4
+    }
+   },
+   "events": [
+    [
+     2,
+     "def_attacks"
+    ],
+    [
+     4,
+     "def_thrown"
+    ],
+    [
+     56,
+     "def_dmg"
+    ],
+    [
+     56,
+     "def_hit"
+    ],
+    [
+     56,
+     "def_stun"
+    ]
+   ],
+   "damage": {
+    "zangief": 7,
+    "magneto": 0,
+    "psylocke": 0
+   },
+   "adv": null,
+   "free": {
+    "last_contact": 56,
+    "defender": null,
+    "attacker": 78,
+    "zangief": null,
+    "magneto": 78
+   },
+   "consequence": null,
+   "knockdown": "sweep",
+   "pass": true,
+   "on_frame": true,
+   "test": "def zangief: mash vs thr4",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "magneto",
+   "assist": "psylocke",
+   "defender": "zangief",
+   "a": "tjf",
+   "d": "mash",
+   "tr": false,
+   "explorer": {
+    "side": "M",
+    "short": "hit",
+    "title": "The jump-in is active first",
+    "ev": {
+     "k": "hitR",
+     "at": 1,
+     "how": "cr",
+     "by": "att"
+    }
+   },
+   "events": [
+    [
+     1,
+     "def_dmg"
+    ],
+    [
+     1,
+     "def_hit"
+    ],
+    [
+     1,
+     "def_stun"
+    ]
+   ],
+   "events_after": [
+    [
+     24,
+     "def_attacks"
+    ],
+    [
+     28,
+     "att_block"
+    ]
+   ],
+   "damage": {
+    "zangief": 3,
+    "magneto": 0,
+    "psylocke": 0
+   },
+   "adv": 11,
+   "free": {
+    "last_contact": 1,
+    "defender": 23,
+    "attacker": 12,
+    "zangief": 23,
+    "magneto": 12
+   },
+   "consequence": null,
+   "knockdown": "sweep",
+   "pass": true,
+   "on_frame": true,
+   "test": "def zangief: mash vs tjf",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "magneto",
+   "assist": "psylocke",
+   "defender": "zangief",
+   "a": "bait",
+   "d": "nj",
+   "tr": false,
+   "explorer": {
+    "side": "N",
+    "short": "—",
+    "title": "Zangief jumps out; neutral",
+    "ev": {
+     "k": "esc"
+    }
+   },
+   "events": [
+    [
+     5,
+     "def_airborne"
+    ]
+   ],
+   "damage": {
+    "zangief": 0,
+    "magneto": 0,
+    "psylocke": 0
+   },
+   "adv": null,
+   "free": null,
+   "consequence": null,
+   "knockdown": "sweep",
+   "pass": true,
+   "on_frame": null,
+   "test": "def zangief: nj vs bait",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "magneto",
+   "assist": "psylocke",
+   "defender": "zangief",
+   "a": "dashpsy",
+   "d": "nj",
+   "tr": false,
+   "explorer": {
+    "side": "M",
+    "short": "hit",
+    "title": "The blade hits the jump start",
+    "ev": {
+     "k": "hitR",
+     "at": 4,
+     "how": "hi",
+     "by": "psy"
+    }
+   },
+   "events": [
+    [
+     4,
+     "def_dmg"
+    ],
+    [
+     4,
+     "def_hit"
+    ],
+    [
+     4,
+     "def_stun"
+    ]
+   ],
+   "damage": {
+    "zangief": 12,
+    "magneto": 0,
+    "psylocke": 0
+   },
+   "adv": null,
+   "free": {
+    "last_contact": 11,
+    "defender": null,
+    "attacker": 13,
+    "zangief": null,
+    "magneto": 13
+   },
+   "consequence": null,
+   "knockdown": "slam",
+   "pass": true,
+   "on_frame": true,
+   "test": "def zangief: nj vs dashpsy",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "magneto",
+   "assist": "psylocke",
+   "defender": "zangief",
+   "a": "late",
+   "d": "nj",
+   "tr": false,
+   "explorer": {
+    "side": "N",
+    "short": "escapes",
+    "title": "The cr.LK passes under the jump",
+    "ev": {
+     "k": "esc"
+    }
+   },
+   "events": [
+    [
+     5,
+     "def_airborne"
+    ]
+   ],
+   "damage": {
+    "zangief": 0,
+    "magneto": 0,
+    "psylocke": 0
+   },
+   "adv": null,
+   "free": null,
+   "consequence": null,
+   "knockdown": "sweep",
+   "pass": true,
+   "on_frame": null,
+   "test": "def zangief: nj vs late",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "magneto",
+   "assist": "psylocke",
+   "defender": "zangief",
+   "a": "meaty",
+   "d": "nj",
+   "tr": false,
+   "explorer": {
+    "side": "N",
+    "short": "escapes",
+    "title": "The cr.LK passes under the jump",
+    "ev": {
+     "k": "esc"
+    }
+   },
+   "events": [
+    [
+     5,
+     "def_airborne"
+    ]
+   ],
+   "damage": {
+    "zangief": 0,
+    "magneto": 0,
+    "psylocke": 0
+   },
+   "adv": null,
+   "free": null,
+   "consequence": null,
+   "knockdown": "sweep",
+   "pass": true,
+   "on_frame": null,
+   "test": "def zangief: nj vs meaty",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "magneto",
+   "assist": "psylocke",
+   "defender": "zangief",
+   "a": "psy",
+   "d": "nj",
+   "tr": false,
+   "explorer": {
+    "side": "M",
+    "short": "hit",
+    "title": "The blade hits the jump start",
+    "ev": {
+     "k": "hitR",
+     "at": 4,
+     "how": "hi",
+     "by": "psy"
+    }
+   },
+   "events": [
+    [
+     4,
+     "def_dmg"
+    ],
+    [
+     4,
+     "def_hit"
+    ],
+    [
+     4,
+     "def_stun"
+    ]
+   ],
+   "damage": {
+    "zangief": 12,
+    "magneto": 0,
+    "psylocke": 0
+   },
+   "adv": null,
+   "free": {
+    "last_contact": 11,
+    "defender": null,
+    "attacker": 12,
+    "zangief": null,
+    "magneto": 12
+   },
+   "consequence": null,
+   "knockdown": "slam",
+   "pass": true,
+   "on_frame": true,
+   "test": "def zangief: nj vs psy",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "magneto",
+   "assist": "psylocke",
+   "defender": "zangief",
+   "a": "shk",
+   "d": "nj",
+   "tr": false,
+   "explorer": {
+    "side": "M",
+    "short": "hit",
+    "title": "The s.HK catches the jump start",
+    "ev": {
+     "k": "hitR",
+     "at": 1,
+     "how": "hi",
+     "by": "att"
+    }
+   },
+   "events": [
+    [
+     1,
+     "def_dmg"
+    ],
+    [
+     1,
+     "def_hit"
+    ],
+    [
+     1,
+     "def_stun"
+    ],
+    [
+     54,
+     "def_airborne"
+    ]
+   ],
+   "damage": {
+    "zangief": 10,
+    "magneto": 0,
+    "psylocke": 0
+   },
+   "adv": 16,
+   "free": {
+    "last_contact": 13,
+    "defender": 67,
+    "attacker": 51,
+    "zangief": 67,
+    "magneto": 51
+   },
+   "consequence": null,
+   "knockdown": "sweep",
+   "pass": true,
+   "on_frame": true,
+   "test": "def zangief: nj vs shk",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "magneto",
+   "assist": "psylocke",
+   "defender": "zangief",
+   "a": "slp",
+   "d": "nj",
+   "tr": false,
+   "explorer": {
+    "side": "M",
+    "short": "hit",
+    "title": "The s.LP catches the jump start",
+    "ev": {
+     "k": "hitR",
+     "at": 1,
+     "how": "hi",
+     "by": "att"
+    }
+   },
+   "events": [
+    [
+     1,
+     "def_dmg"
+    ],
+    [
+     1,
+     "def_hit"
+    ],
+    [
+     1,
+     "def_stun"
+    ],
+    [
+     27,
+     "def_airborne"
+    ]
+   ],
+   "damage": {
+    "zangief": 3,
+    "magneto": 0,
+    "psylocke": 0
+   },
+   "adv": 6,
+   "free": {
+    "last_contact": 1,
+    "defender": 27,
+    "attacker": 21,
+    "zangief": 27,
+    "magneto": 21
+   },
+   "consequence": null,
+   "knockdown": "sweep",
+   "pass": true,
+   "on_frame": true,
+   "test": "def zangief: nj vs slp",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "magneto",
+   "assist": "psylocke",
+   "defender": "zangief",
+   "a": "thr1",
+   "d": "nj",
+   "tr": false,
+   "explorer": {
+    "side": "M",
+    "short": "hit",
+    "title": "s.HP catches the jump",
+    "ev": {
+     "k": "hitR",
+     "at": 6,
+     "how": "air",
+     "by": "att"
+    }
+   },
+   "events": [
+    [
+     5,
+     "def_airborne"
+    ],
+    [
+     6,
+     "def_dmg"
+    ],
+    [
+     6,
+     "def_hit"
+    ],
+    [
+     6,
+     "def_stun"
+    ]
+   ],
+   "damage": {
+    "zangief": 11,
+    "magneto": 0,
+    "psylocke": 0
+   },
+   "adv": 9,
+   "free": {
+    "last_contact": 6,
+    "defender": 53,
+    "attacker": 44,
+    "zangief": 53,
+    "magneto": 44
+   },
+   "consequence": null,
+   "knockdown": "sweep",
+   "pass": true,
+   "on_frame": true,
+   "test": "def zangief: nj vs thr1",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "magneto",
+   "assist": "psylocke",
+   "defender": "zangief",
+   "a": "thr4",
+   "d": "nj",
+   "tr": false,
+   "explorer": {
+    "side": "M",
+    "short": "hit",
+    "title": "Jumps clear of the throw; the s.HP catches the jump",
+    "ev": {
+     "k": "hitR",
+     "at": 12,
+     "how": "air",
+     "by": "att"
+    }
+   },
+   "events": [
+    [
+     5,
+     "def_airborne"
+    ],
+    [
+     12,
+     "def_dmg"
+    ],
+    [
+     12,
+     "def_hit"
+    ],
+    [
+     12,
+     "def_stun"
+    ]
+   ],
+   "damage": {
+    "zangief": 11,
+    "magneto": 0,
+    "psylocke": 0
+   },
+   "adv": 12,
+   "free": {
+    "last_contact": 12,
+    "defender": 62,
+    "attacker": 50,
+    "zangief": 62,
+    "magneto": 50
+   },
+   "consequence": null,
+   "knockdown": "sweep",
+   "pass": true,
+   "on_frame": true,
+   "test": "def zangief: nj vs thr4",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "magneto",
+   "assist": "psylocke",
+   "defender": "zangief",
+   "a": "tjf",
+   "d": "nj",
+   "tr": false,
+   "explorer": {
+    "side": "M",
+    "short": "hit",
+    "title": "The air attack hits the jump start",
+    "ev": {
+     "k": "hitR",
+     "at": 1,
+     "how": "hi",
+     "by": "att"
+    }
+   },
+   "events": [
+    [
+     1,
+     "def_dmg"
+    ],
+    [
+     1,
+     "def_hit"
+    ],
+    [
+     1,
+     "def_stun"
+    ],
+    [
+     27,
+     "def_airborne"
+    ]
+   ],
+   "damage": {
+    "zangief": 3,
+    "magneto": 0,
+    "psylocke": 0
+   },
+   "adv": 15,
+   "free": {
+    "last_contact": 1,
+    "defender": 27,
+    "attacker": 12,
+    "zangief": 27,
+    "magneto": 12
+   },
+   "consequence": null,
+   "knockdown": "sweep",
+   "pass": true,
+   "on_frame": true,
+   "test": "def zangief: nj vs tjf",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "magneto",
+   "assist": "psylocke",
+   "defender": "zangief",
+   "a": "bait",
+   "d": "pb",
+   "tr": false,
+   "explorer": {
+    "side": "N",
+    "short": "block",
+    "title": "Magneto blocks the cr.HP, pushed out of reach",
+    "ev": {
+     "k": "none",
+     "why": "Magneto is ahead, but the push leaves him about 285 units away: nothing of his reaches (measured with Magneto against Ryu)."
+    }
+   },
+   "events": [
+    [
+     3,
+     "def_attacks"
+    ],
+    [
+     10,
+     "att_block"
+    ]
+   ],
+   "damage": {
+    "zangief": 0,
+    "magneto": 1,
+    "psylocke": 0
+   },
+   "adv": null,
+   "free": {
+    "last_contact": 10,
+    "defender": null,
+    "attacker": 38,
+    "zangief": null,
+    "magneto": 38
+   },
+   "consequence": null,
+   "knockdown": "sweep",
+   "pass": true,
+   "on_frame": null,
+   "test": "def zangief: pb vs bait",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "magneto",
+   "assist": "psylocke",
+   "defender": "zangief",
+   "a": "dashpsy",
+   "d": "pb",
+   "tr": false,
+   "explorer": {
+    "side": "M",
+    "short": "hit",
+    "title": "The cross-up: ↙ points at the attacker",
+    "ev": {
+     "k": "hitR",
+     "at": 4,
+     "how": "cr",
+     "by": "psy"
+    }
+   },
+   "events": [
+    [
+     3,
+     "def_attacks"
+    ],
+    [
+     6,
+     "def_dmg"
+    ],
+    [
+     6,
+     "def_hit"
+    ],
+    [
+     6,
+     "def_stun"
+    ]
+   ],
+   "damage": {
+    "zangief": 12,
+    "magneto": 0,
+    "psylocke": 0
+   },
+   "adv": null,
+   "free": {
+    "last_contact": 13,
+    "defender": null,
+    "attacker": 14,
+    "zangief": null,
+    "magneto": 14
+   },
+   "consequence": null,
+   "knockdown": "slam",
+   "pass": true,
+   "on_frame": false,
+   "test": "def zangief: pb vs dashpsy",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "magneto",
+   "assist": "psylocke",
+   "defender": "zangief",
+   "a": "late",
+   "d": "pb",
+   "tr": false,
+   "explorer": {
+    "side": "M",
+    "short": "hit",
+    "title": "The cr.LK hits the cr.HP's start-up",
+    "ev": {
+     "k": "hitR",
+     "at": 6,
+     "how": "cr",
+     "by": "att",
+     "why": "measured: zangief is free 1 frames first after the last contact (frame 6: zangief free on 28, magneto on 29)"
+    }
+   },
+   "events": [
+    [
+     3,
+     "def_attacks"
+    ],
+    [
+     6,
+     "def_dmg"
+    ],
+    [
+     6,
+     "def_hit"
+    ],
+    [
+     6,
+     "def_stun"
+    ]
+   ],
+   "damage": {
+    "zangief": 3,
+    "magneto": 0,
+    "psylocke": 0
+   },
+   "adv": -1,
+   "free": {
+    "last_contact": 6,
+    "defender": 28,
+    "attacker": 29,
+    "zangief": 28,
+    "magneto": 29
+   },
+   "consequence": null,
+   "knockdown": "sweep",
+   "pass": true,
+   "on_frame": true,
+   "test": "def zangief: pb vs late",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "magneto",
+   "assist": "psylocke",
+   "defender": "zangief",
+   "a": "meaty",
+   "d": "pb",
+   "tr": false,
+   "explorer": {
+    "side": "N",
+    "short": "push",
+    "title": "Blocks, then push-blocks Magneto away",
+    "ev": {
+     "k": "blk",
+     "at": 1,
+     "from": 1,
+     "crouch": true,
+     "by": "att",
+     "pb": true,
+     "why": "Magneto is ahead, but nothing he has reaches Zangief in time (measured with Magneto against Ryu)."
+    }
+   },
+   "events": [
+    [
+     1,
+     "def_block"
+    ]
+   ],
+   "damage": {
+    "zangief": 0,
+    "magneto": 0,
+    "psylocke": 0
+   },
+   "adv": 16,
+   "free": {
+    "last_contact": 1,
+    "defender": 40,
+    "attacker": 24,
+    "zangief": 40,
+    "magneto": 24
+   },
+   "consequence": null,
+   "knockdown": "sweep",
+   "pass": true,
+   "on_frame": true,
+   "test": "def zangief: pb vs meaty",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "magneto",
+   "assist": "psylocke",
+   "defender": "zangief",
+   "a": "psy",
+   "d": "pb",
+   "tr": false,
+   "explorer": {
+    "side": "M",
+    "short": "hit",
+    "title": "The blade comes after the press: it hits the cr.HP's start-up",
+    "ev": {
+     "k": "hitR",
+     "at": 4,
+     "how": "cr",
+     "by": "psy"
+    }
+   },
+   "events": [
+    [
+     3,
+     "def_attacks"
+    ],
+    [
+     6,
+     "def_dmg"
+    ],
+    [
+     6,
+     "def_hit"
+    ],
+    [
+     6,
+     "def_stun"
+    ]
+   ],
+   "damage": {
+    "zangief": 12,
+    "magneto": 0,
+    "psylocke": 0
+   },
+   "adv": null,
+   "free": {
+    "last_contact": 13,
+    "defender": null,
+    "attacker": 14,
+    "zangief": null,
+    "magneto": 14
+   },
+   "consequence": null,
+   "knockdown": "slam",
+   "pass": true,
+   "on_frame": false,
+   "test": "def zangief: pb vs psy",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "magneto",
+   "assist": "psylocke",
+   "defender": "zangief",
+   "a": "shk",
+   "d": "pb",
+   "tr": false,
+   "explorer": {
+    "side": "N",
+    "short": "push",
+    "title": "Blocks, then push-blocks Magneto away",
+    "ev": {
+     "k": "blk",
+     "at": 1,
+     "from": 1,
+     "crouch": true,
+     "by": "att",
+     "pb": true,
+     "why": "Zangief is ahead, but Magneto is about 217–255 units away: nothing of Zangief's reaches him before he is free, and a walk-up throw comes long after (measured with Magneto against Ryu)."
+    }
+   },
+   "events": [
+    [
+     1,
+     "def_block"
+    ]
+   ],
+   "damage": {
+    "zangief": 0,
+    "magneto": 0,
+    "psylocke": 0
+   },
+   "adv": -1,
+   "free": {
+    "last_contact": 1,
+    "defender": 40,
+    "attacker": 41,
+    "zangief": 40,
+    "magneto": 41
+   },
+   "consequence": null,
+   "knockdown": "sweep",
+   "pass": true,
+   "on_frame": true,
+   "test": "def zangief: pb vs shk",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "magneto",
+   "assist": "psylocke",
+   "defender": "zangief",
+   "a": "slp",
+   "d": "pb",
+   "tr": false,
+   "explorer": {
+    "side": "R",
+    "short": "cr.HP",
+    "title": "The s.LP passes over; the Double Lariat hits",
+    "ev": {
+     "k": "hitM",
+     "at": 7,
+     "by": "chp"
+    }
+   },
+   "events": [
+    [
+     3,
+     "def_attacks"
+    ],
+    [
+     7,
+     "att_hit"
+    ]
+   ],
+   "damage": {
+    "zangief": 0,
+    "magneto": 8,
+    "psylocke": 0
+   },
+   "adv": null,
+   "free": {
+    "last_contact": 29,
+    "defender": null,
+    "attacker": 61,
+    "zangief": null,
+    "magneto": 61
+   },
+   "consequence": null,
+   "knockdown": "sweep",
+   "pass": true,
+   "on_frame": true,
+   "test": "def zangief: pb vs slp",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "magneto",
+   "assist": "psylocke",
+   "defender": "zangief",
+   "a": "thr1",
+   "d": "pb",
+   "tr": false,
+   "explorer": {
+    "side": "R",
+    "short": "cr.HP",
+    "title": "The s.HP passes over; the Double Lariat hits",
+    "ev": {
+     "k": "hitM",
+     "at": 7,
+     "by": "chp"
+    }
+   },
+   "events": [
+    [
+     3,
+     "def_attacks"
+    ],
+    [
+     7,
+     "att_hit"
+    ]
+   ],
+   "damage": {
+    "zangief": 0,
+    "magneto": 12,
+    "psylocke": 0
+   },
+   "adv": null,
+   "free": {
+    "last_contact": 48,
+    "defender": null,
+    "attacker": null,
+    "zangief": null,
+    "magneto": null
+   },
+   "consequence": null,
+   "knockdown": "sweep",
+   "pass": true,
+   "on_frame": true,
+   "test": "def zangief: pb vs thr1",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "magneto",
+   "assist": "psylocke",
+   "defender": "zangief",
+   "a": "thr4",
+   "d": "pb",
+   "tr": false,
+   "explorer": {
+    "side": "R",
+    "short": "reversal",
+    "title": "The Double Lariat can't be thrown on 4, and hits",
+    "ev": {
+     "k": "hitM",
+     "at": 7,
+     "by": "chp"
+    }
+   },
+   "events": [
+    [
+     3,
+     "def_attacks"
+    ],
+    [
+     7,
+     "att_hit"
+    ]
+   ],
+   "damage": {
+    "zangief": 0,
+    "magneto": 12,
+    "psylocke": 0
+   },
+   "adv": null,
+   "free": {
+    "last_contact": 48,
+    "defender": null,
+    "attacker": null,
+    "zangief": null,
+    "magneto": null
+   },
+   "consequence": null,
+   "knockdown": "sweep",
+   "pass": true,
+   "on_frame": true,
+   "test": "def zangief: pb vs thr4",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "magneto",
+   "assist": "psylocke",
+   "defender": "zangief",
+   "a": "tjf",
+   "d": "pb",
+   "tr": false,
+   "explorer": {
+    "side": "M",
+    "short": "hit",
+    "title": "The overhead hits the crouch",
+    "ev": {
+     "k": "hitR",
+     "at": 1,
+     "how": "cr",
+     "by": "att"
+    }
+   },
+   "events": [
+    [
+     1,
+     "def_dmg"
+    ],
+    [
+     1,
+     "def_hit"
+    ],
+    [
+     1,
+     "def_stun"
+    ]
+   ],
+   "events_after": [
+    [
+     25,
+     "def_attacks"
+    ]
+   ],
+   "damage": {
+    "zangief": 3,
+    "magneto": 0,
+    "psylocke": 0
+   },
+   "adv": 11,
+   "free": {
+    "last_contact": 1,
+    "defender": 23,
+    "attacker": 12,
+    "zangief": 23,
+    "magneto": 12
+   },
+   "consequence": null,
+   "knockdown": "sweep",
+   "pass": true,
+   "on_frame": true,
+   "test": "def zangief: pb vs tjf",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "magneto",
+   "assist": "psylocke",
+   "defender": "zangief",
+   "a": "bait",
+   "d": "sg",
+   "tr": false,
+   "explorer": {
+    "side": "N",
+    "short": "—",
+    "title": "Nothing happens",
+    "ev": {
+     "k": "none"
+    }
+   },
+   "events": [],
+   "damage": {
+    "zangief": 0,
+    "magneto": 0,
+    "psylocke": 0
+   },
+   "adv": null,
+   "free": null,
+   "consequence": null,
+   "knockdown": "sweep",
+   "pass": true,
+   "on_frame": null,
+   "test": "def zangief: sg vs bait",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "magneto",
+   "assist": "psylocke",
+   "defender": "zangief",
+   "a": "dashpsy",
+   "d": "sg",
+   "tr": false,
+   "explorer": {
+    "side": "M",
+    "short": "hit",
+    "title": "The cross-up turns the guard around: the blade hits",
+    "ev": {
+     "k": "hitR",
+     "at": 4,
+     "how": "hi",
+     "by": "psy"
+    }
+   },
+   "events": [
+    [
+     4,
+     "def_dmg"
+    ],
+    [
+     4,
+     "def_hit"
+    ],
+    [
+     4,
+     "def_stun"
+    ]
+   ],
+   "damage": {
+    "zangief": 12,
+    "magneto": 0,
+    "psylocke": 0
+   },
+   "adv": null,
+   "free": {
+    "last_contact": 11,
+    "defender": null,
+    "attacker": 13,
+    "zangief": null,
+    "magneto": 13
+   },
+   "consequence": null,
+   "knockdown": "slam",
+   "pass": true,
+   "on_frame": true,
+   "test": "def zangief: sg vs dashpsy",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "magneto",
+   "assist": "psylocke",
+   "defender": "zangief",
+   "a": "late",
+   "d": "sg",
+   "tr": false,
+   "explorer": {
+    "side": "M",
+    "short": "hit",
+    "title": "The low hits a standing guard",
+    "ev": {
+     "k": "hitR",
+     "at": 6,
+     "how": "lo",
+     "by": "att",
+     "why": "measured: zangief is free 1 frames first after the last contact (frame 6: zangief free on 28, magneto on 29)"
+    }
+   },
+   "events": [
+    [
+     6,
+     "def_dmg"
+    ],
+    [
+     6,
+     "def_hit"
+    ],
+    [
+     6,
+     "def_stun"
+    ]
+   ],
+   "damage": {
+    "zangief": 3,
+    "magneto": 0,
+    "psylocke": 0
+   },
+   "adv": -1,
+   "free": {
+    "last_contact": 6,
+    "defender": 28,
+    "attacker": 29,
+    "zangief": 28,
+    "magneto": 29
+   },
+   "consequence": null,
+   "knockdown": "sweep",
+   "pass": true,
+   "on_frame": true,
+   "test": "def zangief: sg vs late",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "magneto",
+   "assist": "psylocke",
+   "defender": "zangief",
+   "a": "meaty",
+   "d": "sg",
+   "tr": false,
+   "explorer": {
+    "side": "M",
+    "short": "hit",
+    "title": "The low hits a standing guard",
+    "ev": {
+     "k": "hitR",
+     "at": 1,
+     "how": "lo",
+     "by": "att",
+     "why": "measured: zangief is free 1 frames first after the last contact (frame 1: zangief free on 23, magneto on 24)"
+    }
+   },
+   "events": [
+    [
+     1,
+     "def_dmg"
+    ],
+    [
+     1,
+     "def_hit"
+    ],
+    [
+     1,
+     "def_stun"
+    ]
+   ],
+   "damage": {
+    "zangief": 3,
+    "magneto": 0,
+    "psylocke": 0
+   },
+   "adv": -1,
+   "free": {
+    "last_contact": 1,
+    "defender": 23,
+    "attacker": 24,
+    "zangief": 23,
+    "magneto": 24
+   },
+   "consequence": null,
+   "knockdown": "sweep",
+   "pass": true,
+   "on_frame": true,
+   "test": "def zangief: sg vs meaty",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "magneto",
+   "assist": "psylocke",
+   "defender": "zangief",
+   "a": "psy",
+   "d": "sg",
+   "tr": false,
+   "explorer": {
+    "side": "M",
+    "short": "blocked, then low",
+    "title": "Blocks the assist; Magneto dashes in low",
+    "ev": {
+     "k": "blk",
+     "at": 4,
+     "from": 4,
+     "crouch": false,
+     "by": "psy",
+     "then": 28,
+     "why": "measured: magneto is free 21 frames first (frame 12) and punishes: cr.LK (walked in) hits on frame 82 for 2"
+    }
+   },
+   "events": [
+    [
+     4,
+     "def_block"
+    ],
+    [
+     4,
+     "def_dmg"
+    ],
+    [
+     82,
+     "def_hit"
+    ],
+    [
+     82,
+     "def_stun"
+    ]
+   ],
+   "damage": {
+    "zangief": 11,
+    "magneto": 0,
+    "psylocke": 0
+   },
+   "adv": -2,
+   "free": {
+    "last_contact": 95,
+    "defender": 124,
+    "attacker": 126,
+    "zangief": 124,
+    "magneto": 126
+   },
+   "adv_first": 21,
+   "free_first": {
+    "last_contact": 11,
+    "defender": 33,
+    "attacker": 12,
+    "zangief": 33,
+    "magneto": 12
+   },
+   "adv_first_after": "the first exchange",
+   "adv_after": "the follow-up",
+   "consequence": {
+    "gainer": "magneto",
+    "from": 3,
+    "hit": 82,
+    "damage": 2,
+    "move": "cr.LK (walked in)",
+    "probe": true,
+    "why_not": null,
+    "tried": [
+     "cr.LK",
+     "cr.LK (walked in)",
+     "s.LP",
+     "s.LP (walked in)",
+     "cr.LP",
+     "cr.LP (walked in)",
+     "s.HP",
+     "s.HP (walked in)",
+     "s.HK",
+     "s.HK (walked in)",
+     "cr.HP",
+     "cr.HP (walked in)"
+    ],
+    "by": null
+   },
+   "knockdown": "slam",
+   "pass": true,
+   "on_frame": true,
+   "test": "def zangief: sg vs psy",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "magneto",
+   "assist": "psylocke",
+   "defender": "zangief",
+   "a": "shk",
+   "d": "sg",
+   "tr": false,
+   "explorer": {
+    "side": "N",
+    "short": "block",
+    "title": "Blocked standing: Magneto -9, out of reach",
+    "ev": {
+     "k": "blk",
+     "at": 1,
+     "from": 1,
+     "crouch": false,
+     "by": "att",
+     "why": "Zangief is ahead, but Magneto is about 217–255 units away: nothing of Zangief's reaches him before he is free, and a walk-up throw comes long after (measured with Magneto against Ryu)."
+    }
+   },
+   "events": [
+    [
+     1,
+     "def_block"
+    ]
+   ],
+   "damage": {
+    "zangief": 0,
+    "magneto": 0,
+    "psylocke": 0
+   },
+   "adv": -10,
+   "free": {
+    "last_contact": 1,
+    "defender": 41,
+    "attacker": 51,
+    "zangief": 41,
+    "magneto": 51
+   },
+   "consequence": null,
+   "knockdown": "sweep",
+   "pass": true,
+   "on_frame": true,
+   "test": "def zangief: sg vs shk",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "magneto",
+   "assist": "psylocke",
+   "defender": "zangief",
+   "a": "slp",
+   "d": "sg",
+   "tr": false,
+   "explorer": {
+    "side": "M",
+    "short": "blocked, then low",
+    "title": "Blocked standing: +2, then low",
+    "ev": {
+     "k": "blk",
+     "at": 1,
+     "from": 1,
+     "crouch": false,
+     "by": "att",
+     "then": 21,
+     "why": "measured: magneto is free 1 frames first (frame 21) and punishes: cr.LK (walked in) hits on frame 27 for 9"
+    }
+   },
+   "events": [
+    [
+     1,
+     "def_block"
+    ],
+    [
+     27,
+     "def_dmg"
+    ],
+    [
+     27,
+     "def_hit"
+    ],
+    [
+     27,
+     "def_stun"
+    ]
+   ],
+   "damage": {
+    "zangief": 9,
+    "magneto": 0,
+    "psylocke": 0
+   },
+   "adv": -2,
+   "free": {
+    "last_contact": 40,
+    "defender": 69,
+    "attacker": 71,
+    "zangief": 69,
+    "magneto": 71
+   },
+   "adv_first": 1,
+   "free_first": {
+    "last_contact": 1,
+    "defender": 22,
+    "attacker": 21,
+    "zangief": 22,
+    "magneto": 21
+   },
+   "adv_first_after": "the first exchange",
+   "adv_after": "the follow-up",
+   "consequence": {
+    "gainer": "magneto",
+    "from": 17,
+    "hit": 27,
+    "damage": 9,
+    "move": "cr.LK (walked in)",
+    "probe": true,
+    "why_not": null,
+    "tried": [
+     "cr.LK",
+     "cr.LK (walked in)",
+     "s.LP",
+     "s.LP (walked in)",
+     "cr.LP",
+     "cr.LP (walked in)",
+     "s.HP",
+     "s.HP (walked in)",
+     "s.HK",
+     "s.HK (walked in)",
+     "cr.HP",
+     "cr.HP (walked in)"
+    ],
+    "by": null
+   },
+   "knockdown": "sweep",
+   "pass": true,
+   "on_frame": true,
+   "test": "def zangief: sg vs slp",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "magneto",
+   "assist": "psylocke",
+   "defender": "zangief",
+   "a": "thr1",
+   "d": "sg",
+   "tr": false,
+   "explorer": {
+    "side": "N",
+    "short": "block",
+    "title": "No throw yet: s.HP is blocked",
+    "ev": {
+     "k": "blk",
+     "at": 6,
+     "from": 2,
+     "crouch": false,
+     "by": "att",
+     "why": "Zangief is ahead, but Magneto is about 217–255 units away: nothing of Zangief's reaches him before he is free, and a walk-up throw comes long after (measured with Magneto against Ryu)."
+    }
+   },
+   "events": [
+    [
+     6,
+     "def_block"
+    ]
+   ],
+   "damage": {
+    "zangief": 0,
+    "magneto": 0,
+    "psylocke": 0
+   },
+   "adv": -10,
+   "free": {
+    "last_contact": 6,
+    "defender": 34,
+    "attacker": 44,
+    "zangief": 34,
+    "magneto": 44
+   },
+   "consequence": null,
+   "knockdown": "sweep",
+   "pass": true,
+   "on_frame": true,
+   "test": "def zangief: sg vs thr1",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "magneto",
+   "assist": "psylocke",
+   "defender": "zangief",
+   "a": "thr4",
+   "d": "sg",
+   "tr": false,
+   "explorer": {
+    "side": "M",
+    "short": "thrown",
+    "title": "Thrown on frame 4",
+    "ev": {
+     "k": "thrR",
+     "at": 4
+    }
+   },
+   "events": [
+    [
+     4,
+     "def_thrown"
+    ],
+    [
+     56,
+     "def_dmg"
+    ],
+    [
+     56,
+     "def_hit"
+    ],
+    [
+     56,
+     "def_stun"
+    ]
+   ],
+   "damage": {
+    "zangief": 7,
+    "magneto": 0,
+    "psylocke": 0
+   },
+   "adv": null,
+   "free": {
+    "last_contact": 56,
+    "defender": null,
+    "attacker": 78,
+    "zangief": null,
+    "magneto": 78
+   },
+   "consequence": null,
+   "knockdown": "sweep",
+   "pass": true,
+   "on_frame": true,
+   "test": "def zangief: sg vs thr4",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "magneto",
+   "assist": "psylocke",
+   "defender": "zangief",
+   "a": "tjf",
+   "d": "sg",
+   "tr": false,
+   "explorer": {
+    "side": "N",
+    "short": "blocked",
+    "title": "Blocked high; Magneto lands first and goes low",
+    "ev": {
+     "k": "blk",
+     "at": 1,
+     "from": 1,
+     "crouch": false,
+     "by": "att",
+     "then": 15,
+     "why": "measured: magneto is free 10 frames first (frame 12), but can't use it: tried cr.LK, cr.LK (walked in), s.LP, s.LP (walked in), cr.LP, cr.LP (walked in), s.HP, s.HP (walked in), s.HK, s.HK (walked in), cr.HP, cr.HP (walked in) from frame 11, due by frame None: cr.LK: missed"
+    }
+   },
+   "matrix": {
+    "side": "M",
+    "ev": {
+     "k": "blk",
+     "at": 1,
+     "from": 1,
+     "crouch": false,
+     "by": "att",
+     "then": 15
+    }
+   },
+   "events": [
+    [
+     1,
+     "def_block"
+    ]
+   ],
+   "damage": {
+    "zangief": 0,
+    "magneto": 0,
+    "psylocke": 0
+   },
+   "adv": 10,
+   "free": {
+    "last_contact": 1,
+    "defender": 22,
+    "attacker": 12,
+    "zangief": 22,
+    "magneto": 12
+   },
+   "adv_first": 10,
+   "free_first": {
+    "last_contact": 1,
+    "defender": 22,
+    "attacker": 12,
+    "zangief": 22,
+    "magneto": 12
+   },
+   "adv_first_after": "the first exchange",
+   "adv_after": "the follow-up",
+   "consequence": {
+    "gainer": "magneto",
+    "from": 11,
+    "hit": null,
+    "damage": 0,
+    "move": "cr.LK",
+    "probe": true,
+    "why_not": "cr.LK: missed",
+    "tried": [
+     "cr.LK",
+     "cr.LK (walked in)",
+     "s.LP",
+     "s.LP (walked in)",
+     "cr.LP",
+     "cr.LP (walked in)",
+     "s.HP",
+     "s.HP (walked in)",
+     "s.HK",
+     "s.HK (walked in)",
+     "cr.HP",
+     "cr.HP (walked in)"
+    ],
+    "by": null
+   },
+   "knockdown": "sweep",
+   "pass": true,
+   "on_frame": true,
+   "test": "def zangief: sg vs tjf",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "magneto",
+   "assist": "psylocke",
+   "defender": "zangief",
+   "a": "bait",
+   "d": "srk",
+   "tr": false,
+   "explorer": {
+    "side": "N",
+    "short": "no follow-up",
+    "title": "No reversal; the s.HP is blocked: Zangief -5",
+    "ev": {
+     "k": "punish",
+     "at": 36,
+     "blocked": 17,
+     "why": "measured: magneto is free 2 frames first (frame 47), but can't use it: tried cr.LK, cr.LK (walked in), s.LP, s.LP (walked in), cr.LP, cr.LP (walked in), s.HP, s.HP (walked in), s.HK, s.HK (walked in), cr.HP, cr.HP (walked in) from frame 21, due by frame 39: none of his normals reaches in time (out of reach or too slow)"
+    }
+   },
+   "matrix": {
+    "side": "M",
+    "ev": {
+     "k": "punish",
+     "at": 36,
+     "blocked": 17
+    }
+   },
+   "events": [
+    [
+     1,
+     "def_attacks"
+    ],
+    [
+     17,
+     "att_block"
+    ]
+   ],
+   "damage": {
+    "zangief": 0,
+    "magneto": 0,
+    "psylocke": 0
+   },
+   "adv": 2,
+   "free": {
+    "last_contact": 17,
+    "defender": 49,
+    "attacker": 47,
+    "zangief": 49,
+    "magneto": 47
+   },
+   "adv_first": 2,
+   "free_first": {
+    "last_contact": 17,
+    "defender": 49,
+    "attacker": 47,
+    "zangief": 49,
+    "magneto": 47
+   },
+   "adv_first_after": "the first exchange",
+   "adv_after": "the follow-up",
+   "consequence": {
+    "gainer": "magneto",
+    "from": 21,
+    "hit": null,
+    "damage": 0,
+    "move": "none fitted: the quickest, mashed",
+    "probe": true,
+    "why_not": "none of his normals reaches in time (out of reach or too slow)",
+    "tried": [
+     "cr.LK",
+     "cr.LK (walked in)",
+     "s.LP",
+     "s.LP (walked in)",
+     "cr.LP",
+     "cr.LP (walked in)",
+     "s.HP",
+     "s.HP (walked in)",
+     "s.HK",
+     "s.HK (walked in)",
+     "cr.HP",
+     "cr.HP (walked in)"
+    ],
+    "by": 39
+   },
+   "knockdown": "sweep",
+   "pass": true,
+   "on_frame": null,
+   "test": "def zangief: srk vs bait",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "magneto",
+   "assist": "psylocke",
+   "defender": "zangief",
+   "a": "dashpsy",
+   "d": "srk",
+   "tr": false,
+   "explorer": {
+    "side": "M",
+    "short": "hit",
+    "title": "The blade hits Double Lariat before it is active",
+    "ev": {
+     "k": "hitR",
+     "at": 5,
+     "how": "cr",
+     "by": "psy"
+    }
+   },
+   "events": [
+    [
+     4,
+     "def_dmg"
+    ],
+    [
+     4,
+     "def_hit"
+    ],
+    [
+     4,
+     "def_stun"
+    ]
+   ],
+   "damage": {
+    "zangief": 12,
+    "magneto": 0,
+    "psylocke": 0
+   },
+   "adv": null,
+   "free": {
+    "last_contact": 11,
+    "defender": null,
+    "attacker": 13,
+    "zangief": null,
+    "magneto": 13
+   },
+   "consequence": null,
+   "knockdown": "slam",
+   "pass": true,
+   "on_frame": true,
+   "test": "def zangief: srk vs dashpsy",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "magneto",
+   "assist": "psylocke",
+   "defender": "zangief",
+   "a": "late",
+   "d": "srk",
+   "tr": false,
+   "explorer": {
+    "side": "M",
+    "short": "hit",
+    "title": "No reversal: the cr.LK hits the s.HP's start-up",
+    "ev": {
+     "k": "hitR",
+     "at": 6,
+     "how": "hi",
+     "by": "att",
+     "why": "measured: zangief is free 1 frames first (frame 28), but can't use it: tried cr.LK, cr.LK (walked in), s.LP, s.LP (walked in), cr.LP, cr.LP (walked in), s.HP, s.HP (walked in), s.HK, s.HK (walked in), cr.HP, cr.HP (walked in) from frame 27, due by frame 29: none of his normals reaches in time (out of reach or too slow)"
+    }
+   },
+   "events": [
+    [
+     1,
+     "def_attacks"
+    ],
+    [
+     6,
+     "def_dmg"
+    ],
+    [
+     6,
+     "def_hit"
+    ],
+    [
+     6,
+     "def_stun"
+    ]
+   ],
+   "events_after": [
+    [
+     35,
+     "att_block"
+    ]
+   ],
+   "damage": {
+    "zangief": 3,
+    "magneto": 0,
+    "psylocke": 0
+   },
+   "adv": -1,
+   "free": {
+    "last_contact": 6,
+    "defender": 28,
+    "attacker": 29,
+    "zangief": 28,
+    "magneto": 29
+   },
+   "adv_first": -1,
+   "free_first": {
+    "last_contact": 6,
+    "defender": 28,
+    "attacker": 29,
+    "zangief": 28,
+    "magneto": 29
+   },
+   "adv_first_after": "the first exchange",
+   "adv_after": "the follow-up",
+   "consequence": {
+    "gainer": "zangief",
+    "from": 27,
+    "hit": null,
+    "damage": 0,
+    "move": "none fitted: the quickest, mashed",
+    "probe": true,
+    "why_not": "none of his normals reaches in time (out of reach or too slow)",
+    "tried": [
+     "cr.LK",
+     "cr.LK (walked in)",
+     "s.LP",
+     "s.LP (walked in)",
+     "cr.LP",
+     "cr.LP (walked in)",
+     "s.HP",
+     "s.HP (walked in)",
+     "s.HK",
+     "s.HK (walked in)",
+     "cr.HP",
+     "cr.HP (walked in)"
+    ],
+    "by": 29
+   },
+   "knockdown": "sweep",
+   "pass": true,
+   "on_frame": true,
+   "test": "def zangief: srk vs late",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "magneto",
+   "assist": "psylocke",
+   "defender": "zangief",
+   "a": "meaty",
+   "d": "srk",
+   "tr": false,
+   "explorer": {
+    "side": "M",
+    "short": "hit",
+    "title": "No reversal: the cr.LK hits the s.HP's start-up",
+    "ev": {
+     "k": "hitR",
+     "at": 2,
+     "how": "hi",
+     "by": "att"
+    }
+   },
+   "events": [
+    [
+     1,
+     "def_attacks"
+    ],
+    [
+     2,
+     "def_dmg"
+    ],
+    [
+     2,
+     "def_hit"
+    ],
+    [
+     2,
+     "def_stun"
+    ]
+   ],
+   "damage": {
+    "zangief": 3,
+    "magneto": 0,
+    "psylocke": 0
+   },
+   "adv": 0,
+   "free": {
+    "last_contact": 2,
+    "defender": 24,
+    "attacker": 24,
+    "zangief": 24,
+    "magneto": 24
+   },
+   "consequence": null,
+   "knockdown": "sweep",
+   "pass": true,
+   "on_frame": true,
+   "test": "def zangief: srk vs meaty",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "magneto",
+   "assist": "psylocke",
+   "defender": "zangief",
+   "a": "psy",
+   "d": "srk",
+   "tr": false,
+   "explorer": {
+    "side": "M",
+    "short": "hit",
+    "title": "The blade hits Double Lariat before it is active",
+    "ev": {
+     "k": "hitR",
+     "at": 5,
+     "how": "cr",
+     "by": "psy"
+    }
+   },
+   "events": [
+    [
+     1,
+     "def_attacks"
+    ],
+    [
+     4,
+     "def_dmg"
+    ],
+    [
+     4,
+     "def_hit"
+    ],
+    [
+     4,
+     "def_stun"
+    ]
+   ],
+   "damage": {
+    "zangief": 12,
+    "magneto": 0,
+    "psylocke": 0
+   },
+   "adv": null,
+   "free": {
+    "last_contact": 11,
+    "defender": null,
+    "attacker": 12,
+    "zangief": null,
+    "magneto": 12
+   },
+   "consequence": null,
+   "knockdown": "slam",
+   "pass": true,
+   "on_frame": true,
+   "test": "def zangief: srk vs psy",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "magneto",
+   "assist": "psylocke",
+   "defender": "zangief",
+   "a": "shk",
+   "d": "srk",
+   "tr": false,
+   "explorer": {
+    "side": "M",
+    "short": "hit",
+    "title": "No reversal: the s.HK hits the s.HP's start-up",
+    "ev": {
+     "k": "hitR",
+     "at": 2,
+     "how": "hi",
+     "by": "att"
+    }
+   },
+   "events": [
+    [
+     1,
+     "def_attacks"
+    ],
+    [
+     2,
+     "def_dmg"
+    ],
+    [
+     2,
+     "def_hit"
+    ],
+    [
+     2,
+     "def_stun"
+    ],
+    [
+     55,
+     "def_airborne"
+    ]
+   ],
+   "damage": {
+    "zangief": 10,
+    "magneto": 0,
+    "psylocke": 0
+   },
+   "adv": 16,
+   "free": {
+    "last_contact": 14,
+    "defender": 68,
+    "attacker": 52,
+    "zangief": 68,
+    "magneto": 52
+   },
+   "consequence": null,
+   "knockdown": "sweep",
+   "pass": true,
+   "on_frame": true,
+   "test": "def zangief: srk vs shk",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "magneto",
+   "assist": "psylocke",
+   "defender": "zangief",
+   "a": "slp",
+   "d": "srk",
+   "tr": false,
+   "explorer": {
+    "side": "M",
+    "short": "hit",
+    "title": "No reversal: the s.LP hits the s.HP's start-up",
+    "ev": {
+     "k": "hitR",
+     "at": 2,
+     "how": "hi",
+     "by": "att"
+    }
+   },
+   "events": [
+    [
+     1,
+     "def_attacks"
+    ],
+    [
+     2,
+     "def_dmg"
+    ],
+    [
+     2,
+     "def_hit"
+    ],
+    [
+     2,
+     "def_stun"
+    ]
+   ],
+   "damage": {
+    "zangief": 3,
+    "magneto": 0,
+    "psylocke": 0
+   },
+   "adv": 1,
+   "free": {
+    "last_contact": 2,
+    "defender": 24,
+    "attacker": 23,
+    "zangief": 24,
+    "magneto": 23
+   },
+   "consequence": null,
+   "knockdown": "sweep",
+   "pass": true,
+   "on_frame": true,
+   "test": "def zangief: srk vs slp",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "magneto",
+   "assist": "psylocke",
+   "defender": "zangief",
+   "a": "thr1",
+   "d": "srk",
+   "tr": false,
+   "explorer": {
+    "side": "M",
+    "short": "hit",
+    "title": "No reversal: the s.HP hits the s.HP's start-up",
+    "ev": {
+     "k": "hitR",
+     "at": 6,
+     "how": "hi",
+     "by": "att"
+    }
+   },
+   "events": [
+    [
+     1,
+     "def_attacks"
+    ],
+    [
+     6,
+     "def_dmg"
+    ],
+    [
+     6,
+     "def_hit"
+    ],
+    [
+     6,
+     "def_stun"
+    ],
+    [
+     47,
+     "def_airborne"
+    ]
+   ],
+   "damage": {
+    "zangief": 11,
+    "magneto": 0,
+    "psylocke": 0
+   },
+   "adv": 8,
+   "free": {
+    "last_contact": 6,
+    "defender": 52,
+    "attacker": 44,
+    "zangief": 52,
+    "magneto": 44
+   },
+   "consequence": null,
+   "knockdown": "sweep",
+   "pass": true,
+   "on_frame": true,
+   "test": "def zangief: srk vs thr1",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "magneto",
+   "assist": "psylocke",
+   "defender": "zangief",
+   "a": "thr4",
+   "d": "srk",
+   "tr": false,
+   "explorer": {
+    "side": "M",
+    "short": "hit",
+    "title": "No reversal; still throw-protected on 4, so the throw comes out as Magneto's s.HP and hits the s.HP's start-up",
+    "ev": {
+     "k": "hitR",
+     "at": 9,
+     "how": "hi",
+     "by": "att"
+    }
+   },
+   "events": [
+    [
+     1,
+     "def_attacks"
+    ],
+    [
+     9,
+     "def_dmg"
+    ],
+    [
+     9,
+     "def_hit"
+    ],
+    [
+     9,
+     "def_stun"
+    ],
+    [
+     50,
+     "def_airborne"
+    ]
+   ],
+   "damage": {
+    "zangief": 11,
+    "magneto": 0,
+    "psylocke": 0
+   },
+   "adv": 8,
+   "free": {
+    "last_contact": 9,
+    "defender": 55,
+    "attacker": 47,
+    "zangief": 55,
+    "magneto": 47
+   },
+   "consequence": null,
+   "knockdown": "sweep",
+   "pass": true,
+   "on_frame": true,
+   "test": "def zangief: srk vs thr4",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "magneto",
+   "assist": "psylocke",
+   "defender": "zangief",
+   "a": "tjf",
+   "d": "srk",
+   "tr": false,
+   "explorer": {
+    "side": "M",
+    "short": "hit",
+    "title": "No reversal: the j.↓+LK hits the s.HP's start-up",
+    "ev": {
+     "k": "hitR",
+     "at": 2,
+     "how": "hi",
+     "by": "att"
+    }
+   },
+   "events": [
+    [
+     1,
+     "def_attacks"
+    ],
+    [
+     2,
+     "def_dmg"
+    ],
+    [
+     2,
+     "def_hit"
+    ],
+    [
+     2,
+     "def_stun"
+    ]
+   ],
+   "damage": {
+    "zangief": 3,
+    "magneto": 0,
+    "psylocke": 0
+   },
+   "adv": 11,
+   "free": {
+    "last_contact": 2,
+    "defender": 24,
+    "attacker": 13,
+    "zangief": 24,
+    "magneto": 13
+   },
+   "consequence": null,
+   "knockdown": "sweep",
+   "pass": true,
+   "on_frame": true,
+   "test": "def zangief: srk vs tjf",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "magneto",
+   "assist": "psylocke",
+   "defender": "zangief",
+   "a": "bait",
+   "d": "tech",
+   "tr": false,
+   "explorer": {
+    "side": "R",
+    "short": "throws",
+    "title": "Zangief's →+HP throws Magneto as he backs off",
+    "ev": {
+     "k": "thrM",
+     "at": 5
+    }
+   },
+   "events": [
+    [
+     5,
+     "att_thrown"
+    ],
+    [
+     41,
+     "att_hit"
+    ]
+   ],
+   "damage": {
+    "zangief": 0,
+    "magneto": 17,
+    "psylocke": 0
+   },
+   "adv": null,
+   "free": {
+    "last_contact": 41,
+    "defender": 85,
+    "attacker": null,
+    "zangief": 85,
+    "magneto": null
+   },
+   "consequence": null,
+   "knockdown": "sweep",
+   "pass": true,
+   "on_frame": true,
+   "test": "def zangief: tech vs bait",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "magneto",
+   "assist": "psylocke",
+   "defender": "zangief",
+   "a": "dashpsy",
+   "d": "tech",
+   "tr": false,
+   "explorer": {
+    "side": "N",
+    "short": "block",
+    "title": "→ happens to guard the cross-up",
+    "ev": {
+     "k": "blk",
+     "at": 4,
+     "from": 4,
+     "crouch": false,
+     "by": "psy",
+     "why": "measured: magneto is free 20 frames first (frame 13), but can't use it: tried cr.LK, cr.LK (walked in), s.LP, s.LP (walked in), cr.LP, cr.LP (walked in), s.HP, s.HP (walked in), s.HK, s.HK (walked in), cr.HP, cr.HP (walked in) from frame 12, due by frame 33: none of his normals reaches in time (out of reach or too slow)"
+    }
+   },
+   "events": [
+    [
+     4,
+     "def_block"
+    ],
+    [
+     4,
+     "def_dmg"
+    ]
+   ],
+   "damage": {
+    "zangief": 2,
+    "magneto": 0,
+    "psylocke": 0
+   },
+   "adv": 20,
+   "free": {
+    "last_contact": 11,
+    "defender": 33,
+    "attacker": 13,
+    "zangief": 33,
+    "magneto": 13
+   },
+   "adv_first": 20,
+   "free_first": {
+    "last_contact": 11,
+    "defender": 33,
+    "attacker": 13,
+    "zangief": 33,
+    "magneto": 13
+   },
+   "adv_first_after": "the first exchange",
+   "adv_after": "the follow-up",
+   "consequence": {
+    "gainer": "magneto",
+    "from": 12,
+    "hit": null,
+    "damage": 0,
+    "move": "none fitted: the quickest, mashed",
+    "probe": true,
+    "why_not": "none of his normals reaches in time (out of reach or too slow)",
+    "tried": [
+     "cr.LK",
+     "cr.LK (walked in)",
+     "s.LP",
+     "s.LP (walked in)",
+     "cr.LP",
+     "cr.LP (walked in)",
+     "s.HP",
+     "s.HP (walked in)",
+     "s.HK",
+     "s.HK (walked in)",
+     "cr.HP",
+     "cr.HP (walked in)"
+    ],
+    "by": 33
+   },
+   "knockdown": "slam",
+   "pass": true,
+   "on_frame": true,
+   "test": "def zangief: tech vs dashpsy",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "magneto",
+   "assist": "psylocke",
+   "defender": "zangief",
+   "a": "late",
+   "d": "tech",
+   "tr": false,
+   "explorer": {
+    "side": "R",
+    "short": "throws",
+    "title": "Magneto stands inside Zangief's throw reach: thrown on frame 5",
+    "ev": {
+     "k": "thrM",
+     "at": 5
+    }
+   },
+   "events": [
+    [
+     5,
+     "att_thrown"
+    ],
+    [
+     41,
+     "att_hit"
+    ]
+   ],
+   "damage": {
+    "zangief": 0,
+    "magneto": 17,
+    "psylocke": 0
+   },
+   "adv": null,
+   "free": {
+    "last_contact": 41,
+    "defender": 85,
+    "attacker": null,
+    "zangief": 85,
+    "magneto": null
+   },
+   "consequence": null,
+   "knockdown": "sweep",
+   "pass": true,
+   "on_frame": true,
+   "test": "def zangief: tech vs late",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "magneto",
+   "assist": "psylocke",
+   "defender": "zangief",
+   "a": "meaty",
+   "d": "tech",
+   "tr": false,
+   "explorer": {
+    "side": "M",
+    "short": "hit",
+    "title": "Holding → is no guard",
+    "ev": {
+     "k": "hitR",
+     "at": 1,
+     "how": "lo",
+     "by": "att",
+     "why": "measured: zangief is free 1 frames first after the last contact (frame 1: zangief free on 23, magneto on 24)"
+    }
+   },
+   "events": [
+    [
+     1,
+     "def_dmg"
+    ],
+    [
+     1,
+     "def_hit"
+    ],
+    [
+     1,
+     "def_stun"
+    ]
+   ],
+   "events_after": [
+    [
+     25,
+     "def_attacks"
+    ],
+    [
+     41,
+     "att_block"
+    ]
+   ],
+   "damage": {
+    "zangief": 3,
+    "magneto": 0,
+    "psylocke": 0
+   },
+   "adv": -1,
+   "free": {
+    "last_contact": 1,
+    "defender": 23,
+    "attacker": 24,
+    "zangief": 23,
+    "magneto": 24
+   },
+   "consequence": null,
+   "knockdown": "sweep",
+   "pass": true,
+   "on_frame": true,
+   "test": "def zangief: tech vs meaty",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "magneto",
+   "assist": "psylocke",
+   "defender": "zangief",
+   "a": "psy",
+   "d": "tech",
+   "tr": false,
+   "explorer": {
+    "side": "M",
+    "short": "hit",
+    "title": "Holding → is no guard",
+    "ev": {
+     "k": "hitR",
+     "at": 4,
+     "how": "hi",
+     "by": "psy"
+    }
+   },
+   "events": [
+    [
+     4,
+     "def_dmg"
+    ],
+    [
+     4,
+     "def_hit"
+    ],
+    [
+     4,
+     "def_stun"
+    ]
+   ],
+   "damage": {
+    "zangief": 12,
+    "magneto": 0,
+    "psylocke": 0
+   },
+   "adv": null,
+   "free": {
+    "last_contact": 11,
+    "defender": null,
+    "attacker": 12,
+    "zangief": null,
+    "magneto": 12
+   },
+   "consequence": null,
+   "knockdown": "slam",
+   "pass": true,
+   "on_frame": true,
+   "test": "def zangief: tech vs psy",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "magneto",
+   "assist": "psylocke",
+   "defender": "zangief",
+   "a": "shk",
+   "d": "tech",
+   "tr": false,
+   "explorer": {
+    "side": "M",
+    "short": "hit",
+    "title": "Holding → is no guard",
+    "ev": {
+     "k": "hitR",
+     "at": 1,
+     "how": "hi",
+     "by": "att"
+    }
+   },
+   "events": [
+    [
+     1,
+     "def_dmg"
+    ],
+    [
+     1,
+     "def_hit"
+    ],
+    [
+     1,
+     "def_stun"
+    ],
+    [
+     54,
+     "def_airborne"
+    ]
+   ],
+   "damage": {
+    "zangief": 10,
+    "magneto": 0,
+    "psylocke": 0
+   },
+   "adv": 16,
+   "free": {
+    "last_contact": 13,
+    "defender": 67,
+    "attacker": 51,
+    "zangief": 67,
+    "magneto": 51
+   },
+   "consequence": null,
+   "knockdown": "sweep",
+   "pass": true,
+   "on_frame": true,
+   "test": "def zangief: tech vs shk",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "magneto",
+   "assist": "psylocke",
+   "defender": "zangief",
+   "a": "slp",
+   "d": "tech",
+   "tr": false,
+   "explorer": {
+    "side": "M",
+    "short": "hit",
+    "title": "Holding → is no guard",
+    "ev": {
+     "k": "hitR",
+     "at": 1,
+     "how": "hi",
+     "by": "att"
+    }
+   },
+   "events": [
+    [
+     1,
+     "def_dmg"
+    ],
+    [
+     1,
+     "def_hit"
+    ],
+    [
+     1,
+     "def_stun"
+    ]
+   ],
+   "events_after": [
+    [
+     25,
+     "def_attacks"
+    ],
+    [
+     41,
+     "att_block"
+    ]
+   ],
+   "damage": {
+    "zangief": 3,
+    "magneto": 0,
+    "psylocke": 0
+   },
+   "adv": 2,
+   "free": {
+    "last_contact": 1,
+    "defender": 23,
+    "attacker": 21,
+    "zangief": 23,
+    "magneto": 21
+   },
+   "consequence": null,
+   "knockdown": "sweep",
+   "pass": true,
+   "on_frame": true,
+   "test": "def zangief: tech vs slp",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "magneto",
+   "assist": "psylocke",
+   "defender": "zangief",
+   "a": "thr1",
+   "d": "tech",
+   "tr": false,
+   "explorer": {
+    "side": "R",
+    "short": "throws",
+    "title": "Zangief's throw beats the s.HP",
+    "ev": {
+     "k": "thrM",
+     "at": 5
+    }
+   },
+   "events": [
+    [
+     5,
+     "att_thrown"
+    ],
+    [
+     41,
+     "att_hit"
+    ]
+   ],
+   "damage": {
+    "zangief": 0,
+    "magneto": 17,
+    "psylocke": 0
+   },
+   "adv": null,
+   "free": {
+    "last_contact": 41,
+    "defender": 85,
+    "attacker": null,
+    "zangief": 85,
+    "magneto": null
+   },
+   "consequence": null,
+   "knockdown": "sweep",
+   "pass": true,
+   "on_frame": true,
+   "test": "def zangief: tech vs thr1",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "magneto",
+   "assist": "psylocke",
+   "defender": "zangief",
+   "a": "thr4",
+   "d": "tech",
+   "tr": false,
+   "explorer": {
+    "side": "N",
+    "short": "tech",
+    "title": "Throw broken: both knocked apart",
+    "ev": {
+     "k": "tech",
+     "at": 27,
+     "grab": 4,
+     "why": "measured: magneto is free 8 frames first after the last contact (frame 4: zangief free on 35, magneto on 27)"
+    }
+   },
+   "events": [
+    [
+     4,
+     "def_thrown"
+    ],
+    [
+     27,
+     "def_airborne"
+    ],
+    [
+     27,
+     "tech"
+    ]
+   ],
+   "damage": {
+    "zangief": 0,
+    "magneto": 0,
+    "psylocke": 0
+   },
+   "adv": 8,
+   "free": {
+    "last_contact": 4,
+    "defender": 35,
+    "attacker": 27,
+    "zangief": 35,
+    "magneto": 27
+   },
+   "consequence": null,
+   "knockdown": "sweep",
+   "pass": true,
+   "on_frame": true,
+   "test": "def zangief: tech vs thr4",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "magneto",
+   "assist": "psylocke",
+   "defender": "zangief",
+   "a": "tjf",
+   "d": "tech",
+   "tr": false,
+   "explorer": {
+    "side": "M",
+    "short": "hit",
+    "title": "Holding → is no guard",
+    "ev": {
+     "k": "hitR",
+     "at": 1,
+     "how": "hi",
+     "by": "att"
+    }
+   },
+   "events": [
+    [
+     1,
+     "def_dmg"
+    ],
+    [
+     1,
+     "def_hit"
+    ],
+    [
+     1,
+     "def_stun"
+    ]
+   ],
+   "events_after": [
+    [
+     25,
+     "def_attacks"
+    ],
+    [
+     41,
+     "att_block"
+    ]
+   ],
+   "damage": {
+    "zangief": 3,
+    "magneto": 0,
+    "psylocke": 0
+   },
+   "adv": 11,
+   "free": {
+    "last_contact": 1,
+    "defender": 23,
+    "attacker": 12,
+    "zangief": 23,
+    "magneto": 12
+   },
+   "consequence": null,
+   "knockdown": "sweep",
+   "pass": true,
+   "on_frame": true,
+   "test": "def zangief: tech vs tjf",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "magneto",
+   "assist": "psylocke",
+   "defender": "zangief",
+   "a": "bait",
+   "d": "ub",
+   "tr": false,
+   "explorer": {
+    "side": "N",
+    "short": "—",
+    "title": "Zangief jumps out; neutral",
+    "ev": {
+     "k": "esc"
+    }
+   },
+   "events": [
+    [
+     5,
+     "def_airborne"
+    ]
+   ],
+   "damage": {
+    "zangief": 0,
+    "magneto": 0,
+    "psylocke": 0
+   },
+   "adv": null,
+   "free": null,
+   "consequence": null,
+   "knockdown": "sweep",
+   "pass": true,
+   "on_frame": null,
+   "test": "def zangief: ub vs bait",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "magneto",
+   "assist": "psylocke",
+   "defender": "zangief",
+   "a": "dashpsy",
+   "d": "ub",
+   "tr": false,
+   "explorer": {
+    "side": "M",
+    "short": "hit",
+    "title": "↖ points at the attacker now: the blade hits the jump",
+    "ev": {
+     "k": "hitR",
+     "at": 4,
+     "how": "hi",
+     "by": "psy"
+    }
+   },
+   "events": [
+    [
+     4,
+     "def_dmg"
+    ],
+    [
+     4,
+     "def_hit"
+    ],
+    [
+     4,
+     "def_stun"
+    ]
+   ],
+   "damage": {
+    "zangief": 12,
+    "magneto": 0,
+    "psylocke": 0
+   },
+   "adv": null,
+   "free": {
+    "last_contact": 11,
+    "defender": null,
+    "attacker": 13,
+    "zangief": null,
+    "magneto": 13
+   },
+   "consequence": null,
+   "knockdown": "slam",
+   "pass": true,
+   "on_frame": true,
+   "test": "def zangief: ub vs dashpsy",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "magneto",
+   "assist": "psylocke",
+   "defender": "zangief",
+   "a": "late",
+   "d": "ub",
+   "tr": false,
+   "explorer": {
+    "side": "M",
+    "short": "hit",
+    "title": "The cr.LK catches the jump start",
+    "ev": {
+     "k": "hitR",
+     "at": 6,
+     "how": "lo",
+     "by": "att"
+    }
+   },
+   "events": [
+    [
+     6,
+     "def_dmg"
+    ],
+    [
+     6,
+     "def_hit"
+    ],
+    [
+     6,
+     "def_stun"
+    ],
+    [
+     32,
+     "def_airborne"
+    ]
+   ],
+   "damage": {
+    "zangief": 3,
+    "magneto": 0,
+    "psylocke": 0
+   },
+   "adv": 3,
+   "free": {
+    "last_contact": 6,
+    "defender": 32,
+    "attacker": 29,
+    "zangief": 32,
+    "magneto": 29
+   },
+   "consequence": null,
+   "knockdown": "sweep",
+   "pass": true,
+   "on_frame": true,
+   "test": "def zangief: ub vs late",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "magneto",
+   "assist": "psylocke",
+   "defender": "zangief",
+   "a": "meaty",
+   "d": "ub",
+   "tr": false,
+   "explorer": {
+    "side": "M",
+    "short": "hit",
+    "title": "Guards standing: the low hits",
+    "ev": {
+     "k": "hitR",
+     "at": 1,
+     "how": "lo",
+     "by": "att"
+    }
+   },
+   "events": [
+    [
+     1,
+     "def_dmg"
+    ],
+    [
+     1,
+     "def_hit"
+    ],
+    [
+     1,
+     "def_stun"
+    ],
+    [
+     27,
+     "def_airborne"
+    ]
+   ],
+   "damage": {
+    "zangief": 3,
+    "magneto": 0,
+    "psylocke": 0
+   },
+   "adv": 3,
+   "free": {
+    "last_contact": 1,
+    "defender": 27,
+    "attacker": 24,
+    "zangief": 27,
+    "magneto": 24
+   },
+   "consequence": null,
+   "knockdown": "sweep",
+   "pass": true,
+   "on_frame": true,
+   "test": "def zangief: ub vs meaty",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "magneto",
+   "assist": "psylocke",
+   "defender": "zangief",
+   "a": "psy",
+   "d": "ub",
+   "tr": false,
+   "explorer": {
+    "side": "N",
+    "short": "blocked",
+    "title": "Blocks the assist; Magneto dashes in low",
+    "ev": {
+     "k": "blk",
+     "at": 4,
+     "from": 4,
+     "crouch": false,
+     "by": "psy",
+     "then": 28,
+     "why": "measured: magneto is free 21 frames first (frame 12), but can't use it: tried cr.LK, cr.LK (walked in), s.LP, s.LP (walked in), cr.LP, cr.LP (walked in), s.HP, s.HP (walked in), s.HK, s.HK (walked in), cr.HP, cr.HP (walked in) from frame 3, due by frame None: cr.LK (walked in): blocked"
+    }
+   },
+   "matrix": {
+    "side": "M",
+    "ev": {
+     "k": "blk",
+     "at": 4,
+     "from": 4,
+     "crouch": false,
+     "by": "psy",
+     "then": 28
+    }
+   },
+   "events": [
+    [
+     4,
+     "def_block"
+    ],
+    [
+     4,
+     "def_dmg"
+    ]
+   ],
+   "events_after": [
+    [
+     34,
+     "def_airborne"
+    ]
+   ],
+   "damage": {
+    "zangief": 2,
+    "magneto": 0,
+    "psylocke": 0
+   },
+   "adv": 21,
+   "free": {
+    "last_contact": 11,
+    "defender": 33,
+    "attacker": 12,
+    "zangief": 33,
+    "magneto": 12
+   },
+   "adv_first": 21,
+   "free_first": {
+    "last_contact": 11,
+    "defender": 33,
+    "attacker": 12,
+    "zangief": 33,
+    "magneto": 12
+   },
+   "adv_first_after": "the first exchange",
+   "adv_after": "the follow-up",
+   "consequence": {
+    "gainer": "magneto",
+    "from": 3,
+    "hit": null,
+    "damage": 2,
+    "move": "cr.LK (walked in)",
+    "probe": true,
+    "why_not": "cr.LK (walked in): blocked",
+    "tried": [
+     "cr.LK",
+     "cr.LK (walked in)",
+     "s.LP",
+     "s.LP (walked in)",
+     "cr.LP",
+     "cr.LP (walked in)",
+     "s.HP",
+     "s.HP (walked in)",
+     "s.HK",
+     "s.HK (walked in)",
+     "cr.HP",
+     "cr.HP (walked in)"
+    ],
+    "by": null
+   },
+   "knockdown": "slam",
+   "pass": true,
+   "on_frame": true,
+   "test": "def zangief: ub vs psy",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "magneto",
+   "assist": "psylocke",
+   "defender": "zangief",
+   "a": "shk",
+   "d": "ub",
+   "tr": false,
+   "explorer": {
+    "side": "N",
+    "short": "block",
+    "title": "Guards standing: blocks the s.HK, Magneto -9, out of reach",
+    "ev": {
+     "k": "blk",
+     "at": 1,
+     "from": -5,
+     "crouch": false,
+     "by": "att",
+     "why": "Zangief is ahead, but Magneto is about 217–255 units away: nothing of Zangief's reaches him before he is free, and a walk-up throw comes long after (measured with Magneto against Ryu)."
+    }
+   },
+   "events": [
+    [
+     1,
+     "def_block"
+    ],
+    [
+     42,
+     "def_airborne"
+    ]
+   ],
+   "damage": {
+    "zangief": 0,
+    "magneto": 0,
+    "psylocke": 0
+   },
+   "adv": -10,
+   "free": {
+    "last_contact": 1,
+    "defender": 41,
+    "attacker": 51,
+    "zangief": 41,
+    "magneto": 51
+   },
+   "consequence": null,
+   "knockdown": "sweep",
+   "pass": true,
+   "on_frame": true,
+   "test": "def zangief: ub vs shk",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "magneto",
+   "assist": "psylocke",
+   "defender": "zangief",
+   "a": "slp",
+   "d": "ub",
+   "tr": false,
+   "explorer": {
+    "side": "M",
+    "short": "blocked, then low",
+    "title": "Guards standing; Magneto goes low before the jump",
+    "ev": {
+     "k": "blk",
+     "at": 1,
+     "from": -1,
+     "crouch": false,
+     "by": "att",
+     "then": 21,
+     "why": "measured: magneto is free 1 frames first (frame 21) and punishes: cr.LK (walked in) hits on frame 62 for 9"
+    }
+   },
+   "events": [
+    [
+     1,
+     "def_block"
+    ],
+    [
+     23,
+     "def_airborne"
+    ],
+    [
+     62,
+     "def_dmg"
+    ],
+    [
+     62,
+     "def_hit"
+    ],
+    [
+     62,
+     "def_stun"
+    ]
+   ],
+   "damage": {
+    "zangief": 9,
+    "magneto": 0,
+    "psylocke": 0
+   },
+   "adv": 2,
+   "free": {
+    "last_contact": 75,
+    "defender": 108,
+    "attacker": 106,
+    "zangief": 108,
+    "magneto": 106
+   },
+   "adv_first": 1,
+   "free_first": {
+    "last_contact": 1,
+    "defender": 22,
+    "attacker": 21,
+    "zangief": 22,
+    "magneto": 21
+   },
+   "adv_first_after": "the first exchange",
+   "adv_after": "the follow-up",
+   "consequence": {
+    "gainer": "magneto",
+    "from": 17,
+    "hit": 62,
+    "damage": 9,
+    "move": "cr.LK (walked in)",
+    "probe": true,
+    "why_not": null,
+    "tried": [
+     "cr.LK",
+     "cr.LK (walked in)",
+     "s.LP",
+     "s.LP (walked in)",
+     "cr.LP",
+     "cr.LP (walked in)",
+     "s.HP",
+     "s.HP (walked in)",
+     "s.HK",
+     "s.HK (walked in)",
+     "cr.HP",
+     "cr.HP (walked in)"
+    ],
+    "by": null
+   },
+   "knockdown": "sweep",
+   "pass": true,
+   "on_frame": true,
+   "test": "def zangief: ub vs slp",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "magneto",
+   "assist": "psylocke",
+   "defender": "zangief",
+   "a": "thr1",
+   "d": "ub",
+   "tr": false,
+   "explorer": {
+    "side": "N",
+    "short": "block",
+    "title": "Guards standing before the jump leaves",
+    "ev": {
+     "k": "blk",
+     "at": 6,
+     "from": 2,
+     "crouch": false,
+     "by": "att",
+     "why": "Zangief is ahead, but Magneto is about 217–255 units away: nothing of Zangief's reaches him before he is free, and a walk-up throw comes long after (measured with Magneto against Ryu)."
+    }
+   },
+   "events": [
+    [
+     5,
+     "def_airborne"
+    ],
+    [
+     6,
+     "def_block"
+    ]
+   ],
+   "damage": {
+    "zangief": 0,
+    "magneto": 0,
+    "psylocke": 0
+   },
+   "adv": -19,
+   "free": {
+    "last_contact": 6,
+    "defender": 25,
+    "attacker": 44,
+    "zangief": 25,
+    "magneto": 44
+   },
+   "consequence": null,
+   "knockdown": "sweep",
+   "pass": true,
+   "on_frame": true,
+   "test": "def zangief: ub vs thr1",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "magneto",
+   "assist": "psylocke",
+   "defender": "zangief",
+   "a": "thr4",
+   "d": "ub",
+   "tr": false,
+   "explorer": {
+    "side": "N",
+    "short": "block",
+    "title": "Not thrown; guards the s.HP standing",
+    "ev": {
+     "k": "blk",
+     "at": 9,
+     "from": 4,
+     "crouch": false,
+     "by": "att",
+     "why": "measured: zangief is free 21 frames first (frame 26), but can't use it: tried cr.LK, cr.LK (walked in), s.LP, s.LP (walked in), cr.LP, cr.LP (walked in), s.HP, s.HP (walked in), s.HK, s.HK (walked in), cr.HP, cr.HP (walked in) from frame 25, due by frame 47: none of his normals reaches in time (out of reach or too slow)"
+    }
+   },
+   "events": [
+    [
+     9,
+     "def_airborne"
+    ],
+    [
+     9,
+     "def_block"
+    ]
+   ],
+   "events_after": [
+    [
+     67,
+     "def_attacks"
+    ]
+   ],
+   "damage": {
+    "zangief": 0,
+    "magneto": 0,
+    "psylocke": 0
+   },
+   "adv": -21,
+   "free": {
+    "last_contact": 9,
+    "defender": 26,
+    "attacker": 47,
+    "zangief": 26,
+    "magneto": 47
+   },
+   "adv_first": -21,
+   "free_first": {
+    "last_contact": 9,
+    "defender": 26,
+    "attacker": 47,
+    "zangief": 26,
+    "magneto": 47
+   },
+   "adv_first_after": "the first exchange",
+   "adv_after": "the follow-up",
+   "consequence": {
+    "gainer": "zangief",
+    "from": 25,
+    "hit": null,
+    "damage": 0,
+    "move": "none fitted: the quickest, mashed",
+    "probe": true,
+    "why_not": "none of his normals reaches in time (out of reach or too slow)",
+    "tried": [
+     "cr.LK",
+     "cr.LK (walked in)",
+     "s.LP",
+     "s.LP (walked in)",
+     "cr.LP",
+     "cr.LP (walked in)",
+     "s.HP",
+     "s.HP (walked in)",
+     "s.HK",
+     "s.HK (walked in)",
+     "cr.HP",
+     "cr.HP (walked in)"
+    ],
+    "by": 47
+   },
+   "knockdown": "sweep",
+   "pass": true,
+   "on_frame": true,
+   "test": "def zangief: ub vs thr4",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "magneto",
+   "assist": "psylocke",
+   "defender": "zangief",
+   "a": "tjf",
+   "d": "ub",
+   "tr": false,
+   "explorer": {
+    "side": "N",
+    "short": "blocked",
+    "title": "Blocked high; Magneto lands first and goes low",
+    "ev": {
+     "k": "blk",
+     "at": 1,
+     "from": 1,
+     "crouch": false,
+     "by": "att",
+     "then": 15,
+     "why": "measured: magneto is free 10 frames first (frame 12), but can't use it: tried cr.LK, cr.LK (walked in), s.LP, s.LP (walked in), cr.LP, cr.LP (walked in), s.HP, s.HP (walked in), s.HK, s.HK (walked in), cr.HP, cr.HP (walked in) from frame 11, due by frame None: cr.LK: missed"
+    }
+   },
+   "matrix": {
+    "side": "M",
+    "ev": {
+     "k": "blk",
+     "at": 1,
+     "from": 1,
+     "crouch": false,
+     "by": "att",
+     "then": 15
+    }
+   },
+   "events": [
+    [
+     1,
+     "def_block"
+    ]
+   ],
+   "events_after": [
+    [
+     23,
+     "def_airborne"
+    ]
+   ],
+   "damage": {
+    "zangief": 0,
+    "magneto": 0,
+    "psylocke": 0
+   },
+   "adv": 10,
+   "free": {
+    "last_contact": 1,
+    "defender": 22,
+    "attacker": 12,
+    "zangief": 22,
+    "magneto": 12
+   },
+   "adv_first": 10,
+   "free_first": {
+    "last_contact": 1,
+    "defender": 22,
+    "attacker": 12,
+    "zangief": 22,
+    "magneto": 12
+   },
+   "adv_first_after": "the first exchange",
+   "adv_after": "the follow-up",
+   "consequence": {
+    "gainer": "magneto",
+    "from": 11,
+    "hit": null,
+    "damage": 0,
+    "move": "cr.LK",
+    "probe": true,
+    "why_not": "cr.LK: missed",
+    "tried": [
+     "cr.LK",
+     "cr.LK (walked in)",
+     "s.LP",
+     "s.LP (walked in)",
+     "cr.LP",
+     "cr.LP (walked in)",
+     "s.HP",
+     "s.HP (walked in)",
+     "s.HK",
+     "s.HK (walked in)",
+     "cr.HP",
+     "cr.HP (walked in)"
+    ],
+    "by": null
+   },
+   "knockdown": "sweep",
+   "pass": true,
+   "on_frame": true,
+   "test": "def zangief: ub vs tjf",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "magneto",
+   "assist": "psylocke",
+   "defender": "zangief",
+   "a": "bait",
+   "d": "xg",
+   "tr": false,
+   "explorer": {
+    "side": "N",
+    "short": "—",
+    "title": "Nothing happens",
+    "ev": {
+     "k": "none"
+    }
+   },
+   "events": [],
+   "damage": {
+    "zangief": 0,
+    "magneto": 0,
+    "psylocke": 0
+   },
+   "adv": null,
+   "free": null,
+   "consequence": null,
+   "knockdown": "sweep",
+   "pass": true,
+   "on_frame": null,
+   "test": "def zangief: xg vs bait",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "magneto",
+   "assist": "psylocke",
+   "defender": "zangief",
+   "a": "dashpsy",
+   "d": "xg",
+   "tr": false,
+   "explorer": {
+    "side": "N",
+    "short": "block",
+    "title": "Holding toward the blade guards it",
+    "ev": {
+     "k": "blk",
+     "at": 4,
+     "from": 4,
+     "crouch": false,
+     "by": "psy",
+     "why": "measured: magneto is free 20 frames first (frame 13), but can't use it: tried cr.LK, cr.LK (walked in), s.LP, s.LP (walked in), cr.LP, cr.LP (walked in), s.HP, s.HP (walked in), s.HK, s.HK (walked in), cr.HP, cr.HP (walked in) from frame 12, due by frame 33: none of his normals reaches in time (out of reach or too slow)"
+    }
+   },
+   "events": [
+    [
+     4,
+     "def_block"
+    ],
+    [
+     4,
+     "def_dmg"
+    ]
+   ],
+   "damage": {
+    "zangief": 2,
+    "magneto": 0,
+    "psylocke": 0
+   },
+   "adv": 20,
+   "free": {
+    "last_contact": 11,
+    "defender": 33,
+    "attacker": 13,
+    "zangief": 33,
+    "magneto": 13
+   },
+   "adv_first": 20,
+   "free_first": {
+    "last_contact": 11,
+    "defender": 33,
+    "attacker": 13,
+    "zangief": 33,
+    "magneto": 13
+   },
+   "adv_first_after": "the first exchange",
+   "adv_after": "the follow-up",
+   "consequence": {
+    "gainer": "magneto",
+    "from": 12,
+    "hit": null,
+    "damage": 0,
+    "move": "none fitted: the quickest, mashed",
+    "probe": true,
+    "why_not": "none of his normals reaches in time (out of reach or too slow)",
+    "tried": [
+     "cr.LK",
+     "cr.LK (walked in)",
+     "s.LP",
+     "s.LP (walked in)",
+     "cr.LP",
+     "cr.LP (walked in)",
+     "s.HP",
+     "s.HP (walked in)",
+     "s.HK",
+     "s.HK (walked in)",
+     "cr.HP",
+     "cr.HP (walked in)"
+    ],
+    "by": 33
+   },
+   "knockdown": "slam",
+   "pass": true,
+   "on_frame": true,
+   "test": "def zangief: xg vs dashpsy",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "magneto",
+   "assist": "psylocke",
+   "defender": "zangief",
+   "a": "late",
+   "d": "xg",
+   "tr": false,
+   "explorer": {
+    "side": "M",
+    "short": "hit",
+    "title": "Holding toward Magneto is no guard",
+    "ev": {
+     "k": "hitR",
+     "at": 6,
+     "how": "lo",
+     "by": "att",
+     "why": "measured: zangief is free 1 frames first after the last contact (frame 6: zangief free on 28, magneto on 29)"
+    }
+   },
+   "events": [
+    [
+     6,
+     "def_dmg"
+    ],
+    [
+     6,
+     "def_hit"
+    ],
+    [
+     6,
+     "def_stun"
+    ]
+   ],
+   "damage": {
+    "zangief": 3,
+    "magneto": 0,
+    "psylocke": 0
+   },
+   "adv": -1,
+   "free": {
+    "last_contact": 6,
+    "defender": 28,
+    "attacker": 29,
+    "zangief": 28,
+    "magneto": 29
+   },
+   "consequence": null,
+   "knockdown": "sweep",
+   "pass": true,
+   "on_frame": true,
+   "test": "def zangief: xg vs late",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "magneto",
+   "assist": "psylocke",
+   "defender": "zangief",
+   "a": "meaty",
+   "d": "xg",
+   "tr": false,
+   "explorer": {
+    "side": "M",
+    "short": "hit",
+    "title": "Holding toward Magneto is no guard",
+    "ev": {
+     "k": "hitR",
+     "at": 1,
+     "how": "lo",
+     "by": "att",
+     "why": "measured: zangief is free 1 frames first after the last contact (frame 1: zangief free on 23, magneto on 24)"
+    }
+   },
+   "events": [
+    [
+     1,
+     "def_dmg"
+    ],
+    [
+     1,
+     "def_hit"
+    ],
+    [
+     1,
+     "def_stun"
+    ]
+   ],
+   "damage": {
+    "zangief": 3,
+    "magneto": 0,
+    "psylocke": 0
+   },
+   "adv": -1,
+   "free": {
+    "last_contact": 1,
+    "defender": 23,
+    "attacker": 24,
+    "zangief": 23,
+    "magneto": 24
+   },
+   "consequence": null,
+   "knockdown": "sweep",
+   "pass": true,
+   "on_frame": true,
+   "test": "def zangief: xg vs meaty",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "magneto",
+   "assist": "psylocke",
+   "defender": "zangief",
+   "a": "psy",
+   "d": "xg",
+   "tr": false,
+   "explorer": {
+    "side": "M",
+    "short": "hit",
+    "title": "Holding toward the assist is no guard",
+    "ev": {
+     "k": "hitR",
+     "at": 4,
+     "how": "hi",
+     "by": "psy"
+    }
+   },
+   "events": [
+    [
+     4,
+     "def_dmg"
+    ],
+    [
+     4,
+     "def_hit"
+    ],
+    [
+     4,
+     "def_stun"
+    ]
+   ],
+   "damage": {
+    "zangief": 12,
+    "magneto": 0,
+    "psylocke": 0
+   },
+   "adv": null,
+   "free": {
+    "last_contact": 11,
+    "defender": null,
+    "attacker": 12,
+    "zangief": null,
+    "magneto": 12
+   },
+   "consequence": null,
+   "knockdown": "slam",
+   "pass": true,
+   "on_frame": true,
+   "test": "def zangief: xg vs psy",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "magneto",
+   "assist": "psylocke",
+   "defender": "zangief",
+   "a": "shk",
+   "d": "xg",
+   "tr": false,
+   "explorer": {
+    "side": "M",
+    "short": "hit",
+    "title": "Holding toward Magneto is no guard",
+    "ev": {
+     "k": "hitR",
+     "at": 1,
+     "how": "hi",
+     "by": "att"
+    }
+   },
+   "events": [
+    [
+     1,
+     "def_dmg"
+    ],
+    [
+     1,
+     "def_hit"
+    ],
+    [
+     1,
+     "def_stun"
+    ],
+    [
+     54,
+     "def_airborne"
+    ]
+   ],
+   "damage": {
+    "zangief": 10,
+    "magneto": 0,
+    "psylocke": 0
+   },
+   "adv": 16,
+   "free": {
+    "last_contact": 13,
+    "defender": 67,
+    "attacker": 51,
+    "zangief": 67,
+    "magneto": 51
+   },
+   "consequence": null,
+   "knockdown": "sweep",
+   "pass": true,
+   "on_frame": true,
+   "test": "def zangief: xg vs shk",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "magneto",
+   "assist": "psylocke",
+   "defender": "zangief",
+   "a": "slp",
+   "d": "xg",
+   "tr": false,
+   "explorer": {
+    "side": "M",
+    "short": "hit",
+    "title": "Holding toward Magneto is no guard",
+    "ev": {
+     "k": "hitR",
+     "at": 1,
+     "how": "hi",
+     "by": "att"
+    }
+   },
+   "events": [
+    [
+     1,
+     "def_dmg"
+    ],
+    [
+     1,
+     "def_hit"
+    ],
+    [
+     1,
+     "def_stun"
+    ]
+   ],
+   "damage": {
+    "zangief": 3,
+    "magneto": 0,
+    "psylocke": 0
+   },
+   "adv": 2,
+   "free": {
+    "last_contact": 1,
+    "defender": 23,
+    "attacker": 21,
+    "zangief": 23,
+    "magneto": 21
+   },
+   "consequence": null,
+   "knockdown": "sweep",
+   "pass": true,
+   "on_frame": true,
+   "test": "def zangief: xg vs slp",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "magneto",
+   "assist": "psylocke",
+   "defender": "zangief",
+   "a": "thr1",
+   "d": "xg",
+   "tr": false,
+   "explorer": {
+    "side": "M",
+    "short": "hit",
+    "title": "No throw yet: s.HP hits",
+    "ev": {
+     "k": "hitR",
+     "at": 6,
+     "how": "hi",
+     "by": "att"
+    }
+   },
+   "events": [
+    [
+     6,
+     "def_dmg"
+    ],
+    [
+     6,
+     "def_hit"
+    ],
+    [
+     6,
+     "def_stun"
+    ],
+    [
+     47,
+     "def_airborne"
+    ]
+   ],
+   "damage": {
+    "zangief": 11,
+    "magneto": 0,
+    "psylocke": 0
+   },
+   "adv": 8,
+   "free": {
+    "last_contact": 6,
+    "defender": 52,
+    "attacker": 44,
+    "zangief": 52,
+    "magneto": 44
+   },
+   "consequence": null,
+   "knockdown": "sweep",
+   "pass": true,
+   "on_frame": true,
+   "test": "def zangief: xg vs thr1",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "magneto",
+   "assist": "psylocke",
+   "defender": "zangief",
+   "a": "thr4",
+   "d": "xg",
+   "tr": false,
+   "explorer": {
+    "side": "M",
+    "short": "thrown",
+    "title": "Thrown on frame 4",
+    "ev": {
+     "k": "thrR",
+     "at": 4
+    }
+   },
+   "events": [
+    [
+     4,
+     "def_thrown"
+    ],
+    [
+     56,
+     "def_dmg"
+    ],
+    [
+     56,
+     "def_hit"
+    ],
+    [
+     56,
+     "def_stun"
+    ]
+   ],
+   "damage": {
+    "zangief": 7,
+    "magneto": 0,
+    "psylocke": 0
+   },
+   "adv": null,
+   "free": {
+    "last_contact": 56,
+    "defender": null,
+    "attacker": 78,
+    "zangief": null,
+    "magneto": 78
+   },
+   "consequence": null,
+   "knockdown": "sweep",
+   "pass": true,
+   "on_frame": true,
+   "test": "def zangief: xg vs thr4",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "magneto",
+   "assist": "psylocke",
+   "defender": "zangief",
+   "a": "tjf",
+   "d": "xg",
+   "tr": false,
+   "explorer": {
+    "side": "M",
+    "short": "hit",
+    "title": "Holding toward Magneto is no guard",
+    "ev": {
+     "k": "hitR",
+     "at": 1,
+     "how": "hi",
+     "by": "att"
+    }
+   },
+   "events": [
+    [
+     1,
+     "def_dmg"
+    ],
+    [
+     1,
+     "def_hit"
+    ],
+    [
+     1,
+     "def_stun"
+    ]
+   ],
+   "damage": {
+    "zangief": 3,
+    "magneto": 0,
+    "psylocke": 0
+   },
+   "adv": 11,
+   "free": {
+    "last_contact": 1,
+    "defender": 23,
+    "attacker": 12,
+    "zangief": 23,
+    "magneto": 12
+   },
+   "consequence": null,
+   "knockdown": "sweep",
+   "pass": true,
+   "on_frame": true,
+   "test": "def zangief: xg vs tjf",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "magneto",
+   "assist": "psylocke",
+   "defender": "zangief",
+   "a": "bait",
+   "d": "srk",
+   "tr": true,
+   "explorer": {
+    "side": "R",
+    "short": "hit",
+    "title": "Blocked: Zangief -47",
+    "ev": {
+     "k": "punish",
+     "at": 67,
+     "blocked": 6,
+     "why": "measured damage in the cell (to frame 147): zangief 0, magneto and psylocke 6; measured: magneto is free 44 frames first (frame 147), but can't use it: tried cr.LK, cr.LK (walked in), s.LP, s.LP (walked in), cr.LP, cr.LP (walked in), s.HP, s.HP (walked in), s.HK, s.HK (walked in), cr.HP, cr.HP (walked in) from frame 10, due by frame 70: s.LP: missed"
+    }
+   },
+   "matrix": {
+    "side": "M",
+    "ev": {
+     "k": "punish",
+     "at": 67,
+     "blocked": 6
+    }
+   },
+   "events": [
+    [
+     1,
+     "def_attacks"
+    ],
+    [
+     9,
+     "att_block"
+    ],
+    [
+     65,
+     "att_hit"
+    ]
+   ],
+   "damage": {
+    "zangief": 0,
+    "magneto": 6,
+    "psylocke": 0
+   },
+   "adv": -44,
+   "free": {
+    "last_contact": 65,
+    "defender": 103,
+    "attacker": 147,
+    "zangief": 103,
+    "magneto": 147
+   },
+   "adv_first": -44,
+   "free_first": {
+    "last_contact": 65,
+    "defender": 103,
+    "attacker": 147,
+    "zangief": 103,
+    "magneto": 147
+   },
+   "adv_first_after": "the first exchange",
+   "adv_after": "the follow-up",
+   "consequence": {
+    "gainer": "magneto",
+    "from": 10,
+    "hit": null,
+    "damage": 0,
+    "move": "s.LP",
+    "probe": true,
+    "why_not": "s.LP: missed",
+    "tried": [
+     "cr.LK",
+     "cr.LK (walked in)",
+     "s.LP",
+     "s.LP (walked in)",
+     "cr.LP",
+     "cr.LP (walked in)",
+     "s.HP",
+     "s.HP (walked in)",
+     "s.HK",
+     "s.HK (walked in)",
+     "cr.HP",
+     "cr.HP (walked in)"
+    ],
+    "by": 70
+   },
+   "knockdown": "sweep",
+   "pass": true,
+   "on_frame": null,
+   "test": "def zangief: srk vs bait (True Reversals)",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "magneto",
+   "assist": "psylocke",
+   "defender": "zangief",
+   "a": "dashpsy",
+   "d": "srk",
+   "tr": true,
+   "explorer": {
+    "side": "M",
+    "short": "hit",
+    "title": "The blade hits Double Lariat before it is active",
+    "ev": {
+     "k": "hitR",
+     "at": 5,
+     "how": "cr",
+     "by": "psy"
+    }
+   },
+   "events": [
+    [
+     1,
+     "def_attacks"
+    ],
+    [
+     4,
+     "def_dmg"
+    ],
+    [
+     4,
+     "def_hit"
+    ],
+    [
+     4,
+     "def_stun"
+    ]
+   ],
+   "damage": {
+    "zangief": 12,
+    "magneto": 0,
+    "psylocke": 0
+   },
+   "adv": null,
+   "free": {
+    "last_contact": 11,
+    "defender": null,
+    "attacker": 13,
+    "zangief": null,
+    "magneto": 13
+   },
+   "consequence": null,
+   "knockdown": "slam",
+   "pass": true,
+   "on_frame": true,
+   "test": "def zangief: srk vs dashpsy (True Reversals)",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "magneto",
+   "assist": "psylocke",
+   "defender": "zangief",
+   "a": "late",
+   "d": "srk",
+   "tr": true,
+   "explorer": {
+    "side": "M",
+    "short": "hit",
+    "title": "Double Lariat is hit as it becomes active, out of reach",
+    "ev": {
+     "k": "hitR",
+     "at": 6,
+     "how": "cr",
+     "by": "att",
+     "why": "measured: zangief is free 1 frames first (frame 28), but can't use it: tried cr.LK, cr.LK (walked in), s.LP, s.LP (walked in), cr.LP, cr.LP (walked in), s.HP, s.HP (walked in), s.HK, s.HK (walked in), cr.HP, cr.HP (walked in) from frame 27, due by frame 29: none of his normals reaches in time (out of reach or too slow)"
+    }
+   },
+   "events": [
+    [
+     1,
+     "def_attacks"
+    ],
+    [
+     6,
+     "def_dmg"
+    ],
+    [
+     6,
+     "def_hit"
+    ],
+    [
+     6,
+     "def_stun"
+    ]
+   ],
+   "events_after": [
+    [
+     35,
+     "att_block"
+    ]
+   ],
+   "damage": {
+    "zangief": 3,
+    "magneto": 0,
+    "psylocke": 0
+   },
+   "adv": -1,
+   "free": {
+    "last_contact": 6,
+    "defender": 28,
+    "attacker": 29,
+    "zangief": 28,
+    "magneto": 29
+   },
+   "adv_first": -1,
+   "free_first": {
+    "last_contact": 6,
+    "defender": 28,
+    "attacker": 29,
+    "zangief": 28,
+    "magneto": 29
+   },
+   "adv_first_after": "the first exchange",
+   "adv_after": "the follow-up",
+   "consequence": {
+    "gainer": "zangief",
+    "from": 27,
+    "hit": null,
+    "damage": 0,
+    "move": "none fitted: the quickest, mashed",
+    "probe": true,
+    "why_not": "none of his normals reaches in time (out of reach or too slow)",
+    "tried": [
+     "cr.LK",
+     "cr.LK (walked in)",
+     "s.LP",
+     "s.LP (walked in)",
+     "cr.LP",
+     "cr.LP (walked in)",
+     "s.HP",
+     "s.HP (walked in)",
+     "s.HK",
+     "s.HK (walked in)",
+     "cr.HP",
+     "cr.HP (walked in)"
+    ],
+    "by": 29
+   },
+   "knockdown": "sweep",
+   "pass": true,
+   "on_frame": true,
+   "test": "def zangief: srk vs late (True Reversals)",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "magneto",
+   "assist": "psylocke",
+   "defender": "zangief",
+   "a": "meaty",
+   "d": "srk",
+   "tr": true,
+   "explorer": {
+    "side": "N",
+    "short": "whiffs",
+    "title": "Double Lariat misses, but stays out",
+    "ev": {
+     "k": "none"
+    }
+   },
+   "events": [
+    [
+     1,
+     "def_attacks"
+    ]
+   ],
+   "damage": {
+    "zangief": 0,
+    "magneto": 0,
+    "psylocke": 0
+   },
+   "adv": null,
+   "free": null,
+   "consequence": null,
+   "knockdown": "sweep",
+   "pass": true,
+   "on_frame": null,
+   "test": "def zangief: srk vs meaty (True Reversals)",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "magneto",
+   "assist": "psylocke",
+   "defender": "zangief",
+   "a": "psy",
+   "d": "srk",
+   "tr": true,
+   "explorer": {
+    "side": "M",
+    "short": "hit",
+    "title": "The blade hits Double Lariat before it is active",
+    "ev": {
+     "k": "hitR",
+     "at": 5,
+     "how": "cr",
+     "by": "psy"
+    }
+   },
+   "events": [
+    [
+     1,
+     "def_attacks"
+    ],
+    [
+     5,
+     "def_dmg"
+    ],
+    [
+     5,
+     "def_hit"
+    ],
+    [
+     5,
+     "def_stun"
+    ]
+   ],
+   "damage": {
+    "zangief": 12,
+    "magneto": 0,
+    "psylocke": 0
+   },
+   "adv": null,
+   "free": {
+    "last_contact": 12,
+    "defender": null,
+    "attacker": 13,
+    "zangief": null,
+    "magneto": 13
+   },
+   "consequence": null,
+   "knockdown": "slam",
+   "pass": true,
+   "on_frame": true,
+   "test": "def zangief: srk vs psy (True Reversals)",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "magneto",
+   "assist": "psylocke",
+   "defender": "zangief",
+   "a": "shk",
+   "d": "srk",
+   "tr": true,
+   "explorer": {
+    "side": "M",
+    "short": "hit",
+    "title": "Double Lariat is hit before it is active",
+    "ev": {
+     "k": "hitR",
+     "at": 5,
+     "how": "cr",
+     "by": "att"
+    }
+   },
+   "events": [
+    [
+     1,
+     "def_attacks"
+    ],
+    [
+     5,
+     "def_dmg"
+    ],
+    [
+     5,
+     "def_hit"
+    ],
+    [
+     5,
+     "def_stun"
+    ],
+    [
+     58,
+     "def_airborne"
+    ]
+   ],
+   "damage": {
+    "zangief": 10,
+    "magneto": 0,
+    "psylocke": 0
+   },
+   "adv": 16,
+   "free": {
+    "last_contact": 17,
+    "defender": 71,
+    "attacker": 55,
+    "zangief": 71,
+    "magneto": 55
+   },
+   "consequence": null,
+   "knockdown": "sweep",
+   "pass": true,
+   "on_frame": true,
+   "test": "def zangief: srk vs shk (True Reversals)",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "magneto",
+   "assist": "psylocke",
+   "defender": "zangief",
+   "a": "slp",
+   "d": "srk",
+   "tr": true,
+   "explorer": {
+    "side": "R",
+    "short": "reversal",
+    "title": "Double Lariat goes through and hits",
+    "ev": {
+     "k": "hitM",
+     "at": 6,
+     "by": "rev"
+    }
+   },
+   "events": [
+    [
+     1,
+     "def_attacks"
+    ],
+    [
+     6,
+     "att_hit"
+    ]
+   ],
+   "damage": {
+    "zangief": 0,
+    "magneto": 12,
+    "psylocke": 0
+   },
+   "adv": null,
+   "free": {
+    "last_contact": 47,
+    "defender": null,
+    "attacker": null,
+    "zangief": null,
+    "magneto": null
+   },
+   "consequence": null,
+   "knockdown": "sweep",
+   "pass": true,
+   "on_frame": true,
+   "test": "def zangief: srk vs slp (True Reversals)",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "magneto",
+   "assist": "psylocke",
+   "defender": "zangief",
+   "a": "thr1",
+   "d": "srk",
+   "tr": true,
+   "explorer": {
+    "side": "R",
+    "short": "reversal",
+    "title": "Double Lariat goes through and hits",
+    "ev": {
+     "k": "hitM",
+     "at": 6,
+     "by": "rev"
+    }
+   },
+   "events": [
+    [
+     1,
+     "def_attacks"
+    ],
+    [
+     6,
+     "att_hit"
+    ]
+   ],
+   "damage": {
+    "zangief": 0,
+    "magneto": 12,
+    "psylocke": 0
+   },
+   "adv": null,
+   "free": {
+    "last_contact": 47,
+    "defender": null,
+    "attacker": null,
+    "zangief": null,
+    "magneto": null
+   },
+   "consequence": null,
+   "knockdown": "sweep",
+   "pass": true,
+   "on_frame": true,
+   "test": "def zangief: srk vs thr1 (True Reversals)",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "magneto",
+   "assist": "psylocke",
+   "defender": "zangief",
+   "a": "thr4",
+   "d": "srk",
+   "tr": true,
+   "explorer": {
+    "side": "R",
+    "short": "reversal",
+    "title": "Double Lariat is still throw-protected on frame 4",
+    "ev": {
+     "k": "hitM",
+     "at": 6,
+     "by": "rev"
+    }
+   },
+   "events": [
+    [
+     1,
+     "def_attacks"
+    ],
+    [
+     6,
+     "att_hit"
+    ]
+   ],
+   "damage": {
+    "zangief": 0,
+    "magneto": 12,
+    "psylocke": 0
+   },
+   "adv": null,
+   "free": {
+    "last_contact": 47,
+    "defender": null,
+    "attacker": null,
+    "zangief": null,
+    "magneto": null
+   },
+   "consequence": null,
+   "knockdown": "sweep",
+   "pass": true,
+   "on_frame": true,
+   "test": "def zangief: srk vs thr4 (True Reversals)",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "magneto",
+   "assist": "psylocke",
+   "defender": "zangief",
+   "a": "tjf",
+   "d": "srk",
+   "tr": true,
+   "explorer": {
+    "side": "R",
+    "short": "hit",
+    "title": "Magneto lands and blocks; Zangief -47",
+    "ev": {
+     "k": "punish",
+     "at": 67,
+     "blocked": 6,
+     "why": "measured damage in the cell (to frame 149): zangief 0, magneto and psylocke 6; measured: magneto is free 46 frames first (frame 149), but can't use it: tried cr.LK, cr.LK (walked in), s.LP, s.LP (walked in), cr.LP, cr.LP (walked in), s.HP, s.HP (walked in), s.HK, s.HK (walked in), cr.HP, cr.HP (walked in) from frame 10, due by frame 70: s.LP: missed"
+    }
+   },
+   "matrix": {
+    "side": "M",
+    "ev": {
+     "k": "punish",
+     "at": 67,
+     "blocked": 6
+    }
+   },
+   "events": [
+    [
+     1,
+     "def_attacks"
+    ],
+    [
+     18,
+     "att_block"
+    ],
+    [
+     67,
+     "att_hit"
+    ]
+   ],
+   "damage": {
+    "zangief": 0,
+    "magneto": 6,
+    "psylocke": 0
+   },
+   "adv": -46,
+   "free": {
+    "last_contact": 67,
+    "defender": 103,
+    "attacker": 149,
+    "zangief": 103,
+    "magneto": 149
+   },
+   "adv_first": -46,
+   "free_first": {
+    "last_contact": 67,
+    "defender": 103,
+    "attacker": 149,
+    "zangief": 103,
+    "magneto": 149
+   },
+   "adv_first_after": "the first exchange",
+   "adv_after": "the follow-up",
+   "consequence": {
+    "gainer": "magneto",
+    "from": 10,
+    "hit": null,
+    "damage": 0,
+    "move": "s.LP",
+    "probe": true,
+    "why_not": "s.LP: missed",
+    "tried": [
+     "cr.LK",
+     "cr.LK (walked in)",
+     "s.LP",
+     "s.LP (walked in)",
+     "cr.LP",
+     "cr.LP (walked in)",
+     "s.HP",
+     "s.HP (walked in)",
+     "s.HK",
+     "s.HK (walked in)",
+     "cr.HP",
+     "cr.HP (walked in)"
+    ],
+    "by": 70
+   },
+   "knockdown": "sweep",
+   "pass": true,
+   "on_frame": null,
+   "test": "def zangief: srk vs tjf (True Reversals)",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  }
+ ]
+}

@@ -1,0 +1,4746 @@
+{
+ "note": "Measured by the wake-up tests; written by tests/autotest/wakeup_results.py.",
+ "cells": [
+  {
+   "attacker": "spider_man",
+   "assist": "psylocke",
+   "defender": "ryu",
+   "a": "bait",
+   "d": "cg",
+   "tr": false,
+   "explorer": {
+    "side": "N",
+    "short": "—",
+    "title": "Nothing happens",
+    "ev": {
+     "k": "none"
+    }
+   },
+   "events": [],
+   "damage": {
+    "ryu": 0,
+    "spider_man": 0,
+    "psylocke": 0
+   },
+   "adv": null,
+   "free": null,
+   "consequence": null,
+   "knockdown": "sweep",
+   "pass": true,
+   "on_frame": null,
+   "test": "att spider_man: cg vs bait",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "spider_man",
+   "assist": "psylocke",
+   "defender": "ryu",
+   "a": "late",
+   "d": "cg",
+   "tr": false,
+   "explorer": {
+    "side": "N",
+    "short": "block",
+    "title": "Blocked crouching: Spider-Man 0",
+    "ev": {
+     "k": "blk",
+     "at": 9,
+     "from": 5,
+     "crouch": true,
+     "by": "att",
+     "why": "measured: ryu is free 1 frames first after the last contact (frame 9: ryu free on 30, spider_man on 31)"
+    }
+   },
+   "events": [
+    [
+     9,
+     "def_block"
+    ]
+   ],
+   "damage": {
+    "ryu": 0,
+    "spider_man": 0,
+    "psylocke": 0
+   },
+   "adv": -1,
+   "free": {
+    "last_contact": 9,
+    "defender": 30,
+    "attacker": 31,
+    "ryu": 30,
+    "spider_man": 31
+   },
+   "consequence": null,
+   "knockdown": "sweep",
+   "pass": true,
+   "on_frame": true,
+   "test": "att spider_man: cg vs late",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "spider_man",
+   "assist": "psylocke",
+   "defender": "ryu",
+   "a": "meaty",
+   "d": "cg",
+   "tr": false,
+   "explorer": {
+    "side": "N",
+    "short": "block",
+    "title": "Blocked crouching: Spider-Man 0",
+    "ev": {
+     "k": "blk",
+     "at": 1,
+     "from": 1,
+     "crouch": true,
+     "by": "att",
+     "why": "measured: ryu is free 1 frames first after the last contact (frame 1: ryu free on 22, spider_man on 23)"
+    }
+   },
+   "events": [
+    [
+     1,
+     "def_block"
+    ]
+   ],
+   "damage": {
+    "ryu": 0,
+    "spider_man": 0,
+    "psylocke": 0
+   },
+   "adv": -1,
+   "free": {
+    "last_contact": 1,
+    "defender": 22,
+    "attacker": 23,
+    "ryu": 22,
+    "spider_man": 23
+   },
+   "consequence": null,
+   "knockdown": "sweep",
+   "pass": true,
+   "on_frame": true,
+   "test": "att spider_man: cg vs meaty",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "spider_man",
+   "assist": "psylocke",
+   "defender": "ryu",
+   "a": "psy",
+   "d": "cg",
+   "tr": false,
+   "explorer": {
+    "side": "N",
+    "short": "block",
+    "title": "Blocks the assist",
+    "ev": {
+     "k": "blk",
+     "at": 2,
+     "from": 2,
+     "crouch": true,
+     "by": "psy",
+     "why": "Spider-Man is ahead, but Ryu is crouch-guarding: his lows are blocked and no overhead of his is fast enough (measured with Magneto against Ryu)."
+    }
+   },
+   "events": [
+    [
+     2,
+     "def_block"
+    ],
+    [
+     2,
+     "def_dmg"
+    ]
+   ],
+   "damage": {
+    "ryu": 1,
+    "spider_man": 0,
+    "psylocke": 0
+   },
+   "adv": 21,
+   "free": {
+    "last_contact": 2,
+    "defender": 24,
+    "attacker": 3,
+    "ryu": 24,
+    "spider_man": 3
+   },
+   "consequence": null,
+   "knockdown": "sweep",
+   "pass": true,
+   "on_frame": true,
+   "test": "att spider_man: cg vs psy",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "spider_man",
+   "assist": "psylocke",
+   "defender": "ryu",
+   "a": "shk",
+   "d": "cg",
+   "tr": false,
+   "explorer": {
+    "side": "N",
+    "short": "block",
+    "title": "Blocked crouching: Spider-Man -10, out of reach",
+    "ev": {
+     "k": "blk",
+     "at": 1,
+     "from": 1,
+     "crouch": true,
+     "by": "att",
+     "why": "Ryu is ahead, but Spider-Man is about 217–255 units away: nothing of Ryu's reaches him before he is free, and a walk-up throw comes long after (measured with Magneto against Ryu)."
+    }
+   },
+   "events": [
+    [
+     1,
+     "def_block"
+    ]
+   ],
+   "damage": {
+    "ryu": 0,
+    "spider_man": 0,
+    "psylocke": 0
+   },
+   "adv": -11,
+   "free": {
+    "last_contact": 1,
+    "defender": 31,
+    "attacker": 42,
+    "ryu": 31,
+    "spider_man": 42
+   },
+   "consequence": null,
+   "knockdown": "sweep",
+   "pass": true,
+   "on_frame": true,
+   "test": "att spider_man: cg vs shk",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "spider_man",
+   "assist": "psylocke",
+   "defender": "ryu",
+   "a": "slp",
+   "d": "cg",
+   "tr": false,
+   "explorer": {
+    "side": "N",
+    "short": "block",
+    "title": "Blocked crouching: Spider-Man -1",
+    "ev": {
+     "k": "blk",
+     "at": 1,
+     "from": 1,
+     "crouch": true,
+     "by": "att",
+     "why": "measured: ryu is free 2 frames first after the last contact (frame 1: ryu free on 22, spider_man on 24)"
+    }
+   },
+   "events": [
+    [
+     1,
+     "def_block"
+    ]
+   ],
+   "damage": {
+    "ryu": 0,
+    "spider_man": 0,
+    "psylocke": 0
+   },
+   "adv": -2,
+   "free": {
+    "last_contact": 1,
+    "defender": 22,
+    "attacker": 24,
+    "ryu": 22,
+    "spider_man": 24
+   },
+   "consequence": null,
+   "knockdown": "sweep",
+   "pass": true,
+   "on_frame": true,
+   "test": "att spider_man: cg vs slp",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "spider_man",
+   "assist": "psylocke",
+   "defender": "ryu",
+   "a": "thr1",
+   "d": "cg",
+   "tr": false,
+   "explorer": {
+    "side": "N",
+    "short": "block",
+    "title": "No throw yet: s.HP is blocked",
+    "ev": {
+     "k": "blk",
+     "at": 9,
+     "from": 2,
+     "crouch": true,
+     "by": "att",
+     "why": "Ryu is ahead, but Spider-Man is about 217–255 units away: nothing of Ryu's reaches him before he is free, and a walk-up throw comes long after (measured with Magneto against Ryu)."
+    }
+   },
+   "events": [
+    [
+     9,
+     "def_block"
+    ]
+   ],
+   "damage": {
+    "ryu": 0,
+    "spider_man": 0,
+    "psylocke": 0
+   },
+   "adv": -19,
+   "free": {
+    "last_contact": 9,
+    "defender": 39,
+    "attacker": 58,
+    "ryu": 39,
+    "spider_man": 58
+   },
+   "consequence": null,
+   "knockdown": "sweep",
+   "pass": true,
+   "on_frame": true,
+   "test": "att spider_man: cg vs thr1",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "spider_man",
+   "assist": "psylocke",
+   "defender": "ryu",
+   "a": "thr4",
+   "d": "cg",
+   "tr": false,
+   "explorer": {
+    "side": "M",
+    "short": "thrown",
+    "title": "Thrown on frame 4",
+    "ev": {
+     "k": "thrR",
+     "at": 4
+    }
+   },
+   "events": [
+    [
+     4,
+     "def_thrown"
+    ],
+    [
+     51,
+     "def_dmg"
+    ],
+    [
+     51,
+     "def_hit"
+    ]
+   ],
+   "damage": {
+    "ryu": 16,
+    "spider_man": 0,
+    "psylocke": 0
+   },
+   "adv": 25,
+   "free": {
+    "last_contact": 51,
+    "defender": 94,
+    "attacker": 69,
+    "ryu": 94,
+    "spider_man": 69
+   },
+   "consequence": null,
+   "knockdown": "sweep",
+   "pass": true,
+   "on_frame": true,
+   "test": "att spider_man: cg vs thr4",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "spider_man",
+   "assist": "psylocke",
+   "defender": "ryu",
+   "a": "bait",
+   "d": "fj",
+   "tr": false,
+   "explorer": {
+    "side": "N",
+    "short": "—",
+    "title": "Ryu jumps in on Spider-Man",
+    "ev": {
+     "k": "esc"
+    }
+   },
+   "events": [
+    [
+     4,
+     "def_airborne"
+    ]
+   ],
+   "damage": {
+    "ryu": 0,
+    "spider_man": 0,
+    "psylocke": 0
+   },
+   "adv": null,
+   "free": null,
+   "consequence": null,
+   "knockdown": "sweep",
+   "pass": true,
+   "on_frame": null,
+   "test": "att spider_man: fj vs bait",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "spider_man",
+   "assist": "psylocke",
+   "defender": "ryu",
+   "a": "late",
+   "d": "fj",
+   "tr": false,
+   "explorer": {
+    "side": "N",
+    "short": "escapes",
+    "title": "The cr.LK passes under the jump",
+    "ev": {
+     "k": "esc"
+    }
+   },
+   "events": [
+    [
+     4,
+     "def_airborne"
+    ]
+   ],
+   "damage": {
+    "ryu": 0,
+    "spider_man": 0,
+    "psylocke": 0
+   },
+   "adv": null,
+   "free": null,
+   "consequence": null,
+   "knockdown": "sweep",
+   "pass": true,
+   "on_frame": null,
+   "test": "att spider_man: fj vs late",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "spider_man",
+   "assist": "psylocke",
+   "defender": "ryu",
+   "a": "meaty",
+   "d": "fj",
+   "tr": false,
+   "explorer": {
+    "side": "N",
+    "short": "escapes",
+    "title": "The cr.LK passes under the jump",
+    "ev": {
+     "k": "esc"
+    }
+   },
+   "events": [
+    [
+     4,
+     "def_airborne"
+    ]
+   ],
+   "damage": {
+    "ryu": 0,
+    "spider_man": 0,
+    "psylocke": 0
+   },
+   "adv": null,
+   "free": null,
+   "consequence": null,
+   "knockdown": "sweep",
+   "pass": true,
+   "on_frame": null,
+   "test": "att spider_man: fj vs meaty",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "spider_man",
+   "assist": "psylocke",
+   "defender": "ryu",
+   "a": "psy",
+   "d": "fj",
+   "tr": false,
+   "explorer": {
+    "side": "M",
+    "short": "hit",
+    "title": "The blade hits the jump start",
+    "ev": {
+     "k": "hitR",
+     "at": 2,
+     "how": "hi",
+     "by": "psy"
+    }
+   },
+   "events": [
+    [
+     2,
+     "def_dmg"
+    ],
+    [
+     2,
+     "def_hit"
+    ],
+    [
+     2,
+     "def_stun"
+    ]
+   ],
+   "damage": {
+    "ryu": 14,
+    "spider_man": 0,
+    "psylocke": 0
+   },
+   "adv": null,
+   "free": {
+    "last_contact": 9,
+    "defender": null,
+    "attacker": 10,
+    "ryu": null,
+    "spider_man": 10
+   },
+   "consequence": null,
+   "knockdown": "sweep",
+   "pass": true,
+   "on_frame": true,
+   "test": "att spider_man: fj vs psy",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "spider_man",
+   "assist": "psylocke",
+   "defender": "ryu",
+   "a": "shk",
+   "d": "fj",
+   "tr": false,
+   "explorer": {
+    "side": "M",
+    "short": "hit",
+    "title": "The s.HK catches the jump start",
+    "ev": {
+     "k": "hitR",
+     "at": 1,
+     "how": "hi",
+     "by": "att",
+     "why": "measured: ryu is free 1 frames first after the last contact (frame 1: ryu free on 41, spider_man on 42)"
+    }
+   },
+   "events": [
+    [
+     1,
+     "def_dmg"
+    ],
+    [
+     1,
+     "def_hit"
+    ],
+    [
+     1,
+     "def_stun"
+    ],
+    [
+     41,
+     "def_airborne"
+    ]
+   ],
+   "damage": {
+    "ryu": 12,
+    "spider_man": 0,
+    "psylocke": 0
+   },
+   "adv": -1,
+   "free": {
+    "last_contact": 1,
+    "defender": 41,
+    "attacker": 42,
+    "ryu": 41,
+    "spider_man": 42
+   },
+   "consequence": null,
+   "knockdown": "sweep",
+   "pass": true,
+   "on_frame": true,
+   "test": "att spider_man: fj vs shk",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "spider_man",
+   "assist": "psylocke",
+   "defender": "ryu",
+   "a": "slp",
+   "d": "fj",
+   "tr": false,
+   "explorer": {
+    "side": "M",
+    "short": "hit",
+    "title": "The s.LP catches the jump start",
+    "ev": {
+     "k": "hitR",
+     "at": 1,
+     "how": "hi",
+     "by": "att"
+    }
+   },
+   "events": [
+    [
+     1,
+     "def_dmg"
+    ],
+    [
+     1,
+     "def_hit"
+    ],
+    [
+     1,
+     "def_stun"
+    ],
+    [
+     26,
+     "def_airborne"
+    ]
+   ],
+   "damage": {
+    "ryu": 3,
+    "spider_man": 0,
+    "psylocke": 0
+   },
+   "adv": 2,
+   "free": {
+    "last_contact": 1,
+    "defender": 26,
+    "attacker": 24,
+    "ryu": 26,
+    "spider_man": 24
+   },
+   "consequence": null,
+   "knockdown": "sweep",
+   "pass": true,
+   "on_frame": true,
+   "test": "att spider_man: fj vs slp",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "spider_man",
+   "assist": "psylocke",
+   "defender": "ryu",
+   "a": "thr1",
+   "d": "fj",
+   "tr": false,
+   "explorer": {
+    "side": "N",
+    "short": "escapes",
+    "title": "s.HP misses the jump",
+    "ev": {
+     "k": "esc"
+    }
+   },
+   "events": [
+    [
+     4,
+     "def_airborne"
+    ]
+   ],
+   "damage": {
+    "ryu": 0,
+    "spider_man": 0,
+    "psylocke": 0
+   },
+   "adv": null,
+   "free": null,
+   "consequence": null,
+   "knockdown": "sweep",
+   "pass": true,
+   "on_frame": null,
+   "test": "att spider_man: fj vs thr1",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "spider_man",
+   "assist": "psylocke",
+   "defender": "ryu",
+   "a": "thr4",
+   "d": "fj",
+   "tr": false,
+   "explorer": {
+    "side": "N",
+    "short": "escapes",
+    "title": "Jumps clear of the throw and the s.HP",
+    "ev": {
+     "k": "esc"
+    }
+   },
+   "events": [
+    [
+     4,
+     "def_airborne"
+    ]
+   ],
+   "damage": {
+    "ryu": 0,
+    "spider_man": 0,
+    "psylocke": 0
+   },
+   "adv": null,
+   "free": null,
+   "consequence": null,
+   "knockdown": "sweep",
+   "pass": true,
+   "on_frame": null,
+   "test": "att spider_man: fj vs thr4",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "spider_man",
+   "assist": "psylocke",
+   "defender": "ryu",
+   "a": "bait",
+   "d": "mash",
+   "tr": false,
+   "explorer": {
+    "side": "M",
+    "short": "punished",
+    "title": "The jabs are blocked; Spider-Man punishes the crouching jabber",
+    "ev": {
+     "k": "punish",
+     "at": 30,
+     "blocked": 5,
+     "why": "measured: spider_man is free first and punishes: cr.LP hits on frame 29 for 3"
+    }
+   },
+   "events": [
+    [
+     2,
+     "def_attacks"
+    ],
+    [
+     5,
+     "att_block"
+    ],
+    [
+     29,
+     "def_dmg"
+    ],
+    [
+     29,
+     "def_hit"
+    ],
+    [
+     29,
+     "def_stun"
+    ]
+   ],
+   "damage": {
+    "ryu": 3,
+    "spider_man": 0,
+    "psylocke": 0
+   },
+   "adv": -13,
+   "free": {
+    "last_contact": 29,
+    "defender": 51,
+    "attacker": 64,
+    "ryu": 51,
+    "spider_man": 64
+   },
+   "adv_first": null,
+   "free_first": {
+    "last_contact": 5,
+    "defender": null,
+    "attacker": 26,
+    "hit_by_follow_up": 29,
+    "ryu": null,
+    "spider_man": 26
+   },
+   "adv_first_after": "the first exchange",
+   "adv_after": "the follow-up",
+   "adv_first_why": "the follow-up hit on frame 29, before ryu was free",
+   "consequence": {
+    "gainer": "spider_man",
+    "from": 9,
+    "hit": 29,
+    "damage": 3,
+    "move": "cr.LP",
+    "probe": true,
+    "why_not": null,
+    "tried": [
+     "cr.LK",
+     "cr.LK (walked in)",
+     "s.LP",
+     "s.LP (walked in)",
+     "cr.LP",
+     "cr.LP (walked in)",
+     "s.HP",
+     "s.HP (walked in)",
+     "s.HK",
+     "s.HK (walked in)",
+     "cr.HP",
+     "cr.HP (walked in)"
+    ],
+    "by": null
+   },
+   "knockdown": "sweep",
+   "pass": true,
+   "on_frame": null,
+   "test": "att spider_man: mash vs bait",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "spider_man",
+   "assist": "psylocke",
+   "defender": "ryu",
+   "a": "late",
+   "d": "mash",
+   "tr": false,
+   "explorer": {
+    "side": "R",
+    "short": "jab",
+    "title": "The jab hits first",
+    "ev": {
+     "k": "hitM",
+     "at": 5,
+     "by": "jab"
+    }
+   },
+   "events": [
+    [
+     2,
+     "def_attacks"
+    ],
+    [
+     5,
+     "att_hit"
+    ]
+   ],
+   "damage": {
+    "ryu": 0,
+    "spider_man": 13,
+    "psylocke": 0
+   },
+   "adv": -5,
+   "free": {
+    "last_contact": 22,
+    "defender": 47,
+    "attacker": 52,
+    "ryu": 47,
+    "spider_man": 52
+   },
+   "consequence": null,
+   "knockdown": "sweep",
+   "pass": true,
+   "on_frame": true,
+   "test": "att spider_man: mash vs late",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "spider_man",
+   "assist": "psylocke",
+   "defender": "ryu",
+   "a": "meaty",
+   "d": "mash",
+   "tr": false,
+   "explorer": {
+    "side": "M",
+    "short": "hit",
+    "title": "The attack is active first",
+    "ev": {
+     "k": "hitR",
+     "at": 1,
+     "how": "cr",
+     "by": "att"
+    }
+   },
+   "events": [
+    [
+     1,
+     "def_dmg"
+    ],
+    [
+     1,
+     "def_hit"
+    ],
+    [
+     1,
+     "def_stun"
+    ]
+   ],
+   "events_after": [
+    [
+     24,
+     "def_attacks"
+    ],
+    [
+     27,
+     "att_block"
+    ]
+   ],
+   "damage": {
+    "ryu": 3,
+    "spider_man": 0,
+    "psylocke": 0
+   },
+   "adv": 0,
+   "free": {
+    "last_contact": 1,
+    "defender": 23,
+    "attacker": 23,
+    "ryu": 23,
+    "spider_man": 23
+   },
+   "consequence": null,
+   "knockdown": "sweep",
+   "pass": true,
+   "on_frame": true,
+   "test": "att spider_man: mash vs meaty",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "spider_man",
+   "assist": "psylocke",
+   "defender": "ryu",
+   "a": "psy",
+   "d": "mash",
+   "tr": false,
+   "explorer": {
+    "side": "M",
+    "short": "hit",
+    "title": "The blade is active first",
+    "ev": {
+     "k": "hitR",
+     "at": 2,
+     "how": "cr",
+     "by": "psy"
+    }
+   },
+   "events": [
+    [
+     2,
+     "def_dmg"
+    ],
+    [
+     2,
+     "def_hit"
+    ],
+    [
+     2,
+     "def_stun"
+    ]
+   ],
+   "damage": {
+    "ryu": 14,
+    "spider_man": 0,
+    "psylocke": 0
+   },
+   "adv": null,
+   "free": {
+    "last_contact": 9,
+    "defender": null,
+    "attacker": 10,
+    "ryu": null,
+    "spider_man": 10
+   },
+   "consequence": null,
+   "knockdown": "sweep",
+   "pass": true,
+   "on_frame": true,
+   "test": "att spider_man: mash vs psy",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "spider_man",
+   "assist": "psylocke",
+   "defender": "ryu",
+   "a": "shk",
+   "d": "mash",
+   "tr": false,
+   "explorer": {
+    "side": "M",
+    "short": "hit",
+    "title": "The attack is active first",
+    "ev": {
+     "k": "hitR",
+     "at": 1,
+     "how": "cr",
+     "by": "att",
+     "why": "measured: ryu is free 4 frames first after the last contact (frame 1: ryu free on 38, spider_man on 42)"
+    }
+   },
+   "events": [
+    [
+     1,
+     "def_dmg"
+    ],
+    [
+     1,
+     "def_hit"
+    ],
+    [
+     1,
+     "def_stun"
+    ]
+   ],
+   "damage": {
+    "ryu": 12,
+    "spider_man": 0,
+    "psylocke": 0
+   },
+   "adv": -4,
+   "free": {
+    "last_contact": 1,
+    "defender": 38,
+    "attacker": 42,
+    "ryu": 38,
+    "spider_man": 42
+   },
+   "consequence": null,
+   "knockdown": "sweep",
+   "pass": true,
+   "on_frame": true,
+   "test": "att spider_man: mash vs shk",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "spider_man",
+   "assist": "psylocke",
+   "defender": "ryu",
+   "a": "slp",
+   "d": "mash",
+   "tr": false,
+   "explorer": {
+    "side": "M",
+    "short": "hit",
+    "title": "The attack is active first",
+    "ev": {
+     "k": "hitR",
+     "at": 1,
+     "how": "cr",
+     "by": "att",
+     "why": "measured: ryu is free 1 frames first after the last contact (frame 1: ryu free on 23, spider_man on 24)"
+    }
+   },
+   "events": [
+    [
+     1,
+     "def_dmg"
+    ],
+    [
+     1,
+     "def_hit"
+    ],
+    [
+     1,
+     "def_stun"
+    ],
+    [
+     24,
+     "def_attacks"
+    ]
+   ],
+   "events_after": [
+    [
+     27,
+     "att_block"
+    ]
+   ],
+   "damage": {
+    "ryu": 3,
+    "spider_man": 0,
+    "psylocke": 0
+   },
+   "adv": -1,
+   "free": {
+    "last_contact": 1,
+    "defender": 23,
+    "attacker": 24,
+    "ryu": 23,
+    "spider_man": 24
+   },
+   "consequence": null,
+   "knockdown": "sweep",
+   "pass": true,
+   "on_frame": true,
+   "test": "att spider_man: mash vs slp",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "spider_man",
+   "assist": "psylocke",
+   "defender": "ryu",
+   "a": "thr1",
+   "d": "mash",
+   "tr": false,
+   "explorer": {
+    "side": "R",
+    "short": "jab",
+    "title": "The jab hits first",
+    "ev": {
+     "k": "hitM",
+     "at": 5,
+     "by": "jab"
+    }
+   },
+   "events": [
+    [
+     2,
+     "def_attacks"
+    ],
+    [
+     5,
+     "att_hit"
+    ]
+   ],
+   "damage": {
+    "ryu": 0,
+    "spider_man": 13,
+    "psylocke": 0
+   },
+   "adv": -5,
+   "free": {
+    "last_contact": 22,
+    "defender": 47,
+    "attacker": 52,
+    "ryu": 47,
+    "spider_man": 52
+   },
+   "consequence": null,
+   "knockdown": "sweep",
+   "pass": true,
+   "on_frame": true,
+   "test": "att spider_man: mash vs thr1",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "spider_man",
+   "assist": "psylocke",
+   "defender": "ryu",
+   "a": "thr4",
+   "d": "mash",
+   "tr": false,
+   "explorer": {
+    "side": "M",
+    "short": "thrown",
+    "title": "Thrown as the jab comes out",
+    "ev": {
+     "k": "thrR",
+     "at": 4
+    }
+   },
+   "events": [
+    [
+     2,
+     "def_attacks"
+    ],
+    [
+     4,
+     "def_thrown"
+    ],
+    [
+     51,
+     "def_dmg"
+    ],
+    [
+     51,
+     "def_hit"
+    ]
+   ],
+   "damage": {
+    "ryu": 16,
+    "spider_man": 0,
+    "psylocke": 0
+   },
+   "adv": 25,
+   "free": {
+    "last_contact": 51,
+    "defender": 94,
+    "attacker": 69,
+    "ryu": 94,
+    "spider_man": 69
+   },
+   "consequence": null,
+   "knockdown": "sweep",
+   "pass": true,
+   "on_frame": true,
+   "test": "att spider_man: mash vs thr4",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "spider_man",
+   "assist": "psylocke",
+   "defender": "ryu",
+   "a": "bait",
+   "d": "nj",
+   "tr": false,
+   "explorer": {
+    "side": "N",
+    "short": "—",
+    "title": "Ryu jumps out; neutral",
+    "ev": {
+     "k": "esc"
+    }
+   },
+   "events": [
+    [
+     4,
+     "def_airborne"
+    ]
+   ],
+   "damage": {
+    "ryu": 0,
+    "spider_man": 0,
+    "psylocke": 0
+   },
+   "adv": null,
+   "free": null,
+   "consequence": null,
+   "knockdown": "sweep",
+   "pass": true,
+   "on_frame": null,
+   "test": "att spider_man: nj vs bait",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "spider_man",
+   "assist": "psylocke",
+   "defender": "ryu",
+   "a": "late",
+   "d": "nj",
+   "tr": false,
+   "explorer": {
+    "side": "N",
+    "short": "escapes",
+    "title": "The cr.LK passes under the jump",
+    "ev": {
+     "k": "esc"
+    }
+   },
+   "events": [
+    [
+     4,
+     "def_airborne"
+    ]
+   ],
+   "damage": {
+    "ryu": 0,
+    "spider_man": 0,
+    "psylocke": 0
+   },
+   "adv": null,
+   "free": null,
+   "consequence": null,
+   "knockdown": "sweep",
+   "pass": true,
+   "on_frame": null,
+   "test": "att spider_man: nj vs late",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "spider_man",
+   "assist": "psylocke",
+   "defender": "ryu",
+   "a": "meaty",
+   "d": "nj",
+   "tr": false,
+   "explorer": {
+    "side": "N",
+    "short": "escapes",
+    "title": "The cr.LK passes under the jump",
+    "ev": {
+     "k": "esc"
+    }
+   },
+   "events": [
+    [
+     4,
+     "def_airborne"
+    ]
+   ],
+   "damage": {
+    "ryu": 0,
+    "spider_man": 0,
+    "psylocke": 0
+   },
+   "adv": null,
+   "free": null,
+   "consequence": null,
+   "knockdown": "sweep",
+   "pass": true,
+   "on_frame": null,
+   "test": "att spider_man: nj vs meaty",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "spider_man",
+   "assist": "psylocke",
+   "defender": "ryu",
+   "a": "psy",
+   "d": "nj",
+   "tr": false,
+   "explorer": {
+    "side": "M",
+    "short": "hit",
+    "title": "The blade hits the jump start",
+    "ev": {
+     "k": "hitR",
+     "at": 2,
+     "how": "hi",
+     "by": "psy"
+    }
+   },
+   "events": [
+    [
+     2,
+     "def_dmg"
+    ],
+    [
+     2,
+     "def_hit"
+    ],
+    [
+     2,
+     "def_stun"
+    ]
+   ],
+   "damage": {
+    "ryu": 14,
+    "spider_man": 0,
+    "psylocke": 0
+   },
+   "adv": null,
+   "free": {
+    "last_contact": 9,
+    "defender": null,
+    "attacker": 10,
+    "ryu": null,
+    "spider_man": 10
+   },
+   "consequence": null,
+   "knockdown": "sweep",
+   "pass": true,
+   "on_frame": true,
+   "test": "att spider_man: nj vs psy",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "spider_man",
+   "assist": "psylocke",
+   "defender": "ryu",
+   "a": "shk",
+   "d": "nj",
+   "tr": false,
+   "explorer": {
+    "side": "M",
+    "short": "hit",
+    "title": "The s.HK catches the jump start",
+    "ev": {
+     "k": "hitR",
+     "at": 1,
+     "how": "hi",
+     "by": "att",
+     "why": "measured: ryu is free 1 frames first after the last contact (frame 1: ryu free on 41, spider_man on 42)"
+    }
+   },
+   "events": [
+    [
+     1,
+     "def_dmg"
+    ],
+    [
+     1,
+     "def_hit"
+    ],
+    [
+     1,
+     "def_stun"
+    ],
+    [
+     41,
+     "def_airborne"
+    ]
+   ],
+   "damage": {
+    "ryu": 12,
+    "spider_man": 0,
+    "psylocke": 0
+   },
+   "adv": -1,
+   "free": {
+    "last_contact": 1,
+    "defender": 41,
+    "attacker": 42,
+    "ryu": 41,
+    "spider_man": 42
+   },
+   "consequence": null,
+   "knockdown": "sweep",
+   "pass": true,
+   "on_frame": true,
+   "test": "att spider_man: nj vs shk",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "spider_man",
+   "assist": "psylocke",
+   "defender": "ryu",
+   "a": "slp",
+   "d": "nj",
+   "tr": false,
+   "explorer": {
+    "side": "M",
+    "short": "hit",
+    "title": "The s.LP catches the jump start",
+    "ev": {
+     "k": "hitR",
+     "at": 1,
+     "how": "hi",
+     "by": "att"
+    }
+   },
+   "events": [
+    [
+     1,
+     "def_dmg"
+    ],
+    [
+     1,
+     "def_hit"
+    ],
+    [
+     1,
+     "def_stun"
+    ],
+    [
+     26,
+     "def_airborne"
+    ]
+   ],
+   "damage": {
+    "ryu": 3,
+    "spider_man": 0,
+    "psylocke": 0
+   },
+   "adv": 2,
+   "free": {
+    "last_contact": 1,
+    "defender": 26,
+    "attacker": 24,
+    "ryu": 26,
+    "spider_man": 24
+   },
+   "consequence": null,
+   "knockdown": "sweep",
+   "pass": true,
+   "on_frame": true,
+   "test": "att spider_man: nj vs slp",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "spider_man",
+   "assist": "psylocke",
+   "defender": "ryu",
+   "a": "thr1",
+   "d": "nj",
+   "tr": false,
+   "explorer": {
+    "side": "N",
+    "short": "escapes",
+    "title": "s.HP misses the jump",
+    "ev": {
+     "k": "esc"
+    }
+   },
+   "events": [
+    [
+     4,
+     "def_airborne"
+    ]
+   ],
+   "damage": {
+    "ryu": 0,
+    "spider_man": 0,
+    "psylocke": 0
+   },
+   "adv": null,
+   "free": null,
+   "consequence": null,
+   "knockdown": "sweep",
+   "pass": true,
+   "on_frame": null,
+   "test": "att spider_man: nj vs thr1",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "spider_man",
+   "assist": "psylocke",
+   "defender": "ryu",
+   "a": "thr4",
+   "d": "nj",
+   "tr": false,
+   "explorer": {
+    "side": "N",
+    "short": "escapes",
+    "title": "Jumps clear of the throw and the s.HP",
+    "ev": {
+     "k": "esc"
+    }
+   },
+   "events": [
+    [
+     4,
+     "def_airborne"
+    ]
+   ],
+   "damage": {
+    "ryu": 0,
+    "spider_man": 0,
+    "psylocke": 0
+   },
+   "adv": null,
+   "free": null,
+   "consequence": null,
+   "knockdown": "sweep",
+   "pass": true,
+   "on_frame": null,
+   "test": "att spider_man: nj vs thr4",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "spider_man",
+   "assist": "psylocke",
+   "defender": "ryu",
+   "a": "bait",
+   "d": "pb",
+   "tr": false,
+   "explorer": {
+    "side": "N",
+    "short": "block",
+    "title": "Spider-Man blocks the cr.HP, pushed out of reach",
+    "ev": {
+     "k": "none",
+     "why": "Spider-Man is ahead, but the push leaves him about 285 units away: nothing of his reaches (measured with Magneto against Ryu)."
+    }
+   },
+   "events": [
+    [
+     3,
+     "def_attacks"
+    ],
+    [
+     12,
+     "att_block"
+    ]
+   ],
+   "damage": {
+    "ryu": 0,
+    "spider_man": 0,
+    "psylocke": 0
+   },
+   "adv": 6,
+   "free": {
+    "last_contact": 12,
+    "defender": 46,
+    "attacker": 40,
+    "ryu": 46,
+    "spider_man": 40
+   },
+   "consequence": null,
+   "knockdown": "sweep",
+   "pass": true,
+   "on_frame": null,
+   "test": "att spider_man: pb vs bait",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "spider_man",
+   "assist": "psylocke",
+   "defender": "ryu",
+   "a": "late",
+   "d": "pb",
+   "tr": false,
+   "explorer": {
+    "side": "M",
+    "short": "hit",
+    "title": "The cr.LK hits the cr.HP's start-up",
+    "ev": {
+     "k": "hitR",
+     "at": 9,
+     "how": "cr",
+     "by": "att"
+    }
+   },
+   "events": [
+    [
+     3,
+     "def_attacks"
+    ],
+    [
+     9,
+     "def_dmg"
+    ],
+    [
+     9,
+     "def_hit"
+    ],
+    [
+     9,
+     "def_stun"
+    ]
+   ],
+   "damage": {
+    "ryu": 3,
+    "spider_man": 0,
+    "psylocke": 0
+   },
+   "adv": 0,
+   "free": {
+    "last_contact": 9,
+    "defender": 31,
+    "attacker": 31,
+    "ryu": 31,
+    "spider_man": 31
+   },
+   "consequence": null,
+   "knockdown": "sweep",
+   "pass": true,
+   "on_frame": true,
+   "test": "att spider_man: pb vs late",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "spider_man",
+   "assist": "psylocke",
+   "defender": "ryu",
+   "a": "meaty",
+   "d": "pb",
+   "tr": false,
+   "explorer": {
+    "side": "N",
+    "short": "push",
+    "title": "Blocks, then push-blocks Spider-Man away",
+    "ev": {
+     "k": "blk",
+     "at": 1,
+     "from": 1,
+     "crouch": true,
+     "by": "att",
+     "pb": true,
+     "why": "Spider-Man is ahead, but nothing he has reaches Ryu in time (measured with Magneto against Ryu)."
+    }
+   },
+   "events": [
+    [
+     1,
+     "def_block"
+    ]
+   ],
+   "damage": {
+    "ryu": 0,
+    "spider_man": 0,
+    "psylocke": 0
+   },
+   "adv": 17,
+   "free": {
+    "last_contact": 1,
+    "defender": 40,
+    "attacker": 23,
+    "ryu": 40,
+    "spider_man": 23
+   },
+   "consequence": null,
+   "knockdown": "sweep",
+   "pass": true,
+   "on_frame": true,
+   "test": "att spider_man: pb vs meaty",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "spider_man",
+   "assist": "psylocke",
+   "defender": "ryu",
+   "a": "psy",
+   "d": "pb",
+   "tr": false,
+   "explorer": {
+    "side": "N",
+    "short": "push",
+    "title": "Blocks; the push block moves Psylocke",
+    "ev": {
+     "k": "blk",
+     "at": 2,
+     "from": 2,
+     "crouch": true,
+     "by": "psy",
+     "pb": true,
+     "why": "Spider-Man is ahead, but Ryu is crouch-guarding: his lows are blocked and no overhead of his is fast enough (measured with Magneto against Ryu)."
+    }
+   },
+   "events": [
+    [
+     2,
+     "def_block"
+    ],
+    [
+     2,
+     "def_dmg"
+    ]
+   ],
+   "damage": {
+    "ryu": 1,
+    "spider_man": 0,
+    "psylocke": 0
+   },
+   "adv": 32,
+   "free": {
+    "last_contact": 2,
+    "defender": 35,
+    "attacker": 3,
+    "ryu": 35,
+    "spider_man": 3
+   },
+   "consequence": null,
+   "knockdown": "sweep",
+   "pass": true,
+   "on_frame": true,
+   "test": "att spider_man: pb vs psy",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "spider_man",
+   "assist": "psylocke",
+   "defender": "ryu",
+   "a": "shk",
+   "d": "pb",
+   "tr": false,
+   "explorer": {
+    "side": "N",
+    "short": "push",
+    "title": "Blocks, then push-blocks Spider-Man away",
+    "ev": {
+     "k": "blk",
+     "at": 1,
+     "from": 1,
+     "crouch": true,
+     "by": "att",
+     "pb": true,
+     "why": "Ryu is ahead, but Spider-Man is about 217–255 units away: nothing of Ryu's reaches him before he is free, and a walk-up throw comes long after (measured with Magneto against Ryu)."
+    }
+   },
+   "events": [
+    [
+     1,
+     "def_block"
+    ]
+   ],
+   "damage": {
+    "ryu": 0,
+    "spider_man": 0,
+    "psylocke": 0
+   },
+   "adv": 0,
+   "free": {
+    "last_contact": 1,
+    "defender": 42,
+    "attacker": 42,
+    "ryu": 42,
+    "spider_man": 42
+   },
+   "consequence": null,
+   "knockdown": "sweep",
+   "pass": true,
+   "on_frame": true,
+   "test": "att spider_man: pb vs shk",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "spider_man",
+   "assist": "psylocke",
+   "defender": "ryu",
+   "a": "slp",
+   "d": "pb",
+   "tr": false,
+   "explorer": {
+    "side": "N",
+    "short": "push",
+    "title": "Blocks, then push-blocks Spider-Man away",
+    "ev": {
+     "k": "blk",
+     "at": 1,
+     "from": 1,
+     "crouch": true,
+     "by": "att",
+     "pb": true,
+     "why": "measured: spider_man is free 16 frames first after the last contact (frame 1: ryu free on 40, spider_man on 24)"
+    }
+   },
+   "events": [
+    [
+     1,
+     "def_block"
+    ]
+   ],
+   "damage": {
+    "ryu": 0,
+    "spider_man": 0,
+    "psylocke": 0
+   },
+   "adv": 16,
+   "free": {
+    "last_contact": 1,
+    "defender": 40,
+    "attacker": 24,
+    "ryu": 40,
+    "spider_man": 24
+   },
+   "consequence": null,
+   "knockdown": "sweep",
+   "pass": true,
+   "on_frame": true,
+   "test": "att spider_man: pb vs slp",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "spider_man",
+   "assist": "psylocke",
+   "defender": "ryu",
+   "a": "thr1",
+   "d": "pb",
+   "tr": false,
+   "explorer": {
+    "side": "M",
+    "short": "hit",
+    "title": "The s.HP hits the cr.HP's start-up",
+    "ev": {
+     "k": "hitR",
+     "at": 9,
+     "how": "cr",
+     "by": "att",
+     "why": "measured: ryu is free 13 frames first after the last contact (frame 9: ryu free on 45, spider_man on 58)"
+    }
+   },
+   "events": [
+    [
+     3,
+     "def_attacks"
+    ],
+    [
+     9,
+     "def_dmg"
+    ],
+    [
+     9,
+     "def_hit"
+    ],
+    [
+     9,
+     "def_stun"
+    ],
+    [
+     36,
+     "def_airborne"
+    ]
+   ],
+   "damage": {
+    "ryu": 12,
+    "spider_man": 0,
+    "psylocke": 0
+   },
+   "adv": -13,
+   "free": {
+    "last_contact": 9,
+    "defender": 45,
+    "attacker": 58,
+    "ryu": 45,
+    "spider_man": 58
+   },
+   "consequence": null,
+   "knockdown": "sweep",
+   "pass": true,
+   "on_frame": true,
+   "test": "att spider_man: pb vs thr1",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "spider_man",
+   "assist": "psylocke",
+   "defender": "ryu",
+   "a": "thr4",
+   "d": "pb",
+   "tr": false,
+   "explorer": {
+    "side": "N",
+    "short": "tech",
+    "title": "Thrown, but the mash breaks it",
+    "ev": {
+     "k": "tech",
+     "at": 27,
+     "grab": 4,
+     "why": "measured: spider_man is free 9 frames first after the last contact (frame 4: ryu free on 36, spider_man on 27)"
+    }
+   },
+   "events": [
+    [
+     3,
+     "def_attacks"
+    ],
+    [
+     4,
+     "def_thrown"
+    ],
+    [
+     27,
+     "def_airborne"
+    ],
+    [
+     27,
+     "tech"
+    ]
+   ],
+   "damage": {
+    "ryu": 0,
+    "spider_man": 0,
+    "psylocke": 0
+   },
+   "adv": 9,
+   "free": {
+    "last_contact": 4,
+    "defender": 36,
+    "attacker": 27,
+    "ryu": 36,
+    "spider_man": 27
+   },
+   "consequence": null,
+   "knockdown": "sweep",
+   "pass": true,
+   "on_frame": true,
+   "test": "att spider_man: pb vs thr4",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "spider_man",
+   "assist": "psylocke",
+   "defender": "ryu",
+   "a": "bait",
+   "d": "sg",
+   "tr": false,
+   "explorer": {
+    "side": "N",
+    "short": "—",
+    "title": "Nothing happens",
+    "ev": {
+     "k": "none"
+    }
+   },
+   "events": [],
+   "damage": {
+    "ryu": 0,
+    "spider_man": 0,
+    "psylocke": 0
+   },
+   "adv": null,
+   "free": null,
+   "consequence": null,
+   "knockdown": "sweep",
+   "pass": true,
+   "on_frame": null,
+   "test": "att spider_man: sg vs bait",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "spider_man",
+   "assist": "psylocke",
+   "defender": "ryu",
+   "a": "late",
+   "d": "sg",
+   "tr": false,
+   "explorer": {
+    "side": "M",
+    "short": "hit",
+    "title": "The low hits a standing guard",
+    "ev": {
+     "k": "hitR",
+     "at": 9,
+     "how": "lo",
+     "by": "att"
+    }
+   },
+   "events": [
+    [
+     9,
+     "def_dmg"
+    ],
+    [
+     9,
+     "def_hit"
+    ],
+    [
+     9,
+     "def_stun"
+    ]
+   ],
+   "damage": {
+    "ryu": 3,
+    "spider_man": 0,
+    "psylocke": 0
+   },
+   "adv": 0,
+   "free": {
+    "last_contact": 9,
+    "defender": 31,
+    "attacker": 31,
+    "ryu": 31,
+    "spider_man": 31
+   },
+   "consequence": null,
+   "knockdown": "sweep",
+   "pass": true,
+   "on_frame": true,
+   "test": "att spider_man: sg vs late",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "spider_man",
+   "assist": "psylocke",
+   "defender": "ryu",
+   "a": "meaty",
+   "d": "sg",
+   "tr": false,
+   "explorer": {
+    "side": "M",
+    "short": "hit",
+    "title": "The low hits a standing guard",
+    "ev": {
+     "k": "hitR",
+     "at": 1,
+     "how": "lo",
+     "by": "att"
+    }
+   },
+   "events": [
+    [
+     1,
+     "def_dmg"
+    ],
+    [
+     1,
+     "def_hit"
+    ],
+    [
+     1,
+     "def_stun"
+    ]
+   ],
+   "damage": {
+    "ryu": 3,
+    "spider_man": 0,
+    "psylocke": 0
+   },
+   "adv": 0,
+   "free": {
+    "last_contact": 1,
+    "defender": 23,
+    "attacker": 23,
+    "ryu": 23,
+    "spider_man": 23
+   },
+   "consequence": null,
+   "knockdown": "sweep",
+   "pass": true,
+   "on_frame": true,
+   "test": "att spider_man: sg vs meaty",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "spider_man",
+   "assist": "psylocke",
+   "defender": "ryu",
+   "a": "psy",
+   "d": "sg",
+   "tr": false,
+   "explorer": {
+    "side": "N",
+    "short": "blocked",
+    "title": "Blocks the assist; Spider-Man dashes in low",
+    "ev": {
+     "k": "blk",
+     "at": 2,
+     "from": 2,
+     "crouch": false,
+     "by": "psy",
+     "then": 31,
+     "why": "measured: spider_man is free 21 frames first (frame 3), but can't use it: tried cr.LK, cr.LK (walked in), s.LP, s.LP (walked in), cr.LP, cr.LP (walked in), s.HP, s.HP (walked in), s.HK, s.HK (walked in), cr.HP, cr.HP (walked in) from frame 3, due by frame None: cr.LK (walked in): missed"
+    }
+   },
+   "matrix": {
+    "side": "M",
+    "ev": {
+     "k": "blk",
+     "at": 2,
+     "from": 2,
+     "crouch": false,
+     "by": "psy",
+     "then": 31
+    }
+   },
+   "events": [
+    [
+     2,
+     "def_block"
+    ],
+    [
+     2,
+     "def_dmg"
+    ]
+   ],
+   "damage": {
+    "ryu": 1,
+    "spider_man": 0,
+    "psylocke": 0
+   },
+   "adv": 21,
+   "free": {
+    "last_contact": 2,
+    "defender": 24,
+    "attacker": 3,
+    "ryu": 24,
+    "spider_man": 3
+   },
+   "adv_first": 21,
+   "free_first": {
+    "last_contact": 2,
+    "defender": 24,
+    "attacker": 3,
+    "ryu": 24,
+    "spider_man": 3
+   },
+   "adv_first_after": "the first exchange",
+   "adv_after": "the follow-up",
+   "consequence": {
+    "gainer": "spider_man",
+    "from": 3,
+    "hit": null,
+    "damage": 0,
+    "move": "cr.LK (walked in)",
+    "probe": true,
+    "why_not": "cr.LK (walked in): missed",
+    "tried": [
+     "cr.LK",
+     "cr.LK (walked in)",
+     "s.LP",
+     "s.LP (walked in)",
+     "cr.LP",
+     "cr.LP (walked in)",
+     "s.HP",
+     "s.HP (walked in)",
+     "s.HK",
+     "s.HK (walked in)",
+     "cr.HP",
+     "cr.HP (walked in)"
+    ],
+    "by": null
+   },
+   "knockdown": "sweep",
+   "pass": true,
+   "on_frame": true,
+   "test": "att spider_man: sg vs psy",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "spider_man",
+   "assist": "psylocke",
+   "defender": "ryu",
+   "a": "shk",
+   "d": "sg",
+   "tr": false,
+   "explorer": {
+    "side": "N",
+    "short": "block",
+    "title": "Blocked standing: Spider-Man -10, out of reach",
+    "ev": {
+     "k": "blk",
+     "at": 1,
+     "from": 1,
+     "crouch": false,
+     "by": "att",
+     "why": "Ryu is ahead, but Spider-Man is about 217–255 units away: nothing of Ryu's reaches him before he is free, and a walk-up throw comes long after (measured with Magneto against Ryu)."
+    }
+   },
+   "events": [
+    [
+     1,
+     "def_block"
+    ]
+   ],
+   "damage": {
+    "ryu": 0,
+    "spider_man": 0,
+    "psylocke": 0
+   },
+   "adv": -11,
+   "free": {
+    "last_contact": 1,
+    "defender": 31,
+    "attacker": 42,
+    "ryu": 31,
+    "spider_man": 42
+   },
+   "consequence": null,
+   "knockdown": "sweep",
+   "pass": true,
+   "on_frame": true,
+   "test": "att spider_man: sg vs shk",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "spider_man",
+   "assist": "psylocke",
+   "defender": "ryu",
+   "a": "slp",
+   "d": "sg",
+   "tr": false,
+   "explorer": {
+    "side": "N",
+    "short": "block",
+    "title": "Blocked standing: Spider-Man -1",
+    "ev": {
+     "k": "blk",
+     "at": 1,
+     "from": 1,
+     "crouch": false,
+     "by": "att",
+     "why": "measured: ryu is free 2 frames first after the last contact (frame 1: ryu free on 22, spider_man on 24)"
+    }
+   },
+   "events": [
+    [
+     1,
+     "def_block"
+    ]
+   ],
+   "damage": {
+    "ryu": 0,
+    "spider_man": 0,
+    "psylocke": 0
+   },
+   "adv": -2,
+   "free": {
+    "last_contact": 1,
+    "defender": 22,
+    "attacker": 24,
+    "ryu": 22,
+    "spider_man": 24
+   },
+   "consequence": null,
+   "knockdown": "sweep",
+   "pass": true,
+   "on_frame": true,
+   "test": "att spider_man: sg vs slp",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "spider_man",
+   "assist": "psylocke",
+   "defender": "ryu",
+   "a": "thr1",
+   "d": "sg",
+   "tr": false,
+   "explorer": {
+    "side": "N",
+    "short": "block",
+    "title": "No throw yet: s.HP is blocked",
+    "ev": {
+     "k": "blk",
+     "at": 9,
+     "from": 2,
+     "crouch": false,
+     "by": "att",
+     "why": "Ryu is ahead, but Spider-Man is about 217–255 units away: nothing of Ryu's reaches him before he is free, and a walk-up throw comes long after (measured with Magneto against Ryu)."
+    }
+   },
+   "events": [
+    [
+     9,
+     "def_block"
+    ]
+   ],
+   "damage": {
+    "ryu": 0,
+    "spider_man": 0,
+    "psylocke": 0
+   },
+   "adv": -19,
+   "free": {
+    "last_contact": 9,
+    "defender": 39,
+    "attacker": 58,
+    "ryu": 39,
+    "spider_man": 58
+   },
+   "consequence": null,
+   "knockdown": "sweep",
+   "pass": true,
+   "on_frame": true,
+   "test": "att spider_man: sg vs thr1",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "spider_man",
+   "assist": "psylocke",
+   "defender": "ryu",
+   "a": "thr4",
+   "d": "sg",
+   "tr": false,
+   "explorer": {
+    "side": "M",
+    "short": "thrown",
+    "title": "Thrown on frame 4",
+    "ev": {
+     "k": "thrR",
+     "at": 4
+    }
+   },
+   "events": [
+    [
+     4,
+     "def_thrown"
+    ],
+    [
+     51,
+     "def_dmg"
+    ],
+    [
+     51,
+     "def_hit"
+    ]
+   ],
+   "damage": {
+    "ryu": 16,
+    "spider_man": 0,
+    "psylocke": 0
+   },
+   "adv": 25,
+   "free": {
+    "last_contact": 51,
+    "defender": 94,
+    "attacker": 69,
+    "ryu": 94,
+    "spider_man": 69
+   },
+   "consequence": null,
+   "knockdown": "sweep",
+   "pass": true,
+   "on_frame": true,
+   "test": "att spider_man: sg vs thr4",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "spider_man",
+   "assist": "psylocke",
+   "defender": "ryu",
+   "a": "bait",
+   "d": "srk",
+   "tr": false,
+   "explorer": {
+    "side": "N",
+    "short": "—",
+    "title": "Nothing happens",
+    "ev": {
+     "k": "none"
+    }
+   },
+   "events": [],
+   "damage": {
+    "ryu": 0,
+    "spider_man": 0,
+    "psylocke": 0
+   },
+   "adv": null,
+   "free": null,
+   "consequence": null,
+   "knockdown": "sweep",
+   "pass": true,
+   "on_frame": null,
+   "test": "att spider_man: srk vs bait",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "spider_man",
+   "assist": "psylocke",
+   "defender": "ryu",
+   "a": "late",
+   "d": "srk",
+   "tr": false,
+   "explorer": {
+    "side": "M",
+    "short": "hit",
+    "title": "No reversal: the low hits",
+    "ev": {
+     "k": "hitR",
+     "at": 9,
+     "how": "cr",
+     "by": "att"
+    }
+   },
+   "events": [
+    [
+     9,
+     "def_dmg"
+    ],
+    [
+     9,
+     "def_hit"
+    ],
+    [
+     9,
+     "def_stun"
+    ]
+   ],
+   "damage": {
+    "ryu": 3,
+    "spider_man": 0,
+    "psylocke": 0
+   },
+   "adv": 0,
+   "free": {
+    "last_contact": 9,
+    "defender": 31,
+    "attacker": 31,
+    "ryu": 31,
+    "spider_man": 31
+   },
+   "consequence": null,
+   "knockdown": "sweep",
+   "pass": true,
+   "on_frame": true,
+   "test": "att spider_man: srk vs late",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "spider_man",
+   "assist": "psylocke",
+   "defender": "ryu",
+   "a": "meaty",
+   "d": "srk",
+   "tr": false,
+   "explorer": {
+    "side": "M",
+    "short": "hit",
+    "title": "No reversal: the low hits",
+    "ev": {
+     "k": "hitR",
+     "at": 1,
+     "how": "cr",
+     "by": "att"
+    }
+   },
+   "events": [
+    [
+     1,
+     "def_dmg"
+    ],
+    [
+     1,
+     "def_hit"
+    ],
+    [
+     1,
+     "def_stun"
+    ]
+   ],
+   "damage": {
+    "ryu": 3,
+    "spider_man": 0,
+    "psylocke": 0
+   },
+   "adv": 0,
+   "free": {
+    "last_contact": 1,
+    "defender": 23,
+    "attacker": 23,
+    "ryu": 23,
+    "spider_man": 23
+   },
+   "consequence": null,
+   "knockdown": "sweep",
+   "pass": true,
+   "on_frame": true,
+   "test": "att spider_man: srk vs meaty",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "spider_man",
+   "assist": "psylocke",
+   "defender": "ryu",
+   "a": "psy",
+   "d": "srk",
+   "tr": false,
+   "explorer": {
+    "side": "M",
+    "short": "hit",
+    "title": "No reversal: the blade hits",
+    "ev": {
+     "k": "hitR",
+     "at": 2,
+     "how": "cr",
+     "by": "psy"
+    }
+   },
+   "events": [
+    [
+     2,
+     "def_dmg"
+    ],
+    [
+     2,
+     "def_hit"
+    ],
+    [
+     2,
+     "def_stun"
+    ]
+   ],
+   "damage": {
+    "ryu": 14,
+    "spider_man": 0,
+    "psylocke": 0
+   },
+   "adv": null,
+   "free": {
+    "last_contact": 9,
+    "defender": null,
+    "attacker": 10,
+    "ryu": null,
+    "spider_man": 10
+   },
+   "consequence": null,
+   "knockdown": "sweep",
+   "pass": true,
+   "on_frame": true,
+   "test": "att spider_man: srk vs psy",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "spider_man",
+   "assist": "psylocke",
+   "defender": "ryu",
+   "a": "shk",
+   "d": "srk",
+   "tr": false,
+   "explorer": {
+    "side": "M",
+    "short": "hit",
+    "title": "No reversal: the s.HK hits",
+    "ev": {
+     "k": "hitR",
+     "at": 1,
+     "how": "cr",
+     "by": "att",
+     "why": "measured: ryu is free 4 frames first after the last contact (frame 1: ryu free on 38, spider_man on 42)"
+    }
+   },
+   "events": [
+    [
+     1,
+     "def_dmg"
+    ],
+    [
+     1,
+     "def_hit"
+    ],
+    [
+     1,
+     "def_stun"
+    ]
+   ],
+   "damage": {
+    "ryu": 12,
+    "spider_man": 0,
+    "psylocke": 0
+   },
+   "adv": -4,
+   "free": {
+    "last_contact": 1,
+    "defender": 38,
+    "attacker": 42,
+    "ryu": 38,
+    "spider_man": 42
+   },
+   "consequence": null,
+   "knockdown": "sweep",
+   "pass": true,
+   "on_frame": true,
+   "test": "att spider_man: srk vs shk",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "spider_man",
+   "assist": "psylocke",
+   "defender": "ryu",
+   "a": "slp",
+   "d": "srk",
+   "tr": false,
+   "explorer": {
+    "side": "M",
+    "short": "hit",
+    "title": "No reversal: the s.LP hits",
+    "ev": {
+     "k": "hitR",
+     "at": 1,
+     "how": "cr",
+     "by": "att",
+     "why": "measured: ryu is free 1 frames first after the last contact (frame 1: ryu free on 23, spider_man on 24)"
+    }
+   },
+   "events": [
+    [
+     1,
+     "def_dmg"
+    ],
+    [
+     1,
+     "def_hit"
+    ],
+    [
+     1,
+     "def_stun"
+    ]
+   ],
+   "damage": {
+    "ryu": 3,
+    "spider_man": 0,
+    "psylocke": 0
+   },
+   "adv": -1,
+   "free": {
+    "last_contact": 1,
+    "defender": 23,
+    "attacker": 24,
+    "ryu": 23,
+    "spider_man": 24
+   },
+   "consequence": null,
+   "knockdown": "sweep",
+   "pass": true,
+   "on_frame": true,
+   "test": "att spider_man: srk vs slp",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "spider_man",
+   "assist": "psylocke",
+   "defender": "ryu",
+   "a": "thr1",
+   "d": "srk",
+   "tr": false,
+   "explorer": {
+    "side": "M",
+    "short": "hit",
+    "title": "No reversal: the s.HP hits",
+    "ev": {
+     "k": "hitR",
+     "at": 9,
+     "how": "cr",
+     "by": "att",
+     "why": "measured: ryu is free 13 frames first after the last contact (frame 9: ryu free on 45, spider_man on 58)"
+    }
+   },
+   "events": [
+    [
+     9,
+     "def_dmg"
+    ],
+    [
+     9,
+     "def_hit"
+    ],
+    [
+     9,
+     "def_stun"
+    ],
+    [
+     36,
+     "def_airborne"
+    ]
+   ],
+   "damage": {
+    "ryu": 12,
+    "spider_man": 0,
+    "psylocke": 0
+   },
+   "adv": -13,
+   "free": {
+    "last_contact": 9,
+    "defender": 45,
+    "attacker": 58,
+    "ryu": 45,
+    "spider_man": 58
+   },
+   "consequence": null,
+   "knockdown": "sweep",
+   "pass": true,
+   "on_frame": true,
+   "test": "att spider_man: srk vs thr1",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "spider_man",
+   "assist": "psylocke",
+   "defender": "ryu",
+   "a": "thr4",
+   "d": "srk",
+   "tr": false,
+   "explorer": {
+    "side": "M",
+    "short": "thrown",
+    "title": "No reversal: thrown on frame 4",
+    "ev": {
+     "k": "thrR",
+     "at": 4
+    }
+   },
+   "events": [
+    [
+     4,
+     "def_thrown"
+    ],
+    [
+     51,
+     "def_dmg"
+    ],
+    [
+     51,
+     "def_hit"
+    ]
+   ],
+   "damage": {
+    "ryu": 16,
+    "spider_man": 0,
+    "psylocke": 0
+   },
+   "adv": 25,
+   "free": {
+    "last_contact": 51,
+    "defender": 94,
+    "attacker": 69,
+    "ryu": 94,
+    "spider_man": 69
+   },
+   "consequence": null,
+   "knockdown": "sweep",
+   "pass": true,
+   "on_frame": true,
+   "test": "att spider_man: srk vs thr4",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "spider_man",
+   "assist": "psylocke",
+   "defender": "ryu",
+   "a": "bait",
+   "d": "tech",
+   "tr": false,
+   "explorer": {
+    "side": "M",
+    "short": "punished",
+    "title": "→+s.HP blocked: Ryu -13; the cr.LK reaches his recovery",
+    "ev": {
+     "k": "punish",
+     "at": 48,
+     "blocked": 27,
+     "why": "measured: spider_man is free first and punishes: none fitted: the quickest, mashed hits on frame 74 for 3"
+    }
+   },
+   "events": [
+    [
+     5,
+     "def_attacks"
+    ],
+    [
+     27,
+     "att_block"
+    ],
+    [
+     74,
+     "def_dmg"
+    ],
+    [
+     74,
+     "def_hit"
+    ],
+    [
+     74,
+     "def_stun"
+    ]
+   ],
+   "damage": {
+    "ryu": 3,
+    "spider_man": 0,
+    "psylocke": 0
+   },
+   "adv": -13,
+   "free": {
+    "last_contact": 74,
+    "defender": 96,
+    "attacker": 109,
+    "ryu": 96,
+    "spider_man": 109
+   },
+   "adv_first": null,
+   "free_first": {
+    "last_contact": 27,
+    "defender": null,
+    "attacker": 71,
+    "hit_by_follow_up": 74,
+    "ryu": null,
+    "spider_man": 71
+   },
+   "adv_first_after": "the first exchange",
+   "adv_after": "the follow-up",
+   "adv_first_why": "the follow-up hit on frame 74, before ryu was free",
+   "consequence": {
+    "gainer": "spider_man",
+    "from": 31,
+    "hit": 74,
+    "damage": 3,
+    "move": "none fitted: the quickest, mashed",
+    "probe": true,
+    "why_not": null,
+    "tried": [
+     "cr.LK",
+     "cr.LK (walked in)",
+     "s.LP",
+     "s.LP (walked in)",
+     "cr.LP",
+     "cr.LP (walked in)",
+     "s.HP",
+     "s.HP (walked in)",
+     "s.HK",
+     "s.HK (walked in)",
+     "cr.HP",
+     "cr.HP (walked in)"
+    ],
+    "by": 51
+   },
+   "knockdown": "sweep",
+   "pass": true,
+   "on_frame": null,
+   "test": "att spider_man: tech vs bait",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "spider_man",
+   "assist": "psylocke",
+   "defender": "ryu",
+   "a": "late",
+   "d": "tech",
+   "tr": false,
+   "explorer": {
+    "side": "R",
+    "short": "throws",
+    "title": "Spider-Man stands inside Ryu's throw reach: thrown on frame 5",
+    "ev": {
+     "k": "thrM",
+     "at": 5
+    }
+   },
+   "events": [
+    [
+     5,
+     "att_thrown"
+    ],
+    [
+     37,
+     "att_hit"
+    ]
+   ],
+   "damage": {
+    "ryu": 0,
+    "spider_man": 20,
+    "psylocke": 0
+   },
+   "adv": -14,
+   "free": {
+    "last_contact": 37,
+    "defender": 65,
+    "attacker": 79,
+    "ryu": 65,
+    "spider_man": 79
+   },
+   "consequence": null,
+   "knockdown": "sweep",
+   "pass": true,
+   "on_frame": true,
+   "test": "att spider_man: tech vs late",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "spider_man",
+   "assist": "psylocke",
+   "defender": "ryu",
+   "a": "meaty",
+   "d": "tech",
+   "tr": false,
+   "explorer": {
+    "side": "M",
+    "short": "hit",
+    "title": "Holding → is no guard",
+    "ev": {
+     "k": "hitR",
+     "at": 1,
+     "how": "lo",
+     "by": "att"
+    }
+   },
+   "events": [
+    [
+     1,
+     "def_dmg"
+    ],
+    [
+     1,
+     "def_hit"
+    ],
+    [
+     1,
+     "def_stun"
+    ]
+   ],
+   "events_after": [
+    [
+     25,
+     "def_attacks"
+    ],
+    [
+     47,
+     "att_block"
+    ]
+   ],
+   "damage": {
+    "ryu": 3,
+    "spider_man": 0,
+    "psylocke": 0
+   },
+   "adv": 0,
+   "free": {
+    "last_contact": 1,
+    "defender": 23,
+    "attacker": 23,
+    "ryu": 23,
+    "spider_man": 23
+   },
+   "consequence": null,
+   "knockdown": "sweep",
+   "pass": true,
+   "on_frame": true,
+   "test": "att spider_man: tech vs meaty",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "spider_man",
+   "assist": "psylocke",
+   "defender": "ryu",
+   "a": "psy",
+   "d": "tech",
+   "tr": false,
+   "explorer": {
+    "side": "M",
+    "short": "hit",
+    "title": "Holding → is no guard",
+    "ev": {
+     "k": "hitR",
+     "at": 2,
+     "how": "hi",
+     "by": "psy"
+    }
+   },
+   "events": [
+    [
+     2,
+     "def_dmg"
+    ],
+    [
+     2,
+     "def_hit"
+    ],
+    [
+     2,
+     "def_stun"
+    ]
+   ],
+   "damage": {
+    "ryu": 14,
+    "spider_man": 0,
+    "psylocke": 0
+   },
+   "adv": null,
+   "free": {
+    "last_contact": 9,
+    "defender": null,
+    "attacker": 10,
+    "ryu": null,
+    "spider_man": 10
+   },
+   "consequence": null,
+   "knockdown": "sweep",
+   "pass": true,
+   "on_frame": true,
+   "test": "att spider_man: tech vs psy",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "spider_man",
+   "assist": "psylocke",
+   "defender": "ryu",
+   "a": "shk",
+   "d": "tech",
+   "tr": false,
+   "explorer": {
+    "side": "M",
+    "short": "hit",
+    "title": "Holding → is no guard",
+    "ev": {
+     "k": "hitR",
+     "at": 1,
+     "how": "hi",
+     "by": "att",
+     "why": "measured: ryu is free 4 frames first after the last contact (frame 1: ryu free on 38, spider_man on 42)"
+    }
+   },
+   "events": [
+    [
+     1,
+     "def_dmg"
+    ],
+    [
+     1,
+     "def_hit"
+    ],
+    [
+     1,
+     "def_stun"
+    ]
+   ],
+   "damage": {
+    "ryu": 12,
+    "spider_man": 0,
+    "psylocke": 0
+   },
+   "adv": -4,
+   "free": {
+    "last_contact": 1,
+    "defender": 38,
+    "attacker": 42,
+    "ryu": 38,
+    "spider_man": 42
+   },
+   "consequence": null,
+   "knockdown": "sweep",
+   "pass": true,
+   "on_frame": true,
+   "test": "att spider_man: tech vs shk",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "spider_man",
+   "assist": "psylocke",
+   "defender": "ryu",
+   "a": "slp",
+   "d": "tech",
+   "tr": false,
+   "explorer": {
+    "side": "M",
+    "short": "hit",
+    "title": "Holding → is no guard",
+    "ev": {
+     "k": "hitR",
+     "at": 1,
+     "how": "hi",
+     "by": "att",
+     "why": "measured: ryu is free 1 frames first after the last contact (frame 1: ryu free on 23, spider_man on 24)"
+    }
+   },
+   "events": [
+    [
+     1,
+     "def_dmg"
+    ],
+    [
+     1,
+     "def_hit"
+    ],
+    [
+     1,
+     "def_stun"
+    ]
+   ],
+   "events_after": [
+    [
+     25,
+     "def_attacks"
+    ],
+    [
+     47,
+     "att_block"
+    ]
+   ],
+   "damage": {
+    "ryu": 3,
+    "spider_man": 0,
+    "psylocke": 0
+   },
+   "adv": -1,
+   "free": {
+    "last_contact": 1,
+    "defender": 23,
+    "attacker": 24,
+    "ryu": 23,
+    "spider_man": 24
+   },
+   "consequence": null,
+   "knockdown": "sweep",
+   "pass": true,
+   "on_frame": true,
+   "test": "att spider_man: tech vs slp",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "spider_man",
+   "assist": "psylocke",
+   "defender": "ryu",
+   "a": "thr1",
+   "d": "tech",
+   "tr": false,
+   "explorer": {
+    "side": "R",
+    "short": "throws",
+    "title": "Ryu's throw beats the s.HP",
+    "ev": {
+     "k": "thrM",
+     "at": 5
+    }
+   },
+   "events": [
+    [
+     5,
+     "att_thrown"
+    ],
+    [
+     37,
+     "att_hit"
+    ]
+   ],
+   "damage": {
+    "ryu": 0,
+    "spider_man": 20,
+    "psylocke": 0
+   },
+   "adv": -14,
+   "free": {
+    "last_contact": 37,
+    "defender": 65,
+    "attacker": 79,
+    "ryu": 65,
+    "spider_man": 79
+   },
+   "consequence": null,
+   "knockdown": "sweep",
+   "pass": true,
+   "on_frame": true,
+   "test": "att spider_man: tech vs thr1",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "spider_man",
+   "assist": "psylocke",
+   "defender": "ryu",
+   "a": "thr4",
+   "d": "tech",
+   "tr": false,
+   "explorer": {
+    "side": "N",
+    "short": "tech",
+    "title": "Throw broken: both knocked apart",
+    "ev": {
+     "k": "tech",
+     "at": 27,
+     "grab": 4,
+     "why": "measured: spider_man is free 9 frames first after the last contact (frame 4: ryu free on 36, spider_man on 27)"
+    }
+   },
+   "events": [
+    [
+     4,
+     "def_thrown"
+    ],
+    [
+     27,
+     "def_airborne"
+    ],
+    [
+     27,
+     "tech"
+    ]
+   ],
+   "damage": {
+    "ryu": 0,
+    "spider_man": 0,
+    "psylocke": 0
+   },
+   "adv": 9,
+   "free": {
+    "last_contact": 4,
+    "defender": 36,
+    "attacker": 27,
+    "ryu": 36,
+    "spider_man": 27
+   },
+   "consequence": null,
+   "knockdown": "sweep",
+   "pass": true,
+   "on_frame": true,
+   "test": "att spider_man: tech vs thr4",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "spider_man",
+   "assist": "psylocke",
+   "defender": "ryu",
+   "a": "bait",
+   "d": "ub",
+   "tr": false,
+   "explorer": {
+    "side": "N",
+    "short": "—",
+    "title": "Ryu jumps out; neutral",
+    "ev": {
+     "k": "esc"
+    }
+   },
+   "events": [
+    [
+     4,
+     "def_airborne"
+    ]
+   ],
+   "damage": {
+    "ryu": 0,
+    "spider_man": 0,
+    "psylocke": 0
+   },
+   "adv": null,
+   "free": null,
+   "consequence": null,
+   "knockdown": "sweep",
+   "pass": true,
+   "on_frame": null,
+   "test": "att spider_man: ub vs bait",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "spider_man",
+   "assist": "psylocke",
+   "defender": "ryu",
+   "a": "late",
+   "d": "ub",
+   "tr": false,
+   "explorer": {
+    "side": "N",
+    "short": "escapes",
+    "title": "The cr.LK passes under the jump",
+    "ev": {
+     "k": "esc"
+    }
+   },
+   "events": [
+    [
+     4,
+     "def_airborne"
+    ]
+   ],
+   "damage": {
+    "ryu": 0,
+    "spider_man": 0,
+    "psylocke": 0
+   },
+   "adv": null,
+   "free": null,
+   "consequence": null,
+   "knockdown": "sweep",
+   "pass": true,
+   "on_frame": null,
+   "test": "att spider_man: ub vs late",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "spider_man",
+   "assist": "psylocke",
+   "defender": "ryu",
+   "a": "meaty",
+   "d": "ub",
+   "tr": false,
+   "explorer": {
+    "side": "M",
+    "short": "hit",
+    "title": "Guards standing: the low hits",
+    "ev": {
+     "k": "hitR",
+     "at": 1,
+     "how": "lo",
+     "by": "att"
+    }
+   },
+   "events": [
+    [
+     1,
+     "def_dmg"
+    ],
+    [
+     1,
+     "def_hit"
+    ],
+    [
+     1,
+     "def_stun"
+    ],
+    [
+     26,
+     "def_airborne"
+    ]
+   ],
+   "damage": {
+    "ryu": 3,
+    "spider_man": 0,
+    "psylocke": 0
+   },
+   "adv": 3,
+   "free": {
+    "last_contact": 1,
+    "defender": 26,
+    "attacker": 23,
+    "ryu": 26,
+    "spider_man": 23
+   },
+   "consequence": null,
+   "knockdown": "sweep",
+   "pass": true,
+   "on_frame": true,
+   "test": "att spider_man: ub vs meaty",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "spider_man",
+   "assist": "psylocke",
+   "defender": "ryu",
+   "a": "psy",
+   "d": "ub",
+   "tr": false,
+   "explorer": {
+    "side": "N",
+    "short": "blocked",
+    "title": "Blocks the assist; Spider-Man dashes in low",
+    "ev": {
+     "k": "blk",
+     "at": 2,
+     "from": 2,
+     "crouch": false,
+     "by": "psy",
+     "then": 31,
+     "why": "measured: spider_man is free 21 frames first (frame 3), but can't use it: tried cr.LK, cr.LK (walked in), s.LP, s.LP (walked in), cr.LP, cr.LP (walked in), s.HP, s.HP (walked in), s.HK, s.HK (walked in), cr.HP, cr.HP (walked in) from frame 3, due by frame None: cr.LK (walked in): missed"
+    }
+   },
+   "matrix": {
+    "side": "M",
+    "ev": {
+     "k": "blk",
+     "at": 2,
+     "from": 2,
+     "crouch": false,
+     "by": "psy",
+     "then": 31
+    }
+   },
+   "events": [
+    [
+     2,
+     "def_block"
+    ],
+    [
+     2,
+     "def_dmg"
+    ]
+   ],
+   "events_after": [
+    [
+     25,
+     "def_airborne"
+    ]
+   ],
+   "damage": {
+    "ryu": 1,
+    "spider_man": 0,
+    "psylocke": 0
+   },
+   "adv": 21,
+   "free": {
+    "last_contact": 2,
+    "defender": 24,
+    "attacker": 3,
+    "ryu": 24,
+    "spider_man": 3
+   },
+   "adv_first": 21,
+   "free_first": {
+    "last_contact": 2,
+    "defender": 24,
+    "attacker": 3,
+    "ryu": 24,
+    "spider_man": 3
+   },
+   "adv_first_after": "the first exchange",
+   "adv_after": "the follow-up",
+   "consequence": {
+    "gainer": "spider_man",
+    "from": 3,
+    "hit": null,
+    "damage": 0,
+    "move": "cr.LK (walked in)",
+    "probe": true,
+    "why_not": "cr.LK (walked in): missed",
+    "tried": [
+     "cr.LK",
+     "cr.LK (walked in)",
+     "s.LP",
+     "s.LP (walked in)",
+     "cr.LP",
+     "cr.LP (walked in)",
+     "s.HP",
+     "s.HP (walked in)",
+     "s.HK",
+     "s.HK (walked in)",
+     "cr.HP",
+     "cr.HP (walked in)"
+    ],
+    "by": null
+   },
+   "knockdown": "sweep",
+   "pass": true,
+   "on_frame": true,
+   "test": "att spider_man: ub vs psy",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "spider_man",
+   "assist": "psylocke",
+   "defender": "ryu",
+   "a": "shk",
+   "d": "ub",
+   "tr": false,
+   "explorer": {
+    "side": "N",
+    "short": "block",
+    "title": "Guards standing: blocks the s.HK, Spider-Man -10, out of reach",
+    "ev": {
+     "k": "blk",
+     "at": 1,
+     "from": -6,
+     "crouch": false,
+     "by": "att",
+     "why": "Ryu is ahead, but Spider-Man is about 217–255 units away: nothing of Ryu's reaches him before he is free, and a walk-up throw comes long after (measured with Magneto against Ryu)."
+    }
+   },
+   "events": [
+    [
+     1,
+     "def_block"
+    ],
+    [
+     32,
+     "def_airborne"
+    ]
+   ],
+   "damage": {
+    "ryu": 0,
+    "spider_man": 0,
+    "psylocke": 0
+   },
+   "adv": -11,
+   "free": {
+    "last_contact": 1,
+    "defender": 31,
+    "attacker": 42,
+    "ryu": 31,
+    "spider_man": 42
+   },
+   "consequence": null,
+   "knockdown": "sweep",
+   "pass": true,
+   "on_frame": true,
+   "test": "att spider_man: ub vs shk",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "spider_man",
+   "assist": "psylocke",
+   "defender": "ryu",
+   "a": "slp",
+   "d": "ub",
+   "tr": false,
+   "explorer": {
+    "side": "N",
+    "short": "block",
+    "title": "Guards standing: blocks the s.LP, Spider-Man -1",
+    "ev": {
+     "k": "blk",
+     "at": 1,
+     "from": -1,
+     "crouch": false,
+     "by": "att",
+     "why": "measured: ryu is free 2 frames first after the last contact (frame 1: ryu free on 22, spider_man on 24)"
+    }
+   },
+   "events": [
+    [
+     1,
+     "def_block"
+    ],
+    [
+     23,
+     "def_airborne"
+    ]
+   ],
+   "damage": {
+    "ryu": 0,
+    "spider_man": 0,
+    "psylocke": 0
+   },
+   "adv": -2,
+   "free": {
+    "last_contact": 1,
+    "defender": 22,
+    "attacker": 24,
+    "ryu": 22,
+    "spider_man": 24
+   },
+   "consequence": null,
+   "knockdown": "sweep",
+   "pass": true,
+   "on_frame": true,
+   "test": "att spider_man: ub vs slp",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "spider_man",
+   "assist": "psylocke",
+   "defender": "ryu",
+   "a": "thr1",
+   "d": "ub",
+   "tr": false,
+   "explorer": {
+    "side": "N",
+    "short": "block",
+    "title": "Jumps out of the guard; air-guards the normal",
+    "ev": {
+     "k": "blk",
+     "at": 9,
+     "from": 2,
+     "crouch": false,
+     "by": "att",
+     "why": "Ryu is ahead, but Spider-Man is about 217–255 units away: nothing of Ryu's reaches him before he is free, and a walk-up throw comes long after (measured with Magneto against Ryu)."
+    }
+   },
+   "events": [
+    [
+     7,
+     "def_airborne"
+    ],
+    [
+     9,
+     "def_block"
+    ]
+   ],
+   "damage": {
+    "ryu": 0,
+    "spider_man": 0,
+    "psylocke": 0
+   },
+   "adv": -24,
+   "free": {
+    "last_contact": 9,
+    "defender": 34,
+    "attacker": 58,
+    "ryu": 34,
+    "spider_man": 58
+   },
+   "consequence": null,
+   "knockdown": "sweep",
+   "pass": true,
+   "on_frame": true,
+   "test": "att spider_man: ub vs thr1",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "spider_man",
+   "assist": "psylocke",
+   "defender": "ryu",
+   "a": "thr4",
+   "d": "ub",
+   "tr": false,
+   "explorer": {
+    "side": "N",
+    "short": "whiffs",
+    "title": "Jumps clear of the throw; the s.HP misses",
+    "ev": {
+     "k": "none"
+    }
+   },
+   "events": [
+    [
+     4,
+     "def_airborne"
+    ]
+   ],
+   "damage": {
+    "ryu": 0,
+    "spider_man": 0,
+    "psylocke": 0
+   },
+   "adv": null,
+   "free": null,
+   "consequence": null,
+   "knockdown": "sweep",
+   "pass": true,
+   "on_frame": null,
+   "test": "att spider_man: ub vs thr4",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "spider_man",
+   "assist": "psylocke",
+   "defender": "ryu",
+   "a": "bait",
+   "d": "xg",
+   "tr": false,
+   "explorer": {
+    "side": "N",
+    "short": "—",
+    "title": "Nothing happens",
+    "ev": {
+     "k": "none"
+    }
+   },
+   "events": [],
+   "damage": {
+    "ryu": 0,
+    "spider_man": 0,
+    "psylocke": 0
+   },
+   "adv": null,
+   "free": null,
+   "consequence": null,
+   "knockdown": "sweep",
+   "pass": true,
+   "on_frame": null,
+   "test": "att spider_man: xg vs bait",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "spider_man",
+   "assist": "psylocke",
+   "defender": "ryu",
+   "a": "late",
+   "d": "xg",
+   "tr": false,
+   "explorer": {
+    "side": "M",
+    "short": "hit",
+    "title": "Holding toward Spider-Man is no guard",
+    "ev": {
+     "k": "hitR",
+     "at": 9,
+     "how": "lo",
+     "by": "att"
+    }
+   },
+   "events": [
+    [
+     9,
+     "def_dmg"
+    ],
+    [
+     9,
+     "def_hit"
+    ],
+    [
+     9,
+     "def_stun"
+    ]
+   ],
+   "damage": {
+    "ryu": 3,
+    "spider_man": 0,
+    "psylocke": 0
+   },
+   "adv": 0,
+   "free": {
+    "last_contact": 9,
+    "defender": 31,
+    "attacker": 31,
+    "ryu": 31,
+    "spider_man": 31
+   },
+   "consequence": null,
+   "knockdown": "sweep",
+   "pass": true,
+   "on_frame": true,
+   "test": "att spider_man: xg vs late",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "spider_man",
+   "assist": "psylocke",
+   "defender": "ryu",
+   "a": "meaty",
+   "d": "xg",
+   "tr": false,
+   "explorer": {
+    "side": "M",
+    "short": "hit",
+    "title": "Holding toward Spider-Man is no guard",
+    "ev": {
+     "k": "hitR",
+     "at": 1,
+     "how": "lo",
+     "by": "att"
+    }
+   },
+   "events": [
+    [
+     1,
+     "def_dmg"
+    ],
+    [
+     1,
+     "def_hit"
+    ],
+    [
+     1,
+     "def_stun"
+    ]
+   ],
+   "damage": {
+    "ryu": 3,
+    "spider_man": 0,
+    "psylocke": 0
+   },
+   "adv": 0,
+   "free": {
+    "last_contact": 1,
+    "defender": 23,
+    "attacker": 23,
+    "ryu": 23,
+    "spider_man": 23
+   },
+   "consequence": null,
+   "knockdown": "sweep",
+   "pass": true,
+   "on_frame": true,
+   "test": "att spider_man: xg vs meaty",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "spider_man",
+   "assist": "psylocke",
+   "defender": "ryu",
+   "a": "psy",
+   "d": "xg",
+   "tr": false,
+   "explorer": {
+    "side": "M",
+    "short": "hit",
+    "title": "Holding toward the assist is no guard",
+    "ev": {
+     "k": "hitR",
+     "at": 2,
+     "how": "hi",
+     "by": "psy"
+    }
+   },
+   "events": [
+    [
+     2,
+     "def_dmg"
+    ],
+    [
+     2,
+     "def_hit"
+    ],
+    [
+     2,
+     "def_stun"
+    ]
+   ],
+   "damage": {
+    "ryu": 14,
+    "spider_man": 0,
+    "psylocke": 0
+   },
+   "adv": null,
+   "free": {
+    "last_contact": 9,
+    "defender": null,
+    "attacker": 10,
+    "ryu": null,
+    "spider_man": 10
+   },
+   "consequence": null,
+   "knockdown": "sweep",
+   "pass": true,
+   "on_frame": true,
+   "test": "att spider_man: xg vs psy",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "spider_man",
+   "assist": "psylocke",
+   "defender": "ryu",
+   "a": "shk",
+   "d": "xg",
+   "tr": false,
+   "explorer": {
+    "side": "M",
+    "short": "hit",
+    "title": "Holding toward Spider-Man is no guard",
+    "ev": {
+     "k": "hitR",
+     "at": 1,
+     "how": "hi",
+     "by": "att",
+     "why": "measured: ryu is free 4 frames first after the last contact (frame 1: ryu free on 38, spider_man on 42)"
+    }
+   },
+   "events": [
+    [
+     1,
+     "def_dmg"
+    ],
+    [
+     1,
+     "def_hit"
+    ],
+    [
+     1,
+     "def_stun"
+    ]
+   ],
+   "damage": {
+    "ryu": 12,
+    "spider_man": 0,
+    "psylocke": 0
+   },
+   "adv": -4,
+   "free": {
+    "last_contact": 1,
+    "defender": 38,
+    "attacker": 42,
+    "ryu": 38,
+    "spider_man": 42
+   },
+   "consequence": null,
+   "knockdown": "sweep",
+   "pass": true,
+   "on_frame": true,
+   "test": "att spider_man: xg vs shk",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "spider_man",
+   "assist": "psylocke",
+   "defender": "ryu",
+   "a": "slp",
+   "d": "xg",
+   "tr": false,
+   "explorer": {
+    "side": "M",
+    "short": "hit",
+    "title": "Holding toward Spider-Man is no guard",
+    "ev": {
+     "k": "hitR",
+     "at": 1,
+     "how": "hi",
+     "by": "att",
+     "why": "measured: ryu is free 1 frames first after the last contact (frame 1: ryu free on 23, spider_man on 24)"
+    }
+   },
+   "events": [
+    [
+     1,
+     "def_dmg"
+    ],
+    [
+     1,
+     "def_hit"
+    ],
+    [
+     1,
+     "def_stun"
+    ]
+   ],
+   "damage": {
+    "ryu": 3,
+    "spider_man": 0,
+    "psylocke": 0
+   },
+   "adv": -1,
+   "free": {
+    "last_contact": 1,
+    "defender": 23,
+    "attacker": 24,
+    "ryu": 23,
+    "spider_man": 24
+   },
+   "consequence": null,
+   "knockdown": "sweep",
+   "pass": true,
+   "on_frame": true,
+   "test": "att spider_man: xg vs slp",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "spider_man",
+   "assist": "psylocke",
+   "defender": "ryu",
+   "a": "thr1",
+   "d": "xg",
+   "tr": false,
+   "explorer": {
+    "side": "M",
+    "short": "hit",
+    "title": "No throw yet: s.HP hits",
+    "ev": {
+     "k": "hitR",
+     "at": 9,
+     "how": "hi",
+     "by": "att",
+     "why": "measured: ryu is free 13 frames first after the last contact (frame 9: ryu free on 45, spider_man on 58)"
+    }
+   },
+   "events": [
+    [
+     9,
+     "def_dmg"
+    ],
+    [
+     9,
+     "def_hit"
+    ],
+    [
+     9,
+     "def_stun"
+    ],
+    [
+     36,
+     "def_airborne"
+    ]
+   ],
+   "damage": {
+    "ryu": 12,
+    "spider_man": 0,
+    "psylocke": 0
+   },
+   "adv": -13,
+   "free": {
+    "last_contact": 9,
+    "defender": 45,
+    "attacker": 58,
+    "ryu": 45,
+    "spider_man": 58
+   },
+   "consequence": null,
+   "knockdown": "sweep",
+   "pass": true,
+   "on_frame": true,
+   "test": "att spider_man: xg vs thr1",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "spider_man",
+   "assist": "psylocke",
+   "defender": "ryu",
+   "a": "thr4",
+   "d": "xg",
+   "tr": false,
+   "explorer": {
+    "side": "M",
+    "short": "thrown",
+    "title": "Thrown on frame 4",
+    "ev": {
+     "k": "thrR",
+     "at": 4
+    }
+   },
+   "events": [
+    [
+     4,
+     "def_thrown"
+    ],
+    [
+     51,
+     "def_dmg"
+    ],
+    [
+     51,
+     "def_hit"
+    ]
+   ],
+   "damage": {
+    "ryu": 16,
+    "spider_man": 0,
+    "psylocke": 0
+   },
+   "adv": 25,
+   "free": {
+    "last_contact": 51,
+    "defender": 94,
+    "attacker": 69,
+    "ryu": 94,
+    "spider_man": 69
+   },
+   "consequence": null,
+   "knockdown": "sweep",
+   "pass": true,
+   "on_frame": true,
+   "test": "att spider_man: xg vs thr4",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "spider_man",
+   "assist": "psylocke",
+   "defender": "ryu",
+   "a": "bait",
+   "d": "srk",
+   "tr": true,
+   "explorer": {
+    "side": "M",
+    "short": "punished",
+    "title": "Blocked: Ryu -18",
+    "ev": {
+     "k": "punish",
+     "at": 36,
+     "blocked": 4,
+     "why": "measured: spider_man is free first and punishes: cr.LP (walked in) hits on frame 55 for 9"
+    }
+   },
+   "events": [
+    [
+     1,
+     "def_attacks"
+    ],
+    [
+     4,
+     "att_block"
+    ],
+    [
+     19,
+     "def_airborne"
+    ],
+    [
+     55,
+     "def_dmg"
+    ],
+    [
+     55,
+     "def_hit"
+    ],
+    [
+     55,
+     "def_stun"
+    ]
+   ],
+   "damage": {
+    "ryu": 9,
+    "spider_man": 3,
+    "psylocke": 0
+   },
+   "adv": 3,
+   "free": {
+    "last_contact": 71,
+    "defender": 101,
+    "attacker": 98,
+    "ryu": 101,
+    "spider_man": 98
+   },
+   "adv_first": null,
+   "free_first": {
+    "last_contact": 4,
+    "defender": null,
+    "attacker": 32,
+    "hit_by_follow_up": 55,
+    "ryu": null,
+    "spider_man": 32
+   },
+   "adv_first_after": "the first exchange",
+   "adv_after": "the follow-up",
+   "adv_first_why": "the follow-up hit on frame 55, before ryu was free",
+   "consequence": {
+    "gainer": "spider_man",
+    "from": 8,
+    "hit": 55,
+    "damage": 9,
+    "move": "cr.LP (walked in)",
+    "probe": true,
+    "why_not": null,
+    "tried": [
+     "cr.LK",
+     "cr.LK (walked in)",
+     "s.LP",
+     "s.LP (walked in)",
+     "cr.LP",
+     "cr.LP (walked in)",
+     "s.HP",
+     "s.HP (walked in)",
+     "s.HK",
+     "s.HK (walked in)",
+     "cr.HP",
+     "cr.HP (walked in)"
+    ],
+    "by": 39
+   },
+   "knockdown": "sweep",
+   "pass": true,
+   "on_frame": null,
+   "test": "att spider_man: srk vs bait (True Reversals)",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "spider_man",
+   "assist": "psylocke",
+   "defender": "ryu",
+   "a": "late",
+   "d": "srk",
+   "tr": true,
+   "explorer": {
+    "side": "R",
+    "short": "reversal",
+    "title": "Shoryuken (L) goes through and hits",
+    "ev": {
+     "k": "hitM",
+     "at": 4,
+     "by": "rev"
+    }
+   },
+   "events": [
+    [
+     1,
+     "def_attacks"
+    ],
+    [
+     4,
+     "att_hit"
+    ],
+    [
+     19,
+     "def_airborne"
+    ]
+   ],
+   "damage": {
+    "ryu": 0,
+    "spider_man": 25,
+    "psylocke": 0
+   },
+   "adv": -1,
+   "free": {
+    "last_contact": 4,
+    "defender": 66,
+    "attacker": 67,
+    "ryu": 66,
+    "spider_man": 67
+   },
+   "consequence": null,
+   "knockdown": "sweep",
+   "pass": true,
+   "on_frame": true,
+   "test": "att spider_man: srk vs late (True Reversals)",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "spider_man",
+   "assist": "psylocke",
+   "defender": "ryu",
+   "a": "meaty",
+   "d": "srk",
+   "tr": true,
+   "explorer": {
+    "side": "R",
+    "short": "reversal",
+    "title": "Shoryuken (L) goes through and hits",
+    "ev": {
+     "k": "hitM",
+     "at": 4,
+     "by": "rev"
+    }
+   },
+   "events": [
+    [
+     1,
+     "def_attacks"
+    ],
+    [
+     4,
+     "att_hit"
+    ],
+    [
+     19,
+     "def_airborne"
+    ]
+   ],
+   "damage": {
+    "ryu": 0,
+    "spider_man": 25,
+    "psylocke": 0
+   },
+   "adv": -1,
+   "free": {
+    "last_contact": 4,
+    "defender": 66,
+    "attacker": 67,
+    "ryu": 66,
+    "spider_man": 67
+   },
+   "consequence": null,
+   "knockdown": "sweep",
+   "pass": true,
+   "on_frame": true,
+   "test": "att spider_man: srk vs meaty (True Reversals)",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "spider_man",
+   "assist": "psylocke",
+   "defender": "ryu",
+   "a": "psy",
+   "d": "srk",
+   "tr": true,
+   "explorer": {
+    "side": "R",
+    "short": "hits the assist",
+    "title": "Hits Psylocke; Spider-Man answers from afar",
+    "ev": {
+     "k": "hitPsy",
+     "at": 4,
+     "then": 36,
+     "why": "A trade in Ryu's favour: Psylocke loses far more than Ryu (measured with Magneto against Ryu: 23 against 4)."
+    }
+   },
+   "events": [
+    [
+     1,
+     "def_attacks"
+    ],
+    [
+     4,
+     "psy_hit"
+    ],
+    [
+     19,
+     "def_airborne"
+    ]
+   ],
+   "damage": {
+    "ryu": 0,
+    "spider_man": 0,
+    "psylocke": 23
+   },
+   "adv": 61,
+   "free": {
+    "last_contact": 4,
+    "defender": 66,
+    "attacker": 5,
+    "ryu": 66,
+    "spider_man": 5
+   },
+   "consequence": null,
+   "knockdown": "sweep",
+   "pass": true,
+   "on_frame": true,
+   "test": "att spider_man: srk vs psy (True Reversals)",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "spider_man",
+   "assist": "psylocke",
+   "defender": "ryu",
+   "a": "shk",
+   "d": "srk",
+   "tr": true,
+   "explorer": {
+    "side": "R",
+    "short": "reversal",
+    "title": "Shoryuken (L) goes through and hits",
+    "ev": {
+     "k": "hitM",
+     "at": 4,
+     "by": "rev"
+    }
+   },
+   "events": [
+    [
+     1,
+     "def_attacks"
+    ],
+    [
+     4,
+     "att_hit"
+    ],
+    [
+     19,
+     "def_airborne"
+    ]
+   ],
+   "damage": {
+    "ryu": 0,
+    "spider_man": 25,
+    "psylocke": 0
+   },
+   "adv": -1,
+   "free": {
+    "last_contact": 4,
+    "defender": 66,
+    "attacker": 67,
+    "ryu": 66,
+    "spider_man": 67
+   },
+   "consequence": null,
+   "knockdown": "sweep",
+   "pass": true,
+   "on_frame": true,
+   "test": "att spider_man: srk vs shk (True Reversals)",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "spider_man",
+   "assist": "psylocke",
+   "defender": "ryu",
+   "a": "slp",
+   "d": "srk",
+   "tr": true,
+   "explorer": {
+    "side": "R",
+    "short": "reversal",
+    "title": "Shoryuken (L) goes through and hits",
+    "ev": {
+     "k": "hitM",
+     "at": 4,
+     "by": "rev"
+    }
+   },
+   "events": [
+    [
+     1,
+     "def_attacks"
+    ],
+    [
+     4,
+     "att_hit"
+    ],
+    [
+     19,
+     "def_airborne"
+    ]
+   ],
+   "damage": {
+    "ryu": 0,
+    "spider_man": 25,
+    "psylocke": 0
+   },
+   "adv": -1,
+   "free": {
+    "last_contact": 4,
+    "defender": 66,
+    "attacker": 67,
+    "ryu": 66,
+    "spider_man": 67
+   },
+   "consequence": null,
+   "knockdown": "sweep",
+   "pass": true,
+   "on_frame": true,
+   "test": "att spider_man: srk vs slp (True Reversals)",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "spider_man",
+   "assist": "psylocke",
+   "defender": "ryu",
+   "a": "thr1",
+   "d": "srk",
+   "tr": true,
+   "explorer": {
+    "side": "R",
+    "short": "reversal",
+    "title": "Shoryuken (L) goes through and hits",
+    "ev": {
+     "k": "hitM",
+     "at": 4,
+     "by": "rev"
+    }
+   },
+   "events": [
+    [
+     1,
+     "def_attacks"
+    ],
+    [
+     4,
+     "att_hit"
+    ],
+    [
+     19,
+     "def_airborne"
+    ]
+   ],
+   "damage": {
+    "ryu": 0,
+    "spider_man": 25,
+    "psylocke": 0
+   },
+   "adv": -1,
+   "free": {
+    "last_contact": 4,
+    "defender": 66,
+    "attacker": 67,
+    "ryu": 66,
+    "spider_man": 67
+   },
+   "consequence": null,
+   "knockdown": "sweep",
+   "pass": true,
+   "on_frame": true,
+   "test": "att spider_man: srk vs thr1 (True Reversals)",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "spider_man",
+   "assist": "psylocke",
+   "defender": "ryu",
+   "a": "thr4",
+   "d": "srk",
+   "tr": true,
+   "explorer": {
+    "side": "R",
+    "short": "reversal",
+    "title": "Shoryuken (L) can't be thrown",
+    "ev": {
+     "k": "hitM",
+     "at": 4,
+     "by": "rev"
+    }
+   },
+   "events": [
+    [
+     1,
+     "def_attacks"
+    ],
+    [
+     4,
+     "att_hit"
+    ],
+    [
+     19,
+     "def_airborne"
+    ]
+   ],
+   "damage": {
+    "ryu": 0,
+    "spider_man": 25,
+    "psylocke": 0
+   },
+   "adv": -1,
+   "free": {
+    "last_contact": 4,
+    "defender": 66,
+    "attacker": 67,
+    "ryu": 66,
+    "spider_man": 67
+   },
+   "consequence": null,
+   "knockdown": "sweep",
+   "pass": true,
+   "on_frame": true,
+   "test": "att spider_man: srk vs thr4 (True Reversals)",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  }
+ ]
+}

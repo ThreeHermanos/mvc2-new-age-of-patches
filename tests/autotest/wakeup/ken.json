@@ -1,0 +1,6274 @@
+{
+ "note": "Made by tests/autotest/wakeup_all.ts from web/src/design/allchars.ts and the disc data. Do not edit by hand.",
+ "character": {
+  "id": 39,
+  "name": "Ken",
+  "slug": "ken",
+  "moves": {
+   "low": {
+    "name": "cr.LK",
+    "anim": [
+     [
+      10,
+      0
+     ]
+    ],
+    "startup": 5,
+    "active": 2,
+    "total": 14,
+    "inv": 0,
+    "guard": "low",
+    "level": 1,
+    "down": 0,
+    "input": {
+     "stick": 2,
+     "btns": [
+      "LK"
+     ]
+    },
+    "reach": 75,
+    "height": [
+     -2,
+     8
+    ]
+   },
+   "sLP": {
+    "name": "s.LP",
+    "anim": [
+     [
+      7,
+      0
+     ]
+    ],
+    "startup": 4,
+    "active": 3,
+    "total": 14,
+    "inv": 0,
+    "guard": "mid",
+    "level": 1,
+    "down": 0,
+    "input": {
+     "stick": 5,
+     "btns": [
+      "LP"
+     ]
+    },
+    "reach": 71,
+    "height": [
+     66,
+     78
+    ]
+   },
+   "sHK": {
+    "name": "s.HK",
+    "anim": [
+     [
+      8,
+      2
+     ]
+    ],
+    "startup": 14,
+    "active": 4,
+    "total": 41,
+    "inv": 0,
+    "guard": "mid",
+    "level": 3,
+    "down": 0,
+    "input": {
+     "stick": 5,
+     "btns": [
+      "HK"
+     ]
+    },
+    "reach": 114,
+    "height": [
+     39,
+     63
+    ]
+   },
+   "sHP": {
+    "name": "s.HP",
+    "anim": [
+     [
+      7,
+      2
+     ]
+    ],
+    "startup": 9,
+    "active": 3,
+    "total": 27,
+    "inv": 0,
+    "guard": "mid",
+    "level": 3,
+    "down": 0,
+    "input": {
+     "stick": 5,
+     "btns": [
+      "HP"
+     ]
+    },
+    "reach": 83,
+    "height": [
+     55,
+     77
+    ]
+   },
+   "jLK": {
+    "name": "j.LK",
+    "anim": [
+     [
+      20,
+      1
+     ]
+    ],
+    "startup": 4,
+    "active": 10,
+    "total": 17,
+    "inv": 0,
+    "guard": "overhead",
+    "level": 2,
+    "down": 0,
+    "input": {
+     "stick": 5,
+     "btns": [
+      "LK"
+     ]
+    },
+    "reach": 39,
+    "height": [
+     31,
+     55
+    ]
+   },
+   "jHK": {
+    "name": "j.HK",
+    "anim": [
+     [
+      20,
+      3
+     ]
+    ],
+    "startup": 8,
+    "active": 6,
+    "total": 27,
+    "inv": 0,
+    "guard": "overhead",
+    "level": 2,
+    "down": 0,
+    "input": {
+     "stick": 5,
+     "btns": [
+      "HK"
+     ]
+    },
+    "reach": 75,
+    "height": [
+     28,
+     50
+    ]
+   },
+   "crLP": {
+    "name": "cr.LP",
+    "anim": [
+     [
+      9,
+      0
+     ]
+    ],
+    "startup": 4,
+    "active": 3,
+    "total": 15,
+    "inv": 0,
+    "guard": "mid",
+    "level": 1,
+    "down": 0,
+    "input": {
+     "stick": 2,
+     "btns": [
+      "LP"
+     ]
+    },
+    "reach": 68,
+    "height": [
+     34,
+     54
+    ]
+   },
+   "stepHP": {
+    "name": "s.HP",
+    "anim": [
+     [
+      7,
+      2
+     ]
+    ],
+    "startup": 9,
+    "active": 3,
+    "total": 27,
+    "inv": 0,
+    "guard": "mid",
+    "level": 3,
+    "down": 0,
+    "input": {
+     "stick": 5,
+     "btns": [
+      "HP"
+     ]
+    },
+    "reach": 83,
+    "height": [
+     55,
+     77
+    ]
+   },
+   "sweep": {
+    "name": "cr.HK",
+    "anim": [
+     [
+      10,
+      2
+     ]
+    ],
+    "startup": 10,
+    "active": 4,
+    "total": 46,
+    "inv": 0,
+    "guard": "low",
+    "level": 3,
+    "down": 9,
+    "input": {
+     "stick": 2,
+     "btns": [
+      "HK"
+     ]
+    },
+    "reach": 98,
+    "height": [
+     -2,
+     16
+    ]
+   },
+   "ovh": {
+    "name": "→+s.HK",
+    "anim": [
+     [
+      20,
+      0
+     ]
+    ],
+    "startup": 31,
+    "active": 8,
+    "total": 50,
+    "inv": 0,
+    "guard": "overhead",
+    "level": 2,
+    "down": 0,
+    "input": {
+     "stick": 6,
+     "btns": [
+      "HK"
+     ]
+    },
+    "reach": 110,
+    "height": [
+     45,
+     102
+    ]
+   },
+   "ioh": {
+    "name": "j.LK",
+    "anim": [
+     [
+      20,
+      1
+     ]
+    ],
+    "startup": 4,
+    "active": 10,
+    "total": 17,
+    "inv": 0,
+    "guard": "overhead",
+    "level": 2,
+    "down": 0,
+    "input": {
+     "stick": 5,
+     "btns": [
+      "LK"
+     ]
+    },
+    "reach": 39,
+    "height": 35,
+    "airFrame": 4
+   }
+  },
+  "reversal": {
+   "name": "Shouryuuken (H)",
+   "anim": [
+    [
+     21,
+     3
+    ]
+   ],
+   "startup": 3,
+   "active": 32,
+   "total": 61,
+   "inv": 34,
+   "guard": null,
+   "down": 0,
+   "input": "→↓↘ + P",
+   "reach": 61,
+   "height": [
+    20,
+    130
+   ],
+   "kind": "special"
+  },
+  "hurt": {
+   "stand": {
+    "lo": 0,
+    "hi": 94,
+    "front": 28
+   },
+   "crouch": {
+    "lo": -2,
+    "hi": 68,
+    "front": 32
+   },
+   "standGuard": {
+    "lo": 0,
+    "hi": 94,
+    "front": 28
+   },
+   "crouchGuard": {
+    "lo": -2,
+    "hi": 68,
+    "front": 32
+   },
+   "jumpStart": {
+    "lo": 30,
+    "hi": 90,
+    "front": 31
+   },
+   "catch": {
+    "lo": 0,
+    "hi": 88,
+    "front": 26
+   }
+  },
+  "throwReach": 35,
+  "throwBtn": "HP",
+  "walkBack": 5,
+  "preJump": 4,
+  "jumpTotal": 44,
+  "dashTotal": 44,
+  "getUp": 30,
+  "rollF": {
+   "total": 42,
+   "inv": 42
+  },
+  "airDash": null,
+  "gaps": [],
+  "knockdown": {
+   "free": 1,
+   "lies": true
+  }
+ },
+ "psyBlade": {
+  "name": "Psy-Blade",
+  "anim": [
+   [
+    21,
+    12
+   ]
+  ],
+  "startup": 4,
+  "active": 62,
+  "total": 65,
+  "inv": 3,
+  "guard": "mid",
+  "level": 2,
+  "down": 0,
+  "reach": 84,
+  "height": [
+   16,
+   147
+  ]
+ },
+ "asAttacker": {
+  "vs": "ryu",
+  "attacker": "ken",
+  "defender": "ryu",
+  "pair": {
+   "thrA": 48,
+   "thrReach": 62,
+   "touch": 48,
+   "thrD": 59,
+   "gLow": 63,
+   "gShk": 63,
+   "gSlp": 63,
+   "gOvh": 63,
+   "gIoh": 63,
+   "iohLow": 66.46875,
+   "cTop": 68,
+   "ioh": {
+    "s": true,
+    "c": false,
+    "j": true,
+    "cr": false
+   },
+   "ovh": {
+    "s": true,
+    "c": true,
+    "j": true,
+    "cr": true,
+    "ci": true
+   },
+   "low": {
+    "s": true,
+    "c": true,
+    "j": false,
+    "cr": true
+   },
+   "shk": {
+    "s": true,
+    "c": true,
+    "j": true,
+    "cr": true,
+    "ci": true
+   },
+   "slp": {
+    "s": true,
+    "c": true,
+    "j": true,
+    "cr": true,
+    "ci": true
+   },
+   "shp": {
+    "s": true,
+    "c": true,
+    "j": true,
+    "cr": true
+   },
+   "psy": {
+    "c": true,
+    "cr": true,
+    "j": true
+   }
+  },
+  "attacks": [
+   {
+    "id": "meaty",
+    "name": "Meaty cr.LK",
+    "short": "cr.LK"
+   },
+   {
+    "id": "shk",
+    "name": "Meaty s.HK",
+    "short": "s.HK"
+   },
+   {
+    "id": "slp",
+    "name": "Meaty s.LP",
+    "short": "s.LP"
+   },
+   {
+    "id": "thr4",
+    "name": "Throw on frame 4, the first one",
+    "short": "Throw f4"
+   },
+   {
+    "id": "bait",
+    "name": "Wait and block",
+    "short": "Bait"
+   },
+   {
+    "id": "psy",
+    "name": "Psylocke α assist alone",
+    "short": "Assist"
+   },
+   {
+    "id": "late",
+    "name": "Mistimed meaty: cr.LK pressed on frame 5",
+    "short": "Late f5",
+    "bad": true
+   },
+   {
+    "id": "thr1",
+    "name": "Throw on frame 1 (comes out as s.HP)",
+    "short": "Throw f1",
+    "bad": true
+   }
+  ],
+  "lacks": [
+   {
+    "id": "ovh",
+    "name": "Meaty overhead: →+s.HK",
+    "why": "n/a after a sweep: Ken is free on frame -27 after his cr.HK against Ryu (measured), and this setup's first input is on frame -29"
+   },
+   {
+    "id": "ioh",
+    "name": "Instant overhead: j.LK on the way up",
+    "why": "j.LK comes out 4 frames into the jump, its hit box 66 dots up: above Ryu's crouching guard (top 68)"
+   },
+   {
+    "id": "tjf",
+    "name": "Tri-jump j.LK, in front",
+    "why": "n/a after a sweep: Ken is free on frame -27 after his cr.HK against Ryu (measured), and this setup's first input is on frame -40"
+   },
+   {
+    "id": "tjx",
+    "name": "Tri-jump j.HK, cross-up",
+    "why": "n/a after a sweep: Ken is free on frame -27 after his cr.HK against Ryu (measured), and this setup's first input is on frame -40"
+   },
+   {
+    "id": "dashpsy",
+    "name": "Dash, assist, jump over",
+    "why": "a cross-up: the explorer only draws it for the 8-way air dashers, and which plain jumps cross up isn't in the data"
+   },
+   {
+    "id": "tje",
+    "name": "Empty tri-jump, cr.LK on landing",
+    "why": "n/a after a sweep: Ken is free on frame -27 after his cr.HK against Ryu (measured), and this setup's first input is on frame -40"
+   }
+  ],
+  "defences": [
+   {
+    "id": "sg",
+    "name": "Hold ← (stand guard)",
+    "short": "← guard"
+   },
+   {
+    "id": "cg",
+    "name": "Hold ↙ (crouch guard)",
+    "short": "↙ guard"
+   },
+   {
+    "id": "xg",
+    "name": "Hold → (guard the cross-up)",
+    "short": "→ guard"
+   },
+   {
+    "id": "ub",
+    "name": "Hold ↖ (guard or jump back)",
+    "short": "↖ OS"
+   },
+   {
+    "id": "nj",
+    "name": "Jump straight up",
+    "short": "↑ jump"
+   },
+   {
+    "id": "fj",
+    "name": "Jump forward",
+    "short": "↗ jump"
+   },
+   {
+    "id": "tech",
+    "name": "Hold →, mash HP (tech; else →+s.HP)",
+    "short": "→+HP"
+   },
+   {
+    "id": "pb",
+    "name": "Hold ↙, press LP+HP (push block)",
+    "short": "↙ PP"
+   },
+   {
+    "id": "srk",
+    "name": "Reversal: Shoryuken (L)",
+    "short": "Reversal"
+   },
+   {
+    "id": "mash",
+    "name": "Mash cr.LP",
+    "short": "Mash"
+   },
+   {
+    "id": "roll",
+    "name": "Roll (as he lands from the sweep)",
+    "short": "Roll"
+   }
+  ],
+  "dLacks": [],
+  "cells": [
+   {
+    "a": "meaty",
+    "d": "sg",
+    "tr": false,
+    "side": "M",
+    "short": "hit",
+    "title": "The low hits a standing guard",
+    "why": [
+     "A low (guard type 4) is only blocked crouching (guard_ck)."
+    ],
+    "ev": {
+     "k": "hitR",
+     "at": 1,
+     "how": "lo",
+     "by": "att"
+    },
+    "basis": "data",
+    "uses": [
+     "cr.LK (low) reaches Ryu's standing guard: true"
+    ]
+   },
+   {
+    "a": "shk",
+    "d": "sg",
+    "tr": false,
+    "side": "N",
+    "short": "block",
+    "title": "Blocked standing: Ken -9, out of reach",
+    "why": [
+     "A mid is blocked standing or crouching."
+    ],
+    "ev": {
+     "k": "blk",
+     "at": 1,
+     "from": 1,
+     "crouch": false,
+     "by": "att",
+     "why": "Ryu is ahead, but Ken is about 217–255 units away: nothing of Ryu's reaches him before he is free, and a walk-up throw comes long after (measured with Magneto against Ryu)."
+    },
+    "basis": "inferred",
+    "uses": [
+     "s.HK (mid) reaches Ryu's standing guard: true",
+     "s.HK on block -9",
+     "a punish reaches Ken after the s.HK's pushback (not modelled; measured with Magneto's s.HK: out of reach)"
+    ]
+   },
+   {
+    "a": "slp",
+    "d": "sg",
+    "tr": false,
+    "side": "M",
+    "short": "blocked, then low",
+    "title": "Blocked standing: +1, then low",
+    "why": [
+     "A mid is blocked standing or crouching.",
+     "Ken is 1 frames ahead: his cr.LK, a low, is active on frame 24, inside Ryu's guard stun."
+    ],
+    "ev": {
+     "k": "blk",
+     "at": 1,
+     "from": 1,
+     "crouch": false,
+     "by": "att",
+     "then": 24
+    },
+    "basis": "inferred",
+    "uses": [
+     "s.LP (mid) reaches Ryu's standing guard: true",
+     "s.LP on block +1",
+     "s.LP blocked: Ken +1; cr.LK (low, start-up 5) reaches the standing guard",
+     "the low's frame from Magneto's (measured against Ryu): 19 + its start-up"
+    ]
+   },
+   {
+    "a": "thr4",
+    "d": "sg",
+    "tr": false,
+    "side": "M",
+    "short": "thrown",
+    "title": "Thrown on frame 4",
+    "why": [
+     "Ryu can't be thrown during the get-up nor before nml_catch_ng_timer is 0. It reaches 0 on frame 4 in Ryu's own move, and which side moves first swaps every frame (pl_list_set, game_timer0 & 1): a throw on frame 4 grabs only when Ryu's side moved first, and the setup makes it so (measured).",
+     "With nothing out Ryu isn't guarding, and can be thrown (catch_ck refuses only N_GUARD)."
+    ],
+    "ev": {
+     "k": "thrR",
+     "at": 4
+    },
+    "basis": "rule",
+    "uses": []
+   },
+   {
+    "a": "bait",
+    "d": "sg",
+    "tr": false,
+    "side": "N",
+    "short": "—",
+    "title": "Nothing happens",
+    "why": [
+     "Neither side does anything the other can punish."
+    ],
+    "ev": {
+     "k": "none"
+    },
+    "basis": "rule",
+    "uses": []
+   },
+   {
+    "a": "psy",
+    "d": "sg",
+    "tr": false,
+    "side": "M",
+    "short": "blocked, then low",
+    "title": "Blocks the assist; Ken dashes in low",
+    "why": [
+     "An assist's attack counts for proximity guard like the point's own.",
+     "A mid is blocked standing or crouching.",
+     "Ken is free while Ryu still guards standing: his cr.LK, a low, hits on frame 31."
+    ],
+    "ev": {
+     "k": "blk",
+     "at": 2,
+     "from": 2,
+     "crouch": false,
+     "by": "psy",
+     "then": 31
+    },
+    "basis": "inferred",
+    "uses": [
+     "cr.LK (low, start-up 5) reaches Ryu's standing guard: true",
+     "Ken is free first by Magneto's margin (a forward dash under the Psy-Blade), measured only with Magneto against Ryu"
+    ]
+   },
+   {
+    "a": "late",
+    "d": "sg",
+    "tr": false,
+    "side": "M",
+    "short": "hit",
+    "title": "The low hits a standing guard",
+    "why": [
+     "A low (guard type 4) is only blocked crouching (guard_ck)."
+    ],
+    "ev": {
+     "k": "hitR",
+     "at": 9,
+     "how": "lo",
+     "by": "att"
+    },
+    "basis": "data",
+    "uses": [
+     "cr.LK (low) reaches Ryu's standing guard: true"
+    ]
+   },
+   {
+    "a": "thr1",
+    "d": "sg",
+    "tr": false,
+    "side": "N",
+    "short": "block",
+    "title": "No throw yet: s.HP is blocked",
+    "why": [
+     "Ryu can't be thrown during the get-up nor before nml_catch_ng_timer is 0. It reaches 0 on frame 4 in Ryu's own move, and which side moves first swaps every frame (pl_list_set, game_timer0 & 1): a throw on frame 4 grabs only when Ryu's side moved first, and the setup makes it so (measured).",
+     "No throw comes out before frame 4 (nor on frame 4 when Ken's side moves first): the →+HP is Ken's s.HP (pl_nml_atck_ck)."
+    ],
+    "ev": {
+     "k": "blk",
+     "at": 9,
+     "from": 2,
+     "crouch": false,
+     "by": "att",
+     "why": "Ryu is ahead, but Ken is about 217–255 units away: nothing of Ryu's reaches him before he is free, and a walk-up throw comes long after (measured with Magneto against Ryu)."
+    },
+    "basis": "data",
+    "uses": [
+     "s.HP reaches the standing guard at throw range: true"
+    ]
+   },
+   {
+    "a": "meaty",
+    "d": "cg",
+    "tr": false,
+    "side": "N",
+    "short": "block",
+    "title": "Blocked crouching: Ken +2",
+    "why": [
+     "A low (guard type 4) is only blocked crouching (guard_ck)."
+    ],
+    "ev": {
+     "k": "blk",
+     "at": 1,
+     "from": 1,
+     "crouch": true,
+     "by": "att"
+    },
+    "basis": "data",
+    "uses": [
+     "cr.LK (low) reaches Ryu's crouching guard: true",
+     "cr.LK on block +2"
+    ]
+   },
+   {
+    "a": "shk",
+    "d": "cg",
+    "tr": false,
+    "side": "N",
+    "short": "block",
+    "title": "Blocked crouching: Ken -9, out of reach",
+    "why": [
+     "A mid is blocked standing or crouching."
+    ],
+    "ev": {
+     "k": "blk",
+     "at": 1,
+     "from": 1,
+     "crouch": true,
+     "by": "att",
+     "why": "Ryu is ahead, but Ken is about 217–255 units away: nothing of Ryu's reaches him before he is free, and a walk-up throw comes long after (measured with Magneto against Ryu)."
+    },
+    "basis": "inferred",
+    "uses": [
+     "s.HK (mid) reaches Ryu's crouching guard: true",
+     "s.HK on block -9",
+     "a punish reaches Ken after the s.HK's pushback (not modelled; measured with Magneto's s.HK: out of reach)"
+    ]
+   },
+   {
+    "a": "slp",
+    "d": "cg",
+    "tr": false,
+    "side": "N",
+    "short": "block",
+    "title": "Blocked crouching: Ken +1",
+    "why": [
+     "A mid is blocked standing or crouching."
+    ],
+    "ev": {
+     "k": "blk",
+     "at": 1,
+     "from": 1,
+     "crouch": true,
+     "by": "att"
+    },
+    "basis": "data",
+    "uses": [
+     "s.LP (mid) reaches Ryu's crouching guard: true",
+     "s.LP on block +1"
+    ]
+   },
+   {
+    "a": "thr4",
+    "d": "cg",
+    "tr": false,
+    "side": "M",
+    "short": "thrown",
+    "title": "Thrown on frame 4",
+    "why": [
+     "Ryu can't be thrown during the get-up nor before nml_catch_ng_timer is 0. It reaches 0 on frame 4 in Ryu's own move, and which side moves first swaps every frame (pl_list_set, game_timer0 & 1): a throw on frame 4 grabs only when Ryu's side moved first, and the setup makes it so (measured).",
+     "With nothing out Ryu isn't guarding, and can be thrown (catch_ck refuses only N_GUARD)."
+    ],
+    "ev": {
+     "k": "thrR",
+     "at": 4
+    },
+    "basis": "data",
+    "uses": [
+     "the throw-reach box meets Ryu's crouching catch boxes from 48: true"
+    ]
+   },
+   {
+    "a": "bait",
+    "d": "cg",
+    "tr": false,
+    "side": "N",
+    "short": "—",
+    "title": "Nothing happens",
+    "why": [
+     "Neither side does anything the other can punish."
+    ],
+    "ev": {
+     "k": "none"
+    },
+    "basis": "rule",
+    "uses": []
+   },
+   {
+    "a": "psy",
+    "d": "cg",
+    "tr": false,
+    "side": "N",
+    "short": "block",
+    "title": "Blocks the assist",
+    "why": [
+     "An assist's attack counts for proximity guard like the point's own.",
+     "A mid is blocked standing or crouching."
+    ],
+    "ev": {
+     "k": "blk",
+     "at": 2,
+     "from": 2,
+     "crouch": true,
+     "by": "psy",
+     "why": "Ken is ahead, but Ryu is crouch-guarding: his lows are blocked and no overhead of his is fast enough (measured with Magneto against Ryu)."
+    },
+    "basis": "data",
+    "uses": [
+     "the Psy-Blade reaches the height of Ryu's crouching guard: true"
+    ]
+   },
+   {
+    "a": "late",
+    "d": "cg",
+    "tr": false,
+    "side": "N",
+    "short": "block",
+    "title": "Blocked crouching: Ken +2",
+    "why": [
+     "A low (guard type 4) is only blocked crouching (guard_ck)."
+    ],
+    "ev": {
+     "k": "blk",
+     "at": 9,
+     "from": 5,
+     "crouch": true,
+     "by": "att"
+    },
+    "basis": "data",
+    "uses": [
+     "cr.LK (low) reaches Ryu's crouching guard: true",
+     "cr.LK on block +2"
+    ]
+   },
+   {
+    "a": "thr1",
+    "d": "cg",
+    "tr": false,
+    "side": "N",
+    "short": "block",
+    "title": "No throw yet: s.HP is blocked",
+    "why": [
+     "Ryu can't be thrown during the get-up nor before nml_catch_ng_timer is 0. It reaches 0 on frame 4 in Ryu's own move, and which side moves first swaps every frame (pl_list_set, game_timer0 & 1): a throw on frame 4 grabs only when Ryu's side moved first, and the setup makes it so (measured).",
+     "No throw comes out before frame 4 (nor on frame 4 when Ken's side moves first): the →+HP is Ken's s.HP (pl_nml_atck_ck)."
+    ],
+    "ev": {
+     "k": "blk",
+     "at": 9,
+     "from": 2,
+     "crouch": true,
+     "by": "att",
+     "why": "Ryu is ahead, but Ken is about 217–255 units away: nothing of Ryu's reaches him before he is free, and a walk-up throw comes long after (measured with Magneto against Ryu)."
+    },
+    "basis": "data",
+    "uses": [
+     "s.HP reaches the crouching guard at throw range: true"
+    ]
+   },
+   {
+    "a": "meaty",
+    "d": "xg",
+    "tr": false,
+    "side": "M",
+    "short": "hit",
+    "title": "Holding toward Ken is no guard",
+    "why": [
+     "Ryu only guards once an attack of Ken's side is out (proximity guard, pl_guard_req_ck): holding back with nothing out is a walk."
+    ],
+    "ev": {
+     "k": "hitR",
+     "at": 1,
+     "how": "lo",
+     "by": "att"
+    },
+    "basis": "data",
+    "uses": [
+     "cr.LK reaches the standing Ryu: true"
+    ]
+   },
+   {
+    "a": "shk",
+    "d": "xg",
+    "tr": false,
+    "side": "M",
+    "short": "hit",
+    "title": "Holding toward Ken is no guard",
+    "why": [
+     "Ryu only guards once an attack of Ken's side is out (proximity guard, pl_guard_req_ck): holding back with nothing out is a walk."
+    ],
+    "ev": {
+     "k": "hitR",
+     "at": 1,
+     "how": "hi",
+     "by": "att"
+    },
+    "basis": "data",
+    "uses": [
+     "s.HK reaches the standing Ryu: true"
+    ]
+   },
+   {
+    "a": "slp",
+    "d": "xg",
+    "tr": false,
+    "side": "M",
+    "short": "hit",
+    "title": "Holding toward Ken is no guard",
+    "why": [
+     "Ryu only guards once an attack of Ken's side is out (proximity guard, pl_guard_req_ck): holding back with nothing out is a walk."
+    ],
+    "ev": {
+     "k": "hitR",
+     "at": 1,
+     "how": "hi",
+     "by": "att"
+    },
+    "basis": "data",
+    "uses": [
+     "s.LP reaches the standing Ryu: true"
+    ]
+   },
+   {
+    "a": "thr4",
+    "d": "xg",
+    "tr": false,
+    "side": "M",
+    "short": "thrown",
+    "title": "Thrown on frame 4",
+    "why": [
+     "Ryu can't be thrown during the get-up nor before nml_catch_ng_timer is 0. It reaches 0 on frame 4 in Ryu's own move, and which side moves first swaps every frame (pl_list_set, game_timer0 & 1): a throw on frame 4 grabs only when Ryu's side moved first, and the setup makes it so (measured).",
+     "With nothing out Ryu isn't guarding, and can be thrown (catch_ck refuses only N_GUARD)."
+    ],
+    "ev": {
+     "k": "thrR",
+     "at": 4
+    },
+    "basis": "rule",
+    "uses": []
+   },
+   {
+    "a": "bait",
+    "d": "xg",
+    "tr": false,
+    "side": "N",
+    "short": "—",
+    "title": "Nothing happens",
+    "why": [
+     "Neither side does anything the other can punish."
+    ],
+    "ev": {
+     "k": "none"
+    },
+    "basis": "rule",
+    "uses": []
+   },
+   {
+    "a": "psy",
+    "d": "xg",
+    "tr": false,
+    "side": "M",
+    "short": "hit",
+    "title": "Holding toward the assist is no guard",
+    "why": [
+     "An assist's attack counts for proximity guard like the point's own."
+    ],
+    "ev": {
+     "k": "hitR",
+     "at": 2,
+     "how": "hi",
+     "by": "psy"
+    },
+    "basis": "rule",
+    "uses": []
+   },
+   {
+    "a": "late",
+    "d": "xg",
+    "tr": false,
+    "side": "M",
+    "short": "hit",
+    "title": "Holding toward Ken is no guard",
+    "why": [
+     "Ryu only guards once an attack of Ken's side is out (proximity guard, pl_guard_req_ck): holding back with nothing out is a walk."
+    ],
+    "ev": {
+     "k": "hitR",
+     "at": 9,
+     "how": "lo",
+     "by": "att"
+    },
+    "basis": "data",
+    "uses": [
+     "cr.LK reaches the standing Ryu: true"
+    ]
+   },
+   {
+    "a": "thr1",
+    "d": "xg",
+    "tr": false,
+    "side": "M",
+    "short": "hit",
+    "title": "No throw yet: s.HP hits",
+    "why": [
+     "Ryu can't be thrown during the get-up nor before nml_catch_ng_timer is 0. It reaches 0 on frame 4 in Ryu's own move, and which side moves first swaps every frame (pl_list_set, game_timer0 & 1): a throw on frame 4 grabs only when Ryu's side moved first, and the setup makes it so (measured).",
+     "No throw comes out before frame 4 (nor on frame 4 when Ken's side moves first): the →+HP is Ken's s.HP (pl_nml_atck_ck).",
+     "Ryu only guards once an attack of Ken's side is out (proximity guard, pl_guard_req_ck): holding back with nothing out is a walk."
+    ],
+    "ev": {
+     "k": "hitR",
+     "at": 9,
+     "how": "hi",
+     "by": "att"
+    },
+    "basis": "data",
+    "uses": [
+     "s.HP active on 9"
+    ]
+   },
+   {
+    "a": "meaty",
+    "d": "ub",
+    "tr": false,
+    "side": "M",
+    "short": "hit",
+    "title": "Guards standing: the low hits",
+    "why": [
+     "pl_stand_ret checks guard before jump: with an attack out, ↖ is a standing guard.",
+     "A low (guard type 4) is only blocked crouching (guard_ck)."
+    ],
+    "ev": {
+     "k": "hitR",
+     "at": 1,
+     "how": "lo",
+     "by": "att"
+    },
+    "basis": "data",
+    "uses": [
+     "Ryu's pre-jump: 4 frames"
+    ]
+   },
+   {
+    "a": "shk",
+    "d": "ub",
+    "tr": false,
+    "side": "N",
+    "short": "block",
+    "title": "Guards standing: blocks the s.HK, Ken -9, out of reach",
+    "why": [
+     "pl_stand_ret checks guard before jump: with an attack out, ↖ is a standing guard.",
+     "A mid is blocked standing or crouching."
+    ],
+    "ev": {
+     "k": "blk",
+     "at": 1,
+     "from": -12,
+     "crouch": false,
+     "by": "att",
+     "why": "Ryu is ahead, but Ken is about 217–255 units away: nothing of Ryu's reaches him before he is free, and a walk-up throw comes long after (measured with Magneto against Ryu)."
+    },
+    "basis": "inferred",
+    "uses": [
+     "Ryu's pre-jump: 4 frames",
+     "a punish reaches Ken after the s.HK's pushback (not modelled; measured with Magneto's s.HK: out of reach)"
+    ]
+   },
+   {
+    "a": "slp",
+    "d": "ub",
+    "tr": false,
+    "side": "N",
+    "short": "block",
+    "title": "Guards standing: blocks the s.LP, Ken +1",
+    "why": [
+     "pl_stand_ret checks guard before jump: with an attack out, ↖ is a standing guard.",
+     "A mid is blocked standing or crouching."
+    ],
+    "ev": {
+     "k": "blk",
+     "at": 1,
+     "from": -2,
+     "crouch": false,
+     "by": "att"
+    },
+    "basis": "data",
+    "uses": [
+     "Ryu's pre-jump: 4 frames"
+    ]
+   },
+   {
+    "a": "thr4",
+    "d": "ub",
+    "tr": false,
+    "side": "N",
+    "short": "whiffs",
+    "title": "Jumps clear of the throw; the s.HP misses",
+    "why": [
+     "Ryu can't be thrown during the get-up nor before nml_catch_ng_timer is 0. It reaches 0 on frame 4 in Ryu's own move, and which side moves first swaps every frame (pl_list_set, game_timer0 & 1): a throw on frame 4 grabs only when Ryu's side moved first, and the setup makes it so (measured).",
+     "Ryu leaves the ground on frame 5: a ground throw can't take an airborne fighter (catch_stance_ck), so →+HP comes out as Ken's s.HP (pl_nml_atck_ck)."
+    ],
+    "ev": {
+     "k": "none"
+    },
+    "basis": "data",
+    "uses": [
+     "Ryu's pre-jump: 4 frames",
+     "Ryu is on the ground through frame 4",
+     "s.HP active on 12: no active frame's boxes reach the rising jump"
+    ]
+   },
+   {
+    "a": "bait",
+    "d": "ub",
+    "tr": false,
+    "side": "N",
+    "short": "—",
+    "title": "Ryu jumps out; neutral",
+    "why": [
+     "Nothing is out, so the jump comes out."
+    ],
+    "ev": {
+     "k": "esc"
+    },
+    "basis": "data",
+    "uses": [
+     "Ryu's pre-jump: 4 frames"
+    ]
+   },
+   {
+    "a": "psy",
+    "d": "ub",
+    "tr": false,
+    "side": "M",
+    "short": "blocked, then low",
+    "title": "Blocks the assist; Ken dashes in low",
+    "why": [
+     "An assist's attack counts for proximity guard like the point's own.",
+     "pl_stand_ret checks guard before jump: with an attack out, ↖ is a standing guard.",
+     "Ken is free while Ryu still guards standing: his cr.LK, a low, hits on frame 31."
+    ],
+    "ev": {
+     "k": "blk",
+     "at": 2,
+     "from": 2,
+     "crouch": false,
+     "by": "psy",
+     "then": 31
+    },
+    "basis": "inferred",
+    "uses": [
+     "Ryu's pre-jump: 4 frames",
+     "cr.LK (low, start-up 5) reaches Ryu's standing guard: true",
+     "Ken is free first by Magneto's margin (a forward dash under the Psy-Blade), measured only with Magneto against Ryu"
+    ]
+   },
+   {
+    "a": "late",
+    "d": "ub",
+    "tr": false,
+    "side": "N",
+    "short": "escapes",
+    "title": "The cr.LK passes under the jump",
+    "why": [
+     "Up held as the get-up ends starts the jump on frame 1; its 4 pre-jump frames are on the ground but have the jump's hurt boxes.",
+     "By frame 9 the jump has risen 46 dots, clear of the cr.LK's hit box.",
+     "Ken has recovered by frame 19 and Ryu only lands on about 51: escaping gains nothing."
+    ],
+    "ev": {
+     "k": "esc"
+    },
+    "basis": "data",
+    "uses": [
+     "Ryu's pre-jump: 4 frames",
+     "cr.LK active on 9, 5 frames into the jump (46 dots up, 84 dots apart): it reaches the jump: false",
+     "Ken free on 19; Ryu lands on 51, his cr.LP active on 56"
+    ]
+   },
+   {
+    "a": "thr1",
+    "d": "ub",
+    "tr": false,
+    "side": "N",
+    "short": "block",
+    "title": "Jumps out of the guard; air-guards the normal",
+    "why": [
+     "No throw comes out before frame 4 (nor on frame 4 when Ken's side moves first): the →+HP is Ken's s.HP (pl_nml_atck_ck).",
+     "Ryu's standing guard lasts only its first picture with ↖ held: then, with nothing blocked, act_guard_hold starts the jump (pl_jump_ck) as an air guard."
+    ],
+    "ev": {
+     "k": "blk",
+     "at": 9,
+     "from": 2,
+     "crouch": false,
+     "by": "att",
+     "why": "Ryu is ahead, but Ken is about 217–255 units away: nothing of Ryu's reaches him before he is free, and a walk-up throw comes long after (measured with Magneto against Ryu)."
+    },
+    "basis": "data",
+    "uses": [
+     "Ryu's pre-jump: 4 frames",
+     "Ryu guards on 1 to 2, jumps from 3 and is on the ground through 6; s.HP active on 9, reaches the standing guard: true",
+     "s.HP reaches the rising jump on 9"
+    ]
+   },
+   {
+    "a": "meaty",
+    "d": "nj",
+    "tr": false,
+    "side": "N",
+    "short": "escapes",
+    "title": "The cr.LK passes under the jump",
+    "why": [
+     "Up held as the get-up ends starts the jump on frame 1; its 4 pre-jump frames are on the ground but have the jump's hurt boxes.",
+     "The jump's hurt box doesn't come down to the cr.LK's hit box.",
+     "Ken has recovered by frame 11 and Ryu only lands on about 51: escaping gains nothing."
+    ],
+    "ev": {
+     "k": "esc"
+    },
+    "basis": "data",
+    "uses": [
+     "Ryu's pre-jump: 4 frames",
+     "cr.LK reaches Ryu's jump-start hurt box: false",
+     "Ken free on 11; Ryu lands on 51, his cr.LP active on 56"
+    ]
+   },
+   {
+    "a": "shk",
+    "d": "nj",
+    "tr": false,
+    "side": "M",
+    "short": "hit",
+    "title": "The s.HK catches the jump start",
+    "why": [
+     "Up held as the get-up ends starts the jump on frame 1; its 4 pre-jump frames are on the ground but have the jump's hurt boxes.",
+     "Its hit box overlaps the jump's hurt box."
+    ],
+    "ev": {
+     "k": "hitR",
+     "at": 1,
+     "how": "hi",
+     "by": "att"
+    },
+    "basis": "data",
+    "uses": [
+     "Ryu's pre-jump: 4 frames",
+     "s.HK reaches Ryu's jump-start hurt box: true"
+    ]
+   },
+   {
+    "a": "slp",
+    "d": "nj",
+    "tr": false,
+    "side": "M",
+    "short": "hit",
+    "title": "The s.LP catches the jump start",
+    "why": [
+     "Up held as the get-up ends starts the jump on frame 1; its 4 pre-jump frames are on the ground but have the jump's hurt boxes.",
+     "Its hit box overlaps the jump's hurt box."
+    ],
+    "ev": {
+     "k": "hitR",
+     "at": 1,
+     "how": "hi",
+     "by": "att"
+    },
+    "basis": "data",
+    "uses": [
+     "Ryu's pre-jump: 4 frames",
+     "s.LP reaches Ryu's jump-start hurt box: true"
+    ]
+   },
+   {
+    "a": "thr4",
+    "d": "nj",
+    "tr": false,
+    "side": "N",
+    "short": "escapes",
+    "title": "Jumps clear of the throw and the s.HP",
+    "why": [
+     "Ryu can't be thrown during the get-up nor before nml_catch_ng_timer is 0. It reaches 0 on frame 4 in Ryu's own move, and which side moves first swaps every frame (pl_list_set, game_timer0 & 1): a throw on frame 4 grabs only when Ryu's side moved first, and the setup makes it so (measured).",
+     "Ryu leaves the ground on frame 5: a ground throw can't take an airborne fighter (catch_stance_ck), so →+HP comes out as Ken's s.HP (pl_nml_atck_ck).",
+     "Ken has recovered by frame 31 and Ryu only lands on about 51: escaping gains nothing."
+    ],
+    "ev": {
+     "k": "esc"
+    },
+    "basis": "data",
+    "uses": [
+     "Ryu's pre-jump: 4 frames",
+     "Ryu is on the ground through frame 4",
+     "s.HP active on 12: no active frame's boxes reach the rising jump",
+     "Ken free on 31; Ryu lands on 51, his cr.LP active on 56"
+    ]
+   },
+   {
+    "a": "bait",
+    "d": "nj",
+    "tr": false,
+    "side": "N",
+    "short": "—",
+    "title": "Ryu jumps out; neutral",
+    "why": [
+     "Nothing is out, so the jump comes out."
+    ],
+    "ev": {
+     "k": "esc"
+    },
+    "basis": "data",
+    "uses": [
+     "Ryu's pre-jump: 4 frames"
+    ]
+   },
+   {
+    "a": "psy",
+    "d": "nj",
+    "tr": false,
+    "side": "M",
+    "short": "hit",
+    "title": "The blade hits the jump start",
+    "why": [
+     "Up held as the get-up ends starts the jump on frame 1; its 4 pre-jump frames are on the ground but have the jump's hurt boxes.",
+     "An assist's attack counts for proximity guard like the point's own."
+    ],
+    "ev": {
+     "k": "hitR",
+     "at": 2,
+     "how": "hi",
+     "by": "psy"
+    },
+    "basis": "data",
+    "uses": [
+     "Ryu's pre-jump: 4 frames",
+     "the Psy-Blade reaches the height of the jump's box: true"
+    ]
+   },
+   {
+    "a": "late",
+    "d": "nj",
+    "tr": false,
+    "side": "N",
+    "short": "escapes",
+    "title": "The cr.LK passes under the jump",
+    "why": [
+     "Up held as the get-up ends starts the jump on frame 1; its 4 pre-jump frames are on the ground but have the jump's hurt boxes.",
+     "By frame 9 the jump has risen 43 dots, clear of the cr.LK's hit box.",
+     "Ken has recovered by frame 19 and Ryu only lands on about 51: escaping gains nothing."
+    ],
+    "ev": {
+     "k": "esc"
+    },
+    "basis": "data",
+    "uses": [
+     "Ryu's pre-jump: 4 frames",
+     "cr.LK active on 9, 5 frames into the jump (43 dots up, 63 dots apart): it reaches the jump: false",
+     "Ken free on 19; Ryu lands on 51, his cr.LP active on 56"
+    ]
+   },
+   {
+    "a": "thr1",
+    "d": "nj",
+    "tr": false,
+    "side": "N",
+    "short": "escapes",
+    "title": "s.HP misses the jump",
+    "why": [
+     "No throw comes out before frame 4 (nor on frame 4 when Ken's side moves first): the →+HP is Ken's s.HP (pl_nml_atck_ck).",
+     "Ken has recovered by frame 28 and Ryu only lands on about 51: escaping gains nothing."
+    ],
+    "ev": {
+     "k": "esc"
+    },
+    "basis": "data",
+    "uses": [
+     "Ryu's pre-jump: 4 frames",
+     "s.HP: no active frame's boxes reach the rising jump",
+     "Ken free on 28; Ryu lands on 51, his cr.LP active on 56"
+    ]
+   },
+   {
+    "a": "meaty",
+    "d": "fj",
+    "tr": false,
+    "side": "N",
+    "short": "escapes",
+    "title": "The cr.LK passes under the jump",
+    "why": [
+     "Up held as the get-up ends starts the jump on frame 1; its 4 pre-jump frames are on the ground but have the jump's hurt boxes.",
+     "The jump's hurt box doesn't come down to the cr.LK's hit box.",
+     "Ken has recovered by frame 11 and Ryu only lands on about 51: escaping gains nothing."
+    ],
+    "ev": {
+     "k": "esc"
+    },
+    "basis": "data",
+    "uses": [
+     "Ryu's pre-jump: 4 frames",
+     "cr.LK reaches Ryu's jump-start hurt box: false",
+     "Ken free on 11; Ryu lands on 51, his cr.LP active on 56"
+    ]
+   },
+   {
+    "a": "shk",
+    "d": "fj",
+    "tr": false,
+    "side": "M",
+    "short": "hit",
+    "title": "The s.HK catches the jump start",
+    "why": [
+     "Up held as the get-up ends starts the jump on frame 1; its 4 pre-jump frames are on the ground but have the jump's hurt boxes.",
+     "Its hit box overlaps the jump's hurt box."
+    ],
+    "ev": {
+     "k": "hitR",
+     "at": 1,
+     "how": "hi",
+     "by": "att"
+    },
+    "basis": "data",
+    "uses": [
+     "Ryu's pre-jump: 4 frames",
+     "s.HK reaches Ryu's jump-start hurt box: true"
+    ]
+   },
+   {
+    "a": "slp",
+    "d": "fj",
+    "tr": false,
+    "side": "M",
+    "short": "hit",
+    "title": "The s.LP catches the jump start",
+    "why": [
+     "Up held as the get-up ends starts the jump on frame 1; its 4 pre-jump frames are on the ground but have the jump's hurt boxes.",
+     "Its hit box overlaps the jump's hurt box."
+    ],
+    "ev": {
+     "k": "hitR",
+     "at": 1,
+     "how": "hi",
+     "by": "att"
+    },
+    "basis": "data",
+    "uses": [
+     "Ryu's pre-jump: 4 frames",
+     "s.LP reaches Ryu's jump-start hurt box: true"
+    ]
+   },
+   {
+    "a": "thr4",
+    "d": "fj",
+    "tr": false,
+    "side": "N",
+    "short": "escapes",
+    "title": "Jumps clear of the throw and the s.HP",
+    "why": [
+     "Ryu can't be thrown during the get-up nor before nml_catch_ng_timer is 0. It reaches 0 on frame 4 in Ryu's own move, and which side moves first swaps every frame (pl_list_set, game_timer0 & 1): a throw on frame 4 grabs only when Ryu's side moved first, and the setup makes it so (measured).",
+     "Ryu leaves the ground on frame 5: a ground throw can't take an airborne fighter (catch_stance_ck), so →+HP comes out as Ken's s.HP (pl_nml_atck_ck).",
+     "Ken has recovered by frame 31 and Ryu only lands on about 51: escaping gains nothing."
+    ],
+    "ev": {
+     "k": "esc"
+    },
+    "basis": "data",
+    "uses": [
+     "Ryu's pre-jump: 4 frames",
+     "Ryu is on the ground through frame 4",
+     "s.HP active on 12: no active frame's boxes reach the rising jump",
+     "Ken free on 31; Ryu lands on 51, his cr.LP active on 56"
+    ]
+   },
+   {
+    "a": "bait",
+    "d": "fj",
+    "tr": false,
+    "side": "N",
+    "short": "—",
+    "title": "Ryu jumps in on Ken",
+    "why": [
+     "Nothing is out, so the jump comes out."
+    ],
+    "ev": {
+     "k": "esc"
+    },
+    "basis": "data",
+    "uses": [
+     "Ryu's pre-jump: 4 frames"
+    ]
+   },
+   {
+    "a": "psy",
+    "d": "fj",
+    "tr": false,
+    "side": "M",
+    "short": "hit",
+    "title": "The blade hits the jump start",
+    "why": [
+     "Up held as the get-up ends starts the jump on frame 1; its 4 pre-jump frames are on the ground but have the jump's hurt boxes.",
+     "An assist's attack counts for proximity guard like the point's own."
+    ],
+    "ev": {
+     "k": "hitR",
+     "at": 2,
+     "how": "hi",
+     "by": "psy"
+    },
+    "basis": "data",
+    "uses": [
+     "Ryu's pre-jump: 4 frames",
+     "the Psy-Blade reaches the height of the jump's box: true"
+    ]
+   },
+   {
+    "a": "late",
+    "d": "fj",
+    "tr": false,
+    "side": "N",
+    "short": "escapes",
+    "title": "The cr.LK passes under the jump",
+    "why": [
+     "Up held as the get-up ends starts the jump on frame 1; its 4 pre-jump frames are on the ground but have the jump's hurt boxes.",
+     "By frame 9 the jump has risen 44 dots, clear of the cr.LK's hit box.",
+     "Ken has recovered by frame 19 and Ryu only lands on about 51: escaping gains nothing."
+    ],
+    "ev": {
+     "k": "esc"
+    },
+    "basis": "data",
+    "uses": [
+     "Ryu's pre-jump: 4 frames",
+     "cr.LK active on 9, 5 frames into the jump (44 dots up, 44 dots apart): it reaches the jump: false",
+     "Ken free on 19; Ryu lands on 51, his cr.LP active on 56"
+    ]
+   },
+   {
+    "a": "thr1",
+    "d": "fj",
+    "tr": false,
+    "side": "N",
+    "short": "escapes",
+    "title": "s.HP misses the jump",
+    "why": [
+     "No throw comes out before frame 4 (nor on frame 4 when Ken's side moves first): the →+HP is Ken's s.HP (pl_nml_atck_ck).",
+     "Ken has recovered by frame 28 and Ryu only lands on about 51: escaping gains nothing."
+    ],
+    "ev": {
+     "k": "esc"
+    },
+    "basis": "data",
+    "uses": [
+     "Ryu's pre-jump: 4 frames",
+     "s.HP: no active frame's boxes reach the rising jump",
+     "Ken free on 28; Ryu lands on 51, his cr.LP active on 56"
+    ]
+   },
+   {
+    "a": "meaty",
+    "d": "tech",
+    "tr": false,
+    "side": "M",
+    "short": "hit",
+    "title": "Holding → is no guard",
+    "why": [
+     "Ryu only guards once an attack of Ken's side is out (proximity guard, pl_guard_req_ck): holding back with nothing out is a walk."
+    ],
+    "ev": {
+     "k": "hitR",
+     "at": 1,
+     "how": "lo",
+     "by": "att"
+    },
+    "basis": "rule",
+    "uses": []
+   },
+   {
+    "a": "shk",
+    "d": "tech",
+    "tr": false,
+    "side": "M",
+    "short": "hit",
+    "title": "Holding → is no guard",
+    "why": [
+     "Ryu only guards once an attack of Ken's side is out (proximity guard, pl_guard_req_ck): holding back with nothing out is a walk."
+    ],
+    "ev": {
+     "k": "hitR",
+     "at": 1,
+     "how": "hi",
+     "by": "att"
+    },
+    "basis": "rule",
+    "uses": []
+   },
+   {
+    "a": "slp",
+    "d": "tech",
+    "tr": false,
+    "side": "M",
+    "short": "hit",
+    "title": "Holding → is no guard",
+    "why": [
+     "Ryu only guards once an attack of Ken's side is out (proximity guard, pl_guard_req_ck): holding back with nothing out is a walk."
+    ],
+    "ev": {
+     "k": "hitR",
+     "at": 1,
+     "how": "hi",
+     "by": "att"
+    },
+    "basis": "rule",
+    "uses": []
+   },
+   {
+    "a": "thr4",
+    "d": "tech",
+    "tr": false,
+    "side": "N",
+    "short": "tech",
+    "title": "Throw broken: both knocked apart",
+    "why": [
+     "Ryu can't be thrown during the get-up nor before nml_catch_ng_timer is 0. It reaches 0 on frame 4 in Ryu's own move, and which side moves first swaps every frame (pl_list_set, game_timer0 & 1): a throw on frame 4 grabs only when Ryu's side moved first, and the setup makes it so (measured).",
+     "After the 10-frame freeze, ← or → with HP or HK breaks the throw for 4 frames (pl_catch_escape).",
+     "Grabbed on frame 4, knocked apart on 27 (measured with Ryu)."
+    ],
+    "ev": {
+     "k": "tech",
+     "at": 27,
+     "grab": 4
+    },
+    "basis": "rule",
+    "uses": []
+   },
+   {
+    "a": "bait",
+    "d": "tech",
+    "tr": false,
+    "side": "N",
+    "short": "block",
+    "title": "→+s.HP blocked: Ryu -13, out of reach",
+    "why": [
+     "Measured with Magneto against Ryu: the attacker blocks twice (27 and about 40) and ends about 255 units (153 dots) away, free 6 frames before Ryu; the punish has to reach Ryu's recovery from there. Magneto's s.LP does: it hits Ryu on 74 from 264 units.",
+     "Ken's cr.LK reaches 131."
+    ],
+    "ev": {
+     "k": "none"
+    },
+    "basis": "inferred",
+    "uses": [
+     "Ryu's throw reaches 59 dots; the baiting Ken is about 86.5 dots away on frame 5 (walk_spd_tbl, from the Magneto vs Ryu measurement)",
+     "→+s.HP on block: -13",
+     "Ken's cr.LK reaches 131 dots into Ryu's stepping punch recovery; about 153 apart once both are free",
+     "the two blocks push Ken about as far as Magneto from Ryu"
+    ]
+   },
+   {
+    "a": "psy",
+    "d": "tech",
+    "tr": false,
+    "side": "M",
+    "short": "hit",
+    "title": "Holding → is no guard",
+    "why": [
+     "An assist's attack counts for proximity guard like the point's own."
+    ],
+    "ev": {
+     "k": "hitR",
+     "at": 2,
+     "how": "hi",
+     "by": "psy"
+    },
+    "basis": "rule",
+    "uses": []
+   },
+   {
+    "a": "late",
+    "d": "tech",
+    "tr": false,
+    "side": "R",
+    "short": "throws",
+    "title": "Ken stands inside Ryu's throw reach: thrown on frame 5",
+    "why": [
+     "Throws are settled before the frame's hit check (play_move), so a throw beats an attack that becomes active that frame.",
+     "Ken is at 63, inside Ryu's throw reach (75), in the middle of his cr.LK on frame 5: a fighter in an attack can be thrown."
+    ],
+    "ev": {
+     "k": "thrM",
+     "at": 5
+    },
+    "basis": "data",
+    "uses": [
+     "Ken at 63 for the low; Ryu's throw reaches 59 then, 75 with his 4 frames' walk in"
+    ]
+   },
+   {
+    "a": "thr1",
+    "d": "tech",
+    "tr": false,
+    "side": "R",
+    "short": "throws",
+    "title": "Ryu's throw beats the s.HP",
+    "why": [
+     "No throw comes out before frame 4 (nor on frame 4 when Ken's side moves first): the →+HP is Ken's s.HP (pl_nml_atck_ck).",
+     "Throws are settled before the frame's hit check (play_move), so a throw beats an attack that becomes active that frame."
+    ],
+    "ev": {
+     "k": "thrM",
+     "at": 5
+    },
+    "basis": "data",
+    "uses": [
+     "Ken stands at 48 (the bodies touch); Ryu's reaches 59 on frame 5, 75 with his 4 frames' walk in; s.HP active on 9",
+     "Ryu's throw box meets Ken's catch boxes from -27 to 75"
+    ]
+   },
+   {
+    "a": "meaty",
+    "d": "pb",
+    "tr": false,
+    "side": "N",
+    "short": "push",
+    "title": "Blocks, then push-blocks Ken away",
+    "why": [
+     "In guard, LP+HP within 20 frames of a blocked hit is a push block (dash_cancel_ck, act_guard_back).",
+     "The push alone is even: nothing of Ryu's lands on Ken after it (measured with Magneto against Ryu)."
+    ],
+    "ev": {
+     "k": "blk",
+     "at": 1,
+     "from": 1,
+     "crouch": true,
+     "by": "att",
+     "pb": true,
+     "why": "Ken is ahead, but nothing he has reaches Ryu in time (measured with Magneto against Ryu)."
+    },
+    "basis": "data",
+    "uses": [
+     "cr.LK reaches the crouching guard: true"
+    ]
+   },
+   {
+    "a": "shk",
+    "d": "pb",
+    "tr": false,
+    "side": "N",
+    "short": "push",
+    "title": "Blocks, then push-blocks Ken away",
+    "why": [
+     "In guard, LP+HP within 20 frames of a blocked hit is a push block (dash_cancel_ck, act_guard_back).",
+     "The push alone is even: nothing of Ryu's lands on Ken after it (measured with Magneto against Ryu)."
+    ],
+    "ev": {
+     "k": "blk",
+     "at": 1,
+     "from": 1,
+     "crouch": true,
+     "by": "att",
+     "pb": true,
+     "why": "Ryu is ahead, but Ken is about 217–255 units away: nothing of Ryu's reaches him before he is free, and a walk-up throw comes long after (measured with Magneto against Ryu)."
+    },
+    "basis": "data",
+    "uses": [
+     "s.HK reaches the crouching guard: true"
+    ]
+   },
+   {
+    "a": "slp",
+    "d": "pb",
+    "tr": false,
+    "side": "N",
+    "short": "push",
+    "title": "Blocks, then push-blocks Ken away",
+    "why": [
+     "In guard, LP+HP within 20 frames of a blocked hit is a push block (dash_cancel_ck, act_guard_back).",
+     "The push alone is even: nothing of Ryu's lands on Ken after it (measured with Magneto against Ryu)."
+    ],
+    "ev": {
+     "k": "blk",
+     "at": 1,
+     "from": 1,
+     "crouch": true,
+     "by": "att",
+     "pb": true
+    },
+    "basis": "data",
+    "uses": [
+     "s.LP reaches the crouching guard: true"
+    ]
+   },
+   {
+    "a": "thr4",
+    "d": "pb",
+    "tr": false,
+    "side": "N",
+    "short": "tech",
+    "title": "Thrown, but the mash breaks it",
+    "why": [
+     "Nothing was blocked, so LP+HP isn't a push block: in a crouch the game checks normals before the dash (act_crouching), so it is Ryu's cr.HP, pressed on frame 3 (frame 1's press is lost in the get-up; measured with Ryu) and active on 12.",
+     "Ryu can't be thrown during the get-up nor before nml_catch_ng_timer is 0. It reaches 0 on frame 4 in Ryu's own move, and which side moves first swaps every frame (pl_list_set, game_timer0 & 1): a throw on frame 4 grabs only when Ryu's side moved first, and the setup makes it so (measured).",
+     "A fighter starting an attack can be thrown, but ↙ holds back, so an HP pressed in the 4 frames after the throw's freeze breaks it (pl_catch_escape: ← or → with HP or HK). Grabbed on 4, apart on 27 (measured with Ryu)."
+    ],
+    "ev": {
+     "k": "tech",
+     "at": 27,
+     "grab": 4
+    },
+    "basis": "data",
+    "uses": [
+     "cr.HP active on 12",
+     "the throw-reach box meets Ryu's crouching catch boxes from 48: true"
+    ]
+   },
+   {
+    "a": "bait",
+    "d": "pb",
+    "tr": false,
+    "side": "N",
+    "short": "block",
+    "title": "Ken blocks the cr.HP, pushed out of reach",
+    "why": [
+     "Nothing was blocked, so LP+HP isn't a push block: in a crouch the game checks normals before the dash (act_crouching), so it is Ryu's cr.HP, pressed on frame 3 (frame 1's press is lost in the get-up; measured with Ryu) and active on 12.",
+     "Blocked it leaves Ryu -7, but the block pushes Ken away and nothing of his reaches before Ryu recovers."
+    ],
+    "ev": {
+     "k": "none",
+     "why": "Ken is ahead, but the push leaves him about 285 units away: nothing of his reaches (measured with Magneto against Ryu)."
+    },
+    "basis": "inferred",
+    "uses": [
+     "cr.HP on block: -7",
+     "Ken's punish doesn't reach after the cr.HP's pushback (measured with Ryu's cr.HP: about 285 units)"
+    ]
+   },
+   {
+    "a": "psy",
+    "d": "pb",
+    "tr": false,
+    "side": "N",
+    "short": "push",
+    "title": "Blocks; the push block moves Psylocke",
+    "why": [
+     "A push block moves the fighter whose attack was blocked (dm_at_w)."
+    ],
+    "ev": {
+     "k": "blk",
+     "at": 2,
+     "from": 2,
+     "crouch": true,
+     "by": "psy",
+     "pb": true,
+     "why": "Ken is ahead, but Ryu is crouch-guarding: his lows are blocked and no overhead of his is fast enough (measured with Magneto against Ryu)."
+    },
+    "basis": "data",
+    "uses": [
+     "the Psy-Blade reaches the crouching guard's height: true"
+    ]
+   },
+   {
+    "a": "late",
+    "d": "pb",
+    "tr": false,
+    "side": "M",
+    "short": "hit",
+    "title": "The cr.LK hits the cr.HP's start-up",
+    "why": [
+     "Nothing was blocked, so LP+HP isn't a push block: in a crouch the game checks normals before the dash (act_crouching), so it is Ryu's cr.HP, pressed on frame 3 (frame 1's press is lost in the get-up; measured with Ryu) and active on 12.",
+     "An attack's start-up is no guard."
+    ],
+    "ev": {
+     "k": "hitR",
+     "at": 9,
+     "how": "cr",
+     "by": "att"
+    },
+    "basis": "data",
+    "uses": [
+     "cr.HP active on 12; the cr.LK on 9, reaching the crouch: true",
+     "the cr.LK first reaches the cr.HP's hurt boxes on frame 9 of 9-12"
+    ]
+   },
+   {
+    "a": "thr1",
+    "d": "pb",
+    "tr": false,
+    "side": "M",
+    "short": "hit",
+    "title": "The s.HP hits the cr.HP's start-up",
+    "why": [
+     "Nothing was blocked, so LP+HP isn't a push block: in a crouch the game checks normals before the dash (act_crouching), so it is Ryu's cr.HP, pressed on frame 3 (frame 1's press is lost in the get-up; measured with Ryu) and active on 12.",
+     "An attack's start-up is no guard."
+    ],
+    "ev": {
+     "k": "hitR",
+     "at": 9,
+     "how": "cr",
+     "by": "att"
+    },
+    "basis": "inferred",
+    "uses": [
+     "the s.HP's start-up makes Ryu crouch-guard first, and the press after the guard is the cr.HP (measured with Ryu)",
+     "cr.HP active on 12; the s.HP on 9, reaching the crouch: true",
+     "the s.HP first reaches the cr.HP's hurt boxes on frame 9 of 9-12"
+    ]
+   },
+   {
+    "a": "meaty",
+    "d": "srk",
+    "tr": false,
+    "side": "M",
+    "short": "hit",
+    "title": "No reversal: the low hits",
+    "why": [
+     "In the original game a special pressed during the get-up is refused (sp_ok_ck, N_GET_UP) and the earliest one starts on frame 2: Ryu stands up holding the motion's last direction, not guarding."
+    ],
+    "ev": {
+     "k": "hitR",
+     "at": 1,
+     "how": "cr",
+     "by": "att"
+    },
+    "basis": "data",
+    "uses": [
+     "cr.LK reaches the crouch: true"
+    ]
+   },
+   {
+    "a": "shk",
+    "d": "srk",
+    "tr": false,
+    "side": "M",
+    "short": "hit",
+    "title": "No reversal: the s.HK hits",
+    "why": [
+     "In the original game a special pressed during the get-up is refused (sp_ok_ck, N_GET_UP) and the earliest one starts on frame 2: Ryu stands up holding the motion's last direction, not guarding."
+    ],
+    "ev": {
+     "k": "hitR",
+     "at": 1,
+     "how": "cr",
+     "by": "att"
+    },
+    "basis": "data",
+    "uses": [
+     "s.HK reaches the crouch: true; its first picture: true"
+    ]
+   },
+   {
+    "a": "slp",
+    "d": "srk",
+    "tr": false,
+    "side": "M",
+    "short": "hit",
+    "title": "No reversal: the s.LP hits",
+    "why": [
+     "In the original game a special pressed during the get-up is refused (sp_ok_ck, N_GET_UP) and the earliest one starts on frame 2: Ryu stands up holding the motion's last direction, not guarding."
+    ],
+    "ev": {
+     "k": "hitR",
+     "at": 1,
+     "how": "cr",
+     "by": "att"
+    },
+    "basis": "data",
+    "uses": [
+     "s.LP reaches the crouch: true; its first picture: true"
+    ]
+   },
+   {
+    "a": "thr4",
+    "d": "srk",
+    "tr": false,
+    "side": "M",
+    "short": "thrown",
+    "title": "No reversal: thrown on frame 4",
+    "why": [
+     "In the original game a special pressed during the get-up is refused (sp_ok_ck, N_GET_UP) and the earliest one starts on frame 2: Ryu stands up holding the motion's last direction, not guarding.",
+     "Ryu can't be thrown during the get-up nor before nml_catch_ng_timer is 0. It reaches 0 on frame 4 in Ryu's own move, and which side moves first swaps every frame (pl_list_set, game_timer0 & 1): a throw on frame 4 grabs only when Ryu's side moved first, and the setup makes it so (measured)."
+    ],
+    "ev": {
+     "k": "thrR",
+     "at": 4
+    },
+    "basis": "data",
+    "uses": [
+     "the throw-reach box meets Ryu's crouching catch boxes from 48: true"
+    ]
+   },
+   {
+    "a": "bait",
+    "d": "srk",
+    "tr": false,
+    "side": "N",
+    "short": "—",
+    "title": "Nothing happens",
+    "why": [
+     "In the original game a special pressed during the get-up is refused (sp_ok_ck, N_GET_UP) and the earliest one starts on frame 2: Ryu stands up holding the motion's last direction, not guarding."
+    ],
+    "ev": {
+     "k": "none"
+    },
+    "basis": "rule",
+    "uses": []
+   },
+   {
+    "a": "psy",
+    "d": "srk",
+    "tr": false,
+    "side": "M",
+    "short": "hit",
+    "title": "No reversal: the blade hits",
+    "why": [
+     "In the original game a special pressed during the get-up is refused (sp_ok_ck, N_GET_UP) and the earliest one starts on frame 2: Ryu stands up holding the motion's last direction, not guarding.",
+     "An assist's attack counts for proximity guard like the point's own."
+    ],
+    "ev": {
+     "k": "hitR",
+     "at": 2,
+     "how": "cr",
+     "by": "psy"
+    },
+    "basis": "data",
+    "uses": [
+     "the blade reaches the crouch: true"
+    ]
+   },
+   {
+    "a": "late",
+    "d": "srk",
+    "tr": false,
+    "side": "M",
+    "short": "hit",
+    "title": "No reversal: the low hits",
+    "why": [
+     "In the original game a special pressed during the get-up is refused (sp_ok_ck, N_GET_UP) and the earliest one starts on frame 2: Ryu stands up holding the motion's last direction, not guarding."
+    ],
+    "ev": {
+     "k": "hitR",
+     "at": 9,
+     "how": "cr",
+     "by": "att"
+    },
+    "basis": "data",
+    "uses": [
+     "cr.LK reaches the crouch: true"
+    ]
+   },
+   {
+    "a": "thr1",
+    "d": "srk",
+    "tr": false,
+    "side": "M",
+    "short": "hit",
+    "title": "No reversal: the s.HP hits",
+    "why": [
+     "In the original game a special pressed during the get-up is refused (sp_ok_ck, N_GET_UP) and the earliest one starts on frame 2: Ryu stands up holding the motion's last direction, not guarding.",
+     "No throw comes out before frame 4 (nor on frame 4 when Ken's side moves first): the →+HP is Ken's s.HP (pl_nml_atck_ck)."
+    ],
+    "ev": {
+     "k": "hitR",
+     "at": 9,
+     "how": "cr",
+     "by": "att"
+    },
+    "basis": "data",
+    "uses": [
+     "s.HP reaches the crouch: true"
+    ]
+   },
+   {
+    "a": "meaty",
+    "d": "mash",
+    "tr": false,
+    "side": "M",
+    "short": "hit",
+    "title": "The attack is active first",
+    "why": [
+     "Normals are not held over from the get-up, so the jab has to be pressed on frame 1 itself; a mash does that.",
+     "It is active on frame 5."
+    ],
+    "ev": {
+     "k": "hitR",
+     "at": 1,
+     "how": "cr",
+     "by": "att"
+    },
+    "basis": "data",
+    "uses": [
+     "cr.LP pressed on frame 2 (the mash presses on even frames), active on 5",
+     "cr.LK reaches the crouch: true"
+    ]
+   },
+   {
+    "a": "shk",
+    "d": "mash",
+    "tr": false,
+    "side": "M",
+    "short": "hit",
+    "title": "The attack is active first",
+    "why": [
+     "Normals are not held over from the get-up, so the jab has to be pressed on frame 1 itself; a mash does that.",
+     "It is active on frame 5."
+    ],
+    "ev": {
+     "k": "hitR",
+     "at": 1,
+     "how": "cr",
+     "by": "att"
+    },
+    "basis": "data",
+    "uses": [
+     "cr.LP pressed on frame 2 (the mash presses on even frames), active on 5",
+     "s.HK reaches the crouch: true"
+    ]
+   },
+   {
+    "a": "slp",
+    "d": "mash",
+    "tr": false,
+    "side": "M",
+    "short": "hit",
+    "title": "The attack is active first",
+    "why": [
+     "Normals are not held over from the get-up, so the jab has to be pressed on frame 1 itself; a mash does that.",
+     "It is active on frame 5."
+    ],
+    "ev": {
+     "k": "hitR",
+     "at": 1,
+     "how": "cr",
+     "by": "att"
+    },
+    "basis": "data",
+    "uses": [
+     "cr.LP pressed on frame 2 (the mash presses on even frames), active on 5",
+     "s.LP reaches the crouch: true"
+    ]
+   },
+   {
+    "a": "thr4",
+    "d": "mash",
+    "tr": false,
+    "side": "M",
+    "short": "thrown",
+    "title": "Thrown as the jab comes out",
+    "why": [
+     "Ryu can't be thrown during the get-up nor before nml_catch_ng_timer is 0. It reaches 0 on frame 4 in Ryu's own move, and which side moves first swaps every frame (pl_list_set, game_timer0 & 1): a throw on frame 4 grabs only when Ryu's side moved first, and the setup makes it so (measured).",
+     "Throws are settled before the frame's hit check (play_move), so a throw beats an attack that becomes active that frame."
+    ],
+    "ev": {
+     "k": "thrR",
+     "at": 4
+    },
+    "basis": "data",
+    "uses": [
+     "cr.LP pressed on frame 2 (the mash presses on even frames), active on 5"
+    ]
+   },
+   {
+    "a": "bait",
+    "d": "mash",
+    "tr": false,
+    "side": "M",
+    "short": "punished",
+    "title": "The jabs are blocked; Ken punishes the crouching jabber",
+    "why": [
+     "Ken blocks the jab and is free before Ryu stops jabbing. Ryu crouches as he jabs, so the follow-up is the quickest normal that reaches a crouch (Magneto against Ryu: free on 26, his cr.LP reaches the crouching Ryu from 222 units and hits on 30 with no dash; the s.LP blast passes over a crouch; measured by the runner's s.punish)."
+    ],
+    "ev": {
+     "k": "punish",
+     "at": 30,
+     "blocked": 5
+    },
+    "basis": "inferred",
+    "uses": [
+     "cr.LP pressed on frame 2 (the mash presses on even frames), active on 5",
+     "cr.LP reaches the baiting Ken (about 86.5 dots away on frame 5): true",
+     "Ken is free while Ryu still jabs, and something of his reaches the crouching jabber (measured with Magneto against Ryu)"
+    ]
+   },
+   {
+    "a": "psy",
+    "d": "mash",
+    "tr": false,
+    "side": "M",
+    "short": "hit",
+    "title": "The blade is active first",
+    "why": [
+     "An assist's attack counts for proximity guard like the point's own."
+    ],
+    "ev": {
+     "k": "hitR",
+     "at": 2,
+     "how": "cr",
+     "by": "psy"
+    },
+    "basis": "data",
+    "uses": [
+     "cr.LP pressed on frame 2 (the mash presses on even frames), active on 5",
+     "the blade reaches the crouch: true"
+    ]
+   },
+   {
+    "a": "late",
+    "d": "mash",
+    "tr": false,
+    "side": "R",
+    "short": "jab",
+    "title": "The jab hits first",
+    "why": [
+     "The jab is active on 5 and reaches Ken on 5, the attack on 9."
+    ],
+    "ev": {
+     "k": "hitM",
+     "at": 5,
+     "by": "jab"
+    },
+    "basis": "data",
+    "uses": [
+     "cr.LP pressed on frame 2 (the mash presses on even frames), active on 5",
+     "cr.LK reaches the crouch: true",
+     "cr.LP reaches Ken at 63: first on frame 5 (the attack active on 9)"
+    ]
+   },
+   {
+    "a": "thr1",
+    "d": "mash",
+    "tr": false,
+    "side": "R",
+    "short": "jab",
+    "title": "The jab hits first",
+    "why": [
+     "The jab is active on 5 and reaches Ken on 5, the attack on 9."
+    ],
+    "ev": {
+     "k": "hitM",
+     "at": 5,
+     "by": "jab"
+    },
+    "basis": "data",
+    "uses": [
+     "cr.LP pressed on frame 2 (the mash presses on even frames), active on 5",
+     "s.HP reaches the crouch: true",
+     "cr.LP reaches Ken at 48: first on frame 5 (the attack active on 9)"
+    ]
+   },
+   {
+    "a": "meaty",
+    "d": "roll",
+    "tr": false,
+    "side": "N",
+    "short": "n/a",
+    "title": "After a sweep he rolls as he lands: no setup is ready",
+    "why": [
+     "Ryu can roll after a sweep: ← ↙ ↓ + a button during the knockdown, and he rolls forward (42 frames) as he lands, with no lying state (the sweep's reaction sets ukemi_flag, as a throw does; measured after Ken's and Magneto's sweeps on Ryu). The attacker is still recovering from his sweep then, so no setup here can be ready for it.",
+     "These cells assume the all-pairs knockdown, the attacker's sweep (the launcher, held down, for Hulk, Spiral and Blackheart). The explorer's Magneto vs Ryu knocks down with the air-combo slam instead, which gives no roll."
+    ],
+    "ev": {
+     "k": "none"
+    },
+    "basis": "data",
+    "uses": [
+     "he rolls as he lands from the sweep, before the attacker has recovered from it"
+    ]
+   },
+   {
+    "a": "shk",
+    "d": "roll",
+    "tr": false,
+    "side": "N",
+    "short": "n/a",
+    "title": "After a sweep he rolls as he lands: no setup is ready",
+    "why": [
+     "Ryu can roll after a sweep: ← ↙ ↓ + a button during the knockdown, and he rolls forward (42 frames) as he lands, with no lying state (the sweep's reaction sets ukemi_flag, as a throw does; measured after Ken's and Magneto's sweeps on Ryu). The attacker is still recovering from his sweep then, so no setup here can be ready for it.",
+     "These cells assume the all-pairs knockdown, the attacker's sweep (the launcher, held down, for Hulk, Spiral and Blackheart). The explorer's Magneto vs Ryu knocks down with the air-combo slam instead, which gives no roll."
+    ],
+    "ev": {
+     "k": "none"
+    },
+    "basis": "data",
+    "uses": [
+     "he rolls as he lands from the sweep, before the attacker has recovered from it"
+    ]
+   },
+   {
+    "a": "slp",
+    "d": "roll",
+    "tr": false,
+    "side": "N",
+    "short": "n/a",
+    "title": "After a sweep he rolls as he lands: no setup is ready",
+    "why": [
+     "Ryu can roll after a sweep: ← ↙ ↓ + a button during the knockdown, and he rolls forward (42 frames) as he lands, with no lying state (the sweep's reaction sets ukemi_flag, as a throw does; measured after Ken's and Magneto's sweeps on Ryu). The attacker is still recovering from his sweep then, so no setup here can be ready for it.",
+     "These cells assume the all-pairs knockdown, the attacker's sweep (the launcher, held down, for Hulk, Spiral and Blackheart). The explorer's Magneto vs Ryu knocks down with the air-combo slam instead, which gives no roll."
+    ],
+    "ev": {
+     "k": "none"
+    },
+    "basis": "data",
+    "uses": [
+     "he rolls as he lands from the sweep, before the attacker has recovered from it"
+    ]
+   },
+   {
+    "a": "thr4",
+    "d": "roll",
+    "tr": false,
+    "side": "N",
+    "short": "n/a",
+    "title": "After a sweep he rolls as he lands: no setup is ready",
+    "why": [
+     "Ryu can roll after a sweep: ← ↙ ↓ + a button during the knockdown, and he rolls forward (42 frames) as he lands, with no lying state (the sweep's reaction sets ukemi_flag, as a throw does; measured after Ken's and Magneto's sweeps on Ryu). The attacker is still recovering from his sweep then, so no setup here can be ready for it.",
+     "These cells assume the all-pairs knockdown, the attacker's sweep (the launcher, held down, for Hulk, Spiral and Blackheart). The explorer's Magneto vs Ryu knocks down with the air-combo slam instead, which gives no roll."
+    ],
+    "ev": {
+     "k": "none"
+    },
+    "basis": "data",
+    "uses": [
+     "he rolls as he lands from the sweep, before the attacker has recovered from it"
+    ]
+   },
+   {
+    "a": "bait",
+    "d": "roll",
+    "tr": false,
+    "side": "N",
+    "short": "n/a",
+    "title": "After a sweep he rolls as he lands: no setup is ready",
+    "why": [
+     "Ryu can roll after a sweep: ← ↙ ↓ + a button during the knockdown, and he rolls forward (42 frames) as he lands, with no lying state (the sweep's reaction sets ukemi_flag, as a throw does; measured after Ken's and Magneto's sweeps on Ryu). The attacker is still recovering from his sweep then, so no setup here can be ready for it.",
+     "These cells assume the all-pairs knockdown, the attacker's sweep (the launcher, held down, for Hulk, Spiral and Blackheart). The explorer's Magneto vs Ryu knocks down with the air-combo slam instead, which gives no roll."
+    ],
+    "ev": {
+     "k": "none"
+    },
+    "basis": "data",
+    "uses": [
+     "he rolls as he lands from the sweep, before the attacker has recovered from it"
+    ]
+   },
+   {
+    "a": "psy",
+    "d": "roll",
+    "tr": false,
+    "side": "N",
+    "short": "n/a",
+    "title": "After a sweep he rolls as he lands: no setup is ready",
+    "why": [
+     "Ryu can roll after a sweep: ← ↙ ↓ + a button during the knockdown, and he rolls forward (42 frames) as he lands, with no lying state (the sweep's reaction sets ukemi_flag, as a throw does; measured after Ken's and Magneto's sweeps on Ryu). The attacker is still recovering from his sweep then, so no setup here can be ready for it.",
+     "These cells assume the all-pairs knockdown, the attacker's sweep (the launcher, held down, for Hulk, Spiral and Blackheart). The explorer's Magneto vs Ryu knocks down with the air-combo slam instead, which gives no roll."
+    ],
+    "ev": {
+     "k": "none"
+    },
+    "basis": "data",
+    "uses": [
+     "he rolls as he lands from the sweep, before the attacker has recovered from it"
+    ]
+   },
+   {
+    "a": "late",
+    "d": "roll",
+    "tr": false,
+    "side": "N",
+    "short": "n/a",
+    "title": "After a sweep he rolls as he lands: no setup is ready",
+    "why": [
+     "Ryu can roll after a sweep: ← ↙ ↓ + a button during the knockdown, and he rolls forward (42 frames) as he lands, with no lying state (the sweep's reaction sets ukemi_flag, as a throw does; measured after Ken's and Magneto's sweeps on Ryu). The attacker is still recovering from his sweep then, so no setup here can be ready for it.",
+     "These cells assume the all-pairs knockdown, the attacker's sweep (the launcher, held down, for Hulk, Spiral and Blackheart). The explorer's Magneto vs Ryu knocks down with the air-combo slam instead, which gives no roll."
+    ],
+    "ev": {
+     "k": "none"
+    },
+    "basis": "data",
+    "uses": [
+     "he rolls as he lands from the sweep, before the attacker has recovered from it"
+    ]
+   },
+   {
+    "a": "thr1",
+    "d": "roll",
+    "tr": false,
+    "side": "N",
+    "short": "n/a",
+    "title": "After a sweep he rolls as he lands: no setup is ready",
+    "why": [
+     "Ryu can roll after a sweep: ← ↙ ↓ + a button during the knockdown, and he rolls forward (42 frames) as he lands, with no lying state (the sweep's reaction sets ukemi_flag, as a throw does; measured after Ken's and Magneto's sweeps on Ryu). The attacker is still recovering from his sweep then, so no setup here can be ready for it.",
+     "These cells assume the all-pairs knockdown, the attacker's sweep (the launcher, held down, for Hulk, Spiral and Blackheart). The explorer's Magneto vs Ryu knocks down with the air-combo slam instead, which gives no roll."
+    ],
+    "ev": {
+     "k": "none"
+    },
+    "basis": "data",
+    "uses": [
+     "he rolls as he lands from the sweep, before the attacker has recovered from it"
+    ]
+   },
+   {
+    "a": "meaty",
+    "d": "srk",
+    "tr": true,
+    "side": "R",
+    "short": "reversal",
+    "title": "Shoryuken (L) goes through and hits",
+    "why": [
+     "True Reversals keeps the press from the get-up's last 10 frames and starts the special on frame 1.",
+     "No hurt box on frames 1–13; active on 4."
+    ],
+    "ev": {
+     "k": "hitM",
+     "at": 4,
+     "by": "rev"
+    },
+    "basis": "data",
+    "uses": [
+     "Shoryuken (L): starts on frame 1, active on 4, no hurt or throw box on 1–13, 40 frames",
+     "the attack first reaches Shoryuken (L)'s hurt boxes on frame none of 1-2",
+     "Shoryuken (L) reaches Ken at 63: true"
+    ]
+   },
+   {
+    "a": "shk",
+    "d": "srk",
+    "tr": true,
+    "side": "R",
+    "short": "reversal",
+    "title": "Shoryuken (L) goes through and hits",
+    "why": [
+     "True Reversals keeps the press from the get-up's last 10 frames and starts the special on frame 1.",
+     "No hurt box on frames 1–13; active on 4."
+    ],
+    "ev": {
+     "k": "hitM",
+     "at": 4,
+     "by": "rev"
+    },
+    "basis": "data",
+    "uses": [
+     "Shoryuken (L): starts on frame 1, active on 4, no hurt or throw box on 1–13, 40 frames",
+     "the attack first reaches Shoryuken (L)'s hurt boxes on frame none of 1-4",
+     "Shoryuken (L) reaches Ken at 63: true"
+    ]
+   },
+   {
+    "a": "slp",
+    "d": "srk",
+    "tr": true,
+    "side": "R",
+    "short": "reversal",
+    "title": "Shoryuken (L) goes through and hits",
+    "why": [
+     "True Reversals keeps the press from the get-up's last 10 frames and starts the special on frame 1.",
+     "No hurt box on frames 1–13; active on 4."
+    ],
+    "ev": {
+     "k": "hitM",
+     "at": 4,
+     "by": "rev"
+    },
+    "basis": "data",
+    "uses": [
+     "Shoryuken (L): starts on frame 1, active on 4, no hurt or throw box on 1–13, 40 frames",
+     "the attack first reaches Shoryuken (L)'s hurt boxes on frame none of 1-3",
+     "Shoryuken (L) reaches Ken at 63: true"
+    ]
+   },
+   {
+    "a": "thr4",
+    "d": "srk",
+    "tr": true,
+    "side": "R",
+    "short": "reversal",
+    "title": "Shoryuken (L) can't be thrown",
+    "why": [
+     "True Reversals keeps the press from the get-up's last 10 frames and starts the special on frame 1.",
+     "Ryu can't be thrown during the get-up nor before nml_catch_ng_timer is 0. It reaches 0 on frame 4 in Ryu's own move, and which side moves first swaps every frame (pl_list_set, game_timer0 & 1): a throw on frame 4 grabs only when Ryu's side moved first, and the setup makes it so (measured)."
+    ],
+    "ev": {
+     "k": "hitM",
+     "at": 4,
+     "by": "rev"
+    },
+    "basis": "data",
+    "uses": [
+     "Shoryuken (L): starts on frame 1, active on 4, no hurt or throw box on 1–13, 40 frames",
+     "no hurt or throw box through frame 13; a catch box on frame 4: false"
+    ]
+   },
+   {
+    "a": "bait",
+    "d": "srk",
+    "tr": true,
+    "side": "M",
+    "short": "punished",
+    "title": "Shoryuken (L) misses the baiting Ken: punished",
+    "why": [
+     "True Reversals keeps the press from the get-up's last 10 frames and starts the special on frame 1.",
+     "Ken backs off out of its reach, and is free long before Ryu lands."
+    ],
+    "ev": {
+     "k": "punish",
+     "at": 36
+    },
+    "basis": "inferred",
+    "uses": [
+     "Shoryuken (L): starts on frame 1, active on 4, no hurt or throw box on 1–13, 40 frames",
+     "Shoryuken (L) reaches 86 dots; the baiting Ken is about 87 dots away on frame 4",
+     "within a few dots either way: measured, Ryu's Shoryuken (L) missed Ken and blocked on Akuma at the same 86 against 87"
+    ]
+   },
+   {
+    "a": "psy",
+    "d": "srk",
+    "tr": true,
+    "side": "R",
+    "short": "trade",
+    "title": "Hits Psylocke; Ken answers from afar",
+    "why": [
+     "True Reversals keeps the press from the get-up's last 10 frames and starts the special on frame 1.",
+     "The point is free while Psylocke attacks, but far away.",
+     "Measured with Magneto against Ryu: Psylocke takes 23; Magneto's s.LP blast hits Ryu on frame 42 (4 damage). A trade the defender wins."
+    ],
+    "ev": {
+     "k": "hitPsy",
+     "at": 4,
+     "then": 36,
+     "why": "A trade in Ryu's favour: Psylocke loses far more than Ryu (measured with Magneto against Ryu: 23 against 4)."
+    },
+    "basis": "inferred",
+    "uses": [
+     "Shoryuken (L): starts on frame 1, active on 4, no hurt or throw box on 1–13, 40 frames",
+     "Shoryuken (L) reaches Psylocke",
+     "Ken answers from afar with something that reaches (Magneto's s.LP blast, measured against Ryu), and Shoryuken (L) on Psylocke outdamages it"
+    ]
+   },
+   {
+    "a": "late",
+    "d": "srk",
+    "tr": true,
+    "side": "R",
+    "short": "reversal",
+    "title": "Shoryuken (L) goes through and hits",
+    "why": [
+     "True Reversals keeps the press from the get-up's last 10 frames and starts the special on frame 1.",
+     "No hurt box on frames 1–13; active on 4."
+    ],
+    "ev": {
+     "k": "hitM",
+     "at": 4,
+     "by": "rev"
+    },
+    "basis": "data",
+    "uses": [
+     "Shoryuken (L): starts on frame 1, active on 4, no hurt or throw box on 1–13, 40 frames",
+     "the attack first reaches Shoryuken (L)'s hurt boxes on frame none of 9-10",
+     "Shoryuken (L) reaches Ken at 63: true"
+    ]
+   },
+   {
+    "a": "thr1",
+    "d": "srk",
+    "tr": true,
+    "side": "R",
+    "short": "reversal",
+    "title": "Shoryuken (L) goes through and hits",
+    "why": [
+     "True Reversals keeps the press from the get-up's last 10 frames and starts the special on frame 1.",
+     "No hurt box on frames 1–13; active on 4."
+    ],
+    "ev": {
+     "k": "hitM",
+     "at": 4,
+     "by": "rev"
+    },
+    "basis": "data",
+    "uses": [
+     "Shoryuken (L): starts on frame 1, active on 4, no hurt or throw box on 1–13, 40 frames",
+     "the attack first reaches Shoryuken (L)'s hurt boxes on frame none of 9-11",
+     "Shoryuken (L) reaches Ken at 48: true"
+    ]
+   }
+  ],
+  "basis": {
+   "data": 72,
+   "inferred": 12,
+   "rule": 12
+  }
+ },
+ "asDefender": {
+  "vs": "magneto",
+  "attacker": "magneto",
+  "defender": "ken",
+  "pair": {
+   "thrA": 54,
+   "thrReach": 65,
+   "touch": 54,
+   "thrD": 69,
+   "gLow": 66,
+   "gShk": 66,
+   "gSlp": 66,
+   "gOvh": null,
+   "gIoh": 66,
+   "iohLow": 83.46875,
+   "cTop": 68,
+   "ioh": {
+    "s": true,
+    "c": false,
+    "j": true,
+    "cr": false
+   },
+   "ovh": {
+    "s": false,
+    "c": false,
+    "j": false,
+    "cr": false,
+    "ci": false
+   },
+   "low": {
+    "s": true,
+    "c": true,
+    "j": false,
+    "cr": true
+   },
+   "shk": {
+    "s": true,
+    "c": true,
+    "j": true,
+    "cr": true,
+    "ci": true
+   },
+   "slp": {
+    "s": true,
+    "c": false,
+    "j": true,
+    "cr": false,
+    "ci": false
+   },
+   "shp": {
+    "s": true,
+    "c": true,
+    "j": true,
+    "cr": true
+   },
+   "psy": {
+    "c": true,
+    "cr": true,
+    "j": true
+   }
+  },
+  "attacks": [
+   {
+    "id": "meaty",
+    "name": "Meaty cr.LK",
+    "short": "cr.LK"
+   },
+   {
+    "id": "shk",
+    "name": "Meaty s.HK",
+    "short": "s.HK"
+   },
+   {
+    "id": "slp",
+    "name": "Meaty s.LP",
+    "short": "s.LP"
+   },
+   {
+    "id": "tjf",
+    "name": "Tri-jump j.LK, in front",
+    "short": "TJ front"
+   },
+   {
+    "id": "tjx",
+    "name": "Tri-jump j.HK, cross-up",
+    "short": "TJ cross",
+    "kd": "slam"
+   },
+   {
+    "id": "thr4",
+    "name": "Throw on frame 4, the first one",
+    "short": "Throw f4"
+   },
+   {
+    "id": "bait",
+    "name": "Wait and block",
+    "short": "Bait"
+   },
+   {
+    "id": "psy",
+    "name": "Psylocke α assist alone",
+    "short": "Assist",
+    "kd": "slam"
+   },
+   {
+    "id": "dashpsy",
+    "name": "Dash, assist, jump over",
+    "short": "Dash+A",
+    "kd": "slam"
+   },
+   {
+    "id": "late",
+    "name": "Mistimed meaty: cr.LK pressed on frame 5",
+    "short": "Late f5",
+    "bad": true
+   },
+   {
+    "id": "thr1",
+    "name": "Throw on frame 1 (comes out as s.HP)",
+    "short": "Throw f1",
+    "bad": true
+   }
+  ],
+  "lacks": [
+   {
+    "id": "ovh",
+    "name": "Meaty overhead: none",
+    "why": "none of Magneto's ground normals is guarded overhead"
+   },
+   {
+    "id": "ioh",
+    "name": "Instant overhead: j.HK on the way up",
+    "why": "j.HK comes out 7 frames into the jump, its hit box 83 dots up: above Ken's crouching guard (top 68)"
+   },
+   {
+    "id": "tje",
+    "name": "Empty tri-jump, cr.LK on landing",
+    "why": "Magneto's air dash comes out 10 frames into the super jump at the earliest and lasts 23 frames, skimming 16 dots up, then he falls for 10 more: the earliest empty tri-jump after a knockdown lands on frame 19 (measured)"
+   }
+  ],
+  "defences": [
+   {
+    "id": "sg",
+    "name": "Hold ← (stand guard)",
+    "short": "← guard"
+   },
+   {
+    "id": "cg",
+    "name": "Hold ↙ (crouch guard)",
+    "short": "↙ guard"
+   },
+   {
+    "id": "xg",
+    "name": "Hold → (guard the cross-up)",
+    "short": "→ guard"
+   },
+   {
+    "id": "ub",
+    "name": "Hold ↖ (guard or jump back)",
+    "short": "↖ OS"
+   },
+   {
+    "id": "nj",
+    "name": "Jump straight up",
+    "short": "↑ jump"
+   },
+   {
+    "id": "fj",
+    "name": "Jump forward",
+    "short": "↗ jump"
+   },
+   {
+    "id": "tech",
+    "name": "Hold →, mash HP (tech; else s.HP)",
+    "short": "→+HP"
+   },
+   {
+    "id": "pb",
+    "name": "Hold ↙, press LP+HP (push block)",
+    "short": "↙ PP"
+   },
+   {
+    "id": "srk",
+    "name": "Reversal: Shouryuuken (H)",
+    "short": "Reversal"
+   },
+   {
+    "id": "mash",
+    "name": "Mash cr.LP",
+    "short": "Mash"
+   },
+   {
+    "id": "roll",
+    "name": "Roll (as he lands from the sweep)",
+    "short": "Roll"
+   }
+  ],
+  "dLacks": [],
+  "cells": [
+   {
+    "a": "meaty",
+    "d": "sg",
+    "tr": false,
+    "side": "M",
+    "short": "hit",
+    "title": "The low hits a standing guard",
+    "why": [
+     "A low (guard type 4) is only blocked crouching (guard_ck)."
+    ],
+    "ev": {
+     "k": "hitR",
+     "at": 1,
+     "how": "lo",
+     "by": "att"
+    },
+    "basis": "data",
+    "uses": [
+     "cr.LK (low) reaches Ken's standing guard: true"
+    ]
+   },
+   {
+    "a": "shk",
+    "d": "sg",
+    "tr": false,
+    "side": "N",
+    "short": "block",
+    "title": "Blocked standing: Magneto -9, out of reach",
+    "why": [
+     "A mid is blocked standing or crouching."
+    ],
+    "ev": {
+     "k": "blk",
+     "at": 1,
+     "from": 1,
+     "crouch": false,
+     "by": "att",
+     "why": "Ken is ahead, but Magneto is about 217–255 units away: nothing of Ken's reaches him before he is free, and a walk-up throw comes long after (measured with Magneto against Ryu)."
+    },
+    "basis": "inferred",
+    "uses": [
+     "s.HK (mid) reaches Ken's standing guard: true",
+     "s.HK on block -9",
+     "a punish reaches Magneto after the s.HK's pushback (not modelled; measured with Magneto's s.HK: out of reach)"
+    ]
+   },
+   {
+    "a": "slp",
+    "d": "sg",
+    "tr": false,
+    "side": "M",
+    "short": "blocked, then low",
+    "title": "Blocked standing: +2, then low",
+    "why": [
+     "A mid is blocked standing or crouching.",
+     "Magneto is 2 frames ahead: his cr.LK, a low, is active on frame 21, inside Ken's guard stun."
+    ],
+    "ev": {
+     "k": "blk",
+     "at": 1,
+     "from": 1,
+     "crouch": false,
+     "by": "att",
+     "then": 21
+    },
+    "basis": "inferred",
+    "uses": [
+     "s.LP (mid) reaches Ken's standing guard: true",
+     "s.LP on block +2",
+     "s.LP blocked: Magneto +2; cr.LK (low, start-up 2) reaches the standing guard",
+     "the low's frame from Magneto's (measured against Ryu): 19 + its start-up"
+    ]
+   },
+   {
+    "a": "tjf",
+    "d": "sg",
+    "tr": false,
+    "side": "M",
+    "short": "blocked, then low",
+    "title": "Blocked high; Magneto lands first and goes low",
+    "why": [
+     "An overhead (guard type 2) is only blocked standing (guard_ck).",
+     "Magneto is free while Ken still guards standing: his cr.LK, a low, hits on frame 15."
+    ],
+    "ev": {
+     "k": "blk",
+     "at": 1,
+     "from": 1,
+     "crouch": false,
+     "by": "att",
+     "then": 15
+    },
+    "basis": "inferred",
+    "uses": [
+     "j.↓+LK guard: overhead",
+     "cr.LK (low, start-up 2) reaches Ken's standing guard: true",
+     "Magneto is free first by Magneto's margin (the tri-jump's landing), measured only with Magneto against Ryu"
+    ]
+   },
+   {
+    "a": "tjx",
+    "d": "sg",
+    "tr": false,
+    "side": "M",
+    "short": "hit",
+    "title": "The cross-up turns the guard around",
+    "why": [
+     "Magneto lands behind Ken: back is now the other way."
+    ],
+    "ev": {
+     "k": "hitR",
+     "at": 1,
+     "how": "hi",
+     "by": "att"
+    },
+    "basis": "data",
+    "uses": [
+     "j.HK guard: overhead",
+     "j.HK's box starts 3 dots ahead of Magneto; Ken's standing front edge is 28 dots out: it touches from up to 25 dots behind, and the cross-up needs more than 14"
+    ],
+    "kd": "slam"
+   },
+   {
+    "a": "thr4",
+    "d": "sg",
+    "tr": false,
+    "side": "M",
+    "short": "thrown",
+    "title": "Thrown on frame 4",
+    "why": [
+     "Ken can't be thrown during the get-up nor before nml_catch_ng_timer is 0. It reaches 0 on frame 4 in Ken's own move, and which side moves first swaps every frame (pl_list_set, game_timer0 & 1): a throw on frame 4 grabs only when Ken's side moved first, and the setup makes it so (measured).",
+     "With nothing out Ken isn't guarding, and can be thrown (catch_ck refuses only N_GUARD)."
+    ],
+    "ev": {
+     "k": "thrR",
+     "at": 4
+    },
+    "basis": "rule",
+    "uses": []
+   },
+   {
+    "a": "bait",
+    "d": "sg",
+    "tr": false,
+    "side": "N",
+    "short": "—",
+    "title": "Nothing happens",
+    "why": [
+     "Neither side does anything the other can punish."
+    ],
+    "ev": {
+     "k": "none"
+    },
+    "basis": "rule",
+    "uses": []
+   },
+   {
+    "a": "psy",
+    "d": "sg",
+    "tr": false,
+    "side": "M",
+    "short": "blocked, then low",
+    "title": "Blocks the assist; Magneto dashes in low",
+    "why": [
+     "An assist's attack counts for proximity guard like the point's own.",
+     "A mid is blocked standing or crouching.",
+     "Magneto is free while Ken still guards standing: his cr.LK, a low, hits on frame 28."
+    ],
+    "ev": {
+     "k": "blk",
+     "at": 2,
+     "from": 2,
+     "crouch": false,
+     "by": "psy",
+     "then": 28
+    },
+    "basis": "inferred",
+    "uses": [
+     "cr.LK (low, start-up 2) reaches Ken's standing guard: true",
+     "Magneto is free first by Magneto's margin (a forward dash under the Psy-Blade), measured only with Magneto against Ryu"
+    ],
+    "kd": "slam"
+   },
+   {
+    "a": "dashpsy",
+    "d": "sg",
+    "tr": false,
+    "side": "M",
+    "short": "hit",
+    "title": "The cross-up turns the guard around: the blade hits",
+    "why": [
+     "An assist's attack counts for proximity guard like the point's own."
+    ],
+    "ev": {
+     "k": "hitR",
+     "at": 2,
+     "how": "hi",
+     "by": "psy"
+    },
+    "basis": "inferred",
+    "uses": [
+     "the dash and jump over put the attacker behind on frame 1 (drawn, not measured)"
+    ],
+    "kd": "slam"
+   },
+   {
+    "a": "late",
+    "d": "sg",
+    "tr": false,
+    "side": "M",
+    "short": "hit",
+    "title": "The low hits a standing guard",
+    "why": [
+     "A low (guard type 4) is only blocked crouching (guard_ck)."
+    ],
+    "ev": {
+     "k": "hitR",
+     "at": 6,
+     "how": "lo",
+     "by": "att"
+    },
+    "basis": "data",
+    "uses": [
+     "cr.LK (low) reaches Ken's standing guard: true"
+    ]
+   },
+   {
+    "a": "thr1",
+    "d": "sg",
+    "tr": false,
+    "side": "N",
+    "short": "block",
+    "title": "No throw yet: s.HP is blocked",
+    "why": [
+     "Ken can't be thrown during the get-up nor before nml_catch_ng_timer is 0. It reaches 0 on frame 4 in Ken's own move, and which side moves first swaps every frame (pl_list_set, game_timer0 & 1): a throw on frame 4 grabs only when Ken's side moved first, and the setup makes it so (measured).",
+     "No throw comes out before frame 4 (nor on frame 4 when Magneto's side moves first): the →+HP is Magneto's s.HP (pl_nml_atck_ck)."
+    ],
+    "ev": {
+     "k": "blk",
+     "at": 6,
+     "from": 2,
+     "crouch": false,
+     "by": "att",
+     "why": "Ken is ahead, but Magneto is about 217–255 units away: nothing of Ken's reaches him before he is free, and a walk-up throw comes long after (measured with Magneto against Ryu)."
+    },
+    "basis": "data",
+    "uses": [
+     "s.HP reaches the standing guard at throw range: true"
+    ]
+   },
+   {
+    "a": "meaty",
+    "d": "cg",
+    "tr": false,
+    "side": "N",
+    "short": "block",
+    "title": "Blocked crouching: Magneto -1",
+    "why": [
+     "A low (guard type 4) is only blocked crouching (guard_ck)."
+    ],
+    "ev": {
+     "k": "blk",
+     "at": 1,
+     "from": 1,
+     "crouch": true,
+     "by": "att"
+    },
+    "basis": "data",
+    "uses": [
+     "cr.LK (low) reaches Ken's crouching guard: true",
+     "cr.LK on block -1"
+    ]
+   },
+   {
+    "a": "shk",
+    "d": "cg",
+    "tr": false,
+    "side": "N",
+    "short": "block",
+    "title": "Blocked crouching: Magneto -9, out of reach",
+    "why": [
+     "A mid is blocked standing or crouching."
+    ],
+    "ev": {
+     "k": "blk",
+     "at": 1,
+     "from": 1,
+     "crouch": true,
+     "by": "att",
+     "why": "Ken is ahead, but Magneto is about 217–255 units away: nothing of Ken's reaches him before he is free, and a walk-up throw comes long after (measured with Magneto against Ryu)."
+    },
+    "basis": "inferred",
+    "uses": [
+     "s.HK (mid) reaches Ken's crouching guard: true",
+     "s.HK on block -9",
+     "a punish reaches Magneto after the s.HK's pushback (not modelled; measured with Magneto's s.HK: out of reach)"
+    ]
+   },
+   {
+    "a": "slp",
+    "d": "cg",
+    "tr": false,
+    "side": "N",
+    "short": "whiffs",
+    "title": "The s.LP misses the crouching guard",
+    "why": [
+     "Its hit box doesn't reach Ken's crouching guard boxes at this spacing."
+    ],
+    "ev": {
+     "k": "none"
+    },
+    "basis": "data",
+    "uses": [
+     "s.LP (mid) reaches Ken's crouching guard: false"
+    ]
+   },
+   {
+    "a": "tjf",
+    "d": "cg",
+    "tr": false,
+    "side": "M",
+    "short": "hit",
+    "title": "The overhead hits a crouching guard",
+    "why": [
+     "An overhead (guard type 2) is only blocked standing (guard_ck)."
+    ],
+    "ev": {
+     "k": "hitR",
+     "at": 1,
+     "how": "cr",
+     "by": "att"
+    },
+    "basis": "data",
+    "uses": [
+     "Ken's crouching guard is 68 dots high; the j.↓+LK's bottom is 44.9 on frame 1",
+     "j.↓+LK guard: overhead"
+    ]
+   },
+   {
+    "a": "tjx",
+    "d": "cg",
+    "tr": false,
+    "side": "M",
+    "short": "hit",
+    "title": "The cross-up turns the guard around",
+    "why": [
+     "Magneto lands behind Ken: back is now the other way."
+    ],
+    "ev": {
+     "k": "hitR",
+     "at": 1,
+     "how": "cr",
+     "by": "att"
+    },
+    "basis": "data",
+    "uses": [
+     "j.HK guard: overhead",
+     "j.HK's box starts 3 dots ahead of Magneto; Ken's crouching front edge is 32 dots out: it touches from up to 29 dots behind, and the cross-up needs more than 14"
+    ],
+    "kd": "slam"
+   },
+   {
+    "a": "thr4",
+    "d": "cg",
+    "tr": false,
+    "side": "M",
+    "short": "thrown",
+    "title": "Thrown on frame 4",
+    "why": [
+     "Ken can't be thrown during the get-up nor before nml_catch_ng_timer is 0. It reaches 0 on frame 4 in Ken's own move, and which side moves first swaps every frame (pl_list_set, game_timer0 & 1): a throw on frame 4 grabs only when Ken's side moved first, and the setup makes it so (measured).",
+     "With nothing out Ken isn't guarding, and can be thrown (catch_ck refuses only N_GUARD)."
+    ],
+    "ev": {
+     "k": "thrR",
+     "at": 4
+    },
+    "basis": "data",
+    "uses": [
+     "the throw-reach box meets Ken's crouching catch boxes from 54: true"
+    ]
+   },
+   {
+    "a": "bait",
+    "d": "cg",
+    "tr": false,
+    "side": "N",
+    "short": "—",
+    "title": "Nothing happens",
+    "why": [
+     "Neither side does anything the other can punish."
+    ],
+    "ev": {
+     "k": "none"
+    },
+    "basis": "rule",
+    "uses": []
+   },
+   {
+    "a": "psy",
+    "d": "cg",
+    "tr": false,
+    "side": "N",
+    "short": "block",
+    "title": "Blocks the assist",
+    "why": [
+     "An assist's attack counts for proximity guard like the point's own.",
+     "A mid is blocked standing or crouching."
+    ],
+    "ev": {
+     "k": "blk",
+     "at": 2,
+     "from": 2,
+     "crouch": true,
+     "by": "psy",
+     "why": "Magneto is ahead, but Ken is crouch-guarding: his lows are blocked and no overhead of his is fast enough (measured with Magneto against Ryu)."
+    },
+    "basis": "data",
+    "uses": [
+     "the Psy-Blade reaches the height of Ken's crouching guard: true"
+    ],
+    "kd": "slam"
+   },
+   {
+    "a": "dashpsy",
+    "d": "cg",
+    "tr": false,
+    "side": "M",
+    "short": "hit",
+    "title": "The cross-up turns the guard around: the blade hits",
+    "why": [
+     "An assist's attack counts for proximity guard like the point's own."
+    ],
+    "ev": {
+     "k": "hitR",
+     "at": 2,
+     "how": "cr",
+     "by": "psy"
+    },
+    "basis": "inferred",
+    "uses": [
+     "the dash and jump over put the attacker behind on frame 1 (drawn, not measured)"
+    ],
+    "kd": "slam"
+   },
+   {
+    "a": "late",
+    "d": "cg",
+    "tr": false,
+    "side": "N",
+    "short": "block",
+    "title": "Blocked crouching: Magneto -1",
+    "why": [
+     "A low (guard type 4) is only blocked crouching (guard_ck)."
+    ],
+    "ev": {
+     "k": "blk",
+     "at": 6,
+     "from": 5,
+     "crouch": true,
+     "by": "att"
+    },
+    "basis": "data",
+    "uses": [
+     "cr.LK (low) reaches Ken's crouching guard: true",
+     "cr.LK on block -1"
+    ]
+   },
+   {
+    "a": "thr1",
+    "d": "cg",
+    "tr": false,
+    "side": "N",
+    "short": "block",
+    "title": "No throw yet: s.HP is blocked",
+    "why": [
+     "Ken can't be thrown during the get-up nor before nml_catch_ng_timer is 0. It reaches 0 on frame 4 in Ken's own move, and which side moves first swaps every frame (pl_list_set, game_timer0 & 1): a throw on frame 4 grabs only when Ken's side moved first, and the setup makes it so (measured).",
+     "No throw comes out before frame 4 (nor on frame 4 when Magneto's side moves first): the →+HP is Magneto's s.HP (pl_nml_atck_ck)."
+    ],
+    "ev": {
+     "k": "blk",
+     "at": 6,
+     "from": 2,
+     "crouch": true,
+     "by": "att",
+     "why": "Ken is ahead, but Magneto is about 217–255 units away: nothing of Ken's reaches him before he is free, and a walk-up throw comes long after (measured with Magneto against Ryu)."
+    },
+    "basis": "data",
+    "uses": [
+     "s.HP reaches the crouching guard at throw range: true"
+    ]
+   },
+   {
+    "a": "meaty",
+    "d": "xg",
+    "tr": false,
+    "side": "M",
+    "short": "hit",
+    "title": "Holding toward Magneto is no guard",
+    "why": [
+     "Ken only guards once an attack of Magneto's side is out (proximity guard, pl_guard_req_ck): holding back with nothing out is a walk."
+    ],
+    "ev": {
+     "k": "hitR",
+     "at": 1,
+     "how": "lo",
+     "by": "att"
+    },
+    "basis": "data",
+    "uses": [
+     "cr.LK reaches the standing Ken: true"
+    ]
+   },
+   {
+    "a": "shk",
+    "d": "xg",
+    "tr": false,
+    "side": "M",
+    "short": "hit",
+    "title": "Holding toward Magneto is no guard",
+    "why": [
+     "Ken only guards once an attack of Magneto's side is out (proximity guard, pl_guard_req_ck): holding back with nothing out is a walk."
+    ],
+    "ev": {
+     "k": "hitR",
+     "at": 1,
+     "how": "hi",
+     "by": "att"
+    },
+    "basis": "data",
+    "uses": [
+     "s.HK reaches the standing Ken: true"
+    ]
+   },
+   {
+    "a": "slp",
+    "d": "xg",
+    "tr": false,
+    "side": "M",
+    "short": "hit",
+    "title": "Holding toward Magneto is no guard",
+    "why": [
+     "Ken only guards once an attack of Magneto's side is out (proximity guard, pl_guard_req_ck): holding back with nothing out is a walk."
+    ],
+    "ev": {
+     "k": "hitR",
+     "at": 1,
+     "how": "hi",
+     "by": "att"
+    },
+    "basis": "data",
+    "uses": [
+     "s.LP reaches the standing Ken: true"
+    ]
+   },
+   {
+    "a": "tjf",
+    "d": "xg",
+    "tr": false,
+    "side": "M",
+    "short": "hit",
+    "title": "Holding toward Magneto is no guard",
+    "why": [
+     "Ken only guards once an attack of Magneto's side is out (proximity guard, pl_guard_req_ck): holding back with nothing out is a walk."
+    ],
+    "ev": {
+     "k": "hitR",
+     "at": 1,
+     "how": "hi",
+     "by": "att"
+    },
+    "basis": "data",
+    "uses": [
+     "j.↓+LK guard: overhead"
+    ]
+   },
+   {
+    "a": "tjx",
+    "d": "xg",
+    "tr": false,
+    "side": "M",
+    "short": "blocked, then low",
+    "title": "Blocked the cross-up; Magneto goes low",
+    "why": [
+     "An overhead (guard type 2) is only blocked standing (guard_ck).",
+     "Magneto is free while Ken still guards standing: his cr.LK, a low, hits on frame 19."
+    ],
+    "ev": {
+     "k": "blk",
+     "at": 1,
+     "from": 1,
+     "crouch": false,
+     "by": "att",
+     "then": 19
+    },
+    "basis": "inferred",
+    "uses": [
+     "j.HK guard: overhead",
+     "j.HK's box starts 3 dots ahead of Magneto; Ken's standing front edge is 28 dots out: it touches from up to 25 dots behind, and the cross-up needs more than 14",
+     "cr.LK (low, start-up 2) reaches Ken's standing guard: true",
+     "Magneto is free first by Magneto's margin (the tri-jump's landing), measured only with Magneto against Ryu"
+    ],
+    "kd": "slam"
+   },
+   {
+    "a": "thr4",
+    "d": "xg",
+    "tr": false,
+    "side": "M",
+    "short": "thrown",
+    "title": "Thrown on frame 4",
+    "why": [
+     "Ken can't be thrown during the get-up nor before nml_catch_ng_timer is 0. It reaches 0 on frame 4 in Ken's own move, and which side moves first swaps every frame (pl_list_set, game_timer0 & 1): a throw on frame 4 grabs only when Ken's side moved first, and the setup makes it so (measured).",
+     "With nothing out Ken isn't guarding, and can be thrown (catch_ck refuses only N_GUARD)."
+    ],
+    "ev": {
+     "k": "thrR",
+     "at": 4
+    },
+    "basis": "rule",
+    "uses": []
+   },
+   {
+    "a": "bait",
+    "d": "xg",
+    "tr": false,
+    "side": "N",
+    "short": "—",
+    "title": "Nothing happens",
+    "why": [
+     "Neither side does anything the other can punish."
+    ],
+    "ev": {
+     "k": "none"
+    },
+    "basis": "rule",
+    "uses": []
+   },
+   {
+    "a": "psy",
+    "d": "xg",
+    "tr": false,
+    "side": "M",
+    "short": "hit",
+    "title": "Holding toward the assist is no guard",
+    "why": [
+     "An assist's attack counts for proximity guard like the point's own."
+    ],
+    "ev": {
+     "k": "hitR",
+     "at": 2,
+     "how": "hi",
+     "by": "psy"
+    },
+    "basis": "rule",
+    "uses": [],
+    "kd": "slam"
+   },
+   {
+    "a": "dashpsy",
+    "d": "xg",
+    "tr": false,
+    "side": "N",
+    "short": "block",
+    "title": "Holding toward the blade guards it",
+    "why": [
+     "An assist's attack counts for proximity guard like the point's own.",
+     "A mid is blocked standing or crouching."
+    ],
+    "ev": {
+     "k": "blk",
+     "at": 2,
+     "from": 2,
+     "crouch": false,
+     "by": "psy",
+     "why": "Magneto is ahead, but nothing he has reaches Ken in time (measured with Magneto against Ryu)."
+    },
+    "basis": "inferred",
+    "uses": [
+     "the dash and jump over put the attacker behind on frame 1 (drawn, not measured)"
+    ],
+    "kd": "slam"
+   },
+   {
+    "a": "late",
+    "d": "xg",
+    "tr": false,
+    "side": "M",
+    "short": "hit",
+    "title": "Holding toward Magneto is no guard",
+    "why": [
+     "Ken only guards once an attack of Magneto's side is out (proximity guard, pl_guard_req_ck): holding back with nothing out is a walk."
+    ],
+    "ev": {
+     "k": "hitR",
+     "at": 6,
+     "how": "lo",
+     "by": "att"
+    },
+    "basis": "data",
+    "uses": [
+     "cr.LK reaches the standing Ken: true"
+    ]
+   },
+   {
+    "a": "thr1",
+    "d": "xg",
+    "tr": false,
+    "side": "M",
+    "short": "hit",
+    "title": "No throw yet: s.HP hits",
+    "why": [
+     "Ken can't be thrown during the get-up nor before nml_catch_ng_timer is 0. It reaches 0 on frame 4 in Ken's own move, and which side moves first swaps every frame (pl_list_set, game_timer0 & 1): a throw on frame 4 grabs only when Ken's side moved first, and the setup makes it so (measured).",
+     "No throw comes out before frame 4 (nor on frame 4 when Magneto's side moves first): the →+HP is Magneto's s.HP (pl_nml_atck_ck).",
+     "Ken only guards once an attack of Magneto's side is out (proximity guard, pl_guard_req_ck): holding back with nothing out is a walk."
+    ],
+    "ev": {
+     "k": "hitR",
+     "at": 6,
+     "how": "hi",
+     "by": "att"
+    },
+    "basis": "data",
+    "uses": [
+     "s.HP active on 6"
+    ]
+   },
+   {
+    "a": "meaty",
+    "d": "ub",
+    "tr": false,
+    "side": "M",
+    "short": "hit",
+    "title": "Guards standing: the low hits",
+    "why": [
+     "pl_stand_ret checks guard before jump: with an attack out, ↖ is a standing guard.",
+     "A low (guard type 4) is only blocked crouching (guard_ck)."
+    ],
+    "ev": {
+     "k": "hitR",
+     "at": 1,
+     "how": "lo",
+     "by": "att"
+    },
+    "basis": "data",
+    "uses": [
+     "Ken's pre-jump: 4 frames"
+    ]
+   },
+   {
+    "a": "shk",
+    "d": "ub",
+    "tr": false,
+    "side": "N",
+    "short": "block",
+    "title": "Guards standing: blocks the s.HK, Magneto -9, out of reach",
+    "why": [
+     "pl_stand_ret checks guard before jump: with an attack out, ↖ is a standing guard.",
+     "A mid is blocked standing or crouching."
+    ],
+    "ev": {
+     "k": "blk",
+     "at": 1,
+     "from": -5,
+     "crouch": false,
+     "by": "att",
+     "why": "Ken is ahead, but Magneto is about 217–255 units away: nothing of Ken's reaches him before he is free, and a walk-up throw comes long after (measured with Magneto against Ryu)."
+    },
+    "basis": "inferred",
+    "uses": [
+     "Ken's pre-jump: 4 frames",
+     "a punish reaches Magneto after the s.HK's pushback (not modelled; measured with Magneto's s.HK: out of reach)"
+    ]
+   },
+   {
+    "a": "slp",
+    "d": "ub",
+    "tr": false,
+    "side": "M",
+    "short": "blocked, then low",
+    "title": "Guards standing; Magneto goes low before the jump",
+    "why": [
+     "pl_stand_ret checks guard before jump: with an attack out, ↖ is a standing guard.",
+     "A mid is blocked standing or crouching.",
+     "Magneto is 2 frames ahead: his cr.LK, a low, is active on frame 21, inside Ken's guard stun."
+    ],
+    "ev": {
+     "k": "blk",
+     "at": 1,
+     "from": -1,
+     "crouch": false,
+     "by": "att",
+     "then": 21
+    },
+    "basis": "inferred",
+    "uses": [
+     "Ken's pre-jump: 4 frames",
+     "s.LP blocked: Magneto +2; cr.LK (low, start-up 2) reaches the standing guard",
+     "the low's frame from Magneto's (measured against Ryu): 19 + its start-up; Ken's jump leaves the ground about frame 23"
+    ]
+   },
+   {
+    "a": "tjf",
+    "d": "ub",
+    "tr": false,
+    "side": "M",
+    "short": "blocked, then low",
+    "title": "Blocked high; Magneto lands first and goes low",
+    "why": [
+     "pl_stand_ret checks guard before jump: with an attack out, ↖ is a standing guard.",
+     "An overhead (guard type 2) is only blocked standing (guard_ck).",
+     "Magneto is free while Ken still guards standing: his cr.LK, a low, hits on frame 15."
+    ],
+    "ev": {
+     "k": "blk",
+     "at": 1,
+     "from": 1,
+     "crouch": false,
+     "by": "att",
+     "then": 15
+    },
+    "basis": "inferred",
+    "uses": [
+     "Ken's pre-jump: 4 frames",
+     "cr.LK (low, start-up 2) reaches Ken's standing guard: true",
+     "Magneto is free first by Magneto's margin (the tri-jump's landing), measured only with Magneto against Ryu"
+    ]
+   },
+   {
+    "a": "tjx",
+    "d": "ub",
+    "tr": false,
+    "side": "M",
+    "short": "hit",
+    "title": "↖ points at the attacker now: no guard",
+    "why": [
+     "Up held as the get-up ends starts the jump on frame 1; its 4 pre-jump frames are on the ground but have the jump's hurt boxes."
+    ],
+    "ev": {
+     "k": "hitR",
+     "at": 1,
+     "how": "hi",
+     "by": "att"
+    },
+    "basis": "inferred",
+    "uses": [
+     "Ken's pre-jump: 4 frames",
+     "an air attack falling onto the jump start reaches its hurt box (engine.ts's rule for Ryu)"
+    ],
+    "kd": "slam"
+   },
+   {
+    "a": "thr4",
+    "d": "ub",
+    "tr": false,
+    "side": "N",
+    "short": "block",
+    "title": "Jumps clear of the throw; air-guards the normal",
+    "why": [
+     "Ken can't be thrown during the get-up nor before nml_catch_ng_timer is 0. It reaches 0 on frame 4 in Ken's own move, and which side moves first swaps every frame (pl_list_set, game_timer0 & 1): a throw on frame 4 grabs only when Ken's side moved first, and the setup makes it so (measured).",
+     "Ken leaves the ground on frame 5: a ground throw can't take an airborne fighter (catch_stance_ck), so →+HP comes out as Magneto's s.HP (pl_nml_atck_ck).",
+     "Holding up-back, Ken guards it in the air (measured with Ryu)."
+    ],
+    "ev": {
+     "k": "blk",
+     "at": 12,
+     "from": 4,
+     "crouch": false,
+     "by": "att",
+     "why": "Ken is ahead, but Magneto is about 217–255 units away: nothing of Ken's reaches him before he is free, and a walk-up throw comes long after (measured with Magneto against Ryu)."
+    },
+    "basis": "data",
+    "uses": [
+     "Ken's pre-jump: 4 frames",
+     "Ken is on the ground through frame 4",
+     "s.HP active on 9; its boxes first reach the rising jump on 12"
+    ]
+   },
+   {
+    "a": "bait",
+    "d": "ub",
+    "tr": false,
+    "side": "N",
+    "short": "—",
+    "title": "Ken jumps out; neutral",
+    "why": [
+     "Nothing is out, so the jump comes out."
+    ],
+    "ev": {
+     "k": "esc"
+    },
+    "basis": "data",
+    "uses": [
+     "Ken's pre-jump: 4 frames"
+    ]
+   },
+   {
+    "a": "psy",
+    "d": "ub",
+    "tr": false,
+    "side": "M",
+    "short": "blocked, then low",
+    "title": "Blocks the assist; Magneto dashes in low",
+    "why": [
+     "An assist's attack counts for proximity guard like the point's own.",
+     "pl_stand_ret checks guard before jump: with an attack out, ↖ is a standing guard.",
+     "Magneto is free while Ken still guards standing: his cr.LK, a low, hits on frame 28."
+    ],
+    "ev": {
+     "k": "blk",
+     "at": 2,
+     "from": 2,
+     "crouch": false,
+     "by": "psy",
+     "then": 28
+    },
+    "basis": "inferred",
+    "uses": [
+     "Ken's pre-jump: 4 frames",
+     "cr.LK (low, start-up 2) reaches Ken's standing guard: true",
+     "Magneto is free first by Magneto's margin (a forward dash under the Psy-Blade), measured only with Magneto against Ryu"
+    ],
+    "kd": "slam"
+   },
+   {
+    "a": "dashpsy",
+    "d": "ub",
+    "tr": false,
+    "side": "M",
+    "short": "hit",
+    "title": "↖ points at the attacker now: the blade hits the jump",
+    "why": [
+     "Ken turns to face Magneto as the get-up ends, and the stick is read from the new facing (pl_guard_req_ck takes back from the opposing point, wherever it is): a held ↗ is now up-back and a held ↘ is now ↙ (measured with Ryu).",
+     "Up held as the get-up ends starts the jump on frame 1; its 4 pre-jump frames are on the ground but have the jump's hurt boxes.",
+     "An assist's attack counts for proximity guard like the point's own."
+    ],
+    "ev": {
+     "k": "hitR",
+     "at": 2,
+     "how": "hi",
+     "by": "psy"
+    },
+    "basis": "data",
+    "uses": [
+     "Ken's pre-jump: 4 frames",
+     "the Psy-Blade reaches the height of the jump's box: true"
+    ],
+    "kd": "slam"
+   },
+   {
+    "a": "late",
+    "d": "ub",
+    "tr": false,
+    "side": "N",
+    "short": "escapes",
+    "title": "The cr.LK passes under the jump",
+    "why": [
+     "Up held as the get-up ends starts the jump on frame 1; its 4 pre-jump frames are on the ground but have the jump's hurt boxes.",
+     "By frame 6 the jump has risen 20 dots, clear of the cr.LK's hit box.",
+     "Magneto has recovered by frame 19 and Ken only lands on about 51: escaping gains nothing."
+    ],
+    "ev": {
+     "k": "esc"
+    },
+    "basis": "data",
+    "uses": [
+     "Ken's pre-jump: 4 frames",
+     "cr.LK active on 6, 2 frames into the jump (20 dots up, 74 dots apart): it reaches the jump: false",
+     "Magneto free on 19; Ken lands on 51, his cr.LP active on 56"
+    ]
+   },
+   {
+    "a": "thr1",
+    "d": "ub",
+    "tr": false,
+    "side": "N",
+    "short": "block",
+    "title": "Guards standing before the jump leaves",
+    "why": [
+     "No throw comes out before frame 4 (nor on frame 4 when Magneto's side moves first): the →+HP is Magneto's s.HP (pl_nml_atck_ck).",
+     "pl_stand_ret checks guard before jump: with an attack out, ↖ is a standing guard.",
+     "Ken's standing guard lasts only its first picture with ↖ held: then, with nothing blocked, act_guard_hold starts the jump (pl_jump_ck) as an air guard."
+    ],
+    "ev": {
+     "k": "blk",
+     "at": 6,
+     "from": 2,
+     "crouch": false,
+     "by": "att",
+     "why": "Ken is ahead, but Magneto is about 217–255 units away: nothing of Ken's reaches him before he is free, and a walk-up throw comes long after (measured with Magneto against Ryu)."
+    },
+    "basis": "data",
+    "uses": [
+     "Ken's pre-jump: 4 frames",
+     "Ken guards on 1 to 2, jumps from 3 and is on the ground through 6; s.HP active on 6, reaches the standing guard: true"
+    ]
+   },
+   {
+    "a": "meaty",
+    "d": "nj",
+    "tr": false,
+    "side": "N",
+    "short": "escapes",
+    "title": "The cr.LK passes under the jump",
+    "why": [
+     "Up held as the get-up ends starts the jump on frame 1; its 4 pre-jump frames are on the ground but have the jump's hurt boxes.",
+     "The jump's hurt box doesn't come down to the cr.LK's hit box.",
+     "Magneto has recovered by frame 14 and Ken only lands on about 51: escaping gains nothing."
+    ],
+    "ev": {
+     "k": "esc"
+    },
+    "basis": "data",
+    "uses": [
+     "Ken's pre-jump: 4 frames",
+     "cr.LK reaches Ken's jump-start hurt box: false",
+     "Magneto free on 14; Ken lands on 51, his cr.LP active on 56"
+    ]
+   },
+   {
+    "a": "shk",
+    "d": "nj",
+    "tr": false,
+    "side": "M",
+    "short": "hit",
+    "title": "The s.HK catches the jump start",
+    "why": [
+     "Up held as the get-up ends starts the jump on frame 1; its 4 pre-jump frames are on the ground but have the jump's hurt boxes.",
+     "Its hit box overlaps the jump's hurt box."
+    ],
+    "ev": {
+     "k": "hitR",
+     "at": 1,
+     "how": "hi",
+     "by": "att"
+    },
+    "basis": "data",
+    "uses": [
+     "Ken's pre-jump: 4 frames",
+     "s.HK reaches Ken's jump-start hurt box: true"
+    ]
+   },
+   {
+    "a": "slp",
+    "d": "nj",
+    "tr": false,
+    "side": "M",
+    "short": "hit",
+    "title": "The s.LP catches the jump start",
+    "why": [
+     "Up held as the get-up ends starts the jump on frame 1; its 4 pre-jump frames are on the ground but have the jump's hurt boxes.",
+     "Its hit box overlaps the jump's hurt box."
+    ],
+    "ev": {
+     "k": "hitR",
+     "at": 1,
+     "how": "hi",
+     "by": "att"
+    },
+    "basis": "data",
+    "uses": [
+     "Ken's pre-jump: 4 frames",
+     "s.LP reaches Ken's jump-start hurt box: true"
+    ]
+   },
+   {
+    "a": "tjf",
+    "d": "nj",
+    "tr": false,
+    "side": "M",
+    "short": "hit",
+    "title": "The air attack hits the jump start",
+    "why": [
+     "Up held as the get-up ends starts the jump on frame 1; its 4 pre-jump frames are on the ground but have the jump's hurt boxes."
+    ],
+    "ev": {
+     "k": "hitR",
+     "at": 1,
+     "how": "hi",
+     "by": "att"
+    },
+    "basis": "inferred",
+    "uses": [
+     "Ken's pre-jump: 4 frames",
+     "an air attack falling onto the jump start reaches its hurt box (engine.ts's rule for Ryu)"
+    ]
+   },
+   {
+    "a": "tjx",
+    "d": "nj",
+    "tr": false,
+    "side": "M",
+    "short": "hit",
+    "title": "The air attack hits the jump start",
+    "why": [
+     "Up held as the get-up ends starts the jump on frame 1; its 4 pre-jump frames are on the ground but have the jump's hurt boxes."
+    ],
+    "ev": {
+     "k": "hitR",
+     "at": 1,
+     "how": "hi",
+     "by": "att"
+    },
+    "basis": "inferred",
+    "uses": [
+     "Ken's pre-jump: 4 frames",
+     "an air attack falling onto the jump start reaches its hurt box (engine.ts's rule for Ryu)"
+    ],
+    "kd": "slam"
+   },
+   {
+    "a": "thr4",
+    "d": "nj",
+    "tr": false,
+    "side": "M",
+    "short": "hit",
+    "title": "Jumps clear of the throw; the s.HP catches the jump",
+    "why": [
+     "Ken can't be thrown during the get-up nor before nml_catch_ng_timer is 0. It reaches 0 on frame 4 in Ken's own move, and which side moves first swaps every frame (pl_list_set, game_timer0 & 1): a throw on frame 4 grabs only when Ken's side moved first, and the setup makes it so (measured).",
+     "Ken leaves the ground on frame 5: a ground throw can't take an airborne fighter (catch_stance_ck), so →+HP comes out as Magneto's s.HP (pl_nml_atck_ck)."
+    ],
+    "ev": {
+     "k": "hitR",
+     "at": 12,
+     "how": "air",
+     "by": "att"
+    },
+    "basis": "data",
+    "uses": [
+     "Ken's pre-jump: 4 frames",
+     "Ken is on the ground through frame 4",
+     "s.HP active on 9; its boxes first reach the rising jump on 12"
+    ]
+   },
+   {
+    "a": "bait",
+    "d": "nj",
+    "tr": false,
+    "side": "N",
+    "short": "—",
+    "title": "Ken jumps out; neutral",
+    "why": [
+     "Nothing is out, so the jump comes out."
+    ],
+    "ev": {
+     "k": "esc"
+    },
+    "basis": "data",
+    "uses": [
+     "Ken's pre-jump: 4 frames"
+    ]
+   },
+   {
+    "a": "psy",
+    "d": "nj",
+    "tr": false,
+    "side": "M",
+    "short": "hit",
+    "title": "The blade hits the jump start",
+    "why": [
+     "Up held as the get-up ends starts the jump on frame 1; its 4 pre-jump frames are on the ground but have the jump's hurt boxes.",
+     "An assist's attack counts for proximity guard like the point's own."
+    ],
+    "ev": {
+     "k": "hitR",
+     "at": 2,
+     "how": "hi",
+     "by": "psy"
+    },
+    "basis": "data",
+    "uses": [
+     "Ken's pre-jump: 4 frames",
+     "the Psy-Blade reaches the height of the jump's box: true"
+    ],
+    "kd": "slam"
+   },
+   {
+    "a": "dashpsy",
+    "d": "nj",
+    "tr": false,
+    "side": "M",
+    "short": "hit",
+    "title": "The blade hits the jump start",
+    "why": [
+     "Up held as the get-up ends starts the jump on frame 1; its 4 pre-jump frames are on the ground but have the jump's hurt boxes.",
+     "An assist's attack counts for proximity guard like the point's own."
+    ],
+    "ev": {
+     "k": "hitR",
+     "at": 2,
+     "how": "hi",
+     "by": "psy"
+    },
+    "basis": "data",
+    "uses": [
+     "Ken's pre-jump: 4 frames",
+     "the Psy-Blade reaches the height of the jump's box: true"
+    ],
+    "kd": "slam"
+   },
+   {
+    "a": "late",
+    "d": "nj",
+    "tr": false,
+    "side": "N",
+    "short": "escapes",
+    "title": "The cr.LK passes under the jump",
+    "why": [
+     "Up held as the get-up ends starts the jump on frame 1; its 4 pre-jump frames are on the ground but have the jump's hurt boxes.",
+     "By frame 6 the jump has risen 19 dots, clear of the cr.LK's hit box.",
+     "Magneto has recovered by frame 19 and Ken only lands on about 51: escaping gains nothing."
+    ],
+    "ev": {
+     "k": "esc"
+    },
+    "basis": "data",
+    "uses": [
+     "Ken's pre-jump: 4 frames",
+     "cr.LK active on 6, 2 frames into the jump (19 dots up, 66 dots apart): it reaches the jump: false",
+     "Magneto free on 19; Ken lands on 51, his cr.LP active on 56"
+    ]
+   },
+   {
+    "a": "thr1",
+    "d": "nj",
+    "tr": false,
+    "side": "M",
+    "short": "hit",
+    "title": "s.HP catches the jump",
+    "why": [
+     "Ken can't be thrown during the get-up nor before nml_catch_ng_timer is 0. It reaches 0 on frame 4 in Ken's own move, and which side moves first swaps every frame (pl_list_set, game_timer0 & 1): a throw on frame 4 grabs only when Ken's side moved first, and the setup makes it so (measured).",
+     "No throw comes out before frame 4 (nor on frame 4 when Magneto's side moves first): the →+HP is Magneto's s.HP (pl_nml_atck_ck)."
+    ],
+    "ev": {
+     "k": "hitR",
+     "at": 6,
+     "how": "air",
+     "by": "att"
+    },
+    "basis": "data",
+    "uses": [
+     "Ken's pre-jump: 4 frames",
+     "s.HP's boxes first reach the rising jump on 6"
+    ]
+   },
+   {
+    "a": "meaty",
+    "d": "fj",
+    "tr": false,
+    "side": "N",
+    "short": "escapes",
+    "title": "The cr.LK passes under the jump",
+    "why": [
+     "Up held as the get-up ends starts the jump on frame 1; its 4 pre-jump frames are on the ground but have the jump's hurt boxes.",
+     "The jump's hurt box doesn't come down to the cr.LK's hit box.",
+     "Magneto has recovered by frame 14 and Ken only lands on about 51: escaping gains nothing."
+    ],
+    "ev": {
+     "k": "esc"
+    },
+    "basis": "data",
+    "uses": [
+     "Ken's pre-jump: 4 frames",
+     "cr.LK reaches Ken's jump-start hurt box: false",
+     "Magneto free on 14; Ken lands on 51, his cr.LP active on 56"
+    ]
+   },
+   {
+    "a": "shk",
+    "d": "fj",
+    "tr": false,
+    "side": "M",
+    "short": "hit",
+    "title": "The s.HK catches the jump start",
+    "why": [
+     "Up held as the get-up ends starts the jump on frame 1; its 4 pre-jump frames are on the ground but have the jump's hurt boxes.",
+     "Its hit box overlaps the jump's hurt box."
+    ],
+    "ev": {
+     "k": "hitR",
+     "at": 1,
+     "how": "hi",
+     "by": "att"
+    },
+    "basis": "data",
+    "uses": [
+     "Ken's pre-jump: 4 frames",
+     "s.HK reaches Ken's jump-start hurt box: true"
+    ]
+   },
+   {
+    "a": "slp",
+    "d": "fj",
+    "tr": false,
+    "side": "M",
+    "short": "hit",
+    "title": "The s.LP catches the jump start",
+    "why": [
+     "Up held as the get-up ends starts the jump on frame 1; its 4 pre-jump frames are on the ground but have the jump's hurt boxes.",
+     "Its hit box overlaps the jump's hurt box."
+    ],
+    "ev": {
+     "k": "hitR",
+     "at": 1,
+     "how": "hi",
+     "by": "att"
+    },
+    "basis": "data",
+    "uses": [
+     "Ken's pre-jump: 4 frames",
+     "s.LP reaches Ken's jump-start hurt box: true"
+    ]
+   },
+   {
+    "a": "tjf",
+    "d": "fj",
+    "tr": false,
+    "side": "M",
+    "short": "hit",
+    "title": "The air attack hits the jump start",
+    "why": [
+     "Up held as the get-up ends starts the jump on frame 1; its 4 pre-jump frames are on the ground but have the jump's hurt boxes."
+    ],
+    "ev": {
+     "k": "hitR",
+     "at": 1,
+     "how": "hi",
+     "by": "att"
+    },
+    "basis": "inferred",
+    "uses": [
+     "Ken's pre-jump: 4 frames",
+     "an air attack falling onto the jump start reaches its hurt box (engine.ts's rule for Ryu)"
+    ]
+   },
+   {
+    "a": "tjx",
+    "d": "fj",
+    "tr": false,
+    "side": "M",
+    "short": "blocked, then low",
+    "title": "Blocked the cross-up; Magneto goes low",
+    "why": [
+     "Ken turns to face Magneto as the get-up ends, and the stick is read from the new facing (pl_guard_req_ck takes back from the opposing point, wherever it is): a held ↗ is now up-back and a held ↘ is now ↙ (measured with Ryu).",
+     "pl_stand_ret checks guard before jump: with an attack out, ↖ is a standing guard.",
+     "Magneto is free while Ken still guards standing: his cr.LK, a low, hits on frame 19."
+    ],
+    "ev": {
+     "k": "blk",
+     "at": 1,
+     "from": 1,
+     "crouch": false,
+     "by": "att",
+     "then": 19
+    },
+    "basis": "inferred",
+    "uses": [
+     "Ken's pre-jump: 4 frames",
+     "cr.LK (low, start-up 2) reaches Ken's standing guard: true",
+     "Magneto is free first by Magneto's margin (the tri-jump's landing), measured only with Magneto against Ryu"
+    ],
+    "kd": "slam"
+   },
+   {
+    "a": "thr4",
+    "d": "fj",
+    "tr": false,
+    "side": "M",
+    "short": "hit",
+    "title": "Jumps clear of the throw; the s.HP catches the jump",
+    "why": [
+     "Ken can't be thrown during the get-up nor before nml_catch_ng_timer is 0. It reaches 0 on frame 4 in Ken's own move, and which side moves first swaps every frame (pl_list_set, game_timer0 & 1): a throw on frame 4 grabs only when Ken's side moved first, and the setup makes it so (measured).",
+     "Ken leaves the ground on frame 5: a ground throw can't take an airborne fighter (catch_stance_ck), so →+HP comes out as Magneto's s.HP (pl_nml_atck_ck)."
+    ],
+    "ev": {
+     "k": "hitR",
+     "at": 12,
+     "how": "air",
+     "by": "att"
+    },
+    "basis": "data",
+    "uses": [
+     "Ken's pre-jump: 4 frames",
+     "Ken is on the ground through frame 4",
+     "s.HP active on 9; its boxes first reach the rising jump on 12"
+    ]
+   },
+   {
+    "a": "bait",
+    "d": "fj",
+    "tr": false,
+    "side": "N",
+    "short": "—",
+    "title": "Ken jumps in on Magneto",
+    "why": [
+     "Nothing is out, so the jump comes out."
+    ],
+    "ev": {
+     "k": "esc"
+    },
+    "basis": "data",
+    "uses": [
+     "Ken's pre-jump: 4 frames"
+    ]
+   },
+   {
+    "a": "psy",
+    "d": "fj",
+    "tr": false,
+    "side": "M",
+    "short": "hit",
+    "title": "The blade hits the jump start",
+    "why": [
+     "Up held as the get-up ends starts the jump on frame 1; its 4 pre-jump frames are on the ground but have the jump's hurt boxes.",
+     "An assist's attack counts for proximity guard like the point's own."
+    ],
+    "ev": {
+     "k": "hitR",
+     "at": 2,
+     "how": "hi",
+     "by": "psy"
+    },
+    "basis": "data",
+    "uses": [
+     "Ken's pre-jump: 4 frames",
+     "the Psy-Blade reaches the height of the jump's box: true"
+    ],
+    "kd": "slam"
+   },
+   {
+    "a": "dashpsy",
+    "d": "fj",
+    "tr": false,
+    "side": "N",
+    "short": "block",
+    "title": "↗ is up-back now: guards the blade standing",
+    "why": [
+     "Ken turns to face Magneto as the get-up ends, and the stick is read from the new facing (pl_guard_req_ck takes back from the opposing point, wherever it is): a held ↗ is now up-back and a held ↘ is now ↙ (measured with Ryu).",
+     "pl_stand_ret checks guard before jump: with an attack out, ↖ is a standing guard.",
+     "An assist's attack counts for proximity guard like the point's own."
+    ],
+    "ev": {
+     "k": "blk",
+     "at": 2,
+     "from": 2,
+     "crouch": false,
+     "by": "psy",
+     "why": "Magneto is ahead, but nothing he has reaches Ken in time (measured with Magneto against Ryu)."
+    },
+    "basis": "inferred",
+    "uses": [
+     "Ken's pre-jump: 4 frames",
+     "the dash and jump over put the attacker behind on frame 1"
+    ],
+    "kd": "slam"
+   },
+   {
+    "a": "late",
+    "d": "fj",
+    "tr": false,
+    "side": "N",
+    "short": "escapes",
+    "title": "The cr.LK passes under the jump",
+    "why": [
+     "Up held as the get-up ends starts the jump on frame 1; its 4 pre-jump frames are on the ground but have the jump's hurt boxes.",
+     "By frame 6 the jump has risen 19 dots, clear of the cr.LK's hit box.",
+     "Magneto has recovered by frame 19 and Ken only lands on about 51: escaping gains nothing."
+    ],
+    "ev": {
+     "k": "esc"
+    },
+    "basis": "data",
+    "uses": [
+     "Ken's pre-jump: 4 frames",
+     "cr.LK active on 6, 2 frames into the jump (19 dots up, 59 dots apart): it reaches the jump: false",
+     "Magneto free on 19; Ken lands on 51, his cr.LP active on 56"
+    ]
+   },
+   {
+    "a": "thr1",
+    "d": "fj",
+    "tr": false,
+    "side": "M",
+    "short": "hit",
+    "title": "s.HP catches the jump",
+    "why": [
+     "Ken can't be thrown during the get-up nor before nml_catch_ng_timer is 0. It reaches 0 on frame 4 in Ken's own move, and which side moves first swaps every frame (pl_list_set, game_timer0 & 1): a throw on frame 4 grabs only when Ken's side moved first, and the setup makes it so (measured).",
+     "No throw comes out before frame 4 (nor on frame 4 when Magneto's side moves first): the →+HP is Magneto's s.HP (pl_nml_atck_ck)."
+    ],
+    "ev": {
+     "k": "hitR",
+     "at": 6,
+     "how": "air",
+     "by": "att"
+    },
+    "basis": "data",
+    "uses": [
+     "Ken's pre-jump: 4 frames",
+     "s.HP's boxes first reach the rising jump on 6"
+    ]
+   },
+   {
+    "a": "meaty",
+    "d": "tech",
+    "tr": false,
+    "side": "M",
+    "short": "hit",
+    "title": "Holding → is no guard",
+    "why": [
+     "Ken only guards once an attack of Magneto's side is out (proximity guard, pl_guard_req_ck): holding back with nothing out is a walk."
+    ],
+    "ev": {
+     "k": "hitR",
+     "at": 1,
+     "how": "lo",
+     "by": "att"
+    },
+    "basis": "rule",
+    "uses": []
+   },
+   {
+    "a": "shk",
+    "d": "tech",
+    "tr": false,
+    "side": "M",
+    "short": "hit",
+    "title": "Holding → is no guard",
+    "why": [
+     "Ken only guards once an attack of Magneto's side is out (proximity guard, pl_guard_req_ck): holding back with nothing out is a walk."
+    ],
+    "ev": {
+     "k": "hitR",
+     "at": 1,
+     "how": "hi",
+     "by": "att"
+    },
+    "basis": "rule",
+    "uses": []
+   },
+   {
+    "a": "slp",
+    "d": "tech",
+    "tr": false,
+    "side": "M",
+    "short": "hit",
+    "title": "Holding → is no guard",
+    "why": [
+     "Ken only guards once an attack of Magneto's side is out (proximity guard, pl_guard_req_ck): holding back with nothing out is a walk."
+    ],
+    "ev": {
+     "k": "hitR",
+     "at": 1,
+     "how": "hi",
+     "by": "att"
+    },
+    "basis": "rule",
+    "uses": []
+   },
+   {
+    "a": "tjf",
+    "d": "tech",
+    "tr": false,
+    "side": "M",
+    "short": "hit",
+    "title": "Holding → is no guard",
+    "why": [
+     "Ken only guards once an attack of Magneto's side is out (proximity guard, pl_guard_req_ck): holding back with nothing out is a walk."
+    ],
+    "ev": {
+     "k": "hitR",
+     "at": 1,
+     "how": "hi",
+     "by": "att"
+    },
+    "basis": "rule",
+    "uses": []
+   },
+   {
+    "a": "tjx",
+    "d": "tech",
+    "tr": false,
+    "side": "M",
+    "short": "blocked, then low",
+    "title": "Blocked the cross-up; Magneto goes low",
+    "why": [
+     "Magneto lands behind Ken: back is now the other way.",
+     "Magneto is free while Ken still guards standing: his cr.LK, a low, hits on frame 19."
+    ],
+    "ev": {
+     "k": "blk",
+     "at": 1,
+     "from": 1,
+     "crouch": false,
+     "by": "att",
+     "then": 19
+    },
+    "basis": "inferred",
+    "uses": [
+     "cr.LK (low, start-up 2) reaches Ken's standing guard: true",
+     "Magneto is free first by Magneto's margin (the tri-jump's landing), measured only with Magneto against Ryu"
+    ],
+    "kd": "slam"
+   },
+   {
+    "a": "thr4",
+    "d": "tech",
+    "tr": false,
+    "side": "N",
+    "short": "tech",
+    "title": "Throw broken: both knocked apart",
+    "why": [
+     "Ken can't be thrown during the get-up nor before nml_catch_ng_timer is 0. It reaches 0 on frame 4 in Ken's own move, and which side moves first swaps every frame (pl_list_set, game_timer0 & 1): a throw on frame 4 grabs only when Ken's side moved first, and the setup makes it so (measured).",
+     "After the 10-frame freeze, ← or → with HP or HK breaks the throw for 4 frames (pl_catch_escape).",
+     "Grabbed on frame 4, knocked apart on 27 (measured with Ryu)."
+    ],
+    "ev": {
+     "k": "tech",
+     "at": 27,
+     "grab": 4
+    },
+    "basis": "rule",
+    "uses": []
+   },
+   {
+    "a": "bait",
+    "d": "tech",
+    "tr": false,
+    "side": "N",
+    "short": "block",
+    "title": "s.HP blocked: Ken 0",
+    "why": [],
+    "ev": {
+     "k": "none"
+    },
+    "basis": "data",
+    "uses": [
+     "Ken's throw reaches 69 dots; the baiting Magneto is about 81.5 dots away on frame 5 (walk_spd_tbl, from the Magneto vs Ryu measurement)",
+     "s.HP on block: 0"
+    ]
+   },
+   {
+    "a": "psy",
+    "d": "tech",
+    "tr": false,
+    "side": "M",
+    "short": "hit",
+    "title": "Holding → is no guard",
+    "why": [
+     "An assist's attack counts for proximity guard like the point's own."
+    ],
+    "ev": {
+     "k": "hitR",
+     "at": 2,
+     "how": "hi",
+     "by": "psy"
+    },
+    "basis": "rule",
+    "uses": [],
+    "kd": "slam"
+   },
+   {
+    "a": "dashpsy",
+    "d": "tech",
+    "tr": false,
+    "side": "N",
+    "short": "block",
+    "title": "→ happens to guard the cross-up",
+    "why": [
+     "An assist's attack counts for proximity guard like the point's own."
+    ],
+    "ev": {
+     "k": "blk",
+     "at": 2,
+     "from": 2,
+     "crouch": false,
+     "by": "psy",
+     "why": "Magneto is ahead, but nothing he has reaches Ken in time (measured with Magneto against Ryu)."
+    },
+    "basis": "inferred",
+    "uses": [
+     "the dash and jump over put the attacker behind on frame 1"
+    ],
+    "kd": "slam"
+   },
+   {
+    "a": "late",
+    "d": "tech",
+    "tr": false,
+    "side": "R",
+    "short": "throws",
+    "title": "Magneto stands inside Ken's throw reach: thrown on frame 5",
+    "why": [
+     "Throws are settled before the frame's hit check (play_move), so a throw beats an attack that becomes active that frame.",
+     "Magneto is at 66, inside Ken's throw reach (92), in the middle of his cr.LK on frame 5: a fighter in an attack can be thrown."
+    ],
+    "ev": {
+     "k": "thrM",
+     "at": 5
+    },
+    "basis": "data",
+    "uses": [
+     "Magneto at 66 for the low; Ken's throw reaches 76 then, 92 with his 4 frames' walk in"
+    ]
+   },
+   {
+    "a": "thr1",
+    "d": "tech",
+    "tr": false,
+    "side": "R",
+    "short": "throws",
+    "title": "Ken's throw beats the s.HP",
+    "why": [
+     "No throw comes out before frame 4 (nor on frame 4 when Magneto's side moves first): the →+HP is Magneto's s.HP (pl_nml_atck_ck).",
+     "Throws are settled before the frame's hit check (play_move), so a throw beats an attack that becomes active that frame."
+    ],
+    "ev": {
+     "k": "thrM",
+     "at": 5
+    },
+    "basis": "data",
+    "uses": [
+     "Magneto stands at 54 (the bodies touch); Ken's reaches 69 on frame 5, 85 with his 4 frames' walk in; s.HP active on 6",
+     "Ken's throw box meets Magneto's catch boxes from -29 to 85"
+    ]
+   },
+   {
+    "a": "meaty",
+    "d": "pb",
+    "tr": false,
+    "side": "N",
+    "short": "push",
+    "title": "Blocks, then push-blocks Magneto away",
+    "why": [
+     "In guard, LP+HP within 20 frames of a blocked hit is a push block (dash_cancel_ck, act_guard_back).",
+     "The push alone is even: nothing of Ken's lands on Magneto after it (measured with Magneto against Ryu)."
+    ],
+    "ev": {
+     "k": "blk",
+     "at": 1,
+     "from": 1,
+     "crouch": true,
+     "by": "att",
+     "pb": true,
+     "why": "Magneto is ahead, but nothing he has reaches Ken in time (measured with Magneto against Ryu)."
+    },
+    "basis": "data",
+    "uses": [
+     "cr.LK reaches the crouching guard: true"
+    ]
+   },
+   {
+    "a": "shk",
+    "d": "pb",
+    "tr": false,
+    "side": "N",
+    "short": "push",
+    "title": "Blocks, then push-blocks Magneto away",
+    "why": [
+     "In guard, LP+HP within 20 frames of a blocked hit is a push block (dash_cancel_ck, act_guard_back).",
+     "The push alone is even: nothing of Ken's lands on Magneto after it (measured with Magneto against Ryu)."
+    ],
+    "ev": {
+     "k": "blk",
+     "at": 1,
+     "from": 1,
+     "crouch": true,
+     "by": "att",
+     "pb": true,
+     "why": "Ken is ahead, but Magneto is about 217–255 units away: nothing of Ken's reaches him before he is free, and a walk-up throw comes long after (measured with Magneto against Ryu)."
+    },
+    "basis": "data",
+    "uses": [
+     "s.HK reaches the crouching guard: true"
+    ]
+   },
+   {
+    "a": "slp",
+    "d": "pb",
+    "tr": false,
+    "side": "R",
+    "short": "cr.HP",
+    "title": "The s.LP passes over; the cr.HP hits",
+    "why": [
+     "Nothing was blocked, so LP+HP isn't a push block: in a crouch the game checks normals before the dash (act_crouching), so it is Ken's cr.HP, pressed on frame 3 (frame 1's press is lost in the get-up; measured with Ryu) and active on 12."
+    ],
+    "ev": {
+     "k": "hitM",
+     "at": 12,
+     "by": "chp"
+    },
+    "basis": "data",
+    "uses": [
+     "s.LP reaches the crouching guard: false",
+     "cr.HP active on 12; the s.LP on 1, reaching the crouch: false",
+     "the s.LP first reaches the cr.HP's hurt boxes on frame none of 3-12",
+     "the s.LP reaches the cr.HP's first picture on frame 3: false",
+     "Magneto free after the s.LP on 13",
+     "cr.HP reaches Magneto at 66: true"
+    ]
+   },
+   {
+    "a": "tjf",
+    "d": "pb",
+    "tr": false,
+    "side": "M",
+    "short": "hit",
+    "title": "The overhead hits the crouch",
+    "why": [
+     "An overhead (guard type 2) is only blocked standing (guard_ck)."
+    ],
+    "ev": {
+     "k": "hitR",
+     "at": 1,
+     "how": "cr",
+     "by": "att"
+    },
+    "basis": "data",
+    "uses": [
+     "Ken's crouching guard is 68 dots high; the j.↓+LK's bottom is 44.9 on frame 1",
+     "j.↓+LK guard: overhead"
+    ]
+   },
+   {
+    "a": "tjx",
+    "d": "pb",
+    "tr": false,
+    "side": "M",
+    "short": "hit",
+    "title": "The cross-up: ↙ points at the attacker",
+    "why": [
+     "An overhead (guard type 2) is only blocked standing (guard_ck)."
+    ],
+    "ev": {
+     "k": "hitR",
+     "at": 1,
+     "how": "cr",
+     "by": "att"
+    },
+    "basis": "data",
+    "uses": [
+     "j.HK guard: overhead"
+    ],
+    "kd": "slam"
+   },
+   {
+    "a": "thr4",
+    "d": "pb",
+    "tr": false,
+    "side": "N",
+    "short": "tech",
+    "title": "Thrown, but the mash breaks it",
+    "why": [
+     "Nothing was blocked, so LP+HP isn't a push block: in a crouch the game checks normals before the dash (act_crouching), so it is Ken's cr.HP, pressed on frame 3 (frame 1's press is lost in the get-up; measured with Ryu) and active on 12.",
+     "Ken can't be thrown during the get-up nor before nml_catch_ng_timer is 0. It reaches 0 on frame 4 in Ken's own move, and which side moves first swaps every frame (pl_list_set, game_timer0 & 1): a throw on frame 4 grabs only when Ken's side moved first, and the setup makes it so (measured).",
+     "A fighter starting an attack can be thrown, but ↙ holds back, so an HP pressed in the 4 frames after the throw's freeze breaks it (pl_catch_escape: ← or → with HP or HK). Grabbed on 4, apart on 27 (measured with Ryu)."
+    ],
+    "ev": {
+     "k": "tech",
+     "at": 27,
+     "grab": 4
+    },
+    "basis": "data",
+    "uses": [
+     "cr.HP active on 12",
+     "the throw-reach box meets Ken's crouching catch boxes from 54: true"
+    ]
+   },
+   {
+    "a": "bait",
+    "d": "pb",
+    "tr": false,
+    "side": "N",
+    "short": "block",
+    "title": "Magneto blocks the cr.HP, pushed out of reach",
+    "why": [
+     "Nothing was blocked, so LP+HP isn't a push block: in a crouch the game checks normals before the dash (act_crouching), so it is Ken's cr.HP, pressed on frame 3 (frame 1's press is lost in the get-up; measured with Ryu) and active on 12.",
+     "Blocked it leaves Ken -7, but the block pushes Magneto away and nothing of his reaches before Ken recovers."
+    ],
+    "ev": {
+     "k": "none",
+     "why": "Magneto is ahead, but the push leaves him about 285 units away: nothing of his reaches (measured with Magneto against Ryu)."
+    },
+    "basis": "inferred",
+    "uses": [
+     "cr.HP on block: -7",
+     "Magneto's punish doesn't reach after the cr.HP's pushback (measured with Ryu's cr.HP: about 285 units)"
+    ]
+   },
+   {
+    "a": "psy",
+    "d": "pb",
+    "tr": false,
+    "side": "N",
+    "short": "push",
+    "title": "Blocks; the push block moves Psylocke",
+    "why": [
+     "A push block moves the fighter whose attack was blocked (dm_at_w)."
+    ],
+    "ev": {
+     "k": "blk",
+     "at": 2,
+     "from": 2,
+     "crouch": true,
+     "by": "psy",
+     "pb": true,
+     "why": "Magneto is ahead, but Ken is crouch-guarding: his lows are blocked and no overhead of his is fast enough (measured with Magneto against Ryu)."
+    },
+    "basis": "data",
+    "uses": [
+     "the Psy-Blade reaches the crouching guard's height: true"
+    ],
+    "kd": "slam"
+   },
+   {
+    "a": "dashpsy",
+    "d": "pb",
+    "tr": false,
+    "side": "M",
+    "short": "hit",
+    "title": "The cross-up: ↙ points at the attacker",
+    "why": [
+     "Ken turns to face Magneto as the get-up ends, and the stick is read from the new facing (pl_guard_req_ck takes back from the opposing point, wherever it is): a held ↗ is now up-back and a held ↘ is now ↙ (measured with Ryu).",
+     "An assist's attack counts for proximity guard like the point's own."
+    ],
+    "ev": {
+     "k": "hitR",
+     "at": 2,
+     "how": "cr",
+     "by": "psy"
+    },
+    "basis": "inferred",
+    "uses": [
+     "the dash and jump over put the attacker behind on frame 1"
+    ],
+    "kd": "slam"
+   },
+   {
+    "a": "late",
+    "d": "pb",
+    "tr": false,
+    "side": "M",
+    "short": "hit",
+    "title": "The cr.LK hits the cr.HP's start-up",
+    "why": [
+     "Nothing was blocked, so LP+HP isn't a push block: in a crouch the game checks normals before the dash (act_crouching), so it is Ken's cr.HP, pressed on frame 3 (frame 1's press is lost in the get-up; measured with Ryu) and active on 12.",
+     "An attack's start-up is no guard."
+    ],
+    "ev": {
+     "k": "hitR",
+     "at": 6,
+     "how": "cr",
+     "by": "att"
+    },
+    "basis": "data",
+    "uses": [
+     "cr.HP active on 12; the cr.LK on 6, reaching the crouch: true",
+     "the cr.LK first reaches the cr.HP's hurt boxes on frame 6 of 6-12"
+    ]
+   },
+   {
+    "a": "thr1",
+    "d": "pb",
+    "tr": false,
+    "side": "M",
+    "short": "hit",
+    "title": "The s.HP hits the cr.HP's start-up",
+    "why": [
+     "Nothing was blocked, so LP+HP isn't a push block: in a crouch the game checks normals before the dash (act_crouching), so it is Ken's cr.HP, pressed on frame 3 (frame 1's press is lost in the get-up; measured with Ryu) and active on 12.",
+     "An attack's start-up is no guard."
+    ],
+    "ev": {
+     "k": "hitR",
+     "at": 6,
+     "how": "cr",
+     "by": "att"
+    },
+    "basis": "inferred",
+    "uses": [
+     "the s.HP's start-up makes Ken crouch-guard first, and the press after the guard is the cr.HP (measured with Ryu)",
+     "cr.HP active on 12; the s.HP on 6, reaching the crouch: true",
+     "the s.HP first reaches the cr.HP's hurt boxes on frame 6 of 6-12"
+    ]
+   },
+   {
+    "a": "meaty",
+    "d": "srk",
+    "tr": false,
+    "side": "M",
+    "short": "hit",
+    "title": "No reversal: the low hits",
+    "why": [
+     "In the original game a special pressed during the get-up is refused (sp_ok_ck, N_GET_UP) and the earliest one starts on frame 2: Ken stands up holding the motion's last direction, not guarding."
+    ],
+    "ev": {
+     "k": "hitR",
+     "at": 1,
+     "how": "cr",
+     "by": "att"
+    },
+    "basis": "data",
+    "uses": [
+     "cr.LK reaches the crouch: true"
+    ]
+   },
+   {
+    "a": "shk",
+    "d": "srk",
+    "tr": false,
+    "side": "M",
+    "short": "hit",
+    "title": "No reversal: the s.HK hits",
+    "why": [
+     "In the original game a special pressed during the get-up is refused (sp_ok_ck, N_GET_UP) and the earliest one starts on frame 2: Ken stands up holding the motion's last direction, not guarding."
+    ],
+    "ev": {
+     "k": "hitR",
+     "at": 1,
+     "how": "cr",
+     "by": "att"
+    },
+    "basis": "data",
+    "uses": [
+     "s.HK reaches the crouch: true; its first picture: true"
+    ]
+   },
+   {
+    "a": "slp",
+    "d": "srk",
+    "tr": false,
+    "side": "N",
+    "short": "whiffs",
+    "title": "No reversal, but the s.LP passes over",
+    "why": [
+     "In the original game a special pressed during the get-up is refused (sp_ok_ck, N_GET_UP) and the earliest one starts on frame 2: Ken stands up holding the motion's last direction, not guarding."
+    ],
+    "ev": {
+     "k": "none"
+    },
+    "basis": "data",
+    "uses": [
+     "s.LP reaches the crouch: false; its first picture: false"
+    ]
+   },
+   {
+    "a": "tjf",
+    "d": "srk",
+    "tr": false,
+    "side": "M",
+    "short": "hit",
+    "title": "No reversal: the jump-in hits",
+    "why": [
+     "In the original game a special pressed during the get-up is refused (sp_ok_ck, N_GET_UP) and the earliest one starts on frame 2: Ken stands up holding the motion's last direction, not guarding."
+    ],
+    "ev": {
+     "k": "hitR",
+     "at": 1,
+     "how": "cr",
+     "by": "att"
+    },
+    "basis": "rule",
+    "uses": []
+   },
+   {
+    "a": "tjx",
+    "d": "srk",
+    "tr": false,
+    "side": "M",
+    "short": "hit",
+    "title": "No reversal; ↘ is now a crouching guard, and the j.HK is an overhead",
+    "why": [
+     "In the original game a special pressed during the get-up is refused (sp_ok_ck, N_GET_UP) and the earliest one starts on frame 2: Ken stands up holding the motion's last direction, not guarding.",
+     "Ken turns to face Magneto as the get-up ends, and the stick is read from the new facing (pl_guard_req_ck takes back from the opposing point, wherever it is): a held ↗ is now up-back and a held ↘ is now ↙ (measured with Ryu).",
+     "The j.HK is an overhead: a crouching guard can't stop it. Its box faces away from Ken and reaches the front of his turned crouch from up to 29 dots behind, so the spacing decides it (measured with Magneto's j.HK vs Ryu: hit on frame 2 from 15 dots behind, a miss by under a dot from about 30)."
+    ],
+    "ev": {
+     "k": "hitR",
+     "at": 2,
+     "how": "cr",
+     "by": "att"
+    },
+    "basis": "data",
+    "uses": [
+     "j.HK guard: overhead",
+     "j.HK touches the turned crouch from up to 29 dots behind"
+    ],
+    "kd": "slam"
+   },
+   {
+    "a": "thr4",
+    "d": "srk",
+    "tr": false,
+    "side": "M",
+    "short": "thrown",
+    "title": "No reversal: thrown on frame 4",
+    "why": [
+     "In the original game a special pressed during the get-up is refused (sp_ok_ck, N_GET_UP) and the earliest one starts on frame 2: Ken stands up holding the motion's last direction, not guarding.",
+     "Ken can't be thrown during the get-up nor before nml_catch_ng_timer is 0. It reaches 0 on frame 4 in Ken's own move, and which side moves first swaps every frame (pl_list_set, game_timer0 & 1): a throw on frame 4 grabs only when Ken's side moved first, and the setup makes it so (measured)."
+    ],
+    "ev": {
+     "k": "thrR",
+     "at": 4
+    },
+    "basis": "data",
+    "uses": [
+     "the throw-reach box meets Ken's crouching catch boxes from 54: true"
+    ]
+   },
+   {
+    "a": "bait",
+    "d": "srk",
+    "tr": false,
+    "side": "N",
+    "short": "—",
+    "title": "Nothing happens",
+    "why": [
+     "In the original game a special pressed during the get-up is refused (sp_ok_ck, N_GET_UP) and the earliest one starts on frame 2: Ken stands up holding the motion's last direction, not guarding."
+    ],
+    "ev": {
+     "k": "none"
+    },
+    "basis": "rule",
+    "uses": []
+   },
+   {
+    "a": "psy",
+    "d": "srk",
+    "tr": false,
+    "side": "M",
+    "short": "hit",
+    "title": "No reversal: the blade hits",
+    "why": [
+     "In the original game a special pressed during the get-up is refused (sp_ok_ck, N_GET_UP) and the earliest one starts on frame 2: Ken stands up holding the motion's last direction, not guarding.",
+     "An assist's attack counts for proximity guard like the point's own."
+    ],
+    "ev": {
+     "k": "hitR",
+     "at": 2,
+     "how": "cr",
+     "by": "psy"
+    },
+    "basis": "data",
+    "uses": [
+     "the blade reaches the crouch: true"
+    ],
+    "kd": "slam"
+   },
+   {
+    "a": "dashpsy",
+    "d": "srk",
+    "tr": false,
+    "side": "N",
+    "short": "block",
+    "title": "No reversal; ↘ is now a crouching guard",
+    "why": [
+     "In the original game a special pressed during the get-up is refused (sp_ok_ck, N_GET_UP) and the earliest one starts on frame 2: Ken stands up holding the motion's last direction, not guarding.",
+     "Ken turns to face Magneto as the get-up ends, and the stick is read from the new facing (pl_guard_req_ck takes back from the opposing point, wherever it is): a held ↗ is now up-back and a held ↘ is now ↙ (measured with Ryu).",
+     "An assist's attack counts for proximity guard like the point's own.",
+     "A mid is blocked standing or crouching."
+    ],
+    "ev": {
+     "k": "blk",
+     "at": 2,
+     "from": 2,
+     "crouch": true,
+     "by": "psy",
+     "why": "Magneto is ahead, but nothing he has reaches Ken in time (measured with Magneto against Ryu)."
+    },
+    "basis": "inferred",
+    "uses": [
+     "the dash and jump over put the attacker behind on frame 1"
+    ],
+    "kd": "slam"
+   },
+   {
+    "a": "late",
+    "d": "srk",
+    "tr": false,
+    "side": "M",
+    "short": "hit",
+    "title": "No reversal: the low hits",
+    "why": [
+     "In the original game a special pressed during the get-up is refused (sp_ok_ck, N_GET_UP) and the earliest one starts on frame 2: Ken stands up holding the motion's last direction, not guarding."
+    ],
+    "ev": {
+     "k": "hitR",
+     "at": 6,
+     "how": "cr",
+     "by": "att"
+    },
+    "basis": "data",
+    "uses": [
+     "cr.LK reaches the crouch: true"
+    ]
+   },
+   {
+    "a": "thr1",
+    "d": "srk",
+    "tr": false,
+    "side": "M",
+    "short": "hit",
+    "title": "No reversal: the s.HP hits",
+    "why": [
+     "In the original game a special pressed during the get-up is refused (sp_ok_ck, N_GET_UP) and the earliest one starts on frame 2: Ken stands up holding the motion's last direction, not guarding.",
+     "No throw comes out before frame 4 (nor on frame 4 when Magneto's side moves first): the →+HP is Magneto's s.HP (pl_nml_atck_ck)."
+    ],
+    "ev": {
+     "k": "hitR",
+     "at": 6,
+     "how": "cr",
+     "by": "att"
+    },
+    "basis": "data",
+    "uses": [
+     "s.HP reaches the crouch: true"
+    ]
+   },
+   {
+    "a": "meaty",
+    "d": "mash",
+    "tr": false,
+    "side": "M",
+    "short": "hit",
+    "title": "The attack is active first",
+    "why": [
+     "Normals are not held over from the get-up, so the jab has to be pressed on frame 1 itself; a mash does that.",
+     "It is active on frame 5."
+    ],
+    "ev": {
+     "k": "hitR",
+     "at": 1,
+     "how": "cr",
+     "by": "att"
+    },
+    "basis": "data",
+    "uses": [
+     "cr.LP pressed on frame 2 (the mash presses on even frames), active on 5",
+     "cr.LK reaches the crouch: true"
+    ]
+   },
+   {
+    "a": "shk",
+    "d": "mash",
+    "tr": false,
+    "side": "M",
+    "short": "hit",
+    "title": "The attack is active first",
+    "why": [
+     "Normals are not held over from the get-up, so the jab has to be pressed on frame 1 itself; a mash does that.",
+     "It is active on frame 5."
+    ],
+    "ev": {
+     "k": "hitR",
+     "at": 1,
+     "how": "cr",
+     "by": "att"
+    },
+    "basis": "data",
+    "uses": [
+     "cr.LP pressed on frame 2 (the mash presses on even frames), active on 5",
+     "s.HK reaches the crouch: true"
+    ]
+   },
+   {
+    "a": "slp",
+    "d": "mash",
+    "tr": false,
+    "side": "R",
+    "short": "jab",
+    "title": "Under the s.LP, the jab hits",
+    "why": [
+     "The s.LP passes over the crouching Ken."
+    ],
+    "ev": {
+     "k": "hitM",
+     "at": 5,
+     "by": "jab"
+    },
+    "basis": "data",
+    "uses": [
+     "cr.LP pressed on frame 2 (the mash presses on even frames), active on 5",
+     "s.LP reaches the crouch: false",
+     "cr.LP reaches Magneto at 66: true"
+    ]
+   },
+   {
+    "a": "tjf",
+    "d": "mash",
+    "tr": false,
+    "side": "M",
+    "short": "hit",
+    "title": "The jump-in is active first",
+    "why": [
+     "An overhead (guard type 2) is only blocked standing (guard_ck)."
+    ],
+    "ev": {
+     "k": "hitR",
+     "at": 1,
+     "how": "cr",
+     "by": "att"
+    },
+    "basis": "data",
+    "uses": [
+     "Ken's crouching guard is 68 dots high; the j.↓+LK's bottom is 44.9 on frame 1",
+     "cr.LP pressed on frame 2 (the mash presses on even frames), active on 5"
+    ]
+   },
+   {
+    "a": "tjx",
+    "d": "mash",
+    "tr": false,
+    "side": "M",
+    "short": "hit",
+    "title": "The jump-in is active first",
+    "why": [
+     "An overhead (guard type 2) is only blocked standing (guard_ck)."
+    ],
+    "ev": {
+     "k": "hitR",
+     "at": 1,
+     "how": "cr",
+     "by": "att"
+    },
+    "basis": "data",
+    "uses": [
+     "cr.LP pressed on frame 2 (the mash presses on even frames), active on 5"
+    ],
+    "kd": "slam"
+   },
+   {
+    "a": "thr4",
+    "d": "mash",
+    "tr": false,
+    "side": "M",
+    "short": "thrown",
+    "title": "Thrown as the jab comes out",
+    "why": [
+     "Ken can't be thrown during the get-up nor before nml_catch_ng_timer is 0. It reaches 0 on frame 4 in Ken's own move, and which side moves first swaps every frame (pl_list_set, game_timer0 & 1): a throw on frame 4 grabs only when Ken's side moved first, and the setup makes it so (measured).",
+     "Throws are settled before the frame's hit check (play_move), so a throw beats an attack that becomes active that frame."
+    ],
+    "ev": {
+     "k": "thrR",
+     "at": 4
+    },
+    "basis": "data",
+    "uses": [
+     "cr.LP pressed on frame 2 (the mash presses on even frames), active on 5"
+    ]
+   },
+   {
+    "a": "bait",
+    "d": "mash",
+    "tr": false,
+    "side": "M",
+    "short": "punished",
+    "title": "The jabs are blocked; Magneto punishes the crouching jabber",
+    "why": [
+     "Magneto blocks the jab and is free before Ken stops jabbing. Ken crouches as he jabs, so the follow-up is the quickest normal that reaches a crouch (Magneto against Ryu: free on 26, his cr.LP reaches the crouching Ryu from 222 units and hits on 30 with no dash; the s.LP blast passes over a crouch; measured by the runner's s.punish)."
+    ],
+    "ev": {
+     "k": "punish",
+     "at": 30,
+     "blocked": 5
+    },
+    "basis": "inferred",
+    "uses": [
+     "cr.LP pressed on frame 2 (the mash presses on even frames), active on 5",
+     "cr.LP reaches the baiting Magneto (about 81.5 dots away on frame 5): true",
+     "Magneto is free while Ken still jabs, and something of his reaches the crouching jabber (measured with Magneto against Ryu)"
+    ]
+   },
+   {
+    "a": "psy",
+    "d": "mash",
+    "tr": false,
+    "side": "M",
+    "short": "hit",
+    "title": "The blade is active first",
+    "why": [
+     "An assist's attack counts for proximity guard like the point's own."
+    ],
+    "ev": {
+     "k": "hitR",
+     "at": 2,
+     "how": "cr",
+     "by": "psy"
+    },
+    "basis": "data",
+    "uses": [
+     "cr.LP pressed on frame 2 (the mash presses on even frames), active on 5",
+     "the blade reaches the crouch: true"
+    ],
+    "kd": "slam"
+   },
+   {
+    "a": "dashpsy",
+    "d": "mash",
+    "tr": false,
+    "side": "M",
+    "short": "hit",
+    "title": "The blade is active first",
+    "why": [
+     "An assist's attack counts for proximity guard like the point's own."
+    ],
+    "ev": {
+     "k": "hitR",
+     "at": 2,
+     "how": "cr",
+     "by": "psy"
+    },
+    "basis": "data",
+    "uses": [
+     "cr.LP pressed on frame 2 (the mash presses on even frames), active on 5",
+     "the blade reaches the crouch: true"
+    ],
+    "kd": "slam"
+   },
+   {
+    "a": "late",
+    "d": "mash",
+    "tr": false,
+    "side": "R",
+    "short": "jab",
+    "title": "The jab hits first",
+    "why": [
+     "The jab is active on 5 and reaches Magneto on 5, the attack on 6."
+    ],
+    "ev": {
+     "k": "hitM",
+     "at": 5,
+     "by": "jab"
+    },
+    "basis": "data",
+    "uses": [
+     "cr.LP pressed on frame 2 (the mash presses on even frames), active on 5",
+     "cr.LK reaches the crouch: true",
+     "cr.LP reaches Magneto at 66: first on frame 5 (the attack active on 6)"
+    ]
+   },
+   {
+    "a": "thr1",
+    "d": "mash",
+    "tr": false,
+    "side": "R",
+    "short": "jab",
+    "title": "The jab hits first",
+    "why": [
+     "The jab is active on 5 and reaches Magneto on 5, the attack on 6."
+    ],
+    "ev": {
+     "k": "hitM",
+     "at": 5,
+     "by": "jab"
+    },
+    "basis": "data",
+    "uses": [
+     "cr.LP pressed on frame 2 (the mash presses on even frames), active on 5",
+     "s.HP reaches the crouch: true",
+     "cr.LP reaches Magneto at 54: first on frame 5 (the attack active on 6)"
+    ]
+   },
+   {
+    "a": "meaty",
+    "d": "roll",
+    "tr": false,
+    "side": "N",
+    "short": "n/a",
+    "title": "After a sweep he rolls as he lands: no setup is ready",
+    "why": [
+     "Ken can roll after a sweep: ← ↙ ↓ + a button during the knockdown, and he rolls forward (42 frames) as he lands, with no lying state (the sweep's reaction sets ukemi_flag, as a throw does; measured after Ken's and Magneto's sweeps on Ryu). The attacker is still recovering from his sweep then, so no setup here can be ready for it.",
+     "These cells assume the all-pairs knockdown, the attacker's sweep (the launcher, held down, for Hulk, Spiral and Blackheart). The explorer's Magneto vs Ryu knocks down with the air-combo slam instead, which gives no roll."
+    ],
+    "ev": {
+     "k": "none"
+    },
+    "basis": "data",
+    "uses": [
+     "he rolls as he lands from the sweep, before the attacker has recovered from it"
+    ]
+   },
+   {
+    "a": "shk",
+    "d": "roll",
+    "tr": false,
+    "side": "N",
+    "short": "n/a",
+    "title": "After a sweep he rolls as he lands: no setup is ready",
+    "why": [
+     "Ken can roll after a sweep: ← ↙ ↓ + a button during the knockdown, and he rolls forward (42 frames) as he lands, with no lying state (the sweep's reaction sets ukemi_flag, as a throw does; measured after Ken's and Magneto's sweeps on Ryu). The attacker is still recovering from his sweep then, so no setup here can be ready for it.",
+     "These cells assume the all-pairs knockdown, the attacker's sweep (the launcher, held down, for Hulk, Spiral and Blackheart). The explorer's Magneto vs Ryu knocks down with the air-combo slam instead, which gives no roll."
+    ],
+    "ev": {
+     "k": "none"
+    },
+    "basis": "data",
+    "uses": [
+     "he rolls as he lands from the sweep, before the attacker has recovered from it"
+    ]
+   },
+   {
+    "a": "slp",
+    "d": "roll",
+    "tr": false,
+    "side": "N",
+    "short": "n/a",
+    "title": "After a sweep he rolls as he lands: no setup is ready",
+    "why": [
+     "Ken can roll after a sweep: ← ↙ ↓ + a button during the knockdown, and he rolls forward (42 frames) as he lands, with no lying state (the sweep's reaction sets ukemi_flag, as a throw does; measured after Ken's and Magneto's sweeps on Ryu). The attacker is still recovering from his sweep then, so no setup here can be ready for it.",
+     "These cells assume the all-pairs knockdown, the attacker's sweep (the launcher, held down, for Hulk, Spiral and Blackheart). The explorer's Magneto vs Ryu knocks down with the air-combo slam instead, which gives no roll."
+    ],
+    "ev": {
+     "k": "none"
+    },
+    "basis": "data",
+    "uses": [
+     "he rolls as he lands from the sweep, before the attacker has recovered from it"
+    ]
+   },
+   {
+    "a": "tjf",
+    "d": "roll",
+    "tr": false,
+    "side": "N",
+    "short": "n/a",
+    "title": "After a sweep he rolls as he lands: no setup is ready",
+    "why": [
+     "Ken can roll after a sweep: ← ↙ ↓ + a button during the knockdown, and he rolls forward (42 frames) as he lands, with no lying state (the sweep's reaction sets ukemi_flag, as a throw does; measured after Ken's and Magneto's sweeps on Ryu). The attacker is still recovering from his sweep then, so no setup here can be ready for it.",
+     "These cells assume the all-pairs knockdown, the attacker's sweep (the launcher, held down, for Hulk, Spiral and Blackheart). The explorer's Magneto vs Ryu knocks down with the air-combo slam instead, which gives no roll."
+    ],
+    "ev": {
+     "k": "none"
+    },
+    "basis": "data",
+    "uses": [
+     "he rolls as he lands from the sweep, before the attacker has recovered from it"
+    ]
+   },
+   {
+    "a": "tjx",
+    "d": "roll",
+    "tr": false,
+    "side": "N",
+    "short": "n/a",
+    "title": "After a sweep he rolls as he lands: no setup is ready",
+    "why": [
+     "Ken can roll after a sweep: ← ↙ ↓ + a button during the knockdown, and he rolls forward (42 frames) as he lands, with no lying state (the sweep's reaction sets ukemi_flag, as a throw does; measured after Ken's and Magneto's sweeps on Ryu). The attacker is still recovering from his sweep then, so no setup here can be ready for it.",
+     "These cells assume the all-pairs knockdown, the attacker's sweep (the launcher, held down, for Hulk, Spiral and Blackheart). The explorer's Magneto vs Ryu knocks down with the air-combo slam instead, which gives no roll."
+    ],
+    "ev": {
+     "k": "none"
+    },
+    "basis": "data",
+    "uses": [
+     "he rolls as he lands from the sweep, before the attacker has recovered from it"
+    ],
+    "kd": "slam"
+   },
+   {
+    "a": "thr4",
+    "d": "roll",
+    "tr": false,
+    "side": "N",
+    "short": "n/a",
+    "title": "After a sweep he rolls as he lands: no setup is ready",
+    "why": [
+     "Ken can roll after a sweep: ← ↙ ↓ + a button during the knockdown, and he rolls forward (42 frames) as he lands, with no lying state (the sweep's reaction sets ukemi_flag, as a throw does; measured after Ken's and Magneto's sweeps on Ryu). The attacker is still recovering from his sweep then, so no setup here can be ready for it.",
+     "These cells assume the all-pairs knockdown, the attacker's sweep (the launcher, held down, for Hulk, Spiral and Blackheart). The explorer's Magneto vs Ryu knocks down with the air-combo slam instead, which gives no roll."
+    ],
+    "ev": {
+     "k": "none"
+    },
+    "basis": "data",
+    "uses": [
+     "he rolls as he lands from the sweep, before the attacker has recovered from it"
+    ]
+   },
+   {
+    "a": "bait",
+    "d": "roll",
+    "tr": false,
+    "side": "N",
+    "short": "n/a",
+    "title": "After a sweep he rolls as he lands: no setup is ready",
+    "why": [
+     "Ken can roll after a sweep: ← ↙ ↓ + a button during the knockdown, and he rolls forward (42 frames) as he lands, with no lying state (the sweep's reaction sets ukemi_flag, as a throw does; measured after Ken's and Magneto's sweeps on Ryu). The attacker is still recovering from his sweep then, so no setup here can be ready for it.",
+     "These cells assume the all-pairs knockdown, the attacker's sweep (the launcher, held down, for Hulk, Spiral and Blackheart). The explorer's Magneto vs Ryu knocks down with the air-combo slam instead, which gives no roll."
+    ],
+    "ev": {
+     "k": "none"
+    },
+    "basis": "data",
+    "uses": [
+     "he rolls as he lands from the sweep, before the attacker has recovered from it"
+    ]
+   },
+   {
+    "a": "psy",
+    "d": "roll",
+    "tr": false,
+    "side": "N",
+    "short": "n/a",
+    "title": "After a sweep he rolls as he lands: no setup is ready",
+    "why": [
+     "Ken can roll after a sweep: ← ↙ ↓ + a button during the knockdown, and he rolls forward (42 frames) as he lands, with no lying state (the sweep's reaction sets ukemi_flag, as a throw does; measured after Ken's and Magneto's sweeps on Ryu). The attacker is still recovering from his sweep then, so no setup here can be ready for it.",
+     "These cells assume the all-pairs knockdown, the attacker's sweep (the launcher, held down, for Hulk, Spiral and Blackheart). The explorer's Magneto vs Ryu knocks down with the air-combo slam instead, which gives no roll."
+    ],
+    "ev": {
+     "k": "none"
+    },
+    "basis": "data",
+    "uses": [
+     "he rolls as he lands from the sweep, before the attacker has recovered from it"
+    ],
+    "kd": "slam"
+   },
+   {
+    "a": "dashpsy",
+    "d": "roll",
+    "tr": false,
+    "side": "N",
+    "short": "n/a",
+    "title": "After a sweep he rolls as he lands: no setup is ready",
+    "why": [
+     "Ken can roll after a sweep: ← ↙ ↓ + a button during the knockdown, and he rolls forward (42 frames) as he lands, with no lying state (the sweep's reaction sets ukemi_flag, as a throw does; measured after Ken's and Magneto's sweeps on Ryu). The attacker is still recovering from his sweep then, so no setup here can be ready for it.",
+     "These cells assume the all-pairs knockdown, the attacker's sweep (the launcher, held down, for Hulk, Spiral and Blackheart). The explorer's Magneto vs Ryu knocks down with the air-combo slam instead, which gives no roll."
+    ],
+    "ev": {
+     "k": "none"
+    },
+    "basis": "data",
+    "uses": [
+     "he rolls as he lands from the sweep, before the attacker has recovered from it"
+    ],
+    "kd": "slam"
+   },
+   {
+    "a": "late",
+    "d": "roll",
+    "tr": false,
+    "side": "N",
+    "short": "n/a",
+    "title": "After a sweep he rolls as he lands: no setup is ready",
+    "why": [
+     "Ken can roll after a sweep: ← ↙ ↓ + a button during the knockdown, and he rolls forward (42 frames) as he lands, with no lying state (the sweep's reaction sets ukemi_flag, as a throw does; measured after Ken's and Magneto's sweeps on Ryu). The attacker is still recovering from his sweep then, so no setup here can be ready for it.",
+     "These cells assume the all-pairs knockdown, the attacker's sweep (the launcher, held down, for Hulk, Spiral and Blackheart). The explorer's Magneto vs Ryu knocks down with the air-combo slam instead, which gives no roll."
+    ],
+    "ev": {
+     "k": "none"
+    },
+    "basis": "data",
+    "uses": [
+     "he rolls as he lands from the sweep, before the attacker has recovered from it"
+    ]
+   },
+   {
+    "a": "thr1",
+    "d": "roll",
+    "tr": false,
+    "side": "N",
+    "short": "n/a",
+    "title": "After a sweep he rolls as he lands: no setup is ready",
+    "why": [
+     "Ken can roll after a sweep: ← ↙ ↓ + a button during the knockdown, and he rolls forward (42 frames) as he lands, with no lying state (the sweep's reaction sets ukemi_flag, as a throw does; measured after Ken's and Magneto's sweeps on Ryu). The attacker is still recovering from his sweep then, so no setup here can be ready for it.",
+     "These cells assume the all-pairs knockdown, the attacker's sweep (the launcher, held down, for Hulk, Spiral and Blackheart). The explorer's Magneto vs Ryu knocks down with the air-combo slam instead, which gives no roll."
+    ],
+    "ev": {
+     "k": "none"
+    },
+    "basis": "data",
+    "uses": [
+     "he rolls as he lands from the sweep, before the attacker has recovered from it"
+    ]
+   },
+   {
+    "a": "meaty",
+    "d": "srk",
+    "tr": true,
+    "side": "R",
+    "short": "reversal",
+    "title": "Shouryuuken (H) goes through and hits",
+    "why": [
+     "True Reversals keeps the press from the get-up's last 10 frames and starts the special on frame 1.",
+     "No hurt box on frames 1–34; active on 3."
+    ],
+    "ev": {
+     "k": "hitM",
+     "at": 3,
+     "by": "rev"
+    },
+    "basis": "data",
+    "uses": [
+     "Shouryuuken (H): starts on frame 1, active on 3, no hurt or throw box on 1–34, 61 frames",
+     "the attack first reaches Shouryuuken (H)'s hurt boxes on frame none of 1-4",
+     "Shouryuuken (H) reaches Magneto at 66: true"
+    ]
+   },
+   {
+    "a": "shk",
+    "d": "srk",
+    "tr": true,
+    "side": "R",
+    "short": "reversal",
+    "title": "Shouryuuken (H) goes through and hits",
+    "why": [
+     "True Reversals keeps the press from the get-up's last 10 frames and starts the special on frame 1.",
+     "No hurt box on frames 1–34; active on 3."
+    ],
+    "ev": {
+     "k": "hitM",
+     "at": 3,
+     "by": "rev"
+    },
+    "basis": "data",
+    "uses": [
+     "Shouryuuken (H): starts on frame 1, active on 3, no hurt or throw box on 1–34, 61 frames",
+     "the attack first reaches Shouryuuken (H)'s hurt boxes on frame none of 1-20",
+     "Shouryuuken (H) reaches Magneto at 66: true"
+    ]
+   },
+   {
+    "a": "slp",
+    "d": "srk",
+    "tr": true,
+    "side": "R",
+    "short": "reversal",
+    "title": "Shouryuuken (H) goes through and hits",
+    "why": [
+     "True Reversals keeps the press from the get-up's last 10 frames and starts the special on frame 1.",
+     "No hurt box on frames 1–34; active on 3."
+    ],
+    "ev": {
+     "k": "hitM",
+     "at": 3,
+     "by": "rev"
+    },
+    "basis": "data",
+    "uses": [
+     "Shouryuuken (H): starts on frame 1, active on 3, no hurt or throw box on 1–34, 61 frames",
+     "the attack first reaches Shouryuuken (H)'s hurt boxes on frame none of 1-3",
+     "Shouryuuken (H) reaches Magneto at 66: true"
+    ]
+   },
+   {
+    "a": "tjf",
+    "d": "srk",
+    "tr": true,
+    "side": "R",
+    "short": "reversal",
+    "title": "Shouryuuken (H) goes through and hits",
+    "why": [
+     "True Reversals keeps the press from the get-up's last 10 frames and starts the special on frame 1.",
+     "No hurt box on frames 1–34; active on 3."
+    ],
+    "ev": {
+     "k": "hitM",
+     "at": 3,
+     "by": "rev",
+     "air": true
+    },
+    "basis": "inferred",
+    "uses": [
+     "Shouryuuken (H): starts on frame 1, active on 3, no hurt or throw box on 1–34, 61 frames",
+     "the tri-jump is timed 0 frames early; Magneto lands on frame 4",
+     "the attack first reaches Shouryuuken (H)'s hurt boxes on frame none of 1-3",
+     "Shouryuuken (H) reaches Magneto in the air"
+    ]
+   },
+   {
+    "a": "tjx",
+    "d": "srk",
+    "tr": true,
+    "side": "R",
+    "short": "reversal",
+    "title": "Shouryuuken (H) turns to Magneto goes through and hits",
+    "why": [
+     "Ken turns to face Magneto, who is behind, as the get-up ends, so the special comes out toward him (measured with Ryu's Shoryuken).",
+     "True Reversals keeps the press from the get-up's last 10 frames and starts the special on frame 1.",
+     "No hurt box on frames 1–34; active on 3."
+    ],
+    "ev": {
+     "k": "hitM",
+     "at": 3,
+     "by": "rev",
+     "air": true
+    },
+    "basis": "inferred",
+    "uses": [
+     "Shouryuuken (H): starts on frame 1, active on 3, no hurt or throw box on 1–34, 61 frames",
+     "Shouryuuken (H) reaches Magneto in the air"
+    ],
+    "kd": "slam"
+   },
+   {
+    "a": "thr4",
+    "d": "srk",
+    "tr": true,
+    "side": "R",
+    "short": "reversal",
+    "title": "Shouryuuken (H) can't be thrown",
+    "why": [
+     "True Reversals keeps the press from the get-up's last 10 frames and starts the special on frame 1.",
+     "Ken can't be thrown during the get-up nor before nml_catch_ng_timer is 0. It reaches 0 on frame 4 in Ken's own move, and which side moves first swaps every frame (pl_list_set, game_timer0 & 1): a throw on frame 4 grabs only when Ken's side moved first, and the setup makes it so (measured)."
+    ],
+    "ev": {
+     "k": "hitM",
+     "at": 3,
+     "by": "rev"
+    },
+    "basis": "data",
+    "uses": [
+     "Shouryuuken (H): starts on frame 1, active on 3, no hurt or throw box on 1–34, 61 frames",
+     "no hurt or throw box through frame 34; a catch box on frame 4: false"
+    ]
+   },
+   {
+    "a": "bait",
+    "d": "srk",
+    "tr": true,
+    "side": "M",
+    "short": "punished",
+    "title": "Blocked: Ken -40",
+    "why": [
+     "True Reversals keeps the press from the get-up's last 10 frames and starts the special on frame 1.",
+     "The block pushes Magneto away (about 220 units after Ryu's Shoryuken: measured), so he walks in, then his cr.LK."
+    ],
+    "ev": {
+     "k": "punish",
+     "at": 57,
+     "blocked": 3
+    },
+    "basis": "inferred",
+    "uses": [
+     "Shouryuuken (H): starts on frame 1, active on 3, no hurt or throw box on 1–34, 61 frames",
+     "Shouryuuken (H) reaches 98 dots; the baiting Magneto is about 82 dots away on frame 3",
+     "Shouryuuken (H) blocked: -40 (18 frames of guard stun assumed)",
+     "Magneto's fastest normal: cr.LK, 2 frames, against a lead of 40",
+     "the cr.LK reaches Ken after the pushback"
+    ]
+   },
+   {
+    "a": "psy",
+    "d": "srk",
+    "tr": true,
+    "side": "R",
+    "short": "trade",
+    "title": "Hits Psylocke; Magneto answers from afar",
+    "why": [
+     "True Reversals keeps the press from the get-up's last 10 frames and starts the special on frame 1.",
+     "The point is free while Psylocke attacks, but far away.",
+     "Measured with Magneto against Ryu: Psylocke takes 23; Magneto's s.LP blast hits Ryu on frame 42 (4 damage). A trade the defender wins."
+    ],
+    "ev": {
+     "k": "hitPsy",
+     "at": 3,
+     "then": 57,
+     "why": "A trade in Ken's favour: Psylocke loses far more than Ken (measured with Magneto against Ryu: 23 against 4)."
+    },
+    "basis": "inferred",
+    "uses": [
+     "Shouryuuken (H): starts on frame 1, active on 3, no hurt or throw box on 1–34, 61 frames",
+     "Shouryuuken (H) reaches Psylocke",
+     "Magneto answers from afar with something that reaches (Magneto's s.LP blast, measured against Ryu), and Shouryuuken (H) on Psylocke outdamages it"
+    ],
+    "kd": "slam"
+   },
+   {
+    "a": "dashpsy",
+    "d": "srk",
+    "tr": true,
+    "side": "N",
+    "short": "whiffs",
+    "title": "Shouryuuken (H) turns toward Magneto and misses",
+    "why": [
+     "True Reversals keeps the press from the get-up's last 10 frames and starts the special on frame 1.",
+     "Ken turns to face Magneto as the get-up ends, and the stick is read from the new facing (pl_guard_req_ck takes back from the opposing point, wherever it is): a held ↗ is now up-back and a held ↘ is now ↙ (measured with Ryu).",
+     "Ken faces Magneto, in the air behind, so Shouryuuken (H) goes toward him and away from the blade; Magneto lands far off (about 240 units with Ryu: measured), so nothing punishes it."
+    ],
+    "ev": {
+     "k": "none"
+    },
+    "basis": "inferred",
+    "uses": [
+     "Shouryuuken (H): starts on frame 1, active on 3, no hurt or throw box on 1–34, 61 frames",
+     "whether Shouryuuken (H) reaches Magneto in the air behind (measured with Ryu's Shoryuken: it misses both)"
+    ],
+    "kd": "slam"
+   },
+   {
+    "a": "late",
+    "d": "srk",
+    "tr": true,
+    "side": "R",
+    "short": "reversal",
+    "title": "Shouryuuken (H) goes through and hits",
+    "why": [
+     "True Reversals keeps the press from the get-up's last 10 frames and starts the special on frame 1.",
+     "No hurt box on frames 1–34; active on 3."
+    ],
+    "ev": {
+     "k": "hitM",
+     "at": 3,
+     "by": "rev"
+    },
+    "basis": "data",
+    "uses": [
+     "Shouryuuken (H): starts on frame 1, active on 3, no hurt or throw box on 1–34, 61 frames",
+     "the attack first reaches Shouryuuken (H)'s hurt boxes on frame none of 6-9",
+     "Shouryuuken (H) reaches Magneto at 66: true"
+    ]
+   },
+   {
+    "a": "thr1",
+    "d": "srk",
+    "tr": true,
+    "side": "R",
+    "short": "reversal",
+    "title": "Shouryuuken (H) goes through and hits",
+    "why": [
+     "True Reversals keeps the press from the get-up's last 10 frames and starts the special on frame 1.",
+     "No hurt box on frames 1–34; active on 3."
+    ],
+    "ev": {
+     "k": "hitM",
+     "at": 3,
+     "by": "rev"
+    },
+    "basis": "data",
+    "uses": [
+     "Shouryuuken (H): starts on frame 1, active on 3, no hurt or throw box on 1–34, 61 frames",
+     "the attack first reaches Shouryuuken (H)'s hurt boxes on frame none of 6-12",
+     "Shouryuuken (H) reaches Magneto at 54: true"
+    ]
+   }
+  ],
+  "basis": {
+   "data": 87,
+   "inferred": 31,
+   "rule": 14
+  }
+ },
+ "punish": {
+  "attOnRyu": {
+   "gainer": "ken",
+   "loser": "ryu",
+   "walk": 6.666666666666667,
+   "normals": [
+    {
+     "name": "cr.LK",
+     "startup": 5,
+     "input": {
+      "stick": 2,
+      "btns": [
+       "LK"
+      ]
+     },
+     "guard": "low",
+     "reach": {
+      "stand": 105,
+      "crouch": 107,
+      "air": null
+     },
+     "step": 105,
+     "rev": null
+    },
+    {
+     "name": "s.LP",
+     "startup": 4,
+     "input": {
+      "stick": 5,
+      "btns": [
+       "LP"
+      ]
+     },
+     "guard": "mid",
+     "reach": {
+      "stand": 98,
+      "crouch": 93,
+      "air": 102
+     },
+     "step": 138,
+     "rev": null
+    },
+    {
+     "name": "cr.LP",
+     "startup": 4,
+     "input": {
+      "stick": 2,
+      "btns": [
+       "LP"
+      ]
+     },
+     "guard": "mid",
+     "reach": {
+      "stand": 95,
+      "crouch": 100,
+      "air": 99
+     },
+     "step": 95,
+     "rev": null
+    },
+    {
+     "name": "s.HP",
+     "startup": 9,
+     "input": {
+      "stick": 5,
+      "btns": [
+       "HP"
+      ]
+     },
+     "guard": "mid",
+     "reach": {
+      "stand": 110,
+      "crouch": 105,
+      "air": 114
+     },
+     "step": 150,
+     "rev": null
+    },
+    {
+     "name": "s.HK",
+     "startup": 14,
+     "input": {
+      "stick": 5,
+      "btns": [
+       "HK"
+      ]
+     },
+     "guard": "mid",
+     "reach": {
+      "stand": 141,
+      "crouch": 146,
+      "air": 145
+     },
+     "step": 181,
+     "rev": null
+    },
+    {
+     "name": "cr.HP",
+     "startup": 10,
+     "input": {
+      "stick": 2,
+      "btns": [
+       "HP"
+      ]
+     },
+     "guard": "mid",
+     "reach": {
+      "stand": 81,
+      "crouch": 86,
+      "air": 85
+     },
+     "step": 121,
+     "rev": null
+    }
+   ]
+  },
+  "ryuOnAtt": {
+   "gainer": "ryu",
+   "loser": "ken",
+   "walk": 6.666666666666667,
+   "normals": [
+    {
+     "name": "cr.LK",
+     "startup": 5,
+     "input": {
+      "stick": 2,
+      "btns": [
+       "LK"
+      ]
+     },
+     "guard": "low",
+     "reach": {
+      "stand": 108,
+      "crouch": 112,
+      "air": null
+     },
+     "step": 108,
+     "rev": null
+    },
+    {
+     "name": "s.LP",
+     "startup": 4,
+     "input": {
+      "stick": 5,
+      "btns": [
+       "LP"
+      ]
+     },
+     "guard": "mid",
+     "reach": {
+      "stand": 92,
+      "crouch": 89,
+      "air": 98
+     },
+     "step": 134,
+     "rev": null
+    },
+    {
+     "name": "cr.LP",
+     "startup": 4,
+     "input": {
+      "stick": 2,
+      "btns": [
+       "LP"
+      ]
+     },
+     "guard": "mid",
+     "reach": {
+      "stand": 95,
+      "crouch": 102,
+      "air": 101
+     },
+     "step": 137,
+     "rev": null
+    },
+    {
+     "name": "s.HP",
+     "startup": 9,
+     "input": {
+      "stick": 5,
+      "btns": [
+       "HP"
+      ]
+     },
+     "guard": "mid",
+     "reach": {
+      "stand": 107,
+      "crouch": 104,
+      "air": 113
+     },
+     "step": 149,
+     "rev": null
+    },
+    {
+     "name": "s.HK",
+     "startup": 9,
+     "input": {
+      "stick": 5,
+      "btns": [
+       "HK"
+      ]
+     },
+     "guard": "mid",
+     "reach": {
+      "stand": 92,
+      "crouch": 89,
+      "air": 98
+     },
+     "step": 134,
+     "rev": null
+    },
+    {
+     "name": "cr.HP",
+     "startup": 10,
+     "input": {
+      "stick": 2,
+      "btns": [
+       "HP"
+      ]
+     },
+     "guard": "mid",
+     "reach": {
+      "stand": 83,
+      "crouch": 90,
+      "air": 89
+     },
+     "step": 125,
+     "rev": null
+    }
+   ]
+  },
+  "magOnDef": {
+   "gainer": "magneto",
+   "loser": "ken",
+   "walk": 5,
+   "normals": [
+    {
+     "name": "cr.LK",
+     "startup": 2,
+     "input": {
+      "stick": 2,
+      "btns": [
+       "LK"
+      ]
+     },
+     "guard": "low",
+     "reach": {
+      "stand": 90,
+      "crouch": 94,
+      "air": null
+     },
+     "step": 90,
+     "rev": null
+    },
+    {
+     "name": "s.LP",
+     "startup": 3,
+     "input": {
+      "stick": 5,
+      "btns": [
+       "LP"
+      ]
+     },
+     "guard": "mid",
+     "reach": {
+      "stand": 126,
+      "crouch": null,
+      "air": 133
+     },
+     "step": 126,
+     "rev": null
+    },
+    {
+     "name": "cr.LP",
+     "startup": 4,
+     "input": {
+      "stick": 2,
+      "btns": [
+       "LP"
+      ]
+     },
+     "guard": "mid",
+     "reach": {
+      "stand": 129,
+      "crouch": 133,
+      "air": 132
+     },
+     "step": 129,
+     "rev": null
+    },
+    {
+     "name": "s.HP",
+     "startup": 6,
+     "input": {
+      "stick": 5,
+      "btns": [
+       "HP"
+      ]
+     },
+     "guard": "mid",
+     "reach": {
+      "stand": 164,
+      "crouch": 68,
+      "air": 171
+     },
+     "step": 164,
+     "rev": null
+    },
+    {
+     "name": "s.HK",
+     "startup": 7,
+     "input": {
+      "stick": 5,
+      "btns": [
+       "HK"
+      ]
+     },
+     "guard": "mid",
+     "reach": {
+      "stand": 108,
+      "crouch": 105,
+      "air": 114
+     },
+     "step": 150,
+     "rev": null
+    },
+    {
+     "name": "cr.HP",
+     "startup": 7,
+     "input": {
+      "stick": 2,
+      "btns": [
+       "HP"
+      ]
+     },
+     "guard": "mid",
+     "reach": {
+      "stand": 89,
+      "crouch": 96,
+      "air": 95
+     },
+     "step": 131,
+     "rev": null
+    }
+   ]
+  },
+  "defOnMag": {
+   "gainer": "ken",
+   "loser": "magneto",
+   "walk": 6.666666666666667,
+   "normals": [
+    {
+     "name": "cr.LK",
+     "startup": 5,
+     "input": {
+      "stick": 2,
+      "btns": [
+       "LK"
+      ]
+     },
+     "guard": "low",
+     "reach": {
+      "stand": 111,
+      "crouch": 118,
+      "air": null
+     },
+     "step": 117,
+     "rev": null
+    },
+    {
+     "name": "s.LP",
+     "startup": 4,
+     "input": {
+      "stick": 5,
+      "btns": [
+       "LP"
+      ]
+     },
+     "guard": "mid",
+     "reach": {
+      "stand": 108,
+      "crouch": 105,
+      "air": 109
+     },
+     "step": 113,
+     "rev": null
+    },
+    {
+     "name": "cr.LP",
+     "startup": 4,
+     "input": {
+      "stick": 2,
+      "btns": [
+       "LP"
+      ]
+     },
+     "guard": "mid",
+     "reach": {
+      "stand": 105,
+      "crouch": 111,
+      "air": 106
+     },
+     "step": 110,
+     "rev": null
+    },
+    {
+     "name": "s.HP",
+     "startup": 9,
+     "input": {
+      "stick": 5,
+      "btns": [
+       "HP"
+      ]
+     },
+     "guard": "mid",
+     "reach": {
+      "stand": 120,
+      "crouch": 126,
+      "air": 121
+     },
+     "step": 125,
+     "rev": null
+    },
+    {
+     "name": "s.HK",
+     "startup": 14,
+     "input": {
+      "stick": 5,
+      "btns": [
+       "HK"
+      ]
+     },
+     "guard": "mid",
+     "reach": {
+      "stand": 151,
+      "crouch": 157,
+      "air": 152
+     },
+     "step": 156,
+     "rev": null
+    },
+    {
+     "name": "cr.HP",
+     "startup": 10,
+     "input": {
+      "stick": 2,
+      "btns": [
+       "HP"
+      ]
+     },
+     "guard": "mid",
+     "reach": {
+      "stand": 91,
+      "crouch": 97,
+      "air": 92
+     },
+     "step": 96,
+     "rev": null
+    }
+   ]
+  }
+ }
+}

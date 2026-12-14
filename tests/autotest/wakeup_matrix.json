@@ -119,6 +119,7 @@
    "a": "meaty",
    "d": "sg",
    "tr": false,
+   "call": false,
    "side": "M",
    "short": "hit",
    "title": "The low hits a standing guard",
@@ -128,12 +129,14 @@
     "how": "lo",
     "by": "mag",
     "why": "After the hit Ryu is 1–2 frames ahead, too few to use: his fastest attack, the cr.LP, is active only on its 4th frame, by when Magneto is guarding (measured: jabbing at once, as in the jab mash, he is blocked on frame 27; the tech mash's stepping punch is blocked too). The hit itself is the gain."
-   }
+   },
+   "cap": null
   },
   {
    "a": "shk",
    "d": "sg",
    "tr": false,
+   "call": false,
    "side": "N",
    "short": "block",
    "title": "Blocked standing: Magneto -9, out of reach",
@@ -144,12 +147,14 @@
     "crouch": false,
     "by": "mag",
     "why": "Ryu is ahead, but Magneto is about 217–255 units away: Ryu's jab, s.HP and a walk-in cr.LK don't reach before Magneto can guard, a Hadouken is blocked, and a walk-up throw comes long after Magneto is free (measured, Magneto guarding)."
-   }
+   },
+   "cap": null
   },
   {
    "a": "slp",
    "d": "sg",
    "tr": false,
+   "call": false,
    "side": "M",
    "short": "blocked, then low",
    "title": "Blocked standing: +2, then low",
@@ -161,12 +166,14 @@
     "by": "mag",
     "then": 21,
     "why": "After the hit Ryu is 1–2 frames ahead, too few to use: his fastest attack, the cr.LP, is active only on its 4th frame, by when Magneto is guarding (measured: jabbing at once, as in the jab mash, he is blocked on frame 27; the tech mash's stepping punch is blocked too). The hit itself is the gain."
-   }
+   },
+   "cap": null
   },
   {
    "a": "tjf",
    "d": "sg",
    "tr": false,
+   "call": false,
    "side": "M",
    "short": "blocked, then low",
    "title": "Blocked high; Magneto lands first and goes low",
@@ -178,12 +185,14 @@
     "by": "mag",
     "then": 15,
     "why": "After the hit Ryu is 1–2 frames ahead, too few to use: his fastest attack, the cr.LP, is active only on its 4th frame, by when Magneto is guarding (measured: jabbing at once, as in the jab mash, he is blocked on frame 27; the tech mash's stepping punch is blocked too). The hit itself is the gain."
-   }
+   },
+   "cap": null
   },
   {
    "a": "tjx",
    "d": "sg",
    "tr": false,
+   "call": false,
    "side": "M",
    "short": "hit",
    "title": "The cross-up turns his guard around",
@@ -192,35 +201,41 @@
     "at": 1,
     "how": "hi",
     "by": "mag"
-   }
+   },
+   "cap": null
   },
   {
    "a": "thr4",
    "d": "sg",
    "tr": false,
+   "call": false,
    "side": "M",
    "short": "thrown",
    "title": "Thrown on frame 4",
    "ev": {
     "k": "thrR",
     "at": 4
-   }
+   },
+   "cap": null
   },
   {
    "a": "bait",
    "d": "sg",
    "tr": false,
+   "call": false,
    "side": "N",
    "short": "—",
    "title": "Nothing happens",
    "ev": {
     "k": "none"
-   }
+   },
+   "cap": null
   },
   {
    "a": "psy",
    "d": "sg",
    "tr": false,
+   "call": false,
    "side": "M",
    "short": "blocked, then low",
    "title": "Blocks the assist; Magneto dashes in low",
@@ -232,12 +247,14 @@
     "by": "psy",
     "then": 28,
     "why": "After the hit Ryu is 1–2 frames ahead, too few to use: his fastest attack, the cr.LP, is active only on its 4th frame, by when Magneto is guarding (measured: jabbing at once, as in the jab mash, he is blocked on frame 27; the tech mash's stepping punch is blocked too). The hit itself is the gain."
-   }
+   },
+   "cap": null
   },
   {
    "a": "dashpsy",
    "d": "sg",
    "tr": false,
+   "call": false,
    "side": "M",
    "short": "hit",
    "title": "The cross-up turns his guard around: the blade hits",
@@ -246,12 +263,14 @@
     "at": 2,
     "how": "hi",
     "by": "psy"
-   }
+   },
+   "cap": null
   },
   {
    "a": "late",
    "d": "sg",
    "tr": false,
+   "call": false,
    "side": "M",
    "short": "hit",
    "title": "The late low still hits a standing guard",
@@ -261,12 +280,14 @@
     "how": "lo",
     "by": "mag",
     "why": "After the hit Ryu is 1–2 frames ahead, too few to use: his fastest attack, the cr.LP, is active only on its 4th frame, by when Magneto is guarding (measured: jabbing at once, as in the jab mash, he is blocked on frame 27; the tech mash's stepping punch is blocked too). The hit itself is the gain."
-   }
+   },
+   "cap": null
   },
   {
    "a": "thr1",
    "d": "sg",
    "tr": false,
+   "call": false,
    "side": "N",
    "short": "block",
    "title": "No throw yet, so Magneto does s.HP: blocked",
@@ -277,12 +298,14 @@
     "crouch": false,
     "by": "mag",
     "why": "Ryu is ahead, but Magneto is about 217–255 units away: Ryu's jab, s.HP and a walk-in cr.LK don't reach before Magneto can guard, a Hadouken is blocked, and a walk-up throw comes long after Magneto is free (measured, Magneto guarding)."
-   }
+   },
+   "cap": null
   },
   {
    "a": "meaty",
    "d": "cg",
    "tr": false,
+   "call": false,
    "side": "N",
    "short": "block",
    "title": "Blocked low: Magneto -1 and keeps his turn",
@@ -293,12 +316,14 @@
     "crouch": true,
     "by": "mag",
     "why": "After the block Ryu is 1–2 frames ahead, too few to use: his fastest attack, the cr.LP, is active only on its 4th frame, by when Magneto is guarding (measured: jabbing at once, as in the jab mash, he is blocked on frame 27; the tech mash's stepping punch is blocked too)."
-   }
+   },
+   "cap": null
   },
   {
    "a": "shk",
    "d": "cg",
    "tr": false,
+   "call": false,
    "side": "N",
    "short": "block",
    "title": "Blocked crouching: Magneto -9, out of reach",
@@ -309,23 +334,27 @@
     "crouch": true,
     "by": "mag",
     "why": "Ryu is ahead, but Magneto is about 217–255 units away: Ryu's jab, s.HP and a walk-in cr.LK don't reach before Magneto can guard, a Hadouken is blocked, and a walk-up throw comes long after Magneto is free (measured, Magneto guarding)."
-   }
+   },
+   "cap": null
   },
   {
    "a": "slp",
    "d": "cg",
    "tr": false,
+   "call": false,
    "side": "N",
    "short": "whiffs",
    "title": "The s.LP passes over the crouch",
    "ev": {
     "k": "none"
-   }
+   },
+   "cap": null
   },
   {
    "a": "tjf",
    "d": "cg",
    "tr": false,
+   "call": false,
    "side": "M",
    "short": "hit",
    "title": "The overhead hits a crouching guard",
@@ -334,12 +363,14 @@
     "at": 1,
     "how": "cr",
     "by": "mag"
-   }
+   },
+   "cap": null
   },
   {
    "a": "tjx",
    "d": "cg",
    "tr": false,
+   "call": false,
    "side": "M",
    "short": "hit",
    "title": "The cross-up turns his guard around",
@@ -348,35 +379,41 @@
     "at": 1,
     "how": "cr",
     "by": "mag"
-   }
+   },
+   "cap": null
   },
   {
    "a": "thr4",
    "d": "cg",
    "tr": false,
+   "call": false,
    "side": "M",
    "short": "thrown",
    "title": "Thrown on frame 4",
    "ev": {
     "k": "thrR",
     "at": 4
-   }
+   },
+   "cap": null
   },
   {
    "a": "bait",
    "d": "cg",
    "tr": false,
+   "call": false,
    "side": "N",
    "short": "—",
    "title": "Nothing happens",
    "ev": {
     "k": "none"
-   }
+   },
+   "cap": null
   },
   {
    "a": "psy",
    "d": "cg",
    "tr": false,
+   "call": false,
    "side": "N",
    "short": "block",
    "title": "Blocks the assist",
@@ -387,12 +424,14 @@
     "crouch": true,
     "by": "psy",
     "why": "Magneto is ahead, but Ryu is crouch-guarding: cr.LK, the s.LP blast and a dash cr.LK are blocked or miss, and no overhead of his is fast enough (measured)."
-   }
+   },
+   "cap": null
   },
   {
    "a": "dashpsy",
    "d": "cg",
    "tr": false,
+   "call": false,
    "side": "M",
    "short": "hit",
    "title": "The cross-up turns his guard around: the blade hits",
@@ -401,12 +440,14 @@
     "at": 2,
     "how": "cr",
     "by": "psy"
-   }
+   },
+   "cap": null
   },
   {
    "a": "late",
    "d": "cg",
    "tr": false,
+   "call": false,
    "side": "N",
    "short": "block",
    "title": "Blocked the late low",
@@ -417,12 +458,14 @@
     "crouch": true,
     "by": "mag",
     "why": "After the block Ryu is 1–2 frames ahead, too few to use: his fastest attack, the cr.LP, is active only on its 4th frame, by when Magneto is guarding (measured: jabbing at once, as in the jab mash, he is blocked on frame 27; the tech mash's stepping punch is blocked too)."
-   }
+   },
+   "cap": null
   },
   {
    "a": "thr1",
    "d": "cg",
    "tr": false,
+   "call": false,
    "side": "N",
    "short": "block",
    "title": "No throw yet, so Magneto does s.HP: blocked",
@@ -433,12 +476,14 @@
     "crouch": true,
     "by": "mag",
     "why": "Ryu is ahead, but Magneto is about 217–255 units away: Ryu's jab, s.HP and a walk-in cr.LK don't reach before Magneto can guard, a Hadouken is blocked, and a walk-up throw comes long after Magneto is free (measured, Magneto guarding)."
-   }
+   },
+   "cap": null
   },
   {
    "a": "meaty",
    "d": "xg",
    "tr": false,
+   "call": false,
    "side": "M",
    "short": "hit",
    "title": "Holding toward Magneto is no guard",
@@ -448,12 +493,14 @@
     "how": "lo",
     "by": "mag",
     "why": "After the hit Ryu is 1–2 frames ahead, too few to use: his fastest attack, the cr.LP, is active only on its 4th frame, by when Magneto is guarding (measured: jabbing at once, as in the jab mash, he is blocked on frame 27; the tech mash's stepping punch is blocked too). The hit itself is the gain."
-   }
+   },
+   "cap": null
   },
   {
    "a": "shk",
    "d": "xg",
    "tr": false,
+   "call": false,
    "side": "M",
    "short": "hit",
    "title": "Holding toward Magneto is no guard",
@@ -462,12 +509,14 @@
     "at": 1,
     "how": "hi",
     "by": "mag"
-   }
+   },
+   "cap": null
   },
   {
    "a": "slp",
    "d": "xg",
    "tr": false,
+   "call": false,
    "side": "M",
    "short": "hit",
    "title": "Holding toward Magneto is no guard",
@@ -476,12 +525,14 @@
     "at": 1,
     "how": "hi",
     "by": "mag"
-   }
+   },
+   "cap": null
   },
   {
    "a": "tjf",
    "d": "xg",
    "tr": false,
+   "call": false,
    "side": "M",
    "short": "hit",
    "title": "Holding toward Magneto is no guard",
@@ -490,12 +541,14 @@
     "at": 1,
     "how": "hi",
     "by": "mag"
-   }
+   },
+   "cap": null
   },
   {
    "a": "tjx",
    "d": "xg",
    "tr": false,
+   "call": false,
    "side": "M",
    "short": "blocked, then low",
    "title": "Blocked the cross-up; Magneto goes low",
@@ -507,35 +560,41 @@
     "by": "mag",
     "then": 19,
     "why": "After the hit Ryu is 1–2 frames ahead, too few to use: his fastest attack, the cr.LP, is active only on its 4th frame, by when Magneto is guarding (measured: jabbing at once, as in the jab mash, he is blocked on frame 27; the tech mash's stepping punch is blocked too). The hit itself is the gain."
-   }
+   },
+   "cap": null
   },
   {
    "a": "thr4",
    "d": "xg",
    "tr": false,
+   "call": false,
    "side": "M",
    "short": "thrown",
    "title": "Thrown on frame 4",
    "ev": {
     "k": "thrR",
     "at": 4
-   }
+   },
+   "cap": null
   },
   {
    "a": "bait",
    "d": "xg",
    "tr": false,
+   "call": false,
    "side": "N",
    "short": "—",
    "title": "Nothing happens",
    "ev": {
     "k": "none"
-   }
+   },
+   "cap": null
   },
   {
    "a": "psy",
    "d": "xg",
    "tr": false,
+   "call": false,
    "side": "M",
    "short": "hit",
    "title": "Holding toward the assist is no guard",
@@ -544,12 +603,14 @@
     "at": 2,
     "how": "hi",
     "by": "psy"
-   }
+   },
+   "cap": null
   },
   {
    "a": "dashpsy",
    "d": "xg",
    "tr": false,
+   "call": false,
    "side": "N",
    "short": "block",
    "title": "Holding toward the blade guards it",
@@ -560,12 +621,14 @@
     "crouch": false,
     "by": "psy",
     "why": "Magneto is ahead, but nothing he has reaches Ryu in time: cr.LK, the s.LP blast and a dash cr.LK all miss (measured)."
-   }
+   },
+   "cap": null
   },
   {
    "a": "late",
    "d": "xg",
    "tr": false,
+   "call": false,
    "side": "M",
    "short": "hit",
    "title": "Holding toward Magneto is no guard",
@@ -575,12 +638,14 @@
     "how": "lo",
     "by": "mag",
     "why": "After the hit Ryu is 1–2 frames ahead, too few to use: his fastest attack, the cr.LP, is active only on its 4th frame, by when Magneto is guarding (measured: jabbing at once, as in the jab mash, he is blocked on frame 27; the tech mash's stepping punch is blocked too). The hit itself is the gain."
-   }
+   },
+   "cap": null
   },
   {
    "a": "thr1",
    "d": "xg",
    "tr": false,
+   "call": false,
    "side": "M",
    "short": "hit",
    "title": "No throw yet, so Magneto does s.HP: it hits",
@@ -589,12 +654,14 @@
     "at": 6,
     "how": "hi",
     "by": "mag"
-   }
+   },
+   "cap": null
   },
   {
    "a": "meaty",
    "d": "ub",
    "tr": false,
+   "call": false,
    "side": "M",
    "short": "hit",
    "title": "Guards standing: the low hits",
@@ -603,12 +670,14 @@
     "at": 1,
     "how": "lo",
     "by": "mag"
-   }
+   },
+   "cap": null
   },
   {
    "a": "shk",
    "d": "ub",
    "tr": false,
+   "call": false,
    "side": "N",
    "short": "block",
    "title": "Guards standing: blocks the mid, Magneto -9, out of reach",
@@ -619,12 +688,14 @@
     "crouch": false,
     "by": "mag",
     "why": "Ryu is ahead, but Magneto is about 217–255 units away: Ryu's jab, s.HP and a walk-in cr.LK don't reach before Magneto can guard, a Hadouken is blocked, and a walk-up throw comes long after Magneto is free (measured, Magneto guarding)."
-   }
+   },
+   "cap": null
   },
   {
    "a": "slp",
    "d": "ub",
    "tr": false,
+   "call": false,
    "side": "M",
    "short": "blocked, then low",
    "title": "Guards standing; Magneto goes low before the jump",
@@ -635,12 +706,14 @@
     "crouch": false,
     "by": "mag",
     "then": 21
-   }
+   },
+   "cap": null
   },
   {
    "a": "tjf",
    "d": "ub",
    "tr": false,
+   "call": false,
    "side": "M",
    "short": "blocked, then low",
    "title": "Guards standing; Magneto lands first and goes low",
@@ -651,12 +724,14 @@
     "crouch": false,
     "by": "mag",
     "then": 15
-   }
+   },
+   "cap": null
   },
   {
    "a": "tjx",
    "d": "ub",
    "tr": false,
+   "call": false,
    "side": "M",
    "short": "hit",
    "title": "↖ points at Magneto now: no guard",
@@ -665,12 +740,14 @@
     "at": 1,
     "how": "hi",
     "by": "mag"
-   }
+   },
+   "cap": null
   },
   {
    "a": "thr4",
    "d": "ub",
    "tr": false,
+   "call": false,
    "side": "N",
    "short": "block",
    "title": "Jumps clear of the throw; air-guards the s.HP",
@@ -681,23 +758,27 @@
     "crouch": false,
     "by": "mag",
     "why": "Ryu is ahead, but Magneto is about 217–255 units away: Ryu's jab, s.HP and a walk-in cr.LK don't reach before Magneto can guard, a Hadouken is blocked, and a walk-up throw comes long after Magneto is free (measured, Magneto guarding)."
-   }
+   },
+   "cap": null
   },
   {
    "a": "bait",
    "d": "ub",
    "tr": false,
+   "call": false,
    "side": "N",
    "short": "—",
    "title": "Ryu jumps out; neutral",
    "ev": {
     "k": "esc"
-   }
+   },
+   "cap": null
   },
   {
    "a": "psy",
    "d": "ub",
    "tr": false,
+   "call": false,
    "side": "M",
    "short": "blocked, then low",
    "title": "Blocks the assist standing; Magneto dashes in low",
@@ -708,12 +789,14 @@
     "crouch": false,
     "by": "psy",
     "then": 28
-   }
+   },
+   "cap": null
   },
   {
    "a": "dashpsy",
    "d": "ub",
    "tr": false,
+   "call": false,
    "side": "M",
    "short": "hit",
    "title": "↖ points at Magneto now: no guard",
@@ -722,23 +805,27 @@
     "at": 2,
     "how": "hi",
     "by": "psy"
-   }
+   },
+   "cap": null
   },
   {
    "a": "late",
    "d": "ub",
    "tr": false,
+   "call": false,
    "side": "N",
    "short": "escapes",
    "title": "Nothing out on frame 1: ↖ jumps away",
    "ev": {
     "k": "esc"
-   }
+   },
+   "cap": null
   },
   {
    "a": "thr1",
    "d": "ub",
    "tr": false,
+   "call": false,
    "side": "N",
    "short": "block",
    "title": "The jump turns into a guard",
@@ -749,23 +836,27 @@
     "crouch": false,
     "by": "mag",
     "why": "Ryu is ahead, but Magneto is about 217–255 units away: Ryu's jab, s.HP and a walk-in cr.LK don't reach before Magneto can guard, a Hadouken is blocked, and a walk-up throw comes long after Magneto is free (measured, Magneto guarding)."
-   }
+   },
+   "cap": null
   },
   {
    "a": "meaty",
    "d": "nj",
    "tr": false,
+   "call": false,
    "side": "N",
    "short": "escapes",
    "title": "The low passes under the jump",
    "ev": {
     "k": "esc"
-   }
+   },
+   "cap": null
   },
   {
    "a": "shk",
    "d": "nj",
    "tr": false,
+   "call": false,
    "side": "M",
    "short": "hit",
    "title": "The mid s.HK reaches the jump",
@@ -774,12 +865,14 @@
     "at": 1,
     "how": "hi",
     "by": "mag"
-   }
+   },
+   "cap": null
   },
   {
    "a": "slp",
    "d": "nj",
    "tr": false,
+   "call": false,
    "side": "M",
    "short": "hit",
    "title": "The high s.LP catches the jump",
@@ -788,12 +881,14 @@
     "at": 1,
     "how": "hi",
     "by": "mag"
-   }
+   },
+   "cap": null
   },
   {
    "a": "tjf",
    "d": "nj",
    "tr": false,
+   "call": false,
    "side": "M",
    "short": "hit",
    "title": "The overhead hits the jump start",
@@ -802,12 +897,14 @@
     "at": 1,
     "how": "hi",
     "by": "mag"
-   }
+   },
+   "cap": null
   },
   {
    "a": "tjx",
    "d": "nj",
    "tr": false,
+   "call": false,
    "side": "M",
    "short": "hit",
    "title": "The overhead hits the jump start",
@@ -816,12 +913,14 @@
     "at": 1,
     "how": "hi",
     "by": "mag"
-   }
+   },
+   "cap": null
   },
   {
    "a": "thr4",
    "d": "nj",
    "tr": false,
+   "call": false,
    "side": "M",
    "short": "hit",
    "title": "Jumps clear of the throw; the s.HP catches him",
@@ -830,23 +929,27 @@
     "at": 12,
     "how": "air",
     "by": "mag"
-   }
+   },
+   "cap": null
   },
   {
    "a": "bait",
    "d": "nj",
    "tr": false,
+   "call": false,
    "side": "N",
    "short": "—",
    "title": "Ryu jumps out; neutral",
    "ev": {
     "k": "esc"
-   }
+   },
+   "cap": null
   },
   {
    "a": "psy",
    "d": "nj",
    "tr": false,
+   "call": false,
    "side": "M",
    "short": "hit",
    "title": "The rising blade hits the jump start",
@@ -855,12 +958,14 @@
     "at": 2,
     "how": "hi",
     "by": "psy"
-   }
+   },
+   "cap": null
   },
   {
    "a": "dashpsy",
    "d": "nj",
    "tr": false,
+   "call": false,
    "side": "M",
    "short": "hit",
    "title": "The blade hits the jump start",
@@ -869,23 +974,27 @@
     "at": 2,
     "how": "hi",
     "by": "psy"
-   }
+   },
+   "cap": null
   },
   {
    "a": "late",
    "d": "nj",
    "tr": false,
+   "call": false,
    "side": "N",
    "short": "escapes",
    "title": "Ryu is gone before the low",
    "ev": {
     "k": "esc"
-   }
+   },
+   "cap": null
   },
   {
    "a": "thr1",
    "d": "nj",
    "tr": false,
+   "call": false,
    "side": "M",
    "short": "hit",
    "title": "s.HP catches the jump",
@@ -894,23 +1003,27 @@
     "at": 6,
     "how": "air",
     "by": "mag"
-   }
+   },
+   "cap": null
   },
   {
    "a": "meaty",
    "d": "fj",
    "tr": false,
+   "call": false,
    "side": "N",
    "short": "escapes",
    "title": "The low passes under the jump",
    "ev": {
     "k": "esc"
-   }
+   },
+   "cap": null
   },
   {
    "a": "shk",
    "d": "fj",
    "tr": false,
+   "call": false,
    "side": "M",
    "short": "hit",
    "title": "The mid s.HK reaches the jump",
@@ -919,12 +1032,14 @@
     "at": 1,
     "how": "hi",
     "by": "mag"
-   }
+   },
+   "cap": null
   },
   {
    "a": "slp",
    "d": "fj",
    "tr": false,
+   "call": false,
    "side": "M",
    "short": "hit",
    "title": "The high s.LP catches the jump",
@@ -933,12 +1048,14 @@
     "at": 1,
     "how": "hi",
     "by": "mag"
-   }
+   },
+   "cap": null
   },
   {
    "a": "tjf",
    "d": "fj",
    "tr": false,
+   "call": false,
    "side": "M",
    "short": "hit",
    "title": "The overhead hits the jump start",
@@ -947,12 +1064,14 @@
     "at": 1,
     "how": "hi",
     "by": "mag"
-   }
+   },
+   "cap": null
   },
   {
    "a": "tjx",
    "d": "fj",
    "tr": false,
+   "call": false,
    "side": "M",
    "short": "blocked, then low",
    "title": "↗ is up-back now: Ryu guards, then Magneto goes low",
@@ -963,12 +1082,14 @@
     "crouch": false,
     "by": "mag",
     "then": 19
-   }
+   },
+   "cap": null
   },
   {
    "a": "thr4",
    "d": "fj",
    "tr": false,
+   "call": false,
    "side": "M",
    "short": "hit",
    "title": "Jumps clear of the throw; the s.HP catches him",
@@ -977,23 +1098,27 @@
     "at": 12,
     "how": "air",
     "by": "mag"
-   }
+   },
+   "cap": null
   },
   {
    "a": "bait",
    "d": "fj",
    "tr": false,
+   "call": false,
    "side": "N",
    "short": "—",
    "title": "Ryu jumps in on a waiting Magneto",
    "ev": {
     "k": "esc"
-   }
+   },
+   "cap": null
   },
   {
    "a": "psy",
    "d": "fj",
    "tr": false,
+   "call": false,
    "side": "M",
    "short": "hit",
    "title": "The rising blade hits the jump start",
@@ -1002,12 +1127,14 @@
     "at": 2,
     "how": "hi",
     "by": "psy"
-   }
+   },
+   "cap": null
   },
   {
    "a": "dashpsy",
    "d": "fj",
    "tr": false,
+   "call": false,
    "side": "N",
    "short": "block",
    "title": "↗ is up-back now: Ryu guards the blade",
@@ -1018,23 +1145,27 @@
     "crouch": false,
     "by": "psy",
     "why": "Magneto is ahead, but nothing he has reaches Ryu in time: cr.LK, the s.LP blast and a dash cr.LK all miss (measured)."
-   }
+   },
+   "cap": null
   },
   {
    "a": "late",
    "d": "fj",
    "tr": false,
+   "call": false,
    "side": "N",
    "short": "escapes",
    "title": "Ryu is gone before the low",
    "ev": {
     "k": "esc"
-   }
+   },
+   "cap": null
   },
   {
    "a": "thr1",
    "d": "fj",
    "tr": false,
+   "call": false,
    "side": "M",
    "short": "hit",
    "title": "s.HP catches the jump",
@@ -1043,12 +1174,14 @@
     "at": 6,
     "how": "air",
     "by": "mag"
-   }
+   },
+   "cap": null
   },
   {
    "a": "meaty",
    "d": "tech",
    "tr": false,
+   "call": false,
    "side": "M",
    "short": "hit",
    "title": "Holding → is no guard",
@@ -1058,12 +1191,14 @@
     "how": "lo",
     "by": "mag",
     "why": "After the hit Ryu is 1–2 frames ahead, too few to use: his fastest attack, the cr.LP, is active only on its 4th frame, by when Magneto is guarding (measured: jabbing at once, as in the jab mash, he is blocked on frame 27; the tech mash's stepping punch is blocked too). The hit itself is the gain."
-   }
+   },
+   "cap": null
   },
   {
    "a": "shk",
    "d": "tech",
    "tr": false,
+   "call": false,
    "side": "M",
    "short": "hit",
    "title": "Holding → is no guard",
@@ -1072,12 +1207,14 @@
     "at": 1,
     "how": "hi",
     "by": "mag"
-   }
+   },
+   "cap": null
   },
   {
    "a": "slp",
    "d": "tech",
    "tr": false,
+   "call": false,
    "side": "M",
    "short": "hit",
    "title": "Holding → is no guard",
@@ -1086,12 +1223,14 @@
     "at": 1,
     "how": "hi",
     "by": "mag"
-   }
+   },
+   "cap": null
   },
   {
    "a": "tjf",
    "d": "tech",
    "tr": false,
+   "call": false,
    "side": "M",
    "short": "hit",
    "title": "Holding → is no guard",
@@ -1100,12 +1239,14 @@
     "at": 1,
     "how": "hi",
     "by": "mag"
-   }
+   },
+   "cap": null
   },
   {
    "a": "tjx",
    "d": "tech",
    "tr": false,
+   "call": false,
    "side": "M",
    "short": "blocked, then low",
    "title": "→ happens to guard; Magneto goes low",
@@ -1117,24 +1258,28 @@
     "by": "mag",
     "then": 19,
     "why": "After the hit Ryu is 1–2 frames ahead, too few to use: his fastest attack, the cr.LP, is active only on its 4th frame, by when Magneto is guarding (measured: jabbing at once, as in the jab mash, he is blocked on frame 27; the tech mash's stepping punch is blocked too). The hit itself is the gain."
-   }
+   },
+   "cap": null
   },
   {
    "a": "thr4",
    "d": "tech",
    "tr": false,
+   "call": false,
    "side": "N",
    "short": "tech",
    "title": "Throw broken: both knocked apart",
    "ev": {
     "k": "tech",
     "at": 27
-   }
+   },
+   "cap": null
   },
   {
    "a": "bait",
    "d": "tech",
    "tr": false,
+   "call": false,
    "side": "M",
    "short": "punished",
    "title": "Stepping punch blocked; the s.LP blast reaches",
@@ -1142,12 +1287,14 @@
     "k": "punish",
     "at": 74,
     "blocked": 27
-   }
+   },
+   "cap": null
   },
   {
    "a": "psy",
    "d": "tech",
    "tr": false,
+   "call": false,
    "side": "M",
    "short": "hit",
    "title": "Holding → is no guard",
@@ -1156,12 +1303,14 @@
     "at": 2,
     "how": "hi",
     "by": "psy"
-   }
+   },
+   "cap": null
   },
   {
    "a": "dashpsy",
    "d": "tech",
    "tr": false,
+   "call": false,
    "side": "N",
    "short": "block",
    "title": "→ happens to guard the cross-up",
@@ -1172,36 +1321,42 @@
     "crouch": false,
     "by": "psy",
     "why": "Magneto is ahead, but nothing he has reaches Ryu in time: cr.LK, the s.LP blast and a dash cr.LK all miss (measured)."
-   }
+   },
+   "cap": null
   },
   {
    "a": "late",
    "d": "tech",
    "tr": false,
+   "call": false,
    "side": "R",
    "short": "throws",
    "title": "Ryu throws Magneto as his cr.LK starts",
    "ev": {
     "k": "thrM",
     "at": 5
-   }
+   },
+   "cap": null
   },
   {
    "a": "thr1",
    "d": "tech",
    "tr": false,
+   "call": false,
    "side": "R",
    "short": "throws",
    "title": "Ryu's throw beats the s.HP",
    "ev": {
     "k": "thrM",
     "at": 5
-   }
+   },
+   "cap": null
   },
   {
    "a": "meaty",
    "d": "pb",
    "tr": false,
+   "call": false,
    "side": "N",
    "short": "push",
    "title": "Blocks, then push-blocks Magneto away",
@@ -1213,12 +1368,14 @@
     "by": "mag",
     "pb": true,
     "why": "Magneto is ahead, but nothing he has reaches Ryu in time: cr.LK, the s.LP blast and a dash cr.LK all miss (measured)."
-   }
+   },
+   "cap": null
   },
   {
    "a": "shk",
    "d": "pb",
    "tr": false,
+   "call": false,
    "side": "N",
    "short": "push",
    "title": "Blocks, then push-blocks Magneto away",
@@ -1230,12 +1387,14 @@
     "by": "mag",
     "pb": true,
     "why": "After the block Ryu is 1–2 frames ahead, too few to use: his fastest attack, the cr.LP, is active only on its 4th frame, by when Magneto is guarding (measured: jabbing at once, as in the jab mash, he is blocked on frame 27; the tech mash's stepping punch is blocked too)."
-   }
+   },
+   "cap": null
   },
   {
    "a": "slp",
    "d": "pb",
    "tr": false,
+   "call": false,
    "side": "R",
    "short": "cr.HP",
    "title": "The s.LP passes over; his cr.HP hits",
@@ -1243,12 +1402,14 @@
     "k": "hitM",
     "at": 12,
     "by": "chp"
-   }
+   },
+   "cap": null
   },
   {
    "a": "tjf",
    "d": "pb",
    "tr": false,
+   "call": false,
    "side": "M",
    "short": "hit",
    "title": "The overhead hits the crouch",
@@ -1257,12 +1418,14 @@
     "at": 1,
     "how": "cr",
     "by": "mag"
-   }
+   },
+   "cap": null
   },
   {
    "a": "tjx",
    "d": "pb",
    "tr": false,
+   "call": false,
    "side": "M",
    "short": "hit",
    "title": "The cross-up: ↙ points at Magneto",
@@ -1271,36 +1434,42 @@
     "at": 1,
     "how": "cr",
     "by": "mag"
-   }
+   },
+   "cap": null
   },
   {
    "a": "thr4",
    "d": "pb",
    "tr": false,
+   "call": false,
    "side": "N",
    "short": "tech",
    "title": "Thrown, but the mash breaks it",
    "ev": {
     "k": "tech",
     "at": 27
-   }
+   },
+   "cap": null
   },
   {
    "a": "bait",
    "d": "pb",
    "tr": false,
+   "call": false,
    "side": "N",
    "short": "block",
    "title": "Magneto blocks the cr.HP, pushed out of reach",
    "ev": {
     "k": "none",
     "why": "Magneto is ahead, but 285 units away: the s.LP blast doesn't reach, and a dash cr.LK arrives as Ryu guards (blocked, measured)."
-   }
+   },
+   "cap": null
   },
   {
    "a": "psy",
    "d": "pb",
    "tr": false,
+   "call": false,
    "side": "N",
    "short": "push",
    "title": "Blocks; push block moves Psylocke",
@@ -1311,12 +1480,14 @@
     "crouch": true,
     "by": "psy",
     "why": "Magneto is ahead, but Ryu is crouch-guarding: cr.LK, the s.LP blast and a dash cr.LK are blocked or miss, and no overhead of his is fast enough (measured)."
-   }
+   },
+   "cap": null
   },
   {
    "a": "dashpsy",
    "d": "pb",
    "tr": false,
+   "call": false,
    "side": "M",
    "short": "hit",
    "title": "The cross-up: ↙ points at Magneto",
@@ -1325,12 +1496,14 @@
     "at": 2,
     "how": "cr",
     "by": "psy"
-   }
+   },
+   "cap": null
   },
   {
    "a": "late",
    "d": "pb",
    "tr": false,
+   "call": false,
    "side": "M",
    "short": "hit",
    "title": "The late low hits the cr.HP's start-up",
@@ -1340,12 +1513,14 @@
     "how": "cr",
     "by": "mag",
     "why": "After the hit Ryu is 1–2 frames ahead, too few to use: his fastest attack, the cr.LP, is active only on its 4th frame, by when Magneto is guarding (measured: jabbing at once, as in the jab mash, he is blocked on frame 27; the tech mash's stepping punch is blocked too). The hit itself is the gain."
-   }
+   },
+   "cap": null
   },
   {
    "a": "thr1",
    "d": "pb",
    "tr": false,
+   "call": false,
    "side": "M",
    "short": "hit",
    "title": "The s.HP hits the cr.HP's start-up",
@@ -1354,162 +1529,185 @@
     "at": 6,
     "how": "cr",
     "by": "mag"
-   }
+   },
+   "cap": null
   },
   {
    "a": "meaty",
    "d": "srk",
    "tr": false,
+   "call": false,
    "side": "M",
    "short": "hit",
-   "title": "No reversal: the meaty hits",
+   "title": "Too late: the meaty hits on frame 1",
    "ev": {
     "k": "hitR",
     "at": 1,
     "how": "cr",
     "by": "mag",
     "why": "After the hit Ryu is 1–2 frames ahead, too few to use: his fastest attack, the cr.LP, is active only on its 4th frame, by when Magneto is guarding (measured: jabbing at once, as in the jab mash, he is blocked on frame 27; the tech mash's stepping punch is blocked too). The hit itself is the gain."
-   }
+   },
+   "cap": null
   },
   {
    "a": "shk",
    "d": "srk",
    "tr": false,
+   "call": false,
    "side": "M",
    "short": "hit",
-   "title": "No reversal: the meaty hits",
+   "title": "Too late: the s.HK hits on frame 1",
    "ev": {
     "k": "hitR",
     "at": 1,
     "how": "cr",
     "by": "mag"
-   }
+   },
+   "cap": null
   },
   {
    "a": "slp",
    "d": "srk",
    "tr": false,
-   "side": "N",
-   "short": "whiffs",
-   "title": "No reversal, but the s.LP passes over",
+   "call": false,
+   "side": "R",
+   "short": "DP f2",
+   "title": "The s.LP passes over; the Shoryuken on frame 2 hits",
    "ev": {
-    "k": "none"
-   }
+    "k": "hitM",
+    "at": 5,
+    "by": "srk"
+   },
+   "cap": null
   },
   {
    "a": "tjf",
    "d": "srk",
    "tr": false,
+   "call": false,
    "side": "M",
    "short": "hit",
-   "title": "No reversal: the meaty hits",
+   "title": "Too late: the j.LK hits on frame 1",
    "ev": {
     "k": "hitR",
     "at": 1,
     "how": "cr",
     "by": "mag"
-   }
+   },
+   "cap": null
   },
   {
    "a": "tjx",
    "d": "srk",
    "tr": false,
+   "call": false,
    "side": "M",
    "short": "hit",
-   "title": "No reversal; the j.HK is an overhead",
+   "title": "Too late: the j.HK hits on frame 1",
    "ev": {
     "k": "hitR",
-    "at": 2,
+    "at": 1,
     "how": "cr",
     "by": "mag"
-   }
+   },
+   "cap": null
   },
   {
    "a": "thr4",
    "d": "srk",
    "tr": false,
-   "side": "M",
-   "short": "thrown",
-   "title": "No reversal: thrown on frame 4",
+   "call": false,
+   "side": "R",
+   "short": "DP f2",
+   "title": "The Shoryuken on frame 2 can't be thrown",
    "ev": {
-    "k": "thrR",
-    "at": 4
-   }
+    "k": "hitM",
+    "at": 5,
+    "by": "srk"
+   },
+   "cap": null
   },
   {
    "a": "bait",
    "d": "srk",
    "tr": false,
-   "side": "N",
-   "short": "—",
-   "title": "Nothing happens",
+   "call": false,
+   "side": "M",
+   "short": "punished",
+   "title": "Blocked: Ryu -18",
    "ev": {
-    "k": "none"
-   }
+    "k": "punish",
+    "at": 36,
+    "blocked": 5
+   },
+   "cap": null
   },
   {
    "a": "psy",
    "d": "srk",
    "tr": false,
-   "side": "M",
-   "short": "hit",
-   "title": "No reversal: the blade hits",
+   "call": false,
+   "side": "R",
+   "short": "trade",
+   "title": "The Shoryuken on frame 2 hits Psylocke; Magneto answers from afar",
    "ev": {
-    "k": "hitR",
-    "at": 2,
-    "how": "cr",
-    "by": "psy"
-   }
+    "k": "hitPsy",
+    "at": 9,
+    "then": 43
+   },
+   "cap": null
   },
   {
    "a": "dashpsy",
    "d": "srk",
    "tr": false,
-   "side": "N",
-   "short": "block",
-   "title": "No reversal; ↘ is now a crouching guard",
+   "call": false,
+   "side": "M",
+   "short": "hit",
+   "title": "The turn reverses the motion: the blade hits",
    "ev": {
-    "k": "blk",
+    "k": "hitR",
     "at": 2,
-    "from": 2,
-    "crouch": true,
-    "by": "psy",
-    "why": "Magneto is ahead, but nothing he has reaches Ryu in time: cr.LK, the s.LP blast and a dash cr.LK all miss (measured)."
-   }
+    "how": "cr",
+    "by": "psy"
+   },
+   "cap": null
   },
   {
    "a": "late",
    "d": "srk",
    "tr": false,
-   "side": "M",
-   "short": "hit",
-   "title": "No reversal: the late low hits",
+   "call": false,
+   "side": "R",
+   "short": "DP f2",
+   "title": "The Shoryuken on frame 2 hits before Magneto moves",
    "ev": {
-    "k": "hitR",
-    "at": 6,
-    "how": "cr",
-    "by": "mag",
-    "why": "After the hit Ryu is 1–2 frames ahead, too few to use: his fastest attack, the cr.LP, is active only on its 4th frame, by when Magneto is guarding (measured: jabbing at once, as in the jab mash, he is blocked on frame 27; the tech mash's stepping punch is blocked too). The hit itself is the gain."
-   }
+    "k": "hitM",
+    "at": 5,
+    "by": "srk"
+   },
+   "cap": null
   },
   {
    "a": "thr1",
    "d": "srk",
    "tr": false,
-   "side": "M",
-   "short": "hit",
-   "title": "No reversal: the s.HP hits",
+   "call": false,
+   "side": "R",
+   "short": "DP f2",
+   "title": "The Shoryuken on frame 2 beats the s.HP",
    "ev": {
-    "k": "hitR",
-    "at": 6,
-    "how": "cr",
-    "by": "mag"
-   }
+    "k": "hitM",
+    "at": 5,
+    "by": "srk"
+   },
+   "cap": null
   },
   {
    "a": "meaty",
    "d": "mash",
    "tr": false,
+   "call": false,
    "side": "M",
    "short": "hit",
    "title": "The meaty is active first",
@@ -1519,12 +1717,14 @@
     "how": "cr",
     "by": "mag",
     "why": "After the hit Ryu is 1–2 frames ahead, too few to use: his fastest attack, the cr.LP, is active only on its 4th frame, by when Magneto is guarding (measured: jabbing at once, as in the jab mash, he is blocked on frame 27; the tech mash's stepping punch is blocked too). The hit itself is the gain."
-   }
+   },
+   "cap": null
   },
   {
    "a": "shk",
    "d": "mash",
    "tr": false,
+   "call": false,
    "side": "M",
    "short": "hit",
    "title": "The meaty is active first",
@@ -1533,25 +1733,29 @@
     "at": 1,
     "how": "cr",
     "by": "mag"
-   }
+   },
+   "cap": null
   },
   {
    "a": "slp",
    "d": "mash",
    "tr": false,
+   "call": false,
    "side": "R",
    "short": "jab",
    "title": "Under the s.LP, the jab hits",
    "ev": {
     "k": "hitM",
-    "at": 4,
+    "at": 5,
     "by": "jab"
-   }
+   },
+   "cap": null
   },
   {
    "a": "tjf",
    "d": "mash",
    "tr": false,
+   "call": false,
    "side": "M",
    "short": "hit",
    "title": "The jump-in is active first",
@@ -1560,12 +1764,14 @@
     "at": 1,
     "how": "cr",
     "by": "mag"
-   }
+   },
+   "cap": null
   },
   {
    "a": "tjx",
    "d": "mash",
    "tr": false,
+   "call": false,
    "side": "M",
    "short": "hit",
    "title": "The jump-in is active first",
@@ -1574,24 +1780,28 @@
     "at": 1,
     "how": "cr",
     "by": "mag"
-   }
+   },
+   "cap": null
   },
   {
    "a": "thr4",
    "d": "mash",
    "tr": false,
+   "call": false,
    "side": "M",
    "short": "thrown",
    "title": "Thrown as the jab comes out",
    "ev": {
     "k": "thrR",
     "at": 4
-   }
+   },
+   "cap": null
   },
   {
    "a": "bait",
    "d": "mash",
    "tr": false,
+   "call": false,
    "side": "M",
    "short": "punished",
    "title": "The jabs are blocked; Magneto's cr.LP reaches",
@@ -1599,12 +1809,14 @@
     "k": "punish",
     "at": 30,
     "blocked": 5
-   }
+   },
+   "cap": null
   },
   {
    "a": "psy",
    "d": "mash",
    "tr": false,
+   "call": false,
    "side": "M",
    "short": "hit",
    "title": "The blade is active first",
@@ -1613,12 +1825,14 @@
     "at": 2,
     "how": "cr",
     "by": "psy"
-   }
+   },
+   "cap": null
   },
   {
    "a": "dashpsy",
    "d": "mash",
    "tr": false,
+   "call": false,
    "side": "M",
    "short": "hit",
    "title": "The blade is active first",
@@ -1627,38 +1841,44 @@
     "at": 2,
     "how": "cr",
     "by": "psy"
-   }
+   },
+   "cap": null
   },
   {
    "a": "late",
    "d": "mash",
    "tr": false,
+   "call": false,
    "side": "R",
    "short": "jab",
    "title": "The jab hits first",
    "ev": {
     "k": "hitM",
-    "at": 4,
+    "at": 5,
     "by": "jab"
-   }
+   },
+   "cap": null
   },
   {
    "a": "thr1",
    "d": "mash",
    "tr": false,
+   "call": false,
    "side": "R",
    "short": "jab",
    "title": "The jab beats the s.HP",
    "ev": {
     "k": "hitM",
-    "at": 4,
+    "at": 5,
     "by": "jab"
-   }
+   },
+   "cap": null
   },
   {
    "a": "meaty",
    "d": "roll",
    "tr": false,
+   "call": false,
    "side": "M",
    "short": "hit",
    "title": "No roll: the meaty hits",
@@ -1668,12 +1888,14 @@
     "how": "lo",
     "by": "mag",
     "why": "After the hit Ryu is 1–2 frames ahead, too few to use: his fastest attack, the cr.LP, is active only on its 4th frame, by when Magneto is guarding (measured: jabbing at once, as in the jab mash, he is blocked on frame 27; the tech mash's stepping punch is blocked too). The hit itself is the gain."
-   }
+   },
+   "cap": null
   },
   {
    "a": "shk",
    "d": "roll",
    "tr": false,
+   "call": false,
    "side": "M",
    "short": "hit",
    "title": "No roll: the meaty hits",
@@ -1682,12 +1904,14 @@
     "at": 1,
     "how": "hi",
     "by": "mag"
-   }
+   },
+   "cap": null
   },
   {
    "a": "slp",
    "d": "roll",
    "tr": false,
+   "call": false,
    "side": "M",
    "short": "hit",
    "title": "No roll: the meaty hits",
@@ -1696,12 +1920,14 @@
     "at": 1,
     "how": "hi",
     "by": "mag"
-   }
+   },
+   "cap": null
   },
   {
    "a": "tjf",
    "d": "roll",
    "tr": false,
+   "call": false,
    "side": "M",
    "short": "hit",
    "title": "No roll: the meaty hits",
@@ -1710,12 +1936,14 @@
     "at": 1,
     "how": "hi",
     "by": "mag"
-   }
+   },
+   "cap": null
   },
   {
    "a": "tjx",
    "d": "roll",
    "tr": false,
+   "call": false,
    "side": "M",
    "short": "hit",
    "title": "No roll: the meaty hits",
@@ -1724,35 +1952,41 @@
     "at": 1,
     "how": "hi",
     "by": "mag"
-   }
+   },
+   "cap": null
   },
   {
    "a": "thr4",
    "d": "roll",
    "tr": false,
+   "call": false,
    "side": "M",
    "short": "thrown",
    "title": "No roll: thrown on frame 4",
    "ev": {
     "k": "thrR",
     "at": 4
-   }
+   },
+   "cap": null
   },
   {
    "a": "bait",
    "d": "roll",
    "tr": false,
+   "call": false,
    "side": "N",
    "short": "—",
    "title": "Nothing happens",
    "ev": {
     "k": "none"
-   }
+   },
+   "cap": null
   },
   {
    "a": "psy",
    "d": "roll",
    "tr": false,
+   "call": false,
    "side": "M",
    "short": "hit",
    "title": "No roll: the blade hits",
@@ -1761,12 +1995,14 @@
     "at": 2,
     "how": "hi",
     "by": "psy"
-   }
+   },
+   "cap": null
   },
   {
    "a": "dashpsy",
    "d": "roll",
    "tr": false,
+   "call": false,
    "side": "M",
    "short": "hit",
    "title": "No roll: the blade hits",
@@ -1775,12 +2011,14 @@
     "at": 2,
     "how": "hi",
     "by": "psy"
-   }
+   },
+   "cap": null
   },
   {
    "a": "late",
    "d": "roll",
    "tr": false,
+   "call": false,
    "side": "M",
    "short": "hit",
    "title": "No roll: the late low hits",
@@ -1790,12 +2028,14 @@
     "how": "lo",
     "by": "mag",
     "why": "After the hit Ryu is 1–2 frames ahead, too few to use: his fastest attack, the cr.LP, is active only on its 4th frame, by when Magneto is guarding (measured: jabbing at once, as in the jab mash, he is blocked on frame 27; the tech mash's stepping punch is blocked too). The hit itself is the gain."
-   }
+   },
+   "cap": null
   },
   {
    "a": "thr1",
    "d": "roll",
    "tr": false,
+   "call": false,
    "side": "M",
    "short": "hit",
    "title": "No roll: the s.HP hits",
@@ -1804,12 +2044,14 @@
     "at": 6,
     "how": "hi",
     "by": "mag"
-   }
+   },
+   "cap": null
   },
   {
    "a": "meaty",
    "d": "sg",
    "tr": true,
+   "call": false,
    "side": "M",
    "short": "hit",
    "title": "The low hits a standing guard",
@@ -1818,12 +2060,14 @@
     "at": 1,
     "how": "lo",
     "by": "mag"
-   }
+   },
+   "cap": null
   },
   {
    "a": "shk",
    "d": "sg",
    "tr": true,
+   "call": false,
    "side": "N",
    "short": "block",
    "title": "Blocked standing: Magneto -9, out of reach",
@@ -1834,12 +2078,14 @@
     "crouch": false,
     "by": "mag",
     "why": "Ryu is ahead, but Magneto is about 217–255 units away: Ryu's jab, s.HP and a walk-in cr.LK don't reach before Magneto can guard, a Hadouken is blocked, and a walk-up throw comes long after Magneto is free (measured, Magneto guarding)."
-   }
+   },
+   "cap": null
   },
   {
    "a": "slp",
    "d": "sg",
    "tr": true,
+   "call": false,
    "side": "M",
    "short": "blocked, then low",
    "title": "Blocked standing: +2, then low",
@@ -1850,12 +2096,14 @@
     "crouch": false,
     "by": "mag",
     "then": 21
-   }
+   },
+   "cap": null
   },
   {
    "a": "tjf",
    "d": "sg",
    "tr": true,
+   "call": false,
    "side": "M",
    "short": "blocked, then low",
    "title": "Blocked high; Magneto lands first and goes low",
@@ -1866,12 +2114,14 @@
     "crouch": false,
     "by": "mag",
     "then": 15
-   }
+   },
+   "cap": null
   },
   {
    "a": "tjx",
    "d": "sg",
    "tr": true,
+   "call": false,
    "side": "M",
    "short": "hit",
    "title": "The cross-up turns his guard around",
@@ -1880,35 +2130,41 @@
     "at": 1,
     "how": "hi",
     "by": "mag"
-   }
+   },
+   "cap": null
   },
   {
    "a": "thr4",
    "d": "sg",
    "tr": true,
+   "call": false,
    "side": "M",
    "short": "thrown",
    "title": "Thrown on frame 4",
    "ev": {
     "k": "thrR",
     "at": 4
-   }
+   },
+   "cap": null
   },
   {
    "a": "bait",
    "d": "sg",
    "tr": true,
+   "call": false,
    "side": "N",
    "short": "—",
    "title": "Nothing happens",
    "ev": {
     "k": "none"
-   }
+   },
+   "cap": null
   },
   {
    "a": "psy",
    "d": "sg",
    "tr": true,
+   "call": false,
    "side": "M",
    "short": "blocked, then low",
    "title": "Blocks the assist; Magneto dashes in low",
@@ -1919,12 +2175,14 @@
     "crouch": false,
     "by": "psy",
     "then": 28
-   }
+   },
+   "cap": null
   },
   {
    "a": "dashpsy",
    "d": "sg",
    "tr": true,
+   "call": false,
    "side": "M",
    "short": "hit",
    "title": "The cross-up turns his guard around: the blade hits",
@@ -1933,12 +2191,14 @@
     "at": 2,
     "how": "hi",
     "by": "psy"
-   }
+   },
+   "cap": null
   },
   {
    "a": "late",
    "d": "sg",
    "tr": true,
+   "call": false,
    "side": "M",
    "short": "hit",
    "title": "The late low still hits a standing guard",
@@ -1947,12 +2207,14 @@
     "at": 6,
     "how": "lo",
     "by": "mag"
-   }
+   },
+   "cap": null
   },
   {
    "a": "thr1",
    "d": "sg",
    "tr": true,
+   "call": false,
    "side": "N",
    "short": "block",
    "title": "No throw yet, so Magneto does s.HP: blocked",
@@ -1963,12 +2225,14 @@
     "crouch": false,
     "by": "mag",
     "why": "Ryu is ahead, but Magneto is about 217–255 units away: Ryu's jab, s.HP and a walk-in cr.LK don't reach before Magneto can guard, a Hadouken is blocked, and a walk-up throw comes long after Magneto is free (measured, Magneto guarding)."
-   }
+   },
+   "cap": null
   },
   {
    "a": "meaty",
    "d": "cg",
    "tr": true,
+   "call": false,
    "side": "N",
    "short": "block",
    "title": "Blocked low: Magneto -1 and keeps his turn",
@@ -1978,12 +2242,14 @@
     "from": 1,
     "crouch": true,
     "by": "mag"
-   }
+   },
+   "cap": null
   },
   {
    "a": "shk",
    "d": "cg",
    "tr": true,
+   "call": false,
    "side": "N",
    "short": "block",
    "title": "Blocked crouching: Magneto -9, out of reach",
@@ -1994,23 +2260,27 @@
     "crouch": true,
     "by": "mag",
     "why": "Ryu is ahead, but Magneto is about 217–255 units away: Ryu's jab, s.HP and a walk-in cr.LK don't reach before Magneto can guard, a Hadouken is blocked, and a walk-up throw comes long after Magneto is free (measured, Magneto guarding)."
-   }
+   },
+   "cap": null
   },
   {
    "a": "slp",
    "d": "cg",
    "tr": true,
+   "call": false,
    "side": "N",
    "short": "whiffs",
    "title": "The s.LP passes over the crouch",
    "ev": {
     "k": "none"
-   }
+   },
+   "cap": null
   },
   {
    "a": "tjf",
    "d": "cg",
    "tr": true,
+   "call": false,
    "side": "M",
    "short": "hit",
    "title": "The overhead hits a crouching guard",
@@ -2019,12 +2289,14 @@
     "at": 1,
     "how": "cr",
     "by": "mag"
-   }
+   },
+   "cap": null
   },
   {
    "a": "tjx",
    "d": "cg",
    "tr": true,
+   "call": false,
    "side": "M",
    "short": "hit",
    "title": "The cross-up turns his guard around",
@@ -2033,35 +2305,41 @@
     "at": 1,
     "how": "cr",
     "by": "mag"
-   }
+   },
+   "cap": null
   },
   {
    "a": "thr4",
    "d": "cg",
    "tr": true,
+   "call": false,
    "side": "M",
    "short": "thrown",
    "title": "Thrown on frame 4",
    "ev": {
     "k": "thrR",
     "at": 4
-   }
+   },
+   "cap": null
   },
   {
    "a": "bait",
    "d": "cg",
    "tr": true,
+   "call": false,
    "side": "N",
    "short": "—",
    "title": "Nothing happens",
    "ev": {
     "k": "none"
-   }
+   },
+   "cap": null
   },
   {
    "a": "psy",
    "d": "cg",
    "tr": true,
+   "call": false,
    "side": "N",
    "short": "block",
    "title": "Blocks the assist",
@@ -2072,12 +2350,14 @@
     "crouch": true,
     "by": "psy",
     "why": "Magneto is ahead, but Ryu is crouch-guarding: cr.LK, the s.LP blast and a dash cr.LK are blocked or miss, and no overhead of his is fast enough (measured)."
-   }
+   },
+   "cap": null
   },
   {
    "a": "dashpsy",
    "d": "cg",
    "tr": true,
+   "call": false,
    "side": "M",
    "short": "hit",
    "title": "The cross-up turns his guard around: the blade hits",
@@ -2086,12 +2366,14 @@
     "at": 2,
     "how": "cr",
     "by": "psy"
-   }
+   },
+   "cap": null
   },
   {
    "a": "late",
    "d": "cg",
    "tr": true,
+   "call": false,
    "side": "N",
    "short": "block",
    "title": "Blocked the late low",
@@ -2101,12 +2383,14 @@
     "from": 5,
     "crouch": true,
     "by": "mag"
-   }
+   },
+   "cap": null
   },
   {
    "a": "thr1",
    "d": "cg",
    "tr": true,
+   "call": false,
    "side": "N",
    "short": "block",
    "title": "No throw yet, so Magneto does s.HP: blocked",
@@ -2117,12 +2401,14 @@
     "crouch": true,
     "by": "mag",
     "why": "Ryu is ahead, but Magneto is about 217–255 units away: Ryu's jab, s.HP and a walk-in cr.LK don't reach before Magneto can guard, a Hadouken is blocked, and a walk-up throw comes long after Magneto is free (measured, Magneto guarding)."
-   }
+   },
+   "cap": null
   },
   {
    "a": "meaty",
    "d": "xg",
    "tr": true,
+   "call": false,
    "side": "M",
    "short": "hit",
    "title": "Holding toward Magneto is no guard",
@@ -2131,12 +2417,14 @@
     "at": 1,
     "how": "lo",
     "by": "mag"
-   }
+   },
+   "cap": null
   },
   {
    "a": "shk",
    "d": "xg",
    "tr": true,
+   "call": false,
    "side": "M",
    "short": "hit",
    "title": "Holding toward Magneto is no guard",
@@ -2145,12 +2433,14 @@
     "at": 1,
     "how": "hi",
     "by": "mag"
-   }
+   },
+   "cap": null
   },
   {
    "a": "slp",
    "d": "xg",
    "tr": true,
+   "call": false,
    "side": "M",
    "short": "hit",
    "title": "Holding toward Magneto is no guard",
@@ -2159,12 +2449,14 @@
     "at": 1,
     "how": "hi",
     "by": "mag"
-   }
+   },
+   "cap": null
   },
   {
    "a": "tjf",
    "d": "xg",
    "tr": true,
+   "call": false,
    "side": "M",
    "short": "hit",
    "title": "Holding toward Magneto is no guard",
@@ -2173,12 +2465,14 @@
     "at": 1,
     "how": "hi",
     "by": "mag"
-   }
+   },
+   "cap": null
   },
   {
    "a": "tjx",
    "d": "xg",
    "tr": true,
+   "call": false,
    "side": "M",
    "short": "blocked, then low",
    "title": "Blocked the cross-up; Magneto goes low",
@@ -2189,35 +2483,41 @@
     "crouch": false,
     "by": "mag",
     "then": 19
-   }
+   },
+   "cap": null
   },
   {
    "a": "thr4",
    "d": "xg",
    "tr": true,
+   "call": false,
    "side": "M",
    "short": "thrown",
    "title": "Thrown on frame 4",
    "ev": {
     "k": "thrR",
     "at": 4
-   }
+   },
+   "cap": null
   },
   {
    "a": "bait",
    "d": "xg",
    "tr": true,
+   "call": false,
    "side": "N",
    "short": "—",
    "title": "Nothing happens",
    "ev": {
     "k": "none"
-   }
+   },
+   "cap": null
   },
   {
    "a": "psy",
    "d": "xg",
    "tr": true,
+   "call": false,
    "side": "M",
    "short": "hit",
    "title": "Holding toward the assist is no guard",
@@ -2226,12 +2526,14 @@
     "at": 2,
     "how": "hi",
     "by": "psy"
-   }
+   },
+   "cap": null
   },
   {
    "a": "dashpsy",
    "d": "xg",
    "tr": true,
+   "call": false,
    "side": "N",
    "short": "block",
    "title": "Holding toward the blade guards it",
@@ -2242,12 +2544,14 @@
     "crouch": false,
     "by": "psy",
     "why": "Magneto is ahead, but nothing he has reaches Ryu in time: cr.LK, the s.LP blast and a dash cr.LK all miss (measured)."
-   }
+   },
+   "cap": null
   },
   {
    "a": "late",
    "d": "xg",
    "tr": true,
+   "call": false,
    "side": "M",
    "short": "hit",
    "title": "Holding toward Magneto is no guard",
@@ -2256,12 +2560,14 @@
     "at": 6,
     "how": "lo",
     "by": "mag"
-   }
+   },
+   "cap": null
   },
   {
    "a": "thr1",
    "d": "xg",
    "tr": true,
+   "call": false,
    "side": "M",
    "short": "hit",
    "title": "No throw yet, so Magneto does s.HP: it hits",
@@ -2270,12 +2576,14 @@
     "at": 6,
     "how": "hi",
     "by": "mag"
-   }
+   },
+   "cap": null
   },
   {
    "a": "meaty",
    "d": "ub",
    "tr": true,
+   "call": false,
    "side": "M",
    "short": "hit",
    "title": "Guards standing: the low hits",
@@ -2284,12 +2592,14 @@
     "at": 1,
     "how": "lo",
     "by": "mag"
-   }
+   },
+   "cap": null
   },
   {
    "a": "shk",
    "d": "ub",
    "tr": true,
+   "call": false,
    "side": "N",
    "short": "block",
    "title": "Guards standing: blocks the mid, Magneto -9, out of reach",
@@ -2300,12 +2610,14 @@
     "crouch": false,
     "by": "mag",
     "why": "Ryu is ahead, but Magneto is about 217–255 units away: Ryu's jab, s.HP and a walk-in cr.LK don't reach before Magneto can guard, a Hadouken is blocked, and a walk-up throw comes long after Magneto is free (measured, Magneto guarding)."
-   }
+   },
+   "cap": null
   },
   {
    "a": "slp",
    "d": "ub",
    "tr": true,
+   "call": false,
    "side": "M",
    "short": "blocked, then low",
    "title": "Guards standing; Magneto goes low before the jump",
@@ -2316,12 +2628,14 @@
     "crouch": false,
     "by": "mag",
     "then": 21
-   }
+   },
+   "cap": null
   },
   {
    "a": "tjf",
    "d": "ub",
    "tr": true,
+   "call": false,
    "side": "M",
    "short": "blocked, then low",
    "title": "Guards standing; Magneto lands first and goes low",
@@ -2332,12 +2646,14 @@
     "crouch": false,
     "by": "mag",
     "then": 15
-   }
+   },
+   "cap": null
   },
   {
    "a": "tjx",
    "d": "ub",
    "tr": true,
+   "call": false,
    "side": "M",
    "short": "hit",
    "title": "↖ points at Magneto now: no guard",
@@ -2346,12 +2662,14 @@
     "at": 1,
     "how": "hi",
     "by": "mag"
-   }
+   },
+   "cap": null
   },
   {
    "a": "thr4",
    "d": "ub",
    "tr": true,
+   "call": false,
    "side": "N",
    "short": "block",
    "title": "Jumps clear of the throw; air-guards the s.HP",
@@ -2362,23 +2680,27 @@
     "crouch": false,
     "by": "mag",
     "why": "Ryu is ahead, but Magneto is about 217–255 units away: Ryu's jab, s.HP and a walk-in cr.LK don't reach before Magneto can guard, a Hadouken is blocked, and a walk-up throw comes long after Magneto is free (measured, Magneto guarding)."
-   }
+   },
+   "cap": null
   },
   {
    "a": "bait",
    "d": "ub",
    "tr": true,
+   "call": false,
    "side": "N",
    "short": "—",
    "title": "Ryu jumps out; neutral",
    "ev": {
     "k": "esc"
-   }
+   },
+   "cap": null
   },
   {
    "a": "psy",
    "d": "ub",
    "tr": true,
+   "call": false,
    "side": "M",
    "short": "blocked, then low",
    "title": "Blocks the assist standing; Magneto dashes in low",
@@ -2389,12 +2711,14 @@
     "crouch": false,
     "by": "psy",
     "then": 28
-   }
+   },
+   "cap": null
   },
   {
    "a": "dashpsy",
    "d": "ub",
    "tr": true,
+   "call": false,
    "side": "M",
    "short": "hit",
    "title": "↖ points at Magneto now: no guard",
@@ -2403,23 +2727,27 @@
     "at": 2,
     "how": "hi",
     "by": "psy"
-   }
+   },
+   "cap": null
   },
   {
    "a": "late",
    "d": "ub",
    "tr": true,
+   "call": false,
    "side": "N",
    "short": "escapes",
    "title": "Nothing out on frame 1: ↖ jumps away",
    "ev": {
     "k": "esc"
-   }
+   },
+   "cap": null
   },
   {
    "a": "thr1",
    "d": "ub",
    "tr": true,
+   "call": false,
    "side": "N",
    "short": "block",
    "title": "The jump turns into a guard",
@@ -2430,23 +2758,27 @@
     "crouch": false,
     "by": "mag",
     "why": "Ryu is ahead, but Magneto is about 217–255 units away: Ryu's jab, s.HP and a walk-in cr.LK don't reach before Magneto can guard, a Hadouken is blocked, and a walk-up throw comes long after Magneto is free (measured, Magneto guarding)."
-   }
+   },
+   "cap": null
   },
   {
    "a": "meaty",
    "d": "nj",
    "tr": true,
+   "call": false,
    "side": "N",
    "short": "escapes",
    "title": "The low passes under the jump",
    "ev": {
     "k": "esc"
-   }
+   },
+   "cap": null
   },
   {
    "a": "shk",
    "d": "nj",
    "tr": true,
+   "call": false,
    "side": "M",
    "short": "hit",
    "title": "The mid s.HK reaches the jump",
@@ -2455,12 +2787,14 @@
     "at": 1,
     "how": "hi",
     "by": "mag"
-   }
+   },
+   "cap": null
   },
   {
    "a": "slp",
    "d": "nj",
    "tr": true,
+   "call": false,
    "side": "M",
    "short": "hit",
    "title": "The high s.LP catches the jump",
@@ -2469,12 +2803,14 @@
     "at": 1,
     "how": "hi",
     "by": "mag"
-   }
+   },
+   "cap": null
   },
   {
    "a": "tjf",
    "d": "nj",
    "tr": true,
+   "call": false,
    "side": "M",
    "short": "hit",
    "title": "The overhead hits the jump start",
@@ -2483,12 +2819,14 @@
     "at": 1,
     "how": "hi",
     "by": "mag"
-   }
+   },
+   "cap": null
   },
   {
    "a": "tjx",
    "d": "nj",
    "tr": true,
+   "call": false,
    "side": "M",
    "short": "hit",
    "title": "The overhead hits the jump start",
@@ -2497,12 +2835,14 @@
     "at": 1,
     "how": "hi",
     "by": "mag"
-   }
+   },
+   "cap": null
   },
   {
    "a": "thr4",
    "d": "nj",
    "tr": true,
+   "call": false,
    "side": "M",
    "short": "hit",
    "title": "Jumps clear of the throw; the s.HP catches him",
@@ -2511,23 +2851,27 @@
     "at": 12,
     "how": "air",
     "by": "mag"
-   }
+   },
+   "cap": null
   },
   {
    "a": "bait",
    "d": "nj",
    "tr": true,
+   "call": false,
    "side": "N",
    "short": "—",
    "title": "Ryu jumps out; neutral",
    "ev": {
     "k": "esc"
-   }
+   },
+   "cap": null
   },
   {
    "a": "psy",
    "d": "nj",
    "tr": true,
+   "call": false,
    "side": "M",
    "short": "hit",
    "title": "The rising blade hits the jump start",
@@ -2536,12 +2880,14 @@
     "at": 2,
     "how": "hi",
     "by": "psy"
-   }
+   },
+   "cap": null
   },
   {
    "a": "dashpsy",
    "d": "nj",
    "tr": true,
+   "call": false,
    "side": "M",
    "short": "hit",
    "title": "The blade hits the jump start",
@@ -2550,23 +2896,27 @@
     "at": 2,
     "how": "hi",
     "by": "psy"
-   }
+   },
+   "cap": null
   },
   {
    "a": "late",
    "d": "nj",
    "tr": true,
+   "call": false,
    "side": "N",
    "short": "escapes",
    "title": "Ryu is gone before the low",
    "ev": {
     "k": "esc"
-   }
+   },
+   "cap": null
   },
   {
    "a": "thr1",
    "d": "nj",
    "tr": true,
+   "call": false,
    "side": "M",
    "short": "hit",
    "title": "s.HP catches the jump",
@@ -2575,23 +2925,27 @@
     "at": 6,
     "how": "air",
     "by": "mag"
-   }
+   },
+   "cap": null
   },
   {
    "a": "meaty",
    "d": "fj",
    "tr": true,
+   "call": false,
    "side": "N",
    "short": "escapes",
    "title": "The low passes under the jump",
    "ev": {
     "k": "esc"
-   }
+   },
+   "cap": null
   },
   {
    "a": "shk",
    "d": "fj",
    "tr": true,
+   "call": false,
    "side": "M",
    "short": "hit",
    "title": "The mid s.HK reaches the jump",
@@ -2600,12 +2954,14 @@
     "at": 1,
     "how": "hi",
     "by": "mag"
-   }
+   },
+   "cap": null
   },
   {
    "a": "slp",
    "d": "fj",
    "tr": true,
+   "call": false,
    "side": "M",
    "short": "hit",
    "title": "The high s.LP catches the jump",
@@ -2614,12 +2970,14 @@
     "at": 1,
     "how": "hi",
     "by": "mag"
-   }
+   },
+   "cap": null
   },
   {
    "a": "tjf",
    "d": "fj",
    "tr": true,
+   "call": false,
    "side": "M",
    "short": "hit",
    "title": "The overhead hits the jump start",
@@ -2628,12 +2986,14 @@
     "at": 1,
     "how": "hi",
     "by": "mag"
-   }
+   },
+   "cap": null
   },
   {
    "a": "tjx",
    "d": "fj",
    "tr": true,
+   "call": false,
    "side": "M",
    "short": "blocked, then low",
    "title": "↗ is up-back now: Ryu guards, then Magneto goes low",
@@ -2644,12 +3004,14 @@
     "crouch": false,
     "by": "mag",
     "then": 19
-   }
+   },
+   "cap": null
   },
   {
    "a": "thr4",
    "d": "fj",
    "tr": true,
+   "call": false,
    "side": "M",
    "short": "hit",
    "title": "Jumps clear of the throw; the s.HP catches him",
@@ -2658,23 +3020,27 @@
     "at": 12,
     "how": "air",
     "by": "mag"
-   }
+   },
+   "cap": null
   },
   {
    "a": "bait",
    "d": "fj",
    "tr": true,
+   "call": false,
    "side": "N",
    "short": "—",
    "title": "Ryu jumps in on a waiting Magneto",
    "ev": {
     "k": "esc"
-   }
+   },
+   "cap": null
   },
   {
    "a": "psy",
    "d": "fj",
    "tr": true,
+   "call": false,
    "side": "M",
    "short": "hit",
    "title": "The rising blade hits the jump start",
@@ -2683,12 +3049,14 @@
     "at": 2,
     "how": "hi",
     "by": "psy"
-   }
+   },
+   "cap": null
   },
   {
    "a": "dashpsy",
    "d": "fj",
    "tr": true,
+   "call": false,
    "side": "N",
    "short": "block",
    "title": "↗ is up-back now: Ryu guards the blade",
@@ -2699,23 +3067,27 @@
     "crouch": false,
     "by": "psy",
     "why": "Magneto is ahead, but nothing he has reaches Ryu in time: cr.LK, the s.LP blast and a dash cr.LK all miss (measured)."
-   }
+   },
+   "cap": null
   },
   {
    "a": "late",
    "d": "fj",
    "tr": true,
+   "call": false,
    "side": "N",
    "short": "escapes",
    "title": "Ryu is gone before the low",
    "ev": {
     "k": "esc"
-   }
+   },
+   "cap": null
   },
   {
    "a": "thr1",
    "d": "fj",
    "tr": true,
+   "call": false,
    "side": "M",
    "short": "hit",
    "title": "s.HP catches the jump",
@@ -2724,12 +3096,14 @@
     "at": 6,
     "how": "air",
     "by": "mag"
-   }
+   },
+   "cap": null
   },
   {
    "a": "meaty",
    "d": "tech",
    "tr": true,
+   "call": false,
    "side": "M",
    "short": "hit",
    "title": "Holding → is no guard",
@@ -2738,12 +3112,14 @@
     "at": 1,
     "how": "lo",
     "by": "mag"
-   }
+   },
+   "cap": null
   },
   {
    "a": "shk",
    "d": "tech",
    "tr": true,
+   "call": false,
    "side": "M",
    "short": "hit",
    "title": "Holding → is no guard",
@@ -2752,12 +3128,14 @@
     "at": 1,
     "how": "hi",
     "by": "mag"
-   }
+   },
+   "cap": null
   },
   {
    "a": "slp",
    "d": "tech",
    "tr": true,
+   "call": false,
    "side": "M",
    "short": "hit",
    "title": "Holding → is no guard",
@@ -2766,12 +3144,14 @@
     "at": 1,
     "how": "hi",
     "by": "mag"
-   }
+   },
+   "cap": null
   },
   {
    "a": "tjf",
    "d": "tech",
    "tr": true,
+   "call": false,
    "side": "M",
    "short": "hit",
    "title": "Holding → is no guard",
@@ -2780,12 +3160,14 @@
     "at": 1,
     "how": "hi",
     "by": "mag"
-   }
+   },
+   "cap": null
   },
   {
    "a": "tjx",
    "d": "tech",
    "tr": true,
+   "call": false,
    "side": "M",
    "short": "blocked, then low",
    "title": "→ happens to guard; Magneto goes low",
@@ -2796,24 +3178,28 @@
     "crouch": false,
     "by": "mag",
     "then": 19
-   }
+   },
+   "cap": null
   },
   {
    "a": "thr4",
    "d": "tech",
    "tr": true,
+   "call": false,
    "side": "N",
    "short": "tech",
    "title": "Throw broken: both knocked apart",
    "ev": {
     "k": "tech",
     "at": 27
-   }
+   },
+   "cap": null
   },
   {
    "a": "bait",
    "d": "tech",
    "tr": true,
+   "call": false,
    "side": "M",
    "short": "punished",
    "title": "Stepping punch blocked; the s.LP blast reaches",
@@ -2821,12 +3207,14 @@
     "k": "punish",
     "at": 74,
     "blocked": 27
-   }
+   },
+   "cap": null
   },
   {
    "a": "psy",
    "d": "tech",
    "tr": true,
+   "call": false,
    "side": "M",
    "short": "hit",
    "title": "Holding → is no guard",
@@ -2835,12 +3223,14 @@
     "at": 2,
     "how": "hi",
     "by": "psy"
-   }
+   },
+   "cap": null
   },
   {
    "a": "dashpsy",
    "d": "tech",
    "tr": true,
+   "call": false,
    "side": "N",
    "short": "block",
    "title": "→ happens to guard the cross-up",
@@ -2851,36 +3241,42 @@
     "crouch": false,
     "by": "psy",
     "why": "Magneto is ahead, but nothing he has reaches Ryu in time: cr.LK, the s.LP blast and a dash cr.LK all miss (measured)."
-   }
+   },
+   "cap": null
   },
   {
    "a": "late",
    "d": "tech",
    "tr": true,
+   "call": false,
    "side": "R",
    "short": "throws",
    "title": "Ryu throws Magneto as his cr.LK starts",
    "ev": {
     "k": "thrM",
     "at": 5
-   }
+   },
+   "cap": null
   },
   {
    "a": "thr1",
    "d": "tech",
    "tr": true,
+   "call": false,
    "side": "R",
    "short": "throws",
    "title": "Ryu's throw beats the s.HP",
    "ev": {
     "k": "thrM",
     "at": 5
-   }
+   },
+   "cap": null
   },
   {
    "a": "meaty",
    "d": "pb",
    "tr": true,
+   "call": false,
    "side": "N",
    "short": "push",
    "title": "Blocks, then push-blocks Magneto away",
@@ -2892,12 +3288,14 @@
     "by": "mag",
     "pb": true,
     "why": "Magneto is ahead, but nothing he has reaches Ryu in time: cr.LK, the s.LP blast and a dash cr.LK all miss (measured)."
-   }
+   },
+   "cap": null
   },
   {
    "a": "shk",
    "d": "pb",
    "tr": true,
+   "call": false,
    "side": "N",
    "short": "push",
    "title": "Blocks, then push-blocks Magneto away",
@@ -2908,12 +3306,14 @@
     "crouch": true,
     "by": "mag",
     "pb": true
-   }
+   },
+   "cap": null
   },
   {
    "a": "slp",
    "d": "pb",
    "tr": true,
+   "call": false,
    "side": "R",
    "short": "cr.HP",
    "title": "The s.LP passes over; his cr.HP hits",
@@ -2921,12 +3321,14 @@
     "k": "hitM",
     "at": 12,
     "by": "chp"
-   }
+   },
+   "cap": null
   },
   {
    "a": "tjf",
    "d": "pb",
    "tr": true,
+   "call": false,
    "side": "M",
    "short": "hit",
    "title": "The overhead hits the crouch",
@@ -2935,12 +3337,14 @@
     "at": 1,
     "how": "cr",
     "by": "mag"
-   }
+   },
+   "cap": null
   },
   {
    "a": "tjx",
    "d": "pb",
    "tr": true,
+   "call": false,
    "side": "M",
    "short": "hit",
    "title": "The cross-up: ↙ points at Magneto",
@@ -2949,36 +3353,42 @@
     "at": 1,
     "how": "cr",
     "by": "mag"
-   }
+   },
+   "cap": null
   },
   {
    "a": "thr4",
    "d": "pb",
    "tr": true,
+   "call": false,
    "side": "N",
    "short": "tech",
    "title": "Thrown, but the mash breaks it",
    "ev": {
     "k": "tech",
     "at": 27
-   }
+   },
+   "cap": null
   },
   {
    "a": "bait",
    "d": "pb",
    "tr": true,
+   "call": false,
    "side": "N",
    "short": "block",
    "title": "Magneto blocks the cr.HP, pushed out of reach",
    "ev": {
     "k": "none",
     "why": "Magneto is ahead, but 285 units away: the s.LP blast doesn't reach, and a dash cr.LK arrives as Ryu guards (blocked, measured)."
-   }
+   },
+   "cap": null
   },
   {
    "a": "psy",
    "d": "pb",
    "tr": true,
+   "call": false,
    "side": "N",
    "short": "push",
    "title": "Blocks; push block moves Psylocke",
@@ -2989,12 +3399,14 @@
     "crouch": true,
     "by": "psy",
     "why": "Magneto is ahead, but Ryu is crouch-guarding: cr.LK, the s.LP blast and a dash cr.LK are blocked or miss, and no overhead of his is fast enough (measured)."
-   }
+   },
+   "cap": null
   },
   {
    "a": "dashpsy",
    "d": "pb",
    "tr": true,
+   "call": false,
    "side": "M",
    "short": "hit",
    "title": "The cross-up: ↙ points at Magneto",
@@ -3003,12 +3415,14 @@
     "at": 2,
     "how": "cr",
     "by": "psy"
-   }
+   },
+   "cap": null
   },
   {
    "a": "late",
    "d": "pb",
    "tr": true,
+   "call": false,
    "side": "M",
    "short": "hit",
    "title": "The late low hits the cr.HP's start-up",
@@ -3017,12 +3431,14 @@
     "at": 6,
     "how": "cr",
     "by": "mag"
-   }
+   },
+   "cap": null
   },
   {
    "a": "thr1",
    "d": "pb",
    "tr": true,
+   "call": false,
    "side": "M",
    "short": "hit",
    "title": "The s.HP hits the cr.HP's start-up",
@@ -3031,12 +3447,14 @@
     "at": 6,
     "how": "cr",
     "by": "mag"
-   }
+   },
+   "cap": null
   },
   {
    "a": "meaty",
    "d": "srk",
    "tr": true,
+   "call": false,
    "side": "R",
    "short": "DP",
    "title": "The Shoryuken goes through and hits",
@@ -3044,12 +3462,14 @@
     "k": "hitM",
     "at": 4,
     "by": "srk"
-   }
+   },
+   "cap": null
   },
   {
    "a": "shk",
    "d": "srk",
    "tr": true,
+   "call": false,
    "side": "R",
    "short": "DP",
    "title": "The Shoryuken goes through and hits",
@@ -3057,12 +3477,14 @@
     "k": "hitM",
     "at": 4,
     "by": "srk"
-   }
+   },
+   "cap": null
   },
   {
    "a": "slp",
    "d": "srk",
    "tr": true,
+   "call": false,
    "side": "R",
    "short": "DP",
    "title": "The Shoryuken goes through and hits",
@@ -3070,12 +3492,14 @@
     "k": "hitM",
     "at": 4,
     "by": "srk"
-   }
+   },
+   "cap": null
   },
   {
    "a": "tjf",
    "d": "srk",
    "tr": true,
+   "call": false,
    "side": "R",
    "short": "DP",
    "title": "The Shoryuken beats the jump-in",
@@ -3084,12 +3508,14 @@
     "at": 4,
     "by": "srk",
     "air": true
-   }
+   },
+   "cap": null
   },
   {
    "a": "tjx",
    "d": "srk",
    "tr": true,
+   "call": false,
    "side": "R",
    "short": "DP",
    "title": "The Shoryuken turns and hits Magneto",
@@ -3098,12 +3524,14 @@
     "at": 4,
     "by": "srk",
     "air": true
-   }
+   },
+   "cap": null
   },
   {
    "a": "thr4",
    "d": "srk",
    "tr": true,
+   "call": false,
    "side": "R",
    "short": "DP",
    "title": "The Shoryuken can't be thrown",
@@ -3111,12 +3539,14 @@
     "k": "hitM",
     "at": 4,
     "by": "srk"
-   }
+   },
+   "cap": null
   },
   {
    "a": "bait",
    "d": "srk",
    "tr": true,
+   "call": false,
    "side": "M",
    "short": "punished",
    "title": "Blocked: Ryu -18",
@@ -3124,12 +3554,14 @@
     "k": "punish",
     "at": 35,
     "blocked": 4
-   }
+   },
+   "cap": null
   },
   {
    "a": "psy",
    "d": "srk",
    "tr": true,
+   "call": false,
    "side": "R",
    "short": "trade",
    "title": "Hits Psylocke; Magneto answers from afar",
@@ -3138,23 +3570,27 @@
     "at": 4,
     "then": 42,
     "why": "A trade in Ryu's favour: Psylocke loses 23, Ryu 4. Magneto is 2 frames ahead after his blast, but from that far only the blast reaches, and a second one doesn't hit (measured), so the 2 frames are no use."
-   }
+   },
+   "cap": null
   },
   {
    "a": "dashpsy",
    "d": "srk",
    "tr": true,
+   "call": false,
    "side": "N",
    "short": "whiffs",
    "title": "The Shoryuken turns toward Magneto and misses",
    "ev": {
     "k": "none"
-   }
+   },
+   "cap": null
   },
   {
    "a": "late",
    "d": "srk",
    "tr": true,
+   "call": false,
    "side": "R",
    "short": "DP",
    "title": "The Shoryuken hits before Magneto moves",
@@ -3162,12 +3598,14 @@
     "k": "hitM",
     "at": 4,
     "by": "srk"
-   }
+   },
+   "cap": null
   },
   {
    "a": "thr1",
    "d": "srk",
    "tr": true,
+   "call": false,
    "side": "R",
    "short": "DP",
    "title": "The Shoryuken beats the s.HP",
@@ -3175,12 +3613,14 @@
     "k": "hitM",
     "at": 4,
     "by": "srk"
-   }
+   },
+   "cap": null
   },
   {
    "a": "meaty",
    "d": "mash",
    "tr": true,
+   "call": false,
    "side": "M",
    "short": "hit",
    "title": "The meaty is active first",
@@ -3189,12 +3629,14 @@
     "at": 1,
     "how": "cr",
     "by": "mag"
-   }
+   },
+   "cap": null
   },
   {
    "a": "shk",
    "d": "mash",
    "tr": true,
+   "call": false,
    "side": "M",
    "short": "hit",
    "title": "The meaty is active first",
@@ -3203,25 +3645,29 @@
     "at": 1,
     "how": "cr",
     "by": "mag"
-   }
+   },
+   "cap": null
   },
   {
    "a": "slp",
    "d": "mash",
    "tr": true,
+   "call": false,
    "side": "R",
    "short": "jab",
    "title": "Under the s.LP, the jab hits",
    "ev": {
     "k": "hitM",
-    "at": 4,
+    "at": 5,
     "by": "jab"
-   }
+   },
+   "cap": null
   },
   {
    "a": "tjf",
    "d": "mash",
    "tr": true,
+   "call": false,
    "side": "M",
    "short": "hit",
    "title": "The jump-in is active first",
@@ -3230,12 +3676,14 @@
     "at": 1,
     "how": "cr",
     "by": "mag"
-   }
+   },
+   "cap": null
   },
   {
    "a": "tjx",
    "d": "mash",
    "tr": true,
+   "call": false,
    "side": "M",
    "short": "hit",
    "title": "The jump-in is active first",
@@ -3244,24 +3692,28 @@
     "at": 1,
     "how": "cr",
     "by": "mag"
-   }
+   },
+   "cap": null
   },
   {
    "a": "thr4",
    "d": "mash",
    "tr": true,
+   "call": false,
    "side": "M",
    "short": "thrown",
    "title": "Thrown as the jab comes out",
    "ev": {
     "k": "thrR",
     "at": 4
-   }
+   },
+   "cap": null
   },
   {
    "a": "bait",
    "d": "mash",
    "tr": true,
+   "call": false,
    "side": "M",
    "short": "punished",
    "title": "The jabs are blocked; Magneto's cr.LP reaches",
@@ -3269,12 +3721,14 @@
     "k": "punish",
     "at": 30,
     "blocked": 5
-   }
+   },
+   "cap": null
   },
   {
    "a": "psy",
    "d": "mash",
    "tr": true,
+   "call": false,
    "side": "M",
    "short": "hit",
    "title": "The blade is active first",
@@ -3283,12 +3737,14 @@
     "at": 2,
     "how": "cr",
     "by": "psy"
-   }
+   },
+   "cap": null
   },
   {
    "a": "dashpsy",
    "d": "mash",
    "tr": true,
+   "call": false,
    "side": "M",
    "short": "hit",
    "title": "The blade is active first",
@@ -3297,38 +3753,44 @@
     "at": 2,
     "how": "cr",
     "by": "psy"
-   }
+   },
+   "cap": null
   },
   {
    "a": "late",
    "d": "mash",
    "tr": true,
+   "call": false,
    "side": "R",
    "short": "jab",
    "title": "The jab hits first",
    "ev": {
     "k": "hitM",
-    "at": 4,
+    "at": 5,
     "by": "jab"
-   }
+   },
+   "cap": null
   },
   {
    "a": "thr1",
    "d": "mash",
    "tr": true,
+   "call": false,
    "side": "R",
    "short": "jab",
    "title": "The jab beats the s.HP",
    "ev": {
     "k": "hitM",
-    "at": 4,
+    "at": 5,
     "by": "jab"
-   }
+   },
+   "cap": null
   },
   {
    "a": "meaty",
    "d": "roll",
    "tr": true,
+   "call": false,
    "side": "M",
    "short": "hit",
    "title": "No roll: the meaty hits",
@@ -3337,12 +3799,14 @@
     "at": 1,
     "how": "lo",
     "by": "mag"
-   }
+   },
+   "cap": null
   },
   {
    "a": "shk",
    "d": "roll",
    "tr": true,
+   "call": false,
    "side": "M",
    "short": "hit",
    "title": "No roll: the meaty hits",
@@ -3351,12 +3815,14 @@
     "at": 1,
     "how": "hi",
     "by": "mag"
-   }
+   },
+   "cap": null
   },
   {
    "a": "slp",
    "d": "roll",
    "tr": true,
+   "call": false,
    "side": "M",
    "short": "hit",
    "title": "No roll: the meaty hits",
@@ -3365,12 +3831,14 @@
     "at": 1,
     "how": "hi",
     "by": "mag"
-   }
+   },
+   "cap": null
   },
   {
    "a": "tjf",
    "d": "roll",
    "tr": true,
+   "call": false,
    "side": "M",
    "short": "hit",
    "title": "No roll: the meaty hits",
@@ -3379,12 +3847,14 @@
     "at": 1,
     "how": "hi",
     "by": "mag"
-   }
+   },
+   "cap": null
   },
   {
    "a": "tjx",
    "d": "roll",
    "tr": true,
+   "call": false,
    "side": "M",
    "short": "hit",
    "title": "No roll: the meaty hits",
@@ -3393,35 +3863,41 @@
     "at": 1,
     "how": "hi",
     "by": "mag"
-   }
+   },
+   "cap": null
   },
   {
    "a": "thr4",
    "d": "roll",
    "tr": true,
+   "call": false,
    "side": "M",
    "short": "thrown",
    "title": "No roll: thrown on frame 4",
    "ev": {
     "k": "thrR",
     "at": 4
-   }
+   },
+   "cap": null
   },
   {
    "a": "bait",
    "d": "roll",
    "tr": true,
+   "call": false,
    "side": "N",
    "short": "—",
    "title": "Nothing happens",
    "ev": {
     "k": "none"
-   }
+   },
+   "cap": null
   },
   {
    "a": "psy",
    "d": "roll",
    "tr": true,
+   "call": false,
    "side": "M",
    "short": "hit",
    "title": "No roll: the blade hits",
@@ -3430,12 +3906,14 @@
     "at": 2,
     "how": "hi",
     "by": "psy"
-   }
+   },
+   "cap": null
   },
   {
    "a": "dashpsy",
    "d": "roll",
    "tr": true,
+   "call": false,
    "side": "M",
    "short": "hit",
    "title": "No roll: the blade hits",
@@ -3444,12 +3922,14 @@
     "at": 2,
     "how": "hi",
     "by": "psy"
-   }
+   },
+   "cap": null
   },
   {
    "a": "late",
    "d": "roll",
    "tr": true,
+   "call": false,
    "side": "M",
    "short": "hit",
    "title": "No roll: the late low hits",
@@ -3458,12 +3938,14 @@
     "at": 6,
     "how": "lo",
     "by": "mag"
-   }
+   },
+   "cap": null
   },
   {
    "a": "thr1",
    "d": "roll",
    "tr": true,
+   "call": false,
    "side": "M",
    "short": "hit",
    "title": "No roll: the s.HP hits",
@@ -3472,7 +3954,3788 @@
     "at": 6,
     "how": "hi",
     "by": "mag"
-   }
+   },
+   "cap": null
+  },
+  {
+   "a": "meaty",
+   "d": "sg",
+   "tr": false,
+   "call": true,
+   "side": "M",
+   "short": "hit",
+   "title": "The low hits a standing guard; Magneto blocks the Corridor",
+   "ev": {
+    "k": "hitR",
+    "at": 1,
+    "how": "lo",
+    "by": "mag",
+    "why": "After the hit Ryu is 1–2 frames ahead, too few to use: his fastest attack, the cr.LP, is active only on its 4th frame, by when Magneto is guarding (measured: jabbing at once, as in the jab mash, he is blocked on frame 27; the tech mash's stepping punch is blocked too). The hit itself is the gain."
+   },
+   "cap": "block"
+  },
+  {
+   "a": "shk",
+   "d": "sg",
+   "tr": false,
+   "call": true,
+   "side": "R",
+   "short": "Corridor",
+   "title": "Blocks; the Corridor hits Magneto",
+   "ev": {
+    "k": "hitM",
+    "at": 37,
+    "by": "cap"
+   },
+   "cap": "hit"
+  },
+  {
+   "a": "slp",
+   "d": "sg",
+   "tr": false,
+   "call": true,
+   "side": "M",
+   "short": "blocked, then low",
+   "title": "Blocked standing: +2, then low; Captain Commando leaves",
+   "ev": {
+    "k": "blk",
+    "at": 1,
+    "from": 1,
+    "crouch": false,
+    "by": "mag",
+    "then": 21,
+    "why": "After the hit Ryu is 1–2 frames ahead, too few to use: his fastest attack, the cr.LP, is active only on its 4th frame, by when Magneto is guarding (measured: jabbing at once, as in the jab mash, he is blocked on frame 27; the tech mash's stepping punch is blocked too). The hit itself is the gain."
+   },
+   "cap": "leave"
+  },
+  {
+   "a": "tjf",
+   "d": "sg",
+   "tr": false,
+   "call": true,
+   "side": "M",
+   "short": "blocked, then low",
+   "title": "Blocked high; Magneto lands first and goes low; Captain Commando leaves",
+   "ev": {
+    "k": "blk",
+    "at": 1,
+    "from": 1,
+    "crouch": false,
+    "by": "mag",
+    "then": 15,
+    "why": "After the hit Ryu is 1–2 frames ahead, too few to use: his fastest attack, the cr.LP, is active only on its 4th frame, by when Magneto is guarding (measured: jabbing at once, as in the jab mash, he is blocked on frame 27; the tech mash's stepping punch is blocked too). The hit itself is the gain."
+   },
+   "cap": "leave"
+  },
+  {
+   "a": "tjx",
+   "d": "sg",
+   "tr": false,
+   "call": true,
+   "side": "M",
+   "short": "hit",
+   "title": "The cross-up turns his guard around; Captain Commando leaves",
+   "ev": {
+    "k": "hitR",
+    "at": 1,
+    "how": "hi",
+    "by": "mag"
+   },
+   "cap": "leave"
+  },
+  {
+   "a": "thr4",
+   "d": "sg",
+   "tr": false,
+   "call": true,
+   "side": "M",
+   "short": "thrown",
+   "title": "Thrown on frame 4; Captain Commando leaves",
+   "ev": {
+    "k": "thrR",
+    "at": 4
+   },
+   "cap": "leave"
+  },
+  {
+   "a": "bait",
+   "d": "sg",
+   "tr": false,
+   "call": true,
+   "side": "N",
+   "short": "—",
+   "title": "Nothing happens; Magneto blocks the Corridor",
+   "ev": {
+    "k": "none"
+   },
+   "cap": "block"
+  },
+  {
+   "a": "psy",
+   "d": "sg",
+   "tr": false,
+   "call": true,
+   "side": "R",
+   "short": "Corridor",
+   "title": "Blocks; the Corridor hits Magneto",
+   "ev": {
+    "k": "hitM",
+    "at": 37,
+    "by": "cap"
+   },
+   "cap": "hit"
+  },
+  {
+   "a": "dashpsy",
+   "d": "sg",
+   "tr": false,
+   "call": true,
+   "side": "M",
+   "short": "hit",
+   "title": "The cross-up turns his guard around: the blade hits; Captain Commando leaves",
+   "ev": {
+    "k": "hitR",
+    "at": 2,
+    "how": "hi",
+    "by": "psy"
+   },
+   "cap": "leave"
+  },
+  {
+   "a": "late",
+   "d": "sg",
+   "tr": false,
+   "call": true,
+   "side": "M",
+   "short": "hit",
+   "title": "The late low still hits a standing guard; Captain Commando leaves",
+   "ev": {
+    "k": "hitR",
+    "at": 6,
+    "how": "lo",
+    "by": "mag",
+    "why": "After the hit Ryu is 1–2 frames ahead, too few to use: his fastest attack, the cr.LP, is active only on its 4th frame, by when Magneto is guarding (measured: jabbing at once, as in the jab mash, he is blocked on frame 27; the tech mash's stepping punch is blocked too). The hit itself is the gain."
+   },
+   "cap": "leave"
+  },
+  {
+   "a": "thr1",
+   "d": "sg",
+   "tr": false,
+   "call": true,
+   "side": "R",
+   "short": "Corridor",
+   "title": "Blocks; the Corridor hits Magneto",
+   "ev": {
+    "k": "hitM",
+    "at": 37,
+    "by": "cap"
+   },
+   "cap": "hit"
+  },
+  {
+   "a": "meaty",
+   "d": "cg",
+   "tr": false,
+   "call": true,
+   "side": "N",
+   "short": "block",
+   "title": "Blocked low: Magneto -1 and keeps his turn; Magneto blocks the Corridor",
+   "ev": {
+    "k": "blk",
+    "at": 1,
+    "from": 1,
+    "crouch": true,
+    "by": "mag",
+    "why": "After the block Ryu is 1–2 frames ahead, too few to use: his fastest attack, the cr.LP, is active only on its 4th frame, by when Magneto is guarding (measured: jabbing at once, as in the jab mash, he is blocked on frame 27; the tech mash's stepping punch is blocked too)."
+   },
+   "cap": "block"
+  },
+  {
+   "a": "shk",
+   "d": "cg",
+   "tr": false,
+   "call": true,
+   "side": "R",
+   "short": "Corridor",
+   "title": "Blocks; the Corridor hits Magneto",
+   "ev": {
+    "k": "hitM",
+    "at": 37,
+    "by": "cap"
+   },
+   "cap": "hit"
+  },
+  {
+   "a": "slp",
+   "d": "cg",
+   "tr": false,
+   "call": true,
+   "side": "N",
+   "short": "whiffs",
+   "title": "The s.LP passes over the crouch; Magneto blocks the Corridor",
+   "ev": {
+    "k": "none"
+   },
+   "cap": "block"
+  },
+  {
+   "a": "tjf",
+   "d": "cg",
+   "tr": false,
+   "call": true,
+   "side": "M",
+   "short": "hit",
+   "title": "The overhead hits a crouching guard; Magneto blocks the Corridor",
+   "ev": {
+    "k": "hitR",
+    "at": 1,
+    "how": "cr",
+    "by": "mag"
+   },
+   "cap": "block"
+  },
+  {
+   "a": "tjx",
+   "d": "cg",
+   "tr": false,
+   "call": true,
+   "side": "M",
+   "short": "hit",
+   "title": "The cross-up turns his guard around; Captain Commando leaves",
+   "ev": {
+    "k": "hitR",
+    "at": 1,
+    "how": "cr",
+    "by": "mag"
+   },
+   "cap": "leave"
+  },
+  {
+   "a": "thr4",
+   "d": "cg",
+   "tr": false,
+   "call": true,
+   "side": "M",
+   "short": "thrown",
+   "title": "Thrown on frame 4; Captain Commando leaves",
+   "ev": {
+    "k": "thrR",
+    "at": 4
+   },
+   "cap": "leave"
+  },
+  {
+   "a": "bait",
+   "d": "cg",
+   "tr": false,
+   "call": true,
+   "side": "N",
+   "short": "—",
+   "title": "Nothing happens; Magneto blocks the Corridor",
+   "ev": {
+    "k": "none"
+   },
+   "cap": "block"
+  },
+  {
+   "a": "psy",
+   "d": "cg",
+   "tr": false,
+   "call": true,
+   "side": "N",
+   "short": "block",
+   "title": "Blocks the assist; Magneto blocks the Corridor",
+   "ev": {
+    "k": "blk",
+    "at": 2,
+    "from": 2,
+    "crouch": true,
+    "by": "psy",
+    "why": "Magneto is ahead, but Ryu is crouch-guarding: cr.LK, the s.LP blast and a dash cr.LK are blocked or miss, and no overhead of his is fast enough (measured)."
+   },
+   "cap": "block"
+  },
+  {
+   "a": "dashpsy",
+   "d": "cg",
+   "tr": false,
+   "call": true,
+   "side": "M",
+   "short": "hit",
+   "title": "The cross-up turns his guard around: the blade hits; Captain Commando leaves",
+   "ev": {
+    "k": "hitR",
+    "at": 2,
+    "how": "cr",
+    "by": "psy"
+   },
+   "cap": "leave"
+  },
+  {
+   "a": "late",
+   "d": "cg",
+   "tr": false,
+   "call": true,
+   "side": "N",
+   "short": "block",
+   "title": "Blocked the late low; Magneto blocks the Corridor",
+   "ev": {
+    "k": "blk",
+    "at": 6,
+    "from": 5,
+    "crouch": true,
+    "by": "mag",
+    "why": "After the block Ryu is 1–2 frames ahead, too few to use: his fastest attack, the cr.LP, is active only on its 4th frame, by when Magneto is guarding (measured: jabbing at once, as in the jab mash, he is blocked on frame 27; the tech mash's stepping punch is blocked too)."
+   },
+   "cap": "block"
+  },
+  {
+   "a": "thr1",
+   "d": "cg",
+   "tr": false,
+   "call": true,
+   "side": "R",
+   "short": "Corridor",
+   "title": "Blocks; the Corridor hits Magneto",
+   "ev": {
+    "k": "hitM",
+    "at": 37,
+    "by": "cap"
+   },
+   "cap": "hit"
+  },
+  {
+   "a": "meaty",
+   "d": "xg",
+   "tr": false,
+   "call": true,
+   "side": "M",
+   "short": "hit",
+   "title": "Holding toward Magneto is no guard; Magneto blocks the Corridor",
+   "ev": {
+    "k": "hitR",
+    "at": 1,
+    "how": "lo",
+    "by": "mag",
+    "why": "After the hit Ryu is 1–2 frames ahead, too few to use: his fastest attack, the cr.LP, is active only on its 4th frame, by when Magneto is guarding (measured: jabbing at once, as in the jab mash, he is blocked on frame 27; the tech mash's stepping punch is blocked too). The hit itself is the gain."
+   },
+   "cap": "block"
+  },
+  {
+   "a": "shk",
+   "d": "xg",
+   "tr": false,
+   "call": true,
+   "side": "M",
+   "short": "hit",
+   "title": "Holding toward Magneto is no guard; Captain Commando leaves",
+   "ev": {
+    "k": "hitR",
+    "at": 1,
+    "how": "hi",
+    "by": "mag"
+   },
+   "cap": "leave"
+  },
+  {
+   "a": "slp",
+   "d": "xg",
+   "tr": false,
+   "call": true,
+   "side": "M",
+   "short": "hit",
+   "title": "Holding toward Magneto is no guard; Magneto blocks the Corridor",
+   "ev": {
+    "k": "hitR",
+    "at": 1,
+    "how": "hi",
+    "by": "mag"
+   },
+   "cap": "block"
+  },
+  {
+   "a": "tjf",
+   "d": "xg",
+   "tr": false,
+   "call": true,
+   "side": "M",
+   "short": "hit",
+   "title": "Holding toward Magneto is no guard; Magneto blocks the Corridor",
+   "ev": {
+    "k": "hitR",
+    "at": 1,
+    "how": "hi",
+    "by": "mag"
+   },
+   "cap": "block"
+  },
+  {
+   "a": "tjx",
+   "d": "xg",
+   "tr": false,
+   "call": true,
+   "side": "M",
+   "short": "blocked, then low",
+   "title": "Blocked the cross-up; Magneto goes low; Captain Commando leaves",
+   "ev": {
+    "k": "blk",
+    "at": 1,
+    "from": 1,
+    "crouch": false,
+    "by": "mag",
+    "then": 19,
+    "why": "After the hit Ryu is 1–2 frames ahead, too few to use: his fastest attack, the cr.LP, is active only on its 4th frame, by when Magneto is guarding (measured: jabbing at once, as in the jab mash, he is blocked on frame 27; the tech mash's stepping punch is blocked too). The hit itself is the gain."
+   },
+   "cap": "leave"
+  },
+  {
+   "a": "thr4",
+   "d": "xg",
+   "tr": false,
+   "call": true,
+   "side": "M",
+   "short": "thrown",
+   "title": "Thrown on frame 4; Captain Commando leaves",
+   "ev": {
+    "k": "thrR",
+    "at": 4
+   },
+   "cap": "leave"
+  },
+  {
+   "a": "bait",
+   "d": "xg",
+   "tr": false,
+   "call": true,
+   "side": "N",
+   "short": "—",
+   "title": "Nothing happens; Magneto blocks the Corridor",
+   "ev": {
+    "k": "none"
+   },
+   "cap": "block"
+  },
+  {
+   "a": "psy",
+   "d": "xg",
+   "tr": false,
+   "call": true,
+   "side": "M",
+   "short": "hit",
+   "title": "Holding toward the assist is no guard; Captain Commando leaves",
+   "ev": {
+    "k": "hitR",
+    "at": 2,
+    "how": "hi",
+    "by": "psy"
+   },
+   "cap": "leave"
+  },
+  {
+   "a": "dashpsy",
+   "d": "xg",
+   "tr": false,
+   "call": true,
+   "side": "N",
+   "short": "block",
+   "title": "Holding toward the blade guards it; Magneto blocks the Corridor",
+   "ev": {
+    "k": "blk",
+    "at": 2,
+    "from": 2,
+    "crouch": false,
+    "by": "psy",
+    "why": "Magneto is ahead, but nothing he has reaches Ryu in time: cr.LK, the s.LP blast and a dash cr.LK all miss (measured)."
+   },
+   "cap": "block"
+  },
+  {
+   "a": "late",
+   "d": "xg",
+   "tr": false,
+   "call": true,
+   "side": "M",
+   "short": "hit",
+   "title": "Holding toward Magneto is no guard; Captain Commando leaves",
+   "ev": {
+    "k": "hitR",
+    "at": 6,
+    "how": "lo",
+    "by": "mag",
+    "why": "After the hit Ryu is 1–2 frames ahead, too few to use: his fastest attack, the cr.LP, is active only on its 4th frame, by when Magneto is guarding (measured: jabbing at once, as in the jab mash, he is blocked on frame 27; the tech mash's stepping punch is blocked too). The hit itself is the gain."
+   },
+   "cap": "leave"
+  },
+  {
+   "a": "thr1",
+   "d": "xg",
+   "tr": false,
+   "call": true,
+   "side": "M",
+   "short": "hit",
+   "title": "No throw yet, so Magneto does s.HP: it hits; Captain Commando leaves",
+   "ev": {
+    "k": "hitR",
+    "at": 6,
+    "how": "hi",
+    "by": "mag"
+   },
+   "cap": "leave"
+  },
+  {
+   "a": "meaty",
+   "d": "ub",
+   "tr": false,
+   "call": true,
+   "side": "M",
+   "short": "hit",
+   "title": "Guards standing: the low hits; Magneto blocks the Corridor",
+   "ev": {
+    "k": "hitR",
+    "at": 1,
+    "how": "lo",
+    "by": "mag"
+   },
+   "cap": "block"
+  },
+  {
+   "a": "shk",
+   "d": "ub",
+   "tr": false,
+   "call": true,
+   "side": "R",
+   "short": "Corridor",
+   "title": "Blocks; the Corridor hits Magneto",
+   "ev": {
+    "k": "hitM",
+    "at": 37,
+    "by": "cap"
+   },
+   "cap": "hit"
+  },
+  {
+   "a": "slp",
+   "d": "ub",
+   "tr": false,
+   "call": true,
+   "side": "M",
+   "short": "blocked, then low",
+   "title": "Guards standing; Magneto goes low before the jump; Captain Commando leaves",
+   "ev": {
+    "k": "blk",
+    "at": 1,
+    "from": 1,
+    "crouch": false,
+    "by": "mag",
+    "then": 21
+   },
+   "cap": "leave"
+  },
+  {
+   "a": "tjf",
+   "d": "ub",
+   "tr": false,
+   "call": true,
+   "side": "M",
+   "short": "blocked, then low",
+   "title": "Guards standing; Magneto lands first and goes low; Captain Commando leaves",
+   "ev": {
+    "k": "blk",
+    "at": 1,
+    "from": 1,
+    "crouch": false,
+    "by": "mag",
+    "then": 15
+   },
+   "cap": "leave"
+  },
+  {
+   "a": "tjx",
+   "d": "ub",
+   "tr": false,
+   "call": true,
+   "side": "M",
+   "short": "hit",
+   "title": "↖ points at Magneto now: no guard; Captain Commando leaves",
+   "ev": {
+    "k": "hitR",
+    "at": 1,
+    "how": "hi",
+    "by": "mag"
+   },
+   "cap": "leave"
+  },
+  {
+   "a": "thr4",
+   "d": "ub",
+   "tr": false,
+   "call": true,
+   "side": "R",
+   "short": "Corridor",
+   "title": "Blocks; the Corridor hits Magneto",
+   "ev": {
+    "k": "hitM",
+    "at": 37,
+    "by": "cap"
+   },
+   "cap": "hit"
+  },
+  {
+   "a": "bait",
+   "d": "ub",
+   "tr": false,
+   "call": true,
+   "side": "N",
+   "short": "—",
+   "title": "Ryu jumps out; neutral; Magneto blocks the Corridor",
+   "ev": {
+    "k": "esc"
+   },
+   "cap": "block"
+  },
+  {
+   "a": "psy",
+   "d": "ub",
+   "tr": false,
+   "call": true,
+   "side": "R",
+   "short": "Corridor",
+   "title": "Blocks; the Corridor hits Magneto",
+   "ev": {
+    "k": "hitM",
+    "at": 37,
+    "by": "cap"
+   },
+   "cap": "hit"
+  },
+  {
+   "a": "dashpsy",
+   "d": "ub",
+   "tr": false,
+   "call": true,
+   "side": "M",
+   "short": "hit",
+   "title": "↖ points at Magneto now: no guard; Captain Commando leaves",
+   "ev": {
+    "k": "hitR",
+    "at": 2,
+    "how": "hi",
+    "by": "psy"
+   },
+   "cap": "leave"
+  },
+  {
+   "a": "late",
+   "d": "ub",
+   "tr": false,
+   "call": true,
+   "side": "N",
+   "short": "escapes",
+   "title": "Nothing out on frame 1: ↖ jumps away; Magneto blocks the Corridor",
+   "ev": {
+    "k": "esc"
+   },
+   "cap": "block"
+  },
+  {
+   "a": "thr1",
+   "d": "ub",
+   "tr": false,
+   "call": true,
+   "side": "R",
+   "short": "Corridor",
+   "title": "Blocks; the Corridor hits Magneto",
+   "ev": {
+    "k": "hitM",
+    "at": 37,
+    "by": "cap"
+   },
+   "cap": "hit"
+  },
+  {
+   "a": "meaty",
+   "d": "nj",
+   "tr": false,
+   "call": true,
+   "side": "N",
+   "short": "escapes",
+   "title": "The low passes under the jump; Magneto blocks the Corridor",
+   "ev": {
+    "k": "esc"
+   },
+   "cap": "block"
+  },
+  {
+   "a": "shk",
+   "d": "nj",
+   "tr": false,
+   "call": true,
+   "side": "M",
+   "short": "hit",
+   "title": "The mid s.HK reaches the jump; Captain Commando leaves",
+   "ev": {
+    "k": "hitR",
+    "at": 1,
+    "how": "hi",
+    "by": "mag"
+   },
+   "cap": "leave"
+  },
+  {
+   "a": "slp",
+   "d": "nj",
+   "tr": false,
+   "call": true,
+   "side": "M",
+   "short": "hit",
+   "title": "The high s.LP catches the jump; Magneto blocks the Corridor",
+   "ev": {
+    "k": "hitR",
+    "at": 1,
+    "how": "hi",
+    "by": "mag"
+   },
+   "cap": "block"
+  },
+  {
+   "a": "tjf",
+   "d": "nj",
+   "tr": false,
+   "call": true,
+   "side": "M",
+   "short": "hit",
+   "title": "The overhead hits the jump start; Magneto blocks the Corridor",
+   "ev": {
+    "k": "hitR",
+    "at": 1,
+    "how": "hi",
+    "by": "mag"
+   },
+   "cap": "block"
+  },
+  {
+   "a": "tjx",
+   "d": "nj",
+   "tr": false,
+   "call": true,
+   "side": "M",
+   "short": "hit",
+   "title": "The overhead hits the jump start; Captain Commando leaves",
+   "ev": {
+    "k": "hitR",
+    "at": 1,
+    "how": "hi",
+    "by": "mag"
+   },
+   "cap": "leave"
+  },
+  {
+   "a": "thr4",
+   "d": "nj",
+   "tr": false,
+   "call": true,
+   "side": "M",
+   "short": "hit",
+   "title": "Jumps clear of the throw; the s.HP catches him; Captain Commando leaves",
+   "ev": {
+    "k": "hitR",
+    "at": 12,
+    "how": "air",
+    "by": "mag"
+   },
+   "cap": "leave"
+  },
+  {
+   "a": "bait",
+   "d": "nj",
+   "tr": false,
+   "call": true,
+   "side": "N",
+   "short": "—",
+   "title": "Ryu jumps out; neutral; Magneto blocks the Corridor",
+   "ev": {
+    "k": "esc"
+   },
+   "cap": "block"
+  },
+  {
+   "a": "psy",
+   "d": "nj",
+   "tr": false,
+   "call": true,
+   "side": "M",
+   "short": "hit",
+   "title": "The rising blade hits the jump start; Captain Commando leaves",
+   "ev": {
+    "k": "hitR",
+    "at": 2,
+    "how": "hi",
+    "by": "psy"
+   },
+   "cap": "leave"
+  },
+  {
+   "a": "dashpsy",
+   "d": "nj",
+   "tr": false,
+   "call": true,
+   "side": "M",
+   "short": "hit",
+   "title": "The blade hits the jump start; Captain Commando leaves",
+   "ev": {
+    "k": "hitR",
+    "at": 2,
+    "how": "hi",
+    "by": "psy"
+   },
+   "cap": "leave"
+  },
+  {
+   "a": "late",
+   "d": "nj",
+   "tr": false,
+   "call": true,
+   "side": "N",
+   "short": "escapes",
+   "title": "Ryu is gone before the low; Magneto blocks the Corridor",
+   "ev": {
+    "k": "esc"
+   },
+   "cap": "block"
+  },
+  {
+   "a": "thr1",
+   "d": "nj",
+   "tr": false,
+   "call": true,
+   "side": "M",
+   "short": "hit",
+   "title": "s.HP catches the jump; Captain Commando leaves",
+   "ev": {
+    "k": "hitR",
+    "at": 6,
+    "how": "air",
+    "by": "mag"
+   },
+   "cap": "leave"
+  },
+  {
+   "a": "meaty",
+   "d": "fj",
+   "tr": false,
+   "call": true,
+   "side": "N",
+   "short": "escapes",
+   "title": "The low passes under the jump; Magneto blocks the Corridor",
+   "ev": {
+    "k": "esc"
+   },
+   "cap": "block"
+  },
+  {
+   "a": "shk",
+   "d": "fj",
+   "tr": false,
+   "call": true,
+   "side": "M",
+   "short": "hit",
+   "title": "The mid s.HK reaches the jump; Captain Commando leaves",
+   "ev": {
+    "k": "hitR",
+    "at": 1,
+    "how": "hi",
+    "by": "mag"
+   },
+   "cap": "leave"
+  },
+  {
+   "a": "slp",
+   "d": "fj",
+   "tr": false,
+   "call": true,
+   "side": "M",
+   "short": "hit",
+   "title": "The high s.LP catches the jump; Magneto blocks the Corridor",
+   "ev": {
+    "k": "hitR",
+    "at": 1,
+    "how": "hi",
+    "by": "mag"
+   },
+   "cap": "block"
+  },
+  {
+   "a": "tjf",
+   "d": "fj",
+   "tr": false,
+   "call": true,
+   "side": "M",
+   "short": "hit",
+   "title": "The overhead hits the jump start; Magneto blocks the Corridor",
+   "ev": {
+    "k": "hitR",
+    "at": 1,
+    "how": "hi",
+    "by": "mag"
+   },
+   "cap": "block"
+  },
+  {
+   "a": "tjx",
+   "d": "fj",
+   "tr": false,
+   "call": true,
+   "side": "M",
+   "short": "blocked, then low",
+   "title": "↗ is up-back now: Ryu guards, then Magneto goes low; Captain Commando leaves",
+   "ev": {
+    "k": "blk",
+    "at": 1,
+    "from": 1,
+    "crouch": false,
+    "by": "mag",
+    "then": 19
+   },
+   "cap": "leave"
+  },
+  {
+   "a": "thr4",
+   "d": "fj",
+   "tr": false,
+   "call": true,
+   "side": "M",
+   "short": "hit",
+   "title": "Jumps clear of the throw; the s.HP catches him; Captain Commando leaves",
+   "ev": {
+    "k": "hitR",
+    "at": 12,
+    "how": "air",
+    "by": "mag"
+   },
+   "cap": "leave"
+  },
+  {
+   "a": "bait",
+   "d": "fj",
+   "tr": false,
+   "call": true,
+   "side": "N",
+   "short": "—",
+   "title": "Ryu jumps in on a waiting Magneto; Magneto blocks the Corridor",
+   "ev": {
+    "k": "esc"
+   },
+   "cap": "block"
+  },
+  {
+   "a": "psy",
+   "d": "fj",
+   "tr": false,
+   "call": true,
+   "side": "M",
+   "short": "hit",
+   "title": "The rising blade hits the jump start; Captain Commando leaves",
+   "ev": {
+    "k": "hitR",
+    "at": 2,
+    "how": "hi",
+    "by": "psy"
+   },
+   "cap": "leave"
+  },
+  {
+   "a": "dashpsy",
+   "d": "fj",
+   "tr": false,
+   "call": true,
+   "side": "N",
+   "short": "block",
+   "title": "↗ is up-back now: Ryu guards the blade; Magneto blocks the Corridor",
+   "ev": {
+    "k": "blk",
+    "at": 2,
+    "from": 2,
+    "crouch": false,
+    "by": "psy",
+    "why": "Magneto is ahead, but nothing he has reaches Ryu in time: cr.LK, the s.LP blast and a dash cr.LK all miss (measured)."
+   },
+   "cap": "block"
+  },
+  {
+   "a": "late",
+   "d": "fj",
+   "tr": false,
+   "call": true,
+   "side": "N",
+   "short": "escapes",
+   "title": "Ryu is gone before the low; Magneto blocks the Corridor",
+   "ev": {
+    "k": "esc"
+   },
+   "cap": "block"
+  },
+  {
+   "a": "thr1",
+   "d": "fj",
+   "tr": false,
+   "call": true,
+   "side": "M",
+   "short": "hit",
+   "title": "s.HP catches the jump; Captain Commando leaves",
+   "ev": {
+    "k": "hitR",
+    "at": 6,
+    "how": "air",
+    "by": "mag"
+   },
+   "cap": "leave"
+  },
+  {
+   "a": "meaty",
+   "d": "tech",
+   "tr": false,
+   "call": true,
+   "side": "R",
+   "short": "Corridor",
+   "title": "Magneto blocks the Corridor; the stepping punch hits him in its guard stun",
+   "ev": {
+    "k": "hitM",
+    "at": 47,
+    "by": "step"
+   },
+   "cap": "block"
+  },
+  {
+   "a": "shk",
+   "d": "tech",
+   "tr": false,
+   "call": true,
+   "side": "M",
+   "short": "hit",
+   "title": "Holding → is no guard; Captain Commando leaves",
+   "ev": {
+    "k": "hitR",
+    "at": 1,
+    "how": "hi",
+    "by": "mag"
+   },
+   "cap": "leave"
+  },
+  {
+   "a": "slp",
+   "d": "tech",
+   "tr": false,
+   "call": true,
+   "side": "R",
+   "short": "Corridor",
+   "title": "Magneto blocks the Corridor; the stepping punch hits him in its guard stun",
+   "ev": {
+    "k": "hitM",
+    "at": 47,
+    "by": "step"
+   },
+   "cap": "block"
+  },
+  {
+   "a": "tjf",
+   "d": "tech",
+   "tr": false,
+   "call": true,
+   "side": "R",
+   "short": "Corridor",
+   "title": "Magneto blocks the Corridor; the stepping punch hits him in its guard stun",
+   "ev": {
+    "k": "hitM",
+    "at": 47,
+    "by": "step"
+   },
+   "cap": "block"
+  },
+  {
+   "a": "tjx",
+   "d": "tech",
+   "tr": false,
+   "call": true,
+   "side": "M",
+   "short": "blocked, then low",
+   "title": "→ happens to guard; Magneto goes low; Captain Commando leaves",
+   "ev": {
+    "k": "blk",
+    "at": 1,
+    "from": 1,
+    "crouch": false,
+    "by": "mag",
+    "then": 19,
+    "why": "After the hit Ryu is 1–2 frames ahead, too few to use: his fastest attack, the cr.LP, is active only on its 4th frame, by when Magneto is guarding (measured: jabbing at once, as in the jab mash, he is blocked on frame 27; the tech mash's stepping punch is blocked too). The hit itself is the gain."
+   },
+   "cap": "leave"
+  },
+  {
+   "a": "thr4",
+   "d": "tech",
+   "tr": false,
+   "call": true,
+   "side": "N",
+   "short": "tech",
+   "title": "Throw broken: both knocked apart; Captain Commando leaves",
+   "ev": {
+    "k": "tech",
+    "at": 27
+   },
+   "cap": "leave"
+  },
+  {
+   "a": "bait",
+   "d": "tech",
+   "tr": false,
+   "call": true,
+   "side": "M",
+   "short": "punished",
+   "title": "Stepping punch blocked; the s.LP blast reaches; the Corridor misses",
+   "ev": {
+    "k": "punish",
+    "at": 74,
+    "blocked": 27
+   },
+   "cap": "whiff"
+  },
+  {
+   "a": "psy",
+   "d": "tech",
+   "tr": false,
+   "call": true,
+   "side": "M",
+   "short": "hit",
+   "title": "Holding → is no guard; Captain Commando leaves",
+   "ev": {
+    "k": "hitR",
+    "at": 2,
+    "how": "hi",
+    "by": "psy"
+   },
+   "cap": "leave"
+  },
+  {
+   "a": "dashpsy",
+   "d": "tech",
+   "tr": false,
+   "call": true,
+   "side": "N",
+   "short": "block",
+   "title": "→ happens to guard the cross-up; Magneto blocks the Corridor",
+   "ev": {
+    "k": "blk",
+    "at": 2,
+    "from": 2,
+    "crouch": false,
+    "by": "psy",
+    "why": "Magneto is ahead, but nothing he has reaches Ryu in time: cr.LK, the s.LP blast and a dash cr.LK all miss (measured)."
+   },
+   "cap": "block"
+  },
+  {
+   "a": "late",
+   "d": "tech",
+   "tr": false,
+   "call": true,
+   "side": "R",
+   "short": "throws",
+   "title": "Ryu throws Magneto as his cr.LK starts; the Corridor misses",
+   "ev": {
+    "k": "thrM",
+    "at": 5
+   },
+   "cap": "whiff"
+  },
+  {
+   "a": "thr1",
+   "d": "tech",
+   "tr": false,
+   "call": true,
+   "side": "R",
+   "short": "throws",
+   "title": "Ryu's throw beats the s.HP; the Corridor misses",
+   "ev": {
+    "k": "thrM",
+    "at": 5
+   },
+   "cap": "whiff"
+  },
+  {
+   "a": "meaty",
+   "d": "pb",
+   "tr": false,
+   "call": true,
+   "side": "N",
+   "short": "push",
+   "title": "Blocks, then push-blocks Magneto away; Magneto blocks the Corridor",
+   "ev": {
+    "k": "blk",
+    "at": 1,
+    "from": 1,
+    "crouch": true,
+    "by": "mag",
+    "pb": true,
+    "why": "Magneto is ahead, but nothing he has reaches Ryu in time: cr.LK, the s.LP blast and a dash cr.LK all miss (measured)."
+   },
+   "cap": "block"
+  },
+  {
+   "a": "shk",
+   "d": "pb",
+   "tr": false,
+   "call": true,
+   "side": "N",
+   "short": "push",
+   "title": "Blocks, then push-blocks Magneto away; Captain Commando leaves",
+   "ev": {
+    "k": "blk",
+    "at": 1,
+    "from": 1,
+    "crouch": true,
+    "by": "mag",
+    "pb": true,
+    "why": "After the block Ryu is 1–2 frames ahead, too few to use: his fastest attack, the cr.LP, is active only on its 4th frame, by when Magneto is guarding (measured: jabbing at once, as in the jab mash, he is blocked on frame 27; the tech mash's stepping punch is blocked too)."
+   },
+   "cap": "leave"
+  },
+  {
+   "a": "slp",
+   "d": "pb",
+   "tr": false,
+   "call": true,
+   "side": "R",
+   "short": "cr.HP",
+   "title": "The s.LP passes over; his cr.HP hits; Magneto blocks the Corridor",
+   "ev": {
+    "k": "hitM",
+    "at": 12,
+    "by": "chp"
+   },
+   "cap": "block"
+  },
+  {
+   "a": "tjf",
+   "d": "pb",
+   "tr": false,
+   "call": true,
+   "side": "M",
+   "short": "hit",
+   "title": "The overhead hits the crouch; Magneto blocks the Corridor",
+   "ev": {
+    "k": "hitR",
+    "at": 1,
+    "how": "cr",
+    "by": "mag"
+   },
+   "cap": "block"
+  },
+  {
+   "a": "tjx",
+   "d": "pb",
+   "tr": false,
+   "call": true,
+   "side": "M",
+   "short": "hit",
+   "title": "The cross-up: ↙ points at Magneto; Captain Commando leaves",
+   "ev": {
+    "k": "hitR",
+    "at": 1,
+    "how": "cr",
+    "by": "mag"
+   },
+   "cap": "leave"
+  },
+  {
+   "a": "thr4",
+   "d": "pb",
+   "tr": false,
+   "call": true,
+   "side": "N",
+   "short": "tech",
+   "title": "Thrown, but the mash breaks it; Captain Commando leaves",
+   "ev": {
+    "k": "tech",
+    "at": 27
+   },
+   "cap": "leave"
+  },
+  {
+   "a": "bait",
+   "d": "pb",
+   "tr": false,
+   "call": true,
+   "side": "N",
+   "short": "block",
+   "title": "Magneto blocks the cr.HP, pushed out of reach; Magneto blocks the Corridor",
+   "ev": {
+    "k": "none",
+    "why": "Magneto is ahead, but 285 units away: the s.LP blast doesn't reach, and a dash cr.LK arrives as Ryu guards (blocked, measured)."
+   },
+   "cap": "block"
+  },
+  {
+   "a": "psy",
+   "d": "pb",
+   "tr": false,
+   "call": true,
+   "side": "N",
+   "short": "push",
+   "title": "Blocks; push block moves Psylocke; Captain Commando leaves",
+   "ev": {
+    "k": "blk",
+    "at": 2,
+    "from": 2,
+    "crouch": true,
+    "by": "psy",
+    "why": "Magneto is ahead, but Ryu is crouch-guarding: cr.LK, the s.LP blast and a dash cr.LK are blocked or miss, and no overhead of his is fast enough (measured)."
+   },
+   "cap": "leave"
+  },
+  {
+   "a": "dashpsy",
+   "d": "pb",
+   "tr": false,
+   "call": true,
+   "side": "M",
+   "short": "hit",
+   "title": "The cross-up: ↙ points at Magneto; Captain Commando leaves",
+   "ev": {
+    "k": "hitR",
+    "at": 2,
+    "how": "cr",
+    "by": "psy"
+   },
+   "cap": "leave"
+  },
+  {
+   "a": "late",
+   "d": "pb",
+   "tr": false,
+   "call": true,
+   "side": "M",
+   "short": "hit",
+   "title": "The late low hits the cr.HP's start-up; Magneto blocks the Corridor",
+   "ev": {
+    "k": "hitR",
+    "at": 6,
+    "how": "cr",
+    "by": "mag",
+    "why": "After the hit Ryu is 1–2 frames ahead, too few to use: his fastest attack, the cr.LP, is active only on its 4th frame, by when Magneto is guarding (measured: jabbing at once, as in the jab mash, he is blocked on frame 27; the tech mash's stepping punch is blocked too). The hit itself is the gain."
+   },
+   "cap": "block"
+  },
+  {
+   "a": "thr1",
+   "d": "pb",
+   "tr": false,
+   "call": true,
+   "side": "M",
+   "short": "hit",
+   "title": "The s.HP hits the cr.HP's start-up; Magneto blocks the Corridor",
+   "ev": {
+    "k": "hitR",
+    "at": 6,
+    "how": "cr",
+    "by": "mag"
+   },
+   "cap": "block"
+  },
+  {
+   "a": "meaty",
+   "d": "srk",
+   "tr": false,
+   "call": true,
+   "side": "M",
+   "short": "hit",
+   "title": "Too late: the meaty hits on frame 1; Magneto blocks the Corridor",
+   "ev": {
+    "k": "hitR",
+    "at": 1,
+    "how": "cr",
+    "by": "mag",
+    "why": "After the hit Ryu is 1–2 frames ahead, too few to use: his fastest attack, the cr.LP, is active only on its 4th frame, by when Magneto is guarding (measured: jabbing at once, as in the jab mash, he is blocked on frame 27; the tech mash's stepping punch is blocked too). The hit itself is the gain."
+   },
+   "cap": "block"
+  },
+  {
+   "a": "shk",
+   "d": "srk",
+   "tr": false,
+   "call": true,
+   "side": "M",
+   "short": "hit",
+   "title": "Too late: the s.HK hits on frame 1; Captain Commando leaves",
+   "ev": {
+    "k": "hitR",
+    "at": 1,
+    "how": "cr",
+    "by": "mag"
+   },
+   "cap": "leave"
+  },
+  {
+   "a": "slp",
+   "d": "srk",
+   "tr": false,
+   "call": true,
+   "side": "R",
+   "short": "DP f2",
+   "title": "The s.LP passes over; the Shoryuken on frame 2 hits; the Corridor misses",
+   "ev": {
+    "k": "hitM",
+    "at": 5,
+    "by": "srk"
+   },
+   "cap": "whiff"
+  },
+  {
+   "a": "tjf",
+   "d": "srk",
+   "tr": false,
+   "call": true,
+   "side": "M",
+   "short": "hit",
+   "title": "Too late: the j.LK hits on frame 1; Magneto blocks the Corridor",
+   "ev": {
+    "k": "hitR",
+    "at": 1,
+    "how": "cr",
+    "by": "mag"
+   },
+   "cap": "block"
+  },
+  {
+   "a": "tjx",
+   "d": "srk",
+   "tr": false,
+   "call": true,
+   "side": "M",
+   "short": "hit",
+   "title": "Too late: the j.HK hits on frame 1; Captain Commando leaves",
+   "ev": {
+    "k": "hitR",
+    "at": 1,
+    "how": "cr",
+    "by": "mag"
+   },
+   "cap": "leave"
+  },
+  {
+   "a": "thr4",
+   "d": "srk",
+   "tr": false,
+   "call": true,
+   "side": "R",
+   "short": "DP f2",
+   "title": "The Shoryuken on frame 2 can't be thrown; the Corridor misses",
+   "ev": {
+    "k": "hitM",
+    "at": 5,
+    "by": "srk"
+   },
+   "cap": "whiff"
+  },
+  {
+   "a": "bait",
+   "d": "srk",
+   "tr": false,
+   "call": true,
+   "side": "R",
+   "short": "Corridor",
+   "title": "Magneto's punish is cut short: the Corridor hits him",
+   "ev": {
+    "k": "trade",
+    "at": 36,
+    "then": 37
+   },
+   "cap": "hit"
+  },
+  {
+   "a": "psy",
+   "d": "srk",
+   "tr": false,
+   "call": true,
+   "side": "R",
+   "short": "trade",
+   "title": "The Shoryuken on frame 2 hits Psylocke; Magneto answers from afar; Magneto blocks the Corridor",
+   "ev": {
+    "k": "hitPsy",
+    "at": 9,
+    "then": 43
+   },
+   "cap": "block"
+  },
+  {
+   "a": "dashpsy",
+   "d": "srk",
+   "tr": false,
+   "call": true,
+   "side": "M",
+   "short": "hit",
+   "title": "The turn reverses the motion: the blade hits; Captain Commando leaves",
+   "ev": {
+    "k": "hitR",
+    "at": 2,
+    "how": "cr",
+    "by": "psy"
+   },
+   "cap": "leave"
+  },
+  {
+   "a": "late",
+   "d": "srk",
+   "tr": false,
+   "call": true,
+   "side": "R",
+   "short": "DP f2",
+   "title": "The Shoryuken on frame 2 hits before Magneto moves; the Corridor misses",
+   "ev": {
+    "k": "hitM",
+    "at": 5,
+    "by": "srk"
+   },
+   "cap": "whiff"
+  },
+  {
+   "a": "thr1",
+   "d": "srk",
+   "tr": false,
+   "call": true,
+   "side": "R",
+   "short": "DP f2",
+   "title": "The Shoryuken on frame 2 beats the s.HP; the Corridor misses",
+   "ev": {
+    "k": "hitM",
+    "at": 5,
+    "by": "srk"
+   },
+   "cap": "whiff"
+  },
+  {
+   "a": "meaty",
+   "d": "mash",
+   "tr": false,
+   "call": true,
+   "side": "M",
+   "short": "hit",
+   "title": "The meaty is active first; Magneto blocks the Corridor",
+   "ev": {
+    "k": "hitR",
+    "at": 1,
+    "how": "cr",
+    "by": "mag",
+    "why": "After the hit Ryu is 1–2 frames ahead, too few to use: his fastest attack, the cr.LP, is active only on its 4th frame, by when Magneto is guarding (measured: jabbing at once, as in the jab mash, he is blocked on frame 27; the tech mash's stepping punch is blocked too). The hit itself is the gain."
+   },
+   "cap": "block"
+  },
+  {
+   "a": "shk",
+   "d": "mash",
+   "tr": false,
+   "call": true,
+   "side": "M",
+   "short": "hit",
+   "title": "The meaty is active first; Captain Commando leaves",
+   "ev": {
+    "k": "hitR",
+    "at": 1,
+    "how": "cr",
+    "by": "mag"
+   },
+   "cap": "leave"
+  },
+  {
+   "a": "slp",
+   "d": "mash",
+   "tr": false,
+   "call": true,
+   "side": "R",
+   "short": "jab",
+   "title": "Under the s.LP, the jab hits; the Corridor misses",
+   "ev": {
+    "k": "hitM",
+    "at": 5,
+    "by": "jab"
+   },
+   "cap": "whiff"
+  },
+  {
+   "a": "tjf",
+   "d": "mash",
+   "tr": false,
+   "call": true,
+   "side": "M",
+   "short": "hit",
+   "title": "The jump-in is active first; Magneto blocks the Corridor",
+   "ev": {
+    "k": "hitR",
+    "at": 1,
+    "how": "cr",
+    "by": "mag"
+   },
+   "cap": "block"
+  },
+  {
+   "a": "tjx",
+   "d": "mash",
+   "tr": false,
+   "call": true,
+   "side": "M",
+   "short": "hit",
+   "title": "The jump-in is active first; Captain Commando leaves",
+   "ev": {
+    "k": "hitR",
+    "at": 1,
+    "how": "cr",
+    "by": "mag"
+   },
+   "cap": "leave"
+  },
+  {
+   "a": "thr4",
+   "d": "mash",
+   "tr": false,
+   "call": true,
+   "side": "M",
+   "short": "thrown",
+   "title": "Thrown as the jab comes out; Captain Commando leaves",
+   "ev": {
+    "k": "thrR",
+    "at": 4
+   },
+   "cap": "leave"
+  },
+  {
+   "a": "bait",
+   "d": "mash",
+   "tr": false,
+   "call": true,
+   "side": "R",
+   "short": "Corridor",
+   "title": "Magneto's punish is cut short: the Corridor hits him",
+   "ev": {
+    "k": "trade",
+    "at": 30,
+    "then": 37
+   },
+   "cap": "hit"
+  },
+  {
+   "a": "psy",
+   "d": "mash",
+   "tr": false,
+   "call": true,
+   "side": "M",
+   "short": "hit",
+   "title": "The blade is active first; Captain Commando leaves",
+   "ev": {
+    "k": "hitR",
+    "at": 2,
+    "how": "cr",
+    "by": "psy"
+   },
+   "cap": "leave"
+  },
+  {
+   "a": "dashpsy",
+   "d": "mash",
+   "tr": false,
+   "call": true,
+   "side": "M",
+   "short": "hit",
+   "title": "The blade is active first; Captain Commando leaves",
+   "ev": {
+    "k": "hitR",
+    "at": 2,
+    "how": "cr",
+    "by": "psy"
+   },
+   "cap": "leave"
+  },
+  {
+   "a": "late",
+   "d": "mash",
+   "tr": false,
+   "call": true,
+   "side": "R",
+   "short": "jab",
+   "title": "The jab hits first; the Corridor misses",
+   "ev": {
+    "k": "hitM",
+    "at": 5,
+    "by": "jab"
+   },
+   "cap": "whiff"
+  },
+  {
+   "a": "thr1",
+   "d": "mash",
+   "tr": false,
+   "call": true,
+   "side": "R",
+   "short": "jab",
+   "title": "The jab beats the s.HP; the Corridor misses",
+   "ev": {
+    "k": "hitM",
+    "at": 5,
+    "by": "jab"
+   },
+   "cap": "whiff"
+  },
+  {
+   "a": "meaty",
+   "d": "roll",
+   "tr": false,
+   "call": true,
+   "side": "M",
+   "short": "hit",
+   "title": "No roll: the meaty hits; Magneto blocks the Corridor",
+   "ev": {
+    "k": "hitR",
+    "at": 1,
+    "how": "lo",
+    "by": "mag",
+    "why": "After the hit Ryu is 1–2 frames ahead, too few to use: his fastest attack, the cr.LP, is active only on its 4th frame, by when Magneto is guarding (measured: jabbing at once, as in the jab mash, he is blocked on frame 27; the tech mash's stepping punch is blocked too). The hit itself is the gain."
+   },
+   "cap": "block"
+  },
+  {
+   "a": "shk",
+   "d": "roll",
+   "tr": false,
+   "call": true,
+   "side": "M",
+   "short": "hit",
+   "title": "No roll: the meaty hits; Captain Commando leaves",
+   "ev": {
+    "k": "hitR",
+    "at": 1,
+    "how": "hi",
+    "by": "mag"
+   },
+   "cap": "leave"
+  },
+  {
+   "a": "slp",
+   "d": "roll",
+   "tr": false,
+   "call": true,
+   "side": "M",
+   "short": "hit",
+   "title": "No roll: the meaty hits; Magneto blocks the Corridor",
+   "ev": {
+    "k": "hitR",
+    "at": 1,
+    "how": "hi",
+    "by": "mag"
+   },
+   "cap": "block"
+  },
+  {
+   "a": "tjf",
+   "d": "roll",
+   "tr": false,
+   "call": true,
+   "side": "M",
+   "short": "hit",
+   "title": "No roll: the meaty hits; Magneto blocks the Corridor",
+   "ev": {
+    "k": "hitR",
+    "at": 1,
+    "how": "hi",
+    "by": "mag"
+   },
+   "cap": "block"
+  },
+  {
+   "a": "tjx",
+   "d": "roll",
+   "tr": false,
+   "call": true,
+   "side": "M",
+   "short": "hit",
+   "title": "No roll: the meaty hits; Captain Commando leaves",
+   "ev": {
+    "k": "hitR",
+    "at": 1,
+    "how": "hi",
+    "by": "mag"
+   },
+   "cap": "leave"
+  },
+  {
+   "a": "thr4",
+   "d": "roll",
+   "tr": false,
+   "call": true,
+   "side": "M",
+   "short": "thrown",
+   "title": "No roll: thrown on frame 4; Captain Commando leaves",
+   "ev": {
+    "k": "thrR",
+    "at": 4
+   },
+   "cap": "leave"
+  },
+  {
+   "a": "bait",
+   "d": "roll",
+   "tr": false,
+   "call": true,
+   "side": "N",
+   "short": "—",
+   "title": "Nothing happens; Magneto blocks the Corridor",
+   "ev": {
+    "k": "none"
+   },
+   "cap": "block"
+  },
+  {
+   "a": "psy",
+   "d": "roll",
+   "tr": false,
+   "call": true,
+   "side": "M",
+   "short": "hit",
+   "title": "No roll: the blade hits; Captain Commando leaves",
+   "ev": {
+    "k": "hitR",
+    "at": 2,
+    "how": "hi",
+    "by": "psy"
+   },
+   "cap": "leave"
+  },
+  {
+   "a": "dashpsy",
+   "d": "roll",
+   "tr": false,
+   "call": true,
+   "side": "M",
+   "short": "hit",
+   "title": "No roll: the blade hits; Captain Commando leaves",
+   "ev": {
+    "k": "hitR",
+    "at": 2,
+    "how": "hi",
+    "by": "psy"
+   },
+   "cap": "leave"
+  },
+  {
+   "a": "late",
+   "d": "roll",
+   "tr": false,
+   "call": true,
+   "side": "M",
+   "short": "hit",
+   "title": "No roll: the late low hits; Captain Commando leaves",
+   "ev": {
+    "k": "hitR",
+    "at": 6,
+    "how": "lo",
+    "by": "mag",
+    "why": "After the hit Ryu is 1–2 frames ahead, too few to use: his fastest attack, the cr.LP, is active only on its 4th frame, by when Magneto is guarding (measured: jabbing at once, as in the jab mash, he is blocked on frame 27; the tech mash's stepping punch is blocked too). The hit itself is the gain."
+   },
+   "cap": "leave"
+  },
+  {
+   "a": "thr1",
+   "d": "roll",
+   "tr": false,
+   "call": true,
+   "side": "M",
+   "short": "hit",
+   "title": "No roll: the s.HP hits; Captain Commando leaves",
+   "ev": {
+    "k": "hitR",
+    "at": 6,
+    "how": "hi",
+    "by": "mag"
+   },
+   "cap": "leave"
+  },
+  {
+   "a": "meaty",
+   "d": "sg",
+   "tr": true,
+   "call": true,
+   "side": "M",
+   "short": "hit",
+   "title": "The low hits a standing guard; Magneto blocks the Corridor",
+   "ev": {
+    "k": "hitR",
+    "at": 1,
+    "how": "lo",
+    "by": "mag"
+   },
+   "cap": "block"
+  },
+  {
+   "a": "shk",
+   "d": "sg",
+   "tr": true,
+   "call": true,
+   "side": "R",
+   "short": "Corridor",
+   "title": "Blocks; the Corridor hits Magneto",
+   "ev": {
+    "k": "hitM",
+    "at": 37,
+    "by": "cap"
+   },
+   "cap": "hit"
+  },
+  {
+   "a": "slp",
+   "d": "sg",
+   "tr": true,
+   "call": true,
+   "side": "M",
+   "short": "blocked, then low",
+   "title": "Blocked standing: +2, then low; Captain Commando leaves",
+   "ev": {
+    "k": "blk",
+    "at": 1,
+    "from": 1,
+    "crouch": false,
+    "by": "mag",
+    "then": 21
+   },
+   "cap": "leave"
+  },
+  {
+   "a": "tjf",
+   "d": "sg",
+   "tr": true,
+   "call": true,
+   "side": "M",
+   "short": "blocked, then low",
+   "title": "Blocked high; Magneto lands first and goes low; Captain Commando leaves",
+   "ev": {
+    "k": "blk",
+    "at": 1,
+    "from": 1,
+    "crouch": false,
+    "by": "mag",
+    "then": 15
+   },
+   "cap": "leave"
+  },
+  {
+   "a": "tjx",
+   "d": "sg",
+   "tr": true,
+   "call": true,
+   "side": "M",
+   "short": "hit",
+   "title": "The cross-up turns his guard around; Captain Commando leaves",
+   "ev": {
+    "k": "hitR",
+    "at": 1,
+    "how": "hi",
+    "by": "mag"
+   },
+   "cap": "leave"
+  },
+  {
+   "a": "thr4",
+   "d": "sg",
+   "tr": true,
+   "call": true,
+   "side": "M",
+   "short": "thrown",
+   "title": "Thrown on frame 4; Captain Commando leaves",
+   "ev": {
+    "k": "thrR",
+    "at": 4
+   },
+   "cap": "leave"
+  },
+  {
+   "a": "bait",
+   "d": "sg",
+   "tr": true,
+   "call": true,
+   "side": "N",
+   "short": "—",
+   "title": "Nothing happens; Magneto blocks the Corridor",
+   "ev": {
+    "k": "none"
+   },
+   "cap": "block"
+  },
+  {
+   "a": "psy",
+   "d": "sg",
+   "tr": true,
+   "call": true,
+   "side": "R",
+   "short": "Corridor",
+   "title": "Blocks; the Corridor hits Magneto",
+   "ev": {
+    "k": "hitM",
+    "at": 37,
+    "by": "cap"
+   },
+   "cap": "hit"
+  },
+  {
+   "a": "dashpsy",
+   "d": "sg",
+   "tr": true,
+   "call": true,
+   "side": "M",
+   "short": "hit",
+   "title": "The cross-up turns his guard around: the blade hits; Captain Commando leaves",
+   "ev": {
+    "k": "hitR",
+    "at": 2,
+    "how": "hi",
+    "by": "psy"
+   },
+   "cap": "leave"
+  },
+  {
+   "a": "late",
+   "d": "sg",
+   "tr": true,
+   "call": true,
+   "side": "M",
+   "short": "hit",
+   "title": "The late low still hits a standing guard; Captain Commando leaves",
+   "ev": {
+    "k": "hitR",
+    "at": 6,
+    "how": "lo",
+    "by": "mag"
+   },
+   "cap": "leave"
+  },
+  {
+   "a": "thr1",
+   "d": "sg",
+   "tr": true,
+   "call": true,
+   "side": "R",
+   "short": "Corridor",
+   "title": "Blocks; the Corridor hits Magneto",
+   "ev": {
+    "k": "hitM",
+    "at": 37,
+    "by": "cap"
+   },
+   "cap": "hit"
+  },
+  {
+   "a": "meaty",
+   "d": "cg",
+   "tr": true,
+   "call": true,
+   "side": "N",
+   "short": "block",
+   "title": "Blocked low: Magneto -1 and keeps his turn; Magneto blocks the Corridor",
+   "ev": {
+    "k": "blk",
+    "at": 1,
+    "from": 1,
+    "crouch": true,
+    "by": "mag"
+   },
+   "cap": "block"
+  },
+  {
+   "a": "shk",
+   "d": "cg",
+   "tr": true,
+   "call": true,
+   "side": "R",
+   "short": "Corridor",
+   "title": "Blocks; the Corridor hits Magneto",
+   "ev": {
+    "k": "hitM",
+    "at": 37,
+    "by": "cap"
+   },
+   "cap": "hit"
+  },
+  {
+   "a": "slp",
+   "d": "cg",
+   "tr": true,
+   "call": true,
+   "side": "N",
+   "short": "whiffs",
+   "title": "The s.LP passes over the crouch; Magneto blocks the Corridor",
+   "ev": {
+    "k": "none"
+   },
+   "cap": "block"
+  },
+  {
+   "a": "tjf",
+   "d": "cg",
+   "tr": true,
+   "call": true,
+   "side": "M",
+   "short": "hit",
+   "title": "The overhead hits a crouching guard; Magneto blocks the Corridor",
+   "ev": {
+    "k": "hitR",
+    "at": 1,
+    "how": "cr",
+    "by": "mag"
+   },
+   "cap": "block"
+  },
+  {
+   "a": "tjx",
+   "d": "cg",
+   "tr": true,
+   "call": true,
+   "side": "M",
+   "short": "hit",
+   "title": "The cross-up turns his guard around; Captain Commando leaves",
+   "ev": {
+    "k": "hitR",
+    "at": 1,
+    "how": "cr",
+    "by": "mag"
+   },
+   "cap": "leave"
+  },
+  {
+   "a": "thr4",
+   "d": "cg",
+   "tr": true,
+   "call": true,
+   "side": "M",
+   "short": "thrown",
+   "title": "Thrown on frame 4; Captain Commando leaves",
+   "ev": {
+    "k": "thrR",
+    "at": 4
+   },
+   "cap": "leave"
+  },
+  {
+   "a": "bait",
+   "d": "cg",
+   "tr": true,
+   "call": true,
+   "side": "N",
+   "short": "—",
+   "title": "Nothing happens; Magneto blocks the Corridor",
+   "ev": {
+    "k": "none"
+   },
+   "cap": "block"
+  },
+  {
+   "a": "psy",
+   "d": "cg",
+   "tr": true,
+   "call": true,
+   "side": "N",
+   "short": "block",
+   "title": "Blocks the assist; Magneto blocks the Corridor",
+   "ev": {
+    "k": "blk",
+    "at": 2,
+    "from": 2,
+    "crouch": true,
+    "by": "psy",
+    "why": "Magneto is ahead, but Ryu is crouch-guarding: cr.LK, the s.LP blast and a dash cr.LK are blocked or miss, and no overhead of his is fast enough (measured)."
+   },
+   "cap": "block"
+  },
+  {
+   "a": "dashpsy",
+   "d": "cg",
+   "tr": true,
+   "call": true,
+   "side": "M",
+   "short": "hit",
+   "title": "The cross-up turns his guard around: the blade hits; Captain Commando leaves",
+   "ev": {
+    "k": "hitR",
+    "at": 2,
+    "how": "cr",
+    "by": "psy"
+   },
+   "cap": "leave"
+  },
+  {
+   "a": "late",
+   "d": "cg",
+   "tr": true,
+   "call": true,
+   "side": "N",
+   "short": "block",
+   "title": "Blocked the late low; Magneto blocks the Corridor",
+   "ev": {
+    "k": "blk",
+    "at": 6,
+    "from": 5,
+    "crouch": true,
+    "by": "mag"
+   },
+   "cap": "block"
+  },
+  {
+   "a": "thr1",
+   "d": "cg",
+   "tr": true,
+   "call": true,
+   "side": "R",
+   "short": "Corridor",
+   "title": "Blocks; the Corridor hits Magneto",
+   "ev": {
+    "k": "hitM",
+    "at": 37,
+    "by": "cap"
+   },
+   "cap": "hit"
+  },
+  {
+   "a": "meaty",
+   "d": "xg",
+   "tr": true,
+   "call": true,
+   "side": "M",
+   "short": "hit",
+   "title": "Holding toward Magneto is no guard; Magneto blocks the Corridor",
+   "ev": {
+    "k": "hitR",
+    "at": 1,
+    "how": "lo",
+    "by": "mag"
+   },
+   "cap": "block"
+  },
+  {
+   "a": "shk",
+   "d": "xg",
+   "tr": true,
+   "call": true,
+   "side": "M",
+   "short": "hit",
+   "title": "Holding toward Magneto is no guard; Captain Commando leaves",
+   "ev": {
+    "k": "hitR",
+    "at": 1,
+    "how": "hi",
+    "by": "mag"
+   },
+   "cap": "leave"
+  },
+  {
+   "a": "slp",
+   "d": "xg",
+   "tr": true,
+   "call": true,
+   "side": "M",
+   "short": "hit",
+   "title": "Holding toward Magneto is no guard; Magneto blocks the Corridor",
+   "ev": {
+    "k": "hitR",
+    "at": 1,
+    "how": "hi",
+    "by": "mag"
+   },
+   "cap": "block"
+  },
+  {
+   "a": "tjf",
+   "d": "xg",
+   "tr": true,
+   "call": true,
+   "side": "M",
+   "short": "hit",
+   "title": "Holding toward Magneto is no guard; Magneto blocks the Corridor",
+   "ev": {
+    "k": "hitR",
+    "at": 1,
+    "how": "hi",
+    "by": "mag"
+   },
+   "cap": "block"
+  },
+  {
+   "a": "tjx",
+   "d": "xg",
+   "tr": true,
+   "call": true,
+   "side": "M",
+   "short": "blocked, then low",
+   "title": "Blocked the cross-up; Magneto goes low; Captain Commando leaves",
+   "ev": {
+    "k": "blk",
+    "at": 1,
+    "from": 1,
+    "crouch": false,
+    "by": "mag",
+    "then": 19
+   },
+   "cap": "leave"
+  },
+  {
+   "a": "thr4",
+   "d": "xg",
+   "tr": true,
+   "call": true,
+   "side": "M",
+   "short": "thrown",
+   "title": "Thrown on frame 4; Captain Commando leaves",
+   "ev": {
+    "k": "thrR",
+    "at": 4
+   },
+   "cap": "leave"
+  },
+  {
+   "a": "bait",
+   "d": "xg",
+   "tr": true,
+   "call": true,
+   "side": "N",
+   "short": "—",
+   "title": "Nothing happens; Magneto blocks the Corridor",
+   "ev": {
+    "k": "none"
+   },
+   "cap": "block"
+  },
+  {
+   "a": "psy",
+   "d": "xg",
+   "tr": true,
+   "call": true,
+   "side": "M",
+   "short": "hit",
+   "title": "Holding toward the assist is no guard; Captain Commando leaves",
+   "ev": {
+    "k": "hitR",
+    "at": 2,
+    "how": "hi",
+    "by": "psy"
+   },
+   "cap": "leave"
+  },
+  {
+   "a": "dashpsy",
+   "d": "xg",
+   "tr": true,
+   "call": true,
+   "side": "N",
+   "short": "block",
+   "title": "Holding toward the blade guards it; Magneto blocks the Corridor",
+   "ev": {
+    "k": "blk",
+    "at": 2,
+    "from": 2,
+    "crouch": false,
+    "by": "psy",
+    "why": "Magneto is ahead, but nothing he has reaches Ryu in time: cr.LK, the s.LP blast and a dash cr.LK all miss (measured)."
+   },
+   "cap": "block"
+  },
+  {
+   "a": "late",
+   "d": "xg",
+   "tr": true,
+   "call": true,
+   "side": "M",
+   "short": "hit",
+   "title": "Holding toward Magneto is no guard; Captain Commando leaves",
+   "ev": {
+    "k": "hitR",
+    "at": 6,
+    "how": "lo",
+    "by": "mag"
+   },
+   "cap": "leave"
+  },
+  {
+   "a": "thr1",
+   "d": "xg",
+   "tr": true,
+   "call": true,
+   "side": "M",
+   "short": "hit",
+   "title": "No throw yet, so Magneto does s.HP: it hits; Captain Commando leaves",
+   "ev": {
+    "k": "hitR",
+    "at": 6,
+    "how": "hi",
+    "by": "mag"
+   },
+   "cap": "leave"
+  },
+  {
+   "a": "meaty",
+   "d": "ub",
+   "tr": true,
+   "call": true,
+   "side": "M",
+   "short": "hit",
+   "title": "Guards standing: the low hits; Magneto blocks the Corridor",
+   "ev": {
+    "k": "hitR",
+    "at": 1,
+    "how": "lo",
+    "by": "mag"
+   },
+   "cap": "block"
+  },
+  {
+   "a": "shk",
+   "d": "ub",
+   "tr": true,
+   "call": true,
+   "side": "R",
+   "short": "Corridor",
+   "title": "Blocks; the Corridor hits Magneto",
+   "ev": {
+    "k": "hitM",
+    "at": 37,
+    "by": "cap"
+   },
+   "cap": "hit"
+  },
+  {
+   "a": "slp",
+   "d": "ub",
+   "tr": true,
+   "call": true,
+   "side": "M",
+   "short": "blocked, then low",
+   "title": "Guards standing; Magneto goes low before the jump; Captain Commando leaves",
+   "ev": {
+    "k": "blk",
+    "at": 1,
+    "from": 1,
+    "crouch": false,
+    "by": "mag",
+    "then": 21
+   },
+   "cap": "leave"
+  },
+  {
+   "a": "tjf",
+   "d": "ub",
+   "tr": true,
+   "call": true,
+   "side": "M",
+   "short": "blocked, then low",
+   "title": "Guards standing; Magneto lands first and goes low; Captain Commando leaves",
+   "ev": {
+    "k": "blk",
+    "at": 1,
+    "from": 1,
+    "crouch": false,
+    "by": "mag",
+    "then": 15
+   },
+   "cap": "leave"
+  },
+  {
+   "a": "tjx",
+   "d": "ub",
+   "tr": true,
+   "call": true,
+   "side": "M",
+   "short": "hit",
+   "title": "↖ points at Magneto now: no guard; Captain Commando leaves",
+   "ev": {
+    "k": "hitR",
+    "at": 1,
+    "how": "hi",
+    "by": "mag"
+   },
+   "cap": "leave"
+  },
+  {
+   "a": "thr4",
+   "d": "ub",
+   "tr": true,
+   "call": true,
+   "side": "R",
+   "short": "Corridor",
+   "title": "Blocks; the Corridor hits Magneto",
+   "ev": {
+    "k": "hitM",
+    "at": 37,
+    "by": "cap"
+   },
+   "cap": "hit"
+  },
+  {
+   "a": "bait",
+   "d": "ub",
+   "tr": true,
+   "call": true,
+   "side": "N",
+   "short": "—",
+   "title": "Ryu jumps out; neutral; Magneto blocks the Corridor",
+   "ev": {
+    "k": "esc"
+   },
+   "cap": "block"
+  },
+  {
+   "a": "psy",
+   "d": "ub",
+   "tr": true,
+   "call": true,
+   "side": "R",
+   "short": "Corridor",
+   "title": "Blocks; the Corridor hits Magneto",
+   "ev": {
+    "k": "hitM",
+    "at": 37,
+    "by": "cap"
+   },
+   "cap": "hit"
+  },
+  {
+   "a": "dashpsy",
+   "d": "ub",
+   "tr": true,
+   "call": true,
+   "side": "M",
+   "short": "hit",
+   "title": "↖ points at Magneto now: no guard; Captain Commando leaves",
+   "ev": {
+    "k": "hitR",
+    "at": 2,
+    "how": "hi",
+    "by": "psy"
+   },
+   "cap": "leave"
+  },
+  {
+   "a": "late",
+   "d": "ub",
+   "tr": true,
+   "call": true,
+   "side": "N",
+   "short": "escapes",
+   "title": "Nothing out on frame 1: ↖ jumps away; Magneto blocks the Corridor",
+   "ev": {
+    "k": "esc"
+   },
+   "cap": "block"
+  },
+  {
+   "a": "thr1",
+   "d": "ub",
+   "tr": true,
+   "call": true,
+   "side": "R",
+   "short": "Corridor",
+   "title": "Blocks; the Corridor hits Magneto",
+   "ev": {
+    "k": "hitM",
+    "at": 37,
+    "by": "cap"
+   },
+   "cap": "hit"
+  },
+  {
+   "a": "meaty",
+   "d": "nj",
+   "tr": true,
+   "call": true,
+   "side": "N",
+   "short": "escapes",
+   "title": "The low passes under the jump; Magneto blocks the Corridor",
+   "ev": {
+    "k": "esc"
+   },
+   "cap": "block"
+  },
+  {
+   "a": "shk",
+   "d": "nj",
+   "tr": true,
+   "call": true,
+   "side": "M",
+   "short": "hit",
+   "title": "The mid s.HK reaches the jump; Captain Commando leaves",
+   "ev": {
+    "k": "hitR",
+    "at": 1,
+    "how": "hi",
+    "by": "mag"
+   },
+   "cap": "leave"
+  },
+  {
+   "a": "slp",
+   "d": "nj",
+   "tr": true,
+   "call": true,
+   "side": "M",
+   "short": "hit",
+   "title": "The high s.LP catches the jump; Magneto blocks the Corridor",
+   "ev": {
+    "k": "hitR",
+    "at": 1,
+    "how": "hi",
+    "by": "mag"
+   },
+   "cap": "block"
+  },
+  {
+   "a": "tjf",
+   "d": "nj",
+   "tr": true,
+   "call": true,
+   "side": "M",
+   "short": "hit",
+   "title": "The overhead hits the jump start; Magneto blocks the Corridor",
+   "ev": {
+    "k": "hitR",
+    "at": 1,
+    "how": "hi",
+    "by": "mag"
+   },
+   "cap": "block"
+  },
+  {
+   "a": "tjx",
+   "d": "nj",
+   "tr": true,
+   "call": true,
+   "side": "M",
+   "short": "hit",
+   "title": "The overhead hits the jump start; Captain Commando leaves",
+   "ev": {
+    "k": "hitR",
+    "at": 1,
+    "how": "hi",
+    "by": "mag"
+   },
+   "cap": "leave"
+  },
+  {
+   "a": "thr4",
+   "d": "nj",
+   "tr": true,
+   "call": true,
+   "side": "M",
+   "short": "hit",
+   "title": "Jumps clear of the throw; the s.HP catches him; Captain Commando leaves",
+   "ev": {
+    "k": "hitR",
+    "at": 12,
+    "how": "air",
+    "by": "mag"
+   },
+   "cap": "leave"
+  },
+  {
+   "a": "bait",
+   "d": "nj",
+   "tr": true,
+   "call": true,
+   "side": "N",
+   "short": "—",
+   "title": "Ryu jumps out; neutral; Magneto blocks the Corridor",
+   "ev": {
+    "k": "esc"
+   },
+   "cap": "block"
+  },
+  {
+   "a": "psy",
+   "d": "nj",
+   "tr": true,
+   "call": true,
+   "side": "M",
+   "short": "hit",
+   "title": "The rising blade hits the jump start; Captain Commando leaves",
+   "ev": {
+    "k": "hitR",
+    "at": 2,
+    "how": "hi",
+    "by": "psy"
+   },
+   "cap": "leave"
+  },
+  {
+   "a": "dashpsy",
+   "d": "nj",
+   "tr": true,
+   "call": true,
+   "side": "M",
+   "short": "hit",
+   "title": "The blade hits the jump start; Captain Commando leaves",
+   "ev": {
+    "k": "hitR",
+    "at": 2,
+    "how": "hi",
+    "by": "psy"
+   },
+   "cap": "leave"
+  },
+  {
+   "a": "late",
+   "d": "nj",
+   "tr": true,
+   "call": true,
+   "side": "N",
+   "short": "escapes",
+   "title": "Ryu is gone before the low; Magneto blocks the Corridor",
+   "ev": {
+    "k": "esc"
+   },
+   "cap": "block"
+  },
+  {
+   "a": "thr1",
+   "d": "nj",
+   "tr": true,
+   "call": true,
+   "side": "M",
+   "short": "hit",
+   "title": "s.HP catches the jump; Captain Commando leaves",
+   "ev": {
+    "k": "hitR",
+    "at": 6,
+    "how": "air",
+    "by": "mag"
+   },
+   "cap": "leave"
+  },
+  {
+   "a": "meaty",
+   "d": "fj",
+   "tr": true,
+   "call": true,
+   "side": "N",
+   "short": "escapes",
+   "title": "The low passes under the jump; Magneto blocks the Corridor",
+   "ev": {
+    "k": "esc"
+   },
+   "cap": "block"
+  },
+  {
+   "a": "shk",
+   "d": "fj",
+   "tr": true,
+   "call": true,
+   "side": "M",
+   "short": "hit",
+   "title": "The mid s.HK reaches the jump; Captain Commando leaves",
+   "ev": {
+    "k": "hitR",
+    "at": 1,
+    "how": "hi",
+    "by": "mag"
+   },
+   "cap": "leave"
+  },
+  {
+   "a": "slp",
+   "d": "fj",
+   "tr": true,
+   "call": true,
+   "side": "M",
+   "short": "hit",
+   "title": "The high s.LP catches the jump; Magneto blocks the Corridor",
+   "ev": {
+    "k": "hitR",
+    "at": 1,
+    "how": "hi",
+    "by": "mag"
+   },
+   "cap": "block"
+  },
+  {
+   "a": "tjf",
+   "d": "fj",
+   "tr": true,
+   "call": true,
+   "side": "M",
+   "short": "hit",
+   "title": "The overhead hits the jump start; Magneto blocks the Corridor",
+   "ev": {
+    "k": "hitR",
+    "at": 1,
+    "how": "hi",
+    "by": "mag"
+   },
+   "cap": "block"
+  },
+  {
+   "a": "tjx",
+   "d": "fj",
+   "tr": true,
+   "call": true,
+   "side": "M",
+   "short": "blocked, then low",
+   "title": "↗ is up-back now: Ryu guards, then Magneto goes low; Captain Commando leaves",
+   "ev": {
+    "k": "blk",
+    "at": 1,
+    "from": 1,
+    "crouch": false,
+    "by": "mag",
+    "then": 19
+   },
+   "cap": "leave"
+  },
+  {
+   "a": "thr4",
+   "d": "fj",
+   "tr": true,
+   "call": true,
+   "side": "M",
+   "short": "hit",
+   "title": "Jumps clear of the throw; the s.HP catches him; Captain Commando leaves",
+   "ev": {
+    "k": "hitR",
+    "at": 12,
+    "how": "air",
+    "by": "mag"
+   },
+   "cap": "leave"
+  },
+  {
+   "a": "bait",
+   "d": "fj",
+   "tr": true,
+   "call": true,
+   "side": "N",
+   "short": "—",
+   "title": "Ryu jumps in on a waiting Magneto; Magneto blocks the Corridor",
+   "ev": {
+    "k": "esc"
+   },
+   "cap": "block"
+  },
+  {
+   "a": "psy",
+   "d": "fj",
+   "tr": true,
+   "call": true,
+   "side": "M",
+   "short": "hit",
+   "title": "The rising blade hits the jump start; Captain Commando leaves",
+   "ev": {
+    "k": "hitR",
+    "at": 2,
+    "how": "hi",
+    "by": "psy"
+   },
+   "cap": "leave"
+  },
+  {
+   "a": "dashpsy",
+   "d": "fj",
+   "tr": true,
+   "call": true,
+   "side": "N",
+   "short": "block",
+   "title": "↗ is up-back now: Ryu guards the blade; Magneto blocks the Corridor",
+   "ev": {
+    "k": "blk",
+    "at": 2,
+    "from": 2,
+    "crouch": false,
+    "by": "psy",
+    "why": "Magneto is ahead, but nothing he has reaches Ryu in time: cr.LK, the s.LP blast and a dash cr.LK all miss (measured)."
+   },
+   "cap": "block"
+  },
+  {
+   "a": "late",
+   "d": "fj",
+   "tr": true,
+   "call": true,
+   "side": "N",
+   "short": "escapes",
+   "title": "Ryu is gone before the low; Magneto blocks the Corridor",
+   "ev": {
+    "k": "esc"
+   },
+   "cap": "block"
+  },
+  {
+   "a": "thr1",
+   "d": "fj",
+   "tr": true,
+   "call": true,
+   "side": "M",
+   "short": "hit",
+   "title": "s.HP catches the jump; Captain Commando leaves",
+   "ev": {
+    "k": "hitR",
+    "at": 6,
+    "how": "air",
+    "by": "mag"
+   },
+   "cap": "leave"
+  },
+  {
+   "a": "meaty",
+   "d": "tech",
+   "tr": true,
+   "call": true,
+   "side": "R",
+   "short": "Corridor",
+   "title": "Magneto blocks the Corridor; the stepping punch hits him in its guard stun",
+   "ev": {
+    "k": "hitM",
+    "at": 47,
+    "by": "step"
+   },
+   "cap": "block"
+  },
+  {
+   "a": "shk",
+   "d": "tech",
+   "tr": true,
+   "call": true,
+   "side": "M",
+   "short": "hit",
+   "title": "Holding → is no guard; Captain Commando leaves",
+   "ev": {
+    "k": "hitR",
+    "at": 1,
+    "how": "hi",
+    "by": "mag"
+   },
+   "cap": "leave"
+  },
+  {
+   "a": "slp",
+   "d": "tech",
+   "tr": true,
+   "call": true,
+   "side": "R",
+   "short": "Corridor",
+   "title": "Magneto blocks the Corridor; the stepping punch hits him in its guard stun",
+   "ev": {
+    "k": "hitM",
+    "at": 47,
+    "by": "step"
+   },
+   "cap": "block"
+  },
+  {
+   "a": "tjf",
+   "d": "tech",
+   "tr": true,
+   "call": true,
+   "side": "R",
+   "short": "Corridor",
+   "title": "Magneto blocks the Corridor; the stepping punch hits him in its guard stun",
+   "ev": {
+    "k": "hitM",
+    "at": 47,
+    "by": "step"
+   },
+   "cap": "block"
+  },
+  {
+   "a": "tjx",
+   "d": "tech",
+   "tr": true,
+   "call": true,
+   "side": "M",
+   "short": "blocked, then low",
+   "title": "→ happens to guard; Magneto goes low; Captain Commando leaves",
+   "ev": {
+    "k": "blk",
+    "at": 1,
+    "from": 1,
+    "crouch": false,
+    "by": "mag",
+    "then": 19
+   },
+   "cap": "leave"
+  },
+  {
+   "a": "thr4",
+   "d": "tech",
+   "tr": true,
+   "call": true,
+   "side": "N",
+   "short": "tech",
+   "title": "Throw broken: both knocked apart; Captain Commando leaves",
+   "ev": {
+    "k": "tech",
+    "at": 27
+   },
+   "cap": "leave"
+  },
+  {
+   "a": "bait",
+   "d": "tech",
+   "tr": true,
+   "call": true,
+   "side": "M",
+   "short": "punished",
+   "title": "Stepping punch blocked; the s.LP blast reaches; the Corridor misses",
+   "ev": {
+    "k": "punish",
+    "at": 74,
+    "blocked": 27
+   },
+   "cap": "whiff"
+  },
+  {
+   "a": "psy",
+   "d": "tech",
+   "tr": true,
+   "call": true,
+   "side": "M",
+   "short": "hit",
+   "title": "Holding → is no guard; Captain Commando leaves",
+   "ev": {
+    "k": "hitR",
+    "at": 2,
+    "how": "hi",
+    "by": "psy"
+   },
+   "cap": "leave"
+  },
+  {
+   "a": "dashpsy",
+   "d": "tech",
+   "tr": true,
+   "call": true,
+   "side": "N",
+   "short": "block",
+   "title": "→ happens to guard the cross-up; Magneto blocks the Corridor",
+   "ev": {
+    "k": "blk",
+    "at": 2,
+    "from": 2,
+    "crouch": false,
+    "by": "psy",
+    "why": "Magneto is ahead, but nothing he has reaches Ryu in time: cr.LK, the s.LP blast and a dash cr.LK all miss (measured)."
+   },
+   "cap": "block"
+  },
+  {
+   "a": "late",
+   "d": "tech",
+   "tr": true,
+   "call": true,
+   "side": "R",
+   "short": "throws",
+   "title": "Ryu throws Magneto as his cr.LK starts; the Corridor misses",
+   "ev": {
+    "k": "thrM",
+    "at": 5
+   },
+   "cap": "whiff"
+  },
+  {
+   "a": "thr1",
+   "d": "tech",
+   "tr": true,
+   "call": true,
+   "side": "R",
+   "short": "throws",
+   "title": "Ryu's throw beats the s.HP; the Corridor misses",
+   "ev": {
+    "k": "thrM",
+    "at": 5
+   },
+   "cap": "whiff"
+  },
+  {
+   "a": "meaty",
+   "d": "pb",
+   "tr": true,
+   "call": true,
+   "side": "N",
+   "short": "push",
+   "title": "Blocks, then push-blocks Magneto away; Magneto blocks the Corridor",
+   "ev": {
+    "k": "blk",
+    "at": 1,
+    "from": 1,
+    "crouch": true,
+    "by": "mag",
+    "pb": true,
+    "why": "Magneto is ahead, but nothing he has reaches Ryu in time: cr.LK, the s.LP blast and a dash cr.LK all miss (measured)."
+   },
+   "cap": "block"
+  },
+  {
+   "a": "shk",
+   "d": "pb",
+   "tr": true,
+   "call": true,
+   "side": "N",
+   "short": "push",
+   "title": "Blocks, then push-blocks Magneto away; Captain Commando leaves",
+   "ev": {
+    "k": "blk",
+    "at": 1,
+    "from": 1,
+    "crouch": true,
+    "by": "mag",
+    "pb": true
+   },
+   "cap": "leave"
+  },
+  {
+   "a": "slp",
+   "d": "pb",
+   "tr": true,
+   "call": true,
+   "side": "R",
+   "short": "cr.HP",
+   "title": "The s.LP passes over; his cr.HP hits; Magneto blocks the Corridor",
+   "ev": {
+    "k": "hitM",
+    "at": 12,
+    "by": "chp"
+   },
+   "cap": "block"
+  },
+  {
+   "a": "tjf",
+   "d": "pb",
+   "tr": true,
+   "call": true,
+   "side": "M",
+   "short": "hit",
+   "title": "The overhead hits the crouch; Magneto blocks the Corridor",
+   "ev": {
+    "k": "hitR",
+    "at": 1,
+    "how": "cr",
+    "by": "mag"
+   },
+   "cap": "block"
+  },
+  {
+   "a": "tjx",
+   "d": "pb",
+   "tr": true,
+   "call": true,
+   "side": "M",
+   "short": "hit",
+   "title": "The cross-up: ↙ points at Magneto; Captain Commando leaves",
+   "ev": {
+    "k": "hitR",
+    "at": 1,
+    "how": "cr",
+    "by": "mag"
+   },
+   "cap": "leave"
+  },
+  {
+   "a": "thr4",
+   "d": "pb",
+   "tr": true,
+   "call": true,
+   "side": "N",
+   "short": "tech",
+   "title": "Thrown, but the mash breaks it; Captain Commando leaves",
+   "ev": {
+    "k": "tech",
+    "at": 27
+   },
+   "cap": "leave"
+  },
+  {
+   "a": "bait",
+   "d": "pb",
+   "tr": true,
+   "call": true,
+   "side": "N",
+   "short": "block",
+   "title": "Magneto blocks the cr.HP, pushed out of reach; Magneto blocks the Corridor",
+   "ev": {
+    "k": "none",
+    "why": "Magneto is ahead, but 285 units away: the s.LP blast doesn't reach, and a dash cr.LK arrives as Ryu guards (blocked, measured)."
+   },
+   "cap": "block"
+  },
+  {
+   "a": "psy",
+   "d": "pb",
+   "tr": true,
+   "call": true,
+   "side": "N",
+   "short": "push",
+   "title": "Blocks; push block moves Psylocke; Captain Commando leaves",
+   "ev": {
+    "k": "blk",
+    "at": 2,
+    "from": 2,
+    "crouch": true,
+    "by": "psy",
+    "why": "Magneto is ahead, but Ryu is crouch-guarding: cr.LK, the s.LP blast and a dash cr.LK are blocked or miss, and no overhead of his is fast enough (measured)."
+   },
+   "cap": "leave"
+  },
+  {
+   "a": "dashpsy",
+   "d": "pb",
+   "tr": true,
+   "call": true,
+   "side": "M",
+   "short": "hit",
+   "title": "The cross-up: ↙ points at Magneto; Captain Commando leaves",
+   "ev": {
+    "k": "hitR",
+    "at": 2,
+    "how": "cr",
+    "by": "psy"
+   },
+   "cap": "leave"
+  },
+  {
+   "a": "late",
+   "d": "pb",
+   "tr": true,
+   "call": true,
+   "side": "M",
+   "short": "hit",
+   "title": "The late low hits the cr.HP's start-up; Magneto blocks the Corridor",
+   "ev": {
+    "k": "hitR",
+    "at": 6,
+    "how": "cr",
+    "by": "mag"
+   },
+   "cap": "block"
+  },
+  {
+   "a": "thr1",
+   "d": "pb",
+   "tr": true,
+   "call": true,
+   "side": "M",
+   "short": "hit",
+   "title": "The s.HP hits the cr.HP's start-up; Magneto blocks the Corridor",
+   "ev": {
+    "k": "hitR",
+    "at": 6,
+    "how": "cr",
+    "by": "mag"
+   },
+   "cap": "block"
+  },
+  {
+   "a": "meaty",
+   "d": "srk",
+   "tr": true,
+   "call": true,
+   "side": "R",
+   "short": "DP",
+   "title": "The Shoryuken goes through and hits; Magneto blocks the Corridor",
+   "ev": {
+    "k": "hitM",
+    "at": 4,
+    "by": "srk"
+   },
+   "cap": "block"
+  },
+  {
+   "a": "shk",
+   "d": "srk",
+   "tr": true,
+   "call": true,
+   "side": "R",
+   "short": "DP",
+   "title": "The Shoryuken goes through and hits; Captain Commando leaves",
+   "ev": {
+    "k": "hitM",
+    "at": 4,
+    "by": "srk"
+   },
+   "cap": "leave"
+  },
+  {
+   "a": "slp",
+   "d": "srk",
+   "tr": true,
+   "call": true,
+   "side": "R",
+   "short": "DP",
+   "title": "The Shoryuken goes through and hits; Magneto blocks the Corridor",
+   "ev": {
+    "k": "hitM",
+    "at": 4,
+    "by": "srk"
+   },
+   "cap": "block"
+  },
+  {
+   "a": "tjf",
+   "d": "srk",
+   "tr": true,
+   "call": true,
+   "side": "R",
+   "short": "DP",
+   "title": "The Shoryuken beats the jump-in; Captain Commando leaves",
+   "ev": {
+    "k": "hitM",
+    "at": 4,
+    "by": "srk",
+    "air": true
+   },
+   "cap": "leave"
+  },
+  {
+   "a": "tjx",
+   "d": "srk",
+   "tr": true,
+   "call": true,
+   "side": "R",
+   "short": "DP",
+   "title": "The Shoryuken turns and hits Magneto; Captain Commando leaves",
+   "ev": {
+    "k": "hitM",
+    "at": 4,
+    "by": "srk",
+    "air": true
+   },
+   "cap": "leave"
+  },
+  {
+   "a": "thr4",
+   "d": "srk",
+   "tr": true,
+   "call": true,
+   "side": "R",
+   "short": "DP",
+   "title": "The Shoryuken can't be thrown; Captain Commando leaves",
+   "ev": {
+    "k": "hitM",
+    "at": 4,
+    "by": "srk"
+   },
+   "cap": "leave"
+  },
+  {
+   "a": "bait",
+   "d": "srk",
+   "tr": true,
+   "call": true,
+   "side": "R",
+   "short": "Corridor",
+   "title": "Blocked: Ryu -18; the Corridor hits Magneto",
+   "ev": {
+    "k": "hitM",
+    "at": 37,
+    "by": "cap"
+   },
+   "cap": "hit"
+  },
+  {
+   "a": "psy",
+   "d": "srk",
+   "tr": true,
+   "call": true,
+   "side": "R",
+   "short": "trade",
+   "title": "Hits Psylocke; Magneto answers from afar; Captain Commando leaves",
+   "ev": {
+    "k": "hitPsy",
+    "at": 4,
+    "then": 42,
+    "why": "A trade in Ryu's favour: Psylocke loses 23, Ryu 4. Magneto is 2 frames ahead after his blast, but from that far only the blast reaches, and a second one doesn't hit (measured), so the 2 frames are no use."
+   },
+   "cap": "leave"
+  },
+  {
+   "a": "dashpsy",
+   "d": "srk",
+   "tr": true,
+   "call": true,
+   "side": "N",
+   "short": "whiffs",
+   "title": "The Shoryuken turns toward Magneto and misses; Magneto blocks the Corridor",
+   "ev": {
+    "k": "none"
+   },
+   "cap": "block"
+  },
+  {
+   "a": "late",
+   "d": "srk",
+   "tr": true,
+   "call": true,
+   "side": "R",
+   "short": "DP",
+   "title": "The Shoryuken hits before Magneto moves; Captain Commando leaves",
+   "ev": {
+    "k": "hitM",
+    "at": 4,
+    "by": "srk"
+   },
+   "cap": "leave"
+  },
+  {
+   "a": "thr1",
+   "d": "srk",
+   "tr": true,
+   "call": true,
+   "side": "R",
+   "short": "DP",
+   "title": "The Shoryuken beats the s.HP; Captain Commando leaves",
+   "ev": {
+    "k": "hitM",
+    "at": 4,
+    "by": "srk"
+   },
+   "cap": "leave"
+  },
+  {
+   "a": "meaty",
+   "d": "mash",
+   "tr": true,
+   "call": true,
+   "side": "M",
+   "short": "hit",
+   "title": "The meaty is active first; Magneto blocks the Corridor",
+   "ev": {
+    "k": "hitR",
+    "at": 1,
+    "how": "cr",
+    "by": "mag"
+   },
+   "cap": "block"
+  },
+  {
+   "a": "shk",
+   "d": "mash",
+   "tr": true,
+   "call": true,
+   "side": "M",
+   "short": "hit",
+   "title": "The meaty is active first; Captain Commando leaves",
+   "ev": {
+    "k": "hitR",
+    "at": 1,
+    "how": "cr",
+    "by": "mag"
+   },
+   "cap": "leave"
+  },
+  {
+   "a": "slp",
+   "d": "mash",
+   "tr": true,
+   "call": true,
+   "side": "R",
+   "short": "jab",
+   "title": "Under the s.LP, the jab hits; the Corridor misses",
+   "ev": {
+    "k": "hitM",
+    "at": 5,
+    "by": "jab"
+   },
+   "cap": "whiff"
+  },
+  {
+   "a": "tjf",
+   "d": "mash",
+   "tr": true,
+   "call": true,
+   "side": "M",
+   "short": "hit",
+   "title": "The jump-in is active first; Magneto blocks the Corridor",
+   "ev": {
+    "k": "hitR",
+    "at": 1,
+    "how": "cr",
+    "by": "mag"
+   },
+   "cap": "block"
+  },
+  {
+   "a": "tjx",
+   "d": "mash",
+   "tr": true,
+   "call": true,
+   "side": "M",
+   "short": "hit",
+   "title": "The jump-in is active first; Captain Commando leaves",
+   "ev": {
+    "k": "hitR",
+    "at": 1,
+    "how": "cr",
+    "by": "mag"
+   },
+   "cap": "leave"
+  },
+  {
+   "a": "thr4",
+   "d": "mash",
+   "tr": true,
+   "call": true,
+   "side": "M",
+   "short": "thrown",
+   "title": "Thrown as the jab comes out; Captain Commando leaves",
+   "ev": {
+    "k": "thrR",
+    "at": 4
+   },
+   "cap": "leave"
+  },
+  {
+   "a": "bait",
+   "d": "mash",
+   "tr": true,
+   "call": true,
+   "side": "R",
+   "short": "Corridor",
+   "title": "Magneto's punish is cut short: the Corridor hits him",
+   "ev": {
+    "k": "trade",
+    "at": 30,
+    "then": 37
+   },
+   "cap": "hit"
+  },
+  {
+   "a": "psy",
+   "d": "mash",
+   "tr": true,
+   "call": true,
+   "side": "M",
+   "short": "hit",
+   "title": "The blade is active first; Captain Commando leaves",
+   "ev": {
+    "k": "hitR",
+    "at": 2,
+    "how": "cr",
+    "by": "psy"
+   },
+   "cap": "leave"
+  },
+  {
+   "a": "dashpsy",
+   "d": "mash",
+   "tr": true,
+   "call": true,
+   "side": "M",
+   "short": "hit",
+   "title": "The blade is active first; Captain Commando leaves",
+   "ev": {
+    "k": "hitR",
+    "at": 2,
+    "how": "cr",
+    "by": "psy"
+   },
+   "cap": "leave"
+  },
+  {
+   "a": "late",
+   "d": "mash",
+   "tr": true,
+   "call": true,
+   "side": "R",
+   "short": "jab",
+   "title": "The jab hits first; the Corridor misses",
+   "ev": {
+    "k": "hitM",
+    "at": 5,
+    "by": "jab"
+   },
+   "cap": "whiff"
+  },
+  {
+   "a": "thr1",
+   "d": "mash",
+   "tr": true,
+   "call": true,
+   "side": "R",
+   "short": "jab",
+   "title": "The jab beats the s.HP; the Corridor misses",
+   "ev": {
+    "k": "hitM",
+    "at": 5,
+    "by": "jab"
+   },
+   "cap": "whiff"
+  },
+  {
+   "a": "meaty",
+   "d": "roll",
+   "tr": true,
+   "call": true,
+   "side": "M",
+   "short": "hit",
+   "title": "No roll: the meaty hits; Magneto blocks the Corridor",
+   "ev": {
+    "k": "hitR",
+    "at": 1,
+    "how": "lo",
+    "by": "mag"
+   },
+   "cap": "block"
+  },
+  {
+   "a": "shk",
+   "d": "roll",
+   "tr": true,
+   "call": true,
+   "side": "M",
+   "short": "hit",
+   "title": "No roll: the meaty hits; Captain Commando leaves",
+   "ev": {
+    "k": "hitR",
+    "at": 1,
+    "how": "hi",
+    "by": "mag"
+   },
+   "cap": "leave"
+  },
+  {
+   "a": "slp",
+   "d": "roll",
+   "tr": true,
+   "call": true,
+   "side": "M",
+   "short": "hit",
+   "title": "No roll: the meaty hits; Magneto blocks the Corridor",
+   "ev": {
+    "k": "hitR",
+    "at": 1,
+    "how": "hi",
+    "by": "mag"
+   },
+   "cap": "block"
+  },
+  {
+   "a": "tjf",
+   "d": "roll",
+   "tr": true,
+   "call": true,
+   "side": "M",
+   "short": "hit",
+   "title": "No roll: the meaty hits; Magneto blocks the Corridor",
+   "ev": {
+    "k": "hitR",
+    "at": 1,
+    "how": "hi",
+    "by": "mag"
+   },
+   "cap": "block"
+  },
+  {
+   "a": "tjx",
+   "d": "roll",
+   "tr": true,
+   "call": true,
+   "side": "M",
+   "short": "hit",
+   "title": "No roll: the meaty hits; Captain Commando leaves",
+   "ev": {
+    "k": "hitR",
+    "at": 1,
+    "how": "hi",
+    "by": "mag"
+   },
+   "cap": "leave"
+  },
+  {
+   "a": "thr4",
+   "d": "roll",
+   "tr": true,
+   "call": true,
+   "side": "M",
+   "short": "thrown",
+   "title": "No roll: thrown on frame 4; Captain Commando leaves",
+   "ev": {
+    "k": "thrR",
+    "at": 4
+   },
+   "cap": "leave"
+  },
+  {
+   "a": "bait",
+   "d": "roll",
+   "tr": true,
+   "call": true,
+   "side": "N",
+   "short": "—",
+   "title": "Nothing happens; Magneto blocks the Corridor",
+   "ev": {
+    "k": "none"
+   },
+   "cap": "block"
+  },
+  {
+   "a": "psy",
+   "d": "roll",
+   "tr": true,
+   "call": true,
+   "side": "M",
+   "short": "hit",
+   "title": "No roll: the blade hits; Captain Commando leaves",
+   "ev": {
+    "k": "hitR",
+    "at": 2,
+    "how": "hi",
+    "by": "psy"
+   },
+   "cap": "leave"
+  },
+  {
+   "a": "dashpsy",
+   "d": "roll",
+   "tr": true,
+   "call": true,
+   "side": "M",
+   "short": "hit",
+   "title": "No roll: the blade hits; Captain Commando leaves",
+   "ev": {
+    "k": "hitR",
+    "at": 2,
+    "how": "hi",
+    "by": "psy"
+   },
+   "cap": "leave"
+  },
+  {
+   "a": "late",
+   "d": "roll",
+   "tr": true,
+   "call": true,
+   "side": "M",
+   "short": "hit",
+   "title": "No roll: the late low hits; Captain Commando leaves",
+   "ev": {
+    "k": "hitR",
+    "at": 6,
+    "how": "lo",
+    "by": "mag"
+   },
+   "cap": "leave"
+  },
+  {
+   "a": "thr1",
+   "d": "roll",
+   "tr": true,
+   "call": true,
+   "side": "M",
+   "short": "hit",
+   "title": "No roll: the s.HP hits; Captain Commando leaves",
+   "ev": {
+    "k": "hitR",
+    "at": 6,
+    "how": "hi",
+    "by": "mag"
+   },
+   "cap": "leave"
   }
  ],
  "block_adv": {

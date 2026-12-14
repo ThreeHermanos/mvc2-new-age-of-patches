@@ -1,0 +1,5818 @@
+{
+ "note": "Made by tests/autotest/wakeup_all.ts from web/src/design/allchars.ts and the disc data. Do not edit by hand.",
+ "character": {
+  "id": 53,
+  "name": "Blackheart",
+  "slug": "blackheart",
+  "moves": {
+   "low": {
+    "name": "cr.LK",
+    "anim": [
+     [
+      10,
+      0
+     ]
+    ],
+    "startup": 5,
+    "active": 3,
+    "total": 15,
+    "inv": 0,
+    "guard": "low",
+    "level": 1,
+    "down": 0,
+    "input": {
+     "stick": 2,
+     "btns": [
+      "LK"
+     ]
+    },
+    "reach": 143,
+    "height": [
+     -2,
+     20
+    ]
+   },
+   "sLP": {
+    "name": "s.LP",
+    "anim": [
+     [
+      7,
+      0
+     ]
+    ],
+    "startup": 6,
+    "active": 4,
+    "total": 17,
+    "inv": 0,
+    "guard": "mid",
+    "level": 1,
+    "down": 0,
+    "input": {
+     "stick": 5,
+     "btns": [
+      "LP"
+     ]
+    },
+    "reach": 142,
+    "height": [
+     64,
+     78
+    ]
+   },
+   "sHK": {
+    "name": "s.HK",
+    "anim": [
+     [
+      8,
+      2
+     ]
+    ],
+    "startup": 11,
+    "active": 14,
+    "total": 72,
+    "inv": 0,
+    "guard": "mid",
+    "level": 3,
+    "down": 0,
+    "input": {
+     "stick": 5,
+     "btns": [
+      "HK"
+     ]
+    },
+    "reach": 89,
+    "height": [
+     -1,
+     92
+    ]
+   },
+   "sHP": {
+    "name": "s.HP",
+    "anim": [
+     [
+      7,
+      2
+     ]
+    ],
+    "startup": 17,
+    "active": 2,
+    "total": 62,
+    "inv": 0,
+    "guard": "mid",
+    "level": 3,
+    "down": 0,
+    "input": {
+     "stick": 5,
+     "btns": [
+      "HP"
+     ]
+    },
+    "reach": 31,
+    "height": [
+     93,
+     137
+    ]
+   },
+   "jLK": {
+    "name": "j.LK",
+    "anim": [
+     [
+      12,
+      0
+     ]
+    ],
+    "startup": 5,
+    "active": 10,
+    "total": 24,
+    "inv": 0,
+    "guard": "overhead",
+    "level": 1,
+    "down": 0,
+    "input": {
+     "stick": 5,
+     "btns": [
+      "LK"
+     ]
+    },
+    "reach": 118,
+    "height": [
+     53,
+     75
+    ]
+   },
+   "jHK": null,
+   "crLP": {
+    "name": "cr.LP",
+    "anim": [
+     [
+      9,
+      0
+     ]
+    ],
+    "startup": 3,
+    "active": 3,
+    "total": 12,
+    "inv": 0,
+    "guard": "mid",
+    "level": 1,
+    "down": 0,
+    "input": {
+     "stick": 2,
+     "btns": [
+      "LP"
+     ]
+    },
+    "reach": 110,
+    "height": [
+     26,
+     50
+    ]
+   },
+   "stepHP": {
+    "name": "s.HP",
+    "anim": [
+     [
+      7,
+      2
+     ]
+    ],
+    "startup": 17,
+    "active": 2,
+    "total": 62,
+    "inv": 0,
+    "guard": "mid",
+    "level": 3,
+    "down": 0,
+    "input": {
+     "stick": 5,
+     "btns": [
+      "HP"
+     ]
+    },
+    "reach": 31,
+    "height": [
+     93,
+     137
+    ]
+   },
+   "sweep": null,
+   "ovh": null,
+   "ioh": {
+    "name": "j.MK",
+    "anim": [
+     [
+      12,
+      1
+     ]
+    ],
+    "startup": 8,
+    "active": 8,
+    "total": 23,
+    "inv": 0,
+    "guard": "overhead",
+    "level": 2,
+    "down": 0,
+    "input": {
+     "stick": 5,
+     "btns": [
+      "LK"
+     ],
+     "chain": true
+    },
+    "reach": 87,
+    "height": 53,
+    "airFrame": 8
+   }
+  },
+  "reversal": null,
+  "hurt": {
+   "stand": {
+    "lo": -6,
+    "hi": 152,
+    "front": 59
+   },
+   "crouch": {
+    "lo": -14,
+    "hi": 76,
+    "front": 72
+   },
+   "standGuard": {
+    "lo": -6,
+    "hi": 152,
+    "front": 59
+   },
+   "crouchGuard": {
+    "lo": -14,
+    "hi": 76,
+    "front": 72
+   },
+   "jumpStart": {
+    "lo": 55,
+    "hi": 127,
+    "front": 45
+   },
+   "catch": {
+    "lo": -2,
+    "hi": 132,
+    "front": 43
+   }
+  },
+  "throwReach": 46,
+  "throwBtn": "HP",
+  "walkBack": 2.5,
+  "preJump": 4,
+  "jumpTotal": 52,
+  "dashTotal": 20,
+  "getUp": 30,
+  "rollF": {
+   "total": 42,
+   "inv": 42
+  },
+  "airDash": "8way",
+  "gaps": [
+   "cr.HK: its attack is an effect's (a projectile), placed as the effect run has it",
+   "cr.MP: its attack is an effect's (a projectile), placed as the effect run has it",
+   "no normal knocks down: the tests knock down with the launcher, his air recovery held off",
+   "no ground special or hyper starts with frames free of hurt boxes",
+   "j.HK: no attack box on the body (a projectile or effect), not modelled"
+  ],
+  "knockdown": {
+   "free": -39,
+   "lies": false
+  }
+ },
+ "psyBlade": {
+  "name": "Psy-Blade",
+  "anim": [
+   [
+    21,
+    12
+   ]
+  ],
+  "startup": 4,
+  "active": 62,
+  "total": 65,
+  "inv": 3,
+  "guard": "mid",
+  "level": 2,
+  "down": 0,
+  "reach": 84,
+  "height": [
+   16,
+   147
+  ]
+ },
+ "asAttacker": {
+  "vs": "ryu",
+  "attacker": "blackheart",
+  "defender": "ryu",
+  "pair": {
+   "thrA": 64,
+   "thrReach": 73,
+   "touch": 64,
+   "thrD": 76,
+   "gLow": 74,
+   "gShk": 74,
+   "gSlp": 74,
+   "gOvh": null,
+   "gIoh": 74,
+   "iohLow": 86.28125,
+   "cTop": 68,
+   "ioh": {
+    "s": true,
+    "c": false,
+    "j": true,
+    "cr": false
+   },
+   "ovh": {
+    "s": false,
+    "c": false,
+    "j": false,
+    "cr": false,
+    "ci": false
+   },
+   "low": {
+    "s": true,
+    "c": true,
+    "j": false,
+    "cr": true
+   },
+   "shk": {
+    "s": true,
+    "c": true,
+    "j": true,
+    "cr": true,
+    "ci": true
+   },
+   "slp": {
+    "s": true,
+    "c": true,
+    "j": true,
+    "cr": true,
+    "ci": true
+   },
+   "shp": {
+    "s": false,
+    "c": false,
+    "j": false,
+    "cr": false
+   },
+   "psy": {
+    "c": true,
+    "cr": true,
+    "j": true
+   }
+  },
+  "attacks": [
+   {
+    "id": "meaty",
+    "name": "Meaty cr.LK",
+    "short": "cr.LK"
+   },
+   {
+    "id": "shk",
+    "name": "Meaty s.HK",
+    "short": "s.HK"
+   },
+   {
+    "id": "slp",
+    "name": "Meaty s.LP",
+    "short": "s.LP"
+   },
+   {
+    "id": "tjx",
+    "name": "Tri-jump j.LK, cross-up",
+    "short": "TJ cross"
+   },
+   {
+    "id": "thr4",
+    "name": "Throw on frame 4, the first one",
+    "short": "Throw f4"
+   },
+   {
+    "id": "bait",
+    "name": "Wait and block",
+    "short": "Bait"
+   },
+   {
+    "id": "psy",
+    "name": "Psylocke α assist alone",
+    "short": "Assist"
+   },
+   {
+    "id": "dashpsy",
+    "name": "Dash, assist, jump over",
+    "short": "Dash+A"
+   },
+   {
+    "id": "late",
+    "name": "Mistimed meaty: cr.LK pressed on frame 5",
+    "short": "Late f5",
+    "bad": true
+   },
+   {
+    "id": "thr1",
+    "name": "Throw on frame 1 (comes out as s.HP)",
+    "short": "Throw f1",
+    "bad": true
+   }
+  ],
+  "lacks": [
+   {
+    "id": "ovh",
+    "name": "Meaty overhead: none",
+    "why": "none of Blackheart's ground normals is guarded overhead"
+   },
+   {
+    "id": "ioh",
+    "name": "Instant overhead: j.MK on the way up",
+    "why": "Blackheart's overhead air normal is j.MK, a medium: only a chain gives it, after the j.LK, so it can't come out first off the jump"
+   },
+   {
+    "id": "tjf",
+    "name": "Tri-jump j.LK, in front",
+    "why": "a tri-jump is a super jump with an air dash down-forward: Blackheart's air dash goes only forward or back, rising 3 dots a frame (fly_start5; measured: every direction gives the same path)"
+   },
+   {
+    "id": "tje",
+    "name": "Empty tri-jump, cr.LK on landing",
+    "why": "a tri-jump is a super jump with an air dash down-forward: Blackheart's air dash goes only forward or back, rising 3 dots a frame (fly_start5; measured: every direction gives the same path)"
+   }
+  ],
+  "defences": [
+   {
+    "id": "sg",
+    "name": "Hold ← (stand guard)",
+    "short": "← guard"
+   },
+   {
+    "id": "cg",
+    "name": "Hold ↙ (crouch guard)",
+    "short": "↙ guard"
+   },
+   {
+    "id": "xg",
+    "name": "Hold → (guard the cross-up)",
+    "short": "→ guard"
+   },
+   {
+    "id": "ub",
+    "name": "Hold ↖ (guard or jump back)",
+    "short": "↖ OS"
+   },
+   {
+    "id": "nj",
+    "name": "Jump straight up",
+    "short": "↑ jump"
+   },
+   {
+    "id": "fj",
+    "name": "Jump forward",
+    "short": "↗ jump"
+   },
+   {
+    "id": "tech",
+    "name": "Hold →, mash HP (tech; else →+s.HP)",
+    "short": "→+HP"
+   },
+   {
+    "id": "pb",
+    "name": "Hold ↙, press LP+HP (push block)",
+    "short": "↙ PP"
+   },
+   {
+    "id": "srk",
+    "name": "Reversal: Shoryuken (L)",
+    "short": "Reversal"
+   },
+   {
+    "id": "mash",
+    "name": "Mash cr.LP",
+    "short": "Mash"
+   },
+   {
+    "id": "roll",
+    "name": "Roll (as he lands from the sweep)",
+    "short": "Roll"
+   }
+  ],
+  "dLacks": [],
+  "cells": [
+   {
+    "a": "meaty",
+    "d": "sg",
+    "tr": false,
+    "side": "M",
+    "short": "hit",
+    "title": "The low hits a standing guard",
+    "why": [
+     "A low (guard type 4) is only blocked crouching (guard_ck)."
+    ],
+    "ev": {
+     "k": "hitR",
+     "at": 1,
+     "how": "lo",
+     "by": "att"
+    },
+    "basis": "data",
+    "uses": [
+     "cr.LK (low) reaches Ryu's standing guard: true"
+    ]
+   },
+   {
+    "a": "shk",
+    "d": "sg",
+    "tr": false,
+    "side": "N",
+    "short": "block",
+    "title": "Blocked standing: Blackheart -43, out of reach",
+    "why": [
+     "A mid is blocked standing or crouching."
+    ],
+    "ev": {
+     "k": "blk",
+     "at": 1,
+     "from": 1,
+     "crouch": false,
+     "by": "att",
+     "why": "Ryu is ahead, but Blackheart is about 217–255 units away: nothing of Ryu's reaches him before he is free, and a walk-up throw comes long after (measured with Magneto against Ryu)."
+    },
+    "basis": "inferred",
+    "uses": [
+     "s.HK (mid) reaches Ryu's standing guard: true",
+     "s.HK on block -43",
+     "a punish reaches Blackheart after the s.HK's pushback (not modelled; measured with Magneto's s.HK: out of reach)"
+    ]
+   },
+   {
+    "a": "slp",
+    "d": "sg",
+    "tr": false,
+    "side": "N",
+    "short": "block",
+    "title": "Blocked standing: Blackheart 0",
+    "why": [
+     "A mid is blocked standing or crouching."
+    ],
+    "ev": {
+     "k": "blk",
+     "at": 1,
+     "from": 1,
+     "crouch": false,
+     "by": "att"
+    },
+    "basis": "data",
+    "uses": [
+     "s.LP (mid) reaches Ryu's standing guard: true",
+     "s.LP on block 0"
+    ]
+   },
+   {
+    "a": "tjx",
+    "d": "sg",
+    "tr": false,
+    "side": "N",
+    "short": "whiffs",
+    "title": "The j.LK can't reach behind Blackheart",
+    "why": [
+     "Blackheart lands behind Ryu: back is now the other way.",
+     "Past Ryu, Blackheart's j.LK box starts 38 dots ahead and runs away from him; his front edge reaches it only from -8 dots behind, inside the 14-dot dead zone, so nothing touches (measured with Storm's j.HK vs Ryu)."
+    ],
+    "ev": {
+     "k": "none"
+    },
+    "basis": "data",
+    "uses": [
+     "j.LK guard: overhead",
+     "j.LK's box starts 38 dots ahead of Blackheart; Ryu's standing front edge is 30 dots out: it touches from up to -8 dots behind, and the cross-up needs more than 14"
+    ]
+   },
+   {
+    "a": "thr4",
+    "d": "sg",
+    "tr": false,
+    "side": "M",
+    "short": "thrown",
+    "title": "Thrown on frame 4",
+    "why": [
+     "Ryu can't be thrown during the get-up nor before nml_catch_ng_timer is 0. It reaches 0 on frame 4 in Ryu's own move, and which side moves first swaps every frame (pl_list_set, game_timer0 & 1): a throw on frame 4 grabs only when Ryu's side moved first, and the setup makes it so (measured).",
+     "With nothing out Ryu isn't guarding, and can be thrown (catch_ck refuses only N_GUARD)."
+    ],
+    "ev": {
+     "k": "thrR",
+     "at": 4
+    },
+    "basis": "rule",
+    "uses": []
+   },
+   {
+    "a": "bait",
+    "d": "sg",
+    "tr": false,
+    "side": "N",
+    "short": "—",
+    "title": "Nothing happens",
+    "why": [
+     "Neither side does anything the other can punish."
+    ],
+    "ev": {
+     "k": "none"
+    },
+    "basis": "rule",
+    "uses": []
+   },
+   {
+    "a": "psy",
+    "d": "sg",
+    "tr": false,
+    "side": "M",
+    "short": "blocked, then low",
+    "title": "Blocks the assist; Blackheart dashes in low",
+    "why": [
+     "An assist's attack counts for proximity guard like the point's own.",
+     "A mid is blocked standing or crouching.",
+     "Blackheart is free while Ryu still guards standing: his cr.LK, a low, hits on frame 31."
+    ],
+    "ev": {
+     "k": "blk",
+     "at": 2,
+     "from": 2,
+     "crouch": false,
+     "by": "psy",
+     "then": 31
+    },
+    "basis": "inferred",
+    "uses": [
+     "cr.LK (low, start-up 5) reaches Ryu's standing guard: true",
+     "Blackheart is free first by Magneto's margin (a forward dash under the Psy-Blade), measured only with Magneto against Ryu"
+    ]
+   },
+   {
+    "a": "dashpsy",
+    "d": "sg",
+    "tr": false,
+    "side": "M",
+    "short": "hit",
+    "title": "The cross-up turns the guard around: the blade hits",
+    "why": [
+     "An assist's attack counts for proximity guard like the point's own."
+    ],
+    "ev": {
+     "k": "hitR",
+     "at": 2,
+     "how": "hi",
+     "by": "psy"
+    },
+    "basis": "inferred",
+    "uses": [
+     "the dash and jump over put the attacker behind on frame 1 (drawn, not measured)"
+    ]
+   },
+   {
+    "a": "late",
+    "d": "sg",
+    "tr": false,
+    "side": "M",
+    "short": "hit",
+    "title": "The low hits a standing guard",
+    "why": [
+     "A low (guard type 4) is only blocked crouching (guard_ck)."
+    ],
+    "ev": {
+     "k": "hitR",
+     "at": 9,
+     "how": "lo",
+     "by": "att"
+    },
+    "basis": "data",
+    "uses": [
+     "cr.LK (low) reaches Ryu's standing guard: true"
+    ]
+   },
+   {
+    "a": "thr1",
+    "d": "sg",
+    "tr": false,
+    "side": "N",
+    "short": "whiffs",
+    "title": "No throw yet; s.HP misses",
+    "why": [
+     "Ryu can't be thrown during the get-up nor before nml_catch_ng_timer is 0. It reaches 0 on frame 4 in Ryu's own move, and which side moves first swaps every frame (pl_list_set, game_timer0 & 1): a throw on frame 4 grabs only when Ryu's side moved first, and the setup makes it so (measured).",
+     "No throw comes out before frame 4 (nor on frame 4 when Blackheart's side moves first): the →+HP is Blackheart's s.HP (pl_nml_atck_ck)."
+    ],
+    "ev": {
+     "k": "none"
+    },
+    "basis": "data",
+    "uses": [
+     "s.HP reaches the standing guard at throw range: false"
+    ]
+   },
+   {
+    "a": "meaty",
+    "d": "cg",
+    "tr": false,
+    "side": "N",
+    "short": "block",
+    "title": "Blocked crouching: Blackheart +1",
+    "why": [
+     "A low (guard type 4) is only blocked crouching (guard_ck)."
+    ],
+    "ev": {
+     "k": "blk",
+     "at": 1,
+     "from": 1,
+     "crouch": true,
+     "by": "att"
+    },
+    "basis": "data",
+    "uses": [
+     "cr.LK (low) reaches Ryu's crouching guard: true",
+     "cr.LK on block +1"
+    ]
+   },
+   {
+    "a": "shk",
+    "d": "cg",
+    "tr": false,
+    "side": "N",
+    "short": "block",
+    "title": "Blocked crouching: Blackheart -43, out of reach",
+    "why": [
+     "A mid is blocked standing or crouching."
+    ],
+    "ev": {
+     "k": "blk",
+     "at": 1,
+     "from": 1,
+     "crouch": true,
+     "by": "att",
+     "why": "Ryu is ahead, but Blackheart is about 217–255 units away: nothing of Ryu's reaches him before he is free, and a walk-up throw comes long after (measured with Magneto against Ryu)."
+    },
+    "basis": "inferred",
+    "uses": [
+     "s.HK (mid) reaches Ryu's crouching guard: true",
+     "s.HK on block -43",
+     "a punish reaches Blackheart after the s.HK's pushback (not modelled; measured with Magneto's s.HK: out of reach)"
+    ]
+   },
+   {
+    "a": "slp",
+    "d": "cg",
+    "tr": false,
+    "side": "N",
+    "short": "block",
+    "title": "Blocked crouching: Blackheart 0",
+    "why": [
+     "A mid is blocked standing or crouching."
+    ],
+    "ev": {
+     "k": "blk",
+     "at": 1,
+     "from": 1,
+     "crouch": true,
+     "by": "att"
+    },
+    "basis": "data",
+    "uses": [
+     "s.LP (mid) reaches Ryu's crouching guard: true",
+     "s.LP on block 0"
+    ]
+   },
+   {
+    "a": "tjx",
+    "d": "cg",
+    "tr": false,
+    "side": "N",
+    "short": "whiffs",
+    "title": "The j.LK can't reach behind Blackheart",
+    "why": [
+     "Blackheart lands behind Ryu: back is now the other way.",
+     "Past Ryu, Blackheart's j.LK box starts 38 dots ahead and runs away from him; his front edge reaches it only from -6 dots behind, inside the 14-dot dead zone, so nothing touches (measured with Storm's j.HK vs Ryu)."
+    ],
+    "ev": {
+     "k": "none"
+    },
+    "basis": "data",
+    "uses": [
+     "j.LK guard: overhead",
+     "j.LK's box starts 38 dots ahead of Blackheart; Ryu's crouching front edge is 32 dots out: it touches from up to -6 dots behind, and the cross-up needs more than 14"
+    ]
+   },
+   {
+    "a": "thr4",
+    "d": "cg",
+    "tr": false,
+    "side": "M",
+    "short": "thrown",
+    "title": "Thrown on frame 4",
+    "why": [
+     "Ryu can't be thrown during the get-up nor before nml_catch_ng_timer is 0. It reaches 0 on frame 4 in Ryu's own move, and which side moves first swaps every frame (pl_list_set, game_timer0 & 1): a throw on frame 4 grabs only when Ryu's side moved first, and the setup makes it so (measured).",
+     "With nothing out Ryu isn't guarding, and can be thrown (catch_ck refuses only N_GUARD)."
+    ],
+    "ev": {
+     "k": "thrR",
+     "at": 4
+    },
+    "basis": "data",
+    "uses": [
+     "the throw-reach box meets Ryu's crouching catch boxes from 64: true"
+    ]
+   },
+   {
+    "a": "bait",
+    "d": "cg",
+    "tr": false,
+    "side": "N",
+    "short": "—",
+    "title": "Nothing happens",
+    "why": [
+     "Neither side does anything the other can punish."
+    ],
+    "ev": {
+     "k": "none"
+    },
+    "basis": "rule",
+    "uses": []
+   },
+   {
+    "a": "psy",
+    "d": "cg",
+    "tr": false,
+    "side": "N",
+    "short": "block",
+    "title": "Blocks the assist",
+    "why": [
+     "An assist's attack counts for proximity guard like the point's own.",
+     "A mid is blocked standing or crouching."
+    ],
+    "ev": {
+     "k": "blk",
+     "at": 2,
+     "from": 2,
+     "crouch": true,
+     "by": "psy",
+     "why": "Blackheart is ahead, but Ryu is crouch-guarding: his lows are blocked and no overhead of his is fast enough (measured with Magneto against Ryu)."
+    },
+    "basis": "data",
+    "uses": [
+     "the Psy-Blade reaches the height of Ryu's crouching guard: true"
+    ]
+   },
+   {
+    "a": "dashpsy",
+    "d": "cg",
+    "tr": false,
+    "side": "M",
+    "short": "hit",
+    "title": "The cross-up turns the guard around: the blade hits",
+    "why": [
+     "An assist's attack counts for proximity guard like the point's own."
+    ],
+    "ev": {
+     "k": "hitR",
+     "at": 2,
+     "how": "cr",
+     "by": "psy"
+    },
+    "basis": "inferred",
+    "uses": [
+     "the dash and jump over put the attacker behind on frame 1 (drawn, not measured)"
+    ]
+   },
+   {
+    "a": "late",
+    "d": "cg",
+    "tr": false,
+    "side": "N",
+    "short": "block",
+    "title": "Blocked crouching: Blackheart +1",
+    "why": [
+     "A low (guard type 4) is only blocked crouching (guard_ck)."
+    ],
+    "ev": {
+     "k": "blk",
+     "at": 9,
+     "from": 5,
+     "crouch": true,
+     "by": "att"
+    },
+    "basis": "data",
+    "uses": [
+     "cr.LK (low) reaches Ryu's crouching guard: true",
+     "cr.LK on block +1"
+    ]
+   },
+   {
+    "a": "thr1",
+    "d": "cg",
+    "tr": false,
+    "side": "N",
+    "short": "whiffs",
+    "title": "No throw yet; s.HP misses",
+    "why": [
+     "Ryu can't be thrown during the get-up nor before nml_catch_ng_timer is 0. It reaches 0 on frame 4 in Ryu's own move, and which side moves first swaps every frame (pl_list_set, game_timer0 & 1): a throw on frame 4 grabs only when Ryu's side moved first, and the setup makes it so (measured).",
+     "No throw comes out before frame 4 (nor on frame 4 when Blackheart's side moves first): the →+HP is Blackheart's s.HP (pl_nml_atck_ck)."
+    ],
+    "ev": {
+     "k": "none"
+    },
+    "basis": "data",
+    "uses": [
+     "s.HP reaches the crouching guard at throw range: false"
+    ]
+   },
+   {
+    "a": "meaty",
+    "d": "xg",
+    "tr": false,
+    "side": "M",
+    "short": "hit",
+    "title": "Holding toward Blackheart is no guard",
+    "why": [
+     "Ryu only guards once an attack of Blackheart's side is out (proximity guard, pl_guard_req_ck): holding back with nothing out is a walk."
+    ],
+    "ev": {
+     "k": "hitR",
+     "at": 1,
+     "how": "lo",
+     "by": "att"
+    },
+    "basis": "data",
+    "uses": [
+     "cr.LK reaches the standing Ryu: true"
+    ]
+   },
+   {
+    "a": "shk",
+    "d": "xg",
+    "tr": false,
+    "side": "M",
+    "short": "hit",
+    "title": "Holding toward Blackheart is no guard",
+    "why": [
+     "Ryu only guards once an attack of Blackheart's side is out (proximity guard, pl_guard_req_ck): holding back with nothing out is a walk."
+    ],
+    "ev": {
+     "k": "hitR",
+     "at": 1,
+     "how": "hi",
+     "by": "att"
+    },
+    "basis": "data",
+    "uses": [
+     "s.HK reaches the standing Ryu: true"
+    ]
+   },
+   {
+    "a": "slp",
+    "d": "xg",
+    "tr": false,
+    "side": "M",
+    "short": "hit",
+    "title": "Holding toward Blackheart is no guard",
+    "why": [
+     "Ryu only guards once an attack of Blackheart's side is out (proximity guard, pl_guard_req_ck): holding back with nothing out is a walk."
+    ],
+    "ev": {
+     "k": "hitR",
+     "at": 1,
+     "how": "hi",
+     "by": "att"
+    },
+    "basis": "data",
+    "uses": [
+     "s.LP reaches the standing Ryu: true"
+    ]
+   },
+   {
+    "a": "tjx",
+    "d": "xg",
+    "tr": false,
+    "side": "N",
+    "short": "whiffs",
+    "title": "The j.LK can't reach behind Blackheart",
+    "why": [
+     "Blackheart lands behind Ryu: back is now the other way.",
+     "Past Ryu, Blackheart's j.LK box starts 38 dots ahead and runs away from him; his front edge reaches it only from -8 dots behind, inside the 14-dot dead zone, so nothing touches (measured with Storm's j.HK vs Ryu)."
+    ],
+    "ev": {
+     "k": "none"
+    },
+    "basis": "data",
+    "uses": [
+     "j.LK guard: overhead",
+     "j.LK's box starts 38 dots ahead of Blackheart; Ryu's standing front edge is 30 dots out: it touches from up to -8 dots behind, and the cross-up needs more than 14"
+    ]
+   },
+   {
+    "a": "thr4",
+    "d": "xg",
+    "tr": false,
+    "side": "M",
+    "short": "thrown",
+    "title": "Thrown on frame 4",
+    "why": [
+     "Ryu can't be thrown during the get-up nor before nml_catch_ng_timer is 0. It reaches 0 on frame 4 in Ryu's own move, and which side moves first swaps every frame (pl_list_set, game_timer0 & 1): a throw on frame 4 grabs only when Ryu's side moved first, and the setup makes it so (measured).",
+     "With nothing out Ryu isn't guarding, and can be thrown (catch_ck refuses only N_GUARD)."
+    ],
+    "ev": {
+     "k": "thrR",
+     "at": 4
+    },
+    "basis": "rule",
+    "uses": []
+   },
+   {
+    "a": "bait",
+    "d": "xg",
+    "tr": false,
+    "side": "N",
+    "short": "—",
+    "title": "Nothing happens",
+    "why": [
+     "Neither side does anything the other can punish."
+    ],
+    "ev": {
+     "k": "none"
+    },
+    "basis": "rule",
+    "uses": []
+   },
+   {
+    "a": "psy",
+    "d": "xg",
+    "tr": false,
+    "side": "M",
+    "short": "hit",
+    "title": "Holding toward the assist is no guard",
+    "why": [
+     "An assist's attack counts for proximity guard like the point's own."
+    ],
+    "ev": {
+     "k": "hitR",
+     "at": 2,
+     "how": "hi",
+     "by": "psy"
+    },
+    "basis": "rule",
+    "uses": []
+   },
+   {
+    "a": "dashpsy",
+    "d": "xg",
+    "tr": false,
+    "side": "N",
+    "short": "block",
+    "title": "Holding toward the blade guards it",
+    "why": [
+     "An assist's attack counts for proximity guard like the point's own.",
+     "A mid is blocked standing or crouching."
+    ],
+    "ev": {
+     "k": "blk",
+     "at": 2,
+     "from": 2,
+     "crouch": false,
+     "by": "psy",
+     "why": "Blackheart is ahead, but nothing he has reaches Ryu in time (measured with Magneto against Ryu)."
+    },
+    "basis": "inferred",
+    "uses": [
+     "the dash and jump over put the attacker behind on frame 1 (drawn, not measured)"
+    ]
+   },
+   {
+    "a": "late",
+    "d": "xg",
+    "tr": false,
+    "side": "M",
+    "short": "hit",
+    "title": "Holding toward Blackheart is no guard",
+    "why": [
+     "Ryu only guards once an attack of Blackheart's side is out (proximity guard, pl_guard_req_ck): holding back with nothing out is a walk."
+    ],
+    "ev": {
+     "k": "hitR",
+     "at": 9,
+     "how": "lo",
+     "by": "att"
+    },
+    "basis": "data",
+    "uses": [
+     "cr.LK reaches the standing Ryu: true"
+    ]
+   },
+   {
+    "a": "thr1",
+    "d": "xg",
+    "tr": false,
+    "side": "M",
+    "short": "hit",
+    "title": "The s.HP misses; his fiends come down on Ryu",
+    "why": [
+     "Ryu can't be thrown during the get-up nor before nml_catch_ng_timer is 0. It reaches 0 on frame 4 in Ryu's own move, and which side moves first swaps every frame (pl_list_set, game_timer0 & 1): a throw on frame 4 grabs only when Ryu's side moved first, and the setup makes it so (measured).",
+     "No throw comes out before frame 4 (nor on frame 4 when Blackheart's side moves first): the →+HP is Blackheart's s.HP (pl_nml_atck_ck).",
+     "Ryu only guards once an attack of Blackheart's side is out (proximity guard, pl_guard_req_ck): holding back with nothing out is a walk.",
+     "None of its active frames' boxes meet Ryu from 64 dots.",
+     "The s.HP's five fiends fly out, sway, then dive at Ryu wherever he is: they hit on frame 31, with no guard up (measured)."
+    ],
+    "ev": {
+     "k": "hitR",
+     "at": 31,
+     "how": "hi",
+     "by": "att"
+    },
+    "basis": "measured",
+    "uses": [
+     "s.HP active on 17",
+     "the s.HP's boxes first meet Ryu on frame none (from 64)",
+     "Blackheart's s.HP fiends reach Ryu on frame 31 (measured)"
+    ]
+   },
+   {
+    "a": "meaty",
+    "d": "ub",
+    "tr": false,
+    "side": "M",
+    "short": "hit",
+    "title": "Guards standing: the low hits",
+    "why": [
+     "pl_stand_ret checks guard before jump: with an attack out, ↖ is a standing guard.",
+     "A low (guard type 4) is only blocked crouching (guard_ck)."
+    ],
+    "ev": {
+     "k": "hitR",
+     "at": 1,
+     "how": "lo",
+     "by": "att"
+    },
+    "basis": "data",
+    "uses": [
+     "Ryu's pre-jump: 4 frames"
+    ]
+   },
+   {
+    "a": "shk",
+    "d": "ub",
+    "tr": false,
+    "side": "N",
+    "short": "block",
+    "title": "Guards standing: blocks the s.HK, Blackheart -43, out of reach",
+    "why": [
+     "pl_stand_ret checks guard before jump: with an attack out, ↖ is a standing guard.",
+     "A mid is blocked standing or crouching."
+    ],
+    "ev": {
+     "k": "blk",
+     "at": 1,
+     "from": -9,
+     "crouch": false,
+     "by": "att",
+     "why": "Ryu is ahead, but Blackheart is about 217–255 units away: nothing of Ryu's reaches him before he is free, and a walk-up throw comes long after (measured with Magneto against Ryu)."
+    },
+    "basis": "inferred",
+    "uses": [
+     "Ryu's pre-jump: 4 frames",
+     "a punish reaches Blackheart after the s.HK's pushback (not modelled; measured with Magneto's s.HK: out of reach)"
+    ]
+   },
+   {
+    "a": "slp",
+    "d": "ub",
+    "tr": false,
+    "side": "N",
+    "short": "block",
+    "title": "Guards standing: blocks the s.LP, Blackheart 0",
+    "why": [
+     "pl_stand_ret checks guard before jump: with an attack out, ↖ is a standing guard.",
+     "A mid is blocked standing or crouching."
+    ],
+    "ev": {
+     "k": "blk",
+     "at": 1,
+     "from": -4,
+     "crouch": false,
+     "by": "att"
+    },
+    "basis": "data",
+    "uses": [
+     "Ryu's pre-jump: 4 frames"
+    ]
+   },
+   {
+    "a": "tjx",
+    "d": "ub",
+    "tr": false,
+    "side": "N",
+    "short": "whiffs",
+    "title": "The j.LK can't reach behind Blackheart",
+    "why": [
+     "Blackheart lands behind Ryu: back is now the other way.",
+     "Past Ryu, Blackheart's j.LK box starts 38 dots ahead and runs away from him: nothing of Ryu's reaches it."
+    ],
+    "ev": {
+     "k": "none"
+    },
+    "basis": "inferred",
+    "uses": [
+     "Ryu's pre-jump: 4 frames",
+     "an air attack falling onto the jump start reaches its hurt box (engine.ts's rule for Ryu)",
+     "j.LK touches Ryu from up to -6 dots behind: inside the 14-dot dead zone"
+    ]
+   },
+   {
+    "a": "thr4",
+    "d": "ub",
+    "tr": false,
+    "side": "N",
+    "short": "whiffs",
+    "title": "Jumps clear of the throw; the s.HP misses",
+    "why": [
+     "Ryu can't be thrown during the get-up nor before nml_catch_ng_timer is 0. It reaches 0 on frame 4 in Ryu's own move, and which side moves first swaps every frame (pl_list_set, game_timer0 & 1): a throw on frame 4 grabs only when Ryu's side moved first, and the setup makes it so (measured).",
+     "Ryu leaves the ground on frame 5: a ground throw can't take an airborne fighter (catch_stance_ck), so →+HP comes out as Blackheart's s.HP (pl_nml_atck_ck)."
+    ],
+    "ev": {
+     "k": "none"
+    },
+    "basis": "data",
+    "uses": [
+     "Ryu's pre-jump: 4 frames",
+     "Ryu is on the ground through frame 4",
+     "s.HP active on 20: no active frame's boxes reach the rising jump"
+    ]
+   },
+   {
+    "a": "bait",
+    "d": "ub",
+    "tr": false,
+    "side": "N",
+    "short": "—",
+    "title": "Ryu jumps out; neutral",
+    "why": [
+     "Nothing is out, so the jump comes out."
+    ],
+    "ev": {
+     "k": "esc"
+    },
+    "basis": "data",
+    "uses": [
+     "Ryu's pre-jump: 4 frames"
+    ]
+   },
+   {
+    "a": "psy",
+    "d": "ub",
+    "tr": false,
+    "side": "M",
+    "short": "blocked, then low",
+    "title": "Blocks the assist; Blackheart dashes in low",
+    "why": [
+     "An assist's attack counts for proximity guard like the point's own.",
+     "pl_stand_ret checks guard before jump: with an attack out, ↖ is a standing guard.",
+     "Blackheart is free while Ryu still guards standing: his cr.LK, a low, hits on frame 31."
+    ],
+    "ev": {
+     "k": "blk",
+     "at": 2,
+     "from": 2,
+     "crouch": false,
+     "by": "psy",
+     "then": 31
+    },
+    "basis": "inferred",
+    "uses": [
+     "Ryu's pre-jump: 4 frames",
+     "cr.LK (low, start-up 5) reaches Ryu's standing guard: true",
+     "Blackheart is free first by Magneto's margin (a forward dash under the Psy-Blade), measured only with Magneto against Ryu"
+    ]
+   },
+   {
+    "a": "dashpsy",
+    "d": "ub",
+    "tr": false,
+    "side": "M",
+    "short": "hit",
+    "title": "↖ points at the attacker now: the blade hits the jump",
+    "why": [
+     "Ryu turns to face Blackheart as the get-up ends, and the stick is read from the new facing (pl_guard_req_ck takes back from the opposing point, wherever it is): a held ↗ is now up-back and a held ↘ is now ↙ (measured with Ryu).",
+     "Up held as the get-up ends starts the jump on frame 1; its 4 pre-jump frames are on the ground but have the jump's hurt boxes.",
+     "An assist's attack counts for proximity guard like the point's own."
+    ],
+    "ev": {
+     "k": "hitR",
+     "at": 2,
+     "how": "hi",
+     "by": "psy"
+    },
+    "basis": "data",
+    "uses": [
+     "Ryu's pre-jump: 4 frames",
+     "the Psy-Blade reaches the height of the jump's box: true"
+    ]
+   },
+   {
+    "a": "late",
+    "d": "ub",
+    "tr": false,
+    "side": "N",
+    "short": "escapes",
+    "title": "The cr.LK passes under the jump",
+    "why": [
+     "Up held as the get-up ends starts the jump on frame 1; its 4 pre-jump frames are on the ground but have the jump's hurt boxes.",
+     "By frame 9 the jump has risen 46 dots, clear of the cr.LK's hit box.",
+     "Blackheart has recovered by frame 20 and Ryu only lands on about 51: escaping gains nothing."
+    ],
+    "ev": {
+     "k": "esc"
+    },
+    "basis": "data",
+    "uses": [
+     "Ryu's pre-jump: 4 frames",
+     "cr.LK active on 9, 5 frames into the jump (46 dots up, 95 dots apart): it reaches the jump: false",
+     "Blackheart free on 20; Ryu lands on 51, his cr.LP active on 56"
+    ]
+   },
+   {
+    "a": "thr1",
+    "d": "ub",
+    "tr": false,
+    "side": "N",
+    "short": "whiffs",
+    "title": "Jumps out of the guard; the s.HP misses",
+    "why": [
+     "No throw comes out before frame 4 (nor on frame 4 when Blackheart's side moves first): the →+HP is Blackheart's s.HP (pl_nml_atck_ck).",
+     "Ryu's standing guard lasts only its first picture with ↖ held: then, with nothing blocked, act_guard_hold starts the jump (pl_jump_ck) as an air guard."
+    ],
+    "ev": {
+     "k": "none"
+    },
+    "basis": "data",
+    "uses": [
+     "Ryu's pre-jump: 4 frames",
+     "Ryu guards on 1 to 2, jumps from 3 and is on the ground through 6; s.HP active on 17, reaches the standing guard: false",
+     "s.HP: no active frame reaches the rising jump"
+    ]
+   },
+   {
+    "a": "meaty",
+    "d": "nj",
+    "tr": false,
+    "side": "N",
+    "short": "escapes",
+    "title": "The cr.LK passes under the jump",
+    "why": [
+     "Up held as the get-up ends starts the jump on frame 1; its 4 pre-jump frames are on the ground but have the jump's hurt boxes.",
+     "The jump's hurt box doesn't come down to the cr.LK's hit box.",
+     "Blackheart has recovered by frame 12 and Ryu only lands on about 51: escaping gains nothing."
+    ],
+    "ev": {
+     "k": "esc"
+    },
+    "basis": "data",
+    "uses": [
+     "Ryu's pre-jump: 4 frames",
+     "cr.LK reaches Ryu's jump-start hurt box: false",
+     "Blackheart free on 12; Ryu lands on 51, his cr.LP active on 56"
+    ]
+   },
+   {
+    "a": "shk",
+    "d": "nj",
+    "tr": false,
+    "side": "M",
+    "short": "hit",
+    "title": "The s.HK catches the jump start",
+    "why": [
+     "Up held as the get-up ends starts the jump on frame 1; its 4 pre-jump frames are on the ground but have the jump's hurt boxes.",
+     "Its hit box overlaps the jump's hurt box."
+    ],
+    "ev": {
+     "k": "hitR",
+     "at": 1,
+     "how": "hi",
+     "by": "att"
+    },
+    "basis": "data",
+    "uses": [
+     "Ryu's pre-jump: 4 frames",
+     "s.HK reaches Ryu's jump-start hurt box: true"
+    ]
+   },
+   {
+    "a": "slp",
+    "d": "nj",
+    "tr": false,
+    "side": "M",
+    "short": "hit",
+    "title": "The s.LP catches the jump start",
+    "why": [
+     "Up held as the get-up ends starts the jump on frame 1; its 4 pre-jump frames are on the ground but have the jump's hurt boxes.",
+     "Its hit box overlaps the jump's hurt box."
+    ],
+    "ev": {
+     "k": "hitR",
+     "at": 1,
+     "how": "hi",
+     "by": "att"
+    },
+    "basis": "data",
+    "uses": [
+     "Ryu's pre-jump: 4 frames",
+     "s.LP reaches Ryu's jump-start hurt box: true"
+    ]
+   },
+   {
+    "a": "tjx",
+    "d": "nj",
+    "tr": false,
+    "side": "N",
+    "short": "whiffs",
+    "title": "The j.LK can't reach behind Blackheart",
+    "why": [
+     "Blackheart lands behind Ryu: back is now the other way.",
+     "Past Ryu, Blackheart's j.LK box starts 38 dots ahead and runs away from him: nothing of Ryu's reaches it."
+    ],
+    "ev": {
+     "k": "none"
+    },
+    "basis": "inferred",
+    "uses": [
+     "Ryu's pre-jump: 4 frames",
+     "an air attack falling onto the jump start reaches its hurt box (engine.ts's rule for Ryu)",
+     "j.LK touches Ryu from up to -6 dots behind: inside the 14-dot dead zone"
+    ]
+   },
+   {
+    "a": "thr4",
+    "d": "nj",
+    "tr": false,
+    "side": "M",
+    "short": "hit",
+    "title": "Jumps clear of the throw and the s.HP; his fiends come down on Ryu",
+    "why": [
+     "Ryu can't be thrown during the get-up nor before nml_catch_ng_timer is 0. It reaches 0 on frame 4 in Ryu's own move, and which side moves first swaps every frame (pl_list_set, game_timer0 & 1): a throw on frame 4 grabs only when Ryu's side moved first, and the setup makes it so (measured).",
+     "Ryu leaves the ground on frame 5: a ground throw can't take an airborne fighter (catch_stance_ck), so →+HP comes out as Blackheart's s.HP (pl_nml_atck_ck).",
+     "The s.HP's five fiends fly out, sway, then dive at Ryu wherever he is: they hit on frame 39, with no guard up (measured)."
+    ],
+    "ev": {
+     "k": "hitR",
+     "at": 39,
+     "how": "hi",
+     "by": "att"
+    },
+    "basis": "measured",
+    "uses": [
+     "Ryu's pre-jump: 4 frames",
+     "Ryu is on the ground through frame 4",
+     "s.HP active on 20: no active frame's boxes reach the rising jump",
+     "Blackheart free on 66; Ryu lands on 51, his cr.LP active on 56",
+     "Blackheart's s.HP fiends reach Ryu on frame 39 (measured)"
+    ]
+   },
+   {
+    "a": "bait",
+    "d": "nj",
+    "tr": false,
+    "side": "N",
+    "short": "—",
+    "title": "Ryu jumps out; neutral",
+    "why": [
+     "Nothing is out, so the jump comes out."
+    ],
+    "ev": {
+     "k": "esc"
+    },
+    "basis": "data",
+    "uses": [
+     "Ryu's pre-jump: 4 frames"
+    ]
+   },
+   {
+    "a": "psy",
+    "d": "nj",
+    "tr": false,
+    "side": "M",
+    "short": "hit",
+    "title": "The blade hits the jump start",
+    "why": [
+     "Up held as the get-up ends starts the jump on frame 1; its 4 pre-jump frames are on the ground but have the jump's hurt boxes.",
+     "An assist's attack counts for proximity guard like the point's own."
+    ],
+    "ev": {
+     "k": "hitR",
+     "at": 2,
+     "how": "hi",
+     "by": "psy"
+    },
+    "basis": "data",
+    "uses": [
+     "Ryu's pre-jump: 4 frames",
+     "the Psy-Blade reaches the height of the jump's box: true"
+    ]
+   },
+   {
+    "a": "dashpsy",
+    "d": "nj",
+    "tr": false,
+    "side": "M",
+    "short": "hit",
+    "title": "The blade hits the jump start",
+    "why": [
+     "Up held as the get-up ends starts the jump on frame 1; its 4 pre-jump frames are on the ground but have the jump's hurt boxes.",
+     "An assist's attack counts for proximity guard like the point's own."
+    ],
+    "ev": {
+     "k": "hitR",
+     "at": 2,
+     "how": "hi",
+     "by": "psy"
+    },
+    "basis": "data",
+    "uses": [
+     "Ryu's pre-jump: 4 frames",
+     "the Psy-Blade reaches the height of the jump's box: true"
+    ]
+   },
+   {
+    "a": "late",
+    "d": "nj",
+    "tr": false,
+    "side": "N",
+    "short": "escapes",
+    "title": "The cr.LK passes under the jump",
+    "why": [
+     "Up held as the get-up ends starts the jump on frame 1; its 4 pre-jump frames are on the ground but have the jump's hurt boxes.",
+     "By frame 9 the jump has risen 43 dots, clear of the cr.LK's hit box.",
+     "Blackheart has recovered by frame 20 and Ryu only lands on about 51: escaping gains nothing."
+    ],
+    "ev": {
+     "k": "esc"
+    },
+    "basis": "data",
+    "uses": [
+     "Ryu's pre-jump: 4 frames",
+     "cr.LK active on 9, 5 frames into the jump (43 dots up, 74 dots apart): it reaches the jump: false",
+     "Blackheart free on 20; Ryu lands on 51, his cr.LP active on 56"
+    ]
+   },
+   {
+    "a": "thr1",
+    "d": "nj",
+    "tr": false,
+    "side": "M",
+    "short": "hit",
+    "title": "s.HP misses the jump; his fiends come down on Ryu",
+    "why": [
+     "No throw comes out before frame 4 (nor on frame 4 when Blackheart's side moves first): the →+HP is Blackheart's s.HP (pl_nml_atck_ck).",
+     "The s.HP's five fiends fly out, sway, then dive at Ryu wherever he is: they hit on frame 38, with no guard up (measured)."
+    ],
+    "ev": {
+     "k": "hitR",
+     "at": 38,
+     "how": "hi",
+     "by": "att"
+    },
+    "basis": "measured",
+    "uses": [
+     "Ryu's pre-jump: 4 frames",
+     "s.HP: no active frame's boxes reach the rising jump",
+     "Blackheart free on 63; Ryu lands on 51, his cr.LP active on 56",
+     "Blackheart's s.HP fiends reach Ryu on frame 38 (measured)"
+    ]
+   },
+   {
+    "a": "meaty",
+    "d": "fj",
+    "tr": false,
+    "side": "N",
+    "short": "escapes",
+    "title": "The cr.LK passes under the jump",
+    "why": [
+     "Up held as the get-up ends starts the jump on frame 1; its 4 pre-jump frames are on the ground but have the jump's hurt boxes.",
+     "The jump's hurt box doesn't come down to the cr.LK's hit box.",
+     "Blackheart has recovered by frame 12 and Ryu only lands on about 51: escaping gains nothing."
+    ],
+    "ev": {
+     "k": "esc"
+    },
+    "basis": "data",
+    "uses": [
+     "Ryu's pre-jump: 4 frames",
+     "cr.LK reaches Ryu's jump-start hurt box: false",
+     "Blackheart free on 12; Ryu lands on 51, his cr.LP active on 56"
+    ]
+   },
+   {
+    "a": "shk",
+    "d": "fj",
+    "tr": false,
+    "side": "M",
+    "short": "hit",
+    "title": "The s.HK catches the jump start",
+    "why": [
+     "Up held as the get-up ends starts the jump on frame 1; its 4 pre-jump frames are on the ground but have the jump's hurt boxes.",
+     "Its hit box overlaps the jump's hurt box."
+    ],
+    "ev": {
+     "k": "hitR",
+     "at": 1,
+     "how": "hi",
+     "by": "att"
+    },
+    "basis": "data",
+    "uses": [
+     "Ryu's pre-jump: 4 frames",
+     "s.HK reaches Ryu's jump-start hurt box: true"
+    ]
+   },
+   {
+    "a": "slp",
+    "d": "fj",
+    "tr": false,
+    "side": "M",
+    "short": "hit",
+    "title": "The s.LP catches the jump start",
+    "why": [
+     "Up held as the get-up ends starts the jump on frame 1; its 4 pre-jump frames are on the ground but have the jump's hurt boxes.",
+     "Its hit box overlaps the jump's hurt box."
+    ],
+    "ev": {
+     "k": "hitR",
+     "at": 1,
+     "how": "hi",
+     "by": "att"
+    },
+    "basis": "data",
+    "uses": [
+     "Ryu's pre-jump: 4 frames",
+     "s.LP reaches Ryu's jump-start hurt box: true"
+    ]
+   },
+   {
+    "a": "tjx",
+    "d": "fj",
+    "tr": false,
+    "side": "N",
+    "short": "whiffs",
+    "title": "The j.LK can't reach behind Blackheart",
+    "why": [
+     "Blackheart lands behind Ryu: back is now the other way.",
+     "Past Ryu, Blackheart's j.LK box starts 38 dots ahead and runs away from him: nothing of Ryu's reaches it."
+    ],
+    "ev": {
+     "k": "none"
+    },
+    "basis": "data",
+    "uses": [
+     "Ryu's pre-jump: 4 frames",
+     "j.LK touches Ryu from up to -6 dots behind: inside the 14-dot dead zone"
+    ]
+   },
+   {
+    "a": "thr4",
+    "d": "fj",
+    "tr": false,
+    "side": "M",
+    "short": "hit",
+    "title": "Jumps clear of the throw; the s.HP catches the jump",
+    "why": [
+     "Ryu can't be thrown during the get-up nor before nml_catch_ng_timer is 0. It reaches 0 on frame 4 in Ryu's own move, and which side moves first swaps every frame (pl_list_set, game_timer0 & 1): a throw on frame 4 grabs only when Ryu's side moved first, and the setup makes it so (measured).",
+     "Ryu leaves the ground on frame 5: a ground throw can't take an airborne fighter (catch_stance_ck), so →+HP comes out as Blackheart's s.HP (pl_nml_atck_ck)."
+    ],
+    "ev": {
+     "k": "hitR",
+     "at": 20,
+     "how": "air",
+     "by": "att"
+    },
+    "basis": "data",
+    "uses": [
+     "Ryu's pre-jump: 4 frames",
+     "Ryu is on the ground through frame 4",
+     "s.HP active on 20; its boxes first reach the rising jump on 20"
+    ]
+   },
+   {
+    "a": "bait",
+    "d": "fj",
+    "tr": false,
+    "side": "N",
+    "short": "—",
+    "title": "Ryu jumps in on Blackheart",
+    "why": [
+     "Nothing is out, so the jump comes out."
+    ],
+    "ev": {
+     "k": "esc"
+    },
+    "basis": "data",
+    "uses": [
+     "Ryu's pre-jump: 4 frames"
+    ]
+   },
+   {
+    "a": "psy",
+    "d": "fj",
+    "tr": false,
+    "side": "M",
+    "short": "hit",
+    "title": "The blade hits the jump start",
+    "why": [
+     "Up held as the get-up ends starts the jump on frame 1; its 4 pre-jump frames are on the ground but have the jump's hurt boxes.",
+     "An assist's attack counts for proximity guard like the point's own."
+    ],
+    "ev": {
+     "k": "hitR",
+     "at": 2,
+     "how": "hi",
+     "by": "psy"
+    },
+    "basis": "data",
+    "uses": [
+     "Ryu's pre-jump: 4 frames",
+     "the Psy-Blade reaches the height of the jump's box: true"
+    ]
+   },
+   {
+    "a": "dashpsy",
+    "d": "fj",
+    "tr": false,
+    "side": "N",
+    "short": "block",
+    "title": "↗ is up-back now: guards the blade standing",
+    "why": [
+     "Ryu turns to face Blackheart as the get-up ends, and the stick is read from the new facing (pl_guard_req_ck takes back from the opposing point, wherever it is): a held ↗ is now up-back and a held ↘ is now ↙ (measured with Ryu).",
+     "pl_stand_ret checks guard before jump: with an attack out, ↖ is a standing guard.",
+     "An assist's attack counts for proximity guard like the point's own."
+    ],
+    "ev": {
+     "k": "blk",
+     "at": 2,
+     "from": 2,
+     "crouch": false,
+     "by": "psy",
+     "why": "Blackheart is ahead, but nothing he has reaches Ryu in time (measured with Magneto against Ryu)."
+    },
+    "basis": "inferred",
+    "uses": [
+     "Ryu's pre-jump: 4 frames",
+     "the dash and jump over put the attacker behind on frame 1"
+    ]
+   },
+   {
+    "a": "late",
+    "d": "fj",
+    "tr": false,
+    "side": "N",
+    "short": "escapes",
+    "title": "The cr.LK passes under the jump",
+    "why": [
+     "Up held as the get-up ends starts the jump on frame 1; its 4 pre-jump frames are on the ground but have the jump's hurt boxes.",
+     "By frame 9 the jump has risen 44 dots, clear of the cr.LK's hit box.",
+     "Blackheart has recovered by frame 20 and Ryu only lands on about 51: escaping gains nothing."
+    ],
+    "ev": {
+     "k": "esc"
+    },
+    "basis": "data",
+    "uses": [
+     "Ryu's pre-jump: 4 frames",
+     "cr.LK active on 9, 5 frames into the jump (44 dots up, 55 dots apart): it reaches the jump: false",
+     "Blackheart free on 20; Ryu lands on 51, his cr.LP active on 56"
+    ]
+   },
+   {
+    "a": "thr1",
+    "d": "fj",
+    "tr": false,
+    "side": "M",
+    "short": "hit",
+    "title": "s.HP catches the jump",
+    "why": [
+     "Ryu can't be thrown during the get-up nor before nml_catch_ng_timer is 0. It reaches 0 on frame 4 in Ryu's own move, and which side moves first swaps every frame (pl_list_set, game_timer0 & 1): a throw on frame 4 grabs only when Ryu's side moved first, and the setup makes it so (measured).",
+     "No throw comes out before frame 4 (nor on frame 4 when Blackheart's side moves first): the →+HP is Blackheart's s.HP (pl_nml_atck_ck)."
+    ],
+    "ev": {
+     "k": "hitR",
+     "at": 17,
+     "how": "air",
+     "by": "att"
+    },
+    "basis": "data",
+    "uses": [
+     "Ryu's pre-jump: 4 frames",
+     "s.HP's boxes first reach the rising jump on 17"
+    ]
+   },
+   {
+    "a": "meaty",
+    "d": "tech",
+    "tr": false,
+    "side": "M",
+    "short": "hit",
+    "title": "Holding → is no guard",
+    "why": [
+     "Ryu only guards once an attack of Blackheart's side is out (proximity guard, pl_guard_req_ck): holding back with nothing out is a walk."
+    ],
+    "ev": {
+     "k": "hitR",
+     "at": 1,
+     "how": "lo",
+     "by": "att"
+    },
+    "basis": "rule",
+    "uses": []
+   },
+   {
+    "a": "shk",
+    "d": "tech",
+    "tr": false,
+    "side": "M",
+    "short": "hit",
+    "title": "Holding → is no guard",
+    "why": [
+     "Ryu only guards once an attack of Blackheart's side is out (proximity guard, pl_guard_req_ck): holding back with nothing out is a walk."
+    ],
+    "ev": {
+     "k": "hitR",
+     "at": 1,
+     "how": "hi",
+     "by": "att"
+    },
+    "basis": "rule",
+    "uses": []
+   },
+   {
+    "a": "slp",
+    "d": "tech",
+    "tr": false,
+    "side": "M",
+    "short": "hit",
+    "title": "Holding → is no guard",
+    "why": [
+     "Ryu only guards once an attack of Blackheart's side is out (proximity guard, pl_guard_req_ck): holding back with nothing out is a walk."
+    ],
+    "ev": {
+     "k": "hitR",
+     "at": 1,
+     "how": "hi",
+     "by": "att"
+    },
+    "basis": "rule",
+    "uses": []
+   },
+   {
+    "a": "tjx",
+    "d": "tech",
+    "tr": false,
+    "side": "N",
+    "short": "whiffs",
+    "title": "Nothing connects: Blackheart passes high over Ryu",
+    "why": [
+     "Blackheart's j.LK can't reach behind Ryu, and Ryu's →+HP doesn't reach him either (measured: no contact to frame 70)."
+    ],
+    "ev": {
+     "k": "none"
+    },
+    "basis": "measured",
+    "uses": [
+     "j.LK touches Ryu from up to -6 dots behind: inside the 14-dot dead zone",
+     "→+s.HP pressed on 5, active on 27",
+     "Ryu's →+HP against Blackheart's cross-up: no contact (measured)"
+    ]
+   },
+   {
+    "a": "thr4",
+    "d": "tech",
+    "tr": false,
+    "side": "N",
+    "short": "tech",
+    "title": "Throw broken: both knocked apart",
+    "why": [
+     "Ryu can't be thrown during the get-up nor before nml_catch_ng_timer is 0. It reaches 0 on frame 4 in Ryu's own move, and which side moves first swaps every frame (pl_list_set, game_timer0 & 1): a throw on frame 4 grabs only when Ryu's side moved first, and the setup makes it so (measured).",
+     "After the 10-frame freeze, ← or → with HP or HK breaks the throw for 4 frames (pl_catch_escape).",
+     "Grabbed on frame 4, knocked apart on 27 (measured with Ryu)."
+    ],
+    "ev": {
+     "k": "tech",
+     "at": 27,
+     "grab": 4
+    },
+    "basis": "rule",
+    "uses": []
+   },
+   {
+    "a": "bait",
+    "d": "tech",
+    "tr": false,
+    "side": "R",
+    "short": "throws",
+    "title": "Ryu's →+HP throws Blackheart as he backs off",
+    "why": [
+     "Throws are settled before the frame's hit check (play_move), so a throw beats an attack that becomes active that frame.",
+     "Ryu's throw reaches 76 dots, past the 71.5 the bait leaves on frame 5 (measured: Zangief throws Magneto on 5)."
+    ],
+    "ev": {
+     "k": "thrM",
+     "at": 5
+    },
+    "basis": "data",
+    "uses": [
+     "Ryu's throw reaches 76 dots; the baiting Blackheart is about 71.5 dots away on frame 5 (walk_spd_tbl, from the Magneto vs Ryu measurement)"
+    ]
+   },
+   {
+    "a": "psy",
+    "d": "tech",
+    "tr": false,
+    "side": "M",
+    "short": "hit",
+    "title": "Holding → is no guard",
+    "why": [
+     "An assist's attack counts for proximity guard like the point's own."
+    ],
+    "ev": {
+     "k": "hitR",
+     "at": 2,
+     "how": "hi",
+     "by": "psy"
+    },
+    "basis": "rule",
+    "uses": []
+   },
+   {
+    "a": "dashpsy",
+    "d": "tech",
+    "tr": false,
+    "side": "N",
+    "short": "block",
+    "title": "→ happens to guard the cross-up",
+    "why": [
+     "An assist's attack counts for proximity guard like the point's own."
+    ],
+    "ev": {
+     "k": "blk",
+     "at": 2,
+     "from": 2,
+     "crouch": false,
+     "by": "psy",
+     "why": "Blackheart is ahead, but nothing he has reaches Ryu in time (measured with Magneto against Ryu)."
+    },
+    "basis": "inferred",
+    "uses": [
+     "the dash and jump over put the attacker behind on frame 1"
+    ]
+   },
+   {
+    "a": "late",
+    "d": "tech",
+    "tr": false,
+    "side": "R",
+    "short": "throws",
+    "title": "Blackheart stands inside Ryu's throw reach: thrown on frame 5",
+    "why": [
+     "Throws are settled before the frame's hit check (play_move), so a throw beats an attack that becomes active that frame.",
+     "Blackheart is at 74, inside Ryu's throw reach (110), in the middle of his cr.LK on frame 5: a fighter in an attack can be thrown."
+    ],
+    "ev": {
+     "k": "thrM",
+     "at": 5
+    },
+    "basis": "data",
+    "uses": [
+     "Blackheart at 74 for the low; Ryu's throw reaches 94 then, 110 with his 4 frames' walk in"
+    ]
+   },
+   {
+    "a": "thr1",
+    "d": "tech",
+    "tr": false,
+    "side": "R",
+    "short": "throws",
+    "title": "Ryu's throw beats the s.HP",
+    "why": [
+     "No throw comes out before frame 4 (nor on frame 4 when Blackheart's side moves first): the →+HP is Blackheart's s.HP (pl_nml_atck_ck).",
+     "Throws are settled before the frame's hit check (play_move), so a throw beats an attack that becomes active that frame."
+    ],
+    "ev": {
+     "k": "thrM",
+     "at": 5
+    },
+    "basis": "data",
+    "uses": [
+     "Blackheart stands at 64 (the bodies touch); Ryu's reaches 76 on frame 5, 92 with his 4 frames' walk in; s.HP active on 17",
+     "Ryu's throw box meets Blackheart's catch boxes from -40 to 92"
+    ]
+   },
+   {
+    "a": "meaty",
+    "d": "pb",
+    "tr": false,
+    "side": "N",
+    "short": "push",
+    "title": "Blocks, then push-blocks Blackheart away",
+    "why": [
+     "In guard, LP+HP within 20 frames of a blocked hit is a push block (dash_cancel_ck, act_guard_back).",
+     "The push alone is even: nothing of Ryu's lands on Blackheart after it (measured with Magneto against Ryu)."
+    ],
+    "ev": {
+     "k": "blk",
+     "at": 1,
+     "from": 1,
+     "crouch": true,
+     "by": "att",
+     "pb": true,
+     "why": "Blackheart is ahead, but nothing he has reaches Ryu in time (measured with Magneto against Ryu)."
+    },
+    "basis": "data",
+    "uses": [
+     "cr.LK reaches the crouching guard: true"
+    ]
+   },
+   {
+    "a": "shk",
+    "d": "pb",
+    "tr": false,
+    "side": "N",
+    "short": "push",
+    "title": "Blocks, then push-blocks Blackheart away",
+    "why": [
+     "In guard, LP+HP within 20 frames of a blocked hit is a push block (dash_cancel_ck, act_guard_back).",
+     "The push alone is even: nothing of Ryu's lands on Blackheart after it (measured with Magneto against Ryu)."
+    ],
+    "ev": {
+     "k": "blk",
+     "at": 1,
+     "from": 1,
+     "crouch": true,
+     "by": "att",
+     "pb": true,
+     "why": "Ryu is ahead, but Blackheart is about 217–255 units away: nothing of Ryu's reaches him before he is free, and a walk-up throw comes long after (measured with Magneto against Ryu)."
+    },
+    "basis": "data",
+    "uses": [
+     "s.HK reaches the crouching guard: true"
+    ]
+   },
+   {
+    "a": "slp",
+    "d": "pb",
+    "tr": false,
+    "side": "N",
+    "short": "push",
+    "title": "Blocks, then push-blocks Blackheart away",
+    "why": [
+     "In guard, LP+HP within 20 frames of a blocked hit is a push block (dash_cancel_ck, act_guard_back).",
+     "The push alone is even: nothing of Ryu's lands on Blackheart after it (measured with Magneto against Ryu)."
+    ],
+    "ev": {
+     "k": "blk",
+     "at": 1,
+     "from": 1,
+     "crouch": true,
+     "by": "att",
+     "pb": true
+    },
+    "basis": "data",
+    "uses": [
+     "s.LP reaches the crouching guard: true"
+    ]
+   },
+   {
+    "a": "tjx",
+    "d": "pb",
+    "tr": false,
+    "side": "N",
+    "short": "whiffs",
+    "title": "The j.LK can't reach behind Blackheart",
+    "why": [
+     "Blackheart lands behind Ryu: back is now the other way.",
+     "Past Ryu, Blackheart's j.LK box starts 38 dots ahead and runs away from him: nothing of Ryu's reaches it."
+    ],
+    "ev": {
+     "k": "none"
+    },
+    "basis": "data",
+    "uses": [
+     "j.LK guard: overhead",
+     "j.LK touches Ryu from up to -6 dots behind: inside the 14-dot dead zone"
+    ]
+   },
+   {
+    "a": "thr4",
+    "d": "pb",
+    "tr": false,
+    "side": "N",
+    "short": "tech",
+    "title": "Thrown, but the mash breaks it",
+    "why": [
+     "Nothing was blocked, so LP+HP isn't a push block: in a crouch the game checks normals before the dash (act_crouching), so it is Ryu's cr.HP, pressed on frame 3 (frame 1's press is lost in the get-up; measured with Ryu) and active on 12.",
+     "Ryu can't be thrown during the get-up nor before nml_catch_ng_timer is 0. It reaches 0 on frame 4 in Ryu's own move, and which side moves first swaps every frame (pl_list_set, game_timer0 & 1): a throw on frame 4 grabs only when Ryu's side moved first, and the setup makes it so (measured).",
+     "A fighter starting an attack can be thrown, but ↙ holds back, so an HP pressed in the 4 frames after the throw's freeze breaks it (pl_catch_escape: ← or → with HP or HK). Grabbed on 4, apart on 27 (measured with Ryu)."
+    ],
+    "ev": {
+     "k": "tech",
+     "at": 27,
+     "grab": 4
+    },
+    "basis": "data",
+    "uses": [
+     "cr.HP active on 12",
+     "the throw-reach box meets Ryu's crouching catch boxes from 64: true"
+    ]
+   },
+   {
+    "a": "bait",
+    "d": "pb",
+    "tr": false,
+    "side": "N",
+    "short": "block",
+    "title": "Blackheart blocks the cr.HP, pushed out of reach",
+    "why": [
+     "Nothing was blocked, so LP+HP isn't a push block: in a crouch the game checks normals before the dash (act_crouching), so it is Ryu's cr.HP, pressed on frame 3 (frame 1's press is lost in the get-up; measured with Ryu) and active on 12.",
+     "Blocked it leaves Ryu -7, but the block pushes Blackheart away and nothing of his reaches before Ryu recovers."
+    ],
+    "ev": {
+     "k": "none",
+     "why": "Blackheart is ahead, but the push leaves him about 285 units away: nothing of his reaches (measured with Magneto against Ryu)."
+    },
+    "basis": "inferred",
+    "uses": [
+     "cr.HP on block: -7",
+     "Blackheart's punish doesn't reach after the cr.HP's pushback (measured with Ryu's cr.HP: about 285 units)"
+    ]
+   },
+   {
+    "a": "psy",
+    "d": "pb",
+    "tr": false,
+    "side": "N",
+    "short": "push",
+    "title": "Blocks; the push block moves Psylocke",
+    "why": [
+     "A push block moves the fighter whose attack was blocked (dm_at_w)."
+    ],
+    "ev": {
+     "k": "blk",
+     "at": 2,
+     "from": 2,
+     "crouch": true,
+     "by": "psy",
+     "pb": true,
+     "why": "Blackheart is ahead, but Ryu is crouch-guarding: his lows are blocked and no overhead of his is fast enough (measured with Magneto against Ryu)."
+    },
+    "basis": "data",
+    "uses": [
+     "the Psy-Blade reaches the crouching guard's height: true"
+    ]
+   },
+   {
+    "a": "dashpsy",
+    "d": "pb",
+    "tr": false,
+    "side": "M",
+    "short": "hit",
+    "title": "The cross-up: ↙ points at the attacker",
+    "why": [
+     "Ryu turns to face Blackheart as the get-up ends, and the stick is read from the new facing (pl_guard_req_ck takes back from the opposing point, wherever it is): a held ↗ is now up-back and a held ↘ is now ↙ (measured with Ryu).",
+     "An assist's attack counts for proximity guard like the point's own."
+    ],
+    "ev": {
+     "k": "hitR",
+     "at": 2,
+     "how": "cr",
+     "by": "psy"
+    },
+    "basis": "inferred",
+    "uses": [
+     "the dash and jump over put the attacker behind on frame 1"
+    ]
+   },
+   {
+    "a": "late",
+    "d": "pb",
+    "tr": false,
+    "side": "M",
+    "short": "hit",
+    "title": "The cr.LK hits the cr.HP's start-up",
+    "why": [
+     "Nothing was blocked, so LP+HP isn't a push block: in a crouch the game checks normals before the dash (act_crouching), so it is Ryu's cr.HP, pressed on frame 3 (frame 1's press is lost in the get-up; measured with Ryu) and active on 12.",
+     "An attack's start-up is no guard."
+    ],
+    "ev": {
+     "k": "hitR",
+     "at": 9,
+     "how": "cr",
+     "by": "att"
+    },
+    "basis": "data",
+    "uses": [
+     "cr.HP active on 12; the cr.LK on 9, reaching the crouch: true",
+     "the cr.LK first reaches the cr.HP's hurt boxes on frame 9 of 9-12"
+    ]
+   },
+   {
+    "a": "thr1",
+    "d": "pb",
+    "tr": false,
+    "side": "R",
+    "short": "cr.HP",
+    "title": "The s.HP passes over; the cr.HP hits",
+    "why": [
+     "Nothing was blocked, so LP+HP isn't a push block: in a crouch the game checks normals before the dash (act_crouching), so it is Ryu's cr.HP, pressed on frame 3 (frame 1's press is lost in the get-up; measured with Ryu) and active on 12."
+    ],
+    "ev": {
+     "k": "hitM",
+     "at": 12,
+     "by": "chp"
+    },
+    "basis": "inferred",
+    "uses": [
+     "the s.HP's start-up makes Ryu crouch-guard first, and the press after the guard is the cr.HP (measured with Ryu)",
+     "cr.HP active on 12; the s.HP on 17, reaching the crouch: false",
+     "the s.HP first reaches the cr.HP's hurt boxes on frame none of 17-12",
+     "Blackheart free after the s.HP on 63",
+     "cr.HP reaches Blackheart at 64: true"
+    ]
+   },
+   {
+    "a": "meaty",
+    "d": "srk",
+    "tr": false,
+    "side": "M",
+    "short": "hit",
+    "title": "No reversal: the low hits",
+    "why": [
+     "In the original game a special pressed during the get-up is refused (sp_ok_ck, N_GET_UP) and the earliest one starts on frame 2: Ryu stands up holding the motion's last direction, not guarding."
+    ],
+    "ev": {
+     "k": "hitR",
+     "at": 1,
+     "how": "cr",
+     "by": "att"
+    },
+    "basis": "data",
+    "uses": [
+     "cr.LK reaches the crouch: true"
+    ]
+   },
+   {
+    "a": "shk",
+    "d": "srk",
+    "tr": false,
+    "side": "M",
+    "short": "hit",
+    "title": "No reversal: the s.HK hits",
+    "why": [
+     "In the original game a special pressed during the get-up is refused (sp_ok_ck, N_GET_UP) and the earliest one starts on frame 2: Ryu stands up holding the motion's last direction, not guarding."
+    ],
+    "ev": {
+     "k": "hitR",
+     "at": 1,
+     "how": "cr",
+     "by": "att"
+    },
+    "basis": "data",
+    "uses": [
+     "s.HK reaches the crouch: true; its first picture: true"
+    ]
+   },
+   {
+    "a": "slp",
+    "d": "srk",
+    "tr": false,
+    "side": "M",
+    "short": "hit",
+    "title": "No reversal: the s.LP hits",
+    "why": [
+     "In the original game a special pressed during the get-up is refused (sp_ok_ck, N_GET_UP) and the earliest one starts on frame 2: Ryu stands up holding the motion's last direction, not guarding."
+    ],
+    "ev": {
+     "k": "hitR",
+     "at": 1,
+     "how": "cr",
+     "by": "att"
+    },
+    "basis": "data",
+    "uses": [
+     "s.LP reaches the crouch: true; its first picture: true"
+    ]
+   },
+   {
+    "a": "tjx",
+    "d": "srk",
+    "tr": false,
+    "side": "N",
+    "short": "whiffs",
+    "title": "No reversal; the j.LK can't reach behind Blackheart",
+    "why": [
+     "In the original game a special pressed during the get-up is refused (sp_ok_ck, N_GET_UP) and the earliest one starts on frame 2: Ryu stands up holding the motion's last direction, not guarding.",
+     "Past Ryu, the j.LK box runs away from him: it touches only from -6 dots behind, inside the 14-dot dead zone."
+    ],
+    "ev": {
+     "k": "none"
+    },
+    "basis": "data",
+    "uses": [
+     "j.LK guard: overhead",
+     "j.LK touches the turned crouch from up to -6 dots behind"
+    ]
+   },
+   {
+    "a": "thr4",
+    "d": "srk",
+    "tr": false,
+    "side": "M",
+    "short": "thrown",
+    "title": "No reversal: thrown on frame 4",
+    "why": [
+     "In the original game a special pressed during the get-up is refused (sp_ok_ck, N_GET_UP) and the earliest one starts on frame 2: Ryu stands up holding the motion's last direction, not guarding.",
+     "Ryu can't be thrown during the get-up nor before nml_catch_ng_timer is 0. It reaches 0 on frame 4 in Ryu's own move, and which side moves first swaps every frame (pl_list_set, game_timer0 & 1): a throw on frame 4 grabs only when Ryu's side moved first, and the setup makes it so (measured)."
+    ],
+    "ev": {
+     "k": "thrR",
+     "at": 4
+    },
+    "basis": "data",
+    "uses": [
+     "the throw-reach box meets Ryu's crouching catch boxes from 64: true"
+    ]
+   },
+   {
+    "a": "bait",
+    "d": "srk",
+    "tr": false,
+    "side": "N",
+    "short": "—",
+    "title": "Nothing happens",
+    "why": [
+     "In the original game a special pressed during the get-up is refused (sp_ok_ck, N_GET_UP) and the earliest one starts on frame 2: Ryu stands up holding the motion's last direction, not guarding."
+    ],
+    "ev": {
+     "k": "none"
+    },
+    "basis": "rule",
+    "uses": []
+   },
+   {
+    "a": "psy",
+    "d": "srk",
+    "tr": false,
+    "side": "M",
+    "short": "hit",
+    "title": "No reversal: the blade hits",
+    "why": [
+     "In the original game a special pressed during the get-up is refused (sp_ok_ck, N_GET_UP) and the earliest one starts on frame 2: Ryu stands up holding the motion's last direction, not guarding.",
+     "An assist's attack counts for proximity guard like the point's own."
+    ],
+    "ev": {
+     "k": "hitR",
+     "at": 2,
+     "how": "cr",
+     "by": "psy"
+    },
+    "basis": "data",
+    "uses": [
+     "the blade reaches the crouch: true"
+    ]
+   },
+   {
+    "a": "dashpsy",
+    "d": "srk",
+    "tr": false,
+    "side": "N",
+    "short": "block",
+    "title": "No reversal; ↘ is now a crouching guard",
+    "why": [
+     "In the original game a special pressed during the get-up is refused (sp_ok_ck, N_GET_UP) and the earliest one starts on frame 2: Ryu stands up holding the motion's last direction, not guarding.",
+     "Ryu turns to face Blackheart as the get-up ends, and the stick is read from the new facing (pl_guard_req_ck takes back from the opposing point, wherever it is): a held ↗ is now up-back and a held ↘ is now ↙ (measured with Ryu).",
+     "An assist's attack counts for proximity guard like the point's own.",
+     "A mid is blocked standing or crouching."
+    ],
+    "ev": {
+     "k": "blk",
+     "at": 2,
+     "from": 2,
+     "crouch": true,
+     "by": "psy",
+     "why": "Blackheart is ahead, but nothing he has reaches Ryu in time (measured with Magneto against Ryu)."
+    },
+    "basis": "inferred",
+    "uses": [
+     "the dash and jump over put the attacker behind on frame 1"
+    ]
+   },
+   {
+    "a": "late",
+    "d": "srk",
+    "tr": false,
+    "side": "M",
+    "short": "hit",
+    "title": "No reversal: the low hits",
+    "why": [
+     "In the original game a special pressed during the get-up is refused (sp_ok_ck, N_GET_UP) and the earliest one starts on frame 2: Ryu stands up holding the motion's last direction, not guarding."
+    ],
+    "ev": {
+     "k": "hitR",
+     "at": 9,
+     "how": "cr",
+     "by": "att"
+    },
+    "basis": "data",
+    "uses": [
+     "cr.LK reaches the crouch: true"
+    ]
+   },
+   {
+    "a": "thr1",
+    "d": "srk",
+    "tr": false,
+    "side": "M",
+    "short": "hit",
+    "title": "No reversal; the normal misses the crouch; his fiends come down on Ryu",
+    "why": [
+     "In the original game a special pressed during the get-up is refused (sp_ok_ck, N_GET_UP) and the earliest one starts on frame 2: Ryu stands up holding the motion's last direction, not guarding.",
+     "The s.HP's five fiends fly out, sway, then dive at Ryu wherever he is: they hit on frame 46, with no guard up (measured)."
+    ],
+    "ev": {
+     "k": "hitR",
+     "at": 46,
+     "how": "hi",
+     "by": "att"
+    },
+    "basis": "measured",
+    "uses": [
+     "s.HP reaches the crouch: false",
+     "Blackheart's s.HP fiends reach Ryu on frame 46 (measured)"
+    ]
+   },
+   {
+    "a": "meaty",
+    "d": "mash",
+    "tr": false,
+    "side": "M",
+    "short": "hit",
+    "title": "The attack is active first",
+    "why": [
+     "Normals are not held over from the get-up, so the jab has to be pressed on frame 1 itself; a mash does that.",
+     "It is active on frame 5."
+    ],
+    "ev": {
+     "k": "hitR",
+     "at": 1,
+     "how": "cr",
+     "by": "att"
+    },
+    "basis": "data",
+    "uses": [
+     "cr.LP pressed on frame 2 (the mash presses on even frames), active on 5",
+     "cr.LK reaches the crouch: true"
+    ]
+   },
+   {
+    "a": "shk",
+    "d": "mash",
+    "tr": false,
+    "side": "M",
+    "short": "hit",
+    "title": "The attack is active first",
+    "why": [
+     "Normals are not held over from the get-up, so the jab has to be pressed on frame 1 itself; a mash does that.",
+     "It is active on frame 5."
+    ],
+    "ev": {
+     "k": "hitR",
+     "at": 1,
+     "how": "cr",
+     "by": "att"
+    },
+    "basis": "data",
+    "uses": [
+     "cr.LP pressed on frame 2 (the mash presses on even frames), active on 5",
+     "s.HK reaches the crouch: true"
+    ]
+   },
+   {
+    "a": "slp",
+    "d": "mash",
+    "tr": false,
+    "side": "M",
+    "short": "hit",
+    "title": "The attack is active first",
+    "why": [
+     "Normals are not held over from the get-up, so the jab has to be pressed on frame 1 itself; a mash does that.",
+     "It is active on frame 5."
+    ],
+    "ev": {
+     "k": "hitR",
+     "at": 1,
+     "how": "cr",
+     "by": "att"
+    },
+    "basis": "data",
+    "uses": [
+     "cr.LP pressed on frame 2 (the mash presses on even frames), active on 5",
+     "s.LP reaches the crouch: true"
+    ]
+   },
+   {
+    "a": "tjx",
+    "d": "mash",
+    "tr": false,
+    "side": "N",
+    "short": "whiffs",
+    "title": "Nothing connects: Blackheart passes high over Ryu",
+    "why": [
+     "Blackheart's j.LK can't reach behind Ryu, and Ryu's jabs doesn't reach him either (measured: no contact to frame 70)."
+    ],
+    "ev": {
+     "k": "none"
+    },
+    "basis": "measured",
+    "uses": [
+     "cr.LP pressed on frame 2 (the mash presses on even frames), active on 5",
+     "Ryu's jab against Blackheart's cross-up: no contact (measured)"
+    ]
+   },
+   {
+    "a": "thr4",
+    "d": "mash",
+    "tr": false,
+    "side": "M",
+    "short": "thrown",
+    "title": "Thrown as the jab comes out",
+    "why": [
+     "Ryu can't be thrown during the get-up nor before nml_catch_ng_timer is 0. It reaches 0 on frame 4 in Ryu's own move, and which side moves first swaps every frame (pl_list_set, game_timer0 & 1): a throw on frame 4 grabs only when Ryu's side moved first, and the setup makes it so (measured).",
+     "Throws are settled before the frame's hit check (play_move), so a throw beats an attack that becomes active that frame."
+    ],
+    "ev": {
+     "k": "thrR",
+     "at": 4
+    },
+    "basis": "data",
+    "uses": [
+     "cr.LP pressed on frame 2 (the mash presses on even frames), active on 5"
+    ]
+   },
+   {
+    "a": "bait",
+    "d": "mash",
+    "tr": false,
+    "side": "M",
+    "short": "punished",
+    "title": "The jabs are blocked; Blackheart punishes the crouching jabber",
+    "why": [
+     "Blackheart blocks the jab and is free before Ryu stops jabbing. Ryu crouches as he jabs, so the follow-up is the quickest normal that reaches a crouch (Magneto against Ryu: free on 26, his cr.LP reaches the crouching Ryu from 222 units and hits on 30 with no dash; the s.LP blast passes over a crouch; measured by the runner's s.punish)."
+    ],
+    "ev": {
+     "k": "punish",
+     "at": 30,
+     "blocked": 5
+    },
+    "basis": "inferred",
+    "uses": [
+     "cr.LP pressed on frame 2 (the mash presses on even frames), active on 5",
+     "cr.LP reaches the baiting Blackheart (about 71.5 dots away on frame 5): true",
+     "Blackheart is free while Ryu still jabs, and something of his reaches the crouching jabber (measured with Magneto against Ryu)"
+    ]
+   },
+   {
+    "a": "psy",
+    "d": "mash",
+    "tr": false,
+    "side": "M",
+    "short": "hit",
+    "title": "The blade is active first",
+    "why": [
+     "An assist's attack counts for proximity guard like the point's own."
+    ],
+    "ev": {
+     "k": "hitR",
+     "at": 2,
+     "how": "cr",
+     "by": "psy"
+    },
+    "basis": "data",
+    "uses": [
+     "cr.LP pressed on frame 2 (the mash presses on even frames), active on 5",
+     "the blade reaches the crouch: true"
+    ]
+   },
+   {
+    "a": "dashpsy",
+    "d": "mash",
+    "tr": false,
+    "side": "M",
+    "short": "hit",
+    "title": "The blade is active first",
+    "why": [
+     "An assist's attack counts for proximity guard like the point's own."
+    ],
+    "ev": {
+     "k": "hitR",
+     "at": 2,
+     "how": "cr",
+     "by": "psy"
+    },
+    "basis": "data",
+    "uses": [
+     "cr.LP pressed on frame 2 (the mash presses on even frames), active on 5",
+     "the blade reaches the crouch: true"
+    ]
+   },
+   {
+    "a": "late",
+    "d": "mash",
+    "tr": false,
+    "side": "R",
+    "short": "jab",
+    "title": "The jab hits first",
+    "why": [
+     "The jab is active on 5 and reaches Blackheart on 5, the attack on 9."
+    ],
+    "ev": {
+     "k": "hitM",
+     "at": 5,
+     "by": "jab"
+    },
+    "basis": "data",
+    "uses": [
+     "cr.LP pressed on frame 2 (the mash presses on even frames), active on 5",
+     "cr.LK reaches the crouch: true",
+     "cr.LP reaches Blackheart at 74: first on frame 5 (the attack active on 9)"
+    ]
+   },
+   {
+    "a": "thr1",
+    "d": "mash",
+    "tr": false,
+    "side": "R",
+    "short": "jab",
+    "title": "Under the s.HP, the jab hits",
+    "why": [
+     "The s.HP passes over the crouching Ryu."
+    ],
+    "ev": {
+     "k": "hitM",
+     "at": 5,
+     "by": "jab"
+    },
+    "basis": "data",
+    "uses": [
+     "cr.LP pressed on frame 2 (the mash presses on even frames), active on 5",
+     "s.HP reaches the crouch: false",
+     "cr.LP reaches Blackheart at 64: true"
+    ]
+   },
+   {
+    "a": "meaty",
+    "d": "roll",
+    "tr": false,
+    "side": "N",
+    "short": "n/a",
+    "title": "After a sweep he rolls as he lands: no setup is ready",
+    "why": [
+     "Ryu can roll after a sweep: ← ↙ ↓ + a button during the knockdown, and he rolls forward (42 frames) as he lands, with no lying state (the sweep's reaction sets ukemi_flag, as a throw does; measured after Ken's and Magneto's sweeps on Ryu). The attacker is still recovering from his sweep then, so no setup here can be ready for it.",
+     "These cells assume the all-pairs knockdown, the attacker's sweep (the launcher, held down, for Hulk, Spiral and Blackheart). The explorer's Magneto vs Ryu knocks down with the air-combo slam instead, which gives no roll."
+    ],
+    "ev": {
+     "k": "none"
+    },
+    "basis": "data",
+    "uses": [
+     "he rolls as he lands from the sweep, before the attacker has recovered from it"
+    ]
+   },
+   {
+    "a": "shk",
+    "d": "roll",
+    "tr": false,
+    "side": "N",
+    "short": "n/a",
+    "title": "After a sweep he rolls as he lands: no setup is ready",
+    "why": [
+     "Ryu can roll after a sweep: ← ↙ ↓ + a button during the knockdown, and he rolls forward (42 frames) as he lands, with no lying state (the sweep's reaction sets ukemi_flag, as a throw does; measured after Ken's and Magneto's sweeps on Ryu). The attacker is still recovering from his sweep then, so no setup here can be ready for it.",
+     "These cells assume the all-pairs knockdown, the attacker's sweep (the launcher, held down, for Hulk, Spiral and Blackheart). The explorer's Magneto vs Ryu knocks down with the air-combo slam instead, which gives no roll."
+    ],
+    "ev": {
+     "k": "none"
+    },
+    "basis": "data",
+    "uses": [
+     "he rolls as he lands from the sweep, before the attacker has recovered from it"
+    ]
+   },
+   {
+    "a": "slp",
+    "d": "roll",
+    "tr": false,
+    "side": "N",
+    "short": "n/a",
+    "title": "After a sweep he rolls as he lands: no setup is ready",
+    "why": [
+     "Ryu can roll after a sweep: ← ↙ ↓ + a button during the knockdown, and he rolls forward (42 frames) as he lands, with no lying state (the sweep's reaction sets ukemi_flag, as a throw does; measured after Ken's and Magneto's sweeps on Ryu). The attacker is still recovering from his sweep then, so no setup here can be ready for it.",
+     "These cells assume the all-pairs knockdown, the attacker's sweep (the launcher, held down, for Hulk, Spiral and Blackheart). The explorer's Magneto vs Ryu knocks down with the air-combo slam instead, which gives no roll."
+    ],
+    "ev": {
+     "k": "none"
+    },
+    "basis": "data",
+    "uses": [
+     "he rolls as he lands from the sweep, before the attacker has recovered from it"
+    ]
+   },
+   {
+    "a": "tjx",
+    "d": "roll",
+    "tr": false,
+    "side": "N",
+    "short": "n/a",
+    "title": "After a sweep he rolls as he lands: no setup is ready",
+    "why": [
+     "Ryu can roll after a sweep: ← ↙ ↓ + a button during the knockdown, and he rolls forward (42 frames) as he lands, with no lying state (the sweep's reaction sets ukemi_flag, as a throw does; measured after Ken's and Magneto's sweeps on Ryu). The attacker is still recovering from his sweep then, so no setup here can be ready for it.",
+     "These cells assume the all-pairs knockdown, the attacker's sweep (the launcher, held down, for Hulk, Spiral and Blackheart). The explorer's Magneto vs Ryu knocks down with the air-combo slam instead, which gives no roll."
+    ],
+    "ev": {
+     "k": "none"
+    },
+    "basis": "data",
+    "uses": [
+     "he rolls as he lands from the sweep, before the attacker has recovered from it"
+    ]
+   },
+   {
+    "a": "thr4",
+    "d": "roll",
+    "tr": false,
+    "side": "N",
+    "short": "n/a",
+    "title": "After a sweep he rolls as he lands: no setup is ready",
+    "why": [
+     "Ryu can roll after a sweep: ← ↙ ↓ + a button during the knockdown, and he rolls forward (42 frames) as he lands, with no lying state (the sweep's reaction sets ukemi_flag, as a throw does; measured after Ken's and Magneto's sweeps on Ryu). The attacker is still recovering from his sweep then, so no setup here can be ready for it.",
+     "These cells assume the all-pairs knockdown, the attacker's sweep (the launcher, held down, for Hulk, Spiral and Blackheart). The explorer's Magneto vs Ryu knocks down with the air-combo slam instead, which gives no roll."
+    ],
+    "ev": {
+     "k": "none"
+    },
+    "basis": "data",
+    "uses": [
+     "he rolls as he lands from the sweep, before the attacker has recovered from it"
+    ]
+   },
+   {
+    "a": "bait",
+    "d": "roll",
+    "tr": false,
+    "side": "N",
+    "short": "n/a",
+    "title": "After a sweep he rolls as he lands: no setup is ready",
+    "why": [
+     "Ryu can roll after a sweep: ← ↙ ↓ + a button during the knockdown, and he rolls forward (42 frames) as he lands, with no lying state (the sweep's reaction sets ukemi_flag, as a throw does; measured after Ken's and Magneto's sweeps on Ryu). The attacker is still recovering from his sweep then, so no setup here can be ready for it.",
+     "These cells assume the all-pairs knockdown, the attacker's sweep (the launcher, held down, for Hulk, Spiral and Blackheart). The explorer's Magneto vs Ryu knocks down with the air-combo slam instead, which gives no roll."
+    ],
+    "ev": {
+     "k": "none"
+    },
+    "basis": "data",
+    "uses": [
+     "he rolls as he lands from the sweep, before the attacker has recovered from it"
+    ]
+   },
+   {
+    "a": "psy",
+    "d": "roll",
+    "tr": false,
+    "side": "N",
+    "short": "n/a",
+    "title": "After a sweep he rolls as he lands: no setup is ready",
+    "why": [
+     "Ryu can roll after a sweep: ← ↙ ↓ + a button during the knockdown, and he rolls forward (42 frames) as he lands, with no lying state (the sweep's reaction sets ukemi_flag, as a throw does; measured after Ken's and Magneto's sweeps on Ryu). The attacker is still recovering from his sweep then, so no setup here can be ready for it.",
+     "These cells assume the all-pairs knockdown, the attacker's sweep (the launcher, held down, for Hulk, Spiral and Blackheart). The explorer's Magneto vs Ryu knocks down with the air-combo slam instead, which gives no roll."
+    ],
+    "ev": {
+     "k": "none"
+    },
+    "basis": "data",
+    "uses": [
+     "he rolls as he lands from the sweep, before the attacker has recovered from it"
+    ]
+   },
+   {
+    "a": "dashpsy",
+    "d": "roll",
+    "tr": false,
+    "side": "N",
+    "short": "n/a",
+    "title": "After a sweep he rolls as he lands: no setup is ready",
+    "why": [
+     "Ryu can roll after a sweep: ← ↙ ↓ + a button during the knockdown, and he rolls forward (42 frames) as he lands, with no lying state (the sweep's reaction sets ukemi_flag, as a throw does; measured after Ken's and Magneto's sweeps on Ryu). The attacker is still recovering from his sweep then, so no setup here can be ready for it.",
+     "These cells assume the all-pairs knockdown, the attacker's sweep (the launcher, held down, for Hulk, Spiral and Blackheart). The explorer's Magneto vs Ryu knocks down with the air-combo slam instead, which gives no roll."
+    ],
+    "ev": {
+     "k": "none"
+    },
+    "basis": "data",
+    "uses": [
+     "he rolls as he lands from the sweep, before the attacker has recovered from it"
+    ]
+   },
+   {
+    "a": "late",
+    "d": "roll",
+    "tr": false,
+    "side": "N",
+    "short": "n/a",
+    "title": "After a sweep he rolls as he lands: no setup is ready",
+    "why": [
+     "Ryu can roll after a sweep: ← ↙ ↓ + a button during the knockdown, and he rolls forward (42 frames) as he lands, with no lying state (the sweep's reaction sets ukemi_flag, as a throw does; measured after Ken's and Magneto's sweeps on Ryu). The attacker is still recovering from his sweep then, so no setup here can be ready for it.",
+     "These cells assume the all-pairs knockdown, the attacker's sweep (the launcher, held down, for Hulk, Spiral and Blackheart). The explorer's Magneto vs Ryu knocks down with the air-combo slam instead, which gives no roll."
+    ],
+    "ev": {
+     "k": "none"
+    },
+    "basis": "data",
+    "uses": [
+     "he rolls as he lands from the sweep, before the attacker has recovered from it"
+    ]
+   },
+   {
+    "a": "thr1",
+    "d": "roll",
+    "tr": false,
+    "side": "N",
+    "short": "n/a",
+    "title": "After a sweep he rolls as he lands: no setup is ready",
+    "why": [
+     "Ryu can roll after a sweep: ← ↙ ↓ + a button during the knockdown, and he rolls forward (42 frames) as he lands, with no lying state (the sweep's reaction sets ukemi_flag, as a throw does; measured after Ken's and Magneto's sweeps on Ryu). The attacker is still recovering from his sweep then, so no setup here can be ready for it.",
+     "These cells assume the all-pairs knockdown, the attacker's sweep (the launcher, held down, for Hulk, Spiral and Blackheart). The explorer's Magneto vs Ryu knocks down with the air-combo slam instead, which gives no roll."
+    ],
+    "ev": {
+     "k": "none"
+    },
+    "basis": "data",
+    "uses": [
+     "he rolls as he lands from the sweep, before the attacker has recovered from it"
+    ]
+   },
+   {
+    "a": "meaty",
+    "d": "srk",
+    "tr": true,
+    "side": "R",
+    "short": "reversal",
+    "title": "Shoryuken (L) goes through and hits",
+    "why": [
+     "True Reversals keeps the press from the get-up's last 10 frames and starts the special on frame 1.",
+     "No hurt box on frames 1–13; active on 4."
+    ],
+    "ev": {
+     "k": "hitM",
+     "at": 4,
+     "by": "rev"
+    },
+    "basis": "data",
+    "uses": [
+     "Shoryuken (L): starts on frame 1, active on 4, no hurt or throw box on 1–13, 40 frames",
+     "the attack first reaches Shoryuken (L)'s hurt boxes on frame none of 1-3",
+     "Shoryuken (L) reaches Blackheart at 74: true"
+    ]
+   },
+   {
+    "a": "shk",
+    "d": "srk",
+    "tr": true,
+    "side": "R",
+    "short": "reversal",
+    "title": "Shoryuken (L) goes through and hits on frame 8",
+    "why": [
+     "True Reversals keeps the press from the get-up's last 10 frames and starts the special on frame 1.",
+     "No hurt box on frames 1–13; active on 4.",
+     "Its first active boxes miss Blackheart's body in his s.HK; it hits on frame 8 (measured)."
+    ],
+    "ev": {
+     "k": "hitM",
+     "at": 8,
+     "by": "rev"
+    },
+    "basis": "measured",
+    "uses": [
+     "Shoryuken (L): starts on frame 1, active on 4, no hurt or throw box on 1–13, 40 frames",
+     "the attack first reaches Shoryuken (L)'s hurt boxes on frame 14 of 1-14",
+     "Shoryuken (L) reaches Blackheart at 74: true",
+     "Shoryuken (L) meets Blackheart's s.HK on frame 8 (measured)"
+    ]
+   },
+   {
+    "a": "slp",
+    "d": "srk",
+    "tr": true,
+    "side": "R",
+    "short": "reversal",
+    "title": "Shoryuken (L) goes through and hits",
+    "why": [
+     "True Reversals keeps the press from the get-up's last 10 frames and starts the special on frame 1.",
+     "No hurt box on frames 1–13; active on 4."
+    ],
+    "ev": {
+     "k": "hitM",
+     "at": 4,
+     "by": "rev"
+    },
+    "basis": "data",
+    "uses": [
+     "Shoryuken (L): starts on frame 1, active on 4, no hurt or throw box on 1–13, 40 frames",
+     "the attack first reaches Shoryuken (L)'s hurt boxes on frame none of 1-4",
+     "Shoryuken (L) reaches Blackheart at 74: true"
+    ]
+   },
+   {
+    "a": "tjx",
+    "d": "srk",
+    "tr": true,
+    "side": "N",
+    "short": "whiffs",
+    "title": "Nothing connects: Blackheart passes high over Ryu",
+    "why": [
+     "Blackheart's j.LK can't reach behind Ryu, and Ryu's Shoryuken (L) doesn't reach him either (measured: no contact to frame 70)."
+    ],
+    "ev": {
+     "k": "none"
+    },
+    "basis": "measured",
+    "uses": [
+     "Shoryuken (L): starts on frame 1, active on 4, no hurt or throw box on 1–13, 40 frames",
+     "Shoryuken (L) reaches Blackheart in the air",
+     "Ryu's Shoryuken (L) against Blackheart's cross-up: no contact (measured)"
+    ]
+   },
+   {
+    "a": "thr4",
+    "d": "srk",
+    "tr": true,
+    "side": "R",
+    "short": "reversal",
+    "title": "Shoryuken (L) can't be thrown",
+    "why": [
+     "True Reversals keeps the press from the get-up's last 10 frames and starts the special on frame 1.",
+     "Ryu can't be thrown during the get-up nor before nml_catch_ng_timer is 0. It reaches 0 on frame 4 in Ryu's own move, and which side moves first swaps every frame (pl_list_set, game_timer0 & 1): a throw on frame 4 grabs only when Ryu's side moved first, and the setup makes it so (measured)."
+    ],
+    "ev": {
+     "k": "hitM",
+     "at": 4,
+     "by": "rev"
+    },
+    "basis": "data",
+    "uses": [
+     "Shoryuken (L): starts on frame 1, active on 4, no hurt or throw box on 1–13, 40 frames",
+     "no hurt or throw box through frame 13; a catch box on frame 4: false"
+    ]
+   },
+   {
+    "a": "bait",
+    "d": "srk",
+    "tr": true,
+    "side": "M",
+    "short": "punished",
+    "title": "Blocked: Ryu -18",
+    "why": [
+     "True Reversals keeps the press from the get-up's last 10 frames and starts the special on frame 1.",
+     "The block pushes Blackheart away (about 220 units after Ryu's Shoryuken: measured), so he walks in, then his cr.LP."
+    ],
+    "ev": {
+     "k": "punish",
+     "at": 36,
+     "blocked": 4
+    },
+    "basis": "inferred",
+    "uses": [
+     "Shoryuken (L): starts on frame 1, active on 4, no hurt or throw box on 1–13, 40 frames",
+     "Shoryuken (L) reaches 120 dots; the baiting Blackheart is about 72 dots away on frame 4",
+     "Shoryuken (L) blocked: -18 (18 frames of guard stun assumed)",
+     "Blackheart's fastest normal: cr.LP, 3 frames, against a lead of 18",
+     "the cr.LP reaches Ryu after the pushback"
+    ]
+   },
+   {
+    "a": "psy",
+    "d": "srk",
+    "tr": true,
+    "side": "R",
+    "short": "trade",
+    "title": "Hits Psylocke; Blackheart answers from afar",
+    "why": [
+     "True Reversals keeps the press from the get-up's last 10 frames and starts the special on frame 1.",
+     "The point is free while Psylocke attacks, but far away.",
+     "Measured with Magneto against Ryu: Psylocke takes 23; Magneto's s.LP blast hits Ryu on frame 42 (4 damage). A trade the defender wins."
+    ],
+    "ev": {
+     "k": "hitPsy",
+     "at": 4,
+     "then": 36,
+     "why": "A trade in Ryu's favour: Psylocke loses far more than Ryu (measured with Magneto against Ryu: 23 against 4)."
+    },
+    "basis": "inferred",
+    "uses": [
+     "Shoryuken (L): starts on frame 1, active on 4, no hurt or throw box on 1–13, 40 frames",
+     "Shoryuken (L) reaches Psylocke",
+     "Blackheart answers from afar with something that reaches (Magneto's s.LP blast, measured against Ryu), and Shoryuken (L) on Psylocke outdamages it"
+    ]
+   },
+   {
+    "a": "dashpsy",
+    "d": "srk",
+    "tr": true,
+    "side": "R",
+    "short": "reversal",
+    "title": "Shoryuken (L) turns toward Blackheart and hits him coming down",
+    "why": [
+     "True Reversals keeps the press from the get-up's last 10 frames and starts the special on frame 1.",
+     "Ryu turns to face Blackheart as the get-up ends, and the stick is read from the new facing (pl_guard_req_ck takes back from the opposing point, wherever it is): a held ↗ is now up-back and a held ↘ is now ↙ (measured with Ryu).",
+     "Ryu faces Blackheart, in the air behind, so Shoryuken (L) goes toward him; it hits on frame 9 (measured with Ryu)."
+    ],
+    "ev": {
+     "k": "hitM",
+     "at": 9,
+     "by": "rev",
+     "air": true
+    },
+    "basis": "data",
+    "uses": [
+     "Shoryuken (L): starts on frame 1, active on 4, no hurt or throw box on 1–13, 40 frames"
+    ]
+   },
+   {
+    "a": "late",
+    "d": "srk",
+    "tr": true,
+    "side": "R",
+    "short": "reversal",
+    "title": "Shoryuken (L) goes through and hits",
+    "why": [
+     "True Reversals keeps the press from the get-up's last 10 frames and starts the special on frame 1.",
+     "No hurt box on frames 1–13; active on 4."
+    ],
+    "ev": {
+     "k": "hitM",
+     "at": 4,
+     "by": "rev"
+    },
+    "basis": "data",
+    "uses": [
+     "Shoryuken (L): starts on frame 1, active on 4, no hurt or throw box on 1–13, 40 frames",
+     "the attack first reaches Shoryuken (L)'s hurt boxes on frame none of 9-11",
+     "Shoryuken (L) reaches Blackheart at 74: true"
+    ]
+   },
+   {
+    "a": "thr1",
+    "d": "srk",
+    "tr": true,
+    "side": "R",
+    "short": "reversal",
+    "title": "Shoryuken (L) goes through and hits",
+    "why": [
+     "True Reversals keeps the press from the get-up's last 10 frames and starts the special on frame 1.",
+     "No hurt box on frames 1–13; active on 4."
+    ],
+    "ev": {
+     "k": "hitM",
+     "at": 4,
+     "by": "rev"
+    },
+    "basis": "data",
+    "uses": [
+     "Shoryuken (L): starts on frame 1, active on 4, no hurt or throw box on 1–13, 40 frames",
+     "the attack first reaches Shoryuken (L)'s hurt boxes on frame 17 of 17-18",
+     "Shoryuken (L) reaches Blackheart at 64: true"
+    ]
+   }
+  ],
+  "basis": {
+   "data": 81,
+   "inferred": 19,
+   "rule": 12,
+   "measured": 8
+  }
+ },
+ "asDefender": {
+  "vs": "magneto",
+  "attacker": "magneto",
+  "defender": "blackheart",
+  "pair": {
+   "thrA": 70,
+   "thrReach": 82,
+   "touch": 70,
+   "thrD": 80,
+   "gLow": 83,
+   "gShk": 83,
+   "gSlp": 83,
+   "gOvh": null,
+   "gIoh": 83,
+   "iohLow": 83.46875,
+   "cTop": 76,
+   "ioh": {
+    "s": true,
+    "c": false,
+    "j": true,
+    "cr": false
+   },
+   "ovh": {
+    "s": false,
+    "c": false,
+    "j": false,
+    "cr": false,
+    "ci": false
+   },
+   "low": {
+    "s": true,
+    "c": true,
+    "j": false,
+    "cr": true
+   },
+   "shk": {
+    "s": true,
+    "c": true,
+    "j": true,
+    "cr": true,
+    "ci": true
+   },
+   "slp": {
+    "s": true,
+    "c": false,
+    "j": true,
+    "cr": false,
+    "ci": false
+   },
+   "shp": {
+    "s": true,
+    "c": true,
+    "j": true,
+    "cr": true
+   },
+   "psy": {
+    "c": true,
+    "cr": true,
+    "j": true
+   }
+  },
+  "attacks": [
+   {
+    "id": "meaty",
+    "name": "Meaty cr.LK",
+    "short": "cr.LK"
+   },
+   {
+    "id": "shk",
+    "name": "Meaty s.HK",
+    "short": "s.HK"
+   },
+   {
+    "id": "slp",
+    "name": "Meaty s.LP",
+    "short": "s.LP"
+   },
+   {
+    "id": "tjf",
+    "name": "Tri-jump j.LK, in front",
+    "short": "TJ front"
+   },
+   {
+    "id": "thr4",
+    "name": "Throw on frame 4, the first one",
+    "short": "Throw f4"
+   },
+   {
+    "id": "bait",
+    "name": "Wait and block",
+    "short": "Bait"
+   },
+   {
+    "id": "late",
+    "name": "Mistimed meaty: cr.LK pressed on frame 5",
+    "short": "Late f5",
+    "bad": true
+   },
+   {
+    "id": "thr1",
+    "name": "Throw on frame 1 (comes out as s.HP)",
+    "short": "Throw f1",
+    "bad": true
+   }
+  ],
+  "lacks": [
+   {
+    "id": "ovh",
+    "name": "Meaty overhead: none",
+    "why": "none of Magneto's ground normals is guarded overhead"
+   },
+   {
+    "id": "ioh",
+    "name": "Instant overhead: j.HK on the way up",
+    "why": "j.HK comes out 7 frames into the jump, its hit box 83 dots up: above Blackheart's crouching guard (top 76)"
+   },
+   {
+    "id": "tjx",
+    "name": "Tri-jump j.HK, cross-up",
+    "why": "n/a after a sweep: Magneto is free on frame -21 after his cr.HK against Blackheart (measured), and this setup's first input is on frame -24; the air-combo slam (test_wakeup.py's knockdown) doesn't knock Blackheart down (measured: the combo drops)"
+   },
+   {
+    "id": "psy",
+    "name": "Psylocke α assist alone",
+    "why": "n/a after a sweep: Magneto is free on frame -21 after his cr.HK against Blackheart (measured), and this setup's first input is on frame -26; the air-combo slam (test_wakeup.py's knockdown) doesn't knock Blackheart down (measured: the combo drops)"
+   },
+   {
+    "id": "dashpsy",
+    "name": "Dash, assist, jump over",
+    "why": "n/a after a sweep: Magneto is free on frame -21 after his cr.HK against Blackheart (measured), and this setup's first input is on frame -26; the air-combo slam (test_wakeup.py's knockdown) doesn't knock Blackheart down (measured: the combo drops)"
+   },
+   {
+    "id": "tje",
+    "name": "Empty tri-jump, cr.LK on landing",
+    "why": "Magneto's air dash comes out 10 frames into the super jump at the earliest and lasts 23 frames, skimming 16 dots up, then he falls for 10 more: the earliest empty tri-jump after a knockdown lands on frame 19 (measured)"
+   }
+  ],
+  "defences": [
+   {
+    "id": "sg",
+    "name": "Hold ← (stand guard)",
+    "short": "← guard"
+   },
+   {
+    "id": "cg",
+    "name": "Hold ↙ (crouch guard)",
+    "short": "↙ guard"
+   },
+   {
+    "id": "xg",
+    "name": "Hold → (guard the cross-up)",
+    "short": "→ guard"
+   },
+   {
+    "id": "ub",
+    "name": "Hold ↖ (guard or jump back)",
+    "short": "↖ OS"
+   },
+   {
+    "id": "nj",
+    "name": "Jump straight up",
+    "short": "↑ jump"
+   },
+   {
+    "id": "fj",
+    "name": "Jump forward",
+    "short": "↗ jump"
+   },
+   {
+    "id": "tech",
+    "name": "Hold →, mash HP (tech; else s.HP)",
+    "short": "→+HP"
+   },
+   {
+    "id": "pb",
+    "name": "Hold ↙, press LP+HP (push block)",
+    "short": "↙ PP"
+   },
+   {
+    "id": "srk",
+    "name": "Reversal (none found)",
+    "short": "No rev."
+   },
+   {
+    "id": "mash",
+    "name": "Mash cr.LP",
+    "short": "Mash"
+   },
+   {
+    "id": "roll",
+    "name": "Roll (as he lands from the sweep)",
+    "short": "Roll"
+   }
+  ],
+  "dLacks": [],
+  "cells": [
+   {
+    "a": "meaty",
+    "d": "sg",
+    "tr": false,
+    "side": "M",
+    "short": "hit",
+    "title": "The low hits a standing guard",
+    "why": [
+     "A low (guard type 4) is only blocked crouching (guard_ck)."
+    ],
+    "ev": {
+     "k": "hitR",
+     "at": 1,
+     "how": "lo",
+     "by": "att"
+    },
+    "basis": "data",
+    "uses": [
+     "cr.LK (low) reaches Blackheart's standing guard: true"
+    ]
+   },
+   {
+    "a": "shk",
+    "d": "sg",
+    "tr": false,
+    "side": "N",
+    "short": "block",
+    "title": "Blocked standing: Magneto -9, out of reach",
+    "why": [
+     "A mid is blocked standing or crouching."
+    ],
+    "ev": {
+     "k": "blk",
+     "at": 1,
+     "from": 1,
+     "crouch": false,
+     "by": "att",
+     "why": "Blackheart is ahead, but Magneto is about 217–255 units away: nothing of Blackheart's reaches him before he is free, and a walk-up throw comes long after (measured with Magneto against Ryu)."
+    },
+    "basis": "inferred",
+    "uses": [
+     "s.HK (mid) reaches Blackheart's standing guard: true",
+     "s.HK on block -9",
+     "a punish reaches Magneto after the s.HK's pushback (not modelled; measured with Magneto's s.HK: out of reach)"
+    ]
+   },
+   {
+    "a": "slp",
+    "d": "sg",
+    "tr": false,
+    "side": "M",
+    "short": "blocked, then low",
+    "title": "Blocked standing: +2, then low",
+    "why": [
+     "A mid is blocked standing or crouching.",
+     "Magneto is 2 frames ahead: his cr.LK, a low, is active on frame 21, inside Blackheart's guard stun."
+    ],
+    "ev": {
+     "k": "blk",
+     "at": 1,
+     "from": 1,
+     "crouch": false,
+     "by": "att",
+     "then": 21
+    },
+    "basis": "inferred",
+    "uses": [
+     "s.LP (mid) reaches Blackheart's standing guard: true",
+     "s.LP on block +2",
+     "s.LP blocked: Magneto +2; cr.LK (low, start-up 2) reaches the standing guard",
+     "the low's frame from Magneto's (measured against Ryu): 19 + its start-up"
+    ]
+   },
+   {
+    "a": "tjf",
+    "d": "sg",
+    "tr": false,
+    "side": "M",
+    "short": "blocked, then low",
+    "title": "Blocked high; Magneto lands first and goes low",
+    "why": [
+     "An overhead (guard type 2) is only blocked standing (guard_ck).",
+     "Magneto is free while Blackheart still guards standing: his cr.LK, a low, hits on frame 15."
+    ],
+    "ev": {
+     "k": "blk",
+     "at": 1,
+     "from": 1,
+     "crouch": false,
+     "by": "att",
+     "then": 15
+    },
+    "basis": "inferred",
+    "uses": [
+     "j.↓+LK guard: overhead",
+     "cr.LK (low, start-up 2) reaches Blackheart's standing guard: true",
+     "Magneto is free first by Magneto's margin (the tri-jump's landing), measured only with Magneto against Ryu"
+    ]
+   },
+   {
+    "a": "thr4",
+    "d": "sg",
+    "tr": false,
+    "side": "M",
+    "short": "thrown",
+    "title": "Thrown on frame 4",
+    "why": [
+     "Blackheart can't be thrown during the get-up nor before nml_catch_ng_timer is 0. It reaches 0 on frame 4 in Blackheart's own move, and which side moves first swaps every frame (pl_list_set, game_timer0 & 1): a throw on frame 4 grabs only when Blackheart's side moved first, and the setup makes it so (measured).",
+     "With nothing out Blackheart isn't guarding, and can be thrown (catch_ck refuses only N_GUARD)."
+    ],
+    "ev": {
+     "k": "thrR",
+     "at": 4
+    },
+    "basis": "rule",
+    "uses": []
+   },
+   {
+    "a": "bait",
+    "d": "sg",
+    "tr": false,
+    "side": "N",
+    "short": "—",
+    "title": "Nothing happens",
+    "why": [
+     "Neither side does anything the other can punish."
+    ],
+    "ev": {
+     "k": "none"
+    },
+    "basis": "rule",
+    "uses": []
+   },
+   {
+    "a": "late",
+    "d": "sg",
+    "tr": false,
+    "side": "M",
+    "short": "hit",
+    "title": "The low hits a standing guard",
+    "why": [
+     "A low (guard type 4) is only blocked crouching (guard_ck)."
+    ],
+    "ev": {
+     "k": "hitR",
+     "at": 6,
+     "how": "lo",
+     "by": "att"
+    },
+    "basis": "data",
+    "uses": [
+     "cr.LK (low) reaches Blackheart's standing guard: true"
+    ]
+   },
+   {
+    "a": "thr1",
+    "d": "sg",
+    "tr": false,
+    "side": "N",
+    "short": "block",
+    "title": "No throw yet: s.HP is blocked",
+    "why": [
+     "Blackheart can't be thrown during the get-up nor before nml_catch_ng_timer is 0. It reaches 0 on frame 4 in Blackheart's own move, and which side moves first swaps every frame (pl_list_set, game_timer0 & 1): a throw on frame 4 grabs only when Blackheart's side moved first, and the setup makes it so (measured).",
+     "No throw comes out before frame 4 (nor on frame 4 when Magneto's side moves first): the →+HP is Magneto's s.HP (pl_nml_atck_ck)."
+    ],
+    "ev": {
+     "k": "blk",
+     "at": 6,
+     "from": 2,
+     "crouch": false,
+     "by": "att",
+     "why": "Blackheart is ahead, but Magneto is about 217–255 units away: nothing of Blackheart's reaches him before he is free, and a walk-up throw comes long after (measured with Magneto against Ryu)."
+    },
+    "basis": "data",
+    "uses": [
+     "s.HP reaches the standing guard at throw range: true"
+    ]
+   },
+   {
+    "a": "meaty",
+    "d": "cg",
+    "tr": false,
+    "side": "N",
+    "short": "block",
+    "title": "Blocked crouching: Magneto -1",
+    "why": [
+     "A low (guard type 4) is only blocked crouching (guard_ck)."
+    ],
+    "ev": {
+     "k": "blk",
+     "at": 1,
+     "from": 1,
+     "crouch": true,
+     "by": "att"
+    },
+    "basis": "data",
+    "uses": [
+     "cr.LK (low) reaches Blackheart's crouching guard: true",
+     "cr.LK on block -1"
+    ]
+   },
+   {
+    "a": "shk",
+    "d": "cg",
+    "tr": false,
+    "side": "N",
+    "short": "block",
+    "title": "Blocked crouching: Magneto -9, out of reach",
+    "why": [
+     "A mid is blocked standing or crouching."
+    ],
+    "ev": {
+     "k": "blk",
+     "at": 1,
+     "from": 1,
+     "crouch": true,
+     "by": "att",
+     "why": "Blackheart is ahead, but Magneto is about 217–255 units away: nothing of Blackheart's reaches him before he is free, and a walk-up throw comes long after (measured with Magneto against Ryu)."
+    },
+    "basis": "inferred",
+    "uses": [
+     "s.HK (mid) reaches Blackheart's crouching guard: true",
+     "s.HK on block -9",
+     "a punish reaches Magneto after the s.HK's pushback (not modelled; measured with Magneto's s.HK: out of reach)"
+    ]
+   },
+   {
+    "a": "slp",
+    "d": "cg",
+    "tr": false,
+    "side": "N",
+    "short": "whiffs",
+    "title": "The s.LP misses the crouching guard",
+    "why": [
+     "Its hit box doesn't reach Blackheart's crouching guard boxes at this spacing."
+    ],
+    "ev": {
+     "k": "none"
+    },
+    "basis": "data",
+    "uses": [
+     "s.LP (mid) reaches Blackheart's crouching guard: false"
+    ]
+   },
+   {
+    "a": "tjf",
+    "d": "cg",
+    "tr": false,
+    "side": "M",
+    "short": "hit",
+    "title": "The overhead hits a crouching guard",
+    "why": [
+     "An overhead (guard type 2) is only blocked standing (guard_ck)."
+    ],
+    "ev": {
+     "k": "hitR",
+     "at": 1,
+     "how": "cr",
+     "by": "att"
+    },
+    "basis": "data",
+    "uses": [
+     "Blackheart's crouching guard is 76 dots high; the j.↓+LK's bottom is 44.9 on frame 1",
+     "j.↓+LK guard: overhead"
+    ]
+   },
+   {
+    "a": "thr4",
+    "d": "cg",
+    "tr": false,
+    "side": "M",
+    "short": "thrown",
+    "title": "Thrown on frame 4",
+    "why": [
+     "Blackheart can't be thrown during the get-up nor before nml_catch_ng_timer is 0. It reaches 0 on frame 4 in Blackheart's own move, and which side moves first swaps every frame (pl_list_set, game_timer0 & 1): a throw on frame 4 grabs only when Blackheart's side moved first, and the setup makes it so (measured).",
+     "With nothing out Blackheart isn't guarding, and can be thrown (catch_ck refuses only N_GUARD)."
+    ],
+    "ev": {
+     "k": "thrR",
+     "at": 4
+    },
+    "basis": "data",
+    "uses": [
+     "the throw-reach box meets Blackheart's crouching catch boxes from 70: true"
+    ]
+   },
+   {
+    "a": "bait",
+    "d": "cg",
+    "tr": false,
+    "side": "N",
+    "short": "—",
+    "title": "Nothing happens",
+    "why": [
+     "Neither side does anything the other can punish."
+    ],
+    "ev": {
+     "k": "none"
+    },
+    "basis": "rule",
+    "uses": []
+   },
+   {
+    "a": "late",
+    "d": "cg",
+    "tr": false,
+    "side": "N",
+    "short": "block",
+    "title": "Blocked crouching: Magneto -1",
+    "why": [
+     "A low (guard type 4) is only blocked crouching (guard_ck)."
+    ],
+    "ev": {
+     "k": "blk",
+     "at": 6,
+     "from": 5,
+     "crouch": true,
+     "by": "att"
+    },
+    "basis": "data",
+    "uses": [
+     "cr.LK (low) reaches Blackheart's crouching guard: true",
+     "cr.LK on block -1"
+    ]
+   },
+   {
+    "a": "thr1",
+    "d": "cg",
+    "tr": false,
+    "side": "N",
+    "short": "block",
+    "title": "No throw yet: s.HP is blocked",
+    "why": [
+     "Blackheart can't be thrown during the get-up nor before nml_catch_ng_timer is 0. It reaches 0 on frame 4 in Blackheart's own move, and which side moves first swaps every frame (pl_list_set, game_timer0 & 1): a throw on frame 4 grabs only when Blackheart's side moved first, and the setup makes it so (measured).",
+     "No throw comes out before frame 4 (nor on frame 4 when Magneto's side moves first): the →+HP is Magneto's s.HP (pl_nml_atck_ck)."
+    ],
+    "ev": {
+     "k": "blk",
+     "at": 6,
+     "from": 2,
+     "crouch": true,
+     "by": "att",
+     "why": "Blackheart is ahead, but Magneto is about 217–255 units away: nothing of Blackheart's reaches him before he is free, and a walk-up throw comes long after (measured with Magneto against Ryu)."
+    },
+    "basis": "data",
+    "uses": [
+     "s.HP reaches the crouching guard at throw range: true"
+    ]
+   },
+   {
+    "a": "meaty",
+    "d": "xg",
+    "tr": false,
+    "side": "M",
+    "short": "hit",
+    "title": "Holding toward Magneto is no guard",
+    "why": [
+     "Blackheart only guards once an attack of Magneto's side is out (proximity guard, pl_guard_req_ck): holding back with nothing out is a walk."
+    ],
+    "ev": {
+     "k": "hitR",
+     "at": 1,
+     "how": "lo",
+     "by": "att"
+    },
+    "basis": "data",
+    "uses": [
+     "cr.LK reaches the standing Blackheart: true"
+    ]
+   },
+   {
+    "a": "shk",
+    "d": "xg",
+    "tr": false,
+    "side": "M",
+    "short": "hit",
+    "title": "Holding toward Magneto is no guard",
+    "why": [
+     "Blackheart only guards once an attack of Magneto's side is out (proximity guard, pl_guard_req_ck): holding back with nothing out is a walk."
+    ],
+    "ev": {
+     "k": "hitR",
+     "at": 1,
+     "how": "hi",
+     "by": "att"
+    },
+    "basis": "data",
+    "uses": [
+     "s.HK reaches the standing Blackheart: true"
+    ]
+   },
+   {
+    "a": "slp",
+    "d": "xg",
+    "tr": false,
+    "side": "M",
+    "short": "hit",
+    "title": "Holding toward Magneto is no guard",
+    "why": [
+     "Blackheart only guards once an attack of Magneto's side is out (proximity guard, pl_guard_req_ck): holding back with nothing out is a walk."
+    ],
+    "ev": {
+     "k": "hitR",
+     "at": 1,
+     "how": "hi",
+     "by": "att"
+    },
+    "basis": "data",
+    "uses": [
+     "s.LP reaches the standing Blackheart: true"
+    ]
+   },
+   {
+    "a": "tjf",
+    "d": "xg",
+    "tr": false,
+    "side": "M",
+    "short": "hit",
+    "title": "Holding toward Magneto is no guard",
+    "why": [
+     "Blackheart only guards once an attack of Magneto's side is out (proximity guard, pl_guard_req_ck): holding back with nothing out is a walk."
+    ],
+    "ev": {
+     "k": "hitR",
+     "at": 1,
+     "how": "hi",
+     "by": "att"
+    },
+    "basis": "data",
+    "uses": [
+     "j.↓+LK guard: overhead"
+    ]
+   },
+   {
+    "a": "thr4",
+    "d": "xg",
+    "tr": false,
+    "side": "M",
+    "short": "thrown",
+    "title": "Thrown on frame 4",
+    "why": [
+     "Blackheart can't be thrown during the get-up nor before nml_catch_ng_timer is 0. It reaches 0 on frame 4 in Blackheart's own move, and which side moves first swaps every frame (pl_list_set, game_timer0 & 1): a throw on frame 4 grabs only when Blackheart's side moved first, and the setup makes it so (measured).",
+     "With nothing out Blackheart isn't guarding, and can be thrown (catch_ck refuses only N_GUARD)."
+    ],
+    "ev": {
+     "k": "thrR",
+     "at": 4
+    },
+    "basis": "rule",
+    "uses": []
+   },
+   {
+    "a": "bait",
+    "d": "xg",
+    "tr": false,
+    "side": "N",
+    "short": "—",
+    "title": "Nothing happens",
+    "why": [
+     "Neither side does anything the other can punish."
+    ],
+    "ev": {
+     "k": "none"
+    },
+    "basis": "rule",
+    "uses": []
+   },
+   {
+    "a": "late",
+    "d": "xg",
+    "tr": false,
+    "side": "M",
+    "short": "hit",
+    "title": "Holding toward Magneto is no guard",
+    "why": [
+     "Blackheart only guards once an attack of Magneto's side is out (proximity guard, pl_guard_req_ck): holding back with nothing out is a walk."
+    ],
+    "ev": {
+     "k": "hitR",
+     "at": 6,
+     "how": "lo",
+     "by": "att"
+    },
+    "basis": "data",
+    "uses": [
+     "cr.LK reaches the standing Blackheart: true"
+    ]
+   },
+   {
+    "a": "thr1",
+    "d": "xg",
+    "tr": false,
+    "side": "M",
+    "short": "hit",
+    "title": "No throw yet: s.HP hits",
+    "why": [
+     "Blackheart can't be thrown during the get-up nor before nml_catch_ng_timer is 0. It reaches 0 on frame 4 in Blackheart's own move, and which side moves first swaps every frame (pl_list_set, game_timer0 & 1): a throw on frame 4 grabs only when Blackheart's side moved first, and the setup makes it so (measured).",
+     "No throw comes out before frame 4 (nor on frame 4 when Magneto's side moves first): the →+HP is Magneto's s.HP (pl_nml_atck_ck).",
+     "Blackheart only guards once an attack of Magneto's side is out (proximity guard, pl_guard_req_ck): holding back with nothing out is a walk."
+    ],
+    "ev": {
+     "k": "hitR",
+     "at": 6,
+     "how": "hi",
+     "by": "att"
+    },
+    "basis": "data",
+    "uses": [
+     "s.HP active on 6"
+    ]
+   },
+   {
+    "a": "meaty",
+    "d": "ub",
+    "tr": false,
+    "side": "M",
+    "short": "hit",
+    "title": "Guards standing: the low hits",
+    "why": [
+     "pl_stand_ret checks guard before jump: with an attack out, ↖ is a standing guard.",
+     "A low (guard type 4) is only blocked crouching (guard_ck)."
+    ],
+    "ev": {
+     "k": "hitR",
+     "at": 1,
+     "how": "lo",
+     "by": "att"
+    },
+    "basis": "data",
+    "uses": [
+     "Blackheart's pre-jump: 4 frames"
+    ]
+   },
+   {
+    "a": "shk",
+    "d": "ub",
+    "tr": false,
+    "side": "N",
+    "short": "block",
+    "title": "Guards standing: blocks the s.HK, Magneto -9, out of reach",
+    "why": [
+     "pl_stand_ret checks guard before jump: with an attack out, ↖ is a standing guard.",
+     "A mid is blocked standing or crouching."
+    ],
+    "ev": {
+     "k": "blk",
+     "at": 1,
+     "from": -5,
+     "crouch": false,
+     "by": "att",
+     "why": "Blackheart is ahead, but Magneto is about 217–255 units away: nothing of Blackheart's reaches him before he is free, and a walk-up throw comes long after (measured with Magneto against Ryu)."
+    },
+    "basis": "inferred",
+    "uses": [
+     "Blackheart's pre-jump: 4 frames",
+     "a punish reaches Magneto after the s.HK's pushback (not modelled; measured with Magneto's s.HK: out of reach)"
+    ]
+   },
+   {
+    "a": "slp",
+    "d": "ub",
+    "tr": false,
+    "side": "M",
+    "short": "blocked, then low",
+    "title": "Guards standing; Magneto goes low before the jump",
+    "why": [
+     "pl_stand_ret checks guard before jump: with an attack out, ↖ is a standing guard.",
+     "A mid is blocked standing or crouching.",
+     "Magneto is 2 frames ahead: his cr.LK, a low, is active on frame 21, inside Blackheart's guard stun."
+    ],
+    "ev": {
+     "k": "blk",
+     "at": 1,
+     "from": -1,
+     "crouch": false,
+     "by": "att",
+     "then": 21
+    },
+    "basis": "inferred",
+    "uses": [
+     "Blackheart's pre-jump: 4 frames",
+     "s.LP blocked: Magneto +2; cr.LK (low, start-up 2) reaches the standing guard",
+     "the low's frame from Magneto's (measured against Ryu): 19 + its start-up; Blackheart's jump leaves the ground about frame 23"
+    ]
+   },
+   {
+    "a": "tjf",
+    "d": "ub",
+    "tr": false,
+    "side": "M",
+    "short": "blocked, then low",
+    "title": "Blocked high; Magneto lands first and goes low",
+    "why": [
+     "pl_stand_ret checks guard before jump: with an attack out, ↖ is a standing guard.",
+     "An overhead (guard type 2) is only blocked standing (guard_ck).",
+     "Magneto is free while Blackheart still guards standing: his cr.LK, a low, hits on frame 15."
+    ],
+    "ev": {
+     "k": "blk",
+     "at": 1,
+     "from": 1,
+     "crouch": false,
+     "by": "att",
+     "then": 15
+    },
+    "basis": "inferred",
+    "uses": [
+     "Blackheart's pre-jump: 4 frames",
+     "cr.LK (low, start-up 2) reaches Blackheart's standing guard: true",
+     "Magneto is free first by Magneto's margin (the tri-jump's landing), measured only with Magneto against Ryu"
+    ]
+   },
+   {
+    "a": "thr4",
+    "d": "ub",
+    "tr": false,
+    "side": "N",
+    "short": "block",
+    "title": "Jumps clear of the throw; air-guards the normal",
+    "why": [
+     "Blackheart can't be thrown during the get-up nor before nml_catch_ng_timer is 0. It reaches 0 on frame 4 in Blackheart's own move, and which side moves first swaps every frame (pl_list_set, game_timer0 & 1): a throw on frame 4 grabs only when Blackheart's side moved first, and the setup makes it so (measured).",
+     "Blackheart leaves the ground on frame 5: a ground throw can't take an airborne fighter (catch_stance_ck), so →+HP comes out as Magneto's s.HP (pl_nml_atck_ck).",
+     "Holding up-back, Blackheart guards it in the air (measured with Ryu)."
+    ],
+    "ev": {
+     "k": "blk",
+     "at": 12,
+     "from": 4,
+     "crouch": false,
+     "by": "att",
+     "why": "Blackheart is ahead, but Magneto is about 217–255 units away: nothing of Blackheart's reaches him before he is free, and a walk-up throw comes long after (measured with Magneto against Ryu)."
+    },
+    "basis": "data",
+    "uses": [
+     "Blackheart's pre-jump: 4 frames",
+     "Blackheart is on the ground through frame 4",
+     "s.HP active on 9; its boxes first reach the rising jump on 12"
+    ]
+   },
+   {
+    "a": "bait",
+    "d": "ub",
+    "tr": false,
+    "side": "N",
+    "short": "—",
+    "title": "Blackheart jumps out; neutral",
+    "why": [
+     "Nothing is out, so the jump comes out."
+    ],
+    "ev": {
+     "k": "esc"
+    },
+    "basis": "data",
+    "uses": [
+     "Blackheart's pre-jump: 4 frames"
+    ]
+   },
+   {
+    "a": "late",
+    "d": "ub",
+    "tr": false,
+    "side": "N",
+    "short": "escapes",
+    "title": "The cr.LK passes under the jump",
+    "why": [
+     "Up held as the get-up ends starts the jump on frame 1; its 4 pre-jump frames are on the ground but have the jump's hurt boxes.",
+     "By frame 6 the jump has risen 16 dots, clear of the cr.LK's hit box.",
+     "Magneto has recovered by frame 19 and Blackheart only lands on about 47: escaping gains nothing."
+    ],
+    "ev": {
+     "k": "esc"
+    },
+    "basis": "data",
+    "uses": [
+     "Blackheart's pre-jump: 4 frames",
+     "cr.LK active on 6, 2 frames into the jump (16 dots up, 88 dots apart): it reaches the jump: false",
+     "Magneto free on 19; Blackheart lands on 47, his cr.LP active on 51"
+    ]
+   },
+   {
+    "a": "thr1",
+    "d": "ub",
+    "tr": false,
+    "side": "N",
+    "short": "block",
+    "title": "Guards standing before the jump leaves",
+    "why": [
+     "No throw comes out before frame 4 (nor on frame 4 when Magneto's side moves first): the →+HP is Magneto's s.HP (pl_nml_atck_ck).",
+     "pl_stand_ret checks guard before jump: with an attack out, ↖ is a standing guard.",
+     "Blackheart's standing guard lasts only its first picture with ↖ held: then, with nothing blocked, act_guard_hold starts the jump (pl_jump_ck) as an air guard."
+    ],
+    "ev": {
+     "k": "blk",
+     "at": 6,
+     "from": 2,
+     "crouch": false,
+     "by": "att",
+     "why": "Blackheart is ahead, but Magneto is about 217–255 units away: nothing of Blackheart's reaches him before he is free, and a walk-up throw comes long after (measured with Magneto against Ryu)."
+    },
+    "basis": "data",
+    "uses": [
+     "Blackheart's pre-jump: 4 frames",
+     "Blackheart guards on 1 to 3, jumps from 4 and is on the ground through 7; s.HP active on 6, reaches the standing guard: true"
+    ]
+   },
+   {
+    "a": "meaty",
+    "d": "nj",
+    "tr": false,
+    "side": "N",
+    "short": "escapes",
+    "title": "The cr.LK passes under the jump",
+    "why": [
+     "Up held as the get-up ends starts the jump on frame 1; its 4 pre-jump frames are on the ground but have the jump's hurt boxes.",
+     "The jump's hurt box doesn't come down to the cr.LK's hit box.",
+     "Magneto has recovered by frame 14 and Blackheart only lands on about 47: escaping gains nothing."
+    ],
+    "ev": {
+     "k": "esc"
+    },
+    "basis": "data",
+    "uses": [
+     "Blackheart's pre-jump: 4 frames",
+     "cr.LK reaches Blackheart's jump-start hurt box: false",
+     "Magneto free on 14; Blackheart lands on 47, his cr.LP active on 51"
+    ]
+   },
+   {
+    "a": "shk",
+    "d": "nj",
+    "tr": false,
+    "side": "M",
+    "short": "hit",
+    "title": "The s.HK catches the jump start",
+    "why": [
+     "Up held as the get-up ends starts the jump on frame 1; its 4 pre-jump frames are on the ground but have the jump's hurt boxes.",
+     "Its hit box overlaps the jump's hurt box."
+    ],
+    "ev": {
+     "k": "hitR",
+     "at": 1,
+     "how": "hi",
+     "by": "att"
+    },
+    "basis": "data",
+    "uses": [
+     "Blackheart's pre-jump: 4 frames",
+     "s.HK reaches Blackheart's jump-start hurt box: true"
+    ]
+   },
+   {
+    "a": "slp",
+    "d": "nj",
+    "tr": false,
+    "side": "M",
+    "short": "hit",
+    "title": "The s.LP catches the jump start",
+    "why": [
+     "Up held as the get-up ends starts the jump on frame 1; its 4 pre-jump frames are on the ground but have the jump's hurt boxes.",
+     "Its hit box overlaps the jump's hurt box."
+    ],
+    "ev": {
+     "k": "hitR",
+     "at": 1,
+     "how": "hi",
+     "by": "att"
+    },
+    "basis": "data",
+    "uses": [
+     "Blackheart's pre-jump: 4 frames",
+     "s.LP reaches Blackheart's jump-start hurt box: true"
+    ]
+   },
+   {
+    "a": "tjf",
+    "d": "nj",
+    "tr": false,
+    "side": "M",
+    "short": "hit",
+    "title": "The air attack hits the jump start",
+    "why": [
+     "Up held as the get-up ends starts the jump on frame 1; its 4 pre-jump frames are on the ground but have the jump's hurt boxes."
+    ],
+    "ev": {
+     "k": "hitR",
+     "at": 1,
+     "how": "hi",
+     "by": "att"
+    },
+    "basis": "inferred",
+    "uses": [
+     "Blackheart's pre-jump: 4 frames",
+     "an air attack falling onto the jump start reaches its hurt box (engine.ts's rule for Ryu)"
+    ]
+   },
+   {
+    "a": "thr4",
+    "d": "nj",
+    "tr": false,
+    "side": "M",
+    "short": "hit",
+    "title": "Jumps clear of the throw; the s.HP catches the jump",
+    "why": [
+     "Blackheart can't be thrown during the get-up nor before nml_catch_ng_timer is 0. It reaches 0 on frame 4 in Blackheart's own move, and which side moves first swaps every frame (pl_list_set, game_timer0 & 1): a throw on frame 4 grabs only when Blackheart's side moved first, and the setup makes it so (measured).",
+     "Blackheart leaves the ground on frame 5: a ground throw can't take an airborne fighter (catch_stance_ck), so →+HP comes out as Magneto's s.HP (pl_nml_atck_ck)."
+    ],
+    "ev": {
+     "k": "hitR",
+     "at": 12,
+     "how": "air",
+     "by": "att"
+    },
+    "basis": "data",
+    "uses": [
+     "Blackheart's pre-jump: 4 frames",
+     "Blackheart is on the ground through frame 4",
+     "s.HP active on 9; its boxes first reach the rising jump on 12"
+    ]
+   },
+   {
+    "a": "bait",
+    "d": "nj",
+    "tr": false,
+    "side": "N",
+    "short": "—",
+    "title": "Blackheart jumps out; neutral",
+    "why": [
+     "Nothing is out, so the jump comes out."
+    ],
+    "ev": {
+     "k": "esc"
+    },
+    "basis": "data",
+    "uses": [
+     "Blackheart's pre-jump: 4 frames"
+    ]
+   },
+   {
+    "a": "late",
+    "d": "nj",
+    "tr": false,
+    "side": "N",
+    "short": "escapes",
+    "title": "The cr.LK passes under the jump",
+    "why": [
+     "Up held as the get-up ends starts the jump on frame 1; its 4 pre-jump frames are on the ground but have the jump's hurt boxes.",
+     "By frame 6 the jump has risen 16 dots, clear of the cr.LK's hit box.",
+     "Magneto has recovered by frame 19 and Blackheart only lands on about 47: escaping gains nothing."
+    ],
+    "ev": {
+     "k": "esc"
+    },
+    "basis": "data",
+    "uses": [
+     "Blackheart's pre-jump: 4 frames",
+     "cr.LK active on 6, 2 frames into the jump (16 dots up, 83 dots apart): it reaches the jump: false",
+     "Magneto free on 19; Blackheart lands on 47, his cr.LP active on 51"
+    ]
+   },
+   {
+    "a": "thr1",
+    "d": "nj",
+    "tr": false,
+    "side": "M",
+    "short": "hit",
+    "title": "s.HP catches the jump",
+    "why": [
+     "Blackheart can't be thrown during the get-up nor before nml_catch_ng_timer is 0. It reaches 0 on frame 4 in Blackheart's own move, and which side moves first swaps every frame (pl_list_set, game_timer0 & 1): a throw on frame 4 grabs only when Blackheart's side moved first, and the setup makes it so (measured).",
+     "No throw comes out before frame 4 (nor on frame 4 when Magneto's side moves first): the →+HP is Magneto's s.HP (pl_nml_atck_ck)."
+    ],
+    "ev": {
+     "k": "hitR",
+     "at": 9,
+     "how": "air",
+     "by": "att"
+    },
+    "basis": "data",
+    "uses": [
+     "Blackheart's pre-jump: 4 frames",
+     "s.HP's boxes first reach the rising jump on 9"
+    ]
+   },
+   {
+    "a": "meaty",
+    "d": "fj",
+    "tr": false,
+    "side": "N",
+    "short": "escapes",
+    "title": "The cr.LK passes under the jump",
+    "why": [
+     "Up held as the get-up ends starts the jump on frame 1; its 4 pre-jump frames are on the ground but have the jump's hurt boxes.",
+     "The jump's hurt box doesn't come down to the cr.LK's hit box.",
+     "Magneto has recovered by frame 14 and Blackheart only lands on about 47: escaping gains nothing."
+    ],
+    "ev": {
+     "k": "esc"
+    },
+    "basis": "data",
+    "uses": [
+     "Blackheart's pre-jump: 4 frames",
+     "cr.LK reaches Blackheart's jump-start hurt box: false",
+     "Magneto free on 14; Blackheart lands on 47, his cr.LP active on 51"
+    ]
+   },
+   {
+    "a": "shk",
+    "d": "fj",
+    "tr": false,
+    "side": "M",
+    "short": "hit",
+    "title": "The s.HK catches the jump start",
+    "why": [
+     "Up held as the get-up ends starts the jump on frame 1; its 4 pre-jump frames are on the ground but have the jump's hurt boxes.",
+     "Its hit box overlaps the jump's hurt box."
+    ],
+    "ev": {
+     "k": "hitR",
+     "at": 1,
+     "how": "hi",
+     "by": "att"
+    },
+    "basis": "data",
+    "uses": [
+     "Blackheart's pre-jump: 4 frames",
+     "s.HK reaches Blackheart's jump-start hurt box: true"
+    ]
+   },
+   {
+    "a": "slp",
+    "d": "fj",
+    "tr": false,
+    "side": "M",
+    "short": "hit",
+    "title": "The s.LP catches the jump start",
+    "why": [
+     "Up held as the get-up ends starts the jump on frame 1; its 4 pre-jump frames are on the ground but have the jump's hurt boxes.",
+     "Its hit box overlaps the jump's hurt box."
+    ],
+    "ev": {
+     "k": "hitR",
+     "at": 1,
+     "how": "hi",
+     "by": "att"
+    },
+    "basis": "data",
+    "uses": [
+     "Blackheart's pre-jump: 4 frames",
+     "s.LP reaches Blackheart's jump-start hurt box: true"
+    ]
+   },
+   {
+    "a": "tjf",
+    "d": "fj",
+    "tr": false,
+    "side": "M",
+    "short": "hit",
+    "title": "The air attack hits the jump start",
+    "why": [
+     "Up held as the get-up ends starts the jump on frame 1; its 4 pre-jump frames are on the ground but have the jump's hurt boxes."
+    ],
+    "ev": {
+     "k": "hitR",
+     "at": 1,
+     "how": "hi",
+     "by": "att"
+    },
+    "basis": "inferred",
+    "uses": [
+     "Blackheart's pre-jump: 4 frames",
+     "an air attack falling onto the jump start reaches its hurt box (engine.ts's rule for Ryu)"
+    ]
+   },
+   {
+    "a": "thr4",
+    "d": "fj",
+    "tr": false,
+    "side": "M",
+    "short": "hit",
+    "title": "Jumps clear of the throw; the s.HP catches the jump",
+    "why": [
+     "Blackheart can't be thrown during the get-up nor before nml_catch_ng_timer is 0. It reaches 0 on frame 4 in Blackheart's own move, and which side moves first swaps every frame (pl_list_set, game_timer0 & 1): a throw on frame 4 grabs only when Blackheart's side moved first, and the setup makes it so (measured).",
+     "Blackheart leaves the ground on frame 5: a ground throw can't take an airborne fighter (catch_stance_ck), so →+HP comes out as Magneto's s.HP (pl_nml_atck_ck)."
+    ],
+    "ev": {
+     "k": "hitR",
+     "at": 12,
+     "how": "air",
+     "by": "att"
+    },
+    "basis": "data",
+    "uses": [
+     "Blackheart's pre-jump: 4 frames",
+     "Blackheart is on the ground through frame 4",
+     "s.HP active on 9; its boxes first reach the rising jump on 12"
+    ]
+   },
+   {
+    "a": "bait",
+    "d": "fj",
+    "tr": false,
+    "side": "N",
+    "short": "—",
+    "title": "Blackheart jumps in on Magneto",
+    "why": [
+     "Nothing is out, so the jump comes out."
+    ],
+    "ev": {
+     "k": "esc"
+    },
+    "basis": "data",
+    "uses": [
+     "Blackheart's pre-jump: 4 frames"
+    ]
+   },
+   {
+    "a": "late",
+    "d": "fj",
+    "tr": false,
+    "side": "N",
+    "short": "escapes",
+    "title": "The cr.LK passes under the jump",
+    "why": [
+     "Up held as the get-up ends starts the jump on frame 1; its 4 pre-jump frames are on the ground but have the jump's hurt boxes.",
+     "By frame 6 the jump has risen 16 dots, clear of the cr.LK's hit box.",
+     "Magneto has recovered by frame 19 and Blackheart only lands on about 47: escaping gains nothing."
+    ],
+    "ev": {
+     "k": "esc"
+    },
+    "basis": "data",
+    "uses": [
+     "Blackheart's pre-jump: 4 frames",
+     "cr.LK active on 6, 2 frames into the jump (16 dots up, 76 dots apart): it reaches the jump: false",
+     "Magneto free on 19; Blackheart lands on 47, his cr.LP active on 51"
+    ]
+   },
+   {
+    "a": "thr1",
+    "d": "fj",
+    "tr": false,
+    "side": "M",
+    "short": "hit",
+    "title": "s.HP catches the jump",
+    "why": [
+     "Blackheart can't be thrown during the get-up nor before nml_catch_ng_timer is 0. It reaches 0 on frame 4 in Blackheart's own move, and which side moves first swaps every frame (pl_list_set, game_timer0 & 1): a throw on frame 4 grabs only when Blackheart's side moved first, and the setup makes it so (measured).",
+     "No throw comes out before frame 4 (nor on frame 4 when Magneto's side moves first): the →+HP is Magneto's s.HP (pl_nml_atck_ck)."
+    ],
+    "ev": {
+     "k": "hitR",
+     "at": 9,
+     "how": "air",
+     "by": "att"
+    },
+    "basis": "data",
+    "uses": [
+     "Blackheart's pre-jump: 4 frames",
+     "s.HP's boxes first reach the rising jump on 9"
+    ]
+   },
+   {
+    "a": "meaty",
+    "d": "tech",
+    "tr": false,
+    "side": "M",
+    "short": "hit",
+    "title": "Holding → is no guard",
+    "why": [
+     "Blackheart only guards once an attack of Magneto's side is out (proximity guard, pl_guard_req_ck): holding back with nothing out is a walk."
+    ],
+    "ev": {
+     "k": "hitR",
+     "at": 1,
+     "how": "lo",
+     "by": "att"
+    },
+    "basis": "rule",
+    "uses": []
+   },
+   {
+    "a": "shk",
+    "d": "tech",
+    "tr": false,
+    "side": "M",
+    "short": "hit",
+    "title": "Holding → is no guard",
+    "why": [
+     "Blackheart only guards once an attack of Magneto's side is out (proximity guard, pl_guard_req_ck): holding back with nothing out is a walk."
+    ],
+    "ev": {
+     "k": "hitR",
+     "at": 1,
+     "how": "hi",
+     "by": "att"
+    },
+    "basis": "rule",
+    "uses": []
+   },
+   {
+    "a": "slp",
+    "d": "tech",
+    "tr": false,
+    "side": "M",
+    "short": "hit",
+    "title": "Holding → is no guard",
+    "why": [
+     "Blackheart only guards once an attack of Magneto's side is out (proximity guard, pl_guard_req_ck): holding back with nothing out is a walk."
+    ],
+    "ev": {
+     "k": "hitR",
+     "at": 1,
+     "how": "hi",
+     "by": "att"
+    },
+    "basis": "rule",
+    "uses": []
+   },
+   {
+    "a": "tjf",
+    "d": "tech",
+    "tr": false,
+    "side": "M",
+    "short": "hit",
+    "title": "Holding → is no guard",
+    "why": [
+     "Blackheart only guards once an attack of Magneto's side is out (proximity guard, pl_guard_req_ck): holding back with nothing out is a walk."
+    ],
+    "ev": {
+     "k": "hitR",
+     "at": 1,
+     "how": "hi",
+     "by": "att"
+    },
+    "basis": "rule",
+    "uses": []
+   },
+   {
+    "a": "thr4",
+    "d": "tech",
+    "tr": false,
+    "side": "N",
+    "short": "tech",
+    "title": "Throw broken: both knocked apart",
+    "why": [
+     "Blackheart can't be thrown during the get-up nor before nml_catch_ng_timer is 0. It reaches 0 on frame 4 in Blackheart's own move, and which side moves first swaps every frame (pl_list_set, game_timer0 & 1): a throw on frame 4 grabs only when Blackheart's side moved first, and the setup makes it so (measured).",
+     "After the 10-frame freeze, ← or → with HP or HK breaks the throw for 4 frames (pl_catch_escape).",
+     "Grabbed on frame 4, knocked apart on 27 (measured with Ryu)."
+    ],
+    "ev": {
+     "k": "tech",
+     "at": 27,
+     "grab": 4
+    },
+    "basis": "rule",
+    "uses": []
+   },
+   {
+    "a": "bait",
+    "d": "tech",
+    "tr": false,
+    "side": "N",
+    "short": "block",
+    "title": "s.HP blocked: Blackheart -27, out of reach",
+    "why": [
+     "Measured with Magneto against Ryu: the attacker blocks twice (27 and about 40) and ends about 255 units (153 dots) away, free 6 frames before Blackheart; the punish has to reach Blackheart's recovery from there. Magneto's s.LP does: it hits Ryu on 74 from 264 units.",
+     "Magneto's s.LP reaches 141."
+    ],
+    "ev": {
+     "k": "none"
+    },
+    "basis": "inferred",
+    "uses": [
+     "Blackheart's throw reaches 80 dots; the baiting Magneto is about 91 dots away on frame 5 (walk_spd_tbl, from the Magneto vs Ryu measurement)",
+     "s.HP on block: -27",
+     "Magneto's s.LP reaches 141 dots into Blackheart's stepping punch recovery; about 153 apart once both are free",
+     "the two blocks push Magneto about as far as Magneto from Ryu, and Blackheart's recovery reaches as far as his s.HP's first active frame"
+    ]
+   },
+   {
+    "a": "late",
+    "d": "tech",
+    "tr": false,
+    "side": "R",
+    "short": "throws",
+    "title": "Magneto stands inside Blackheart's throw reach: thrown on frame 5",
+    "why": [
+     "Throws are settled before the frame's hit check (play_move), so a throw beats an attack that becomes active that frame.",
+     "Magneto is at 83, inside Blackheart's throw reach (93.5), in the middle of his cr.LK on frame 5: a fighter in an attack can be thrown."
+    ],
+    "ev": {
+     "k": "thrM",
+     "at": 5
+    },
+    "basis": "data",
+    "uses": [
+     "Magneto at 83 for the low; Blackheart's throw reaches 87 then, 93.5 with his 4 frames' walk in"
+    ]
+   },
+   {
+    "a": "thr1",
+    "d": "tech",
+    "tr": false,
+    "side": "R",
+    "short": "throws",
+    "title": "Blackheart's throw beats the s.HP",
+    "why": [
+     "No throw comes out before frame 4 (nor on frame 4 when Magneto's side moves first): the →+HP is Magneto's s.HP (pl_nml_atck_ck).",
+     "Throws are settled before the frame's hit check (play_move), so a throw beats an attack that becomes active that frame."
+    ],
+    "ev": {
+     "k": "thrM",
+     "at": 5
+    },
+    "basis": "data",
+    "uses": [
+     "Magneto stands at 70 (the bodies touch); Blackheart's reaches 80 on frame 5, 86.5 with his 4 frames' walk in; s.HP active on 6",
+     "Blackheart's throw box meets Magneto's catch boxes from -24 to 86.5"
+    ]
+   },
+   {
+    "a": "meaty",
+    "d": "pb",
+    "tr": false,
+    "side": "N",
+    "short": "push",
+    "title": "Blocks, then push-blocks Magneto away",
+    "why": [
+     "In guard, LP+HP within 20 frames of a blocked hit is a push block (dash_cancel_ck, act_guard_back).",
+     "The push alone is even: nothing of Blackheart's lands on Magneto after it (measured with Magneto against Ryu)."
+    ],
+    "ev": {
+     "k": "blk",
+     "at": 1,
+     "from": 1,
+     "crouch": true,
+     "by": "att",
+     "pb": true,
+     "why": "Magneto is ahead, but nothing he has reaches Blackheart in time (measured with Magneto against Ryu)."
+    },
+    "basis": "data",
+    "uses": [
+     "cr.LK reaches the crouching guard: true"
+    ]
+   },
+   {
+    "a": "shk",
+    "d": "pb",
+    "tr": false,
+    "side": "N",
+    "short": "push",
+    "title": "Blocks, then push-blocks Magneto away",
+    "why": [
+     "In guard, LP+HP within 20 frames of a blocked hit is a push block (dash_cancel_ck, act_guard_back).",
+     "The push alone is even: nothing of Blackheart's lands on Magneto after it (measured with Magneto against Ryu)."
+    ],
+    "ev": {
+     "k": "blk",
+     "at": 1,
+     "from": 1,
+     "crouch": true,
+     "by": "att",
+     "pb": true,
+     "why": "Blackheart is ahead, but Magneto is about 217–255 units away: nothing of Blackheart's reaches him before he is free, and a walk-up throw comes long after (measured with Magneto against Ryu)."
+    },
+    "basis": "data",
+    "uses": [
+     "s.HK reaches the crouching guard: true"
+    ]
+   },
+   {
+    "a": "slp",
+    "d": "pb",
+    "tr": false,
+    "side": "N",
+    "short": "block",
+    "title": "The s.LP passes over; Magneto is free on 13 and blocks the cr.HP",
+    "why": [
+     "Nothing was blocked, so LP+HP isn't a push block: in a crouch the game checks normals before the dash (act_crouching), so it is Blackheart's cr.HP, pressed on frame 3 (frame 1's press is lost in the get-up; measured with Ryu) and active on 15."
+    ],
+    "ev": {
+     "k": "none"
+    },
+    "basis": "data",
+    "uses": [
+     "s.LP reaches the crouching guard: false",
+     "cr.HP active on 15; the s.LP on 1, reaching the crouch: false",
+     "the s.LP first reaches the cr.HP's hurt boxes on frame none of 3-15",
+     "the s.LP reaches the cr.HP's first picture on frame 3: false",
+     "Magneto free after the s.LP on 13"
+    ]
+   },
+   {
+    "a": "tjf",
+    "d": "pb",
+    "tr": false,
+    "side": "M",
+    "short": "hit",
+    "title": "The overhead hits the crouch",
+    "why": [
+     "An overhead (guard type 2) is only blocked standing (guard_ck)."
+    ],
+    "ev": {
+     "k": "hitR",
+     "at": 1,
+     "how": "cr",
+     "by": "att"
+    },
+    "basis": "data",
+    "uses": [
+     "Blackheart's crouching guard is 76 dots high; the j.↓+LK's bottom is 44.9 on frame 1",
+     "j.↓+LK guard: overhead"
+    ]
+   },
+   {
+    "a": "thr4",
+    "d": "pb",
+    "tr": false,
+    "side": "N",
+    "short": "tech",
+    "title": "Thrown, but the mash breaks it",
+    "why": [
+     "Nothing was blocked, so LP+HP isn't a push block: in a crouch the game checks normals before the dash (act_crouching), so it is Blackheart's cr.HP, pressed on frame 3 (frame 1's press is lost in the get-up; measured with Ryu) and active on 15.",
+     "Blackheart can't be thrown during the get-up nor before nml_catch_ng_timer is 0. It reaches 0 on frame 4 in Blackheart's own move, and which side moves first swaps every frame (pl_list_set, game_timer0 & 1): a throw on frame 4 grabs only when Blackheart's side moved first, and the setup makes it so (measured).",
+     "A fighter starting an attack can be thrown, but ↙ holds back, so an HP pressed in the 4 frames after the throw's freeze breaks it (pl_catch_escape: ← or → with HP or HK). Grabbed on 4, apart on 27 (measured with Ryu)."
+    ],
+    "ev": {
+     "k": "tech",
+     "at": 27,
+     "grab": 4
+    },
+    "basis": "data",
+    "uses": [
+     "cr.HP active on 15",
+     "the throw-reach box meets Blackheart's crouching catch boxes from 70: true"
+    ]
+   },
+   {
+    "a": "bait",
+    "d": "pb",
+    "tr": false,
+    "side": "N",
+    "short": "block",
+    "title": "Magneto blocks the cr.HP, pushed out of reach",
+    "why": [
+     "Nothing was blocked, so LP+HP isn't a push block: in a crouch the game checks normals before the dash (act_crouching), so it is Blackheart's cr.HP, pressed on frame 3 (frame 1's press is lost in the get-up; measured with Ryu) and active on 15.",
+     "Blocked it leaves Blackheart -14, but the block pushes Magneto away and nothing of his reaches before Blackheart recovers."
+    ],
+    "ev": {
+     "k": "none",
+     "why": "Magneto is ahead, but the push leaves him about 285 units away: nothing of his reaches (measured with Magneto against Ryu)."
+    },
+    "basis": "inferred",
+    "uses": [
+     "cr.HP on block: -14",
+     "Magneto's punish doesn't reach after the cr.HP's pushback (measured with Ryu's cr.HP: about 285 units)"
+    ]
+   },
+   {
+    "a": "late",
+    "d": "pb",
+    "tr": false,
+    "side": "M",
+    "short": "hit",
+    "title": "The cr.LK hits the cr.HP's start-up",
+    "why": [
+     "Nothing was blocked, so LP+HP isn't a push block: in a crouch the game checks normals before the dash (act_crouching), so it is Blackheart's cr.HP, pressed on frame 3 (frame 1's press is lost in the get-up; measured with Ryu) and active on 15.",
+     "An attack's start-up is no guard."
+    ],
+    "ev": {
+     "k": "hitR",
+     "at": 6,
+     "how": "cr",
+     "by": "att"
+    },
+    "basis": "data",
+    "uses": [
+     "cr.HP active on 15; the cr.LK on 6, reaching the crouch: true",
+     "the cr.LK first reaches the cr.HP's hurt boxes on frame 6 of 6-15"
+    ]
+   },
+   {
+    "a": "thr1",
+    "d": "pb",
+    "tr": false,
+    "side": "M",
+    "short": "hit",
+    "title": "The s.HP hits the cr.HP's start-up",
+    "why": [
+     "Nothing was blocked, so LP+HP isn't a push block: in a crouch the game checks normals before the dash (act_crouching), so it is Blackheart's cr.HP, pressed on frame 3 (frame 1's press is lost in the get-up; measured with Ryu) and active on 15.",
+     "An attack's start-up is no guard."
+    ],
+    "ev": {
+     "k": "hitR",
+     "at": 6,
+     "how": "cr",
+     "by": "att"
+    },
+    "basis": "inferred",
+    "uses": [
+     "the s.HP's start-up makes Blackheart crouch-guard first, and the press after the guard is the cr.HP (measured with Ryu)",
+     "cr.HP active on 15; the s.HP on 6, reaching the crouch: true",
+     "the s.HP first reaches the cr.HP's hurt boxes on frame 6 of 6-15"
+    ]
+   },
+   {
+    "a": "meaty",
+    "d": "srk",
+    "tr": false,
+    "side": "M",
+    "short": "hit",
+    "title": "No reversal: the low hits",
+    "why": [
+     "In the original game a special pressed during the get-up is refused (sp_ok_ck, N_GET_UP) and the earliest one starts on frame 2: Blackheart stands up holding the motion's last direction, not guarding."
+    ],
+    "ev": {
+     "k": "hitR",
+     "at": 1,
+     "how": "cr",
+     "by": "att"
+    },
+    "basis": "data",
+    "uses": [
+     "cr.LK reaches the crouch: true"
+    ]
+   },
+   {
+    "a": "shk",
+    "d": "srk",
+    "tr": false,
+    "side": "M",
+    "short": "hit",
+    "title": "No reversal: the s.HK hits",
+    "why": [
+     "In the original game a special pressed during the get-up is refused (sp_ok_ck, N_GET_UP) and the earliest one starts on frame 2: Blackheart stands up holding the motion's last direction, not guarding."
+    ],
+    "ev": {
+     "k": "hitR",
+     "at": 1,
+     "how": "cr",
+     "by": "att"
+    },
+    "basis": "data",
+    "uses": [
+     "s.HK reaches the crouch: true; its first picture: true"
+    ]
+   },
+   {
+    "a": "slp",
+    "d": "srk",
+    "tr": false,
+    "side": "N",
+    "short": "whiffs",
+    "title": "No reversal, but the s.LP passes over",
+    "why": [
+     "In the original game a special pressed during the get-up is refused (sp_ok_ck, N_GET_UP) and the earliest one starts on frame 2: Blackheart stands up holding the motion's last direction, not guarding."
+    ],
+    "ev": {
+     "k": "none"
+    },
+    "basis": "data",
+    "uses": [
+     "s.LP reaches the crouch: false; its first picture: false"
+    ]
+   },
+   {
+    "a": "tjf",
+    "d": "srk",
+    "tr": false,
+    "side": "M",
+    "short": "hit",
+    "title": "No reversal: the jump-in hits",
+    "why": [
+     "In the original game a special pressed during the get-up is refused (sp_ok_ck, N_GET_UP) and the earliest one starts on frame 2: Blackheart stands up holding the motion's last direction, not guarding."
+    ],
+    "ev": {
+     "k": "hitR",
+     "at": 1,
+     "how": "cr",
+     "by": "att"
+    },
+    "basis": "rule",
+    "uses": []
+   },
+   {
+    "a": "thr4",
+    "d": "srk",
+    "tr": false,
+    "side": "M",
+    "short": "thrown",
+    "title": "No reversal: thrown on frame 4",
+    "why": [
+     "In the original game a special pressed during the get-up is refused (sp_ok_ck, N_GET_UP) and the earliest one starts on frame 2: Blackheart stands up holding the motion's last direction, not guarding.",
+     "Blackheart can't be thrown during the get-up nor before nml_catch_ng_timer is 0. It reaches 0 on frame 4 in Blackheart's own move, and which side moves first swaps every frame (pl_list_set, game_timer0 & 1): a throw on frame 4 grabs only when Blackheart's side moved first, and the setup makes it so (measured)."
+    ],
+    "ev": {
+     "k": "thrR",
+     "at": 4
+    },
+    "basis": "data",
+    "uses": [
+     "the throw-reach box meets Blackheart's crouching catch boxes from 70: true"
+    ]
+   },
+   {
+    "a": "bait",
+    "d": "srk",
+    "tr": false,
+    "side": "N",
+    "short": "—",
+    "title": "Nothing happens",
+    "why": [
+     "In the original game a special pressed during the get-up is refused (sp_ok_ck, N_GET_UP) and the earliest one starts on frame 2: Blackheart stands up holding the motion's last direction, not guarding."
+    ],
+    "ev": {
+     "k": "none"
+    },
+    "basis": "rule",
+    "uses": []
+   },
+   {
+    "a": "late",
+    "d": "srk",
+    "tr": false,
+    "side": "M",
+    "short": "hit",
+    "title": "No reversal: the low hits",
+    "why": [
+     "In the original game a special pressed during the get-up is refused (sp_ok_ck, N_GET_UP) and the earliest one starts on frame 2: Blackheart stands up holding the motion's last direction, not guarding."
+    ],
+    "ev": {
+     "k": "hitR",
+     "at": 6,
+     "how": "cr",
+     "by": "att"
+    },
+    "basis": "data",
+    "uses": [
+     "cr.LK reaches the crouch: true"
+    ]
+   },
+   {
+    "a": "thr1",
+    "d": "srk",
+    "tr": false,
+    "side": "M",
+    "short": "hit",
+    "title": "No reversal: the s.HP hits",
+    "why": [
+     "In the original game a special pressed during the get-up is refused (sp_ok_ck, N_GET_UP) and the earliest one starts on frame 2: Blackheart stands up holding the motion's last direction, not guarding.",
+     "No throw comes out before frame 4 (nor on frame 4 when Magneto's side moves first): the →+HP is Magneto's s.HP (pl_nml_atck_ck)."
+    ],
+    "ev": {
+     "k": "hitR",
+     "at": 6,
+     "how": "cr",
+     "by": "att"
+    },
+    "basis": "data",
+    "uses": [
+     "s.HP reaches the crouch: true"
+    ]
+   },
+   {
+    "a": "meaty",
+    "d": "mash",
+    "tr": false,
+    "side": "M",
+    "short": "hit",
+    "title": "The attack is active first",
+    "why": [
+     "Normals are not held over from the get-up, so the jab has to be pressed on frame 1 itself; a mash does that.",
+     "It is active on frame 4."
+    ],
+    "ev": {
+     "k": "hitR",
+     "at": 1,
+     "how": "cr",
+     "by": "att"
+    },
+    "basis": "data",
+    "uses": [
+     "cr.LP pressed on frame 2 (the mash presses on even frames), active on 4",
+     "cr.LK reaches the crouch: true"
+    ]
+   },
+   {
+    "a": "shk",
+    "d": "mash",
+    "tr": false,
+    "side": "M",
+    "short": "hit",
+    "title": "The attack is active first",
+    "why": [
+     "Normals are not held over from the get-up, so the jab has to be pressed on frame 1 itself; a mash does that.",
+     "It is active on frame 4."
+    ],
+    "ev": {
+     "k": "hitR",
+     "at": 1,
+     "how": "cr",
+     "by": "att"
+    },
+    "basis": "data",
+    "uses": [
+     "cr.LP pressed on frame 2 (the mash presses on even frames), active on 4",
+     "s.HK reaches the crouch: true"
+    ]
+   },
+   {
+    "a": "slp",
+    "d": "mash",
+    "tr": false,
+    "side": "R",
+    "short": "jab",
+    "title": "Under the s.LP, the jab hits",
+    "why": [
+     "The s.LP passes over the crouching Blackheart."
+    ],
+    "ev": {
+     "k": "hitM",
+     "at": 4,
+     "by": "jab"
+    },
+    "basis": "data",
+    "uses": [
+     "cr.LP pressed on frame 2 (the mash presses on even frames), active on 4",
+     "s.LP reaches the crouch: false",
+     "cr.LP reaches Magneto at 83: true"
+    ]
+   },
+   {
+    "a": "tjf",
+    "d": "mash",
+    "tr": false,
+    "side": "M",
+    "short": "hit",
+    "title": "The jump-in is active first",
+    "why": [
+     "An overhead (guard type 2) is only blocked standing (guard_ck)."
+    ],
+    "ev": {
+     "k": "hitR",
+     "at": 1,
+     "how": "cr",
+     "by": "att"
+    },
+    "basis": "data",
+    "uses": [
+     "Blackheart's crouching guard is 76 dots high; the j.↓+LK's bottom is 44.9 on frame 1",
+     "cr.LP pressed on frame 2 (the mash presses on even frames), active on 4"
+    ]
+   },
+   {
+    "a": "thr4",
+    "d": "mash",
+    "tr": false,
+    "side": "M",
+    "short": "thrown",
+    "title": "Thrown as the jab comes out",
+    "why": [
+     "Blackheart can't be thrown during the get-up nor before nml_catch_ng_timer is 0. It reaches 0 on frame 4 in Blackheart's own move, and which side moves first swaps every frame (pl_list_set, game_timer0 & 1): a throw on frame 4 grabs only when Blackheart's side moved first, and the setup makes it so (measured).",
+     "Throws are settled before the frame's hit check (play_move), so a throw beats an attack that becomes active that frame."
+    ],
+    "ev": {
+     "k": "thrR",
+     "at": 4
+    },
+    "basis": "data",
+    "uses": [
+     "cr.LP pressed on frame 2 (the mash presses on even frames), active on 4"
+    ]
+   },
+   {
+    "a": "bait",
+    "d": "mash",
+    "tr": false,
+    "side": "M",
+    "short": "punished",
+    "title": "The jabs are blocked; Magneto punishes the crouching jabber",
+    "why": [
+     "Magneto blocks the jab and is free before Blackheart stops jabbing. Blackheart crouches as he jabs, so the follow-up is the quickest normal that reaches a crouch (Magneto against Ryu: free on 26, his cr.LP reaches the crouching Ryu from 222 units and hits on 30 with no dash; the s.LP blast passes over a crouch; measured by the runner's s.punish)."
+    ],
+    "ev": {
+     "k": "punish",
+     "at": 30,
+     "blocked": 5
+    },
+    "basis": "inferred",
+    "uses": [
+     "cr.LP pressed on frame 2 (the mash presses on even frames), active on 4",
+     "cr.LP reaches the baiting Magneto (about 91 dots away on frame 5): true",
+     "Magneto is free while Blackheart still jabs, and something of his reaches the crouching jabber (measured with Magneto against Ryu)"
+    ]
+   },
+   {
+    "a": "late",
+    "d": "mash",
+    "tr": false,
+    "side": "R",
+    "short": "jab",
+    "title": "The jab hits first",
+    "why": [
+     "The jab is active on 4 and reaches Magneto on 4, the attack on 6."
+    ],
+    "ev": {
+     "k": "hitM",
+     "at": 4,
+     "by": "jab"
+    },
+    "basis": "data",
+    "uses": [
+     "cr.LP pressed on frame 2 (the mash presses on even frames), active on 4",
+     "cr.LK reaches the crouch: true",
+     "cr.LP reaches Magneto at 83: first on frame 4 (the attack active on 6)"
+    ]
+   },
+   {
+    "a": "thr1",
+    "d": "mash",
+    "tr": false,
+    "side": "R",
+    "short": "jab",
+    "title": "The jab hits first",
+    "why": [
+     "The jab is active on 4 and reaches Magneto on 4, the attack on 6."
+    ],
+    "ev": {
+     "k": "hitM",
+     "at": 4,
+     "by": "jab"
+    },
+    "basis": "data",
+    "uses": [
+     "cr.LP pressed on frame 2 (the mash presses on even frames), active on 4",
+     "s.HP reaches the crouch: true",
+     "cr.LP reaches Magneto at 70: first on frame 4 (the attack active on 6)"
+    ]
+   },
+   {
+    "a": "meaty",
+    "d": "roll",
+    "tr": false,
+    "side": "N",
+    "short": "n/a",
+    "title": "After a sweep he rolls as he lands: no setup is ready",
+    "why": [
+     "Blackheart can roll after a sweep: ← ↙ ↓ + a button during the knockdown, and he rolls forward (42 frames) as he lands, with no lying state (the sweep's reaction sets ukemi_flag, as a throw does; measured after Ken's and Magneto's sweeps on Ryu). The attacker is still recovering from his sweep then, so no setup here can be ready for it.",
+     "These cells assume the all-pairs knockdown, the attacker's sweep (the launcher, held down, for Hulk, Spiral and Blackheart). The explorer's Magneto vs Ryu knocks down with the air-combo slam instead, which gives no roll."
+    ],
+    "ev": {
+     "k": "none"
+    },
+    "basis": "data",
+    "uses": [
+     "he rolls as he lands from the sweep, before the attacker has recovered from it"
+    ]
+   },
+   {
+    "a": "shk",
+    "d": "roll",
+    "tr": false,
+    "side": "N",
+    "short": "n/a",
+    "title": "After a sweep he rolls as he lands: no setup is ready",
+    "why": [
+     "Blackheart can roll after a sweep: ← ↙ ↓ + a button during the knockdown, and he rolls forward (42 frames) as he lands, with no lying state (the sweep's reaction sets ukemi_flag, as a throw does; measured after Ken's and Magneto's sweeps on Ryu). The attacker is still recovering from his sweep then, so no setup here can be ready for it.",
+     "These cells assume the all-pairs knockdown, the attacker's sweep (the launcher, held down, for Hulk, Spiral and Blackheart). The explorer's Magneto vs Ryu knocks down with the air-combo slam instead, which gives no roll."
+    ],
+    "ev": {
+     "k": "none"
+    },
+    "basis": "data",
+    "uses": [
+     "he rolls as he lands from the sweep, before the attacker has recovered from it"
+    ]
+   },
+   {
+    "a": "slp",
+    "d": "roll",
+    "tr": false,
+    "side": "N",
+    "short": "n/a",
+    "title": "After a sweep he rolls as he lands: no setup is ready",
+    "why": [
+     "Blackheart can roll after a sweep: ← ↙ ↓ + a button during the knockdown, and he rolls forward (42 frames) as he lands, with no lying state (the sweep's reaction sets ukemi_flag, as a throw does; measured after Ken's and Magneto's sweeps on Ryu). The attacker is still recovering from his sweep then, so no setup here can be ready for it.",
+     "These cells assume the all-pairs knockdown, the attacker's sweep (the launcher, held down, for Hulk, Spiral and Blackheart). The explorer's Magneto vs Ryu knocks down with the air-combo slam instead, which gives no roll."
+    ],
+    "ev": {
+     "k": "none"
+    },
+    "basis": "data",
+    "uses": [
+     "he rolls as he lands from the sweep, before the attacker has recovered from it"
+    ]
+   },
+   {
+    "a": "tjf",
+    "d": "roll",
+    "tr": false,
+    "side": "N",
+    "short": "n/a",
+    "title": "After a sweep he rolls as he lands: no setup is ready",
+    "why": [
+     "Blackheart can roll after a sweep: ← ↙ ↓ + a button during the knockdown, and he rolls forward (42 frames) as he lands, with no lying state (the sweep's reaction sets ukemi_flag, as a throw does; measured after Ken's and Magneto's sweeps on Ryu). The attacker is still recovering from his sweep then, so no setup here can be ready for it.",
+     "These cells assume the all-pairs knockdown, the attacker's sweep (the launcher, held down, for Hulk, Spiral and Blackheart). The explorer's Magneto vs Ryu knocks down with the air-combo slam instead, which gives no roll."
+    ],
+    "ev": {
+     "k": "none"
+    },
+    "basis": "data",
+    "uses": [
+     "he rolls as he lands from the sweep, before the attacker has recovered from it"
+    ]
+   },
+   {
+    "a": "thr4",
+    "d": "roll",
+    "tr": false,
+    "side": "N",
+    "short": "n/a",
+    "title": "After a sweep he rolls as he lands: no setup is ready",
+    "why": [
+     "Blackheart can roll after a sweep: ← ↙ ↓ + a button during the knockdown, and he rolls forward (42 frames) as he lands, with no lying state (the sweep's reaction sets ukemi_flag, as a throw does; measured after Ken's and Magneto's sweeps on Ryu). The attacker is still recovering from his sweep then, so no setup here can be ready for it.",
+     "These cells assume the all-pairs knockdown, the attacker's sweep (the launcher, held down, for Hulk, Spiral and Blackheart). The explorer's Magneto vs Ryu knocks down with the air-combo slam instead, which gives no roll."
+    ],
+    "ev": {
+     "k": "none"
+    },
+    "basis": "data",
+    "uses": [
+     "he rolls as he lands from the sweep, before the attacker has recovered from it"
+    ]
+   },
+   {
+    "a": "bait",
+    "d": "roll",
+    "tr": false,
+    "side": "N",
+    "short": "n/a",
+    "title": "After a sweep he rolls as he lands: no setup is ready",
+    "why": [
+     "Blackheart can roll after a sweep: ← ↙ ↓ + a button during the knockdown, and he rolls forward (42 frames) as he lands, with no lying state (the sweep's reaction sets ukemi_flag, as a throw does; measured after Ken's and Magneto's sweeps on Ryu). The attacker is still recovering from his sweep then, so no setup here can be ready for it.",
+     "These cells assume the all-pairs knockdown, the attacker's sweep (the launcher, held down, for Hulk, Spiral and Blackheart). The explorer's Magneto vs Ryu knocks down with the air-combo slam instead, which gives no roll."
+    ],
+    "ev": {
+     "k": "none"
+    },
+    "basis": "data",
+    "uses": [
+     "he rolls as he lands from the sweep, before the attacker has recovered from it"
+    ]
+   },
+   {
+    "a": "late",
+    "d": "roll",
+    "tr": false,
+    "side": "N",
+    "short": "n/a",
+    "title": "After a sweep he rolls as he lands: no setup is ready",
+    "why": [
+     "Blackheart can roll after a sweep: ← ↙ ↓ + a button during the knockdown, and he rolls forward (42 frames) as he lands, with no lying state (the sweep's reaction sets ukemi_flag, as a throw does; measured after Ken's and Magneto's sweeps on Ryu). The attacker is still recovering from his sweep then, so no setup here can be ready for it.",
+     "These cells assume the all-pairs knockdown, the attacker's sweep (the launcher, held down, for Hulk, Spiral and Blackheart). The explorer's Magneto vs Ryu knocks down with the air-combo slam instead, which gives no roll."
+    ],
+    "ev": {
+     "k": "none"
+    },
+    "basis": "data",
+    "uses": [
+     "he rolls as he lands from the sweep, before the attacker has recovered from it"
+    ]
+   },
+   {
+    "a": "thr1",
+    "d": "roll",
+    "tr": false,
+    "side": "N",
+    "short": "n/a",
+    "title": "After a sweep he rolls as he lands: no setup is ready",
+    "why": [
+     "Blackheart can roll after a sweep: ← ↙ ↓ + a button during the knockdown, and he rolls forward (42 frames) as he lands, with no lying state (the sweep's reaction sets ukemi_flag, as a throw does; measured after Ken's and Magneto's sweeps on Ryu). The attacker is still recovering from his sweep then, so no setup here can be ready for it.",
+     "These cells assume the all-pairs knockdown, the attacker's sweep (the launcher, held down, for Hulk, Spiral and Blackheart). The explorer's Magneto vs Ryu knocks down with the air-combo slam instead, which gives no roll."
+    ],
+    "ev": {
+     "k": "none"
+    },
+    "basis": "data",
+    "uses": [
+     "he rolls as he lands from the sweep, before the attacker has recovered from it"
+    ]
+   },
+   {
+    "a": "meaty",
+    "d": "srk",
+    "tr": true,
+    "side": "M",
+    "short": "hit",
+    "title": "No invincible reversal: the low hits",
+    "why": [
+     "No ground special or hyper of Blackheart's starts without hurt boxes."
+    ],
+    "ev": {
+     "k": "hitR",
+     "at": 1,
+     "how": "cr",
+     "by": "att"
+    },
+    "basis": "inferred",
+    "uses": [
+     "Blackheart has no special starting with frames free of hurt boxes (invincibility set in code is not read)",
+     "cr.LK reaches the crouch: true"
+    ]
+   },
+   {
+    "a": "shk",
+    "d": "srk",
+    "tr": true,
+    "side": "M",
+    "short": "hit",
+    "title": "No invincible reversal: the s.HK hits",
+    "why": [
+     "No ground special or hyper of Blackheart's starts without hurt boxes."
+    ],
+    "ev": {
+     "k": "hitR",
+     "at": 1,
+     "how": "cr",
+     "by": "att"
+    },
+    "basis": "inferred",
+    "uses": [
+     "Blackheart has no special starting with frames free of hurt boxes (invincibility set in code is not read)",
+     "s.HK reaches the crouch: true; its first picture: true"
+    ]
+   },
+   {
+    "a": "slp",
+    "d": "srk",
+    "tr": true,
+    "side": "N",
+    "short": "whiffs",
+    "title": "No invincible reversal, but the s.LP passes over",
+    "why": [
+     "No ground special or hyper of Blackheart's starts without hurt boxes."
+    ],
+    "ev": {
+     "k": "none"
+    },
+    "basis": "inferred",
+    "uses": [
+     "Blackheart has no special starting with frames free of hurt boxes (invincibility set in code is not read)",
+     "s.LP reaches the crouch: false; its first picture: false"
+    ]
+   },
+   {
+    "a": "tjf",
+    "d": "srk",
+    "tr": true,
+    "side": "M",
+    "short": "hit",
+    "title": "No invincible reversal: the jump-in hits",
+    "why": [
+     "No ground special or hyper of Blackheart's starts without hurt boxes."
+    ],
+    "ev": {
+     "k": "hitR",
+     "at": 1,
+     "how": "cr",
+     "by": "att"
+    },
+    "basis": "inferred",
+    "uses": [
+     "Blackheart has no special starting with frames free of hurt boxes (invincibility set in code is not read)"
+    ]
+   },
+   {
+    "a": "thr4",
+    "d": "srk",
+    "tr": true,
+    "side": "M",
+    "short": "thrown",
+    "title": "No invincible reversal: thrown on frame 4",
+    "why": [
+     "No ground special or hyper of Blackheart's starts without hurt boxes."
+    ],
+    "ev": {
+     "k": "thrR",
+     "at": 4
+    },
+    "basis": "inferred",
+    "uses": [
+     "Blackheart has no special starting with frames free of hurt boxes (invincibility set in code is not read)",
+     "the throw-reach box meets Blackheart's crouching catch boxes from 70: true"
+    ]
+   },
+   {
+    "a": "bait",
+    "d": "srk",
+    "tr": true,
+    "side": "N",
+    "short": "—",
+    "title": "Nothing happens",
+    "why": [
+     "No ground special or hyper of Blackheart's starts without hurt boxes."
+    ],
+    "ev": {
+     "k": "none"
+    },
+    "basis": "inferred",
+    "uses": [
+     "Blackheart has no special starting with frames free of hurt boxes (invincibility set in code is not read)"
+    ]
+   },
+   {
+    "a": "late",
+    "d": "srk",
+    "tr": true,
+    "side": "M",
+    "short": "hit",
+    "title": "No invincible reversal: the low hits",
+    "why": [
+     "No ground special or hyper of Blackheart's starts without hurt boxes."
+    ],
+    "ev": {
+     "k": "hitR",
+     "at": 6,
+     "how": "cr",
+     "by": "att"
+    },
+    "basis": "inferred",
+    "uses": [
+     "Blackheart has no special starting with frames free of hurt boxes (invincibility set in code is not read)",
+     "cr.LK reaches the crouch: true"
+    ]
+   },
+   {
+    "a": "thr1",
+    "d": "srk",
+    "tr": true,
+    "side": "M",
+    "short": "hit",
+    "title": "No invincible reversal: the s.HP hits",
+    "why": [
+     "No ground special or hyper of Blackheart's starts without hurt boxes."
+    ],
+    "ev": {
+     "k": "hitR",
+     "at": 6,
+     "how": "cr",
+     "by": "att"
+    },
+    "basis": "inferred",
+    "uses": [
+     "Blackheart has no special starting with frames free of hurt boxes (invincibility set in code is not read)",
+     "s.HP reaches the crouch: true"
+    ]
+   }
+  ],
+  "basis": {
+   "data": 63,
+   "inferred": 21,
+   "rule": 12
+  }
+ },
+ "punish": {
+  "attOnRyu": {
+   "gainer": "blackheart",
+   "loser": "ryu",
+   "walk": 2.7083333333333335,
+   "normals": [
+    {
+     "name": "cr.LK",
+     "startup": 5,
+     "input": {
+      "stick": 2,
+      "btns": [
+       "LK"
+      ]
+     },
+     "guard": "low",
+     "reach": {
+      "stand": 173,
+      "crouch": 175,
+      "air": null
+     },
+     "step": 173,
+     "rev": null
+    },
+    {
+     "name": "s.LP",
+     "startup": 6,
+     "input": {
+      "stick": 5,
+      "btns": [
+       "LP"
+      ]
+     },
+     "guard": "mid",
+     "reach": {
+      "stand": 169,
+      "crouch": 164,
+      "air": 173
+     },
+     "step": 209,
+     "rev": null
+    },
+    {
+     "name": "cr.LP",
+     "startup": 3,
+     "input": {
+      "stick": 2,
+      "btns": [
+       "LP"
+      ]
+     },
+     "guard": "mid",
+     "reach": {
+      "stand": 140,
+      "crouch": 142,
+      "air": 141
+     },
+     "step": 140,
+     "rev": null
+    },
+    {
+     "name": "s.HP",
+     "startup": 17,
+     "input": {
+      "stick": 5,
+      "btns": [
+       "HP"
+      ]
+     },
+     "guard": "mid",
+     "reach": {
+      "stand": 55,
+      "crouch": null,
+      "air": null
+     },
+     "step": 55,
+     "rev": null
+    },
+    {
+     "name": "s.HK",
+     "startup": 11,
+     "input": {
+      "stick": 5,
+      "btns": [
+       "HK"
+      ]
+     },
+     "guard": "mid",
+     "reach": {
+      "stand": 116,
+      "crouch": 117,
+      "air": 120
+     },
+     "step": 156,
+     "rev": null
+    },
+    {
+     "name": "cr.HP",
+     "startup": 13,
+     "input": {
+      "stick": 2,
+      "btns": [
+       "HP"
+      ]
+     },
+     "guard": "mid",
+     "reach": {
+      "stand": 91,
+      "crouch": 93,
+      "air": null
+     },
+     "step": 91,
+     "rev": null
+    }
+   ]
+  },
+  "ryuOnAtt": {
+   "gainer": "ryu",
+   "loser": "blackheart",
+   "walk": 6.666666666666667,
+   "normals": [
+    {
+     "name": "cr.LK",
+     "startup": 5,
+     "input": {
+      "stick": 2,
+      "btns": [
+       "LK"
+      ]
+     },
+     "guard": "low",
+     "reach": {
+      "stand": 130,
+      "crouch": 152,
+      "air": null
+     },
+     "step": 119,
+     "rev": null
+    },
+    {
+     "name": "s.LP",
+     "startup": 4,
+     "input": {
+      "stick": 5,
+      "btns": [
+       "LP"
+      ]
+     },
+     "guard": "mid",
+     "reach": {
+      "stand": 126,
+      "crouch": 116,
+      "air": 112
+     },
+     "step": 90,
+     "rev": null
+    },
+    {
+     "name": "cr.LP",
+     "startup": 4,
+     "input": {
+      "stick": 2,
+      "btns": [
+       "LP"
+      ]
+     },
+     "guard": "mid",
+     "reach": {
+      "stand": 120,
+      "crouch": 142,
+      "air": 115
+     },
+     "step": 109,
+     "rev": null
+    },
+    {
+     "name": "s.HP",
+     "startup": 9,
+     "input": {
+      "stick": 5,
+      "btns": [
+       "HP"
+      ]
+     },
+     "guard": "mid",
+     "reach": {
+      "stand": 141,
+      "crouch": 131,
+      "air": 127
+     },
+     "step": 105,
+     "rev": null
+    },
+    {
+     "name": "s.HK",
+     "startup": 9,
+     "input": {
+      "stick": 5,
+      "btns": [
+       "HK"
+      ]
+     },
+     "guard": "mid",
+     "reach": {
+      "stand": 126,
+      "crouch": 116,
+      "air": 112
+     },
+     "step": 90,
+     "rev": null
+    },
+    {
+     "name": "cr.HP",
+     "startup": 10,
+     "input": {
+      "stick": 2,
+      "btns": [
+       "HP"
+      ]
+     },
+     "guard": "mid",
+     "reach": {
+      "stand": 117,
+      "crouch": 107,
+      "air": 103
+     },
+     "step": 81,
+     "rev": null
+    }
+   ]
+  },
+  "magOnDef": {
+   "gainer": "magneto",
+   "loser": "blackheart",
+   "walk": 5,
+   "normals": [
+    {
+     "name": "cr.LK",
+     "startup": 2,
+     "input": {
+      "stick": 2,
+      "btns": [
+       "LK"
+      ]
+     },
+     "guard": "low",
+     "reach": {
+      "stand": 112,
+      "crouch": 134,
+      "air": null
+     },
+     "step": 101,
+     "rev": null
+    },
+    {
+     "name": "s.LP",
+     "startup": 3,
+     "input": {
+      "stick": 5,
+      "btns": [
+       "LP"
+      ]
+     },
+     "guard": "mid",
+     "reach": {
+      "stand": 161,
+      "crouch": null,
+      "air": 147
+     },
+     "step": 125,
+     "rev": null
+    },
+    {
+     "name": "cr.LP",
+     "startup": 4,
+     "input": {
+      "stick": 2,
+      "btns": [
+       "LP"
+      ]
+     },
+     "guard": "mid",
+     "reach": {
+      "stand": 151,
+      "crouch": 173,
+      "air": null
+     },
+     "step": 140,
+     "rev": null
+    },
+    {
+     "name": "s.HP",
+     "startup": 6,
+     "input": {
+      "stick": 5,
+      "btns": [
+       "HP"
+      ]
+     },
+     "guard": "mid",
+     "reach": {
+      "stand": 199,
+      "crouch": 95,
+      "air": 185
+     },
+     "step": 163,
+     "rev": null
+    },
+    {
+     "name": "s.HK",
+     "startup": 7,
+     "input": {
+      "stick": 5,
+      "btns": [
+       "HK"
+      ]
+     },
+     "guard": "mid",
+     "reach": {
+      "stand": 142,
+      "crouch": 132,
+      "air": 128
+     },
+     "step": 106,
+     "rev": null
+    },
+    {
+     "name": "cr.HP",
+     "startup": 7,
+     "input": {
+      "stick": 2,
+      "btns": [
+       "HP"
+      ]
+     },
+     "guard": "mid",
+     "reach": {
+      "stand": 123,
+      "crouch": 136,
+      "air": 109
+     },
+     "step": 103,
+     "rev": null
+    }
+   ]
+  },
+  "defOnMag": {
+   "gainer": "blackheart",
+   "loser": "magneto",
+   "walk": 2.7083333333333335,
+   "normals": [
+    {
+     "name": "cr.LK",
+     "startup": 5,
+     "input": {
+      "stick": 2,
+      "btns": [
+       "LK"
+      ]
+     },
+     "guard": "low",
+     "reach": {
+      "stand": 179,
+      "crouch": 186,
+      "air": null
+     },
+     "step": 185,
+     "rev": null
+    },
+    {
+     "name": "s.LP",
+     "startup": 6,
+     "input": {
+      "stick": 5,
+      "btns": [
+       "LP"
+      ]
+     },
+     "guard": "mid",
+     "reach": {
+      "stand": 179,
+      "crouch": 176,
+      "air": 180
+     },
+     "step": 184,
+     "rev": null
+    },
+    {
+     "name": "cr.LP",
+     "startup": 3,
+     "input": {
+      "stick": 2,
+      "btns": [
+       "LP"
+      ]
+     },
+     "guard": "mid",
+     "reach": {
+      "stand": 146,
+      "crouch": 153,
+      "air": 148
+     },
+     "step": 152,
+     "rev": null
+    },
+    {
+     "name": "s.HP",
+     "startup": 17,
+     "input": {
+      "stick": 5,
+      "btns": [
+       "HP"
+      ]
+     },
+     "guard": "mid",
+     "reach": {
+      "stand": 68,
+      "crouch": null,
+      "air": 69
+     },
+     "step": 72,
+     "rev": null
+    },
+    {
+     "name": "s.HK",
+     "startup": 11,
+     "input": {
+      "stick": 5,
+      "btns": [
+       "HK"
+      ]
+     },
+     "guard": "mid",
+     "reach": {
+      "stand": 126,
+      "crouch": 132,
+      "air": 127
+     },
+     "step": 131,
+     "rev": null
+    },
+    {
+     "name": "cr.HP",
+     "startup": 13,
+     "input": {
+      "stick": 2,
+      "btns": [
+       "HP"
+      ]
+     },
+     "guard": "mid",
+     "reach": {
+      "stand": 97,
+      "crouch": 104,
+      "air": null
+     },
+     "step": 103,
+     "rev": null
+    }
+   ]
+  }
+ }
+}

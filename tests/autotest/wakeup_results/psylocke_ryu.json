@@ -1,0 +1,4097 @@
+{
+ "note": "Measured by the wake-up tests; written by tests/autotest/wakeup_results.py.",
+ "cells": [
+  {
+   "attacker": "psylocke",
+   "assist": "psylocke",
+   "defender": "ryu",
+   "a": "bait",
+   "d": "cg",
+   "tr": false,
+   "explorer": {
+    "side": "N",
+    "short": "—",
+    "title": "Nothing happens",
+    "ev": {
+     "k": "none"
+    }
+   },
+   "events": [],
+   "damage": {
+    "ryu": 0,
+    "psylocke": 0,
+    "psylocke (assist)": 0
+   },
+   "adv": null,
+   "free": null,
+   "consequence": null,
+   "knockdown": "sweep",
+   "pass": true,
+   "on_frame": null,
+   "test": "att psylocke: cg vs bait",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "psylocke",
+   "assist": "psylocke",
+   "defender": "ryu",
+   "a": "late",
+   "d": "cg",
+   "tr": false,
+   "explorer": {
+    "side": "N",
+    "short": "block",
+    "title": "Blocked crouching: Psylocke 0",
+    "ev": {
+     "k": "blk",
+     "at": 8,
+     "from": 5,
+     "crouch": true,
+     "by": "att",
+     "why": "measured: ryu is free 1 frames first after the last contact (frame 8: ryu free on 29, psylocke on 30)"
+    }
+   },
+   "events": [
+    [
+     8,
+     "def_block"
+    ]
+   ],
+   "damage": {
+    "ryu": 0,
+    "psylocke": 0,
+    "psylocke (assist)": 0
+   },
+   "adv": -1,
+   "free": {
+    "last_contact": 8,
+    "defender": 29,
+    "attacker": 30,
+    "ryu": 29,
+    "psylocke": 30
+   },
+   "consequence": null,
+   "knockdown": "sweep",
+   "pass": true,
+   "on_frame": true,
+   "test": "att psylocke: cg vs late",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "psylocke",
+   "assist": "psylocke",
+   "defender": "ryu",
+   "a": "meaty",
+   "d": "cg",
+   "tr": false,
+   "explorer": {
+    "side": "N",
+    "short": "block",
+    "title": "Blocked crouching: Psylocke 0",
+    "ev": {
+     "k": "blk",
+     "at": 1,
+     "from": 1,
+     "crouch": true,
+     "by": "att",
+     "why": "measured: ryu is free 1 frames first after the last contact (frame 1: ryu free on 22, psylocke on 23)"
+    }
+   },
+   "events": [
+    [
+     1,
+     "def_block"
+    ]
+   ],
+   "damage": {
+    "ryu": 0,
+    "psylocke": 0,
+    "psylocke (assist)": 0
+   },
+   "adv": -1,
+   "free": {
+    "last_contact": 1,
+    "defender": 22,
+    "attacker": 23,
+    "ryu": 22,
+    "psylocke": 23
+   },
+   "consequence": null,
+   "knockdown": "sweep",
+   "pass": true,
+   "on_frame": true,
+   "test": "att psylocke: cg vs meaty",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "psylocke",
+   "assist": "psylocke",
+   "defender": "ryu",
+   "a": "shk",
+   "d": "cg",
+   "tr": false,
+   "explorer": {
+    "side": "N",
+    "short": "block",
+    "title": "Blocked crouching: Psylocke -6, out of reach",
+    "ev": {
+     "k": "blk",
+     "at": 1,
+     "from": 1,
+     "crouch": true,
+     "by": "att",
+     "why": "Ryu is ahead, but Psylocke is about 217–255 units away: nothing of Ryu's reaches him before he is free, and a walk-up throw comes long after (measured with Magneto against Ryu)."
+    }
+   },
+   "events": [
+    [
+     1,
+     "def_block"
+    ]
+   ],
+   "damage": {
+    "ryu": 0,
+    "psylocke": 0,
+    "psylocke (assist)": 0
+   },
+   "adv": -5,
+   "free": {
+    "last_contact": 1,
+    "defender": 29,
+    "attacker": 34,
+    "ryu": 29,
+    "psylocke": 34
+   },
+   "consequence": null,
+   "knockdown": "sweep",
+   "pass": true,
+   "on_frame": true,
+   "test": "att psylocke: cg vs shk",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "psylocke",
+   "assist": "psylocke",
+   "defender": "ryu",
+   "a": "slp",
+   "d": "cg",
+   "tr": false,
+   "explorer": {
+    "side": "N",
+    "short": "block",
+    "title": "Blocked crouching: Psylocke -3, out of reach",
+    "ev": {
+     "k": "blk",
+     "at": 1,
+     "from": 1,
+     "crouch": true,
+     "by": "att",
+     "why": "measured: ryu is free 4 frames first after the last contact (frame 1: ryu free on 22, psylocke on 26)"
+    }
+   },
+   "events": [
+    [
+     1,
+     "def_block"
+    ]
+   ],
+   "damage": {
+    "ryu": 0,
+    "psylocke": 0,
+    "psylocke (assist)": 0
+   },
+   "adv": -4,
+   "free": {
+    "last_contact": 1,
+    "defender": 22,
+    "attacker": 26,
+    "ryu": 22,
+    "psylocke": 26
+   },
+   "consequence": null,
+   "knockdown": "sweep",
+   "pass": true,
+   "on_frame": true,
+   "test": "att psylocke: cg vs slp",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "psylocke",
+   "assist": "psylocke",
+   "defender": "ryu",
+   "a": "thr1",
+   "d": "cg",
+   "tr": false,
+   "explorer": {
+    "side": "N",
+    "short": "whiffs",
+    "title": "No throw yet; s.HP misses",
+    "ev": {
+     "k": "none"
+    }
+   },
+   "events": [],
+   "damage": {
+    "ryu": 0,
+    "psylocke": 0,
+    "psylocke (assist)": 0
+   },
+   "adv": null,
+   "free": null,
+   "consequence": null,
+   "knockdown": "sweep",
+   "pass": true,
+   "on_frame": null,
+   "test": "att psylocke: cg vs thr1",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "psylocke",
+   "assist": "psylocke",
+   "defender": "ryu",
+   "a": "thr4",
+   "d": "cg",
+   "tr": false,
+   "explorer": {
+    "side": "M",
+    "short": "thrown",
+    "title": "Thrown on frame 4",
+    "ev": {
+     "k": "thrR",
+     "at": 4
+    }
+   },
+   "events": [
+    [
+     4,
+     "def_thrown"
+    ],
+    [
+     59,
+     "def_dmg"
+    ],
+    [
+     59,
+     "def_hit"
+    ],
+    [
+     68,
+     "def_airborne"
+    ]
+   ],
+   "damage": {
+    "ryu": 16,
+    "psylocke": 0,
+    "psylocke (assist)": 0
+   },
+   "adv": 3,
+   "free": {
+    "last_contact": 59,
+    "defender": 68,
+    "attacker": 65,
+    "ryu": 68,
+    "psylocke": 65
+   },
+   "consequence": null,
+   "knockdown": "sweep",
+   "pass": true,
+   "on_frame": true,
+   "test": "att psylocke: cg vs thr4",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "psylocke",
+   "assist": "psylocke",
+   "defender": "ryu",
+   "a": "bait",
+   "d": "fj",
+   "tr": false,
+   "explorer": {
+    "side": "N",
+    "short": "—",
+    "title": "Ryu jumps in on Psylocke",
+    "ev": {
+     "k": "esc"
+    }
+   },
+   "events": [
+    [
+     4,
+     "def_airborne"
+    ]
+   ],
+   "damage": {
+    "ryu": 0,
+    "psylocke": 0,
+    "psylocke (assist)": 0
+   },
+   "adv": null,
+   "free": null,
+   "consequence": null,
+   "knockdown": "sweep",
+   "pass": true,
+   "on_frame": null,
+   "test": "att psylocke: fj vs bait",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "psylocke",
+   "assist": "psylocke",
+   "defender": "ryu",
+   "a": "late",
+   "d": "fj",
+   "tr": false,
+   "explorer": {
+    "side": "N",
+    "short": "escapes",
+    "title": "The cr.LK passes under the jump",
+    "ev": {
+     "k": "esc"
+    }
+   },
+   "events": [
+    [
+     4,
+     "def_airborne"
+    ]
+   ],
+   "damage": {
+    "ryu": 0,
+    "psylocke": 0,
+    "psylocke (assist)": 0
+   },
+   "adv": null,
+   "free": null,
+   "consequence": null,
+   "knockdown": "sweep",
+   "pass": true,
+   "on_frame": null,
+   "test": "att psylocke: fj vs late",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "psylocke",
+   "assist": "psylocke",
+   "defender": "ryu",
+   "a": "meaty",
+   "d": "fj",
+   "tr": false,
+   "explorer": {
+    "side": "N",
+    "short": "escapes",
+    "title": "The cr.LK passes under the jump",
+    "ev": {
+     "k": "esc"
+    }
+   },
+   "events": [
+    [
+     4,
+     "def_airborne"
+    ]
+   ],
+   "damage": {
+    "ryu": 0,
+    "psylocke": 0,
+    "psylocke (assist)": 0
+   },
+   "adv": null,
+   "free": null,
+   "consequence": null,
+   "knockdown": "sweep",
+   "pass": true,
+   "on_frame": null,
+   "test": "att psylocke: fj vs meaty",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "psylocke",
+   "assist": "psylocke",
+   "defender": "ryu",
+   "a": "shk",
+   "d": "fj",
+   "tr": false,
+   "explorer": {
+    "side": "M",
+    "short": "hit",
+    "title": "The s.HK catches the jump start",
+    "ev": {
+     "k": "hitR",
+     "at": 1,
+     "how": "hi",
+     "by": "att"
+    }
+   },
+   "events": [
+    [
+     1,
+     "def_dmg"
+    ],
+    [
+     1,
+     "def_hit"
+    ],
+    [
+     1,
+     "def_stun"
+    ],
+    [
+     39,
+     "def_airborne"
+    ]
+   ],
+   "damage": {
+    "ryu": 12,
+    "psylocke": 0,
+    "psylocke (assist)": 0
+   },
+   "adv": 5,
+   "free": {
+    "last_contact": 1,
+    "defender": 39,
+    "attacker": 34,
+    "ryu": 39,
+    "psylocke": 34
+   },
+   "consequence": null,
+   "knockdown": "sweep",
+   "pass": true,
+   "on_frame": true,
+   "test": "att psylocke: fj vs shk",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "psylocke",
+   "assist": "psylocke",
+   "defender": "ryu",
+   "a": "slp",
+   "d": "fj",
+   "tr": false,
+   "explorer": {
+    "side": "M",
+    "short": "hit",
+    "title": "The s.LP catches the jump start",
+    "ev": {
+     "k": "hitR",
+     "at": 1,
+     "how": "hi",
+     "by": "att"
+    }
+   },
+   "events": [
+    [
+     1,
+     "def_dmg"
+    ],
+    [
+     1,
+     "def_hit"
+    ],
+    [
+     1,
+     "def_stun"
+    ],
+    [
+     26,
+     "def_airborne"
+    ]
+   ],
+   "damage": {
+    "ryu": 3,
+    "psylocke": 0,
+    "psylocke (assist)": 0
+   },
+   "adv": 0,
+   "free": {
+    "last_contact": 1,
+    "defender": 26,
+    "attacker": 26,
+    "ryu": 26,
+    "psylocke": 26
+   },
+   "consequence": null,
+   "knockdown": "sweep",
+   "pass": true,
+   "on_frame": true,
+   "test": "att psylocke: fj vs slp",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "psylocke",
+   "assist": "psylocke",
+   "defender": "ryu",
+   "a": "thr1",
+   "d": "fj",
+   "tr": false,
+   "explorer": {
+    "side": "M",
+    "short": "hit",
+    "title": "s.HP catches the jump",
+    "ev": {
+     "k": "hitR",
+     "at": 6,
+     "how": "air",
+     "by": "att"
+    }
+   },
+   "events": [
+    [
+     4,
+     "def_airborne"
+    ],
+    [
+     6,
+     "def_dmg"
+    ],
+    [
+     6,
+     "def_hit"
+    ],
+    [
+     6,
+     "def_stun"
+    ]
+   ],
+   "damage": {
+    "ryu": 16,
+    "psylocke": 0,
+    "psylocke (assist)": 0
+   },
+   "adv": 11,
+   "free": {
+    "last_contact": 6,
+    "defender": 50,
+    "attacker": 39,
+    "ryu": 50,
+    "psylocke": 39
+   },
+   "consequence": null,
+   "knockdown": "sweep",
+   "pass": true,
+   "on_frame": true,
+   "test": "att psylocke: fj vs thr1",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "psylocke",
+   "assist": "psylocke",
+   "defender": "ryu",
+   "a": "thr4",
+   "d": "fj",
+   "tr": false,
+   "explorer": {
+    "side": "M",
+    "short": "hit",
+    "title": "Jumps clear of the throw; the s.HP catches the jump",
+    "ev": {
+     "k": "hitR",
+     "at": 9,
+     "how": "air",
+     "by": "att"
+    }
+   },
+   "events": [
+    [
+     4,
+     "def_airborne"
+    ],
+    [
+     9,
+     "def_dmg"
+    ],
+    [
+     9,
+     "def_hit"
+    ],
+    [
+     9,
+     "def_stun"
+    ]
+   ],
+   "damage": {
+    "ryu": 16,
+    "psylocke": 0,
+    "psylocke (assist)": 0
+   },
+   "adv": 11,
+   "free": {
+    "last_contact": 9,
+    "defender": 53,
+    "attacker": 42,
+    "ryu": 53,
+    "psylocke": 42
+   },
+   "consequence": null,
+   "knockdown": "sweep",
+   "pass": true,
+   "on_frame": true,
+   "test": "att psylocke: fj vs thr4",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "psylocke",
+   "assist": "psylocke",
+   "defender": "ryu",
+   "a": "bait",
+   "d": "mash",
+   "tr": false,
+   "explorer": {
+    "side": "M",
+    "short": "punished",
+    "title": "The jabs are blocked; Psylocke punishes the crouching jabber",
+    "ev": {
+     "k": "punish",
+     "at": 30,
+     "blocked": 5,
+     "why": "measured: psylocke is free first and punishes: cr.LK (walked in) hits on frame 34 for 3"
+    }
+   },
+   "events": [
+    [
+     2,
+     "def_attacks"
+    ],
+    [
+     5,
+     "att_block"
+    ],
+    [
+     34,
+     "def_dmg"
+    ],
+    [
+     34,
+     "def_hit"
+    ],
+    [
+     34,
+     "def_stun"
+    ]
+   ],
+   "damage": {
+    "ryu": 3,
+    "psylocke": 0,
+    "psylocke (assist)": 0
+   },
+   "adv": -9,
+   "free": {
+    "last_contact": 34,
+    "defender": 56,
+    "attacker": 65,
+    "ryu": 56,
+    "psylocke": 65
+   },
+   "adv_first": null,
+   "free_first": {
+    "last_contact": 5,
+    "defender": null,
+    "attacker": 26,
+    "hit_by_follow_up": 34,
+    "ryu": null,
+    "psylocke": 26
+   },
+   "adv_first_after": "the first exchange",
+   "adv_after": "the follow-up",
+   "adv_first_why": "the follow-up hit on frame 34, before ryu was free",
+   "consequence": {
+    "gainer": "psylocke",
+    "from": 9,
+    "hit": 34,
+    "damage": 3,
+    "move": "cr.LK (walked in)",
+    "probe": true,
+    "why_not": null,
+    "tried": [
+     "cr.LK",
+     "cr.LK (walked in)",
+     "s.LP",
+     "s.LP (walked in)",
+     "cr.LP",
+     "cr.LP (walked in)",
+     "s.HP",
+     "s.HP (walked in)",
+     "s.HK",
+     "s.HK (walked in)",
+     "cr.HP",
+     "cr.HP (walked in)"
+    ],
+    "by": null
+   },
+   "knockdown": "sweep",
+   "pass": true,
+   "on_frame": null,
+   "test": "att psylocke: mash vs bait",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "psylocke",
+   "assist": "psylocke",
+   "defender": "ryu",
+   "a": "late",
+   "d": "mash",
+   "tr": false,
+   "explorer": {
+    "side": "R",
+    "short": "jab",
+    "title": "The jab hits first",
+    "ev": {
+     "k": "hitM",
+     "at": 5,
+     "by": "jab"
+    }
+   },
+   "events": [
+    [
+     2,
+     "def_attacks"
+    ],
+    [
+     5,
+     "att_hit"
+    ]
+   ],
+   "damage": {
+    "ryu": 0,
+    "psylocke": 11,
+    "psylocke (assist)": 0
+   },
+   "adv": -5,
+   "free": {
+    "last_contact": 22,
+    "defender": 47,
+    "attacker": 52,
+    "ryu": 47,
+    "psylocke": 52
+   },
+   "consequence": null,
+   "knockdown": "sweep",
+   "pass": true,
+   "on_frame": true,
+   "test": "att psylocke: mash vs late",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "psylocke",
+   "assist": "psylocke",
+   "defender": "ryu",
+   "a": "meaty",
+   "d": "mash",
+   "tr": false,
+   "explorer": {
+    "side": "M",
+    "short": "hit",
+    "title": "The attack is active first",
+    "ev": {
+     "k": "hitR",
+     "at": 1,
+     "how": "cr",
+     "by": "att"
+    }
+   },
+   "events": [
+    [
+     1,
+     "def_dmg"
+    ],
+    [
+     1,
+     "def_hit"
+    ],
+    [
+     1,
+     "def_stun"
+    ]
+   ],
+   "events_after": [
+    [
+     24,
+     "def_attacks"
+    ],
+    [
+     27,
+     "att_block"
+    ]
+   ],
+   "damage": {
+    "ryu": 3,
+    "psylocke": 0,
+    "psylocke (assist)": 0
+   },
+   "adv": 0,
+   "free": {
+    "last_contact": 1,
+    "defender": 23,
+    "attacker": 23,
+    "ryu": 23,
+    "psylocke": 23
+   },
+   "consequence": null,
+   "knockdown": "sweep",
+   "pass": true,
+   "on_frame": true,
+   "test": "att psylocke: mash vs meaty",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "psylocke",
+   "assist": "psylocke",
+   "defender": "ryu",
+   "a": "shk",
+   "d": "mash",
+   "tr": false,
+   "explorer": {
+    "side": "M",
+    "short": "hit",
+    "title": "The attack is active first",
+    "ev": {
+     "k": "hitR",
+     "at": 1,
+     "how": "cr",
+     "by": "att"
+    }
+   },
+   "events": [
+    [
+     1,
+     "def_dmg"
+    ],
+    [
+     1,
+     "def_hit"
+    ],
+    [
+     1,
+     "def_stun"
+    ]
+   ],
+   "damage": {
+    "ryu": 12,
+    "psylocke": 0,
+    "psylocke (assist)": 0
+   },
+   "adv": 2,
+   "free": {
+    "last_contact": 1,
+    "defender": 36,
+    "attacker": 34,
+    "ryu": 36,
+    "psylocke": 34
+   },
+   "consequence": null,
+   "knockdown": "sweep",
+   "pass": true,
+   "on_frame": true,
+   "test": "att psylocke: mash vs shk",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "psylocke",
+   "assist": "psylocke",
+   "defender": "ryu",
+   "a": "slp",
+   "d": "mash",
+   "tr": false,
+   "explorer": {
+    "side": "M",
+    "short": "hit",
+    "title": "The attack is active first",
+    "ev": {
+     "k": "hitR",
+     "at": 1,
+     "how": "cr",
+     "by": "att",
+     "why": "measured: ryu is free 3 frames first after the last contact (frame 1: ryu free on 23, psylocke on 26)"
+    }
+   },
+   "events": [
+    [
+     1,
+     "def_dmg"
+    ],
+    [
+     1,
+     "def_hit"
+    ],
+    [
+     1,
+     "def_stun"
+    ],
+    [
+     24,
+     "def_attacks"
+    ]
+   ],
+   "events_after": [
+    [
+     27,
+     "att_block"
+    ]
+   ],
+   "damage": {
+    "ryu": 3,
+    "psylocke": 0,
+    "psylocke (assist)": 0
+   },
+   "adv": -3,
+   "free": {
+    "last_contact": 1,
+    "defender": 23,
+    "attacker": 26,
+    "ryu": 23,
+    "psylocke": 26
+   },
+   "consequence": null,
+   "knockdown": "sweep",
+   "pass": true,
+   "on_frame": true,
+   "test": "att psylocke: mash vs slp",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "psylocke",
+   "assist": "psylocke",
+   "defender": "ryu",
+   "a": "thr1",
+   "d": "mash",
+   "tr": false,
+   "explorer": {
+    "side": "R",
+    "short": "jab",
+    "title": "Under the s.HP, the jab hits",
+    "ev": {
+     "k": "hitM",
+     "at": 5,
+     "by": "jab"
+    }
+   },
+   "events": [
+    [
+     2,
+     "def_attacks"
+    ],
+    [
+     5,
+     "att_hit"
+    ]
+   ],
+   "damage": {
+    "ryu": 0,
+    "psylocke": 11,
+    "psylocke (assist)": 0
+   },
+   "adv": -5,
+   "free": {
+    "last_contact": 22,
+    "defender": 47,
+    "attacker": 52,
+    "ryu": 47,
+    "psylocke": 52
+   },
+   "consequence": null,
+   "knockdown": "sweep",
+   "pass": true,
+   "on_frame": true,
+   "test": "att psylocke: mash vs thr1",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "psylocke",
+   "assist": "psylocke",
+   "defender": "ryu",
+   "a": "thr4",
+   "d": "mash",
+   "tr": false,
+   "explorer": {
+    "side": "M",
+    "short": "thrown",
+    "title": "Thrown as the jab comes out",
+    "ev": {
+     "k": "thrR",
+     "at": 4
+    }
+   },
+   "events": [
+    [
+     2,
+     "def_attacks"
+    ],
+    [
+     4,
+     "def_thrown"
+    ],
+    [
+     59,
+     "def_dmg"
+    ],
+    [
+     59,
+     "def_hit"
+    ],
+    [
+     68,
+     "def_airborne"
+    ]
+   ],
+   "damage": {
+    "ryu": 16,
+    "psylocke": 0,
+    "psylocke (assist)": 0
+   },
+   "adv": 3,
+   "free": {
+    "last_contact": 59,
+    "defender": 68,
+    "attacker": 65,
+    "ryu": 68,
+    "psylocke": 65
+   },
+   "consequence": null,
+   "knockdown": "sweep",
+   "pass": true,
+   "on_frame": true,
+   "test": "att psylocke: mash vs thr4",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "psylocke",
+   "assist": "psylocke",
+   "defender": "ryu",
+   "a": "bait",
+   "d": "nj",
+   "tr": false,
+   "explorer": {
+    "side": "N",
+    "short": "—",
+    "title": "Ryu jumps out; neutral",
+    "ev": {
+     "k": "esc"
+    }
+   },
+   "events": [
+    [
+     4,
+     "def_airborne"
+    ]
+   ],
+   "damage": {
+    "ryu": 0,
+    "psylocke": 0,
+    "psylocke (assist)": 0
+   },
+   "adv": null,
+   "free": null,
+   "consequence": null,
+   "knockdown": "sweep",
+   "pass": true,
+   "on_frame": null,
+   "test": "att psylocke: nj vs bait",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "psylocke",
+   "assist": "psylocke",
+   "defender": "ryu",
+   "a": "late",
+   "d": "nj",
+   "tr": false,
+   "explorer": {
+    "side": "N",
+    "short": "escapes",
+    "title": "The cr.LK passes under the jump",
+    "ev": {
+     "k": "esc"
+    }
+   },
+   "events": [
+    [
+     4,
+     "def_airborne"
+    ]
+   ],
+   "damage": {
+    "ryu": 0,
+    "psylocke": 0,
+    "psylocke (assist)": 0
+   },
+   "adv": null,
+   "free": null,
+   "consequence": null,
+   "knockdown": "sweep",
+   "pass": true,
+   "on_frame": null,
+   "test": "att psylocke: nj vs late",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "psylocke",
+   "assist": "psylocke",
+   "defender": "ryu",
+   "a": "meaty",
+   "d": "nj",
+   "tr": false,
+   "explorer": {
+    "side": "N",
+    "short": "escapes",
+    "title": "The cr.LK passes under the jump",
+    "ev": {
+     "k": "esc"
+    }
+   },
+   "events": [
+    [
+     4,
+     "def_airborne"
+    ]
+   ],
+   "damage": {
+    "ryu": 0,
+    "psylocke": 0,
+    "psylocke (assist)": 0
+   },
+   "adv": null,
+   "free": null,
+   "consequence": null,
+   "knockdown": "sweep",
+   "pass": true,
+   "on_frame": null,
+   "test": "att psylocke: nj vs meaty",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "psylocke",
+   "assist": "psylocke",
+   "defender": "ryu",
+   "a": "shk",
+   "d": "nj",
+   "tr": false,
+   "explorer": {
+    "side": "M",
+    "short": "hit",
+    "title": "The s.HK catches the jump start",
+    "ev": {
+     "k": "hitR",
+     "at": 1,
+     "how": "hi",
+     "by": "att"
+    }
+   },
+   "events": [
+    [
+     1,
+     "def_dmg"
+    ],
+    [
+     1,
+     "def_hit"
+    ],
+    [
+     1,
+     "def_stun"
+    ],
+    [
+     39,
+     "def_airborne"
+    ]
+   ],
+   "damage": {
+    "ryu": 12,
+    "psylocke": 0,
+    "psylocke (assist)": 0
+   },
+   "adv": 5,
+   "free": {
+    "last_contact": 1,
+    "defender": 39,
+    "attacker": 34,
+    "ryu": 39,
+    "psylocke": 34
+   },
+   "consequence": null,
+   "knockdown": "sweep",
+   "pass": true,
+   "on_frame": true,
+   "test": "att psylocke: nj vs shk",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "psylocke",
+   "assist": "psylocke",
+   "defender": "ryu",
+   "a": "slp",
+   "d": "nj",
+   "tr": false,
+   "explorer": {
+    "side": "M",
+    "short": "hit",
+    "title": "The s.LP catches the jump start",
+    "ev": {
+     "k": "hitR",
+     "at": 1,
+     "how": "hi",
+     "by": "att"
+    }
+   },
+   "events": [
+    [
+     1,
+     "def_dmg"
+    ],
+    [
+     1,
+     "def_hit"
+    ],
+    [
+     1,
+     "def_stun"
+    ],
+    [
+     26,
+     "def_airborne"
+    ]
+   ],
+   "damage": {
+    "ryu": 3,
+    "psylocke": 0,
+    "psylocke (assist)": 0
+   },
+   "adv": 0,
+   "free": {
+    "last_contact": 1,
+    "defender": 26,
+    "attacker": 26,
+    "ryu": 26,
+    "psylocke": 26
+   },
+   "consequence": null,
+   "knockdown": "sweep",
+   "pass": true,
+   "on_frame": true,
+   "test": "att psylocke: nj vs slp",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "psylocke",
+   "assist": "psylocke",
+   "defender": "ryu",
+   "a": "thr1",
+   "d": "nj",
+   "tr": false,
+   "explorer": {
+    "side": "M",
+    "short": "hit",
+    "title": "s.HP catches the jump",
+    "ev": {
+     "k": "hitR",
+     "at": 6,
+     "how": "air",
+     "by": "att"
+    }
+   },
+   "events": [
+    [
+     4,
+     "def_airborne"
+    ],
+    [
+     6,
+     "def_dmg"
+    ],
+    [
+     6,
+     "def_hit"
+    ],
+    [
+     6,
+     "def_stun"
+    ]
+   ],
+   "damage": {
+    "ryu": 16,
+    "psylocke": 0,
+    "psylocke (assist)": 0
+   },
+   "adv": 11,
+   "free": {
+    "last_contact": 6,
+    "defender": 50,
+    "attacker": 39,
+    "ryu": 50,
+    "psylocke": 39
+   },
+   "consequence": null,
+   "knockdown": "sweep",
+   "pass": true,
+   "on_frame": true,
+   "test": "att psylocke: nj vs thr1",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "psylocke",
+   "assist": "psylocke",
+   "defender": "ryu",
+   "a": "thr4",
+   "d": "nj",
+   "tr": false,
+   "explorer": {
+    "side": "M",
+    "short": "hit",
+    "title": "Jumps clear of the throw; the s.HP catches the jump",
+    "ev": {
+     "k": "hitR",
+     "at": 9,
+     "how": "air",
+     "by": "att"
+    }
+   },
+   "events": [
+    [
+     4,
+     "def_airborne"
+    ],
+    [
+     9,
+     "def_dmg"
+    ],
+    [
+     9,
+     "def_hit"
+    ],
+    [
+     9,
+     "def_stun"
+    ]
+   ],
+   "damage": {
+    "ryu": 16,
+    "psylocke": 0,
+    "psylocke (assist)": 0
+   },
+   "adv": 11,
+   "free": {
+    "last_contact": 9,
+    "defender": 53,
+    "attacker": 42,
+    "ryu": 53,
+    "psylocke": 42
+   },
+   "consequence": null,
+   "knockdown": "sweep",
+   "pass": true,
+   "on_frame": true,
+   "test": "att psylocke: nj vs thr4",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "psylocke",
+   "assist": "psylocke",
+   "defender": "ryu",
+   "a": "bait",
+   "d": "pb",
+   "tr": false,
+   "explorer": {
+    "side": "N",
+    "short": "block",
+    "title": "Psylocke blocks the cr.HP, pushed out of reach",
+    "ev": {
+     "k": "none",
+     "why": "Psylocke is ahead, but the push leaves him about 285 units away: nothing of his reaches (measured with Magneto against Ryu)."
+    }
+   },
+   "events": [
+    [
+     3,
+     "def_attacks"
+    ]
+   ],
+   "damage": {
+    "ryu": 0,
+    "psylocke": 0,
+    "psylocke (assist)": 0
+   },
+   "adv": null,
+   "free": null,
+   "consequence": null,
+   "knockdown": "sweep",
+   "pass": true,
+   "on_frame": null,
+   "test": "att psylocke: pb vs bait",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "psylocke",
+   "assist": "psylocke",
+   "defender": "ryu",
+   "a": "late",
+   "d": "pb",
+   "tr": false,
+   "explorer": {
+    "side": "M",
+    "short": "hit",
+    "title": "The cr.LK hits the cr.HP's start-up",
+    "ev": {
+     "k": "hitR",
+     "at": 8,
+     "how": "cr",
+     "by": "att"
+    }
+   },
+   "events": [
+    [
+     3,
+     "def_attacks"
+    ],
+    [
+     8,
+     "def_dmg"
+    ],
+    [
+     8,
+     "def_hit"
+    ],
+    [
+     8,
+     "def_stun"
+    ]
+   ],
+   "damage": {
+    "ryu": 3,
+    "psylocke": 0,
+    "psylocke (assist)": 0
+   },
+   "adv": 0,
+   "free": {
+    "last_contact": 8,
+    "defender": 30,
+    "attacker": 30,
+    "ryu": 30,
+    "psylocke": 30
+   },
+   "consequence": null,
+   "knockdown": "sweep",
+   "pass": true,
+   "on_frame": true,
+   "test": "att psylocke: pb vs late",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "psylocke",
+   "assist": "psylocke",
+   "defender": "ryu",
+   "a": "meaty",
+   "d": "pb",
+   "tr": false,
+   "explorer": {
+    "side": "N",
+    "short": "push",
+    "title": "Blocks, then push-blocks Psylocke away",
+    "ev": {
+     "k": "blk",
+     "at": 1,
+     "from": 1,
+     "crouch": true,
+     "by": "att",
+     "pb": true,
+     "why": "Psylocke is ahead, but nothing he has reaches Ryu in time (measured with Magneto against Ryu)."
+    }
+   },
+   "events": [
+    [
+     1,
+     "def_block"
+    ]
+   ],
+   "damage": {
+    "ryu": 0,
+    "psylocke": 0,
+    "psylocke (assist)": 0
+   },
+   "adv": 17,
+   "free": {
+    "last_contact": 1,
+    "defender": 40,
+    "attacker": 23,
+    "ryu": 40,
+    "psylocke": 23
+   },
+   "consequence": null,
+   "knockdown": "sweep",
+   "pass": true,
+   "on_frame": true,
+   "test": "att psylocke: pb vs meaty",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "psylocke",
+   "assist": "psylocke",
+   "defender": "ryu",
+   "a": "shk",
+   "d": "pb",
+   "tr": false,
+   "explorer": {
+    "side": "N",
+    "short": "push",
+    "title": "Blocks, then push-blocks Psylocke away",
+    "ev": {
+     "k": "blk",
+     "at": 1,
+     "from": 1,
+     "crouch": true,
+     "by": "att",
+     "pb": true,
+     "why": "Ryu is ahead, but Psylocke is about 217–255 units away: nothing of Ryu's reaches him before he is free, and a walk-up throw comes long after (measured with Magneto against Ryu)."
+    }
+   },
+   "events": [
+    [
+     1,
+     "def_block"
+    ]
+   ],
+   "damage": {
+    "ryu": 0,
+    "psylocke": 0,
+    "psylocke (assist)": 0
+   },
+   "adv": 6,
+   "free": {
+    "last_contact": 1,
+    "defender": 40,
+    "attacker": 34,
+    "ryu": 40,
+    "psylocke": 34
+   },
+   "consequence": null,
+   "knockdown": "sweep",
+   "pass": true,
+   "on_frame": true,
+   "test": "att psylocke: pb vs shk",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "psylocke",
+   "assist": "psylocke",
+   "defender": "ryu",
+   "a": "slp",
+   "d": "pb",
+   "tr": false,
+   "explorer": {
+    "side": "N",
+    "short": "push",
+    "title": "Blocks, then push-blocks Psylocke away",
+    "ev": {
+     "k": "blk",
+     "at": 1,
+     "from": 1,
+     "crouch": true,
+     "by": "att",
+     "pb": true,
+     "why": "measured: psylocke is free 14 frames first after the last contact (frame 1: ryu free on 40, psylocke on 26)"
+    }
+   },
+   "events": [
+    [
+     1,
+     "def_block"
+    ]
+   ],
+   "damage": {
+    "ryu": 0,
+    "psylocke": 0,
+    "psylocke (assist)": 0
+   },
+   "adv": 14,
+   "free": {
+    "last_contact": 1,
+    "defender": 40,
+    "attacker": 26,
+    "ryu": 40,
+    "psylocke": 26
+   },
+   "consequence": null,
+   "knockdown": "sweep",
+   "pass": true,
+   "on_frame": true,
+   "test": "att psylocke: pb vs slp",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "psylocke",
+   "assist": "psylocke",
+   "defender": "ryu",
+   "a": "thr1",
+   "d": "pb",
+   "tr": false,
+   "explorer": {
+    "side": "N",
+    "short": "trade",
+    "title": "The s.HP and the cr.HP trade",
+    "ev": {
+     "k": "trade",
+     "at": 12,
+     "then": 12,
+     "why": "measured: ryu is free 9 frames first (frame 55), but can't use it: tried cr.LK, cr.LK (walked in), s.LP, s.LP (walked in), cr.LP, cr.LP (walked in), s.HP, s.HP (walked in), s.HK, s.HK (walked in), cr.HP, cr.HP (walked in) from frame 54, due by frame 69: none of his normals reaches in time (out of reach or too slow)"
+    }
+   },
+   "events": [
+    [
+     3,
+     "def_attacks"
+    ],
+    [
+     12,
+     "att_hit"
+    ],
+    [
+     12,
+     "def_dmg"
+    ],
+    [
+     12,
+     "def_hit"
+    ],
+    [
+     12,
+     "def_stun"
+    ],
+    [
+     47,
+     "def_airborne"
+    ]
+   ],
+   "damage": {
+    "ryu": 16,
+    "psylocke": 12,
+    "psylocke (assist)": 0
+   },
+   "adv": -9,
+   "free": {
+    "last_contact": 12,
+    "defender": 55,
+    "attacker": 64,
+    "ryu": 55,
+    "psylocke": 64
+   },
+   "adv_first": -9,
+   "free_first": {
+    "last_contact": 12,
+    "defender": 55,
+    "attacker": 64,
+    "ryu": 55,
+    "psylocke": 64
+   },
+   "adv_first_after": "the first exchange",
+   "adv_after": "the follow-up",
+   "consequence": {
+    "gainer": "ryu",
+    "from": 54,
+    "hit": null,
+    "damage": 0,
+    "move": "none fitted: the quickest, mashed",
+    "probe": true,
+    "why_not": "none of his normals reaches in time (out of reach or too slow)",
+    "tried": [
+     "cr.LK",
+     "cr.LK (walked in)",
+     "s.LP",
+     "s.LP (walked in)",
+     "cr.LP",
+     "cr.LP (walked in)",
+     "s.HP",
+     "s.HP (walked in)",
+     "s.HK",
+     "s.HK (walked in)",
+     "cr.HP",
+     "cr.HP (walked in)"
+    ],
+    "by": 69
+   },
+   "knockdown": "sweep",
+   "pass": true,
+   "on_frame": true,
+   "test": "att psylocke: pb vs thr1",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "psylocke",
+   "assist": "psylocke",
+   "defender": "ryu",
+   "a": "thr4",
+   "d": "pb",
+   "tr": false,
+   "explorer": {
+    "side": "N",
+    "short": "tech",
+    "title": "Thrown, but the mash breaks it",
+    "ev": {
+     "k": "tech",
+     "at": 27,
+     "grab": 4,
+     "why": "measured: psylocke is free 9 frames first after the last contact (frame 4: ryu free on 36, psylocke on 27)"
+    }
+   },
+   "events": [
+    [
+     3,
+     "def_attacks"
+    ],
+    [
+     4,
+     "def_thrown"
+    ],
+    [
+     27,
+     "def_airborne"
+    ],
+    [
+     27,
+     "tech"
+    ]
+   ],
+   "damage": {
+    "ryu": 0,
+    "psylocke": 0,
+    "psylocke (assist)": 0
+   },
+   "adv": 9,
+   "free": {
+    "last_contact": 4,
+    "defender": 36,
+    "attacker": 27,
+    "ryu": 36,
+    "psylocke": 27
+   },
+   "consequence": null,
+   "knockdown": "sweep",
+   "pass": true,
+   "on_frame": true,
+   "test": "att psylocke: pb vs thr4",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "psylocke",
+   "assist": "psylocke",
+   "defender": "ryu",
+   "a": "bait",
+   "d": "sg",
+   "tr": false,
+   "explorer": {
+    "side": "N",
+    "short": "—",
+    "title": "Nothing happens",
+    "ev": {
+     "k": "none"
+    }
+   },
+   "events": [],
+   "damage": {
+    "ryu": 0,
+    "psylocke": 0,
+    "psylocke (assist)": 0
+   },
+   "adv": null,
+   "free": null,
+   "consequence": null,
+   "knockdown": "sweep",
+   "pass": true,
+   "on_frame": null,
+   "test": "att psylocke: sg vs bait",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "psylocke",
+   "assist": "psylocke",
+   "defender": "ryu",
+   "a": "late",
+   "d": "sg",
+   "tr": false,
+   "explorer": {
+    "side": "M",
+    "short": "hit",
+    "title": "The low hits a standing guard",
+    "ev": {
+     "k": "hitR",
+     "at": 8,
+     "how": "lo",
+     "by": "att"
+    }
+   },
+   "events": [
+    [
+     8,
+     "def_dmg"
+    ],
+    [
+     8,
+     "def_hit"
+    ],
+    [
+     8,
+     "def_stun"
+    ]
+   ],
+   "damage": {
+    "ryu": 3,
+    "psylocke": 0,
+    "psylocke (assist)": 0
+   },
+   "adv": 0,
+   "free": {
+    "last_contact": 8,
+    "defender": 30,
+    "attacker": 30,
+    "ryu": 30,
+    "psylocke": 30
+   },
+   "consequence": null,
+   "knockdown": "sweep",
+   "pass": true,
+   "on_frame": true,
+   "test": "att psylocke: sg vs late",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "psylocke",
+   "assist": "psylocke",
+   "defender": "ryu",
+   "a": "meaty",
+   "d": "sg",
+   "tr": false,
+   "explorer": {
+    "side": "M",
+    "short": "hit",
+    "title": "The low hits a standing guard",
+    "ev": {
+     "k": "hitR",
+     "at": 1,
+     "how": "lo",
+     "by": "att"
+    }
+   },
+   "events": [
+    [
+     1,
+     "def_dmg"
+    ],
+    [
+     1,
+     "def_hit"
+    ],
+    [
+     1,
+     "def_stun"
+    ]
+   ],
+   "damage": {
+    "ryu": 3,
+    "psylocke": 0,
+    "psylocke (assist)": 0
+   },
+   "adv": 0,
+   "free": {
+    "last_contact": 1,
+    "defender": 23,
+    "attacker": 23,
+    "ryu": 23,
+    "psylocke": 23
+   },
+   "consequence": null,
+   "knockdown": "sweep",
+   "pass": true,
+   "on_frame": true,
+   "test": "att psylocke: sg vs meaty",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "psylocke",
+   "assist": "psylocke",
+   "defender": "ryu",
+   "a": "shk",
+   "d": "sg",
+   "tr": false,
+   "explorer": {
+    "side": "N",
+    "short": "block",
+    "title": "Blocked standing: Psylocke -6, out of reach",
+    "ev": {
+     "k": "blk",
+     "at": 1,
+     "from": 1,
+     "crouch": false,
+     "by": "att",
+     "why": "Ryu is ahead, but Psylocke is about 217–255 units away: nothing of Ryu's reaches him before he is free, and a walk-up throw comes long after (measured with Magneto against Ryu)."
+    }
+   },
+   "events": [
+    [
+     1,
+     "def_block"
+    ]
+   ],
+   "damage": {
+    "ryu": 0,
+    "psylocke": 0,
+    "psylocke (assist)": 0
+   },
+   "adv": -5,
+   "free": {
+    "last_contact": 1,
+    "defender": 29,
+    "attacker": 34,
+    "ryu": 29,
+    "psylocke": 34
+   },
+   "consequence": null,
+   "knockdown": "sweep",
+   "pass": true,
+   "on_frame": true,
+   "test": "att psylocke: sg vs shk",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "psylocke",
+   "assist": "psylocke",
+   "defender": "ryu",
+   "a": "slp",
+   "d": "sg",
+   "tr": false,
+   "explorer": {
+    "side": "N",
+    "short": "block",
+    "title": "Blocked standing: Psylocke -3, out of reach",
+    "ev": {
+     "k": "blk",
+     "at": 1,
+     "from": 1,
+     "crouch": false,
+     "by": "att",
+     "why": "measured: ryu is free 4 frames first after the last contact (frame 1: ryu free on 22, psylocke on 26)"
+    }
+   },
+   "events": [
+    [
+     1,
+     "def_block"
+    ]
+   ],
+   "damage": {
+    "ryu": 0,
+    "psylocke": 0,
+    "psylocke (assist)": 0
+   },
+   "adv": -4,
+   "free": {
+    "last_contact": 1,
+    "defender": 22,
+    "attacker": 26,
+    "ryu": 22,
+    "psylocke": 26
+   },
+   "consequence": null,
+   "knockdown": "sweep",
+   "pass": true,
+   "on_frame": true,
+   "test": "att psylocke: sg vs slp",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "psylocke",
+   "assist": "psylocke",
+   "defender": "ryu",
+   "a": "thr1",
+   "d": "sg",
+   "tr": false,
+   "explorer": {
+    "side": "N",
+    "short": "block",
+    "title": "No throw yet: s.HP is blocked",
+    "ev": {
+     "k": "blk",
+     "at": 6,
+     "from": 2,
+     "crouch": false,
+     "by": "att",
+     "why": "Ryu is ahead, but Psylocke is about 217–255 units away: nothing of Ryu's reaches him before he is free, and a walk-up throw comes long after (measured with Magneto against Ryu)."
+    }
+   },
+   "events": [
+    [
+     6,
+     "def_block"
+    ]
+   ],
+   "damage": {
+    "ryu": 0,
+    "psylocke": 0,
+    "psylocke (assist)": 0
+   },
+   "adv": -5,
+   "free": {
+    "last_contact": 6,
+    "defender": 34,
+    "attacker": 39,
+    "ryu": 34,
+    "psylocke": 39
+   },
+   "consequence": null,
+   "knockdown": "sweep",
+   "pass": true,
+   "on_frame": true,
+   "test": "att psylocke: sg vs thr1",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "psylocke",
+   "assist": "psylocke",
+   "defender": "ryu",
+   "a": "thr4",
+   "d": "sg",
+   "tr": false,
+   "explorer": {
+    "side": "M",
+    "short": "thrown",
+    "title": "Thrown on frame 4",
+    "ev": {
+     "k": "thrR",
+     "at": 4
+    }
+   },
+   "events": [
+    [
+     4,
+     "def_thrown"
+    ],
+    [
+     59,
+     "def_dmg"
+    ],
+    [
+     59,
+     "def_hit"
+    ],
+    [
+     68,
+     "def_airborne"
+    ]
+   ],
+   "damage": {
+    "ryu": 16,
+    "psylocke": 0,
+    "psylocke (assist)": 0
+   },
+   "adv": 3,
+   "free": {
+    "last_contact": 59,
+    "defender": 68,
+    "attacker": 65,
+    "ryu": 68,
+    "psylocke": 65
+   },
+   "consequence": null,
+   "knockdown": "sweep",
+   "pass": true,
+   "on_frame": true,
+   "test": "att psylocke: sg vs thr4",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "psylocke",
+   "assist": "psylocke",
+   "defender": "ryu",
+   "a": "bait",
+   "d": "srk",
+   "tr": false,
+   "explorer": {
+    "side": "N",
+    "short": "—",
+    "title": "Nothing happens",
+    "ev": {
+     "k": "none"
+    }
+   },
+   "events": [],
+   "damage": {
+    "ryu": 0,
+    "psylocke": 0,
+    "psylocke (assist)": 0
+   },
+   "adv": null,
+   "free": null,
+   "consequence": null,
+   "knockdown": "sweep",
+   "pass": true,
+   "on_frame": null,
+   "test": "att psylocke: srk vs bait",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "psylocke",
+   "assist": "psylocke",
+   "defender": "ryu",
+   "a": "late",
+   "d": "srk",
+   "tr": false,
+   "explorer": {
+    "side": "M",
+    "short": "hit",
+    "title": "No reversal: the low hits",
+    "ev": {
+     "k": "hitR",
+     "at": 8,
+     "how": "cr",
+     "by": "att"
+    }
+   },
+   "events": [
+    [
+     8,
+     "def_dmg"
+    ],
+    [
+     8,
+     "def_hit"
+    ],
+    [
+     8,
+     "def_stun"
+    ]
+   ],
+   "damage": {
+    "ryu": 3,
+    "psylocke": 0,
+    "psylocke (assist)": 0
+   },
+   "adv": 0,
+   "free": {
+    "last_contact": 8,
+    "defender": 30,
+    "attacker": 30,
+    "ryu": 30,
+    "psylocke": 30
+   },
+   "consequence": null,
+   "knockdown": "sweep",
+   "pass": true,
+   "on_frame": true,
+   "test": "att psylocke: srk vs late",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "psylocke",
+   "assist": "psylocke",
+   "defender": "ryu",
+   "a": "meaty",
+   "d": "srk",
+   "tr": false,
+   "explorer": {
+    "side": "M",
+    "short": "hit",
+    "title": "No reversal: the low hits",
+    "ev": {
+     "k": "hitR",
+     "at": 1,
+     "how": "cr",
+     "by": "att"
+    }
+   },
+   "events": [
+    [
+     1,
+     "def_dmg"
+    ],
+    [
+     1,
+     "def_hit"
+    ],
+    [
+     1,
+     "def_stun"
+    ]
+   ],
+   "damage": {
+    "ryu": 3,
+    "psylocke": 0,
+    "psylocke (assist)": 0
+   },
+   "adv": 0,
+   "free": {
+    "last_contact": 1,
+    "defender": 23,
+    "attacker": 23,
+    "ryu": 23,
+    "psylocke": 23
+   },
+   "consequence": null,
+   "knockdown": "sweep",
+   "pass": true,
+   "on_frame": true,
+   "test": "att psylocke: srk vs meaty",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "psylocke",
+   "assist": "psylocke",
+   "defender": "ryu",
+   "a": "shk",
+   "d": "srk",
+   "tr": false,
+   "explorer": {
+    "side": "M",
+    "short": "hit",
+    "title": "No reversal: the s.HK hits",
+    "ev": {
+     "k": "hitR",
+     "at": 1,
+     "how": "cr",
+     "by": "att"
+    }
+   },
+   "events": [
+    [
+     1,
+     "def_dmg"
+    ],
+    [
+     1,
+     "def_hit"
+    ],
+    [
+     1,
+     "def_stun"
+    ]
+   ],
+   "damage": {
+    "ryu": 12,
+    "psylocke": 0,
+    "psylocke (assist)": 0
+   },
+   "adv": 2,
+   "free": {
+    "last_contact": 1,
+    "defender": 36,
+    "attacker": 34,
+    "ryu": 36,
+    "psylocke": 34
+   },
+   "consequence": null,
+   "knockdown": "sweep",
+   "pass": true,
+   "on_frame": true,
+   "test": "att psylocke: srk vs shk",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "psylocke",
+   "assist": "psylocke",
+   "defender": "ryu",
+   "a": "slp",
+   "d": "srk",
+   "tr": false,
+   "explorer": {
+    "side": "M",
+    "short": "hit",
+    "title": "No reversal: the s.LP hits",
+    "ev": {
+     "k": "hitR",
+     "at": 1,
+     "how": "cr",
+     "by": "att",
+     "why": "measured: ryu is free 3 frames first after the last contact (frame 1: ryu free on 23, psylocke on 26)"
+    }
+   },
+   "events": [
+    [
+     1,
+     "def_dmg"
+    ],
+    [
+     1,
+     "def_hit"
+    ],
+    [
+     1,
+     "def_stun"
+    ]
+   ],
+   "damage": {
+    "ryu": 3,
+    "psylocke": 0,
+    "psylocke (assist)": 0
+   },
+   "adv": -3,
+   "free": {
+    "last_contact": 1,
+    "defender": 23,
+    "attacker": 26,
+    "ryu": 23,
+    "psylocke": 26
+   },
+   "consequence": null,
+   "knockdown": "sweep",
+   "pass": true,
+   "on_frame": true,
+   "test": "att psylocke: srk vs slp",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "psylocke",
+   "assist": "psylocke",
+   "defender": "ryu",
+   "a": "thr1",
+   "d": "srk",
+   "tr": false,
+   "explorer": {
+    "side": "N",
+    "short": "whiffs",
+    "title": "No reversal; the normal misses the crouch",
+    "ev": {
+     "k": "none"
+    }
+   },
+   "events": [],
+   "damage": {
+    "ryu": 0,
+    "psylocke": 0,
+    "psylocke (assist)": 0
+   },
+   "adv": null,
+   "free": null,
+   "consequence": null,
+   "knockdown": "sweep",
+   "pass": true,
+   "on_frame": null,
+   "test": "att psylocke: srk vs thr1",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "psylocke",
+   "assist": "psylocke",
+   "defender": "ryu",
+   "a": "thr4",
+   "d": "srk",
+   "tr": false,
+   "explorer": {
+    "side": "M",
+    "short": "thrown",
+    "title": "No reversal: thrown on frame 4",
+    "ev": {
+     "k": "thrR",
+     "at": 4
+    }
+   },
+   "events": [
+    [
+     4,
+     "def_thrown"
+    ],
+    [
+     59,
+     "def_dmg"
+    ],
+    [
+     59,
+     "def_hit"
+    ],
+    [
+     68,
+     "def_airborne"
+    ]
+   ],
+   "damage": {
+    "ryu": 16,
+    "psylocke": 0,
+    "psylocke (assist)": 0
+   },
+   "adv": 3,
+   "free": {
+    "last_contact": 59,
+    "defender": 68,
+    "attacker": 65,
+    "ryu": 68,
+    "psylocke": 65
+   },
+   "consequence": null,
+   "knockdown": "sweep",
+   "pass": true,
+   "on_frame": true,
+   "test": "att psylocke: srk vs thr4",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "psylocke",
+   "assist": "psylocke",
+   "defender": "ryu",
+   "a": "bait",
+   "d": "tech",
+   "tr": false,
+   "explorer": {
+    "side": "N",
+    "short": "block",
+    "title": "→+s.HP blocked: Ryu -13, out of reach",
+    "ev": {
+     "k": "none"
+    }
+   },
+   "events": [
+    [
+     5,
+     "def_attacks"
+    ],
+    [
+     27,
+     "att_block"
+    ]
+   ],
+   "damage": {
+    "ryu": 0,
+    "psylocke": 0,
+    "psylocke (assist)": 0
+   },
+   "adv": null,
+   "free": {
+    "last_contact": 27,
+    "defender": null,
+    "attacker": 71,
+    "ryu": null,
+    "psylocke": 71
+   },
+   "consequence": null,
+   "knockdown": "sweep",
+   "pass": true,
+   "on_frame": null,
+   "test": "att psylocke: tech vs bait",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "psylocke",
+   "assist": "psylocke",
+   "defender": "ryu",
+   "a": "late",
+   "d": "tech",
+   "tr": false,
+   "explorer": {
+    "side": "R",
+    "short": "throws",
+    "title": "Psylocke stands inside Ryu's throw reach: thrown on frame 5",
+    "ev": {
+     "k": "thrM",
+     "at": 5
+    }
+   },
+   "events": [
+    [
+     5,
+     "att_thrown"
+    ],
+    [
+     37,
+     "att_hit"
+    ]
+   ],
+   "damage": {
+    "ryu": 0,
+    "psylocke": 18,
+    "psylocke (assist)": 0
+   },
+   "adv": -14,
+   "free": {
+    "last_contact": 37,
+    "defender": 65,
+    "attacker": 79,
+    "ryu": 65,
+    "psylocke": 79
+   },
+   "consequence": null,
+   "knockdown": "sweep",
+   "pass": true,
+   "on_frame": true,
+   "test": "att psylocke: tech vs late",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "psylocke",
+   "assist": "psylocke",
+   "defender": "ryu",
+   "a": "meaty",
+   "d": "tech",
+   "tr": false,
+   "explorer": {
+    "side": "M",
+    "short": "hit",
+    "title": "Holding → is no guard",
+    "ev": {
+     "k": "hitR",
+     "at": 1,
+     "how": "lo",
+     "by": "att"
+    }
+   },
+   "events": [
+    [
+     1,
+     "def_dmg"
+    ],
+    [
+     1,
+     "def_hit"
+    ],
+    [
+     1,
+     "def_stun"
+    ]
+   ],
+   "events_after": [
+    [
+     25,
+     "def_attacks"
+    ],
+    [
+     47,
+     "att_block"
+    ]
+   ],
+   "damage": {
+    "ryu": 3,
+    "psylocke": 0,
+    "psylocke (assist)": 0
+   },
+   "adv": 0,
+   "free": {
+    "last_contact": 1,
+    "defender": 23,
+    "attacker": 23,
+    "ryu": 23,
+    "psylocke": 23
+   },
+   "consequence": null,
+   "knockdown": "sweep",
+   "pass": true,
+   "on_frame": true,
+   "test": "att psylocke: tech vs meaty",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "psylocke",
+   "assist": "psylocke",
+   "defender": "ryu",
+   "a": "shk",
+   "d": "tech",
+   "tr": false,
+   "explorer": {
+    "side": "M",
+    "short": "hit",
+    "title": "Holding → is no guard",
+    "ev": {
+     "k": "hitR",
+     "at": 1,
+     "how": "hi",
+     "by": "att"
+    }
+   },
+   "events": [
+    [
+     1,
+     "def_dmg"
+    ],
+    [
+     1,
+     "def_hit"
+    ],
+    [
+     1,
+     "def_stun"
+    ]
+   ],
+   "damage": {
+    "ryu": 12,
+    "psylocke": 0,
+    "psylocke (assist)": 0
+   },
+   "adv": 2,
+   "free": {
+    "last_contact": 1,
+    "defender": 36,
+    "attacker": 34,
+    "ryu": 36,
+    "psylocke": 34
+   },
+   "consequence": null,
+   "knockdown": "sweep",
+   "pass": true,
+   "on_frame": true,
+   "test": "att psylocke: tech vs shk",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "psylocke",
+   "assist": "psylocke",
+   "defender": "ryu",
+   "a": "slp",
+   "d": "tech",
+   "tr": false,
+   "explorer": {
+    "side": "M",
+    "short": "hit",
+    "title": "Holding → is no guard",
+    "ev": {
+     "k": "hitR",
+     "at": 1,
+     "how": "hi",
+     "by": "att",
+     "why": "measured: ryu is free 3 frames first after the last contact (frame 1: ryu free on 23, psylocke on 26)"
+    }
+   },
+   "events": [
+    [
+     1,
+     "def_dmg"
+    ],
+    [
+     1,
+     "def_hit"
+    ],
+    [
+     1,
+     "def_stun"
+    ],
+    [
+     25,
+     "def_attacks"
+    ]
+   ],
+   "events_after": [
+    [
+     47,
+     "att_block"
+    ]
+   ],
+   "damage": {
+    "ryu": 3,
+    "psylocke": 0,
+    "psylocke (assist)": 0
+   },
+   "adv": -3,
+   "free": {
+    "last_contact": 1,
+    "defender": 23,
+    "attacker": 26,
+    "ryu": 23,
+    "psylocke": 26
+   },
+   "consequence": null,
+   "knockdown": "sweep",
+   "pass": true,
+   "on_frame": true,
+   "test": "att psylocke: tech vs slp",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "psylocke",
+   "assist": "psylocke",
+   "defender": "ryu",
+   "a": "thr1",
+   "d": "tech",
+   "tr": false,
+   "explorer": {
+    "side": "R",
+    "short": "throws",
+    "title": "Ryu's throw beats the s.HP",
+    "ev": {
+     "k": "thrM",
+     "at": 5
+    }
+   },
+   "events": [
+    [
+     5,
+     "att_thrown"
+    ],
+    [
+     37,
+     "att_hit"
+    ]
+   ],
+   "damage": {
+    "ryu": 0,
+    "psylocke": 18,
+    "psylocke (assist)": 0
+   },
+   "adv": -14,
+   "free": {
+    "last_contact": 37,
+    "defender": 65,
+    "attacker": 79,
+    "ryu": 65,
+    "psylocke": 79
+   },
+   "consequence": null,
+   "knockdown": "sweep",
+   "pass": true,
+   "on_frame": true,
+   "test": "att psylocke: tech vs thr1",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "psylocke",
+   "assist": "psylocke",
+   "defender": "ryu",
+   "a": "thr4",
+   "d": "tech",
+   "tr": false,
+   "explorer": {
+    "side": "N",
+    "short": "tech",
+    "title": "Throw broken: both knocked apart",
+    "ev": {
+     "k": "tech",
+     "at": 27,
+     "grab": 4,
+     "why": "measured: psylocke is free 9 frames first after the last contact (frame 4: ryu free on 36, psylocke on 27)"
+    }
+   },
+   "events": [
+    [
+     4,
+     "def_thrown"
+    ],
+    [
+     27,
+     "def_airborne"
+    ],
+    [
+     27,
+     "tech"
+    ]
+   ],
+   "damage": {
+    "ryu": 0,
+    "psylocke": 0,
+    "psylocke (assist)": 0
+   },
+   "adv": 9,
+   "free": {
+    "last_contact": 4,
+    "defender": 36,
+    "attacker": 27,
+    "ryu": 36,
+    "psylocke": 27
+   },
+   "consequence": null,
+   "knockdown": "sweep",
+   "pass": true,
+   "on_frame": true,
+   "test": "att psylocke: tech vs thr4",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "psylocke",
+   "assist": "psylocke",
+   "defender": "ryu",
+   "a": "bait",
+   "d": "ub",
+   "tr": false,
+   "explorer": {
+    "side": "N",
+    "short": "—",
+    "title": "Ryu jumps out; neutral",
+    "ev": {
+     "k": "esc"
+    }
+   },
+   "events": [
+    [
+     4,
+     "def_airborne"
+    ]
+   ],
+   "damage": {
+    "ryu": 0,
+    "psylocke": 0,
+    "psylocke (assist)": 0
+   },
+   "adv": null,
+   "free": null,
+   "consequence": null,
+   "knockdown": "sweep",
+   "pass": true,
+   "on_frame": null,
+   "test": "att psylocke: ub vs bait",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "psylocke",
+   "assist": "psylocke",
+   "defender": "ryu",
+   "a": "late",
+   "d": "ub",
+   "tr": false,
+   "explorer": {
+    "side": "N",
+    "short": "escapes",
+    "title": "The cr.LK passes under the jump",
+    "ev": {
+     "k": "esc"
+    }
+   },
+   "events": [
+    [
+     4,
+     "def_airborne"
+    ]
+   ],
+   "damage": {
+    "ryu": 0,
+    "psylocke": 0,
+    "psylocke (assist)": 0
+   },
+   "adv": null,
+   "free": null,
+   "consequence": null,
+   "knockdown": "sweep",
+   "pass": true,
+   "on_frame": null,
+   "test": "att psylocke: ub vs late",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "psylocke",
+   "assist": "psylocke",
+   "defender": "ryu",
+   "a": "meaty",
+   "d": "ub",
+   "tr": false,
+   "explorer": {
+    "side": "M",
+    "short": "hit",
+    "title": "Guards standing: the low hits",
+    "ev": {
+     "k": "hitR",
+     "at": 1,
+     "how": "lo",
+     "by": "att"
+    }
+   },
+   "events": [
+    [
+     1,
+     "def_dmg"
+    ],
+    [
+     1,
+     "def_hit"
+    ],
+    [
+     1,
+     "def_stun"
+    ],
+    [
+     26,
+     "def_airborne"
+    ]
+   ],
+   "damage": {
+    "ryu": 3,
+    "psylocke": 0,
+    "psylocke (assist)": 0
+   },
+   "adv": 3,
+   "free": {
+    "last_contact": 1,
+    "defender": 26,
+    "attacker": 23,
+    "ryu": 26,
+    "psylocke": 23
+   },
+   "consequence": null,
+   "knockdown": "sweep",
+   "pass": true,
+   "on_frame": true,
+   "test": "att psylocke: ub vs meaty",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "psylocke",
+   "assist": "psylocke",
+   "defender": "ryu",
+   "a": "shk",
+   "d": "ub",
+   "tr": false,
+   "explorer": {
+    "side": "N",
+    "short": "block",
+    "title": "Guards standing: blocks the s.HK, Psylocke -6, out of reach",
+    "ev": {
+     "k": "blk",
+     "at": 1,
+     "from": -6,
+     "crouch": false,
+     "by": "att",
+     "why": "Ryu is ahead, but Psylocke is about 217–255 units away: nothing of Ryu's reaches him before he is free, and a walk-up throw comes long after (measured with Magneto against Ryu)."
+    }
+   },
+   "events": [
+    [
+     1,
+     "def_block"
+    ],
+    [
+     30,
+     "def_airborne"
+    ]
+   ],
+   "damage": {
+    "ryu": 0,
+    "psylocke": 0,
+    "psylocke (assist)": 0
+   },
+   "adv": -5,
+   "free": {
+    "last_contact": 1,
+    "defender": 29,
+    "attacker": 34,
+    "ryu": 29,
+    "psylocke": 34
+   },
+   "consequence": null,
+   "knockdown": "sweep",
+   "pass": true,
+   "on_frame": true,
+   "test": "att psylocke: ub vs shk",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "psylocke",
+   "assist": "psylocke",
+   "defender": "ryu",
+   "a": "slp",
+   "d": "ub",
+   "tr": false,
+   "explorer": {
+    "side": "N",
+    "short": "block",
+    "title": "Guards standing: blocks the s.LP, Psylocke -3, out of reach",
+    "ev": {
+     "k": "blk",
+     "at": 1,
+     "from": -2,
+     "crouch": false,
+     "by": "att",
+     "why": "measured: ryu is free 4 frames first after the last contact (frame 1: ryu free on 22, psylocke on 26)"
+    }
+   },
+   "events": [
+    [
+     1,
+     "def_block"
+    ],
+    [
+     23,
+     "def_airborne"
+    ]
+   ],
+   "damage": {
+    "ryu": 0,
+    "psylocke": 0,
+    "psylocke (assist)": 0
+   },
+   "adv": -4,
+   "free": {
+    "last_contact": 1,
+    "defender": 22,
+    "attacker": 26,
+    "ryu": 22,
+    "psylocke": 26
+   },
+   "consequence": null,
+   "knockdown": "sweep",
+   "pass": true,
+   "on_frame": true,
+   "test": "att psylocke: ub vs slp",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "psylocke",
+   "assist": "psylocke",
+   "defender": "ryu",
+   "a": "thr1",
+   "d": "ub",
+   "tr": false,
+   "explorer": {
+    "side": "N",
+    "short": "block",
+    "title": "Guards standing before the jump leaves",
+    "ev": {
+     "k": "blk",
+     "at": 6,
+     "from": 2,
+     "crouch": false,
+     "by": "att",
+     "why": "Ryu is ahead, but Psylocke is about 217–255 units away: nothing of Ryu's reaches him before he is free, and a walk-up throw comes long after (measured with Magneto against Ryu)."
+    }
+   },
+   "events": [
+    [
+     6,
+     "def_block"
+    ],
+    [
+     35,
+     "def_airborne"
+    ]
+   ],
+   "damage": {
+    "ryu": 0,
+    "psylocke": 0,
+    "psylocke (assist)": 0
+   },
+   "adv": -5,
+   "free": {
+    "last_contact": 6,
+    "defender": 34,
+    "attacker": 39,
+    "ryu": 34,
+    "psylocke": 39
+   },
+   "consequence": null,
+   "knockdown": "sweep",
+   "pass": true,
+   "on_frame": true,
+   "test": "att psylocke: ub vs thr1",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "psylocke",
+   "assist": "psylocke",
+   "defender": "ryu",
+   "a": "thr4",
+   "d": "ub",
+   "tr": false,
+   "explorer": {
+    "side": "N",
+    "short": "block",
+    "title": "Jumps clear of the throw; air-guards the normal",
+    "ev": {
+     "k": "blk",
+     "at": 9,
+     "from": 4,
+     "crouch": false,
+     "by": "att",
+     "why": "Ryu is ahead, but Psylocke is about 217–255 units away: nothing of Ryu's reaches him before he is free, and a walk-up throw comes long after (measured with Magneto against Ryu)."
+    }
+   },
+   "events": [
+    [
+     4,
+     "def_airborne"
+    ],
+    [
+     9,
+     "def_block"
+    ]
+   ],
+   "damage": {
+    "ryu": 0,
+    "psylocke": 0,
+    "psylocke (assist)": 0
+   },
+   "adv": -6,
+   "free": {
+    "last_contact": 9,
+    "defender": 36,
+    "attacker": 42,
+    "ryu": 36,
+    "psylocke": 42
+   },
+   "consequence": null,
+   "knockdown": "sweep",
+   "pass": true,
+   "on_frame": true,
+   "test": "att psylocke: ub vs thr4",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "psylocke",
+   "assist": "psylocke",
+   "defender": "ryu",
+   "a": "bait",
+   "d": "xg",
+   "tr": false,
+   "explorer": {
+    "side": "N",
+    "short": "—",
+    "title": "Nothing happens",
+    "ev": {
+     "k": "none"
+    }
+   },
+   "events": [],
+   "damage": {
+    "ryu": 0,
+    "psylocke": 0,
+    "psylocke (assist)": 0
+   },
+   "adv": null,
+   "free": null,
+   "consequence": null,
+   "knockdown": "sweep",
+   "pass": true,
+   "on_frame": null,
+   "test": "att psylocke: xg vs bait",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "psylocke",
+   "assist": "psylocke",
+   "defender": "ryu",
+   "a": "late",
+   "d": "xg",
+   "tr": false,
+   "explorer": {
+    "side": "M",
+    "short": "hit",
+    "title": "Holding toward Psylocke is no guard",
+    "ev": {
+     "k": "hitR",
+     "at": 8,
+     "how": "lo",
+     "by": "att"
+    }
+   },
+   "events": [
+    [
+     8,
+     "def_dmg"
+    ],
+    [
+     8,
+     "def_hit"
+    ],
+    [
+     8,
+     "def_stun"
+    ]
+   ],
+   "damage": {
+    "ryu": 3,
+    "psylocke": 0,
+    "psylocke (assist)": 0
+   },
+   "adv": 0,
+   "free": {
+    "last_contact": 8,
+    "defender": 30,
+    "attacker": 30,
+    "ryu": 30,
+    "psylocke": 30
+   },
+   "consequence": null,
+   "knockdown": "sweep",
+   "pass": true,
+   "on_frame": true,
+   "test": "att psylocke: xg vs late",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "psylocke",
+   "assist": "psylocke",
+   "defender": "ryu",
+   "a": "meaty",
+   "d": "xg",
+   "tr": false,
+   "explorer": {
+    "side": "M",
+    "short": "hit",
+    "title": "Holding toward Psylocke is no guard",
+    "ev": {
+     "k": "hitR",
+     "at": 1,
+     "how": "lo",
+     "by": "att"
+    }
+   },
+   "events": [
+    [
+     1,
+     "def_dmg"
+    ],
+    [
+     1,
+     "def_hit"
+    ],
+    [
+     1,
+     "def_stun"
+    ]
+   ],
+   "damage": {
+    "ryu": 3,
+    "psylocke": 0,
+    "psylocke (assist)": 0
+   },
+   "adv": 0,
+   "free": {
+    "last_contact": 1,
+    "defender": 23,
+    "attacker": 23,
+    "ryu": 23,
+    "psylocke": 23
+   },
+   "consequence": null,
+   "knockdown": "sweep",
+   "pass": true,
+   "on_frame": true,
+   "test": "att psylocke: xg vs meaty",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "psylocke",
+   "assist": "psylocke",
+   "defender": "ryu",
+   "a": "shk",
+   "d": "xg",
+   "tr": false,
+   "explorer": {
+    "side": "M",
+    "short": "hit",
+    "title": "Holding toward Psylocke is no guard",
+    "ev": {
+     "k": "hitR",
+     "at": 1,
+     "how": "hi",
+     "by": "att"
+    }
+   },
+   "events": [
+    [
+     1,
+     "def_dmg"
+    ],
+    [
+     1,
+     "def_hit"
+    ],
+    [
+     1,
+     "def_stun"
+    ]
+   ],
+   "damage": {
+    "ryu": 12,
+    "psylocke": 0,
+    "psylocke (assist)": 0
+   },
+   "adv": 2,
+   "free": {
+    "last_contact": 1,
+    "defender": 36,
+    "attacker": 34,
+    "ryu": 36,
+    "psylocke": 34
+   },
+   "consequence": null,
+   "knockdown": "sweep",
+   "pass": true,
+   "on_frame": true,
+   "test": "att psylocke: xg vs shk",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "psylocke",
+   "assist": "psylocke",
+   "defender": "ryu",
+   "a": "slp",
+   "d": "xg",
+   "tr": false,
+   "explorer": {
+    "side": "M",
+    "short": "hit",
+    "title": "Holding toward Psylocke is no guard",
+    "ev": {
+     "k": "hitR",
+     "at": 1,
+     "how": "hi",
+     "by": "att",
+     "why": "measured: ryu is free 3 frames first after the last contact (frame 1: ryu free on 23, psylocke on 26)"
+    }
+   },
+   "events": [
+    [
+     1,
+     "def_dmg"
+    ],
+    [
+     1,
+     "def_hit"
+    ],
+    [
+     1,
+     "def_stun"
+    ]
+   ],
+   "damage": {
+    "ryu": 3,
+    "psylocke": 0,
+    "psylocke (assist)": 0
+   },
+   "adv": -3,
+   "free": {
+    "last_contact": 1,
+    "defender": 23,
+    "attacker": 26,
+    "ryu": 23,
+    "psylocke": 26
+   },
+   "consequence": null,
+   "knockdown": "sweep",
+   "pass": true,
+   "on_frame": true,
+   "test": "att psylocke: xg vs slp",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "psylocke",
+   "assist": "psylocke",
+   "defender": "ryu",
+   "a": "thr1",
+   "d": "xg",
+   "tr": false,
+   "explorer": {
+    "side": "M",
+    "short": "hit",
+    "title": "No throw yet: s.HP hits",
+    "ev": {
+     "k": "hitR",
+     "at": 6,
+     "how": "hi",
+     "by": "att"
+    }
+   },
+   "events": [
+    [
+     6,
+     "def_dmg"
+    ],
+    [
+     6,
+     "def_hit"
+    ],
+    [
+     6,
+     "def_stun"
+    ],
+    [
+     41,
+     "def_airborne"
+    ]
+   ],
+   "damage": {
+    "ryu": 16,
+    "psylocke": 0,
+    "psylocke (assist)": 0
+   },
+   "adv": 10,
+   "free": {
+    "last_contact": 6,
+    "defender": 49,
+    "attacker": 39,
+    "ryu": 49,
+    "psylocke": 39
+   },
+   "consequence": null,
+   "knockdown": "sweep",
+   "pass": true,
+   "on_frame": true,
+   "test": "att psylocke: xg vs thr1",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "psylocke",
+   "assist": "psylocke",
+   "defender": "ryu",
+   "a": "thr4",
+   "d": "xg",
+   "tr": false,
+   "explorer": {
+    "side": "M",
+    "short": "thrown",
+    "title": "Thrown on frame 4",
+    "ev": {
+     "k": "thrR",
+     "at": 4
+    }
+   },
+   "events": [
+    [
+     4,
+     "def_thrown"
+    ],
+    [
+     59,
+     "def_dmg"
+    ],
+    [
+     59,
+     "def_hit"
+    ],
+    [
+     68,
+     "def_airborne"
+    ]
+   ],
+   "damage": {
+    "ryu": 16,
+    "psylocke": 0,
+    "psylocke (assist)": 0
+   },
+   "adv": 3,
+   "free": {
+    "last_contact": 59,
+    "defender": 68,
+    "attacker": 65,
+    "ryu": 68,
+    "psylocke": 65
+   },
+   "consequence": null,
+   "knockdown": "sweep",
+   "pass": true,
+   "on_frame": true,
+   "test": "att psylocke: xg vs thr4",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "psylocke",
+   "assist": "psylocke",
+   "defender": "ryu",
+   "a": "bait",
+   "d": "srk",
+   "tr": true,
+   "explorer": {
+    "side": "M",
+    "short": "punished",
+    "title": "Blocked: Ryu -18",
+    "ev": {
+     "k": "punish",
+     "at": 36,
+     "blocked": 4,
+     "why": "measured: psylocke is free first and punishes: s.HP hits on frame 56 for 16"
+    }
+   },
+   "events": [
+    [
+     1,
+     "def_attacks"
+    ],
+    [
+     4,
+     "att_block"
+    ],
+    [
+     19,
+     "def_airborne"
+    ],
+    [
+     56,
+     "def_dmg"
+    ],
+    [
+     56,
+     "def_hit"
+    ],
+    [
+     56,
+     "def_stun"
+    ]
+   ],
+   "damage": {
+    "ryu": 16,
+    "psylocke": 2,
+    "psylocke (assist)": 0
+   },
+   "adv": 10,
+   "free": {
+    "last_contact": 56,
+    "defender": 99,
+    "attacker": 89,
+    "ryu": 99,
+    "psylocke": 89
+   },
+   "adv_first": null,
+   "free_first": {
+    "last_contact": 4,
+    "defender": null,
+    "attacker": 32,
+    "hit_by_follow_up": 56,
+    "ryu": null,
+    "psylocke": 32
+   },
+   "adv_first_after": "the first exchange",
+   "adv_after": "the follow-up",
+   "adv_first_why": "the follow-up hit on frame 56, before ryu was free",
+   "consequence": {
+    "gainer": "psylocke",
+    "from": 8,
+    "hit": 56,
+    "damage": 16,
+    "move": "s.HP",
+    "probe": true,
+    "why_not": null,
+    "tried": [
+     "cr.LK",
+     "cr.LK (walked in)",
+     "s.LP",
+     "s.LP (walked in)",
+     "cr.LP",
+     "cr.LP (walked in)",
+     "s.HP",
+     "s.HP (walked in)",
+     "s.HK",
+     "s.HK (walked in)",
+     "cr.HP",
+     "cr.HP (walked in)"
+    ],
+    "by": 39
+   },
+   "knockdown": "sweep",
+   "pass": true,
+   "on_frame": null,
+   "test": "att psylocke: srk vs bait (True Reversals)",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "psylocke",
+   "assist": "psylocke",
+   "defender": "ryu",
+   "a": "late",
+   "d": "srk",
+   "tr": true,
+   "explorer": {
+    "side": "R",
+    "short": "reversal",
+    "title": "Shoryuken (L) goes through and hits",
+    "ev": {
+     "k": "hitM",
+     "at": 4,
+     "by": "rev"
+    }
+   },
+   "events": [
+    [
+     1,
+     "def_attacks"
+    ],
+    [
+     4,
+     "att_hit"
+    ],
+    [
+     19,
+     "def_airborne"
+    ]
+   ],
+   "damage": {
+    "ryu": 0,
+    "psylocke": 22,
+    "psylocke (assist)": 0
+   },
+   "adv": -1,
+   "free": {
+    "last_contact": 4,
+    "defender": 66,
+    "attacker": 67,
+    "ryu": 66,
+    "psylocke": 67
+   },
+   "consequence": null,
+   "knockdown": "sweep",
+   "pass": true,
+   "on_frame": true,
+   "test": "att psylocke: srk vs late (True Reversals)",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "psylocke",
+   "assist": "psylocke",
+   "defender": "ryu",
+   "a": "meaty",
+   "d": "srk",
+   "tr": true,
+   "explorer": {
+    "side": "R",
+    "short": "reversal",
+    "title": "Shoryuken (L) goes through and hits",
+    "ev": {
+     "k": "hitM",
+     "at": 4,
+     "by": "rev"
+    }
+   },
+   "events": [
+    [
+     1,
+     "def_attacks"
+    ],
+    [
+     4,
+     "att_hit"
+    ],
+    [
+     19,
+     "def_airborne"
+    ]
+   ],
+   "damage": {
+    "ryu": 0,
+    "psylocke": 22,
+    "psylocke (assist)": 0
+   },
+   "adv": -1,
+   "free": {
+    "last_contact": 4,
+    "defender": 66,
+    "attacker": 67,
+    "ryu": 66,
+    "psylocke": 67
+   },
+   "consequence": null,
+   "knockdown": "sweep",
+   "pass": true,
+   "on_frame": true,
+   "test": "att psylocke: srk vs meaty (True Reversals)",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "psylocke",
+   "assist": "psylocke",
+   "defender": "ryu",
+   "a": "shk",
+   "d": "srk",
+   "tr": true,
+   "explorer": {
+    "side": "R",
+    "short": "reversal",
+    "title": "Shoryuken (L) goes through and hits",
+    "ev": {
+     "k": "hitM",
+     "at": 8,
+     "by": "rev"
+    }
+   },
+   "events": [
+    [
+     1,
+     "def_attacks"
+    ],
+    [
+     8,
+     "att_hit"
+    ],
+    [
+     17,
+     "def_airborne"
+    ]
+   ],
+   "damage": {
+    "ryu": 0,
+    "psylocke": 20,
+    "psylocke (assist)": 0
+   },
+   "adv": -1,
+   "free": {
+    "last_contact": 8,
+    "defender": 64,
+    "attacker": 65,
+    "ryu": 64,
+    "psylocke": 65
+   },
+   "consequence": null,
+   "knockdown": "sweep",
+   "pass": true,
+   "on_frame": true,
+   "test": "att psylocke: srk vs shk (True Reversals)",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "psylocke",
+   "assist": "psylocke",
+   "defender": "ryu",
+   "a": "slp",
+   "d": "srk",
+   "tr": true,
+   "explorer": {
+    "side": "R",
+    "short": "reversal",
+    "title": "Shoryuken (L) goes through and hits",
+    "ev": {
+     "k": "hitM",
+     "at": 4,
+     "by": "rev"
+    }
+   },
+   "events": [
+    [
+     1,
+     "def_attacks"
+    ],
+    [
+     4,
+     "att_hit"
+    ],
+    [
+     19,
+     "def_airborne"
+    ]
+   ],
+   "damage": {
+    "ryu": 0,
+    "psylocke": 22,
+    "psylocke (assist)": 0
+   },
+   "adv": -1,
+   "free": {
+    "last_contact": 4,
+    "defender": 66,
+    "attacker": 67,
+    "ryu": 66,
+    "psylocke": 67
+   },
+   "consequence": null,
+   "knockdown": "sweep",
+   "pass": true,
+   "on_frame": true,
+   "test": "att psylocke: srk vs slp (True Reversals)",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "psylocke",
+   "assist": "psylocke",
+   "defender": "ryu",
+   "a": "thr1",
+   "d": "srk",
+   "tr": true,
+   "explorer": {
+    "side": "R",
+    "short": "reversal",
+    "title": "Shoryuken (L) goes through and hits",
+    "ev": {
+     "k": "hitM",
+     "at": 4,
+     "by": "rev"
+    }
+   },
+   "events": [
+    [
+     1,
+     "def_attacks"
+    ],
+    [
+     4,
+     "att_hit"
+    ],
+    [
+     19,
+     "def_airborne"
+    ]
+   ],
+   "damage": {
+    "ryu": 0,
+    "psylocke": 22,
+    "psylocke (assist)": 0
+   },
+   "adv": -1,
+   "free": {
+    "last_contact": 4,
+    "defender": 66,
+    "attacker": 67,
+    "ryu": 66,
+    "psylocke": 67
+   },
+   "consequence": null,
+   "knockdown": "sweep",
+   "pass": true,
+   "on_frame": true,
+   "test": "att psylocke: srk vs thr1 (True Reversals)",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "psylocke",
+   "assist": "psylocke",
+   "defender": "ryu",
+   "a": "thr4",
+   "d": "srk",
+   "tr": true,
+   "explorer": {
+    "side": "R",
+    "short": "reversal",
+    "title": "Shoryuken (L) can't be thrown",
+    "ev": {
+     "k": "hitM",
+     "at": 4,
+     "by": "rev"
+    }
+   },
+   "events": [
+    [
+     1,
+     "def_attacks"
+    ],
+    [
+     4,
+     "att_hit"
+    ],
+    [
+     19,
+     "def_airborne"
+    ]
+   ],
+   "damage": {
+    "ryu": 0,
+    "psylocke": 22,
+    "psylocke (assist)": 0
+   },
+   "adv": -1,
+   "free": {
+    "last_contact": 4,
+    "defender": 66,
+    "attacker": 67,
+    "ryu": 66,
+    "psylocke": 67
+   },
+   "consequence": null,
+   "knockdown": "sweep",
+   "pass": true,
+   "on_frame": true,
+   "test": "att psylocke: srk vs thr4 (True Reversals)",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  }
+ ]
+}

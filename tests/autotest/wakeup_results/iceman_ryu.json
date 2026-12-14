@@ -1,0 +1,7391 @@
+{
+ "note": "Measured by the wake-up tests; written by tests/autotest/wakeup_results.py.",
+ "cells": [
+  {
+   "attacker": "iceman",
+   "assist": "psylocke",
+   "defender": "ryu",
+   "a": "bait",
+   "d": "cg",
+   "tr": false,
+   "explorer": {
+    "side": "N",
+    "short": "—",
+    "title": "Nothing happens",
+    "ev": {
+     "k": "none"
+    }
+   },
+   "events": [],
+   "damage": {
+    "ryu": 0,
+    "iceman": 0,
+    "psylocke": 0
+   },
+   "adv": null,
+   "free": null,
+   "consequence": null,
+   "knockdown": "sweep",
+   "pass": true,
+   "on_frame": null,
+   "test": "att iceman: cg vs bait",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "iceman",
+   "assist": "psylocke",
+   "defender": "ryu",
+   "a": "late",
+   "d": "cg",
+   "tr": false,
+   "explorer": {
+    "side": "N",
+    "short": "block",
+    "title": "Blocked crouching: Iceman +2",
+    "ev": {
+     "k": "blk",
+     "at": 9,
+     "from": 5,
+     "crouch": true,
+     "by": "att",
+     "why": "measured: iceman is free 1 frames first after the last contact (frame 9: ryu free on 30, iceman on 29)"
+    }
+   },
+   "events": [
+    [
+     9,
+     "def_block"
+    ]
+   ],
+   "damage": {
+    "ryu": 0,
+    "iceman": 0,
+    "psylocke": 0
+   },
+   "adv": 1,
+   "free": {
+    "last_contact": 9,
+    "defender": 30,
+    "attacker": 29,
+    "ryu": 30,
+    "iceman": 29
+   },
+   "consequence": null,
+   "trace": [
+    [
+     1,
+     111.7,
+     0,
+     6,
+     0,
+     0,
+     0.0,
+     0.0,
+     1.0,
+     1.0,
+     80,
+     64,
+     64,
+     48,
+     240,
+     0,
+     3,
+     -128,
+     -32640,
+     0
+    ],
+    [
+     2,
+     111.7,
+     0,
+     6,
+     0,
+     0,
+     0.0,
+     0.0,
+     1.0,
+     1.0,
+     80,
+     64,
+     64,
+     48,
+     240,
+     0,
+     2,
+     -128,
+     -32640,
+     0
+    ],
+    [
+     3,
+     111.7,
+     5,
+     6,
+     0,
+     0,
+     0.0,
+     0.0,
+     1.0,
+     1.0,
+     80,
+     64,
+     64,
+     48,
+     240,
+     0,
+     1,
+     -128,
+     -32640,
+     0
+    ],
+    [
+     4,
+     111.7,
+     5,
+     6,
+     0,
+     0,
+     0.0,
+     0.0,
+     1.0,
+     1.0,
+     80,
+     64,
+     64,
+     48,
+     240,
+     0,
+     0,
+     -128,
+     -32640,
+     0
+    ],
+    [
+     5,
+     111.7,
+     20,
+     18,
+     0,
+     0,
+     0.0,
+     0.0,
+     1.0,
+     1.0,
+     80,
+     64,
+     64,
+     48,
+     240,
+     0,
+     0,
+     -128,
+     0,
+     0
+    ]
+   ],
+   "knockdown": "sweep",
+   "pass": true,
+   "on_frame": true,
+   "test": "att iceman: cg vs late",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "iceman",
+   "assist": "psylocke",
+   "defender": "ryu",
+   "a": "meaty",
+   "d": "cg",
+   "tr": false,
+   "explorer": {
+    "side": "N",
+    "short": "block",
+    "title": "Blocked crouching: Iceman +2",
+    "ev": {
+     "k": "blk",
+     "at": 1,
+     "from": 1,
+     "crouch": true,
+     "by": "att",
+     "why": "measured: iceman is free 1 frames first after the last contact (frame 1: ryu free on 22, iceman on 21)"
+    }
+   },
+   "events": [
+    [
+     1,
+     "def_block"
+    ]
+   ],
+   "damage": {
+    "ryu": 0,
+    "iceman": 0,
+    "psylocke": 0
+   },
+   "adv": 1,
+   "free": {
+    "last_contact": 1,
+    "defender": 22,
+    "attacker": 21,
+    "ryu": 22,
+    "iceman": 21
+   },
+   "consequence": null,
+   "knockdown": "sweep",
+   "pass": true,
+   "on_frame": true,
+   "test": "att iceman: cg vs meaty",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "iceman",
+   "assist": "psylocke",
+   "defender": "ryu",
+   "a": "psy",
+   "d": "cg",
+   "tr": false,
+   "explorer": {
+    "side": "N",
+    "short": "block",
+    "title": "Blocks the assist",
+    "ev": {
+     "k": "blk",
+     "at": 2,
+     "from": 2,
+     "crouch": true,
+     "by": "psy",
+     "why": "Iceman is ahead, but Ryu is crouch-guarding: his lows are blocked and no overhead of his is fast enough (measured with Magneto against Ryu)."
+    }
+   },
+   "events": [
+    [
+     2,
+     "def_block"
+    ],
+    [
+     2,
+     "def_dmg"
+    ]
+   ],
+   "damage": {
+    "ryu": 1,
+    "iceman": 0,
+    "psylocke": 0
+   },
+   "adv": 21,
+   "free": {
+    "last_contact": 2,
+    "defender": 24,
+    "attacker": 3,
+    "ryu": 24,
+    "iceman": 3
+   },
+   "consequence": null,
+   "knockdown": "sweep",
+   "pass": true,
+   "on_frame": true,
+   "test": "att iceman: cg vs psy",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "iceman",
+   "assist": "psylocke",
+   "defender": "ryu",
+   "a": "shk",
+   "d": "cg",
+   "tr": false,
+   "explorer": {
+    "side": "N",
+    "short": "block",
+    "title": "Blocked crouching: Iceman -2",
+    "ev": {
+     "k": "blk",
+     "at": 1,
+     "from": 1,
+     "crouch": true,
+     "by": "att",
+     "why": "Ryu is ahead, but Iceman is about 217–255 units away: nothing of Ryu's reaches him before he is free, and a walk-up throw comes long after (measured with Magneto against Ryu)."
+    }
+   },
+   "events": [
+    [
+     2,
+     "def_block"
+    ]
+   ],
+   "damage": {
+    "ryu": 0,
+    "iceman": 0,
+    "psylocke": 0
+   },
+   "adv": -2,
+   "free": {
+    "last_contact": 2,
+    "defender": 32,
+    "attacker": 34,
+    "ryu": 32,
+    "iceman": 34
+   },
+   "consequence": null,
+   "knockdown": "sweep",
+   "pass": true,
+   "on_frame": true,
+   "test": "att iceman: cg vs shk",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "iceman",
+   "assist": "psylocke",
+   "defender": "ryu",
+   "a": "slp",
+   "d": "cg",
+   "tr": false,
+   "explorer": {
+    "side": "N",
+    "short": "block",
+    "title": "Blocked crouching: Iceman 0",
+    "ev": {
+     "k": "blk",
+     "at": 1,
+     "from": 1,
+     "crouch": true,
+     "by": "att",
+     "why": "measured: ryu is free 1 frames first after the last contact (frame 1: ryu free on 22, iceman on 23)"
+    }
+   },
+   "events": [
+    [
+     1,
+     "def_block"
+    ]
+   ],
+   "damage": {
+    "ryu": 0,
+    "iceman": 0,
+    "psylocke": 0
+   },
+   "adv": -1,
+   "free": {
+    "last_contact": 1,
+    "defender": 22,
+    "attacker": 23,
+    "ryu": 22,
+    "iceman": 23
+   },
+   "consequence": null,
+   "knockdown": "sweep",
+   "pass": true,
+   "on_frame": true,
+   "test": "att iceman: cg vs slp",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "iceman",
+   "assist": "psylocke",
+   "defender": "ryu",
+   "a": "thr1",
+   "d": "cg",
+   "tr": false,
+   "explorer": {
+    "side": "N",
+    "short": "block",
+    "title": "No throw yet: s.HP is blocked",
+    "ev": {
+     "k": "blk",
+     "at": 9,
+     "from": 2,
+     "crouch": true,
+     "by": "att",
+     "why": "Ryu is ahead, but Iceman is about 217–255 units away: nothing of Ryu's reaches him before he is free, and a walk-up throw comes long after (measured with Magneto against Ryu)."
+    }
+   },
+   "events": [
+    [
+     9,
+     "def_block"
+    ]
+   ],
+   "damage": {
+    "ryu": 0,
+    "iceman": 0,
+    "psylocke": 0
+   },
+   "adv": -8,
+   "free": {
+    "last_contact": 9,
+    "defender": 39,
+    "attacker": 47,
+    "ryu": 39,
+    "iceman": 47
+   },
+   "consequence": null,
+   "knockdown": "sweep",
+   "pass": true,
+   "on_frame": true,
+   "test": "att iceman: cg vs thr1",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "iceman",
+   "assist": "psylocke",
+   "defender": "ryu",
+   "a": "thr4",
+   "d": "cg",
+   "tr": false,
+   "explorer": {
+    "side": "M",
+    "short": "thrown",
+    "title": "Thrown on frame 4",
+    "ev": {
+     "k": "thrR",
+     "at": 4
+    }
+   },
+   "events": [
+    [
+     4,
+     "def_thrown"
+    ],
+    [
+     76,
+     "def_dmg"
+    ],
+    [
+     76,
+     "def_hit"
+    ],
+    [
+     76,
+     "def_stun"
+    ]
+   ],
+   "damage": {
+    "ryu": 8,
+    "iceman": 0,
+    "psylocke": 0
+   },
+   "adv": null,
+   "free": {
+    "last_contact": 76,
+    "defender": null,
+    "attacker": 80,
+    "ryu": null,
+    "iceman": 80
+   },
+   "consequence": null,
+   "trace": [
+    [
+     -1,
+     85.0,
+     1,
+     17,
+     0,
+     0,
+     0.0,
+     0.0,
+     1.0,
+     1.0,
+     80,
+     64,
+     64,
+     48,
+     240,
+     0,
+     4,
+     0,
+     -32640,
+     0
+    ],
+    [
+     0,
+     85.0,
+     1,
+     17,
+     0,
+     0,
+     0.0,
+     0.0,
+     1.0,
+     1.0,
+     80,
+     64,
+     64,
+     48,
+     240,
+     0,
+     4,
+     0,
+     -32640,
+     0
+    ],
+    [
+     1,
+     85.0,
+     1,
+     6,
+     0,
+     0,
+     0.0,
+     0.0,
+     1.0,
+     1.0,
+     80,
+     64,
+     64,
+     48,
+     240,
+     0,
+     3,
+     -128,
+     -32640,
+     0
+    ],
+    [
+     2,
+     85.0,
+     1,
+     6,
+     0,
+     0,
+     0.0,
+     0.0,
+     1.0,
+     1.0,
+     80,
+     64,
+     64,
+     48,
+     240,
+     0,
+     2,
+     -128,
+     -32640,
+     0
+    ],
+    [
+     3,
+     85.0,
+     1,
+     6,
+     0,
+     0,
+     0.0,
+     0.0,
+     1.0,
+     1.0,
+     80,
+     64,
+     64,
+     48,
+     240,
+     0,
+     1,
+     -128,
+     -32640,
+     0
+    ],
+    [
+     4,
+     51.7,
+     30,
+     31,
+     1,
+     2,
+     0.0,
+     0.0,
+     1.0,
+     1.0,
+     80,
+     64,
+     64,
+     48,
+     0,
+     -32672,
+     0,
+     0,
+     0,
+     0
+    ]
+   ],
+   "knockdown": "sweep",
+   "pass": true,
+   "on_frame": true,
+   "test": "att iceman: cg vs thr4",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "iceman",
+   "assist": "psylocke",
+   "defender": "ryu",
+   "a": "bait",
+   "d": "fj",
+   "tr": false,
+   "explorer": {
+    "side": "N",
+    "short": "—",
+    "title": "Ryu jumps in on Iceman",
+    "ev": {
+     "k": "esc"
+    }
+   },
+   "events": [
+    [
+     4,
+     "def_airborne"
+    ]
+   ],
+   "damage": {
+    "ryu": 0,
+    "iceman": 0,
+    "psylocke": 0
+   },
+   "adv": null,
+   "free": null,
+   "consequence": null,
+   "knockdown": "sweep",
+   "pass": true,
+   "on_frame": null,
+   "test": "att iceman: fj vs bait",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "iceman",
+   "assist": "psylocke",
+   "defender": "ryu",
+   "a": "late",
+   "d": "fj",
+   "tr": false,
+   "explorer": {
+    "side": "N",
+    "short": "escapes",
+    "title": "The cr.LK passes under the jump",
+    "ev": {
+     "k": "esc"
+    }
+   },
+   "events": [
+    [
+     4,
+     "def_airborne"
+    ]
+   ],
+   "damage": {
+    "ryu": 0,
+    "iceman": 0,
+    "psylocke": 0
+   },
+   "adv": null,
+   "free": null,
+   "consequence": null,
+   "trace": [
+    [
+     1,
+     111.7,
+     0,
+     2,
+     0,
+     0,
+     0.0,
+     0.0,
+     1.0,
+     1.0,
+     80,
+     64,
+     64,
+     48,
+     242,
+     0,
+     3,
+     -128,
+     -32640,
+     0
+    ],
+    [
+     2,
+     111.7,
+     0,
+     2,
+     0,
+     0,
+     0.0,
+     0.0,
+     1.0,
+     1.0,
+     80,
+     64,
+     64,
+     48,
+     242,
+     0,
+     2,
+     -128,
+     -32640,
+     0
+    ],
+    [
+     3,
+     111.7,
+     5,
+     2,
+     0,
+     0,
+     0.0,
+     0.0,
+     1.0,
+     1.0,
+     80,
+     64,
+     64,
+     48,
+     242,
+     0,
+     1,
+     -128,
+     -32640,
+     0
+    ],
+    [
+     4,
+     105.4,
+     5,
+     3,
+     0,
+     0,
+     0.0,
+     20.6,
+     1.0,
+     1.0,
+     80,
+     64,
+     64,
+     48,
+     242,
+     0,
+     0,
+     -128,
+     -32640,
+     0
+    ],
+    [
+     5,
+     99.2,
+     20,
+     3,
+     0,
+     0,
+     0.0,
+     40.3,
+     1.0,
+     1.0,
+     80,
+     64,
+     64,
+     48,
+     242,
+     0,
+     0,
+     -128,
+     0,
+     0
+    ],
+    [
+     6,
+     92.9,
+     20,
+     3,
+     0,
+     0,
+     0.0,
+     59.2,
+     1.0,
+     1.0,
+     80,
+     64,
+     64,
+     48,
+     242,
+     0,
+     0,
+     -128,
+     0,
+     0
+    ],
+    [
+     7,
+     86.7,
+     20,
+     3,
+     0,
+     0,
+     0.0,
+     77.1,
+     1.0,
+     1.0,
+     80,
+     64,
+     64,
+     48,
+     242,
+     0,
+     0,
+     -128,
+     0,
+     0
+    ],
+    [
+     8,
+     80.4,
+     20,
+     3,
+     0,
+     0,
+     0.0,
+     94.1,
+     1.0,
+     1.0,
+     80,
+     64,
+     64,
+     48,
+     242,
+     0,
+     0,
+     -128,
+     0,
+     0
+    ]
+   ],
+   "knockdown": "sweep",
+   "pass": true,
+   "on_frame": null,
+   "test": "att iceman: fj vs late",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "iceman",
+   "assist": "psylocke",
+   "defender": "ryu",
+   "a": "meaty",
+   "d": "fj",
+   "tr": false,
+   "explorer": {
+    "side": "N",
+    "short": "escapes",
+    "title": "The cr.LK passes under the jump",
+    "ev": {
+     "k": "esc"
+    }
+   },
+   "events": [
+    [
+     4,
+     "def_airborne"
+    ]
+   ],
+   "damage": {
+    "ryu": 0,
+    "iceman": 0,
+    "psylocke": 0
+   },
+   "adv": null,
+   "free": null,
+   "consequence": null,
+   "knockdown": "sweep",
+   "pass": true,
+   "on_frame": null,
+   "test": "att iceman: fj vs meaty",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "iceman",
+   "assist": "psylocke",
+   "defender": "ryu",
+   "a": "psy",
+   "d": "fj",
+   "tr": false,
+   "explorer": {
+    "side": "M",
+    "short": "hit",
+    "title": "The blade hits the jump start",
+    "ev": {
+     "k": "hitR",
+     "at": 2,
+     "how": "hi",
+     "by": "psy"
+    }
+   },
+   "events": [
+    [
+     2,
+     "def_dmg"
+    ],
+    [
+     2,
+     "def_hit"
+    ],
+    [
+     2,
+     "def_stun"
+    ]
+   ],
+   "damage": {
+    "ryu": 14,
+    "iceman": 0,
+    "psylocke": 0
+   },
+   "adv": null,
+   "free": {
+    "last_contact": 9,
+    "defender": null,
+    "attacker": 10,
+    "ryu": null,
+    "iceman": 10
+   },
+   "consequence": null,
+   "knockdown": "sweep",
+   "pass": true,
+   "on_frame": true,
+   "test": "att iceman: fj vs psy",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "iceman",
+   "assist": "psylocke",
+   "defender": "ryu",
+   "a": "shk",
+   "d": "fj",
+   "tr": false,
+   "explorer": {
+    "side": "M",
+    "short": "hit",
+    "title": "The s.HK catches the jump start",
+    "ev": {
+     "k": "hitR",
+     "at": 1,
+     "how": "hi",
+     "by": "att"
+    }
+   },
+   "events": [
+    [
+     2,
+     "def_dmg"
+    ],
+    [
+     2,
+     "def_hit"
+    ],
+    [
+     2,
+     "def_stun"
+    ],
+    [
+     42,
+     "def_airborne"
+    ]
+   ],
+   "damage": {
+    "ryu": 13,
+    "iceman": 0,
+    "psylocke": 0
+   },
+   "adv": 17,
+   "free": {
+    "last_contact": 2,
+    "defender": 51,
+    "attacker": 34,
+    "ryu": 51,
+    "iceman": 34
+   },
+   "consequence": null,
+   "knockdown": "sweep",
+   "pass": true,
+   "on_frame": true,
+   "test": "att iceman: fj vs shk",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "iceman",
+   "assist": "psylocke",
+   "defender": "ryu",
+   "a": "slp",
+   "d": "fj",
+   "tr": false,
+   "explorer": {
+    "side": "M",
+    "short": "hit",
+    "title": "The s.LP catches the jump start",
+    "ev": {
+     "k": "hitR",
+     "at": 1,
+     "how": "hi",
+     "by": "att"
+    }
+   },
+   "events": [
+    [
+     1,
+     "def_dmg"
+    ],
+    [
+     1,
+     "def_hit"
+    ],
+    [
+     1,
+     "def_stun"
+    ],
+    [
+     26,
+     "def_airborne"
+    ]
+   ],
+   "damage": {
+    "ryu": 4,
+    "iceman": 0,
+    "psylocke": 0
+   },
+   "adv": 3,
+   "free": {
+    "last_contact": 1,
+    "defender": 26,
+    "attacker": 23,
+    "ryu": 26,
+    "iceman": 23
+   },
+   "consequence": null,
+   "knockdown": "sweep",
+   "pass": true,
+   "on_frame": true,
+   "test": "att iceman: fj vs slp",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "iceman",
+   "assist": "psylocke",
+   "defender": "ryu",
+   "a": "thr1",
+   "d": "fj",
+   "tr": false,
+   "explorer": {
+    "side": "M",
+    "short": "hit",
+    "title": "s.HP catches the jump",
+    "ev": {
+     "k": "hitR",
+     "at": 9,
+     "how": "air",
+     "by": "att"
+    }
+   },
+   "events": [
+    [
+     4,
+     "def_airborne"
+    ],
+    [
+     9,
+     "def_dmg"
+    ],
+    [
+     9,
+     "def_hit"
+    ],
+    [
+     9,
+     "def_stun"
+    ]
+   ],
+   "damage": {
+    "ryu": 15,
+    "iceman": 0,
+    "psylocke": 0
+   },
+   "adv": 7,
+   "free": {
+    "last_contact": 9,
+    "defender": 54,
+    "attacker": 47,
+    "ryu": 54,
+    "iceman": 47
+   },
+   "consequence": null,
+   "knockdown": "sweep",
+   "pass": true,
+   "on_frame": true,
+   "test": "att iceman: fj vs thr1",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "iceman",
+   "assist": "psylocke",
+   "defender": "ryu",
+   "a": "thr4",
+   "d": "fj",
+   "tr": false,
+   "explorer": {
+    "side": "N",
+    "short": "escapes",
+    "title": "Jumps clear of the throw and the s.HP",
+    "ev": {
+     "k": "esc"
+    }
+   },
+   "events": [
+    [
+     4,
+     "def_airborne"
+    ]
+   ],
+   "damage": {
+    "ryu": 0,
+    "iceman": 0,
+    "psylocke": 0
+   },
+   "adv": null,
+   "free": null,
+   "consequence": null,
+   "knockdown": "sweep",
+   "pass": true,
+   "on_frame": null,
+   "test": "att iceman: fj vs thr4",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "iceman",
+   "assist": "psylocke",
+   "defender": "ryu",
+   "a": "bait",
+   "d": "mash",
+   "tr": false,
+   "explorer": {
+    "side": "N",
+    "short": "no follow-up",
+    "title": "The jabs are blocked; Iceman punishes the crouching jabber",
+    "ev": {
+     "k": "punish",
+     "at": 30,
+     "blocked": 5,
+     "why": "measured: iceman is free 10 frames first (frame 26), but can't use it: tried cr.LK, cr.LK (walked in), s.LP, s.LP (walked in), cr.LP, cr.LP (walked in) from frame 9, due by frame None: cr.LK: missed"
+    }
+   },
+   "matrix": {
+    "side": "M",
+    "ev": {
+     "k": "punish",
+     "at": 30,
+     "blocked": 5
+    }
+   },
+   "events": [
+    [
+     2,
+     "def_attacks"
+    ],
+    [
+     5,
+     "att_block"
+    ]
+   ],
+   "damage": {
+    "ryu": 0,
+    "iceman": 0,
+    "psylocke": 0
+   },
+   "adv": 10,
+   "free": {
+    "last_contact": 5,
+    "defender": 36,
+    "attacker": 26,
+    "ryu": 36,
+    "iceman": 26
+   },
+   "adv_first": 10,
+   "free_first": {
+    "last_contact": 5,
+    "defender": 36,
+    "attacker": 26,
+    "ryu": 36,
+    "iceman": 26
+   },
+   "adv_first_after": "the first exchange",
+   "adv_after": "the follow-up",
+   "consequence": {
+    "gainer": "iceman",
+    "from": 9,
+    "hit": null,
+    "damage": 0,
+    "move": "cr.LK",
+    "probe": true,
+    "why_not": "cr.LK: missed",
+    "tried": [
+     "cr.LK",
+     "cr.LK (walked in)",
+     "s.LP",
+     "s.LP (walked in)",
+     "cr.LP",
+     "cr.LP (walked in)"
+    ],
+    "by": null
+   },
+   "knockdown": "sweep",
+   "pass": true,
+   "on_frame": null,
+   "test": "att iceman: mash vs bait",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "iceman",
+   "assist": "psylocke",
+   "defender": "ryu",
+   "a": "late",
+   "d": "mash",
+   "tr": false,
+   "explorer": {
+    "side": "R",
+    "short": "jab",
+    "title": "The jab hits first",
+    "ev": {
+     "k": "hitM",
+     "at": 5,
+     "by": "jab"
+    }
+   },
+   "events": [
+    [
+     2,
+     "def_attacks"
+    ],
+    [
+     5,
+     "att_hit"
+    ]
+   ],
+   "damage": {
+    "ryu": 0,
+    "iceman": 11,
+    "psylocke": 0
+   },
+   "adv": -5,
+   "free": {
+    "last_contact": 22,
+    "defender": 47,
+    "attacker": 52,
+    "ryu": 47,
+    "iceman": 52
+   },
+   "consequence": null,
+   "trace": [
+    [
+     1,
+     111.7,
+     0,
+     5,
+     0,
+     0,
+     0.0,
+     0.0,
+     1.0,
+     1.0,
+     80,
+     64,
+     64,
+     48,
+     240,
+     0,
+     3,
+     -128,
+     -32640,
+     0
+    ],
+    [
+     2,
+     111.7,
+     0,
+     20,
+     0,
+     0,
+     0.0,
+     0.0,
+     1.0,
+     1.0,
+     80,
+     64,
+     64,
+     48,
+     240,
+     0,
+     2,
+     -128,
+     -32640,
+     0
+    ],
+    [
+     3,
+     111.7,
+     5,
+     20,
+     0,
+     0,
+     0.0,
+     0.0,
+     1.0,
+     1.0,
+     80,
+     64,
+     64,
+     48,
+     240,
+     0,
+     1,
+     -128,
+     -32640,
+     0
+    ],
+    [
+     4,
+     111.7,
+     5,
+     20,
+     0,
+     0,
+     0.0,
+     0.0,
+     1.0,
+     1.0,
+     80,
+     64,
+     64,
+     48,
+     240,
+     0,
+     0,
+     -128,
+     -32640,
+     0
+    ],
+    [
+     5,
+     111.7,
+     32,
+     20,
+     3,
+     0,
+     0.0,
+     0.0,
+     1.0,
+     1.0,
+     80,
+     64,
+     64,
+     48,
+     240,
+     0,
+     0,
+     -128,
+     -32640,
+     0
+    ],
+    [
+     6,
+     110.0,
+     32,
+     20,
+     3,
+     0,
+     0.0,
+     0.0,
+     1.0,
+     1.0,
+     80,
+     64,
+     64,
+     48,
+     240,
+     0,
+     0,
+     -128,
+     -32640,
+     0
+    ],
+    [
+     7,
+     108.3,
+     32,
+     20,
+     3,
+     0,
+     0.0,
+     0.0,
+     1.0,
+     1.0,
+     80,
+     64,
+     64,
+     48,
+     240,
+     0,
+     0,
+     -128,
+     -32640,
+     0
+    ],
+    [
+     8,
+     110.0,
+     32,
+     20,
+     3,
+     0,
+     0.0,
+     0.0,
+     1.0,
+     1.0,
+     80,
+     64,
+     64,
+     48,
+     240,
+     0,
+     0,
+     -128,
+     -32640,
+     0
+    ]
+   ],
+   "knockdown": "sweep",
+   "pass": true,
+   "on_frame": true,
+   "test": "att iceman: mash vs late",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "iceman",
+   "assist": "psylocke",
+   "defender": "ryu",
+   "a": "meaty",
+   "d": "mash",
+   "tr": false,
+   "explorer": {
+    "side": "M",
+    "short": "hit",
+    "title": "The attack is active first",
+    "ev": {
+     "k": "hitR",
+     "at": 1,
+     "how": "cr",
+     "by": "att"
+    }
+   },
+   "events": [
+    [
+     1,
+     "def_dmg"
+    ],
+    [
+     1,
+     "def_hit"
+    ],
+    [
+     1,
+     "def_stun"
+    ]
+   ],
+   "events_after": [
+    [
+     24,
+     "def_attacks"
+    ],
+    [
+     27,
+     "att_block"
+    ]
+   ],
+   "damage": {
+    "ryu": 4,
+    "iceman": 0,
+    "psylocke": 0
+   },
+   "adv": 2,
+   "free": {
+    "last_contact": 1,
+    "defender": 23,
+    "attacker": 21,
+    "ryu": 23,
+    "iceman": 21
+   },
+   "consequence": null,
+   "knockdown": "sweep",
+   "pass": true,
+   "on_frame": true,
+   "test": "att iceman: mash vs meaty",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "iceman",
+   "assist": "psylocke",
+   "defender": "ryu",
+   "a": "psy",
+   "d": "mash",
+   "tr": false,
+   "explorer": {
+    "side": "M",
+    "short": "hit",
+    "title": "The blade is active first",
+    "ev": {
+     "k": "hitR",
+     "at": 2,
+     "how": "cr",
+     "by": "psy"
+    }
+   },
+   "events": [
+    [
+     2,
+     "def_dmg"
+    ],
+    [
+     2,
+     "def_hit"
+    ],
+    [
+     2,
+     "def_stun"
+    ]
+   ],
+   "damage": {
+    "ryu": 14,
+    "iceman": 0,
+    "psylocke": 0
+   },
+   "adv": null,
+   "free": {
+    "last_contact": 9,
+    "defender": null,
+    "attacker": 10,
+    "ryu": null,
+    "iceman": 10
+   },
+   "consequence": null,
+   "knockdown": "sweep",
+   "pass": true,
+   "on_frame": true,
+   "test": "att iceman: mash vs psy",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "iceman",
+   "assist": "psylocke",
+   "defender": "ryu",
+   "a": "shk",
+   "d": "mash",
+   "tr": false,
+   "explorer": {
+    "side": "M",
+    "short": "hit",
+    "title": "The attack is active first",
+    "ev": {
+     "k": "hitR",
+     "at": 1,
+     "how": "cr",
+     "by": "att"
+    }
+   },
+   "events": [
+    [
+     2,
+     "def_dmg"
+    ],
+    [
+     2,
+     "def_hit"
+    ],
+    [
+     2,
+     "def_stun"
+    ],
+    [
+     42,
+     "def_airborne"
+    ]
+   ],
+   "damage": {
+    "ryu": 13,
+    "iceman": 0,
+    "psylocke": 0
+   },
+   "adv": 17,
+   "free": {
+    "last_contact": 2,
+    "defender": 51,
+    "attacker": 34,
+    "ryu": 51,
+    "iceman": 34
+   },
+   "consequence": null,
+   "knockdown": "sweep",
+   "pass": true,
+   "on_frame": true,
+   "test": "att iceman: mash vs shk",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "iceman",
+   "assist": "psylocke",
+   "defender": "ryu",
+   "a": "slp",
+   "d": "mash",
+   "tr": false,
+   "explorer": {
+    "side": "M",
+    "short": "hit",
+    "title": "The attack is active first",
+    "ev": {
+     "k": "hitR",
+     "at": 1,
+     "how": "cr",
+     "by": "att"
+    }
+   },
+   "events": [
+    [
+     1,
+     "def_dmg"
+    ],
+    [
+     1,
+     "def_hit"
+    ],
+    [
+     1,
+     "def_stun"
+    ]
+   ],
+   "events_after": [
+    [
+     24,
+     "def_attacks"
+    ],
+    [
+     27,
+     "att_block"
+    ]
+   ],
+   "damage": {
+    "ryu": 4,
+    "iceman": 0,
+    "psylocke": 0
+   },
+   "adv": 0,
+   "free": {
+    "last_contact": 1,
+    "defender": 23,
+    "attacker": 23,
+    "ryu": 23,
+    "iceman": 23
+   },
+   "consequence": null,
+   "knockdown": "sweep",
+   "pass": true,
+   "on_frame": true,
+   "test": "att iceman: mash vs slp",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "iceman",
+   "assist": "psylocke",
+   "defender": "ryu",
+   "a": "thr1",
+   "d": "mash",
+   "tr": false,
+   "explorer": {
+    "side": "R",
+    "short": "jab",
+    "title": "The jab hits first",
+    "ev": {
+     "k": "hitM",
+     "at": 5,
+     "by": "jab"
+    }
+   },
+   "events": [
+    [
+     2,
+     "def_attacks"
+    ],
+    [
+     5,
+     "att_hit"
+    ]
+   ],
+   "damage": {
+    "ryu": 0,
+    "iceman": 11,
+    "psylocke": 0
+   },
+   "adv": -5,
+   "free": {
+    "last_contact": 22,
+    "defender": 47,
+    "attacker": 52,
+    "ryu": 47,
+    "iceman": 52
+   },
+   "consequence": null,
+   "knockdown": "sweep",
+   "pass": true,
+   "on_frame": true,
+   "test": "att iceman: mash vs thr1",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "iceman",
+   "assist": "psylocke",
+   "defender": "ryu",
+   "a": "thr4",
+   "d": "mash",
+   "tr": false,
+   "explorer": {
+    "side": "M",
+    "short": "thrown",
+    "title": "Thrown as the jab comes out",
+    "ev": {
+     "k": "thrR",
+     "at": 4
+    }
+   },
+   "events": [
+    [
+     2,
+     "def_attacks"
+    ],
+    [
+     4,
+     "def_thrown"
+    ],
+    [
+     76,
+     "def_dmg"
+    ],
+    [
+     76,
+     "def_hit"
+    ],
+    [
+     76,
+     "def_stun"
+    ]
+   ],
+   "damage": {
+    "ryu": 8,
+    "iceman": 0,
+    "psylocke": 0
+   },
+   "adv": null,
+   "free": {
+    "last_contact": 76,
+    "defender": null,
+    "attacker": 80,
+    "ryu": null,
+    "iceman": 80
+   },
+   "consequence": null,
+   "trace": [
+    [
+     -1,
+     85.0,
+     1,
+     17,
+     0,
+     0,
+     0.0,
+     0.0,
+     1.0,
+     1.0,
+     80,
+     64,
+     64,
+     48,
+     240,
+     0,
+     4,
+     0,
+     -32640,
+     0
+    ],
+    [
+     0,
+     85.0,
+     1,
+     17,
+     0,
+     0,
+     0.0,
+     0.0,
+     1.0,
+     1.0,
+     80,
+     64,
+     64,
+     48,
+     240,
+     0,
+     4,
+     0,
+     -32640,
+     0
+    ],
+    [
+     1,
+     85.0,
+     1,
+     5,
+     0,
+     0,
+     0.0,
+     0.0,
+     1.0,
+     1.0,
+     80,
+     64,
+     64,
+     48,
+     240,
+     0,
+     3,
+     -128,
+     -32640,
+     0
+    ],
+    [
+     2,
+     85.0,
+     1,
+     20,
+     0,
+     0,
+     0.0,
+     0.0,
+     1.0,
+     1.0,
+     80,
+     64,
+     64,
+     48,
+     240,
+     0,
+     2,
+     -128,
+     -32640,
+     0
+    ],
+    [
+     3,
+     85.0,
+     1,
+     20,
+     0,
+     0,
+     0.0,
+     0.0,
+     1.0,
+     1.0,
+     80,
+     64,
+     64,
+     48,
+     240,
+     0,
+     1,
+     -128,
+     -32640,
+     0
+    ],
+    [
+     4,
+     51.7,
+     30,
+     31,
+     1,
+     2,
+     0.0,
+     0.0,
+     1.0,
+     1.0,
+     80,
+     64,
+     64,
+     48,
+     0,
+     -32672,
+     0,
+     0,
+     0,
+     0
+    ]
+   ],
+   "knockdown": "sweep",
+   "pass": true,
+   "on_frame": true,
+   "test": "att iceman: mash vs thr4",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "iceman",
+   "assist": "psylocke",
+   "defender": "ryu",
+   "a": "bait",
+   "d": "nj",
+   "tr": false,
+   "explorer": {
+    "side": "N",
+    "short": "—",
+    "title": "Ryu jumps out; neutral",
+    "ev": {
+     "k": "esc"
+    }
+   },
+   "events": [
+    [
+     4,
+     "def_airborne"
+    ]
+   ],
+   "damage": {
+    "ryu": 0,
+    "iceman": 0,
+    "psylocke": 0
+   },
+   "adv": null,
+   "free": null,
+   "consequence": null,
+   "knockdown": "sweep",
+   "pass": true,
+   "on_frame": null,
+   "test": "att iceman: nj vs bait",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "iceman",
+   "assist": "psylocke",
+   "defender": "ryu",
+   "a": "late",
+   "d": "nj",
+   "tr": false,
+   "explorer": {
+    "side": "N",
+    "short": "escapes",
+    "title": "The cr.LK passes under the jump",
+    "ev": {
+     "k": "esc"
+    }
+   },
+   "events": [
+    [
+     4,
+     "def_airborne"
+    ]
+   ],
+   "damage": {
+    "ryu": 0,
+    "iceman": 0,
+    "psylocke": 0
+   },
+   "adv": null,
+   "free": null,
+   "consequence": null,
+   "trace": [
+    [
+     1,
+     111.7,
+     0,
+     2,
+     0,
+     0,
+     0.0,
+     0.0,
+     1.0,
+     1.0,
+     80,
+     64,
+     64,
+     48,
+     242,
+     0,
+     3,
+     -128,
+     -32640,
+     0
+    ],
+    [
+     2,
+     111.7,
+     0,
+     2,
+     0,
+     0,
+     0.0,
+     0.0,
+     1.0,
+     1.0,
+     80,
+     64,
+     64,
+     48,
+     242,
+     0,
+     2,
+     -128,
+     -32640,
+     0
+    ],
+    [
+     3,
+     111.7,
+     5,
+     2,
+     0,
+     0,
+     0.0,
+     0.0,
+     1.0,
+     1.0,
+     80,
+     64,
+     64,
+     48,
+     242,
+     0,
+     1,
+     -128,
+     -32640,
+     0
+    ],
+    [
+     4,
+     111.7,
+     5,
+     3,
+     0,
+     0,
+     0.0,
+     20.4,
+     1.0,
+     1.0,
+     80,
+     64,
+     64,
+     48,
+     242,
+     0,
+     0,
+     -128,
+     -32640,
+     0
+    ],
+    [
+     5,
+     111.7,
+     20,
+     3,
+     0,
+     0,
+     0.0,
+     39.8,
+     1.0,
+     1.0,
+     80,
+     64,
+     64,
+     48,
+     242,
+     0,
+     0,
+     -128,
+     0,
+     0
+    ],
+    [
+     6,
+     111.7,
+     20,
+     3,
+     0,
+     0,
+     0.0,
+     58.4,
+     1.0,
+     1.0,
+     80,
+     64,
+     64,
+     48,
+     242,
+     0,
+     0,
+     -128,
+     0,
+     0
+    ],
+    [
+     7,
+     111.7,
+     20,
+     3,
+     0,
+     0,
+     0.0,
+     76.0,
+     1.0,
+     1.0,
+     80,
+     64,
+     64,
+     48,
+     242,
+     0,
+     0,
+     -128,
+     0,
+     0
+    ],
+    [
+     8,
+     111.7,
+     20,
+     3,
+     0,
+     0,
+     0.0,
+     92.7,
+     1.0,
+     1.0,
+     80,
+     64,
+     64,
+     48,
+     242,
+     0,
+     0,
+     -128,
+     0,
+     0
+    ]
+   ],
+   "knockdown": "sweep",
+   "pass": true,
+   "on_frame": null,
+   "test": "att iceman: nj vs late",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "iceman",
+   "assist": "psylocke",
+   "defender": "ryu",
+   "a": "meaty",
+   "d": "nj",
+   "tr": false,
+   "explorer": {
+    "side": "N",
+    "short": "escapes",
+    "title": "The cr.LK passes under the jump",
+    "ev": {
+     "k": "esc"
+    }
+   },
+   "events": [
+    [
+     4,
+     "def_airborne"
+    ]
+   ],
+   "damage": {
+    "ryu": 0,
+    "iceman": 0,
+    "psylocke": 0
+   },
+   "adv": null,
+   "free": null,
+   "consequence": null,
+   "knockdown": "sweep",
+   "pass": true,
+   "on_frame": null,
+   "test": "att iceman: nj vs meaty",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "iceman",
+   "assist": "psylocke",
+   "defender": "ryu",
+   "a": "psy",
+   "d": "nj",
+   "tr": false,
+   "explorer": {
+    "side": "M",
+    "short": "hit",
+    "title": "The blade hits the jump start",
+    "ev": {
+     "k": "hitR",
+     "at": 2,
+     "how": "hi",
+     "by": "psy"
+    }
+   },
+   "events": [
+    [
+     2,
+     "def_dmg"
+    ],
+    [
+     2,
+     "def_hit"
+    ],
+    [
+     2,
+     "def_stun"
+    ]
+   ],
+   "damage": {
+    "ryu": 14,
+    "iceman": 0,
+    "psylocke": 0
+   },
+   "adv": null,
+   "free": {
+    "last_contact": 9,
+    "defender": null,
+    "attacker": 10,
+    "ryu": null,
+    "iceman": 10
+   },
+   "consequence": null,
+   "knockdown": "sweep",
+   "pass": true,
+   "on_frame": true,
+   "test": "att iceman: nj vs psy",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "iceman",
+   "assist": "psylocke",
+   "defender": "ryu",
+   "a": "shk",
+   "d": "nj",
+   "tr": false,
+   "explorer": {
+    "side": "M",
+    "short": "hit",
+    "title": "The s.HK catches the jump start",
+    "ev": {
+     "k": "hitR",
+     "at": 1,
+     "how": "hi",
+     "by": "att"
+    }
+   },
+   "events": [
+    [
+     2,
+     "def_dmg"
+    ],
+    [
+     2,
+     "def_hit"
+    ],
+    [
+     2,
+     "def_stun"
+    ],
+    [
+     42,
+     "def_airborne"
+    ]
+   ],
+   "damage": {
+    "ryu": 13,
+    "iceman": 0,
+    "psylocke": 0
+   },
+   "adv": 17,
+   "free": {
+    "last_contact": 2,
+    "defender": 51,
+    "attacker": 34,
+    "ryu": 51,
+    "iceman": 34
+   },
+   "consequence": null,
+   "knockdown": "sweep",
+   "pass": true,
+   "on_frame": true,
+   "test": "att iceman: nj vs shk",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "iceman",
+   "assist": "psylocke",
+   "defender": "ryu",
+   "a": "slp",
+   "d": "nj",
+   "tr": false,
+   "explorer": {
+    "side": "M",
+    "short": "hit",
+    "title": "The s.LP catches the jump start",
+    "ev": {
+     "k": "hitR",
+     "at": 1,
+     "how": "hi",
+     "by": "att"
+    }
+   },
+   "events": [
+    [
+     1,
+     "def_dmg"
+    ],
+    [
+     1,
+     "def_hit"
+    ],
+    [
+     1,
+     "def_stun"
+    ],
+    [
+     26,
+     "def_airborne"
+    ]
+   ],
+   "damage": {
+    "ryu": 4,
+    "iceman": 0,
+    "psylocke": 0
+   },
+   "adv": 3,
+   "free": {
+    "last_contact": 1,
+    "defender": 26,
+    "attacker": 23,
+    "ryu": 26,
+    "iceman": 23
+   },
+   "consequence": null,
+   "knockdown": "sweep",
+   "pass": true,
+   "on_frame": true,
+   "test": "att iceman: nj vs slp",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "iceman",
+   "assist": "psylocke",
+   "defender": "ryu",
+   "a": "thr1",
+   "d": "nj",
+   "tr": false,
+   "explorer": {
+    "side": "M",
+    "short": "hit",
+    "title": "s.HP catches the jump",
+    "ev": {
+     "k": "hitR",
+     "at": 9,
+     "how": "air",
+     "by": "att"
+    }
+   },
+   "events": [
+    [
+     4,
+     "def_airborne"
+    ],
+    [
+     9,
+     "def_dmg"
+    ],
+    [
+     9,
+     "def_hit"
+    ],
+    [
+     9,
+     "def_stun"
+    ]
+   ],
+   "damage": {
+    "ryu": 15,
+    "iceman": 0,
+    "psylocke": 0
+   },
+   "adv": 7,
+   "free": {
+    "last_contact": 9,
+    "defender": 54,
+    "attacker": 47,
+    "ryu": 54,
+    "iceman": 47
+   },
+   "consequence": null,
+   "knockdown": "sweep",
+   "pass": true,
+   "on_frame": true,
+   "test": "att iceman: nj vs thr1",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "iceman",
+   "assist": "psylocke",
+   "defender": "ryu",
+   "a": "thr4",
+   "d": "nj",
+   "tr": false,
+   "explorer": {
+    "side": "N",
+    "short": "escapes",
+    "title": "Jumps clear of the throw and the s.HP",
+    "ev": {
+     "k": "esc"
+    }
+   },
+   "events": [
+    [
+     4,
+     "def_airborne"
+    ]
+   ],
+   "damage": {
+    "ryu": 0,
+    "iceman": 0,
+    "psylocke": 0
+   },
+   "adv": null,
+   "free": null,
+   "consequence": null,
+   "knockdown": "sweep",
+   "pass": true,
+   "on_frame": null,
+   "test": "att iceman: nj vs thr4",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "iceman",
+   "assist": "psylocke",
+   "defender": "ryu",
+   "a": "bait",
+   "d": "pb",
+   "tr": false,
+   "explorer": {
+    "side": "N",
+    "short": "block",
+    "title": "Iceman blocks the cr.HP, pushed out of reach",
+    "ev": {
+     "k": "none",
+     "why": "Iceman is ahead, but the push leaves him about 285 units away: nothing of his reaches (measured with Magneto against Ryu)."
+    }
+   },
+   "events": [
+    [
+     3,
+     "def_attacks"
+    ],
+    [
+     12,
+     "att_block"
+    ]
+   ],
+   "damage": {
+    "ryu": 0,
+    "iceman": 0,
+    "psylocke": 0
+   },
+   "adv": 6,
+   "free": {
+    "last_contact": 12,
+    "defender": 46,
+    "attacker": 40,
+    "ryu": 46,
+    "iceman": 40
+   },
+   "consequence": null,
+   "knockdown": "sweep",
+   "pass": true,
+   "on_frame": null,
+   "test": "att iceman: pb vs bait",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "iceman",
+   "assist": "psylocke",
+   "defender": "ryu",
+   "a": "late",
+   "d": "pb",
+   "tr": false,
+   "explorer": {
+    "side": "M",
+    "short": "hit",
+    "title": "The cr.LK hits the cr.HP's start-up",
+    "ev": {
+     "k": "hitR",
+     "at": 9,
+     "how": "cr",
+     "by": "att"
+    }
+   },
+   "events": [
+    [
+     3,
+     "def_attacks"
+    ],
+    [
+     9,
+     "def_dmg"
+    ],
+    [
+     9,
+     "def_hit"
+    ],
+    [
+     9,
+     "def_stun"
+    ]
+   ],
+   "damage": {
+    "ryu": 4,
+    "iceman": 0,
+    "psylocke": 0
+   },
+   "adv": 2,
+   "free": {
+    "last_contact": 9,
+    "defender": 31,
+    "attacker": 29,
+    "ryu": 31,
+    "iceman": 29
+   },
+   "consequence": null,
+   "knockdown": "sweep",
+   "pass": true,
+   "on_frame": true,
+   "test": "att iceman: pb vs late",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "iceman",
+   "assist": "psylocke",
+   "defender": "ryu",
+   "a": "meaty",
+   "d": "pb",
+   "tr": false,
+   "explorer": {
+    "side": "N",
+    "short": "push",
+    "title": "Blocks, then push-blocks Iceman away",
+    "ev": {
+     "k": "blk",
+     "at": 1,
+     "from": 1,
+     "crouch": true,
+     "by": "att",
+     "pb": true,
+     "why": "Iceman is ahead, but nothing he has reaches Ryu in time (measured with Magneto against Ryu)."
+    }
+   },
+   "events": [
+    [
+     1,
+     "def_block"
+    ]
+   ],
+   "damage": {
+    "ryu": 0,
+    "iceman": 0,
+    "psylocke": 0
+   },
+   "adv": 19,
+   "free": {
+    "last_contact": 1,
+    "defender": 40,
+    "attacker": 21,
+    "ryu": 40,
+    "iceman": 21
+   },
+   "consequence": null,
+   "knockdown": "sweep",
+   "pass": true,
+   "on_frame": true,
+   "test": "att iceman: pb vs meaty",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "iceman",
+   "assist": "psylocke",
+   "defender": "ryu",
+   "a": "psy",
+   "d": "pb",
+   "tr": false,
+   "explorer": {
+    "side": "N",
+    "short": "push",
+    "title": "Blocks; the push block moves Psylocke",
+    "ev": {
+     "k": "blk",
+     "at": 2,
+     "from": 2,
+     "crouch": true,
+     "by": "psy",
+     "pb": true,
+     "why": "Iceman is ahead, but Ryu is crouch-guarding: his lows are blocked and no overhead of his is fast enough (measured with Magneto against Ryu)."
+    }
+   },
+   "events": [
+    [
+     2,
+     "def_block"
+    ],
+    [
+     2,
+     "def_dmg"
+    ]
+   ],
+   "damage": {
+    "ryu": 1,
+    "iceman": 0,
+    "psylocke": 0
+   },
+   "adv": 32,
+   "free": {
+    "last_contact": 2,
+    "defender": 35,
+    "attacker": 3,
+    "ryu": 35,
+    "iceman": 3
+   },
+   "consequence": null,
+   "knockdown": "sweep",
+   "pass": true,
+   "on_frame": true,
+   "test": "att iceman: pb vs psy",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "iceman",
+   "assist": "psylocke",
+   "defender": "ryu",
+   "a": "shk",
+   "d": "pb",
+   "tr": false,
+   "explorer": {
+    "side": "N",
+    "short": "push",
+    "title": "Blocks, then push-blocks Iceman away",
+    "ev": {
+     "k": "blk",
+     "at": 1,
+     "from": 1,
+     "crouch": true,
+     "by": "att",
+     "pb": true,
+     "why": "Ryu is ahead, but Iceman is about 217–255 units away: nothing of Ryu's reaches him before he is free, and a walk-up throw comes long after (measured with Magneto against Ryu)."
+    }
+   },
+   "events": [
+    [
+     2,
+     "def_block"
+    ]
+   ],
+   "damage": {
+    "ryu": 0,
+    "iceman": 0,
+    "psylocke": 0
+   },
+   "adv": 9,
+   "free": {
+    "last_contact": 2,
+    "defender": 43,
+    "attacker": 34,
+    "ryu": 43,
+    "iceman": 34
+   },
+   "consequence": null,
+   "knockdown": "sweep",
+   "pass": true,
+   "on_frame": true,
+   "test": "att iceman: pb vs shk",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "iceman",
+   "assist": "psylocke",
+   "defender": "ryu",
+   "a": "slp",
+   "d": "pb",
+   "tr": false,
+   "explorer": {
+    "side": "N",
+    "short": "push",
+    "title": "Blocks, then push-blocks Iceman away",
+    "ev": {
+     "k": "blk",
+     "at": 1,
+     "from": 1,
+     "crouch": true,
+     "by": "att",
+     "pb": true,
+     "why": "measured: iceman is free 17 frames first after the last contact (frame 1: ryu free on 40, iceman on 23)"
+    }
+   },
+   "events": [
+    [
+     1,
+     "def_block"
+    ]
+   ],
+   "damage": {
+    "ryu": 0,
+    "iceman": 0,
+    "psylocke": 0
+   },
+   "adv": 17,
+   "free": {
+    "last_contact": 1,
+    "defender": 40,
+    "attacker": 23,
+    "ryu": 40,
+    "iceman": 23
+   },
+   "consequence": null,
+   "knockdown": "sweep",
+   "pass": true,
+   "on_frame": true,
+   "test": "att iceman: pb vs slp",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "iceman",
+   "assist": "psylocke",
+   "defender": "ryu",
+   "a": "thr1",
+   "d": "pb",
+   "tr": false,
+   "explorer": {
+    "side": "M",
+    "short": "hit",
+    "title": "The s.HP hits the cr.HP's start-up",
+    "ev": {
+     "k": "hitR",
+     "at": 9,
+     "how": "cr",
+     "by": "att",
+     "why": "measured: ryu is free 1 frames first after the last contact (frame 9: ryu free on 46, iceman on 47)"
+    }
+   },
+   "events": [
+    [
+     3,
+     "def_attacks"
+    ],
+    [
+     9,
+     "def_dmg"
+    ],
+    [
+     9,
+     "def_hit"
+    ],
+    [
+     9,
+     "def_stun"
+    ]
+   ],
+   "damage": {
+    "ryu": 15,
+    "iceman": 0,
+    "psylocke": 0
+   },
+   "adv": -1,
+   "free": {
+    "last_contact": 9,
+    "defender": 46,
+    "attacker": 47,
+    "ryu": 46,
+    "iceman": 47
+   },
+   "consequence": null,
+   "knockdown": "sweep",
+   "pass": true,
+   "on_frame": true,
+   "test": "att iceman: pb vs thr1",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "iceman",
+   "assist": "psylocke",
+   "defender": "ryu",
+   "a": "thr4",
+   "d": "pb",
+   "tr": false,
+   "explorer": {
+    "side": "N",
+    "short": "tech",
+    "title": "Thrown, but the mash breaks it",
+    "ev": {
+     "k": "tech",
+     "at": 27,
+     "grab": 4,
+     "why": "measured: iceman is free 9 frames first after the last contact (frame 4: ryu free on 36, iceman on 27)"
+    }
+   },
+   "events": [
+    [
+     3,
+     "def_attacks"
+    ],
+    [
+     4,
+     "def_thrown"
+    ],
+    [
+     27,
+     "def_airborne"
+    ],
+    [
+     27,
+     "tech"
+    ]
+   ],
+   "damage": {
+    "ryu": 0,
+    "iceman": 0,
+    "psylocke": 0
+   },
+   "adv": 9,
+   "free": {
+    "last_contact": 4,
+    "defender": 36,
+    "attacker": 27,
+    "ryu": 36,
+    "iceman": 27
+   },
+   "consequence": null,
+   "trace": [
+    [
+     -1,
+     85.0,
+     1,
+     17,
+     0,
+     0,
+     0.0,
+     0.0,
+     1.0,
+     1.0,
+     80,
+     64,
+     64,
+     48,
+     240,
+     0,
+     4,
+     0,
+     -32640,
+     0
+    ],
+    [
+     0,
+     85.0,
+     1,
+     17,
+     0,
+     0,
+     0.0,
+     0.0,
+     1.0,
+     1.0,
+     80,
+     64,
+     64,
+     48,
+     240,
+     0,
+     4,
+     0,
+     -32640,
+     0
+    ],
+    [
+     1,
+     85.0,
+     1,
+     6,
+     0,
+     0,
+     0.0,
+     0.0,
+     1.0,
+     1.0,
+     80,
+     64,
+     64,
+     48,
+     240,
+     0,
+     3,
+     -128,
+     -32640,
+     0
+    ],
+    [
+     2,
+     85.0,
+     1,
+     6,
+     0,
+     0,
+     0.0,
+     0.0,
+     1.0,
+     1.0,
+     80,
+     64,
+     64,
+     48,
+     240,
+     0,
+     2,
+     -128,
+     -32640,
+     0
+    ],
+    [
+     3,
+     85.0,
+     1,
+     20,
+     0,
+     0,
+     0.0,
+     0.0,
+     1.0,
+     1.0,
+     80,
+     64,
+     64,
+     48,
+     240,
+     0,
+     1,
+     -128,
+     -32640,
+     0
+    ],
+    [
+     4,
+     51.7,
+     30,
+     31,
+     1,
+     2,
+     0.0,
+     0.0,
+     1.0,
+     1.0,
+     80,
+     64,
+     64,
+     48,
+     0,
+     -32672,
+     0,
+     0,
+     0,
+     0
+    ]
+   ],
+   "knockdown": "sweep",
+   "pass": true,
+   "on_frame": true,
+   "test": "att iceman: pb vs thr4",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "iceman",
+   "assist": "psylocke",
+   "defender": "ryu",
+   "a": "bait",
+   "d": "sg",
+   "tr": false,
+   "explorer": {
+    "side": "N",
+    "short": "—",
+    "title": "Nothing happens",
+    "ev": {
+     "k": "none"
+    }
+   },
+   "events": [],
+   "damage": {
+    "ryu": 0,
+    "iceman": 0,
+    "psylocke": 0
+   },
+   "adv": null,
+   "free": null,
+   "consequence": null,
+   "knockdown": "sweep",
+   "pass": true,
+   "on_frame": null,
+   "test": "att iceman: sg vs bait",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "iceman",
+   "assist": "psylocke",
+   "defender": "ryu",
+   "a": "late",
+   "d": "sg",
+   "tr": false,
+   "explorer": {
+    "side": "M",
+    "short": "hit",
+    "title": "The low hits a standing guard",
+    "ev": {
+     "k": "hitR",
+     "at": 9,
+     "how": "lo",
+     "by": "att"
+    }
+   },
+   "events": [
+    [
+     9,
+     "def_dmg"
+    ],
+    [
+     9,
+     "def_hit"
+    ],
+    [
+     9,
+     "def_stun"
+    ]
+   ],
+   "damage": {
+    "ryu": 4,
+    "iceman": 0,
+    "psylocke": 0
+   },
+   "adv": 2,
+   "free": {
+    "last_contact": 9,
+    "defender": 31,
+    "attacker": 29,
+    "ryu": 31,
+    "iceman": 29
+   },
+   "consequence": null,
+   "trace": [
+    [
+     1,
+     116.7,
+     0,
+     1,
+     0,
+     0,
+     0.0,
+     0.0,
+     1.0,
+     1.0,
+     80,
+     64,
+     64,
+     48,
+     240,
+     0,
+     3,
+     -128,
+     -32640,
+     0
+    ],
+    [
+     2,
+     121.7,
+     0,
+     1,
+     0,
+     0,
+     0.0,
+     0.0,
+     1.0,
+     1.0,
+     80,
+     64,
+     64,
+     48,
+     240,
+     0,
+     2,
+     -128,
+     -32640,
+     0
+    ],
+    [
+     3,
+     126.7,
+     5,
+     1,
+     0,
+     0,
+     0.0,
+     0.0,
+     1.0,
+     1.0,
+     80,
+     64,
+     64,
+     48,
+     240,
+     0,
+     1,
+     -128,
+     -32640,
+     0
+    ],
+    [
+     4,
+     131.7,
+     5,
+     1,
+     0,
+     0,
+     0.0,
+     0.0,
+     1.0,
+     1.0,
+     80,
+     64,
+     64,
+     48,
+     240,
+     0,
+     0,
+     -128,
+     -32640,
+     0
+    ],
+    [
+     5,
+     131.7,
+     20,
+     18,
+     0,
+     0,
+     0.0,
+     0.0,
+     1.0,
+     1.0,
+     80,
+     64,
+     64,
+     48,
+     240,
+     0,
+     0,
+     -128,
+     0,
+     0
+    ]
+   ],
+   "knockdown": "sweep",
+   "pass": true,
+   "on_frame": true,
+   "test": "att iceman: sg vs late",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "iceman",
+   "assist": "psylocke",
+   "defender": "ryu",
+   "a": "meaty",
+   "d": "sg",
+   "tr": false,
+   "explorer": {
+    "side": "M",
+    "short": "hit",
+    "title": "The low hits a standing guard",
+    "ev": {
+     "k": "hitR",
+     "at": 1,
+     "how": "lo",
+     "by": "att"
+    }
+   },
+   "events": [
+    [
+     1,
+     "def_dmg"
+    ],
+    [
+     1,
+     "def_hit"
+    ],
+    [
+     1,
+     "def_stun"
+    ]
+   ],
+   "damage": {
+    "ryu": 4,
+    "iceman": 0,
+    "psylocke": 0
+   },
+   "adv": 2,
+   "free": {
+    "last_contact": 1,
+    "defender": 23,
+    "attacker": 21,
+    "ryu": 23,
+    "iceman": 21
+   },
+   "consequence": null,
+   "knockdown": "sweep",
+   "pass": true,
+   "on_frame": true,
+   "test": "att iceman: sg vs meaty",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "iceman",
+   "assist": "psylocke",
+   "defender": "ryu",
+   "a": "psy",
+   "d": "sg",
+   "tr": false,
+   "explorer": {
+    "side": "M",
+    "short": "hit",
+    "title": "Blocks the assist; Iceman dashes in low",
+    "ev": {
+     "k": "blk",
+     "at": 2,
+     "from": 2,
+     "crouch": false,
+     "by": "psy",
+     "then": 31,
+     "why": "measured damage in the cell (to frame 124): ryu 12, iceman and psylocke 0; measured: iceman is free 21 frames first (frame 3), but can't use it: tried cr.LK, cr.LK (walked in), s.LP, s.LP (walked in), cr.LP, cr.LP (walked in) from frame 3, due by frame None: None"
+    }
+   },
+   "events": [
+    [
+     2,
+     "def_block"
+    ],
+    [
+     2,
+     "def_dmg"
+    ],
+    [
+     77,
+     "def_hit"
+    ],
+    [
+     77,
+     "def_stun"
+    ]
+   ],
+   "damage": {
+    "ryu": 12,
+    "iceman": 0,
+    "psylocke": 0
+   },
+   "adv": 3,
+   "free": {
+    "last_contact": 94,
+    "defender": 124,
+    "attacker": 121,
+    "ryu": 124,
+    "iceman": 121
+   },
+   "adv_first": 21,
+   "free_first": {
+    "last_contact": 2,
+    "defender": 24,
+    "attacker": 3,
+    "ryu": 24,
+    "iceman": 3
+   },
+   "adv_first_after": "the first exchange",
+   "adv_after": "the follow-up",
+   "consequence": {
+    "gainer": "iceman",
+    "from": 3,
+    "hit": 77,
+    "damage": 0,
+    "move": "cr.LK (walked in)",
+    "probe": true,
+    "why_not": null,
+    "tried": [
+     "cr.LK",
+     "cr.LK (walked in)",
+     "s.LP",
+     "s.LP (walked in)",
+     "cr.LP",
+     "cr.LP (walked in)"
+    ],
+    "by": null
+   },
+   "knockdown": "sweep",
+   "pass": true,
+   "on_frame": true,
+   "test": "att iceman: sg vs psy",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "iceman",
+   "assist": "psylocke",
+   "defender": "ryu",
+   "a": "shk",
+   "d": "sg",
+   "tr": false,
+   "explorer": {
+    "side": "N",
+    "short": "block",
+    "title": "Blocked standing: Iceman -2",
+    "ev": {
+     "k": "blk",
+     "at": 1,
+     "from": 1,
+     "crouch": false,
+     "by": "att",
+     "why": "Ryu is ahead, but Iceman is about 217–255 units away: nothing of Ryu's reaches him before he is free, and a walk-up throw comes long after (measured with Magneto against Ryu)."
+    }
+   },
+   "events": [
+    [
+     2,
+     "def_block"
+    ]
+   ],
+   "damage": {
+    "ryu": 0,
+    "iceman": 0,
+    "psylocke": 0
+   },
+   "adv": -2,
+   "free": {
+    "last_contact": 2,
+    "defender": 32,
+    "attacker": 34,
+    "ryu": 32,
+    "iceman": 34
+   },
+   "consequence": null,
+   "knockdown": "sweep",
+   "pass": true,
+   "on_frame": true,
+   "test": "att iceman: sg vs shk",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "iceman",
+   "assist": "psylocke",
+   "defender": "ryu",
+   "a": "slp",
+   "d": "sg",
+   "tr": false,
+   "explorer": {
+    "side": "N",
+    "short": "block",
+    "title": "Blocked standing: Iceman 0",
+    "ev": {
+     "k": "blk",
+     "at": 1,
+     "from": 1,
+     "crouch": false,
+     "by": "att",
+     "why": "measured: ryu is free 1 frames first after the last contact (frame 1: ryu free on 22, iceman on 23)"
+    }
+   },
+   "events": [
+    [
+     1,
+     "def_block"
+    ]
+   ],
+   "damage": {
+    "ryu": 0,
+    "iceman": 0,
+    "psylocke": 0
+   },
+   "adv": -1,
+   "free": {
+    "last_contact": 1,
+    "defender": 22,
+    "attacker": 23,
+    "ryu": 22,
+    "iceman": 23
+   },
+   "consequence": null,
+   "knockdown": "sweep",
+   "pass": true,
+   "on_frame": true,
+   "test": "att iceman: sg vs slp",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "iceman",
+   "assist": "psylocke",
+   "defender": "ryu",
+   "a": "thr1",
+   "d": "sg",
+   "tr": false,
+   "explorer": {
+    "side": "N",
+    "short": "block",
+    "title": "No throw yet: s.HP is blocked",
+    "ev": {
+     "k": "blk",
+     "at": 9,
+     "from": 2,
+     "crouch": false,
+     "by": "att",
+     "why": "Ryu is ahead, but Iceman is about 217–255 units away: nothing of Ryu's reaches him before he is free, and a walk-up throw comes long after (measured with Magneto against Ryu)."
+    }
+   },
+   "events": [
+    [
+     9,
+     "def_block"
+    ]
+   ],
+   "damage": {
+    "ryu": 0,
+    "iceman": 0,
+    "psylocke": 0
+   },
+   "adv": -8,
+   "free": {
+    "last_contact": 9,
+    "defender": 39,
+    "attacker": 47,
+    "ryu": 39,
+    "iceman": 47
+   },
+   "consequence": null,
+   "knockdown": "sweep",
+   "pass": true,
+   "on_frame": true,
+   "test": "att iceman: sg vs thr1",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "iceman",
+   "assist": "psylocke",
+   "defender": "ryu",
+   "a": "thr4",
+   "d": "sg",
+   "tr": false,
+   "explorer": {
+    "side": "M",
+    "short": "thrown",
+    "title": "Thrown on frame 4",
+    "ev": {
+     "k": "thrR",
+     "at": 4
+    }
+   },
+   "events": [
+    [
+     4,
+     "def_thrown"
+    ],
+    [
+     76,
+     "def_dmg"
+    ],
+    [
+     76,
+     "def_hit"
+    ],
+    [
+     76,
+     "def_stun"
+    ]
+   ],
+   "damage": {
+    "ryu": 8,
+    "iceman": 0,
+    "psylocke": 0
+   },
+   "adv": null,
+   "free": {
+    "last_contact": 76,
+    "defender": null,
+    "attacker": 80,
+    "ryu": null,
+    "iceman": 80
+   },
+   "consequence": null,
+   "trace": [
+    [
+     -1,
+     85.0,
+     1,
+     17,
+     0,
+     0,
+     0.0,
+     0.0,
+     1.0,
+     1.0,
+     80,
+     64,
+     64,
+     48,
+     240,
+     0,
+     4,
+     0,
+     -32640,
+     0
+    ],
+    [
+     0,
+     85.0,
+     1,
+     17,
+     0,
+     0,
+     0.0,
+     0.0,
+     1.0,
+     1.0,
+     80,
+     64,
+     64,
+     48,
+     240,
+     0,
+     4,
+     0,
+     -32640,
+     0
+    ],
+    [
+     1,
+     85.0,
+     1,
+     1,
+     0,
+     0,
+     0.0,
+     0.0,
+     1.0,
+     1.0,
+     80,
+     64,
+     64,
+     48,
+     240,
+     0,
+     3,
+     -128,
+     -32640,
+     0
+    ],
+    [
+     2,
+     85.0,
+     1,
+     1,
+     0,
+     0,
+     0.0,
+     0.0,
+     1.0,
+     1.0,
+     80,
+     64,
+     64,
+     48,
+     240,
+     0,
+     2,
+     -128,
+     -32640,
+     0
+    ],
+    [
+     3,
+     85.0,
+     1,
+     1,
+     0,
+     0,
+     0.0,
+     0.0,
+     1.0,
+     1.0,
+     80,
+     64,
+     64,
+     48,
+     240,
+     0,
+     1,
+     -128,
+     -32640,
+     0
+    ],
+    [
+     4,
+     51.7,
+     30,
+     31,
+     1,
+     2,
+     0.0,
+     0.0,
+     1.0,
+     1.0,
+     80,
+     64,
+     64,
+     48,
+     0,
+     -32672,
+     0,
+     0,
+     0,
+     0
+    ]
+   ],
+   "knockdown": "sweep",
+   "pass": true,
+   "on_frame": true,
+   "test": "att iceman: sg vs thr4",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "iceman",
+   "assist": "psylocke",
+   "defender": "ryu",
+   "a": "bait",
+   "d": "srk",
+   "tr": false,
+   "explorer": {
+    "side": "N",
+    "short": "—",
+    "title": "Nothing happens",
+    "ev": {
+     "k": "none"
+    }
+   },
+   "events": [],
+   "damage": {
+    "ryu": 0,
+    "iceman": 0,
+    "psylocke": 0
+   },
+   "adv": null,
+   "free": null,
+   "consequence": null,
+   "knockdown": "sweep",
+   "pass": true,
+   "on_frame": null,
+   "test": "att iceman: srk vs bait",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "iceman",
+   "assist": "psylocke",
+   "defender": "ryu",
+   "a": "late",
+   "d": "srk",
+   "tr": false,
+   "explorer": {
+    "side": "M",
+    "short": "hit",
+    "title": "No reversal: the low hits",
+    "ev": {
+     "k": "hitR",
+     "at": 9,
+     "how": "cr",
+     "by": "att"
+    }
+   },
+   "events": [
+    [
+     9,
+     "def_dmg"
+    ],
+    [
+     9,
+     "def_hit"
+    ],
+    [
+     9,
+     "def_stun"
+    ]
+   ],
+   "damage": {
+    "ryu": 4,
+    "iceman": 0,
+    "psylocke": 0
+   },
+   "adv": 2,
+   "free": {
+    "last_contact": 9,
+    "defender": 31,
+    "attacker": 29,
+    "ryu": 31,
+    "iceman": 29
+   },
+   "consequence": null,
+   "trace": [
+    [
+     1,
+     111.7,
+     0,
+     5,
+     0,
+     0,
+     0.0,
+     0.0,
+     1.0,
+     1.0,
+     80,
+     64,
+     64,
+     48,
+     240,
+     0,
+     3,
+     -128,
+     -32640,
+     0
+    ],
+    [
+     2,
+     111.7,
+     0,
+     5,
+     0,
+     0,
+     0.0,
+     0.0,
+     1.0,
+     1.0,
+     80,
+     64,
+     64,
+     48,
+     240,
+     0,
+     2,
+     -128,
+     -32640,
+     0
+    ],
+    [
+     3,
+     111.7,
+     5,
+     5,
+     0,
+     0,
+     0.0,
+     0.0,
+     1.0,
+     1.0,
+     80,
+     64,
+     64,
+     48,
+     240,
+     0,
+     1,
+     -128,
+     -32640,
+     0
+    ],
+    [
+     4,
+     111.7,
+     5,
+     5,
+     0,
+     0,
+     0.0,
+     0.0,
+     1.0,
+     1.0,
+     80,
+     64,
+     64,
+     48,
+     240,
+     0,
+     0,
+     -128,
+     -32640,
+     0
+    ],
+    [
+     5,
+     111.7,
+     20,
+     5,
+     0,
+     0,
+     0.0,
+     0.0,
+     1.0,
+     1.0,
+     80,
+     64,
+     64,
+     48,
+     240,
+     0,
+     0,
+     -128,
+     0,
+     0
+    ]
+   ],
+   "knockdown": "sweep",
+   "pass": true,
+   "on_frame": true,
+   "test": "att iceman: srk vs late",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "iceman",
+   "assist": "psylocke",
+   "defender": "ryu",
+   "a": "meaty",
+   "d": "srk",
+   "tr": false,
+   "explorer": {
+    "side": "M",
+    "short": "hit",
+    "title": "No reversal: the low hits",
+    "ev": {
+     "k": "hitR",
+     "at": 1,
+     "how": "cr",
+     "by": "att"
+    }
+   },
+   "events": [
+    [
+     1,
+     "def_dmg"
+    ],
+    [
+     1,
+     "def_hit"
+    ],
+    [
+     1,
+     "def_stun"
+    ]
+   ],
+   "damage": {
+    "ryu": 4,
+    "iceman": 0,
+    "psylocke": 0
+   },
+   "adv": 2,
+   "free": {
+    "last_contact": 1,
+    "defender": 23,
+    "attacker": 21,
+    "ryu": 23,
+    "iceman": 21
+   },
+   "consequence": null,
+   "knockdown": "sweep",
+   "pass": true,
+   "on_frame": true,
+   "test": "att iceman: srk vs meaty",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "iceman",
+   "assist": "psylocke",
+   "defender": "ryu",
+   "a": "psy",
+   "d": "srk",
+   "tr": false,
+   "explorer": {
+    "side": "M",
+    "short": "hit",
+    "title": "No reversal: the blade hits",
+    "ev": {
+     "k": "hitR",
+     "at": 2,
+     "how": "cr",
+     "by": "psy"
+    }
+   },
+   "events": [
+    [
+     2,
+     "def_dmg"
+    ],
+    [
+     2,
+     "def_hit"
+    ],
+    [
+     2,
+     "def_stun"
+    ]
+   ],
+   "damage": {
+    "ryu": 14,
+    "iceman": 0,
+    "psylocke": 0
+   },
+   "adv": null,
+   "free": {
+    "last_contact": 9,
+    "defender": null,
+    "attacker": 10,
+    "ryu": null,
+    "iceman": 10
+   },
+   "consequence": null,
+   "knockdown": "sweep",
+   "pass": true,
+   "on_frame": true,
+   "test": "att iceman: srk vs psy",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "iceman",
+   "assist": "psylocke",
+   "defender": "ryu",
+   "a": "shk",
+   "d": "srk",
+   "tr": false,
+   "explorer": {
+    "side": "M",
+    "short": "hit",
+    "title": "No reversal: the s.HK hits",
+    "ev": {
+     "k": "hitR",
+     "at": 1,
+     "how": "cr",
+     "by": "att"
+    }
+   },
+   "events": [
+    [
+     2,
+     "def_dmg"
+    ],
+    [
+     2,
+     "def_hit"
+    ],
+    [
+     2,
+     "def_stun"
+    ],
+    [
+     42,
+     "def_airborne"
+    ]
+   ],
+   "damage": {
+    "ryu": 13,
+    "iceman": 0,
+    "psylocke": 0
+   },
+   "adv": 17,
+   "free": {
+    "last_contact": 2,
+    "defender": 51,
+    "attacker": 34,
+    "ryu": 51,
+    "iceman": 34
+   },
+   "consequence": null,
+   "knockdown": "sweep",
+   "pass": true,
+   "on_frame": true,
+   "test": "att iceman: srk vs shk",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "iceman",
+   "assist": "psylocke",
+   "defender": "ryu",
+   "a": "slp",
+   "d": "srk",
+   "tr": false,
+   "explorer": {
+    "side": "M",
+    "short": "hit",
+    "title": "No reversal: the s.LP hits",
+    "ev": {
+     "k": "hitR",
+     "at": 1,
+     "how": "cr",
+     "by": "att"
+    }
+   },
+   "events": [
+    [
+     1,
+     "def_dmg"
+    ],
+    [
+     1,
+     "def_hit"
+    ],
+    [
+     1,
+     "def_stun"
+    ]
+   ],
+   "damage": {
+    "ryu": 4,
+    "iceman": 0,
+    "psylocke": 0
+   },
+   "adv": 0,
+   "free": {
+    "last_contact": 1,
+    "defender": 23,
+    "attacker": 23,
+    "ryu": 23,
+    "iceman": 23
+   },
+   "consequence": null,
+   "knockdown": "sweep",
+   "pass": true,
+   "on_frame": true,
+   "test": "att iceman: srk vs slp",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "iceman",
+   "assist": "psylocke",
+   "defender": "ryu",
+   "a": "thr1",
+   "d": "srk",
+   "tr": false,
+   "explorer": {
+    "side": "M",
+    "short": "hit",
+    "title": "No reversal: the s.HP hits",
+    "ev": {
+     "k": "hitR",
+     "at": 9,
+     "how": "cr",
+     "by": "att",
+     "why": "measured: ryu is free 1 frames first after the last contact (frame 9: ryu free on 46, iceman on 47)"
+    }
+   },
+   "events": [
+    [
+     9,
+     "def_dmg"
+    ],
+    [
+     9,
+     "def_hit"
+    ],
+    [
+     9,
+     "def_stun"
+    ]
+   ],
+   "damage": {
+    "ryu": 15,
+    "iceman": 0,
+    "psylocke": 0
+   },
+   "adv": -1,
+   "free": {
+    "last_contact": 9,
+    "defender": 46,
+    "attacker": 47,
+    "ryu": 46,
+    "iceman": 47
+   },
+   "consequence": null,
+   "knockdown": "sweep",
+   "pass": true,
+   "on_frame": true,
+   "test": "att iceman: srk vs thr1",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "iceman",
+   "assist": "psylocke",
+   "defender": "ryu",
+   "a": "thr4",
+   "d": "srk",
+   "tr": false,
+   "explorer": {
+    "side": "M",
+    "short": "thrown",
+    "title": "No reversal: thrown on frame 4",
+    "ev": {
+     "k": "thrR",
+     "at": 4
+    }
+   },
+   "events": [
+    [
+     4,
+     "def_thrown"
+    ],
+    [
+     76,
+     "def_dmg"
+    ],
+    [
+     76,
+     "def_hit"
+    ],
+    [
+     76,
+     "def_stun"
+    ]
+   ],
+   "damage": {
+    "ryu": 8,
+    "iceman": 0,
+    "psylocke": 0
+   },
+   "adv": null,
+   "free": {
+    "last_contact": 76,
+    "defender": null,
+    "attacker": 80,
+    "ryu": null,
+    "iceman": 80
+   },
+   "consequence": null,
+   "trace": [
+    [
+     -1,
+     85.0,
+     1,
+     17,
+     0,
+     0,
+     0.0,
+     0.0,
+     1.0,
+     1.0,
+     80,
+     64,
+     64,
+     48,
+     240,
+     0,
+     4,
+     0,
+     -32640,
+     0
+    ],
+    [
+     0,
+     85.0,
+     1,
+     17,
+     0,
+     0,
+     0.0,
+     0.0,
+     1.0,
+     1.0,
+     80,
+     64,
+     64,
+     48,
+     240,
+     0,
+     4,
+     0,
+     -32640,
+     0
+    ],
+    [
+     1,
+     85.0,
+     1,
+     5,
+     0,
+     0,
+     0.0,
+     0.0,
+     1.0,
+     1.0,
+     80,
+     64,
+     64,
+     48,
+     240,
+     0,
+     3,
+     -128,
+     -32640,
+     0
+    ],
+    [
+     2,
+     85.0,
+     1,
+     5,
+     0,
+     0,
+     0.0,
+     0.0,
+     1.0,
+     1.0,
+     80,
+     64,
+     64,
+     48,
+     240,
+     0,
+     2,
+     -128,
+     -32640,
+     0
+    ],
+    [
+     3,
+     85.0,
+     1,
+     5,
+     0,
+     0,
+     0.0,
+     0.0,
+     1.0,
+     1.0,
+     80,
+     64,
+     64,
+     48,
+     240,
+     0,
+     1,
+     -128,
+     -32640,
+     0
+    ],
+    [
+     4,
+     51.7,
+     30,
+     31,
+     1,
+     2,
+     0.0,
+     0.0,
+     1.0,
+     1.0,
+     80,
+     64,
+     64,
+     48,
+     0,
+     -32672,
+     0,
+     0,
+     0,
+     0
+    ]
+   ],
+   "knockdown": "sweep",
+   "pass": true,
+   "on_frame": true,
+   "test": "att iceman: srk vs thr4",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "iceman",
+   "assist": "psylocke",
+   "defender": "ryu",
+   "a": "bait",
+   "d": "tech",
+   "tr": false,
+   "explorer": {
+    "side": "N",
+    "short": "block",
+    "title": "→+s.HP blocked: Ryu -13, out of reach",
+    "ev": {
+     "k": "none"
+    }
+   },
+   "events": [
+    [
+     5,
+     "def_attacks"
+    ],
+    [
+     27,
+     "att_block"
+    ]
+   ],
+   "damage": {
+    "ryu": 0,
+    "iceman": 0,
+    "psylocke": 0
+   },
+   "adv": null,
+   "free": {
+    "last_contact": 27,
+    "defender": null,
+    "attacker": 71,
+    "ryu": null,
+    "iceman": 71
+   },
+   "consequence": null,
+   "knockdown": "sweep",
+   "pass": true,
+   "on_frame": null,
+   "test": "att iceman: tech vs bait",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "iceman",
+   "assist": "psylocke",
+   "defender": "ryu",
+   "a": "late",
+   "d": "tech",
+   "tr": false,
+   "explorer": {
+    "side": "R",
+    "short": "throws",
+    "title": "Iceman stands inside Ryu's throw reach: thrown on frame 5",
+    "ev": {
+     "k": "thrM",
+     "at": 5
+    }
+   },
+   "events": [
+    [
+     5,
+     "att_thrown"
+    ],
+    [
+     37,
+     "att_hit"
+    ]
+   ],
+   "damage": {
+    "ryu": 0,
+    "iceman": 18,
+    "psylocke": 0
+   },
+   "adv": -14,
+   "free": {
+    "last_contact": 37,
+    "defender": 65,
+    "attacker": 79,
+    "ryu": 65,
+    "iceman": 79
+   },
+   "consequence": null,
+   "trace": [
+    [
+     1,
+     105.0,
+     0,
+     1,
+     0,
+     0,
+     0.0,
+     0.0,
+     1.0,
+     1.0,
+     80,
+     64,
+     64,
+     48,
+     240,
+     0,
+     3,
+     -128,
+     -32640,
+     0
+    ],
+    [
+     2,
+     98.3,
+     0,
+     1,
+     0,
+     0,
+     0.0,
+     0.0,
+     1.0,
+     1.0,
+     80,
+     64,
+     64,
+     48,
+     240,
+     0,
+     2,
+     -128,
+     -32640,
+     0
+    ],
+    [
+     3,
+     91.7,
+     5,
+     1,
+     0,
+     0,
+     0.0,
+     0.0,
+     1.0,
+     1.0,
+     80,
+     64,
+     64,
+     48,
+     240,
+     0,
+     1,
+     -128,
+     -32640,
+     0
+    ],
+    [
+     4,
+     85.0,
+     5,
+     1,
+     0,
+     0,
+     0.0,
+     0.0,
+     1.0,
+     1.0,
+     80,
+     64,
+     64,
+     48,
+     240,
+     0,
+     0,
+     -128,
+     -32640,
+     0
+    ],
+    [
+     5,
+     63.3,
+     31,
+     30,
+     2,
+     1,
+     6.4,
+     0.0,
+     1.0,
+     1.0,
+     80,
+     64,
+     64,
+     48,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ]
+   ],
+   "knockdown": "sweep",
+   "pass": true,
+   "on_frame": true,
+   "test": "att iceman: tech vs late",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "iceman",
+   "assist": "psylocke",
+   "defender": "ryu",
+   "a": "meaty",
+   "d": "tech",
+   "tr": false,
+   "explorer": {
+    "side": "M",
+    "short": "hit",
+    "title": "Holding → is no guard",
+    "ev": {
+     "k": "hitR",
+     "at": 1,
+     "how": "lo",
+     "by": "att"
+    }
+   },
+   "events": [
+    [
+     1,
+     "def_dmg"
+    ],
+    [
+     1,
+     "def_hit"
+    ],
+    [
+     1,
+     "def_stun"
+    ]
+   ],
+   "events_after": [
+    [
+     25,
+     "def_attacks"
+    ],
+    [
+     47,
+     "att_block"
+    ]
+   ],
+   "damage": {
+    "ryu": 4,
+    "iceman": 0,
+    "psylocke": 0
+   },
+   "adv": 2,
+   "free": {
+    "last_contact": 1,
+    "defender": 23,
+    "attacker": 21,
+    "ryu": 23,
+    "iceman": 21
+   },
+   "consequence": null,
+   "knockdown": "sweep",
+   "pass": true,
+   "on_frame": true,
+   "test": "att iceman: tech vs meaty",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "iceman",
+   "assist": "psylocke",
+   "defender": "ryu",
+   "a": "psy",
+   "d": "tech",
+   "tr": false,
+   "explorer": {
+    "side": "M",
+    "short": "hit",
+    "title": "Holding → is no guard",
+    "ev": {
+     "k": "hitR",
+     "at": 2,
+     "how": "hi",
+     "by": "psy"
+    }
+   },
+   "events": [
+    [
+     2,
+     "def_dmg"
+    ],
+    [
+     2,
+     "def_hit"
+    ],
+    [
+     2,
+     "def_stun"
+    ]
+   ],
+   "damage": {
+    "ryu": 14,
+    "iceman": 0,
+    "psylocke": 0
+   },
+   "adv": null,
+   "free": {
+    "last_contact": 9,
+    "defender": null,
+    "attacker": 10,
+    "ryu": null,
+    "iceman": 10
+   },
+   "consequence": null,
+   "knockdown": "sweep",
+   "pass": true,
+   "on_frame": true,
+   "test": "att iceman: tech vs psy",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "iceman",
+   "assist": "psylocke",
+   "defender": "ryu",
+   "a": "shk",
+   "d": "tech",
+   "tr": false,
+   "explorer": {
+    "side": "M",
+    "short": "hit",
+    "title": "Holding → is no guard",
+    "ev": {
+     "k": "hitR",
+     "at": 1,
+     "how": "hi",
+     "by": "att"
+    }
+   },
+   "events": [
+    [
+     2,
+     "def_dmg"
+    ],
+    [
+     2,
+     "def_hit"
+    ],
+    [
+     2,
+     "def_stun"
+    ],
+    [
+     42,
+     "def_airborne"
+    ]
+   ],
+   "damage": {
+    "ryu": 13,
+    "iceman": 0,
+    "psylocke": 0
+   },
+   "adv": 17,
+   "free": {
+    "last_contact": 2,
+    "defender": 51,
+    "attacker": 34,
+    "ryu": 51,
+    "iceman": 34
+   },
+   "consequence": null,
+   "knockdown": "sweep",
+   "pass": true,
+   "on_frame": true,
+   "test": "att iceman: tech vs shk",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "iceman",
+   "assist": "psylocke",
+   "defender": "ryu",
+   "a": "slp",
+   "d": "tech",
+   "tr": false,
+   "explorer": {
+    "side": "M",
+    "short": "hit",
+    "title": "Holding → is no guard",
+    "ev": {
+     "k": "hitR",
+     "at": 1,
+     "how": "hi",
+     "by": "att"
+    }
+   },
+   "events": [
+    [
+     1,
+     "def_dmg"
+    ],
+    [
+     1,
+     "def_hit"
+    ],
+    [
+     1,
+     "def_stun"
+    ]
+   ],
+   "events_after": [
+    [
+     25,
+     "def_attacks"
+    ],
+    [
+     47,
+     "att_block"
+    ]
+   ],
+   "damage": {
+    "ryu": 4,
+    "iceman": 0,
+    "psylocke": 0
+   },
+   "adv": 0,
+   "free": {
+    "last_contact": 1,
+    "defender": 23,
+    "attacker": 23,
+    "ryu": 23,
+    "iceman": 23
+   },
+   "consequence": null,
+   "knockdown": "sweep",
+   "pass": true,
+   "on_frame": true,
+   "test": "att iceman: tech vs slp",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "iceman",
+   "assist": "psylocke",
+   "defender": "ryu",
+   "a": "thr1",
+   "d": "tech",
+   "tr": false,
+   "explorer": {
+    "side": "R",
+    "short": "throws",
+    "title": "Ryu's throw beats the s.HP",
+    "ev": {
+     "k": "thrM",
+     "at": 5
+    }
+   },
+   "events": [
+    [
+     5,
+     "att_thrown"
+    ],
+    [
+     37,
+     "att_hit"
+    ]
+   ],
+   "damage": {
+    "ryu": 0,
+    "iceman": 18,
+    "psylocke": 0
+   },
+   "adv": -14,
+   "free": {
+    "last_contact": 37,
+    "defender": 65,
+    "attacker": 79,
+    "ryu": 65,
+    "iceman": 79
+   },
+   "consequence": null,
+   "knockdown": "sweep",
+   "pass": true,
+   "on_frame": true,
+   "test": "att iceman: tech vs thr1",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "iceman",
+   "assist": "psylocke",
+   "defender": "ryu",
+   "a": "thr4",
+   "d": "tech",
+   "tr": false,
+   "explorer": {
+    "side": "N",
+    "short": "tech",
+    "title": "Throw broken: both knocked apart",
+    "ev": {
+     "k": "tech",
+     "at": 27,
+     "grab": 4,
+     "why": "measured: iceman is free 9 frames first after the last contact (frame 4: ryu free on 36, iceman on 27)"
+    }
+   },
+   "events": [
+    [
+     4,
+     "def_thrown"
+    ],
+    [
+     27,
+     "def_airborne"
+    ],
+    [
+     27,
+     "tech"
+    ]
+   ],
+   "damage": {
+    "ryu": 0,
+    "iceman": 0,
+    "psylocke": 0
+   },
+   "adv": 9,
+   "free": {
+    "last_contact": 4,
+    "defender": 36,
+    "attacker": 27,
+    "ryu": 36,
+    "iceman": 27
+   },
+   "consequence": null,
+   "trace": [
+    [
+     -1,
+     85.0,
+     1,
+     17,
+     0,
+     0,
+     0.0,
+     0.0,
+     1.0,
+     1.0,
+     80,
+     64,
+     64,
+     48,
+     240,
+     0,
+     4,
+     0,
+     -32640,
+     0
+    ],
+    [
+     0,
+     85.0,
+     1,
+     17,
+     0,
+     0,
+     0.0,
+     0.0,
+     1.0,
+     1.0,
+     80,
+     64,
+     64,
+     48,
+     240,
+     0,
+     4,
+     0,
+     -32640,
+     0
+    ],
+    [
+     1,
+     85.0,
+     1,
+     1,
+     0,
+     0,
+     0.0,
+     0.0,
+     1.0,
+     1.0,
+     80,
+     64,
+     64,
+     48,
+     240,
+     0,
+     3,
+     -128,
+     -32640,
+     0
+    ],
+    [
+     2,
+     85.0,
+     1,
+     1,
+     0,
+     0,
+     0.0,
+     0.0,
+     1.0,
+     1.0,
+     80,
+     64,
+     64,
+     48,
+     240,
+     0,
+     2,
+     -128,
+     -32640,
+     0
+    ],
+    [
+     3,
+     85.0,
+     1,
+     1,
+     0,
+     0,
+     0.0,
+     0.0,
+     1.0,
+     1.0,
+     80,
+     64,
+     64,
+     48,
+     240,
+     0,
+     1,
+     -128,
+     -32640,
+     0
+    ],
+    [
+     4,
+     51.7,
+     30,
+     31,
+     1,
+     2,
+     0.0,
+     0.0,
+     1.0,
+     1.0,
+     80,
+     64,
+     64,
+     48,
+     0,
+     -32672,
+     0,
+     0,
+     0,
+     0
+    ]
+   ],
+   "knockdown": "sweep",
+   "pass": true,
+   "on_frame": true,
+   "test": "att iceman: tech vs thr4",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "iceman",
+   "assist": "psylocke",
+   "defender": "ryu",
+   "a": "bait",
+   "d": "ub",
+   "tr": false,
+   "explorer": {
+    "side": "N",
+    "short": "—",
+    "title": "Ryu jumps out; neutral",
+    "ev": {
+     "k": "esc"
+    }
+   },
+   "events": [
+    [
+     4,
+     "def_airborne"
+    ]
+   ],
+   "damage": {
+    "ryu": 0,
+    "iceman": 0,
+    "psylocke": 0
+   },
+   "adv": null,
+   "free": null,
+   "consequence": null,
+   "knockdown": "sweep",
+   "pass": true,
+   "on_frame": null,
+   "test": "att iceman: ub vs bait",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "iceman",
+   "assist": "psylocke",
+   "defender": "ryu",
+   "a": "late",
+   "d": "ub",
+   "tr": false,
+   "explorer": {
+    "side": "N",
+    "short": "escapes",
+    "title": "The cr.LK passes under the jump",
+    "ev": {
+     "k": "esc"
+    }
+   },
+   "events": [
+    [
+     4,
+     "def_airborne"
+    ]
+   ],
+   "damage": {
+    "ryu": 0,
+    "iceman": 0,
+    "psylocke": 0
+   },
+   "adv": null,
+   "free": null,
+   "consequence": null,
+   "trace": [
+    [
+     1,
+     111.7,
+     0,
+     2,
+     0,
+     0,
+     0.0,
+     0.0,
+     1.0,
+     1.0,
+     80,
+     64,
+     64,
+     48,
+     242,
+     0,
+     3,
+     -128,
+     -32640,
+     0
+    ],
+    [
+     2,
+     111.7,
+     0,
+     2,
+     0,
+     0,
+     0.0,
+     0.0,
+     1.0,
+     1.0,
+     80,
+     64,
+     64,
+     48,
+     242,
+     0,
+     2,
+     -128,
+     -32640,
+     0
+    ],
+    [
+     3,
+     111.7,
+     5,
+     2,
+     0,
+     0,
+     0.0,
+     0.0,
+     1.0,
+     1.0,
+     80,
+     64,
+     64,
+     48,
+     242,
+     0,
+     1,
+     -128,
+     -32640,
+     0
+    ],
+    [
+     4,
+     118.5,
+     5,
+     3,
+     0,
+     0,
+     0.0,
+     21.4,
+     1.0,
+     1.0,
+     80,
+     64,
+     64,
+     48,
+     242,
+     0,
+     0,
+     -128,
+     -32640,
+     0
+    ],
+    [
+     5,
+     125.4,
+     20,
+     19,
+     0,
+     0,
+     0.0,
+     42.0,
+     1.0,
+     1.0,
+     80,
+     64,
+     64,
+     48,
+     242,
+     0,
+     0,
+     -128,
+     0,
+     0
+    ],
+    [
+     6,
+     132.3,
+     20,
+     19,
+     0,
+     0,
+     0.0,
+     61.6,
+     1.0,
+     1.0,
+     80,
+     64,
+     64,
+     48,
+     242,
+     0,
+     0,
+     -128,
+     0,
+     0
+    ],
+    [
+     7,
+     139.2,
+     20,
+     19,
+     0,
+     0,
+     0.0,
+     80.3,
+     1.0,
+     1.0,
+     80,
+     64,
+     64,
+     48,
+     242,
+     0,
+     0,
+     -128,
+     0,
+     0
+    ],
+    [
+     8,
+     146.0,
+     20,
+     19,
+     0,
+     0,
+     0.0,
+     98.1,
+     1.0,
+     1.0,
+     80,
+     64,
+     64,
+     48,
+     242,
+     0,
+     0,
+     -128,
+     0,
+     0
+    ]
+   ],
+   "knockdown": "sweep",
+   "pass": true,
+   "on_frame": null,
+   "test": "att iceman: ub vs late",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "iceman",
+   "assist": "psylocke",
+   "defender": "ryu",
+   "a": "meaty",
+   "d": "ub",
+   "tr": false,
+   "explorer": {
+    "side": "M",
+    "short": "hit",
+    "title": "Guards standing: the low hits",
+    "ev": {
+     "k": "hitR",
+     "at": 1,
+     "how": "lo",
+     "by": "att"
+    }
+   },
+   "events": [
+    [
+     1,
+     "def_dmg"
+    ],
+    [
+     1,
+     "def_hit"
+    ],
+    [
+     1,
+     "def_stun"
+    ],
+    [
+     26,
+     "def_airborne"
+    ]
+   ],
+   "damage": {
+    "ryu": 4,
+    "iceman": 0,
+    "psylocke": 0
+   },
+   "adv": 5,
+   "free": {
+    "last_contact": 1,
+    "defender": 26,
+    "attacker": 21,
+    "ryu": 26,
+    "iceman": 21
+   },
+   "consequence": null,
+   "knockdown": "sweep",
+   "pass": true,
+   "on_frame": true,
+   "test": "att iceman: ub vs meaty",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "iceman",
+   "assist": "psylocke",
+   "defender": "ryu",
+   "a": "psy",
+   "d": "ub",
+   "tr": false,
+   "explorer": {
+    "side": "N",
+    "short": "blocked",
+    "title": "Blocks the assist; Iceman dashes in low",
+    "ev": {
+     "k": "blk",
+     "at": 2,
+     "from": 2,
+     "crouch": false,
+     "by": "psy",
+     "then": 31,
+     "why": "measured: iceman is free 21 frames first (frame 3), but can't use it: tried cr.LK, cr.LK (walked in), s.LP, s.LP (walked in), cr.LP, cr.LP (walked in) from frame 3, due by frame None: cr.LK (walked in): missed"
+    }
+   },
+   "matrix": {
+    "side": "M",
+    "ev": {
+     "k": "blk",
+     "at": 2,
+     "from": 2,
+     "crouch": false,
+     "by": "psy",
+     "then": 31
+    }
+   },
+   "events": [
+    [
+     2,
+     "def_block"
+    ],
+    [
+     2,
+     "def_dmg"
+    ]
+   ],
+   "events_after": [
+    [
+     25,
+     "def_airborne"
+    ]
+   ],
+   "damage": {
+    "ryu": 1,
+    "iceman": 0,
+    "psylocke": 0
+   },
+   "adv": 21,
+   "free": {
+    "last_contact": 2,
+    "defender": 24,
+    "attacker": 3,
+    "ryu": 24,
+    "iceman": 3
+   },
+   "adv_first": 21,
+   "free_first": {
+    "last_contact": 2,
+    "defender": 24,
+    "attacker": 3,
+    "ryu": 24,
+    "iceman": 3
+   },
+   "adv_first_after": "the first exchange",
+   "adv_after": "the follow-up",
+   "consequence": {
+    "gainer": "iceman",
+    "from": 3,
+    "hit": null,
+    "damage": 0,
+    "move": "cr.LK (walked in)",
+    "probe": true,
+    "why_not": "cr.LK (walked in): missed",
+    "tried": [
+     "cr.LK",
+     "cr.LK (walked in)",
+     "s.LP",
+     "s.LP (walked in)",
+     "cr.LP",
+     "cr.LP (walked in)"
+    ],
+    "by": null
+   },
+   "knockdown": "sweep",
+   "pass": true,
+   "on_frame": true,
+   "test": "att iceman: ub vs psy",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "iceman",
+   "assist": "psylocke",
+   "defender": "ryu",
+   "a": "shk",
+   "d": "ub",
+   "tr": false,
+   "explorer": {
+    "side": "N",
+    "short": "block",
+    "title": "Guards standing: blocks the s.HK, Iceman -2",
+    "ev": {
+     "k": "blk",
+     "at": 1,
+     "from": -8,
+     "crouch": false,
+     "by": "att",
+     "why": "Ryu is ahead, but Iceman is about 217–255 units away: nothing of Ryu's reaches him before he is free, and a walk-up throw comes long after (measured with Magneto against Ryu)."
+    }
+   },
+   "events": [
+    [
+     2,
+     "def_block"
+    ],
+    [
+     33,
+     "def_airborne"
+    ]
+   ],
+   "damage": {
+    "ryu": 0,
+    "iceman": 0,
+    "psylocke": 0
+   },
+   "adv": -2,
+   "free": {
+    "last_contact": 2,
+    "defender": 32,
+    "attacker": 34,
+    "ryu": 32,
+    "iceman": 34
+   },
+   "consequence": null,
+   "knockdown": "sweep",
+   "pass": true,
+   "on_frame": true,
+   "test": "att iceman: ub vs shk",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "iceman",
+   "assist": "psylocke",
+   "defender": "ryu",
+   "a": "slp",
+   "d": "ub",
+   "tr": false,
+   "explorer": {
+    "side": "N",
+    "short": "block",
+    "title": "Guards standing: blocks the s.LP, Iceman 0",
+    "ev": {
+     "k": "blk",
+     "at": 1,
+     "from": -3,
+     "crouch": false,
+     "by": "att",
+     "why": "measured: ryu is free 1 frames first after the last contact (frame 1: ryu free on 22, iceman on 23)"
+    }
+   },
+   "events": [
+    [
+     1,
+     "def_block"
+    ],
+    [
+     23,
+     "def_airborne"
+    ]
+   ],
+   "damage": {
+    "ryu": 0,
+    "iceman": 0,
+    "psylocke": 0
+   },
+   "adv": -1,
+   "free": {
+    "last_contact": 1,
+    "defender": 22,
+    "attacker": 23,
+    "ryu": 22,
+    "iceman": 23
+   },
+   "consequence": null,
+   "knockdown": "sweep",
+   "pass": true,
+   "on_frame": true,
+   "test": "att iceman: ub vs slp",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "iceman",
+   "assist": "psylocke",
+   "defender": "ryu",
+   "a": "thr1",
+   "d": "ub",
+   "tr": false,
+   "explorer": {
+    "side": "N",
+    "short": "block",
+    "title": "Jumps out of the guard; air-guards the normal",
+    "ev": {
+     "k": "blk",
+     "at": 9,
+     "from": 2,
+     "crouch": false,
+     "by": "att",
+     "why": "Ryu is ahead, but Iceman is about 217–255 units away: nothing of Ryu's reaches him before he is free, and a walk-up throw comes long after (measured with Magneto against Ryu)."
+    }
+   },
+   "events": [
+    [
+     7,
+     "def_airborne"
+    ],
+    [
+     9,
+     "def_block"
+    ]
+   ],
+   "damage": {
+    "ryu": 0,
+    "iceman": 0,
+    "psylocke": 0
+   },
+   "adv": -3,
+   "free": {
+    "last_contact": 9,
+    "defender": 44,
+    "attacker": 47,
+    "ryu": 44,
+    "iceman": 47
+   },
+   "consequence": null,
+   "knockdown": "sweep",
+   "pass": true,
+   "on_frame": true,
+   "test": "att iceman: ub vs thr1",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "iceman",
+   "assist": "psylocke",
+   "defender": "ryu",
+   "a": "thr4",
+   "d": "ub",
+   "tr": false,
+   "explorer": {
+    "side": "N",
+    "short": "whiffs",
+    "title": "Jumps clear of the throw; the s.HP misses",
+    "ev": {
+     "k": "none"
+    }
+   },
+   "events": [
+    [
+     4,
+     "def_airborne"
+    ]
+   ],
+   "damage": {
+    "ryu": 0,
+    "iceman": 0,
+    "psylocke": 0
+   },
+   "adv": null,
+   "free": null,
+   "consequence": null,
+   "knockdown": "sweep",
+   "pass": true,
+   "on_frame": null,
+   "test": "att iceman: ub vs thr4",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "iceman",
+   "assist": "psylocke",
+   "defender": "ryu",
+   "a": "bait",
+   "d": "xg",
+   "tr": false,
+   "explorer": {
+    "side": "N",
+    "short": "—",
+    "title": "Nothing happens",
+    "ev": {
+     "k": "none"
+    }
+   },
+   "events": [],
+   "damage": {
+    "ryu": 0,
+    "iceman": 0,
+    "psylocke": 0
+   },
+   "adv": null,
+   "free": null,
+   "consequence": null,
+   "knockdown": "sweep",
+   "pass": true,
+   "on_frame": null,
+   "test": "att iceman: xg vs bait",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "iceman",
+   "assist": "psylocke",
+   "defender": "ryu",
+   "a": "late",
+   "d": "xg",
+   "tr": false,
+   "explorer": {
+    "side": "M",
+    "short": "hit",
+    "title": "Holding toward Iceman is no guard",
+    "ev": {
+     "k": "hitR",
+     "at": 9,
+     "how": "lo",
+     "by": "att"
+    }
+   },
+   "events": [
+    [
+     9,
+     "def_dmg"
+    ],
+    [
+     9,
+     "def_hit"
+    ],
+    [
+     9,
+     "def_stun"
+    ]
+   ],
+   "damage": {
+    "ryu": 4,
+    "iceman": 0,
+    "psylocke": 0
+   },
+   "adv": 2,
+   "free": {
+    "last_contact": 9,
+    "defender": 31,
+    "attacker": 29,
+    "ryu": 31,
+    "iceman": 29
+   },
+   "consequence": null,
+   "trace": [
+    [
+     1,
+     105.0,
+     0,
+     1,
+     0,
+     0,
+     0.0,
+     0.0,
+     1.0,
+     1.0,
+     80,
+     64,
+     64,
+     48,
+     240,
+     0,
+     3,
+     -128,
+     -32640,
+     0
+    ],
+    [
+     2,
+     98.3,
+     0,
+     1,
+     0,
+     0,
+     0.0,
+     0.0,
+     1.0,
+     1.0,
+     80,
+     64,
+     64,
+     48,
+     240,
+     0,
+     2,
+     -128,
+     -32640,
+     0
+    ],
+    [
+     3,
+     91.7,
+     5,
+     1,
+     0,
+     0,
+     0.0,
+     0.0,
+     1.0,
+     1.0,
+     80,
+     64,
+     64,
+     48,
+     240,
+     0,
+     1,
+     -128,
+     -32640,
+     0
+    ],
+    [
+     4,
+     85.0,
+     5,
+     1,
+     0,
+     0,
+     0.0,
+     0.0,
+     1.0,
+     1.0,
+     80,
+     64,
+     64,
+     48,
+     240,
+     0,
+     0,
+     -128,
+     -32640,
+     0
+    ],
+    [
+     5,
+     85.0,
+     20,
+     1,
+     0,
+     0,
+     0.0,
+     0.0,
+     1.0,
+     1.0,
+     80,
+     64,
+     64,
+     48,
+     240,
+     0,
+     0,
+     -128,
+     0,
+     0
+    ],
+    [
+     6,
+     85.0,
+     20,
+     1,
+     0,
+     0,
+     0.0,
+     0.0,
+     1.0,
+     1.0,
+     80,
+     64,
+     64,
+     48,
+     240,
+     0,
+     0,
+     -128,
+     0,
+     0
+    ],
+    [
+     7,
+     85.0,
+     20,
+     1,
+     0,
+     0,
+     0.0,
+     0.0,
+     1.0,
+     1.0,
+     80,
+     64,
+     64,
+     48,
+     240,
+     0,
+     0,
+     -128,
+     0,
+     0
+    ],
+    [
+     8,
+     85.0,
+     20,
+     1,
+     0,
+     0,
+     0.0,
+     0.0,
+     1.0,
+     1.0,
+     80,
+     64,
+     64,
+     48,
+     240,
+     0,
+     0,
+     -128,
+     0,
+     0
+    ]
+   ],
+   "knockdown": "sweep",
+   "pass": true,
+   "on_frame": true,
+   "test": "att iceman: xg vs late",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "iceman",
+   "assist": "psylocke",
+   "defender": "ryu",
+   "a": "meaty",
+   "d": "xg",
+   "tr": false,
+   "explorer": {
+    "side": "M",
+    "short": "hit",
+    "title": "Holding toward Iceman is no guard",
+    "ev": {
+     "k": "hitR",
+     "at": 1,
+     "how": "lo",
+     "by": "att"
+    }
+   },
+   "events": [
+    [
+     1,
+     "def_dmg"
+    ],
+    [
+     1,
+     "def_hit"
+    ],
+    [
+     1,
+     "def_stun"
+    ]
+   ],
+   "damage": {
+    "ryu": 4,
+    "iceman": 0,
+    "psylocke": 0
+   },
+   "adv": 2,
+   "free": {
+    "last_contact": 1,
+    "defender": 23,
+    "attacker": 21,
+    "ryu": 23,
+    "iceman": 21
+   },
+   "consequence": null,
+   "knockdown": "sweep",
+   "pass": true,
+   "on_frame": true,
+   "test": "att iceman: xg vs meaty",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "iceman",
+   "assist": "psylocke",
+   "defender": "ryu",
+   "a": "psy",
+   "d": "xg",
+   "tr": false,
+   "explorer": {
+    "side": "M",
+    "short": "hit",
+    "title": "Holding toward the assist is no guard",
+    "ev": {
+     "k": "hitR",
+     "at": 2,
+     "how": "hi",
+     "by": "psy"
+    }
+   },
+   "events": [
+    [
+     2,
+     "def_dmg"
+    ],
+    [
+     2,
+     "def_hit"
+    ],
+    [
+     2,
+     "def_stun"
+    ]
+   ],
+   "damage": {
+    "ryu": 14,
+    "iceman": 0,
+    "psylocke": 0
+   },
+   "adv": null,
+   "free": {
+    "last_contact": 9,
+    "defender": null,
+    "attacker": 10,
+    "ryu": null,
+    "iceman": 10
+   },
+   "consequence": null,
+   "knockdown": "sweep",
+   "pass": true,
+   "on_frame": true,
+   "test": "att iceman: xg vs psy",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "iceman",
+   "assist": "psylocke",
+   "defender": "ryu",
+   "a": "shk",
+   "d": "xg",
+   "tr": false,
+   "explorer": {
+    "side": "M",
+    "short": "hit",
+    "title": "Holding toward Iceman is no guard",
+    "ev": {
+     "k": "hitR",
+     "at": 1,
+     "how": "hi",
+     "by": "att"
+    }
+   },
+   "events": [
+    [
+     2,
+     "def_dmg"
+    ],
+    [
+     2,
+     "def_hit"
+    ],
+    [
+     2,
+     "def_stun"
+    ],
+    [
+     42,
+     "def_airborne"
+    ]
+   ],
+   "damage": {
+    "ryu": 13,
+    "iceman": 0,
+    "psylocke": 0
+   },
+   "adv": 17,
+   "free": {
+    "last_contact": 2,
+    "defender": 51,
+    "attacker": 34,
+    "ryu": 51,
+    "iceman": 34
+   },
+   "consequence": null,
+   "knockdown": "sweep",
+   "pass": true,
+   "on_frame": true,
+   "test": "att iceman: xg vs shk",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "iceman",
+   "assist": "psylocke",
+   "defender": "ryu",
+   "a": "slp",
+   "d": "xg",
+   "tr": false,
+   "explorer": {
+    "side": "M",
+    "short": "hit",
+    "title": "Holding toward Iceman is no guard",
+    "ev": {
+     "k": "hitR",
+     "at": 1,
+     "how": "hi",
+     "by": "att"
+    }
+   },
+   "events": [
+    [
+     1,
+     "def_dmg"
+    ],
+    [
+     1,
+     "def_hit"
+    ],
+    [
+     1,
+     "def_stun"
+    ]
+   ],
+   "damage": {
+    "ryu": 4,
+    "iceman": 0,
+    "psylocke": 0
+   },
+   "adv": 0,
+   "free": {
+    "last_contact": 1,
+    "defender": 23,
+    "attacker": 23,
+    "ryu": 23,
+    "iceman": 23
+   },
+   "consequence": null,
+   "knockdown": "sweep",
+   "pass": true,
+   "on_frame": true,
+   "test": "att iceman: xg vs slp",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "iceman",
+   "assist": "psylocke",
+   "defender": "ryu",
+   "a": "thr1",
+   "d": "xg",
+   "tr": false,
+   "explorer": {
+    "side": "M",
+    "short": "hit",
+    "title": "No throw yet: s.HP hits",
+    "ev": {
+     "k": "hitR",
+     "at": 9,
+     "how": "hi",
+     "by": "att",
+     "why": "measured: ryu is free 1 frames first after the last contact (frame 9: ryu free on 46, iceman on 47)"
+    }
+   },
+   "events": [
+    [
+     9,
+     "def_dmg"
+    ],
+    [
+     9,
+     "def_hit"
+    ],
+    [
+     9,
+     "def_stun"
+    ]
+   ],
+   "damage": {
+    "ryu": 15,
+    "iceman": 0,
+    "psylocke": 0
+   },
+   "adv": -1,
+   "free": {
+    "last_contact": 9,
+    "defender": 46,
+    "attacker": 47,
+    "ryu": 46,
+    "iceman": 47
+   },
+   "consequence": null,
+   "knockdown": "sweep",
+   "pass": true,
+   "on_frame": true,
+   "test": "att iceman: xg vs thr1",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "iceman",
+   "assist": "psylocke",
+   "defender": "ryu",
+   "a": "thr4",
+   "d": "xg",
+   "tr": false,
+   "explorer": {
+    "side": "M",
+    "short": "thrown",
+    "title": "Thrown on frame 4",
+    "ev": {
+     "k": "thrR",
+     "at": 4
+    }
+   },
+   "events": [
+    [
+     4,
+     "def_thrown"
+    ],
+    [
+     76,
+     "def_dmg"
+    ],
+    [
+     76,
+     "def_hit"
+    ],
+    [
+     76,
+     "def_stun"
+    ]
+   ],
+   "damage": {
+    "ryu": 8,
+    "iceman": 0,
+    "psylocke": 0
+   },
+   "adv": null,
+   "free": {
+    "last_contact": 76,
+    "defender": null,
+    "attacker": 80,
+    "ryu": null,
+    "iceman": 80
+   },
+   "consequence": null,
+   "trace": [
+    [
+     -1,
+     85.0,
+     1,
+     17,
+     0,
+     0,
+     0.0,
+     0.0,
+     1.0,
+     1.0,
+     80,
+     64,
+     64,
+     48,
+     240,
+     0,
+     4,
+     0,
+     -32640,
+     0
+    ],
+    [
+     0,
+     85.0,
+     1,
+     17,
+     0,
+     0,
+     0.0,
+     0.0,
+     1.0,
+     1.0,
+     80,
+     64,
+     64,
+     48,
+     240,
+     0,
+     4,
+     0,
+     -32640,
+     0
+    ],
+    [
+     1,
+     85.0,
+     1,
+     1,
+     0,
+     0,
+     0.0,
+     0.0,
+     1.0,
+     1.0,
+     80,
+     64,
+     64,
+     48,
+     240,
+     0,
+     3,
+     -128,
+     -32640,
+     0
+    ],
+    [
+     2,
+     85.0,
+     1,
+     1,
+     0,
+     0,
+     0.0,
+     0.0,
+     1.0,
+     1.0,
+     80,
+     64,
+     64,
+     48,
+     240,
+     0,
+     2,
+     -128,
+     -32640,
+     0
+    ],
+    [
+     3,
+     85.0,
+     1,
+     1,
+     0,
+     0,
+     0.0,
+     0.0,
+     1.0,
+     1.0,
+     80,
+     64,
+     64,
+     48,
+     240,
+     0,
+     1,
+     -128,
+     -32640,
+     0
+    ],
+    [
+     4,
+     51.7,
+     30,
+     31,
+     1,
+     2,
+     0.0,
+     0.0,
+     1.0,
+     1.0,
+     80,
+     64,
+     64,
+     48,
+     0,
+     -32672,
+     0,
+     0,
+     0,
+     0
+    ]
+   ],
+   "knockdown": "sweep",
+   "pass": true,
+   "on_frame": true,
+   "test": "att iceman: xg vs thr4",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "iceman",
+   "assist": "psylocke",
+   "defender": "ryu",
+   "a": "bait",
+   "d": "srk",
+   "tr": true,
+   "explorer": {
+    "side": "M",
+    "short": "hit",
+    "title": "Blocked: Ryu -18",
+    "ev": {
+     "k": "punish",
+     "at": 36,
+     "blocked": 4,
+     "why": "measured damage in the cell (to frame 105): ryu 11, iceman and psylocke 0; measured: iceman is free first, but can't use it: tried cr.LK, cr.LK (walked in), s.LP, s.LP (walked in), cr.LP, cr.LP (walked in) from frame 8, due by frame 39: None"
+    }
+   },
+   "events": [
+    [
+     1,
+     "def_attacks"
+    ],
+    [
+     4,
+     "att_block"
+    ],
+    [
+     19,
+     "def_airborne"
+    ],
+    [
+     58,
+     "def_hit"
+    ],
+    [
+     58,
+     "def_stun"
+    ]
+   ],
+   "damage": {
+    "ryu": 11,
+    "iceman": 2,
+    "psylocke": 0
+   },
+   "adv": 3,
+   "free": {
+    "last_contact": 75,
+    "defender": 105,
+    "attacker": 102,
+    "ryu": 105,
+    "iceman": 102
+   },
+   "adv_first": null,
+   "free_first": {
+    "last_contact": 4,
+    "defender": null,
+    "attacker": 32,
+    "hit_by_follow_up": 58,
+    "ryu": null,
+    "iceman": 32
+   },
+   "adv_first_after": "the first exchange",
+   "adv_after": "the follow-up",
+   "adv_first_why": "the follow-up hit on frame 58, before ryu was free",
+   "consequence": {
+    "gainer": "iceman",
+    "from": 8,
+    "hit": 58,
+    "damage": 0,
+    "move": "cr.LK (walked in)",
+    "probe": true,
+    "why_not": null,
+    "tried": [
+     "cr.LK",
+     "cr.LK (walked in)",
+     "s.LP",
+     "s.LP (walked in)",
+     "cr.LP",
+     "cr.LP (walked in)"
+    ],
+    "by": 39
+   },
+   "knockdown": "sweep",
+   "pass": true,
+   "on_frame": null,
+   "test": "att iceman: srk vs bait (True Reversals)",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "iceman",
+   "assist": "psylocke",
+   "defender": "ryu",
+   "a": "late",
+   "d": "srk",
+   "tr": true,
+   "explorer": {
+    "side": "R",
+    "short": "reversal",
+    "title": "Shoryuken (L) goes through and hits",
+    "ev": {
+     "k": "hitM",
+     "at": 4,
+     "by": "rev"
+    }
+   },
+   "events": [
+    [
+     1,
+     "def_attacks"
+    ],
+    [
+     4,
+     "att_hit"
+    ],
+    [
+     19,
+     "def_airborne"
+    ]
+   ],
+   "damage": {
+    "ryu": 0,
+    "iceman": 22,
+    "psylocke": 0
+   },
+   "adv": -1,
+   "free": {
+    "last_contact": 4,
+    "defender": 66,
+    "attacker": 67,
+    "ryu": 66,
+    "iceman": 67
+   },
+   "consequence": null,
+   "trace": [
+    [
+     1,
+     111.7,
+     0,
+     21,
+     0,
+     0,
+     0.0,
+     0.0,
+     1.0,
+     1.0,
+     80,
+     64,
+     64,
+     48,
+     0,
+     0,
+     3,
+     -128,
+     -32640,
+     0
+    ],
+    [
+     2,
+     111.7,
+     0,
+     21,
+     0,
+     0,
+     0.0,
+     0.0,
+     1.0,
+     1.0,
+     80,
+     64,
+     64,
+     48,
+     0,
+     0,
+     2,
+     -128,
+     -32640,
+     0
+    ],
+    [
+     3,
+     111.7,
+     5,
+     21,
+     0,
+     0,
+     0.0,
+     0.0,
+     1.0,
+     1.0,
+     80,
+     64,
+     64,
+     48,
+     0,
+     0,
+     1,
+     -128,
+     -32640,
+     0
+    ],
+    [
+     4,
+     111.7,
+     32,
+     21,
+     3,
+     0,
+     0.0,
+     0.0,
+     1.0,
+     1.0,
+     80,
+     64,
+     64,
+     48,
+     0,
+     0,
+     0,
+     -128,
+     -32640,
+     0
+    ],
+    [
+     5,
+     110.0,
+     32,
+     21,
+     3,
+     0,
+     0.0,
+     0.0,
+     1.0,
+     1.0,
+     80,
+     64,
+     64,
+     48,
+     0,
+     0,
+     0,
+     -128,
+     -32640,
+     0
+    ],
+    [
+     6,
+     108.3,
+     32,
+     21,
+     3,
+     0,
+     0.0,
+     0.0,
+     1.0,
+     1.0,
+     80,
+     64,
+     64,
+     48,
+     0,
+     0,
+     0,
+     -128,
+     -32640,
+     0
+    ],
+    [
+     7,
+     110.0,
+     32,
+     21,
+     3,
+     0,
+     0.0,
+     0.0,
+     1.0,
+     1.0,
+     80,
+     64,
+     64,
+     48,
+     0,
+     0,
+     0,
+     -128,
+     -32640,
+     0
+    ],
+    [
+     8,
+     111.7,
+     32,
+     21,
+     3,
+     0,
+     0.0,
+     0.0,
+     1.0,
+     1.0,
+     80,
+     64,
+     64,
+     48,
+     0,
+     0,
+     0,
+     -128,
+     -32640,
+     0
+    ]
+   ],
+   "knockdown": "sweep",
+   "pass": true,
+   "on_frame": true,
+   "test": "att iceman: srk vs late (True Reversals)",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "iceman",
+   "assist": "psylocke",
+   "defender": "ryu",
+   "a": "meaty",
+   "d": "srk",
+   "tr": true,
+   "explorer": {
+    "side": "R",
+    "short": "reversal",
+    "title": "Shoryuken (L) goes through and hits",
+    "ev": {
+     "k": "hitM",
+     "at": 4,
+     "by": "rev"
+    }
+   },
+   "events": [
+    [
+     1,
+     "def_attacks"
+    ],
+    [
+     4,
+     "att_hit"
+    ],
+    [
+     19,
+     "def_airborne"
+    ]
+   ],
+   "damage": {
+    "ryu": 0,
+    "iceman": 22,
+    "psylocke": 0
+   },
+   "adv": -1,
+   "free": {
+    "last_contact": 4,
+    "defender": 66,
+    "attacker": 67,
+    "ryu": 66,
+    "iceman": 67
+   },
+   "consequence": null,
+   "knockdown": "sweep",
+   "pass": true,
+   "on_frame": true,
+   "test": "att iceman: srk vs meaty (True Reversals)",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "iceman",
+   "assist": "psylocke",
+   "defender": "ryu",
+   "a": "psy",
+   "d": "srk",
+   "tr": true,
+   "explorer": {
+    "side": "R",
+    "short": "hits the assist",
+    "title": "Hits Psylocke; Iceman answers from afar",
+    "ev": {
+     "k": "hitPsy",
+     "at": 4,
+     "then": 36,
+     "why": "A trade in Ryu's favour: Psylocke loses far more than Ryu (measured with Magneto against Ryu: 23 against 4)."
+    }
+   },
+   "events": [
+    [
+     1,
+     "def_attacks"
+    ],
+    [
+     4,
+     "psy_hit"
+    ],
+    [
+     19,
+     "def_airborne"
+    ]
+   ],
+   "damage": {
+    "ryu": 0,
+    "iceman": 0,
+    "psylocke": 23
+   },
+   "adv": 61,
+   "free": {
+    "last_contact": 4,
+    "defender": 66,
+    "attacker": 5,
+    "ryu": 66,
+    "iceman": 5
+   },
+   "consequence": null,
+   "knockdown": "sweep",
+   "pass": true,
+   "on_frame": true,
+   "test": "att iceman: srk vs psy (True Reversals)",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "iceman",
+   "assist": "psylocke",
+   "defender": "ryu",
+   "a": "shk",
+   "d": "srk",
+   "tr": true,
+   "explorer": {
+    "side": "R",
+    "short": "reversal",
+    "title": "Shoryuken (L) goes through and hits",
+    "ev": {
+     "k": "hitM",
+     "at": 4,
+     "by": "rev"
+    }
+   },
+   "events": [
+    [
+     1,
+     "def_attacks"
+    ],
+    [
+     4,
+     "att_hit"
+    ],
+    [
+     19,
+     "def_airborne"
+    ]
+   ],
+   "damage": {
+    "ryu": 0,
+    "iceman": 22,
+    "psylocke": 0
+   },
+   "adv": -1,
+   "free": {
+    "last_contact": 4,
+    "defender": 66,
+    "attacker": 67,
+    "ryu": 66,
+    "iceman": 67
+   },
+   "consequence": null,
+   "knockdown": "sweep",
+   "pass": true,
+   "on_frame": true,
+   "test": "att iceman: srk vs shk (True Reversals)",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "iceman",
+   "assist": "psylocke",
+   "defender": "ryu",
+   "a": "slp",
+   "d": "srk",
+   "tr": true,
+   "explorer": {
+    "side": "R",
+    "short": "reversal",
+    "title": "Shoryuken (L) goes through and hits",
+    "ev": {
+     "k": "hitM",
+     "at": 4,
+     "by": "rev"
+    }
+   },
+   "events": [
+    [
+     1,
+     "def_attacks"
+    ],
+    [
+     4,
+     "att_hit"
+    ],
+    [
+     19,
+     "def_airborne"
+    ]
+   ],
+   "damage": {
+    "ryu": 0,
+    "iceman": 22,
+    "psylocke": 0
+   },
+   "adv": -1,
+   "free": {
+    "last_contact": 4,
+    "defender": 66,
+    "attacker": 67,
+    "ryu": 66,
+    "iceman": 67
+   },
+   "consequence": null,
+   "knockdown": "sweep",
+   "pass": true,
+   "on_frame": true,
+   "test": "att iceman: srk vs slp (True Reversals)",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "iceman",
+   "assist": "psylocke",
+   "defender": "ryu",
+   "a": "thr1",
+   "d": "srk",
+   "tr": true,
+   "explorer": {
+    "side": "R",
+    "short": "reversal",
+    "title": "Shoryuken (L) goes through and hits",
+    "ev": {
+     "k": "hitM",
+     "at": 4,
+     "by": "rev"
+    }
+   },
+   "events": [
+    [
+     1,
+     "def_attacks"
+    ],
+    [
+     4,
+     "att_hit"
+    ],
+    [
+     19,
+     "def_airborne"
+    ]
+   ],
+   "damage": {
+    "ryu": 0,
+    "iceman": 22,
+    "psylocke": 0
+   },
+   "adv": -1,
+   "free": {
+    "last_contact": 4,
+    "defender": 66,
+    "attacker": 67,
+    "ryu": 66,
+    "iceman": 67
+   },
+   "consequence": null,
+   "knockdown": "sweep",
+   "pass": true,
+   "on_frame": true,
+   "test": "att iceman: srk vs thr1 (True Reversals)",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "iceman",
+   "assist": "psylocke",
+   "defender": "ryu",
+   "a": "thr4",
+   "d": "srk",
+   "tr": true,
+   "explorer": {
+    "side": "R",
+    "short": "reversal",
+    "title": "Shoryuken (L) can't be thrown",
+    "ev": {
+     "k": "hitM",
+     "at": 4,
+     "by": "rev"
+    }
+   },
+   "events": [
+    [
+     1,
+     "def_attacks"
+    ],
+    [
+     4,
+     "att_hit"
+    ],
+    [
+     19,
+     "def_airborne"
+    ]
+   ],
+   "damage": {
+    "ryu": 0,
+    "iceman": 22,
+    "psylocke": 0
+   },
+   "adv": -1,
+   "free": {
+    "last_contact": 4,
+    "defender": 66,
+    "attacker": 67,
+    "ryu": 66,
+    "iceman": 67
+   },
+   "consequence": null,
+   "trace": [
+    [
+     -1,
+     85.0,
+     1,
+     17,
+     0,
+     0,
+     0.0,
+     0.0,
+     1.0,
+     1.0,
+     80,
+     64,
+     64,
+     48,
+     240,
+     0,
+     4,
+     0,
+     -32640,
+     0
+    ],
+    [
+     0,
+     85.0,
+     1,
+     17,
+     0,
+     0,
+     0.0,
+     0.0,
+     1.0,
+     1.0,
+     80,
+     64,
+     64,
+     48,
+     240,
+     0,
+     4,
+     0,
+     -32640,
+     0
+    ],
+    [
+     1,
+     85.0,
+     1,
+     21,
+     0,
+     0,
+     0.0,
+     0.0,
+     1.0,
+     1.0,
+     80,
+     64,
+     64,
+     48,
+     0,
+     0,
+     3,
+     -128,
+     -32640,
+     0
+    ],
+    [
+     2,
+     85.0,
+     1,
+     21,
+     0,
+     0,
+     0.0,
+     0.0,
+     1.0,
+     1.0,
+     80,
+     64,
+     64,
+     48,
+     0,
+     0,
+     2,
+     -128,
+     -32640,
+     0
+    ],
+    [
+     3,
+     85.0,
+     1,
+     21,
+     0,
+     0,
+     0.0,
+     0.0,
+     1.0,
+     1.0,
+     80,
+     64,
+     64,
+     48,
+     0,
+     0,
+     1,
+     -128,
+     -32640,
+     0
+    ],
+    [
+     4,
+     85.0,
+     32,
+     21,
+     3,
+     0,
+     0.0,
+     0.0,
+     1.0,
+     1.0,
+     80,
+     64,
+     64,
+     48,
+     0,
+     0,
+     0,
+     -128,
+     -32640,
+     0
+    ],
+    [
+     5,
+     83.3,
+     32,
+     21,
+     3,
+     0,
+     0.0,
+     0.0,
+     1.0,
+     1.0,
+     80,
+     64,
+     64,
+     48,
+     0,
+     0,
+     0,
+     -128,
+     -32640,
+     0
+    ],
+    [
+     6,
+     81.7,
+     32,
+     21,
+     3,
+     0,
+     0.0,
+     0.0,
+     1.0,
+     1.0,
+     80,
+     64,
+     64,
+     48,
+     0,
+     0,
+     0,
+     -128,
+     -32640,
+     0
+    ],
+    [
+     7,
+     83.3,
+     32,
+     21,
+     3,
+     0,
+     0.0,
+     0.0,
+     1.0,
+     1.0,
+     80,
+     64,
+     64,
+     48,
+     0,
+     0,
+     0,
+     -128,
+     -32640,
+     0
+    ],
+    [
+     8,
+     85.0,
+     32,
+     21,
+     3,
+     0,
+     0.0,
+     0.0,
+     1.0,
+     1.0,
+     80,
+     64,
+     64,
+     48,
+     0,
+     0,
+     0,
+     -128,
+     -32640,
+     0
+    ]
+   ],
+   "knockdown": "sweep",
+   "pass": true,
+   "on_frame": true,
+   "test": "att iceman: srk vs thr4 (True Reversals)",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  }
+ ]
+}

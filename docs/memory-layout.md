@@ -583,6 +583,91 @@ Measured with `run.py --file base`, every fix against the original game:
   after the last hitstop. Weights with infinite_rework (meter from 40): c.HP 1, sj.HK
   3, LK 1-2.
 
+### Every attacker's own wake-up setups (theory)
+
+`web/src/design/ownsets.ts`, with its data made by `tests/autotest/wakeup_own.ts`, gives each attacker the setups he really has
+after his own knockdown. Each setup is bound by his measured free frame (`tests/autotest/wakeup_free.json`). Nothing in it was
+played in the game. What it relies on:
+- **`nml_catch_ng_timer` (+0x1EB)** covers normal throws (`catch_ck`) only. A special catch (`pl_sp_catch_ck`) is blocked
+  only by invincibility (`catch_ng_timer` +0x1ED, `dm_flag`), so a command grab can take a waking fighter on frame 1
+  (inferred from the decomp notes, not tested).
+- **`ukemi_flag` (+0x236)** is set by a throw's catch and by a sweep's hit reaction only. So there is no roll after the
+  air-combo slam (measured) or after a launcher or Omega Strike (inferred).
+- **Timing against Ryu:**
+  - a forward jump-in fits for 8 of the 56;
+  - flight high fits for every flier but M. Bison (by a frame), with the take-off cut short (below);
+  - a teleport fits for Strider only.
+  The measured knockdowns leave the attacker free 18 to 68 frames before frame 1 (most of them 20 to 40). A jump to head
+  height needs 23 to 58 (`jump_spd_tbl`), and Flight 26/0 takes 11 to 37.
+- **Flight's take-off can be cut** (measured with Sentinel against Magneto). `com_fly`
+  needs both kicks (`COM_ALL_SW`). A button on the take-off's 9th frame ends it and starts nothing; the next press is
+  the air normal: kicks on -20, HK on -12, HK on -9 hit on frame 1. Unflying (the flight command again: act 3, fly flag
+  0) drops him about 10 frames from 34 units, so the cr.LK lands about frame 19, a late low. The 9th frame and the fall
+  are assumed the same for the other fliers.
+- **Body collision and pass-through** (decomp). `pl_push_ck`/`pl_push` (`src/pl_sub.c`) push
+  overlapping push boxes apart each frame, using one push box per stance (`hit_box_tbl + pl_stance + PUSH_BOX`), and
+  skip the pair while either fighter's `push_ng_timer` is set (or during a catch, or when both are in hit stop).
+  Moves that travel through the opponent set it every frame: Sabretooth's Berserker Claw (`berserk_move`, `s_pl2b.c`:
+  a 20-frame dash, 32 for the heavy one, ended early only when guarded), Wolverine's Berserker Slash (`slash_dash`),
+  Venom Fang (`fang_move`), Shuma-Gorath's Mystic Smash, Captain America's Cartwheel, Ken's Zenpou Tenshin and SonSon's
+  Hofuku Zenshin. A knockdown from a throw sets 64 (`caught_drop_fall`); `act_down` clears it before the get-up, so a
+  rising fighter has body collision again.
+- **Wake-up setups in theory:** air command normals and diving specials as setups (bounded by the plain jump's
+  fall, since their speed is in the move code), instant overheads from command normals, forward air-dash jump-ins
+  (assumed: the dash ten frames into the jump), and the pass-through moves above. Every attacker against every
+  defender is worked out (`tests/autotest/wakeup_own/`); a column whose timing rests on a value not measured for
+  that attacker is marked assumed.
+### Wake-up matrix findings (all pairs, measured)
+
+`tests/autotest/test_wakeup_all.py` plays every cell of the all-character wake-up matrix (`web/src/design/allchars.ts`).
+Trace fields: action +0x1D0 (numbers as in the map's Actions), reaction +0x005, hit stop +0x1A0, guard flag +0x1DD,
+object pool 0x8C26AA54 + i×0x1D0 (ef_no +0x26, master_w +0x18). What it showed, checked against the decomp:
+- **Mash commands** (`com_renda_ck`, `src/pl_com.c`): a button pressed com[0] times, each within com[1] frames of the
+  last (the reader's timer, COM_WORK +1, restarts on each press). Silver Samurai's Hyakuretsutou (`s_pl2f.c`
+  `com_rapid_rapid`, reader `com_w1` +0x374) and SonSon's Fuusetsu Zan (`s_pl14.c` `fuusetsu_ck`, `com_w0` +0x36C) take
+  four punch presses each within 10 frames; Chun-Li's Hyakuretsukyaku (`com_w7` +0x3A4) takes kicks. Presses during the
+  get-up count, so a jab mash on wake-up starts the special on frame 2 (act 21): Hyakuretsutou's first hit box on 11,
+  Fuusetsu Zan's on 6.
+- **Specials that run a frame ahead of their animation:** an init that sets the animation and then runs the move's
+  first step, whose `pl_char_move` counts the first frame at once. Cable's Psimitar (`psimitar_init`), Omega Red's
+  Omega Strike (`s_pl30.c` `strike_init` → `strike_throw`: as a True Reversal vulnerable again on 4, first hit box on 14)
+  and Mega Man's Mega Uppercut (`s_pl1c.c` `upper_init` → `upper_rise`: first hit box on 12; `upper_rise` adds 8 dots
+  and `upper_step` 40 units forward, 53 units by frame 7).
+- **Chun-Li's →+HP** (`s_pl1b.c` `stand_punch`, `pl1b_at_fwd_hp`): animation 21 and an effect, `shl1b_00_set(pl_w, 5, 0)`,
+  that carries the hit box (ef_no 0x1B00 in the pool); it hits Ryu on 12 in the frame-1 throw setup. Her ↙+cr.HK hops:
+  Ryu's up-back air-guards it on 8 and his Shoryuken (L) meets her on 8.
+- **Catch boxes during attacks:** Thanos's cr.LP and cr.HP have no catch box on any frame, so `catch_ck` can't take
+  him once either has started (Magneto's frame-4 throw comes out as his s.HP).
+- **Blackheart's holding fiends** (`shl35_04.c`): his s.HP's five fiends hold the opponent (`shl35_04_hp_hold`,
+  `hold_timer` 120) and each, on odd frames, calls `hold_damage(-1)` (`shl35_04_dm_ck`), which sets `vital_fill_cnt`
+  (+0x32A) to 50 and moves the combo damage. The drain goes on through a guard and the defender's own hit stop.
+- **Blackheart's air dash** (`pl_fly.c` `fly_start5`) keeps only forward or back (dir & 3) and rises 3 dots a frame:
+  no tri-jump down-forward. His throw lifts the opponent about 205 units; the 16 damage comes on 129, the landing on 148.
+- **Empty tri-jump timing:** the air dash comes out 10 frames into the super jump at the earliest. Dhalsim's, Doom's,
+  Iron Man's and War Machine's (on −14 from a super jump on their first free frame, −24) last to frame 3: Dhalsim
+  lands on 8, and the three fliers are still about 34 units up, so a low pressed on 4 comes out in the air.
+- **The walking-back bait guards on frame 2**, as soon as the reversal starts (act 18), and stops walking.
+- **M. Bison has no invincible reversal:** the reversal input is the Bison Warp (act 29), no hurt box from 6, back down
+  on 40.
+- **↙ + LP+HP from a walk** is a back dash (act 11): Shuma-Gorath is 285 units away by frame 3.
+- **Iceman's assist setup:** his sweep's recovery (act 20) ends on −27 and he stands from −26, the assist input's
+  frame; the input on his first free frame works, and the blade hits on 2.
+- **Normals that attack with an effect** (`docs/move_effects.js`, from `tools/move_effects.py`): Cyclops's s.HP and
+  cr.HP, Iceman's s.HP, cr.HP and s.HK, Mega Man's s.HP and cr.HP, B.B. Hood's s.HK, Iron Man's and War Machine's s.HP
+  and cr.HP, and Sentinel's s.HP and cr.HP carry no attack box on the body's frames. The effect the move's code makes
+  (spawned on the frame its animation's cg_type mark is set, or on a timer) carries it; `allchars.ts` `fxMove` places
+  the effect's animation boxes frame by frame from the effect run's spawn point and speed. A shot travels: `reachK`
+  gives the first frame its boxes reach the defender at a setup's spacing. B.B. Hood's s.HK shot, out on frame 1 at
+  her feet, reaches Ryu at the meaty spacing on 18; a hit on her before then doesn't stop it (the jab and cr.HP
+  trade with it), and a shot still far off doesn't turn ↖ into a guard (Ryu jumps). Sentinel's rocket arm
+  (`shl34_03.c`) misses a standing Ryu at the frame-1 throw spacing. Read from RAM (frame_box +0x1C0 into hit_box_tbl
+  +0x170, through the 0x0C mirror; `ALLCHARS_OBJ=3`), its boxes are where the model has them: the head 88 dots out
+  and 104 up (box 72 to 104 out, 89 to 119 up), over Ryu's head box (74 to 94). But the head calls `hit_work_set` only
+  in `shl34_03_init`, before it has a box, and the parts (32 dots apart beyond it) only on even frames while the
+  head's `b` is set (`shl34_03_wait`: the animation's cg_prm, 127 clears it). Up close only the head overlaps.
+- **Jump starts:** Ryu's pre-jump hurt box is 30 to 90 dots up (`frame_box` 0 from frame 1). Hayato's s.HK opens with a
+  box 9 to 29 up (under it); Silver Samurai's, active on frame 1 only, meets Ryu's last get-up hurt box (`frame_box` 1).
+
 ## Unused animations and dead move routines
 
 Each character's animations sit in section 5 of `PLxx_DAT.BIN`, which the game keeps at the

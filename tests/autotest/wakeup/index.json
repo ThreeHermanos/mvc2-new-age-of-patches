@@ -1,0 +1,1189 @@
+{
+ "note": "Made by tests/autotest/wakeup_all.ts. basis: data = settled by the pair's own frame or box data; rule = by a game rule the same for everyone; inferred = a guess (see each cell's uses).",
+ "characters": [
+  {
+   "id": 0,
+   "name": "Ryu",
+   "slug": "ryu",
+   "airDash": null,
+   "reversal": "Shoryuken (L)",
+   "gaps": [],
+   "asAttacker": {
+    "data": 82,
+    "inferred": 13,
+    "rule": 12,
+    "measured": 1
+   },
+   "asDefender": {
+    "data": 95,
+    "inferred": 21,
+    "rule": 16
+   }
+  },
+  {
+   "id": 1,
+   "name": "Zangief",
+   "slug": "zangief",
+   "airDash": null,
+   "reversal": "Double Lariat",
+   "gaps": [],
+   "asAttacker": {
+    "data": 74,
+    "inferred": 10,
+    "rule": 12
+   },
+   "asDefender": {
+    "data": 83,
+    "inferred": 23,
+    "rule": 12,
+    "measured": 2
+   }
+  },
+  {
+   "id": 2,
+   "name": "Guile",
+   "slug": "guile",
+   "airDash": null,
+   "reversal": "Somersault Kick (L)",
+   "gaps": [],
+   "asAttacker": {
+    "data": 52,
+    "inferred": 11,
+    "rule": 9
+   },
+   "asDefender": {
+    "data": 88,
+    "inferred": 32,
+    "rule": 12
+   }
+  },
+  {
+   "id": 3,
+   "name": "Morrigan",
+   "slug": "morrigan",
+   "airDash": "fwd",
+   "reversal": "Shadow Blade (L)",
+   "gaps": [],
+   "asAttacker": {
+    "data": 71,
+    "inferred": 25,
+    "rule": 12
+   },
+   "asDefender": {
+    "data": 71,
+    "inferred": 13,
+    "rule": 12
+   }
+  },
+  {
+   "id": 4,
+   "name": "Anakaris",
+   "slug": "anakaris",
+   "airDash": "fwd",
+   "reversal": null,
+   "gaps": [
+    "no normal ground throw in the move list",
+    "no ground special or hyper starts with frames free of hurt boxes",
+    "j.LK: no attack box on the body (a projectile or effect), not modelled",
+    "j.HK: no attack box on the body (a projectile or effect), not modelled"
+   ],
+   "asAttacker": {
+    "data": 59,
+    "inferred": 28,
+    "rule": 9
+   },
+   "asDefender": {
+    "data": 74,
+    "inferred": 32,
+    "rule": 14
+   }
+  },
+  {
+   "id": 5,
+   "name": "Strider",
+   "slug": "strider",
+   "airDash": null,
+   "reversal": null,
+   "gaps": [
+    "no ground special or hyper starts with frames free of hurt boxes"
+   ],
+   "asAttacker": {
+    "data": 73,
+    "inferred": 23,
+    "rule": 12
+   },
+   "asDefender": {
+    "data": 56,
+    "inferred": 17,
+    "rule": 11
+   }
+  },
+  {
+   "id": 6,
+   "name": "Cyclops",
+   "slug": "cyclops",
+   "airDash": null,
+   "reversal": "Gene Splice (L)",
+   "gaps": [
+    "cr.HP: its attack is an effect's (a projectile), placed as the effect run has it",
+    "s.HP: its attack is an effect's (a projectile), placed as the effect run has it",
+    "cr.HP: its attack is an effect's (a projectile), placed as the effect run has it",
+    "s.HP: its attack is an effect's (a projectile), placed as the effect run has it"
+   ],
+   "asAttacker": {
+    "data": 72,
+    "inferred": 12,
+    "rule": 12
+   },
+   "asDefender": {
+    "data": 85,
+    "inferred": 32,
+    "rule": 14,
+    "measured": 1
+   }
+  },
+  {
+   "id": 7,
+   "name": "Wolverine",
+   "slug": "wolverine",
+   "airDash": null,
+   "reversal": "Tornado Claw (L)",
+   "gaps": [],
+   "asAttacker": {
+    "data": 69,
+    "inferred": 27,
+    "rule": 12
+   },
+   "asDefender": {
+    "data": 61,
+    "inferred": 12,
+    "rule": 11
+   }
+  },
+  {
+   "id": 8,
+   "name": "Psylocke",
+   "slug": "psylocke",
+   "airDash": null,
+   "reversal": "Psy-Blade (L, ground)",
+   "gaps": [],
+   "asAttacker": {
+    "data": 62,
+    "inferred": 11,
+    "rule": 10,
+    "measured": 1
+   },
+   "asDefender": {
+    "data": 69,
+    "inferred": 15,
+    "rule": 12
+   }
+  },
+  {
+   "id": 9,
+   "name": "Iceman",
+   "slug": "iceman",
+   "airDash": null,
+   "reversal": null,
+   "gaps": [
+    "cr.HP: its attack is an effect's (a projectile), placed as the effect run has it",
+    "no ground special or hyper starts with frames free of hurt boxes",
+    "s.HK: its attack is an effect's (a projectile), placed as the effect run has it",
+    "s.HP: its attack is an effect's (a projectile), placed as the effect run has it",
+    "cr.HP: its attack is an effect's (a projectile), placed as the effect run has it",
+    "s.HP: its attack is an effect's (a projectile), placed as the effect run has it",
+    "s.HK: its attack is an effect's (a projectile), placed as the effect run has it"
+   ],
+   "asAttacker": {
+    "data": 76,
+    "rule": 12,
+    "inferred": 8
+   },
+   "asDefender": {
+    "data": 63,
+    "inferred": 20,
+    "rule": 12,
+    "measured": 1
+   }
+  },
+  {
+   "id": 10,
+   "name": "Rogue",
+   "slug": "rogue",
+   "airDash": "fwd",
+   "reversal": "Rising Repeating Punches (L)",
+   "gaps": [],
+   "asAttacker": {
+    "data": 64,
+    "inferred": 10,
+    "rule": 10
+   },
+   "asDefender": {
+    "data": 70,
+    "inferred": 14,
+    "rule": 12
+   }
+  },
+  {
+   "id": 11,
+   "name": "Captain America",
+   "slug": "captain_america",
+   "airDash": null,
+   "reversal": "Stars & Stripes (L)",
+   "gaps": [],
+   "asAttacker": {
+    "data": 73,
+    "inferred": 23,
+    "rule": 12
+   },
+   "asDefender": {
+    "data": 89,
+    "inferred": 29,
+    "rule": 14
+   }
+  },
+  {
+   "id": 12,
+   "name": "Spider-Man",
+   "slug": "spider_man",
+   "airDash": "fwd",
+   "reversal": "Spider Sting (L, miss)",
+   "gaps": [],
+   "asAttacker": {
+    "data": 73,
+    "inferred": 11,
+    "rule": 12
+   },
+   "asDefender": {
+    "data": 69,
+    "inferred": 15,
+    "rule": 12
+   }
+  },
+  {
+   "id": 13,
+   "name": "Hulk",
+   "slug": "hulk",
+   "airDash": null,
+   "reversal": null,
+   "gaps": [
+    "no normal knocks down: the tests knock down with the launcher, his air recovery held off",
+    "no ground special or hyper starts with frames free of hurt boxes"
+   ],
+   "asAttacker": {
+    "data": 69,
+    "inferred": 27,
+    "rule": 12
+   },
+   "asDefender": {
+    "rule": 40,
+    "inferred": 34,
+    "data": 34
+   }
+  },
+  {
+   "id": 14,
+   "name": "Venom",
+   "slug": "venom",
+   "airDash": "fwd",
+   "reversal": null,
+   "gaps": [
+    "no ground special or hyper starts with frames free of hurt boxes"
+   ],
+   "asAttacker": {
+    "data": 70,
+    "inferred": 13,
+    "rule": 12,
+    "measured": 1
+   },
+   "asDefender": {
+    "data": 67,
+    "inferred": 28,
+    "rule": 13
+   }
+  },
+  {
+   "id": 15,
+   "name": "Doom",
+   "slug": "doom",
+   "airDash": "8way",
+   "reversal": null,
+   "gaps": [
+    "no ground special or hyper starts with frames free of hurt boxes"
+   ],
+   "asAttacker": {
+    "data": 76,
+    "inferred": 18,
+    "rule": 14
+   },
+   "asDefender": {
+    "data": 74,
+    "inferred": 32,
+    "rule": 14
+   }
+  },
+  {
+   "id": 16,
+   "name": "Tron",
+   "slug": "tron",
+   "airDash": "fwd",
+   "reversal": null,
+   "gaps": [
+    "cr.MP: its attack is an effect's (a projectile), placed as the effect run has it",
+    "no ground special or hyper starts with frames free of hurt boxes"
+   ],
+   "asAttacker": {
+    "data": 70,
+    "inferred": 26,
+    "rule": 12
+   },
+   "asDefender": {
+    "data": 84,
+    "inferred": 46,
+    "rule": 14
+   }
+  },
+  {
+   "id": 17,
+   "name": "Jill",
+   "slug": "jill",
+   "airDash": null,
+   "reversal": null,
+   "gaps": [
+    "no ground special or hyper starts with frames free of hurt boxes"
+   ],
+   "asAttacker": {
+    "data": 73,
+    "inferred": 11,
+    "rule": 12
+   },
+   "asDefender": {
+    "data": 85,
+    "inferred": 33,
+    "rule": 14
+   }
+  },
+  {
+   "id": 18,
+   "name": "Hayato",
+   "slug": "hayato",
+   "airDash": null,
+   "reversal": "Guren (L)",
+   "gaps": [],
+   "asAttacker": {
+    "data": 68,
+    "inferred": 14,
+    "rule": 12,
+    "measured": 2
+   },
+   "asDefender": {
+    "data": 91,
+    "inferred": 27,
+    "rule": 14
+   }
+  },
+  {
+   "id": 19,
+   "name": "Ruby Heart",
+   "slug": "ruby_heart",
+   "airDash": null,
+   "reversal": null,
+   "gaps": [
+    "no ground special or hyper starts with frames free of hurt boxes"
+   ],
+   "asAttacker": {
+    "data": 72,
+    "inferred": 12,
+    "rule": 12
+   },
+   "asDefender": {
+    "data": 80,
+    "inferred": 38,
+    "rule": 14
+   }
+  },
+  {
+   "id": 20,
+   "name": "SonSon",
+   "slug": "sonson",
+   "airDash": "fwd",
+   "reversal": "Seiten Rengeki (L, ground)",
+   "gaps": [],
+   "asAttacker": {
+    "data": 68,
+    "inferred": 16,
+    "rule": 12
+   },
+   "asDefender": {
+    "data": 80,
+    "inferred": 26,
+    "rule": 13,
+    "measured": 1
+   }
+  },
+  {
+   "id": 21,
+   "name": "Amingo",
+   "slug": "amingo",
+   "airDash": null,
+   "reversal": null,
+   "gaps": [
+    "no ground special or hyper starts with frames free of hurt boxes"
+   ],
+   "asAttacker": {
+    "data": 74,
+    "inferred": 22,
+    "rule": 12
+   },
+   "asDefender": {
+    "data": 80,
+    "inferred": 38,
+    "rule": 14
+   }
+  },
+  {
+   "id": 22,
+   "name": "Marrow",
+   "slug": "marrow",
+   "airDash": null,
+   "reversal": "Towering Spine",
+   "gaps": [],
+   "asAttacker": {
+    "data": 73,
+    "inferred": 11,
+    "rule": 12
+   },
+   "asDefender": {
+    "data": 84,
+    "inferred": 22,
+    "rule": 14
+   }
+  },
+  {
+   "id": 23,
+   "name": "Cable",
+   "slug": "cable",
+   "airDash": null,
+   "reversal": "Psimitar (L)",
+   "gaps": [],
+   "asAttacker": {
+    "data": 72,
+    "inferred": 12,
+    "rule": 12
+   },
+   "asDefender": {
+    "data": 82,
+    "inferred": 23,
+    "rule": 14,
+    "measured": 1
+   }
+  },
+  {
+   "id": 27,
+   "name": "Chun-Li",
+   "slug": "chun_li",
+   "airDash": "fwd",
+   "reversal": null,
+   "gaps": [
+    "no ground special or hyper starts with frames free of hurt boxes"
+   ],
+   "asAttacker": {
+    "data": 78,
+    "inferred": 12,
+    "rule": 12,
+    "measured": 6
+   },
+   "asDefender": {
+    "data": 56,
+    "inferred": 17,
+    "rule": 11
+   }
+  },
+  {
+   "id": 28,
+   "name": "Mega Man",
+   "slug": "mega_man",
+   "airDash": null,
+   "reversal": "Mega Uppercut (L, ground)",
+   "gaps": [
+    "cr.HP: its attack is an effect's (a projectile), placed as the effect run has it",
+    "s.HP: its attack is an effect's (a projectile), placed as the effect run has it",
+    "cr.HP: its attack is an effect's (a projectile), placed as the effect run has it",
+    "s.HP: its attack is an effect's (a projectile), placed as the effect run has it"
+   ],
+   "asAttacker": {
+    "data": 63,
+    "inferred": 23,
+    "rule": 10
+   },
+   "asDefender": {
+    "data": 61,
+    "inferred": 11,
+    "rule": 11,
+    "measured": 1
+   }
+  },
+  {
+   "id": 29,
+   "name": "Roll",
+   "slug": "roll",
+   "airDash": null,
+   "reversal": null,
+   "gaps": [
+    "no ground special or hyper starts with frames free of hurt boxes"
+   ],
+   "asAttacker": {
+    "data": 69,
+    "inferred": 26,
+    "rule": 12,
+    "measured": 1
+   },
+   "asDefender": {
+    "data": 58,
+    "inferred": 13,
+    "rule": 11,
+    "measured": 2
+   }
+  },
+  {
+   "id": 30,
+   "name": "Akuma",
+   "slug": "akuma",
+   "airDash": null,
+   "reversal": "Gou Shouryuuken (H)",
+   "gaps": [],
+   "asAttacker": {
+    "data": 84,
+    "inferred": 12,
+    "rule": 12
+   },
+   "asDefender": {
+    "data": 86,
+    "inferred": 32,
+    "rule": 14
+   }
+  },
+  {
+   "id": 31,
+   "name": "B.B. Hood",
+   "slug": "bb_hood",
+   "airDash": null,
+   "reversal": null,
+   "gaps": [
+    "no ground special or hyper starts with frames free of hurt boxes",
+    "s.HK: its attack is an effect's (a projectile), placed as the effect run has it",
+    "j.HK: its attack is an effect's (a projectile), placed as the effect run has it"
+   ],
+   "asAttacker": {
+    "data": 75,
+    "inferred": 19,
+    "rule": 11,
+    "measured": 3
+   },
+   "asDefender": {
+    "data": 83,
+    "inferred": 34,
+    "rule": 14,
+    "measured": 1
+   }
+  },
+  {
+   "id": 32,
+   "name": "Felicia",
+   "slug": "felicia",
+   "airDash": null,
+   "reversal": "Cat Spike (L)",
+   "gaps": [],
+   "asAttacker": {
+    "data": 75,
+    "inferred": 21,
+    "rule": 12
+   },
+   "asDefender": {
+    "data": 70,
+    "inferred": 14,
+    "rule": 12
+   }
+  },
+  {
+   "id": 33,
+   "name": "Charlie",
+   "slug": "charlie",
+   "airDash": null,
+   "reversal": "Somersault Shell (L)",
+   "gaps": [],
+   "asAttacker": {
+    "data": 81,
+    "inferred": 15,
+    "rule": 12
+   },
+   "asDefender": {
+    "data": 86,
+    "inferred": 34,
+    "rule": 12
+   }
+  },
+  {
+   "id": 34,
+   "name": "Sakura",
+   "slug": "sakura",
+   "airDash": null,
+   "reversal": null,
+   "gaps": [
+    "no ground special or hyper starts with frames free of hurt boxes"
+   ],
+   "asAttacker": {
+    "data": 81,
+    "inferred": 15,
+    "rule": 12
+   },
+   "asDefender": {
+    "data": 80,
+    "inferred": 38,
+    "rule": 14
+   }
+  },
+  {
+   "id": 35,
+   "name": "Dan",
+   "slug": "dan",
+   "airDash": null,
+   "reversal": "Kouryuuken (L)",
+   "gaps": [],
+   "asAttacker": {
+    "data": 75,
+    "inferred": 8,
+    "rule": 12,
+    "measured": 1
+   },
+   "asDefender": {
+    "data": 91,
+    "inferred": 27,
+    "rule": 14
+   }
+  },
+  {
+   "id": 36,
+   "name": "Cammy",
+   "slug": "cammy",
+   "airDash": null,
+   "reversal": "Cannon Spike (H, blocked/hit)",
+   "gaps": [],
+   "asAttacker": {
+    "data": 71,
+    "inferred": 12,
+    "rule": 12,
+    "measured": 1
+   },
+   "asDefender": {
+    "data": 69,
+    "inferred": 15,
+    "rule": 12
+   }
+  },
+  {
+   "id": 37,
+   "name": "Dhalsim",
+   "slug": "dhalsim",
+   "airDash": "8way",
+   "reversal": null,
+   "gaps": [
+    "no ground special or hyper starts with frames free of hurt boxes"
+   ],
+   "asAttacker": {
+    "data": 87,
+    "inferred": 30,
+    "rule": 14,
+    "measured": 1
+   },
+   "asDefender": {
+    "data": 80,
+    "inferred": 38,
+    "rule": 14
+   }
+  },
+  {
+   "id": 38,
+   "name": "M. Bison",
+   "slug": "m_bison",
+   "airDash": null,
+   "reversal": null,
+   "gaps": [
+    "no ground special or hyper starts with frames free of hurt boxes"
+   ],
+   "asAttacker": {
+    "data": 66,
+    "inferred": 8,
+    "rule": 10
+   },
+   "asDefender": {
+    "data": 85,
+    "inferred": 31,
+    "rule": 14,
+    "measured": 2
+   }
+  },
+  {
+   "id": 39,
+   "name": "Ken",
+   "slug": "ken",
+   "airDash": null,
+   "reversal": "Shouryuuken (H)",
+   "gaps": [],
+   "asAttacker": {
+    "data": 72,
+    "inferred": 12,
+    "rule": 12
+   },
+   "asDefender": {
+    "data": 87,
+    "inferred": 31,
+    "rule": 14
+   }
+  },
+  {
+   "id": 40,
+   "name": "Gambit",
+   "slug": "gambit",
+   "airDash": null,
+   "reversal": "Cajun Slash (L)",
+   "gaps": [],
+   "asAttacker": {
+    "data": 73,
+    "inferred": 11,
+    "rule": 12
+   },
+   "asDefender": {
+    "data": 70,
+    "inferred": 14,
+    "rule": 12
+   }
+  },
+  {
+   "id": 41,
+   "name": "Juggernaut",
+   "slug": "juggernaut",
+   "airDash": null,
+   "reversal": null,
+   "gaps": [
+    "no ground special or hyper starts with frames free of hurt boxes"
+   ],
+   "asAttacker": {
+    "data": 69,
+    "inferred": 15,
+    "rule": 12
+   },
+   "asDefender": {
+    "rule": 38,
+    "inferred": 33,
+    "data": 37
+   }
+  },
+  {
+   "id": 42,
+   "name": "Storm",
+   "slug": "storm",
+   "airDash": "8way",
+   "reversal": null,
+   "gaps": [
+    "no ground special or hyper starts with frames free of hurt boxes"
+   ],
+   "asAttacker": {
+    "data": 90,
+    "inferred": 27,
+    "rule": 14,
+    "measured": 1
+   },
+   "asDefender": {
+    "data": 80,
+    "inferred": 38,
+    "rule": 14
+   }
+  },
+  {
+   "id": 43,
+   "name": "Sabretooth",
+   "slug": "sabretooth",
+   "airDash": null,
+   "reversal": null,
+   "gaps": [
+    "no ground special or hyper starts with frames free of hurt boxes"
+   ],
+   "asAttacker": {
+    "data": 72,
+    "inferred": 12,
+    "rule": 12
+   },
+   "asDefender": {
+    "data": 74,
+    "inferred": 32,
+    "rule": 14
+   }
+  },
+  {
+   "id": 44,
+   "name": "Magneto",
+   "slug": "magneto",
+   "airDash": "8way",
+   "reversal": null,
+   "gaps": [
+    "cr.MP: its attack is an effect's (a projectile), placed as the effect run has it",
+    "no ground special or hyper starts with frames free of hurt boxes"
+   ],
+   "asAttacker": {
+    "data": 95,
+    "inferred": 21,
+    "rule": 16
+   },
+   "asDefender": {
+    "data": 79,
+    "inferred": 38,
+    "rule": 14,
+    "measured": 1
+   }
+  },
+  {
+   "id": 45,
+   "name": "Shuma-Gorath",
+   "slug": "shuma_gorath",
+   "airDash": null,
+   "reversal": null,
+   "gaps": [
+    "no ground special or hyper starts with frames free of hurt boxes"
+   ],
+   "asAttacker": {
+    "data": 69,
+    "inferred": 22,
+    "rule": 12,
+    "measured": 5
+   },
+   "asDefender": {
+    "data": 74,
+    "inferred": 31,
+    "rule": 14,
+    "measured": 1
+   }
+  },
+  {
+   "id": 46,
+   "name": "War Machine",
+   "slug": "war_machine",
+   "airDash": "8way",
+   "reversal": null,
+   "gaps": [
+    "cr.MK: its attack is an effect's (a projectile), placed as the effect run has it",
+    "cr.HP: its attack is an effect's (a projectile), placed as the effect run has it",
+    "no ground special or hyper starts with frames free of hurt boxes",
+    "s.HP: its attack is an effect's (a projectile), placed as the effect run has it",
+    "cr.HP: its attack is an effect's (a projectile), placed as the effect run has it",
+    "s.HP: its attack is an effect's (a projectile), placed as the effect run has it"
+   ],
+   "asAttacker": {
+    "data": 75,
+    "inferred": 31,
+    "rule": 14
+   },
+   "asDefender": {
+    "data": 80,
+    "inferred": 37,
+    "rule": 14,
+    "measured": 1
+   }
+  },
+  {
+   "id": 47,
+   "name": "Silver Samurai",
+   "slug": "silver_samurai",
+   "airDash": null,
+   "reversal": "Hyakuretsutou (L)",
+   "gaps": [],
+   "asAttacker": {
+    "data": 66,
+    "inferred": 16,
+    "rule": 12,
+    "measured": 2
+   },
+   "asDefender": {
+    "data": 80,
+    "inferred": 22,
+    "rule": 14,
+    "measured": 4
+   }
+  },
+  {
+   "id": 48,
+   "name": "Omega Red",
+   "slug": "omega_red",
+   "airDash": "fwd",
+   "reversal": "Omega Strike (L)",
+   "gaps": [
+    "cr.HK: its attack is an effect's (a projectile), placed as the effect run has it"
+   ],
+   "asAttacker": {
+    "data": 73,
+    "inferred": 11,
+    "rule": 12
+   },
+   "asDefender": {
+    "data": 88,
+    "inferred": 28,
+    "rule": 14,
+    "measured": 2
+   }
+  },
+  {
+   "id": 49,
+   "name": "Spiral",
+   "slug": "spiral",
+   "airDash": null,
+   "reversal": null,
+   "gaps": [
+    "no normal knocks down: the tests knock down with the launcher, his air recovery held off",
+    "no ground special or hyper starts with frames free of hurt boxes"
+   ],
+   "asAttacker": {
+    "data": 71,
+    "inferred": 24,
+    "rule": 12,
+    "measured": 1
+   },
+   "asDefender": {
+    "data": 64,
+    "inferred": 19,
+    "rule": 12,
+    "measured": 1
+   }
+  },
+  {
+   "id": 50,
+   "name": "Colossus",
+   "slug": "colossus",
+   "airDash": null,
+   "reversal": null,
+   "gaps": [
+    "no ground special or hyper starts with frames free of hurt boxes"
+   ],
+   "asAttacker": {
+    "data": 71,
+    "inferred": 13,
+    "rule": 12
+   },
+   "asDefender": {
+    "data": 81,
+    "inferred": 37,
+    "rule": 14
+   }
+  },
+  {
+   "id": 51,
+   "name": "Iron Man",
+   "slug": "iron_man",
+   "airDash": "8way",
+   "reversal": null,
+   "gaps": [
+    "cr.MK: its attack is an effect's (a projectile), placed as the effect run has it",
+    "cr.HP: its attack is an effect's (a projectile), placed as the effect run has it",
+    "no ground special or hyper starts with frames free of hurt boxes",
+    "s.HP: its attack is an effect's (a projectile), placed as the effect run has it",
+    "cr.HP: its attack is an effect's (a projectile), placed as the effect run has it",
+    "s.HP: its attack is an effect's (a projectile), placed as the effect run has it"
+   ],
+   "asAttacker": {
+    "data": 77,
+    "inferred": 29,
+    "rule": 14
+   },
+   "asDefender": {
+    "data": 81,
+    "inferred": 37,
+    "rule": 14
+   }
+  },
+  {
+   "id": 52,
+   "name": "Sentinel",
+   "slug": "sentinel",
+   "airDash": null,
+   "reversal": null,
+   "gaps": [
+    "cr.HP: its attack is an effect's (a projectile), placed as the effect run has it",
+    "no ground special or hyper starts with frames free of hurt boxes",
+    "s.HP: its attack is an effect's (a projectile), placed as the effect run has it",
+    "cr.HP: its attack is an effect's (a projectile), placed as the effect run has it",
+    "s.HP: its attack is an effect's (a projectile), placed as the effect run has it"
+   ],
+   "asAttacker": {
+    "data": 55,
+    "inferred": 24,
+    "rule": 10,
+    "measured": 7
+   },
+   "asDefender": {
+    "rule": 39,
+    "inferred": 32,
+    "data": 36,
+    "measured": 1
+   }
+  },
+  {
+   "id": 53,
+   "name": "Blackheart",
+   "slug": "blackheart",
+   "airDash": "8way",
+   "reversal": null,
+   "gaps": [
+    "cr.HK: its attack is an effect's (a projectile), placed as the effect run has it",
+    "cr.MP: its attack is an effect's (a projectile), placed as the effect run has it",
+    "no normal knocks down: the tests knock down with the launcher, his air recovery held off",
+    "no ground special or hyper starts with frames free of hurt boxes",
+    "j.HK: no attack box on the body (a projectile or effect), not modelled"
+   ],
+   "asAttacker": {
+    "data": 81,
+    "inferred": 19,
+    "rule": 12,
+    "measured": 8
+   },
+   "asDefender": {
+    "data": 63,
+    "inferred": 21,
+    "rule": 12
+   }
+  },
+  {
+   "id": 54,
+   "name": "Thanos",
+   "slug": "thanos",
+   "airDash": null,
+   "reversal": null,
+   "gaps": [
+    "no ground special or hyper starts with frames free of hurt boxes"
+   ],
+   "asAttacker": {
+    "data": 69,
+    "inferred": 27,
+    "rule": 12
+   },
+   "asDefender": {
+    "data": 74,
+    "inferred": 44,
+    "rule": 14
+   }
+  },
+  {
+   "id": 55,
+   "name": "Jin",
+   "slug": "jin",
+   "airDash": null,
+   "reversal": null,
+   "gaps": [
+    "no ground special or hyper starts with frames free of hurt boxes"
+   ],
+   "asAttacker": {
+    "data": 51,
+    "inferred": 22,
+    "rule": 9,
+    "measured": 2
+   },
+   "asDefender": {
+    "data": 80,
+    "inferred": 38,
+    "rule": 14
+   }
+  },
+  {
+   "id": 56,
+   "name": "Captain Commando",
+   "slug": "captain_commando",
+   "airDash": null,
+   "reversal": null,
+   "gaps": [
+    "no ground special or hyper starts with frames free of hurt boxes"
+   ],
+   "asAttacker": {
+    "data": 70,
+    "inferred": 14,
+    "rule": 12
+   },
+   "asDefender": {
+    "data": 80,
+    "inferred": 38,
+    "rule": 14
+   }
+  },
+  {
+   "id": 57,
+   "name": "Bone Wolverine",
+   "slug": "bone_wolverine",
+   "airDash": null,
+   "reversal": "Tornado Claw (L)",
+   "gaps": [],
+   "asAttacker": {
+    "data": 69,
+    "inferred": 27,
+    "rule": 12
+   },
+   "asDefender": {
+    "data": 61,
+    "inferred": 12,
+    "rule": 11
+   }
+  },
+  {
+   "id": 58,
+   "name": "Servbot",
+   "slug": "servbot",
+   "airDash": null,
+   "reversal": null,
+   "gaps": [
+    "no ground special or hyper starts with frames free of hurt boxes"
+   ],
+   "asAttacker": {
+    "data": 72,
+    "inferred": 23,
+    "rule": 12,
+    "measured": 1
+   },
+   "asDefender": {
+    "data": 49,
+    "inferred": 12,
+    "rule": 10,
+    "measured": 1
+   }
+  }
+ ],
+ "totals": {
+  "asAttacker": {
+   "data": 4030,
+   "inferred": 995,
+   "rule": 666,
+   "measured": 45
+  },
+  "asDefender": {
+   "data": 4137,
+   "inferred": 1520,
+   "rule": 811,
+   "measured": 24
+  }
+ },
+ "magnetoVsRyu": {
+  "cells": 132,
+  "differ": [
+   "roll vs meaty: explorer M hitR@1 \"No roll: the meaty hits\"; here N none@- \"After a sweep he rolls as he lands: no setup is ready\" [data]",
+   "roll vs shk: explorer M hitR@1 \"No roll: the meaty hits\"; here N none@- \"After a sweep he rolls as he lands: no setup is ready\" [data]",
+   "roll vs slp: explorer M hitR@1 \"No roll: the meaty hits\"; here N none@- \"After a sweep he rolls as he lands: no setup is ready\" [data]",
+   "roll vs tjf: explorer M hitR@1 \"No roll: the meaty hits\"; here N none@- \"After a sweep he rolls as he lands: no setup is ready\" [data]",
+   "roll vs tjx: explorer M hitR@1 \"No roll: the meaty hits\"; here N none@- \"After a sweep he rolls as he lands: no setup is ready\" [data]",
+   "roll vs thr4: explorer M thrR@4 \"No roll: thrown on frame 4\"; here N none@- \"After a sweep he rolls as he lands: no setup is ready\" [data]",
+   "roll vs psy: explorer M hitR@2 \"No roll: the blade hits\"; here N none@- \"After a sweep he rolls as he lands: no setup is ready\" [data]",
+   "roll vs dashpsy: explorer M hitR@2 \"No roll: the blade hits\"; here N none@- \"After a sweep he rolls as he lands: no setup is ready\" [data]",
+   "roll vs late: explorer M hitR@6 \"No roll: the late low hits\"; here N none@- \"After a sweep he rolls as he lands: no setup is ready\" [data]",
+   "roll vs thr1: explorer M hitR@6 \"No roll: the s.HP hits\"; here N none@- \"After a sweep he rolls as he lands: no setup is ready\" [data]"
+  ],
+  "timing": [
+   "mash vs slp: explorer R hitM@4 \"Under the s.LP, the jab hits\"; here R hitM@5 \"Under the s.LP, the jab hits\" [data]",
+   "mash vs late: explorer R hitM@4 \"The jab hits first\"; here R hitM@5 \"The jab hits first\" [data]",
+   "mash vs thr1: explorer R hitM@4 \"The jab beats the s.HP\"; here R hitM@5 \"The jab hits first\" [data]"
+  ]
+ }
+}

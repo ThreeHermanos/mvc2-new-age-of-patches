@@ -1,0 +1,5432 @@
+{
+ "note": "Measured by the wake-up tests; written by tests/autotest/wakeup_results.py.",
+ "cells": [
+  {
+   "attacker": "shuma_gorath",
+   "assist": "psylocke",
+   "defender": "ryu",
+   "a": "bait",
+   "d": "cg",
+   "tr": false,
+   "explorer": {
+    "side": "N",
+    "short": "—",
+    "title": "Nothing happens",
+    "ev": {
+     "k": "none"
+    }
+   },
+   "events": [],
+   "damage": {
+    "ryu": 0,
+    "shuma_gorath": 0,
+    "psylocke": 0
+   },
+   "adv": null,
+   "free": null,
+   "consequence": null,
+   "knockdown": "launcher (untouched, no tech)",
+   "pass": true,
+   "on_frame": null,
+   "test": "att shuma_gorath: cg vs bait",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "shuma_gorath",
+   "assist": "psylocke",
+   "defender": "ryu",
+   "a": "ioh",
+   "d": "cg",
+   "tr": false,
+   "explorer": {
+    "side": "M",
+    "short": "hit",
+    "title": "The overhead hits a crouching guard",
+    "ev": {
+     "k": "hitR",
+     "at": 1,
+     "how": "cr",
+     "by": "att",
+     "why": "measured: ryu is free 13 frames first after the last contact (frame 1: ryu free on 19, shuma_gorath on 32)"
+    }
+   },
+   "events": [
+    [
+     1,
+     "def_dmg"
+    ],
+    [
+     1,
+     "def_hit"
+    ],
+    [
+     1,
+     "def_stun"
+    ],
+    [
+     12,
+     "def_airborne"
+    ]
+   ],
+   "damage": {
+    "ryu": 13,
+    "shuma_gorath": 0,
+    "psylocke": 0
+   },
+   "adv": -13,
+   "free": {
+    "last_contact": 1,
+    "defender": 19,
+    "attacker": 32,
+    "ryu": 19,
+    "shuma_gorath": 32
+   },
+   "consequence": null,
+   "knockdown": "launcher (untouched, no tech)",
+   "pass": true,
+   "on_frame": true,
+   "test": "att shuma_gorath: cg vs ioh",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "shuma_gorath",
+   "assist": "psylocke",
+   "defender": "ryu",
+   "a": "late",
+   "d": "cg",
+   "tr": false,
+   "explorer": {
+    "side": "N",
+    "short": "block",
+    "title": "Blocked crouching: Shuma-Gorath +4",
+    "ev": {
+     "k": "blk",
+     "at": 7,
+     "from": 5,
+     "crouch": true,
+     "by": "att",
+     "why": "measured: shuma_gorath is free 3 frames first after the last contact (frame 7: ryu free on 28, shuma_gorath on 25)"
+    }
+   },
+   "events": [
+    [
+     7,
+     "def_block"
+    ]
+   ],
+   "damage": {
+    "ryu": 0,
+    "shuma_gorath": 0,
+    "psylocke": 0
+   },
+   "adv": 3,
+   "free": {
+    "last_contact": 7,
+    "defender": 28,
+    "attacker": 25,
+    "ryu": 28,
+    "shuma_gorath": 25
+   },
+   "consequence": null,
+   "knockdown": "launcher (untouched, no tech)",
+   "pass": true,
+   "on_frame": true,
+   "test": "att shuma_gorath: cg vs late",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "shuma_gorath",
+   "assist": "psylocke",
+   "defender": "ryu",
+   "a": "meaty",
+   "d": "cg",
+   "tr": false,
+   "explorer": {
+    "side": "N",
+    "short": "block",
+    "title": "Blocked crouching: Shuma-Gorath +4",
+    "ev": {
+     "k": "blk",
+     "at": 1,
+     "from": 1,
+     "crouch": true,
+     "by": "att",
+     "why": "measured: shuma_gorath is free 3 frames first after the last contact (frame 1: ryu free on 22, shuma_gorath on 19)"
+    }
+   },
+   "events": [
+    [
+     1,
+     "def_block"
+    ]
+   ],
+   "damage": {
+    "ryu": 0,
+    "shuma_gorath": 0,
+    "psylocke": 0
+   },
+   "adv": 3,
+   "free": {
+    "last_contact": 1,
+    "defender": 22,
+    "attacker": 19,
+    "ryu": 22,
+    "shuma_gorath": 19
+   },
+   "consequence": null,
+   "knockdown": "launcher (untouched, no tech)",
+   "pass": true,
+   "on_frame": true,
+   "test": "att shuma_gorath: cg vs meaty",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "shuma_gorath",
+   "assist": "psylocke",
+   "defender": "ryu",
+   "a": "psy",
+   "d": "cg",
+   "tr": false,
+   "explorer": {
+    "side": "N",
+    "short": "block",
+    "title": "Blocks the assist",
+    "ev": {
+     "k": "blk",
+     "at": 2,
+     "from": 2,
+     "crouch": true,
+     "by": "psy",
+     "why": "Shuma-Gorath is ahead, but Ryu is crouch-guarding: his lows are blocked and no overhead of his is fast enough (measured with Magneto against Ryu)."
+    }
+   },
+   "events": [
+    [
+     2,
+     "def_block"
+    ],
+    [
+     2,
+     "def_dmg"
+    ]
+   ],
+   "damage": {
+    "ryu": 1,
+    "shuma_gorath": 0,
+    "psylocke": 0
+   },
+   "adv": 21,
+   "free": {
+    "last_contact": 2,
+    "defender": 24,
+    "attacker": 3,
+    "ryu": 24,
+    "shuma_gorath": 3
+   },
+   "consequence": null,
+   "knockdown": "launcher (untouched, no tech)",
+   "pass": true,
+   "on_frame": true,
+   "test": "att shuma_gorath: cg vs psy",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "shuma_gorath",
+   "assist": "psylocke",
+   "defender": "ryu",
+   "a": "shk",
+   "d": "cg",
+   "tr": false,
+   "explorer": {
+    "side": "N",
+    "short": "block",
+    "title": "Blocked crouching, on frame 5",
+    "ev": {
+     "k": "blk",
+     "at": 5,
+     "from": 5,
+     "crouch": true,
+     "by": "att",
+     "why": "Ryu is ahead, but Shuma-Gorath is about 217–255 units away: nothing of Ryu's reaches him before he is free, and a walk-up throw comes long after (measured with Magneto against Ryu)."
+    }
+   },
+   "events": [
+    [
+     5,
+     "def_block"
+    ]
+   ],
+   "damage": {
+    "ryu": 0,
+    "shuma_gorath": 0,
+    "psylocke": 0
+   },
+   "adv": null,
+   "free": {
+    "last_contact": 5,
+    "defender": 51,
+    "attacker": null,
+    "ryu": 51,
+    "shuma_gorath": null
+   },
+   "consequence": null,
+   "knockdown": "launcher (untouched, no tech)",
+   "pass": true,
+   "on_frame": true,
+   "test": "att shuma_gorath: cg vs shk",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "shuma_gorath",
+   "assist": "psylocke",
+   "defender": "ryu",
+   "a": "slp",
+   "d": "cg",
+   "tr": false,
+   "explorer": {
+    "side": "N",
+    "short": "block",
+    "title": "Blocked crouching: Shuma-Gorath +1",
+    "ev": {
+     "k": "blk",
+     "at": 1,
+     "from": 1,
+     "crouch": true,
+     "by": "att"
+    }
+   },
+   "events": [
+    [
+     1,
+     "def_block"
+    ]
+   ],
+   "damage": {
+    "ryu": 0,
+    "shuma_gorath": 0,
+    "psylocke": 0
+   },
+   "adv": 0,
+   "free": {
+    "last_contact": 1,
+    "defender": 22,
+    "attacker": 22,
+    "ryu": 22,
+    "shuma_gorath": 22
+   },
+   "consequence": null,
+   "knockdown": "launcher (untouched, no tech)",
+   "pass": true,
+   "on_frame": true,
+   "test": "att shuma_gorath: cg vs slp",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "shuma_gorath",
+   "assist": "psylocke",
+   "defender": "ryu",
+   "a": "thr1",
+   "d": "cg",
+   "tr": false,
+   "explorer": {
+    "side": "N",
+    "short": "block",
+    "title": "No throw yet: s.HP is blocked",
+    "ev": {
+     "k": "blk",
+     "at": 13,
+     "from": 2,
+     "crouch": true,
+     "by": "att",
+     "why": "Ryu is ahead, but Shuma-Gorath is about 217–255 units away: nothing of Ryu's reaches him before he is free, and a walk-up throw comes long after (measured with Magneto against Ryu)."
+    }
+   },
+   "events": [
+    [
+     13,
+     "def_block"
+    ]
+   ],
+   "damage": {
+    "ryu": 0,
+    "shuma_gorath": 0,
+    "psylocke": 0
+   },
+   "adv": -5,
+   "free": {
+    "last_contact": 13,
+    "defender": 41,
+    "attacker": 46,
+    "ryu": 41,
+    "shuma_gorath": 46
+   },
+   "consequence": null,
+   "knockdown": "launcher (untouched, no tech)",
+   "pass": true,
+   "on_frame": true,
+   "test": "att shuma_gorath: cg vs thr1",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "shuma_gorath",
+   "assist": "psylocke",
+   "defender": "ryu",
+   "a": "thr4",
+   "d": "cg",
+   "tr": false,
+   "explorer": {
+    "side": "M",
+    "short": "thrown",
+    "title": "Thrown on frame 4",
+    "ev": {
+     "k": "thrR",
+     "at": 4
+    }
+   },
+   "events": [
+    [
+     4,
+     "def_thrown"
+    ],
+    [
+     43,
+     "def_dmg"
+    ],
+    [
+     43,
+     "def_hit"
+    ]
+   ],
+   "damage": {
+    "ryu": 16,
+    "shuma_gorath": 0,
+    "psylocke": 0
+   },
+   "adv": 18,
+   "free": {
+    "last_contact": 43,
+    "defender": 113,
+    "attacker": 95,
+    "ryu": 113,
+    "shuma_gorath": 95
+   },
+   "consequence": null,
+   "knockdown": "launcher (untouched, no tech)",
+   "pass": true,
+   "on_frame": true,
+   "test": "att shuma_gorath: cg vs thr4",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "shuma_gorath",
+   "assist": "psylocke",
+   "defender": "ryu",
+   "a": "bait",
+   "d": "fj",
+   "tr": false,
+   "explorer": {
+    "side": "N",
+    "short": "—",
+    "title": "Ryu jumps in on Shuma-Gorath",
+    "ev": {
+     "k": "esc"
+    }
+   },
+   "events": [
+    [
+     4,
+     "def_airborne"
+    ]
+   ],
+   "damage": {
+    "ryu": 0,
+    "shuma_gorath": 0,
+    "psylocke": 0
+   },
+   "adv": null,
+   "free": null,
+   "consequence": null,
+   "knockdown": "launcher (untouched, no tech)",
+   "pass": true,
+   "on_frame": null,
+   "test": "att shuma_gorath: fj vs bait",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "shuma_gorath",
+   "assist": "psylocke",
+   "defender": "ryu",
+   "a": "ioh",
+   "d": "fj",
+   "tr": false,
+   "explorer": {
+    "side": "M",
+    "short": "hit",
+    "title": "The air attack hits the jump start",
+    "ev": {
+     "k": "hitR",
+     "at": 1,
+     "how": "hi",
+     "by": "att",
+     "why": "measured: ryu is free 13 frames first after the last contact (frame 1: ryu free on 19, shuma_gorath on 32)"
+    }
+   },
+   "events": [
+    [
+     1,
+     "def_dmg"
+    ],
+    [
+     1,
+     "def_hit"
+    ],
+    [
+     1,
+     "def_stun"
+    ],
+    [
+     12,
+     "def_airborne"
+    ]
+   ],
+   "damage": {
+    "ryu": 13,
+    "shuma_gorath": 0,
+    "psylocke": 0
+   },
+   "adv": -13,
+   "free": {
+    "last_contact": 1,
+    "defender": 19,
+    "attacker": 32,
+    "ryu": 19,
+    "shuma_gorath": 32
+   },
+   "consequence": null,
+   "knockdown": "launcher (untouched, no tech)",
+   "pass": true,
+   "on_frame": true,
+   "test": "att shuma_gorath: fj vs ioh",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "shuma_gorath",
+   "assist": "psylocke",
+   "defender": "ryu",
+   "a": "late",
+   "d": "fj",
+   "tr": false,
+   "explorer": {
+    "side": "N",
+    "short": "escapes",
+    "title": "The cr.LK passes under the jump",
+    "ev": {
+     "k": "esc"
+    }
+   },
+   "events": [
+    [
+     4,
+     "def_airborne"
+    ]
+   ],
+   "damage": {
+    "ryu": 0,
+    "shuma_gorath": 0,
+    "psylocke": 0
+   },
+   "adv": null,
+   "free": null,
+   "consequence": null,
+   "knockdown": "launcher (untouched, no tech)",
+   "pass": true,
+   "on_frame": null,
+   "test": "att shuma_gorath: fj vs late",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "shuma_gorath",
+   "assist": "psylocke",
+   "defender": "ryu",
+   "a": "meaty",
+   "d": "fj",
+   "tr": false,
+   "explorer": {
+    "side": "N",
+    "short": "escapes",
+    "title": "The cr.LK passes under the jump",
+    "ev": {
+     "k": "esc"
+    }
+   },
+   "events": [
+    [
+     4,
+     "def_airborne"
+    ]
+   ],
+   "damage": {
+    "ryu": 0,
+    "shuma_gorath": 0,
+    "psylocke": 0
+   },
+   "adv": null,
+   "free": null,
+   "consequence": null,
+   "knockdown": "launcher (untouched, no tech)",
+   "pass": true,
+   "on_frame": null,
+   "test": "att shuma_gorath: fj vs meaty",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "shuma_gorath",
+   "assist": "psylocke",
+   "defender": "ryu",
+   "a": "psy",
+   "d": "fj",
+   "tr": false,
+   "explorer": {
+    "side": "M",
+    "short": "hit",
+    "title": "The blade hits the jump start",
+    "ev": {
+     "k": "hitR",
+     "at": 2,
+     "how": "hi",
+     "by": "psy"
+    }
+   },
+   "events": [
+    [
+     2,
+     "def_dmg"
+    ],
+    [
+     2,
+     "def_hit"
+    ],
+    [
+     2,
+     "def_stun"
+    ]
+   ],
+   "damage": {
+    "ryu": 14,
+    "shuma_gorath": 0,
+    "psylocke": 0
+   },
+   "adv": null,
+   "free": {
+    "last_contact": 9,
+    "defender": null,
+    "attacker": 10,
+    "ryu": null,
+    "shuma_gorath": 10
+   },
+   "consequence": null,
+   "knockdown": "launcher (untouched, no tech)",
+   "pass": true,
+   "on_frame": true,
+   "test": "att shuma_gorath: fj vs psy",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "shuma_gorath",
+   "assist": "psylocke",
+   "defender": "ryu",
+   "a": "shk",
+   "d": "fj",
+   "tr": false,
+   "explorer": {
+    "side": "M",
+    "short": "hit",
+    "title": "The s.HK catches the jump start",
+    "ev": {
+     "k": "hitR",
+     "at": 1,
+     "how": "hi",
+     "by": "att"
+    }
+   },
+   "events": [
+    [
+     1,
+     "def_dmg"
+    ],
+    [
+     1,
+     "def_hit"
+    ],
+    [
+     1,
+     "def_stun"
+    ],
+    [
+     58,
+     "def_airborne"
+    ]
+   ],
+   "damage": {
+    "ryu": 15,
+    "shuma_gorath": 0,
+    "psylocke": 0
+   },
+   "adv": null,
+   "free": {
+    "last_contact": 32,
+    "defender": 67,
+    "attacker": null,
+    "ryu": 67,
+    "shuma_gorath": null
+   },
+   "consequence": null,
+   "knockdown": "launcher (untouched, no tech)",
+   "pass": true,
+   "on_frame": true,
+   "test": "att shuma_gorath: fj vs shk",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "shuma_gorath",
+   "assist": "psylocke",
+   "defender": "ryu",
+   "a": "slp",
+   "d": "fj",
+   "tr": false,
+   "explorer": {
+    "side": "M",
+    "short": "hit",
+    "title": "The s.LP catches the jump start",
+    "ev": {
+     "k": "hitR",
+     "at": 1,
+     "how": "hi",
+     "by": "att"
+    }
+   },
+   "events": [
+    [
+     1,
+     "def_dmg"
+    ],
+    [
+     1,
+     "def_hit"
+    ],
+    [
+     1,
+     "def_stun"
+    ],
+    [
+     26,
+     "def_airborne"
+    ]
+   ],
+   "damage": {
+    "ryu": 4,
+    "shuma_gorath": 0,
+    "psylocke": 0
+   },
+   "adv": 4,
+   "free": {
+    "last_contact": 1,
+    "defender": 26,
+    "attacker": 22,
+    "ryu": 26,
+    "shuma_gorath": 22
+   },
+   "consequence": null,
+   "knockdown": "launcher (untouched, no tech)",
+   "pass": true,
+   "on_frame": true,
+   "test": "att shuma_gorath: fj vs slp",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "shuma_gorath",
+   "assist": "psylocke",
+   "defender": "ryu",
+   "a": "thr1",
+   "d": "fj",
+   "tr": false,
+   "explorer": {
+    "side": "N",
+    "short": "escapes",
+    "title": "s.HP misses the jump",
+    "ev": {
+     "k": "esc"
+    }
+   },
+   "events": [
+    [
+     4,
+     "def_airborne"
+    ]
+   ],
+   "damage": {
+    "ryu": 0,
+    "shuma_gorath": 0,
+    "psylocke": 0
+   },
+   "adv": null,
+   "free": null,
+   "consequence": null,
+   "knockdown": "launcher (untouched, no tech)",
+   "pass": true,
+   "on_frame": null,
+   "test": "att shuma_gorath: fj vs thr1",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "shuma_gorath",
+   "assist": "psylocke",
+   "defender": "ryu",
+   "a": "thr4",
+   "d": "fj",
+   "tr": false,
+   "explorer": {
+    "side": "N",
+    "short": "escapes",
+    "title": "Jumps clear of the throw and the s.HP",
+    "ev": {
+     "k": "esc"
+    }
+   },
+   "events": [
+    [
+     4,
+     "def_airborne"
+    ]
+   ],
+   "damage": {
+    "ryu": 0,
+    "shuma_gorath": 0,
+    "psylocke": 0
+   },
+   "adv": null,
+   "free": null,
+   "consequence": null,
+   "knockdown": "launcher (untouched, no tech)",
+   "pass": true,
+   "on_frame": null,
+   "test": "att shuma_gorath: fj vs thr4",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "shuma_gorath",
+   "assist": "psylocke",
+   "defender": "ryu",
+   "a": "bait",
+   "d": "mash",
+   "tr": false,
+   "explorer": {
+    "side": "M",
+    "short": "hit",
+    "title": "The jabs are blocked; Shuma-Gorath punishes the crouching jabber",
+    "ev": {
+     "k": "punish",
+     "at": 30,
+     "blocked": 5,
+     "why": "measured damage in the cell (to frame None): ryu 11, shuma_gorath and psylocke 0; measured: shuma_gorath is free first, but can't use it: tried cr.LK, cr.LK (walked in), s.LP, s.LP (walked in), cr.LP, cr.LP (walked in), s.HP, s.HP (walked in), s.HK, s.HK (walked in), cr.HP, cr.HP (walked in) from frame 9, due by frame None: None"
+    }
+   },
+   "events": [
+    [
+     2,
+     "def_attacks"
+    ],
+    [
+     5,
+     "att_block"
+    ],
+    [
+     28,
+     "def_hit"
+    ],
+    [
+     28,
+     "def_stun"
+    ]
+   ],
+   "damage": {
+    "ryu": 11,
+    "shuma_gorath": 0,
+    "psylocke": 0
+   },
+   "adv": null,
+   "free": {
+    "last_contact": 59,
+    "defender": null,
+    "attacker": null,
+    "ryu": null,
+    "shuma_gorath": null
+   },
+   "adv_first": null,
+   "free_first": {
+    "last_contact": 5,
+    "defender": null,
+    "attacker": 26,
+    "hit_by_follow_up": 28,
+    "ryu": null,
+    "shuma_gorath": 26
+   },
+   "adv_first_after": "the first exchange",
+   "adv_after": "the follow-up",
+   "adv_first_why": "the follow-up hit on frame 28, before ryu was free",
+   "consequence": {
+    "gainer": "shuma_gorath",
+    "from": 9,
+    "hit": 28,
+    "damage": 0,
+    "move": "s.LP",
+    "probe": true,
+    "why_not": null,
+    "tried": [
+     "cr.LK",
+     "cr.LK (walked in)",
+     "s.LP",
+     "s.LP (walked in)",
+     "cr.LP",
+     "cr.LP (walked in)",
+     "s.HP",
+     "s.HP (walked in)",
+     "s.HK",
+     "s.HK (walked in)",
+     "cr.HP",
+     "cr.HP (walked in)"
+    ],
+    "by": null
+   },
+   "knockdown": "launcher (untouched, no tech)",
+   "pass": true,
+   "on_frame": null,
+   "test": "att shuma_gorath: mash vs bait",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "shuma_gorath",
+   "assist": "psylocke",
+   "defender": "ryu",
+   "a": "ioh",
+   "d": "mash",
+   "tr": false,
+   "explorer": {
+    "side": "M",
+    "short": "hit",
+    "title": "The jump-in is active first",
+    "ev": {
+     "k": "hitR",
+     "at": 1,
+     "how": "cr",
+     "by": "att",
+     "why": "measured: ryu is free 6 frames first after the last contact (frame 1: ryu free on 26, shuma_gorath on 32)"
+    }
+   },
+   "events": [
+    [
+     1,
+     "def_dmg"
+    ],
+    [
+     1,
+     "def_hit"
+    ],
+    [
+     1,
+     "def_stun"
+    ],
+    [
+     12,
+     "def_airborne"
+    ],
+    [
+     14,
+     "def_attacks"
+    ]
+   ],
+   "damage": {
+    "ryu": 13,
+    "shuma_gorath": 0,
+    "psylocke": 0
+   },
+   "adv": -6,
+   "free": {
+    "last_contact": 1,
+    "defender": 26,
+    "attacker": 32,
+    "ryu": 26,
+    "shuma_gorath": 32
+   },
+   "consequence": null,
+   "knockdown": "launcher (untouched, no tech)",
+   "pass": true,
+   "on_frame": true,
+   "test": "att shuma_gorath: mash vs ioh",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "shuma_gorath",
+   "assist": "psylocke",
+   "defender": "ryu",
+   "a": "late",
+   "d": "mash",
+   "tr": false,
+   "explorer": {
+    "side": "R",
+    "short": "jab",
+    "title": "The jab hits first",
+    "ev": {
+     "k": "hitM",
+     "at": 5,
+     "by": "jab"
+    }
+   },
+   "events": [
+    [
+     2,
+     "def_attacks"
+    ],
+    [
+     5,
+     "att_hit"
+    ]
+   ],
+   "damage": {
+    "ryu": 0,
+    "shuma_gorath": 11,
+    "psylocke": 0
+   },
+   "adv": -5,
+   "free": {
+    "last_contact": 22,
+    "defender": 47,
+    "attacker": 52,
+    "ryu": 47,
+    "shuma_gorath": 52
+   },
+   "consequence": null,
+   "knockdown": "launcher (untouched, no tech)",
+   "pass": true,
+   "on_frame": true,
+   "test": "att shuma_gorath: mash vs late",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "shuma_gorath",
+   "assist": "psylocke",
+   "defender": "ryu",
+   "a": "meaty",
+   "d": "mash",
+   "tr": false,
+   "explorer": {
+    "side": "M",
+    "short": "hit",
+    "title": "The attack is active first",
+    "ev": {
+     "k": "hitR",
+     "at": 1,
+     "how": "cr",
+     "by": "att"
+    }
+   },
+   "events": [
+    [
+     1,
+     "def_dmg"
+    ],
+    [
+     1,
+     "def_hit"
+    ],
+    [
+     1,
+     "def_stun"
+    ]
+   ],
+   "events_after": [
+    [
+     24,
+     "def_attacks"
+    ],
+    [
+     27,
+     "att_block"
+    ]
+   ],
+   "damage": {
+    "ryu": 4,
+    "shuma_gorath": 0,
+    "psylocke": 0
+   },
+   "adv": 4,
+   "free": {
+    "last_contact": 1,
+    "defender": 23,
+    "attacker": 19,
+    "ryu": 23,
+    "shuma_gorath": 19
+   },
+   "consequence": null,
+   "knockdown": "launcher (untouched, no tech)",
+   "pass": true,
+   "on_frame": true,
+   "test": "att shuma_gorath: mash vs meaty",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "shuma_gorath",
+   "assist": "psylocke",
+   "defender": "ryu",
+   "a": "psy",
+   "d": "mash",
+   "tr": false,
+   "explorer": {
+    "side": "M",
+    "short": "hit",
+    "title": "The blade is active first",
+    "ev": {
+     "k": "hitR",
+     "at": 2,
+     "how": "cr",
+     "by": "psy"
+    }
+   },
+   "events": [
+    [
+     2,
+     "def_dmg"
+    ],
+    [
+     2,
+     "def_hit"
+    ],
+    [
+     2,
+     "def_stun"
+    ]
+   ],
+   "damage": {
+    "ryu": 14,
+    "shuma_gorath": 0,
+    "psylocke": 0
+   },
+   "adv": null,
+   "free": {
+    "last_contact": 9,
+    "defender": null,
+    "attacker": 10,
+    "ryu": null,
+    "shuma_gorath": 10
+   },
+   "consequence": null,
+   "knockdown": "launcher (untouched, no tech)",
+   "pass": true,
+   "on_frame": true,
+   "test": "att shuma_gorath: mash vs psy",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "shuma_gorath",
+   "assist": "psylocke",
+   "defender": "ryu",
+   "a": "shk",
+   "d": "mash",
+   "tr": false,
+   "explorer": {
+    "side": "N",
+    "short": "trade",
+    "title": "The jab and the s.HK's second box trade",
+    "ev": {
+     "k": "trade",
+     "at": 5,
+     "then": 5,
+     "why": "measured: shuma_gorath is free 12 frames first after the last contact (frame 5: ryu free on 39, shuma_gorath on 27); measured damage: ryu 4, shuma_gorath 4, psylocke 0"
+    }
+   },
+   "events": [
+    [
+     2,
+     "def_attacks"
+    ],
+    [
+     5,
+     "att_hit"
+    ],
+    [
+     5,
+     "def_dmg"
+    ],
+    [
+     5,
+     "def_hit"
+    ],
+    [
+     5,
+     "def_stun"
+    ],
+    [
+     30,
+     "def_airborne"
+    ]
+   ],
+   "damage": {
+    "ryu": 4,
+    "shuma_gorath": 4,
+    "psylocke": 0
+   },
+   "adv": 12,
+   "free": {
+    "last_contact": 5,
+    "defender": 39,
+    "attacker": 27,
+    "ryu": 39,
+    "shuma_gorath": 27
+   },
+   "consequence": null,
+   "knockdown": "launcher (untouched, no tech)",
+   "pass": true,
+   "on_frame": true,
+   "test": "att shuma_gorath: mash vs shk",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "shuma_gorath",
+   "assist": "psylocke",
+   "defender": "ryu",
+   "a": "slp",
+   "d": "mash",
+   "tr": false,
+   "explorer": {
+    "side": "M",
+    "short": "hit",
+    "title": "The attack is active first",
+    "ev": {
+     "k": "hitR",
+     "at": 1,
+     "how": "cr",
+     "by": "att"
+    }
+   },
+   "events": [
+    [
+     1,
+     "def_dmg"
+    ],
+    [
+     1,
+     "def_hit"
+    ],
+    [
+     1,
+     "def_stun"
+    ]
+   ],
+   "events_after": [
+    [
+     24,
+     "def_attacks"
+    ],
+    [
+     27,
+     "att_block"
+    ]
+   ],
+   "damage": {
+    "ryu": 4,
+    "shuma_gorath": 0,
+    "psylocke": 0
+   },
+   "adv": 1,
+   "free": {
+    "last_contact": 1,
+    "defender": 23,
+    "attacker": 22,
+    "ryu": 23,
+    "shuma_gorath": 22
+   },
+   "consequence": null,
+   "knockdown": "launcher (untouched, no tech)",
+   "pass": true,
+   "on_frame": true,
+   "test": "att shuma_gorath: mash vs slp",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "shuma_gorath",
+   "assist": "psylocke",
+   "defender": "ryu",
+   "a": "thr1",
+   "d": "mash",
+   "tr": false,
+   "explorer": {
+    "side": "R",
+    "short": "jab",
+    "title": "The jab hits first",
+    "ev": {
+     "k": "hitM",
+     "at": 5,
+     "by": "jab"
+    }
+   },
+   "events": [
+    [
+     2,
+     "def_attacks"
+    ],
+    [
+     5,
+     "att_hit"
+    ]
+   ],
+   "damage": {
+    "ryu": 0,
+    "shuma_gorath": 11,
+    "psylocke": 0
+   },
+   "adv": -5,
+   "free": {
+    "last_contact": 22,
+    "defender": 47,
+    "attacker": 52,
+    "ryu": 47,
+    "shuma_gorath": 52
+   },
+   "consequence": null,
+   "knockdown": "launcher (untouched, no tech)",
+   "pass": true,
+   "on_frame": true,
+   "test": "att shuma_gorath: mash vs thr1",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "shuma_gorath",
+   "assist": "psylocke",
+   "defender": "ryu",
+   "a": "thr4",
+   "d": "mash",
+   "tr": false,
+   "explorer": {
+    "side": "M",
+    "short": "thrown",
+    "title": "Thrown as the jab comes out",
+    "ev": {
+     "k": "thrR",
+     "at": 4
+    }
+   },
+   "events": [
+    [
+     2,
+     "def_attacks"
+    ],
+    [
+     4,
+     "def_thrown"
+    ],
+    [
+     43,
+     "def_dmg"
+    ],
+    [
+     43,
+     "def_hit"
+    ]
+   ],
+   "damage": {
+    "ryu": 16,
+    "shuma_gorath": 0,
+    "psylocke": 0
+   },
+   "adv": 18,
+   "free": {
+    "last_contact": 43,
+    "defender": 113,
+    "attacker": 95,
+    "ryu": 113,
+    "shuma_gorath": 95
+   },
+   "consequence": null,
+   "knockdown": "launcher (untouched, no tech)",
+   "pass": true,
+   "on_frame": true,
+   "test": "att shuma_gorath: mash vs thr4",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "shuma_gorath",
+   "assist": "psylocke",
+   "defender": "ryu",
+   "a": "bait",
+   "d": "nj",
+   "tr": false,
+   "explorer": {
+    "side": "N",
+    "short": "—",
+    "title": "Ryu jumps out; neutral",
+    "ev": {
+     "k": "esc"
+    }
+   },
+   "events": [
+    [
+     4,
+     "def_airborne"
+    ]
+   ],
+   "damage": {
+    "ryu": 0,
+    "shuma_gorath": 0,
+    "psylocke": 0
+   },
+   "adv": null,
+   "free": null,
+   "consequence": null,
+   "knockdown": "launcher (untouched, no tech)",
+   "pass": true,
+   "on_frame": null,
+   "test": "att shuma_gorath: nj vs bait",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "shuma_gorath",
+   "assist": "psylocke",
+   "defender": "ryu",
+   "a": "ioh",
+   "d": "nj",
+   "tr": false,
+   "explorer": {
+    "side": "M",
+    "short": "hit",
+    "title": "The air attack hits the jump start",
+    "ev": {
+     "k": "hitR",
+     "at": 1,
+     "how": "hi",
+     "by": "att",
+     "why": "measured: ryu is free 13 frames first after the last contact (frame 1: ryu free on 19, shuma_gorath on 32)"
+    }
+   },
+   "events": [
+    [
+     1,
+     "def_dmg"
+    ],
+    [
+     1,
+     "def_hit"
+    ],
+    [
+     1,
+     "def_stun"
+    ],
+    [
+     12,
+     "def_airborne"
+    ]
+   ],
+   "damage": {
+    "ryu": 13,
+    "shuma_gorath": 0,
+    "psylocke": 0
+   },
+   "adv": -13,
+   "free": {
+    "last_contact": 1,
+    "defender": 19,
+    "attacker": 32,
+    "ryu": 19,
+    "shuma_gorath": 32
+   },
+   "consequence": null,
+   "knockdown": "launcher (untouched, no tech)",
+   "pass": true,
+   "on_frame": true,
+   "test": "att shuma_gorath: nj vs ioh",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "shuma_gorath",
+   "assist": "psylocke",
+   "defender": "ryu",
+   "a": "late",
+   "d": "nj",
+   "tr": false,
+   "explorer": {
+    "side": "N",
+    "short": "escapes",
+    "title": "The cr.LK passes under the jump",
+    "ev": {
+     "k": "esc"
+    }
+   },
+   "events": [
+    [
+     4,
+     "def_airborne"
+    ]
+   ],
+   "damage": {
+    "ryu": 0,
+    "shuma_gorath": 0,
+    "psylocke": 0
+   },
+   "adv": null,
+   "free": null,
+   "consequence": null,
+   "knockdown": "launcher (untouched, no tech)",
+   "pass": true,
+   "on_frame": null,
+   "test": "att shuma_gorath: nj vs late",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "shuma_gorath",
+   "assist": "psylocke",
+   "defender": "ryu",
+   "a": "meaty",
+   "d": "nj",
+   "tr": false,
+   "explorer": {
+    "side": "N",
+    "short": "escapes",
+    "title": "The cr.LK passes under the jump",
+    "ev": {
+     "k": "esc"
+    }
+   },
+   "events": [
+    [
+     4,
+     "def_airborne"
+    ]
+   ],
+   "damage": {
+    "ryu": 0,
+    "shuma_gorath": 0,
+    "psylocke": 0
+   },
+   "adv": null,
+   "free": null,
+   "consequence": null,
+   "knockdown": "launcher (untouched, no tech)",
+   "pass": true,
+   "on_frame": null,
+   "test": "att shuma_gorath: nj vs meaty",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "shuma_gorath",
+   "assist": "psylocke",
+   "defender": "ryu",
+   "a": "psy",
+   "d": "nj",
+   "tr": false,
+   "explorer": {
+    "side": "M",
+    "short": "hit",
+    "title": "The blade hits the jump start",
+    "ev": {
+     "k": "hitR",
+     "at": 2,
+     "how": "hi",
+     "by": "psy"
+    }
+   },
+   "events": [
+    [
+     2,
+     "def_dmg"
+    ],
+    [
+     2,
+     "def_hit"
+    ],
+    [
+     2,
+     "def_stun"
+    ]
+   ],
+   "damage": {
+    "ryu": 14,
+    "shuma_gorath": 0,
+    "psylocke": 0
+   },
+   "adv": null,
+   "free": {
+    "last_contact": 9,
+    "defender": null,
+    "attacker": 10,
+    "ryu": null,
+    "shuma_gorath": 10
+   },
+   "consequence": null,
+   "knockdown": "launcher (untouched, no tech)",
+   "pass": true,
+   "on_frame": true,
+   "test": "att shuma_gorath: nj vs psy",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "shuma_gorath",
+   "assist": "psylocke",
+   "defender": "ryu",
+   "a": "shk",
+   "d": "nj",
+   "tr": false,
+   "explorer": {
+    "side": "M",
+    "short": "hit",
+    "title": "The s.HK catches the jump start",
+    "ev": {
+     "k": "hitR",
+     "at": 1,
+     "how": "hi",
+     "by": "att"
+    }
+   },
+   "events": [
+    [
+     1,
+     "def_dmg"
+    ],
+    [
+     1,
+     "def_hit"
+    ],
+    [
+     1,
+     "def_stun"
+    ],
+    [
+     58,
+     "def_airborne"
+    ]
+   ],
+   "damage": {
+    "ryu": 15,
+    "shuma_gorath": 0,
+    "psylocke": 0
+   },
+   "adv": null,
+   "free": {
+    "last_contact": 32,
+    "defender": 67,
+    "attacker": null,
+    "ryu": 67,
+    "shuma_gorath": null
+   },
+   "consequence": null,
+   "knockdown": "launcher (untouched, no tech)",
+   "pass": true,
+   "on_frame": true,
+   "test": "att shuma_gorath: nj vs shk",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "shuma_gorath",
+   "assist": "psylocke",
+   "defender": "ryu",
+   "a": "slp",
+   "d": "nj",
+   "tr": false,
+   "explorer": {
+    "side": "M",
+    "short": "hit",
+    "title": "The s.LP catches the jump start",
+    "ev": {
+     "k": "hitR",
+     "at": 1,
+     "how": "hi",
+     "by": "att"
+    }
+   },
+   "events": [
+    [
+     1,
+     "def_dmg"
+    ],
+    [
+     1,
+     "def_hit"
+    ],
+    [
+     1,
+     "def_stun"
+    ],
+    [
+     26,
+     "def_airborne"
+    ]
+   ],
+   "damage": {
+    "ryu": 4,
+    "shuma_gorath": 0,
+    "psylocke": 0
+   },
+   "adv": 4,
+   "free": {
+    "last_contact": 1,
+    "defender": 26,
+    "attacker": 22,
+    "ryu": 26,
+    "shuma_gorath": 22
+   },
+   "consequence": null,
+   "knockdown": "launcher (untouched, no tech)",
+   "pass": true,
+   "on_frame": true,
+   "test": "att shuma_gorath: nj vs slp",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "shuma_gorath",
+   "assist": "psylocke",
+   "defender": "ryu",
+   "a": "thr1",
+   "d": "nj",
+   "tr": false,
+   "explorer": {
+    "side": "N",
+    "short": "escapes",
+    "title": "s.HP misses the jump",
+    "ev": {
+     "k": "esc"
+    }
+   },
+   "events": [
+    [
+     4,
+     "def_airborne"
+    ]
+   ],
+   "damage": {
+    "ryu": 0,
+    "shuma_gorath": 0,
+    "psylocke": 0
+   },
+   "adv": null,
+   "free": null,
+   "consequence": null,
+   "knockdown": "launcher (untouched, no tech)",
+   "pass": true,
+   "on_frame": null,
+   "test": "att shuma_gorath: nj vs thr1",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "shuma_gorath",
+   "assist": "psylocke",
+   "defender": "ryu",
+   "a": "thr4",
+   "d": "nj",
+   "tr": false,
+   "explorer": {
+    "side": "N",
+    "short": "escapes",
+    "title": "Jumps clear of the throw and the s.HP",
+    "ev": {
+     "k": "esc"
+    }
+   },
+   "events": [
+    [
+     4,
+     "def_airborne"
+    ]
+   ],
+   "damage": {
+    "ryu": 0,
+    "shuma_gorath": 0,
+    "psylocke": 0
+   },
+   "adv": null,
+   "free": null,
+   "consequence": null,
+   "knockdown": "launcher (untouched, no tech)",
+   "pass": true,
+   "on_frame": null,
+   "test": "att shuma_gorath: nj vs thr4",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "shuma_gorath",
+   "assist": "psylocke",
+   "defender": "ryu",
+   "a": "bait",
+   "d": "pb",
+   "tr": false,
+   "explorer": {
+    "side": "N",
+    "short": "block",
+    "title": "Shuma-Gorath blocks the cr.HP, pushed out of reach",
+    "ev": {
+     "k": "none",
+     "why": "Shuma-Gorath is ahead, but the push leaves him about 285 units away: nothing of his reaches (measured with Magneto against Ryu)."
+    }
+   },
+   "events": [
+    [
+     3,
+     "def_attacks"
+    ],
+    [
+     12,
+     "att_block"
+    ]
+   ],
+   "damage": {
+    "ryu": 0,
+    "shuma_gorath": 0,
+    "psylocke": 0
+   },
+   "adv": 6,
+   "free": {
+    "last_contact": 12,
+    "defender": 46,
+    "attacker": 40,
+    "ryu": 46,
+    "shuma_gorath": 40
+   },
+   "consequence": null,
+   "knockdown": "launcher (untouched, no tech)",
+   "pass": true,
+   "on_frame": null,
+   "test": "att shuma_gorath: pb vs bait",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "shuma_gorath",
+   "assist": "psylocke",
+   "defender": "ryu",
+   "a": "ioh",
+   "d": "pb",
+   "tr": false,
+   "explorer": {
+    "side": "M",
+    "short": "hit",
+    "title": "The overhead hits the crouch",
+    "ev": {
+     "k": "hitR",
+     "at": 1,
+     "how": "cr",
+     "by": "att",
+     "why": "measured: ryu is free 6 frames first after the last contact (frame 1: ryu free on 26, shuma_gorath on 32)"
+    }
+   },
+   "events": [
+    [
+     1,
+     "def_dmg"
+    ],
+    [
+     1,
+     "def_hit"
+    ],
+    [
+     1,
+     "def_stun"
+    ],
+    [
+     12,
+     "def_airborne"
+    ],
+    [
+     13,
+     "def_attacks"
+    ]
+   ],
+   "damage": {
+    "ryu": 13,
+    "shuma_gorath": 0,
+    "psylocke": 0
+   },
+   "adv": -6,
+   "free": {
+    "last_contact": 1,
+    "defender": 26,
+    "attacker": 32,
+    "ryu": 26,
+    "shuma_gorath": 32
+   },
+   "consequence": null,
+   "knockdown": "launcher (untouched, no tech)",
+   "pass": true,
+   "on_frame": true,
+   "test": "att shuma_gorath: pb vs ioh",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "shuma_gorath",
+   "assist": "psylocke",
+   "defender": "ryu",
+   "a": "late",
+   "d": "pb",
+   "tr": false,
+   "explorer": {
+    "side": "M",
+    "short": "hit",
+    "title": "The cr.LK hits the cr.HP's start-up",
+    "ev": {
+     "k": "hitR",
+     "at": 7,
+     "how": "cr",
+     "by": "att"
+    }
+   },
+   "events": [
+    [
+     3,
+     "def_attacks"
+    ],
+    [
+     7,
+     "def_dmg"
+    ],
+    [
+     7,
+     "def_hit"
+    ],
+    [
+     7,
+     "def_stun"
+    ]
+   ],
+   "damage": {
+    "ryu": 4,
+    "shuma_gorath": 0,
+    "psylocke": 0
+   },
+   "adv": 4,
+   "free": {
+    "last_contact": 7,
+    "defender": 29,
+    "attacker": 25,
+    "ryu": 29,
+    "shuma_gorath": 25
+   },
+   "consequence": null,
+   "knockdown": "launcher (untouched, no tech)",
+   "pass": true,
+   "on_frame": true,
+   "test": "att shuma_gorath: pb vs late",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "shuma_gorath",
+   "assist": "psylocke",
+   "defender": "ryu",
+   "a": "meaty",
+   "d": "pb",
+   "tr": false,
+   "explorer": {
+    "side": "N",
+    "short": "push",
+    "title": "Blocks, then push-blocks Shuma-Gorath away",
+    "ev": {
+     "k": "blk",
+     "at": 1,
+     "from": 1,
+     "crouch": true,
+     "by": "att",
+     "pb": true,
+     "why": "Shuma-Gorath is ahead, but nothing he has reaches Ryu in time (measured with Magneto against Ryu)."
+    }
+   },
+   "events": [
+    [
+     1,
+     "def_block"
+    ]
+   ],
+   "damage": {
+    "ryu": 0,
+    "shuma_gorath": 0,
+    "psylocke": 0
+   },
+   "adv": 21,
+   "free": {
+    "last_contact": 1,
+    "defender": 40,
+    "attacker": 19,
+    "ryu": 40,
+    "shuma_gorath": 19
+   },
+   "consequence": null,
+   "knockdown": "launcher (untouched, no tech)",
+   "pass": true,
+   "on_frame": true,
+   "test": "att shuma_gorath: pb vs meaty",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "shuma_gorath",
+   "assist": "psylocke",
+   "defender": "ryu",
+   "a": "psy",
+   "d": "pb",
+   "tr": false,
+   "explorer": {
+    "side": "N",
+    "short": "push",
+    "title": "Blocks; the push block moves Psylocke",
+    "ev": {
+     "k": "blk",
+     "at": 2,
+     "from": 2,
+     "crouch": true,
+     "by": "psy",
+     "pb": true,
+     "why": "Shuma-Gorath is ahead, but Ryu is crouch-guarding: his lows are blocked and no overhead of his is fast enough (measured with Magneto against Ryu)."
+    }
+   },
+   "events": [
+    [
+     2,
+     "def_block"
+    ],
+    [
+     2,
+     "def_dmg"
+    ]
+   ],
+   "damage": {
+    "ryu": 1,
+    "shuma_gorath": 0,
+    "psylocke": 0
+   },
+   "adv": 32,
+   "free": {
+    "last_contact": 2,
+    "defender": 35,
+    "attacker": 3,
+    "ryu": 35,
+    "shuma_gorath": 3
+   },
+   "consequence": null,
+   "knockdown": "launcher (untouched, no tech)",
+   "pass": true,
+   "on_frame": true,
+   "test": "att shuma_gorath: pb vs psy",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "shuma_gorath",
+   "assist": "psylocke",
+   "defender": "ryu",
+   "a": "shk",
+   "d": "pb",
+   "tr": false,
+   "explorer": {
+    "side": "M",
+    "short": "hit",
+    "title": "Nothing to push: his cr.HP comes out and the s.HK hits",
+    "ev": {
+     "k": "hitR",
+     "at": 5,
+     "how": "cr",
+     "by": "att"
+    }
+   },
+   "events": [
+    [
+     3,
+     "def_attacks"
+    ],
+    [
+     5,
+     "def_dmg"
+    ],
+    [
+     5,
+     "def_hit"
+    ],
+    [
+     5,
+     "def_stun"
+    ],
+    [
+     58,
+     "def_airborne"
+    ]
+   ],
+   "damage": {
+    "ryu": 15,
+    "shuma_gorath": 0,
+    "psylocke": 0
+   },
+   "adv": null,
+   "free": {
+    "last_contact": 32,
+    "defender": 67,
+    "attacker": null,
+    "ryu": 67,
+    "shuma_gorath": null
+   },
+   "consequence": null,
+   "knockdown": "launcher (untouched, no tech)",
+   "pass": true,
+   "on_frame": true,
+   "test": "att shuma_gorath: pb vs shk",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "shuma_gorath",
+   "assist": "psylocke",
+   "defender": "ryu",
+   "a": "slp",
+   "d": "pb",
+   "tr": false,
+   "explorer": {
+    "side": "N",
+    "short": "push",
+    "title": "Blocks, then push-blocks Shuma-Gorath away",
+    "ev": {
+     "k": "blk",
+     "at": 1,
+     "from": 1,
+     "crouch": true,
+     "by": "att",
+     "pb": true,
+     "why": "measured: shuma_gorath is free 18 frames first after the last contact (frame 1: ryu free on 40, shuma_gorath on 22)"
+    }
+   },
+   "events": [
+    [
+     1,
+     "def_block"
+    ]
+   ],
+   "damage": {
+    "ryu": 0,
+    "shuma_gorath": 0,
+    "psylocke": 0
+   },
+   "adv": 18,
+   "free": {
+    "last_contact": 1,
+    "defender": 40,
+    "attacker": 22,
+    "ryu": 40,
+    "shuma_gorath": 22
+   },
+   "consequence": null,
+   "knockdown": "launcher (untouched, no tech)",
+   "pass": true,
+   "on_frame": true,
+   "test": "att shuma_gorath: pb vs slp",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "shuma_gorath",
+   "assist": "psylocke",
+   "defender": "ryu",
+   "a": "thr1",
+   "d": "pb",
+   "tr": false,
+   "explorer": {
+    "side": "R",
+    "short": "cr.HP",
+    "title": "The cr.HP is out first",
+    "ev": {
+     "k": "hitM",
+     "at": 12,
+     "by": "chp"
+    }
+   },
+   "events": [
+    [
+     3,
+     "def_attacks"
+    ],
+    [
+     12,
+     "att_hit"
+    ]
+   ],
+   "damage": {
+    "ryu": 0,
+    "shuma_gorath": 12,
+    "psylocke": 0
+   },
+   "adv": -23,
+   "free": {
+    "last_contact": 12,
+    "defender": 46,
+    "attacker": 69,
+    "ryu": 46,
+    "shuma_gorath": 69
+   },
+   "consequence": null,
+   "knockdown": "launcher (untouched, no tech)",
+   "pass": true,
+   "on_frame": true,
+   "test": "att shuma_gorath: pb vs thr1",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "shuma_gorath",
+   "assist": "psylocke",
+   "defender": "ryu",
+   "a": "thr4",
+   "d": "pb",
+   "tr": false,
+   "explorer": {
+    "side": "N",
+    "short": "tech",
+    "title": "Thrown, but the mash breaks it",
+    "ev": {
+     "k": "tech",
+     "at": 27,
+     "grab": 4,
+     "why": "measured: shuma_gorath is free 9 frames first after the last contact (frame 4: ryu free on 36, shuma_gorath on 27)"
+    }
+   },
+   "events": [
+    [
+     3,
+     "def_attacks"
+    ],
+    [
+     4,
+     "def_thrown"
+    ],
+    [
+     27,
+     "def_airborne"
+    ],
+    [
+     27,
+     "tech"
+    ]
+   ],
+   "damage": {
+    "ryu": 0,
+    "shuma_gorath": 0,
+    "psylocke": 0
+   },
+   "adv": 9,
+   "free": {
+    "last_contact": 4,
+    "defender": 36,
+    "attacker": 27,
+    "ryu": 36,
+    "shuma_gorath": 27
+   },
+   "consequence": null,
+   "knockdown": "launcher (untouched, no tech)",
+   "pass": true,
+   "on_frame": true,
+   "test": "att shuma_gorath: pb vs thr4",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "shuma_gorath",
+   "assist": "psylocke",
+   "defender": "ryu",
+   "a": "bait",
+   "d": "sg",
+   "tr": false,
+   "explorer": {
+    "side": "N",
+    "short": "—",
+    "title": "Nothing happens",
+    "ev": {
+     "k": "none"
+    }
+   },
+   "events": [],
+   "damage": {
+    "ryu": 0,
+    "shuma_gorath": 0,
+    "psylocke": 0
+   },
+   "adv": null,
+   "free": null,
+   "consequence": null,
+   "knockdown": "launcher (untouched, no tech)",
+   "pass": true,
+   "on_frame": null,
+   "test": "att shuma_gorath: sg vs bait",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "shuma_gorath",
+   "assist": "psylocke",
+   "defender": "ryu",
+   "a": "ioh",
+   "d": "sg",
+   "tr": false,
+   "explorer": {
+    "side": "N",
+    "short": "block",
+    "title": "Blocked standing; Shuma-Gorath lands with the turn",
+    "ev": {
+     "k": "blk",
+     "at": 1,
+     "from": 1,
+     "crouch": false,
+     "by": "att",
+     "why": "measured: ryu is free 3 frames first after the last contact (frame 1: ryu free on 29, shuma_gorath on 32)"
+    }
+   },
+   "events": [
+    [
+     1,
+     "def_block"
+    ]
+   ],
+   "damage": {
+    "ryu": 0,
+    "shuma_gorath": 0,
+    "psylocke": 0
+   },
+   "adv": -3,
+   "free": {
+    "last_contact": 1,
+    "defender": 29,
+    "attacker": 32,
+    "ryu": 29,
+    "shuma_gorath": 32
+   },
+   "consequence": null,
+   "knockdown": "launcher (untouched, no tech)",
+   "pass": true,
+   "on_frame": true,
+   "test": "att shuma_gorath: sg vs ioh",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "shuma_gorath",
+   "assist": "psylocke",
+   "defender": "ryu",
+   "a": "late",
+   "d": "sg",
+   "tr": false,
+   "explorer": {
+    "side": "M",
+    "short": "hit",
+    "title": "The low hits a standing guard",
+    "ev": {
+     "k": "hitR",
+     "at": 7,
+     "how": "lo",
+     "by": "att"
+    }
+   },
+   "events": [
+    [
+     7,
+     "def_dmg"
+    ],
+    [
+     7,
+     "def_hit"
+    ],
+    [
+     7,
+     "def_stun"
+    ]
+   ],
+   "damage": {
+    "ryu": 4,
+    "shuma_gorath": 0,
+    "psylocke": 0
+   },
+   "adv": 4,
+   "free": {
+    "last_contact": 7,
+    "defender": 29,
+    "attacker": 25,
+    "ryu": 29,
+    "shuma_gorath": 25
+   },
+   "consequence": null,
+   "knockdown": "launcher (untouched, no tech)",
+   "pass": true,
+   "on_frame": true,
+   "test": "att shuma_gorath: sg vs late",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "shuma_gorath",
+   "assist": "psylocke",
+   "defender": "ryu",
+   "a": "meaty",
+   "d": "sg",
+   "tr": false,
+   "explorer": {
+    "side": "M",
+    "short": "hit",
+    "title": "The low hits a standing guard",
+    "ev": {
+     "k": "hitR",
+     "at": 1,
+     "how": "lo",
+     "by": "att"
+    }
+   },
+   "events": [
+    [
+     1,
+     "def_dmg"
+    ],
+    [
+     1,
+     "def_hit"
+    ],
+    [
+     1,
+     "def_stun"
+    ]
+   ],
+   "damage": {
+    "ryu": 4,
+    "shuma_gorath": 0,
+    "psylocke": 0
+   },
+   "adv": 4,
+   "free": {
+    "last_contact": 1,
+    "defender": 23,
+    "attacker": 19,
+    "ryu": 23,
+    "shuma_gorath": 19
+   },
+   "consequence": null,
+   "knockdown": "launcher (untouched, no tech)",
+   "pass": true,
+   "on_frame": true,
+   "test": "att shuma_gorath: sg vs meaty",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "shuma_gorath",
+   "assist": "psylocke",
+   "defender": "ryu",
+   "a": "psy",
+   "d": "sg",
+   "tr": false,
+   "explorer": {
+    "side": "M",
+    "short": "hit",
+    "title": "Blocks the assist; Shuma-Gorath dashes in low",
+    "ev": {
+     "k": "blk",
+     "at": 2,
+     "from": 2,
+     "crouch": false,
+     "by": "psy",
+     "then": 29,
+     "why": "measured damage in the cell (to frame None): ryu 12, shuma_gorath and psylocke 0; measured: shuma_gorath is free 21 frames first (frame 3), but can't use it: tried cr.LK, cr.LK (walked in), s.LP, s.LP (walked in), cr.LP, cr.LP (walked in), s.HP, s.HP (walked in), s.HK, s.HK (walked in), cr.HP, cr.HP (walked in) from frame 3, due by frame None: None"
+    }
+   },
+   "events": [
+    [
+     2,
+     "def_block"
+    ],
+    [
+     2,
+     "def_dmg"
+    ],
+    [
+     81,
+     "def_hit"
+    ],
+    [
+     81,
+     "def_stun"
+    ],
+    [
+     131,
+     "def_airborne"
+    ]
+   ],
+   "damage": {
+    "ryu": 12,
+    "shuma_gorath": 0,
+    "psylocke": 0
+   },
+   "adv": null,
+   "free": {
+    "last_contact": 99,
+    "defender": 135,
+    "attacker": null,
+    "ryu": 135,
+    "shuma_gorath": null
+   },
+   "adv_first": 21,
+   "free_first": {
+    "last_contact": 2,
+    "defender": 24,
+    "attacker": 3,
+    "ryu": 24,
+    "shuma_gorath": 3
+   },
+   "adv_first_after": "the first exchange",
+   "adv_after": "the follow-up",
+   "consequence": {
+    "gainer": "shuma_gorath",
+    "from": 3,
+    "hit": 81,
+    "damage": 0,
+    "move": "cr.LK (walked in)",
+    "probe": true,
+    "why_not": null,
+    "tried": [
+     "cr.LK",
+     "cr.LK (walked in)",
+     "s.LP",
+     "s.LP (walked in)",
+     "cr.LP",
+     "cr.LP (walked in)",
+     "s.HP",
+     "s.HP (walked in)",
+     "s.HK",
+     "s.HK (walked in)",
+     "cr.HP",
+     "cr.HP (walked in)"
+    ],
+    "by": null
+   },
+   "knockdown": "launcher (untouched, no tech)",
+   "pass": true,
+   "on_frame": true,
+   "test": "att shuma_gorath: sg vs psy",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "shuma_gorath",
+   "assist": "psylocke",
+   "defender": "ryu",
+   "a": "shk",
+   "d": "sg",
+   "tr": false,
+   "explorer": {
+    "side": "N",
+    "short": "block",
+    "title": "Blocked standing: Shuma-Gorath -42, out of reach",
+    "ev": {
+     "k": "blk",
+     "at": 1,
+     "from": 1,
+     "crouch": false,
+     "by": "att",
+     "why": "Ryu is ahead, but Shuma-Gorath is about 217–255 units away: nothing of Ryu's reaches him before he is free, and a walk-up throw comes long after (measured with Magneto against Ryu)."
+    }
+   },
+   "events": [
+    [
+     1,
+     "def_block"
+    ]
+   ],
+   "damage": {
+    "ryu": 0,
+    "shuma_gorath": 0,
+    "psylocke": 0
+   },
+   "adv": null,
+   "free": {
+    "last_contact": 1,
+    "defender": 65,
+    "attacker": null,
+    "ryu": 65,
+    "shuma_gorath": null
+   },
+   "consequence": null,
+   "knockdown": "launcher (untouched, no tech)",
+   "pass": true,
+   "on_frame": true,
+   "test": "att shuma_gorath: sg vs shk",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "shuma_gorath",
+   "assist": "psylocke",
+   "defender": "ryu",
+   "a": "slp",
+   "d": "sg",
+   "tr": false,
+   "explorer": {
+    "side": "M",
+    "short": "hit",
+    "title": "Blocked standing: +1, then low",
+    "ev": {
+     "k": "blk",
+     "at": 1,
+     "from": 1,
+     "crouch": false,
+     "by": "att",
+     "then": 22,
+     "why": "measured damage in the cell (to frame None): ryu 10, shuma_gorath and psylocke 0; measured: shuma_gorath is free first, but can't use it: tried cr.LK, cr.LK (walked in), s.LP, s.LP (walked in), cr.LP, cr.LP (walked in), s.HP, s.HP (walked in), s.HK, s.HK (walked in), cr.HP, cr.HP (walked in) from frame 17, due by frame None: None"
+    }
+   },
+   "events": [
+    [
+     1,
+     "def_block"
+    ],
+    [
+     26,
+     "def_hit"
+    ],
+    [
+     26,
+     "def_stun"
+    ],
+    [
+     76,
+     "def_airborne"
+    ]
+   ],
+   "damage": {
+    "ryu": 10,
+    "shuma_gorath": 0,
+    "psylocke": 0
+   },
+   "adv": null,
+   "free": {
+    "last_contact": 44,
+    "defender": 80,
+    "attacker": null,
+    "ryu": 80,
+    "shuma_gorath": null
+   },
+   "adv_first": 0,
+   "free_first": {
+    "last_contact": 1,
+    "defender": 22,
+    "attacker": 22,
+    "ryu": 22,
+    "shuma_gorath": 22
+   },
+   "adv_first_after": "the first exchange",
+   "adv_after": "the follow-up",
+   "consequence": {
+    "gainer": "shuma_gorath",
+    "from": 17,
+    "hit": 26,
+    "damage": 0,
+    "move": "cr.LK",
+    "probe": true,
+    "why_not": null,
+    "tried": [
+     "cr.LK",
+     "cr.LK (walked in)",
+     "s.LP",
+     "s.LP (walked in)",
+     "cr.LP",
+     "cr.LP (walked in)",
+     "s.HP",
+     "s.HP (walked in)",
+     "s.HK",
+     "s.HK (walked in)",
+     "cr.HP",
+     "cr.HP (walked in)"
+    ],
+    "by": null
+   },
+   "knockdown": "launcher (untouched, no tech)",
+   "pass": true,
+   "on_frame": true,
+   "test": "att shuma_gorath: sg vs slp",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "shuma_gorath",
+   "assist": "psylocke",
+   "defender": "ryu",
+   "a": "thr1",
+   "d": "sg",
+   "tr": false,
+   "explorer": {
+    "side": "N",
+    "short": "block",
+    "title": "No throw yet: s.HP is blocked",
+    "ev": {
+     "k": "blk",
+     "at": 13,
+     "from": 2,
+     "crouch": false,
+     "by": "att",
+     "why": "Ryu is ahead, but Shuma-Gorath is about 217–255 units away: nothing of Ryu's reaches him before he is free, and a walk-up throw comes long after (measured with Magneto against Ryu)."
+    }
+   },
+   "events": [
+    [
+     13,
+     "def_block"
+    ]
+   ],
+   "damage": {
+    "ryu": 0,
+    "shuma_gorath": 0,
+    "psylocke": 0
+   },
+   "adv": -5,
+   "free": {
+    "last_contact": 13,
+    "defender": 41,
+    "attacker": 46,
+    "ryu": 41,
+    "shuma_gorath": 46
+   },
+   "consequence": null,
+   "knockdown": "launcher (untouched, no tech)",
+   "pass": true,
+   "on_frame": true,
+   "test": "att shuma_gorath: sg vs thr1",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "shuma_gorath",
+   "assist": "psylocke",
+   "defender": "ryu",
+   "a": "thr4",
+   "d": "sg",
+   "tr": false,
+   "explorer": {
+    "side": "M",
+    "short": "thrown",
+    "title": "Thrown on frame 4",
+    "ev": {
+     "k": "thrR",
+     "at": 4
+    }
+   },
+   "events": [
+    [
+     4,
+     "def_thrown"
+    ],
+    [
+     43,
+     "def_dmg"
+    ],
+    [
+     43,
+     "def_hit"
+    ]
+   ],
+   "damage": {
+    "ryu": 16,
+    "shuma_gorath": 0,
+    "psylocke": 0
+   },
+   "adv": 18,
+   "free": {
+    "last_contact": 43,
+    "defender": 113,
+    "attacker": 95,
+    "ryu": 113,
+    "shuma_gorath": 95
+   },
+   "consequence": null,
+   "knockdown": "launcher (untouched, no tech)",
+   "pass": true,
+   "on_frame": true,
+   "test": "att shuma_gorath: sg vs thr4",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "shuma_gorath",
+   "assist": "psylocke",
+   "defender": "ryu",
+   "a": "bait",
+   "d": "srk",
+   "tr": false,
+   "explorer": {
+    "side": "N",
+    "short": "—",
+    "title": "Nothing happens",
+    "ev": {
+     "k": "none"
+    }
+   },
+   "events": [],
+   "damage": {
+    "ryu": 0,
+    "shuma_gorath": 0,
+    "psylocke": 0
+   },
+   "adv": null,
+   "free": null,
+   "consequence": null,
+   "knockdown": "launcher (untouched, no tech)",
+   "pass": true,
+   "on_frame": null,
+   "test": "att shuma_gorath: srk vs bait",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "shuma_gorath",
+   "assist": "psylocke",
+   "defender": "ryu",
+   "a": "ioh",
+   "d": "srk",
+   "tr": false,
+   "explorer": {
+    "side": "M",
+    "short": "hit",
+    "title": "No reversal: the jump-in hits",
+    "ev": {
+     "k": "hitR",
+     "at": 1,
+     "how": "cr",
+     "by": "att",
+     "why": "measured: ryu is free 13 frames first after the last contact (frame 1: ryu free on 19, shuma_gorath on 32)"
+    }
+   },
+   "events": [
+    [
+     1,
+     "def_dmg"
+    ],
+    [
+     1,
+     "def_hit"
+    ],
+    [
+     1,
+     "def_stun"
+    ],
+    [
+     12,
+     "def_airborne"
+    ]
+   ],
+   "damage": {
+    "ryu": 13,
+    "shuma_gorath": 0,
+    "psylocke": 0
+   },
+   "adv": -13,
+   "free": {
+    "last_contact": 1,
+    "defender": 19,
+    "attacker": 32,
+    "ryu": 19,
+    "shuma_gorath": 32
+   },
+   "consequence": null,
+   "knockdown": "launcher (untouched, no tech)",
+   "pass": true,
+   "on_frame": true,
+   "test": "att shuma_gorath: srk vs ioh",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "shuma_gorath",
+   "assist": "psylocke",
+   "defender": "ryu",
+   "a": "late",
+   "d": "srk",
+   "tr": false,
+   "explorer": {
+    "side": "M",
+    "short": "hit",
+    "title": "No reversal: the low hits",
+    "ev": {
+     "k": "hitR",
+     "at": 7,
+     "how": "cr",
+     "by": "att"
+    }
+   },
+   "events": [
+    [
+     7,
+     "def_dmg"
+    ],
+    [
+     7,
+     "def_hit"
+    ],
+    [
+     7,
+     "def_stun"
+    ]
+   ],
+   "damage": {
+    "ryu": 4,
+    "shuma_gorath": 0,
+    "psylocke": 0
+   },
+   "adv": 4,
+   "free": {
+    "last_contact": 7,
+    "defender": 29,
+    "attacker": 25,
+    "ryu": 29,
+    "shuma_gorath": 25
+   },
+   "consequence": null,
+   "knockdown": "launcher (untouched, no tech)",
+   "pass": true,
+   "on_frame": true,
+   "test": "att shuma_gorath: srk vs late",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "shuma_gorath",
+   "assist": "psylocke",
+   "defender": "ryu",
+   "a": "meaty",
+   "d": "srk",
+   "tr": false,
+   "explorer": {
+    "side": "M",
+    "short": "hit",
+    "title": "No reversal: the low hits",
+    "ev": {
+     "k": "hitR",
+     "at": 1,
+     "how": "cr",
+     "by": "att"
+    }
+   },
+   "events": [
+    [
+     1,
+     "def_dmg"
+    ],
+    [
+     1,
+     "def_hit"
+    ],
+    [
+     1,
+     "def_stun"
+    ]
+   ],
+   "damage": {
+    "ryu": 4,
+    "shuma_gorath": 0,
+    "psylocke": 0
+   },
+   "adv": 4,
+   "free": {
+    "last_contact": 1,
+    "defender": 23,
+    "attacker": 19,
+    "ryu": 23,
+    "shuma_gorath": 19
+   },
+   "consequence": null,
+   "knockdown": "launcher (untouched, no tech)",
+   "pass": true,
+   "on_frame": true,
+   "test": "att shuma_gorath: srk vs meaty",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "shuma_gorath",
+   "assist": "psylocke",
+   "defender": "ryu",
+   "a": "psy",
+   "d": "srk",
+   "tr": false,
+   "explorer": {
+    "side": "M",
+    "short": "hit",
+    "title": "No reversal: the blade hits",
+    "ev": {
+     "k": "hitR",
+     "at": 2,
+     "how": "cr",
+     "by": "psy"
+    }
+   },
+   "events": [
+    [
+     2,
+     "def_dmg"
+    ],
+    [
+     2,
+     "def_hit"
+    ],
+    [
+     2,
+     "def_stun"
+    ]
+   ],
+   "damage": {
+    "ryu": 14,
+    "shuma_gorath": 0,
+    "psylocke": 0
+   },
+   "adv": null,
+   "free": {
+    "last_contact": 9,
+    "defender": null,
+    "attacker": 10,
+    "ryu": null,
+    "shuma_gorath": 10
+   },
+   "consequence": null,
+   "knockdown": "launcher (untouched, no tech)",
+   "pass": true,
+   "on_frame": true,
+   "test": "att shuma_gorath: srk vs psy",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "shuma_gorath",
+   "assist": "psylocke",
+   "defender": "ryu",
+   "a": "shk",
+   "d": "srk",
+   "tr": false,
+   "explorer": {
+    "side": "M",
+    "short": "hit",
+    "title": "No reversal: the s.HK hits on frame 5",
+    "ev": {
+     "k": "hitR",
+     "at": 5,
+     "how": "cr",
+     "by": "att"
+    }
+   },
+   "events": [
+    [
+     5,
+     "def_dmg"
+    ],
+    [
+     5,
+     "def_hit"
+    ],
+    [
+     5,
+     "def_stun"
+    ],
+    [
+     58,
+     "def_airborne"
+    ]
+   ],
+   "damage": {
+    "ryu": 15,
+    "shuma_gorath": 0,
+    "psylocke": 0
+   },
+   "adv": null,
+   "free": {
+    "last_contact": 32,
+    "defender": 67,
+    "attacker": null,
+    "ryu": 67,
+    "shuma_gorath": null
+   },
+   "consequence": null,
+   "knockdown": "launcher (untouched, no tech)",
+   "pass": true,
+   "on_frame": true,
+   "test": "att shuma_gorath: srk vs shk",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "shuma_gorath",
+   "assist": "psylocke",
+   "defender": "ryu",
+   "a": "slp",
+   "d": "srk",
+   "tr": false,
+   "explorer": {
+    "side": "M",
+    "short": "hit",
+    "title": "No reversal: the s.LP hits",
+    "ev": {
+     "k": "hitR",
+     "at": 1,
+     "how": "cr",
+     "by": "att"
+    }
+   },
+   "events": [
+    [
+     1,
+     "def_dmg"
+    ],
+    [
+     1,
+     "def_hit"
+    ],
+    [
+     1,
+     "def_stun"
+    ]
+   ],
+   "damage": {
+    "ryu": 4,
+    "shuma_gorath": 0,
+    "psylocke": 0
+   },
+   "adv": 1,
+   "free": {
+    "last_contact": 1,
+    "defender": 23,
+    "attacker": 22,
+    "ryu": 23,
+    "shuma_gorath": 22
+   },
+   "consequence": null,
+   "knockdown": "launcher (untouched, no tech)",
+   "pass": true,
+   "on_frame": true,
+   "test": "att shuma_gorath: srk vs slp",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "shuma_gorath",
+   "assist": "psylocke",
+   "defender": "ryu",
+   "a": "thr1",
+   "d": "srk",
+   "tr": false,
+   "explorer": {
+    "side": "M",
+    "short": "hit",
+    "title": "No reversal: the s.HP hits",
+    "ev": {
+     "k": "hitR",
+     "at": 13,
+     "how": "cr",
+     "by": "att"
+    }
+   },
+   "events": [
+    [
+     13,
+     "def_dmg"
+    ],
+    [
+     13,
+     "def_hit"
+    ],
+    [
+     13,
+     "def_stun"
+    ],
+    [
+     47,
+     "def_airborne"
+    ]
+   ],
+   "damage": {
+    "ryu": 13,
+    "shuma_gorath": 0,
+    "psylocke": 0
+   },
+   "adv": 10,
+   "free": {
+    "last_contact": 13,
+    "defender": 56,
+    "attacker": 46,
+    "ryu": 56,
+    "shuma_gorath": 46
+   },
+   "consequence": null,
+   "knockdown": "launcher (untouched, no tech)",
+   "pass": true,
+   "on_frame": true,
+   "test": "att shuma_gorath: srk vs thr1",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "shuma_gorath",
+   "assist": "psylocke",
+   "defender": "ryu",
+   "a": "thr4",
+   "d": "srk",
+   "tr": false,
+   "explorer": {
+    "side": "M",
+    "short": "thrown",
+    "title": "No reversal: thrown on frame 4",
+    "ev": {
+     "k": "thrR",
+     "at": 4
+    }
+   },
+   "events": [
+    [
+     4,
+     "def_thrown"
+    ],
+    [
+     43,
+     "def_dmg"
+    ],
+    [
+     43,
+     "def_hit"
+    ]
+   ],
+   "damage": {
+    "ryu": 16,
+    "shuma_gorath": 0,
+    "psylocke": 0
+   },
+   "adv": 18,
+   "free": {
+    "last_contact": 43,
+    "defender": 113,
+    "attacker": 95,
+    "ryu": 113,
+    "shuma_gorath": 95
+   },
+   "consequence": null,
+   "knockdown": "launcher (untouched, no tech)",
+   "pass": true,
+   "on_frame": true,
+   "test": "att shuma_gorath: srk vs thr4",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "shuma_gorath",
+   "assist": "psylocke",
+   "defender": "ryu",
+   "a": "bait",
+   "d": "tech",
+   "tr": false,
+   "explorer": {
+    "side": "M",
+    "short": "punished",
+    "title": "→+s.HP blocked: Ryu -13; the s.LP reaches his recovery",
+    "ev": {
+     "k": "punish",
+     "at": 48,
+     "blocked": 27,
+     "why": "measured: shuma_gorath is free first and punishes: none fitted: the quickest, mashed hits on frame 73 for 4"
+    }
+   },
+   "events": [
+    [
+     5,
+     "def_attacks"
+    ],
+    [
+     27,
+     "att_block"
+    ],
+    [
+     73,
+     "def_hit"
+    ],
+    [
+     73,
+     "def_stun"
+    ]
+   ],
+   "damage": {
+    "ryu": 4,
+    "shuma_gorath": 0,
+    "psylocke": 0
+   },
+   "adv": -22,
+   "free": {
+    "last_contact": 73,
+    "defender": 95,
+    "attacker": 117,
+    "ryu": 95,
+    "shuma_gorath": 117
+   },
+   "adv_first": null,
+   "free_first": {
+    "last_contact": 27,
+    "defender": null,
+    "attacker": 71,
+    "hit_by_follow_up": 73,
+    "ryu": null,
+    "shuma_gorath": 71
+   },
+   "adv_first_after": "the first exchange",
+   "adv_after": "the follow-up",
+   "adv_first_why": "the follow-up hit on frame 73, before ryu was free",
+   "consequence": {
+    "gainer": "shuma_gorath",
+    "from": 31,
+    "hit": 73,
+    "damage": 4,
+    "move": "none fitted: the quickest, mashed",
+    "probe": true,
+    "why_not": null,
+    "tried": [
+     "cr.LK",
+     "cr.LK (walked in)",
+     "s.LP",
+     "s.LP (walked in)",
+     "cr.LP",
+     "cr.LP (walked in)",
+     "s.HP",
+     "s.HP (walked in)",
+     "s.HK",
+     "s.HK (walked in)",
+     "cr.HP",
+     "cr.HP (walked in)"
+    ],
+    "by": 51
+   },
+   "knockdown": "launcher (untouched, no tech)",
+   "pass": true,
+   "on_frame": null,
+   "test": "att shuma_gorath: tech vs bait",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "shuma_gorath",
+   "assist": "psylocke",
+   "defender": "ryu",
+   "a": "ioh",
+   "d": "tech",
+   "tr": false,
+   "explorer": {
+    "side": "M",
+    "short": "hit",
+    "title": "Holding → is no guard",
+    "ev": {
+     "k": "hitR",
+     "at": 1,
+     "how": "hi",
+     "by": "att",
+     "why": "measured: ryu is free 6 frames first after the last contact (frame 1: ryu free on 26, shuma_gorath on 32)"
+    }
+   },
+   "events": [
+    [
+     1,
+     "def_dmg"
+    ],
+    [
+     1,
+     "def_hit"
+    ],
+    [
+     1,
+     "def_stun"
+    ],
+    [
+     12,
+     "def_airborne"
+    ],
+    [
+     13,
+     "def_attacks"
+    ]
+   ],
+   "events_after": [
+    [
+     52,
+     "att_block"
+    ]
+   ],
+   "damage": {
+    "ryu": 13,
+    "shuma_gorath": 0,
+    "psylocke": 0
+   },
+   "adv": -6,
+   "free": {
+    "last_contact": 1,
+    "defender": 26,
+    "attacker": 32,
+    "ryu": 26,
+    "shuma_gorath": 32
+   },
+   "consequence": null,
+   "knockdown": "launcher (untouched, no tech)",
+   "pass": true,
+   "on_frame": true,
+   "test": "att shuma_gorath: tech vs ioh",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "shuma_gorath",
+   "assist": "psylocke",
+   "defender": "ryu",
+   "a": "late",
+   "d": "tech",
+   "tr": false,
+   "explorer": {
+    "side": "R",
+    "short": "throws",
+    "title": "Shuma-Gorath stands inside Ryu's throw reach: thrown on frame 5",
+    "ev": {
+     "k": "thrM",
+     "at": 5
+    }
+   },
+   "events": [
+    [
+     5,
+     "att_thrown"
+    ],
+    [
+     37,
+     "att_hit"
+    ]
+   ],
+   "damage": {
+    "ryu": 0,
+    "shuma_gorath": 18,
+    "psylocke": 0
+   },
+   "adv": -14,
+   "free": {
+    "last_contact": 37,
+    "defender": 65,
+    "attacker": 79,
+    "ryu": 65,
+    "shuma_gorath": 79
+   },
+   "consequence": null,
+   "knockdown": "launcher (untouched, no tech)",
+   "pass": true,
+   "on_frame": true,
+   "test": "att shuma_gorath: tech vs late",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "shuma_gorath",
+   "assist": "psylocke",
+   "defender": "ryu",
+   "a": "meaty",
+   "d": "tech",
+   "tr": false,
+   "explorer": {
+    "side": "M",
+    "short": "hit",
+    "title": "Holding → is no guard",
+    "ev": {
+     "k": "hitR",
+     "at": 1,
+     "how": "lo",
+     "by": "att"
+    }
+   },
+   "events": [
+    [
+     1,
+     "def_dmg"
+    ],
+    [
+     1,
+     "def_hit"
+    ],
+    [
+     1,
+     "def_stun"
+    ]
+   ],
+   "events_after": [
+    [
+     25,
+     "def_attacks"
+    ],
+    [
+     47,
+     "att_block"
+    ]
+   ],
+   "damage": {
+    "ryu": 4,
+    "shuma_gorath": 0,
+    "psylocke": 0
+   },
+   "adv": 4,
+   "free": {
+    "last_contact": 1,
+    "defender": 23,
+    "attacker": 19,
+    "ryu": 23,
+    "shuma_gorath": 19
+   },
+   "consequence": null,
+   "knockdown": "launcher (untouched, no tech)",
+   "pass": true,
+   "on_frame": true,
+   "test": "att shuma_gorath: tech vs meaty",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "shuma_gorath",
+   "assist": "psylocke",
+   "defender": "ryu",
+   "a": "psy",
+   "d": "tech",
+   "tr": false,
+   "explorer": {
+    "side": "M",
+    "short": "hit",
+    "title": "Holding → is no guard",
+    "ev": {
+     "k": "hitR",
+     "at": 2,
+     "how": "hi",
+     "by": "psy"
+    }
+   },
+   "events": [
+    [
+     2,
+     "def_dmg"
+    ],
+    [
+     2,
+     "def_hit"
+    ],
+    [
+     2,
+     "def_stun"
+    ]
+   ],
+   "damage": {
+    "ryu": 14,
+    "shuma_gorath": 0,
+    "psylocke": 0
+   },
+   "adv": null,
+   "free": {
+    "last_contact": 9,
+    "defender": null,
+    "attacker": 10,
+    "ryu": null,
+    "shuma_gorath": 10
+   },
+   "consequence": null,
+   "knockdown": "launcher (untouched, no tech)",
+   "pass": true,
+   "on_frame": true,
+   "test": "att shuma_gorath: tech vs psy",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "shuma_gorath",
+   "assist": "psylocke",
+   "defender": "ryu",
+   "a": "shk",
+   "d": "tech",
+   "tr": false,
+   "explorer": {
+    "side": "M",
+    "short": "hit",
+    "title": "Holding → is no guard",
+    "ev": {
+     "k": "hitR",
+     "at": 1,
+     "how": "hi",
+     "by": "att"
+    }
+   },
+   "events": [
+    [
+     1,
+     "def_dmg"
+    ],
+    [
+     1,
+     "def_hit"
+    ],
+    [
+     1,
+     "def_stun"
+    ],
+    [
+     58,
+     "def_airborne"
+    ]
+   ],
+   "damage": {
+    "ryu": 15,
+    "shuma_gorath": 0,
+    "psylocke": 0
+   },
+   "adv": null,
+   "free": {
+    "last_contact": 32,
+    "defender": 67,
+    "attacker": null,
+    "ryu": 67,
+    "shuma_gorath": null
+   },
+   "consequence": null,
+   "knockdown": "launcher (untouched, no tech)",
+   "pass": true,
+   "on_frame": true,
+   "test": "att shuma_gorath: tech vs shk",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "shuma_gorath",
+   "assist": "psylocke",
+   "defender": "ryu",
+   "a": "slp",
+   "d": "tech",
+   "tr": false,
+   "explorer": {
+    "side": "M",
+    "short": "hit",
+    "title": "Holding → is no guard",
+    "ev": {
+     "k": "hitR",
+     "at": 1,
+     "how": "hi",
+     "by": "att"
+    }
+   },
+   "events": [
+    [
+     1,
+     "def_dmg"
+    ],
+    [
+     1,
+     "def_hit"
+    ],
+    [
+     1,
+     "def_stun"
+    ]
+   ],
+   "events_after": [
+    [
+     25,
+     "def_attacks"
+    ],
+    [
+     47,
+     "att_block"
+    ]
+   ],
+   "damage": {
+    "ryu": 4,
+    "shuma_gorath": 0,
+    "psylocke": 0
+   },
+   "adv": 1,
+   "free": {
+    "last_contact": 1,
+    "defender": 23,
+    "attacker": 22,
+    "ryu": 23,
+    "shuma_gorath": 22
+   },
+   "consequence": null,
+   "knockdown": "launcher (untouched, no tech)",
+   "pass": true,
+   "on_frame": true,
+   "test": "att shuma_gorath: tech vs slp",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "shuma_gorath",
+   "assist": "psylocke",
+   "defender": "ryu",
+   "a": "thr1",
+   "d": "tech",
+   "tr": false,
+   "explorer": {
+    "side": "R",
+    "short": "throws",
+    "title": "Ryu's throw beats the s.HP",
+    "ev": {
+     "k": "thrM",
+     "at": 5
+    }
+   },
+   "events": [
+    [
+     5,
+     "att_thrown"
+    ],
+    [
+     37,
+     "att_hit"
+    ]
+   ],
+   "damage": {
+    "ryu": 0,
+    "shuma_gorath": 18,
+    "psylocke": 0
+   },
+   "adv": -14,
+   "free": {
+    "last_contact": 37,
+    "defender": 65,
+    "attacker": 79,
+    "ryu": 65,
+    "shuma_gorath": 79
+   },
+   "consequence": null,
+   "knockdown": "launcher (untouched, no tech)",
+   "pass": true,
+   "on_frame": true,
+   "test": "att shuma_gorath: tech vs thr1",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "shuma_gorath",
+   "assist": "psylocke",
+   "defender": "ryu",
+   "a": "thr4",
+   "d": "tech",
+   "tr": false,
+   "explorer": {
+    "side": "N",
+    "short": "tech",
+    "title": "Throw broken: both knocked apart",
+    "ev": {
+     "k": "tech",
+     "at": 27,
+     "grab": 4,
+     "why": "measured: shuma_gorath is free 9 frames first after the last contact (frame 4: ryu free on 36, shuma_gorath on 27)"
+    }
+   },
+   "events": [
+    [
+     4,
+     "def_thrown"
+    ],
+    [
+     27,
+     "def_airborne"
+    ],
+    [
+     27,
+     "tech"
+    ]
+   ],
+   "damage": {
+    "ryu": 0,
+    "shuma_gorath": 0,
+    "psylocke": 0
+   },
+   "adv": 9,
+   "free": {
+    "last_contact": 4,
+    "defender": 36,
+    "attacker": 27,
+    "ryu": 36,
+    "shuma_gorath": 27
+   },
+   "consequence": null,
+   "knockdown": "launcher (untouched, no tech)",
+   "pass": true,
+   "on_frame": true,
+   "test": "att shuma_gorath: tech vs thr4",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "shuma_gorath",
+   "assist": "psylocke",
+   "defender": "ryu",
+   "a": "bait",
+   "d": "ub",
+   "tr": false,
+   "explorer": {
+    "side": "N",
+    "short": "—",
+    "title": "Ryu jumps out; neutral",
+    "ev": {
+     "k": "esc"
+    }
+   },
+   "events": [
+    [
+     4,
+     "def_airborne"
+    ]
+   ],
+   "damage": {
+    "ryu": 0,
+    "shuma_gorath": 0,
+    "psylocke": 0
+   },
+   "adv": null,
+   "free": null,
+   "consequence": null,
+   "knockdown": "launcher (untouched, no tech)",
+   "pass": true,
+   "on_frame": null,
+   "test": "att shuma_gorath: ub vs bait",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "shuma_gorath",
+   "assist": "psylocke",
+   "defender": "ryu",
+   "a": "ioh",
+   "d": "ub",
+   "tr": false,
+   "explorer": {
+    "side": "N",
+    "short": "block",
+    "title": "Guards standing: blocks the air attack",
+    "ev": {
+     "k": "blk",
+     "at": 1,
+     "from": 1,
+     "crouch": false,
+     "by": "att",
+     "why": "measured: ryu is free 3 frames first after the last contact (frame 1: ryu free on 29, shuma_gorath on 32)"
+    }
+   },
+   "events": [
+    [
+     1,
+     "def_block"
+    ],
+    [
+     30,
+     "def_airborne"
+    ]
+   ],
+   "damage": {
+    "ryu": 0,
+    "shuma_gorath": 0,
+    "psylocke": 0
+   },
+   "adv": -3,
+   "free": {
+    "last_contact": 1,
+    "defender": 29,
+    "attacker": 32,
+    "ryu": 29,
+    "shuma_gorath": 32
+   },
+   "consequence": null,
+   "knockdown": "launcher (untouched, no tech)",
+   "pass": true,
+   "on_frame": true,
+   "test": "att shuma_gorath: ub vs ioh",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "shuma_gorath",
+   "assist": "psylocke",
+   "defender": "ryu",
+   "a": "late",
+   "d": "ub",
+   "tr": false,
+   "explorer": {
+    "side": "N",
+    "short": "escapes",
+    "title": "The cr.LK passes under the jump",
+    "ev": {
+     "k": "esc"
+    }
+   },
+   "events": [
+    [
+     4,
+     "def_airborne"
+    ]
+   ],
+   "damage": {
+    "ryu": 0,
+    "shuma_gorath": 0,
+    "psylocke": 0
+   },
+   "adv": null,
+   "free": null,
+   "consequence": null,
+   "knockdown": "launcher (untouched, no tech)",
+   "pass": true,
+   "on_frame": null,
+   "test": "att shuma_gorath: ub vs late",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "shuma_gorath",
+   "assist": "psylocke",
+   "defender": "ryu",
+   "a": "meaty",
+   "d": "ub",
+   "tr": false,
+   "explorer": {
+    "side": "M",
+    "short": "hit",
+    "title": "Guards standing: the low hits",
+    "ev": {
+     "k": "hitR",
+     "at": 1,
+     "how": "lo",
+     "by": "att"
+    }
+   },
+   "events": [
+    [
+     1,
+     "def_dmg"
+    ],
+    [
+     1,
+     "def_hit"
+    ],
+    [
+     1,
+     "def_stun"
+    ],
+    [
+     26,
+     "def_airborne"
+    ]
+   ],
+   "damage": {
+    "ryu": 4,
+    "shuma_gorath": 0,
+    "psylocke": 0
+   },
+   "adv": 7,
+   "free": {
+    "last_contact": 1,
+    "defender": 26,
+    "attacker": 19,
+    "ryu": 26,
+    "shuma_gorath": 19
+   },
+   "consequence": null,
+   "knockdown": "launcher (untouched, no tech)",
+   "pass": true,
+   "on_frame": true,
+   "test": "att shuma_gorath: ub vs meaty",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "shuma_gorath",
+   "assist": "psylocke",
+   "defender": "ryu",
+   "a": "psy",
+   "d": "ub",
+   "tr": false,
+   "explorer": {
+    "side": "N",
+    "short": "blocked",
+    "title": "Blocks the assist; Shuma-Gorath dashes in low",
+    "ev": {
+     "k": "blk",
+     "at": 2,
+     "from": 2,
+     "crouch": false,
+     "by": "psy",
+     "then": 29,
+     "why": "measured: shuma_gorath is free 21 frames first (frame 3), but can't use it: tried cr.LK, cr.LK (walked in), s.LP, s.LP (walked in), cr.LP, cr.LP (walked in), s.HP, s.HP (walked in), s.HK, s.HK (walked in), cr.HP, cr.HP (walked in) from frame 3, due by frame None: cr.LK (walked in): missed"
+    }
+   },
+   "matrix": {
+    "side": "M",
+    "ev": {
+     "k": "blk",
+     "at": 2,
+     "from": 2,
+     "crouch": false,
+     "by": "psy",
+     "then": 29
+    }
+   },
+   "events": [
+    [
+     2,
+     "def_block"
+    ],
+    [
+     2,
+     "def_dmg"
+    ]
+   ],
+   "events_after": [
+    [
+     25,
+     "def_airborne"
+    ]
+   ],
+   "damage": {
+    "ryu": 1,
+    "shuma_gorath": 0,
+    "psylocke": 0
+   },
+   "adv": 21,
+   "free": {
+    "last_contact": 2,
+    "defender": 24,
+    "attacker": 3,
+    "ryu": 24,
+    "shuma_gorath": 3
+   },
+   "adv_first": 21,
+   "free_first": {
+    "last_contact": 2,
+    "defender": 24,
+    "attacker": 3,
+    "ryu": 24,
+    "shuma_gorath": 3
+   },
+   "adv_first_after": "the first exchange",
+   "adv_after": "the follow-up",
+   "consequence": {
+    "gainer": "shuma_gorath",
+    "from": 3,
+    "hit": null,
+    "damage": 0,
+    "move": "cr.LK (walked in)",
+    "probe": true,
+    "why_not": "cr.LK (walked in): missed",
+    "tried": [
+     "cr.LK",
+     "cr.LK (walked in)",
+     "s.LP",
+     "s.LP (walked in)",
+     "cr.LP",
+     "cr.LP (walked in)",
+     "s.HP",
+     "s.HP (walked in)",
+     "s.HK",
+     "s.HK (walked in)",
+     "cr.HP",
+     "cr.HP (walked in)"
+    ],
+    "by": null
+   },
+   "knockdown": "launcher (untouched, no tech)",
+   "pass": true,
+   "on_frame": true,
+   "test": "att shuma_gorath: ub vs psy",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "shuma_gorath",
+   "assist": "psylocke",
+   "defender": "ryu",
+   "a": "shk",
+   "d": "ub",
+   "tr": false,
+   "explorer": {
+    "side": "N",
+    "short": "block",
+    "title": "Guards standing: blocks the s.HK, Shuma-Gorath -42, out of reach",
+    "ev": {
+     "k": "blk",
+     "at": 1,
+     "from": -7,
+     "crouch": false,
+     "by": "att",
+     "why": "Ryu is ahead, but Shuma-Gorath is about 217–255 units away: nothing of Ryu's reaches him before he is free, and a walk-up throw comes long after (measured with Magneto against Ryu)."
+    }
+   },
+   "events": [
+    [
+     1,
+     "def_block"
+    ],
+    [
+     66,
+     "def_airborne"
+    ]
+   ],
+   "damage": {
+    "ryu": 0,
+    "shuma_gorath": 0,
+    "psylocke": 0
+   },
+   "adv": null,
+   "free": {
+    "last_contact": 1,
+    "defender": 65,
+    "attacker": null,
+    "ryu": 65,
+    "shuma_gorath": null
+   },
+   "consequence": null,
+   "knockdown": "launcher (untouched, no tech)",
+   "pass": true,
+   "on_frame": true,
+   "test": "att shuma_gorath: ub vs shk",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "shuma_gorath",
+   "assist": "psylocke",
+   "defender": "ryu",
+   "a": "slp",
+   "d": "ub",
+   "tr": false,
+   "explorer": {
+    "side": "N",
+    "short": "block",
+    "title": "Guards standing: blocks the s.LP, Shuma-Gorath +1",
+    "ev": {
+     "k": "blk",
+     "at": 1,
+     "from": 0,
+     "crouch": false,
+     "by": "att"
+    }
+   },
+   "events": [
+    [
+     1,
+     "def_block"
+    ]
+   ],
+   "events_after": [
+    [
+     23,
+     "def_airborne"
+    ]
+   ],
+   "damage": {
+    "ryu": 0,
+    "shuma_gorath": 0,
+    "psylocke": 0
+   },
+   "adv": 0,
+   "free": {
+    "last_contact": 1,
+    "defender": 22,
+    "attacker": 22,
+    "ryu": 22,
+    "shuma_gorath": 22
+   },
+   "consequence": null,
+   "knockdown": "launcher (untouched, no tech)",
+   "pass": true,
+   "on_frame": true,
+   "test": "att shuma_gorath: ub vs slp",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "shuma_gorath",
+   "assist": "psylocke",
+   "defender": "ryu",
+   "a": "thr1",
+   "d": "ub",
+   "tr": false,
+   "explorer": {
+    "side": "N",
+    "short": "whiffs",
+    "title": "Jumps out of the guard; the s.HP misses",
+    "ev": {
+     "k": "none"
+    }
+   },
+   "events": [
+    [
+     7,
+     "def_airborne"
+    ]
+   ],
+   "damage": {
+    "ryu": 0,
+    "shuma_gorath": 0,
+    "psylocke": 0
+   },
+   "adv": null,
+   "free": null,
+   "consequence": null,
+   "knockdown": "launcher (untouched, no tech)",
+   "pass": true,
+   "on_frame": null,
+   "test": "att shuma_gorath: ub vs thr1",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "shuma_gorath",
+   "assist": "psylocke",
+   "defender": "ryu",
+   "a": "thr4",
+   "d": "ub",
+   "tr": false,
+   "explorer": {
+    "side": "N",
+    "short": "whiffs",
+    "title": "Jumps clear of the throw; the s.HP misses",
+    "ev": {
+     "k": "none"
+    }
+   },
+   "events": [
+    [
+     4,
+     "def_airborne"
+    ]
+   ],
+   "damage": {
+    "ryu": 0,
+    "shuma_gorath": 0,
+    "psylocke": 0
+   },
+   "adv": null,
+   "free": null,
+   "consequence": null,
+   "knockdown": "launcher (untouched, no tech)",
+   "pass": true,
+   "on_frame": null,
+   "test": "att shuma_gorath: ub vs thr4",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "shuma_gorath",
+   "assist": "psylocke",
+   "defender": "ryu",
+   "a": "bait",
+   "d": "xg",
+   "tr": false,
+   "explorer": {
+    "side": "N",
+    "short": "—",
+    "title": "Nothing happens",
+    "ev": {
+     "k": "none"
+    }
+   },
+   "events": [],
+   "damage": {
+    "ryu": 0,
+    "shuma_gorath": 0,
+    "psylocke": 0
+   },
+   "adv": null,
+   "free": null,
+   "consequence": null,
+   "knockdown": "launcher (untouched, no tech)",
+   "pass": true,
+   "on_frame": null,
+   "test": "att shuma_gorath: xg vs bait",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "shuma_gorath",
+   "assist": "psylocke",
+   "defender": "ryu",
+   "a": "ioh",
+   "d": "xg",
+   "tr": false,
+   "explorer": {
+    "side": "M",
+    "short": "hit",
+    "title": "Holding toward Shuma-Gorath is no guard",
+    "ev": {
+     "k": "hitR",
+     "at": 1,
+     "how": "hi",
+     "by": "att",
+     "why": "measured: ryu is free 13 frames first after the last contact (frame 1: ryu free on 19, shuma_gorath on 32)"
+    }
+   },
+   "events": [
+    [
+     1,
+     "def_dmg"
+    ],
+    [
+     1,
+     "def_hit"
+    ],
+    [
+     1,
+     "def_stun"
+    ],
+    [
+     12,
+     "def_airborne"
+    ]
+   ],
+   "damage": {
+    "ryu": 13,
+    "shuma_gorath": 0,
+    "psylocke": 0
+   },
+   "adv": -13,
+   "free": {
+    "last_contact": 1,
+    "defender": 19,
+    "attacker": 32,
+    "ryu": 19,
+    "shuma_gorath": 32
+   },
+   "consequence": null,
+   "knockdown": "launcher (untouched, no tech)",
+   "pass": true,
+   "on_frame": true,
+   "test": "att shuma_gorath: xg vs ioh",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "shuma_gorath",
+   "assist": "psylocke",
+   "defender": "ryu",
+   "a": "late",
+   "d": "xg",
+   "tr": false,
+   "explorer": {
+    "side": "M",
+    "short": "hit",
+    "title": "Holding toward Shuma-Gorath is no guard",
+    "ev": {
+     "k": "hitR",
+     "at": 7,
+     "how": "lo",
+     "by": "att"
+    }
+   },
+   "events": [
+    [
+     7,
+     "def_dmg"
+    ],
+    [
+     7,
+     "def_hit"
+    ],
+    [
+     7,
+     "def_stun"
+    ]
+   ],
+   "damage": {
+    "ryu": 4,
+    "shuma_gorath": 0,
+    "psylocke": 0
+   },
+   "adv": 4,
+   "free": {
+    "last_contact": 7,
+    "defender": 29,
+    "attacker": 25,
+    "ryu": 29,
+    "shuma_gorath": 25
+   },
+   "consequence": null,
+   "knockdown": "launcher (untouched, no tech)",
+   "pass": true,
+   "on_frame": true,
+   "test": "att shuma_gorath: xg vs late",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "shuma_gorath",
+   "assist": "psylocke",
+   "defender": "ryu",
+   "a": "meaty",
+   "d": "xg",
+   "tr": false,
+   "explorer": {
+    "side": "M",
+    "short": "hit",
+    "title": "Holding toward Shuma-Gorath is no guard",
+    "ev": {
+     "k": "hitR",
+     "at": 1,
+     "how": "lo",
+     "by": "att"
+    }
+   },
+   "events": [
+    [
+     1,
+     "def_dmg"
+    ],
+    [
+     1,
+     "def_hit"
+    ],
+    [
+     1,
+     "def_stun"
+    ]
+   ],
+   "damage": {
+    "ryu": 4,
+    "shuma_gorath": 0,
+    "psylocke": 0
+   },
+   "adv": 4,
+   "free": {
+    "last_contact": 1,
+    "defender": 23,
+    "attacker": 19,
+    "ryu": 23,
+    "shuma_gorath": 19
+   },
+   "consequence": null,
+   "knockdown": "launcher (untouched, no tech)",
+   "pass": true,
+   "on_frame": true,
+   "test": "att shuma_gorath: xg vs meaty",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "shuma_gorath",
+   "assist": "psylocke",
+   "defender": "ryu",
+   "a": "psy",
+   "d": "xg",
+   "tr": false,
+   "explorer": {
+    "side": "M",
+    "short": "hit",
+    "title": "Holding toward the assist is no guard",
+    "ev": {
+     "k": "hitR",
+     "at": 2,
+     "how": "hi",
+     "by": "psy"
+    }
+   },
+   "events": [
+    [
+     2,
+     "def_dmg"
+    ],
+    [
+     2,
+     "def_hit"
+    ],
+    [
+     2,
+     "def_stun"
+    ]
+   ],
+   "damage": {
+    "ryu": 14,
+    "shuma_gorath": 0,
+    "psylocke": 0
+   },
+   "adv": null,
+   "free": {
+    "last_contact": 9,
+    "defender": null,
+    "attacker": 10,
+    "ryu": null,
+    "shuma_gorath": 10
+   },
+   "consequence": null,
+   "knockdown": "launcher (untouched, no tech)",
+   "pass": true,
+   "on_frame": true,
+   "test": "att shuma_gorath: xg vs psy",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "shuma_gorath",
+   "assist": "psylocke",
+   "defender": "ryu",
+   "a": "shk",
+   "d": "xg",
+   "tr": false,
+   "explorer": {
+    "side": "M",
+    "short": "hit",
+    "title": "Holding toward Shuma-Gorath is no guard",
+    "ev": {
+     "k": "hitR",
+     "at": 1,
+     "how": "hi",
+     "by": "att"
+    }
+   },
+   "events": [
+    [
+     1,
+     "def_dmg"
+    ],
+    [
+     1,
+     "def_hit"
+    ],
+    [
+     1,
+     "def_stun"
+    ],
+    [
+     58,
+     "def_airborne"
+    ]
+   ],
+   "damage": {
+    "ryu": 15,
+    "shuma_gorath": 0,
+    "psylocke": 0
+   },
+   "adv": null,
+   "free": {
+    "last_contact": 32,
+    "defender": 67,
+    "attacker": null,
+    "ryu": 67,
+    "shuma_gorath": null
+   },
+   "consequence": null,
+   "knockdown": "launcher (untouched, no tech)",
+   "pass": true,
+   "on_frame": true,
+   "test": "att shuma_gorath: xg vs shk",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "shuma_gorath",
+   "assist": "psylocke",
+   "defender": "ryu",
+   "a": "slp",
+   "d": "xg",
+   "tr": false,
+   "explorer": {
+    "side": "M",
+    "short": "hit",
+    "title": "Holding toward Shuma-Gorath is no guard",
+    "ev": {
+     "k": "hitR",
+     "at": 1,
+     "how": "hi",
+     "by": "att"
+    }
+   },
+   "events": [
+    [
+     1,
+     "def_dmg"
+    ],
+    [
+     1,
+     "def_hit"
+    ],
+    [
+     1,
+     "def_stun"
+    ]
+   ],
+   "damage": {
+    "ryu": 4,
+    "shuma_gorath": 0,
+    "psylocke": 0
+   },
+   "adv": 1,
+   "free": {
+    "last_contact": 1,
+    "defender": 23,
+    "attacker": 22,
+    "ryu": 23,
+    "shuma_gorath": 22
+   },
+   "consequence": null,
+   "knockdown": "launcher (untouched, no tech)",
+   "pass": true,
+   "on_frame": true,
+   "test": "att shuma_gorath: xg vs slp",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "shuma_gorath",
+   "assist": "psylocke",
+   "defender": "ryu",
+   "a": "thr1",
+   "d": "xg",
+   "tr": false,
+   "explorer": {
+    "side": "M",
+    "short": "hit",
+    "title": "No throw yet: s.HP hits",
+    "ev": {
+     "k": "hitR",
+     "at": 13,
+     "how": "hi",
+     "by": "att"
+    }
+   },
+   "events": [
+    [
+     13,
+     "def_dmg"
+    ],
+    [
+     13,
+     "def_hit"
+    ],
+    [
+     13,
+     "def_stun"
+    ],
+    [
+     47,
+     "def_airborne"
+    ]
+   ],
+   "damage": {
+    "ryu": 13,
+    "shuma_gorath": 0,
+    "psylocke": 0
+   },
+   "adv": 10,
+   "free": {
+    "last_contact": 13,
+    "defender": 56,
+    "attacker": 46,
+    "ryu": 56,
+    "shuma_gorath": 46
+   },
+   "consequence": null,
+   "knockdown": "launcher (untouched, no tech)",
+   "pass": true,
+   "on_frame": true,
+   "test": "att shuma_gorath: xg vs thr1",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "shuma_gorath",
+   "assist": "psylocke",
+   "defender": "ryu",
+   "a": "thr4",
+   "d": "xg",
+   "tr": false,
+   "explorer": {
+    "side": "M",
+    "short": "thrown",
+    "title": "Thrown on frame 4",
+    "ev": {
+     "k": "thrR",
+     "at": 4
+    }
+   },
+   "events": [
+    [
+     4,
+     "def_thrown"
+    ],
+    [
+     43,
+     "def_dmg"
+    ],
+    [
+     43,
+     "def_hit"
+    ]
+   ],
+   "damage": {
+    "ryu": 16,
+    "shuma_gorath": 0,
+    "psylocke": 0
+   },
+   "adv": 18,
+   "free": {
+    "last_contact": 43,
+    "defender": 113,
+    "attacker": 95,
+    "ryu": 113,
+    "shuma_gorath": 95
+   },
+   "consequence": null,
+   "knockdown": "launcher (untouched, no tech)",
+   "pass": true,
+   "on_frame": true,
+   "test": "att shuma_gorath: xg vs thr4",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "shuma_gorath",
+   "assist": "psylocke",
+   "defender": "ryu",
+   "a": "bait",
+   "d": "srk",
+   "tr": true,
+   "explorer": {
+    "side": "M",
+    "short": "hit",
+    "title": "Blocked: Ryu -18",
+    "ev": {
+     "k": "punish",
+     "at": 36,
+     "blocked": 4,
+     "why": "measured damage in the cell (to frame 106): ryu 8, shuma_gorath and psylocke 0; measured: shuma_gorath is free first, but can't use it: tried cr.LK, cr.LK (walked in), s.LP, s.LP (walked in), cr.LP, cr.LP (walked in), s.HP, s.HP (walked in), s.HK, s.HK (walked in), cr.HP, cr.HP (walked in) from frame 8, due by frame 39: None"
+    }
+   },
+   "events": [
+    [
+     1,
+     "def_attacks"
+    ],
+    [
+     4,
+     "att_block"
+    ],
+    [
+     19,
+     "def_airborne"
+    ],
+    [
+     52,
+     "def_hit"
+    ],
+    [
+     52,
+     "def_stun"
+    ]
+   ],
+   "damage": {
+    "ryu": 8,
+    "shuma_gorath": 2,
+    "psylocke": 0
+   },
+   "adv": -4,
+   "free": {
+    "last_contact": 73,
+    "defender": 102,
+    "attacker": 106,
+    "ryu": 102,
+    "shuma_gorath": 106
+   },
+   "adv_first": null,
+   "free_first": {
+    "last_contact": 4,
+    "defender": null,
+    "attacker": 32,
+    "hit_by_follow_up": 52,
+    "ryu": null,
+    "shuma_gorath": 32
+   },
+   "adv_first_after": "the first exchange",
+   "adv_after": "the follow-up",
+   "adv_first_why": "the follow-up hit on frame 52, before ryu was free",
+   "consequence": {
+    "gainer": "shuma_gorath",
+    "from": 8,
+    "hit": 52,
+    "damage": 0,
+    "move": "s.LP",
+    "probe": true,
+    "why_not": null,
+    "tried": [
+     "cr.LK",
+     "cr.LK (walked in)",
+     "s.LP",
+     "s.LP (walked in)",
+     "cr.LP",
+     "cr.LP (walked in)",
+     "s.HP",
+     "s.HP (walked in)",
+     "s.HK",
+     "s.HK (walked in)",
+     "cr.HP",
+     "cr.HP (walked in)"
+    ],
+    "by": 39
+   },
+   "knockdown": "launcher (untouched, no tech)",
+   "pass": true,
+   "on_frame": null,
+   "test": "att shuma_gorath: srk vs bait (True Reversals)",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "shuma_gorath",
+   "assist": "psylocke",
+   "defender": "ryu",
+   "a": "ioh",
+   "d": "srk",
+   "tr": true,
+   "explorer": {
+    "side": "R",
+    "short": "reversal",
+    "title": "Shoryuken (L) goes through and hits",
+    "ev": {
+     "k": "hitM",
+     "at": 13,
+     "by": "rev",
+     "air": true
+    }
+   },
+   "events": [
+    [
+     1,
+     "def_attacks"
+    ],
+    [
+     9,
+     "def_airborne"
+    ],
+    [
+     13,
+     "att_hit"
+    ]
+   ],
+   "damage": {
+    "ryu": 0,
+    "shuma_gorath": 20,
+    "psylocke": 0
+   },
+   "adv": -5,
+   "free": {
+    "last_contact": 13,
+    "defender": 64,
+    "attacker": 69,
+    "ryu": 64,
+    "shuma_gorath": 69
+   },
+   "consequence": null,
+   "knockdown": "launcher (untouched, no tech)",
+   "pass": true,
+   "on_frame": true,
+   "test": "att shuma_gorath: srk vs ioh (True Reversals)",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "shuma_gorath",
+   "assist": "psylocke",
+   "defender": "ryu",
+   "a": "late",
+   "d": "srk",
+   "tr": true,
+   "explorer": {
+    "side": "R",
+    "short": "reversal",
+    "title": "Shoryuken (L) goes through and hits",
+    "ev": {
+     "k": "hitM",
+     "at": 4,
+     "by": "rev"
+    }
+   },
+   "events": [
+    [
+     1,
+     "def_attacks"
+    ],
+    [
+     4,
+     "att_hit"
+    ],
+    [
+     19,
+     "def_airborne"
+    ]
+   ],
+   "damage": {
+    "ryu": 0,
+    "shuma_gorath": 22,
+    "psylocke": 0
+   },
+   "adv": -1,
+   "free": {
+    "last_contact": 4,
+    "defender": 66,
+    "attacker": 67,
+    "ryu": 66,
+    "shuma_gorath": 67
+   },
+   "consequence": null,
+   "knockdown": "launcher (untouched, no tech)",
+   "pass": true,
+   "on_frame": true,
+   "test": "att shuma_gorath: srk vs late (True Reversals)",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "shuma_gorath",
+   "assist": "psylocke",
+   "defender": "ryu",
+   "a": "meaty",
+   "d": "srk",
+   "tr": true,
+   "explorer": {
+    "side": "R",
+    "short": "reversal",
+    "title": "Shoryuken (L) goes through and hits",
+    "ev": {
+     "k": "hitM",
+     "at": 4,
+     "by": "rev"
+    }
+   },
+   "events": [
+    [
+     1,
+     "def_attacks"
+    ],
+    [
+     4,
+     "att_hit"
+    ],
+    [
+     19,
+     "def_airborne"
+    ]
+   ],
+   "damage": {
+    "ryu": 0,
+    "shuma_gorath": 22,
+    "psylocke": 0
+   },
+   "adv": -1,
+   "free": {
+    "last_contact": 4,
+    "defender": 66,
+    "attacker": 67,
+    "ryu": 66,
+    "shuma_gorath": 67
+   },
+   "consequence": null,
+   "knockdown": "launcher (untouched, no tech)",
+   "pass": true,
+   "on_frame": true,
+   "test": "att shuma_gorath: srk vs meaty (True Reversals)",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "shuma_gorath",
+   "assist": "psylocke",
+   "defender": "ryu",
+   "a": "psy",
+   "d": "srk",
+   "tr": true,
+   "explorer": {
+    "side": "R",
+    "short": "hits the assist",
+    "title": "Hits Psylocke; Shuma-Gorath answers from afar",
+    "ev": {
+     "k": "hitPsy",
+     "at": 4,
+     "then": 36,
+     "why": "A trade in Ryu's favour: Psylocke loses far more than Ryu (measured with Magneto against Ryu: 23 against 4)."
+    }
+   },
+   "events": [
+    [
+     1,
+     "def_attacks"
+    ],
+    [
+     4,
+     "psy_hit"
+    ],
+    [
+     19,
+     "def_airborne"
+    ]
+   ],
+   "damage": {
+    "ryu": 0,
+    "shuma_gorath": 0,
+    "psylocke": 23
+   },
+   "adv": 61,
+   "free": {
+    "last_contact": 4,
+    "defender": 66,
+    "attacker": 5,
+    "ryu": 66,
+    "shuma_gorath": 5
+   },
+   "consequence": null,
+   "knockdown": "launcher (untouched, no tech)",
+   "pass": true,
+   "on_frame": true,
+   "test": "att shuma_gorath: srk vs psy (True Reversals)",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "shuma_gorath",
+   "assist": "psylocke",
+   "defender": "ryu",
+   "a": "shk",
+   "d": "srk",
+   "tr": true,
+   "explorer": {
+    "side": "R",
+    "short": "reversal",
+    "title": "Shoryuken (L) goes through and hits",
+    "ev": {
+     "k": "hitM",
+     "at": 4,
+     "by": "rev"
+    }
+   },
+   "events": [
+    [
+     1,
+     "def_attacks"
+    ],
+    [
+     4,
+     "att_hit"
+    ],
+    [
+     19,
+     "def_airborne"
+    ]
+   ],
+   "damage": {
+    "ryu": 0,
+    "shuma_gorath": 22,
+    "psylocke": 0
+   },
+   "adv": -1,
+   "free": {
+    "last_contact": 4,
+    "defender": 66,
+    "attacker": 67,
+    "ryu": 66,
+    "shuma_gorath": 67
+   },
+   "consequence": null,
+   "knockdown": "launcher (untouched, no tech)",
+   "pass": true,
+   "on_frame": true,
+   "test": "att shuma_gorath: srk vs shk (True Reversals)",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "shuma_gorath",
+   "assist": "psylocke",
+   "defender": "ryu",
+   "a": "slp",
+   "d": "srk",
+   "tr": true,
+   "explorer": {
+    "side": "R",
+    "short": "reversal",
+    "title": "Shoryuken (L) goes through and hits",
+    "ev": {
+     "k": "hitM",
+     "at": 4,
+     "by": "rev"
+    }
+   },
+   "events": [
+    [
+     1,
+     "def_attacks"
+    ],
+    [
+     4,
+     "att_hit"
+    ],
+    [
+     19,
+     "def_airborne"
+    ]
+   ],
+   "damage": {
+    "ryu": 0,
+    "shuma_gorath": 22,
+    "psylocke": 0
+   },
+   "adv": -1,
+   "free": {
+    "last_contact": 4,
+    "defender": 66,
+    "attacker": 67,
+    "ryu": 66,
+    "shuma_gorath": 67
+   },
+   "consequence": null,
+   "knockdown": "launcher (untouched, no tech)",
+   "pass": true,
+   "on_frame": true,
+   "test": "att shuma_gorath: srk vs slp (True Reversals)",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "shuma_gorath",
+   "assist": "psylocke",
+   "defender": "ryu",
+   "a": "thr1",
+   "d": "srk",
+   "tr": true,
+   "explorer": {
+    "side": "R",
+    "short": "reversal",
+    "title": "Shoryuken (L) goes through and hits",
+    "ev": {
+     "k": "hitM",
+     "at": 4,
+     "by": "rev"
+    }
+   },
+   "events": [
+    [
+     1,
+     "def_attacks"
+    ],
+    [
+     4,
+     "att_hit"
+    ],
+    [
+     19,
+     "def_airborne"
+    ]
+   ],
+   "damage": {
+    "ryu": 0,
+    "shuma_gorath": 22,
+    "psylocke": 0
+   },
+   "adv": -1,
+   "free": {
+    "last_contact": 4,
+    "defender": 66,
+    "attacker": 67,
+    "ryu": 66,
+    "shuma_gorath": 67
+   },
+   "consequence": null,
+   "knockdown": "launcher (untouched, no tech)",
+   "pass": true,
+   "on_frame": true,
+   "test": "att shuma_gorath: srk vs thr1 (True Reversals)",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "shuma_gorath",
+   "assist": "psylocke",
+   "defender": "ryu",
+   "a": "thr4",
+   "d": "srk",
+   "tr": true,
+   "explorer": {
+    "side": "R",
+    "short": "reversal",
+    "title": "Shoryuken (L) can't be thrown",
+    "ev": {
+     "k": "hitM",
+     "at": 4,
+     "by": "rev"
+    }
+   },
+   "events": [
+    [
+     1,
+     "def_attacks"
+    ],
+    [
+     4,
+     "att_hit"
+    ],
+    [
+     19,
+     "def_airborne"
+    ]
+   ],
+   "damage": {
+    "ryu": 0,
+    "shuma_gorath": 22,
+    "psylocke": 0
+   },
+   "adv": -1,
+   "free": {
+    "last_contact": 4,
+    "defender": 66,
+    "attacker": 67,
+    "ryu": 66,
+    "shuma_gorath": 67
+   },
+   "consequence": null,
+   "knockdown": "launcher (untouched, no tech)",
+   "pass": true,
+   "on_frame": true,
+   "test": "att shuma_gorath: srk vs thr4 (True Reversals)",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  }
+ ]
+}

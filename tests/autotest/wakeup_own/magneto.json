@@ -1,0 +1,4027 @@
+{
+ "attacker": "magneto",
+ "defender": "ryu",
+ "knockdowns": [
+  {
+   "name": "air-combo slam",
+   "free": -25,
+   "air": -33
+  },
+  {
+   "name": "cr.HK",
+   "free": -21
+  }
+ ],
+ "attacks": [
+  {
+   "id": "meaty",
+   "name": "Meaty cr.LK",
+   "short": "cr.LK",
+   "kind": "low",
+   "via": "meaty",
+   "first": -2,
+   "timing": "measured",
+   "timingWhy": "First input on frame -2 (measured: test_wakeup_probe.py).",
+   "after": {
+    "name": "air-combo slam",
+    "free": -25,
+    "air": -33
+   }
+  },
+  {
+   "id": "shk",
+   "name": "Meaty s.HK",
+   "short": "s.HK",
+   "kind": "mid",
+   "via": "shk",
+   "first": -5,
+   "timing": "measured",
+   "timingWhy": "First input on frame -5 (measured: test_wakeup_probe.py).",
+   "after": {
+    "name": "air-combo slam",
+    "free": -25,
+    "air": -33
+   }
+  },
+  {
+   "id": "slp",
+   "name": "Meaty s.LP",
+   "short": "s.LP",
+   "kind": "high",
+   "via": "slp",
+   "first": -1,
+   "timing": "measured",
+   "timingWhy": "First input on frame -1 (measured: test_wakeup_probe.py).",
+   "after": {
+    "name": "air-combo slam",
+    "free": -25,
+    "air": -33
+   }
+  },
+  {
+   "id": "tjf",
+   "name": "Tri-jump j.LK, in front",
+   "short": "TJ front",
+   "kind": "tjf",
+   "via": "tjf",
+   "first": -17,
+   "timing": "measured",
+   "timingWhy": "First input on frame -17 (measured: test_wakeup_probe.py).",
+   "after": {
+    "name": "air-combo slam",
+    "free": -25,
+    "air": -33
+   }
+  },
+  {
+   "id": "tjx",
+   "name": "Tri-jump j.HK, cross-up",
+   "short": "TJ cross",
+   "kind": "tjx",
+   "via": "tjx",
+   "first": -24,
+   "timing": "measured",
+   "timingWhy": "First input on frame -24 (measured: test_wakeup_probe.py).",
+   "after": {
+    "name": "air-combo slam",
+    "free": -25,
+    "air": -33
+   }
+  },
+  {
+   "id": "thr4",
+   "name": "Throw on frame 4, the first one",
+   "short": "Throw f4",
+   "kind": "thr4",
+   "via": "thr4",
+   "first": 4,
+   "timing": "measured",
+   "timingWhy": "First input on frame 4 (measured: test_wakeup_probe.py).",
+   "after": {
+    "name": "air-combo slam",
+    "free": -25,
+    "air": -33
+   }
+  },
+  {
+   "id": "bait",
+   "name": "Wait and block",
+   "short": "Bait",
+   "kind": "bait",
+   "via": "bait",
+   "first": null,
+   "timing": "measured",
+   "timingWhy": "Nothing to time: he only has to be free and stand there.",
+   "after": {
+    "name": "air-combo slam",
+    "free": -25,
+    "air": -33
+   }
+  },
+  {
+   "id": "psy",
+   "name": "Psylocke α assist alone",
+   "short": "Assist",
+   "kind": "psy",
+   "via": "psy",
+   "first": -26,
+   "timing": "measured",
+   "timingWhy": "First input on frame -26 (measured: test_wakeup_probe.py).",
+   "after": {
+    "name": "air-combo slam",
+    "free": -25,
+    "air": -33
+   }
+  },
+  {
+   "id": "dashpsy",
+   "name": "Dash, assist, jump over",
+   "short": "Dash+A",
+   "kind": "dashpsy",
+   "via": "dashpsy",
+   "first": -26,
+   "timing": "measured",
+   "timingWhy": "First input on frame -26 (measured: test_wakeup_probe.py).",
+   "after": {
+    "name": "air-combo slam",
+    "free": -25,
+    "air": -33
+   }
+  },
+  {
+   "id": "flyhi",
+   "name": "Flight, j.HK on frame 1",
+   "short": "Fly j.HK",
+   "kind": "flyhi",
+   "via": "tjf",
+   "first": -16,
+   "timing": "assumed",
+   "timingWhy": "Flight needs both kicks (com_fly checks all the kick buttons). A button on the take-off's 9th frame ends it and starts nothing; 3 frames later the j.HK (7 frames) is pressed for frame 1: the flight input is on frame -16. Measured with Sentinel only (his take-off is cut on its 9th frame); assumed the same for Magneto, and that the j.HK reaches from his knockdown's distance without drifting.",
+   "assumed": [
+    "the take-off cut by a button on its 9th frame (measured on Sentinel only)",
+    "the air normal 3 frames after the cut (measured on Sentinel only)",
+    "no drift needed: the j.HK reaches from the knockdown's distance (measured on Sentinel only)"
+   ],
+   "after": {
+    "name": "air-combo slam",
+    "free": -25,
+    "air": -33
+   }
+  },
+  {
+   "id": "air0",
+   "name": "j.↓ + LK on frame 1",
+   "short": "j.↓+LK",
+   "kind": "dive",
+   "via": "tjf",
+   "first": null,
+   "timing": "unknown",
+   "timingWhy": "Jumping ↓ + LK (↓ + LK (in the air)), active 3 frames after the press. Along the plain jump's fall its hit box first reaches Ryu's standing top 35 frames into the air, a jump on frame -37; the knockdown doesn't give that (free on -25, free on -21), so it fits only if the move falls faster than the jump. Its own travel is set by its move code, not the disc data.",
+   "assumed": [
+    "the move falls along the plain jump's arc (its own speed is in the move code)",
+    "a forward jump from the meaty spacing carries him over the defender's front"
+   ],
+   "after": {
+    "name": "air-combo slam",
+    "free": -25,
+    "air": -33
+   }
+  },
+  {
+   "id": "proj",
+   "name": "EM Disruptor meaty",
+   "short": "EM Disruptor",
+   "kind": "proj",
+   "first": null,
+   "timing": "unknown",
+   "timingWhy": "The projectile is an effect: when it leaves and how fast it travels aren't in the data, so the frame it must be fired on isn't known. Assumed possible from the knockdown's range; the column stays until measured.",
+   "after": {
+    "name": "air-combo slam",
+    "free": -25,
+    "air": -33
+   }
+  },
+  {
+   "id": "late",
+   "name": "Mistimed meaty: cr.LK pressed on frame 5",
+   "short": "Late f5",
+   "kind": "late",
+   "via": "late",
+   "first": 3,
+   "timing": "measured",
+   "timingWhy": "First input on frame 3 (measured: test_wakeup_probe.py).",
+   "after": {
+    "name": "air-combo slam",
+    "free": -25,
+    "air": -33
+   },
+   "bad": true
+  },
+  {
+   "id": "thr1",
+   "name": "Throw on frame 1 (comes out as s.HP)",
+   "short": "Throw f1",
+   "kind": "thr1",
+   "via": "thr1",
+   "first": 1,
+   "timing": "measured",
+   "timingWhy": "First input on frame 1 (measured: test_wakeup_probe.py).",
+   "after": {
+    "name": "air-combo slam",
+    "free": -25,
+    "air": -33
+   },
+   "bad": true
+  }
+ ],
+ "lacks": [
+  {
+   "id": "ovh",
+   "name": "Meaty overhead: none",
+   "why": "none of Magneto's ground normals is guarded overhead",
+   "kind": "ovh"
+  },
+  {
+   "id": "ioh",
+   "name": "Instant overhead: j.HK on the way up",
+   "why": "j.HK comes out 7 frames into the jump, its hit box 83 dots up: above Ryu's crouching guard (top 68)",
+   "kind": "ioh"
+  },
+  {
+   "id": "tje",
+   "name": "Empty tri-jump, cr.LK on landing",
+   "why": "Magneto's air dash comes out 10 frames into the super jump at the earliest and lasts 23 frames, skimming 16 dots up, then he falls for 10 more: the earliest empty tri-jump after a knockdown lands on frame 19 (measured)",
+   "kind": "tje"
+  },
+  {
+   "id": "ji",
+   "name": "Jump-in j.HK",
+   "kind": "ji",
+   "why": "n/a: free on frame -25 after his air-combo slam against Ryu; free on frame -21 after his cr.HK against Ryu (measured), and this setup's first input is on frame -34. After 4 pre-jump frames, Magneto's jump (jump_spd_tbl) comes down so that the j.HK's hit box (its bottom 29 dots above his feet) first reaches Ryu's standing top (94 dots) 32 frames into the air: the jump starts on frame -34. That a forward jump from the meaty spacing carries him there is assumed."
+  },
+  {
+   "id": "flylo",
+   "name": "Flight, unfly, cr.LK",
+   "kind": "flylo",
+   "why": "n/a: free on frame -33 in the air after his air-combo slam against Ryu; free on frame -21 after his cr.HK against Ryu (measured), and this setup's first input is on frame -40. Flight (25 frames), then the flight command again drops him (fly flag off) and he falls about 10 frames before the cr.LK (2): 15 frames from the take-off's end to the low's first frame, measured with Sentinel (flight on -20, his cr.LK lands about 19, a late low). The input is on frame -40; the fall from Magneto's own flight height is assumed the same."
+  },
+  {
+   "id": "ioh2",
+   "name": "Instant overhead: Jumping ↓ + LK",
+   "kind": "ioh2",
+   "why": "Jumping ↓ + LK comes out 3 frames into the jump, its hit box 73 dots up: above Ryu's crouching guard (top 68)"
+  }
+ ],
+ "notCovered": [
+  "Hyper Grav, Magnetic Blast (air)"
+ ],
+ "tally": {
+  "M": 92,
+  "R": 16,
+  "N": 36,
+  "na": 66,
+  "unk": 24
+ },
+ "cells": [
+  {
+   "a": "meaty",
+   "d": "sg",
+   "tr": false,
+   "side": "M",
+   "short": "hit",
+   "title": "The low hits a standing guard",
+   "basis": "data",
+   "ev": {
+    "k": "hitR",
+    "at": 1,
+    "how": "lo",
+    "by": "att"
+   }
+  },
+  {
+   "a": "shk",
+   "d": "sg",
+   "tr": false,
+   "side": "N",
+   "short": "block",
+   "title": "Blocked standing: Magneto -9, out of reach",
+   "basis": "inferred",
+   "ev": {
+    "k": "blk",
+    "at": 1,
+    "from": 1,
+    "crouch": false,
+    "by": "att",
+    "why": "Ryu is ahead, but Magneto is about 217–255 units away: nothing of Ryu's reaches him before he is free, and a walk-up throw comes long after (measured)."
+   }
+  },
+  {
+   "a": "slp",
+   "d": "sg",
+   "tr": false,
+   "side": "M",
+   "short": "blocked, then low",
+   "title": "Blocked standing: +2, then low",
+   "basis": "data",
+   "ev": {
+    "k": "blk",
+    "at": 1,
+    "from": 1,
+    "crouch": false,
+    "by": "att",
+    "then": 21
+   }
+  },
+  {
+   "a": "tjf",
+   "d": "sg",
+   "tr": false,
+   "side": "M",
+   "short": "blocked, then low",
+   "title": "Blocked high; Magneto lands first and goes low",
+   "basis": "data",
+   "ev": {
+    "k": "blk",
+    "at": 1,
+    "from": 1,
+    "crouch": false,
+    "by": "att",
+    "then": 15
+   }
+  },
+  {
+   "a": "tjx",
+   "d": "sg",
+   "tr": false,
+   "side": "M",
+   "short": "hit",
+   "title": "The cross-up turns the guard around",
+   "basis": "data",
+   "ev": {
+    "k": "hitR",
+    "at": 1,
+    "how": "hi",
+    "by": "att"
+   }
+  },
+  {
+   "a": "thr4",
+   "d": "sg",
+   "tr": false,
+   "side": "M",
+   "short": "thrown",
+   "title": "Thrown on frame 4",
+   "basis": "rule",
+   "ev": {
+    "k": "thrR",
+    "at": 4
+   }
+  },
+  {
+   "a": "bait",
+   "d": "sg",
+   "tr": false,
+   "side": "N",
+   "short": "—",
+   "title": "Nothing happens",
+   "basis": "rule",
+   "ev": {
+    "k": "none"
+   }
+  },
+  {
+   "a": "psy",
+   "d": "sg",
+   "tr": false,
+   "side": "M",
+   "short": "blocked, then low",
+   "title": "Blocks the assist; Magneto dashes in low",
+   "basis": "rule",
+   "ev": {
+    "k": "blk",
+    "at": 2,
+    "from": 2,
+    "crouch": false,
+    "by": "psy",
+    "then": 28
+   }
+  },
+  {
+   "a": "dashpsy",
+   "d": "sg",
+   "tr": false,
+   "side": "M",
+   "short": "hit",
+   "title": "The cross-up turns the guard around: the blade hits",
+   "basis": "inferred",
+   "ev": {
+    "k": "hitR",
+    "at": 2,
+    "how": "hi",
+    "by": "psy"
+   }
+  },
+  {
+   "a": "flyhi",
+   "d": "sg",
+   "tr": false,
+   "side": "M",
+   "short": "blocked, then low",
+   "title": "Blocked high; Magneto lands first and goes low",
+   "basis": "inferred",
+   "ev": {
+    "k": "blk",
+    "at": 1,
+    "from": 1,
+    "crouch": false,
+    "by": "att",
+    "then": 15
+   }
+  },
+  {
+   "a": "air0",
+   "d": "sg",
+   "tr": false,
+   "side": "M",
+   "short": "blocked, then low",
+   "title": "Blocked high; Magneto lands first and goes low",
+   "basis": "inferred",
+   "ev": {
+    "k": "blk",
+    "at": 1,
+    "from": 1,
+    "crouch": false,
+    "by": "att",
+    "then": 15
+   }
+  },
+  {
+   "a": "proj",
+   "d": "sg",
+   "tr": false,
+   "side": "N",
+   "short": "block",
+   "title": "Blocked standing",
+   "basis": "inferred",
+   "ev": {
+    "k": "blk",
+    "at": 1,
+    "from": 1,
+    "crouch": false,
+    "by": "att"
+   }
+  },
+  {
+   "a": "late",
+   "d": "sg",
+   "tr": false,
+   "side": "M",
+   "short": "hit",
+   "title": "The low hits a standing guard",
+   "basis": "data",
+   "ev": {
+    "k": "hitR",
+    "at": 6,
+    "how": "lo",
+    "by": "att"
+   }
+  },
+  {
+   "a": "thr1",
+   "d": "sg",
+   "tr": false,
+   "side": "N",
+   "short": "block",
+   "title": "No throw yet: s.HP is blocked",
+   "basis": "data",
+   "ev": {
+    "k": "blk",
+    "at": 6,
+    "from": 2,
+    "crouch": false,
+    "by": "att",
+    "why": "Ryu is ahead, but Magneto is about 217–255 units away: nothing of Ryu's reaches him before he is free, and a walk-up throw comes long after (measured)."
+   }
+  },
+  {
+   "a": "meaty",
+   "d": "cg",
+   "tr": false,
+   "side": "N",
+   "short": "block",
+   "title": "Blocked crouching: Magneto -1",
+   "basis": "data",
+   "ev": {
+    "k": "blk",
+    "at": 1,
+    "from": 1,
+    "crouch": true,
+    "by": "att"
+   }
+  },
+  {
+   "a": "shk",
+   "d": "cg",
+   "tr": false,
+   "side": "N",
+   "short": "block",
+   "title": "Blocked crouching: Magneto -9, out of reach",
+   "basis": "inferred",
+   "ev": {
+    "k": "blk",
+    "at": 1,
+    "from": 1,
+    "crouch": true,
+    "by": "att",
+    "why": "Ryu is ahead, but Magneto is about 217–255 units away: nothing of Ryu's reaches him before he is free, and a walk-up throw comes long after (measured)."
+   }
+  },
+  {
+   "a": "slp",
+   "d": "cg",
+   "tr": false,
+   "side": "N",
+   "short": "whiffs",
+   "title": "The s.LP misses the crouching guard",
+   "basis": "data",
+   "ev": {
+    "k": "none"
+   }
+  },
+  {
+   "a": "tjf",
+   "d": "cg",
+   "tr": false,
+   "side": "M",
+   "short": "hit",
+   "title": "The overhead hits a crouching guard",
+   "basis": "data",
+   "ev": {
+    "k": "hitR",
+    "at": 1,
+    "how": "cr",
+    "by": "att"
+   }
+  },
+  {
+   "a": "tjx",
+   "d": "cg",
+   "tr": false,
+   "side": "M",
+   "short": "hit",
+   "title": "The cross-up turns the guard around",
+   "basis": "data",
+   "ev": {
+    "k": "hitR",
+    "at": 1,
+    "how": "cr",
+    "by": "att"
+   }
+  },
+  {
+   "a": "thr4",
+   "d": "cg",
+   "tr": false,
+   "side": "M",
+   "short": "thrown",
+   "title": "Thrown on frame 4",
+   "basis": "rule",
+   "ev": {
+    "k": "thrR",
+    "at": 4
+   }
+  },
+  {
+   "a": "bait",
+   "d": "cg",
+   "tr": false,
+   "side": "N",
+   "short": "—",
+   "title": "Nothing happens",
+   "basis": "rule",
+   "ev": {
+    "k": "none"
+   }
+  },
+  {
+   "a": "psy",
+   "d": "cg",
+   "tr": false,
+   "side": "N",
+   "short": "block",
+   "title": "Blocks the assist",
+   "basis": "data",
+   "ev": {
+    "k": "blk",
+    "at": 2,
+    "from": 2,
+    "crouch": true,
+    "by": "psy",
+    "why": "Magneto is ahead, but Ryu is crouch-guarding: his lows are blocked and no overhead of his is fast enough (measured)."
+   }
+  },
+  {
+   "a": "dashpsy",
+   "d": "cg",
+   "tr": false,
+   "side": "M",
+   "short": "hit",
+   "title": "The cross-up turns the guard around: the blade hits",
+   "basis": "inferred",
+   "ev": {
+    "k": "hitR",
+    "at": 2,
+    "how": "cr",
+    "by": "psy"
+   }
+  },
+  {
+   "a": "flyhi",
+   "d": "cg",
+   "tr": false,
+   "side": "M",
+   "short": "hit",
+   "title": "The overhead hits a crouching guard",
+   "basis": "inferred",
+   "ev": {
+    "k": "hitR",
+    "at": 1,
+    "how": "cr",
+    "by": "att"
+   }
+  },
+  {
+   "a": "air0",
+   "d": "cg",
+   "tr": false,
+   "side": "M",
+   "short": "hit",
+   "title": "The overhead hits a crouching guard",
+   "basis": "inferred",
+   "ev": {
+    "k": "hitR",
+    "at": 1,
+    "how": "cr",
+    "by": "att"
+   }
+  },
+  {
+   "a": "proj",
+   "d": "cg",
+   "tr": false,
+   "side": "N",
+   "short": "block",
+   "title": "Blocked crouching",
+   "basis": "inferred",
+   "ev": {
+    "k": "blk",
+    "at": 1,
+    "from": 1,
+    "crouch": true,
+    "by": "att"
+   }
+  },
+  {
+   "a": "late",
+   "d": "cg",
+   "tr": false,
+   "side": "N",
+   "short": "block",
+   "title": "Blocked crouching: Magneto -1",
+   "basis": "data",
+   "ev": {
+    "k": "blk",
+    "at": 6,
+    "from": 5,
+    "crouch": true,
+    "by": "att"
+   }
+  },
+  {
+   "a": "thr1",
+   "d": "cg",
+   "tr": false,
+   "side": "N",
+   "short": "block",
+   "title": "No throw yet: s.HP is blocked",
+   "basis": "data",
+   "ev": {
+    "k": "blk",
+    "at": 6,
+    "from": 2,
+    "crouch": true,
+    "by": "att",
+    "why": "Ryu is ahead, but Magneto is about 217–255 units away: nothing of Ryu's reaches him before he is free, and a walk-up throw comes long after (measured)."
+   }
+  },
+  {
+   "a": "meaty",
+   "d": "xg",
+   "tr": false,
+   "side": "M",
+   "short": "hit",
+   "title": "Holding toward Magneto is no guard",
+   "basis": "data",
+   "ev": {
+    "k": "hitR",
+    "at": 1,
+    "how": "lo",
+    "by": "att"
+   }
+  },
+  {
+   "a": "shk",
+   "d": "xg",
+   "tr": false,
+   "side": "M",
+   "short": "hit",
+   "title": "Holding toward Magneto is no guard",
+   "basis": "data",
+   "ev": {
+    "k": "hitR",
+    "at": 1,
+    "how": "hi",
+    "by": "att"
+   }
+  },
+  {
+   "a": "slp",
+   "d": "xg",
+   "tr": false,
+   "side": "M",
+   "short": "hit",
+   "title": "Holding toward Magneto is no guard",
+   "basis": "data",
+   "ev": {
+    "k": "hitR",
+    "at": 1,
+    "how": "hi",
+    "by": "att"
+   }
+  },
+  {
+   "a": "tjf",
+   "d": "xg",
+   "tr": false,
+   "side": "M",
+   "short": "hit",
+   "title": "Holding toward Magneto is no guard",
+   "basis": "data",
+   "ev": {
+    "k": "hitR",
+    "at": 1,
+    "how": "hi",
+    "by": "att"
+   }
+  },
+  {
+   "a": "tjx",
+   "d": "xg",
+   "tr": false,
+   "side": "M",
+   "short": "blocked, then low",
+   "title": "Blocked the cross-up; Magneto goes low",
+   "basis": "data",
+   "ev": {
+    "k": "blk",
+    "at": 1,
+    "from": 1,
+    "crouch": false,
+    "by": "att",
+    "then": 19
+   }
+  },
+  {
+   "a": "thr4",
+   "d": "xg",
+   "tr": false,
+   "side": "M",
+   "short": "thrown",
+   "title": "Thrown on frame 4",
+   "basis": "rule",
+   "ev": {
+    "k": "thrR",
+    "at": 4
+   }
+  },
+  {
+   "a": "bait",
+   "d": "xg",
+   "tr": false,
+   "side": "N",
+   "short": "—",
+   "title": "Nothing happens",
+   "basis": "rule",
+   "ev": {
+    "k": "none"
+   }
+  },
+  {
+   "a": "psy",
+   "d": "xg",
+   "tr": false,
+   "side": "M",
+   "short": "hit",
+   "title": "Holding toward the assist is no guard",
+   "basis": "rule",
+   "ev": {
+    "k": "hitR",
+    "at": 2,
+    "how": "hi",
+    "by": "psy"
+   }
+  },
+  {
+   "a": "dashpsy",
+   "d": "xg",
+   "tr": false,
+   "side": "N",
+   "short": "block",
+   "title": "Holding toward the blade guards it",
+   "basis": "inferred",
+   "ev": {
+    "k": "blk",
+    "at": 2,
+    "from": 2,
+    "crouch": false,
+    "by": "psy",
+    "why": "Magneto is ahead, but nothing he has reaches Ryu in time (measured)."
+   }
+  },
+  {
+   "a": "flyhi",
+   "d": "xg",
+   "tr": false,
+   "side": "M",
+   "short": "hit",
+   "title": "Holding toward Magneto is no guard",
+   "basis": "inferred",
+   "ev": {
+    "k": "hitR",
+    "at": 1,
+    "how": "hi",
+    "by": "att"
+   }
+  },
+  {
+   "a": "air0",
+   "d": "xg",
+   "tr": false,
+   "side": "M",
+   "short": "hit",
+   "title": "Holding toward Magneto is no guard",
+   "basis": "inferred",
+   "ev": {
+    "k": "hitR",
+    "at": 1,
+    "how": "hi",
+    "by": "att"
+   }
+  },
+  {
+   "a": "proj",
+   "d": "xg",
+   "tr": false,
+   "side": "M",
+   "short": "hit",
+   "title": "Holding → is no guard",
+   "basis": "inferred",
+   "ev": {
+    "k": "hitR",
+    "at": 1,
+    "how": "hi",
+    "by": "att"
+   }
+  },
+  {
+   "a": "late",
+   "d": "xg",
+   "tr": false,
+   "side": "M",
+   "short": "hit",
+   "title": "Holding toward Magneto is no guard",
+   "basis": "data",
+   "ev": {
+    "k": "hitR",
+    "at": 6,
+    "how": "lo",
+    "by": "att"
+   }
+  },
+  {
+   "a": "thr1",
+   "d": "xg",
+   "tr": false,
+   "side": "M",
+   "short": "hit",
+   "title": "No throw yet: s.HP hits",
+   "basis": "data",
+   "ev": {
+    "k": "hitR",
+    "at": 6,
+    "how": "hi",
+    "by": "att"
+   }
+  },
+  {
+   "a": "meaty",
+   "d": "ub",
+   "tr": false,
+   "side": "M",
+   "short": "hit",
+   "title": "Guards standing: the low hits",
+   "basis": "data",
+   "ev": {
+    "k": "hitR",
+    "at": 1,
+    "how": "lo",
+    "by": "att"
+   }
+  },
+  {
+   "a": "shk",
+   "d": "ub",
+   "tr": false,
+   "side": "N",
+   "short": "block",
+   "title": "Guards standing: blocks the s.HK, Magneto -9, out of reach",
+   "basis": "inferred",
+   "ev": {
+    "k": "blk",
+    "at": 1,
+    "from": -5,
+    "crouch": false,
+    "by": "att",
+    "why": "Ryu is ahead, but Magneto is about 217–255 units away: nothing of Ryu's reaches him before he is free, and a walk-up throw comes long after (measured)."
+   }
+  },
+  {
+   "a": "slp",
+   "d": "ub",
+   "tr": false,
+   "side": "M",
+   "short": "blocked, then low",
+   "title": "Guards standing; Magneto goes low before the jump",
+   "basis": "data",
+   "ev": {
+    "k": "blk",
+    "at": 1,
+    "from": -1,
+    "crouch": false,
+    "by": "att",
+    "then": 21
+   }
+  },
+  {
+   "a": "tjf",
+   "d": "ub",
+   "tr": false,
+   "side": "M",
+   "short": "blocked, then low",
+   "title": "Blocked high; Magneto lands first and goes low",
+   "basis": "data",
+   "ev": {
+    "k": "blk",
+    "at": 1,
+    "from": 1,
+    "crouch": false,
+    "by": "att",
+    "then": 15
+   }
+  },
+  {
+   "a": "tjx",
+   "d": "ub",
+   "tr": false,
+   "side": "M",
+   "short": "hit",
+   "title": "↖ points at the attacker now: no guard",
+   "basis": "inferred",
+   "ev": {
+    "k": "hitR",
+    "at": 1,
+    "how": "hi",
+    "by": "att"
+   }
+  },
+  {
+   "a": "thr4",
+   "d": "ub",
+   "tr": false,
+   "side": "N",
+   "short": "block",
+   "title": "Jumps clear of the throw; air-guards the normal",
+   "basis": "data",
+   "ev": {
+    "k": "blk",
+    "at": 12,
+    "from": 4,
+    "crouch": false,
+    "by": "att",
+    "why": "Ryu is ahead, but Magneto is about 217–255 units away: nothing of Ryu's reaches him before he is free, and a walk-up throw comes long after (measured)."
+   }
+  },
+  {
+   "a": "bait",
+   "d": "ub",
+   "tr": false,
+   "side": "N",
+   "short": "—",
+   "title": "Ryu jumps out; neutral",
+   "basis": "data",
+   "ev": {
+    "k": "esc"
+   }
+  },
+  {
+   "a": "psy",
+   "d": "ub",
+   "tr": false,
+   "side": "M",
+   "short": "blocked, then low",
+   "title": "Blocks the assist; Magneto dashes in low",
+   "basis": "data",
+   "ev": {
+    "k": "blk",
+    "at": 2,
+    "from": 2,
+    "crouch": false,
+    "by": "psy",
+    "then": 28
+   }
+  },
+  {
+   "a": "dashpsy",
+   "d": "ub",
+   "tr": false,
+   "side": "M",
+   "short": "hit",
+   "title": "↖ points at the attacker now: the blade hits the jump",
+   "basis": "data",
+   "ev": {
+    "k": "hitR",
+    "at": 2,
+    "how": "hi",
+    "by": "psy"
+   }
+  },
+  {
+   "a": "flyhi",
+   "d": "ub",
+   "tr": false,
+   "side": "M",
+   "short": "blocked, then low",
+   "title": "Blocked high; Magneto lands first and goes low",
+   "basis": "inferred",
+   "ev": {
+    "k": "blk",
+    "at": 1,
+    "from": 1,
+    "crouch": false,
+    "by": "att",
+    "then": 15
+   }
+  },
+  {
+   "a": "air0",
+   "d": "ub",
+   "tr": false,
+   "side": "M",
+   "short": "blocked, then low",
+   "title": "Blocked high; Magneto lands first and goes low",
+   "basis": "inferred",
+   "ev": {
+    "k": "blk",
+    "at": 1,
+    "from": 1,
+    "crouch": false,
+    "by": "att",
+    "then": 15
+   }
+  },
+  {
+   "a": "proj",
+   "d": "ub",
+   "tr": false,
+   "side": "N",
+   "short": "block",
+   "title": "Guards standing",
+   "basis": "inferred",
+   "ev": {
+    "k": "blk",
+    "at": 1,
+    "from": 1,
+    "crouch": false,
+    "by": "att"
+   }
+  },
+  {
+   "a": "late",
+   "d": "ub",
+   "tr": false,
+   "side": "N",
+   "short": "escapes",
+   "title": "The cr.LK passes under the jump",
+   "basis": "data",
+   "ev": {
+    "k": "esc"
+   }
+  },
+  {
+   "a": "thr1",
+   "d": "ub",
+   "tr": false,
+   "side": "N",
+   "short": "block",
+   "title": "The jump turns into a guard",
+   "basis": "data",
+   "ev": {
+    "k": "blk",
+    "at": 6,
+    "from": 2,
+    "crouch": false,
+    "by": "att",
+    "why": "Ryu is ahead, but Magneto is about 217–255 units away: nothing of Ryu's reaches him before he is free, and a walk-up throw comes long after (measured)."
+   }
+  },
+  {
+   "a": "meaty",
+   "d": "nj",
+   "tr": false,
+   "side": "N",
+   "short": "escapes",
+   "title": "The cr.LK passes under the jump",
+   "basis": "data",
+   "ev": {
+    "k": "esc"
+   }
+  },
+  {
+   "a": "shk",
+   "d": "nj",
+   "tr": false,
+   "side": "M",
+   "short": "hit",
+   "title": "The s.HK catches the jump start",
+   "basis": "data",
+   "ev": {
+    "k": "hitR",
+    "at": 1,
+    "how": "hi",
+    "by": "att"
+   }
+  },
+  {
+   "a": "slp",
+   "d": "nj",
+   "tr": false,
+   "side": "M",
+   "short": "hit",
+   "title": "The s.LP catches the jump start",
+   "basis": "data",
+   "ev": {
+    "k": "hitR",
+    "at": 1,
+    "how": "hi",
+    "by": "att"
+   }
+  },
+  {
+   "a": "tjf",
+   "d": "nj",
+   "tr": false,
+   "side": "M",
+   "short": "hit",
+   "title": "The air attack hits the jump start",
+   "basis": "inferred",
+   "ev": {
+    "k": "hitR",
+    "at": 1,
+    "how": "hi",
+    "by": "att"
+   }
+  },
+  {
+   "a": "tjx",
+   "d": "nj",
+   "tr": false,
+   "side": "M",
+   "short": "hit",
+   "title": "The air attack hits the jump start",
+   "basis": "inferred",
+   "ev": {
+    "k": "hitR",
+    "at": 1,
+    "how": "hi",
+    "by": "att"
+   }
+  },
+  {
+   "a": "thr4",
+   "d": "nj",
+   "tr": false,
+   "side": "M",
+   "short": "hit",
+   "title": "Jumps clear of the throw; the s.HP catches the jump",
+   "basis": "data",
+   "ev": {
+    "k": "hitR",
+    "at": 12,
+    "how": "air",
+    "by": "att"
+   }
+  },
+  {
+   "a": "bait",
+   "d": "nj",
+   "tr": false,
+   "side": "N",
+   "short": "—",
+   "title": "Ryu jumps out; neutral",
+   "basis": "data",
+   "ev": {
+    "k": "esc"
+   }
+  },
+  {
+   "a": "psy",
+   "d": "nj",
+   "tr": false,
+   "side": "M",
+   "short": "hit",
+   "title": "The blade hits the jump start",
+   "basis": "data",
+   "ev": {
+    "k": "hitR",
+    "at": 2,
+    "how": "hi",
+    "by": "psy"
+   }
+  },
+  {
+   "a": "dashpsy",
+   "d": "nj",
+   "tr": false,
+   "side": "M",
+   "short": "hit",
+   "title": "The blade hits the jump start",
+   "basis": "data",
+   "ev": {
+    "k": "hitR",
+    "at": 2,
+    "how": "hi",
+    "by": "psy"
+   }
+  },
+  {
+   "a": "flyhi",
+   "d": "nj",
+   "tr": false,
+   "side": "M",
+   "short": "hit",
+   "title": "The air attack hits the jump start",
+   "basis": "inferred",
+   "ev": {
+    "k": "hitR",
+    "at": 1,
+    "how": "hi",
+    "by": "att"
+   }
+  },
+  {
+   "a": "air0",
+   "d": "nj",
+   "tr": false,
+   "side": "M",
+   "short": "hit",
+   "title": "The air attack hits the jump start",
+   "basis": "inferred",
+   "ev": {
+    "k": "hitR",
+    "at": 1,
+    "how": "hi",
+    "by": "att"
+   }
+  },
+  {
+   "a": "proj",
+   "d": "nj",
+   "tr": false,
+   "side": "M",
+   "short": "hit",
+   "title": "It hits the jump start",
+   "basis": "inferred",
+   "ev": {
+    "k": "hitR",
+    "at": 1,
+    "how": "hi",
+    "by": "att"
+   }
+  },
+  {
+   "a": "late",
+   "d": "nj",
+   "tr": false,
+   "side": "N",
+   "short": "escapes",
+   "title": "The cr.LK passes under the jump",
+   "basis": "data",
+   "ev": {
+    "k": "esc"
+   }
+  },
+  {
+   "a": "thr1",
+   "d": "nj",
+   "tr": false,
+   "side": "M",
+   "short": "hit",
+   "title": "s.HP catches the jump",
+   "basis": "data",
+   "ev": {
+    "k": "hitR",
+    "at": 6,
+    "how": "air",
+    "by": "att"
+   }
+  },
+  {
+   "a": "meaty",
+   "d": "fj",
+   "tr": false,
+   "side": "N",
+   "short": "escapes",
+   "title": "The cr.LK passes under the jump",
+   "basis": "data",
+   "ev": {
+    "k": "esc"
+   }
+  },
+  {
+   "a": "shk",
+   "d": "fj",
+   "tr": false,
+   "side": "M",
+   "short": "hit",
+   "title": "The s.HK catches the jump start",
+   "basis": "data",
+   "ev": {
+    "k": "hitR",
+    "at": 1,
+    "how": "hi",
+    "by": "att"
+   }
+  },
+  {
+   "a": "slp",
+   "d": "fj",
+   "tr": false,
+   "side": "M",
+   "short": "hit",
+   "title": "The s.LP catches the jump start",
+   "basis": "data",
+   "ev": {
+    "k": "hitR",
+    "at": 1,
+    "how": "hi",
+    "by": "att"
+   }
+  },
+  {
+   "a": "tjf",
+   "d": "fj",
+   "tr": false,
+   "side": "M",
+   "short": "hit",
+   "title": "The air attack hits the jump start",
+   "basis": "inferred",
+   "ev": {
+    "k": "hitR",
+    "at": 1,
+    "how": "hi",
+    "by": "att"
+   }
+  },
+  {
+   "a": "tjx",
+   "d": "fj",
+   "tr": false,
+   "side": "M",
+   "short": "blocked, then low",
+   "title": "Blocked the cross-up; Magneto goes low",
+   "basis": "data",
+   "ev": {
+    "k": "blk",
+    "at": 1,
+    "from": 1,
+    "crouch": false,
+    "by": "att",
+    "then": 19
+   }
+  },
+  {
+   "a": "thr4",
+   "d": "fj",
+   "tr": false,
+   "side": "M",
+   "short": "hit",
+   "title": "Jumps clear of the throw; the s.HP catches the jump",
+   "basis": "data",
+   "ev": {
+    "k": "hitR",
+    "at": 12,
+    "how": "air",
+    "by": "att"
+   }
+  },
+  {
+   "a": "bait",
+   "d": "fj",
+   "tr": false,
+   "side": "N",
+   "short": "—",
+   "title": "Ryu jumps in on Magneto",
+   "basis": "data",
+   "ev": {
+    "k": "esc"
+   }
+  },
+  {
+   "a": "psy",
+   "d": "fj",
+   "tr": false,
+   "side": "M",
+   "short": "hit",
+   "title": "The blade hits the jump start",
+   "basis": "data",
+   "ev": {
+    "k": "hitR",
+    "at": 2,
+    "how": "hi",
+    "by": "psy"
+   }
+  },
+  {
+   "a": "dashpsy",
+   "d": "fj",
+   "tr": false,
+   "side": "N",
+   "short": "block",
+   "title": "↗ is up-back now: guards the blade standing",
+   "basis": "inferred",
+   "ev": {
+    "k": "blk",
+    "at": 2,
+    "from": 2,
+    "crouch": false,
+    "by": "psy",
+    "why": "Magneto is ahead, but nothing he has reaches Ryu in time (measured)."
+   }
+  },
+  {
+   "a": "flyhi",
+   "d": "fj",
+   "tr": false,
+   "side": "M",
+   "short": "hit",
+   "title": "The air attack hits the jump start",
+   "basis": "inferred",
+   "ev": {
+    "k": "hitR",
+    "at": 1,
+    "how": "hi",
+    "by": "att"
+   }
+  },
+  {
+   "a": "air0",
+   "d": "fj",
+   "tr": false,
+   "side": "M",
+   "short": "hit",
+   "title": "The air attack hits the jump start",
+   "basis": "inferred",
+   "ev": {
+    "k": "hitR",
+    "at": 1,
+    "how": "hi",
+    "by": "att"
+   }
+  },
+  {
+   "a": "proj",
+   "d": "fj",
+   "tr": false,
+   "side": "M",
+   "short": "hit",
+   "title": "It hits the jump start",
+   "basis": "inferred",
+   "ev": {
+    "k": "hitR",
+    "at": 1,
+    "how": "hi",
+    "by": "att"
+   }
+  },
+  {
+   "a": "late",
+   "d": "fj",
+   "tr": false,
+   "side": "N",
+   "short": "escapes",
+   "title": "The cr.LK passes under the jump",
+   "basis": "data",
+   "ev": {
+    "k": "esc"
+   }
+  },
+  {
+   "a": "thr1",
+   "d": "fj",
+   "tr": false,
+   "side": "M",
+   "short": "hit",
+   "title": "s.HP catches the jump",
+   "basis": "data",
+   "ev": {
+    "k": "hitR",
+    "at": 6,
+    "how": "air",
+    "by": "att"
+   }
+  },
+  {
+   "a": "meaty",
+   "d": "tech",
+   "tr": false,
+   "side": "M",
+   "short": "hit",
+   "title": "Holding → is no guard",
+   "basis": "rule",
+   "ev": {
+    "k": "hitR",
+    "at": 1,
+    "how": "lo",
+    "by": "att"
+   }
+  },
+  {
+   "a": "shk",
+   "d": "tech",
+   "tr": false,
+   "side": "M",
+   "short": "hit",
+   "title": "Holding → is no guard",
+   "basis": "rule",
+   "ev": {
+    "k": "hitR",
+    "at": 1,
+    "how": "hi",
+    "by": "att"
+   }
+  },
+  {
+   "a": "slp",
+   "d": "tech",
+   "tr": false,
+   "side": "M",
+   "short": "hit",
+   "title": "Holding → is no guard",
+   "basis": "rule",
+   "ev": {
+    "k": "hitR",
+    "at": 1,
+    "how": "hi",
+    "by": "att"
+   }
+  },
+  {
+   "a": "tjf",
+   "d": "tech",
+   "tr": false,
+   "side": "M",
+   "short": "hit",
+   "title": "Holding → is no guard",
+   "basis": "rule",
+   "ev": {
+    "k": "hitR",
+    "at": 1,
+    "how": "hi",
+    "by": "att"
+   }
+  },
+  {
+   "a": "tjx",
+   "d": "tech",
+   "tr": false,
+   "side": "M",
+   "short": "blocked, then low",
+   "title": "Blocked the cross-up; Magneto goes low",
+   "basis": "rule",
+   "ev": {
+    "k": "blk",
+    "at": 1,
+    "from": 1,
+    "crouch": false,
+    "by": "att",
+    "then": 19
+   }
+  },
+  {
+   "a": "thr4",
+   "d": "tech",
+   "tr": false,
+   "side": "N",
+   "short": "tech",
+   "title": "Throw broken: both knocked apart",
+   "basis": "rule",
+   "ev": {
+    "k": "tech",
+    "at": 27,
+    "grab": 4
+   }
+  },
+  {
+   "a": "bait",
+   "d": "tech",
+   "tr": false,
+   "side": "M",
+   "short": "punished",
+   "title": "→+s.HP blocked: Ryu -13; the s.LP reaches his recovery",
+   "basis": "data",
+   "ev": {
+    "k": "punish",
+    "at": 74,
+    "blocked": 27
+   }
+  },
+  {
+   "a": "psy",
+   "d": "tech",
+   "tr": false,
+   "side": "M",
+   "short": "hit",
+   "title": "Holding → is no guard",
+   "basis": "rule",
+   "ev": {
+    "k": "hitR",
+    "at": 2,
+    "how": "hi",
+    "by": "psy"
+   }
+  },
+  {
+   "a": "dashpsy",
+   "d": "tech",
+   "tr": false,
+   "side": "N",
+   "short": "block",
+   "title": "→ happens to guard the cross-up",
+   "basis": "inferred",
+   "ev": {
+    "k": "blk",
+    "at": 2,
+    "from": 2,
+    "crouch": false,
+    "by": "psy",
+    "why": "Magneto is ahead, but nothing he has reaches Ryu in time (measured)."
+   }
+  },
+  {
+   "a": "flyhi",
+   "d": "tech",
+   "tr": false,
+   "side": "M",
+   "short": "hit",
+   "title": "Holding → is no guard",
+   "basis": "inferred",
+   "ev": {
+    "k": "hitR",
+    "at": 1,
+    "how": "hi",
+    "by": "att"
+   }
+  },
+  {
+   "a": "air0",
+   "d": "tech",
+   "tr": false,
+   "side": "M",
+   "short": "hit",
+   "title": "Holding → is no guard",
+   "basis": "inferred",
+   "ev": {
+    "k": "hitR",
+    "at": 1,
+    "how": "hi",
+    "by": "att"
+   }
+  },
+  {
+   "a": "proj",
+   "d": "tech",
+   "tr": false,
+   "side": "M",
+   "short": "hit",
+   "title": "Holding → is no guard",
+   "basis": "inferred",
+   "ev": {
+    "k": "hitR",
+    "at": 1,
+    "how": "hi",
+    "by": "att"
+   }
+  },
+  {
+   "a": "late",
+   "d": "tech",
+   "tr": false,
+   "side": "R",
+   "short": "throws",
+   "title": "Magneto stands inside Ryu's throw reach: thrown on frame 5",
+   "basis": "data",
+   "ev": {
+    "k": "thrM",
+    "at": 5
+   }
+  },
+  {
+   "a": "thr1",
+   "d": "tech",
+   "tr": false,
+   "side": "R",
+   "short": "throws",
+   "title": "Ryu's throw beats the s.HP",
+   "basis": "data",
+   "ev": {
+    "k": "thrM",
+    "at": 5
+   }
+  },
+  {
+   "a": "meaty",
+   "d": "pb",
+   "tr": false,
+   "side": "N",
+   "short": "push",
+   "title": "Blocks, then push-blocks Magneto away",
+   "basis": "data",
+   "ev": {
+    "k": "blk",
+    "at": 1,
+    "from": 1,
+    "crouch": true,
+    "by": "att",
+    "pb": true,
+    "why": "Magneto is ahead, but nothing he has reaches Ryu in time (measured)."
+   }
+  },
+  {
+   "a": "shk",
+   "d": "pb",
+   "tr": false,
+   "side": "N",
+   "short": "push",
+   "title": "Blocks, then push-blocks Magneto away",
+   "basis": "data",
+   "ev": {
+    "k": "blk",
+    "at": 1,
+    "from": 1,
+    "crouch": true,
+    "by": "att",
+    "pb": true,
+    "why": "Ryu is ahead, but Magneto is about 217–255 units away: nothing of Ryu's reaches him before he is free, and a walk-up throw comes long after (measured)."
+   }
+  },
+  {
+   "a": "slp",
+   "d": "pb",
+   "tr": false,
+   "side": "R",
+   "short": "cr.HP",
+   "title": "The s.LP passes over; the cr.HP hits",
+   "basis": "data",
+   "ev": {
+    "k": "hitM",
+    "at": 12,
+    "by": "chp"
+   }
+  },
+  {
+   "a": "tjf",
+   "d": "pb",
+   "tr": false,
+   "side": "M",
+   "short": "hit",
+   "title": "The overhead hits the crouch",
+   "basis": "data",
+   "ev": {
+    "k": "hitR",
+    "at": 1,
+    "how": "cr",
+    "by": "att"
+   }
+  },
+  {
+   "a": "tjx",
+   "d": "pb",
+   "tr": false,
+   "side": "M",
+   "short": "hit",
+   "title": "The cross-up: ↙ points at the attacker",
+   "basis": "data",
+   "ev": {
+    "k": "hitR",
+    "at": 1,
+    "how": "cr",
+    "by": "att"
+   }
+  },
+  {
+   "a": "thr4",
+   "d": "pb",
+   "tr": false,
+   "side": "N",
+   "short": "tech",
+   "title": "Thrown, but the mash breaks it",
+   "basis": "data",
+   "ev": {
+    "k": "tech",
+    "at": 27,
+    "grab": 4
+   }
+  },
+  {
+   "a": "bait",
+   "d": "pb",
+   "tr": false,
+   "side": "N",
+   "short": "block",
+   "title": "Magneto blocks the cr.HP, pushed out of reach",
+   "basis": "inferred",
+   "ev": {
+    "k": "none",
+    "why": "Magneto is ahead, but the push leaves him about 285 units away: nothing of his reaches (measured)."
+   }
+  },
+  {
+   "a": "psy",
+   "d": "pb",
+   "tr": false,
+   "side": "N",
+   "short": "push",
+   "title": "Blocks; the push block moves Psylocke",
+   "basis": "data",
+   "ev": {
+    "k": "blk",
+    "at": 2,
+    "from": 2,
+    "crouch": true,
+    "by": "psy",
+    "pb": true,
+    "why": "Magneto is ahead, but Ryu is crouch-guarding: his lows are blocked and no overhead of his is fast enough (measured)."
+   }
+  },
+  {
+   "a": "dashpsy",
+   "d": "pb",
+   "tr": false,
+   "side": "M",
+   "short": "hit",
+   "title": "The cross-up: ↙ points at the attacker",
+   "basis": "inferred",
+   "ev": {
+    "k": "hitR",
+    "at": 2,
+    "how": "cr",
+    "by": "psy"
+   }
+  },
+  {
+   "a": "flyhi",
+   "d": "pb",
+   "tr": false,
+   "side": "M",
+   "short": "hit",
+   "title": "The overhead hits the crouch",
+   "basis": "inferred",
+   "ev": {
+    "k": "hitR",
+    "at": 1,
+    "how": "cr",
+    "by": "att"
+   }
+  },
+  {
+   "a": "air0",
+   "d": "pb",
+   "tr": false,
+   "side": "M",
+   "short": "hit",
+   "title": "The overhead hits the crouch",
+   "basis": "inferred",
+   "ev": {
+    "k": "hitR",
+    "at": 1,
+    "how": "cr",
+    "by": "att"
+   }
+  },
+  {
+   "a": "proj",
+   "d": "pb",
+   "tr": false,
+   "side": "N",
+   "short": "push",
+   "title": "Blocks and push-blocks; nothing to push",
+   "basis": "inferred",
+   "ev": {
+    "k": "blk",
+    "at": 1,
+    "from": 1,
+    "crouch": true,
+    "by": "att",
+    "pb": true
+   }
+  },
+  {
+   "a": "late",
+   "d": "pb",
+   "tr": false,
+   "side": "M",
+   "short": "hit",
+   "title": "The cr.LK hits the cr.HP's start-up",
+   "basis": "data",
+   "ev": {
+    "k": "hitR",
+    "at": 6,
+    "how": "cr",
+    "by": "att"
+   }
+  },
+  {
+   "a": "thr1",
+   "d": "pb",
+   "tr": false,
+   "side": "M",
+   "short": "hit",
+   "title": "The s.HP hits the cr.HP's start-up",
+   "basis": "inferred",
+   "ev": {
+    "k": "hitR",
+    "at": 6,
+    "how": "cr",
+    "by": "att"
+   }
+  },
+  {
+   "a": "meaty",
+   "d": "srk",
+   "tr": false,
+   "side": "M",
+   "short": "hit",
+   "title": "No reversal: the low hits",
+   "basis": "data",
+   "ev": {
+    "k": "hitR",
+    "at": 1,
+    "how": "cr",
+    "by": "att"
+   }
+  },
+  {
+   "a": "shk",
+   "d": "srk",
+   "tr": false,
+   "side": "M",
+   "short": "hit",
+   "title": "No reversal: the s.HK hits",
+   "basis": "data",
+   "ev": {
+    "k": "hitR",
+    "at": 1,
+    "how": "cr",
+    "by": "att"
+   }
+  },
+  {
+   "a": "slp",
+   "d": "srk",
+   "tr": false,
+   "side": "N",
+   "short": "whiffs",
+   "title": "No reversal, but the s.LP passes over",
+   "basis": "data",
+   "ev": {
+    "k": "none"
+   }
+  },
+  {
+   "a": "tjf",
+   "d": "srk",
+   "tr": false,
+   "side": "M",
+   "short": "hit",
+   "title": "No reversal: the jump-in hits",
+   "basis": "rule",
+   "ev": {
+    "k": "hitR",
+    "at": 1,
+    "how": "cr",
+    "by": "att"
+   }
+  },
+  {
+   "a": "tjx",
+   "d": "srk",
+   "tr": false,
+   "side": "M",
+   "short": "hit",
+   "title": "No reversal; ↘ is now a crouching guard, and the j.HK is an overhead",
+   "basis": "data",
+   "ev": {
+    "k": "hitR",
+    "at": 2,
+    "how": "cr",
+    "by": "att"
+   }
+  },
+  {
+   "a": "thr4",
+   "d": "srk",
+   "tr": false,
+   "side": "M",
+   "short": "thrown",
+   "title": "No reversal: thrown on frame 4",
+   "basis": "rule",
+   "ev": {
+    "k": "thrR",
+    "at": 4
+   }
+  },
+  {
+   "a": "bait",
+   "d": "srk",
+   "tr": false,
+   "side": "N",
+   "short": "—",
+   "title": "Nothing happens",
+   "basis": "rule",
+   "ev": {
+    "k": "none"
+   }
+  },
+  {
+   "a": "psy",
+   "d": "srk",
+   "tr": false,
+   "side": "M",
+   "short": "hit",
+   "title": "No reversal: the blade hits",
+   "basis": "data",
+   "ev": {
+    "k": "hitR",
+    "at": 2,
+    "how": "cr",
+    "by": "psy"
+   }
+  },
+  {
+   "a": "dashpsy",
+   "d": "srk",
+   "tr": false,
+   "side": "N",
+   "short": "block",
+   "title": "No reversal; ↘ is now a crouching guard",
+   "basis": "inferred",
+   "ev": {
+    "k": "blk",
+    "at": 2,
+    "from": 2,
+    "crouch": true,
+    "by": "psy",
+    "why": "Magneto is ahead, but nothing he has reaches Ryu in time (measured)."
+   }
+  },
+  {
+   "a": "flyhi",
+   "d": "srk",
+   "tr": false,
+   "side": "M",
+   "short": "hit",
+   "title": "No reversal: the jump-in hits",
+   "basis": "inferred",
+   "ev": {
+    "k": "hitR",
+    "at": 1,
+    "how": "cr",
+    "by": "att"
+   }
+  },
+  {
+   "a": "air0",
+   "d": "srk",
+   "tr": false,
+   "side": "M",
+   "short": "hit",
+   "title": "No reversal: the jump-in hits",
+   "basis": "inferred",
+   "ev": {
+    "k": "hitR",
+    "at": 1,
+    "how": "cr",
+    "by": "att"
+   }
+  },
+  {
+   "a": "proj",
+   "d": "srk",
+   "tr": false,
+   "side": "M",
+   "short": "hit",
+   "title": "No reversal: it hits",
+   "basis": "inferred",
+   "ev": {
+    "k": "hitR",
+    "at": 1,
+    "how": "cr",
+    "by": "att"
+   }
+  },
+  {
+   "a": "late",
+   "d": "srk",
+   "tr": false,
+   "side": "M",
+   "short": "hit",
+   "title": "No reversal: the low hits",
+   "basis": "data",
+   "ev": {
+    "k": "hitR",
+    "at": 6,
+    "how": "cr",
+    "by": "att"
+   }
+  },
+  {
+   "a": "thr1",
+   "d": "srk",
+   "tr": false,
+   "side": "M",
+   "short": "hit",
+   "title": "No reversal: the s.HP hits",
+   "basis": "data",
+   "ev": {
+    "k": "hitR",
+    "at": 6,
+    "how": "cr",
+    "by": "att"
+   }
+  },
+  {
+   "a": "meaty",
+   "d": "mash",
+   "tr": false,
+   "side": "M",
+   "short": "hit",
+   "title": "The attack is active first",
+   "basis": "data",
+   "ev": {
+    "k": "hitR",
+    "at": 1,
+    "how": "cr",
+    "by": "att"
+   }
+  },
+  {
+   "a": "shk",
+   "d": "mash",
+   "tr": false,
+   "side": "M",
+   "short": "hit",
+   "title": "The attack is active first",
+   "basis": "data",
+   "ev": {
+    "k": "hitR",
+    "at": 1,
+    "how": "cr",
+    "by": "att"
+   }
+  },
+  {
+   "a": "slp",
+   "d": "mash",
+   "tr": false,
+   "side": "R",
+   "short": "jab",
+   "title": "Under the s.LP, the jab hits",
+   "basis": "data",
+   "ev": {
+    "k": "hitM",
+    "at": 5,
+    "by": "jab"
+   }
+  },
+  {
+   "a": "tjf",
+   "d": "mash",
+   "tr": false,
+   "side": "M",
+   "short": "hit",
+   "title": "The jump-in is active first",
+   "basis": "data",
+   "ev": {
+    "k": "hitR",
+    "at": 1,
+    "how": "cr",
+    "by": "att"
+   }
+  },
+  {
+   "a": "tjx",
+   "d": "mash",
+   "tr": false,
+   "side": "M",
+   "short": "hit",
+   "title": "The jump-in is active first",
+   "basis": "data",
+   "ev": {
+    "k": "hitR",
+    "at": 1,
+    "how": "cr",
+    "by": "att"
+   }
+  },
+  {
+   "a": "thr4",
+   "d": "mash",
+   "tr": false,
+   "side": "M",
+   "short": "thrown",
+   "title": "Thrown as the jab comes out",
+   "basis": "data",
+   "ev": {
+    "k": "thrR",
+    "at": 4
+   }
+  },
+  {
+   "a": "bait",
+   "d": "mash",
+   "tr": false,
+   "side": "M",
+   "short": "punished",
+   "title": "The jabs are blocked; Magneto punishes the crouching jabber",
+   "basis": "data",
+   "ev": {
+    "k": "punish",
+    "at": 30,
+    "blocked": 5
+   }
+  },
+  {
+   "a": "psy",
+   "d": "mash",
+   "tr": false,
+   "side": "M",
+   "short": "hit",
+   "title": "The blade is active first",
+   "basis": "data",
+   "ev": {
+    "k": "hitR",
+    "at": 2,
+    "how": "cr",
+    "by": "psy"
+   }
+  },
+  {
+   "a": "dashpsy",
+   "d": "mash",
+   "tr": false,
+   "side": "M",
+   "short": "hit",
+   "title": "The blade is active first",
+   "basis": "data",
+   "ev": {
+    "k": "hitR",
+    "at": 2,
+    "how": "cr",
+    "by": "psy"
+   }
+  },
+  {
+   "a": "flyhi",
+   "d": "mash",
+   "tr": false,
+   "side": "M",
+   "short": "hit",
+   "title": "The jump-in is active first",
+   "basis": "inferred",
+   "ev": {
+    "k": "hitR",
+    "at": 1,
+    "how": "cr",
+    "by": "att"
+   }
+  },
+  {
+   "a": "air0",
+   "d": "mash",
+   "tr": false,
+   "side": "M",
+   "short": "hit",
+   "title": "The jump-in is active first",
+   "basis": "inferred",
+   "ev": {
+    "k": "hitR",
+    "at": 1,
+    "how": "cr",
+    "by": "att"
+   }
+  },
+  {
+   "a": "proj",
+   "d": "mash",
+   "tr": false,
+   "side": "M",
+   "short": "hit",
+   "title": "The projectile is active first",
+   "basis": "inferred",
+   "ev": {
+    "k": "hitR",
+    "at": 1,
+    "how": "cr",
+    "by": "att"
+   }
+  },
+  {
+   "a": "late",
+   "d": "mash",
+   "tr": false,
+   "side": "R",
+   "short": "jab",
+   "title": "The jab hits first",
+   "basis": "data",
+   "ev": {
+    "k": "hitM",
+    "at": 5,
+    "by": "jab"
+   }
+  },
+  {
+   "a": "thr1",
+   "d": "mash",
+   "tr": false,
+   "side": "R",
+   "short": "jab",
+   "title": "The jab hits first",
+   "basis": "data",
+   "ev": {
+    "k": "hitM",
+    "at": 5,
+    "by": "jab"
+   }
+  },
+  {
+   "a": "meaty",
+   "d": "roll",
+   "tr": false,
+   "side": "M",
+   "short": "hit",
+   "title": "No roll: the setup hits",
+   "basis": "measured",
+   "ev": {
+    "k": "hitR",
+    "at": 1,
+    "how": "hi",
+    "by": "att"
+   }
+  },
+  {
+   "a": "shk",
+   "d": "roll",
+   "tr": false,
+   "side": "M",
+   "short": "hit",
+   "title": "No roll: the setup hits",
+   "basis": "measured",
+   "ev": {
+    "k": "hitR",
+    "at": 1,
+    "how": "hi",
+    "by": "att"
+   }
+  },
+  {
+   "a": "slp",
+   "d": "roll",
+   "tr": false,
+   "side": "M",
+   "short": "hit",
+   "title": "No roll: the setup hits",
+   "basis": "measured",
+   "ev": {
+    "k": "hitR",
+    "at": 1,
+    "how": "hi",
+    "by": "att"
+   }
+  },
+  {
+   "a": "tjf",
+   "d": "roll",
+   "tr": false,
+   "side": "M",
+   "short": "hit",
+   "title": "No roll: the setup hits",
+   "basis": "measured",
+   "ev": {
+    "k": "hitR",
+    "at": 1,
+    "how": "hi",
+    "by": "att"
+   }
+  },
+  {
+   "a": "tjx",
+   "d": "roll",
+   "tr": false,
+   "side": "M",
+   "short": "hit",
+   "title": "No roll: the setup hits",
+   "basis": "measured",
+   "ev": {
+    "k": "hitR",
+    "at": 1,
+    "how": "hi",
+    "by": "att"
+   }
+  },
+  {
+   "a": "thr4",
+   "d": "roll",
+   "tr": false,
+   "side": "M",
+   "short": "thrown",
+   "title": "No roll: thrown on frame 4",
+   "basis": "measured",
+   "ev": {
+    "k": "thrR",
+    "at": 4
+   }
+  },
+  {
+   "a": "bait",
+   "d": "roll",
+   "tr": false,
+   "side": "N",
+   "short": "—",
+   "title": "Nothing happens",
+   "basis": "measured",
+   "ev": {
+    "k": "none"
+   }
+  },
+  {
+   "a": "psy",
+   "d": "roll",
+   "tr": false,
+   "side": "M",
+   "short": "hit",
+   "title": "No roll: the setup hits",
+   "basis": "measured",
+   "ev": {
+    "k": "hitR",
+    "at": 2,
+    "how": "hi",
+    "by": "psy"
+   }
+  },
+  {
+   "a": "dashpsy",
+   "d": "roll",
+   "tr": false,
+   "side": "M",
+   "short": "hit",
+   "title": "No roll: the setup hits",
+   "basis": "measured",
+   "ev": {
+    "k": "hitR",
+    "at": 2,
+    "how": "hi",
+    "by": "psy"
+   }
+  },
+  {
+   "a": "flyhi",
+   "d": "roll",
+   "tr": false,
+   "side": "M",
+   "short": "hit",
+   "title": "No roll: the setup hits",
+   "basis": "measured",
+   "ev": {
+    "k": "hitR",
+    "at": 1,
+    "how": "hi",
+    "by": "att"
+   }
+  },
+  {
+   "a": "air0",
+   "d": "roll",
+   "tr": false,
+   "side": "M",
+   "short": "hit",
+   "title": "No roll: the setup hits",
+   "basis": "inferred",
+   "ev": {
+    "k": "hitR",
+    "at": 1,
+    "how": "hi",
+    "by": "att"
+   }
+  },
+  {
+   "a": "proj",
+   "d": "roll",
+   "tr": false,
+   "side": "M",
+   "short": "hit",
+   "title": "No roll: the setup hits",
+   "basis": "inferred",
+   "ev": {
+    "k": "hitR",
+    "at": 1,
+    "how": "hi",
+    "by": "att"
+   }
+  },
+  {
+   "a": "late",
+   "d": "roll",
+   "tr": false,
+   "side": "M",
+   "short": "hit",
+   "title": "No roll: the setup hits",
+   "basis": "measured",
+   "ev": {
+    "k": "hitR",
+    "at": 6,
+    "how": "hi",
+    "by": "att"
+   }
+  },
+  {
+   "a": "thr1",
+   "d": "roll",
+   "tr": false,
+   "side": "M",
+   "short": "hit",
+   "title": "No roll: the setup hits",
+   "basis": "measured",
+   "ev": {
+    "k": "hitR",
+    "at": 6,
+    "how": "hi",
+    "by": "att"
+   }
+  },
+  {
+   "a": "meaty",
+   "d": "srk",
+   "tr": true,
+   "side": "R",
+   "short": "reversal",
+   "title": "Shoryuken (L) goes through and hits",
+   "basis": "data",
+   "ev": {
+    "k": "hitM",
+    "at": 4,
+    "by": "rev"
+   }
+  },
+  {
+   "a": "shk",
+   "d": "srk",
+   "tr": true,
+   "side": "R",
+   "short": "reversal",
+   "title": "Shoryuken (L) goes through and hits",
+   "basis": "data",
+   "ev": {
+    "k": "hitM",
+    "at": 4,
+    "by": "rev"
+   }
+  },
+  {
+   "a": "slp",
+   "d": "srk",
+   "tr": true,
+   "side": "R",
+   "short": "reversal",
+   "title": "Shoryuken (L) goes through and hits",
+   "basis": "data",
+   "ev": {
+    "k": "hitM",
+    "at": 4,
+    "by": "rev"
+   }
+  },
+  {
+   "a": "tjf",
+   "d": "srk",
+   "tr": true,
+   "side": "R",
+   "short": "reversal",
+   "title": "Shoryuken (L) goes through and hits",
+   "basis": "inferred",
+   "ev": {
+    "k": "hitM",
+    "at": 4,
+    "by": "rev",
+    "air": true
+   }
+  },
+  {
+   "a": "tjx",
+   "d": "srk",
+   "tr": true,
+   "side": "R",
+   "short": "reversal",
+   "title": "Shoryuken (L) turns to Magneto goes through and hits",
+   "basis": "inferred",
+   "ev": {
+    "k": "hitM",
+    "at": 4,
+    "by": "rev",
+    "air": true
+   }
+  },
+  {
+   "a": "thr4",
+   "d": "srk",
+   "tr": true,
+   "side": "R",
+   "short": "reversal",
+   "title": "Shoryuken (L) can't be thrown",
+   "basis": "data",
+   "ev": {
+    "k": "hitM",
+    "at": 4,
+    "by": "rev"
+   }
+  },
+  {
+   "a": "bait",
+   "d": "srk",
+   "tr": true,
+   "side": "M",
+   "short": "punished",
+   "title": "Blocked: Ryu -18",
+   "basis": "inferred",
+   "ev": {
+    "k": "punish",
+    "at": 35,
+    "blocked": 4
+   }
+  },
+  {
+   "a": "psy",
+   "d": "srk",
+   "tr": true,
+   "side": "R",
+   "short": "trade",
+   "title": "Hits Psylocke; Magneto answers from afar",
+   "basis": "inferred",
+   "ev": {
+    "k": "hitPsy",
+    "at": 4,
+    "then": 36,
+    "why": "A trade in Ryu's favour: Psylocke loses far more than Ryu (measured with Magneto against Ryu: 23 against 4)."
+   }
+  },
+  {
+   "a": "dashpsy",
+   "d": "srk",
+   "tr": true,
+   "side": "N",
+   "short": "whiffs",
+   "title": "Shoryuken (L) turns toward Magneto and misses",
+   "basis": "inferred",
+   "ev": {
+    "k": "none"
+   }
+  },
+  {
+   "a": "flyhi",
+   "d": "srk",
+   "tr": true,
+   "side": "R",
+   "short": "reversal",
+   "title": "Shoryuken (L) goes through and hits",
+   "basis": "inferred",
+   "ev": {
+    "k": "hitM",
+    "at": 4,
+    "by": "rev",
+    "air": true
+   }
+  },
+  {
+   "a": "air0",
+   "d": "srk",
+   "tr": true,
+   "side": "R",
+   "short": "reversal",
+   "title": "Shoryuken (L) goes through and hits",
+   "basis": "inferred",
+   "ev": {
+    "k": "hitM",
+    "at": 4,
+    "by": "rev",
+    "air": true
+   }
+  },
+  {
+   "a": "proj",
+   "d": "srk",
+   "tr": true,
+   "side": "N",
+   "short": "whiffs",
+   "title": "Shoryuken (L) goes through and hits nothing",
+   "basis": "inferred",
+   "ev": {
+    "k": "none"
+   }
+  },
+  {
+   "a": "late",
+   "d": "srk",
+   "tr": true,
+   "side": "R",
+   "short": "reversal",
+   "title": "Shoryuken (L) goes through and hits",
+   "basis": "data",
+   "ev": {
+    "k": "hitM",
+    "at": 4,
+    "by": "rev"
+   }
+  },
+  {
+   "a": "thr1",
+   "d": "srk",
+   "tr": true,
+   "side": "R",
+   "short": "reversal",
+   "title": "Shoryuken (L) goes through and hits",
+   "basis": "data",
+   "ev": {
+    "k": "hitM",
+    "at": 4,
+    "by": "rev"
+   }
+  }
+ ],
+ "byDefender": {
+  "ryu": {
+   "M": 92,
+   "R": 16,
+   "N": 36,
+   "na": 66,
+   "unk": 24,
+   "columns": [
+    "meaty",
+    "shk",
+    "slp",
+    "tjf",
+    "tjx",
+    "thr4",
+    "bait",
+    "psy",
+    "dashpsy",
+    "flyhi",
+    "air0",
+    "proj",
+    "late",
+    "thr1"
+   ]
+  },
+  "zangief": {
+   "M": 88,
+   "R": 8,
+   "N": 36,
+   "na": 77,
+   "unk": 24,
+   "columns": [
+    "meaty",
+    "shk",
+    "slp",
+    "tjf",
+    "thr4",
+    "bait",
+    "psy",
+    "dashpsy",
+    "flyhi",
+    "air0",
+    "proj",
+    "late",
+    "thr1"
+   ]
+  },
+  "guile": {
+   "M": 81,
+   "R": 14,
+   "N": 49,
+   "na": 66,
+   "unk": 24,
+   "columns": [
+    "meaty",
+    "shk",
+    "slp",
+    "tjf",
+    "tjx",
+    "thr4",
+    "bait",
+    "psy",
+    "dashpsy",
+    "flyhi",
+    "air0",
+    "proj",
+    "late",
+    "thr1"
+   ]
+  },
+  "morrigan": {
+   "M": 57,
+   "R": 7,
+   "N": 35,
+   "na": 110,
+   "unk": 22,
+   "columns": [
+    "meaty",
+    "shk",
+    "slp",
+    "tjf",
+    "thr4",
+    "bait",
+    "flyhi",
+    "air0",
+    "proj",
+    "late",
+    "thr1"
+   ]
+  },
+  "anakaris": {
+   "M": 86,
+   "R": 4,
+   "N": 42,
+   "na": 77,
+   "unk": 24,
+   "columns": [
+    "meaty",
+    "shk",
+    "slp",
+    "tjf",
+    "thr4",
+    "bait",
+    "psy",
+    "dashpsy",
+    "flyhi",
+    "air0",
+    "proj",
+    "late",
+    "thr1"
+   ]
+  },
+  "strider": {
+   "M": 55,
+   "R": 4,
+   "N": 29,
+   "na": 120,
+   "unk": 22,
+   "columns": [
+    "meaty",
+    "shk",
+    "tjf",
+    "thr4",
+    "bait",
+    "flyhi",
+    "air0",
+    "proj",
+    "late",
+    "thr1"
+   ]
+  },
+  "cyclops": {
+   "M": 80,
+   "R": 14,
+   "N": 50,
+   "na": 66,
+   "unk": 24,
+   "columns": [
+    "meaty",
+    "shk",
+    "slp",
+    "tjf",
+    "tjx",
+    "thr4",
+    "bait",
+    "psy",
+    "dashpsy",
+    "flyhi",
+    "air0",
+    "proj",
+    "late",
+    "thr1"
+   ]
+  },
+  "wolverine": {
+   "M": 57,
+   "R": 4,
+   "N": 27,
+   "na": 120,
+   "unk": 22,
+   "columns": [
+    "meaty",
+    "shk",
+    "tjf",
+    "thr4",
+    "bait",
+    "flyhi",
+    "air0",
+    "proj",
+    "late",
+    "thr1"
+   ]
+  },
+  "psylocke": {
+   "M": 53,
+   "R": 11,
+   "N": 35,
+   "na": 110,
+   "unk": 22,
+   "columns": [
+    "meaty",
+    "shk",
+    "slp",
+    "tjf",
+    "thr4",
+    "bait",
+    "flyhi",
+    "air0",
+    "proj",
+    "late",
+    "thr1"
+   ]
+  },
+  "iceman": {
+   "M": 57,
+   "R": 3,
+   "N": 39,
+   "na": 110,
+   "unk": 22,
+   "columns": [
+    "meaty",
+    "shk",
+    "slp",
+    "tjf",
+    "thr4",
+    "bait",
+    "flyhi",
+    "air0",
+    "proj",
+    "late",
+    "thr1"
+   ]
+  },
+  "rogue": {
+   "M": 56,
+   "R": 7,
+   "N": 36,
+   "na": 110,
+   "unk": 22,
+   "columns": [
+    "meaty",
+    "shk",
+    "slp",
+    "tjf",
+    "thr4",
+    "bait",
+    "flyhi",
+    "air0",
+    "proj",
+    "late",
+    "thr1"
+   ]
+  },
+  "captain_america": {
+   "M": 100,
+   "R": 8,
+   "N": 48,
+   "na": 55,
+   "unk": 24,
+   "columns": [
+    "meaty",
+    "shk",
+    "slp",
+    "tjf",
+    "tjx",
+    "thr4",
+    "bait",
+    "psy",
+    "dashpsy",
+    "flyhi",
+    "ioh2",
+    "air0",
+    "proj",
+    "late",
+    "thr1"
+   ]
+  },
+  "spider_man": {
+   "M": 59,
+   "R": 10,
+   "N": 30,
+   "na": 110,
+   "unk": 22,
+   "columns": [
+    "meaty",
+    "shk",
+    "slp",
+    "tjf",
+    "thr4",
+    "bait",
+    "flyhi",
+    "air0",
+    "proj",
+    "late",
+    "thr1"
+   ]
+  },
+  "hulk": {
+   "M": 60,
+   "R": 14,
+   "N": 47,
+   "na": 90,
+   "unk": 22,
+   "columns": [
+    "meaty",
+    "shk",
+    "slp",
+    "ioh",
+    "tjf",
+    "thr4",
+    "bait",
+    "flyhi",
+    "ioh2",
+    "air0",
+    "proj",
+    "late",
+    "thr1"
+   ]
+  },
+  "venom": {
+   "M": 78,
+   "R": 5,
+   "N": 37,
+   "na": 88,
+   "unk": 24,
+   "columns": [
+    "meaty",
+    "shk",
+    "tjf",
+    "thr4",
+    "bait",
+    "psy",
+    "dashpsy",
+    "flyhi",
+    "air0",
+    "proj",
+    "late",
+    "thr1"
+   ]
+  },
+  "doom": {
+   "M": 106,
+   "R": 4,
+   "N": 46,
+   "na": 55,
+   "unk": 24,
+   "columns": [
+    "meaty",
+    "shk",
+    "slp",
+    "tjf",
+    "thr4",
+    "bait",
+    "psy",
+    "dashpsy",
+    "ji",
+    "flyhi",
+    "ioh2",
+    "air0",
+    "proj",
+    "late",
+    "thr1"
+   ]
+  },
+  "tron": {
+   "M": 115,
+   "R": 3,
+   "N": 50,
+   "na": 44,
+   "unk": 24,
+   "columns": [
+    "meaty",
+    "shk",
+    "slp",
+    "ioh",
+    "tjf",
+    "tjx",
+    "thr4",
+    "bait",
+    "psy",
+    "dashpsy",
+    "flyhi",
+    "ioh2",
+    "air0",
+    "proj",
+    "late",
+    "thr1"
+   ]
+  },
+  "jill": {
+   "M": 92,
+   "R": 7,
+   "N": 45,
+   "na": 66,
+   "unk": 24,
+   "columns": [
+    "meaty",
+    "shk",
+    "slp",
+    "tjf",
+    "tjx",
+    "thr4",
+    "bait",
+    "psy",
+    "dashpsy",
+    "flyhi",
+    "air0",
+    "proj",
+    "late",
+    "thr1"
+   ]
+  },
+  "hayato": {
+   "M": 93,
+   "R": 4,
+   "N": 47,
+   "na": 66,
+   "unk": 24,
+   "columns": [
+    "meaty",
+    "shk",
+    "slp",
+    "tjf",
+    "tjx",
+    "thr4",
+    "bait",
+    "psy",
+    "dashpsy",
+    "flyhi",
+    "air0",
+    "proj",
+    "late",
+    "thr1"
+   ]
+  },
+  "ruby_heart": {
+   "M": 94,
+   "R": 4,
+   "N": 46,
+   "na": 66,
+   "unk": 24,
+   "columns": [
+    "meaty",
+    "shk",
+    "slp",
+    "tjf",
+    "tjx",
+    "thr4",
+    "bait",
+    "psy",
+    "dashpsy",
+    "flyhi",
+    "air0",
+    "proj",
+    "late",
+    "thr1"
+   ]
+  },
+  "sonson": {
+   "M": 86,
+   "R": 2,
+   "N": 44,
+   "na": 77,
+   "unk": 24,
+   "columns": [
+    "meaty",
+    "shk",
+    "tjf",
+    "tjx",
+    "thr4",
+    "bait",
+    "psy",
+    "dashpsy",
+    "flyhi",
+    "air0",
+    "proj",
+    "late",
+    "thr1"
+   ]
+  },
+  "amingo": {
+   "M": 106,
+   "R": 6,
+   "N": 44,
+   "na": 55,
+   "unk": 24,
+   "columns": [
+    "meaty",
+    "shk",
+    "slp",
+    "tjf",
+    "tjx",
+    "thr4",
+    "bait",
+    "psy",
+    "dashpsy",
+    "flyhi",
+    "ioh2",
+    "air0",
+    "proj",
+    "late",
+    "thr1"
+   ]
+  },
+  "marrow": {
+   "M": 80,
+   "R": 8,
+   "N": 44,
+   "na": 77,
+   "unk": 24,
+   "columns": [
+    "meaty",
+    "shk",
+    "slp",
+    "tjf",
+    "thr4",
+    "bait",
+    "psy",
+    "dashpsy",
+    "flyhi",
+    "air0",
+    "proj",
+    "late",
+    "thr1"
+   ]
+  },
+  "cable": {
+   "M": 84,
+   "R": 12,
+   "N": 48,
+   "na": 66,
+   "unk": 24,
+   "columns": [
+    "meaty",
+    "shk",
+    "slp",
+    "tjf",
+    "thr4",
+    "bait",
+    "psy",
+    "dashpsy",
+    "flyhi",
+    "ioh2",
+    "air0",
+    "proj",
+    "late",
+    "thr1"
+   ]
+  },
+  "chun_li": {
+   "M": 55,
+   "R": 4,
+   "N": 29,
+   "na": 120,
+   "unk": 22,
+   "columns": [
+    "meaty",
+    "shk",
+    "tjf",
+    "thr4",
+    "bait",
+    "flyhi",
+    "air0",
+    "proj",
+    "late",
+    "thr1"
+   ]
+  },
+  "mega_man": {
+   "M": 48,
+   "R": 5,
+   "N": 35,
+   "na": 120,
+   "unk": 22,
+   "columns": [
+    "meaty",
+    "shk",
+    "tjf",
+    "thr4",
+    "bait",
+    "flyhi",
+    "air0",
+    "proj",
+    "late",
+    "thr1"
+   ]
+  },
+  "roll": {
+   "M": 51,
+   "R": 8,
+   "N": 29,
+   "na": 120,
+   "unk": 22,
+   "columns": [
+    "meaty",
+    "shk",
+    "tjf",
+    "thr4",
+    "bait",
+    "flyhi",
+    "air0",
+    "proj",
+    "late",
+    "thr1"
+   ]
+  },
+  "akuma": {
+   "M": 86,
+   "R": 17,
+   "N": 41,
+   "na": 66,
+   "unk": 24,
+   "columns": [
+    "meaty",
+    "shk",
+    "slp",
+    "tjf",
+    "tjx",
+    "thr4",
+    "bait",
+    "psy",
+    "dashpsy",
+    "flyhi",
+    "air0",
+    "proj",
+    "late",
+    "thr1"
+   ]
+  },
+  "bb_hood": {
+   "M": 95,
+   "R": 4,
+   "N": 45,
+   "na": 66,
+   "unk": 24,
+   "columns": [
+    "meaty",
+    "shk",
+    "slp",
+    "tjf",
+    "tjx",
+    "thr4",
+    "bait",
+    "psy",
+    "dashpsy",
+    "flyhi",
+    "air0",
+    "proj",
+    "late",
+    "thr1"
+   ]
+  },
+  "felicia": {
+   "M": 61,
+   "R": 6,
+   "N": 32,
+   "na": 110,
+   "unk": 22,
+   "columns": [
+    "meaty",
+    "shk",
+    "slp",
+    "tjf",
+    "thr4",
+    "bait",
+    "flyhi",
+    "air0",
+    "proj",
+    "late",
+    "thr1"
+   ]
+  },
+  "charlie": {
+   "M": 85,
+   "R": 14,
+   "N": 45,
+   "na": 66,
+   "unk": 24,
+   "columns": [
+    "meaty",
+    "shk",
+    "slp",
+    "tjf",
+    "tjx",
+    "thr4",
+    "bait",
+    "psy",
+    "dashpsy",
+    "flyhi",
+    "air0",
+    "proj",
+    "late",
+    "thr1"
+   ]
+  },
+  "sakura": {
+   "M": 93,
+   "R": 4,
+   "N": 47,
+   "na": 66,
+   "unk": 24,
+   "columns": [
+    "meaty",
+    "shk",
+    "slp",
+    "tjf",
+    "tjx",
+    "thr4",
+    "bait",
+    "psy",
+    "dashpsy",
+    "flyhi",
+    "air0",
+    "proj",
+    "late",
+    "thr1"
+   ]
+  },
+  "dan": {
+   "M": 85,
+   "R": 17,
+   "N": 42,
+   "na": 66,
+   "unk": 24,
+   "columns": [
+    "meaty",
+    "shk",
+    "slp",
+    "tjf",
+    "tjx",
+    "thr4",
+    "bait",
+    "psy",
+    "dashpsy",
+    "flyhi",
+    "air0",
+    "proj",
+    "late",
+    "thr1"
+   ]
+  },
+  "cammy": {
+   "M": 54,
+   "R": 14,
+   "N": 31,
+   "na": 110,
+   "unk": 22,
+   "columns": [
+    "meaty",
+    "shk",
+    "slp",
+    "tjf",
+    "thr4",
+    "bait",
+    "flyhi",
+    "air0",
+    "proj",
+    "late",
+    "thr1"
+   ]
+  },
+  "dhalsim": {
+   "M": 92,
+   "R": 6,
+   "N": 46,
+   "na": 66,
+   "unk": 24,
+   "columns": [
+    "meaty",
+    "shk",
+    "slp",
+    "tjf",
+    "tjx",
+    "thr4",
+    "bait",
+    "psy",
+    "dashpsy",
+    "flyhi",
+    "air0",
+    "proj",
+    "late",
+    "thr1"
+   ]
+  },
+  "m_bison": {
+   "M": 91,
+   "R": 8,
+   "N": 45,
+   "na": 66,
+   "unk": 24,
+   "columns": [
+    "meaty",
+    "shk",
+    "slp",
+    "tjf",
+    "tjx",
+    "thr4",
+    "bait",
+    "psy",
+    "dashpsy",
+    "flyhi",
+    "air0",
+    "proj",
+    "late",
+    "thr1"
+   ]
+  },
+  "ken": {
+   "M": 86,
+   "R": 16,
+   "N": 42,
+   "na": 66,
+   "unk": 24,
+   "columns": [
+    "meaty",
+    "shk",
+    "slp",
+    "tjf",
+    "tjx",
+    "thr4",
+    "bait",
+    "psy",
+    "dashpsy",
+    "flyhi",
+    "air0",
+    "proj",
+    "late",
+    "thr1"
+   ]
+  },
+  "gambit": {
+   "M": 57,
+   "R": 8,
+   "N": 34,
+   "na": 110,
+   "unk": 22,
+   "columns": [
+    "meaty",
+    "shk",
+    "slp",
+    "tjf",
+    "thr4",
+    "bait",
+    "flyhi",
+    "air0",
+    "proj",
+    "late",
+    "thr1"
+   ]
+  },
+  "juggernaut": {
+   "M": 56,
+   "R": 14,
+   "N": 51,
+   "na": 90,
+   "unk": 22,
+   "columns": [
+    "meaty",
+    "shk",
+    "slp",
+    "ioh",
+    "tjf",
+    "thr4",
+    "bait",
+    "flyhi",
+    "ioh2",
+    "air0",
+    "proj",
+    "late",
+    "thr1"
+   ]
+  },
+  "storm": {
+   "M": 93,
+   "R": 6,
+   "N": 45,
+   "na": 66,
+   "unk": 24,
+   "columns": [
+    "meaty",
+    "shk",
+    "slp",
+    "tjf",
+    "tjx",
+    "thr4",
+    "bait",
+    "psy",
+    "dashpsy",
+    "flyhi",
+    "air0",
+    "proj",
+    "late",
+    "thr1"
+   ]
+  },
+  "sabretooth": {
+   "M": 91,
+   "R": 6,
+   "N": 47,
+   "na": 66,
+   "unk": 24,
+   "columns": [
+    "meaty",
+    "shk",
+    "slp",
+    "tjf",
+    "thr4",
+    "bait",
+    "psy",
+    "dashpsy",
+    "flyhi",
+    "ioh2",
+    "air0",
+    "proj",
+    "late",
+    "thr1"
+   ]
+  },
+  "magneto": {
+   "M": 105,
+   "R": 6,
+   "N": 45,
+   "na": 55,
+   "unk": 24,
+   "columns": [
+    "meaty",
+    "shk",
+    "slp",
+    "tjf",
+    "tjx",
+    "thr4",
+    "bait",
+    "psy",
+    "dashpsy",
+    "ji",
+    "flyhi",
+    "air0",
+    "proj",
+    "late",
+    "thr1"
+   ]
+  },
+  "shuma_gorath": {
+   "M": 81,
+   "R": 8,
+   "N": 43,
+   "na": 77,
+   "unk": 24,
+   "columns": [
+    "meaty",
+    "shk",
+    "slp",
+    "tjf",
+    "thr4",
+    "bait",
+    "psy",
+    "dashpsy",
+    "flyhi",
+    "air0",
+    "proj",
+    "late",
+    "thr1"
+   ]
+  },
+  "war_machine": {
+   "M": 94,
+   "R": 5,
+   "N": 45,
+   "na": 66,
+   "unk": 24,
+   "columns": [
+    "meaty",
+    "shk",
+    "slp",
+    "tjf",
+    "tjx",
+    "thr4",
+    "bait",
+    "psy",
+    "dashpsy",
+    "flyhi",
+    "air0",
+    "proj",
+    "late",
+    "thr1"
+   ]
+  },
+  "silver_samurai": {
+   "M": 92,
+   "R": 8,
+   "N": 44,
+   "na": 66,
+   "unk": 24,
+   "columns": [
+    "meaty",
+    "shk",
+    "slp",
+    "tjf",
+    "thr4",
+    "bait",
+    "psy",
+    "dashpsy",
+    "flyhi",
+    "ioh2",
+    "air0",
+    "proj",
+    "late",
+    "thr1"
+   ]
+  },
+  "omega_red": {
+   "M": 90,
+   "R": 10,
+   "N": 44,
+   "na": 66,
+   "unk": 24,
+   "columns": [
+    "meaty",
+    "shk",
+    "slp",
+    "tjf",
+    "tjx",
+    "thr4",
+    "bait",
+    "psy",
+    "dashpsy",
+    "flyhi",
+    "air0",
+    "proj",
+    "late",
+    "thr1"
+   ]
+  },
+  "spiral": {
+   "M": 58,
+   "R": 4,
+   "N": 37,
+   "na": 110,
+   "unk": 22,
+   "columns": [
+    "meaty",
+    "shk",
+    "slp",
+    "tjf",
+    "thr4",
+    "bait",
+    "flyhi",
+    "air0",
+    "proj",
+    "late",
+    "thr1"
+   ]
+  },
+  "colossus": {
+   "M": 104,
+   "R": 5,
+   "N": 47,
+   "na": 55,
+   "unk": 24,
+   "columns": [
+    "meaty",
+    "shk",
+    "slp",
+    "tjf",
+    "tjx",
+    "thr4",
+    "bait",
+    "psy",
+    "dashpsy",
+    "flyhi",
+    "ioh2",
+    "air0",
+    "proj",
+    "late",
+    "thr1"
+   ]
+  },
+  "iron_man": {
+   "M": 94,
+   "R": 3,
+   "N": 47,
+   "na": 66,
+   "unk": 24,
+   "columns": [
+    "meaty",
+    "shk",
+    "slp",
+    "tjf",
+    "tjx",
+    "thr4",
+    "bait",
+    "psy",
+    "dashpsy",
+    "flyhi",
+    "air0",
+    "proj",
+    "late",
+    "thr1"
+   ]
+  },
+  "sentinel": {
+   "M": 55,
+   "R": 11,
+   "N": 55,
+   "na": 90,
+   "unk": 22,
+   "columns": [
+    "meaty",
+    "shk",
+    "slp",
+    "ioh",
+    "tjf",
+    "thr4",
+    "bait",
+    "flyhi",
+    "ioh2",
+    "air0",
+    "proj",
+    "late",
+    "thr1"
+   ]
+  },
+  "blackheart": {
+   "M": 68,
+   "R": 6,
+   "N": 36,
+   "na": 100,
+   "unk": 22,
+   "columns": [
+    "meaty",
+    "shk",
+    "slp",
+    "tjf",
+    "thr4",
+    "bait",
+    "flyhi",
+    "ioh2",
+    "air0",
+    "proj",
+    "late",
+    "thr1"
+   ]
+  },
+  "thanos": {
+   "M": 121,
+   "R": 2,
+   "N": 45,
+   "na": 44,
+   "unk": 24,
+   "columns": [
+    "meaty",
+    "shk",
+    "slp",
+    "ioh",
+    "tjf",
+    "thr4",
+    "bait",
+    "psy",
+    "dashpsy",
+    "ji",
+    "flyhi",
+    "ioh2",
+    "air0",
+    "proj",
+    "late",
+    "thr1"
+   ]
+  },
+  "jin": {
+   "M": 92,
+   "R": 6,
+   "N": 46,
+   "na": 66,
+   "unk": 24,
+   "columns": [
+    "meaty",
+    "shk",
+    "slp",
+    "tjf",
+    "tjx",
+    "thr4",
+    "bait",
+    "psy",
+    "dashpsy",
+    "flyhi",
+    "air0",
+    "proj",
+    "late",
+    "thr1"
+   ]
+  },
+  "captain_commando": {
+   "M": 92,
+   "R": 6,
+   "N": 46,
+   "na": 66,
+   "unk": 24,
+   "columns": [
+    "meaty",
+    "shk",
+    "slp",
+    "tjf",
+    "tjx",
+    "thr4",
+    "bait",
+    "psy",
+    "dashpsy",
+    "flyhi",
+    "air0",
+    "proj",
+    "late",
+    "thr1"
+   ]
+  },
+  "bone_wolverine": {
+   "M": 57,
+   "R": 4,
+   "N": 27,
+   "na": 120,
+   "unk": 22,
+   "columns": [
+    "meaty",
+    "shk",
+    "tjf",
+    "thr4",
+    "bait",
+    "flyhi",
+    "air0",
+    "proj",
+    "late",
+    "thr1"
+   ]
+  },
+  "servbot": {
+   "M": 51,
+   "R": 4,
+   "N": 22,
+   "na": 130,
+   "unk": 22,
+   "columns": [
+    "meaty",
+    "tjf",
+    "thr4",
+    "bait",
+    "flyhi",
+    "air0",
+    "proj",
+    "late",
+    "thr1"
+   ]
+  }
+ },
+ "total": {
+  "M": 4448,
+  "R": 424,
+  "N": 2305,
+  "na": 4564,
+  "unk": 1304
+ }
+}
