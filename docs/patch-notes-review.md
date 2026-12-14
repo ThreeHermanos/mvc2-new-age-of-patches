@@ -61,7 +61,7 @@ Still open:
 ### 1b. Imprecise (true in part; reword)
 
 - **Throw tech → super jump:** the claim that the character "falls with super jump gravity" is imprecise. The arc is the same; what changes is the capped fall speed, stick steering, and air attacks without the normal-jump limits. Air attacks are the change players will notice.
-- **Permanent Unfly:** "unless the flight started from a normal jump" is really "unless the character hasn't landed since a normal jump". So there is also no refill after a throw-tech knock-away, or when flying before the character's first landing.
+- **Permanent Unfly:** "unless the flight started from a normal jump" is really "unless the character hasn't landed since a normal jump". So there is also no refill after a throw-tech knock-away, or when flying before the character's first landing. *Fixed 2026-12-12: the patch now marks the normal-jump start itself (+0x1D8 = 0x11), so the round's first flight refills, and Mayhem's Flight keeps a normal jump's own allotment instead of refilling; the Fix text says "unless the flight started in a normal jump".*
 - **Felicia: Cat Spike:** "only clashes with enemy projectiles" is imprecise. Any enemy attack can now strike the ball, normals included, and a struck ball disappears. Worth one play test.
 - **Normalize stun from medium attacks:**
   - The card gives no numbers. Hitstun goes from 11 to 18 frames; blockstun from 11 to 14, with medium pushback.
