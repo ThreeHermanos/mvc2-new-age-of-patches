@@ -32,7 +32,7 @@
    "Gameplay",
    "Permanent Unfly",
    "It’s annoying that tracking your unfly state is part of the gameplay.",
-   "Leaving flight always gives a fresh set of air attacks, unless the flight started in a normal jump: then the character keeps what was left of that jump's air attacks.",
+   "Leaving flight always gives a fresh set of air attacks, unless the flight started in a normal jump: then the character keeps what was left of that jump's air attacks. Dhalsim's dive kicks (down + HP, down + a kick) started in a super jump also give a fresh set, so after one that ends in the air he can attack again.",
    "Flying characters can count on unfly combos working every time, so you don't have to develop the skill of tracking whether or not you have unfly. I know Sentinel didn't need a buff, the point is simplifying the game: just make it part of the game.\n\nIt simulates having unfly on at all times, but the normal jump one-attack rule still applies (see Basics), so it doesn't alter gameplay that much.",
    "unfly_refill"
   ],

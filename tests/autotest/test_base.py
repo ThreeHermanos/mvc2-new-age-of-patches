@@ -647,6 +647,117 @@ def _(s):
             {'actions': sorted(set(after_unfly(r)[0])), '+0x1D6': after_unfly(r)[1]}))
 
 
+
+# Permanent Unfly, Dhalsim's dive kicks (dhalsim_dive_unfly.patch): a dive from a
+# super jump drops him into a normal jump, whose air allotment +0x1D6 reads 0 after
+# the super jump; the fix gives the full set (0xFF), as an unfly does. Super jump,
+# j.LP, then the dive into Ryu (standing, or guarding); then HP every 6 frames: does
+# an air normal come out after the dive, before he lands? From a normal jump the
+# dive keeps the jump's allotment (0x11).
+DHALSIM_CODE = 0x8CE30000                      # his code copy: + work_no (+0x1A4) * 0x8000
+
+
+def dive(s, button, sjump, block=False):
+    d = s.pt[0]
+    s.place(-100.0, 100.0)
+    s.wait(2)
+    s.health(1, 144)
+    if block:
+        s.p2.hold(4)
+    s.watch('w', act=d.act, y=d.y, cnt=d.jump_atk_cnt, hp=s.pt[1].health, guard=s.pt[1].act)
+    if sjump:
+        s.p1.super_jump(8)
+        s.until(f'{d.sjump}~=0', 30, 'super jump')
+        s.wait(10)
+        s.p1.press('LP')                         # an air normal first
+        s.wait(40)
+    else:
+        s.p1.jump(8, frames=4)
+        s.until(f'{d.y}>40', 30, 'jumping')
+        s.wait(6)
+    s.snap('before', cnt=d.jump_atk_cnt, sj=d.sjump)
+    s.p1.press(button, d=2)                      # the dive
+    s.until(f'{d.act}==0x14', 20, 'the dive')
+    s.until(f'{d.act}~=0x14', 120, 'the dive ended')
+    s.snap('after', y=d.y, act=d.act, cnt=d.jump_atk_cnt, sj=d.sjump)
+    s.watch('post', act=d.act, y=d.y)
+    for _ in range(6):
+        s.p1.press('HP', frames=2)
+        s.wait(4)
+    s.until(f'{d.act}<=1', 300, 'landed')
+    s.unwatch('post')
+    s.wait(10)
+    s.unwatch('w')
+    if block:
+        s.p2.release()
+
+    def report(r):
+        hp = [x['hp'] for _, _, x in r.watches.get('w', []) if x['hp'] is not None]
+        blocked = any(x['guard'] in (18, 19) for _, _, x in r.watches.get('w', []))
+        r.say(f'dive {"hit" if hp and min(hp) < 144 else "blocked" if blocked else "missed"}; as it ended: action '
+              f'{r["after.act"]}, y {r["after.y"]:.0f}, allotment {r["after.cnt"]} (before the dive '
+              f'{r["before.cnt"]}); after it: actions {sorted(set(r.values("post", "act")))}')
+        return True
+    s.check('values', report)
+
+
+def air_normal_after(r):
+    """An air normal (action 0x14) between the dive's end and the landing (action 4; an HP
+    pressed after it is a standing one)."""
+    for _, _, x in r.watches.get('post', []):
+        if x['act'] == 4 or x['act'] <= 1:
+            return False
+        if x['act'] == 0x14:
+            return True
+    return False
+
+
+for button, block in (('HP', False), ('HP', True)):
+    @test('unfly_refill', f'Dhalsim: super jump, j.LP, j.2+{button}{", blocked" if block else ", hit"}, '
+          'then an air normal', p1='dhalsim+ken+akuma', original=True, timeout=2400)
+    def _(s, button=button, block=block):
+        dive(s, button, True, block)
+        s.check('the dive ended in the air', lambda r: r.true(r['after.y'] > 20, 'height as the dive ended',
+                                                              'above 20', round(r['after.y'])))
+        if s.original:
+            s.check('no air normal after it', lambda r: r.true(not air_normal_after(r), 'action 0x14 after the dive',
+                                                               'none (allotment 0)', r['after.cnt']))
+        else:
+            s.check('an air normal after it', lambda r: r.true(air_normal_after(r), 'action 0x14 after the dive',
+                                                               'j.HP', (r['after.cnt'], r.values('post', 'act'))))
+            s.check('the full allotment', lambda r: r.eq(r['after.cnt'], 0xFF, '+0x1D6 as the dive ended'))
+
+
+@test('unfly_refill', 'Dhalsim: super jump, j.LP, j.2+LK lands as before', p1='dhalsim+ken+akuma',
+      original=True, timeout=2400)
+def _(s):
+    dive(s, 'LK', True)
+    s.check('no air normal after it', lambda r: r.true(not air_normal_after(r), 'action 0x14 after the dive',
+                                                       'none: the dive kick reaches the ground', r.values('post', 'act')))
+
+
+for button, after in (('HP', 0x10), ('LK', 0x01)):
+    @test('unfly_refill', f'Dhalsim: normal jump, j.2+{button} keeps the jump\'s allotment', p1='dhalsim+ken+akuma',
+          original=True, timeout=2400)
+    def _(s, button=button, after=after):
+        dive(s, button, False)
+        s.check('allotment', lambda r: r.true((r['before.cnt'], r['after.cnt']) == (0x11, after),
+                                              '+0x1D6 before and after the dive', (0x11, after),
+                                              (r['before.cnt'], r['after.cnt'])))
+
+
+@test('unfly_refill', 'Dhalsim: his code holds the dive edit only with Permanent Unfly', p1='dhalsim+ken+akuma',
+      original=True)
+def _(s):
+    d = s.pt[0]
+    copy = f'(0x{DHALSIM_CODE:08X}+{d.field(0x1A4)}*0x8000)'
+    s.wait(10)
+    s.snap('code', hp=f'u32({copy}+0x1488)', lk=f'u32({copy}+0x15F0)')
+    want = (0xFEF7E05C, 0xFEF7E05C) if s.original else (0x03EC9027, 0xFEF7E068)
+    s.check('the bytes at +0x1488 and +0x15F0', lambda r: r.true((r['code.hp'], r['code.lk']) == want,
+                                                                 'his code', [hex(v) for v in want],
+                                                                 [hex(r['code.hp']), hex(r['code.lk'])]))
+
 # --- no_preround_movement -------------------------------------------------------
 # Both sides hold forward from the round intro on (the runner's preround hold) and
 # keep holding as the round goes live. The original lets both walk during the intro

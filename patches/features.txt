@@ -18,7 +18,7 @@
 incoming_super_jump: incoming_super_jump
 infinite_rework: infinite_rework
 proximity_guard_backdash: proximity_guard_backdash
-unfly_refill: unfly_refill
+unfly_refill: unfly_refill dhalsim_dive_unfly
 no_preround_movement: no_preround_movement
 ground_normal_weights: ground_normal_weights
 storm_captured_guard: storm_captured_guard

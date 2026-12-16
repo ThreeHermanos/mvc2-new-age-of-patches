@@ -14,7 +14,7 @@ export function App() {
         hits and blocks every character's s.HP, c.HP and s.HK on Ryu and jumps in on him, measures his hitstun, blockstun and
         the advantage against the hit records' figures from <code>tools/hit_data.py</code>, and plays the follow-ups after them;
         <code>test_heavy_stun_loops.py</code> checks that a sped-up c.HP or s.HP doesn't loop into itself).
-        Which air normals set a vertical speed or gravity is traced from each character's attack tables in <code>s_plXX.c</code> and checked in Flycast for Anakaris, Morrigan and Hulk (<code>tests/autotest/test_flight_anakaris.py</code>); the close and far normals' range from <code>pl_sub.c</code> (<code>pl_far_ck</code>) and <code>s_pl25.c</code> (<code>near_range</code>). These outside projects and pages filled in a lot,
+        Which air normals set a vertical speed or gravity is traced from each character's attack tables in <code>s_plXX.c</code> and checked in Flycast for Anakaris, Morrigan and Hulk (<code>tests/autotest/test_flight_anakaris.py</code>); the close and far normals' range from <code>pl_sub.c</code> (<code>pl_far_ck</code>) and <code>s_pl25.c</code> (<code>near_range</code>). Which air normals clear the super jump, and what they leave of the air allotment, is traced from each character's <code>jump_kick</code> in <code>s_plXX.c</code> and <code>pl_act.c</code> (<code>atck_type_set</code>, <code>jump_atck_ck</code>, <code>pl_guard_ok</code>), and measured on Dhalsim's dives in Flycast (<code>tests/autotest/test_base.py</code>). These outside projects and pages filled in a lot,
         and are credited here. The descriptions are our own.</p>
     </header>
     <main>

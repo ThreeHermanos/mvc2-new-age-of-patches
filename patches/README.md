@@ -14,6 +14,10 @@ python tools/mvc2.py check                      # every patch applies alone, non
 
 The patch notes page (patch_notes.html) builds this command from its checkboxes.
 A new patch must be added to a feature in `features.txt`, or the build stops.
+A feature can hold several patches: Permanent Unfly (`unfly_refill`) is
+`unfly_refill.patch` and `dhalsim_dive_unfly.patch`, an in-place edit of Dhalsim's
+six code copies (`S_PL25A` to `F`) that gives his dive kicks from a super jump the
+unfly allowance; it only acts when Dhalsim is picked.
 
 Magic ROM and flight are picked by character: `tools/magic_rom_gen.py` and
 `tools/flight.py` write a shared core patch plus one patch per character, and
