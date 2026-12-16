@@ -1,0 +1,1253 @@
+{
+ "note": "Made by tests/autotest/wakeup_ahead.py: cells where a side is free first and nothing acted it out (test name -> the side ahead, its free frame, the other side's free frame). test_wakeup_all.py tries the punish.",
+ "cells": {
+  "att akuma: pb vs slp": {
+   "gainer": "M",
+   "start": 40,
+   "by": 46,
+   "adv": 6
+  },
+  "att anakaris: sg vs meaty": {
+   "gainer": "R",
+   "start": 23,
+   "by": 26,
+   "adv": -3
+  },
+  "att bone_wolverine: pb vs thr4": {
+   "gainer": "M",
+   "start": 17,
+   "by": 26,
+   "adv": 9
+  },
+  "att bone_wolverine: tech vs thr4": {
+   "gainer": "M",
+   "start": 17,
+   "by": 26,
+   "adv": 9
+  },
+  "att captain_commando: pb vs thr1": {
+   "gainer": "R",
+   "start": 46,
+   "by": 69,
+   "adv": -23
+  },
+  "att charlie: cg vs ovh": {
+   "gainer": "R",
+   "start": 36,
+   "by": 38,
+   "adv": -2
+  },
+  "att charlie: mash vs ovh": {
+   "gainer": "M",
+   "start": 31,
+   "by": 36,
+   "adv": 5
+  },
+  "att charlie: pb vs ovh": {
+   "gainer": "R",
+   "start": 36,
+   "by": 38,
+   "adv": -2
+  },
+  "att charlie: srk vs ovh": {
+   "gainer": "R",
+   "start": 36,
+   "by": 38,
+   "adv": -2
+  },
+  "att chun_li: pb vs ovh": {
+   "gainer": "R",
+   "start": 49,
+   "by": 69,
+   "adv": -20
+  },
+  "att chun_li: sg vs ovh": {
+   "gainer": "R",
+   "start": 35,
+   "by": 36,
+   "adv": -1
+  },
+  "att chun_li: ub vs ovh": {
+   "gainer": "M",
+   "start": 36,
+   "by": 39,
+   "adv": 3
+  },
+  "att gambit: pb vs thr1": {
+   "gainer": "R",
+   "start": 55,
+   "by": 69,
+   "adv": -14
+  },
+  "att psylocke: pb vs thr1": {
+   "gainer": "R",
+   "start": 55,
+   "by": 69,
+   "adv": -14
+  },
+  "att sentinel: pb vs late": {
+   "gainer": "R",
+   "start": 51,
+   "by": 62,
+   "adv": -11
+  },
+  "att servbot: pb vs thr4": {
+   "gainer": "M",
+   "start": 17,
+   "by": 26,
+   "adv": 9
+  },
+  "att servbot: tech vs thr4": {
+   "gainer": "M",
+   "start": 17,
+   "by": 26,
+   "adv": 9
+  },
+  "att silver_samurai: pb vs thr4": {
+   "gainer": "M",
+   "start": 17,
+   "by": 26,
+   "adv": 9
+  },
+  "att silver_samurai: tech vs thr4": {
+   "gainer": "M",
+   "start": 17,
+   "by": 26,
+   "adv": 9
+  },
+  "att war_machine: pb vs late": {
+   "gainer": "R",
+   "start": 34,
+   "by": 69,
+   "adv": -35
+  },
+  "att wolverine: pb vs thr4": {
+   "gainer": "M",
+   "start": 17,
+   "by": 26,
+   "adv": 9
+  },
+  "att wolverine: tech vs thr4": {
+   "gainer": "M",
+   "start": 17,
+   "by": 26,
+   "adv": 9
+  },
+  "def amingo: cg vs psy": {
+   "gainer": "M",
+   "start": 11,
+   "by": 32,
+   "adv": 21
+  },
+  "def amingo: fj vs dashpsy": {
+   "gainer": "M",
+   "start": 13,
+   "by": 32,
+   "adv": 19
+  },
+  "def amingo: srk vs dashpsy": {
+   "gainer": "M",
+   "start": 13,
+   "by": 32,
+   "adv": 19
+  },
+  "def amingo: srk vs dashpsy (True Reversals)": {
+   "gainer": "M",
+   "start": 13,
+   "by": 32,
+   "adv": 19
+  },
+  "def amingo: tech vs dashpsy": {
+   "gainer": "M",
+   "start": 13,
+   "by": 32,
+   "adv": 19
+  },
+  "def amingo: xg vs dashpsy": {
+   "gainer": "M",
+   "start": 13,
+   "by": 32,
+   "adv": 19
+  },
+  "def anakaris: cg vs psy": {
+   "gainer": "M",
+   "start": 6,
+   "by": 27,
+   "adv": 21
+  },
+  "def anakaris: fj vs dashpsy": {
+   "gainer": "M",
+   "start": 13,
+   "by": 34,
+   "adv": 21
+  },
+  "def anakaris: srk vs dashpsy": {
+   "gainer": "M",
+   "start": 13,
+   "by": 27,
+   "adv": 14
+  },
+  "def anakaris: srk vs dashpsy (True Reversals)": {
+   "gainer": "M",
+   "start": 13,
+   "by": 27,
+   "adv": 14
+  },
+  "def anakaris: tech vs late": {
+   "gainer": "R",
+   "start": 28,
+   "by": 29,
+   "adv": -1
+  },
+  "def anakaris: xg vs dashpsy": {
+   "gainer": "M",
+   "start": 13,
+   "by": 34,
+   "adv": 21
+  },
+  "def bone_wolverine: pb vs late": {
+   "gainer": "M",
+   "start": 41,
+   "by": 45,
+   "adv": 4
+  },
+  "def bone_wolverine: pb vs thr1": {
+   "gainer": "M",
+   "start": 41,
+   "by": 45,
+   "adv": 4
+  },
+  "def bone_wolverine: srk vs tjf (True Reversals)": {
+   "gainer": "M",
+   "start": 41,
+   "by": 67,
+   "adv": 26
+  },
+  "def cable: cg vs psy": {
+   "gainer": "M",
+   "start": 6,
+   "by": 27,
+   "adv": 21
+  },
+  "def cable: fj vs dashpsy": {
+   "gainer": "M",
+   "start": 13,
+   "by": 34,
+   "adv": 21
+  },
+  "def cable: srk vs dashpsy": {
+   "gainer": "M",
+   "start": 13,
+   "by": 34,
+   "adv": 21
+  },
+  "def cable: tech vs late": {
+   "gainer": "R",
+   "start": 28,
+   "by": 29,
+   "adv": -1
+  },
+  "def cable: xg vs dashpsy": {
+   "gainer": "M",
+   "start": 13,
+   "by": 34,
+   "adv": 21
+  },
+  "def captain_america: cg vs psy": {
+   "gainer": "M",
+   "start": 4,
+   "by": 25,
+   "adv": 21
+  },
+  "def captain_america: fj vs dashpsy": {
+   "gainer": "M",
+   "start": 13,
+   "by": 32,
+   "adv": 19
+  },
+  "def captain_america: srk vs dashpsy": {
+   "gainer": "M",
+   "start": 13,
+   "by": 32,
+   "adv": 19
+  },
+  "def captain_america: tech vs dashpsy": {
+   "gainer": "M",
+   "start": 13,
+   "by": 32,
+   "adv": 19
+  },
+  "def captain_america: xg vs dashpsy": {
+   "gainer": "M",
+   "start": 13,
+   "by": 32,
+   "adv": 19
+  },
+  "def charlie: cg vs psy": {
+   "gainer": "M",
+   "start": 4,
+   "by": 25,
+   "adv": 21
+  },
+  "def charlie: fj vs dashpsy": {
+   "gainer": "M",
+   "start": 13,
+   "by": 32,
+   "adv": 19
+  },
+  "def charlie: tech vs dashpsy": {
+   "gainer": "M",
+   "start": 13,
+   "by": 32,
+   "adv": 19
+  },
+  "def charlie: xg vs dashpsy": {
+   "gainer": "M",
+   "start": 13,
+   "by": 32,
+   "adv": 19
+  },
+  "def colossus: cg vs psy": {
+   "gainer": "M",
+   "start": 11,
+   "by": 32,
+   "adv": 21
+  },
+  "def colossus: fj vs dashpsy": {
+   "gainer": "M",
+   "start": 13,
+   "by": 32,
+   "adv": 19
+  },
+  "def colossus: srk vs dashpsy": {
+   "gainer": "M",
+   "start": 13,
+   "by": 25,
+   "adv": 12
+  },
+  "def colossus: srk vs dashpsy (True Reversals)": {
+   "gainer": "M",
+   "start": 13,
+   "by": 25,
+   "adv": 12
+  },
+  "def colossus: tech vs dashpsy": {
+   "gainer": "M",
+   "start": 13,
+   "by": 32,
+   "adv": 19
+  },
+  "def colossus: xg vs dashpsy": {
+   "gainer": "M",
+   "start": 13,
+   "by": 32,
+   "adv": 19
+  },
+  "def cyclops: cg vs psy": {
+   "gainer": "M",
+   "start": 4,
+   "by": 25,
+   "adv": 21
+  },
+  "def cyclops: fj vs dashpsy": {
+   "gainer": "M",
+   "start": 13,
+   "by": 32,
+   "adv": 19
+  },
+  "def cyclops: srk vs dashpsy": {
+   "gainer": "M",
+   "start": 13,
+   "by": 32,
+   "adv": 19
+  },
+  "def cyclops: tech vs dashpsy": {
+   "gainer": "M",
+   "start": 13,
+   "by": 32,
+   "adv": 19
+  },
+  "def cyclops: xg vs dashpsy": {
+   "gainer": "M",
+   "start": 13,
+   "by": 32,
+   "adv": 19
+  },
+  "def dan: srk vs dashpsy": {
+   "gainer": "M",
+   "start": 13,
+   "by": 24,
+   "adv": 11
+  },
+  "def dan: srk vs late": {
+   "gainer": "R",
+   "start": 28,
+   "by": 29,
+   "adv": -1
+  },
+  "def dan: srk vs late (True Reversals)": {
+   "gainer": "M",
+   "start": 52,
+   "by": 58,
+   "adv": 6
+  },
+  "def dan: srk vs meaty": {
+   "gainer": "R",
+   "start": 23,
+   "by": 24,
+   "adv": -1
+  },
+  "def dan: srk vs meaty (True Reversals)": {
+   "gainer": "R",
+   "start": 23,
+   "by": 24,
+   "adv": -1
+  },
+  "def dan: srk vs slp (True Reversals)": {
+   "gainer": "M",
+   "start": 52,
+   "by": 58,
+   "adv": 6
+  },
+  "def dan: srk vs thr1 (True Reversals)": {
+   "gainer": "M",
+   "start": 52,
+   "by": 58,
+   "adv": 6
+  },
+  "def dan: srk vs tjx": {
+   "gainer": "M",
+   "start": 17,
+   "by": 26,
+   "adv": 9
+  },
+  "def dhalsim: cg vs psy": {
+   "gainer": "M",
+   "start": 11,
+   "by": 32,
+   "adv": 21
+  },
+  "def dhalsim: fj vs dashpsy": {
+   "gainer": "M",
+   "start": 13,
+   "by": 25,
+   "adv": 12
+  },
+  "def dhalsim: srk vs dashpsy": {
+   "gainer": "M",
+   "start": 13,
+   "by": 25,
+   "adv": 12
+  },
+  "def dhalsim: srk vs dashpsy (True Reversals)": {
+   "gainer": "M",
+   "start": 13,
+   "by": 25,
+   "adv": 12
+  },
+  "def dhalsim: tech vs dashpsy": {
+   "gainer": "M",
+   "start": 13,
+   "by": 25,
+   "adv": 12
+  },
+  "def dhalsim: xg vs dashpsy": {
+   "gainer": "M",
+   "start": 13,
+   "by": 25,
+   "adv": 12
+  },
+  "def doom: cg vs psy": {
+   "gainer": "M",
+   "start": 12,
+   "by": 33,
+   "adv": 21
+  },
+  "def doom: fj vs dashpsy": {
+   "gainer": "M",
+   "start": 13,
+   "by": 33,
+   "adv": 20
+  },
+  "def doom: srk vs dashpsy": {
+   "gainer": "M",
+   "start": 13,
+   "by": 33,
+   "adv": 20
+  },
+  "def doom: srk vs dashpsy (True Reversals)": {
+   "gainer": "M",
+   "start": 13,
+   "by": 33,
+   "adv": 20
+  },
+  "def doom: tech vs dashpsy": {
+   "gainer": "M",
+   "start": 13,
+   "by": 33,
+   "adv": 20
+  },
+  "def doom: xg vs dashpsy": {
+   "gainer": "M",
+   "start": 13,
+   "by": 33,
+   "adv": 20
+  },
+  "def gambit: ub vs thr4": {
+   "gainer": "R",
+   "start": 41,
+   "by": 50,
+   "adv": -9
+  },
+  "def guile: cg vs psy": {
+   "gainer": "M",
+   "start": 4,
+   "by": 25,
+   "adv": 21
+  },
+  "def guile: fj vs dashpsy": {
+   "gainer": "M",
+   "start": 13,
+   "by": 32,
+   "adv": 19
+  },
+  "def guile: srk vs tjf": {
+   "gainer": "M",
+   "start": 35,
+   "by": 67,
+   "adv": 32
+  },
+  "def guile: srk vs tjf (True Reversals)": {
+   "gainer": "M",
+   "start": 35,
+   "by": 67,
+   "adv": 32
+  },
+  "def guile: tech vs dashpsy": {
+   "gainer": "M",
+   "start": 13,
+   "by": 32,
+   "adv": 19
+  },
+  "def guile: xg vs dashpsy": {
+   "gainer": "M",
+   "start": 13,
+   "by": 32,
+   "adv": 19
+  },
+  "def hayato: cg vs psy": {
+   "gainer": "M",
+   "start": 4,
+   "by": 25,
+   "adv": 21
+  },
+  "def hayato: fj vs dashpsy": {
+   "gainer": "M",
+   "start": 13,
+   "by": 32,
+   "adv": 19
+  },
+  "def hayato: srk vs dashpsy": {
+   "gainer": "M",
+   "start": 13,
+   "by": 25,
+   "adv": 12
+  },
+  "def hayato: tech vs dashpsy": {
+   "gainer": "M",
+   "start": 13,
+   "by": 32,
+   "adv": 19
+  },
+  "def hayato: xg vs dashpsy": {
+   "gainer": "M",
+   "start": 13,
+   "by": 32,
+   "adv": 19
+  },
+  "def hulk: cg vs tjf": {
+   "gainer": "R",
+   "start": 2,
+   "by": 12,
+   "adv": -10
+  },
+  "def hulk: mash vs tjf": {
+   "gainer": "R",
+   "start": 2,
+   "by": 12,
+   "adv": -10
+  },
+  "def hulk: pb vs tjf": {
+   "gainer": "R",
+   "start": 2,
+   "by": 12,
+   "adv": -10
+  },
+  "def hulk: srk vs tjf": {
+   "gainer": "R",
+   "start": 2,
+   "by": 12,
+   "adv": -10
+  },
+  "def hulk: srk vs tjf (True Reversals)": {
+   "gainer": "R",
+   "start": 2,
+   "by": 12,
+   "adv": -10
+  },
+  "def hulk: tech vs tjf": {
+   "gainer": "R",
+   "start": 2,
+   "by": 12,
+   "adv": -10
+  },
+  "def hulk: ub vs thr4": {
+   "gainer": "R",
+   "start": 41,
+   "by": 50,
+   "adv": -9
+  },
+  "def hulk: xg vs tjf": {
+   "gainer": "R",
+   "start": 2,
+   "by": 12,
+   "adv": -10
+  },
+  "def iron_man: cg vs psy": {
+   "gainer": "M",
+   "start": 4,
+   "by": 25,
+   "adv": 21
+  },
+  "def iron_man: fj vs dashpsy": {
+   "gainer": "M",
+   "start": 13,
+   "by": 32,
+   "adv": 19
+  },
+  "def iron_man: srk vs dashpsy": {
+   "gainer": "M",
+   "start": 13,
+   "by": 25,
+   "adv": 12
+  },
+  "def iron_man: srk vs dashpsy (True Reversals)": {
+   "gainer": "M",
+   "start": 13,
+   "by": 25,
+   "adv": 12
+  },
+  "def iron_man: tech vs dashpsy": {
+   "gainer": "M",
+   "start": 13,
+   "by": 32,
+   "adv": 19
+  },
+  "def iron_man: xg vs dashpsy": {
+   "gainer": "M",
+   "start": 13,
+   "by": 32,
+   "adv": 19
+  },
+  "def jin: ub vs thr4": {
+   "gainer": "R",
+   "start": 41,
+   "by": 50,
+   "adv": -9
+  },
+  "def juggernaut: cg vs tjf": {
+   "gainer": "R",
+   "start": 2,
+   "by": 12,
+   "adv": -10
+  },
+  "def juggernaut: mash vs tjf": {
+   "gainer": "R",
+   "start": 2,
+   "by": 12,
+   "adv": -10
+  },
+  "def juggernaut: pb vs tjf": {
+   "gainer": "R",
+   "start": 2,
+   "by": 12,
+   "adv": -10
+  },
+  "def juggernaut: srk vs tjf": {
+   "gainer": "R",
+   "start": 2,
+   "by": 12,
+   "adv": -10
+  },
+  "def juggernaut: srk vs tjf (True Reversals)": {
+   "gainer": "R",
+   "start": 2,
+   "by": 12,
+   "adv": -10
+  },
+  "def juggernaut: tech vs tjf": {
+   "gainer": "R",
+   "start": 2,
+   "by": 12,
+   "adv": -10
+  },
+  "def juggernaut: xg vs tjf": {
+   "gainer": "R",
+   "start": 2,
+   "by": 12,
+   "adv": -10
+  },
+  "def m_bison: cg vs psy": {
+   "gainer": "M",
+   "start": 4,
+   "by": 25,
+   "adv": 21
+  },
+  "def m_bison: fj vs dashpsy": {
+   "gainer": "M",
+   "start": 13,
+   "by": 32,
+   "adv": 19
+  },
+  "def m_bison: srk vs dashpsy": {
+   "gainer": "M",
+   "start": 13,
+   "by": 25,
+   "adv": 12
+  },
+  "def m_bison: tech vs dashpsy": {
+   "gainer": "M",
+   "start": 13,
+   "by": 32,
+   "adv": 19
+  },
+  "def m_bison: xg vs dashpsy": {
+   "gainer": "M",
+   "start": 13,
+   "by": 32,
+   "adv": 19
+  },
+  "def magneto: cg vs psy": {
+   "gainer": "M",
+   "start": 4,
+   "by": 25,
+   "adv": 21
+  },
+  "def magneto: fj vs dashpsy": {
+   "gainer": "M",
+   "start": 13,
+   "by": 32,
+   "adv": 19
+  },
+  "def magneto: srk vs dashpsy": {
+   "gainer": "M",
+   "start": 13,
+   "by": 25,
+   "adv": 12
+  },
+  "def magneto: srk vs dashpsy (True Reversals)": {
+   "gainer": "M",
+   "start": 13,
+   "by": 25,
+   "adv": 12
+  },
+  "def magneto: tech vs dashpsy": {
+   "gainer": "M",
+   "start": 13,
+   "by": 32,
+   "adv": 19
+  },
+  "def magneto: xg vs dashpsy": {
+   "gainer": "M",
+   "start": 13,
+   "by": 32,
+   "adv": 19
+  },
+  "def marrow: cg vs psy": {
+   "gainer": "M",
+   "start": 6,
+   "by": 27,
+   "adv": 21
+  },
+  "def marrow: fj vs dashpsy": {
+   "gainer": "M",
+   "start": 13,
+   "by": 34,
+   "adv": 21
+  },
+  "def marrow: srk vs dashpsy": {
+   "gainer": "M",
+   "start": 13,
+   "by": 27,
+   "adv": 14
+  },
+  "def marrow: xg vs dashpsy": {
+   "gainer": "M",
+   "start": 13,
+   "by": 34,
+   "adv": 21
+  },
+  "def mega_man: mash vs thr4": {
+   "gainer": "M",
+   "start": 49,
+   "by": 54,
+   "adv": 5
+  },
+  "def mega_man: srk vs thr1 (True Reversals)": {
+   "gainer": "M",
+   "start": 57,
+   "by": 60,
+   "adv": 3
+  },
+  "def morrigan: mash vs late": {
+   "gainer": "R",
+   "start": 28,
+   "by": 29,
+   "adv": -1
+  },
+  "def morrigan: srk vs tjf (True Reversals)": {
+   "gainer": "M",
+   "start": 30,
+   "by": 56,
+   "adv": 26
+  },
+  "def omega_red: cg vs psy": {
+   "gainer": "M",
+   "start": 4,
+   "by": 25,
+   "adv": 21
+  },
+  "def omega_red: fj vs dashpsy": {
+   "gainer": "M",
+   "start": 13,
+   "by": 32,
+   "adv": 19
+  },
+  "def omega_red: srk vs dashpsy": {
+   "gainer": "M",
+   "start": 13,
+   "by": 32,
+   "adv": 19
+  },
+  "def omega_red: srk vs tjx": {
+   "gainer": "M",
+   "start": 17,
+   "by": 25,
+   "adv": 8
+  },
+  "def omega_red: tech vs dashpsy": {
+   "gainer": "M",
+   "start": 13,
+   "by": 32,
+   "adv": 19
+  },
+  "def omega_red: xg vs dashpsy": {
+   "gainer": "M",
+   "start": 13,
+   "by": 32,
+   "adv": 19
+  },
+  "def ruby_heart: cg vs psy": {
+   "gainer": "M",
+   "start": 4,
+   "by": 25,
+   "adv": 21
+  },
+  "def ruby_heart: fj vs dashpsy": {
+   "gainer": "M",
+   "start": 13,
+   "by": 32,
+   "adv": 19
+  },
+  "def ruby_heart: srk vs dashpsy": {
+   "gainer": "M",
+   "start": 13,
+   "by": 25,
+   "adv": 12
+  },
+  "def ruby_heart: srk vs dashpsy (True Reversals)": {
+   "gainer": "M",
+   "start": 13,
+   "by": 25,
+   "adv": 12
+  },
+  "def ruby_heart: tech vs dashpsy": {
+   "gainer": "M",
+   "start": 13,
+   "by": 32,
+   "adv": 19
+  },
+  "def ruby_heart: xg vs dashpsy": {
+   "gainer": "M",
+   "start": 13,
+   "by": 32,
+   "adv": 19
+  },
+  "def sabretooth: cg vs psy": {
+   "gainer": "M",
+   "start": 13,
+   "by": 34,
+   "adv": 21
+  },
+  "def sabretooth: fj vs dashpsy": {
+   "gainer": "M",
+   "start": 13,
+   "by": 34,
+   "adv": 21
+  },
+  "def sabretooth: srk vs dashpsy": {
+   "gainer": "M",
+   "start": 13,
+   "by": 34,
+   "adv": 21
+  },
+  "def sabretooth: srk vs dashpsy (True Reversals)": {
+   "gainer": "M",
+   "start": 13,
+   "by": 34,
+   "adv": 21
+  },
+  "def sabretooth: xg vs dashpsy": {
+   "gainer": "M",
+   "start": 13,
+   "by": 34,
+   "adv": 21
+  },
+  "def sentinel: cg vs tjf": {
+   "gainer": "R",
+   "start": 2,
+   "by": 12,
+   "adv": -10
+  },
+  "def sentinel: mash vs tjf": {
+   "gainer": "R",
+   "start": 2,
+   "by": 12,
+   "adv": -10
+  },
+  "def sentinel: pb vs tjf": {
+   "gainer": "R",
+   "start": 2,
+   "by": 12,
+   "adv": -10
+  },
+  "def sentinel: srk vs tjf": {
+   "gainer": "R",
+   "start": 2,
+   "by": 12,
+   "adv": -10
+  },
+  "def sentinel: tech vs tjf": {
+   "gainer": "R",
+   "start": 2,
+   "by": 12,
+   "adv": -10
+  },
+  "def sentinel: xg vs tjf": {
+   "gainer": "R",
+   "start": 2,
+   "by": 12,
+   "adv": -10
+  },
+  "def servbot: ub vs thr4": {
+   "gainer": "R",
+   "start": 41,
+   "by": 50,
+   "adv": -9
+  },
+  "def shuma_gorath: cg vs psy": {
+   "gainer": "M",
+   "start": 6,
+   "by": 27,
+   "adv": 21
+  },
+  "def shuma_gorath: fj vs dashpsy": {
+   "gainer": "M",
+   "start": 13,
+   "by": 34,
+   "adv": 21
+  },
+  "def shuma_gorath: srk vs dashpsy": {
+   "gainer": "M",
+   "start": 13,
+   "by": 27,
+   "adv": 14
+  },
+  "def shuma_gorath: srk vs dashpsy (True Reversals)": {
+   "gainer": "M",
+   "start": 13,
+   "by": 27,
+   "adv": 14
+  },
+  "def shuma_gorath: xg vs dashpsy": {
+   "gainer": "M",
+   "start": 13,
+   "by": 34,
+   "adv": 21
+  },
+  "def silver_samurai: cg vs psy": {
+   "gainer": "M",
+   "start": 6,
+   "by": 27,
+   "adv": 21
+  },
+  "def silver_samurai: cg vs thr4": {
+   "gainer": "R",
+   "start": 37,
+   "by": 47,
+   "adv": -10
+  },
+  "def silver_samurai: fj vs dashpsy": {
+   "gainer": "M",
+   "start": 13,
+   "by": 34,
+   "adv": 21
+  },
+  "def silver_samurai: srk vs dashpsy": {
+   "gainer": "M",
+   "start": 13,
+   "by": 34,
+   "adv": 21
+  },
+  "def silver_samurai: xg vs dashpsy": {
+   "gainer": "M",
+   "start": 13,
+   "by": 34,
+   "adv": 21
+  },
+  "def storm: cg vs psy": {
+   "gainer": "M",
+   "start": 4,
+   "by": 25,
+   "adv": 21
+  },
+  "def storm: fj vs dashpsy": {
+   "gainer": "M",
+   "start": 13,
+   "by": 32,
+   "adv": 19
+  },
+  "def storm: srk vs dashpsy": {
+   "gainer": "M",
+   "start": 13,
+   "by": 25,
+   "adv": 12
+  },
+  "def storm: srk vs dashpsy (True Reversals)": {
+   "gainer": "M",
+   "start": 13,
+   "by": 25,
+   "adv": 12
+  },
+  "def storm: tech vs dashpsy": {
+   "gainer": "M",
+   "start": 13,
+   "by": 32,
+   "adv": 19
+  },
+  "def storm: xg vs dashpsy": {
+   "gainer": "M",
+   "start": 13,
+   "by": 32,
+   "adv": 19
+  },
+  "def thanos: cg vs psy": {
+   "gainer": "M",
+   "start": 12,
+   "by": 33,
+   "adv": 21
+  },
+  "def thanos: fj vs dashpsy": {
+   "gainer": "M",
+   "start": 13,
+   "by": 33,
+   "adv": 20
+  },
+  "def thanos: srk vs dashpsy": {
+   "gainer": "M",
+   "start": 13,
+   "by": 33,
+   "adv": 20
+  },
+  "def thanos: srk vs dashpsy (True Reversals)": {
+   "gainer": "M",
+   "start": 13,
+   "by": 33,
+   "adv": 20
+  },
+  "def thanos: tech vs dashpsy": {
+   "gainer": "M",
+   "start": 13,
+   "by": 33,
+   "adv": 20
+  },
+  "def thanos: xg vs dashpsy": {
+   "gainer": "M",
+   "start": 13,
+   "by": 33,
+   "adv": 20
+  },
+  "def tron: cg vs psy": {
+   "gainer": "M",
+   "start": 4,
+   "by": 25,
+   "adv": 21
+  },
+  "def tron: fj vs dashpsy": {
+   "gainer": "M",
+   "start": 13,
+   "by": 32,
+   "adv": 19
+  },
+  "def tron: srk vs dashpsy": {
+   "gainer": "M",
+   "start": 13,
+   "by": 32,
+   "adv": 19
+  },
+  "def tron: tech vs dashpsy": {
+   "gainer": "M",
+   "start": 13,
+   "by": 32,
+   "adv": 19
+  },
+  "def tron: xg vs dashpsy": {
+   "gainer": "M",
+   "start": 13,
+   "by": 32,
+   "adv": 19
+  },
+  "def venom: cg vs psy": {
+   "gainer": "M",
+   "start": 12,
+   "by": 33,
+   "adv": 21
+  },
+  "def venom: fj vs dashpsy": {
+   "gainer": "M",
+   "start": 13,
+   "by": 33,
+   "adv": 20
+  },
+  "def venom: srk vs dashpsy": {
+   "gainer": "M",
+   "start": 13,
+   "by": 26,
+   "adv": 13
+  },
+  "def venom: srk vs dashpsy (True Reversals)": {
+   "gainer": "M",
+   "start": 13,
+   "by": 26,
+   "adv": 13
+  },
+  "def venom: tech vs dashpsy": {
+   "gainer": "M",
+   "start": 13,
+   "by": 33,
+   "adv": 20
+  },
+  "def venom: xg vs dashpsy": {
+   "gainer": "M",
+   "start": 13,
+   "by": 33,
+   "adv": 20
+  },
+  "def war_machine: cg vs psy": {
+   "gainer": "M",
+   "start": 4,
+   "by": 25,
+   "adv": 21
+  },
+  "def war_machine: fj vs dashpsy": {
+   "gainer": "M",
+   "start": 13,
+   "by": 32,
+   "adv": 19
+  },
+  "def war_machine: srk vs dashpsy": {
+   "gainer": "M",
+   "start": 13,
+   "by": 25,
+   "adv": 12
+  },
+  "def war_machine: srk vs dashpsy (True Reversals)": {
+   "gainer": "M",
+   "start": 13,
+   "by": 25,
+   "adv": 12
+  },
+  "def war_machine: tech vs dashpsy": {
+   "gainer": "M",
+   "start": 13,
+   "by": 32,
+   "adv": 19
+  },
+  "def war_machine: xg vs dashpsy": {
+   "gainer": "M",
+   "start": 13,
+   "by": 32,
+   "adv": 19
+  },
+  "def wolverine: pb vs late": {
+   "gainer": "M",
+   "start": 41,
+   "by": 45,
+   "adv": 4
+  },
+  "def wolverine: pb vs thr1": {
+   "gainer": "M",
+   "start": 41,
+   "by": 45,
+   "adv": 4
+  },
+  "def wolverine: srk vs tjf (True Reversals)": {
+   "gainer": "M",
+   "start": 41,
+   "by": 67,
+   "adv": 26
+  },
+  "def zangief: cg vs psy": {
+   "gainer": "M",
+   "start": 12,
+   "by": 33,
+   "adv": 21
+  },
+  "def zangief: fj vs dashpsy": {
+   "gainer": "M",
+   "start": 13,
+   "by": 33,
+   "adv": 20
+  },
+  "def zangief: srk vs late": {
+   "gainer": "R",
+   "start": 28,
+   "by": 29,
+   "adv": -1
+  },
+  "def zangief: srk vs late (True Reversals)": {
+   "gainer": "R",
+   "start": 28,
+   "by": 29,
+   "adv": -1
+  },
+  "def zangief: tech vs dashpsy": {
+   "gainer": "M",
+   "start": 13,
+   "by": 33,
+   "adv": 20
+  },
+  "def zangief: ub vs thr4": {
+   "gainer": "R",
+   "start": 26,
+   "by": 47,
+   "adv": -21
+  },
+  "def zangief: xg vs dashpsy": {
+   "gainer": "M",
+   "start": 13,
+   "by": 33,
+   "adv": 20
+  }
+ }
+}

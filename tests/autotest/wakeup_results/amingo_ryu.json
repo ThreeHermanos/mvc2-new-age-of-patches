@@ -1,0 +1,5376 @@
+{
+ "note": "Measured by the wake-up tests; written by tests/autotest/wakeup_results.py.",
+ "cells": [
+  {
+   "attacker": "amingo",
+   "assist": "psylocke",
+   "defender": "ryu",
+   "a": "bait",
+   "d": "cg",
+   "tr": false,
+   "explorer": {
+    "side": "N",
+    "short": "—",
+    "title": "Nothing happens",
+    "ev": {
+     "k": "none"
+    }
+   },
+   "events": [],
+   "damage": {
+    "ryu": 0,
+    "amingo": 0,
+    "psylocke": 0
+   },
+   "adv": null,
+   "free": null,
+   "consequence": null,
+   "knockdown": "sweep",
+   "pass": true,
+   "on_frame": null,
+   "test": "att amingo: cg vs bait",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "amingo",
+   "assist": "psylocke",
+   "defender": "ryu",
+   "a": "ioh",
+   "d": "cg",
+   "tr": false,
+   "explorer": {
+    "side": "M",
+    "short": "hit",
+    "title": "The overhead hits a crouching guard",
+    "ev": {
+     "k": "hitR",
+     "at": 1,
+     "how": "cr",
+     "by": "att",
+     "why": "measured: ryu is free 4 frames first after the last contact (frame 1: ryu free on 23, amingo on 27)"
+    }
+   },
+   "events": [
+    [
+     1,
+     "def_dmg"
+    ],
+    [
+     1,
+     "def_hit"
+    ],
+    [
+     1,
+     "def_stun"
+    ]
+   ],
+   "damage": {
+    "ryu": 5,
+    "amingo": 0,
+    "psylocke": 0
+   },
+   "adv": -4,
+   "free": {
+    "last_contact": 1,
+    "defender": 23,
+    "attacker": 27,
+    "ryu": 23,
+    "amingo": 27
+   },
+   "consequence": null,
+   "knockdown": "sweep",
+   "pass": true,
+   "on_frame": true,
+   "test": "att amingo: cg vs ioh",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "amingo",
+   "assist": "psylocke",
+   "defender": "ryu",
+   "a": "late",
+   "d": "cg",
+   "tr": false,
+   "explorer": {
+    "side": "N",
+    "short": "block",
+    "title": "Blocked crouching: Amingo +3",
+    "ev": {
+     "k": "blk",
+     "at": 8,
+     "from": 5,
+     "crouch": true,
+     "by": "att",
+     "why": "measured: amingo is free 2 frames first after the last contact (frame 8: ryu free on 29, amingo on 27)"
+    }
+   },
+   "events": [
+    [
+     8,
+     "def_block"
+    ]
+   ],
+   "damage": {
+    "ryu": 0,
+    "amingo": 0,
+    "psylocke": 0
+   },
+   "adv": 2,
+   "free": {
+    "last_contact": 8,
+    "defender": 29,
+    "attacker": 27,
+    "ryu": 29,
+    "amingo": 27
+   },
+   "consequence": null,
+   "knockdown": "sweep",
+   "pass": true,
+   "on_frame": true,
+   "test": "att amingo: cg vs late",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "amingo",
+   "assist": "psylocke",
+   "defender": "ryu",
+   "a": "meaty",
+   "d": "cg",
+   "tr": false,
+   "explorer": {
+    "side": "N",
+    "short": "block",
+    "title": "Blocked crouching: Amingo +3",
+    "ev": {
+     "k": "blk",
+     "at": 1,
+     "from": 1,
+     "crouch": true,
+     "by": "att",
+     "why": "measured: amingo is free 2 frames first after the last contact (frame 1: ryu free on 22, amingo on 20)"
+    }
+   },
+   "events": [
+    [
+     1,
+     "def_block"
+    ]
+   ],
+   "damage": {
+    "ryu": 0,
+    "amingo": 0,
+    "psylocke": 0
+   },
+   "adv": 2,
+   "free": {
+    "last_contact": 1,
+    "defender": 22,
+    "attacker": 20,
+    "ryu": 22,
+    "amingo": 20
+   },
+   "consequence": null,
+   "knockdown": "sweep",
+   "pass": true,
+   "on_frame": true,
+   "test": "att amingo: cg vs meaty",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "amingo",
+   "assist": "psylocke",
+   "defender": "ryu",
+   "a": "psy",
+   "d": "cg",
+   "tr": false,
+   "explorer": {
+    "side": "N",
+    "short": "block",
+    "title": "Blocks the assist",
+    "ev": {
+     "k": "blk",
+     "at": 2,
+     "from": 2,
+     "crouch": true,
+     "by": "psy",
+     "why": "Amingo is ahead, but Ryu is crouch-guarding: his lows are blocked and no overhead of his is fast enough (measured with Magneto against Ryu)."
+    }
+   },
+   "events": [
+    [
+     2,
+     "def_block"
+    ],
+    [
+     2,
+     "def_dmg"
+    ]
+   ],
+   "damage": {
+    "ryu": 1,
+    "amingo": 0,
+    "psylocke": 0
+   },
+   "adv": 21,
+   "free": {
+    "last_contact": 2,
+    "defender": 24,
+    "attacker": 3,
+    "ryu": 24,
+    "amingo": 3
+   },
+   "consequence": null,
+   "knockdown": "sweep",
+   "pass": true,
+   "on_frame": true,
+   "test": "att amingo: cg vs psy",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "amingo",
+   "assist": "psylocke",
+   "defender": "ryu",
+   "a": "shk",
+   "d": "cg",
+   "tr": false,
+   "explorer": {
+    "side": "N",
+    "short": "block",
+    "title": "Blocked crouching: Amingo -19, out of reach",
+    "ev": {
+     "k": "blk",
+     "at": 1,
+     "from": 1,
+     "crouch": true,
+     "by": "att",
+     "why": "Ryu is ahead, but Amingo is about 217–255 units away: nothing of Ryu's reaches him before he is free, and a walk-up throw comes long after (measured with Magneto against Ryu)."
+    }
+   },
+   "events": [
+    [
+     1,
+     "def_block"
+    ]
+   ],
+   "damage": {
+    "ryu": 0,
+    "amingo": 0,
+    "psylocke": 0
+   },
+   "adv": -20,
+   "free": {
+    "last_contact": 1,
+    "defender": 31,
+    "attacker": 51,
+    "ryu": 31,
+    "amingo": 51
+   },
+   "consequence": null,
+   "knockdown": "sweep",
+   "pass": true,
+   "on_frame": true,
+   "test": "att amingo: cg vs shk",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "amingo",
+   "assist": "psylocke",
+   "defender": "ryu",
+   "a": "slp",
+   "d": "cg",
+   "tr": false,
+   "explorer": {
+    "side": "N",
+    "short": "block",
+    "title": "Blocked crouching: Amingo -2",
+    "ev": {
+     "k": "blk",
+     "at": 1,
+     "from": 1,
+     "crouch": true,
+     "by": "att",
+     "why": "measured: ryu is free 3 frames first after the last contact (frame 1: ryu free on 22, amingo on 25)"
+    }
+   },
+   "events": [
+    [
+     1,
+     "def_block"
+    ]
+   ],
+   "damage": {
+    "ryu": 0,
+    "amingo": 0,
+    "psylocke": 0
+   },
+   "adv": -3,
+   "free": {
+    "last_contact": 1,
+    "defender": 22,
+    "attacker": 25,
+    "ryu": 22,
+    "amingo": 25
+   },
+   "consequence": null,
+   "knockdown": "sweep",
+   "pass": true,
+   "on_frame": true,
+   "test": "att amingo: cg vs slp",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "amingo",
+   "assist": "psylocke",
+   "defender": "ryu",
+   "a": "thr1",
+   "d": "cg",
+   "tr": false,
+   "explorer": {
+    "side": "N",
+    "short": "block",
+    "title": "No throw yet: s.HP is blocked",
+    "ev": {
+     "k": "blk",
+     "at": 8,
+     "from": 2,
+     "crouch": true,
+     "by": "att",
+     "why": "Ryu is ahead, but Amingo is about 217–255 units away: nothing of Ryu's reaches him before he is free, and a walk-up throw comes long after (measured with Magneto against Ryu)."
+    }
+   },
+   "events": [
+    [
+     8,
+     "def_block"
+    ]
+   ],
+   "damage": {
+    "ryu": 0,
+    "amingo": 0,
+    "psylocke": 0
+   },
+   "adv": -1,
+   "free": {
+    "last_contact": 8,
+    "defender": 62,
+    "attacker": 63,
+    "ryu": 62,
+    "amingo": 63
+   },
+   "consequence": null,
+   "knockdown": "sweep",
+   "pass": true,
+   "on_frame": true,
+   "test": "att amingo: cg vs thr1",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "amingo",
+   "assist": "psylocke",
+   "defender": "ryu",
+   "a": "thr4",
+   "d": "cg",
+   "tr": false,
+   "explorer": {
+    "side": "M",
+    "short": "thrown",
+    "title": "Thrown on frame 4",
+    "ev": {
+     "k": "thrR",
+     "at": 4
+    }
+   },
+   "events": [
+    [
+     4,
+     "def_thrown"
+    ],
+    [
+     51,
+     "def_dmg"
+    ],
+    [
+     51,
+     "def_hit"
+    ]
+   ],
+   "damage": {
+    "ryu": 9,
+    "amingo": 0,
+    "psylocke": 0
+   },
+   "adv": null,
+   "free": {
+    "last_contact": 91,
+    "defender": null,
+    "attacker": null,
+    "ryu": null,
+    "amingo": null
+   },
+   "consequence": null,
+   "knockdown": "sweep",
+   "pass": true,
+   "on_frame": true,
+   "test": "att amingo: cg vs thr4",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "amingo",
+   "assist": "psylocke",
+   "defender": "ryu",
+   "a": "bait",
+   "d": "fj",
+   "tr": false,
+   "explorer": {
+    "side": "N",
+    "short": "—",
+    "title": "Ryu jumps in on Amingo",
+    "ev": {
+     "k": "esc"
+    }
+   },
+   "events": [
+    [
+     4,
+     "def_airborne"
+    ]
+   ],
+   "damage": {
+    "ryu": 0,
+    "amingo": 0,
+    "psylocke": 0
+   },
+   "adv": null,
+   "free": null,
+   "consequence": null,
+   "knockdown": "sweep",
+   "pass": true,
+   "on_frame": null,
+   "test": "att amingo: fj vs bait",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "amingo",
+   "assist": "psylocke",
+   "defender": "ryu",
+   "a": "ioh",
+   "d": "fj",
+   "tr": false,
+   "explorer": {
+    "side": "M",
+    "short": "hit",
+    "title": "The air attack hits the jump start",
+    "ev": {
+     "k": "hitR",
+     "at": 1,
+     "how": "hi",
+     "by": "att",
+     "why": "measured: ryu is free 1 frames first after the last contact (frame 1: ryu free on 26, amingo on 27)"
+    }
+   },
+   "events": [
+    [
+     1,
+     "def_dmg"
+    ],
+    [
+     1,
+     "def_hit"
+    ],
+    [
+     1,
+     "def_stun"
+    ],
+    [
+     26,
+     "def_airborne"
+    ]
+   ],
+   "damage": {
+    "ryu": 5,
+    "amingo": 0,
+    "psylocke": 0
+   },
+   "adv": -1,
+   "free": {
+    "last_contact": 1,
+    "defender": 26,
+    "attacker": 27,
+    "ryu": 26,
+    "amingo": 27
+   },
+   "consequence": null,
+   "knockdown": "sweep",
+   "pass": true,
+   "on_frame": true,
+   "test": "att amingo: fj vs ioh",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "amingo",
+   "assist": "psylocke",
+   "defender": "ryu",
+   "a": "late",
+   "d": "fj",
+   "tr": false,
+   "explorer": {
+    "side": "N",
+    "short": "escapes",
+    "title": "The cr.LK passes under the jump",
+    "ev": {
+     "k": "esc"
+    }
+   },
+   "events": [
+    [
+     4,
+     "def_airborne"
+    ]
+   ],
+   "damage": {
+    "ryu": 0,
+    "amingo": 0,
+    "psylocke": 0
+   },
+   "adv": null,
+   "free": null,
+   "consequence": null,
+   "knockdown": "sweep",
+   "pass": true,
+   "on_frame": null,
+   "test": "att amingo: fj vs late",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "amingo",
+   "assist": "psylocke",
+   "defender": "ryu",
+   "a": "meaty",
+   "d": "fj",
+   "tr": false,
+   "explorer": {
+    "side": "N",
+    "short": "escapes",
+    "title": "The cr.LK passes under the jump",
+    "ev": {
+     "k": "esc"
+    }
+   },
+   "events": [
+    [
+     4,
+     "def_airborne"
+    ]
+   ],
+   "damage": {
+    "ryu": 0,
+    "amingo": 0,
+    "psylocke": 0
+   },
+   "adv": null,
+   "free": null,
+   "consequence": null,
+   "knockdown": "sweep",
+   "pass": true,
+   "on_frame": null,
+   "test": "att amingo: fj vs meaty",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "amingo",
+   "assist": "psylocke",
+   "defender": "ryu",
+   "a": "psy",
+   "d": "fj",
+   "tr": false,
+   "explorer": {
+    "side": "M",
+    "short": "hit",
+    "title": "The blade hits the jump start",
+    "ev": {
+     "k": "hitR",
+     "at": 2,
+     "how": "hi",
+     "by": "psy"
+    }
+   },
+   "events": [
+    [
+     2,
+     "def_dmg"
+    ],
+    [
+     2,
+     "def_hit"
+    ],
+    [
+     2,
+     "def_stun"
+    ]
+   ],
+   "damage": {
+    "ryu": 14,
+    "amingo": 0,
+    "psylocke": 0
+   },
+   "adv": null,
+   "free": {
+    "last_contact": 9,
+    "defender": null,
+    "attacker": 10,
+    "ryu": null,
+    "amingo": 10
+   },
+   "consequence": null,
+   "knockdown": "sweep",
+   "pass": true,
+   "on_frame": true,
+   "test": "att amingo: fj vs psy",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "amingo",
+   "assist": "psylocke",
+   "defender": "ryu",
+   "a": "shk",
+   "d": "fj",
+   "tr": false,
+   "explorer": {
+    "side": "M",
+    "short": "hit",
+    "title": "The s.HK catches the jump start",
+    "ev": {
+     "k": "hitR",
+     "at": 1,
+     "how": "hi",
+     "by": "att",
+     "why": "measured: ryu is free 10 frames first after the last contact (frame 1: ryu free on 41, amingo on 51)"
+    }
+   },
+   "events": [
+    [
+     1,
+     "def_dmg"
+    ],
+    [
+     1,
+     "def_hit"
+    ],
+    [
+     1,
+     "def_stun"
+    ],
+    [
+     38,
+     "def_airborne"
+    ]
+   ],
+   "damage": {
+    "ryu": 14,
+    "amingo": 0,
+    "psylocke": 0
+   },
+   "adv": -10,
+   "free": {
+    "last_contact": 1,
+    "defender": 41,
+    "attacker": 51,
+    "ryu": 41,
+    "amingo": 51
+   },
+   "consequence": null,
+   "knockdown": "sweep",
+   "pass": true,
+   "on_frame": true,
+   "test": "att amingo: fj vs shk",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "amingo",
+   "assist": "psylocke",
+   "defender": "ryu",
+   "a": "slp",
+   "d": "fj",
+   "tr": false,
+   "explorer": {
+    "side": "M",
+    "short": "hit",
+    "title": "The s.LP catches the jump start",
+    "ev": {
+     "k": "hitR",
+     "at": 1,
+     "how": "hi",
+     "by": "att"
+    }
+   },
+   "events": [
+    [
+     1,
+     "def_dmg"
+    ],
+    [
+     1,
+     "def_hit"
+    ],
+    [
+     1,
+     "def_stun"
+    ],
+    [
+     26,
+     "def_airborne"
+    ]
+   ],
+   "damage": {
+    "ryu": 5,
+    "amingo": 0,
+    "psylocke": 0
+   },
+   "adv": 1,
+   "free": {
+    "last_contact": 1,
+    "defender": 26,
+    "attacker": 25,
+    "ryu": 26,
+    "amingo": 25
+   },
+   "consequence": null,
+   "knockdown": "sweep",
+   "pass": true,
+   "on_frame": true,
+   "test": "att amingo: fj vs slp",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "amingo",
+   "assist": "psylocke",
+   "defender": "ryu",
+   "a": "thr1",
+   "d": "fj",
+   "tr": false,
+   "explorer": {
+    "side": "M",
+    "short": "hit",
+    "title": "s.HP catches the jump",
+    "ev": {
+     "k": "hitR",
+     "at": 8,
+     "how": "air",
+     "by": "att"
+    }
+   },
+   "events": [
+    [
+     4,
+     "def_airborne"
+    ],
+    [
+     8,
+     "def_dmg"
+    ],
+    [
+     8,
+     "def_hit"
+    ],
+    [
+     8,
+     "def_stun"
+    ]
+   ],
+   "damage": {
+    "ryu": 10,
+    "amingo": 0,
+    "psylocke": 0
+   },
+   "adv": 4,
+   "free": {
+    "last_contact": 27,
+    "defender": 62,
+    "attacker": 58,
+    "ryu": 62,
+    "amingo": 58
+   },
+   "consequence": null,
+   "knockdown": "sweep",
+   "pass": true,
+   "on_frame": true,
+   "test": "att amingo: fj vs thr1",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "amingo",
+   "assist": "psylocke",
+   "defender": "ryu",
+   "a": "thr4",
+   "d": "fj",
+   "tr": false,
+   "explorer": {
+    "side": "N",
+    "short": "escapes",
+    "title": "Jumps clear of the throw and the s.HP",
+    "ev": {
+     "k": "esc"
+    }
+   },
+   "events": [
+    [
+     4,
+     "def_airborne"
+    ]
+   ],
+   "damage": {
+    "ryu": 0,
+    "amingo": 0,
+    "psylocke": 0
+   },
+   "adv": null,
+   "free": null,
+   "consequence": null,
+   "knockdown": "sweep",
+   "pass": true,
+   "on_frame": null,
+   "test": "att amingo: fj vs thr4",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "amingo",
+   "assist": "psylocke",
+   "defender": "ryu",
+   "a": "bait",
+   "d": "mash",
+   "tr": false,
+   "explorer": {
+    "side": "M",
+    "short": "punished",
+    "title": "The jabs are blocked; Amingo punishes the crouching jabber",
+    "ev": {
+     "k": "punish",
+     "at": 30,
+     "blocked": 5,
+     "why": "measured: amingo is free first and punishes: s.HP hits on frame 55 for 19"
+    }
+   },
+   "events": [
+    [
+     2,
+     "def_attacks"
+    ],
+    [
+     5,
+     "att_block"
+    ],
+    [
+     55,
+     "def_dmg"
+    ],
+    [
+     55,
+     "def_hit"
+    ],
+    [
+     55,
+     "def_stun"
+    ]
+   ],
+   "damage": {
+    "ryu": 19,
+    "amingo": 0,
+    "psylocke": 0
+   },
+   "adv": null,
+   "free": {
+    "last_contact": 85,
+    "defender": null,
+    "attacker": 110,
+    "ryu": null,
+    "amingo": 110
+   },
+   "adv_first": 0,
+   "free_first": {
+    "last_contact": 5,
+    "defender": 47,
+    "attacker": 47,
+    "ryu": 47,
+    "amingo": 47
+   },
+   "adv_first_after": "the first exchange",
+   "adv_after": "the follow-up",
+   "consequence": {
+    "gainer": "amingo",
+    "from": 9,
+    "hit": 55,
+    "damage": 19,
+    "move": "s.HP",
+    "probe": true,
+    "why_not": null,
+    "tried": [
+     "cr.LK",
+     "cr.LK (walked in)",
+     "s.LP",
+     "s.LP (walked in)",
+     "cr.LP",
+     "cr.LP (walked in)",
+     "s.HP",
+     "s.HP (walked in)",
+     "s.HK",
+     "s.HK (walked in)",
+     "cr.HP",
+     "cr.HP (walked in)"
+    ],
+    "by": null
+   },
+   "knockdown": "sweep",
+   "pass": true,
+   "on_frame": null,
+   "test": "att amingo: mash vs bait",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "amingo",
+   "assist": "psylocke",
+   "defender": "ryu",
+   "a": "ioh",
+   "d": "mash",
+   "tr": false,
+   "explorer": {
+    "side": "M",
+    "short": "hit",
+    "title": "The jump-in is active first",
+    "ev": {
+     "k": "hitR",
+     "at": 1,
+     "how": "cr",
+     "by": "att",
+     "why": "measured: ryu is free 4 frames first after the last contact (frame 1: ryu free on 23, amingo on 27)"
+    }
+   },
+   "events": [
+    [
+     1,
+     "def_dmg"
+    ],
+    [
+     1,
+     "def_hit"
+    ],
+    [
+     1,
+     "def_stun"
+    ],
+    [
+     24,
+     "def_attacks"
+    ]
+   ],
+   "damage": {
+    "ryu": 5,
+    "amingo": 0,
+    "psylocke": 0
+   },
+   "adv": -4,
+   "free": {
+    "last_contact": 1,
+    "defender": 23,
+    "attacker": 27,
+    "ryu": 23,
+    "amingo": 27
+   },
+   "consequence": null,
+   "knockdown": "sweep",
+   "pass": true,
+   "on_frame": true,
+   "test": "att amingo: mash vs ioh",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "amingo",
+   "assist": "psylocke",
+   "defender": "ryu",
+   "a": "late",
+   "d": "mash",
+   "tr": false,
+   "explorer": {
+    "side": "R",
+    "short": "jab",
+    "title": "The jab hits first",
+    "ev": {
+     "k": "hitM",
+     "at": 5,
+     "by": "jab"
+    }
+   },
+   "events": [
+    [
+     2,
+     "def_attacks"
+    ],
+    [
+     5,
+     "att_hit"
+    ]
+   ],
+   "damage": {
+    "ryu": 0,
+    "amingo": 11,
+    "psylocke": 0
+   },
+   "adv": -5,
+   "free": {
+    "last_contact": 22,
+    "defender": 47,
+    "attacker": 52,
+    "ryu": 47,
+    "amingo": 52
+   },
+   "consequence": null,
+   "knockdown": "sweep",
+   "pass": true,
+   "on_frame": true,
+   "test": "att amingo: mash vs late",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "amingo",
+   "assist": "psylocke",
+   "defender": "ryu",
+   "a": "meaty",
+   "d": "mash",
+   "tr": false,
+   "explorer": {
+    "side": "M",
+    "short": "hit",
+    "title": "The attack is active first",
+    "ev": {
+     "k": "hitR",
+     "at": 1,
+     "how": "cr",
+     "by": "att"
+    }
+   },
+   "events": [
+    [
+     1,
+     "def_dmg"
+    ],
+    [
+     1,
+     "def_hit"
+    ],
+    [
+     1,
+     "def_stun"
+    ]
+   ],
+   "events_after": [
+    [
+     24,
+     "def_attacks"
+    ],
+    [
+     27,
+     "att_block"
+    ]
+   ],
+   "damage": {
+    "ryu": 5,
+    "amingo": 0,
+    "psylocke": 0
+   },
+   "adv": 3,
+   "free": {
+    "last_contact": 1,
+    "defender": 23,
+    "attacker": 20,
+    "ryu": 23,
+    "amingo": 20
+   },
+   "consequence": null,
+   "knockdown": "sweep",
+   "pass": true,
+   "on_frame": true,
+   "test": "att amingo: mash vs meaty",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "amingo",
+   "assist": "psylocke",
+   "defender": "ryu",
+   "a": "psy",
+   "d": "mash",
+   "tr": false,
+   "explorer": {
+    "side": "M",
+    "short": "hit",
+    "title": "The blade is active first",
+    "ev": {
+     "k": "hitR",
+     "at": 2,
+     "how": "cr",
+     "by": "psy"
+    }
+   },
+   "events": [
+    [
+     2,
+     "def_dmg"
+    ],
+    [
+     2,
+     "def_hit"
+    ],
+    [
+     2,
+     "def_stun"
+    ]
+   ],
+   "damage": {
+    "ryu": 14,
+    "amingo": 0,
+    "psylocke": 0
+   },
+   "adv": null,
+   "free": {
+    "last_contact": 9,
+    "defender": null,
+    "attacker": 10,
+    "ryu": null,
+    "amingo": 10
+   },
+   "consequence": null,
+   "knockdown": "sweep",
+   "pass": true,
+   "on_frame": true,
+   "test": "att amingo: mash vs psy",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "amingo",
+   "assist": "psylocke",
+   "defender": "ryu",
+   "a": "shk",
+   "d": "mash",
+   "tr": false,
+   "explorer": {
+    "side": "M",
+    "short": "hit",
+    "title": "The attack is active first",
+    "ev": {
+     "k": "hitR",
+     "at": 1,
+     "how": "cr",
+     "by": "att",
+     "why": "measured: ryu is free 10 frames first after the last contact (frame 1: ryu free on 41, amingo on 51)"
+    }
+   },
+   "events": [
+    [
+     1,
+     "def_dmg"
+    ],
+    [
+     1,
+     "def_hit"
+    ],
+    [
+     1,
+     "def_stun"
+    ],
+    [
+     38,
+     "def_airborne"
+    ]
+   ],
+   "damage": {
+    "ryu": 14,
+    "amingo": 0,
+    "psylocke": 0
+   },
+   "adv": -10,
+   "free": {
+    "last_contact": 1,
+    "defender": 41,
+    "attacker": 51,
+    "ryu": 41,
+    "amingo": 51
+   },
+   "consequence": null,
+   "knockdown": "sweep",
+   "pass": true,
+   "on_frame": true,
+   "test": "att amingo: mash vs shk",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "amingo",
+   "assist": "psylocke",
+   "defender": "ryu",
+   "a": "slp",
+   "d": "mash",
+   "tr": false,
+   "explorer": {
+    "side": "M",
+    "short": "hit",
+    "title": "The attack is active first",
+    "ev": {
+     "k": "hitR",
+     "at": 1,
+     "how": "cr",
+     "by": "att",
+     "why": "measured: ryu is free 2 frames first after the last contact (frame 1: ryu free on 23, amingo on 25)"
+    }
+   },
+   "events": [
+    [
+     1,
+     "def_dmg"
+    ],
+    [
+     1,
+     "def_hit"
+    ],
+    [
+     1,
+     "def_stun"
+    ],
+    [
+     24,
+     "def_attacks"
+    ]
+   ],
+   "events_after": [
+    [
+     27,
+     "att_block"
+    ]
+   ],
+   "damage": {
+    "ryu": 5,
+    "amingo": 0,
+    "psylocke": 0
+   },
+   "adv": -2,
+   "free": {
+    "last_contact": 1,
+    "defender": 23,
+    "attacker": 25,
+    "ryu": 23,
+    "amingo": 25
+   },
+   "consequence": null,
+   "knockdown": "sweep",
+   "pass": true,
+   "on_frame": true,
+   "test": "att amingo: mash vs slp",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "amingo",
+   "assist": "psylocke",
+   "defender": "ryu",
+   "a": "thr1",
+   "d": "mash",
+   "tr": false,
+   "explorer": {
+    "side": "R",
+    "short": "jab",
+    "title": "The jab hits first",
+    "ev": {
+     "k": "hitM",
+     "at": 5,
+     "by": "jab"
+    }
+   },
+   "events": [
+    [
+     2,
+     "def_attacks"
+    ],
+    [
+     5,
+     "att_hit"
+    ]
+   ],
+   "damage": {
+    "ryu": 0,
+    "amingo": 11,
+    "psylocke": 0
+   },
+   "adv": -5,
+   "free": {
+    "last_contact": 22,
+    "defender": 47,
+    "attacker": 52,
+    "ryu": 47,
+    "amingo": 52
+   },
+   "consequence": null,
+   "knockdown": "sweep",
+   "pass": true,
+   "on_frame": true,
+   "test": "att amingo: mash vs thr1",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "amingo",
+   "assist": "psylocke",
+   "defender": "ryu",
+   "a": "thr4",
+   "d": "mash",
+   "tr": false,
+   "explorer": {
+    "side": "M",
+    "short": "thrown",
+    "title": "Thrown as the jab comes out",
+    "ev": {
+     "k": "thrR",
+     "at": 4
+    }
+   },
+   "events": [
+    [
+     2,
+     "def_attacks"
+    ],
+    [
+     4,
+     "def_thrown"
+    ],
+    [
+     51,
+     "def_dmg"
+    ],
+    [
+     51,
+     "def_hit"
+    ]
+   ],
+   "damage": {
+    "ryu": 9,
+    "amingo": 0,
+    "psylocke": 0
+   },
+   "adv": null,
+   "free": {
+    "last_contact": 91,
+    "defender": null,
+    "attacker": null,
+    "ryu": null,
+    "amingo": null
+   },
+   "consequence": null,
+   "knockdown": "sweep",
+   "pass": true,
+   "on_frame": true,
+   "test": "att amingo: mash vs thr4",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "amingo",
+   "assist": "psylocke",
+   "defender": "ryu",
+   "a": "bait",
+   "d": "nj",
+   "tr": false,
+   "explorer": {
+    "side": "N",
+    "short": "—",
+    "title": "Ryu jumps out; neutral",
+    "ev": {
+     "k": "esc"
+    }
+   },
+   "events": [
+    [
+     4,
+     "def_airborne"
+    ]
+   ],
+   "damage": {
+    "ryu": 0,
+    "amingo": 0,
+    "psylocke": 0
+   },
+   "adv": null,
+   "free": null,
+   "consequence": null,
+   "knockdown": "sweep",
+   "pass": true,
+   "on_frame": null,
+   "test": "att amingo: nj vs bait",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "amingo",
+   "assist": "psylocke",
+   "defender": "ryu",
+   "a": "ioh",
+   "d": "nj",
+   "tr": false,
+   "explorer": {
+    "side": "M",
+    "short": "hit",
+    "title": "The air attack hits the jump start",
+    "ev": {
+     "k": "hitR",
+     "at": 1,
+     "how": "hi",
+     "by": "att",
+     "why": "measured: ryu is free 1 frames first after the last contact (frame 1: ryu free on 26, amingo on 27)"
+    }
+   },
+   "events": [
+    [
+     1,
+     "def_dmg"
+    ],
+    [
+     1,
+     "def_hit"
+    ],
+    [
+     1,
+     "def_stun"
+    ],
+    [
+     26,
+     "def_airborne"
+    ]
+   ],
+   "damage": {
+    "ryu": 5,
+    "amingo": 0,
+    "psylocke": 0
+   },
+   "adv": -1,
+   "free": {
+    "last_contact": 1,
+    "defender": 26,
+    "attacker": 27,
+    "ryu": 26,
+    "amingo": 27
+   },
+   "consequence": null,
+   "knockdown": "sweep",
+   "pass": true,
+   "on_frame": true,
+   "test": "att amingo: nj vs ioh",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "amingo",
+   "assist": "psylocke",
+   "defender": "ryu",
+   "a": "late",
+   "d": "nj",
+   "tr": false,
+   "explorer": {
+    "side": "N",
+    "short": "escapes",
+    "title": "The cr.LK passes under the jump",
+    "ev": {
+     "k": "esc"
+    }
+   },
+   "events": [
+    [
+     4,
+     "def_airborne"
+    ]
+   ],
+   "damage": {
+    "ryu": 0,
+    "amingo": 0,
+    "psylocke": 0
+   },
+   "adv": null,
+   "free": null,
+   "consequence": null,
+   "knockdown": "sweep",
+   "pass": true,
+   "on_frame": null,
+   "test": "att amingo: nj vs late",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "amingo",
+   "assist": "psylocke",
+   "defender": "ryu",
+   "a": "meaty",
+   "d": "nj",
+   "tr": false,
+   "explorer": {
+    "side": "N",
+    "short": "escapes",
+    "title": "The cr.LK passes under the jump",
+    "ev": {
+     "k": "esc"
+    }
+   },
+   "events": [
+    [
+     4,
+     "def_airborne"
+    ]
+   ],
+   "damage": {
+    "ryu": 0,
+    "amingo": 0,
+    "psylocke": 0
+   },
+   "adv": null,
+   "free": null,
+   "consequence": null,
+   "knockdown": "sweep",
+   "pass": true,
+   "on_frame": null,
+   "test": "att amingo: nj vs meaty",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "amingo",
+   "assist": "psylocke",
+   "defender": "ryu",
+   "a": "psy",
+   "d": "nj",
+   "tr": false,
+   "explorer": {
+    "side": "M",
+    "short": "hit",
+    "title": "The blade hits the jump start",
+    "ev": {
+     "k": "hitR",
+     "at": 2,
+     "how": "hi",
+     "by": "psy"
+    }
+   },
+   "events": [
+    [
+     2,
+     "def_dmg"
+    ],
+    [
+     2,
+     "def_hit"
+    ],
+    [
+     2,
+     "def_stun"
+    ]
+   ],
+   "damage": {
+    "ryu": 14,
+    "amingo": 0,
+    "psylocke": 0
+   },
+   "adv": null,
+   "free": {
+    "last_contact": 9,
+    "defender": null,
+    "attacker": 10,
+    "ryu": null,
+    "amingo": 10
+   },
+   "consequence": null,
+   "knockdown": "sweep",
+   "pass": true,
+   "on_frame": true,
+   "test": "att amingo: nj vs psy",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "amingo",
+   "assist": "psylocke",
+   "defender": "ryu",
+   "a": "shk",
+   "d": "nj",
+   "tr": false,
+   "explorer": {
+    "side": "M",
+    "short": "hit",
+    "title": "The s.HK catches the jump start",
+    "ev": {
+     "k": "hitR",
+     "at": 1,
+     "how": "hi",
+     "by": "att",
+     "why": "measured: ryu is free 10 frames first after the last contact (frame 1: ryu free on 41, amingo on 51)"
+    }
+   },
+   "events": [
+    [
+     1,
+     "def_dmg"
+    ],
+    [
+     1,
+     "def_hit"
+    ],
+    [
+     1,
+     "def_stun"
+    ],
+    [
+     38,
+     "def_airborne"
+    ]
+   ],
+   "damage": {
+    "ryu": 14,
+    "amingo": 0,
+    "psylocke": 0
+   },
+   "adv": -10,
+   "free": {
+    "last_contact": 1,
+    "defender": 41,
+    "attacker": 51,
+    "ryu": 41,
+    "amingo": 51
+   },
+   "consequence": null,
+   "knockdown": "sweep",
+   "pass": true,
+   "on_frame": true,
+   "test": "att amingo: nj vs shk",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "amingo",
+   "assist": "psylocke",
+   "defender": "ryu",
+   "a": "slp",
+   "d": "nj",
+   "tr": false,
+   "explorer": {
+    "side": "M",
+    "short": "hit",
+    "title": "The s.LP catches the jump start",
+    "ev": {
+     "k": "hitR",
+     "at": 1,
+     "how": "hi",
+     "by": "att"
+    }
+   },
+   "events": [
+    [
+     1,
+     "def_dmg"
+    ],
+    [
+     1,
+     "def_hit"
+    ],
+    [
+     1,
+     "def_stun"
+    ],
+    [
+     26,
+     "def_airborne"
+    ]
+   ],
+   "damage": {
+    "ryu": 5,
+    "amingo": 0,
+    "psylocke": 0
+   },
+   "adv": 1,
+   "free": {
+    "last_contact": 1,
+    "defender": 26,
+    "attacker": 25,
+    "ryu": 26,
+    "amingo": 25
+   },
+   "consequence": null,
+   "knockdown": "sweep",
+   "pass": true,
+   "on_frame": true,
+   "test": "att amingo: nj vs slp",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "amingo",
+   "assist": "psylocke",
+   "defender": "ryu",
+   "a": "thr1",
+   "d": "nj",
+   "tr": false,
+   "explorer": {
+    "side": "M",
+    "short": "hit",
+    "title": "s.HP catches the jump",
+    "ev": {
+     "k": "hitR",
+     "at": 8,
+     "how": "air",
+     "by": "att"
+    }
+   },
+   "events": [
+    [
+     4,
+     "def_airborne"
+    ],
+    [
+     8,
+     "def_dmg"
+    ],
+    [
+     8,
+     "def_hit"
+    ],
+    [
+     8,
+     "def_stun"
+    ]
+   ],
+   "damage": {
+    "ryu": 10,
+    "amingo": 0,
+    "psylocke": 0
+   },
+   "adv": 3,
+   "free": {
+    "last_contact": 27,
+    "defender": 61,
+    "attacker": 58,
+    "ryu": 61,
+    "amingo": 58
+   },
+   "consequence": null,
+   "knockdown": "sweep",
+   "pass": true,
+   "on_frame": true,
+   "test": "att amingo: nj vs thr1",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "amingo",
+   "assist": "psylocke",
+   "defender": "ryu",
+   "a": "thr4",
+   "d": "nj",
+   "tr": false,
+   "explorer": {
+    "side": "N",
+    "short": "escapes",
+    "title": "Jumps clear of the throw and the s.HP",
+    "ev": {
+     "k": "esc"
+    }
+   },
+   "events": [
+    [
+     4,
+     "def_airborne"
+    ]
+   ],
+   "damage": {
+    "ryu": 0,
+    "amingo": 0,
+    "psylocke": 0
+   },
+   "adv": null,
+   "free": null,
+   "consequence": null,
+   "knockdown": "sweep",
+   "pass": true,
+   "on_frame": null,
+   "test": "att amingo: nj vs thr4",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "amingo",
+   "assist": "psylocke",
+   "defender": "ryu",
+   "a": "bait",
+   "d": "pb",
+   "tr": false,
+   "explorer": {
+    "side": "N",
+    "short": "block",
+    "title": "Amingo blocks the cr.HP, pushed out of reach",
+    "ev": {
+     "k": "none",
+     "why": "Amingo is ahead, but the push leaves him about 285 units away: nothing of his reaches (measured with Magneto against Ryu)."
+    }
+   },
+   "events": [
+    [
+     3,
+     "def_attacks"
+    ],
+    [
+     12,
+     "att_block"
+    ]
+   ],
+   "damage": {
+    "ryu": 0,
+    "amingo": 0,
+    "psylocke": 0
+   },
+   "adv": 6,
+   "free": {
+    "last_contact": 12,
+    "defender": 46,
+    "attacker": 40,
+    "ryu": 46,
+    "amingo": 40
+   },
+   "consequence": null,
+   "knockdown": "sweep",
+   "pass": true,
+   "on_frame": null,
+   "test": "att amingo: pb vs bait",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "amingo",
+   "assist": "psylocke",
+   "defender": "ryu",
+   "a": "ioh",
+   "d": "pb",
+   "tr": false,
+   "explorer": {
+    "side": "M",
+    "short": "hit",
+    "title": "The overhead hits the crouch",
+    "ev": {
+     "k": "hitR",
+     "at": 1,
+     "how": "cr",
+     "by": "att",
+     "why": "measured: ryu is free 4 frames first after the last contact (frame 1: ryu free on 23, amingo on 27)"
+    }
+   },
+   "events": [
+    [
+     1,
+     "def_dmg"
+    ],
+    [
+     1,
+     "def_hit"
+    ],
+    [
+     1,
+     "def_stun"
+    ],
+    [
+     25,
+     "def_attacks"
+    ]
+   ],
+   "damage": {
+    "ryu": 5,
+    "amingo": 0,
+    "psylocke": 0
+   },
+   "adv": -4,
+   "free": {
+    "last_contact": 1,
+    "defender": 23,
+    "attacker": 27,
+    "ryu": 23,
+    "amingo": 27
+   },
+   "consequence": null,
+   "knockdown": "sweep",
+   "pass": true,
+   "on_frame": true,
+   "test": "att amingo: pb vs ioh",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "amingo",
+   "assist": "psylocke",
+   "defender": "ryu",
+   "a": "late",
+   "d": "pb",
+   "tr": false,
+   "explorer": {
+    "side": "M",
+    "short": "hit",
+    "title": "The cr.LK hits the cr.HP's start-up",
+    "ev": {
+     "k": "hitR",
+     "at": 8,
+     "how": "cr",
+     "by": "att"
+    }
+   },
+   "events": [
+    [
+     3,
+     "def_attacks"
+    ],
+    [
+     8,
+     "def_dmg"
+    ],
+    [
+     8,
+     "def_hit"
+    ],
+    [
+     8,
+     "def_stun"
+    ]
+   ],
+   "damage": {
+    "ryu": 5,
+    "amingo": 0,
+    "psylocke": 0
+   },
+   "adv": 3,
+   "free": {
+    "last_contact": 8,
+    "defender": 30,
+    "attacker": 27,
+    "ryu": 30,
+    "amingo": 27
+   },
+   "consequence": null,
+   "knockdown": "sweep",
+   "pass": true,
+   "on_frame": true,
+   "test": "att amingo: pb vs late",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "amingo",
+   "assist": "psylocke",
+   "defender": "ryu",
+   "a": "meaty",
+   "d": "pb",
+   "tr": false,
+   "explorer": {
+    "side": "N",
+    "short": "push",
+    "title": "Blocks, then push-blocks Amingo away",
+    "ev": {
+     "k": "blk",
+     "at": 1,
+     "from": 1,
+     "crouch": true,
+     "by": "att",
+     "pb": true,
+     "why": "Amingo is ahead, but nothing he has reaches Ryu in time (measured with Magneto against Ryu)."
+    }
+   },
+   "events": [
+    [
+     1,
+     "def_block"
+    ]
+   ],
+   "damage": {
+    "ryu": 0,
+    "amingo": 0,
+    "psylocke": 0
+   },
+   "adv": 20,
+   "free": {
+    "last_contact": 1,
+    "defender": 40,
+    "attacker": 20,
+    "ryu": 40,
+    "amingo": 20
+   },
+   "consequence": null,
+   "knockdown": "sweep",
+   "pass": true,
+   "on_frame": true,
+   "test": "att amingo: pb vs meaty",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "amingo",
+   "assist": "psylocke",
+   "defender": "ryu",
+   "a": "psy",
+   "d": "pb",
+   "tr": false,
+   "explorer": {
+    "side": "N",
+    "short": "push",
+    "title": "Blocks; the push block moves Psylocke",
+    "ev": {
+     "k": "blk",
+     "at": 2,
+     "from": 2,
+     "crouch": true,
+     "by": "psy",
+     "pb": true,
+     "why": "Amingo is ahead, but Ryu is crouch-guarding: his lows are blocked and no overhead of his is fast enough (measured with Magneto against Ryu)."
+    }
+   },
+   "events": [
+    [
+     2,
+     "def_block"
+    ],
+    [
+     2,
+     "def_dmg"
+    ]
+   ],
+   "damage": {
+    "ryu": 1,
+    "amingo": 0,
+    "psylocke": 0
+   },
+   "adv": 32,
+   "free": {
+    "last_contact": 2,
+    "defender": 35,
+    "attacker": 3,
+    "ryu": 35,
+    "amingo": 3
+   },
+   "consequence": null,
+   "knockdown": "sweep",
+   "pass": true,
+   "on_frame": true,
+   "test": "att amingo: pb vs psy",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "amingo",
+   "assist": "psylocke",
+   "defender": "ryu",
+   "a": "shk",
+   "d": "pb",
+   "tr": false,
+   "explorer": {
+    "side": "N",
+    "short": "push",
+    "title": "Blocks, then push-blocks Amingo away",
+    "ev": {
+     "k": "blk",
+     "at": 1,
+     "from": 1,
+     "crouch": true,
+     "by": "att",
+     "pb": true,
+     "why": "Ryu is ahead, but Amingo is about 217–255 units away: nothing of Ryu's reaches him before he is free, and a walk-up throw comes long after (measured with Magneto against Ryu)."
+    }
+   },
+   "events": [
+    [
+     1,
+     "def_block"
+    ]
+   ],
+   "damage": {
+    "ryu": 0,
+    "amingo": 0,
+    "psylocke": 0
+   },
+   "adv": -9,
+   "free": {
+    "last_contact": 1,
+    "defender": 42,
+    "attacker": 51,
+    "ryu": 42,
+    "amingo": 51
+   },
+   "consequence": null,
+   "knockdown": "sweep",
+   "pass": true,
+   "on_frame": true,
+   "test": "att amingo: pb vs shk",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "amingo",
+   "assist": "psylocke",
+   "defender": "ryu",
+   "a": "slp",
+   "d": "pb",
+   "tr": false,
+   "explorer": {
+    "side": "N",
+    "short": "push",
+    "title": "Blocks, then push-blocks Amingo away",
+    "ev": {
+     "k": "blk",
+     "at": 1,
+     "from": 1,
+     "crouch": true,
+     "by": "att",
+     "pb": true,
+     "why": "measured: amingo is free 15 frames first after the last contact (frame 1: ryu free on 40, amingo on 25)"
+    }
+   },
+   "events": [
+    [
+     1,
+     "def_block"
+    ]
+   ],
+   "damage": {
+    "ryu": 0,
+    "amingo": 0,
+    "psylocke": 0
+   },
+   "adv": 15,
+   "free": {
+    "last_contact": 1,
+    "defender": 40,
+    "attacker": 25,
+    "ryu": 40,
+    "amingo": 25
+   },
+   "consequence": null,
+   "knockdown": "sweep",
+   "pass": true,
+   "on_frame": true,
+   "test": "att amingo: pb vs slp",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "amingo",
+   "assist": "psylocke",
+   "defender": "ryu",
+   "a": "thr1",
+   "d": "pb",
+   "tr": false,
+   "explorer": {
+    "side": "M",
+    "short": "hit",
+    "title": "The s.HP hits the cr.HP's start-up",
+    "ev": {
+     "k": "hitR",
+     "at": 8,
+     "how": "cr",
+     "by": "att"
+    }
+   },
+   "events": [
+    [
+     3,
+     "def_attacks"
+    ],
+    [
+     8,
+     "def_dmg"
+    ],
+    [
+     8,
+     "def_hit"
+    ],
+    [
+     8,
+     "def_stun"
+    ]
+   ],
+   "damage": {
+    "ryu": 19,
+    "amingo": 0,
+    "psylocke": 0
+   },
+   "adv": 6,
+   "free": {
+    "last_contact": 38,
+    "defender": 69,
+    "attacker": 63,
+    "ryu": 69,
+    "amingo": 63
+   },
+   "consequence": null,
+   "knockdown": "sweep",
+   "pass": true,
+   "on_frame": true,
+   "test": "att amingo: pb vs thr1",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "amingo",
+   "assist": "psylocke",
+   "defender": "ryu",
+   "a": "thr4",
+   "d": "pb",
+   "tr": false,
+   "explorer": {
+    "side": "N",
+    "short": "tech",
+    "title": "Thrown, but the mash breaks it",
+    "ev": {
+     "k": "tech",
+     "at": 27,
+     "grab": 4,
+     "why": "measured: amingo is free 9 frames first after the last contact (frame 4: ryu free on 36, amingo on 27)"
+    }
+   },
+   "events": [
+    [
+     3,
+     "def_attacks"
+    ],
+    [
+     4,
+     "def_thrown"
+    ],
+    [
+     27,
+     "def_airborne"
+    ],
+    [
+     27,
+     "tech"
+    ]
+   ],
+   "damage": {
+    "ryu": 0,
+    "amingo": 0,
+    "psylocke": 0
+   },
+   "adv": 9,
+   "free": {
+    "last_contact": 4,
+    "defender": 36,
+    "attacker": 27,
+    "ryu": 36,
+    "amingo": 27
+   },
+   "consequence": null,
+   "knockdown": "sweep",
+   "pass": true,
+   "on_frame": true,
+   "test": "att amingo: pb vs thr4",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "amingo",
+   "assist": "psylocke",
+   "defender": "ryu",
+   "a": "bait",
+   "d": "sg",
+   "tr": false,
+   "explorer": {
+    "side": "N",
+    "short": "—",
+    "title": "Nothing happens",
+    "ev": {
+     "k": "none"
+    }
+   },
+   "events": [],
+   "damage": {
+    "ryu": 0,
+    "amingo": 0,
+    "psylocke": 0
+   },
+   "adv": null,
+   "free": null,
+   "consequence": null,
+   "knockdown": "sweep",
+   "pass": true,
+   "on_frame": null,
+   "test": "att amingo: sg vs bait",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "amingo",
+   "assist": "psylocke",
+   "defender": "ryu",
+   "a": "ioh",
+   "d": "sg",
+   "tr": false,
+   "explorer": {
+    "side": "N",
+    "short": "block",
+    "title": "Blocked standing; Amingo lands with the turn",
+    "ev": {
+     "k": "blk",
+     "at": 1,
+     "from": 1,
+     "crouch": false,
+     "by": "att",
+     "why": "measured: ryu is free 5 frames first after the last contact (frame 1: ryu free on 22, amingo on 27)"
+    }
+   },
+   "events": [
+    [
+     1,
+     "def_block"
+    ]
+   ],
+   "damage": {
+    "ryu": 0,
+    "amingo": 0,
+    "psylocke": 0
+   },
+   "adv": -5,
+   "free": {
+    "last_contact": 1,
+    "defender": 22,
+    "attacker": 27,
+    "ryu": 22,
+    "amingo": 27
+   },
+   "consequence": null,
+   "knockdown": "sweep",
+   "pass": true,
+   "on_frame": true,
+   "test": "att amingo: sg vs ioh",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "amingo",
+   "assist": "psylocke",
+   "defender": "ryu",
+   "a": "late",
+   "d": "sg",
+   "tr": false,
+   "explorer": {
+    "side": "M",
+    "short": "hit",
+    "title": "The low hits a standing guard",
+    "ev": {
+     "k": "hitR",
+     "at": 8,
+     "how": "lo",
+     "by": "att"
+    }
+   },
+   "events": [
+    [
+     8,
+     "def_dmg"
+    ],
+    [
+     8,
+     "def_hit"
+    ],
+    [
+     8,
+     "def_stun"
+    ]
+   ],
+   "damage": {
+    "ryu": 5,
+    "amingo": 0,
+    "psylocke": 0
+   },
+   "adv": 3,
+   "free": {
+    "last_contact": 8,
+    "defender": 30,
+    "attacker": 27,
+    "ryu": 30,
+    "amingo": 27
+   },
+   "consequence": null,
+   "knockdown": "sweep",
+   "pass": true,
+   "on_frame": true,
+   "test": "att amingo: sg vs late",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "amingo",
+   "assist": "psylocke",
+   "defender": "ryu",
+   "a": "meaty",
+   "d": "sg",
+   "tr": false,
+   "explorer": {
+    "side": "M",
+    "short": "hit",
+    "title": "The low hits a standing guard",
+    "ev": {
+     "k": "hitR",
+     "at": 1,
+     "how": "lo",
+     "by": "att"
+    }
+   },
+   "events": [
+    [
+     1,
+     "def_dmg"
+    ],
+    [
+     1,
+     "def_hit"
+    ],
+    [
+     1,
+     "def_stun"
+    ]
+   ],
+   "damage": {
+    "ryu": 5,
+    "amingo": 0,
+    "psylocke": 0
+   },
+   "adv": 3,
+   "free": {
+    "last_contact": 1,
+    "defender": 23,
+    "attacker": 20,
+    "ryu": 23,
+    "amingo": 20
+   },
+   "consequence": null,
+   "knockdown": "sweep",
+   "pass": true,
+   "on_frame": true,
+   "test": "att amingo: sg vs meaty",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "amingo",
+   "assist": "psylocke",
+   "defender": "ryu",
+   "a": "psy",
+   "d": "sg",
+   "tr": false,
+   "explorer": {
+    "side": "N",
+    "short": "blocked",
+    "title": "Blocks the assist; Amingo dashes in low",
+    "ev": {
+     "k": "blk",
+     "at": 2,
+     "from": 2,
+     "crouch": false,
+     "by": "psy",
+     "then": 30,
+     "why": "measured: amingo is free 21 frames first (frame 10), but can't use it: tried cr.LK, cr.LK (walked in), s.LP, s.LP (walked in), cr.LP, cr.LP (walked in), s.HP, s.HP (walked in), s.HK, s.HK (walked in), cr.HP, cr.HP (walked in) from frame 3, due by frame None: cr.LK (walked in): missed"
+    }
+   },
+   "matrix": {
+    "side": "M",
+    "ev": {
+     "k": "blk",
+     "at": 2,
+     "from": 2,
+     "crouch": false,
+     "by": "psy",
+     "then": 30
+    }
+   },
+   "events": [
+    [
+     2,
+     "def_block"
+    ],
+    [
+     2,
+     "def_dmg"
+    ]
+   ],
+   "damage": {
+    "ryu": 2,
+    "amingo": 0,
+    "psylocke": 0
+   },
+   "adv": 21,
+   "free": {
+    "last_contact": 9,
+    "defender": 31,
+    "attacker": 10,
+    "ryu": 31,
+    "amingo": 10
+   },
+   "adv_first": 21,
+   "free_first": {
+    "last_contact": 9,
+    "defender": 31,
+    "attacker": 10,
+    "ryu": 31,
+    "amingo": 10
+   },
+   "adv_first_after": "the first exchange",
+   "adv_after": "the follow-up",
+   "consequence": {
+    "gainer": "amingo",
+    "from": 3,
+    "hit": null,
+    "damage": 1,
+    "move": "cr.LK (walked in)",
+    "probe": true,
+    "why_not": "cr.LK (walked in): missed",
+    "tried": [
+     "cr.LK",
+     "cr.LK (walked in)",
+     "s.LP",
+     "s.LP (walked in)",
+     "cr.LP",
+     "cr.LP (walked in)",
+     "s.HP",
+     "s.HP (walked in)",
+     "s.HK",
+     "s.HK (walked in)",
+     "cr.HP",
+     "cr.HP (walked in)"
+    ],
+    "by": null
+   },
+   "knockdown": "sweep",
+   "pass": true,
+   "on_frame": true,
+   "test": "att amingo: sg vs psy",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "amingo",
+   "assist": "psylocke",
+   "defender": "ryu",
+   "a": "shk",
+   "d": "sg",
+   "tr": false,
+   "explorer": {
+    "side": "N",
+    "short": "block",
+    "title": "Blocked standing: Amingo -19, out of reach",
+    "ev": {
+     "k": "blk",
+     "at": 1,
+     "from": 1,
+     "crouch": false,
+     "by": "att",
+     "why": "Ryu is ahead, but Amingo is about 217–255 units away: nothing of Ryu's reaches him before he is free, and a walk-up throw comes long after (measured with Magneto against Ryu)."
+    }
+   },
+   "events": [
+    [
+     1,
+     "def_block"
+    ]
+   ],
+   "damage": {
+    "ryu": 0,
+    "amingo": 0,
+    "psylocke": 0
+   },
+   "adv": -20,
+   "free": {
+    "last_contact": 1,
+    "defender": 31,
+    "attacker": 51,
+    "ryu": 31,
+    "amingo": 51
+   },
+   "consequence": null,
+   "knockdown": "sweep",
+   "pass": true,
+   "on_frame": true,
+   "test": "att amingo: sg vs shk",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "amingo",
+   "assist": "psylocke",
+   "defender": "ryu",
+   "a": "slp",
+   "d": "sg",
+   "tr": false,
+   "explorer": {
+    "side": "N",
+    "short": "block",
+    "title": "Blocked standing: Amingo -2",
+    "ev": {
+     "k": "blk",
+     "at": 1,
+     "from": 1,
+     "crouch": false,
+     "by": "att",
+     "why": "measured: ryu is free 3 frames first after the last contact (frame 1: ryu free on 22, amingo on 25)"
+    }
+   },
+   "events": [
+    [
+     1,
+     "def_block"
+    ]
+   ],
+   "damage": {
+    "ryu": 0,
+    "amingo": 0,
+    "psylocke": 0
+   },
+   "adv": -3,
+   "free": {
+    "last_contact": 1,
+    "defender": 22,
+    "attacker": 25,
+    "ryu": 22,
+    "amingo": 25
+   },
+   "consequence": null,
+   "knockdown": "sweep",
+   "pass": true,
+   "on_frame": true,
+   "test": "att amingo: sg vs slp",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "amingo",
+   "assist": "psylocke",
+   "defender": "ryu",
+   "a": "thr1",
+   "d": "sg",
+   "tr": false,
+   "explorer": {
+    "side": "N",
+    "short": "block",
+    "title": "No throw yet: s.HP is blocked",
+    "ev": {
+     "k": "blk",
+     "at": 8,
+     "from": 2,
+     "crouch": false,
+     "by": "att",
+     "why": "Ryu is ahead, but Amingo is about 217–255 units away: nothing of Ryu's reaches him before he is free, and a walk-up throw comes long after (measured with Magneto against Ryu)."
+    }
+   },
+   "events": [
+    [
+     8,
+     "def_block"
+    ]
+   ],
+   "damage": {
+    "ryu": 0,
+    "amingo": 0,
+    "psylocke": 0
+   },
+   "adv": -1,
+   "free": {
+    "last_contact": 8,
+    "defender": 62,
+    "attacker": 63,
+    "ryu": 62,
+    "amingo": 63
+   },
+   "consequence": null,
+   "knockdown": "sweep",
+   "pass": true,
+   "on_frame": true,
+   "test": "att amingo: sg vs thr1",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "amingo",
+   "assist": "psylocke",
+   "defender": "ryu",
+   "a": "thr4",
+   "d": "sg",
+   "tr": false,
+   "explorer": {
+    "side": "M",
+    "short": "thrown",
+    "title": "Thrown on frame 4",
+    "ev": {
+     "k": "thrR",
+     "at": 4
+    }
+   },
+   "events": [
+    [
+     4,
+     "def_thrown"
+    ],
+    [
+     51,
+     "def_dmg"
+    ],
+    [
+     51,
+     "def_hit"
+    ]
+   ],
+   "damage": {
+    "ryu": 9,
+    "amingo": 0,
+    "psylocke": 0
+   },
+   "adv": null,
+   "free": {
+    "last_contact": 91,
+    "defender": null,
+    "attacker": null,
+    "ryu": null,
+    "amingo": null
+   },
+   "consequence": null,
+   "knockdown": "sweep",
+   "pass": true,
+   "on_frame": true,
+   "test": "att amingo: sg vs thr4",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "amingo",
+   "assist": "psylocke",
+   "defender": "ryu",
+   "a": "bait",
+   "d": "srk",
+   "tr": false,
+   "explorer": {
+    "side": "N",
+    "short": "—",
+    "title": "Nothing happens",
+    "ev": {
+     "k": "none"
+    }
+   },
+   "events": [],
+   "damage": {
+    "ryu": 0,
+    "amingo": 0,
+    "psylocke": 0
+   },
+   "adv": null,
+   "free": null,
+   "consequence": null,
+   "knockdown": "sweep",
+   "pass": true,
+   "on_frame": null,
+   "test": "att amingo: srk vs bait",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "amingo",
+   "assist": "psylocke",
+   "defender": "ryu",
+   "a": "ioh",
+   "d": "srk",
+   "tr": false,
+   "explorer": {
+    "side": "M",
+    "short": "hit",
+    "title": "No reversal: the jump-in hits",
+    "ev": {
+     "k": "hitR",
+     "at": 1,
+     "how": "cr",
+     "by": "att",
+     "why": "measured: ryu is free 4 frames first after the last contact (frame 1: ryu free on 23, amingo on 27)"
+    }
+   },
+   "events": [
+    [
+     1,
+     "def_dmg"
+    ],
+    [
+     1,
+     "def_hit"
+    ],
+    [
+     1,
+     "def_stun"
+    ]
+   ],
+   "damage": {
+    "ryu": 5,
+    "amingo": 0,
+    "psylocke": 0
+   },
+   "adv": -4,
+   "free": {
+    "last_contact": 1,
+    "defender": 23,
+    "attacker": 27,
+    "ryu": 23,
+    "amingo": 27
+   },
+   "consequence": null,
+   "knockdown": "sweep",
+   "pass": true,
+   "on_frame": true,
+   "test": "att amingo: srk vs ioh",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "amingo",
+   "assist": "psylocke",
+   "defender": "ryu",
+   "a": "late",
+   "d": "srk",
+   "tr": false,
+   "explorer": {
+    "side": "M",
+    "short": "hit",
+    "title": "No reversal: the low hits",
+    "ev": {
+     "k": "hitR",
+     "at": 8,
+     "how": "cr",
+     "by": "att"
+    }
+   },
+   "events": [
+    [
+     8,
+     "def_dmg"
+    ],
+    [
+     8,
+     "def_hit"
+    ],
+    [
+     8,
+     "def_stun"
+    ]
+   ],
+   "damage": {
+    "ryu": 5,
+    "amingo": 0,
+    "psylocke": 0
+   },
+   "adv": 3,
+   "free": {
+    "last_contact": 8,
+    "defender": 30,
+    "attacker": 27,
+    "ryu": 30,
+    "amingo": 27
+   },
+   "consequence": null,
+   "knockdown": "sweep",
+   "pass": true,
+   "on_frame": true,
+   "test": "att amingo: srk vs late",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "amingo",
+   "assist": "psylocke",
+   "defender": "ryu",
+   "a": "meaty",
+   "d": "srk",
+   "tr": false,
+   "explorer": {
+    "side": "M",
+    "short": "hit",
+    "title": "No reversal: the low hits",
+    "ev": {
+     "k": "hitR",
+     "at": 1,
+     "how": "cr",
+     "by": "att"
+    }
+   },
+   "events": [
+    [
+     1,
+     "def_dmg"
+    ],
+    [
+     1,
+     "def_hit"
+    ],
+    [
+     1,
+     "def_stun"
+    ]
+   ],
+   "damage": {
+    "ryu": 5,
+    "amingo": 0,
+    "psylocke": 0
+   },
+   "adv": 3,
+   "free": {
+    "last_contact": 1,
+    "defender": 23,
+    "attacker": 20,
+    "ryu": 23,
+    "amingo": 20
+   },
+   "consequence": null,
+   "knockdown": "sweep",
+   "pass": true,
+   "on_frame": true,
+   "test": "att amingo: srk vs meaty",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "amingo",
+   "assist": "psylocke",
+   "defender": "ryu",
+   "a": "psy",
+   "d": "srk",
+   "tr": false,
+   "explorer": {
+    "side": "M",
+    "short": "hit",
+    "title": "No reversal: the blade hits",
+    "ev": {
+     "k": "hitR",
+     "at": 2,
+     "how": "cr",
+     "by": "psy"
+    }
+   },
+   "events": [
+    [
+     2,
+     "def_dmg"
+    ],
+    [
+     2,
+     "def_hit"
+    ],
+    [
+     2,
+     "def_stun"
+    ]
+   ],
+   "damage": {
+    "ryu": 14,
+    "amingo": 0,
+    "psylocke": 0
+   },
+   "adv": null,
+   "free": {
+    "last_contact": 9,
+    "defender": null,
+    "attacker": 10,
+    "ryu": null,
+    "amingo": 10
+   },
+   "consequence": null,
+   "knockdown": "sweep",
+   "pass": true,
+   "on_frame": true,
+   "test": "att amingo: srk vs psy",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "amingo",
+   "assist": "psylocke",
+   "defender": "ryu",
+   "a": "shk",
+   "d": "srk",
+   "tr": false,
+   "explorer": {
+    "side": "M",
+    "short": "hit",
+    "title": "No reversal: the s.HK hits",
+    "ev": {
+     "k": "hitR",
+     "at": 1,
+     "how": "cr",
+     "by": "att",
+     "why": "measured: ryu is free 10 frames first after the last contact (frame 1: ryu free on 41, amingo on 51)"
+    }
+   },
+   "events": [
+    [
+     1,
+     "def_dmg"
+    ],
+    [
+     1,
+     "def_hit"
+    ],
+    [
+     1,
+     "def_stun"
+    ],
+    [
+     38,
+     "def_airborne"
+    ]
+   ],
+   "damage": {
+    "ryu": 14,
+    "amingo": 0,
+    "psylocke": 0
+   },
+   "adv": -10,
+   "free": {
+    "last_contact": 1,
+    "defender": 41,
+    "attacker": 51,
+    "ryu": 41,
+    "amingo": 51
+   },
+   "consequence": null,
+   "knockdown": "sweep",
+   "pass": true,
+   "on_frame": true,
+   "test": "att amingo: srk vs shk",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "amingo",
+   "assist": "psylocke",
+   "defender": "ryu",
+   "a": "slp",
+   "d": "srk",
+   "tr": false,
+   "explorer": {
+    "side": "M",
+    "short": "hit",
+    "title": "No reversal: the s.LP hits",
+    "ev": {
+     "k": "hitR",
+     "at": 1,
+     "how": "cr",
+     "by": "att",
+     "why": "measured: ryu is free 2 frames first after the last contact (frame 1: ryu free on 23, amingo on 25)"
+    }
+   },
+   "events": [
+    [
+     1,
+     "def_dmg"
+    ],
+    [
+     1,
+     "def_hit"
+    ],
+    [
+     1,
+     "def_stun"
+    ]
+   ],
+   "damage": {
+    "ryu": 5,
+    "amingo": 0,
+    "psylocke": 0
+   },
+   "adv": -2,
+   "free": {
+    "last_contact": 1,
+    "defender": 23,
+    "attacker": 25,
+    "ryu": 23,
+    "amingo": 25
+   },
+   "consequence": null,
+   "knockdown": "sweep",
+   "pass": true,
+   "on_frame": true,
+   "test": "att amingo: srk vs slp",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "amingo",
+   "assist": "psylocke",
+   "defender": "ryu",
+   "a": "thr1",
+   "d": "srk",
+   "tr": false,
+   "explorer": {
+    "side": "M",
+    "short": "hit",
+    "title": "No reversal: the s.HP hits",
+    "ev": {
+     "k": "hitR",
+     "at": 8,
+     "how": "cr",
+     "by": "att"
+    }
+   },
+   "events": [
+    [
+     8,
+     "def_dmg"
+    ],
+    [
+     8,
+     "def_hit"
+    ],
+    [
+     8,
+     "def_stun"
+    ]
+   ],
+   "damage": {
+    "ryu": 19,
+    "amingo": 0,
+    "psylocke": 0
+   },
+   "adv": 6,
+   "free": {
+    "last_contact": 38,
+    "defender": 69,
+    "attacker": 63,
+    "ryu": 69,
+    "amingo": 63
+   },
+   "consequence": null,
+   "knockdown": "sweep",
+   "pass": true,
+   "on_frame": true,
+   "test": "att amingo: srk vs thr1",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "amingo",
+   "assist": "psylocke",
+   "defender": "ryu",
+   "a": "thr4",
+   "d": "srk",
+   "tr": false,
+   "explorer": {
+    "side": "M",
+    "short": "thrown",
+    "title": "No reversal: thrown on frame 4",
+    "ev": {
+     "k": "thrR",
+     "at": 4
+    }
+   },
+   "events": [
+    [
+     4,
+     "def_thrown"
+    ],
+    [
+     51,
+     "def_dmg"
+    ],
+    [
+     51,
+     "def_hit"
+    ]
+   ],
+   "damage": {
+    "ryu": 9,
+    "amingo": 0,
+    "psylocke": 0
+   },
+   "adv": null,
+   "free": {
+    "last_contact": 91,
+    "defender": null,
+    "attacker": null,
+    "ryu": null,
+    "amingo": null
+   },
+   "consequence": null,
+   "knockdown": "sweep",
+   "pass": true,
+   "on_frame": true,
+   "test": "att amingo: srk vs thr4",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "amingo",
+   "assist": "psylocke",
+   "defender": "ryu",
+   "a": "bait",
+   "d": "tech",
+   "tr": false,
+   "explorer": {
+    "side": "R",
+    "short": "throws",
+    "title": "Ryu's →+HP throws Amingo as he backs off",
+    "ev": {
+     "k": "thrM",
+     "at": 5
+    }
+   },
+   "events": [
+    [
+     5,
+     "att_thrown"
+    ],
+    [
+     37,
+     "att_hit"
+    ]
+   ],
+   "damage": {
+    "ryu": 0,
+    "amingo": 16,
+    "psylocke": 0
+   },
+   "adv": -14,
+   "free": {
+    "last_contact": 37,
+    "defender": 65,
+    "attacker": 79,
+    "ryu": 65,
+    "amingo": 79
+   },
+   "consequence": null,
+   "knockdown": "sweep",
+   "pass": true,
+   "on_frame": true,
+   "test": "att amingo: tech vs bait",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "amingo",
+   "assist": "psylocke",
+   "defender": "ryu",
+   "a": "ioh",
+   "d": "tech",
+   "tr": false,
+   "explorer": {
+    "side": "M",
+    "short": "hit",
+    "title": "Holding → is no guard",
+    "ev": {
+     "k": "hitR",
+     "at": 1,
+     "how": "hi",
+     "by": "att",
+     "why": "measured: ryu is free 4 frames first after the last contact (frame 1: ryu free on 23, amingo on 27)"
+    }
+   },
+   "events": [
+    [
+     1,
+     "def_dmg"
+    ],
+    [
+     1,
+     "def_hit"
+    ],
+    [
+     1,
+     "def_stun"
+    ],
+    [
+     25,
+     "def_attacks"
+    ]
+   ],
+   "events_after": [
+    [
+     48,
+     "att_hit"
+    ]
+   ],
+   "damage": {
+    "ryu": 5,
+    "amingo": 0,
+    "psylocke": 0
+   },
+   "adv": -4,
+   "free": {
+    "last_contact": 1,
+    "defender": 23,
+    "attacker": 27,
+    "ryu": 23,
+    "amingo": 27
+   },
+   "consequence": null,
+   "knockdown": "sweep",
+   "pass": true,
+   "on_frame": true,
+   "test": "att amingo: tech vs ioh",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "amingo",
+   "assist": "psylocke",
+   "defender": "ryu",
+   "a": "late",
+   "d": "tech",
+   "tr": false,
+   "explorer": {
+    "side": "R",
+    "short": "throws",
+    "title": "Amingo stands inside Ryu's throw reach: thrown on frame 5",
+    "ev": {
+     "k": "thrM",
+     "at": 5
+    }
+   },
+   "events": [
+    [
+     5,
+     "att_thrown"
+    ],
+    [
+     37,
+     "att_hit"
+    ]
+   ],
+   "damage": {
+    "ryu": 0,
+    "amingo": 16,
+    "psylocke": 0
+   },
+   "adv": -14,
+   "free": {
+    "last_contact": 37,
+    "defender": 65,
+    "attacker": 79,
+    "ryu": 65,
+    "amingo": 79
+   },
+   "consequence": null,
+   "knockdown": "sweep",
+   "pass": true,
+   "on_frame": true,
+   "test": "att amingo: tech vs late",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "amingo",
+   "assist": "psylocke",
+   "defender": "ryu",
+   "a": "meaty",
+   "d": "tech",
+   "tr": false,
+   "explorer": {
+    "side": "M",
+    "short": "hit",
+    "title": "Holding → is no guard",
+    "ev": {
+     "k": "hitR",
+     "at": 1,
+     "how": "lo",
+     "by": "att"
+    }
+   },
+   "events": [
+    [
+     1,
+     "def_dmg"
+    ],
+    [
+     1,
+     "def_hit"
+    ],
+    [
+     1,
+     "def_stun"
+    ]
+   ],
+   "events_after": [
+    [
+     25,
+     "def_attacks"
+    ],
+    [
+     47,
+     "att_block"
+    ]
+   ],
+   "damage": {
+    "ryu": 5,
+    "amingo": 0,
+    "psylocke": 0
+   },
+   "adv": 3,
+   "free": {
+    "last_contact": 1,
+    "defender": 23,
+    "attacker": 20,
+    "ryu": 23,
+    "amingo": 20
+   },
+   "consequence": null,
+   "knockdown": "sweep",
+   "pass": true,
+   "on_frame": true,
+   "test": "att amingo: tech vs meaty",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "amingo",
+   "assist": "psylocke",
+   "defender": "ryu",
+   "a": "psy",
+   "d": "tech",
+   "tr": false,
+   "explorer": {
+    "side": "M",
+    "short": "hit",
+    "title": "Holding → is no guard",
+    "ev": {
+     "k": "hitR",
+     "at": 2,
+     "how": "hi",
+     "by": "psy"
+    }
+   },
+   "events": [
+    [
+     2,
+     "def_dmg"
+    ],
+    [
+     2,
+     "def_hit"
+    ],
+    [
+     2,
+     "def_stun"
+    ]
+   ],
+   "damage": {
+    "ryu": 14,
+    "amingo": 0,
+    "psylocke": 0
+   },
+   "adv": null,
+   "free": {
+    "last_contact": 9,
+    "defender": null,
+    "attacker": 10,
+    "ryu": null,
+    "amingo": 10
+   },
+   "consequence": null,
+   "knockdown": "sweep",
+   "pass": true,
+   "on_frame": true,
+   "test": "att amingo: tech vs psy",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "amingo",
+   "assist": "psylocke",
+   "defender": "ryu",
+   "a": "shk",
+   "d": "tech",
+   "tr": false,
+   "explorer": {
+    "side": "M",
+    "short": "hit",
+    "title": "Holding → is no guard",
+    "ev": {
+     "k": "hitR",
+     "at": 1,
+     "how": "hi",
+     "by": "att",
+     "why": "measured: ryu is free 10 frames first after the last contact (frame 1: ryu free on 41, amingo on 51)"
+    }
+   },
+   "events": [
+    [
+     1,
+     "def_dmg"
+    ],
+    [
+     1,
+     "def_hit"
+    ],
+    [
+     1,
+     "def_stun"
+    ],
+    [
+     38,
+     "def_airborne"
+    ]
+   ],
+   "damage": {
+    "ryu": 14,
+    "amingo": 0,
+    "psylocke": 0
+   },
+   "adv": -10,
+   "free": {
+    "last_contact": 1,
+    "defender": 41,
+    "attacker": 51,
+    "ryu": 41,
+    "amingo": 51
+   },
+   "consequence": null,
+   "knockdown": "sweep",
+   "pass": true,
+   "on_frame": true,
+   "test": "att amingo: tech vs shk",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "amingo",
+   "assist": "psylocke",
+   "defender": "ryu",
+   "a": "slp",
+   "d": "tech",
+   "tr": false,
+   "explorer": {
+    "side": "M",
+    "short": "hit",
+    "title": "Holding → is no guard",
+    "ev": {
+     "k": "hitR",
+     "at": 1,
+     "how": "hi",
+     "by": "att",
+     "why": "measured: ryu is free 2 frames first after the last contact (frame 1: ryu free on 23, amingo on 25)"
+    }
+   },
+   "events": [
+    [
+     1,
+     "def_dmg"
+    ],
+    [
+     1,
+     "def_hit"
+    ],
+    [
+     1,
+     "def_stun"
+    ],
+    [
+     25,
+     "def_attacks"
+    ]
+   ],
+   "events_after": [
+    [
+     47,
+     "att_block"
+    ]
+   ],
+   "damage": {
+    "ryu": 5,
+    "amingo": 0,
+    "psylocke": 0
+   },
+   "adv": -2,
+   "free": {
+    "last_contact": 1,
+    "defender": 23,
+    "attacker": 25,
+    "ryu": 23,
+    "amingo": 25
+   },
+   "consequence": null,
+   "knockdown": "sweep",
+   "pass": true,
+   "on_frame": true,
+   "test": "att amingo: tech vs slp",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "amingo",
+   "assist": "psylocke",
+   "defender": "ryu",
+   "a": "thr1",
+   "d": "tech",
+   "tr": false,
+   "explorer": {
+    "side": "R",
+    "short": "throws",
+    "title": "Ryu's throw beats the s.HP",
+    "ev": {
+     "k": "thrM",
+     "at": 5
+    }
+   },
+   "events": [
+    [
+     5,
+     "att_thrown"
+    ],
+    [
+     37,
+     "att_hit"
+    ]
+   ],
+   "damage": {
+    "ryu": 0,
+    "amingo": 16,
+    "psylocke": 0
+   },
+   "adv": -14,
+   "free": {
+    "last_contact": 37,
+    "defender": 65,
+    "attacker": 79,
+    "ryu": 65,
+    "amingo": 79
+   },
+   "consequence": null,
+   "knockdown": "sweep",
+   "pass": true,
+   "on_frame": true,
+   "test": "att amingo: tech vs thr1",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "amingo",
+   "assist": "psylocke",
+   "defender": "ryu",
+   "a": "thr4",
+   "d": "tech",
+   "tr": false,
+   "explorer": {
+    "side": "N",
+    "short": "tech",
+    "title": "Throw broken: both knocked apart",
+    "ev": {
+     "k": "tech",
+     "at": 27,
+     "grab": 4,
+     "why": "measured: amingo is free 9 frames first after the last contact (frame 4: ryu free on 36, amingo on 27)"
+    }
+   },
+   "events": [
+    [
+     4,
+     "def_thrown"
+    ],
+    [
+     27,
+     "def_airborne"
+    ],
+    [
+     27,
+     "tech"
+    ]
+   ],
+   "damage": {
+    "ryu": 0,
+    "amingo": 0,
+    "psylocke": 0
+   },
+   "adv": 9,
+   "free": {
+    "last_contact": 4,
+    "defender": 36,
+    "attacker": 27,
+    "ryu": 36,
+    "amingo": 27
+   },
+   "consequence": null,
+   "knockdown": "sweep",
+   "pass": true,
+   "on_frame": true,
+   "test": "att amingo: tech vs thr4",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "amingo",
+   "assist": "psylocke",
+   "defender": "ryu",
+   "a": "bait",
+   "d": "ub",
+   "tr": false,
+   "explorer": {
+    "side": "N",
+    "short": "—",
+    "title": "Ryu jumps out; neutral",
+    "ev": {
+     "k": "esc"
+    }
+   },
+   "events": [
+    [
+     4,
+     "def_airborne"
+    ]
+   ],
+   "damage": {
+    "ryu": 0,
+    "amingo": 0,
+    "psylocke": 0
+   },
+   "adv": null,
+   "free": null,
+   "consequence": null,
+   "knockdown": "sweep",
+   "pass": true,
+   "on_frame": null,
+   "test": "att amingo: ub vs bait",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "amingo",
+   "assist": "psylocke",
+   "defender": "ryu",
+   "a": "ioh",
+   "d": "ub",
+   "tr": false,
+   "explorer": {
+    "side": "N",
+    "short": "block",
+    "title": "Guards standing: blocks the air attack",
+    "ev": {
+     "k": "blk",
+     "at": 1,
+     "from": 1,
+     "crouch": false,
+     "by": "att",
+     "why": "measured: ryu is free 5 frames first after the last contact (frame 1: ryu free on 22, amingo on 27)"
+    }
+   },
+   "events": [
+    [
+     1,
+     "def_block"
+    ],
+    [
+     23,
+     "def_airborne"
+    ]
+   ],
+   "damage": {
+    "ryu": 0,
+    "amingo": 0,
+    "psylocke": 0
+   },
+   "adv": -5,
+   "free": {
+    "last_contact": 1,
+    "defender": 22,
+    "attacker": 27,
+    "ryu": 22,
+    "amingo": 27
+   },
+   "consequence": null,
+   "knockdown": "sweep",
+   "pass": true,
+   "on_frame": true,
+   "test": "att amingo: ub vs ioh",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "amingo",
+   "assist": "psylocke",
+   "defender": "ryu",
+   "a": "late",
+   "d": "ub",
+   "tr": false,
+   "explorer": {
+    "side": "N",
+    "short": "escapes",
+    "title": "The cr.LK passes under the jump",
+    "ev": {
+     "k": "esc"
+    }
+   },
+   "events": [
+    [
+     4,
+     "def_airborne"
+    ]
+   ],
+   "damage": {
+    "ryu": 0,
+    "amingo": 0,
+    "psylocke": 0
+   },
+   "adv": null,
+   "free": null,
+   "consequence": null,
+   "knockdown": "sweep",
+   "pass": true,
+   "on_frame": null,
+   "test": "att amingo: ub vs late",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "amingo",
+   "assist": "psylocke",
+   "defender": "ryu",
+   "a": "meaty",
+   "d": "ub",
+   "tr": false,
+   "explorer": {
+    "side": "M",
+    "short": "hit",
+    "title": "Guards standing: the low hits",
+    "ev": {
+     "k": "hitR",
+     "at": 1,
+     "how": "lo",
+     "by": "att"
+    }
+   },
+   "events": [
+    [
+     1,
+     "def_dmg"
+    ],
+    [
+     1,
+     "def_hit"
+    ],
+    [
+     1,
+     "def_stun"
+    ],
+    [
+     26,
+     "def_airborne"
+    ]
+   ],
+   "damage": {
+    "ryu": 5,
+    "amingo": 0,
+    "psylocke": 0
+   },
+   "adv": 6,
+   "free": {
+    "last_contact": 1,
+    "defender": 26,
+    "attacker": 20,
+    "ryu": 26,
+    "amingo": 20
+   },
+   "consequence": null,
+   "knockdown": "sweep",
+   "pass": true,
+   "on_frame": true,
+   "test": "att amingo: ub vs meaty",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "amingo",
+   "assist": "psylocke",
+   "defender": "ryu",
+   "a": "psy",
+   "d": "ub",
+   "tr": false,
+   "explorer": {
+    "side": "N",
+    "short": "blocked",
+    "title": "Blocks the assist; Amingo dashes in low",
+    "ev": {
+     "k": "blk",
+     "at": 2,
+     "from": 2,
+     "crouch": false,
+     "by": "psy",
+     "then": 30,
+     "why": "measured: amingo is free 21 frames first (frame 10), but can't use it: tried cr.LK, cr.LK (walked in), s.LP, s.LP (walked in), cr.LP, cr.LP (walked in), s.HP, s.HP (walked in), s.HK, s.HK (walked in), cr.HP, cr.HP (walked in) from frame 3, due by frame None: cr.LK (walked in): missed"
+    }
+   },
+   "matrix": {
+    "side": "M",
+    "ev": {
+     "k": "blk",
+     "at": 2,
+     "from": 2,
+     "crouch": false,
+     "by": "psy",
+     "then": 30
+    }
+   },
+   "events": [
+    [
+     2,
+     "def_block"
+    ],
+    [
+     2,
+     "def_dmg"
+    ]
+   ],
+   "events_after": [
+    [
+     32,
+     "def_airborne"
+    ]
+   ],
+   "damage": {
+    "ryu": 2,
+    "amingo": 0,
+    "psylocke": 0
+   },
+   "adv": 21,
+   "free": {
+    "last_contact": 9,
+    "defender": 31,
+    "attacker": 10,
+    "ryu": 31,
+    "amingo": 10
+   },
+   "adv_first": 21,
+   "free_first": {
+    "last_contact": 9,
+    "defender": 31,
+    "attacker": 10,
+    "ryu": 31,
+    "amingo": 10
+   },
+   "adv_first_after": "the first exchange",
+   "adv_after": "the follow-up",
+   "consequence": {
+    "gainer": "amingo",
+    "from": 3,
+    "hit": null,
+    "damage": 1,
+    "move": "cr.LK (walked in)",
+    "probe": true,
+    "why_not": "cr.LK (walked in): missed",
+    "tried": [
+     "cr.LK",
+     "cr.LK (walked in)",
+     "s.LP",
+     "s.LP (walked in)",
+     "cr.LP",
+     "cr.LP (walked in)",
+     "s.HP",
+     "s.HP (walked in)",
+     "s.HK",
+     "s.HK (walked in)",
+     "cr.HP",
+     "cr.HP (walked in)"
+    ],
+    "by": null
+   },
+   "knockdown": "sweep",
+   "pass": true,
+   "on_frame": true,
+   "test": "att amingo: ub vs psy",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "amingo",
+   "assist": "psylocke",
+   "defender": "ryu",
+   "a": "shk",
+   "d": "ub",
+   "tr": false,
+   "explorer": {
+    "side": "N",
+    "short": "block",
+    "title": "Guards standing: blocks the s.HK, Amingo -19, out of reach",
+    "ev": {
+     "k": "blk",
+     "at": 1,
+     "from": -8,
+     "crouch": false,
+     "by": "att",
+     "why": "Ryu is ahead, but Amingo is about 217–255 units away: nothing of Ryu's reaches him before he is free, and a walk-up throw comes long after (measured with Magneto against Ryu)."
+    }
+   },
+   "events": [
+    [
+     1,
+     "def_block"
+    ],
+    [
+     32,
+     "def_airborne"
+    ]
+   ],
+   "damage": {
+    "ryu": 0,
+    "amingo": 0,
+    "psylocke": 0
+   },
+   "adv": -20,
+   "free": {
+    "last_contact": 1,
+    "defender": 31,
+    "attacker": 51,
+    "ryu": 31,
+    "amingo": 51
+   },
+   "consequence": null,
+   "knockdown": "sweep",
+   "pass": true,
+   "on_frame": true,
+   "test": "att amingo: ub vs shk",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "amingo",
+   "assist": "psylocke",
+   "defender": "ryu",
+   "a": "slp",
+   "d": "ub",
+   "tr": false,
+   "explorer": {
+    "side": "N",
+    "short": "block",
+    "title": "Guards standing: blocks the s.LP, Amingo -2",
+    "ev": {
+     "k": "blk",
+     "at": 1,
+     "from": -2,
+     "crouch": false,
+     "by": "att",
+     "why": "measured: ryu is free 3 frames first after the last contact (frame 1: ryu free on 22, amingo on 25)"
+    }
+   },
+   "events": [
+    [
+     1,
+     "def_block"
+    ],
+    [
+     23,
+     "def_airborne"
+    ]
+   ],
+   "damage": {
+    "ryu": 0,
+    "amingo": 0,
+    "psylocke": 0
+   },
+   "adv": -3,
+   "free": {
+    "last_contact": 1,
+    "defender": 22,
+    "attacker": 25,
+    "ryu": 22,
+    "amingo": 25
+   },
+   "consequence": null,
+   "knockdown": "sweep",
+   "pass": true,
+   "on_frame": true,
+   "test": "att amingo: ub vs slp",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "amingo",
+   "assist": "psylocke",
+   "defender": "ryu",
+   "a": "thr1",
+   "d": "ub",
+   "tr": false,
+   "explorer": {
+    "side": "N",
+    "short": "block",
+    "title": "Jumps out of the guard; air-guards the normal",
+    "ev": {
+     "k": "blk",
+     "at": 8,
+     "from": 2,
+     "crouch": false,
+     "by": "att",
+     "why": "Ryu is ahead, but Amingo is about 217–255 units away: nothing of Ryu's reaches him before he is free, and a walk-up throw comes long after (measured with Magneto against Ryu)."
+    }
+   },
+   "events": [
+    [
+     7,
+     "def_airborne"
+    ],
+    [
+     8,
+     "def_block"
+    ]
+   ],
+   "damage": {
+    "ryu": 0,
+    "amingo": 0,
+    "psylocke": 0
+   },
+   "adv": -13,
+   "free": {
+    "last_contact": 8,
+    "defender": 50,
+    "attacker": 63,
+    "ryu": 50,
+    "amingo": 63
+   },
+   "consequence": null,
+   "knockdown": "sweep",
+   "pass": true,
+   "on_frame": true,
+   "test": "att amingo: ub vs thr1",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "amingo",
+   "assist": "psylocke",
+   "defender": "ryu",
+   "a": "thr4",
+   "d": "ub",
+   "tr": false,
+   "explorer": {
+    "side": "N",
+    "short": "whiffs",
+    "title": "Jumps clear of the throw; the s.HP misses",
+    "ev": {
+     "k": "none"
+    }
+   },
+   "events": [
+    [
+     4,
+     "def_airborne"
+    ]
+   ],
+   "damage": {
+    "ryu": 0,
+    "amingo": 0,
+    "psylocke": 0
+   },
+   "adv": null,
+   "free": null,
+   "consequence": null,
+   "knockdown": "sweep",
+   "pass": true,
+   "on_frame": null,
+   "test": "att amingo: ub vs thr4",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "amingo",
+   "assist": "psylocke",
+   "defender": "ryu",
+   "a": "bait",
+   "d": "xg",
+   "tr": false,
+   "explorer": {
+    "side": "N",
+    "short": "—",
+    "title": "Nothing happens",
+    "ev": {
+     "k": "none"
+    }
+   },
+   "events": [],
+   "damage": {
+    "ryu": 0,
+    "amingo": 0,
+    "psylocke": 0
+   },
+   "adv": null,
+   "free": null,
+   "consequence": null,
+   "knockdown": "sweep",
+   "pass": true,
+   "on_frame": null,
+   "test": "att amingo: xg vs bait",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "amingo",
+   "assist": "psylocke",
+   "defender": "ryu",
+   "a": "ioh",
+   "d": "xg",
+   "tr": false,
+   "explorer": {
+    "side": "M",
+    "short": "hit",
+    "title": "Holding toward Amingo is no guard",
+    "ev": {
+     "k": "hitR",
+     "at": 1,
+     "how": "hi",
+     "by": "att",
+     "why": "measured: ryu is free 4 frames first after the last contact (frame 1: ryu free on 23, amingo on 27)"
+    }
+   },
+   "events": [
+    [
+     1,
+     "def_dmg"
+    ],
+    [
+     1,
+     "def_hit"
+    ],
+    [
+     1,
+     "def_stun"
+    ]
+   ],
+   "damage": {
+    "ryu": 5,
+    "amingo": 0,
+    "psylocke": 0
+   },
+   "adv": -4,
+   "free": {
+    "last_contact": 1,
+    "defender": 23,
+    "attacker": 27,
+    "ryu": 23,
+    "amingo": 27
+   },
+   "consequence": null,
+   "knockdown": "sweep",
+   "pass": true,
+   "on_frame": true,
+   "test": "att amingo: xg vs ioh",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "amingo",
+   "assist": "psylocke",
+   "defender": "ryu",
+   "a": "late",
+   "d": "xg",
+   "tr": false,
+   "explorer": {
+    "side": "M",
+    "short": "hit",
+    "title": "Holding toward Amingo is no guard",
+    "ev": {
+     "k": "hitR",
+     "at": 8,
+     "how": "lo",
+     "by": "att"
+    }
+   },
+   "events": [
+    [
+     8,
+     "def_dmg"
+    ],
+    [
+     8,
+     "def_hit"
+    ],
+    [
+     8,
+     "def_stun"
+    ]
+   ],
+   "damage": {
+    "ryu": 5,
+    "amingo": 0,
+    "psylocke": 0
+   },
+   "adv": 3,
+   "free": {
+    "last_contact": 8,
+    "defender": 30,
+    "attacker": 27,
+    "ryu": 30,
+    "amingo": 27
+   },
+   "consequence": null,
+   "knockdown": "sweep",
+   "pass": true,
+   "on_frame": true,
+   "test": "att amingo: xg vs late",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "amingo",
+   "assist": "psylocke",
+   "defender": "ryu",
+   "a": "meaty",
+   "d": "xg",
+   "tr": false,
+   "explorer": {
+    "side": "M",
+    "short": "hit",
+    "title": "Holding toward Amingo is no guard",
+    "ev": {
+     "k": "hitR",
+     "at": 1,
+     "how": "lo",
+     "by": "att"
+    }
+   },
+   "events": [
+    [
+     1,
+     "def_dmg"
+    ],
+    [
+     1,
+     "def_hit"
+    ],
+    [
+     1,
+     "def_stun"
+    ]
+   ],
+   "damage": {
+    "ryu": 5,
+    "amingo": 0,
+    "psylocke": 0
+   },
+   "adv": 3,
+   "free": {
+    "last_contact": 1,
+    "defender": 23,
+    "attacker": 20,
+    "ryu": 23,
+    "amingo": 20
+   },
+   "consequence": null,
+   "knockdown": "sweep",
+   "pass": true,
+   "on_frame": true,
+   "test": "att amingo: xg vs meaty",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "amingo",
+   "assist": "psylocke",
+   "defender": "ryu",
+   "a": "psy",
+   "d": "xg",
+   "tr": false,
+   "explorer": {
+    "side": "M",
+    "short": "hit",
+    "title": "Holding toward the assist is no guard",
+    "ev": {
+     "k": "hitR",
+     "at": 2,
+     "how": "hi",
+     "by": "psy"
+    }
+   },
+   "events": [
+    [
+     2,
+     "def_dmg"
+    ],
+    [
+     2,
+     "def_hit"
+    ],
+    [
+     2,
+     "def_stun"
+    ]
+   ],
+   "damage": {
+    "ryu": 14,
+    "amingo": 0,
+    "psylocke": 0
+   },
+   "adv": null,
+   "free": {
+    "last_contact": 9,
+    "defender": null,
+    "attacker": 10,
+    "ryu": null,
+    "amingo": 10
+   },
+   "consequence": null,
+   "knockdown": "sweep",
+   "pass": true,
+   "on_frame": true,
+   "test": "att amingo: xg vs psy",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "amingo",
+   "assist": "psylocke",
+   "defender": "ryu",
+   "a": "shk",
+   "d": "xg",
+   "tr": false,
+   "explorer": {
+    "side": "M",
+    "short": "hit",
+    "title": "Holding toward Amingo is no guard",
+    "ev": {
+     "k": "hitR",
+     "at": 1,
+     "how": "hi",
+     "by": "att",
+     "why": "measured: ryu is free 10 frames first after the last contact (frame 1: ryu free on 41, amingo on 51)"
+    }
+   },
+   "events": [
+    [
+     1,
+     "def_dmg"
+    ],
+    [
+     1,
+     "def_hit"
+    ],
+    [
+     1,
+     "def_stun"
+    ],
+    [
+     38,
+     "def_airborne"
+    ]
+   ],
+   "damage": {
+    "ryu": 14,
+    "amingo": 0,
+    "psylocke": 0
+   },
+   "adv": -10,
+   "free": {
+    "last_contact": 1,
+    "defender": 41,
+    "attacker": 51,
+    "ryu": 41,
+    "amingo": 51
+   },
+   "consequence": null,
+   "knockdown": "sweep",
+   "pass": true,
+   "on_frame": true,
+   "test": "att amingo: xg vs shk",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "amingo",
+   "assist": "psylocke",
+   "defender": "ryu",
+   "a": "slp",
+   "d": "xg",
+   "tr": false,
+   "explorer": {
+    "side": "M",
+    "short": "hit",
+    "title": "Holding toward Amingo is no guard",
+    "ev": {
+     "k": "hitR",
+     "at": 1,
+     "how": "hi",
+     "by": "att",
+     "why": "measured: ryu is free 2 frames first after the last contact (frame 1: ryu free on 23, amingo on 25)"
+    }
+   },
+   "events": [
+    [
+     1,
+     "def_dmg"
+    ],
+    [
+     1,
+     "def_hit"
+    ],
+    [
+     1,
+     "def_stun"
+    ]
+   ],
+   "damage": {
+    "ryu": 5,
+    "amingo": 0,
+    "psylocke": 0
+   },
+   "adv": -2,
+   "free": {
+    "last_contact": 1,
+    "defender": 23,
+    "attacker": 25,
+    "ryu": 23,
+    "amingo": 25
+   },
+   "consequence": null,
+   "knockdown": "sweep",
+   "pass": true,
+   "on_frame": true,
+   "test": "att amingo: xg vs slp",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "amingo",
+   "assist": "psylocke",
+   "defender": "ryu",
+   "a": "thr1",
+   "d": "xg",
+   "tr": false,
+   "explorer": {
+    "side": "M",
+    "short": "hit",
+    "title": "No throw yet: s.HP hits",
+    "ev": {
+     "k": "hitR",
+     "at": 8,
+     "how": "hi",
+     "by": "att"
+    }
+   },
+   "events": [
+    [
+     8,
+     "def_dmg"
+    ],
+    [
+     8,
+     "def_hit"
+    ],
+    [
+     8,
+     "def_stun"
+    ]
+   ],
+   "damage": {
+    "ryu": 19,
+    "amingo": 0,
+    "psylocke": 0
+   },
+   "adv": 6,
+   "free": {
+    "last_contact": 38,
+    "defender": 69,
+    "attacker": 63,
+    "ryu": 69,
+    "amingo": 63
+   },
+   "consequence": null,
+   "knockdown": "sweep",
+   "pass": true,
+   "on_frame": true,
+   "test": "att amingo: xg vs thr1",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "amingo",
+   "assist": "psylocke",
+   "defender": "ryu",
+   "a": "thr4",
+   "d": "xg",
+   "tr": false,
+   "explorer": {
+    "side": "M",
+    "short": "thrown",
+    "title": "Thrown on frame 4",
+    "ev": {
+     "k": "thrR",
+     "at": 4
+    }
+   },
+   "events": [
+    [
+     4,
+     "def_thrown"
+    ],
+    [
+     51,
+     "def_dmg"
+    ],
+    [
+     51,
+     "def_hit"
+    ]
+   ],
+   "damage": {
+    "ryu": 9,
+    "amingo": 0,
+    "psylocke": 0
+   },
+   "adv": null,
+   "free": {
+    "last_contact": 91,
+    "defender": null,
+    "attacker": null,
+    "ryu": null,
+    "amingo": null
+   },
+   "consequence": null,
+   "knockdown": "sweep",
+   "pass": true,
+   "on_frame": true,
+   "test": "att amingo: xg vs thr4",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "amingo",
+   "assist": "psylocke",
+   "defender": "ryu",
+   "a": "bait",
+   "d": "srk",
+   "tr": true,
+   "explorer": {
+    "side": "M",
+    "short": "punished",
+    "title": "Blocked: Ryu -18",
+    "ev": {
+     "k": "punish",
+     "at": 36,
+     "blocked": 4,
+     "why": "measured: amingo is free first and punishes: cr.LK hits on frame 54 for 13"
+    }
+   },
+   "events": [
+    [
+     1,
+     "def_attacks"
+    ],
+    [
+     4,
+     "att_block"
+    ],
+    [
+     19,
+     "def_airborne"
+    ],
+    [
+     54,
+     "def_dmg"
+    ],
+    [
+     54,
+     "def_hit"
+    ],
+    [
+     54,
+     "def_stun"
+    ]
+   ],
+   "damage": {
+    "ryu": 13,
+    "amingo": 2,
+    "psylocke": 0
+   },
+   "adv": null,
+   "free": {
+    "last_contact": 71,
+    "defender": null,
+    "attacker": 102,
+    "ryu": null,
+    "amingo": 102
+   },
+   "adv_first": null,
+   "free_first": {
+    "last_contact": 4,
+    "defender": null,
+    "attacker": 32,
+    "hit_by_follow_up": 54,
+    "ryu": null,
+    "amingo": 32
+   },
+   "adv_first_after": "the first exchange",
+   "adv_after": "the follow-up",
+   "adv_first_why": "the follow-up hit on frame 54, before ryu was free",
+   "consequence": {
+    "gainer": "amingo",
+    "from": 8,
+    "hit": 54,
+    "damage": 13,
+    "move": "cr.LK",
+    "probe": true,
+    "why_not": null,
+    "tried": [
+     "cr.LK",
+     "cr.LK (walked in)",
+     "s.LP",
+     "s.LP (walked in)",
+     "cr.LP",
+     "cr.LP (walked in)",
+     "s.HP",
+     "s.HP (walked in)",
+     "s.HK",
+     "s.HK (walked in)",
+     "cr.HP",
+     "cr.HP (walked in)"
+    ],
+    "by": 39
+   },
+   "knockdown": "sweep",
+   "pass": true,
+   "on_frame": null,
+   "test": "att amingo: srk vs bait (True Reversals)",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "amingo",
+   "assist": "psylocke",
+   "defender": "ryu",
+   "a": "ioh",
+   "d": "srk",
+   "tr": true,
+   "explorer": {
+    "side": "R",
+    "short": "reversal",
+    "title": "Shoryuken (L) goes through and hits",
+    "ev": {
+     "k": "hitM",
+     "at": 4,
+     "by": "rev",
+     "air": true,
+     "why": "measured: amingo is free 2 frames first after the last contact (frame 4: ryu free on 66, amingo on 64)"
+    }
+   },
+   "events": [
+    [
+     1,
+     "def_attacks"
+    ],
+    [
+     4,
+     "att_hit"
+    ],
+    [
+     19,
+     "def_airborne"
+    ]
+   ],
+   "damage": {
+    "ryu": 0,
+    "amingo": 20,
+    "psylocke": 0
+   },
+   "adv": 2,
+   "free": {
+    "last_contact": 4,
+    "defender": 66,
+    "attacker": 64,
+    "ryu": 66,
+    "amingo": 64
+   },
+   "consequence": null,
+   "knockdown": "sweep",
+   "pass": true,
+   "on_frame": true,
+   "test": "att amingo: srk vs ioh (True Reversals)",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "amingo",
+   "assist": "psylocke",
+   "defender": "ryu",
+   "a": "late",
+   "d": "srk",
+   "tr": true,
+   "explorer": {
+    "side": "R",
+    "short": "reversal",
+    "title": "Shoryuken (L) goes through and hits",
+    "ev": {
+     "k": "hitM",
+     "at": 4,
+     "by": "rev",
+     "why": "measured: amingo is free 2 frames first after the last contact (frame 4: ryu free on 66, amingo on 64)"
+    }
+   },
+   "events": [
+    [
+     1,
+     "def_attacks"
+    ],
+    [
+     4,
+     "att_hit"
+    ],
+    [
+     19,
+     "def_airborne"
+    ]
+   ],
+   "damage": {
+    "ryu": 0,
+    "amingo": 20,
+    "psylocke": 0
+   },
+   "adv": 2,
+   "free": {
+    "last_contact": 4,
+    "defender": 66,
+    "attacker": 64,
+    "ryu": 66,
+    "amingo": 64
+   },
+   "consequence": null,
+   "knockdown": "sweep",
+   "pass": true,
+   "on_frame": true,
+   "test": "att amingo: srk vs late (True Reversals)",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "amingo",
+   "assist": "psylocke",
+   "defender": "ryu",
+   "a": "meaty",
+   "d": "srk",
+   "tr": true,
+   "explorer": {
+    "side": "R",
+    "short": "reversal",
+    "title": "Shoryuken (L) goes through and hits",
+    "ev": {
+     "k": "hitM",
+     "at": 4,
+     "by": "rev",
+     "why": "measured: amingo is free 2 frames first after the last contact (frame 4: ryu free on 66, amingo on 64)"
+    }
+   },
+   "events": [
+    [
+     1,
+     "def_attacks"
+    ],
+    [
+     4,
+     "att_hit"
+    ],
+    [
+     19,
+     "def_airborne"
+    ]
+   ],
+   "damage": {
+    "ryu": 0,
+    "amingo": 20,
+    "psylocke": 0
+   },
+   "adv": 2,
+   "free": {
+    "last_contact": 4,
+    "defender": 66,
+    "attacker": 64,
+    "ryu": 66,
+    "amingo": 64
+   },
+   "consequence": null,
+   "knockdown": "sweep",
+   "pass": true,
+   "on_frame": true,
+   "test": "att amingo: srk vs meaty (True Reversals)",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "amingo",
+   "assist": "psylocke",
+   "defender": "ryu",
+   "a": "psy",
+   "d": "srk",
+   "tr": true,
+   "explorer": {
+    "side": "R",
+    "short": "hits the assist",
+    "title": "Hits Psylocke; Amingo answers from afar",
+    "ev": {
+     "k": "hitPsy",
+     "at": 4,
+     "then": 36,
+     "why": "A trade in Ryu's favour: Psylocke loses far more than Ryu (measured with Magneto against Ryu: 23 against 4)."
+    }
+   },
+   "events": [
+    [
+     1,
+     "def_attacks"
+    ],
+    [
+     4,
+     "psy_hit"
+    ],
+    [
+     19,
+     "def_airborne"
+    ]
+   ],
+   "damage": {
+    "ryu": 0,
+    "amingo": 0,
+    "psylocke": 23
+   },
+   "adv": 61,
+   "free": {
+    "last_contact": 4,
+    "defender": 66,
+    "attacker": 5,
+    "ryu": 66,
+    "amingo": 5
+   },
+   "consequence": null,
+   "knockdown": "sweep",
+   "pass": true,
+   "on_frame": true,
+   "test": "att amingo: srk vs psy (True Reversals)",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "amingo",
+   "assist": "psylocke",
+   "defender": "ryu",
+   "a": "shk",
+   "d": "srk",
+   "tr": true,
+   "explorer": {
+    "side": "R",
+    "short": "reversal",
+    "title": "Shoryuken (L) goes through and hits",
+    "ev": {
+     "k": "hitM",
+     "at": 4,
+     "by": "rev",
+     "why": "measured: amingo is free 2 frames first after the last contact (frame 4: ryu free on 66, amingo on 64)"
+    }
+   },
+   "events": [
+    [
+     1,
+     "def_attacks"
+    ],
+    [
+     4,
+     "att_hit"
+    ],
+    [
+     19,
+     "def_airborne"
+    ]
+   ],
+   "damage": {
+    "ryu": 0,
+    "amingo": 20,
+    "psylocke": 0
+   },
+   "adv": 2,
+   "free": {
+    "last_contact": 4,
+    "defender": 66,
+    "attacker": 64,
+    "ryu": 66,
+    "amingo": 64
+   },
+   "consequence": null,
+   "knockdown": "sweep",
+   "pass": true,
+   "on_frame": true,
+   "test": "att amingo: srk vs shk (True Reversals)",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "amingo",
+   "assist": "psylocke",
+   "defender": "ryu",
+   "a": "slp",
+   "d": "srk",
+   "tr": true,
+   "explorer": {
+    "side": "R",
+    "short": "reversal",
+    "title": "Shoryuken (L) goes through and hits",
+    "ev": {
+     "k": "hitM",
+     "at": 4,
+     "by": "rev",
+     "why": "measured: amingo is free 2 frames first after the last contact (frame 4: ryu free on 66, amingo on 64)"
+    }
+   },
+   "events": [
+    [
+     1,
+     "def_attacks"
+    ],
+    [
+     4,
+     "att_hit"
+    ],
+    [
+     19,
+     "def_airborne"
+    ]
+   ],
+   "damage": {
+    "ryu": 0,
+    "amingo": 20,
+    "psylocke": 0
+   },
+   "adv": 2,
+   "free": {
+    "last_contact": 4,
+    "defender": 66,
+    "attacker": 64,
+    "ryu": 66,
+    "amingo": 64
+   },
+   "consequence": null,
+   "knockdown": "sweep",
+   "pass": true,
+   "on_frame": true,
+   "test": "att amingo: srk vs slp (True Reversals)",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "amingo",
+   "assist": "psylocke",
+   "defender": "ryu",
+   "a": "thr1",
+   "d": "srk",
+   "tr": true,
+   "explorer": {
+    "side": "R",
+    "short": "reversal",
+    "title": "Shoryuken (L) goes through and hits",
+    "ev": {
+     "k": "hitM",
+     "at": 4,
+     "by": "rev",
+     "why": "measured: amingo is free 2 frames first after the last contact (frame 4: ryu free on 66, amingo on 64)"
+    }
+   },
+   "events": [
+    [
+     1,
+     "def_attacks"
+    ],
+    [
+     4,
+     "att_hit"
+    ],
+    [
+     19,
+     "def_airborne"
+    ]
+   ],
+   "damage": {
+    "ryu": 0,
+    "amingo": 20,
+    "psylocke": 0
+   },
+   "adv": 2,
+   "free": {
+    "last_contact": 4,
+    "defender": 66,
+    "attacker": 64,
+    "ryu": 66,
+    "amingo": 64
+   },
+   "consequence": null,
+   "knockdown": "sweep",
+   "pass": true,
+   "on_frame": true,
+   "test": "att amingo: srk vs thr1 (True Reversals)",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "amingo",
+   "assist": "psylocke",
+   "defender": "ryu",
+   "a": "thr4",
+   "d": "srk",
+   "tr": true,
+   "explorer": {
+    "side": "R",
+    "short": "reversal",
+    "title": "Shoryuken (L) can't be thrown",
+    "ev": {
+     "k": "hitM",
+     "at": 4,
+     "by": "rev",
+     "why": "measured: amingo is free 2 frames first after the last contact (frame 4: ryu free on 66, amingo on 64)"
+    }
+   },
+   "events": [
+    [
+     1,
+     "def_attacks"
+    ],
+    [
+     4,
+     "att_hit"
+    ],
+    [
+     19,
+     "def_airborne"
+    ]
+   ],
+   "damage": {
+    "ryu": 0,
+    "amingo": 20,
+    "psylocke": 0
+   },
+   "adv": 2,
+   "free": {
+    "last_contact": 4,
+    "defender": 66,
+    "attacker": 64,
+    "ryu": 66,
+    "amingo": 64
+   },
+   "consequence": null,
+   "knockdown": "sweep",
+   "pass": true,
+   "on_frame": true,
+   "test": "att amingo: srk vs thr4 (True Reversals)",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  }
+ ]
+}

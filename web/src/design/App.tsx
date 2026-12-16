@@ -22,6 +22,8 @@ export function App() {
         <a href="#explorer" aria-current={tab === 'explorer' ? 'page' : undefined}>Wake-up explorer</a>
       </nav>
       <p className="sub">Marvel vs. Capcom 2 (Dreamcast) as a fighting game design system, read from the game's code. Experimental: the design document and the wake-up explorer are still being checked against the game, so expect gaps and errors.</p>
+      {/* the explorer puts its settings gear and what is on here (Explorer.tsx) */}
+      <div id="header-tools" className="header-tools" />
     </header>
     {tab === 'doc' ? <Doc /> : <Explorer />}
   </>;

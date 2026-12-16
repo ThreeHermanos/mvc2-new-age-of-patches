@@ -1,0 +1,207 @@
+{
+ "tjf_hi2+call": {
+  "ryu": 24,
+  "magneto": 13,
+  "mland": 13
+ },
+ "tjx_hi2+call": {
+  "ryu": 31,
+  "magneto": 16,
+  "mland": 17
+ },
+ "late_hi+call": {
+  "ryu": 28,
+  "magneto": 29,
+  "mland": 29
+ },
+ "meaty_lo": {
+  "ryu": 23,
+  "magneto": 24,
+  "mland": 24
+ },
+ "meaty_cr": {
+  "ryu": 23,
+  "magneto": 24,
+  "mland": 24
+ },
+ "crhp_hi": {
+  "ryu": 52,
+  "magneto": 44,
+  "mland": 44
+ },
+ "crhp_cr": {
+  "ryu": 52,
+  "magneto": 44,
+  "mland": 44
+ },
+ "slp_hi": {
+  "ryu": 23,
+  "magneto": 21,
+  "mland": 21
+ },
+ "tjf_hi": {
+  "ryu": 23,
+  "magneto": 12,
+  "mland": 13
+ },
+ "tjx_cr": {
+  "ryu": 30,
+  "magneto": 16,
+  "mland": 17
+ },
+ "tjx_hi": {
+  "ryu": 30,
+  "magneto": 16,
+  "mland": 17
+ },
+ "psy_cr": {
+  "ryu": 96,
+  "magneto": 10,
+  "mland": 10
+ },
+ "psy_hi": {
+  "ryu": 96,
+  "magneto": 10,
+  "mland": 10
+ },
+ "dashpsy_cr": {
+  "ryu": 96,
+  "magneto": 15,
+  "mland": 37
+ },
+ "dashpsy_hi": {
+  "ryu": 96,
+  "magneto": 15,
+  "mland": 37
+ },
+ "late_lo": {
+  "ryu": 28,
+  "magneto": 29,
+  "mland": 29
+ },
+ "late_cr": {
+  "ryu": 28,
+  "magneto": 29,
+  "mland": 29
+ },
+ "thr1_air": {
+  "ryu": 54,
+  "magneto": 44,
+  "mland": 44
+ },
+ "thr1_cr": {
+  "ryu": 52,
+  "magneto": 44,
+  "mland": 44
+ },
+ "thr1_hi": {
+  "ryu": 52,
+  "magneto": 44,
+  "mland": 44
+ },
+ "thr4_air": {
+  "ryu": 62,
+  "magneto": 50,
+  "mland": 50
+ },
+ "meaty_lo+call": {
+  "ryu": 23,
+  "magneto": 24,
+  "mland": 24
+ },
+ "meaty_cr+call": {
+  "ryu": 23,
+  "magneto": 24,
+  "mland": 24
+ },
+ "meaty_hi+call": {
+  "ryu": 23,
+  "magneto": 24,
+  "mland": 24
+ },
+ "crhp_hi+call": {
+  "ryu": 52,
+  "magneto": 44,
+  "mland": 44
+ },
+ "crhp_cr+call": {
+  "ryu": 52,
+  "magneto": 44,
+  "mland": 44
+ },
+ "slp_hi+call": {
+  "ryu": 23,
+  "magneto": 21,
+  "mland": 21
+ },
+ "tjf_hi+call": {
+  "ryu": 23,
+  "magneto": 12,
+  "mland": 13
+ },
+ "tjx_cr+call": {
+  "ryu": 30,
+  "magneto": 16,
+  "mland": 17
+ },
+ "tjx_hi+call": {
+  "ryu": 30,
+  "magneto": 16,
+  "mland": 17
+ },
+ "psy_cr+call": {
+  "ryu": 96,
+  "magneto": 10,
+  "mland": 10
+ },
+ "psy_hi+call": {
+  "ryu": 96,
+  "magneto": 10,
+  "mland": 10
+ },
+ "dashpsy_cr+call": {
+  "ryu": 96,
+  "magneto": 15,
+  "mland": 37
+ },
+ "dashpsy_hi+call": {
+  "ryu": 96,
+  "magneto": 15,
+  "mland": 37
+ },
+ "late_lo+call": {
+  "ryu": 28,
+  "magneto": 29,
+  "mland": 29
+ },
+ "thr1_air+call": {
+  "ryu": 54,
+  "magneto": 44,
+  "mland": 44
+ },
+ "thr1_hi+call": {
+  "ryu": 52,
+  "magneto": 44,
+  "mland": 44
+ },
+ "thr4_air+call": {
+  "ryu": 62,
+  "magneto": 50,
+  "mland": 50
+ },
+ "thr4_hi+call": {
+  "ryu": 60,
+  "magneto": 50,
+  "mland": 50
+ },
+ "tjf_cr": {
+  "ryu": 23,
+  "magneto": 12,
+  "mland": 12
+ },
+ "tjf_cr+call": {
+  "ryu": 23,
+  "magneto": 12,
+  "mland": 12
+ }
+}

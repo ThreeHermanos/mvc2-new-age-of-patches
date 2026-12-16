@@ -1,0 +1,3703 @@
+{
+ "note": "Made by tests/autotest/wakeup_own.ts: each attacker's own columns (theory): totals over every defender, the columns and lacks against Ryu, and fitsAgainst: how many of the 56 defenders each column fits against.",
+ "index": [
+  {
+   "attacker": "ryu",
+   "columns": [
+    "cr.LK [low]",
+    "s.HK [mid]",
+    "s.LP [high]",
+    "→+s.HP [ovh]",
+    "Throw f4 [thr4]",
+    "Bait [bait]",
+    "Assist [psy]",
+    "Hadouken [proj, timing unknown]",
+    "Late f5 [late]",
+    "Throw f1 [thr1]"
+   ],
+   "fitsAgainst": {
+    "meaty": 56,
+    "shk": 56,
+    "slp": 55,
+    "ovh": 56,
+    "thr4": 56,
+    "bait": 56,
+    "psy": 56,
+    "proj": 56,
+    "late": 56,
+    "thr1": 56,
+    "ioh": 6,
+    "ji": 2
+   },
+   "assumed": [],
+   "lacksVsRyu": [
+    "Instant overhead: j.LP on the way up: j.LP comes out 5 frames into the jump, its hit box 79 dots up: above Ryu's crouching guard (top 68)",
+    "Tri-jump j.LK, in front: n/a after a sweep: Ryu is free on frame -27 after his cr.HK against Ryu (measured), and this setup's first input is on frame -40",
+    "Tri-jump j.HK, cross-up: n/a after a sweep: Ryu is free on frame -27 after his cr.HK against Ryu (measured), and this setup's first input is on frame -40",
+    "Dash, assist, jump over: a cross-up: the explorer only draws it for the 8-way air dashers, and which plain jumps cross up isn't in the data",
+    "Empty tri-jump, cr.LK on landing: n/a after a sweep: Ryu is free on frame -27 after his cr.HK against Ryu (measured), and this setup's first input is on frame -40",
+    "Jump-in j.HK: n/a: free on frame -27 after his cr.HK against Ryu (measured), and this setup's first input is on frame -40. After 4 pre-jump frames, Ryu's jump (jump_spd_tbl) comes down so that the j.HK's hit box (its bottom 28 dots above his feet) first reaches Ryu's standing top (94 dots) 38 frames into the air: the jump starts on frame -40. That a forward jump from the meaty spacing carries him there is assumed."
+   ],
+   "tallyVsRyu": {
+    "M": 47,
+    "R": 16,
+    "N": 36,
+    "na": 76,
+    "unk": 11
+   },
+   "total": {
+    "M": 2955,
+    "R": 594,
+    "N": 2072,
+    "na": 4186,
+    "unk": 616
+   },
+   "notCovered": []
+  },
+  {
+   "attacker": "zangief",
+   "columns": [
+    "cr.LK [low]",
+    "s.HK [mid]",
+    "s.LP [high]",
+    "Throw f4 [thr4]",
+    "Bait [bait]",
+    "Assist [psy]",
+    "SPD [grab]",
+    "j.↓+LP [dive, timing assumed]",
+    "j.→+HP [dive, timing assumed]",
+    "Late f5 [late]",
+    "Throw f1 [thr1]"
+   ],
+   "fitsAgainst": {
+    "meaty": 56,
+    "shk": 56,
+    "slp": 56,
+    "thr4": 56,
+    "bait": 56,
+    "psy": 56,
+    "grab0": 56,
+    "air0": 53,
+    "air1": 56,
+    "late": 56,
+    "thr1": 56,
+    "ji": 36,
+    "air3": 3
+   },
+   "assumed": [
+    "SPD: the catch on the frame after its 6-frame start animation (no catch box in the data); about 3 frames of walk from the meaty spacing into its reach",
+    "j.↓+LP: the move falls along the plain jump's arc (its own speed is in the move code); a forward jump from the meaty spacing carries him over the defender's front",
+    "j.→+HP: the move falls along the plain jump's arc (its own speed is in the move code); a forward jump from the meaty spacing carries him over the defender's front"
+   ],
+   "lacksVsRyu": [
+    "Meaty overhead: none: none of Zangief's ground normals is guarded overhead",
+    "Instant overhead: j.LK on the way up: j.LK comes out 7 frames into the jump, its hit box 112 dots up: above Ryu's crouching guard (top 68), or out of reach",
+    "Tri-jump j.LK, in front: n/a after a sweep: Zangief is free on frame -32 after his cr.HK against Ryu (measured), and this setup's first input is on frame -39",
+    "Tri-jump j.HK, cross-up: n/a after a sweep: Zangief is free on frame -32 after his cr.HK against Ryu (measured), and this setup's first input is on frame -39",
+    "Dash, assist, jump over: a cross-up: the explorer only draws it for the 8-way air dashers, and which plain jumps cross up isn't in the data",
+    "Empty tri-jump, cr.LK on landing: n/a after a sweep: Zangief is free on frame -32 after his cr.HK against Ryu (measured), and this setup's first input is on frame -39",
+    "Jump-in j.HK: n/a: free on frame -32 after his cr.HK against Ryu (measured), and this setup's first input is on frame -33. After 5 pre-jump frames, Zangief's jump (jump_spd_tbl) comes down so that the j.HK's hit box (its bottom 50 dots above his feet) first reaches Ryu's standing top (94 dots) 30 frames into the air: the jump starts on frame -33. That a forward jump from the meaty spacing carries him there is assumed.",
+    "Flying Power Bomb on frame 1: n/a: free on frame -32 after his cr.HK against Ryu (measured), and this setup's first input is on frame -67. Its catch is checked as its 68-frame start animation ends, on its 69th frame (inferred: the data has no box for it; the move code's catch state follows the start), so it is pressed on frame -67; Zangief first has to walk from the meaty spacing into its reach, about 3 frames after the meaty's start (-7, measured): frame -67.",
+    "Instant overhead: Jumping ↓ + LK (ends on landing): Jumping ↓ + LK (ends on landing) comes out 9 frames into the jump, its hit box 111 dots up: above Ryu's crouching guard (top 68), or out of reach"
+   ],
+   "tallyVsRyu": {
+    "M": 64,
+    "R": 21,
+    "N": 36,
+    "na": 110,
+    "unk": 0
+   },
+   "total": {
+    "M": 4301,
+    "R": 656,
+    "N": 2050,
+    "na": 5800,
+    "unk": 165
+   },
+   "notCovered": [
+    "Banishing Flat as an overhead-like lunge",
+    "Final Atomic Buster (a hyper grab)"
+   ]
+  },
+  {
+   "attacker": "guile",
+   "columns": [
+    "cr.LK [low]",
+    "s.HK [mid]",
+    "s.LP [high]",
+    "Throw f4 [thr4]",
+    "Bait [bait]",
+    "Assist [psy]",
+    "Sonic Boom [proj, timing unknown]",
+    "Late f5 [late]",
+    "Throw f1 [thr1]"
+   ],
+   "fitsAgainst": {
+    "meaty": 56,
+    "shk": 55,
+    "slp": 54,
+    "thr4": 56,
+    "bait": 56,
+    "psy": 56,
+    "proj": 56,
+    "late": 56,
+    "thr1": 56,
+    "ioh": 29,
+    "ji": 2
+   },
+   "assumed": [],
+   "lacksVsRyu": [
+    "Meaty overhead: none: none of Guile's ground normals is guarded overhead",
+    "Instant overhead: j.LP on the way up: j.LP comes out 3 frames into the jump, its hit box 68 dots up: above Ryu's crouching guard (top 68)",
+    "Tri-jump j.LK, in front: n/a after a sweep: Guile is free on frame -34 after his cr.HK against Ryu (measured), and this setup's first input is on frame -36",
+    "Tri-jump j.HK, cross-up: n/a after a sweep: Guile is free on frame -34 after his cr.HK against Ryu (measured), and this setup's first input is on frame -36",
+    "Dash, assist, jump over: a cross-up: the explorer only draws it for the 8-way air dashers, and which plain jumps cross up isn't in the data",
+    "Empty tri-jump, cr.LK on landing: n/a after a sweep: Guile is free on frame -34 after his cr.HK against Ryu (measured), and this setup's first input is on frame -36",
+    "Jump-in j.HK: n/a: free on frame -34 after his cr.HK against Ryu (measured), and this setup's first input is on frame -42. After 4 pre-jump frames, Guile's jump (jump_spd_tbl) comes down so that the j.HK's hit box (its bottom 40 dots above his feet) first reaches Ryu's standing top (94 dots) 40 frames into the air: the jump starts on frame -42. That a forward jump from the meaty spacing carries him there is assumed."
+   ],
+   "tallyVsRyu": {
+    "M": 48,
+    "R": 14,
+    "N": 26,
+    "na": 86,
+    "unk": 11
+   },
+   "total": {
+    "M": 2813,
+    "R": 483,
+    "N": 1940,
+    "na": 4536,
+    "unk": 616
+   },
+   "notCovered": []
+  },
+  {
+   "attacker": "morrigan",
+   "columns": [
+    "cr.LK [low]",
+    "s.HK [mid]",
+    "s.LP [high]",
+    "Inst. OH [ioh]",
+    "Throw f4 [thr4]",
+    "Bait [bait]",
+    "Assist [psy]",
+    "VD [grab]",
+    "j.↓+HK [dive, timing unknown]",
+    "Soul Fist [proj, timing unknown]",
+    "Late f5 [late]",
+    "Throw f1 [thr1]"
+   ],
+   "fitsAgainst": {
+    "meaty": 56,
+    "shk": 56,
+    "slp": 54,
+    "ioh": 48,
+    "thr4": 56,
+    "bait": 56,
+    "psy": 56,
+    "grab0": 56,
+    "air0": 56,
+    "proj": 56,
+    "late": 56,
+    "thr1": 56,
+    "adj": 5
+   },
+   "assumed": [
+    "VD: the catch on the frame after its 4-frame start animation (no catch box in the data); about 3 frames of walk from the meaty spacing into its reach",
+    "j.↓+HK: the move falls along the plain jump's arc (its own speed is in the move code); a forward jump from the meaty spacing carries him over the defender's front"
+   ],
+   "lacksVsRyu": [
+    "Meaty overhead: none: none of Morrigan's ground normals is guarded overhead",
+    "Tri-jump j.LK, in front: n/a after a sweep: Morrigan is free on frame -31 after his cr.HK against Ryu (measured), and this setup's first input is on frame -56",
+    "Tri-jump j.HK, cross-up: n/a after a sweep: Morrigan is free on frame -31 after his cr.HK against Ryu (measured), and this setup's first input is on frame -56",
+    "Dash, assist, jump over: a cross-up: the explorer only draws it for the 8-way air dashers, and which plain jumps cross up isn't in the data",
+    "Empty tri-jump, cr.LK on landing: n/a after a sweep: Morrigan is free on frame -31 after his cr.HK against Ryu (measured), and this setup's first input is on frame -56",
+    "Jump-in j.HK: n/a: free on frame -31 after his cr.HK against Ryu (measured), and this setup's first input is on frame -44. After 4 pre-jump frames, Morrigan's jump (jump_spd_tbl) comes down so that the j.HK's hit box (its bottom 43 dots above his feet) first reaches Ryu's standing top (94 dots) 42 frames into the air: the jump starts on frame -44. That a forward jump from the meaty spacing carries him there is assumed.",
+    "Forward air dash, j.HK: the dash is about 85 dots up 10 frames into the jump: the j.HK's hit box bottom (128) stays above Ryu's standing top (94)"
+   ],
+   "tallyVsRyu": {
+    "M": 55,
+    "R": 19,
+    "N": 36,
+    "na": 89,
+    "unk": 22
+   },
+   "total": {
+    "M": 3500,
+    "R": 656,
+    "N": 1982,
+    "na": 5034,
+    "unk": 1199
+   },
+   "notCovered": []
+  },
+  {
+   "attacker": "anakaris",
+   "columns": [
+    "cr.LK [low]",
+    "s.HK [mid]",
+    "s.LP [high]",
+    "←+s.LK [ovh]",
+    "Inst. OH [ioh]",
+    "Bait [bait]",
+    "Assist [psy]",
+    "j.→+LK [dive, timing unknown]",
+    "j.↓+LK [dive, timing unknown]",
+    "j.↘+LK [dive, timing unknown]",
+    "Late f5 [late]"
+   ],
+   "fitsAgainst": {
+    "meaty": 56,
+    "shk": 54,
+    "slp": 56,
+    "ovh": 56,
+    "ioh": 56,
+    "bait": 56,
+    "psy": 56,
+    "air0": 54,
+    "air1": 56,
+    "air2": 55,
+    "late": 56,
+    "thr4": 55,
+    "thr1": 55
+   },
+   "assumed": [
+    "j.→+LK: the move falls along the plain jump's arc (its own speed is in the move code); a forward jump from the meaty spacing carries him over the defender's front",
+    "j.↓+LK: the move falls along the plain jump's arc (its own speed is in the move code); a forward jump from the meaty spacing carries him over the defender's front",
+    "j.↘+LK: the move falls along the plain jump's arc (its own speed is in the move code); a forward jump from the meaty spacing carries him over the defender's front"
+   ],
+   "lacksVsRyu": [
+    "Tri-jump j.LK, in front: a tri-jump is a super jump with an air dash down-forward: Anakaris has only a forward air dash",
+    "Tri-jump j.LK, cross-up: a tri-jump is a super jump with an air dash down-forward: Anakaris has only a forward air dash",
+    "Throw on frame 4, the first one: Anakaris's push box stops his walk 93 units from Ryu, and his throw reaches 88: the s.HP comes out instead (measured)",
+    "Dash, assist, jump over: a cross-up: the explorer only draws it for the 8-way air dashers, and which plain jumps cross up isn't in the data",
+    "Empty tri-jump, cr.LK on landing: n/a after a sweep: Anakaris is free on frame -31 after his cr.HK against Ryu (measured), and this setup's first input is on frame -93",
+    "Throw on frame 1 (comes out as s.HP): Anakaris's push box stops his walk 93 units from Ryu, and his throw reaches 88: the s.HP comes out instead (measured)",
+    "Jump-in: no air normal found"
+   ],
+   "tallyVsRyu": {
+    "M": 44,
+    "R": 12,
+    "N": 32,
+    "na": 88,
+    "unk": 33
+   },
+   "total": {
+    "M": 3248,
+    "R": 626,
+    "N": 2242,
+    "na": 3878,
+    "unk": 1815
+   },
+   "notCovered": [
+    "Coffin Drop and Mummy Drop as meaties (effects)",
+    "the dives only from a super jump: the move code's height rule"
+   ]
+  },
+  {
+   "attacker": "strider",
+   "columns": [
+    "cr.LK [low]",
+    "s.HK [mid]",
+    "s.LP [high]",
+    "Inst. OH [ioh]",
+    "Throw f4 [thr4]",
+    "Bait [bait]",
+    "Assist [psy]",
+    "Tele cr.LK [tele]",
+    "Late f5 [late]",
+    "Throw f1 [thr1]"
+   ],
+   "fitsAgainst": {
+    "meaty": 56,
+    "shk": 56,
+    "slp": 55,
+    "ioh": 41,
+    "thr4": 56,
+    "bait": 56,
+    "psy": 56,
+    "tele": 56,
+    "late": 56,
+    "thr1": 56,
+    "ji": 28
+   },
+   "assumed": [
+    "Tele cr.LK: Teleport ends more than 14 dots behind him, in reach of the cr.LK"
+   ],
+   "lacksVsRyu": [
+    "Meaty overhead: none: none of Strider's ground normals is guarded overhead",
+    "Tri-jump j.LK, in front: n/a after a sweep: Strider is free on frame -36 after his cr.HK against Ryu (measured), and this setup's first input is on frame -52",
+    "Tri-jump j.HK, cross-up: n/a after a sweep: Strider is free on frame -36 after his cr.HK against Ryu (measured), and this setup's first input is on frame -52",
+    "Dash, assist, jump over: a cross-up: the explorer only draws it for the 8-way air dashers, and which plain jumps cross up isn't in the data",
+    "Empty tri-jump, cr.LK on landing: n/a after a sweep: Strider is free on frame -36 after his cr.HK against Ryu (measured), and this setup's first input is on frame -52",
+    "Jump-in j.HK: n/a: free on frame -36 after his cr.HK against Ryu (measured), and this setup's first input is on frame -38. After 4 pre-jump frames, Strider's jump (jump_spd_tbl) comes down so that the j.HK's hit box (its bottom 9 dots above his feet) first reaches Ryu's standing top (94 dots) 36 frames into the air: the jump starts on frame -38. That a forward jump from the meaty spacing carries him there is assumed."
+   ],
+   "tallyVsRyu": {
+    "M": 52,
+    "R": 17,
+    "N": 41,
+    "na": 76,
+    "unk": 0
+   },
+   "total": {
+    "M": 3444,
+    "R": 581,
+    "N": 2267,
+    "na": 4136,
+    "unk": 0
+   },
+   "notCovered": [
+    "Formations and Vajra (wall cling) as meaties",
+    "Excalibur in the air (a dive; the push is off 16 frames after its hit): not judged as a dive"
+   ]
+  },
+  {
+   "attacker": "cyclops",
+   "columns": [
+    "cr.LK [low]",
+    "s.HK [mid]",
+    "s.LP [high]",
+    "Throw f4 [thr4]",
+    "Bait [bait]",
+    "Assist [psy]",
+    "j.↓+HK [dive, timing unknown]",
+    "Optic Blast [proj, timing unknown]",
+    "Late f5 [late]",
+    "Throw f1 [thr1]"
+   ],
+   "fitsAgainst": {
+    "meaty": 56,
+    "shk": 55,
+    "slp": 54,
+    "thr4": 56,
+    "bait": 56,
+    "psy": 56,
+    "air2": 53,
+    "proj": 56,
+    "late": 56,
+    "thr1": 56,
+    "ioh2": 5,
+    "air1": 1,
+    "air0": 2
+   },
+   "assumed": [
+    "j.↓+HK: the move falls along the plain jump's arc (its own speed is in the move code); a forward jump from the meaty spacing carries him over the defender's front"
+   ],
+   "lacksVsRyu": [
+    "Meaty overhead: none: none of Cyclops's ground normals is guarded overhead",
+    "Instant overhead: j.MP on the way up: j.MP comes out 4 frames into the jump, its hit box 104 dots up: above Ryu's crouching guard (top 68), or out of reach",
+    "Tri-jump j.LK, in front: n/a after a sweep: Cyclops is free on frame -33 after his cr.HK against Ryu (measured), and this setup's first input is on frame -39",
+    "Tri-jump j.HK, cross-up: n/a after a sweep: Cyclops is free on frame -33 after his cr.HK against Ryu (measured), and this setup's first input is on frame -39",
+    "Dash, assist, jump over: a cross-up: the explorer only draws it for the 8-way air dashers, and which plain jumps cross up isn't in the data",
+    "Empty tri-jump, cr.LK on landing: n/a after a sweep: Cyclops is free on frame -33 after his cr.HK against Ryu (measured), and this setup's first input is on frame -39",
+    "Jump-in j.HK: n/a: free on frame -33 after his cr.HK against Ryu (measured), and this setup's first input is on frame -44. After 4 pre-jump frames, Cyclops's jump (jump_spd_tbl) comes down so that the j.HK's hit box (its bottom 57 dots above his feet) first reaches Ryu's standing top (94 dots) 42 frames into the air: the jump starts on frame -44. That a forward jump from the meaty spacing carries him there is assumed.",
+    "Instant overhead: Jumping ↓ + LK: Jumping ↓ + LK comes out 5 frames into the jump, its hit box 85 dots up: above Ryu's crouching guard (top 68)"
+   ],
+   "tallyVsRyu": {
+    "M": 35,
+    "R": 10,
+    "N": 43,
+    "na": 98,
+    "unk": 22
+   },
+   "total": {
+    "M": 2260,
+    "R": 281,
+    "N": 2475,
+    "na": 5468,
+    "unk": 1166
+   },
+   "notCovered": []
+  },
+  {
+   "attacker": "wolverine",
+   "columns": [
+    "cr.LK [low]",
+    "s.HK [mid]",
+    "s.LP [high]",
+    "Inst. OH [ioh]",
+    "Throw f4 [thr4]",
+    "Bait [bait]",
+    "Assist [psy]",
+    "BS [mid, timing unknown]",
+    "Late f5 [late]",
+    "Throw f1 [thr1]"
+   ],
+   "fitsAgainst": {
+    "meaty": 56,
+    "shk": 55,
+    "slp": 55,
+    "ioh": 40,
+    "thr4": 56,
+    "bait": 56,
+    "psy": 56,
+    "pass": 56,
+    "late": 56,
+    "thr1": 56
+   },
+   "assumed": [
+    "BS: it reaches him on frame 1 from the knockdown's range; on frame 1 it is judged as a meaty mid with its own hit boxes"
+   ],
+   "lacksVsRyu": [
+    "Meaty overhead: none: none of Wolverine's ground normals is guarded overhead",
+    "Tri-jump j.LK, in front: n/a after a sweep: Wolverine is free on frame -26 after his ↘+cr.HP against Ryu (measured), and this setup's first input is on frame -40",
+    "Tri-jump j.HK, cross-up: n/a after a sweep: Wolverine is free on frame -26 after his ↘+cr.HP against Ryu (measured), and this setup's first input is on frame -40",
+    "Dash, assist, jump over: a cross-up: the explorer only draws it for the 8-way air dashers, and which plain jumps cross up isn't in the data",
+    "Empty tri-jump, cr.LK on landing: n/a after a sweep: Wolverine is free on frame -26 after his ↘+cr.HP against Ryu (measured), and this setup's first input is on frame -40",
+    "Jump-in j.HK: n/a: free on frame -26 after his ↘+cr.HP against Ryu (measured), and this setup's first input is on frame -47. After 4 pre-jump frames, Wolverine's jump (jump_spd_tbl) comes down so that the j.HK's hit box (its bottom 48 dots above his feet) first reaches Ryu's standing top (94 dots) 45 frames into the air: the jump starts on frame -47. That a forward jump from the meaty spacing carries him there is assumed."
+   ],
+   "tallyVsRyu": {
+    "M": 50,
+    "R": 12,
+    "N": 37,
+    "na": 76,
+    "unk": 11
+   },
+   "total": {
+    "M": 2930,
+    "R": 375,
+    "N": 2041,
+    "na": 4436,
+    "unk": 616
+   },
+   "notCovered": [
+    "Drill Claw (↓ + HP + LK) as a dive"
+   ]
+  },
+  {
+   "attacker": "psylocke",
+   "columns": [
+    "cr.LK [low]",
+    "s.HK [mid]",
+    "s.LP [high]",
+    "Throw f4 [thr4]",
+    "Bait [bait]",
+    "Psy-Blast [proj, timing unknown]",
+    "Late f5 [late]",
+    "Throw f1 [thr1]"
+   ],
+   "fitsAgainst": {
+    "meaty": 56,
+    "shk": 56,
+    "slp": 56,
+    "thr4": 56,
+    "bait": 56,
+    "proj": 56,
+    "late": 56,
+    "thr1": 56,
+    "ioh": 5,
+    "ji": 4
+   },
+   "assumed": [],
+   "lacksVsRyu": [
+    "Meaty overhead: none: none of Psylocke's ground normals is guarded overhead",
+    "Instant overhead: j.LP on the way up: j.LP comes out 5 frames into the jump, its hit box 87 dots up: above Ryu's crouching guard (top 68)",
+    "Tri-jump j.LK, in front: n/a after a sweep: Psylocke is free on frame -35 after his cr.HK against Ryu (measured), and this setup's first input is on frame -41",
+    "Tri-jump j.HK, cross-up: n/a after a sweep: Psylocke is free on frame -35 after his cr.HK against Ryu (measured), and this setup's first input is on frame -41",
+    "Psylocke α assist alone: Psylocke can't call herself",
+    "Dash, assist, jump over: Psylocke can't call herself",
+    "Empty tri-jump, cr.LK on landing: n/a after a sweep: Psylocke is free on frame -35 after his cr.HK against Ryu (measured), and this setup's first input is on frame -41",
+    "Jump-in j.HK: n/a: free on frame -35 after his cr.HK against Ryu (measured), and this setup's first input is on frame -42. After 4 pre-jump frames, Psylocke's jump (jump_spd_tbl) comes down so that the j.HK's hit box (its bottom 30 dots above his feet) first reaches Ryu's standing top (94 dots) 40 frames into the air: the jump starts on frame -42. That a forward jump from the meaty spacing carries him there is assumed."
+   ],
+   "tallyVsRyu": {
+    "M": 34,
+    "R": 11,
+    "N": 32,
+    "na": 96,
+    "unk": 11
+   },
+   "total": {
+    "M": 2089,
+    "R": 399,
+    "N": 1923,
+    "na": 5286,
+    "unk": 616
+   },
+   "notCovered": [
+    "Ninjutsu (push off while she vanishes)",
+    "Psylocke can't call herself"
+   ]
+  },
+  {
+   "attacker": "iceman",
+   "columns": [
+    "cr.LK [low]",
+    "s.HK [mid, timing unknown]",
+    "s.LP [high]",
+    "Throw f4 [thr4]",
+    "Bait [bait]",
+    "Assist [psy]",
+    "j.↓+HK [dive, timing unknown]",
+    "Ice Beam [proj, timing unknown]",
+    "Late f5 [late]",
+    "Throw f1 [thr1]"
+   ],
+   "fitsAgainst": {
+    "meaty": 56,
+    "shk": 56,
+    "slp": 56,
+    "thr4": 56,
+    "bait": 56,
+    "psy": 56,
+    "air1": 54,
+    "proj": 56,
+    "late": 56,
+    "thr1": 56,
+    "ioh": 16
+   },
+   "assumed": [
+    "j.↓+HK: the move falls along the plain jump's arc (its own speed is in the move code); a forward jump from the meaty spacing carries him over the defender's front"
+   ],
+   "lacksVsRyu": [
+    "Meaty overhead: none: none of Iceman's ground normals is guarded overhead",
+    "Instant overhead: j.LK on the way up: j.LK comes out 5 frames into the jump, its hit box 71 dots up: above Ryu's crouching guard (top 68)",
+    "Tri-jump j.LK, in front: n/a after a sweep: Iceman is free on frame -26 after his cr.HP against Ryu (measured), and this setup's first input is on frame -44",
+    "Tri-jump j.HK, cross-up: n/a after a sweep: Iceman is free on frame -26 after his cr.HP against Ryu (measured), and this setup's first input is on frame -44",
+    "Dash, assist, jump over: a cross-up: the explorer only draws it for the 8-way air dashers, and which plain jumps cross up isn't in the data",
+    "Empty tri-jump, cr.LK on landing: n/a after a sweep: Iceman is free on frame -26 after his cr.HP against Ryu (measured), and this setup's first input is on frame -44",
+    "Jump-in j.HK: n/a: free on frame -26 after his cr.HP against Ryu (measured), and this setup's first input is on frame -43. After 4 pre-jump frames, Iceman's jump (jump_spd_tbl) comes down so that the j.HK's hit box (its bottom 45 dots above his feet) first reaches Ryu's standing top (94 dots) 41 frames into the air: the jump starts on frame -43. That a forward jump from the meaty spacing carries him there is assumed."
+   ],
+   "tallyVsRyu": {
+    "M": 29,
+    "R": 7,
+    "N": 41,
+    "na": 87,
+    "unk": 33
+   },
+   "total": {
+    "M": 1975,
+    "R": 208,
+    "N": 2305,
+    "na": 4732,
+    "unk": 1826
+   },
+   "notCovered": [
+    "Ice Avalanche"
+   ]
+  },
+  {
+   "attacker": "rogue",
+   "columns": [
+    "cr.LK [low]",
+    "s.HK [mid]",
+    "s.LP [high]",
+    "Throw f4 [thr4]",
+    "Bait [bait]",
+    "Late f5 [late]",
+    "Throw f1 [thr1]"
+   ],
+   "fitsAgainst": {
+    "meaty": 56,
+    "shk": 55,
+    "slp": 54,
+    "thr4": 56,
+    "bait": 56,
+    "late": 56,
+    "thr1": 56,
+    "ioh": 12
+   },
+   "assumed": [],
+   "lacksVsRyu": [
+    "Meaty overhead: none: none of Rogue's ground normals is guarded overhead",
+    "Instant overhead: j.MP on the way up: j.MP comes out 3 frames into the jump, its hit box 75 dots up: above Ryu's crouching guard (top 68)",
+    "Tri-jump j.LK, in front: n/a after a sweep: Rogue is free on frame -21 after his cr.HK against Ryu (measured), and this setup's first input is on frame -32",
+    "Tri-jump j.HK, cross-up: n/a after a sweep: Rogue is free on frame -21 after his cr.HK against Ryu (measured), and this setup's first input is on frame -32",
+    "Psylocke α assist alone: n/a after a sweep: Rogue is free on frame -21 after his cr.HK against Ryu (measured), and this setup's first input is on frame -26",
+    "Dash, assist, jump over: n/a after a sweep: Rogue is free on frame -21 after his cr.HK against Ryu (measured), and this setup's first input is on frame -26",
+    "Empty tri-jump, cr.LK on landing: n/a after a sweep: Rogue is free on frame -21 after his cr.HK against Ryu (measured), and this setup's first input is on frame -32",
+    "Jump-in j.HK: n/a: free on frame -21 after his cr.HK against Ryu (measured), and this setup's first input is on frame -46. After 4 pre-jump frames, Rogue's jump (jump_spd_tbl) comes down so that the j.HK's hit box (its bottom 49 dots above his feet) first reaches Ryu's standing top (94 dots) 44 frames into the air: the jump starts on frame -46. That a forward jump from the meaty spacing carries him there is assumed.",
+    "Forward air dash, j.HK: the dash is about 89 dots up 10 frames into the jump: the j.HK's hit box bottom (138) stays above Ryu's standing top (94)"
+   ],
+   "tallyVsRyu": {
+    "M": 31,
+    "R": 15,
+    "N": 31,
+    "na": 106,
+    "unk": 0
+   },
+   "total": {
+    "M": 1850,
+    "R": 609,
+    "N": 1820,
+    "na": 5846,
+    "unk": 132
+   },
+   "notCovered": [
+    "Screw Piledriver: only after stealing Zangief's power"
+   ]
+  },
+  {
+   "attacker": "captain_america",
+   "columns": [
+    "cr.LK [low]",
+    "s.HK [mid]",
+    "s.LP [high]",
+    "Inst. OH [ioh]",
+    "Throw f4 [thr4]",
+    "Bait [bait]",
+    "Assist [psy]",
+    "j.↓+HK [dive, timing unknown]",
+    "Shield Slash [proj, timing unknown]",
+    "Late f5 [late]",
+    "Throw f1 [thr1]"
+   ],
+   "fitsAgainst": {
+    "meaty": 56,
+    "shk": 55,
+    "slp": 54,
+    "ioh": 39,
+    "thr4": 56,
+    "bait": 56,
+    "psy": 56,
+    "air0": 56,
+    "proj": 56,
+    "late": 56,
+    "thr1": 56
+   },
+   "assumed": [
+    "j.↓+HK: the move falls along the plain jump's arc (its own speed is in the move code); a forward jump from the meaty spacing carries him over the defender's front"
+   ],
+   "lacksVsRyu": [
+    "Meaty overhead: none: none of Captain America's ground normals is guarded overhead",
+    "Tri-jump j.LK, in front: n/a after a sweep: Captain America is free on frame -27 after his cr.HK against Ryu (measured), and this setup's first input is on frame -47",
+    "Tri-jump j.HK, cross-up: n/a after a sweep: Captain America is free on frame -27 after his cr.HK against Ryu (measured), and this setup's first input is on frame -47",
+    "Dash, assist, jump over: a cross-up: the explorer only draws it for the 8-way air dashers, and which plain jumps cross up isn't in the data",
+    "Empty tri-jump, cr.LK on landing: n/a after a sweep: Captain America is free on frame -27 after his cr.HK against Ryu (measured), and this setup's first input is on frame -47",
+    "Jump-in j.HK: n/a: free on frame -27 after his cr.HK against Ryu (measured), and this setup's first input is on frame -46. After 4 pre-jump frames, Captain America's jump (jump_spd_tbl) comes down so that the j.HK's hit box (its bottom 73 dots above his feet) first reaches Ryu's standing top (94 dots) 44 frames into the air: the jump starts on frame -46. That a forward jump from the meaty spacing carries him there is assumed.",
+    "Cartwheel through him, cr.LK: n/a: free on frame -27 after his cr.HK against Ryu (measured), and this setup's first input is on frame -35. Cartwheel lasts 31 frames (its animation), then the cr.LK needs 6: the input is on frame -35. The push is off while it moves (push_ng_timer, the move code), so it can end behind him."
+   ],
+   "tallyVsRyu": {
+    "M": 44,
+    "R": 19,
+    "N": 36,
+    "na": 88,
+    "unk": 22
+   },
+   "total": {
+    "M": 2629,
+    "R": 701,
+    "N": 2049,
+    "na": 5128,
+    "unk": 1177
+   },
+   "notCovered": []
+  },
+  {
+   "attacker": "spider_man",
+   "columns": [
+    "cr.LK [low]",
+    "s.HK [mid]",
+    "s.LP [high]",
+    "Throw f4 [thr4]",
+    "Bait [bait]",
+    "Assist [psy]",
+    "AD j.HK [adj, timing assumed]",
+    "Web Ball [proj, timing unknown]",
+    "Late f5 [late]",
+    "Throw f1 [thr1]"
+   ],
+   "fitsAgainst": {
+    "meaty": 56,
+    "shk": 56,
+    "slp": 56,
+    "thr4": 56,
+    "bait": 56,
+    "psy": 56,
+    "adj": 47,
+    "proj": 56,
+    "late": 56,
+    "thr1": 56,
+    "ioh": 37,
+    "ji": 6
+   },
+   "assumed": [
+    "AD j.HK: the air dash comes out 10 frames into the jump (measured for Magneto's and Storm's super jumps only); the air normal can be pressed the frame after the dash; the dash keeps his height"
+   ],
+   "lacksVsRyu": [
+    "Meaty overhead: none: none of Spider-Man's ground normals is guarded overhead",
+    "Instant overhead: j.LP on the way up: j.LP comes out 3 frames into the jump, its hit box 57 dots up: above Ryu's crouching guard (top 68)",
+    "Tri-jump j.LK, in front: n/a after a sweep: Spider-Man is free on frame -28 after his cr.HK against Ryu (measured), and this setup's first input is on frame -34",
+    "Tri-jump j.HK, cross-up: n/a after a sweep: Spider-Man is free on frame -28 after his cr.HK against Ryu (measured), and this setup's first input is on frame -34",
+    "Dash, assist, jump over: a cross-up: the explorer only draws it for the 8-way air dashers, and which plain jumps cross up isn't in the data",
+    "Empty tri-jump, cr.LK on landing: n/a after a sweep: Spider-Man is free on frame -28 after his cr.HK against Ryu (measured), and this setup's first input is on frame -34",
+    "Jump-in j.HK: n/a: free on frame -28 after his cr.HK against Ryu (measured), and this setup's first input is on frame -37. After 4 pre-jump frames, Spider-Man's jump (jump_spd_tbl) comes down so that the j.HK's hit box (its bottom 11 dots above his feet) first reaches Ryu's standing top (94 dots) 35 frames into the air: the jump starts on frame -37. That a forward jump from the meaty spacing carries him there is assumed.",
+    "Web Throw on frame 1: n/a: free on frame -28 after his cr.HK against Ryu (measured), and this setup's first input is on frame -31. Its catch is checked as its 32-frame start animation ends, on its 33th frame (inferred: the data has no box for it; the move code's catch state follows the start), so it is pressed on frame -31; Spider-Man first has to walk from the meaty spacing into its reach, about 3 frames after the meaty's start (-5, measured): frame -31."
+   ],
+   "tallyVsRyu": {
+    "M": 49,
+    "R": 16,
+    "N": 34,
+    "na": 98,
+    "unk": 11
+   },
+   "total": {
+    "M": 3324,
+    "R": 557,
+    "N": 2037,
+    "na": 5148,
+    "unk": 616
+   },
+   "notCovered": [
+    "Web Swing (push off)",
+    "the wall crawl"
+   ]
+  },
+  {
+   "attacker": "hulk",
+   "columns": [
+    "cr.LK [low]",
+    "s.HK [mid]",
+    "s.LP [high]",
+    "Inst. OH [ioh]",
+    "Throw f4 [thr4]",
+    "Bait [bait]",
+    "Assist [psy]",
+    "J j.HK [ji]",
+    "Gamma Slam [proj, timing unknown]",
+    "Late f5 [late]",
+    "Throw f1 [thr1]"
+   ],
+   "fitsAgainst": {
+    "meaty": 56,
+    "shk": 55,
+    "slp": 55,
+    "ioh": 44,
+    "thr4": 56,
+    "bait": 56,
+    "psy": 56,
+    "ji": 56,
+    "proj": 56,
+    "late": 56,
+    "thr1": 56
+   },
+   "assumed": [
+    "J j.HK: a forward jump from the meaty spacing carries him over the defender's front at that height"
+   ],
+   "lacksVsRyu": [
+    "Meaty overhead: none: none of Hulk's ground normals is guarded overhead",
+    "Tri-jump j.LK, in front: n/a after a sweep: Hulk is free on frame -41 after his sweep against Ryu (measured), and this setup's first input is on frame -66",
+    "Tri-jump j.HK, cross-up: n/a after a sweep: Hulk is free on frame -41 after his sweep against Ryu (measured), and this setup's first input is on frame -66",
+    "Dash, assist, jump over: a cross-up: the explorer only draws it for the 8-way air dashers, and which plain jumps cross up isn't in the data",
+    "Empty tri-jump, cr.LK on landing: n/a after a sweep: Hulk is free on frame -41 after his sweep against Ryu (measured), and this setup's first input is on frame -66"
+   ],
+   "tallyVsRyu": {
+    "M": 68,
+    "R": 16,
+    "N": 36,
+    "na": 55,
+    "unk": 12
+   },
+   "total": {
+    "M": 3935,
+    "R": 561,
+    "N": 2056,
+    "na": 3234,
+    "unk": 672
+   },
+   "notCovered": []
+  },
+  {
+   "attacker": "venom",
+   "columns": [
+    "cr.LK [low]",
+    "s.HK [mid]",
+    "s.LP [high]",
+    "Throw f4 [thr4]",
+    "Bait [bait]",
+    "Assist [psy]",
+    "VF [mid, timing unknown]",
+    "WT [grab]",
+    "Late f5 [late]",
+    "Throw f1 [thr1]"
+   ],
+   "fitsAgainst": {
+    "meaty": 56,
+    "shk": 55,
+    "slp": 56,
+    "thr4": 56,
+    "bait": 56,
+    "psy": 56,
+    "pass": 56,
+    "grab0": 56,
+    "late": 56,
+    "thr1": 56,
+    "ioh": 16,
+    "adj": 5,
+    "ji": 2
+   },
+   "assumed": [
+    "VF: it reaches him on frame 1 from the knockdown's range; on frame 1 it is judged as a meaty mid with its own hit boxes",
+    "WT: the catch on the frame after its 34-frame start animation (no catch box in the data); about 3 frames of walk from the meaty spacing into its reach"
+   ],
+   "lacksVsRyu": [
+    "Meaty overhead: none: none of Venom's ground normals is guarded overhead",
+    "Instant overhead: j.LK on the way up: j.LK comes out 4 frames into the jump, its hit box 72 dots up: above Ryu's crouching guard (top 68)",
+    "Tri-jump j.LK, in front: n/a after a sweep: Venom is free on frame -33 after his cr.HK against Ryu (measured), and this setup's first input is on frame -36",
+    "Tri-jump j.HK, cross-up: n/a after a sweep: Venom is free on frame -33 after his cr.HK against Ryu (measured), and this setup's first input is on frame -36",
+    "Dash, assist, jump over: a cross-up: the explorer only draws it for the 8-way air dashers, and which plain jumps cross up isn't in the data",
+    "Empty tri-jump, cr.LK on landing: n/a after a sweep: Venom is free on frame -33 after his cr.HK against Ryu (measured), and this setup's first input is on frame -36",
+    "Jump-in j.HK: n/a: free on frame -33 after his cr.HK against Ryu (measured), and this setup's first input is on frame -43. After 4 pre-jump frames, Venom's jump (jump_spd_tbl) comes down so that the j.HK's hit box (its bottom 49 dots above his feet) first reaches Ryu's standing top (94 dots) 41 frames into the air: the jump starts on frame -43. That a forward jump from the meaty spacing carries him there is assumed.",
+    "Forward air dash, j.HK: the dash is about 76 dots up 10 frames into the jump: the j.HK's hit box bottom (125) stays above Ryu's standing top (94)"
+   ],
+   "tallyVsRyu": {
+    "M": 50,
+    "R": 15,
+    "N": 34,
+    "na": 98,
+    "unk": 11
+   },
+   "total": {
+    "M": 3167,
+    "R": 621,
+    "N": 1998,
+    "na": 5268,
+    "unk": 616
+   },
+   "notCovered": []
+  },
+  {
+   "attacker": "doom",
+   "columns": [
+    "cr.LK [low]",
+    "s.HK [mid]",
+    "s.LP [high]",
+    "TJ front [tjf]",
+    "Throw f4 [thr4]",
+    "Bait [bait]",
+    "Assist [psy]",
+    "Dash+A [dashpsy]",
+    "Fly j.HK [flyhi, timing assumed]",
+    "Plasma Beam [proj, timing unknown]",
+    "Late f5 [late]",
+    "Late low [tje, timing unknown]",
+    "Throw f1 [thr1]"
+   ],
+   "fitsAgainst": {
+    "meaty": 56,
+    "shk": 56,
+    "slp": 54,
+    "tjf": 56,
+    "thr4": 56,
+    "bait": 56,
+    "psy": 56,
+    "dashpsy": 56,
+    "flyhi": 56,
+    "proj": 56,
+    "late": 56,
+    "tje": 56,
+    "thr1": 56,
+    "ji": 7,
+    "ioh": 11
+   },
+   "assumed": [
+    "Fly j.HK: the take-off cut by a button on its 9th frame (measured on Sentinel only); the air normal 3 frames after the cut (measured on Sentinel only); no drift needed: the j.HK reaches from the knockdown's distance (measured on Sentinel only)"
+   ],
+   "lacksVsRyu": [
+    "Meaty overhead: none: none of Doom's ground normals is guarded overhead",
+    "Instant overhead: j.MP on the way up: j.MP comes out 9 frames into the jump, its hit box 76 dots up: above Ryu's crouching guard (top 68)",
+    "Tri-jump j.HK, cross-up: Doom's forward air dash barely moves him: from 50 dots he was still 43-53 units in front on frame 0, so no spacing the push boxes allow ends behind Ryu (measured)",
+    "Jump-in j.HK: n/a: free on frame -31 after his cr.HK against Ryu (measured), and this setup's first input is on frame -36. After 4 pre-jump frames, Doom's jump (jump_spd_tbl) comes down so that the j.HK's hit box (its bottom 41 dots above his feet) first reaches Ryu's standing top (94 dots) 34 frames into the air: the jump starts on frame -36. That a forward jump from the meaty spacing carries him there is assumed.",
+    "Flight, unfly, cr.LK: n/a: free on frame -31 after his cr.HK against Ryu (measured), and this setup's first input is on frame -33. Flight (15 frames), then the flight command again drops him (fly flag off) and he falls about 10 frames before the cr.LK (5): 15 frames from the take-off's end to the low's first frame, measured with Sentinel (flight on -20, his cr.LK lands about 19, a late low). The input is on frame -33; the fall from Doom's own flight height is assumed the same."
+   ],
+   "tallyVsRyu": {
+    "M": 63,
+    "R": 19,
+    "N": 39,
+    "na": 68,
+    "unk": 22
+   },
+   "total": {
+    "M": 3901,
+    "R": 657,
+    "N": 2273,
+    "na": 3648,
+    "unk": 1353
+   },
+   "notCovered": []
+  },
+  {
+   "attacker": "tron",
+   "columns": [
+    "cr.LK [low]",
+    "s.HK [mid]",
+    "s.LP [high]",
+    "Inst. OH [ioh]",
+    "Throw f4 [thr4]",
+    "Bait [bait]",
+    "Assist [psy]",
+    "J j.HK [ji]",
+    "AD j.HK [adj, timing assumed]",
+    "Late f5 [late]",
+    "Throw f1 [thr1]"
+   ],
+   "fitsAgainst": {
+    "meaty": 56,
+    "shk": 56,
+    "slp": 56,
+    "ioh": 54,
+    "thr4": 56,
+    "bait": 56,
+    "psy": 56,
+    "ji": 50,
+    "adj": 54,
+    "late": 56,
+    "thr1": 56
+   },
+   "assumed": [
+    "J j.HK: a forward jump from the meaty spacing carries him over the defender's front at that height",
+    "AD j.HK: the air dash comes out 10 frames into the jump (measured for Magneto's and Storm's super jumps only); the air normal can be pressed the frame after the dash; the dash keeps his height"
+   ],
+   "lacksVsRyu": [
+    "Meaty overhead: none: none of Tron's ground normals is guarded overhead",
+    "Tri-jump j.LK, in front: n/a after a sweep: Tron is free on frame -36 after his cr.HK against Ryu (measured), and this setup's first input is on frame -48",
+    "Tri-jump j.HK, cross-up: n/a after a sweep: Tron is free on frame -36 after his cr.HK against Ryu (measured), and this setup's first input is on frame -48",
+    "Dash, assist, jump over: a cross-up: the explorer only draws it for the 8-way air dashers, and which plain jumps cross up isn't in the data",
+    "Empty tri-jump, cr.LK on landing: n/a after a sweep: Tron is free on frame -36 after his cr.HK against Ryu (measured), and this setup's first input is on frame -48"
+   ],
+   "tallyVsRyu": {
+    "M": 76,
+    "R": 16,
+    "N": 29,
+    "na": 66,
+    "unk": 0
+   },
+   "total": {
+    "M": 4279,
+    "R": 543,
+    "N": 1844,
+    "na": 3796,
+    "unk": 0
+   },
+   "notCovered": [
+    "Beacon Bomb, Bonne Strike"
+   ]
+  },
+  {
+   "attacker": "jill",
+   "columns": [
+    "cr.LK [low]",
+    "s.HK [mid]",
+    "s.LP [high]",
+    "Throw f4 [thr4]",
+    "Bait [bait]",
+    "Assist [psy]",
+    "Grenade Launcher [proj, timing unknown]",
+    "Late f5 [late]",
+    "Throw f1 [thr1]"
+   ],
+   "fitsAgainst": {
+    "meaty": 56,
+    "shk": 55,
+    "slp": 55,
+    "thr4": 56,
+    "bait": 56,
+    "psy": 56,
+    "proj": 56,
+    "late": 56,
+    "thr1": 56,
+    "ji": 7,
+    "ioh": 5
+   },
+   "assumed": [],
+   "lacksVsRyu": [
+    "Meaty overhead: none: none of Jill's ground normals is guarded overhead",
+    "Instant overhead: j.LK on the way up: j.LK comes out 6 frames into the jump, its hit box 86 dots up: above Ryu's crouching guard (top 68)",
+    "Tri-jump j.LK, in front: n/a after a sweep: Jill is free on frame -37 after his cr.HK against Ryu (measured), and this setup's first input is on frame -41",
+    "Tri-jump j.HK, cross-up: n/a after a sweep: Jill is free on frame -37 after his cr.HK against Ryu (measured), and this setup's first input is on frame -41",
+    "Dash, assist, jump over: a cross-up: the explorer only draws it for the 8-way air dashers, and which plain jumps cross up isn't in the data",
+    "Empty tri-jump, cr.LK on landing: n/a after a sweep: Jill is free on frame -37 after his cr.HK against Ryu (measured), and this setup's first input is on frame -41",
+    "Jump-in j.HK: n/a: free on frame -37 after his cr.HK against Ryu (measured), and this setup's first input is on frame -42. After 4 pre-jump frames, Jill's jump (jump_spd_tbl) comes down so that the j.HK's hit box (its bottom 38 dots above his feet) first reaches Ryu's standing top (94 dots) 40 frames into the air: the jump starts on frame -42. That a forward jump from the meaty spacing carries him there is assumed."
+   ],
+   "tallyVsRyu": {
+    "M": 41,
+    "R": 13,
+    "N": 34,
+    "na": 86,
+    "unk": 11
+   },
+   "total": {
+    "M": 2618,
+    "R": 544,
+    "N": 1876,
+    "na": 4716,
+    "unk": 616
+   },
+   "notCovered": [
+    "Return Fire"
+   ]
+  },
+  {
+   "attacker": "hayato",
+   "columns": [
+    "cr.LK [low]",
+    "s.HK [mid]",
+    "s.LP [high]",
+    "Throw f4 [thr4]",
+    "Bait [bait]",
+    "Assist [psy]",
+    "j.↓+HK [dive, timing assumed]",
+    "Late f5 [late]",
+    "Throw f1 [thr1]"
+   ],
+   "fitsAgainst": {
+    "meaty": 56,
+    "shk": 56,
+    "slp": 55,
+    "thr4": 56,
+    "bait": 56,
+    "psy": 56,
+    "air0": 56,
+    "late": 56,
+    "thr1": 56,
+    "ioh": 4,
+    "ji": 6
+   },
+   "assumed": [
+    "j.↓+HK: the move falls along the plain jump's arc (its own speed is in the move code); a forward jump from the meaty spacing carries him over the defender's front"
+   ],
+   "lacksVsRyu": [
+    "Meaty overhead: none: none of Hayato's ground normals is guarded overhead",
+    "Instant overhead: j.LK on the way up: j.LK comes out 5 frames into the jump, its hit box 89 dots up: above Ryu's crouching guard (top 68)",
+    "Tri-jump j.LK, in front: n/a after a sweep: Hayato is free on frame -35 after his cr.HK against Ryu (measured), and this setup's first input is on frame -97",
+    "Tri-jump j.HK, cross-up: n/a after a sweep: Hayato is free on frame -35 after his cr.HK against Ryu (measured), and this setup's first input is on frame -97",
+    "Dash, assist, jump over: a cross-up: the explorer only draws it for the 8-way air dashers, and which plain jumps cross up isn't in the data",
+    "Empty tri-jump, cr.LK on landing: n/a after a sweep: Hayato is free on frame -35 after his cr.HK against Ryu (measured), and this setup's first input is on frame -97",
+    "Jump-in j.HK: n/a: free on frame -35 after his cr.HK against Ryu (measured), and this setup's first input is on frame -41. After 4 pre-jump frames, Hayato's jump (jump_spd_tbl) comes down so that the j.HK's hit box (its bottom 33 dots above his feet) first reaches Ryu's standing top (94 dots) 39 frames into the air: the jump starts on frame -41. That a forward jump from the meaty spacing carries him there is assumed."
+   ],
+   "tallyVsRyu": {
+    "M": 48,
+    "R": 16,
+    "N": 35,
+    "na": 86,
+    "unk": 0
+   },
+   "total": {
+    "M": 2894,
+    "R": 629,
+    "N": 1966,
+    "na": 4726,
+    "unk": 154
+   },
+   "notCovered": []
+  },
+  {
+   "attacker": "ruby_heart",
+   "columns": [
+    "cr.LK [low]",
+    "s.HK [mid]",
+    "s.LP [high]",
+    "Throw f4 [thr4]",
+    "Bait [bait]",
+    "Assist [psy]",
+    "Rafale Cannon [proj, timing unknown]",
+    "Late f5 [late]",
+    "Throw f1 [thr1]"
+   ],
+   "fitsAgainst": {
+    "meaty": 56,
+    "shk": 56,
+    "slp": 54,
+    "thr4": 56,
+    "bait": 56,
+    "psy": 56,
+    "proj": 56,
+    "late": 56,
+    "thr1": 56,
+    "ioh": 3,
+    "ji": 2
+   },
+   "assumed": [],
+   "lacksVsRyu": [
+    "Meaty overhead: none: none of Ruby Heart's ground normals is guarded overhead",
+    "Instant overhead: j.LK on the way up: j.LK comes out 6 frames into the jump, its hit box 94 dots up: above Ryu's crouching guard (top 68)",
+    "Tri-jump j.LK, in front: n/a after a sweep: Ruby Heart is free on frame -30 after his cr.HK against Ryu (measured), and this setup's first input is on frame -38",
+    "Tri-jump j.HK, cross-up: n/a after a sweep: Ruby Heart is free on frame -30 after his cr.HK against Ryu (measured), and this setup's first input is on frame -38",
+    "Dash, assist, jump over: a cross-up: the explorer only draws it for the 8-way air dashers, and which plain jumps cross up isn't in the data",
+    "Empty tri-jump, cr.LK on landing: n/a after a sweep: Ruby Heart is free on frame -30 after his cr.HK against Ryu (measured), and this setup's first input is on frame -38",
+    "Jump-in j.HK: n/a: free on frame -30 after his cr.HK against Ryu (measured), and this setup's first input is on frame -40. After 4 pre-jump frames, Ruby Heart's jump (jump_spd_tbl) comes down so that the j.HK's hit box (its bottom 25 dots above his feet) first reaches Ryu's standing top (94 dots) 38 frames into the air: the jump starts on frame -40. That a forward jump from the meaty spacing carries him there is assumed."
+   ],
+   "tallyVsRyu": {
+    "M": 39,
+    "R": 15,
+    "N": 34,
+    "na": 86,
+    "unk": 11
+   },
+   "total": {
+    "M": 2456,
+    "R": 569,
+    "N": 1936,
+    "na": 4786,
+    "unk": 616
+   },
+   "notCovered": [
+    "Schwarzaile (push off)"
+   ]
+  },
+  {
+   "attacker": "sonson",
+   "columns": [
+    "cr.LK [low]",
+    "s.HK [mid]",
+    "s.LP [high]",
+    "Throw f4 [thr4]",
+    "Bait [bait]",
+    "Assist [psy]",
+    "AD j.HK [adj, timing assumed]",
+    "Late f5 [late]",
+    "Throw f1 [thr1]"
+   ],
+   "fitsAgainst": {
+    "meaty": 56,
+    "shk": 56,
+    "slp": 56,
+    "thr4": 56,
+    "bait": 56,
+    "psy": 56,
+    "adj": 47,
+    "late": 56,
+    "thr1": 56,
+    "ji": 15,
+    "ioh": 8
+   },
+   "assumed": [
+    "AD j.HK: the air dash comes out 10 frames into the jump (measured for Magneto's and Storm's super jumps only); the air normal can be pressed the frame after the dash; the dash keeps his height"
+   ],
+   "lacksVsRyu": [
+    "Meaty overhead: none: none of SonSon's ground normals is guarded overhead",
+    "Instant overhead: j.LP on the way up: j.LP comes out 5 frames into the jump, its hit box 78 dots up: above Ryu's crouching guard (top 68)",
+    "Tri-jump j.LK, in front: n/a after a sweep: SonSon is free on frame -33 after his cr.HP against Ryu (measured), and this setup's first input is on frame -66",
+    "Tri-jump j.HK, cross-up: n/a after a sweep: SonSon is free on frame -33 after his cr.HP against Ryu (measured), and this setup's first input is on frame -66",
+    "Dash, assist, jump over: a cross-up: the explorer only draws it for the 8-way air dashers, and which plain jumps cross up isn't in the data",
+    "Empty tri-jump, cr.LK on landing: n/a after a sweep: SonSon is free on frame -33 after his cr.HP against Ryu (measured), and this setup's first input is on frame -66",
+    "Jump-in j.HK: n/a: free on frame -33 after his cr.HP against Ryu (measured), and this setup's first input is on frame -37. After 4 pre-jump frames, SonSon's jump (jump_spd_tbl) comes down so that the j.HK's hit box (its bottom 12 dots above his feet) first reaches Ryu's standing top (94 dots) 35 frames into the air: the jump starts on frame -37. That a forward jump from the meaty spacing carries him there is assumed.",
+    "Hofuku Zenshin through him, cr.LK: n/a: free on frame -33 after his cr.HP against Ryu (measured), and this setup's first input is on frame -53. Hofuku Zenshin lasts 51 frames (its animation), then the cr.LK needs 4: the input is on frame -53. The push is off while it moves (push_ng_timer, the move code), so it can end behind him."
+   ],
+   "tallyVsRyu": {
+    "M": 48,
+    "R": 16,
+    "N": 35,
+    "na": 97,
+    "unk": 0
+   },
+   "total": {
+    "M": 3139,
+    "R": 594,
+    "N": 1965,
+    "na": 5292,
+    "unk": 0
+   },
+   "notCovered": [
+    "Wall Walk (push off)"
+   ]
+  },
+  {
+   "attacker": "amingo",
+   "columns": [
+    "cr.LK [low]",
+    "s.HK [mid]",
+    "s.LP [high]",
+    "Inst. OH [ioh]",
+    "Throw f4 [thr4]",
+    "Bait [bait]",
+    "Assist [psy]",
+    "J j.HK [ji]",
+    "COTG [grab]",
+    "Late f5 [late]",
+    "Throw f1 [thr1]"
+   ],
+   "fitsAgainst": {
+    "meaty": 56,
+    "shk": 56,
+    "slp": 55,
+    "ioh": 54,
+    "thr4": 56,
+    "bait": 56,
+    "psy": 56,
+    "ji": 48,
+    "grab0": 56,
+    "late": 56,
+    "thr1": 56
+   },
+   "assumed": [
+    "J j.HK: a forward jump from the meaty spacing carries him over the defender's front at that height",
+    "COTG: the catch on the frame after its 36-frame start animation (no catch box in the data); about 3 frames of walk from the meaty spacing into its reach"
+   ],
+   "lacksVsRyu": [
+    "Meaty overhead: none: none of Amingo's ground normals is guarded overhead",
+    "Tri-jump j.LK, in front: a tri-jump is a super jump with an air dash down-forward: Amingo has no air dash",
+    "Tri-jump j.HK, cross-up: a tri-jump is a super jump with an air dash down-forward: Amingo has no air dash",
+    "Dash, assist, jump over: a cross-up: the explorer only draws it for the 8-way air dashers, and which plain jumps cross up isn't in the data",
+    "Empty tri-jump, cr.LK on landing: a tri-jump is a super jump with an air dash down-forward: Amingo has no air dash"
+   ],
+   "tallyVsRyu": {
+    "M": 68,
+    "R": 17,
+    "N": 36,
+    "na": 66,
+    "unk": 0
+   },
+   "total": {
+    "M": 3987,
+    "R": 612,
+    "N": 2056,
+    "na": 3806,
+    "unk": 0
+   },
+   "notCovered": [
+    "Rule of the Plants; Shout of the Wind and Joy of Green (push off)"
+   ]
+  },
+  {
+   "attacker": "marrow",
+   "columns": [
+    "cr.LK [low]",
+    "s.HK [mid]",
+    "s.LP [high]",
+    "Throw f4 [thr4]",
+    "Bait [bait]",
+    "Assist [psy]",
+    "Bone-merang [proj, timing unknown]",
+    "Late f5 [late]",
+    "Throw f1 [thr1]"
+   ],
+   "fitsAgainst": {
+    "meaty": 56,
+    "shk": 55,
+    "slp": 55,
+    "thr4": 56,
+    "bait": 56,
+    "psy": 56,
+    "proj": 56,
+    "late": 56,
+    "thr1": 56,
+    "ji": 20,
+    "ioh": 3
+   },
+   "assumed": [],
+   "lacksVsRyu": [
+    "Meaty overhead: none: none of Marrow's ground normals is guarded overhead",
+    "Instant overhead: j.HP on the way up: j.HP comes out 9 frames into the jump, its hit box 93 dots up: above Ryu's crouching guard (top 68)",
+    "Tri-jump j.LK, in front: n/a after a sweep: Marrow is free on frame -39 after his cr.HK against Ryu (measured), and this setup's first input is on frame -44",
+    "Tri-jump j.HK, cross-up: n/a after a sweep: Marrow is free on frame -39 after his cr.HK against Ryu (measured), and this setup's first input is on frame -44",
+    "Dash, assist, jump over: a cross-up: the explorer only draws it for the 8-way air dashers, and which plain jumps cross up isn't in the data",
+    "Empty tri-jump, cr.LK on landing: n/a after a sweep: Marrow is free on frame -39 after his cr.HK against Ryu (measured), and this setup's first input is on frame -44",
+    "Jump-in j.HK: n/a: free on frame -39 after his cr.HK against Ryu (measured), and this setup's first input is on frame -42. After 4 pre-jump frames, Marrow's jump (jump_spd_tbl) comes down so that the j.HK's hit box (its bottom 37 dots above his feet) first reaches Ryu's standing top (94 dots) 40 frames into the air: the jump starts on frame -42. That a forward jump from the meaty spacing carries him there is assumed."
+   ],
+   "tallyVsRyu": {
+    "M": 38,
+    "R": 15,
+    "N": 35,
+    "na": 86,
+    "unk": 11
+   },
+   "total": {
+    "M": 2637,
+    "R": 575,
+    "N": 1947,
+    "na": 4606,
+    "unk": 616
+   },
+   "notCovered": []
+  },
+  {
+   "attacker": "cable",
+   "columns": [
+    "cr.LK [low]",
+    "s.HK [mid]",
+    "s.LP [high]",
+    "Throw f4 [thr4]",
+    "Bait [bait]",
+    "Assist [psy]",
+    "Viper Beam [proj, timing unknown]",
+    "Late f5 [late]",
+    "Throw f1 [thr1]"
+   ],
+   "fitsAgainst": {
+    "meaty": 56,
+    "shk": 56,
+    "slp": 54,
+    "thr4": 56,
+    "bait": 56,
+    "psy": 56,
+    "proj": 56,
+    "late": 56,
+    "thr1": 56,
+    "ji": 32,
+    "ioh": 3
+   },
+   "assumed": [],
+   "lacksVsRyu": [
+    "Meaty overhead: none: none of Cable's ground normals is guarded overhead",
+    "Instant overhead: j.LP on the way up: j.LP comes out 4 frames into the jump, its hit box 100 dots up: above Ryu's crouching guard (top 68), or out of reach",
+    "Tri-jump j.LK, in front: a tri-jump is a super jump with an air dash down-forward: Cable has no air dash",
+    "Tri-jump j.HK, cross-up: a tri-jump is a super jump with an air dash down-forward: Cable has no air dash",
+    "Dash, assist, jump over: a cross-up: the explorer only draws it for the 8-way air dashers, and which plain jumps cross up isn't in the data",
+    "Empty tri-jump, cr.LK on landing: a tri-jump is a super jump with an air dash down-forward: Cable has no air dash",
+    "Jump-in j.HK: n/a: free on frame -37 after his cr.HK against Ryu (measured), and this setup's first input is on frame -39. After 4 pre-jump frames, Cable's jump (jump_spd_tbl) comes down so that the j.HK's hit box (its bottom 19 dots above his feet) first reaches Ryu's standing top (94 dots) 37 frames into the air: the jump starts on frame -39. That a forward jump from the meaty spacing carries him there is assumed."
+   ],
+   "tallyVsRyu": {
+    "M": 39,
+    "R": 15,
+    "N": 34,
+    "na": 86,
+    "unk": 11
+   },
+   "total": {
+    "M": 2795,
+    "R": 551,
+    "N": 1945,
+    "na": 4486,
+    "unk": 616
+   },
+   "notCovered": []
+  },
+  {
+   "attacker": "chun_li",
+   "columns": [
+    "cr.LK [low]",
+    "s.HK [mid]",
+    "s.LP [high]",
+    "↙+cr.HK [ovh]",
+    "Throw f4 [thr4]",
+    "Bait [bait]",
+    "Assist [psy]",
+    "Inst. j.↓+HK [ioh2, timing assumed]",
+    "j.→+HK [dive, timing unknown]",
+    "j.↓+HK [dive, timing unknown]",
+    "Kikou Ken [proj, timing unknown]",
+    "Late f5 [late]",
+    "Throw f1 [thr1]"
+   ],
+   "fitsAgainst": {
+    "meaty": 56,
+    "shk": 56,
+    "slp": 55,
+    "ovh": 56,
+    "thr4": 56,
+    "bait": 56,
+    "psy": 56,
+    "ioh2": 46,
+    "air0": 54,
+    "air1": 56,
+    "proj": 56,
+    "late": 56,
+    "thr1": 56,
+    "ioh": 20,
+    "adj": 6
+   },
+   "assumed": [
+    "Inst. j.↓+HK: the command normal can be pressed on the first air frame (a minimum height for it would be in the move code, not the disc data); its first hit box is on its first frame in the data: worth a check",
+    "j.→+HK: the move falls along the plain jump's arc (its own speed is in the move code); a forward jump from the meaty spacing carries him over the defender's front",
+    "j.↓+HK: the move falls along the plain jump's arc (its own speed is in the move code); a forward jump from the meaty spacing carries him over the defender's front"
+   ],
+   "lacksVsRyu": [
+    "Instant overhead: j.LK on the way up: j.LK comes out 3 frames into the jump, its hit box 71 dots up: above Ryu's crouching guard (top 68)",
+    "Tri-jump j.LK, in front: n/a after a sweep: Chun-Li is free on frame -33 after his cr.HK against Ryu (measured), and this setup's first input is on frame -40",
+    "Tri-jump j.HK, cross-up: n/a after a sweep: Chun-Li is free on frame -33 after his cr.HK against Ryu (measured), and this setup's first input is on frame -40",
+    "Dash, assist, jump over: a cross-up: the explorer only draws it for the 8-way air dashers, and which plain jumps cross up isn't in the data",
+    "Empty tri-jump, cr.LK on landing: n/a after a sweep: Chun-Li is free on frame -33 after his cr.HK against Ryu (measured), and this setup's first input is on frame -40",
+    "Jump-in j.HK: n/a: free on frame -33 after his cr.HK against Ryu (measured), and this setup's first input is on frame -47. After 4 pre-jump frames, Chun-Li's jump (jump_spd_tbl) comes down so that the j.HK's hit box (its bottom 42 dots above his feet) first reaches Ryu's standing top (94 dots) 45 frames into the air: the jump starts on frame -47. That a forward jump from the meaty spacing carries him there is assumed.",
+    "Forward air dash, j.HK: the dash is about 82 dots up 10 frames into the jump: the j.HK's hit box bottom (124) stays above Ryu's standing top (94)"
+   ],
+   "tallyVsRyu": {
+    "M": 57,
+    "R": 15,
+    "N": 38,
+    "na": 90,
+    "unk": 33
+   },
+   "total": {
+    "M": 3477,
+    "R": 533,
+    "N": 2370,
+    "na": 4910,
+    "unk": 1771
+   },
+   "notCovered": []
+  },
+  {
+   "attacker": "mega_man",
+   "columns": [
+    "cr.LK [low]",
+    "s.HK [mid]",
+    "s.LP [high]",
+    "Inst. OH [ioh]",
+    "Throw f4 [thr4]",
+    "Bait [bait]",
+    "Charged Mega Buster [proj, timing unknown]",
+    "Late f5 [late]",
+    "Throw f1 [thr1]"
+   ],
+   "fitsAgainst": {
+    "meaty": 56,
+    "shk": 56,
+    "slp": 56,
+    "ioh": 39,
+    "thr4": 56,
+    "bait": 56,
+    "proj": 56,
+    "late": 56,
+    "thr1": 56
+   },
+   "assumed": [],
+   "lacksVsRyu": [
+    "Meaty overhead: none: none of Mega Man's ground normals is guarded overhead",
+    "Tri-jump j.LK, in front: n/a after a sweep: Mega Man is free on frame -21 after his cr.HK against Ryu (measured), and this setup's first input is on frame -48",
+    "Tri-jump j.HK, cross-up: n/a after a sweep: Mega Man is free on frame -21 after his cr.HK against Ryu (measured), and this setup's first input is on frame -48",
+    "Psylocke α assist alone: n/a after a sweep: Mega Man is free on frame -21 after his cr.HK against Ryu (measured), and this setup's first input is on frame -26",
+    "Dash, assist, jump over: n/a after a sweep: Mega Man is free on frame -21 after his cr.HK against Ryu (measured), and this setup's first input is on frame -26",
+    "Empty tri-jump, cr.LK on landing: n/a after a sweep: Mega Man is free on frame -21 after his cr.HK against Ryu (measured), and this setup's first input is on frame -48",
+    "Jump-in j.HK: n/a: free on frame -21 after his cr.HK against Ryu (measured), and this setup's first input is on frame -40. After 4 pre-jump frames, Mega Man's jump (jump_spd_tbl) comes down so that the j.HK's hit box (its bottom 14 dots above his feet) first reaches Ryu's standing top (94 dots) 38 frames into the air: the jump starts on frame -40. That a forward jump from the meaty spacing carries him there is assumed."
+   ],
+   "tallyVsRyu": {
+    "M": 38,
+    "R": 8,
+    "N": 42,
+    "na": 86,
+    "unk": 11
+   },
+   "total": {
+    "M": 2127,
+    "R": 212,
+    "N": 2402,
+    "na": 4986,
+    "unk": 616
+   },
+   "notCovered": []
+  },
+  {
+   "attacker": "roll",
+   "columns": [
+    "cr.LK [low]",
+    "s.HK [mid]",
+    "s.LP [high]",
+    "Inst. OH [ioh]",
+    "Throw f4 [thr4]",
+    "Bait [bait]",
+    "Assist [psy]",
+    "Roll Buster [proj, timing unknown]",
+    "Late f5 [late]",
+    "Throw f1 [thr1]"
+   ],
+   "fitsAgainst": {
+    "meaty": 56,
+    "shk": 56,
+    "slp": 56,
+    "ioh": 51,
+    "thr4": 56,
+    "bait": 56,
+    "psy": 56,
+    "proj": 56,
+    "late": 56,
+    "thr1": 56,
+    "ji": 6
+   },
+   "assumed": [],
+   "lacksVsRyu": [
+    "Meaty overhead: none: none of Roll's ground normals is guarded overhead",
+    "Tri-jump j.LK, in front: n/a after a sweep: Roll is free on frame -27 after his cr.HK against Ryu (measured), and this setup's first input is on frame -44",
+    "Tri-jump j.HK, cross-up: n/a after a sweep: Roll is free on frame -27 after his cr.HK against Ryu (measured), and this setup's first input is on frame -44",
+    "Dash, assist, jump over: a cross-up: the explorer only draws it for the 8-way air dashers, and which plain jumps cross up isn't in the data",
+    "Empty tri-jump, cr.LK on landing: n/a after a sweep: Roll is free on frame -27 after his cr.HK against Ryu (measured), and this setup's first input is on frame -44",
+    "Jump-in j.HK: n/a: free on frame -27 after his cr.HK against Ryu (measured), and this setup's first input is on frame -39. After 4 pre-jump frames, Roll's jump (jump_spd_tbl) comes down so that the j.HK's hit box (its bottom 24 dots above his feet) first reaches Ryu's standing top (94 dots) 37 frames into the air: the jump starts on frame -39. That a forward jump from the meaty spacing carries him there is assumed."
+   ],
+   "tallyVsRyu": {
+    "M": 46,
+    "R": 17,
+    "N": 36,
+    "na": 76,
+    "unk": 11
+   },
+   "total": {
+    "M": 2941,
+    "R": 559,
+    "N": 2055,
+    "na": 4246,
+    "unk": 616
+   },
+   "notCovered": []
+  },
+  {
+   "attacker": "akuma",
+   "columns": [
+    "cr.LK [low]",
+    "s.HK [mid]",
+    "s.LP [high]",
+    "→+s.HP [ovh]",
+    "Throw f4 [thr4]",
+    "Bait [bait]",
+    "Assist [psy]",
+    "TK [dive, timing unknown]",
+    "Gou Hadouken [proj, timing unknown]",
+    "Late f5 [late]",
+    "Throw f1 [thr1]"
+   ],
+   "fitsAgainst": {
+    "meaty": 56,
+    "shk": 56,
+    "slp": 54,
+    "ovh": 56,
+    "thr4": 56,
+    "bait": 56,
+    "psy": 56,
+    "air2": 56,
+    "proj": 56,
+    "late": 56,
+    "thr1": 56,
+    "ioh": 5,
+    "ji": 2
+   },
+   "assumed": [
+    "TK: the move falls along the plain jump's arc (its own speed is in the move code); a forward jump from the meaty spacing carries him over the defender's front"
+   ],
+   "lacksVsRyu": [
+    "Instant overhead: j.MP on the way up: j.MP comes out 6 frames into the jump, its hit box 84 dots up: above Ryu's crouching guard (top 68)",
+    "Tri-jump j.LK, in front: n/a after a sweep: Akuma is free on frame -32 after his cr.HK against Ryu (measured), and this setup's first input is on frame -40",
+    "Tri-jump j.HK, cross-up: n/a after a sweep: Akuma is free on frame -32 after his cr.HK against Ryu (measured), and this setup's first input is on frame -40",
+    "Dash, assist, jump over: a cross-up: the explorer only draws it for the 8-way air dashers, and which plain jumps cross up isn't in the data",
+    "Empty tri-jump, cr.LK on landing: n/a after a sweep: Akuma is free on frame -32 after his cr.HK against Ryu (measured), and this setup's first input is on frame -40",
+    "Jump-in j.HK: n/a: free on frame -32 after his cr.HK against Ryu (measured), and this setup's first input is on frame -41. After 4 pre-jump frames, Akuma's jump (jump_spd_tbl) comes down so that the j.HK's hit box (its bottom 30 dots above his feet) first reaches Ryu's standing top (94 dots) 39 frames into the air: the jump starts on frame -41. That a forward jump from the meaty spacing carries him there is assumed.",
+    "Ashura Senkuu forward behind, cr.LK: n/a: free on frame -32 after his cr.HK against Ryu (measured), and this setup's first input is on frame -42. Ashura Senkuu forward lasts 39 frames (its animations, several: inferred), then the cr.LK needs 5: the input is on frame -42. Where it ends (behind him) is assumed."
+   ],
+   "tallyVsRyu": {
+    "M": 48,
+    "R": 14,
+    "N": 37,
+    "na": 88,
+    "unk": 22
+   },
+   "total": {
+    "M": 3279,
+    "R": 485,
+    "N": 2055,
+    "na": 4878,
+    "unk": 1012
+   },
+   "notCovered": []
+  },
+  {
+   "attacker": "bb_hood",
+   "columns": [
+    "cr.LK [low]",
+    "s.HK [mid, timing unknown]",
+    "s.LP [high]",
+    "Inst. OH [ioh]",
+    "Throw f4 [thr4]",
+    "Bait [bait]",
+    "Assist [psy]",
+    "J j.LK [ji]",
+    "Smile & Missile [proj, timing unknown]",
+    "Late f5 [late]",
+    "Throw f1 [thr1]"
+   ],
+   "fitsAgainst": {
+    "meaty": 56,
+    "shk": 56,
+    "slp": 56,
+    "ioh": 39,
+    "thr4": 56,
+    "bait": 56,
+    "psy": 56,
+    "ji": 54,
+    "proj": 56,
+    "late": 56,
+    "thr1": 56
+   },
+   "assumed": [
+    "J j.LK: a forward jump from the meaty spacing carries him over the defender's front at that height"
+   ],
+   "lacksVsRyu": [
+    "Meaty overhead: none: none of B.B. Hood's ground normals is guarded overhead",
+    "Tri-jump j.LK, in front: a tri-jump is a super jump with an air dash down-forward: B.B. Hood has no air dash",
+    "Tri-jump j.LK, cross-up: a tri-jump is a super jump with an air dash down-forward: B.B. Hood has no air dash",
+    "Dash, assist, jump over: a cross-up: the explorer only draws it for the 8-way air dashers, and which plain jumps cross up isn't in the data",
+    "Empty tri-jump, cr.LK on landing: a tri-jump is a super jump with an air dash down-forward: B.B. Hood has no air dash"
+   ],
+   "tallyVsRyu": {
+    "M": 54,
+    "R": 12,
+    "N": 33,
+    "na": 66,
+    "unk": 22
+   },
+   "total": {
+    "M": 3090,
+    "R": 399,
+    "N": 1846,
+    "na": 3886,
+    "unk": 1232
+   },
+   "notCovered": []
+  },
+  {
+   "attacker": "felicia",
+   "columns": [
+    "cr.LK [low]",
+    "s.HK [mid]",
+    "s.LP [high]",
+    "Inst. OH [ioh]",
+    "Throw f4 [thr4]",
+    "Bait [bait]",
+    "Assist [psy]",
+    "HC [grab]",
+    "Sand Splash [proj, timing unknown]",
+    "Late f5 [late]",
+    "Throw f1 [thr1]"
+   ],
+   "fitsAgainst": {
+    "meaty": 56,
+    "shk": 55,
+    "slp": 55,
+    "ioh": 42,
+    "thr4": 56,
+    "bait": 56,
+    "psy": 56,
+    "grab0": 56,
+    "proj": 56,
+    "late": 56,
+    "thr1": 56,
+    "ji": 15
+   },
+   "assumed": [
+    "HC: the catch on the frame after its 26-frame start animation (no catch box in the data); about 3 frames of walk from the meaty spacing into its reach"
+   ],
+   "lacksVsRyu": [
+    "Meaty overhead: none: none of Felicia's ground normals is guarded overhead",
+    "Tri-jump j.LK, in front: a tri-jump is a super jump with an air dash down-forward: Felicia has no air dash",
+    "Tri-jump j.HK, cross-up: a tri-jump is a super jump with an air dash down-forward: Felicia has no air dash",
+    "Dash, assist, jump over: a cross-up: the explorer only draws it for the 8-way air dashers, and which plain jumps cross up isn't in the data",
+    "Empty tri-jump, cr.LK on landing: a tri-jump is a super jump with an air dash down-forward: Felicia has no air dash",
+    "Jump-in j.HK: n/a: free on frame -40 after his cr.HK against Ryu (measured), and this setup's first input is on frame -43. After 4 pre-jump frames, Felicia's jump (jump_spd_tbl) comes down so that the j.HK's hit box (its bottom 43 dots above his feet) first reaches Ryu's standing top (94 dots) 41 frames into the air: the jump starts on frame -43. That a forward jump from the meaty spacing carries him there is assumed.",
+    "Double jump, j.HK: n/a: free on frame -40 after his cr.HK against Ryu (measured), and this setup's first input is on frame -105. The jump-in's 44 frames, and the second jump adds its 62-frame animation (assumed to add as much air time): the input is on frame -105."
+   ],
+   "tallyVsRyu": {
+    "M": 57,
+    "R": 17,
+    "N": 36,
+    "na": 88,
+    "unk": 11
+   },
+   "total": {
+    "M": 3542,
+    "R": 608,
+    "N": 1999,
+    "na": 4927,
+    "unk": 616
+   },
+   "notCovered": []
+  },
+  {
+   "attacker": "charlie",
+   "columns": [
+    "cr.LK [low]",
+    "s.HK [mid]",
+    "s.LP [high]",
+    "←+s.HK [ovh]",
+    "Throw f4 [thr4]",
+    "Bait [bait]",
+    "Assist [psy]",
+    "j.↓+LK [dive, timing unknown]",
+    "Sonic Boom [proj, timing unknown]",
+    "Late f5 [late]",
+    "Throw f1 [thr1]"
+   ],
+   "fitsAgainst": {
+    "meaty": 56,
+    "shk": 55,
+    "slp": 54,
+    "ovh": 55,
+    "thr4": 56,
+    "bait": 56,
+    "psy": 56,
+    "air0": 55,
+    "proj": 56,
+    "late": 56,
+    "thr1": 56,
+    "ji": 11,
+    "ioh": 5
+   },
+   "assumed": [
+    "j.↓+LK: the move falls along the plain jump's arc (its own speed is in the move code); a forward jump from the meaty spacing carries him over the defender's front"
+   ],
+   "lacksVsRyu": [
+    "Instant overhead: j.LP on the way up: j.LP comes out 5 frames into the jump, its hit box 86 dots up: above Ryu's crouching guard (top 68)",
+    "Tri-jump j.LK, in front: n/a after a sweep: Charlie is free on frame -36 after his cr.HK against Ryu (measured), and this setup's first input is on frame -48",
+    "Tri-jump j.HK, cross-up: n/a after a sweep: Charlie is free on frame -36 after his cr.HK against Ryu (measured), and this setup's first input is on frame -48",
+    "Dash, assist, jump over: a cross-up: the explorer only draws it for the 8-way air dashers, and which plain jumps cross up isn't in the data",
+    "Empty tri-jump, cr.LK on landing: n/a after a sweep: Charlie is free on frame -36 after his cr.HK against Ryu (measured), and this setup's first input is on frame -48",
+    "Jump-in j.HK: n/a: free on frame -36 after his cr.HK against Ryu (measured), and this setup's first input is on frame -40. After 4 pre-jump frames, Charlie's jump (jump_spd_tbl) comes down so that the j.HK's hit box (its bottom 28 dots above his feet) first reaches Ryu's standing top (94 dots) 38 frames into the air: the jump starts on frame -40. That a forward jump from the meaty spacing carries him there is assumed."
+   ],
+   "tallyVsRyu": {
+    "M": 47,
+    "R": 16,
+    "N": 36,
+    "na": 77,
+    "unk": 22
+   },
+   "total": {
+    "M": 3002,
+    "R": 619,
+    "N": 2077,
+    "na": 4202,
+    "unk": 1199
+   },
+   "notCovered": []
+  },
+  {
+   "attacker": "sakura",
+   "columns": [
+    "cr.LK [low]",
+    "s.HK [mid]",
+    "s.LP [high]",
+    "→+s.HK [ovh]",
+    "Inst. OH [ioh, timing unknown]",
+    "Throw f4 [thr4]",
+    "Bait [bait]",
+    "Assist [psy]",
+    "Hadouken [proj, timing unknown]",
+    "Late f5 [late]",
+    "Throw f1 [thr1]"
+   ],
+   "fitsAgainst": {
+    "meaty": 56,
+    "shk": 56,
+    "slp": 55,
+    "ovh": 56,
+    "ioh": 40,
+    "thr4": 56,
+    "bait": 56,
+    "psy": 56,
+    "proj": 56,
+    "late": 56,
+    "thr1": 56,
+    "ji": 36
+   },
+   "assumed": [],
+   "lacksVsRyu": [
+    "Tri-jump j.LK, in front: n/a after a sweep: Sakura is free on frame -36 after his cr.HK against Ryu (measured), and this setup's first input is on frame -52",
+    "Tri-jump j.HK, cross-up: n/a after a sweep: Sakura is free on frame -36 after his cr.HK against Ryu (measured), and this setup's first input is on frame -52",
+    "Dash, assist, jump over: a cross-up: the explorer only draws it for the 8-way air dashers, and which plain jumps cross up isn't in the data",
+    "Empty tri-jump, cr.LK on landing: n/a after a sweep: Sakura is free on frame -36 after his cr.HK against Ryu (measured), and this setup's first input is on frame -52",
+    "Jump-in j.HK: n/a: free on frame -36 after his cr.HK against Ryu (measured), and this setup's first input is on frame -37. After 4 pre-jump frames, Sakura's jump (jump_spd_tbl) comes down so that the j.HK's hit box (its bottom 9 dots above his feet) first reaches Ryu's standing top (94 dots) 35 frames into the air: the jump starts on frame -37. That a forward jump from the meaty spacing carries him there is assumed.",
+    "Ashura Senkuu forward behind, cr.LK: n/a: free on frame -36 after his cr.HK against Ryu (measured), and this setup's first input is on frame -49. Ashura Senkuu forward lasts 46 frames (its animations, several: inferred), then the cr.LK needs 5: the input is on frame -49. Where it ends (behind him) is assumed."
+   ],
+   "tallyVsRyu": {
+    "M": 47,
+    "R": 16,
+    "N": 36,
+    "na": 77,
+    "unk": 22
+   },
+   "total": {
+    "M": 3365,
+    "R": 578,
+    "N": 1986,
+    "na": 4122,
+    "unk": 1056
+   },
+   "notCovered": []
+  },
+  {
+   "attacker": "dan",
+   "columns": [
+    "cr.LK [low]",
+    "s.HK [mid]",
+    "s.LP [high]",
+    "Throw f4 [thr4]",
+    "Bait [bait]",
+    "Assist [psy]",
+    "Dankuukyaku [dive, timing unknown]",
+    "Gadouken [proj, timing unknown]",
+    "Late f5 [late]",
+    "Throw f1 [thr1]"
+   ],
+   "fitsAgainst": {
+    "meaty": 56,
+    "shk": 54,
+    "slp": 54,
+    "thr4": 56,
+    "bait": 56,
+    "psy": 56,
+    "air0": 56,
+    "proj": 56,
+    "late": 56,
+    "thr1": 56,
+    "ioh": 5,
+    "ji": 1
+   },
+   "assumed": [
+    "Dankuukyaku: the move falls along the plain jump's arc (its own speed is in the move code); a forward jump from the meaty spacing carries him over the defender's front"
+   ],
+   "lacksVsRyu": [
+    "Meaty overhead: none: none of Dan's ground normals is guarded overhead",
+    "Instant overhead: j.MP on the way up: j.MP comes out 6 frames into the jump, its hit box 86 dots up: above Ryu's crouching guard (top 68)",
+    "Tri-jump j.LK, in front: n/a after a sweep: Dan is free on frame -32 after his cr.HK against Ryu (measured), and this setup's first input is on frame -42",
+    "Tri-jump j.HK, cross-up: n/a after a sweep: Dan is free on frame -32 after his cr.HK against Ryu (measured), and this setup's first input is on frame -42",
+    "Dash, assist, jump over: a cross-up: the explorer only draws it for the 8-way air dashers, and which plain jumps cross up isn't in the data",
+    "Empty tri-jump, cr.LK on landing: n/a after a sweep: Dan is free on frame -32 after his cr.HK against Ryu (measured), and this setup's first input is on frame -42",
+    "Jump-in j.HK: n/a: free on frame -32 after his cr.HK against Ryu (measured), and this setup's first input is on frame -44. After 4 pre-jump frames, Dan's jump (jump_spd_tbl) comes down so that the j.HK's hit box (its bottom 51 dots above his feet) first reaches Ryu's standing top (94 dots) 42 frames into the air: the jump starts on frame -44. That a forward jump from the meaty spacing carries him there is assumed."
+   ],
+   "tallyVsRyu": {
+    "M": 36,
+    "R": 18,
+    "N": 34,
+    "na": 87,
+    "unk": 22
+   },
+   "total": {
+    "M": 2327,
+    "R": 666,
+    "N": 1924,
+    "na": 4852,
+    "unk": 1265
+   },
+   "notCovered": []
+  },
+  {
+   "attacker": "cammy",
+   "columns": [
+    "cr.LK [low]",
+    "s.HK [mid]",
+    "s.LP [high]",
+    "Throw f4 [thr4]",
+    "Bait [bait]",
+    "Assist [psy]",
+    "Cannon Drill [dive, timing unknown]",
+    "Cannon Strike [dive, timing unknown]",
+    "Late f5 [late]",
+    "Throw f1 [thr1]"
+   ],
+   "fitsAgainst": {
+    "meaty": 56,
+    "shk": 56,
+    "slp": 55,
+    "thr4": 56,
+    "bait": 56,
+    "psy": 56,
+    "air0": 56,
+    "air1": 56,
+    "late": 56,
+    "thr1": 56,
+    "ioh": 8
+   },
+   "assumed": [
+    "Cannon Drill: the move falls along the plain jump's arc (its own speed is in the move code); a forward jump from the meaty spacing carries him over the defender's front",
+    "Cannon Strike: the move falls along the plain jump's arc (its own speed is in the move code); a forward jump from the meaty spacing carries him over the defender's front"
+   ],
+   "lacksVsRyu": [
+    "Meaty overhead: none: none of Cammy's ground normals is guarded overhead",
+    "Instant overhead: j.LP on the way up: j.LP comes out 4 frames into the jump, its hit box 78 dots up: above Ryu's crouching guard (top 68)",
+    "Tri-jump j.LK, in front: n/a after a sweep: Cammy is free on frame -28 after his cr.HK against Ryu (measured), and this setup's first input is on frame -36",
+    "Tri-jump j.HK, cross-up: n/a after a sweep: Cammy is free on frame -28 after his cr.HK against Ryu (measured), and this setup's first input is on frame -36",
+    "Dash, assist, jump over: a cross-up: the explorer only draws it for the 8-way air dashers, and which plain jumps cross up isn't in the data",
+    "Empty tri-jump, cr.LK on landing: n/a after a sweep: Cammy is free on frame -28 after his cr.HK against Ryu (measured), and this setup's first input is on frame -36",
+    "Jump-in j.HK: n/a: free on frame -28 after his cr.HK against Ryu (measured), and this setup's first input is on frame -41. After 4 pre-jump frames, Cammy's jump (jump_spd_tbl) comes down so that the j.HK's hit box (its bottom 34 dots above his feet) first reaches Ryu's standing top (94 dots) 39 frames into the air: the jump starts on frame -41. That a forward jump from the meaty spacing carries him there is assumed."
+   ],
+   "tallyVsRyu": {
+    "M": 39,
+    "R": 15,
+    "N": 34,
+    "na": 87,
+    "unk": 22
+   },
+   "total": {
+    "M": 2706,
+    "R": 587,
+    "N": 1932,
+    "na": 4802,
+    "unk": 1012
+   },
+   "notCovered": [
+    "Hooligan Combination (its throw)"
+   ]
+  },
+  {
+   "attacker": "dhalsim",
+   "columns": [
+    "cr.LK [low]",
+    "s.HK [mid]",
+    "s.LP [high]",
+    "TJ front [tjf]",
+    "TJ cross [tjx]",
+    "Throw f4 [thr4]",
+    "Bait [bait]",
+    "Assist [psy]",
+    "Dash+A [dashpsy]",
+    "Fly j.HK [flyhi, timing assumed]",
+    "Unfly cr.LK [flylo, timing assumed]",
+    "j.↓+HK [dive, timing unknown]",
+    "Yoga Fire [proj, timing unknown]",
+    "Late f5 [late]",
+    "Late low [tje, timing unknown]",
+    "Throw f1 [thr1]"
+   ],
+   "fitsAgainst": {
+    "meaty": 56,
+    "shk": 55,
+    "slp": 56,
+    "tjf": 56,
+    "tjx": 56,
+    "thr4": 56,
+    "bait": 56,
+    "psy": 56,
+    "dashpsy": 56,
+    "flyhi": 56,
+    "flylo": 56,
+    "air3": 54,
+    "proj": 56,
+    "late": 56,
+    "tje": 56,
+    "thr1": 56,
+    "ioh": 13,
+    "air1": 2
+   },
+   "assumed": [
+    "Fly j.HK: the take-off cut by a button on its 9th frame (measured on Sentinel only); the air normal 3 frames after the cut (measured on Sentinel only); no drift needed: the j.HK reaches from the knockdown's distance (measured on Sentinel only)",
+    "Unfly cr.LK: 15 frames from the take-off's end to the low's first frame: unfly input and about 10 frames of fall (measured on Sentinel only)",
+    "j.↓+HK: the move falls along the plain jump's arc (its own speed is in the move code); a forward jump from the meaty spacing carries him over the defender's front"
+   ],
+   "lacksVsRyu": [
+    "Meaty overhead: none: none of Dhalsim's ground normals is guarded overhead",
+    "Instant overhead: j.LK on the way up: j.LK comes out 4 frames into the jump, its hit box 74 dots up: above Ryu's crouching guard (top 68)",
+    "Jump-in j.HK: n/a: free on frame -40 after his cr.HK against Ryu (measured), and this setup's first input is on frame -56. After 4 pre-jump frames, Dhalsim's jump (jump_spd_tbl) comes down so that the j.HK's hit box (its bottom 68 dots above his feet) first reaches Ryu's standing top (94 dots) 54 frames into the air: the jump starts on frame -56. That a forward jump from the meaty spacing carries him there is assumed.",
+    "Yoga Teleport behind, cr.LK: n/a: free on frame -40 after his cr.HK against Ryu (measured), and this setup's first input is on frame -79. Yoga Teleport lasts 76 frames (its animations, several: inferred), then the cr.LK needs 5: the input is on frame -79. Where it ends (behind him) is assumed."
+   ],
+   "tallyVsRyu": {
+    "M": 77,
+    "R": 17,
+    "N": 49,
+    "na": 60,
+    "unk": 33
+   },
+   "total": {
+    "M": 5200,
+    "R": 578,
+    "N": 2538,
+    "na": 3240,
+    "unk": 1672
+   },
+   "notCovered": []
+  },
+  {
+   "attacker": "m_bison",
+   "columns": [
+    "cr.LK [low]",
+    "s.HK [mid]",
+    "s.LP [high]",
+    "Throw f4 [thr4]",
+    "Bait [bait]",
+    "Psycho Shot [proj, timing unknown]",
+    "Late f5 [late]",
+    "Throw f1 [thr1]"
+   ],
+   "fitsAgainst": {
+    "meaty": 56,
+    "shk": 56,
+    "slp": 55,
+    "thr4": 56,
+    "bait": 56,
+    "proj": 56,
+    "late": 56,
+    "thr1": 56,
+    "ioh": 3
+   },
+   "assumed": [],
+   "lacksVsRyu": [
+    "Meaty overhead: none: none of M. Bison's ground normals is guarded overhead",
+    "Instant overhead: j.LK on the way up: j.LK comes out 4 frames into the jump, its hit box 96 dots up: above Ryu's crouching guard (top 68), or out of reach",
+    "Tri-jump j.LK, in front: n/a after a sweep: M. Bison is free on frame -18 after his cr.HK against Ryu (measured), and this setup's first input is on frame -46",
+    "Tri-jump j.HK, cross-up: n/a after a sweep: M. Bison is free on frame -18 after his cr.HK against Ryu (measured), and this setup's first input is on frame -46",
+    "Psylocke α assist alone: n/a after a sweep: M. Bison is free on frame -18 after his cr.HK against Ryu (measured), and this setup's first input is on frame -26",
+    "Dash, assist, jump over: n/a after a sweep: M. Bison is free on frame -18 after his cr.HK against Ryu (measured), and this setup's first input is on frame -26",
+    "Empty tri-jump, cr.LK on landing: n/a after a sweep: M. Bison is free on frame -18 after his cr.HK against Ryu (measured), and this setup's first input is on frame -46",
+    "Jump-in j.HK: n/a: free on frame -18 after his cr.HK against Ryu (measured), and this setup's first input is on frame -40. After 4 pre-jump frames, M. Bison's jump (jump_spd_tbl) comes down so that the j.HK's hit box (its bottom 21 dots above his feet) first reaches Ryu's standing top (94 dots) 38 frames into the air: the jump starts on frame -40. That a forward jump from the meaty spacing carries him there is assumed.",
+    "Flight, j.HK on frame 1: n/a: free on frame -18 after his cr.HK against Ryu (measured), and this setup's first input is on frame -19. Flight needs both kicks (com_fly checks all the kick buttons). A button on the take-off's 9th frame ends it and starts nothing; 3 frames later the j.HK (10 frames) is pressed for frame 1: the flight input is on frame -19. Measured with Sentinel only (his take-off is cut on its 9th frame); assumed the same for M. Bison, and that the j.HK reaches from his knockdown's distance without drifting.",
+    "Flight, unfly, cr.LK: n/a: free on frame -18 after his cr.HK against Ryu (measured), and this setup's first input is on frame -37. Flight (20 frames), then the flight command again drops him (fly flag off) and he falls about 10 frames before the cr.LK (4): 15 frames from the take-off's end to the low's first frame, measured with Sentinel (flight on -20, his cr.LK lands about 19, a late low). The input is on frame -37; the fall from M. Bison's own flight height is assumed the same.",
+    "Bison Warp behind, cr.LK: n/a: free on frame -18 after his cr.HK against Ryu (measured), and this setup's first input is on frame -54. Bison Warp lasts 52 frames (its animations, several: inferred), then the cr.LK needs 4: the input is on frame -54. Where it ends (behind him) is assumed."
+   ],
+   "tallyVsRyu": {
+    "M": 37,
+    "R": 10,
+    "N": 30,
+    "na": 129,
+    "unk": 11
+   },
+   "total": {
+    "M": 2046,
+    "R": 452,
+    "N": 1836,
+    "na": 7204,
+    "unk": 616
+   },
+   "notCovered": [
+    "Head Press and Somersault Skull Diver (charge dives)"
+   ]
+  },
+  {
+   "attacker": "ken",
+   "columns": [
+    "cr.LK [low]",
+    "s.HK [mid]",
+    "s.LP [high]",
+    "Throw f4 [thr4]",
+    "Bait [bait]",
+    "Assist [psy]",
+    "Hadouken [proj, timing unknown]",
+    "Late f5 [late]",
+    "Throw f1 [thr1]"
+   ],
+   "fitsAgainst": {
+    "meaty": 56,
+    "shk": 56,
+    "slp": 54,
+    "thr4": 56,
+    "bait": 56,
+    "psy": 56,
+    "proj": 56,
+    "late": 56,
+    "thr1": 56,
+    "ioh": 28,
+    "ji": 2
+   },
+   "assumed": [],
+   "lacksVsRyu": [
+    "Meaty overhead: →+s.HK: n/a after a sweep: Ken is free on frame -27 after his cr.HK against Ryu (measured), and this setup's first input is on frame -29",
+    "Instant overhead: j.LK on the way up: j.LK comes out 4 frames into the jump, its hit box 66 dots up: above Ryu's crouching guard (top 68)",
+    "Tri-jump j.LK, in front: n/a after a sweep: Ken is free on frame -27 after his cr.HK against Ryu (measured), and this setup's first input is on frame -40",
+    "Tri-jump j.HK, cross-up: n/a after a sweep: Ken is free on frame -27 after his cr.HK against Ryu (measured), and this setup's first input is on frame -40",
+    "Dash, assist, jump over: a cross-up: the explorer only draws it for the 8-way air dashers, and which plain jumps cross up isn't in the data",
+    "Empty tri-jump, cr.LK on landing: n/a after a sweep: Ken is free on frame -27 after his cr.HK against Ryu (measured), and this setup's first input is on frame -40",
+    "Jump-in j.HK: n/a: free on frame -27 after his cr.HK against Ryu (measured), and this setup's first input is on frame -40. After 4 pre-jump frames, Ken's jump (jump_spd_tbl) comes down so that the j.HK's hit box (its bottom 28 dots above his feet) first reaches Ryu's standing top (94 dots) 38 frames into the air: the jump starts on frame -40. That a forward jump from the meaty spacing carries him there is assumed.",
+    "Zenpou Tenshin (roll) through him, cr.LK: n/a: free on frame -27 after his cr.HK against Ryu (measured), and this setup's first input is on frame -47. Zenpou Tenshin (roll) lasts 44 frames (its animation), then the cr.LK needs 5: the input is on frame -47. The push is off while it moves (push_ng_timer, the move code), so it can end behind him."
+   ],
+   "tallyVsRyu": {
+    "M": 39,
+    "R": 15,
+    "N": 34,
+    "na": 97,
+    "unk": 11
+   },
+   "total": {
+    "M": 2682,
+    "R": 573,
+    "N": 1981,
+    "na": 5152,
+    "unk": 616
+   },
+   "notCovered": []
+  },
+  {
+   "attacker": "gambit",
+   "columns": [
+    "cr.LK [low]",
+    "s.HK [mid]",
+    "s.LP [high]",
+    "Throw f4 [thr4]",
+    "Bait [bait]",
+    "Assist [psy]",
+    "Kinetic Card [proj, timing unknown]",
+    "Late f5 [late]",
+    "Throw f1 [thr1]"
+   ],
+   "fitsAgainst": {
+    "meaty": 56,
+    "shk": 55,
+    "slp": 54,
+    "thr4": 56,
+    "bait": 56,
+    "psy": 56,
+    "proj": 56,
+    "late": 56,
+    "thr1": 56,
+    "ioh": 3
+   },
+   "assumed": [],
+   "lacksVsRyu": [
+    "Meaty overhead: none: none of Gambit's ground normals is guarded overhead",
+    "Instant overhead: j.LK on the way up: j.LK comes out 4 frames into the jump, its hit box 97 dots up: above Ryu's crouching guard (top 68), or out of reach",
+    "Tri-jump j.LK, in front: n/a after a sweep: Gambit is free on frame -32 after his cr.HK against Ryu (measured), and this setup's first input is on frame -36",
+    "Tri-jump j.HK, cross-up: n/a after a sweep: Gambit is free on frame -32 after his cr.HK against Ryu (measured), and this setup's first input is on frame -36",
+    "Dash, assist, jump over: a cross-up: the explorer only draws it for the 8-way air dashers, and which plain jumps cross up isn't in the data",
+    "Empty tri-jump, cr.LK on landing: n/a after a sweep: Gambit is free on frame -32 after his cr.HK against Ryu (measured), and this setup's first input is on frame -36",
+    "Jump-in j.HK: n/a: free on frame -32 after his cr.HK against Ryu (measured), and this setup's first input is on frame -52. After 4 pre-jump frames, Gambit's jump (jump_spd_tbl) comes down so that the j.HK's hit box (its bottom 58 dots above his feet) first reaches Ryu's standing top (94 dots) 50 frames into the air: the jump starts on frame -52. That a forward jump from the meaty spacing carries him there is assumed."
+   ],
+   "tallyVsRyu": {
+    "M": 35,
+    "R": 18,
+    "N": 35,
+    "na": 86,
+    "unk": 11
+   },
+   "total": {
+    "M": 2283,
+    "R": 657,
+    "N": 1988,
+    "na": 4816,
+    "unk": 616
+   },
+   "notCovered": []
+  },
+  {
+   "attacker": "juggernaut",
+   "columns": [
+    "cr.LK [low]",
+    "s.HK [mid]",
+    "s.LP [high]",
+    "Throw f4 [thr4]",
+    "Bait [bait]",
+    "Assist [psy]",
+    "Late f5 [late]",
+    "Throw f1 [thr1]"
+   ],
+   "fitsAgainst": {
+    "meaty": 56,
+    "shk": 56,
+    "slp": 56,
+    "thr4": 56,
+    "bait": 56,
+    "psy": 56,
+    "late": 56,
+    "thr1": 56,
+    "ioh": 10,
+    "ji": 5
+   },
+   "assumed": [],
+   "lacksVsRyu": [
+    "Meaty overhead: none: none of Juggernaut's ground normals is guarded overhead",
+    "Instant overhead: j.LK on the way up: j.LK comes out 7 frames into the jump, its hit box 77 dots up: above Ryu's crouching guard (top 68)",
+    "Tri-jump j.LK, in front: n/a after a sweep: Juggernaut is free on frame -29 after his cr.MK against Ryu (measured), and this setup's first input is on frame -48",
+    "Tri-jump j.HK, cross-up: n/a after a sweep: Juggernaut is free on frame -29 after his cr.MK against Ryu (measured), and this setup's first input is on frame -48",
+    "Dash, assist, jump over: a cross-up: the explorer only draws it for the 8-way air dashers, and which plain jumps cross up isn't in the data",
+    "Empty tri-jump, cr.LK on landing: n/a after a sweep: Juggernaut is free on frame -29 after his cr.MK against Ryu (measured), and this setup's first input is on frame -48",
+    "Jump-in j.HK: n/a: free on frame -29 after his cr.MK against Ryu (measured), and this setup's first input is on frame -37. After 4 pre-jump frames, Juggernaut's jump (jump_spd_tbl) comes down so that the j.HK's hit box (its bottom 68 dots above his feet) first reaches Ryu's standing top (94 dots) 35 frames into the air: the jump starts on frame -37. That a forward jump from the meaty spacing carries him there is assumed."
+   ],
+   "tallyVsRyu": {
+    "M": 38,
+    "R": 16,
+    "N": 34,
+    "na": 85,
+    "unk": 0
+   },
+   "total": {
+    "M": 2745,
+    "R": 420,
+    "N": 1928,
+    "na": 4610,
+    "unk": 0
+   },
+   "notCovered": [
+    "Earthquake Punch (a ground wave)"
+   ]
+  },
+  {
+   "attacker": "storm",
+   "columns": [
+    "cr.LK [low]",
+    "s.HK [mid]",
+    "s.LP [high]",
+    "TJ front [tjf]",
+    "TJ cross [tjx]",
+    "Throw f4 [thr4]",
+    "Bait [bait]",
+    "Assist [psy]",
+    "Dash+A [dashpsy]",
+    "Fly j.HK [flyhi, timing assumed]",
+    "Typhoon [proj, timing unknown]",
+    "Late f5 [late]",
+    "Throw f1 [thr1]"
+   ],
+   "fitsAgainst": {
+    "meaty": 56,
+    "shk": 56,
+    "slp": 53,
+    "tjf": 56,
+    "tjx": 56,
+    "thr4": 56,
+    "bait": 56,
+    "psy": 56,
+    "dashpsy": 56,
+    "flyhi": 56,
+    "proj": 56,
+    "late": 56,
+    "thr1": 56,
+    "ioh": 5
+   },
+   "assumed": [
+    "Fly j.HK: the take-off cut by a button on its 9th frame (measured on Sentinel only); the air normal 3 frames after the cut (measured on Sentinel only); no drift needed: the j.HK reaches from the knockdown's distance (measured on Sentinel only)"
+   ],
+   "lacksVsRyu": [
+    "Meaty overhead: none: none of Storm's ground normals is guarded overhead",
+    "Instant overhead: j.LK on the way up: j.LK comes out 4 frames into the jump, its hit box 84 dots up: above Ryu's crouching guard (top 68)",
+    "Empty tri-jump, cr.LK on landing: the air dash comes out 10 frames into the super jump at the earliest, and lands about frame 9 even from Storm's first free frame after her sweep (measured)",
+    "Jump-in j.HK: n/a: free on frame -28 after his cr.MK against Ryu (measured), and this setup's first input is on frame -43. After 4 pre-jump frames, Storm's jump (jump_spd_tbl) comes down so that the j.HK's hit box (its bottom 35 dots above his feet) first reaches Ryu's standing top (94 dots) 41 frames into the air: the jump starts on frame -43. That a forward jump from the meaty spacing carries him there is assumed.",
+    "Flight, unfly, cr.LK: n/a: free on frame -28 after his cr.MK against Ryu (measured), and this setup's first input is on frame -54. Flight (37 frames), then the flight command again drops him (fly flag off) and he falls about 10 frames before the cr.LK (4): 15 frames from the take-off's end to the low's first frame, measured with Sentinel (flight on -20, his cr.LK lands about 19, a late low). The input is on frame -54; the fall from Storm's own flight height is assumed the same."
+   ],
+   "tallyVsRyu": {
+    "M": 72,
+    "R": 18,
+    "N": 42,
+    "na": 68,
+    "unk": 11
+   },
+   "total": {
+    "M": 4343,
+    "R": 677,
+    "N": 2394,
+    "na": 3788,
+    "unk": 616
+   },
+   "notCovered": [
+    "Lightning Attack (↓ + HP + LK in the air): a dive with the push off (sp_lattack), not in the move list as an air entry"
+   ]
+  },
+  {
+   "attacker": "sabretooth",
+   "columns": [
+    "cr.LK [low]",
+    "s.HK [mid]",
+    "s.LP [high]",
+    "Throw f4 [thr4]",
+    "Bait [bait]",
+    "Assist [psy]",
+    "BC [mid, timing unknown]",
+    "Birdie Call [proj, timing unknown]",
+    "Late f5 [late]",
+    "Throw f1 [thr1]"
+   ],
+   "fitsAgainst": {
+    "meaty": 56,
+    "shk": 55,
+    "slp": 55,
+    "thr4": 56,
+    "bait": 56,
+    "psy": 56,
+    "pass": 56,
+    "proj": 56,
+    "late": 56,
+    "thr1": 56,
+    "ji": 15,
+    "ioh": 2
+   },
+   "assumed": [
+    "BC: it reaches him on frame 1 from the knockdown's range; on frame 1 it is judged as a meaty mid with its own hit boxes"
+   ],
+   "lacksVsRyu": [
+    "Meaty overhead: none: none of Sabretooth's ground normals is guarded overhead",
+    "Instant overhead: j.HK on the way up: j.HK comes out 11 frames into the jump, its hit box 85 dots up: above Ryu's crouching guard (top 68)",
+    "Tri-jump j.LK, in front: n/a after a sweep: Sabretooth is free on frame -30 after his cr.HK against Ryu (measured), and this setup's first input is on frame -36",
+    "Tri-jump j.HK, cross-up: n/a after a sweep: Sabretooth is free on frame -30 after his cr.HK against Ryu (measured), and this setup's first input is on frame -36",
+    "Dash, assist, jump over: a cross-up: the explorer only draws it for the 8-way air dashers, and which plain jumps cross up isn't in the data",
+    "Empty tri-jump, cr.LK on landing: n/a after a sweep: Sabretooth is free on frame -30 after his cr.HK against Ryu (measured), and this setup's first input is on frame -36",
+    "Jump-in j.HK: n/a: free on frame -30 after his cr.HK against Ryu (measured), and this setup's first input is on frame -36. After 4 pre-jump frames, Sabretooth's jump (jump_spd_tbl) comes down so that the j.HK's hit box (its bottom 4 dots above his feet) first reaches Ryu's standing top (94 dots) 34 frames into the air: the jump starts on frame -36. That a forward jump from the meaty spacing carries him there is assumed."
+   ],
+   "tallyVsRyu": {
+    "M": 39,
+    "R": 15,
+    "N": 34,
+    "na": 87,
+    "unk": 22
+   },
+   "total": {
+    "M": 2652,
+    "R": 545,
+    "N": 1896,
+    "na": 4722,
+    "unk": 1232
+   },
+   "notCovered": []
+  },
+  {
+   "attacker": "magneto",
+   "columns": [
+    "cr.LK [low]",
+    "s.HK [mid]",
+    "s.LP [high]",
+    "TJ front [tjf]",
+    "TJ cross [tjx]",
+    "Throw f4 [thr4]",
+    "Bait [bait]",
+    "Assist [psy]",
+    "Dash+A [dashpsy]",
+    "Fly j.HK [flyhi, timing assumed]",
+    "j.↓+LK [dive, timing unknown]",
+    "EM Disruptor [proj, timing unknown]",
+    "Late f5 [late]",
+    "Throw f1 [thr1]"
+   ],
+   "fitsAgainst": {
+    "meaty": 56,
+    "shk": 55,
+    "slp": 47,
+    "tjf": 56,
+    "tjx": 26,
+    "thr4": 56,
+    "bait": 56,
+    "psy": 36,
+    "dashpsy": 36,
+    "flyhi": 56,
+    "air0": 56,
+    "proj": 56,
+    "late": 56,
+    "thr1": 56,
+    "ioh2": 13,
+    "ioh": 5,
+    "ji": 3
+   },
+   "assumed": [
+    "Fly j.HK: the take-off cut by a button on its 9th frame (measured on Sentinel only); the air normal 3 frames after the cut (measured on Sentinel only); no drift needed: the j.HK reaches from the knockdown's distance (measured on Sentinel only)",
+    "j.↓+LK: the move falls along the plain jump's arc (its own speed is in the move code); a forward jump from the meaty spacing carries him over the defender's front"
+   ],
+   "lacksVsRyu": [
+    "Meaty overhead: none: none of Magneto's ground normals is guarded overhead",
+    "Instant overhead: j.HK on the way up: j.HK comes out 7 frames into the jump, its hit box 83 dots up: above Ryu's crouching guard (top 68)",
+    "Empty tri-jump, cr.LK on landing: Magneto's air dash comes out 10 frames into the super jump at the earliest and lasts 23 frames, skimming 16 dots up, then he falls for 10 more: the earliest empty tri-jump after a knockdown lands on frame 19 (measured)",
+    "Jump-in j.HK: n/a: free on frame -25 after his air-combo slam against Ryu; free on frame -21 after his cr.HK against Ryu (measured), and this setup's first input is on frame -34. After 4 pre-jump frames, Magneto's jump (jump_spd_tbl) comes down so that the j.HK's hit box (its bottom 29 dots above his feet) first reaches Ryu's standing top (94 dots) 32 frames into the air: the jump starts on frame -34. That a forward jump from the meaty spacing carries him there is assumed.",
+    "Flight, unfly, cr.LK: n/a: free on frame -33 in the air after his air-combo slam against Ryu; free on frame -21 after his cr.HK against Ryu (measured), and this setup's first input is on frame -40. Flight (25 frames), then the flight command again drops him (fly flag off) and he falls about 10 frames before the cr.LK (2): 15 frames from the take-off's end to the low's first frame, measured with Sentinel (flight on -20, his cr.LK lands about 19, a late low). The input is on frame -40; the fall from Magneto's own flight height is assumed the same.",
+    "Instant overhead: Jumping ↓ + LK: Jumping ↓ + LK comes out 3 frames into the jump, its hit box 73 dots up: above Ryu's crouching guard (top 68)"
+   ],
+   "tallyVsRyu": {
+    "M": 92,
+    "R": 16,
+    "N": 36,
+    "na": 66,
+    "unk": 24
+   },
+   "total": {
+    "M": 4448,
+    "R": 424,
+    "N": 2305,
+    "na": 4564,
+    "unk": 1304
+   },
+   "notCovered": [
+    "Hyper Grav, Magnetic Blast (air)"
+   ]
+  },
+  {
+   "attacker": "shuma_gorath",
+   "columns": [
+    "cr.LK [low]",
+    "s.HK [mid]",
+    "s.LP [high]",
+    "Inst. OH [ioh]",
+    "Throw f4 [thr4]",
+    "Bait [bait]",
+    "Assist [psy]",
+    "Mystic Stare [proj, timing unknown]",
+    "Late f5 [late]",
+    "Throw f1 [thr1]"
+   ],
+   "fitsAgainst": {
+    "meaty": 56,
+    "shk": 56,
+    "slp": 56,
+    "ioh": 40,
+    "thr4": 56,
+    "bait": 56,
+    "psy": 56,
+    "proj": 56,
+    "late": 56,
+    "thr1": 56,
+    "ji": 23
+   },
+   "assumed": [],
+   "lacksVsRyu": [
+    "Meaty overhead: none: none of Shuma-Gorath's ground normals is guarded overhead",
+    "Tri-jump j.LK, in front: n/a after a sweep: Shuma-Gorath is free on frame -32 after his cr.MK against Ryu (measured), and this setup's first input is on frame -51",
+    "Tri-jump j.HK, cross-up: n/a after a sweep: Shuma-Gorath is free on frame -32 after his cr.MK against Ryu (measured), and this setup's first input is on frame -51",
+    "Dash, assist, jump over: a cross-up: the explorer only draws it for the 8-way air dashers, and which plain jumps cross up isn't in the data",
+    "Empty tri-jump, cr.LK on landing: n/a after a sweep: Shuma-Gorath is free on frame -32 after his cr.MK against Ryu (measured), and this setup's first input is on frame -51",
+    "Jump-in j.HK: n/a: free on frame -32 after his cr.HP (launches) against Ryu (measured), and this setup's first input is on frame -36. After 4 pre-jump frames, Shuma-Gorath's jump (jump_spd_tbl) comes down so that the j.HK's hit box (its bottom 4 dots above his feet) first reaches Ryu's standing top (94 dots) 34 frames into the air: the jump starts on frame -36. That a forward jump from the meaty spacing carries him there is assumed.",
+    "Mystic Smash: Mystic Smash: no hit box of its own in the data"
+   ],
+   "tallyVsRyu": {
+    "M": 55,
+    "R": 17,
+    "N": 36,
+    "na": 77,
+    "unk": 12
+   },
+   "total": {
+    "M": 3516,
+    "R": 583,
+    "N": 2033,
+    "na": 4235,
+    "unk": 672
+   },
+   "notCovered": []
+  },
+  {
+   "attacker": "war_machine",
+   "columns": [
+    "cr.LK [low]",
+    "s.HK [mid]",
+    "s.LP [high]",
+    "Inst. OH [ioh]",
+    "TJ front [tjf]",
+    "Throw f4 [thr4]",
+    "Bait [bait]",
+    "Assist [psy]",
+    "Dash+A [dashpsy]",
+    "Fly j.HK [flyhi, timing assumed]",
+    "j.↓+HP [dive, timing unknown]",
+    "Shoulder Cannon [proj, timing unknown]",
+    "Late f5 [late]",
+    "Late low [tje, timing unknown]",
+    "Throw f1 [thr1]"
+   ],
+   "fitsAgainst": {
+    "meaty": 56,
+    "shk": 56,
+    "slp": 54,
+    "ioh": 40,
+    "tjf": 56,
+    "thr4": 56,
+    "bait": 56,
+    "psy": 56,
+    "dashpsy": 56,
+    "flyhi": 56,
+    "air0": 56,
+    "proj": 56,
+    "late": 56,
+    "tje": 56,
+    "thr1": 56,
+    "ji": 5
+   },
+   "assumed": [
+    "Fly j.HK: the take-off cut by a button on its 9th frame (measured on Sentinel only); the air normal 3 frames after the cut (measured on Sentinel only); no drift needed: the j.HK reaches from the knockdown's distance (measured on Sentinel only)",
+    "j.↓+HP: the move falls along the plain jump's arc (its own speed is in the move code); a forward jump from the meaty spacing carries him over the defender's front"
+   ],
+   "lacksVsRyu": [
+    "Meaty overhead: none: none of War Machine's ground normals is guarded overhead",
+    "Tri-jump j.HK, cross-up: War Machine's forward air dash barely moves him: from 50 dots he was still 43-53 units in front on frame 0, so no spacing the push boxes allow ends behind Ryu (measured)",
+    "Jump-in j.HK: n/a: free on frame -31 after his cr.MK against Ryu (measured), and this setup's first input is on frame -39. After 4 pre-jump frames, War Machine's jump (jump_spd_tbl) comes down so that the j.HK's hit box (its bottom 4 dots below his feet) first reaches Ryu's standing top (94 dots) 37 frames into the air: the jump starts on frame -39. That a forward jump from the meaty spacing carries him there is assumed.",
+    "Flight, unfly, cr.LK: n/a: free on frame -31 after his cr.MK against Ryu (measured), and this setup's first input is on frame -43. Flight (22 frames), then the flight command again drops him (fly flag off) and he falls about 10 frames before the cr.LK (8): 15 frames from the take-off's end to the low's first frame, measured with Sentinel (flight on -20, his cr.LK lands about 19, a late low). The input is on frame -43; the fall from War Machine's own flight height is assumed the same."
+   ],
+   "tallyVsRyu": {
+    "M": 67,
+    "R": 14,
+    "N": 51,
+    "na": 59,
+    "unk": 33
+   },
+   "total": {
+    "M": 4075,
+    "R": 329,
+    "N": 2867,
+    "na": 3434,
+    "unk": 1826
+   },
+   "notCovered": []
+  },
+  {
+   "attacker": "silver_samurai",
+   "columns": [
+    "cr.HK [low]",
+    "s.HK [mid]",
+    "s.LP [high]",
+    "Throw f4 [thr4]",
+    "Bait [bait]",
+    "Assist [psy]",
+    "J j.HK [ji]",
+    "Shuriken [proj, timing unknown]",
+    "Late f5 [late]",
+    "Throw f1 [thr1]"
+   ],
+   "fitsAgainst": {
+    "meaty": 56,
+    "shk": 56,
+    "slp": 55,
+    "thr4": 56,
+    "bait": 56,
+    "psy": 56,
+    "ji": 47,
+    "proj": 56,
+    "late": 56,
+    "thr1": 56,
+    "ioh": 28
+   },
+   "assumed": [
+    "J j.HK: a forward jump from the meaty spacing carries him over the defender's front at that height"
+   ],
+   "lacksVsRyu": [
+    "Meaty overhead: none: none of Silver Samurai's ground normals is guarded overhead",
+    "Instant overhead: j.HK on the way up: j.HK comes out 9 frames into the jump, its hit box 55 dots up: above Ryu's crouching guard (top 68)",
+    "Tri-jump j.LK, in front: n/a after a sweep: Silver Samurai is free on frame -27 after his cr.HK against Ryu (measured), and this setup's first input is on frame -38",
+    "Tri-jump j.HK, cross-up: n/a after a sweep: Silver Samurai is free on frame -27 after his cr.HK against Ryu (measured), and this setup's first input is on frame -38",
+    "Dash, assist, jump over: a cross-up: the explorer only draws it for the 8-way air dashers, and which plain jumps cross up isn't in the data",
+    "Empty tri-jump, cr.HK on landing: n/a after a sweep: Silver Samurai is free on frame -27 after his cr.HK against Ryu (measured), and this setup's first input is on frame -38"
+   ],
+   "tallyVsRyu": {
+    "M": 51,
+    "R": 14,
+    "N": 34,
+    "na": 76,
+    "unk": 11
+   },
+   "total": {
+    "M": 3268,
+    "R": 549,
+    "N": 1925,
+    "na": 4076,
+    "unk": 616
+   },
+   "notCovered": []
+  },
+  {
+   "attacker": "omega_red",
+   "columns": [
+    "cr.LK [low]",
+    "s.HK [mid]",
+    "s.LP [high]",
+    "Throw f4 [thr4]",
+    "Bait [bait]",
+    "Assist [psy]",
+    "Carbonadium Coil [proj, timing unknown]",
+    "Late f5 [late]",
+    "Throw f1 [thr1]"
+   ],
+   "fitsAgainst": {
+    "meaty": 56,
+    "shk": 55,
+    "slp": 56,
+    "thr4": 56,
+    "bait": 56,
+    "psy": 56,
+    "proj": 56,
+    "late": 56,
+    "thr1": 56,
+    "ioh": 24,
+    "adj": 2
+   },
+   "assumed": [],
+   "lacksVsRyu": [
+    "Meaty overhead: none: none of Omega Red's ground normals is guarded overhead",
+    "Instant overhead: j.LP on the way up: j.LP comes out 4 frames into the jump, its hit box 69 dots up: above Ryu's crouching guard (top 68)",
+    "Tri-jump j.LK, in front: n/a after a sweep: Omega Red is free on frame -34 after his cr.HK against Ryu (measured), and this setup's first input is on frame -56",
+    "Tri-jump j.HK, cross-up: n/a after a sweep: Omega Red is free on frame -34 after his cr.HK against Ryu (measured), and this setup's first input is on frame -56",
+    "Dash, assist, jump over: a cross-up: the explorer only draws it for the 8-way air dashers, and which plain jumps cross up isn't in the data",
+    "Empty tri-jump, cr.LK on landing: n/a after a sweep: Omega Red is free on frame -34 after his cr.HK against Ryu (measured), and this setup's first input is on frame -56",
+    "Jump-in j.HK: n/a: free on frame -34 after his Omega Strike against Ryu (measured), and this setup's first input is on frame -46. After 4 pre-jump frames, Omega Red's jump (jump_spd_tbl) comes down so that the j.HK's hit box (its bottom 69 dots above his feet) first reaches Ryu's standing top (94 dots) 44 frames into the air: the jump starts on frame -46. That a forward jump from the meaty spacing carries him there is assumed.",
+    "Forward air dash, j.HK: the dash is about 76 dots up 10 frames into the jump: the j.HK's hit box bottom (145) stays above Ryu's standing top (94)"
+   ],
+   "tallyVsRyu": {
+    "M": 46,
+    "R": 16,
+    "N": 34,
+    "na": 88,
+    "unk": 12
+   },
+   "total": {
+    "M": 2996,
+    "R": 618,
+    "N": 2062,
+    "na": 4653,
+    "unk": 672
+   },
+   "notCovered": [
+    "Omega Strike as a meaty (the probe used it to knock down)"
+   ]
+  },
+  {
+   "attacker": "spiral",
+   "columns": [
+    "cr.LK [low]",
+    "s.HK [mid]",
+    "s.LP [high]",
+    "Inst. OH [ioh]",
+    "Throw f4 [thr4]",
+    "Bait [bait]",
+    "Assist [psy]",
+    "j.↓+HP [dive, timing unknown]",
+    "Sword Throw [proj, timing unknown]",
+    "Late f5 [late]",
+    "Throw f1 [thr1]"
+   ],
+   "fitsAgainst": {
+    "meaty": 56,
+    "shk": 55,
+    "slp": 55,
+    "ioh": 40,
+    "thr4": 56,
+    "bait": 56,
+    "psy": 56,
+    "air1": 56,
+    "proj": 56,
+    "late": 56,
+    "thr1": 56,
+    "ji": 2
+   },
+   "assumed": [
+    "j.↓+HP: the move falls along the plain jump's arc (its own speed is in the move code); a forward jump from the meaty spacing carries him over the defender's front"
+   ],
+   "lacksVsRyu": [
+    "Meaty overhead: none: none of Spiral's ground normals is guarded overhead",
+    "Tri-jump j.LK, in front: a tri-jump is a super jump with an air dash down-forward: Spiral has no air dash",
+    "Tri-jump j.HK, cross-up: a tri-jump is a super jump with an air dash down-forward: Spiral has no air dash",
+    "Dash, assist, jump over: a cross-up: the explorer only draws it for the 8-way air dashers, and which plain jumps cross up isn't in the data",
+    "Empty tri-jump, cr.LK on landing: a tri-jump is a super jump with an air dash down-forward: Spiral has no air dash",
+    "Jump-in j.HK: n/a: free on frame -47 after his launcher (↘ + HK) against Ryu (measured), and this setup's first input is on frame -58. After 4 pre-jump frames, Spiral's jump (jump_spd_tbl) comes down so that the j.HK's hit box (its bottom 31 dots above his feet) first reaches Ryu's standing top (94 dots) 56 frames into the air: the jump starts on frame -58. That a forward jump from the meaty spacing carries him there is assumed.",
+    "Teleport behind, cr.LK: n/a: free on frame -47 after his launcher (↘ + HK) against Ryu (measured), and this setup's first input is on frame -51. Teleport lasts 48 frames (its animations, several: inferred), then the cr.LK needs 5: the input is on frame -51. Where it ends (behind him) is assumed.",
+    "Spiral Catch on frame 1: n/a: free on frame -47 after his launcher (↘ + HK) against Ryu (measured), and this setup's first input is on frame -133. Its catch is checked as its 134-frame start animation ends, on its 135th frame (inferred: the data has no box for it; the move code's catch state follows the start), so it is pressed on frame -133; Spiral first has to walk from the meaty spacing into its reach, about 3 frames after the meaty's start (-5, measured): frame -133."
+   ],
+   "tallyVsRyu": {
+    "M": 54,
+    "R": 17,
+    "N": 37,
+    "na": 88,
+    "unk": 24
+   },
+   "total": {
+    "M": 3244,
+    "R": 616,
+    "N": 2068,
+    "na": 5104,
+    "unk": 1272
+   },
+   "notCovered": []
+  },
+  {
+   "attacker": "colossus",
+   "columns": [
+    "cr.LK [low]",
+    "s.HK [mid]",
+    "s.LP [high]",
+    "Throw f4 [thr4]",
+    "Bait [bait]",
+    "Assist [psy]",
+    "GS [grab]",
+    "j.→+HP [dive, timing unknown]",
+    "Late f5 [late]",
+    "Throw f1 [thr1]"
+   ],
+   "fitsAgainst": {
+    "meaty": 56,
+    "shk": 56,
+    "slp": 55,
+    "thr4": 56,
+    "bait": 56,
+    "psy": 56,
+    "grab0": 56,
+    "air0": 54,
+    "late": 56,
+    "thr1": 56,
+    "ioh": 10,
+    "ji": 2
+   },
+   "assumed": [
+    "GS: about 3 frames of walk from the meaty spacing into its reach",
+    "j.→+HP: the move falls along the plain jump's arc (its own speed is in the move code); a forward jump from the meaty spacing carries him over the defender's front"
+   ],
+   "lacksVsRyu": [
+    "Meaty overhead: none: none of Colossus's ground normals is guarded overhead",
+    "Instant overhead: j.MK on the way up: j.MK comes out 6 frames into the jump, its hit box 77 dots up: above Ryu's crouching guard (top 68)",
+    "Tri-jump j.LK, in front: n/a after a sweep: Colossus is free on frame -32 after his cr.HK against Ryu (measured), and this setup's first input is on frame -38",
+    "Tri-jump j.HK, cross-up: n/a after a sweep: Colossus is free on frame -32 after his cr.HK against Ryu (measured), and this setup's first input is on frame -38",
+    "Dash, assist, jump over: a cross-up: the explorer only draws it for the 8-way air dashers, and which plain jumps cross up isn't in the data",
+    "Empty tri-jump, cr.LK on landing: n/a after a sweep: Colossus is free on frame -32 after his cr.HK against Ryu (measured), and this setup's first input is on frame -38",
+    "Jump-in j.HK: n/a: free on frame -32 after his cr.HK against Ryu (measured), and this setup's first input is on frame -41. After 4 pre-jump frames, Colossus's jump (jump_spd_tbl) comes down so that the j.HK's hit box (its bottom 53 dots above his feet) first reaches Ryu's standing top (94 dots) 39 frames into the air: the jump starts on frame -41. That a forward jump from the meaty spacing carries him there is assumed."
+   ],
+   "tallyVsRyu": {
+    "M": 48,
+    "R": 18,
+    "N": 33,
+    "na": 87,
+    "unk": 11
+   },
+   "total": {
+    "M": 3057,
+    "R": 664,
+    "N": 1856,
+    "na": 4782,
+    "unk": 682
+   },
+   "notCovered": []
+  },
+  {
+   "attacker": "iron_man",
+   "columns": [
+    "cr.LK [low]",
+    "s.HK [mid]",
+    "s.LP [high]",
+    "Inst. OH [ioh]",
+    "TJ front [tjf]",
+    "Throw f4 [thr4]",
+    "Bait [bait]",
+    "Assist [psy]",
+    "Dash+A [dashpsy]",
+    "Fly j.HK [flyhi, timing assumed]",
+    "Unfly cr.LK [flylo, timing assumed]",
+    "j.↓+HP [dive, timing unknown]",
+    "Unibeam [proj, timing unknown]",
+    "Late f5 [late]",
+    "Late low [tje, timing unknown]",
+    "Throw f1 [thr1]"
+   ],
+   "fitsAgainst": {
+    "meaty": 56,
+    "shk": 56,
+    "slp": 54,
+    "ioh": 54,
+    "tjf": 56,
+    "thr4": 56,
+    "bait": 56,
+    "psy": 56,
+    "dashpsy": 56,
+    "flyhi": 56,
+    "flylo": 56,
+    "air0": 56,
+    "proj": 56,
+    "late": 56,
+    "tje": 56,
+    "thr1": 56,
+    "ji": 36
+   },
+   "assumed": [
+    "Fly j.HK: the take-off cut by a button on its 9th frame (measured on Sentinel only); the air normal 3 frames after the cut (measured on Sentinel only); no drift needed: the j.HK reaches from the knockdown's distance (measured on Sentinel only)",
+    "Unfly cr.LK: 15 frames from the take-off's end to the low's first frame: unfly input and about 10 frames of fall (measured on Sentinel only)",
+    "j.↓+HP: the move falls along the plain jump's arc (its own speed is in the move code); a forward jump from the meaty spacing carries him over the defender's front"
+   ],
+   "lacksVsRyu": [
+    "Meaty overhead: none: none of Iron Man's ground normals is guarded overhead",
+    "Tri-jump j.HK, cross-up: Iron Man's forward air dash barely moves him: from 50 dots he was still 43-53 units in front on frame 0, so no spacing the push boxes allow ends behind Ryu (measured)",
+    "Jump-in j.HK: n/a: free on frame -38 after his cr.MK against Ryu (measured), and this setup's first input is on frame -39. After 4 pre-jump frames, Iron Man's jump (jump_spd_tbl) comes down so that the j.HK's hit box (its bottom 4 dots below his feet) first reaches Ryu's standing top (94 dots) 37 frames into the air: the jump starts on frame -39. That a forward jump from the meaty spacing carries him there is assumed."
+   ],
+   "tallyVsRyu": {
+    "M": 73,
+    "R": 15,
+    "N": 55,
+    "na": 49,
+    "unk": 33
+   },
+   "total": {
+    "M": 5095,
+    "R": 326,
+    "N": 3181,
+    "na": 2424,
+    "unk": 1606
+   },
+   "notCovered": []
+  },
+  {
+   "attacker": "sentinel",
+   "columns": [
+    "cr.LK [low]",
+    "s.HK [mid]",
+    "s.LP [high]",
+    "Inst. OH [ioh]",
+    "Throw f4 [thr4]",
+    "Bait [bait]",
+    "Fly j.HK [flyhi]",
+    "Rocket Punch [proj, timing unknown]",
+    "Late f5 [late]",
+    "Throw f1 [thr1]"
+   ],
+   "fitsAgainst": {
+    "meaty": 56,
+    "shk": 56,
+    "slp": 55,
+    "ioh": 56,
+    "thr4": 56,
+    "bait": 56,
+    "flyhi": 56,
+    "proj": 56,
+    "late": 56,
+    "thr1": 56
+   },
+   "assumed": [],
+   "lacksVsRyu": [
+    "Meaty overhead: none: none of Sentinel's ground normals is guarded overhead",
+    "Tri-jump j.LK, in front: a tri-jump is a super jump with an air dash down-forward: Sentinel has no air dash",
+    "Tri-jump j.HK, cross-up: a tri-jump is a super jump with an air dash down-forward: Sentinel has no air dash",
+    "Psylocke α assist alone: n/a after a sweep: Sentinel is free on frame -20 after his cr.HK against Ryu (measured), and this setup's first input is on frame -26",
+    "Dash, assist, jump over: n/a after a sweep: Sentinel is free on frame -20 after his cr.HK against Ryu (measured), and this setup's first input is on frame -26",
+    "Empty tri-jump, cr.LK on landing: a tri-jump is a super jump with an air dash down-forward: Sentinel has no air dash",
+    "Jump-in j.HK: n/a: free on frame -20 after his cr.HK against Ryu (measured), and this setup's first input is on frame -30. After 4 pre-jump frames, Sentinel's jump (jump_spd_tbl) comes down so that the j.HK's hit box (its bottom 40 dots below his feet) first reaches Ryu's standing top (94 dots) 28 frames into the air: the jump starts on frame -30. That a forward jump from the meaty spacing carries him there is assumed.",
+    "Flight, unfly, cr.LK: n/a: free on frame -20 after his cr.HK against Ryu (measured), and this setup's first input is on frame -38. Flight (16 frames), then the flight command again drops him (fly flag off) and he falls about 10 frames before the cr.LK (9): 15 frames from the take-off's end to the low's first frame, measured with Sentinel (flight on -20, his cr.LK lands about 19, a late low). The input is on frame -38."
+   ],
+   "tallyVsRyu": {
+    "M": 52,
+    "R": 10,
+    "N": 37,
+    "na": 98,
+    "unk": 11
+   },
+   "total": {
+    "M": 3027,
+    "R": 279,
+    "N": 2227,
+    "na": 5498,
+    "unk": 616
+   },
+   "notCovered": [
+    "Sentinel Force (drones) as a meaty: the hand-made Sentinel set (sentinel.ts) covers his flight"
+   ]
+  },
+  {
+   "attacker": "blackheart",
+   "columns": [
+    "cr.LK [low]",
+    "s.HK [mid]",
+    "s.LP [high]",
+    "TJ front [tjf]",
+    "TJ cross [tjx]",
+    "Throw f4 [thr4]",
+    "Bait [bait]",
+    "Assist [psy]",
+    "Dash+A [dashpsy]",
+    "J j.LK [ji]",
+    "Dark Thunder [proj, timing unknown]",
+    "Late f5 [late]",
+    "Late low [tje, timing unknown]",
+    "Throw f1 [thr1]"
+   ],
+   "fitsAgainst": {
+    "meaty": 56,
+    "shk": 56,
+    "slp": 55,
+    "tjf": 56,
+    "tjx": 56,
+    "thr4": 56,
+    "bait": 56,
+    "psy": 56,
+    "dashpsy": 56,
+    "ji": 55,
+    "proj": 56,
+    "late": 56,
+    "tje": 56,
+    "thr1": 56,
+    "ioh": 5
+   },
+   "assumed": [
+    "J j.LK: a forward jump from the meaty spacing carries him over the defender's front at that height"
+   ],
+   "lacksVsRyu": [
+    "Meaty overhead: none: none of Blackheart's ground normals is guarded overhead",
+    "Instant overhead: j.MK on the way up: j.MK comes out 8 frames into the jump, its hit box 86 dots up: above Ryu's crouching guard (top 68)"
+   ],
+   "tallyVsRyu": {
+    "M": 83,
+    "R": 18,
+    "N": 43,
+    "na": 22,
+    "unk": 24
+   },
+   "total": {
+    "M": 4658,
+    "R": 730,
+    "N": 2652,
+    "na": 1199,
+    "unk": 1404
+   },
+   "notCovered": []
+  },
+  {
+   "attacker": "thanos",
+   "columns": [
+    "cr.LK [low]",
+    "s.HK [mid]",
+    "s.LP [high]",
+    "Inst. OH [ioh]",
+    "Throw f4 [thr4]",
+    "Bait [bait]",
+    "Assist [psy]",
+    "J j.HK [ji]",
+    "Bubble Trap [proj, timing unknown]",
+    "Late f5 [late]",
+    "Throw f1 [thr1]"
+   ],
+   "fitsAgainst": {
+    "meaty": 56,
+    "shk": 56,
+    "slp": 56,
+    "ioh": 50,
+    "thr4": 56,
+    "bait": 56,
+    "psy": 56,
+    "ji": 56,
+    "proj": 56,
+    "late": 56,
+    "thr1": 56
+   },
+   "assumed": [
+    "J j.HK: a forward jump from the meaty spacing carries him over the defender's front at that height"
+   ],
+   "lacksVsRyu": [
+    "Meaty overhead: none: none of Thanos's ground normals is guarded overhead",
+    "Tri-jump j.LK, in front: a tri-jump is a super jump with an air dash down-forward: Thanos has no air dash",
+    "Tri-jump j.HK, cross-up: a tri-jump is a super jump with an air dash down-forward: Thanos has no air dash",
+    "Dash, assist, jump over: a cross-up: the explorer only draws it for the 8-way air dashers, and which plain jumps cross up isn't in the data",
+    "Empty tri-jump, cr.LK on landing: a tri-jump is a super jump with an air dash down-forward: Thanos has no air dash"
+   ],
+   "tallyVsRyu": {
+    "M": 54,
+    "R": 19,
+    "N": 37,
+    "na": 66,
+    "unk": 11
+   },
+   "total": {
+    "M": 3314,
+    "R": 675,
+    "N": 2105,
+    "na": 3756,
+    "unk": 616
+   },
+   "notCovered": []
+  },
+  {
+   "attacker": "jin",
+   "columns": [
+    "cr.LK [low]",
+    "s.LP [high]",
+    "Inst. OH [ioh]",
+    "Throw f4 [thr4]",
+    "Bait [bait]",
+    "Saotome Typhoon [proj, timing unknown]",
+    "Late f5 [late]",
+    "Throw f1 [thr1]"
+   ],
+   "fitsAgainst": {
+    "meaty": 56,
+    "slp": 55,
+    "ioh": 39,
+    "thr4": 56,
+    "bait": 56,
+    "proj": 56,
+    "late": 56,
+    "thr1": 56
+   },
+   "assumed": [],
+   "lacksVsRyu": [
+    "Meaty s.HK: n/a after a sweep: Jin is free on frame -21 after his cr.HK against Ryu (measured), and this setup's first input is on frame -23",
+    "Meaty overhead: none: none of Jin's ground normals is guarded overhead",
+    "Tri-jump j.LK, in front: n/a after a sweep: Jin is free on frame -21 after his cr.HK against Ryu (measured), and this setup's first input is on frame -46",
+    "Tri-jump j.HK, cross-up: n/a after a sweep: Jin is free on frame -21 after his cr.HK against Ryu (measured), and this setup's first input is on frame -46",
+    "Psylocke α assist alone: n/a after a sweep: Jin is free on frame -21 after his cr.HK against Ryu (measured), and this setup's first input is on frame -26",
+    "Dash, assist, jump over: n/a after a sweep: Jin is free on frame -21 after his cr.HK against Ryu (measured), and this setup's first input is on frame -26",
+    "Empty tri-jump, cr.LK on landing: n/a after a sweep: Jin is free on frame -21 after his cr.HK against Ryu (measured), and this setup's first input is on frame -46",
+    "Jump-in j.HK: n/a: free on frame -21 after his cr.HK against Ryu (measured), and this setup's first input is on frame -40. After 4 pre-jump frames, Jin's jump (jump_spd_tbl) comes down so that the j.HK's hit box (its bottom 25 dots above his feet) first reaches Ryu's standing top (94 dots) 38 frames into the air: the jump starts on frame -40. That a forward jump from the meaty spacing carries him there is assumed."
+   ],
+   "tallyVsRyu": {
+    "M": 36,
+    "R": 17,
+    "N": 24,
+    "na": 96,
+    "unk": 11
+   },
+   "total": {
+    "M": 1985,
+    "R": 692,
+    "N": 1437,
+    "na": 5556,
+    "unk": 616
+   },
+   "notCovered": []
+  },
+  {
+   "attacker": "captain_commando",
+   "columns": [
+    "cr.LK [low]",
+    "s.HK [mid]",
+    "s.LP [high]",
+    "Throw f4 [thr4]",
+    "Bait [bait]",
+    "Assist [psy]",
+    "Captain Fire [proj, timing unknown]",
+    "Late f5 [late]",
+    "Throw f1 [thr1]"
+   ],
+   "fitsAgainst": {
+    "meaty": 56,
+    "shk": 56,
+    "slp": 55,
+    "thr4": 56,
+    "bait": 56,
+    "psy": 56,
+    "proj": 56,
+    "late": 56,
+    "thr1": 56,
+    "ioh": 2,
+    "ji": 5
+   },
+   "assumed": [],
+   "lacksVsRyu": [
+    "Meaty overhead: none: none of Captain Commando's ground normals is guarded overhead",
+    "Instant overhead: j.MP on the way up: j.MP comes out 7 frames into the jump, its hit box 104 dots up: above Ryu's crouching guard (top 68), or out of reach",
+    "Tri-jump j.LK, in front: n/a after a sweep: Captain Commando is free on frame -36 after his cr.HK against Ryu (measured), and this setup's first input is on frame -41",
+    "Tri-jump j.HK, cross-up: n/a after a sweep: Captain Commando is free on frame -36 after his cr.HK against Ryu (measured), and this setup's first input is on frame -41",
+    "Dash, assist, jump over: a cross-up: the explorer only draws it for the 8-way air dashers, and which plain jumps cross up isn't in the data",
+    "Empty tri-jump, cr.LK on landing: n/a after a sweep: Captain Commando is free on frame -36 after his cr.HK against Ryu (measured), and this setup's first input is on frame -41",
+    "Jump-in j.HK: n/a: free on frame -36 after his cr.HK against Ryu (measured), and this setup's first input is on frame -41. After 4 pre-jump frames, Captain Commando's jump (jump_spd_tbl) comes down so that the j.HK's hit box (its bottom 50 dots above his feet) first reaches Ryu's standing top (94 dots) 39 frames into the air: the jump starts on frame -41. That a forward jump from the meaty spacing carries him there is assumed."
+   ],
+   "tallyVsRyu": {
+    "M": 38,
+    "R": 15,
+    "N": 35,
+    "na": 86,
+    "unk": 11
+   },
+   "total": {
+    "M": 2450,
+    "R": 587,
+    "N": 1935,
+    "na": 4756,
+    "unk": 638
+   },
+   "notCovered": []
+  },
+  {
+   "attacker": "bone_wolverine",
+   "columns": [
+    "cr.LK [low]",
+    "s.HK [mid]",
+    "s.LP [high]",
+    "Inst. OH [ioh]",
+    "Throw f4 [thr4]",
+    "Bait [bait]",
+    "Assist [psy]",
+    "BS [mid, timing unknown]",
+    "Late f5 [late]",
+    "Throw f1 [thr1]"
+   ],
+   "fitsAgainst": {
+    "meaty": 56,
+    "shk": 55,
+    "slp": 55,
+    "ioh": 40,
+    "thr4": 56,
+    "bait": 56,
+    "psy": 56,
+    "pass": 56,
+    "late": 56,
+    "thr1": 56
+   },
+   "assumed": [
+    "BS: it reaches him on frame 1 from the knockdown's range; on frame 1 it is judged as a meaty mid with its own hit boxes"
+   ],
+   "lacksVsRyu": [
+    "Meaty overhead: none: none of Bone Wolverine's ground normals is guarded overhead",
+    "Tri-jump j.LK, in front: n/a after a sweep: Bone Wolverine is free on frame -26 after his ↘+cr.HP against Ryu (measured), and this setup's first input is on frame -40",
+    "Tri-jump j.HK, cross-up: n/a after a sweep: Bone Wolverine is free on frame -26 after his ↘+cr.HP against Ryu (measured), and this setup's first input is on frame -40",
+    "Dash, assist, jump over: a cross-up: the explorer only draws it for the 8-way air dashers, and which plain jumps cross up isn't in the data",
+    "Empty tri-jump, cr.LK on landing: n/a after a sweep: Bone Wolverine is free on frame -26 after his ↘+cr.HP against Ryu (measured), and this setup's first input is on frame -40",
+    "Jump-in j.HK: n/a: free on frame -26 after his ↘+cr.HP against Ryu (measured), and this setup's first input is on frame -47. After 4 pre-jump frames, Bone Wolverine's jump (jump_spd_tbl) comes down so that the j.HK's hit box (its bottom 48 dots above his feet) first reaches Ryu's standing top (94 dots) 45 frames into the air: the jump starts on frame -47. That a forward jump from the meaty spacing carries him there is assumed."
+   ],
+   "tallyVsRyu": {
+    "M": 50,
+    "R": 12,
+    "N": 37,
+    "na": 76,
+    "unk": 11
+   },
+   "total": {
+    "M": 2930,
+    "R": 375,
+    "N": 2041,
+    "na": 4436,
+    "unk": 616
+   },
+   "notCovered": [
+    "Drill Claw (↓ + HP + LK) as a dive"
+   ]
+  },
+  {
+   "attacker": "servbot",
+   "columns": [
+    "cr.LK [low]",
+    "s.HK [mid]",
+    "s.LP [high]",
+    "Inst. OH [ioh]",
+    "Throw f4 [thr4]",
+    "Bait [bait]",
+    "Assist [psy]",
+    "J j.HK [ji]",
+    "Late f5 [late]",
+    "Throw f1 [thr1]"
+   ],
+   "fitsAgainst": {
+    "meaty": 56,
+    "shk": 56,
+    "slp": 56,
+    "ioh": 56,
+    "thr4": 56,
+    "bait": 56,
+    "psy": 56,
+    "ji": 55,
+    "late": 56,
+    "thr1": 56
+   },
+   "assumed": [
+    "J j.HK: a forward jump from the meaty spacing carries him over the defender's front at that height"
+   ],
+   "lacksVsRyu": [
+    "Meaty overhead: none: none of Servbot's ground normals is guarded overhead",
+    "Tri-jump j.LK, in front: n/a after a sweep: Servbot is free on frame -40 after his cr.HK against Ryu (measured), and this setup's first input is on frame -44",
+    "Tri-jump j.HK, cross-up: n/a after a sweep: Servbot is free on frame -40 after his cr.HK against Ryu (measured), and this setup's first input is on frame -44",
+    "Dash, assist, jump over: a cross-up: the explorer only draws it for the 8-way air dashers, and which plain jumps cross up isn't in the data",
+    "Empty tri-jump, cr.LK on landing: n/a after a sweep: Servbot is free on frame -40 after his cr.HK against Ryu (measured), and this setup's first input is on frame -44"
+   ],
+   "tallyVsRyu": {
+    "M": 52,
+    "R": 19,
+    "N": 39,
+    "na": 65,
+    "unk": 0
+   },
+   "total": {
+    "M": 3350,
+    "R": 593,
+    "N": 2206,
+    "na": 3650,
+    "unk": 0
+   },
+   "notCovered": [
+    "Fire Breath, Mech Attack"
+   ]
+  }
+ ],
+ "contradictions": [
+  "ryu vs ryu: thr1 (as thr1) vs cg: theory N, the game test failed",
+  "ryu vs ryu: thr1 (as thr1) vs ub: theory N, the game test failed",
+  "ryu vs ryu: thr4 (as thr4) vs fj: theory R, the game test failed",
+  "ryu vs ryu: thr1 (as thr1) vs fj: theory R, the game test failed",
+  "ryu vs ryu: thr1 (as thr1) vs pb: theory M, the game test failed",
+  "ryu vs ryu: bait (as bait) vs srk TR: theory M, the game test failed",
+  "zangief vs ryu: thr1 (as thr1) vs ub: theory N, the game test failed",
+  "zangief vs ryu: thr4 (as thr4) vs fj: theory R, the game test failed",
+  "zangief vs ryu: thr1 (as thr1) vs fj: theory R, the game test failed",
+  "guile vs ryu: thr4 (as thr4) vs sg: theory M, the game test failed",
+  "guile vs ryu: psy (as psy) vs sg: theory M, the game test failed",
+  "guile vs ryu: thr4 (as thr4) vs cg: theory M, the game test failed",
+  "guile vs ryu: psy (as psy) vs cg: theory N, the game test failed",
+  "guile vs ryu: thr4 (as thr4) vs xg: theory M, the game test failed",
+  "guile vs ryu: psy (as psy) vs xg: theory M, the game test failed",
+  "guile vs ryu: thr4 (as thr4) vs ub: theory N, the game test failed",
+  "guile vs ryu: psy (as psy) vs ub: theory M, the game test failed",
+  "guile vs ryu: late (as late) vs ub: theory M, the game test failed",
+  "guile vs ryu: thr4 (as thr4) vs nj: theory M, the game test failed",
+  "guile vs ryu: psy (as psy) vs nj: theory M, the game test failed",
+  "guile vs ryu: late (as late) vs nj: theory M, the game test failed",
+  "guile vs ryu: thr4 (as thr4) vs fj: theory M, the game test failed",
+  "guile vs ryu: psy (as psy) vs fj: theory M, the game test failed",
+  "guile vs ryu: late (as late) vs fj: theory M, the game test failed",
+  "guile vs ryu: thr4 (as thr4) vs tech: theory N, the game test failed",
+  "guile vs ryu: bait (as bait) vs tech: theory M, the game test failed",
+  "guile vs ryu: psy (as psy) vs tech: theory M, the game test failed",
+  "guile vs ryu: thr1 (as thr1) vs tech: theory R, the game test failed",
+  "guile vs ryu: thr4 (as thr4) vs pb: theory N, the game test failed",
+  "guile vs ryu: psy (as psy) vs pb: theory N, the game test failed",
+  "guile vs ryu: thr4 (as thr4) vs srk: theory M, the game test failed",
+  "guile vs ryu: psy (as psy) vs srk: theory M, the game test failed",
+  "guile vs ryu: thr4 (as thr4) vs mash: theory M, the game test failed",
+  "guile vs ryu: bait (as bait) vs mash: theory M, the game test failed",
+  "guile vs ryu: psy (as psy) vs mash: theory M, the game test failed",
+  "guile vs ryu: thr1 (as thr1) vs mash: theory R, the game test failed",
+  "guile vs ryu: bait (as bait) vs srk TR: theory M, the game test failed",
+  "guile vs ryu: psy (as psy) vs srk TR: theory R, the game test failed",
+  "morrigan vs ryu: thr4 (as thr4) vs fj: theory R, the game test failed",
+  "morrigan vs ryu: thr1 (as thr1) vs fj: theory R, the game test failed",
+  "morrigan vs ryu: slp (as slp) vs pb: theory R, the game test failed",
+  "anakaris vs ryu: ovh (as ovh) vs mash: theory M, the game test failed",
+  "strider vs ryu: thr4 (as thr4) vs fj: theory R, the game test failed",
+  "strider vs ryu: thr1 (as thr1) vs fj: theory R, the game test failed",
+  "wolverine vs ryu: thr4 (as thr4) vs nj: theory M, the game test failed",
+  "wolverine vs ryu: thr4 (as thr4) vs fj: theory M, the game test failed",
+  "psylocke vs ryu: thr1 (as thr1) vs pb: theory R, the game test failed",
+  "iceman vs ryu: thr4 (as thr4) vs sg: theory M, the game test failed",
+  "iceman vs ryu: thr4 (as thr4) vs cg: theory M, the game test failed",
+  "iceman vs ryu: thr4 (as thr4) vs xg: theory M, the game test failed",
+  "iceman vs ryu: thr4 (as thr4) vs tech: theory N, the game test failed",
+  "iceman vs ryu: thr4 (as thr4) vs pb: theory N, the game test failed",
+  "iceman vs ryu: thr4 (as thr4) vs srk: theory M, the game test failed",
+  "iceman vs ryu: thr4 (as thr4) vs mash: theory M, the game test failed",
+  "rogue vs ryu: thr1 (as thr1) vs ub: theory N, the game test failed",
+  "rogue vs ryu: thr4 (as thr4) vs fj: theory R, the game test failed",
+  "rogue vs ryu: thr1 (as thr1) vs fj: theory R, the game test failed",
+  "captain_america vs ryu: thr1 (as thr1) vs ub: theory N, the game test failed",
+  "captain_america vs ryu: thr1 (as thr1) vs fj: theory R, the game test failed",
+  "spider_man vs ryu: thr4 (as thr4) vs fj: theory R, the game test failed",
+  "hulk vs ryu: thr4 (as thr4) vs ub: theory N, the game test failed",
+  "hulk vs ryu: thr4 (as thr4) vs fj: theory M, the game test failed",
+  "hulk vs ryu: thr1 (as thr1) vs pb: theory R, the game test failed",
+  "venom vs ryu: thr1 (as thr1) vs ub: theory N, the game test failed",
+  "venom vs ryu: thr1 (as thr1) vs nj: theory M, the game test failed",
+  "venom vs ryu: thr4 (as thr4) vs fj: theory R, the game test failed",
+  "venom vs ryu: thr1 (as thr1) vs fj: theory M, the game test failed",
+  "doom vs ryu: dashpsy (as dashpsy) vs sg: theory M, the game test failed",
+  "doom vs ryu: dashpsy (as dashpsy) vs cg: theory M, the game test failed",
+  "doom vs ryu: dashpsy (as dashpsy) vs xg: theory N, the game test failed",
+  "doom vs ryu: dashpsy (as dashpsy) vs ub: theory M, the game test failed",
+  "doom vs ryu: dashpsy (as dashpsy) vs fj: theory N, the game test failed",
+  "doom vs ryu: dashpsy (as dashpsy) vs tech: theory N, the game test failed",
+  "doom vs ryu: dashpsy (as dashpsy) vs pb: theory M, the game test failed",
+  "doom vs ryu: dashpsy (as dashpsy) vs srk: theory N, the game test failed",
+  "tron vs ryu: thr4 (as thr4) vs ub: theory N, the game test failed",
+  "tron vs ryu: late (as late) vs ub: theory M, the game test failed",
+  "tron vs ryu: thr1 (as thr1) vs ub: theory N, the game test failed",
+  "tron vs ryu: late (as late) vs nj: theory M, the game test failed",
+  "tron vs ryu: thr4 (as thr4) vs fj: theory M, the game test failed",
+  "tron vs ryu: late (as late) vs fj: theory M, the game test failed",
+  "tron vs ryu: thr1 (as thr1) vs fj: theory R, the game test failed",
+  "jill vs ryu: thr4 (as thr4) vs nj: theory R, the game test failed",
+  "jill vs ryu: thr4 (as thr4) vs fj: theory R, the game test failed",
+  "hayato vs ryu: thr1 (as thr1) vs ub: theory N, the game test failed",
+  "hayato vs ryu: shk (as shk) vs nj: theory M, the game test failed",
+  "hayato vs ryu: thr4 (as thr4) vs nj: theory R, the game test failed",
+  "hayato vs ryu: thr1 (as thr1) vs nj: theory R, the game test failed",
+  "hayato vs ryu: shk (as shk) vs fj: theory M, the game test failed",
+  "hayato vs ryu: thr4 (as thr4) vs fj: theory R, the game test failed",
+  "hayato vs ryu: thr1 (as thr1) vs fj: theory R, the game test failed",
+  "hayato vs ryu: thr1 (as thr1) vs tech: theory M, the game test failed",
+  "ruby_heart vs ryu: thr4 (as thr4) vs fj: theory R, the game test failed",
+  "sonson vs ryu: thr1 (as thr1) vs ub: theory N, the game test failed",
+  "sonson vs ryu: thr4 (as thr4) vs fj: theory R, the game test failed",
+  "sonson vs ryu: thr1 (as thr1) vs fj: theory R, the game test failed",
+  "amingo vs ryu: thr4 (as thr4) vs fj: theory R, the game test failed",
+  "marrow vs ryu: thr4 (as thr4) vs fj: theory R, the game test failed",
+  "marrow vs ryu: thr1 (as thr1) vs fj: theory R, the game test failed",
+  "cable vs ryu: thr4 (as thr4) vs sg: theory M, the game test failed",
+  "cable vs ryu: thr4 (as thr4) vs cg: theory M, the game test failed",
+  "cable vs ryu: thr4 (as thr4) vs xg: theory M, the game test failed",
+  "cable vs ryu: thr4 (as thr4) vs tech: theory N, the game test failed",
+  "cable vs ryu: slp (as slp) vs pb: theory R, the game test failed",
+  "cable vs ryu: thr4 (as thr4) vs pb: theory N, the game test failed",
+  "cable vs ryu: thr4 (as thr4) vs srk: theory M, the game test failed",
+  "cable vs ryu: thr4 (as thr4) vs mash: theory M, the game test failed",
+  "chun_li vs ryu: thr1 (as thr1) vs nj: theory M, the game test failed",
+  "chun_li vs ryu: thr4 (as thr4) vs fj: theory R, the game test failed",
+  "chun_li vs ryu: thr1 (as thr1) vs fj: theory M, the game test failed",
+  "mega_man vs ryu: thr4 (as thr4) vs sg: theory M, the game test failed",
+  "mega_man vs ryu: thr4 (as thr4) vs cg: theory M, the game test failed",
+  "mega_man vs ryu: thr4 (as thr4) vs xg: theory M, the game test failed",
+  "mega_man vs ryu: thr4 (as thr4) vs tech: theory N, the game test failed",
+  "mega_man vs ryu: thr4 (as thr4) vs pb: theory N, the game test failed",
+  "mega_man vs ryu: thr4 (as thr4) vs srk: theory M, the game test failed",
+  "mega_man vs ryu: thr4 (as thr4) vs mash: theory M, the game test failed",
+  "roll vs ryu: thr4 (as thr4) vs sg: theory M, the game test failed",
+  "roll vs ryu: thr4 (as thr4) vs cg: theory M, the game test failed",
+  "roll vs ryu: thr4 (as thr4) vs xg: theory M, the game test failed",
+  "roll vs ryu: thr4 (as thr4) vs nj: theory R, the game test failed",
+  "roll vs ryu: thr1 (as thr1) vs nj: theory R, the game test failed",
+  "roll vs ryu: thr4 (as thr4) vs fj: theory R, the game test failed",
+  "roll vs ryu: thr1 (as thr1) vs fj: theory R, the game test failed",
+  "roll vs ryu: thr4 (as thr4) vs tech: theory N, the game test failed",
+  "roll vs ryu: thr4 (as thr4) vs pb: theory N, the game test failed",
+  "roll vs ryu: thr4 (as thr4) vs srk: theory M, the game test failed",
+  "roll vs ryu: thr4 (as thr4) vs mash: theory M, the game test failed",
+  "roll vs ryu: bait (as bait) vs srk TR: theory M, the game test failed",
+  "akuma vs ryu: slp (as slp) vs cg: theory N, the game test failed",
+  "akuma vs ryu: thr1 (as thr1) vs cg: theory N, the game test failed",
+  "akuma vs ryu: thr1 (as thr1) vs ub: theory N, the game test failed",
+  "akuma vs ryu: thr1 (as thr1) vs nj: theory M, the game test failed",
+  "akuma vs ryu: thr4 (as thr4) vs fj: theory R, the game test failed",
+  "akuma vs ryu: thr1 (as thr1) vs fj: theory M, the game test failed",
+  "akuma vs ryu: slp (as slp) vs pb: theory N, the game test failed",
+  "akuma vs ryu: thr1 (as thr1) vs pb: theory M, the game test failed",
+  "akuma vs ryu: slp (as slp) vs srk: theory M, the game test failed",
+  "akuma vs ryu: slp (as slp) vs mash: theory M, the game test failed",
+  "bb_hood vs ryu: thr4 (as thr4) vs ub: theory N, the game test failed",
+  "bb_hood vs ryu: thr1 (as thr1) vs ub: theory N, the game test failed",
+  "bb_hood vs ryu: thr4 (as thr4) vs nj: theory M, the game test failed",
+  "bb_hood vs ryu: thr1 (as thr1) vs nj: theory M, the game test failed",
+  "bb_hood vs ryu: thr4 (as thr4) vs fj: theory M, the game test failed",
+  "bb_hood vs ryu: thr1 (as thr1) vs fj: theory M, the game test failed",
+  "bb_hood vs ryu: thr1 (as thr1) vs pb: theory M, the game test failed",
+  "bb_hood vs ryu: bait (as bait) vs srk TR: theory M, the game test failed",
+  "felicia vs ryu: thr1 (as thr1) vs ub: theory N, the game test failed",
+  "felicia vs ryu: thr4 (as thr4) vs fj: theory R, the game test failed",
+  "felicia vs ryu: thr1 (as thr1) vs fj: theory R, the game test failed",
+  "charlie vs ryu: thr1 (as thr1) vs cg: theory N, the game test failed",
+  "charlie vs ryu: thr1 (as thr1) vs ub: theory N, the game test failed",
+  "charlie vs ryu: thr1 (as thr1) vs nj: theory M, the game test failed",
+  "charlie vs ryu: thr4 (as thr4) vs fj: theory R, the game test failed",
+  "charlie vs ryu: thr1 (as thr1) vs fj: theory M, the game test failed",
+  "charlie vs ryu: slp (as slp) vs pb: theory R, the game test failed",
+  "charlie vs ryu: thr1 (as thr1) vs pb: theory M, the game test failed",
+  "charlie vs ryu: thr1 (as thr1) vs srk: theory M, the game test failed",
+  "charlie vs ryu: ovh (as ovh) vs mash: theory M, the game test failed",
+  "sakura vs ryu: thr4 (as thr4) vs fj: theory R, the game test failed",
+  "sakura vs ryu: thr1 (as thr1) vs fj: theory R, the game test failed",
+  "dan vs ryu: thr1 (as thr1) vs ub: theory N, the game test failed",
+  "dan vs ryu: thr4 (as thr4) vs fj: theory R, the game test failed",
+  "dan vs ryu: thr1 (as thr1) vs fj: theory R, the game test failed",
+  "dan vs ryu: slp (as slp) vs pb: theory R, the game test failed",
+  "cammy vs ryu: thr1 (as thr1) vs nj: theory R, the game test failed",
+  "cammy vs ryu: thr4 (as thr4) vs fj: theory R, the game test failed",
+  "cammy vs ryu: thr1 (as thr1) vs fj: theory R, the game test failed",
+  "cammy vs ryu: bait (as bait) vs srk TR: theory M, the game test failed",
+  "dhalsim vs ryu: tjx (as tjx) vs ub: theory M, the game test failed",
+  "dhalsim vs ryu: tjx (as tjx) vs nj: theory M, the game test failed",
+  "dhalsim vs ryu: tjx (as tjx) vs fj: theory M, the game test failed",
+  "dhalsim vs ryu: thr4 (as thr4) vs fj: theory R, the game test failed",
+  "dhalsim vs ryu: tjx (as tjx) vs tech: theory M, the game test failed",
+  "dhalsim vs ryu: tjx (as tjx) vs pb: theory M, the game test failed",
+  "dhalsim vs ryu: tjx (as tjx) vs mash: theory M, the game test failed",
+  "m_bison vs ryu: thr4 (as thr4) vs ub: theory N, the game test failed",
+  "ken vs ryu: thr4 (as thr4) vs nj: theory R, the game test failed",
+  "ken vs ryu: thr1 (as thr1) vs nj: theory R, the game test failed",
+  "ken vs ryu: thr4 (as thr4) vs fj: theory R, the game test failed",
+  "ken vs ryu: thr1 (as thr1) vs fj: theory R, the game test failed",
+  "gambit vs ryu: thr4 (as thr4) vs fj: theory R, the game test failed",
+  "gambit vs ryu: thr1 (as thr1) vs fj: theory R, the game test failed",
+  "gambit vs ryu: slp (as slp) vs pb: theory R, the game test failed",
+  "gambit vs ryu: thr1 (as thr1) vs pb: theory R, the game test failed",
+  "juggernaut vs ryu: thr4 (as thr4) vs ub: theory N, the game test failed",
+  "juggernaut vs ryu: thr1 (as thr1) vs ub: theory N, the game test failed",
+  "juggernaut vs ryu: thr4 (as thr4) vs nj: theory M, the game test failed",
+  "juggernaut vs ryu: thr1 (as thr1) vs nj: theory M, the game test failed",
+  "juggernaut vs ryu: thr4 (as thr4) vs fj: theory M, the game test failed",
+  "juggernaut vs ryu: thr1 (as thr1) vs fj: theory M, the game test failed",
+  "juggernaut vs ryu: thr4 (as thr4) vs tech: theory N, the game test failed",
+  "juggernaut vs ryu: thr4 (as thr4) vs pb: theory N, the game test failed",
+  "storm vs ryu: tjx (as tjx) vs ub: theory M, the game test failed",
+  "storm vs ryu: tjx (as tjx) vs nj: theory M, the game test failed",
+  "storm vs ryu: tjx (as tjx) vs fj: theory M, the game test failed",
+  "storm vs ryu: thr4 (as thr4) vs fj: theory R, the game test failed",
+  "storm vs ryu: tjx (as tjx) vs tech: theory M, the game test failed",
+  "storm vs ryu: slp (as slp) vs pb: theory R, the game test failed",
+  "storm vs ryu: tjx (as tjx) vs pb: theory M, the game test failed",
+  "sabretooth vs ryu: thr1 (as thr1) vs ub: theory N, the game test failed",
+  "sabretooth vs ryu: thr4 (as thr4) vs fj: theory R, the game test failed",
+  "sabretooth vs ryu: thr1 (as thr1) vs fj: theory R, the game test failed",
+  "magneto vs zangief: thr4 (as thr4) vs ub: theory M, the game test failed",
+  "magneto vs zangief: late (as late) vs ub: theory N, the game test failed",
+  "magneto vs zangief: thr4 (as thr4) vs nj: theory M, the game test failed",
+  "magneto vs zangief: thr4 (as thr4) vs fj: theory M, the game test failed",
+  "magneto vs zangief: thr4 (as thr4) vs pb: theory N, the game test failed",
+  "magneto vs zangief: psy (as psy) vs pb: theory N, the game test failed",
+  "magneto vs zangief: thr1 (as thr1) vs pb: theory M, the game test failed",
+  "magneto vs zangief: thr4 (as thr4) vs srk: theory M, the game test failed",
+  "magneto vs zangief: dashpsy (as dashpsy) vs srk: theory N, the game test failed",
+  "magneto vs zangief: thr1 (as thr1) vs srk: theory R, the game test failed",
+  "magneto vs zangief: tjf (as tjf) vs srk TR: theory M, the game test failed",
+  "magneto vs zangief: thr4 (as thr4) vs srk TR: theory M, the game test failed",
+  "magneto vs zangief: dashpsy (as dashpsy) vs srk TR: theory N, the game test failed",
+  "magneto vs guile: psy (as psy) vs pb: theory N, the game test failed",
+  "magneto vs guile: tjf (as tjf) vs srk: theory N, the game test failed",
+  "magneto vs guile: dashpsy (as dashpsy) vs srk: theory N, the game test failed",
+  "magneto vs guile: late (as late) vs srk: theory N, the game test failed",
+  "magneto vs guile: tjf (as tjf) vs srk TR: theory N, the game test failed",
+  "magneto vs guile: dashpsy (as dashpsy) vs srk TR: theory N, the game test failed",
+  "magneto vs guile: late (as late) vs srk TR: theory N, the game test failed",
+  "magneto vs morrigan: late (as late) vs mash: theory R, the game test failed",
+  "magneto vs morrigan: shk (as shk) vs srk TR: theory M, the game test failed",
+  "magneto vs morrigan: slp (as slp) vs srk TR: theory N, the game test failed",
+  "magneto vs morrigan: tjf (as tjf) vs srk TR: theory M, the game test failed",
+  "magneto vs morrigan: late (as late) vs srk TR: theory M, the game test failed",
+  "magneto vs morrigan: thr1 (as thr1) vs srk TR: theory N, the game test failed",
+  "magneto vs anakaris: dashpsy (as dashpsy) vs tech: theory N, the game test failed",
+  "magneto vs anakaris: late (as late) vs tech: theory M, the game test failed",
+  "magneto vs anakaris: thr1 (as thr1) vs tech: theory M, the game test failed",
+  "magneto vs anakaris: psy (as psy) vs pb: theory N, the game test failed",
+  "magneto vs cyclops: psy (as psy) vs pb: theory N, the game test failed",
+  "magneto vs cyclops: thr1 (as thr1) vs srk: theory N, the game test failed",
+  "magneto vs cyclops: thr1 (as thr1) vs mash: theory R, the game test failed",
+  "magneto vs cyclops: tjf (as tjf) vs srk TR: theory R, the game test failed",
+  "magneto vs cyclops: dashpsy (as dashpsy) vs srk TR: theory N, the game test failed",
+  "magneto vs wolverine: late (as late) vs pb: theory M, the game test failed",
+  "magneto vs wolverine: thr1 (as thr1) vs pb: theory M, the game test failed",
+  "magneto vs wolverine: meaty (as meaty) vs srk TR: theory M, the game test failed",
+  "magneto vs wolverine: shk (as shk) vs srk TR: theory M, the game test failed",
+  "magneto vs wolverine: tjf (as tjf) vs srk TR: theory M, the game test failed",
+  "magneto vs wolverine: thr4 (as thr4) vs srk TR: theory M, the game test failed",
+  "magneto vs wolverine: thr1 (as thr1) vs srk TR: theory M, the game test failed",
+  "magneto vs psylocke: slp (as slp) vs srk: theory N, the game test failed",
+  "magneto vs psylocke: meaty (as meaty) vs srk TR: theory N, the game test failed",
+  "magneto vs rogue: thr4 (as thr4) vs fj: theory R, the game test failed",
+  "magneto vs rogue: slp (as slp) vs srk TR: theory N, the game test failed",
+  "magneto vs rogue: late (as late) vs srk TR: theory M, the game test failed",
+  "magneto vs rogue: thr1 (as thr1) vs srk TR: theory M, the game test failed",
+  "magneto vs captain_america: psy (as psy) vs pb: theory N, the game test failed",
+  "magneto vs captain_america: thr1 (as thr1) vs pb: theory R, the game test failed",
+  "magneto vs captain_america: thr1 (as thr1) vs srk: theory N, the game test failed",
+  "magneto vs captain_america: slp (as slp) vs srk TR: theory N, the game test failed",
+  "magneto vs captain_america: thr4 (as thr4) vs srk TR: theory M, the game test failed",
+  "magneto vs captain_america: dashpsy (as dashpsy) vs srk TR: theory N, the game test failed",
+  "magneto vs captain_america: late (as late) vs srk TR: theory M, the game test failed",
+  "magneto vs captain_america: thr1 (as thr1) vs srk TR: theory N, the game test failed",
+  "magneto vs spider_man: thr1 (as thr1) vs cg: theory N, the game test failed",
+  "magneto vs spider_man: thr4 (as thr4) vs ub: theory N, the game test failed",
+  "magneto vs spider_man: tjf (as tjf) vs pb: theory M, the game test failed",
+  "magneto vs spider_man: thr1 (as thr1) vs pb: theory M, the game test failed",
+  "magneto vs spider_man: thr1 (as thr1) vs srk: theory M, the game test failed",
+  "magneto vs spider_man: tjf (as tjf) vs mash: theory M, the game test failed",
+  "magneto vs hulk: shk (as shk) vs xg: theory N, the game test failed",
+  "magneto vs hulk: late (as late) vs ub: theory R, the game test failed",
+  "magneto vs hulk: shk (as shk) vs nj: theory R, the game test failed",
+  "magneto vs hulk: late (as late) vs nj: theory R, the game test failed",
+  "magneto vs hulk: shk (as shk) vs fj: theory R, the game test failed",
+  "magneto vs hulk: late (as late) vs fj: theory R, the game test failed",
+  "magneto vs hulk: shk (as shk) vs tech: theory R, the game test failed",
+  "magneto vs hulk: shk (as shk) vs srk: theory N, the game test failed",
+  "magneto vs hulk: shk (as shk) vs mash: theory R, the game test failed",
+  "magneto vs hulk: tjf (as tjf) vs mash: theory R, the game test failed",
+  "magneto vs hulk: shk (as shk) vs srk TR: theory N, the game test failed",
+  "magneto vs venom: psy (as psy) vs pb: theory N, the game test failed",
+  "magneto vs doom: slp (as slp) vs pb: theory R, the game test failed",
+  "magneto vs doom: psy (as psy) vs pb: theory N, the game test failed",
+  "magneto vs tron: psy (as psy) vs pb: theory N, the game test failed",
+  "magneto vs tron: dashpsy (as dashpsy) vs srk TR: theory N, the game test failed",
+  "magneto vs jill: slp (as slp) vs srk TR: theory N, the game test failed",
+  "magneto vs jill: dashpsy (as dashpsy) vs srk TR: theory N, the game test failed",
+  "magneto vs hayato: psy (as psy) vs pb: theory N, the game test failed",
+  "magneto vs hayato: slp (as slp) vs srk TR: theory N, the game test failed",
+  "magneto vs hayato: dashpsy (as dashpsy) vs srk TR: theory N, the game test failed",
+  "magneto vs ruby_heart: psy (as psy) vs pb: theory N, the game test failed",
+  "magneto vs sonson: thr4 (as thr4) vs srk TR: theory M, the game test failed",
+  "magneto vs sonson: dashpsy (as dashpsy) vs srk TR: theory N, the game test failed",
+  "magneto vs sonson: late (as late) vs srk TR: theory M, the game test failed",
+  "magneto vs sonson: thr1 (as thr1) vs srk TR: theory M, the game test failed",
+  "magneto vs amingo: psy (as psy) vs pb: theory N, the game test failed",
+  "magneto vs amingo: slp (as slp) vs srk: theory N, the game test failed",
+  "magneto vs amingo: slp (as slp) vs mash: theory R, the game test failed",
+  "magneto vs amingo: slp (as slp) vs srk TR: theory N, the game test failed",
+  "magneto vs marrow: thr4 (as thr4) vs fj: theory R, the game test failed",
+  "magneto vs marrow: dashpsy (as dashpsy) vs tech: theory N, the game test failed",
+  "magneto vs marrow: psy (as psy) vs pb: theory N, the game test failed",
+  "magneto vs marrow: slp (as slp) vs srk TR: theory N, the game test failed",
+  "magneto vs marrow: dashpsy (as dashpsy) vs srk TR: theory N, the game test failed",
+  "magneto vs cable: thr4 (as thr4) vs fj: theory R, the game test failed",
+  "magneto vs cable: dashpsy (as dashpsy) vs tech: theory N, the game test failed",
+  "magneto vs cable: late (as late) vs tech: theory M, the game test failed",
+  "magneto vs cable: thr1 (as thr1) vs tech: theory M, the game test failed",
+  "magneto vs cable: psy (as psy) vs pb: theory N, the game test failed",
+  "magneto vs cable: meaty (as meaty) vs srk TR: theory R, the game test failed",
+  "magneto vs cable: thr4 (as thr4) vs srk TR: theory R, the game test failed",
+  "magneto vs cable: psy (as psy) vs srk TR: theory R, the game test failed",
+  "magneto vs cable: dashpsy (as dashpsy) vs srk TR: theory N, the game test failed",
+  "magneto vs mega_man: tjf (as tjf) vs mash: theory M, the game test failed",
+  "magneto vs mega_man: thr1 (as thr1) vs srk TR: theory N, the game test failed",
+  "magneto vs roll: tjf (as tjf) vs cg: theory M, the game test failed",
+  "magneto vs roll: late (as late) vs ub: theory M, the game test failed",
+  "magneto vs roll: late (as late) vs nj: theory M, the game test failed",
+  "magneto vs roll: late (as late) vs fj: theory M, the game test failed",
+  "magneto vs roll: tjf (as tjf) vs pb: theory M, the game test failed",
+  "magneto vs roll: tjf (as tjf) vs srk: theory M, the game test failed",
+  "magneto vs roll: tjf (as tjf) vs mash: theory M, the game test failed",
+  "magneto vs roll: shk (as shk) vs srk TR: theory N, the game test failed",
+  "magneto vs roll: thr1 (as thr1) vs srk TR: theory N, the game test failed",
+  "magneto vs bb_hood: slp (as slp) vs srk TR: theory N, the game test failed",
+  "magneto vs bb_hood: dashpsy (as dashpsy) vs srk TR: theory N, the game test failed",
+  "magneto vs felicia: slp (as slp) vs srk TR: theory N, the game test failed",
+  "magneto vs charlie: psy (as psy) vs pb: theory N, the game test failed",
+  "magneto vs charlie: tjf (as tjf) vs srk: theory N, the game test failed",
+  "magneto vs charlie: tjx (as tjx) vs srk: theory R, the game test failed",
+  "magneto vs charlie: dashpsy (as dashpsy) vs srk: theory N, the game test failed",
+  "magneto vs charlie: late (as late) vs srk: theory N, the game test failed",
+  "magneto vs charlie: tjf (as tjf) vs srk TR: theory N, the game test failed",
+  "magneto vs charlie: tjx (as tjx) vs srk TR: theory R, the game test failed",
+  "magneto vs charlie: dashpsy (as dashpsy) vs srk TR: theory N, the game test failed",
+  "magneto vs charlie: late (as late) vs srk TR: theory N, the game test failed",
+  "magneto vs dan: slp (as slp) vs srk: theory N, the game test failed",
+  "magneto vs dan: slp (as slp) vs mash: theory R, the game test failed",
+  "magneto vs dan: meaty (as meaty) vs srk TR: theory R, the game test failed",
+  "magneto vs dan: shk (as shk) vs srk TR: theory R, the game test failed",
+  "magneto vs dan: tjf (as tjf) vs srk TR: theory R, the game test failed",
+  "magneto vs dan: tjx (as tjx) vs srk TR: theory R, the game test failed",
+  "magneto vs dan: thr4 (as thr4) vs srk TR: theory R, the game test failed",
+  "magneto vs dan: psy (as psy) vs srk TR: theory R, the game test failed",
+  "magneto vs dan: dashpsy (as dashpsy) vs srk TR: theory N, the game test failed",
+  "magneto vs dhalsim: psy (as psy) vs pb: theory N, the game test failed",
+  "magneto vs m_bison: thr4 (as thr4) vs fj: theory R, the game test failed",
+  "magneto vs m_bison: psy (as psy) vs pb: theory N, the game test failed",
+  "magneto vs m_bison: slp (as slp) vs srk TR: theory N, the game test failed",
+  "magneto vs m_bison: dashpsy (as dashpsy) vs srk TR: theory N, the game test failed",
+  "magneto vs m_bison: late (as late) vs srk TR: theory M, the game test failed",
+  "magneto vs m_bison: thr1 (as thr1) vs srk TR: theory M, the game test failed",
+  "magneto vs gambit: thr4 (as thr4) vs fj: theory R, the game test failed",
+  "magneto vs gambit: slp (as slp) vs srk TR: theory N, the game test failed",
+  "magneto vs juggernaut: shk (as shk) vs xg: theory N, the game test failed",
+  "magneto vs juggernaut: shk (as shk) vs nj: theory R, the game test failed",
+  "magneto vs juggernaut: shk (as shk) vs fj: theory R, the game test failed",
+  "magneto vs juggernaut: shk (as shk) vs tech: theory R, the game test failed",
+  "magneto vs juggernaut: shk (as shk) vs srk: theory N, the game test failed",
+  "magneto vs juggernaut: shk (as shk) vs mash: theory R, the game test failed",
+  "magneto vs juggernaut: tjf (as tjf) vs mash: theory R, the game test failed",
+  "magneto vs juggernaut: shk (as shk) vs srk TR: theory N, the game test failed",
+  "magneto vs storm: psy (as psy) vs pb: theory N, the game test failed",
+  "magneto vs sabretooth: thr4 (as thr4) vs fj: theory R, the game test failed",
+  "magneto vs sabretooth: dashpsy (as dashpsy) vs tech: theory N, the game test failed",
+  "magneto vs sabretooth: psy (as psy) vs pb: theory N, the game test failed",
+  "magneto vs magneto: thr4 (as thr4) vs ub: theory N, the game test failed",
+  "magneto vs magneto: psy (as psy) vs pb: theory N, the game test failed",
+  "magneto vs shuma_gorath: thr4 (as thr4) vs fj: theory R, the game test failed",
+  "magneto vs shuma_gorath: dashpsy (as dashpsy) vs tech: theory N, the game test failed",
+  "magneto vs shuma_gorath: slp (as slp) vs pb: theory R, the game test failed",
+  "magneto vs shuma_gorath: psy (as psy) vs pb: theory N, the game test failed",
+  "magneto vs shuma_gorath: dashpsy (as dashpsy) vs pb: theory M, the game test failed",
+  "magneto vs war_machine: psy (as psy) vs pb: theory N, the game test failed",
+  "magneto vs silver_samurai: thr4 (as thr4) vs cg: theory M, the game test failed",
+  "magneto vs silver_samurai: bait (as bait) vs tech: theory M, the game test failed",
+  "magneto vs silver_samurai: dashpsy (as dashpsy) vs tech: theory N, the game test failed",
+  "magneto vs silver_samurai: slp (as slp) vs pb: theory R, the game test failed",
+  "magneto vs silver_samurai: thr4 (as thr4) vs pb: theory N, the game test failed",
+  "magneto vs silver_samurai: psy (as psy) vs pb: theory N, the game test failed",
+  "magneto vs silver_samurai: thr4 (as thr4) vs srk: theory M, the game test failed",
+  "magneto vs silver_samurai: slp (as slp) vs mash: theory R, the game test failed",
+  "magneto vs silver_samurai: late (as late) vs mash: theory R, the game test failed",
+  "magneto vs silver_samurai: thr1 (as thr1) vs mash: theory R, the game test failed",
+  "magneto vs silver_samurai: slp (as slp) vs srk TR: theory N, the game test failed",
+  "magneto vs silver_samurai: dashpsy (as dashpsy) vs srk TR: theory N, the game test failed",
+  "magneto vs omega_red: slp (as slp) vs pb: theory R, the game test failed",
+  "magneto vs omega_red: psy (as psy) vs pb: theory N, the game test failed",
+  "magneto vs omega_red: thr1 (as thr1) vs pb: theory R, the game test failed",
+  "magneto vs omega_red: slp (as slp) vs srk: theory N, the game test failed",
+  "magneto vs omega_red: tjx (as tjx) vs srk: theory M, the game test failed",
+  "magneto vs omega_red: thr1 (as thr1) vs srk: theory N, the game test failed",
+  "magneto vs omega_red: meaty (as meaty) vs srk TR: theory R, the game test failed",
+  "magneto vs omega_red: slp (as slp) vs srk TR: theory R, the game test failed",
+  "magneto vs omega_red: thr4 (as thr4) vs srk TR: theory R, the game test failed",
+  "magneto vs omega_red: dashpsy (as dashpsy) vs srk TR: theory N, the game test failed",
+  "magneto vs spiral: late (as late) vs sg: theory M, the game test failed",
+  "magneto vs spiral: slp (as slp) vs pb: theory R, the game test failed",
+  "magneto vs spiral: slp (as slp) vs srk TR: theory N, the game test failed",
+  "magneto vs colossus: slp (as slp) vs pb: theory R, the game test failed",
+  "magneto vs colossus: psy (as psy) vs pb: theory N, the game test failed",
+  "magneto vs iron_man: psy (as psy) vs pb: theory N, the game test failed",
+  "magneto vs sentinel: shk (as shk) vs xg: theory N, the game test failed",
+  "magneto vs sentinel: shk (as shk) vs nj: theory R, the game test failed",
+  "magneto vs sentinel: shk (as shk) vs fj: theory R, the game test failed",
+  "magneto vs sentinel: shk (as shk) vs tech: theory N, the game test failed",
+  "magneto vs sentinel: shk (as shk) vs srk: theory N, the game test failed",
+  "magneto vs sentinel: shk (as shk) vs mash: theory R, the game test failed",
+  "magneto vs sentinel: tjf (as tjf) vs mash: theory R, the game test failed",
+  "magneto vs sentinel: shk (as shk) vs srk TR: theory N, the game test failed",
+  "magneto vs blackheart: late (as late) vs tech: theory R, the game test failed",
+  "magneto vs blackheart: thr1 (as thr1) vs tech: theory R, the game test failed",
+  "magneto vs blackheart: slp (as slp) vs pb: theory R, the game test failed",
+  "magneto vs thanos: thr4 (as thr4) vs pb: theory N, the game test failed",
+  "magneto vs thanos: psy (as psy) vs pb: theory N, the game test failed",
+  "magneto vs thanos: thr4 (as thr4) vs mash: theory M, the game test failed",
+  "magneto vs bone_wolverine: late (as late) vs pb: theory M, the game test failed",
+  "magneto vs bone_wolverine: thr1 (as thr1) vs pb: theory M, the game test failed",
+  "magneto vs bone_wolverine: meaty (as meaty) vs srk TR: theory M, the game test failed",
+  "magneto vs bone_wolverine: shk (as shk) vs srk TR: theory M, the game test failed",
+  "magneto vs bone_wolverine: tjf (as tjf) vs srk TR: theory M, the game test failed",
+  "magneto vs bone_wolverine: thr4 (as thr4) vs srk TR: theory M, the game test failed",
+  "magneto vs bone_wolverine: thr1 (as thr1) vs srk TR: theory M, the game test failed",
+  "magneto vs servbot: tjf (as tjf) vs sg: theory M, the game test failed",
+  "magneto vs servbot: tjf (as tjf) vs cg: theory M, the game test failed",
+  "magneto vs servbot: tjf (as tjf) vs xg: theory M, the game test failed",
+  "magneto vs servbot: thr1 (as thr1) vs xg: theory M, the game test failed",
+  "magneto vs servbot: tjf (as tjf) vs ub: theory M, the game test failed",
+  "magneto vs servbot: late (as late) vs ub: theory M, the game test failed",
+  "magneto vs servbot: late (as late) vs nj: theory M, the game test failed",
+  "magneto vs servbot: late (as late) vs fj: theory M, the game test failed",
+  "magneto vs servbot: tjf (as tjf) vs tech: theory M, the game test failed",
+  "magneto vs servbot: tjf (as tjf) vs pb: theory M, the game test failed",
+  "magneto vs servbot: bait (as bait) vs pb: theory N, the game test failed",
+  "magneto vs servbot: tjf (as tjf) vs srk: theory M, the game test failed",
+  "magneto vs servbot: tjf (as tjf) vs mash: theory M, the game test failed",
+  "magneto vs servbot: tjf (as tjf) vs srk TR: theory M, the game test failed",
+  "shuma_gorath vs ryu: thr1 (as thr1) vs ub: theory N, the game test failed",
+  "shuma_gorath vs ryu: thr4 (as thr4) vs fj: theory R, the game test failed",
+  "shuma_gorath vs ryu: thr1 (as thr1) vs fj: theory R, the game test failed",
+  "shuma_gorath vs ryu: shk (as shk) vs pb: theory N, the game test failed",
+  "war_machine vs ryu: dashpsy (as dashpsy) vs sg: theory M, the game test failed",
+  "war_machine vs ryu: dashpsy (as dashpsy) vs cg: theory M, the game test failed",
+  "war_machine vs ryu: dashpsy (as dashpsy) vs xg: theory N, the game test failed",
+  "war_machine vs ryu: dashpsy (as dashpsy) vs ub: theory M, the game test failed",
+  "war_machine vs ryu: dashpsy (as dashpsy) vs fj: theory N, the game test failed",
+  "war_machine vs ryu: dashpsy (as dashpsy) vs tech: theory N, the game test failed",
+  "war_machine vs ryu: slp (as slp) vs pb: theory R, the game test failed",
+  "war_machine vs ryu: dashpsy (as dashpsy) vs pb: theory M, the game test failed",
+  "war_machine vs ryu: late (as late) vs pb: theory M, the game test failed",
+  "war_machine vs ryu: dashpsy (as dashpsy) vs srk: theory N, the game test failed",
+  "silver_samurai vs ryu: slp (as slp) vs cg: theory N, the game test failed",
+  "silver_samurai vs ryu: late (as late) vs ub: theory R, the game test failed",
+  "silver_samurai vs ryu: shk (as shk) vs nj: theory N, the game test failed",
+  "silver_samurai vs ryu: shk (as shk) vs fj: theory N, the game test failed",
+  "silver_samurai vs ryu: thr1 (as thr1) vs tech: theory M, the game test failed",
+  "silver_samurai vs ryu: slp (as slp) vs pb: theory N, the game test failed",
+  "silver_samurai vs ryu: slp (as slp) vs srk: theory M, the game test failed",
+  "silver_samurai vs ryu: slp (as slp) vs mash: theory M, the game test failed",
+  "omega_red vs ryu: thr1 (as thr1) vs ub: theory N, the game test failed",
+  "omega_red vs ryu: thr4 (as thr4) vs fj: theory R, the game test failed",
+  "omega_red vs ryu: thr1 (as thr1) vs fj: theory R, the game test failed",
+  "spiral vs ryu: thr1 (as thr1) vs ub: theory N, the game test failed",
+  "spiral vs ryu: thr4 (as thr4) vs fj: theory R, the game test failed",
+  "spiral vs ryu: thr1 (as thr1) vs fj: theory R, the game test failed",
+  "colossus vs ryu: thr1 (as thr1) vs ub: theory N, the game test failed",
+  "colossus vs ryu: thr4 (as thr4) vs fj: theory R, the game test failed",
+  "colossus vs ryu: thr1 (as thr1) vs fj: theory R, the game test failed",
+  "iron_man vs ryu: dashpsy (as dashpsy) vs sg: theory M, the game test failed",
+  "iron_man vs ryu: dashpsy (as dashpsy) vs cg: theory M, the game test failed",
+  "iron_man vs ryu: dashpsy (as dashpsy) vs xg: theory N, the game test failed",
+  "iron_man vs ryu: dashpsy (as dashpsy) vs ub: theory M, the game test failed",
+  "iron_man vs ryu: dashpsy (as dashpsy) vs fj: theory N, the game test failed",
+  "iron_man vs ryu: dashpsy (as dashpsy) vs tech: theory N, the game test failed",
+  "iron_man vs ryu: slp (as slp) vs pb: theory R, the game test failed",
+  "iron_man vs ryu: dashpsy (as dashpsy) vs pb: theory M, the game test failed",
+  "iron_man vs ryu: dashpsy (as dashpsy) vs srk: theory N, the game test failed",
+  "sentinel vs ryu: thr4 (as thr4) vs sg: theory M, the game test failed",
+  "sentinel vs ryu: thr4 (as thr4) vs cg: theory M, the game test failed",
+  "sentinel vs ryu: thr4 (as thr4) vs xg: theory M, the game test failed",
+  "sentinel vs ryu: late (as late) vs ub: theory M, the game test failed",
+  "sentinel vs ryu: late (as late) vs nj: theory M, the game test failed",
+  "sentinel vs ryu: late (as late) vs fj: theory M, the game test failed",
+  "sentinel vs ryu: thr4 (as thr4) vs tech: theory N, the game test failed",
+  "sentinel vs ryu: bait (as bait) vs tech: theory M, the game test failed",
+  "sentinel vs ryu: thr4 (as thr4) vs pb: theory N, the game test failed",
+  "sentinel vs ryu: late (as late) vs pb: theory R, the game test failed",
+  "sentinel vs ryu: thr4 (as thr4) vs srk: theory M, the game test failed",
+  "sentinel vs ryu: thr4 (as thr4) vs mash: theory M, the game test failed",
+  "blackheart vs ryu: tjf (as tjf) vs sg: theory M, the game test failed",
+  "blackheart vs ryu: tjx (as tjx) vs sg: theory N, the game test failed",
+  "blackheart vs ryu: thr4 (as thr4) vs sg: theory M, the game test failed",
+  "blackheart vs ryu: bait (as bait) vs sg: theory N, the game test failed",
+  "blackheart vs ryu: tjx (as tjx) vs cg: theory N, the game test failed",
+  "blackheart vs ryu: thr4 (as thr4) vs cg: theory M, the game test failed",
+  "blackheart vs ryu: bait (as bait) vs cg: theory N, the game test failed",
+  "blackheart vs ryu: tjx (as tjx) vs xg: theory N, the game test failed",
+  "blackheart vs ryu: thr4 (as thr4) vs xg: theory M, the game test failed",
+  "blackheart vs ryu: bait (as bait) vs xg: theory N, the game test failed",
+  "blackheart vs ryu: slp (as slp) vs ub: theory N, the game test failed",
+  "blackheart vs ryu: tjf (as tjf) vs ub: theory M, the game test failed",
+  "blackheart vs ryu: bait (as bait) vs ub: theory N, the game test failed",
+  "blackheart vs ryu: late (as late) vs ub: theory N, the game test failed",
+  "blackheart vs ryu: meaty (as meaty) vs nj: theory N, the game test failed",
+  "blackheart vs ryu: bait (as bait) vs nj: theory N, the game test failed",
+  "blackheart vs ryu: late (as late) vs nj: theory N, the game test failed",
+  "blackheart vs ryu: meaty (as meaty) vs fj: theory N, the game test failed",
+  "blackheart vs ryu: tjx (as tjx) vs fj: theory M, the game test failed",
+  "blackheart vs ryu: thr4 (as thr4) vs fj: theory R, the game test failed",
+  "blackheart vs ryu: bait (as bait) vs fj: theory N, the game test failed",
+  "blackheart vs ryu: late (as late) vs fj: theory N, the game test failed",
+  "blackheart vs ryu: thr1 (as thr1) vs fj: theory R, the game test failed",
+  "blackheart vs ryu: tjx (as tjx) vs tech: theory M, the game test failed",
+  "blackheart vs ryu: bait (as bait) vs pb: theory N, the game test failed",
+  "blackheart vs ryu: tjx (as tjx) vs srk: theory N, the game test failed",
+  "blackheart vs ryu: thr4 (as thr4) vs srk: theory M, the game test failed",
+  "blackheart vs ryu: bait (as bait) vs srk: theory N, the game test failed",
+  "blackheart vs ryu: thr1 (as thr1) vs srk: theory N, the game test failed",
+  "blackheart vs ryu: tjf (as tjf) vs mash: theory M, the game test failed",
+  "blackheart vs ryu: tjx (as tjx) vs mash: theory M, the game test failed",
+  "blackheart vs ryu: thr4 (as thr4) vs mash: theory M, the game test failed",
+  "blackheart vs ryu: meaty (as meaty) vs srk TR: theory R, the game test failed",
+  "blackheart vs ryu: slp (as slp) vs srk TR: theory R, the game test failed",
+  "blackheart vs ryu: tjf (as tjf) vs srk TR: theory R, the game test failed",
+  "blackheart vs ryu: tjx (as tjx) vs srk TR: theory R, the game test failed",
+  "blackheart vs ryu: dashpsy (as dashpsy) vs srk TR: theory N, the game test failed",
+  "blackheart vs ryu: late (as late) vs srk TR: theory R, the game test failed",
+  "thanos vs ryu: thr1 (as thr1) vs ub: theory N, the game test failed",
+  "jin vs ryu: late (as late) vs ub: theory M, the game test failed",
+  "jin vs ryu: thr1 (as thr1) vs ub: theory N, the game test failed",
+  "jin vs ryu: late (as late) vs nj: theory M, the game test failed",
+  "jin vs ryu: thr4 (as thr4) vs fj: theory R, the game test failed",
+  "jin vs ryu: late (as late) vs fj: theory M, the game test failed",
+  "jin vs ryu: thr1 (as thr1) vs fj: theory R, the game test failed",
+  "captain_commando vs ryu: thr1 (as thr1) vs ub: theory N, the game test failed",
+  "captain_commando vs ryu: thr4 (as thr4) vs nj: theory R, the game test failed",
+  "captain_commando vs ryu: thr1 (as thr1) vs nj: theory R, the game test failed",
+  "captain_commando vs ryu: thr4 (as thr4) vs fj: theory R, the game test failed",
+  "captain_commando vs ryu: thr1 (as thr1) vs fj: theory R, the game test failed",
+  "bone_wolverine vs ryu: thr4 (as thr4) vs nj: theory M, the game test failed",
+  "bone_wolverine vs ryu: thr4 (as thr4) vs fj: theory M, the game test failed",
+  "servbot vs ryu: thr1 (as thr1) vs ub: theory N, the game test failed",
+  "servbot vs ryu: thr4 (as thr4) vs fj: theory R, the game test failed",
+  "servbot vs ryu: thr1 (as thr1) vs fj: theory R, the game test failed",
+  "servbot vs ryu: bait (as bait) vs mash: theory M, the game test failed"
+ ]
+}

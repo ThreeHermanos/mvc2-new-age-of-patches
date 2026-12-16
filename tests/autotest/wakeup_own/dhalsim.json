@@ -1,0 +1,4511 @@
+{
+ "attacker": "dhalsim",
+ "defender": "ryu",
+ "knockdowns": [
+  {
+   "name": "cr.HK",
+   "free": -40
+  }
+ ],
+ "attacks": [
+  {
+   "id": "meaty",
+   "name": "Meaty cr.LK",
+   "short": "cr.LK",
+   "kind": "low",
+   "via": "meaty",
+   "first": -5,
+   "timing": "measured",
+   "timingWhy": "First input on frame -5 (measured: test_wakeup_probe.py).",
+   "after": {
+    "name": "cr.HK",
+    "free": -40
+   }
+  },
+  {
+   "id": "shk",
+   "name": "Meaty s.HK",
+   "short": "s.HK",
+   "kind": "mid",
+   "via": "shk",
+   "first": -5,
+   "timing": "measured",
+   "timingWhy": "First input on frame -5 (measured: test_wakeup_probe.py).",
+   "after": {
+    "name": "cr.HK",
+    "free": -40
+   }
+  },
+  {
+   "id": "slp",
+   "name": "Meaty s.LP",
+   "short": "s.LP",
+   "kind": "high",
+   "via": "slp",
+   "first": -3,
+   "timing": "measured",
+   "timingWhy": "First input on frame -3 (measured: test_wakeup_probe.py).",
+   "after": {
+    "name": "cr.HK",
+    "free": -40
+   }
+  },
+  {
+   "id": "tjf",
+   "name": "Tri-jump j.LK, in front",
+   "short": "TJ front",
+   "kind": "tjf",
+   "via": "tjf",
+   "first": -17,
+   "timing": "measured",
+   "timingWhy": "First input on frame -17 (measured: test_wakeup_probe.py).",
+   "after": {
+    "name": "cr.HK",
+    "free": -40
+   }
+  },
+  {
+   "id": "tjx",
+   "name": "Tri-jump j.HK, cross-up",
+   "short": "TJ cross",
+   "kind": "tjx",
+   "via": "tjx",
+   "first": -24,
+   "timing": "measured",
+   "timingWhy": "First input on frame -24 (measured: test_wakeup_probe.py).",
+   "after": {
+    "name": "cr.HK",
+    "free": -40
+   }
+  },
+  {
+   "id": "thr4",
+   "name": "Throw on frame 4, the first one",
+   "short": "Throw f4",
+   "kind": "thr4",
+   "via": "thr4",
+   "first": 4,
+   "timing": "measured",
+   "timingWhy": "First input on frame 4 (measured: test_wakeup_probe.py).",
+   "after": {
+    "name": "cr.HK",
+    "free": -40
+   }
+  },
+  {
+   "id": "bait",
+   "name": "Wait and block",
+   "short": "Bait",
+   "kind": "bait",
+   "via": "bait",
+   "first": null,
+   "timing": "measured",
+   "timingWhy": "Nothing to time: he only has to be free and stand there.",
+   "after": {
+    "name": "cr.HK",
+    "free": -40
+   }
+  },
+  {
+   "id": "psy",
+   "name": "Psylocke α assist alone",
+   "short": "Assist",
+   "kind": "psy",
+   "via": "psy",
+   "first": -26,
+   "timing": "measured",
+   "timingWhy": "First input on frame -26 (measured: test_wakeup_probe.py).",
+   "after": {
+    "name": "cr.HK",
+    "free": -40
+   }
+  },
+  {
+   "id": "dashpsy",
+   "name": "Dash, assist, jump over",
+   "short": "Dash+A",
+   "kind": "dashpsy",
+   "via": "dashpsy",
+   "first": -26,
+   "timing": "measured",
+   "timingWhy": "First input on frame -26 (measured: test_wakeup_probe.py).",
+   "after": {
+    "name": "cr.HK",
+    "free": -40
+   }
+  },
+  {
+   "id": "flyhi",
+   "name": "Yoga Flight, j.HK on frame 1",
+   "short": "Fly j.HK",
+   "kind": "flyhi",
+   "via": "tjf",
+   "first": -18,
+   "timing": "assumed",
+   "timingWhy": "Yoga Flight needs both kicks (com_fly checks all the kick buttons). A button on the take-off's 9th frame ends it and starts nothing; 3 frames later the j.HK (9 frames) is pressed for frame 1: the flight input is on frame -18. Measured with Sentinel only (his take-off is cut on its 9th frame); assumed the same for Dhalsim, and that the j.HK reaches from his knockdown's distance without drifting.",
+   "assumed": [
+    "the take-off cut by a button on its 9th frame (measured on Sentinel only)",
+    "the air normal 3 frames after the cut (measured on Sentinel only)",
+    "no drift needed: the j.HK reaches from the knockdown's distance (measured on Sentinel only)"
+   ],
+   "after": {
+    "name": "cr.HK",
+    "free": -40
+   }
+  },
+  {
+   "id": "flylo",
+   "name": "Yoga Flight, unfly, cr.LK",
+   "short": "Unfly cr.LK",
+   "kind": "flylo",
+   "via": "meaty",
+   "first": -38,
+   "timing": "assumed",
+   "timingWhy": "Yoga Flight (20 frames), then the flight command again drops him (fly flag off) and he falls about 10 frames before the cr.LK (5): 15 frames from the take-off's end to the low's first frame, measured with Sentinel (flight on -20, his cr.LK lands about 19, a late low). The input is on frame -38; the fall from Dhalsim's own flight height is assumed the same.",
+   "assumed": [
+    "15 frames from the take-off's end to the low's first frame: unfly input and about 10 frames of fall (measured on Sentinel only)"
+   ],
+   "after": {
+    "name": "cr.HK",
+    "free": -40
+   }
+  },
+  {
+   "id": "air3",
+   "name": "j.↓ + HK (drill) on frame 1",
+   "short": "j.↓+HK",
+   "kind": "dive",
+   "via": "tjf",
+   "first": null,
+   "timing": "unknown",
+   "timingWhy": "Jumping ↓ + HK (drill) (↓ + HK (in the air)), active 15 frames after the press. Along the plain jump's fall its hit box first reaches Ryu's standing top 43 frames into the air, a jump on frame -45; the knockdown doesn't give that (free on -40), so it fits only if the move falls faster than the jump. Its own travel is set by its move code, not the disc data.",
+   "assumed": [
+    "the move falls along the plain jump's arc (its own speed is in the move code)",
+    "a forward jump from the meaty spacing carries him over the defender's front"
+   ],
+   "after": {
+    "name": "cr.HK",
+    "free": -40
+   }
+  },
+  {
+   "id": "proj",
+   "name": "Yoga Fire meaty",
+   "short": "Yoga Fire",
+   "kind": "proj",
+   "first": null,
+   "timing": "unknown",
+   "timingWhy": "The projectile is an effect: when it leaves and how fast it travels aren't in the data, so the frame it must be fired on isn't known. Assumed possible from the knockdown's range; the column stays until measured.",
+   "after": {
+    "name": "cr.HK",
+    "free": -40
+   }
+  },
+  {
+   "id": "late",
+   "name": "Mistimed meaty: cr.LK pressed on frame 5",
+   "short": "Late f5",
+   "kind": "late",
+   "via": "late",
+   "first": 3,
+   "timing": "measured",
+   "timingWhy": "First input on frame 3 (measured: test_wakeup_probe.py).",
+   "after": {
+    "name": "cr.HK",
+    "free": -40
+   },
+   "bad": true
+  },
+  {
+   "id": "tje",
+   "name": "Empty tri-jump, cr.LK on landing",
+   "short": "Late low",
+   "kind": "tje",
+   "via": "tje",
+   "first": null,
+   "timing": "unknown",
+   "timingWhy": "Its first input isn't measured.",
+   "after": {
+    "name": "cr.HK",
+    "free": -40
+   },
+   "bad": true
+  },
+  {
+   "id": "thr1",
+   "name": "Throw on frame 1 (comes out as s.HP)",
+   "short": "Throw f1",
+   "kind": "thr1",
+   "via": "thr1",
+   "first": 1,
+   "timing": "measured",
+   "timingWhy": "First input on frame 1 (measured: test_wakeup_probe.py).",
+   "after": {
+    "name": "cr.HK",
+    "free": -40
+   },
+   "bad": true
+  }
+ ],
+ "lacks": [
+  {
+   "id": "ovh",
+   "name": "Meaty overhead: none",
+   "why": "none of Dhalsim's ground normals is guarded overhead",
+   "kind": "ovh"
+  },
+  {
+   "id": "ioh",
+   "name": "Instant overhead: j.LK on the way up",
+   "why": "j.LK comes out 4 frames into the jump, its hit box 74 dots up: above Ryu's crouching guard (top 68)",
+   "kind": "ioh"
+  },
+  {
+   "id": "ji",
+   "name": "Jump-in j.HK",
+   "kind": "ji",
+   "why": "n/a: free on frame -40 after his cr.HK against Ryu (measured), and this setup's first input is on frame -56. After 4 pre-jump frames, Dhalsim's jump (jump_spd_tbl) comes down so that the j.HK's hit box (its bottom 68 dots above his feet) first reaches Ryu's standing top (94 dots) 54 frames into the air: the jump starts on frame -56. That a forward jump from the meaty spacing carries him there is assumed."
+  },
+  {
+   "id": "tele",
+   "name": "Yoga Teleport behind, cr.LK",
+   "kind": "tele",
+   "why": "n/a: free on frame -40 after his cr.HK against Ryu (measured), and this setup's first input is on frame -79. Yoga Teleport lasts 76 frames (its animations, several: inferred), then the cr.LK needs 5: the input is on frame -79. Where it ends (behind him) is assumed."
+  }
+ ],
+ "notCovered": [],
+ "tally": {
+  "M": 77,
+  "R": 17,
+  "N": 49,
+  "na": 60,
+  "unk": 33
+ },
+ "cells": [
+  {
+   "a": "meaty",
+   "d": "sg",
+   "tr": false,
+   "side": "M",
+   "short": "hit",
+   "title": "The low hits a standing guard",
+   "basis": "data",
+   "ev": {
+    "k": "hitR",
+    "at": 1,
+    "how": "lo",
+    "by": "att"
+   }
+  },
+  {
+   "a": "shk",
+   "d": "sg",
+   "tr": false,
+   "side": "N",
+   "short": "block",
+   "title": "Blocked standing: Dhalsim -7, out of reach",
+   "basis": "inferred",
+   "ev": {
+    "k": "blk",
+    "at": 1,
+    "from": 1,
+    "crouch": false,
+    "by": "att",
+    "why": "Ryu is ahead, but Dhalsim is about 217–255 units away: nothing of Ryu's reaches him before he is free, and a walk-up throw comes long after (measured with Magneto against Ryu)."
+   }
+  },
+  {
+   "a": "slp",
+   "d": "sg",
+   "tr": false,
+   "side": "M",
+   "short": "blocked, then low",
+   "title": "Blocked standing: +6, then low",
+   "basis": "inferred",
+   "ev": {
+    "k": "blk",
+    "at": 1,
+    "from": 1,
+    "crouch": false,
+    "by": "att",
+    "then": 24,
+    "why": "measured: dhalsim is free 5 frames first (frame 17) and punishes: cr.LK hits on frame 25 for 3"
+   }
+  },
+  {
+   "a": "tjf",
+   "d": "sg",
+   "tr": false,
+   "side": "N",
+   "short": "blocked",
+   "title": "Blocked high; Dhalsim lands first and goes low",
+   "basis": "measured",
+   "ev": {
+    "k": "blk",
+    "at": 1,
+    "from": 1,
+    "crouch": false,
+    "by": "att",
+    "then": 18,
+    "why": "measured: dhalsim is free 10 frames first (frame 12), but can't use it: tried cr.LK, cr.LK (walked in), s.LP, s.LP (walked in), cr.LP, cr.LP (walked in), s.HP, s.HP (walked in), s.HK, s.HK (walked in), cr.HP, cr.HP (walked in) from frame 11, due by frame None: cr.LK: missed"
+   }
+  },
+  {
+   "a": "tjx",
+   "d": "sg",
+   "tr": false,
+   "side": "N",
+   "short": "whiffs",
+   "title": "The j.HK can't reach behind Dhalsim",
+   "basis": "data",
+   "ev": {
+    "k": "none"
+   }
+  },
+  {
+   "a": "thr4",
+   "d": "sg",
+   "tr": false,
+   "side": "M",
+   "short": "thrown",
+   "title": "Thrown on frame 4",
+   "basis": "rule",
+   "ev": {
+    "k": "thrR",
+    "at": 4
+   }
+  },
+  {
+   "a": "bait",
+   "d": "sg",
+   "tr": false,
+   "side": "N",
+   "short": "—",
+   "title": "Nothing happens",
+   "basis": "rule",
+   "ev": {
+    "k": "none"
+   }
+  },
+  {
+   "a": "psy",
+   "d": "sg",
+   "tr": false,
+   "side": "N",
+   "short": "blocked",
+   "title": "Blocks the assist; Dhalsim dashes in low",
+   "basis": "measured",
+   "ev": {
+    "k": "blk",
+    "at": 2,
+    "from": 2,
+    "crouch": false,
+    "by": "psy",
+    "then": 31,
+    "why": "measured: dhalsim is free 21 frames first (frame 3), but can't use it: tried cr.LK, cr.LK (walked in), s.LP, s.LP (walked in), cr.LP, cr.LP (walked in), s.HP, s.HP (walked in), s.HK, s.HK (walked in), cr.HP, cr.HP (walked in) from frame 3, due by frame None: cr.LK (walked in): missed"
+   }
+  },
+  {
+   "a": "dashpsy",
+   "d": "sg",
+   "tr": false,
+   "side": "M",
+   "short": "hit",
+   "title": "The cross-up turns the guard around: the blade hits",
+   "basis": "inferred",
+   "ev": {
+    "k": "hitR",
+    "at": 2,
+    "how": "hi",
+    "by": "psy"
+   }
+  },
+  {
+   "a": "flyhi",
+   "d": "sg",
+   "tr": false,
+   "side": "M",
+   "short": "blocked, then low",
+   "title": "Blocked high; Dhalsim lands first and goes low",
+   "basis": "inferred",
+   "ev": {
+    "k": "blk",
+    "at": 1,
+    "from": 1,
+    "crouch": false,
+    "by": "att",
+    "then": 18
+   }
+  },
+  {
+   "a": "flylo",
+   "d": "sg",
+   "tr": false,
+   "side": "M",
+   "short": "hit",
+   "title": "The low hits a standing guard",
+   "basis": "inferred",
+   "ev": {
+    "k": "hitR",
+    "at": 1,
+    "how": "lo",
+    "by": "att"
+   }
+  },
+  {
+   "a": "air3",
+   "d": "sg",
+   "tr": false,
+   "side": "M",
+   "short": "blocked, then low",
+   "title": "Blocked high; Dhalsim lands first and goes low",
+   "basis": "inferred",
+   "ev": {
+    "k": "blk",
+    "at": 1,
+    "from": 1,
+    "crouch": false,
+    "by": "att",
+    "then": 18
+   }
+  },
+  {
+   "a": "proj",
+   "d": "sg",
+   "tr": false,
+   "side": "N",
+   "short": "block",
+   "title": "Blocked standing",
+   "basis": "inferred",
+   "ev": {
+    "k": "blk",
+    "at": 1,
+    "from": 1,
+    "crouch": false,
+    "by": "att"
+   }
+  },
+  {
+   "a": "late",
+   "d": "sg",
+   "tr": false,
+   "side": "M",
+   "short": "hit",
+   "title": "The low hits a standing guard",
+   "basis": "data",
+   "ev": {
+    "k": "hitR",
+    "at": 9,
+    "how": "lo",
+    "by": "att"
+   }
+  },
+  {
+   "a": "tje",
+   "d": "sg",
+   "tr": false,
+   "side": "M",
+   "short": "hit",
+   "title": "The low hits a standing guard",
+   "basis": "inferred",
+   "ev": {
+    "k": "hitR",
+    "at": 8,
+    "how": "lo",
+    "by": "att"
+   }
+  },
+  {
+   "a": "thr1",
+   "d": "sg",
+   "tr": false,
+   "side": "N",
+   "short": "block",
+   "title": "No throw yet: s.HP is blocked",
+   "basis": "data",
+   "ev": {
+    "k": "blk",
+    "at": 7,
+    "from": 2,
+    "crouch": false,
+    "by": "att",
+    "why": "Ryu is ahead, but Dhalsim is about 217–255 units away: nothing of Ryu's reaches him before he is free, and a walk-up throw comes long after (measured with Magneto against Ryu)."
+   }
+  },
+  {
+   "a": "meaty",
+   "d": "cg",
+   "tr": false,
+   "side": "N",
+   "short": "block",
+   "title": "Blocked crouching: Dhalsim +4",
+   "basis": "data",
+   "ev": {
+    "k": "blk",
+    "at": 1,
+    "from": 1,
+    "crouch": true,
+    "by": "att",
+    "why": "measured: dhalsim is free 3 frames first after the last contact (frame 1: ryu free on 22, dhalsim on 19)"
+   }
+  },
+  {
+   "a": "shk",
+   "d": "cg",
+   "tr": false,
+   "side": "N",
+   "short": "block",
+   "title": "Blocked crouching: Dhalsim -7, out of reach",
+   "basis": "inferred",
+   "ev": {
+    "k": "blk",
+    "at": 1,
+    "from": 1,
+    "crouch": true,
+    "by": "att",
+    "why": "Ryu is ahead, but Dhalsim is about 217–255 units away: nothing of Ryu's reaches him before he is free, and a walk-up throw comes long after (measured with Magneto against Ryu)."
+   }
+  },
+  {
+   "a": "slp",
+   "d": "cg",
+   "tr": false,
+   "side": "N",
+   "short": "block",
+   "title": "Blocked crouching: Dhalsim +6",
+   "basis": "data",
+   "ev": {
+    "k": "blk",
+    "at": 1,
+    "from": 1,
+    "crouch": true,
+    "by": "att",
+    "why": "measured: dhalsim is free 5 frames first after the last contact (frame 1: ryu free on 22, dhalsim on 17)"
+   }
+  },
+  {
+   "a": "tjf",
+   "d": "cg",
+   "tr": false,
+   "side": "M",
+   "short": "hit",
+   "title": "The overhead hits a crouching guard",
+   "basis": "data",
+   "ev": {
+    "k": "hitR",
+    "at": 1,
+    "how": "cr",
+    "by": "att"
+   }
+  },
+  {
+   "a": "tjx",
+   "d": "cg",
+   "tr": false,
+   "side": "N",
+   "short": "whiffs",
+   "title": "The j.HK can't reach behind Dhalsim",
+   "basis": "data",
+   "ev": {
+    "k": "none"
+   }
+  },
+  {
+   "a": "thr4",
+   "d": "cg",
+   "tr": false,
+   "side": "M",
+   "short": "thrown",
+   "title": "Thrown on frame 4",
+   "basis": "rule",
+   "ev": {
+    "k": "thrR",
+    "at": 4
+   }
+  },
+  {
+   "a": "bait",
+   "d": "cg",
+   "tr": false,
+   "side": "N",
+   "short": "—",
+   "title": "Nothing happens",
+   "basis": "rule",
+   "ev": {
+    "k": "none"
+   }
+  },
+  {
+   "a": "psy",
+   "d": "cg",
+   "tr": false,
+   "side": "N",
+   "short": "block",
+   "title": "Blocks the assist",
+   "basis": "data",
+   "ev": {
+    "k": "blk",
+    "at": 2,
+    "from": 2,
+    "crouch": true,
+    "by": "psy",
+    "why": "Dhalsim is ahead, but Ryu is crouch-guarding: his lows are blocked and no overhead of his is fast enough (measured with Magneto against Ryu)."
+   }
+  },
+  {
+   "a": "dashpsy",
+   "d": "cg",
+   "tr": false,
+   "side": "M",
+   "short": "hit",
+   "title": "The cross-up turns the guard around: the blade hits",
+   "basis": "inferred",
+   "ev": {
+    "k": "hitR",
+    "at": 2,
+    "how": "cr",
+    "by": "psy"
+   }
+  },
+  {
+   "a": "flyhi",
+   "d": "cg",
+   "tr": false,
+   "side": "M",
+   "short": "hit",
+   "title": "The overhead hits a crouching guard",
+   "basis": "inferred",
+   "ev": {
+    "k": "hitR",
+    "at": 1,
+    "how": "cr",
+    "by": "att"
+   }
+  },
+  {
+   "a": "flylo",
+   "d": "cg",
+   "tr": false,
+   "side": "N",
+   "short": "block",
+   "title": "Blocked crouching: Dhalsim +4",
+   "basis": "inferred",
+   "ev": {
+    "k": "blk",
+    "at": 1,
+    "from": 1,
+    "crouch": true,
+    "by": "att",
+    "why": "measured: dhalsim is free 3 frames first after the last contact (frame 1: ryu free on 22, dhalsim on 19)"
+   }
+  },
+  {
+   "a": "air3",
+   "d": "cg",
+   "tr": false,
+   "side": "M",
+   "short": "hit",
+   "title": "The overhead hits a crouching guard",
+   "basis": "inferred",
+   "ev": {
+    "k": "hitR",
+    "at": 1,
+    "how": "cr",
+    "by": "att"
+   }
+  },
+  {
+   "a": "proj",
+   "d": "cg",
+   "tr": false,
+   "side": "N",
+   "short": "block",
+   "title": "Blocked crouching",
+   "basis": "inferred",
+   "ev": {
+    "k": "blk",
+    "at": 1,
+    "from": 1,
+    "crouch": true,
+    "by": "att"
+   }
+  },
+  {
+   "a": "late",
+   "d": "cg",
+   "tr": false,
+   "side": "N",
+   "short": "block",
+   "title": "Blocked crouching: Dhalsim +4",
+   "basis": "data",
+   "ev": {
+    "k": "blk",
+    "at": 9,
+    "from": 5,
+    "crouch": true,
+    "by": "att",
+    "why": "measured: dhalsim is free 3 frames first after the last contact (frame 9: ryu free on 30, dhalsim on 27)"
+   }
+  },
+  {
+   "a": "tje",
+   "d": "cg",
+   "tr": false,
+   "side": "N",
+   "short": "block",
+   "title": "Blocked crouching: Dhalsim +4",
+   "basis": "inferred",
+   "ev": {
+    "k": "blk",
+    "at": 8,
+    "from": 4,
+    "crouch": true,
+    "by": "att"
+   }
+  },
+  {
+   "a": "thr1",
+   "d": "cg",
+   "tr": false,
+   "side": "N",
+   "short": "block",
+   "title": "No throw yet: s.HP is blocked",
+   "basis": "data",
+   "ev": {
+    "k": "blk",
+    "at": 7,
+    "from": 2,
+    "crouch": true,
+    "by": "att",
+    "why": "Ryu is ahead, but Dhalsim is about 217–255 units away: nothing of Ryu's reaches him before he is free, and a walk-up throw comes long after (measured with Magneto against Ryu)."
+   }
+  },
+  {
+   "a": "meaty",
+   "d": "xg",
+   "tr": false,
+   "side": "M",
+   "short": "hit",
+   "title": "Holding toward Dhalsim is no guard",
+   "basis": "data",
+   "ev": {
+    "k": "hitR",
+    "at": 1,
+    "how": "lo",
+    "by": "att"
+   }
+  },
+  {
+   "a": "shk",
+   "d": "xg",
+   "tr": false,
+   "side": "M",
+   "short": "hit",
+   "title": "Holding toward Dhalsim is no guard",
+   "basis": "data",
+   "ev": {
+    "k": "hitR",
+    "at": 1,
+    "how": "hi",
+    "by": "att"
+   }
+  },
+  {
+   "a": "slp",
+   "d": "xg",
+   "tr": false,
+   "side": "M",
+   "short": "hit",
+   "title": "Holding toward Dhalsim is no guard",
+   "basis": "data",
+   "ev": {
+    "k": "hitR",
+    "at": 1,
+    "how": "hi",
+    "by": "att"
+   }
+  },
+  {
+   "a": "tjf",
+   "d": "xg",
+   "tr": false,
+   "side": "M",
+   "short": "hit",
+   "title": "Holding toward Dhalsim is no guard",
+   "basis": "data",
+   "ev": {
+    "k": "hitR",
+    "at": 1,
+    "how": "hi",
+    "by": "att"
+   }
+  },
+  {
+   "a": "tjx",
+   "d": "xg",
+   "tr": false,
+   "side": "N",
+   "short": "whiffs",
+   "title": "The j.HK can't reach behind Dhalsim",
+   "basis": "data",
+   "ev": {
+    "k": "none"
+   }
+  },
+  {
+   "a": "thr4",
+   "d": "xg",
+   "tr": false,
+   "side": "M",
+   "short": "thrown",
+   "title": "Thrown on frame 4",
+   "basis": "rule",
+   "ev": {
+    "k": "thrR",
+    "at": 4
+   }
+  },
+  {
+   "a": "bait",
+   "d": "xg",
+   "tr": false,
+   "side": "N",
+   "short": "—",
+   "title": "Nothing happens",
+   "basis": "rule",
+   "ev": {
+    "k": "none"
+   }
+  },
+  {
+   "a": "psy",
+   "d": "xg",
+   "tr": false,
+   "side": "M",
+   "short": "hit",
+   "title": "Holding toward the assist is no guard",
+   "basis": "rule",
+   "ev": {
+    "k": "hitR",
+    "at": 2,
+    "how": "hi",
+    "by": "psy"
+   }
+  },
+  {
+   "a": "dashpsy",
+   "d": "xg",
+   "tr": false,
+   "side": "N",
+   "short": "block",
+   "title": "Holding toward the blade guards it",
+   "basis": "inferred",
+   "ev": {
+    "k": "blk",
+    "at": 2,
+    "from": 2,
+    "crouch": false,
+    "by": "psy",
+    "why": "Dhalsim is ahead, but nothing he has reaches Ryu in time (measured with Magneto against Ryu)."
+   }
+  },
+  {
+   "a": "flyhi",
+   "d": "xg",
+   "tr": false,
+   "side": "M",
+   "short": "hit",
+   "title": "Holding toward Dhalsim is no guard",
+   "basis": "inferred",
+   "ev": {
+    "k": "hitR",
+    "at": 1,
+    "how": "hi",
+    "by": "att"
+   }
+  },
+  {
+   "a": "flylo",
+   "d": "xg",
+   "tr": false,
+   "side": "M",
+   "short": "hit",
+   "title": "Holding toward Dhalsim is no guard",
+   "basis": "inferred",
+   "ev": {
+    "k": "hitR",
+    "at": 1,
+    "how": "lo",
+    "by": "att"
+   }
+  },
+  {
+   "a": "air3",
+   "d": "xg",
+   "tr": false,
+   "side": "M",
+   "short": "hit",
+   "title": "Holding toward Dhalsim is no guard",
+   "basis": "inferred",
+   "ev": {
+    "k": "hitR",
+    "at": 1,
+    "how": "hi",
+    "by": "att"
+   }
+  },
+  {
+   "a": "proj",
+   "d": "xg",
+   "tr": false,
+   "side": "M",
+   "short": "hit",
+   "title": "Holding → is no guard",
+   "basis": "inferred",
+   "ev": {
+    "k": "hitR",
+    "at": 1,
+    "how": "hi",
+    "by": "att"
+   }
+  },
+  {
+   "a": "late",
+   "d": "xg",
+   "tr": false,
+   "side": "M",
+   "short": "hit",
+   "title": "Holding toward Dhalsim is no guard",
+   "basis": "data",
+   "ev": {
+    "k": "hitR",
+    "at": 9,
+    "how": "lo",
+    "by": "att"
+   }
+  },
+  {
+   "a": "tje",
+   "d": "xg",
+   "tr": false,
+   "side": "M",
+   "short": "hit",
+   "title": "Holding toward Dhalsim is no guard",
+   "basis": "inferred",
+   "ev": {
+    "k": "hitR",
+    "at": 8,
+    "how": "lo",
+    "by": "att"
+   }
+  },
+  {
+   "a": "thr1",
+   "d": "xg",
+   "tr": false,
+   "side": "M",
+   "short": "hit",
+   "title": "No throw yet: s.HP hits",
+   "basis": "data",
+   "ev": {
+    "k": "hitR",
+    "at": 7,
+    "how": "hi",
+    "by": "att"
+   }
+  },
+  {
+   "a": "meaty",
+   "d": "ub",
+   "tr": false,
+   "side": "M",
+   "short": "hit",
+   "title": "Guards standing: the low hits",
+   "basis": "data",
+   "ev": {
+    "k": "hitR",
+    "at": 1,
+    "how": "lo",
+    "by": "att"
+   }
+  },
+  {
+   "a": "shk",
+   "d": "ub",
+   "tr": false,
+   "side": "N",
+   "short": "block",
+   "title": "Guards standing: blocks the s.HK, Dhalsim -7, out of reach",
+   "basis": "inferred",
+   "ev": {
+    "k": "blk",
+    "at": 1,
+    "from": -5,
+    "crouch": false,
+    "by": "att",
+    "why": "Ryu is ahead, but Dhalsim is about 217–255 units away: nothing of Ryu's reaches him before he is free, and a walk-up throw comes long after (measured with Magneto against Ryu)."
+   }
+  },
+  {
+   "a": "slp",
+   "d": "ub",
+   "tr": false,
+   "side": "N",
+   "short": "blocked",
+   "title": "Guards standing; Dhalsim goes low before the jump",
+   "basis": "measured",
+   "ev": {
+    "k": "blk",
+    "at": 1,
+    "from": -3,
+    "crouch": false,
+    "by": "att",
+    "then": 24,
+    "why": "measured: dhalsim is free 5 frames first (frame 17), but can't use it: tried cr.LK, cr.LK (walked in), s.LP, s.LP (walked in), cr.LP, cr.LP (walked in), s.HP, s.HP (walked in), s.HK, s.HK (walked in), cr.HP, cr.HP (walked in) from frame 17, due by frame None: cr.LK: missed"
+   }
+  },
+  {
+   "a": "tjf",
+   "d": "ub",
+   "tr": false,
+   "side": "N",
+   "short": "blocked",
+   "title": "Blocked high; Dhalsim lands first and goes low",
+   "basis": "measured",
+   "ev": {
+    "k": "blk",
+    "at": 1,
+    "from": 1,
+    "crouch": false,
+    "by": "att",
+    "then": 18,
+    "why": "measured: dhalsim is free 10 frames first (frame 12), but can't use it: tried cr.LK, cr.LK (walked in), s.LP, s.LP (walked in), cr.LP, cr.LP (walked in), s.HP, s.HP (walked in), s.HK, s.HK (walked in), cr.HP, cr.HP (walked in) from frame 11, due by frame None: cr.LK: missed"
+   }
+  },
+  {
+   "a": "tjx",
+   "d": "ub",
+   "tr": false,
+   "side": "M",
+   "short": "hit",
+   "title": "↖ points at the attacker now: no guard",
+   "basis": "inferred",
+   "ev": {
+    "k": "hitR",
+    "at": 1,
+    "how": "hi",
+    "by": "att"
+   }
+  },
+  {
+   "a": "thr4",
+   "d": "ub",
+   "tr": false,
+   "side": "N",
+   "short": "whiffs",
+   "title": "Jumps clear of the throw; the s.HP misses",
+   "basis": "data",
+   "ev": {
+    "k": "none"
+   }
+  },
+  {
+   "a": "bait",
+   "d": "ub",
+   "tr": false,
+   "side": "N",
+   "short": "—",
+   "title": "Ryu jumps out; neutral",
+   "basis": "data",
+   "ev": {
+    "k": "esc"
+   }
+  },
+  {
+   "a": "psy",
+   "d": "ub",
+   "tr": false,
+   "side": "N",
+   "short": "blocked",
+   "title": "Blocks the assist; Dhalsim dashes in low",
+   "basis": "measured",
+   "ev": {
+    "k": "blk",
+    "at": 2,
+    "from": 2,
+    "crouch": false,
+    "by": "psy",
+    "then": 31,
+    "why": "measured: dhalsim is free 21 frames first (frame 3), but can't use it: tried cr.LK, cr.LK (walked in), s.LP, s.LP (walked in), cr.LP, cr.LP (walked in), s.HP, s.HP (walked in), s.HK, s.HK (walked in), cr.HP, cr.HP (walked in) from frame 3, due by frame None: cr.LK (walked in): missed"
+   }
+  },
+  {
+   "a": "dashpsy",
+   "d": "ub",
+   "tr": false,
+   "side": "M",
+   "short": "hit",
+   "title": "↖ points at the attacker now: the blade hits the jump",
+   "basis": "data",
+   "ev": {
+    "k": "hitR",
+    "at": 2,
+    "how": "hi",
+    "by": "psy"
+   }
+  },
+  {
+   "a": "flyhi",
+   "d": "ub",
+   "tr": false,
+   "side": "M",
+   "short": "blocked, then low",
+   "title": "Blocked high; Dhalsim lands first and goes low",
+   "basis": "inferred",
+   "ev": {
+    "k": "blk",
+    "at": 1,
+    "from": 1,
+    "crouch": false,
+    "by": "att",
+    "then": 18
+   }
+  },
+  {
+   "a": "flylo",
+   "d": "ub",
+   "tr": false,
+   "side": "M",
+   "short": "hit",
+   "title": "Guards standing: the low hits",
+   "basis": "inferred",
+   "ev": {
+    "k": "hitR",
+    "at": 1,
+    "how": "lo",
+    "by": "att"
+   }
+  },
+  {
+   "a": "air3",
+   "d": "ub",
+   "tr": false,
+   "side": "M",
+   "short": "blocked, then low",
+   "title": "Blocked high; Dhalsim lands first and goes low",
+   "basis": "inferred",
+   "ev": {
+    "k": "blk",
+    "at": 1,
+    "from": 1,
+    "crouch": false,
+    "by": "att",
+    "then": 18
+   }
+  },
+  {
+   "a": "proj",
+   "d": "ub",
+   "tr": false,
+   "side": "N",
+   "short": "block",
+   "title": "Guards standing",
+   "basis": "inferred",
+   "ev": {
+    "k": "blk",
+    "at": 1,
+    "from": 1,
+    "crouch": false,
+    "by": "att"
+   }
+  },
+  {
+   "a": "late",
+   "d": "ub",
+   "tr": false,
+   "side": "N",
+   "short": "escapes",
+   "title": "The cr.LK passes under the jump",
+   "basis": "data",
+   "ev": {
+    "k": "esc"
+   }
+  },
+  {
+   "a": "tje",
+   "d": "ub",
+   "tr": false,
+   "side": "N",
+   "short": "escapes",
+   "title": "The cr.LK passes under the jump",
+   "basis": "inferred",
+   "ev": {
+    "k": "esc"
+   }
+  },
+  {
+   "a": "thr1",
+   "d": "ub",
+   "tr": false,
+   "side": "N",
+   "short": "block",
+   "title": "The jump turns into a guard",
+   "basis": "data",
+   "ev": {
+    "k": "blk",
+    "at": 7,
+    "from": 2,
+    "crouch": false,
+    "by": "att",
+    "why": "Ryu is ahead, but Dhalsim is about 217–255 units away: nothing of Ryu's reaches him before he is free, and a walk-up throw comes long after (measured with Magneto against Ryu)."
+   }
+  },
+  {
+   "a": "meaty",
+   "d": "nj",
+   "tr": false,
+   "side": "N",
+   "short": "escapes",
+   "title": "The cr.LK passes under the jump",
+   "basis": "data",
+   "ev": {
+    "k": "esc"
+   }
+  },
+  {
+   "a": "shk",
+   "d": "nj",
+   "tr": false,
+   "side": "M",
+   "short": "hit",
+   "title": "The s.HK catches the jump start",
+   "basis": "data",
+   "ev": {
+    "k": "hitR",
+    "at": 1,
+    "how": "hi",
+    "by": "att"
+   }
+  },
+  {
+   "a": "slp",
+   "d": "nj",
+   "tr": false,
+   "side": "M",
+   "short": "hit",
+   "title": "The s.LP catches the jump start",
+   "basis": "data",
+   "ev": {
+    "k": "hitR",
+    "at": 1,
+    "how": "hi",
+    "by": "att"
+   }
+  },
+  {
+   "a": "tjf",
+   "d": "nj",
+   "tr": false,
+   "side": "M",
+   "short": "hit",
+   "title": "The air attack hits the jump start",
+   "basis": "inferred",
+   "ev": {
+    "k": "hitR",
+    "at": 1,
+    "how": "hi",
+    "by": "att"
+   }
+  },
+  {
+   "a": "tjx",
+   "d": "nj",
+   "tr": false,
+   "side": "M",
+   "short": "hit",
+   "title": "The air attack hits the jump start",
+   "basis": "inferred",
+   "ev": {
+    "k": "hitR",
+    "at": 1,
+    "how": "hi",
+    "by": "att"
+   }
+  },
+  {
+   "a": "thr4",
+   "d": "nj",
+   "tr": false,
+   "side": "R",
+   "short": "escapes",
+   "title": "Jumps clear of the throw and the s.HP",
+   "basis": "data",
+   "ev": {
+    "k": "esc"
+   }
+  },
+  {
+   "a": "bait",
+   "d": "nj",
+   "tr": false,
+   "side": "N",
+   "short": "—",
+   "title": "Ryu jumps out; neutral",
+   "basis": "data",
+   "ev": {
+    "k": "esc"
+   }
+  },
+  {
+   "a": "psy",
+   "d": "nj",
+   "tr": false,
+   "side": "M",
+   "short": "hit",
+   "title": "The blade hits the jump start",
+   "basis": "data",
+   "ev": {
+    "k": "hitR",
+    "at": 2,
+    "how": "hi",
+    "by": "psy"
+   }
+  },
+  {
+   "a": "dashpsy",
+   "d": "nj",
+   "tr": false,
+   "side": "M",
+   "short": "hit",
+   "title": "The blade hits the jump start",
+   "basis": "data",
+   "ev": {
+    "k": "hitR",
+    "at": 2,
+    "how": "hi",
+    "by": "psy"
+   }
+  },
+  {
+   "a": "flyhi",
+   "d": "nj",
+   "tr": false,
+   "side": "M",
+   "short": "hit",
+   "title": "The air attack hits the jump start",
+   "basis": "inferred",
+   "ev": {
+    "k": "hitR",
+    "at": 1,
+    "how": "hi",
+    "by": "att"
+   }
+  },
+  {
+   "a": "flylo",
+   "d": "nj",
+   "tr": false,
+   "side": "N",
+   "short": "escapes",
+   "title": "The cr.LK passes under the jump",
+   "basis": "inferred",
+   "ev": {
+    "k": "esc"
+   }
+  },
+  {
+   "a": "air3",
+   "d": "nj",
+   "tr": false,
+   "side": "M",
+   "short": "hit",
+   "title": "The air attack hits the jump start",
+   "basis": "inferred",
+   "ev": {
+    "k": "hitR",
+    "at": 1,
+    "how": "hi",
+    "by": "att"
+   }
+  },
+  {
+   "a": "proj",
+   "d": "nj",
+   "tr": false,
+   "side": "M",
+   "short": "hit",
+   "title": "It hits the jump start",
+   "basis": "inferred",
+   "ev": {
+    "k": "hitR",
+    "at": 1,
+    "how": "hi",
+    "by": "att"
+   }
+  },
+  {
+   "a": "late",
+   "d": "nj",
+   "tr": false,
+   "side": "N",
+   "short": "escapes",
+   "title": "The cr.LK passes under the jump",
+   "basis": "data",
+   "ev": {
+    "k": "esc"
+   }
+  },
+  {
+   "a": "tje",
+   "d": "nj",
+   "tr": false,
+   "side": "N",
+   "short": "escapes",
+   "title": "The cr.LK passes under the jump",
+   "basis": "inferred",
+   "ev": {
+    "k": "esc"
+   }
+  },
+  {
+   "a": "thr1",
+   "d": "nj",
+   "tr": false,
+   "side": "M",
+   "short": "hit",
+   "title": "s.HP catches the jump",
+   "basis": "data",
+   "ev": {
+    "k": "hitR",
+    "at": 7,
+    "how": "air",
+    "by": "att"
+   }
+  },
+  {
+   "a": "meaty",
+   "d": "fj",
+   "tr": false,
+   "side": "N",
+   "short": "escapes",
+   "title": "The cr.LK passes under the jump",
+   "basis": "data",
+   "ev": {
+    "k": "esc"
+   }
+  },
+  {
+   "a": "shk",
+   "d": "fj",
+   "tr": false,
+   "side": "M",
+   "short": "hit",
+   "title": "The s.HK catches the jump start",
+   "basis": "data",
+   "ev": {
+    "k": "hitR",
+    "at": 1,
+    "how": "hi",
+    "by": "att"
+   }
+  },
+  {
+   "a": "slp",
+   "d": "fj",
+   "tr": false,
+   "side": "M",
+   "short": "hit",
+   "title": "The s.LP catches the jump start",
+   "basis": "data",
+   "ev": {
+    "k": "hitR",
+    "at": 1,
+    "how": "hi",
+    "by": "att"
+   }
+  },
+  {
+   "a": "tjf",
+   "d": "fj",
+   "tr": false,
+   "side": "M",
+   "short": "hit",
+   "title": "The air attack hits the jump start",
+   "basis": "inferred",
+   "ev": {
+    "k": "hitR",
+    "at": 1,
+    "how": "hi",
+    "by": "att"
+   }
+  },
+  {
+   "a": "tjx",
+   "d": "fj",
+   "tr": false,
+   "side": "M",
+   "short": "blocked, then low",
+   "title": "Blocked the cross-up; Dhalsim goes low",
+   "basis": "inferred",
+   "ev": {
+    "k": "blk",
+    "at": 1,
+    "from": 1,
+    "crouch": false,
+    "by": "att",
+    "then": 22
+   }
+  },
+  {
+   "a": "thr4",
+   "d": "fj",
+   "tr": false,
+   "side": "R",
+   "short": "escapes",
+   "title": "Jumps clear of the throw and the s.HP",
+   "basis": "data",
+   "ev": {
+    "k": "esc"
+   }
+  },
+  {
+   "a": "bait",
+   "d": "fj",
+   "tr": false,
+   "side": "N",
+   "short": "—",
+   "title": "Ryu jumps in on Dhalsim",
+   "basis": "data",
+   "ev": {
+    "k": "esc"
+   }
+  },
+  {
+   "a": "psy",
+   "d": "fj",
+   "tr": false,
+   "side": "M",
+   "short": "hit",
+   "title": "The blade hits the jump start",
+   "basis": "data",
+   "ev": {
+    "k": "hitR",
+    "at": 2,
+    "how": "hi",
+    "by": "psy"
+   }
+  },
+  {
+   "a": "dashpsy",
+   "d": "fj",
+   "tr": false,
+   "side": "N",
+   "short": "block",
+   "title": "↗ is up-back now: guards the blade standing",
+   "basis": "inferred",
+   "ev": {
+    "k": "blk",
+    "at": 2,
+    "from": 2,
+    "crouch": false,
+    "by": "psy",
+    "why": "Dhalsim is ahead, but nothing he has reaches Ryu in time (measured with Magneto against Ryu)."
+   }
+  },
+  {
+   "a": "flyhi",
+   "d": "fj",
+   "tr": false,
+   "side": "M",
+   "short": "hit",
+   "title": "The air attack hits the jump start",
+   "basis": "inferred",
+   "ev": {
+    "k": "hitR",
+    "at": 1,
+    "how": "hi",
+    "by": "att"
+   }
+  },
+  {
+   "a": "flylo",
+   "d": "fj",
+   "tr": false,
+   "side": "N",
+   "short": "escapes",
+   "title": "The cr.LK passes under the jump",
+   "basis": "inferred",
+   "ev": {
+    "k": "esc"
+   }
+  },
+  {
+   "a": "air3",
+   "d": "fj",
+   "tr": false,
+   "side": "M",
+   "short": "hit",
+   "title": "The air attack hits the jump start",
+   "basis": "inferred",
+   "ev": {
+    "k": "hitR",
+    "at": 1,
+    "how": "hi",
+    "by": "att"
+   }
+  },
+  {
+   "a": "proj",
+   "d": "fj",
+   "tr": false,
+   "side": "M",
+   "short": "hit",
+   "title": "It hits the jump start",
+   "basis": "inferred",
+   "ev": {
+    "k": "hitR",
+    "at": 1,
+    "how": "hi",
+    "by": "att"
+   }
+  },
+  {
+   "a": "late",
+   "d": "fj",
+   "tr": false,
+   "side": "N",
+   "short": "escapes",
+   "title": "The cr.LK passes under the jump",
+   "basis": "data",
+   "ev": {
+    "k": "esc"
+   }
+  },
+  {
+   "a": "tje",
+   "d": "fj",
+   "tr": false,
+   "side": "N",
+   "short": "escapes",
+   "title": "The cr.LK passes under the jump",
+   "basis": "inferred",
+   "ev": {
+    "k": "esc"
+   }
+  },
+  {
+   "a": "thr1",
+   "d": "fj",
+   "tr": false,
+   "side": "M",
+   "short": "hit",
+   "title": "s.HP catches the jump",
+   "basis": "data",
+   "ev": {
+    "k": "hitR",
+    "at": 7,
+    "how": "air",
+    "by": "att"
+   }
+  },
+  {
+   "a": "meaty",
+   "d": "tech",
+   "tr": false,
+   "side": "M",
+   "short": "hit",
+   "title": "Holding → is no guard",
+   "basis": "rule",
+   "ev": {
+    "k": "hitR",
+    "at": 1,
+    "how": "lo",
+    "by": "att"
+   }
+  },
+  {
+   "a": "shk",
+   "d": "tech",
+   "tr": false,
+   "side": "M",
+   "short": "hit",
+   "title": "Holding → is no guard",
+   "basis": "rule",
+   "ev": {
+    "k": "hitR",
+    "at": 1,
+    "how": "hi",
+    "by": "att"
+   }
+  },
+  {
+   "a": "slp",
+   "d": "tech",
+   "tr": false,
+   "side": "M",
+   "short": "hit",
+   "title": "Holding → is no guard",
+   "basis": "rule",
+   "ev": {
+    "k": "hitR",
+    "at": 1,
+    "how": "hi",
+    "by": "att"
+   }
+  },
+  {
+   "a": "tjf",
+   "d": "tech",
+   "tr": false,
+   "side": "M",
+   "short": "hit",
+   "title": "Holding → is no guard",
+   "basis": "rule",
+   "ev": {
+    "k": "hitR",
+    "at": 1,
+    "how": "hi",
+    "by": "att"
+   }
+  },
+  {
+   "a": "tjx",
+   "d": "tech",
+   "tr": false,
+   "side": "M",
+   "short": "blocked, then low",
+   "title": "Blocked the cross-up; Dhalsim goes low",
+   "basis": "inferred",
+   "ev": {
+    "k": "blk",
+    "at": 1,
+    "from": 1,
+    "crouch": false,
+    "by": "att",
+    "then": 22
+   }
+  },
+  {
+   "a": "thr4",
+   "d": "tech",
+   "tr": false,
+   "side": "N",
+   "short": "tech",
+   "title": "Throw broken: both knocked apart",
+   "basis": "rule",
+   "ev": {
+    "k": "tech",
+    "at": 27,
+    "grab": 4,
+    "why": "measured: dhalsim is free 9 frames first after the last contact (frame 4: ryu free on 36, dhalsim on 27)"
+   }
+  },
+  {
+   "a": "bait",
+   "d": "tech",
+   "tr": false,
+   "side": "N",
+   "short": "block",
+   "title": "→+s.HP blocked: Ryu -13, out of reach",
+   "basis": "inferred",
+   "ev": {
+    "k": "none"
+   }
+  },
+  {
+   "a": "psy",
+   "d": "tech",
+   "tr": false,
+   "side": "M",
+   "short": "hit",
+   "title": "Holding → is no guard",
+   "basis": "rule",
+   "ev": {
+    "k": "hitR",
+    "at": 2,
+    "how": "hi",
+    "by": "psy"
+   }
+  },
+  {
+   "a": "dashpsy",
+   "d": "tech",
+   "tr": false,
+   "side": "N",
+   "short": "block",
+   "title": "→ happens to guard the cross-up",
+   "basis": "inferred",
+   "ev": {
+    "k": "blk",
+    "at": 2,
+    "from": 2,
+    "crouch": false,
+    "by": "psy",
+    "why": "Dhalsim is ahead, but nothing he has reaches Ryu in time (measured with Magneto against Ryu)."
+   }
+  },
+  {
+   "a": "flyhi",
+   "d": "tech",
+   "tr": false,
+   "side": "M",
+   "short": "hit",
+   "title": "Holding → is no guard",
+   "basis": "inferred",
+   "ev": {
+    "k": "hitR",
+    "at": 1,
+    "how": "hi",
+    "by": "att"
+   }
+  },
+  {
+   "a": "flylo",
+   "d": "tech",
+   "tr": false,
+   "side": "M",
+   "short": "hit",
+   "title": "Holding → is no guard",
+   "basis": "inferred",
+   "ev": {
+    "k": "hitR",
+    "at": 1,
+    "how": "lo",
+    "by": "att"
+   }
+  },
+  {
+   "a": "air3",
+   "d": "tech",
+   "tr": false,
+   "side": "M",
+   "short": "hit",
+   "title": "Holding → is no guard",
+   "basis": "inferred",
+   "ev": {
+    "k": "hitR",
+    "at": 1,
+    "how": "hi",
+    "by": "att"
+   }
+  },
+  {
+   "a": "proj",
+   "d": "tech",
+   "tr": false,
+   "side": "M",
+   "short": "hit",
+   "title": "Holding → is no guard",
+   "basis": "inferred",
+   "ev": {
+    "k": "hitR",
+    "at": 1,
+    "how": "hi",
+    "by": "att"
+   }
+  },
+  {
+   "a": "late",
+   "d": "tech",
+   "tr": false,
+   "side": "R",
+   "short": "throws",
+   "title": "Dhalsim stands inside Ryu's throw reach: thrown on frame 5",
+   "basis": "data",
+   "ev": {
+    "k": "thrM",
+    "at": 5
+   }
+  },
+  {
+   "a": "tje",
+   "d": "tech",
+   "tr": false,
+   "side": "R",
+   "short": "throws",
+   "title": "Ryu throws Dhalsim as he lands",
+   "basis": "inferred",
+   "ev": {
+    "k": "thrM",
+    "at": 5
+   }
+  },
+  {
+   "a": "thr1",
+   "d": "tech",
+   "tr": false,
+   "side": "R",
+   "short": "throws",
+   "title": "Ryu's throw beats the s.HP",
+   "basis": "data",
+   "ev": {
+    "k": "thrM",
+    "at": 5
+   }
+  },
+  {
+   "a": "meaty",
+   "d": "pb",
+   "tr": false,
+   "side": "N",
+   "short": "push",
+   "title": "Blocks, then push-blocks Dhalsim away",
+   "basis": "data",
+   "ev": {
+    "k": "blk",
+    "at": 1,
+    "from": 1,
+    "crouch": true,
+    "by": "att",
+    "pb": true,
+    "why": "Dhalsim is ahead, but nothing he has reaches Ryu in time (measured with Magneto against Ryu)."
+   }
+  },
+  {
+   "a": "shk",
+   "d": "pb",
+   "tr": false,
+   "side": "N",
+   "short": "push",
+   "title": "Blocks, then push-blocks Dhalsim away",
+   "basis": "data",
+   "ev": {
+    "k": "blk",
+    "at": 1,
+    "from": 1,
+    "crouch": true,
+    "by": "att",
+    "pb": true,
+    "why": "Ryu is ahead, but Dhalsim is about 217–255 units away: nothing of Ryu's reaches him before he is free, and a walk-up throw comes long after (measured with Magneto against Ryu)."
+   }
+  },
+  {
+   "a": "slp",
+   "d": "pb",
+   "tr": false,
+   "side": "N",
+   "short": "push",
+   "title": "Blocks, then push-blocks Dhalsim away",
+   "basis": "data",
+   "ev": {
+    "k": "blk",
+    "at": 1,
+    "from": 1,
+    "crouch": true,
+    "by": "att",
+    "pb": true,
+    "why": "measured: dhalsim is free 23 frames first after the last contact (frame 1: ryu free on 40, dhalsim on 17)"
+   }
+  },
+  {
+   "a": "tjf",
+   "d": "pb",
+   "tr": false,
+   "side": "M",
+   "short": "hit",
+   "title": "The overhead hits the crouch",
+   "basis": "data",
+   "ev": {
+    "k": "hitR",
+    "at": 1,
+    "how": "cr",
+    "by": "att"
+   }
+  },
+  {
+   "a": "tjx",
+   "d": "pb",
+   "tr": false,
+   "side": "M",
+   "short": "hit",
+   "title": "The cross-up: ↙ points at the attacker",
+   "basis": "data",
+   "ev": {
+    "k": "hitR",
+    "at": 1,
+    "how": "cr",
+    "by": "att"
+   }
+  },
+  {
+   "a": "thr4",
+   "d": "pb",
+   "tr": false,
+   "side": "N",
+   "short": "tech",
+   "title": "Thrown, but the mash breaks it",
+   "basis": "data",
+   "ev": {
+    "k": "tech",
+    "at": 27,
+    "grab": 4,
+    "why": "measured: dhalsim is free 9 frames first after the last contact (frame 4: ryu free on 36, dhalsim on 27)"
+   }
+  },
+  {
+   "a": "bait",
+   "d": "pb",
+   "tr": false,
+   "side": "N",
+   "short": "block",
+   "title": "Dhalsim blocks the cr.HP, pushed out of reach",
+   "basis": "inferred",
+   "ev": {
+    "k": "none",
+    "why": "Dhalsim is ahead, but the push leaves him about 285 units away: nothing of his reaches (measured with Magneto against Ryu)."
+   }
+  },
+  {
+   "a": "psy",
+   "d": "pb",
+   "tr": false,
+   "side": "N",
+   "short": "push",
+   "title": "Blocks; the push block moves Psylocke",
+   "basis": "data",
+   "ev": {
+    "k": "blk",
+    "at": 2,
+    "from": 2,
+    "crouch": true,
+    "by": "psy",
+    "pb": true,
+    "why": "Dhalsim is ahead, but Ryu is crouch-guarding: his lows are blocked and no overhead of his is fast enough (measured with Magneto against Ryu)."
+   }
+  },
+  {
+   "a": "dashpsy",
+   "d": "pb",
+   "tr": false,
+   "side": "M",
+   "short": "hit",
+   "title": "The cross-up: ↙ points at the attacker",
+   "basis": "inferred",
+   "ev": {
+    "k": "hitR",
+    "at": 2,
+    "how": "cr",
+    "by": "psy"
+   }
+  },
+  {
+   "a": "flyhi",
+   "d": "pb",
+   "tr": false,
+   "side": "M",
+   "short": "hit",
+   "title": "The overhead hits the crouch",
+   "basis": "inferred",
+   "ev": {
+    "k": "hitR",
+    "at": 1,
+    "how": "cr",
+    "by": "att"
+   }
+  },
+  {
+   "a": "flylo",
+   "d": "pb",
+   "tr": false,
+   "side": "N",
+   "short": "push",
+   "title": "Blocks, then push-blocks Dhalsim away",
+   "basis": "inferred",
+   "ev": {
+    "k": "blk",
+    "at": 1,
+    "from": 1,
+    "crouch": true,
+    "by": "att",
+    "pb": true,
+    "why": "Dhalsim is ahead, but nothing he has reaches Ryu in time (measured with Magneto against Ryu)."
+   }
+  },
+  {
+   "a": "air3",
+   "d": "pb",
+   "tr": false,
+   "side": "M",
+   "short": "hit",
+   "title": "The overhead hits the crouch",
+   "basis": "inferred",
+   "ev": {
+    "k": "hitR",
+    "at": 1,
+    "how": "cr",
+    "by": "att"
+   }
+  },
+  {
+   "a": "proj",
+   "d": "pb",
+   "tr": false,
+   "side": "N",
+   "short": "push",
+   "title": "Blocks and push-blocks; nothing to push",
+   "basis": "inferred",
+   "ev": {
+    "k": "blk",
+    "at": 1,
+    "from": 1,
+    "crouch": true,
+    "by": "att",
+    "pb": true
+   }
+  },
+  {
+   "a": "late",
+   "d": "pb",
+   "tr": false,
+   "side": "M",
+   "short": "hit",
+   "title": "The cr.LK hits the cr.HP's start-up",
+   "basis": "data",
+   "ev": {
+    "k": "hitR",
+    "at": 9,
+    "how": "cr",
+    "by": "att"
+   }
+  },
+  {
+   "a": "tje",
+   "d": "pb",
+   "tr": false,
+   "side": "M",
+   "short": "hit",
+   "title": "The cr.LK hits the cr.HP's start-up",
+   "basis": "inferred",
+   "ev": {
+    "k": "hitR",
+    "at": 8,
+    "how": "cr",
+    "by": "att"
+   }
+  },
+  {
+   "a": "thr1",
+   "d": "pb",
+   "tr": false,
+   "side": "M",
+   "short": "hit",
+   "title": "The s.HP hits the cr.HP's start-up",
+   "basis": "inferred",
+   "ev": {
+    "k": "hitR",
+    "at": 7,
+    "how": "cr",
+    "by": "att"
+   }
+  },
+  {
+   "a": "meaty",
+   "d": "srk",
+   "tr": false,
+   "side": "M",
+   "short": "hit",
+   "title": "No reversal: the low hits",
+   "basis": "data",
+   "ev": {
+    "k": "hitR",
+    "at": 1,
+    "how": "cr",
+    "by": "att"
+   }
+  },
+  {
+   "a": "shk",
+   "d": "srk",
+   "tr": false,
+   "side": "M",
+   "short": "hit",
+   "title": "No reversal: the s.HK hits",
+   "basis": "data",
+   "ev": {
+    "k": "hitR",
+    "at": 1,
+    "how": "cr",
+    "by": "att"
+   }
+  },
+  {
+   "a": "slp",
+   "d": "srk",
+   "tr": false,
+   "side": "M",
+   "short": "hit",
+   "title": "No reversal: the s.LP hits",
+   "basis": "data",
+   "ev": {
+    "k": "hitR",
+    "at": 1,
+    "how": "cr",
+    "by": "att"
+   }
+  },
+  {
+   "a": "tjf",
+   "d": "srk",
+   "tr": false,
+   "side": "M",
+   "short": "hit",
+   "title": "No reversal: the jump-in hits",
+   "basis": "rule",
+   "ev": {
+    "k": "hitR",
+    "at": 1,
+    "how": "cr",
+    "by": "att"
+   }
+  },
+  {
+   "a": "tjx",
+   "d": "srk",
+   "tr": false,
+   "side": "N",
+   "short": "whiffs",
+   "title": "No reversal; the j.HK can't reach behind Dhalsim",
+   "basis": "data",
+   "ev": {
+    "k": "none"
+   }
+  },
+  {
+   "a": "thr4",
+   "d": "srk",
+   "tr": false,
+   "side": "M",
+   "short": "thrown",
+   "title": "No reversal: thrown on frame 4",
+   "basis": "rule",
+   "ev": {
+    "k": "thrR",
+    "at": 4
+   }
+  },
+  {
+   "a": "bait",
+   "d": "srk",
+   "tr": false,
+   "side": "N",
+   "short": "—",
+   "title": "Nothing happens",
+   "basis": "rule",
+   "ev": {
+    "k": "none"
+   }
+  },
+  {
+   "a": "psy",
+   "d": "srk",
+   "tr": false,
+   "side": "M",
+   "short": "hit",
+   "title": "No reversal: the blade hits",
+   "basis": "data",
+   "ev": {
+    "k": "hitR",
+    "at": 2,
+    "how": "cr",
+    "by": "psy"
+   }
+  },
+  {
+   "a": "dashpsy",
+   "d": "srk",
+   "tr": false,
+   "side": "N",
+   "short": "block",
+   "title": "No reversal; ↘ is now a crouching guard",
+   "basis": "inferred",
+   "ev": {
+    "k": "blk",
+    "at": 2,
+    "from": 2,
+    "crouch": true,
+    "by": "psy",
+    "why": "Dhalsim is ahead, but nothing he has reaches Ryu in time (measured with Magneto against Ryu)."
+   }
+  },
+  {
+   "a": "flyhi",
+   "d": "srk",
+   "tr": false,
+   "side": "M",
+   "short": "hit",
+   "title": "No reversal: the jump-in hits",
+   "basis": "inferred",
+   "ev": {
+    "k": "hitR",
+    "at": 1,
+    "how": "cr",
+    "by": "att"
+   }
+  },
+  {
+   "a": "flylo",
+   "d": "srk",
+   "tr": false,
+   "side": "M",
+   "short": "hit",
+   "title": "No reversal: the low hits",
+   "basis": "inferred",
+   "ev": {
+    "k": "hitR",
+    "at": 1,
+    "how": "cr",
+    "by": "att"
+   }
+  },
+  {
+   "a": "air3",
+   "d": "srk",
+   "tr": false,
+   "side": "M",
+   "short": "hit",
+   "title": "No reversal: the jump-in hits",
+   "basis": "inferred",
+   "ev": {
+    "k": "hitR",
+    "at": 1,
+    "how": "cr",
+    "by": "att"
+   }
+  },
+  {
+   "a": "proj",
+   "d": "srk",
+   "tr": false,
+   "side": "M",
+   "short": "hit",
+   "title": "No reversal: it hits",
+   "basis": "inferred",
+   "ev": {
+    "k": "hitR",
+    "at": 1,
+    "how": "cr",
+    "by": "att"
+   }
+  },
+  {
+   "a": "late",
+   "d": "srk",
+   "tr": false,
+   "side": "M",
+   "short": "hit",
+   "title": "No reversal: the low hits",
+   "basis": "data",
+   "ev": {
+    "k": "hitR",
+    "at": 9,
+    "how": "cr",
+    "by": "att"
+   }
+  },
+  {
+   "a": "tje",
+   "d": "srk",
+   "tr": false,
+   "side": "M",
+   "short": "hit",
+   "title": "No reversal: the low hits",
+   "basis": "inferred",
+   "ev": {
+    "k": "hitR",
+    "at": 8,
+    "how": "cr",
+    "by": "att"
+   }
+  },
+  {
+   "a": "thr1",
+   "d": "srk",
+   "tr": false,
+   "side": "M",
+   "short": "hit",
+   "title": "No reversal: the s.HP hits",
+   "basis": "data",
+   "ev": {
+    "k": "hitR",
+    "at": 7,
+    "how": "cr",
+    "by": "att"
+   }
+  },
+  {
+   "a": "meaty",
+   "d": "mash",
+   "tr": false,
+   "side": "M",
+   "short": "hit",
+   "title": "The attack is active first",
+   "basis": "data",
+   "ev": {
+    "k": "hitR",
+    "at": 1,
+    "how": "cr",
+    "by": "att"
+   }
+  },
+  {
+   "a": "shk",
+   "d": "mash",
+   "tr": false,
+   "side": "M",
+   "short": "hit",
+   "title": "The attack is active first",
+   "basis": "data",
+   "ev": {
+    "k": "hitR",
+    "at": 1,
+    "how": "cr",
+    "by": "att"
+   }
+  },
+  {
+   "a": "slp",
+   "d": "mash",
+   "tr": false,
+   "side": "M",
+   "short": "hit",
+   "title": "The attack is active first",
+   "basis": "data",
+   "ev": {
+    "k": "hitR",
+    "at": 1,
+    "how": "cr",
+    "by": "att"
+   }
+  },
+  {
+   "a": "tjf",
+   "d": "mash",
+   "tr": false,
+   "side": "M",
+   "short": "hit",
+   "title": "The jump-in is active first",
+   "basis": "data",
+   "ev": {
+    "k": "hitR",
+    "at": 1,
+    "how": "cr",
+    "by": "att"
+   }
+  },
+  {
+   "a": "tjx",
+   "d": "mash",
+   "tr": false,
+   "side": "M",
+   "short": "hit",
+   "title": "The jump-in is active first",
+   "basis": "data",
+   "ev": {
+    "k": "hitR",
+    "at": 1,
+    "how": "cr",
+    "by": "att"
+   }
+  },
+  {
+   "a": "thr4",
+   "d": "mash",
+   "tr": false,
+   "side": "M",
+   "short": "thrown",
+   "title": "Thrown as the jab comes out",
+   "basis": "data",
+   "ev": {
+    "k": "thrR",
+    "at": 4
+   }
+  },
+  {
+   "a": "bait",
+   "d": "mash",
+   "tr": false,
+   "side": "M",
+   "short": "punished",
+   "title": "The jabs are blocked; Dhalsim punishes the crouching jabber",
+   "basis": "inferred",
+   "ev": {
+    "k": "punish",
+    "at": 30,
+    "blocked": 5,
+    "why": "measured: dhalsim is free first and punishes: cr.LP hits on frame 29 for 3"
+   }
+  },
+  {
+   "a": "psy",
+   "d": "mash",
+   "tr": false,
+   "side": "M",
+   "short": "hit",
+   "title": "The blade is active first",
+   "basis": "data",
+   "ev": {
+    "k": "hitR",
+    "at": 2,
+    "how": "cr",
+    "by": "psy"
+   }
+  },
+  {
+   "a": "dashpsy",
+   "d": "mash",
+   "tr": false,
+   "side": "M",
+   "short": "hit",
+   "title": "The blade is active first",
+   "basis": "data",
+   "ev": {
+    "k": "hitR",
+    "at": 2,
+    "how": "cr",
+    "by": "psy"
+   }
+  },
+  {
+   "a": "flyhi",
+   "d": "mash",
+   "tr": false,
+   "side": "M",
+   "short": "hit",
+   "title": "The jump-in is active first",
+   "basis": "inferred",
+   "ev": {
+    "k": "hitR",
+    "at": 1,
+    "how": "cr",
+    "by": "att"
+   }
+  },
+  {
+   "a": "flylo",
+   "d": "mash",
+   "tr": false,
+   "side": "M",
+   "short": "hit",
+   "title": "The attack is active first",
+   "basis": "inferred",
+   "ev": {
+    "k": "hitR",
+    "at": 1,
+    "how": "cr",
+    "by": "att"
+   }
+  },
+  {
+   "a": "air3",
+   "d": "mash",
+   "tr": false,
+   "side": "M",
+   "short": "hit",
+   "title": "The jump-in is active first",
+   "basis": "inferred",
+   "ev": {
+    "k": "hitR",
+    "at": 1,
+    "how": "cr",
+    "by": "att"
+   }
+  },
+  {
+   "a": "proj",
+   "d": "mash",
+   "tr": false,
+   "side": "M",
+   "short": "hit",
+   "title": "The projectile is active first",
+   "basis": "inferred",
+   "ev": {
+    "k": "hitR",
+    "at": 1,
+    "how": "cr",
+    "by": "att"
+   }
+  },
+  {
+   "a": "late",
+   "d": "mash",
+   "tr": false,
+   "side": "R",
+   "short": "jab",
+   "title": "The jab hits first",
+   "basis": "data",
+   "ev": {
+    "k": "hitM",
+    "at": 5,
+    "by": "jab"
+   }
+  },
+  {
+   "a": "tje",
+   "d": "mash",
+   "tr": false,
+   "side": "R",
+   "short": "jab",
+   "title": "The jab hits Dhalsim as he lands",
+   "basis": "inferred",
+   "ev": {
+    "k": "hitM",
+    "at": 5,
+    "by": "jab"
+   }
+  },
+  {
+   "a": "thr1",
+   "d": "mash",
+   "tr": false,
+   "side": "R",
+   "short": "jab",
+   "title": "The jab hits first",
+   "basis": "data",
+   "ev": {
+    "k": "hitM",
+    "at": 5,
+    "by": "jab"
+   }
+  },
+  {
+   "a": "meaty",
+   "d": "roll",
+   "tr": false,
+   "side": "N",
+   "short": "n/a",
+   "title": "After a sweep he rolls as he lands: no setup is ready",
+   "basis": "data",
+   "ev": {
+    "k": "none"
+   }
+  },
+  {
+   "a": "shk",
+   "d": "roll",
+   "tr": false,
+   "side": "N",
+   "short": "n/a",
+   "title": "After a sweep he rolls as he lands: no setup is ready",
+   "basis": "data",
+   "ev": {
+    "k": "none"
+   }
+  },
+  {
+   "a": "slp",
+   "d": "roll",
+   "tr": false,
+   "side": "N",
+   "short": "n/a",
+   "title": "After a sweep he rolls as he lands: no setup is ready",
+   "basis": "data",
+   "ev": {
+    "k": "none"
+   }
+  },
+  {
+   "a": "tjf",
+   "d": "roll",
+   "tr": false,
+   "side": "N",
+   "short": "n/a",
+   "title": "After a sweep he rolls as he lands: no setup is ready",
+   "basis": "data",
+   "ev": {
+    "k": "none"
+   }
+  },
+  {
+   "a": "tjx",
+   "d": "roll",
+   "tr": false,
+   "side": "N",
+   "short": "n/a",
+   "title": "After a sweep he rolls as he lands: no setup is ready",
+   "basis": "data",
+   "ev": {
+    "k": "none"
+   }
+  },
+  {
+   "a": "thr4",
+   "d": "roll",
+   "tr": false,
+   "side": "N",
+   "short": "n/a",
+   "title": "After a sweep he rolls as he lands: no setup is ready",
+   "basis": "data",
+   "ev": {
+    "k": "none"
+   }
+  },
+  {
+   "a": "bait",
+   "d": "roll",
+   "tr": false,
+   "side": "N",
+   "short": "n/a",
+   "title": "After a sweep he rolls as he lands: no setup is ready",
+   "basis": "data",
+   "ev": {
+    "k": "none"
+   }
+  },
+  {
+   "a": "psy",
+   "d": "roll",
+   "tr": false,
+   "side": "N",
+   "short": "n/a",
+   "title": "After a sweep he rolls as he lands: no setup is ready",
+   "basis": "data",
+   "ev": {
+    "k": "none"
+   }
+  },
+  {
+   "a": "dashpsy",
+   "d": "roll",
+   "tr": false,
+   "side": "N",
+   "short": "n/a",
+   "title": "After a sweep he rolls as he lands: no setup is ready",
+   "basis": "data",
+   "ev": {
+    "k": "none"
+   }
+  },
+  {
+   "a": "flyhi",
+   "d": "roll",
+   "tr": false,
+   "side": "N",
+   "short": "n/a",
+   "title": "After a sweep he rolls as he lands: no setup is ready",
+   "basis": "inferred",
+   "ev": {
+    "k": "none"
+   }
+  },
+  {
+   "a": "flylo",
+   "d": "roll",
+   "tr": false,
+   "side": "N",
+   "short": "n/a",
+   "title": "After a sweep he rolls as he lands: no setup is ready",
+   "basis": "inferred",
+   "ev": {
+    "k": "none"
+   }
+  },
+  {
+   "a": "air3",
+   "d": "roll",
+   "tr": false,
+   "side": "N",
+   "short": "n/a",
+   "title": "After a sweep he rolls as he lands: no setup is ready",
+   "basis": "inferred",
+   "ev": {
+    "k": "none"
+   }
+  },
+  {
+   "a": "proj",
+   "d": "roll",
+   "tr": false,
+   "side": "N",
+   "short": "n/a",
+   "title": "After a sweep he rolls as he lands: no setup is ready",
+   "basis": "data",
+   "ev": {
+    "k": "none"
+   }
+  },
+  {
+   "a": "late",
+   "d": "roll",
+   "tr": false,
+   "side": "N",
+   "short": "n/a",
+   "title": "After a sweep he rolls as he lands: no setup is ready",
+   "basis": "data",
+   "ev": {
+    "k": "none"
+   }
+  },
+  {
+   "a": "tje",
+   "d": "roll",
+   "tr": false,
+   "side": "N",
+   "short": "n/a",
+   "title": "After a sweep he rolls as he lands: no setup is ready",
+   "basis": "data",
+   "ev": {
+    "k": "none"
+   }
+  },
+  {
+   "a": "thr1",
+   "d": "roll",
+   "tr": false,
+   "side": "N",
+   "short": "n/a",
+   "title": "After a sweep he rolls as he lands: no setup is ready",
+   "basis": "data",
+   "ev": {
+    "k": "none"
+   }
+  },
+  {
+   "a": "meaty",
+   "d": "srk",
+   "tr": true,
+   "side": "R",
+   "short": "reversal",
+   "title": "Shoryuken (L) goes through and hits",
+   "basis": "data",
+   "ev": {
+    "k": "hitM",
+    "at": 4,
+    "by": "rev"
+   }
+  },
+  {
+   "a": "shk",
+   "d": "srk",
+   "tr": true,
+   "side": "R",
+   "short": "reversal",
+   "title": "Shoryuken (L) goes through and hits",
+   "basis": "data",
+   "ev": {
+    "k": "hitM",
+    "at": 4,
+    "by": "rev"
+   }
+  },
+  {
+   "a": "slp",
+   "d": "srk",
+   "tr": true,
+   "side": "R",
+   "short": "reversal",
+   "title": "Shoryuken (L) goes through and hits",
+   "basis": "data",
+   "ev": {
+    "k": "hitM",
+    "at": 4,
+    "by": "rev"
+   }
+  },
+  {
+   "a": "tjf",
+   "d": "srk",
+   "tr": true,
+   "side": "R",
+   "short": "reversal",
+   "title": "Shoryuken (L) goes through and hits",
+   "basis": "inferred",
+   "ev": {
+    "k": "hitM",
+    "at": 4,
+    "by": "rev",
+    "air": true
+   }
+  },
+  {
+   "a": "tjx",
+   "d": "srk",
+   "tr": true,
+   "side": "R",
+   "short": "reversal",
+   "title": "Shoryuken (L) turns to Dhalsim goes through and hits",
+   "basis": "inferred",
+   "ev": {
+    "k": "hitM",
+    "at": 4,
+    "by": "rev",
+    "air": true
+   }
+  },
+  {
+   "a": "thr4",
+   "d": "srk",
+   "tr": true,
+   "side": "R",
+   "short": "reversal",
+   "title": "Shoryuken (L) can't be thrown",
+   "basis": "data",
+   "ev": {
+    "k": "hitM",
+    "at": 4,
+    "by": "rev"
+   }
+  },
+  {
+   "a": "bait",
+   "d": "srk",
+   "tr": true,
+   "side": "M",
+   "short": "punished",
+   "title": "Blocked: Ryu -18",
+   "basis": "inferred",
+   "ev": {
+    "k": "punish",
+    "at": 36,
+    "blocked": 4,
+    "why": "measured: dhalsim is free first and punishes: cr.LP hits on frame 57 for 9"
+   }
+  },
+  {
+   "a": "psy",
+   "d": "srk",
+   "tr": true,
+   "side": "R",
+   "short": "trade",
+   "title": "Hits Psylocke; Dhalsim answers from afar",
+   "basis": "inferred",
+   "ev": {
+    "k": "hitPsy",
+    "at": 4,
+    "then": 36,
+    "why": "A trade in Ryu's favour: Psylocke loses far more than Ryu (measured with Magneto against Ryu: 23 against 4)."
+   }
+  },
+  {
+   "a": "dashpsy",
+   "d": "srk",
+   "tr": true,
+   "side": "N",
+   "short": "whiffs",
+   "title": "Shoryuken (L) turns toward Dhalsim and misses",
+   "basis": "inferred",
+   "ev": {
+    "k": "none"
+   }
+  },
+  {
+   "a": "flyhi",
+   "d": "srk",
+   "tr": true,
+   "side": "R",
+   "short": "reversal",
+   "title": "Shoryuken (L) goes through and hits",
+   "basis": "inferred",
+   "ev": {
+    "k": "hitM",
+    "at": 4,
+    "by": "rev",
+    "air": true
+   }
+  },
+  {
+   "a": "flylo",
+   "d": "srk",
+   "tr": true,
+   "side": "R",
+   "short": "reversal",
+   "title": "Shoryuken (L) goes through and hits",
+   "basis": "inferred",
+   "ev": {
+    "k": "hitM",
+    "at": 4,
+    "by": "rev"
+   }
+  },
+  {
+   "a": "air3",
+   "d": "srk",
+   "tr": true,
+   "side": "R",
+   "short": "reversal",
+   "title": "Shoryuken (L) goes through and hits",
+   "basis": "inferred",
+   "ev": {
+    "k": "hitM",
+    "at": 4,
+    "by": "rev",
+    "air": true
+   }
+  },
+  {
+   "a": "proj",
+   "d": "srk",
+   "tr": true,
+   "side": "N",
+   "short": "whiffs",
+   "title": "Shoryuken (L) goes through and hits nothing",
+   "basis": "inferred",
+   "ev": {
+    "k": "none"
+   }
+  },
+  {
+   "a": "late",
+   "d": "srk",
+   "tr": true,
+   "side": "R",
+   "short": "reversal",
+   "title": "Shoryuken (L) goes through and hits",
+   "basis": "data",
+   "ev": {
+    "k": "hitM",
+    "at": 4,
+    "by": "rev"
+   }
+  },
+  {
+   "a": "tje",
+   "d": "srk",
+   "tr": true,
+   "side": "R",
+   "short": "reversal",
+   "title": "Shoryuken (L) goes through and hits",
+   "basis": "inferred",
+   "ev": {
+    "k": "hitM",
+    "at": 4,
+    "by": "rev",
+    "air": true
+   }
+  },
+  {
+   "a": "thr1",
+   "d": "srk",
+   "tr": true,
+   "side": "R",
+   "short": "reversal",
+   "title": "Shoryuken (L) goes through and hits",
+   "basis": "data",
+   "ev": {
+    "k": "hitM",
+    "at": 4,
+    "by": "rev"
+   }
+  }
+ ],
+ "byDefender": {
+  "ryu": {
+   "M": 77,
+   "R": 17,
+   "N": 49,
+   "na": 60,
+   "unk": 33,
+   "columns": [
+    "meaty",
+    "shk",
+    "slp",
+    "tjf",
+    "tjx",
+    "thr4",
+    "bait",
+    "psy",
+    "dashpsy",
+    "flyhi",
+    "flylo",
+    "air3",
+    "proj",
+    "late",
+    "tje",
+    "thr1"
+   ]
+  },
+  "zangief": {
+   "M": 106,
+   "R": 11,
+   "N": 37,
+   "na": 60,
+   "unk": 22,
+   "columns": [
+    "meaty",
+    "shk",
+    "slp",
+    "tjf",
+    "tjx",
+    "thr4",
+    "bait",
+    "psy",
+    "dashpsy",
+    "flyhi",
+    "flylo",
+    "air3",
+    "proj",
+    "late",
+    "tje",
+    "thr1"
+   ]
+  },
+  "guile": {
+   "M": 81,
+   "R": 18,
+   "N": 44,
+   "na": 60,
+   "unk": 33,
+   "columns": [
+    "meaty",
+    "shk",
+    "slp",
+    "tjf",
+    "tjx",
+    "thr4",
+    "bait",
+    "psy",
+    "dashpsy",
+    "flyhi",
+    "flylo",
+    "air3",
+    "proj",
+    "late",
+    "tje",
+    "thr1"
+   ]
+  },
+  "morrigan": {
+   "M": 92,
+   "R": 6,
+   "N": 45,
+   "na": 60,
+   "unk": 33,
+   "columns": [
+    "meaty",
+    "shk",
+    "slp",
+    "tjf",
+    "tjx",
+    "thr4",
+    "bait",
+    "psy",
+    "dashpsy",
+    "flyhi",
+    "flylo",
+    "air3",
+    "proj",
+    "late",
+    "tje",
+    "thr1"
+   ]
+  },
+  "anakaris": {
+   "M": 110,
+   "R": 4,
+   "N": 40,
+   "na": 60,
+   "unk": 22,
+   "columns": [
+    "meaty",
+    "shk",
+    "slp",
+    "tjf",
+    "tjx",
+    "thr4",
+    "bait",
+    "psy",
+    "dashpsy",
+    "flyhi",
+    "flylo",
+    "air3",
+    "proj",
+    "late",
+    "tje",
+    "thr1"
+   ]
+  },
+  "strider": {
+   "M": 93,
+   "R": 7,
+   "N": 43,
+   "na": 60,
+   "unk": 33,
+   "columns": [
+    "meaty",
+    "shk",
+    "slp",
+    "tjf",
+    "tjx",
+    "thr4",
+    "bait",
+    "psy",
+    "dashpsy",
+    "flyhi",
+    "flylo",
+    "air3",
+    "proj",
+    "late",
+    "tje",
+    "thr1"
+   ]
+  },
+  "cyclops": {
+   "M": 90,
+   "R": 18,
+   "N": 46,
+   "na": 60,
+   "unk": 22,
+   "columns": [
+    "meaty",
+    "shk",
+    "slp",
+    "tjf",
+    "tjx",
+    "thr4",
+    "bait",
+    "psy",
+    "dashpsy",
+    "flyhi",
+    "flylo",
+    "air3",
+    "proj",
+    "late",
+    "tje",
+    "thr1"
+   ]
+  },
+  "wolverine": {
+   "M": 96,
+   "R": 7,
+   "N": 40,
+   "na": 60,
+   "unk": 33,
+   "columns": [
+    "meaty",
+    "shk",
+    "slp",
+    "tjf",
+    "tjx",
+    "thr4",
+    "bait",
+    "psy",
+    "dashpsy",
+    "flyhi",
+    "flylo",
+    "air3",
+    "proj",
+    "late",
+    "tje",
+    "thr1"
+   ]
+  },
+  "psylocke": {
+   "M": 86,
+   "R": 15,
+   "N": 42,
+   "na": 60,
+   "unk": 33,
+   "columns": [
+    "meaty",
+    "shk",
+    "slp",
+    "tjf",
+    "tjx",
+    "thr4",
+    "bait",
+    "psy",
+    "dashpsy",
+    "flyhi",
+    "flylo",
+    "air3",
+    "proj",
+    "late",
+    "tje",
+    "thr1"
+   ]
+  },
+  "iceman": {
+   "M": 94,
+   "R": 7,
+   "N": 42,
+   "na": 60,
+   "unk": 33,
+   "columns": [
+    "meaty",
+    "shk",
+    "slp",
+    "tjf",
+    "tjx",
+    "thr4",
+    "bait",
+    "psy",
+    "dashpsy",
+    "flyhi",
+    "flylo",
+    "air3",
+    "proj",
+    "late",
+    "tje",
+    "thr1"
+   ]
+  },
+  "rogue": {
+   "M": 90,
+   "R": 8,
+   "N": 45,
+   "na": 60,
+   "unk": 33,
+   "columns": [
+    "meaty",
+    "shk",
+    "slp",
+    "tjf",
+    "tjx",
+    "thr4",
+    "bait",
+    "psy",
+    "dashpsy",
+    "flyhi",
+    "flylo",
+    "air3",
+    "proj",
+    "late",
+    "tje",
+    "thr1"
+   ]
+  },
+  "captain_america": {
+   "M": 110,
+   "R": 8,
+   "N": 47,
+   "na": 50,
+   "unk": 22,
+   "columns": [
+    "meaty",
+    "shk",
+    "slp",
+    "ioh",
+    "tjf",
+    "tjx",
+    "thr4",
+    "bait",
+    "psy",
+    "dashpsy",
+    "flyhi",
+    "flylo",
+    "air3",
+    "proj",
+    "late",
+    "tje",
+    "thr1"
+   ]
+  },
+  "spider_man": {
+   "M": 89,
+   "R": 15,
+   "N": 39,
+   "na": 60,
+   "unk": 33,
+   "columns": [
+    "meaty",
+    "shk",
+    "slp",
+    "tjf",
+    "tjx",
+    "thr4",
+    "bait",
+    "psy",
+    "dashpsy",
+    "flyhi",
+    "flylo",
+    "air3",
+    "proj",
+    "late",
+    "tje",
+    "thr1"
+   ]
+  },
+  "hulk": {
+   "M": 50,
+   "R": 27,
+   "N": 88,
+   "na": 50,
+   "unk": 22,
+   "columns": [
+    "meaty",
+    "shk",
+    "slp",
+    "ioh",
+    "tjf",
+    "tjx",
+    "thr4",
+    "bait",
+    "psy",
+    "dashpsy",
+    "flyhi",
+    "flylo",
+    "air3",
+    "proj",
+    "late",
+    "tje",
+    "thr1"
+   ]
+  },
+  "venom": {
+   "M": 94,
+   "R": 9,
+   "N": 40,
+   "na": 60,
+   "unk": 33,
+   "columns": [
+    "meaty",
+    "shk",
+    "slp",
+    "tjf",
+    "tjx",
+    "thr4",
+    "bait",
+    "psy",
+    "dashpsy",
+    "flyhi",
+    "flylo",
+    "air3",
+    "proj",
+    "late",
+    "tje",
+    "thr1"
+   ]
+  },
+  "doom": {
+   "M": 114,
+   "R": 9,
+   "N": 42,
+   "na": 50,
+   "unk": 22,
+   "columns": [
+    "meaty",
+    "shk",
+    "slp",
+    "ioh",
+    "tjf",
+    "tjx",
+    "thr4",
+    "bait",
+    "psy",
+    "dashpsy",
+    "flyhi",
+    "flylo",
+    "air3",
+    "proj",
+    "late",
+    "tje",
+    "thr1"
+   ]
+  },
+  "tron": {
+   "M": 105,
+   "R": 7,
+   "N": 42,
+   "na": 50,
+   "unk": 33,
+   "columns": [
+    "meaty",
+    "shk",
+    "slp",
+    "ioh",
+    "tjf",
+    "tjx",
+    "thr4",
+    "bait",
+    "psy",
+    "dashpsy",
+    "flyhi",
+    "flylo",
+    "air3",
+    "proj",
+    "late",
+    "tje",
+    "thr1"
+   ]
+  },
+  "jill": {
+   "M": 93,
+   "R": 7,
+   "N": 43,
+   "na": 60,
+   "unk": 33,
+   "columns": [
+    "meaty",
+    "shk",
+    "slp",
+    "tjf",
+    "tjx",
+    "thr4",
+    "bait",
+    "psy",
+    "dashpsy",
+    "flyhi",
+    "flylo",
+    "air3",
+    "proj",
+    "late",
+    "tje",
+    "thr1"
+   ]
+  },
+  "hayato": {
+   "M": 93,
+   "R": 6,
+   "N": 44,
+   "na": 60,
+   "unk": 33,
+   "columns": [
+    "meaty",
+    "shk",
+    "slp",
+    "tjf",
+    "tjx",
+    "thr4",
+    "bait",
+    "psy",
+    "dashpsy",
+    "flyhi",
+    "flylo",
+    "air3",
+    "proj",
+    "late",
+    "tje",
+    "thr1"
+   ]
+  },
+  "ruby_heart": {
+   "M": 95,
+   "R": 6,
+   "N": 42,
+   "na": 60,
+   "unk": 33,
+   "columns": [
+    "meaty",
+    "shk",
+    "slp",
+    "tjf",
+    "tjx",
+    "thr4",
+    "bait",
+    "psy",
+    "dashpsy",
+    "flyhi",
+    "flylo",
+    "air3",
+    "proj",
+    "late",
+    "tje",
+    "thr1"
+   ]
+  },
+  "sonson": {
+   "M": 92,
+   "R": 6,
+   "N": 45,
+   "na": 60,
+   "unk": 33,
+   "columns": [
+    "meaty",
+    "shk",
+    "slp",
+    "tjf",
+    "tjx",
+    "thr4",
+    "bait",
+    "psy",
+    "dashpsy",
+    "flyhi",
+    "flylo",
+    "air3",
+    "proj",
+    "late",
+    "tje",
+    "thr1"
+   ]
+  },
+  "amingo": {
+   "M": 105,
+   "R": 7,
+   "N": 42,
+   "na": 50,
+   "unk": 33,
+   "columns": [
+    "meaty",
+    "shk",
+    "slp",
+    "ioh",
+    "tjf",
+    "tjx",
+    "thr4",
+    "bait",
+    "psy",
+    "dashpsy",
+    "flyhi",
+    "flylo",
+    "air3",
+    "proj",
+    "late",
+    "tje",
+    "thr1"
+   ]
+  },
+  "marrow": {
+   "M": 94,
+   "R": 9,
+   "N": 40,
+   "na": 60,
+   "unk": 33,
+   "columns": [
+    "meaty",
+    "shk",
+    "slp",
+    "tjf",
+    "tjx",
+    "thr4",
+    "bait",
+    "psy",
+    "dashpsy",
+    "flyhi",
+    "flylo",
+    "air3",
+    "proj",
+    "late",
+    "tje",
+    "thr1"
+   ]
+  },
+  "cable": {
+   "M": 99,
+   "R": 20,
+   "N": 46,
+   "na": 50,
+   "unk": 22,
+   "columns": [
+    "meaty",
+    "shk",
+    "slp",
+    "ioh",
+    "tjf",
+    "tjx",
+    "thr4",
+    "bait",
+    "psy",
+    "dashpsy",
+    "flyhi",
+    "flylo",
+    "air3",
+    "proj",
+    "late",
+    "tje",
+    "thr1"
+   ]
+  },
+  "chun_li": {
+   "M": 91,
+   "R": 6,
+   "N": 46,
+   "na": 60,
+   "unk": 33,
+   "columns": [
+    "meaty",
+    "shk",
+    "slp",
+    "tjf",
+    "tjx",
+    "thr4",
+    "bait",
+    "psy",
+    "dashpsy",
+    "flyhi",
+    "flylo",
+    "air3",
+    "proj",
+    "late",
+    "tje",
+    "thr1"
+   ]
+  },
+  "mega_man": {
+   "M": 93,
+   "R": 5,
+   "N": 45,
+   "na": 60,
+   "unk": 33,
+   "columns": [
+    "meaty",
+    "shk",
+    "slp",
+    "tjf",
+    "tjx",
+    "thr4",
+    "bait",
+    "psy",
+    "dashpsy",
+    "flyhi",
+    "flylo",
+    "air3",
+    "proj",
+    "late",
+    "tje",
+    "thr1"
+   ]
+  },
+  "roll": {
+   "M": 95,
+   "R": 8,
+   "N": 40,
+   "na": 60,
+   "unk": 33,
+   "columns": [
+    "meaty",
+    "shk",
+    "slp",
+    "tjf",
+    "tjx",
+    "thr4",
+    "bait",
+    "psy",
+    "dashpsy",
+    "flyhi",
+    "flylo",
+    "air3",
+    "proj",
+    "late",
+    "tje",
+    "thr1"
+   ]
+  },
+  "akuma": {
+   "M": 82,
+   "R": 18,
+   "N": 43,
+   "na": 60,
+   "unk": 33,
+   "columns": [
+    "meaty",
+    "shk",
+    "slp",
+    "tjf",
+    "tjx",
+    "thr4",
+    "bait",
+    "psy",
+    "dashpsy",
+    "flyhi",
+    "flylo",
+    "air3",
+    "proj",
+    "late",
+    "tje",
+    "thr1"
+   ]
+  },
+  "bb_hood": {
+   "M": 94,
+   "R": 4,
+   "N": 45,
+   "na": 60,
+   "unk": 33,
+   "columns": [
+    "meaty",
+    "shk",
+    "slp",
+    "tjf",
+    "tjx",
+    "thr4",
+    "bait",
+    "psy",
+    "dashpsy",
+    "flyhi",
+    "flylo",
+    "air3",
+    "proj",
+    "late",
+    "tje",
+    "thr1"
+   ]
+  },
+  "felicia": {
+   "M": 92,
+   "R": 6,
+   "N": 45,
+   "na": 60,
+   "unk": 33,
+   "columns": [
+    "meaty",
+    "shk",
+    "slp",
+    "tjf",
+    "tjx",
+    "thr4",
+    "bait",
+    "psy",
+    "dashpsy",
+    "flyhi",
+    "flylo",
+    "air3",
+    "proj",
+    "late",
+    "tje",
+    "thr1"
+   ]
+  },
+  "charlie": {
+   "M": 83,
+   "R": 18,
+   "N": 42,
+   "na": 60,
+   "unk": 33,
+   "columns": [
+    "meaty",
+    "shk",
+    "slp",
+    "tjf",
+    "tjx",
+    "thr4",
+    "bait",
+    "psy",
+    "dashpsy",
+    "flyhi",
+    "flylo",
+    "air3",
+    "proj",
+    "late",
+    "tje",
+    "thr1"
+   ]
+  },
+  "sakura": {
+   "M": 92,
+   "R": 6,
+   "N": 45,
+   "na": 60,
+   "unk": 33,
+   "columns": [
+    "meaty",
+    "shk",
+    "slp",
+    "tjf",
+    "tjx",
+    "thr4",
+    "bait",
+    "psy",
+    "dashpsy",
+    "flyhi",
+    "flylo",
+    "air3",
+    "proj",
+    "late",
+    "tje",
+    "thr1"
+   ]
+  },
+  "dan": {
+   "M": 81,
+   "R": 18,
+   "N": 44,
+   "na": 60,
+   "unk": 33,
+   "columns": [
+    "meaty",
+    "shk",
+    "slp",
+    "tjf",
+    "tjx",
+    "thr4",
+    "bait",
+    "psy",
+    "dashpsy",
+    "flyhi",
+    "flylo",
+    "air3",
+    "proj",
+    "late",
+    "tje",
+    "thr1"
+   ]
+  },
+  "cammy": {
+   "M": 83,
+   "R": 19,
+   "N": 41,
+   "na": 60,
+   "unk": 33,
+   "columns": [
+    "meaty",
+    "shk",
+    "slp",
+    "tjf",
+    "tjx",
+    "thr4",
+    "bait",
+    "psy",
+    "dashpsy",
+    "flyhi",
+    "flylo",
+    "air3",
+    "proj",
+    "late",
+    "tje",
+    "thr1"
+   ]
+  },
+  "dhalsim": {
+   "M": 91,
+   "R": 6,
+   "N": 46,
+   "na": 60,
+   "unk": 33,
+   "columns": [
+    "meaty",
+    "shk",
+    "slp",
+    "tjf",
+    "tjx",
+    "thr4",
+    "bait",
+    "psy",
+    "dashpsy",
+    "flyhi",
+    "flylo",
+    "air3",
+    "proj",
+    "late",
+    "tje",
+    "thr1"
+   ]
+  },
+  "m_bison": {
+   "M": 94,
+   "R": 9,
+   "N": 40,
+   "na": 60,
+   "unk": 33,
+   "columns": [
+    "meaty",
+    "shk",
+    "slp",
+    "tjf",
+    "tjx",
+    "thr4",
+    "bait",
+    "psy",
+    "dashpsy",
+    "flyhi",
+    "flylo",
+    "air3",
+    "proj",
+    "late",
+    "tje",
+    "thr1"
+   ]
+  },
+  "ken": {
+   "M": 82,
+   "R": 17,
+   "N": 44,
+   "na": 60,
+   "unk": 33,
+   "columns": [
+    "meaty",
+    "shk",
+    "slp",
+    "tjf",
+    "tjx",
+    "thr4",
+    "bait",
+    "psy",
+    "dashpsy",
+    "flyhi",
+    "flylo",
+    "air3",
+    "proj",
+    "late",
+    "tje",
+    "thr1"
+   ]
+  },
+  "gambit": {
+   "M": 93,
+   "R": 8,
+   "N": 42,
+   "na": 60,
+   "unk": 33,
+   "columns": [
+    "meaty",
+    "shk",
+    "slp",
+    "tjf",
+    "tjx",
+    "thr4",
+    "bait",
+    "psy",
+    "dashpsy",
+    "flyhi",
+    "flylo",
+    "air3",
+    "proj",
+    "late",
+    "tje",
+    "thr1"
+   ]
+  },
+  "juggernaut": {
+   "M": 46,
+   "R": 25,
+   "N": 94,
+   "na": 50,
+   "unk": 22,
+   "columns": [
+    "meaty",
+    "shk",
+    "slp",
+    "ioh",
+    "tjf",
+    "tjx",
+    "thr4",
+    "bait",
+    "psy",
+    "dashpsy",
+    "flyhi",
+    "flylo",
+    "air3",
+    "proj",
+    "late",
+    "tje",
+    "thr1"
+   ]
+  },
+  "storm": {
+   "M": 106,
+   "R": 6,
+   "N": 42,
+   "na": 60,
+   "unk": 22,
+   "columns": [
+    "meaty",
+    "shk",
+    "slp",
+    "tjf",
+    "tjx",
+    "thr4",
+    "bait",
+    "psy",
+    "dashpsy",
+    "flyhi",
+    "flylo",
+    "air3",
+    "proj",
+    "late",
+    "tje",
+    "thr1"
+   ]
+  },
+  "sabretooth": {
+   "M": 114,
+   "R": 9,
+   "N": 42,
+   "na": 50,
+   "unk": 22,
+   "columns": [
+    "meaty",
+    "shk",
+    "slp",
+    "ioh",
+    "tjf",
+    "tjx",
+    "thr4",
+    "bait",
+    "psy",
+    "dashpsy",
+    "flyhi",
+    "flylo",
+    "air3",
+    "proj",
+    "late",
+    "tje",
+    "thr1"
+   ]
+  },
+  "magneto": {
+   "M": 105,
+   "R": 6,
+   "N": 43,
+   "na": 60,
+   "unk": 22,
+   "columns": [
+    "meaty",
+    "shk",
+    "slp",
+    "tjf",
+    "tjx",
+    "thr4",
+    "bait",
+    "psy",
+    "dashpsy",
+    "flyhi",
+    "flylo",
+    "air3",
+    "proj",
+    "late",
+    "tje",
+    "thr1"
+   ]
+  },
+  "shuma_gorath": {
+   "M": 94,
+   "R": 9,
+   "N": 40,
+   "na": 60,
+   "unk": 33,
+   "columns": [
+    "meaty",
+    "shk",
+    "slp",
+    "tjf",
+    "tjx",
+    "thr4",
+    "bait",
+    "psy",
+    "dashpsy",
+    "flyhi",
+    "flylo",
+    "air3",
+    "proj",
+    "late",
+    "tje",
+    "thr1"
+   ]
+  },
+  "war_machine": {
+   "M": 92,
+   "R": 8,
+   "N": 43,
+   "na": 60,
+   "unk": 33,
+   "columns": [
+    "meaty",
+    "shk",
+    "slp",
+    "tjf",
+    "tjx",
+    "thr4",
+    "bait",
+    "psy",
+    "dashpsy",
+    "flyhi",
+    "flylo",
+    "air3",
+    "proj",
+    "late",
+    "tje",
+    "thr1"
+   ]
+  },
+  "silver_samurai": {
+   "M": 103,
+   "R": 9,
+   "N": 42,
+   "na": 50,
+   "unk": 33,
+   "columns": [
+    "meaty",
+    "shk",
+    "slp",
+    "ioh",
+    "tjf",
+    "tjx",
+    "thr4",
+    "bait",
+    "psy",
+    "dashpsy",
+    "flyhi",
+    "flylo",
+    "air3",
+    "proj",
+    "late",
+    "tje",
+    "thr1"
+   ]
+  },
+  "omega_red": {
+   "M": 101,
+   "R": 14,
+   "N": 39,
+   "na": 60,
+   "unk": 22,
+   "columns": [
+    "meaty",
+    "shk",
+    "slp",
+    "tjf",
+    "tjx",
+    "thr4",
+    "bait",
+    "psy",
+    "dashpsy",
+    "flyhi",
+    "flylo",
+    "air3",
+    "proj",
+    "late",
+    "tje",
+    "thr1"
+   ]
+  },
+  "spiral": {
+   "M": 92,
+   "R": 6,
+   "N": 45,
+   "na": 60,
+   "unk": 33,
+   "columns": [
+    "meaty",
+    "shk",
+    "slp",
+    "tjf",
+    "tjx",
+    "thr4",
+    "bait",
+    "psy",
+    "dashpsy",
+    "flyhi",
+    "flylo",
+    "air3",
+    "proj",
+    "late",
+    "tje",
+    "thr1"
+   ]
+  },
+  "colossus": {
+   "M": 116,
+   "R": 7,
+   "N": 42,
+   "na": 50,
+   "unk": 22,
+   "columns": [
+    "meaty",
+    "shk",
+    "slp",
+    "ioh",
+    "tjf",
+    "tjx",
+    "thr4",
+    "bait",
+    "psy",
+    "dashpsy",
+    "flyhi",
+    "flylo",
+    "air3",
+    "proj",
+    "late",
+    "tje",
+    "thr1"
+   ]
+  },
+  "iron_man": {
+   "M": 92,
+   "R": 8,
+   "N": 43,
+   "na": 60,
+   "unk": 33,
+   "columns": [
+    "meaty",
+    "shk",
+    "slp",
+    "tjf",
+    "tjx",
+    "thr4",
+    "bait",
+    "psy",
+    "dashpsy",
+    "flyhi",
+    "flylo",
+    "air3",
+    "proj",
+    "late",
+    "tje",
+    "thr1"
+   ]
+  },
+  "sentinel": {
+   "M": 39,
+   "R": 24,
+   "N": 102,
+   "na": 50,
+   "unk": 22,
+   "columns": [
+    "meaty",
+    "shk",
+    "slp",
+    "ioh",
+    "tjf",
+    "tjx",
+    "thr4",
+    "bait",
+    "psy",
+    "dashpsy",
+    "flyhi",
+    "flylo",
+    "air1",
+    "proj",
+    "late",
+    "tje",
+    "thr1"
+   ]
+  },
+  "blackheart": {
+   "M": 114,
+   "R": 9,
+   "N": 42,
+   "na": 50,
+   "unk": 22,
+   "columns": [
+    "meaty",
+    "shk",
+    "slp",
+    "ioh",
+    "tjf",
+    "tjx",
+    "thr4",
+    "bait",
+    "psy",
+    "dashpsy",
+    "flyhi",
+    "flylo",
+    "air1",
+    "proj",
+    "late",
+    "tje",
+    "thr1"
+   ]
+  },
+  "thanos": {
+   "M": 114,
+   "R": 9,
+   "N": 42,
+   "na": 50,
+   "unk": 22,
+   "columns": [
+    "meaty",
+    "shk",
+    "slp",
+    "ioh",
+    "tjf",
+    "tjx",
+    "thr4",
+    "bait",
+    "psy",
+    "dashpsy",
+    "flyhi",
+    "flylo",
+    "air3",
+    "proj",
+    "late",
+    "tje",
+    "thr1"
+   ]
+  },
+  "jin": {
+   "M": 97,
+   "R": 6,
+   "N": 40,
+   "na": 60,
+   "unk": 33,
+   "columns": [
+    "meaty",
+    "shk",
+    "slp",
+    "tjf",
+    "tjx",
+    "thr4",
+    "bait",
+    "psy",
+    "dashpsy",
+    "flyhi",
+    "flylo",
+    "air3",
+    "proj",
+    "late",
+    "tje",
+    "thr1"
+   ]
+  },
+  "captain_commando": {
+   "M": 94,
+   "R": 9,
+   "N": 40,
+   "na": 60,
+   "unk": 33,
+   "columns": [
+    "meaty",
+    "shk",
+    "slp",
+    "tjf",
+    "tjx",
+    "thr4",
+    "bait",
+    "psy",
+    "dashpsy",
+    "flyhi",
+    "flylo",
+    "air3",
+    "proj",
+    "late",
+    "tje",
+    "thr1"
+   ]
+  },
+  "bone_wolverine": {
+   "M": 96,
+   "R": 7,
+   "N": 40,
+   "na": 60,
+   "unk": 33,
+   "columns": [
+    "meaty",
+    "shk",
+    "slp",
+    "tjf",
+    "tjx",
+    "thr4",
+    "bait",
+    "psy",
+    "dashpsy",
+    "flyhi",
+    "flylo",
+    "air3",
+    "proj",
+    "late",
+    "tje",
+    "thr1"
+   ]
+  },
+  "servbot": {
+   "M": 91,
+   "R": 5,
+   "N": 36,
+   "na": 70,
+   "unk": 33,
+   "columns": [
+    "meaty",
+    "slp",
+    "tjf",
+    "tjx",
+    "thr4",
+    "bait",
+    "psy",
+    "dashpsy",
+    "flyhi",
+    "flylo",
+    "air3",
+    "proj",
+    "late",
+    "tje",
+    "thr1"
+   ]
+  }
+ },
+ "total": {
+  "M": 5200,
+  "R": 578,
+  "N": 2538,
+  "na": 3240,
+  "unk": 1672
+ }
+}

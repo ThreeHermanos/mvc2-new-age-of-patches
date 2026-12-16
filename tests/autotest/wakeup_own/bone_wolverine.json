@@ -1,0 +1,3039 @@
+{
+ "attacker": "bone_wolverine",
+ "defender": "ryu",
+ "knockdowns": [
+  {
+   "name": "↘+cr.HP",
+   "free": -26
+  }
+ ],
+ "attacks": [
+  {
+   "id": "meaty",
+   "name": "Meaty cr.LK",
+   "short": "cr.LK",
+   "kind": "low",
+   "via": "meaty",
+   "first": -5,
+   "timing": "measured",
+   "timingWhy": "First input on frame -5 (measured: test_wakeup_probe.py).",
+   "after": {
+    "name": "↘+cr.HP",
+    "free": -26
+   }
+  },
+  {
+   "id": "shk",
+   "name": "Meaty s.HK",
+   "short": "s.HK",
+   "kind": "mid",
+   "via": "shk",
+   "first": -5,
+   "timing": "measured",
+   "timingWhy": "First input on frame -5 (measured: test_wakeup_probe.py).",
+   "after": {
+    "name": "↘+cr.HP",
+    "free": -26
+   }
+  },
+  {
+   "id": "slp",
+   "name": "Meaty s.LP",
+   "short": "s.LP",
+   "kind": "high",
+   "via": "slp",
+   "first": -1,
+   "timing": "measured",
+   "timingWhy": "First input on frame -1 (measured: test_wakeup_probe.py).",
+   "after": {
+    "name": "↘+cr.HP",
+    "free": -26
+   }
+  },
+  {
+   "id": "ioh",
+   "name": "Instant overhead: j.LK on the way up",
+   "short": "Inst. OH",
+   "kind": "ioh",
+   "via": "ioh",
+   "first": -5,
+   "timing": "measured",
+   "timingWhy": "First input on frame -5 (measured: test_wakeup_probe.py).",
+   "after": {
+    "name": "↘+cr.HP",
+    "free": -26
+   }
+  },
+  {
+   "id": "thr4",
+   "name": "Throw on frame 4, the first one",
+   "short": "Throw f4",
+   "kind": "thr4",
+   "via": "thr4",
+   "first": 4,
+   "timing": "measured",
+   "timingWhy": "First input on frame 4 (measured: test_wakeup_probe.py).",
+   "after": {
+    "name": "↘+cr.HP",
+    "free": -26
+   }
+  },
+  {
+   "id": "bait",
+   "name": "Wait and block",
+   "short": "Bait",
+   "kind": "bait",
+   "via": "bait",
+   "first": null,
+   "timing": "measured",
+   "timingWhy": "Nothing to time: he only has to be free and stand there.",
+   "after": {
+    "name": "↘+cr.HP",
+    "free": -26
+   }
+  },
+  {
+   "id": "psy",
+   "name": "Psylocke α assist alone",
+   "short": "Assist",
+   "kind": "psy",
+   "via": "psy",
+   "first": -26,
+   "timing": "measured",
+   "timingWhy": "First input on frame -26 (measured: test_wakeup_probe.py).",
+   "after": {
+    "name": "↘+cr.HP",
+    "free": -26
+   }
+  },
+  {
+   "id": "pass",
+   "name": "Berserker Slash through him",
+   "short": "BS",
+   "kind": "mid",
+   "via": "shk",
+   "first": null,
+   "timing": "unknown",
+   "timingWhy": "Berserker Slash: active 20 frames after the input; how fast it travels is the move code's table (e.g. berserk_spd), not the disc data, so the frame it must start on isn't known.",
+   "assumed": [
+    "it reaches him on frame 1 from the knockdown's range",
+    "on frame 1 it is judged as a meaty mid with its own hit boxes"
+   ],
+   "after": {
+    "name": "↘+cr.HP",
+    "free": -26
+   }
+  },
+  {
+   "id": "late",
+   "name": "Mistimed meaty: cr.LK pressed on frame 5",
+   "short": "Late f5",
+   "kind": "late",
+   "via": "late",
+   "first": 3,
+   "timing": "measured",
+   "timingWhy": "First input on frame 3 (measured: test_wakeup_probe.py).",
+   "after": {
+    "name": "↘+cr.HP",
+    "free": -26
+   },
+   "bad": true
+  },
+  {
+   "id": "thr1",
+   "name": "Throw on frame 1 (comes out as s.HP)",
+   "short": "Throw f1",
+   "kind": "thr1",
+   "via": "thr1",
+   "first": 1,
+   "timing": "measured",
+   "timingWhy": "First input on frame 1 (measured: test_wakeup_probe.py).",
+   "after": {
+    "name": "↘+cr.HP",
+    "free": -26
+   },
+   "bad": true
+  }
+ ],
+ "lacks": [
+  {
+   "id": "ovh",
+   "name": "Meaty overhead: none",
+   "why": "none of Bone Wolverine's ground normals is guarded overhead",
+   "kind": "ovh"
+  },
+  {
+   "id": "tjf",
+   "name": "Tri-jump j.LK, in front",
+   "why": "n/a after a sweep: Bone Wolverine is free on frame -26 after his ↘+cr.HP against Ryu (measured), and this setup's first input is on frame -40",
+   "kind": "tjf"
+  },
+  {
+   "id": "tjx",
+   "name": "Tri-jump j.HK, cross-up",
+   "why": "n/a after a sweep: Bone Wolverine is free on frame -26 after his ↘+cr.HP against Ryu (measured), and this setup's first input is on frame -40",
+   "kind": "tjx"
+  },
+  {
+   "id": "dashpsy",
+   "name": "Dash, assist, jump over",
+   "why": "a cross-up: the explorer only draws it for the 8-way air dashers, and which plain jumps cross up isn't in the data",
+   "kind": "dashpsy"
+  },
+  {
+   "id": "tje",
+   "name": "Empty tri-jump, cr.LK on landing",
+   "why": "n/a after a sweep: Bone Wolverine is free on frame -26 after his ↘+cr.HP against Ryu (measured), and this setup's first input is on frame -40",
+   "kind": "tje"
+  },
+  {
+   "id": "ji",
+   "name": "Jump-in j.HK",
+   "kind": "ji",
+   "why": "n/a: free on frame -26 after his ↘+cr.HP against Ryu (measured), and this setup's first input is on frame -47. After 4 pre-jump frames, Bone Wolverine's jump (jump_spd_tbl) comes down so that the j.HK's hit box (its bottom 48 dots above his feet) first reaches Ryu's standing top (94 dots) 45 frames into the air: the jump starts on frame -47. That a forward jump from the meaty spacing carries him there is assumed."
+  }
+ ],
+ "notCovered": [
+  "Drill Claw (↓ + HP + LK) as a dive"
+ ],
+ "tally": {
+  "M": 50,
+  "R": 12,
+  "N": 37,
+  "na": 76,
+  "unk": 11
+ },
+ "cells": [
+  {
+   "a": "meaty",
+   "d": "sg",
+   "tr": false,
+   "side": "M",
+   "short": "hit",
+   "title": "The low hits a standing guard",
+   "basis": "data",
+   "ev": {
+    "k": "hitR",
+    "at": 1,
+    "how": "lo",
+    "by": "att"
+   }
+  },
+  {
+   "a": "shk",
+   "d": "sg",
+   "tr": false,
+   "side": "N",
+   "short": "block",
+   "title": "Blocked standing: Bone Wolverine -16, out of reach",
+   "basis": "inferred",
+   "ev": {
+    "k": "blk",
+    "at": 1,
+    "from": 1,
+    "crouch": false,
+    "by": "att",
+    "why": "Ryu is ahead, but Bone Wolverine is about 217–255 units away: nothing of Ryu's reaches him before he is free, and a walk-up throw comes long after (measured with Magneto against Ryu)."
+   }
+  },
+  {
+   "a": "slp",
+   "d": "sg",
+   "tr": false,
+   "side": "N",
+   "short": "block",
+   "title": "Blocked standing: Bone Wolverine -7, out of reach",
+   "basis": "inferred",
+   "ev": {
+    "k": "blk",
+    "at": 1,
+    "from": 1,
+    "crouch": false,
+    "by": "att",
+    "why": "measured: ryu is free 1 frames first after the last contact (frame 1: ryu free on 22, bone_wolverine on 23)"
+   }
+  },
+  {
+   "a": "ioh",
+   "d": "sg",
+   "tr": false,
+   "side": "N",
+   "short": "block",
+   "title": "Blocked standing; Bone Wolverine lands with the turn",
+   "basis": "inferred",
+   "ev": {
+    "k": "blk",
+    "at": 1,
+    "from": 1,
+    "crouch": false,
+    "by": "att",
+    "why": "measured: ryu is free 9 frames first after the last contact (frame 1: ryu free on 22, bone_wolverine on 31)"
+   }
+  },
+  {
+   "a": "thr4",
+   "d": "sg",
+   "tr": false,
+   "side": "M",
+   "short": "thrown",
+   "title": "Thrown on frame 4",
+   "basis": "rule",
+   "ev": {
+    "k": "thrR",
+    "at": 4
+   }
+  },
+  {
+   "a": "bait",
+   "d": "sg",
+   "tr": false,
+   "side": "N",
+   "short": "—",
+   "title": "Nothing happens",
+   "basis": "rule",
+   "ev": {
+    "k": "none"
+   }
+  },
+  {
+   "a": "psy",
+   "d": "sg",
+   "tr": false,
+   "side": "N",
+   "short": "blocked",
+   "title": "Blocks the assist; Bone Wolverine dashes in low",
+   "basis": "measured",
+   "ev": {
+    "k": "blk",
+    "at": 2,
+    "from": 2,
+    "crouch": false,
+    "by": "psy",
+    "then": 31,
+    "why": "measured: bone_wolverine is free 21 frames first (frame 3), but can't use it: tried cr.LK, cr.LK (walked in), s.LP, s.LP (walked in), cr.LP, cr.LP (walked in), s.HP, s.HP (walked in), s.HK, s.HK (walked in), cr.HP, cr.HP (walked in) from frame 3, due by frame None: cr.LK (walked in): missed"
+   }
+  },
+  {
+   "a": "pass",
+   "d": "sg",
+   "tr": false,
+   "side": "N",
+   "short": "block",
+   "title": "Blocked standing: Bone Wolverine -19, out of reach",
+   "basis": "inferred",
+   "ev": {
+    "k": "blk",
+    "at": 1,
+    "from": 1,
+    "crouch": false,
+    "by": "att",
+    "why": "Ryu is ahead, but Bone Wolverine is about 217–255 units away: nothing of Ryu's reaches him before he is free, and a walk-up throw comes long after (measured with Magneto against Ryu)."
+   }
+  },
+  {
+   "a": "late",
+   "d": "sg",
+   "tr": false,
+   "side": "M",
+   "short": "hit",
+   "title": "The low hits a standing guard",
+   "basis": "data",
+   "ev": {
+    "k": "hitR",
+    "at": 9,
+    "how": "lo",
+    "by": "att"
+   }
+  },
+  {
+   "a": "thr1",
+   "d": "sg",
+   "tr": false,
+   "side": "N",
+   "short": "block",
+   "title": "No throw yet: s.HP is blocked",
+   "basis": "data",
+   "ev": {
+    "k": "blk",
+    "at": 7,
+    "from": 2,
+    "crouch": false,
+    "by": "att",
+    "why": "Ryu is ahead, but Bone Wolverine is about 217–255 units away: nothing of Ryu's reaches him before he is free, and a walk-up throw comes long after (measured with Magneto against Ryu)."
+   }
+  },
+  {
+   "a": "meaty",
+   "d": "cg",
+   "tr": false,
+   "side": "N",
+   "short": "block",
+   "title": "Blocked crouching: Bone Wolverine 0",
+   "basis": "data",
+   "ev": {
+    "k": "blk",
+    "at": 1,
+    "from": 1,
+    "crouch": true,
+    "by": "att",
+    "why": "measured: bone_wolverine is free 1 frames first after the last contact (frame 1: ryu free on 22, bone_wolverine on 21)"
+   }
+  },
+  {
+   "a": "shk",
+   "d": "cg",
+   "tr": false,
+   "side": "N",
+   "short": "block",
+   "title": "Blocked crouching: Bone Wolverine -16, out of reach",
+   "basis": "inferred",
+   "ev": {
+    "k": "blk",
+    "at": 1,
+    "from": 1,
+    "crouch": true,
+    "by": "att",
+    "why": "Ryu is ahead, but Bone Wolverine is about 217–255 units away: nothing of Ryu's reaches him before he is free, and a walk-up throw comes long after (measured with Magneto against Ryu)."
+   }
+  },
+  {
+   "a": "slp",
+   "d": "cg",
+   "tr": false,
+   "side": "N",
+   "short": "block",
+   "title": "Blocked crouching: Bone Wolverine -7, out of reach",
+   "basis": "inferred",
+   "ev": {
+    "k": "blk",
+    "at": 1,
+    "from": 1,
+    "crouch": true,
+    "by": "att",
+    "why": "measured: ryu is free 1 frames first after the last contact (frame 1: ryu free on 22, bone_wolverine on 23)"
+   }
+  },
+  {
+   "a": "ioh",
+   "d": "cg",
+   "tr": false,
+   "side": "M",
+   "short": "hit",
+   "title": "The overhead hits a crouching guard",
+   "basis": "inferred",
+   "ev": {
+    "k": "hitR",
+    "at": 1,
+    "how": "cr",
+    "by": "att",
+    "why": "measured: ryu is free 8 frames first after the last contact (frame 1: ryu free on 23, bone_wolverine on 31)"
+   }
+  },
+  {
+   "a": "thr4",
+   "d": "cg",
+   "tr": false,
+   "side": "M",
+   "short": "thrown",
+   "title": "Thrown on frame 4",
+   "basis": "rule",
+   "ev": {
+    "k": "thrR",
+    "at": 4
+   }
+  },
+  {
+   "a": "bait",
+   "d": "cg",
+   "tr": false,
+   "side": "N",
+   "short": "—",
+   "title": "Nothing happens",
+   "basis": "rule",
+   "ev": {
+    "k": "none"
+   }
+  },
+  {
+   "a": "psy",
+   "d": "cg",
+   "tr": false,
+   "side": "N",
+   "short": "block",
+   "title": "Blocks the assist",
+   "basis": "data",
+   "ev": {
+    "k": "blk",
+    "at": 2,
+    "from": 2,
+    "crouch": true,
+    "by": "psy",
+    "why": "Bone Wolverine is ahead, but Ryu is crouch-guarding: his lows are blocked and no overhead of his is fast enough (measured with Magneto against Ryu)."
+   }
+  },
+  {
+   "a": "pass",
+   "d": "cg",
+   "tr": false,
+   "side": "N",
+   "short": "block",
+   "title": "Blocked crouching: Bone Wolverine -19, out of reach",
+   "basis": "inferred",
+   "ev": {
+    "k": "blk",
+    "at": 1,
+    "from": 1,
+    "crouch": true,
+    "by": "att",
+    "why": "Ryu is ahead, but Bone Wolverine is about 217–255 units away: nothing of Ryu's reaches him before he is free, and a walk-up throw comes long after (measured with Magneto against Ryu)."
+   }
+  },
+  {
+   "a": "late",
+   "d": "cg",
+   "tr": false,
+   "side": "N",
+   "short": "block",
+   "title": "Blocked crouching: Bone Wolverine 0",
+   "basis": "data",
+   "ev": {
+    "k": "blk",
+    "at": 9,
+    "from": 5,
+    "crouch": true,
+    "by": "att",
+    "why": "measured: bone_wolverine is free 1 frames first after the last contact (frame 9: ryu free on 30, bone_wolverine on 29)"
+   }
+  },
+  {
+   "a": "thr1",
+   "d": "cg",
+   "tr": false,
+   "side": "N",
+   "short": "block",
+   "title": "No throw yet: s.HP is blocked",
+   "basis": "data",
+   "ev": {
+    "k": "blk",
+    "at": 7,
+    "from": 2,
+    "crouch": true,
+    "by": "att",
+    "why": "Ryu is ahead, but Bone Wolverine is about 217–255 units away: nothing of Ryu's reaches him before he is free, and a walk-up throw comes long after (measured with Magneto against Ryu)."
+   }
+  },
+  {
+   "a": "meaty",
+   "d": "xg",
+   "tr": false,
+   "side": "M",
+   "short": "hit",
+   "title": "Holding toward Bone Wolverine is no guard",
+   "basis": "data",
+   "ev": {
+    "k": "hitR",
+    "at": 1,
+    "how": "lo",
+    "by": "att"
+   }
+  },
+  {
+   "a": "shk",
+   "d": "xg",
+   "tr": false,
+   "side": "M",
+   "short": "hit",
+   "title": "Holding toward Bone Wolverine is no guard",
+   "basis": "data",
+   "ev": {
+    "k": "hitR",
+    "at": 1,
+    "how": "hi",
+    "by": "att"
+   }
+  },
+  {
+   "a": "slp",
+   "d": "xg",
+   "tr": false,
+   "side": "M",
+   "short": "hit",
+   "title": "Holding toward Bone Wolverine is no guard",
+   "basis": "data",
+   "ev": {
+    "k": "hitR",
+    "at": 1,
+    "how": "hi",
+    "by": "att"
+   }
+  },
+  {
+   "a": "ioh",
+   "d": "xg",
+   "tr": false,
+   "side": "M",
+   "short": "hit",
+   "title": "Holding toward Bone Wolverine is no guard",
+   "basis": "inferred",
+   "ev": {
+    "k": "hitR",
+    "at": 1,
+    "how": "hi",
+    "by": "att",
+    "why": "measured: ryu is free 8 frames first after the last contact (frame 1: ryu free on 23, bone_wolverine on 31)"
+   }
+  },
+  {
+   "a": "thr4",
+   "d": "xg",
+   "tr": false,
+   "side": "M",
+   "short": "thrown",
+   "title": "Thrown on frame 4",
+   "basis": "rule",
+   "ev": {
+    "k": "thrR",
+    "at": 4
+   }
+  },
+  {
+   "a": "bait",
+   "d": "xg",
+   "tr": false,
+   "side": "N",
+   "short": "—",
+   "title": "Nothing happens",
+   "basis": "rule",
+   "ev": {
+    "k": "none"
+   }
+  },
+  {
+   "a": "psy",
+   "d": "xg",
+   "tr": false,
+   "side": "M",
+   "short": "hit",
+   "title": "Holding toward the assist is no guard",
+   "basis": "rule",
+   "ev": {
+    "k": "hitR",
+    "at": 2,
+    "how": "hi",
+    "by": "psy"
+   }
+  },
+  {
+   "a": "pass",
+   "d": "xg",
+   "tr": false,
+   "side": "M",
+   "short": "hit",
+   "title": "Holding toward Bone Wolverine is no guard",
+   "basis": "inferred",
+   "ev": {
+    "k": "hitR",
+    "at": 1,
+    "how": "hi",
+    "by": "att"
+   }
+  },
+  {
+   "a": "late",
+   "d": "xg",
+   "tr": false,
+   "side": "M",
+   "short": "hit",
+   "title": "Holding toward Bone Wolverine is no guard",
+   "basis": "data",
+   "ev": {
+    "k": "hitR",
+    "at": 9,
+    "how": "lo",
+    "by": "att"
+   }
+  },
+  {
+   "a": "thr1",
+   "d": "xg",
+   "tr": false,
+   "side": "M",
+   "short": "hit",
+   "title": "No throw yet: s.HP hits",
+   "basis": "data",
+   "ev": {
+    "k": "hitR",
+    "at": 7,
+    "how": "hi",
+    "by": "att",
+    "why": "measured: ryu is free 1 frames first after the last contact (frame 7: ryu free on 52, bone_wolverine on 53)"
+   }
+  },
+  {
+   "a": "meaty",
+   "d": "ub",
+   "tr": false,
+   "side": "M",
+   "short": "hit",
+   "title": "Guards standing: the low hits",
+   "basis": "data",
+   "ev": {
+    "k": "hitR",
+    "at": 1,
+    "how": "lo",
+    "by": "att"
+   }
+  },
+  {
+   "a": "shk",
+   "d": "ub",
+   "tr": false,
+   "side": "N",
+   "short": "block",
+   "title": "Guards standing: blocks the s.HK, Bone Wolverine -16, out of reach",
+   "basis": "inferred",
+   "ev": {
+    "k": "blk",
+    "at": 1,
+    "from": -5,
+    "crouch": false,
+    "by": "att",
+    "why": "Ryu is ahead, but Bone Wolverine is about 217–255 units away: nothing of Ryu's reaches him before he is free, and a walk-up throw comes long after (measured with Magneto against Ryu)."
+   }
+  },
+  {
+   "a": "slp",
+   "d": "ub",
+   "tr": false,
+   "side": "N",
+   "short": "block",
+   "title": "Guards standing: blocks the s.LP, Bone Wolverine -7, out of reach",
+   "basis": "inferred",
+   "ev": {
+    "k": "blk",
+    "at": 1,
+    "from": -1,
+    "crouch": false,
+    "by": "att",
+    "why": "measured: ryu is free 1 frames first after the last contact (frame 1: ryu free on 22, bone_wolverine on 23)"
+   }
+  },
+  {
+   "a": "ioh",
+   "d": "ub",
+   "tr": false,
+   "side": "N",
+   "short": "block",
+   "title": "Guards standing: blocks the air attack",
+   "basis": "inferred",
+   "ev": {
+    "k": "blk",
+    "at": 1,
+    "from": 1,
+    "crouch": false,
+    "by": "att",
+    "why": "measured: ryu is free 9 frames first after the last contact (frame 1: ryu free on 22, bone_wolverine on 31)"
+   }
+  },
+  {
+   "a": "thr4",
+   "d": "ub",
+   "tr": false,
+   "side": "N",
+   "short": "block",
+   "title": "Jumps clear of the throw; air-guards the normal",
+   "basis": "data",
+   "ev": {
+    "k": "blk",
+    "at": 10,
+    "from": 4,
+    "crouch": false,
+    "by": "att",
+    "why": "Ryu is ahead, but Bone Wolverine is about 217–255 units away: nothing of Ryu's reaches him before he is free, and a walk-up throw comes long after (measured with Magneto against Ryu)."
+   }
+  },
+  {
+   "a": "bait",
+   "d": "ub",
+   "tr": false,
+   "side": "N",
+   "short": "—",
+   "title": "Ryu jumps out; neutral",
+   "basis": "data",
+   "ev": {
+    "k": "esc"
+   }
+  },
+  {
+   "a": "psy",
+   "d": "ub",
+   "tr": false,
+   "side": "N",
+   "short": "blocked",
+   "title": "Blocks the assist; Bone Wolverine dashes in low",
+   "basis": "measured",
+   "ev": {
+    "k": "blk",
+    "at": 2,
+    "from": 2,
+    "crouch": false,
+    "by": "psy",
+    "then": 31,
+    "why": "measured: bone_wolverine is free 21 frames first (frame 3), but can't use it: tried cr.LK, cr.LK (walked in), s.LP, s.LP (walked in), cr.LP, cr.LP (walked in), s.HP, s.HP (walked in), s.HK, s.HK (walked in), cr.HP, cr.HP (walked in) from frame 3, due by frame None: cr.LK (walked in): missed"
+   }
+  },
+  {
+   "a": "pass",
+   "d": "ub",
+   "tr": false,
+   "side": "N",
+   "short": "block",
+   "title": "Guards standing: blocks the Berserker Slash, Bone Wolverine -19, out of reach",
+   "basis": "inferred",
+   "ev": {
+    "k": "blk",
+    "at": 1,
+    "from": -18,
+    "crouch": false,
+    "by": "att",
+    "why": "Ryu is ahead, but Bone Wolverine is about 217–255 units away: nothing of Ryu's reaches him before he is free, and a walk-up throw comes long after (measured with Magneto against Ryu)."
+   }
+  },
+  {
+   "a": "late",
+   "d": "ub",
+   "tr": false,
+   "side": "N",
+   "short": "escapes",
+   "title": "The cr.LK passes under the jump",
+   "basis": "data",
+   "ev": {
+    "k": "esc"
+   }
+  },
+  {
+   "a": "thr1",
+   "d": "ub",
+   "tr": false,
+   "side": "N",
+   "short": "block",
+   "title": "The jump turns into a guard",
+   "basis": "data",
+   "ev": {
+    "k": "blk",
+    "at": 7,
+    "from": 2,
+    "crouch": false,
+    "by": "att",
+    "why": "Ryu is ahead, but Bone Wolverine is about 217–255 units away: nothing of Ryu's reaches him before he is free, and a walk-up throw comes long after (measured with Magneto against Ryu)."
+   }
+  },
+  {
+   "a": "meaty",
+   "d": "nj",
+   "tr": false,
+   "side": "N",
+   "short": "escapes",
+   "title": "The cr.LK passes under the jump",
+   "basis": "data",
+   "ev": {
+    "k": "esc"
+   }
+  },
+  {
+   "a": "shk",
+   "d": "nj",
+   "tr": false,
+   "side": "M",
+   "short": "hit",
+   "title": "The s.HK catches the jump start",
+   "basis": "data",
+   "ev": {
+    "k": "hitR",
+    "at": 1,
+    "how": "hi",
+    "by": "att"
+   }
+  },
+  {
+   "a": "slp",
+   "d": "nj",
+   "tr": false,
+   "side": "M",
+   "short": "hit",
+   "title": "The s.LP catches the jump start",
+   "basis": "data",
+   "ev": {
+    "k": "hitR",
+    "at": 1,
+    "how": "hi",
+    "by": "att"
+   }
+  },
+  {
+   "a": "ioh",
+   "d": "nj",
+   "tr": false,
+   "side": "M",
+   "short": "hit",
+   "title": "The air attack hits the jump start",
+   "basis": "inferred",
+   "ev": {
+    "k": "hitR",
+    "at": 1,
+    "how": "hi",
+    "by": "att",
+    "why": "measured: ryu is free 5 frames first after the last contact (frame 1: ryu free on 26, bone_wolverine on 31)"
+   }
+  },
+  {
+   "a": "thr4",
+   "d": "nj",
+   "tr": false,
+   "side": "M",
+   "short": "hit",
+   "title": "Jumps clear of the throw; the s.HP catches the jump",
+   "basis": "data",
+   "ev": {
+    "k": "hitR",
+    "at": 10,
+    "how": "air",
+    "by": "att"
+   }
+  },
+  {
+   "a": "bait",
+   "d": "nj",
+   "tr": false,
+   "side": "N",
+   "short": "—",
+   "title": "Ryu jumps out; neutral",
+   "basis": "data",
+   "ev": {
+    "k": "esc"
+   }
+  },
+  {
+   "a": "psy",
+   "d": "nj",
+   "tr": false,
+   "side": "M",
+   "short": "hit",
+   "title": "The blade hits the jump start",
+   "basis": "data",
+   "ev": {
+    "k": "hitR",
+    "at": 2,
+    "how": "hi",
+    "by": "psy"
+   }
+  },
+  {
+   "a": "pass",
+   "d": "nj",
+   "tr": false,
+   "side": "M",
+   "short": "hit",
+   "title": "The Berserker Slash catches the jump start",
+   "basis": "inferred",
+   "ev": {
+    "k": "hitR",
+    "at": 1,
+    "how": "hi",
+    "by": "att"
+   }
+  },
+  {
+   "a": "late",
+   "d": "nj",
+   "tr": false,
+   "side": "N",
+   "short": "escapes",
+   "title": "The cr.LK passes under the jump",
+   "basis": "data",
+   "ev": {
+    "k": "esc"
+   }
+  },
+  {
+   "a": "thr1",
+   "d": "nj",
+   "tr": false,
+   "side": "M",
+   "short": "hit",
+   "title": "s.HP catches the jump",
+   "basis": "data",
+   "ev": {
+    "k": "hitR",
+    "at": 7,
+    "how": "air",
+    "by": "att",
+    "why": "measured: ryu is free 7 frames first after the last contact (frame 7: ryu free on 46, bone_wolverine on 53)"
+   }
+  },
+  {
+   "a": "meaty",
+   "d": "fj",
+   "tr": false,
+   "side": "N",
+   "short": "escapes",
+   "title": "The cr.LK passes under the jump",
+   "basis": "data",
+   "ev": {
+    "k": "esc"
+   }
+  },
+  {
+   "a": "shk",
+   "d": "fj",
+   "tr": false,
+   "side": "M",
+   "short": "hit",
+   "title": "The s.HK catches the jump start",
+   "basis": "data",
+   "ev": {
+    "k": "hitR",
+    "at": 1,
+    "how": "hi",
+    "by": "att"
+   }
+  },
+  {
+   "a": "slp",
+   "d": "fj",
+   "tr": false,
+   "side": "M",
+   "short": "hit",
+   "title": "The s.LP catches the jump start",
+   "basis": "data",
+   "ev": {
+    "k": "hitR",
+    "at": 1,
+    "how": "hi",
+    "by": "att"
+   }
+  },
+  {
+   "a": "ioh",
+   "d": "fj",
+   "tr": false,
+   "side": "M",
+   "short": "hit",
+   "title": "The air attack hits the jump start",
+   "basis": "inferred",
+   "ev": {
+    "k": "hitR",
+    "at": 1,
+    "how": "hi",
+    "by": "att",
+    "why": "measured: ryu is free 5 frames first after the last contact (frame 1: ryu free on 26, bone_wolverine on 31)"
+   }
+  },
+  {
+   "a": "thr4",
+   "d": "fj",
+   "tr": false,
+   "side": "M",
+   "short": "hit",
+   "title": "Jumps clear of the throw; the s.HP catches the jump",
+   "basis": "data",
+   "ev": {
+    "k": "hitR",
+    "at": 10,
+    "how": "air",
+    "by": "att"
+   }
+  },
+  {
+   "a": "bait",
+   "d": "fj",
+   "tr": false,
+   "side": "N",
+   "short": "—",
+   "title": "Ryu jumps in on Bone Wolverine",
+   "basis": "data",
+   "ev": {
+    "k": "esc"
+   }
+  },
+  {
+   "a": "psy",
+   "d": "fj",
+   "tr": false,
+   "side": "M",
+   "short": "hit",
+   "title": "The blade hits the jump start",
+   "basis": "data",
+   "ev": {
+    "k": "hitR",
+    "at": 2,
+    "how": "hi",
+    "by": "psy"
+   }
+  },
+  {
+   "a": "pass",
+   "d": "fj",
+   "tr": false,
+   "side": "M",
+   "short": "hit",
+   "title": "The Berserker Slash catches the jump start",
+   "basis": "inferred",
+   "ev": {
+    "k": "hitR",
+    "at": 1,
+    "how": "hi",
+    "by": "att"
+   }
+  },
+  {
+   "a": "late",
+   "d": "fj",
+   "tr": false,
+   "side": "N",
+   "short": "escapes",
+   "title": "The cr.LK passes under the jump",
+   "basis": "data",
+   "ev": {
+    "k": "esc"
+   }
+  },
+  {
+   "a": "thr1",
+   "d": "fj",
+   "tr": false,
+   "side": "M",
+   "short": "hit",
+   "title": "s.HP catches the jump",
+   "basis": "data",
+   "ev": {
+    "k": "hitR",
+    "at": 7,
+    "how": "air",
+    "by": "att",
+    "why": "measured: ryu is free 7 frames first after the last contact (frame 7: ryu free on 46, bone_wolverine on 53)"
+   }
+  },
+  {
+   "a": "meaty",
+   "d": "tech",
+   "tr": false,
+   "side": "M",
+   "short": "hit",
+   "title": "Holding → is no guard",
+   "basis": "rule",
+   "ev": {
+    "k": "hitR",
+    "at": 1,
+    "how": "lo",
+    "by": "att"
+   }
+  },
+  {
+   "a": "shk",
+   "d": "tech",
+   "tr": false,
+   "side": "M",
+   "short": "hit",
+   "title": "Holding → is no guard",
+   "basis": "rule",
+   "ev": {
+    "k": "hitR",
+    "at": 1,
+    "how": "hi",
+    "by": "att"
+   }
+  },
+  {
+   "a": "slp",
+   "d": "tech",
+   "tr": false,
+   "side": "M",
+   "short": "hit",
+   "title": "Holding → is no guard",
+   "basis": "rule",
+   "ev": {
+    "k": "hitR",
+    "at": 1,
+    "how": "hi",
+    "by": "att"
+   }
+  },
+  {
+   "a": "ioh",
+   "d": "tech",
+   "tr": false,
+   "side": "M",
+   "short": "hit",
+   "title": "Holding → is no guard",
+   "basis": "inferred",
+   "ev": {
+    "k": "hitR",
+    "at": 1,
+    "how": "hi",
+    "by": "att",
+    "why": "measured: ryu is free 8 frames first after the last contact (frame 1: ryu free on 23, bone_wolverine on 31)"
+   }
+  },
+  {
+   "a": "thr4",
+   "d": "tech",
+   "tr": false,
+   "side": "N",
+   "short": "tech",
+   "title": "Throw broken: both knocked apart",
+   "basis": "rule",
+   "ev": {
+    "k": "tech",
+    "at": 27,
+    "grab": 4,
+    "why": "measured: bone_wolverine is free 9 frames first after the last contact (frame 4: ryu free on 26, bone_wolverine on 17)"
+   }
+  },
+  {
+   "a": "bait",
+   "d": "tech",
+   "tr": false,
+   "side": "N",
+   "short": "block",
+   "title": "→+s.HP blocked: Ryu -13, out of reach",
+   "basis": "inferred",
+   "ev": {
+    "k": "none"
+   }
+  },
+  {
+   "a": "psy",
+   "d": "tech",
+   "tr": false,
+   "side": "M",
+   "short": "hit",
+   "title": "Holding → is no guard",
+   "basis": "rule",
+   "ev": {
+    "k": "hitR",
+    "at": 2,
+    "how": "hi",
+    "by": "psy"
+   }
+  },
+  {
+   "a": "pass",
+   "d": "tech",
+   "tr": false,
+   "side": "M",
+   "short": "hit",
+   "title": "Holding → is no guard",
+   "basis": "inferred",
+   "ev": {
+    "k": "hitR",
+    "at": 1,
+    "how": "hi",
+    "by": "att"
+   }
+  },
+  {
+   "a": "late",
+   "d": "tech",
+   "tr": false,
+   "side": "R",
+   "short": "throws",
+   "title": "Bone Wolverine stands inside Ryu's throw reach: thrown on frame 5",
+   "basis": "data",
+   "ev": {
+    "k": "thrM",
+    "at": 5
+   }
+  },
+  {
+   "a": "thr1",
+   "d": "tech",
+   "tr": false,
+   "side": "R",
+   "short": "throws",
+   "title": "Ryu's throw beats the s.HP",
+   "basis": "data",
+   "ev": {
+    "k": "thrM",
+    "at": 5
+   }
+  },
+  {
+   "a": "meaty",
+   "d": "pb",
+   "tr": false,
+   "side": "N",
+   "short": "push",
+   "title": "Blocks, then push-blocks Bone Wolverine away",
+   "basis": "data",
+   "ev": {
+    "k": "blk",
+    "at": 1,
+    "from": 1,
+    "crouch": true,
+    "by": "att",
+    "pb": true,
+    "why": "Bone Wolverine is ahead, but nothing he has reaches Ryu in time (measured with Magneto against Ryu)."
+   }
+  },
+  {
+   "a": "shk",
+   "d": "pb",
+   "tr": false,
+   "side": "N",
+   "short": "push",
+   "title": "Blocks, then push-blocks Bone Wolverine away",
+   "basis": "data",
+   "ev": {
+    "k": "blk",
+    "at": 1,
+    "from": 1,
+    "crouch": true,
+    "by": "att",
+    "pb": true,
+    "why": "Ryu is ahead, but Bone Wolverine is about 217–255 units away: nothing of Ryu's reaches him before he is free, and a walk-up throw comes long after (measured with Magneto against Ryu)."
+   }
+  },
+  {
+   "a": "slp",
+   "d": "pb",
+   "tr": false,
+   "side": "N",
+   "short": "push",
+   "title": "Blocks, then push-blocks Bone Wolverine away",
+   "basis": "data",
+   "ev": {
+    "k": "blk",
+    "at": 1,
+    "from": 1,
+    "crouch": true,
+    "by": "att",
+    "pb": true,
+    "why": "measured: bone_wolverine is free 17 frames first after the last contact (frame 1: ryu free on 40, bone_wolverine on 23)"
+   }
+  },
+  {
+   "a": "ioh",
+   "d": "pb",
+   "tr": false,
+   "side": "M",
+   "short": "hit",
+   "title": "The overhead hits the crouch",
+   "basis": "inferred",
+   "ev": {
+    "k": "hitR",
+    "at": 1,
+    "how": "cr",
+    "by": "att",
+    "why": "measured: ryu is free 8 frames first after the last contact (frame 1: ryu free on 23, bone_wolverine on 31)"
+   }
+  },
+  {
+   "a": "thr4",
+   "d": "pb",
+   "tr": false,
+   "side": "N",
+   "short": "tech",
+   "title": "Thrown, but the mash breaks it",
+   "basis": "data",
+   "ev": {
+    "k": "tech",
+    "at": 27,
+    "grab": 4,
+    "why": "measured: bone_wolverine is free 9 frames first after the last contact (frame 4: ryu free on 26, bone_wolverine on 17)"
+   }
+  },
+  {
+   "a": "bait",
+   "d": "pb",
+   "tr": false,
+   "side": "N",
+   "short": "block",
+   "title": "Bone Wolverine blocks the cr.HP, pushed out of reach",
+   "basis": "inferred",
+   "ev": {
+    "k": "none",
+    "why": "Bone Wolverine is ahead, but the push leaves him about 285 units away: nothing of his reaches (measured with Magneto against Ryu)."
+   }
+  },
+  {
+   "a": "psy",
+   "d": "pb",
+   "tr": false,
+   "side": "N",
+   "short": "push",
+   "title": "Blocks; the push block moves Psylocke",
+   "basis": "data",
+   "ev": {
+    "k": "blk",
+    "at": 2,
+    "from": 2,
+    "crouch": true,
+    "by": "psy",
+    "pb": true,
+    "why": "Bone Wolverine is ahead, but Ryu is crouch-guarding: his lows are blocked and no overhead of his is fast enough (measured with Magneto against Ryu)."
+   }
+  },
+  {
+   "a": "pass",
+   "d": "pb",
+   "tr": false,
+   "side": "N",
+   "short": "push",
+   "title": "Blocks, then push-blocks Bone Wolverine away",
+   "basis": "inferred",
+   "ev": {
+    "k": "blk",
+    "at": 1,
+    "from": 1,
+    "crouch": true,
+    "by": "att",
+    "pb": true,
+    "why": "Ryu is ahead, but Bone Wolverine is about 217–255 units away: nothing of Ryu's reaches him before he is free, and a walk-up throw comes long after (measured with Magneto against Ryu)."
+   }
+  },
+  {
+   "a": "late",
+   "d": "pb",
+   "tr": false,
+   "side": "M",
+   "short": "hit",
+   "title": "The cr.LK hits the cr.HP's start-up",
+   "basis": "data",
+   "ev": {
+    "k": "hitR",
+    "at": 9,
+    "how": "cr",
+    "by": "att"
+   }
+  },
+  {
+   "a": "thr1",
+   "d": "pb",
+   "tr": false,
+   "side": "M",
+   "short": "hit",
+   "title": "The s.HP hits the cr.HP's start-up",
+   "basis": "inferred",
+   "ev": {
+    "k": "hitR",
+    "at": 7,
+    "how": "cr",
+    "by": "att",
+    "why": "measured: ryu is free 1 frames first after the last contact (frame 7: ryu free on 52, bone_wolverine on 53)"
+   }
+  },
+  {
+   "a": "meaty",
+   "d": "srk",
+   "tr": false,
+   "side": "M",
+   "short": "hit",
+   "title": "No reversal: the low hits",
+   "basis": "data",
+   "ev": {
+    "k": "hitR",
+    "at": 1,
+    "how": "cr",
+    "by": "att"
+   }
+  },
+  {
+   "a": "shk",
+   "d": "srk",
+   "tr": false,
+   "side": "M",
+   "short": "hit",
+   "title": "No reversal: the s.HK hits",
+   "basis": "data",
+   "ev": {
+    "k": "hitR",
+    "at": 1,
+    "how": "cr",
+    "by": "att"
+   }
+  },
+  {
+   "a": "slp",
+   "d": "srk",
+   "tr": false,
+   "side": "M",
+   "short": "hit",
+   "title": "No reversal: the s.LP hits",
+   "basis": "data",
+   "ev": {
+    "k": "hitR",
+    "at": 1,
+    "how": "cr",
+    "by": "att"
+   }
+  },
+  {
+   "a": "ioh",
+   "d": "srk",
+   "tr": false,
+   "side": "M",
+   "short": "hit",
+   "title": "No reversal: the jump-in hits",
+   "basis": "inferred",
+   "ev": {
+    "k": "hitR",
+    "at": 1,
+    "how": "cr",
+    "by": "att",
+    "why": "measured: ryu is free 8 frames first after the last contact (frame 1: ryu free on 23, bone_wolverine on 31)"
+   }
+  },
+  {
+   "a": "thr4",
+   "d": "srk",
+   "tr": false,
+   "side": "M",
+   "short": "thrown",
+   "title": "No reversal: thrown on frame 4",
+   "basis": "rule",
+   "ev": {
+    "k": "thrR",
+    "at": 4
+   }
+  },
+  {
+   "a": "bait",
+   "d": "srk",
+   "tr": false,
+   "side": "N",
+   "short": "—",
+   "title": "Nothing happens",
+   "basis": "rule",
+   "ev": {
+    "k": "none"
+   }
+  },
+  {
+   "a": "psy",
+   "d": "srk",
+   "tr": false,
+   "side": "M",
+   "short": "hit",
+   "title": "No reversal: the blade hits",
+   "basis": "data",
+   "ev": {
+    "k": "hitR",
+    "at": 2,
+    "how": "cr",
+    "by": "psy"
+   }
+  },
+  {
+   "a": "pass",
+   "d": "srk",
+   "tr": false,
+   "side": "M",
+   "short": "hit",
+   "title": "No reversal: the Berserker Slash hits",
+   "basis": "inferred",
+   "ev": {
+    "k": "hitR",
+    "at": 1,
+    "how": "cr",
+    "by": "att"
+   }
+  },
+  {
+   "a": "late",
+   "d": "srk",
+   "tr": false,
+   "side": "M",
+   "short": "hit",
+   "title": "No reversal: the low hits",
+   "basis": "data",
+   "ev": {
+    "k": "hitR",
+    "at": 9,
+    "how": "cr",
+    "by": "att"
+   }
+  },
+  {
+   "a": "thr1",
+   "d": "srk",
+   "tr": false,
+   "side": "M",
+   "short": "hit",
+   "title": "No reversal: the s.HP hits",
+   "basis": "data",
+   "ev": {
+    "k": "hitR",
+    "at": 7,
+    "how": "cr",
+    "by": "att",
+    "why": "measured: ryu is free 1 frames first after the last contact (frame 7: ryu free on 52, bone_wolverine on 53)"
+   }
+  },
+  {
+   "a": "meaty",
+   "d": "mash",
+   "tr": false,
+   "side": "M",
+   "short": "hit",
+   "title": "The attack is active first",
+   "basis": "data",
+   "ev": {
+    "k": "hitR",
+    "at": 1,
+    "how": "cr",
+    "by": "att"
+   }
+  },
+  {
+   "a": "shk",
+   "d": "mash",
+   "tr": false,
+   "side": "M",
+   "short": "hit",
+   "title": "The attack is active first",
+   "basis": "data",
+   "ev": {
+    "k": "hitR",
+    "at": 1,
+    "how": "cr",
+    "by": "att"
+   }
+  },
+  {
+   "a": "slp",
+   "d": "mash",
+   "tr": false,
+   "side": "M",
+   "short": "hit",
+   "title": "The attack is active first",
+   "basis": "data",
+   "ev": {
+    "k": "hitR",
+    "at": 1,
+    "how": "cr",
+    "by": "att"
+   }
+  },
+  {
+   "a": "ioh",
+   "d": "mash",
+   "tr": false,
+   "side": "M",
+   "short": "hit",
+   "title": "The jump-in is active first",
+   "basis": "inferred",
+   "ev": {
+    "k": "hitR",
+    "at": 1,
+    "how": "cr",
+    "by": "att",
+    "why": "measured: ryu is free 8 frames first after the last contact (frame 1: ryu free on 23, bone_wolverine on 31)"
+   }
+  },
+  {
+   "a": "thr4",
+   "d": "mash",
+   "tr": false,
+   "side": "M",
+   "short": "thrown",
+   "title": "Thrown as the jab comes out",
+   "basis": "data",
+   "ev": {
+    "k": "thrR",
+    "at": 4
+   }
+  },
+  {
+   "a": "bait",
+   "d": "mash",
+   "tr": false,
+   "side": "M",
+   "short": "punished",
+   "title": "The jabs are blocked; Bone Wolverine punishes the crouching jabber",
+   "basis": "inferred",
+   "ev": {
+    "k": "punish",
+    "at": 30,
+    "blocked": 5,
+    "why": "measured: bone_wolverine is free first and punishes: s.HP (walked in) hits on frame 65 for 15"
+   }
+  },
+  {
+   "a": "psy",
+   "d": "mash",
+   "tr": false,
+   "side": "M",
+   "short": "hit",
+   "title": "The blade is active first",
+   "basis": "data",
+   "ev": {
+    "k": "hitR",
+    "at": 2,
+    "how": "cr",
+    "by": "psy"
+   }
+  },
+  {
+   "a": "pass",
+   "d": "mash",
+   "tr": false,
+   "side": "M",
+   "short": "hit",
+   "title": "The attack is active first",
+   "basis": "inferred",
+   "ev": {
+    "k": "hitR",
+    "at": 1,
+    "how": "cr",
+    "by": "att"
+   }
+  },
+  {
+   "a": "late",
+   "d": "mash",
+   "tr": false,
+   "side": "R",
+   "short": "jab",
+   "title": "The jab hits first",
+   "basis": "data",
+   "ev": {
+    "k": "hitM",
+    "at": 5,
+    "by": "jab"
+   }
+  },
+  {
+   "a": "thr1",
+   "d": "mash",
+   "tr": false,
+   "side": "R",
+   "short": "jab",
+   "title": "The jab hits first",
+   "basis": "data",
+   "ev": {
+    "k": "hitM",
+    "at": 5,
+    "by": "jab"
+   }
+  },
+  {
+   "a": "meaty",
+   "d": "roll",
+   "tr": false,
+   "side": "N",
+   "short": "n/a",
+   "title": "After a sweep he rolls as he lands: no setup is ready",
+   "basis": "data",
+   "ev": {
+    "k": "none"
+   }
+  },
+  {
+   "a": "shk",
+   "d": "roll",
+   "tr": false,
+   "side": "N",
+   "short": "n/a",
+   "title": "After a sweep he rolls as he lands: no setup is ready",
+   "basis": "data",
+   "ev": {
+    "k": "none"
+   }
+  },
+  {
+   "a": "slp",
+   "d": "roll",
+   "tr": false,
+   "side": "N",
+   "short": "n/a",
+   "title": "After a sweep he rolls as he lands: no setup is ready",
+   "basis": "data",
+   "ev": {
+    "k": "none"
+   }
+  },
+  {
+   "a": "ioh",
+   "d": "roll",
+   "tr": false,
+   "side": "N",
+   "short": "n/a",
+   "title": "After a sweep he rolls as he lands: no setup is ready",
+   "basis": "inferred",
+   "ev": {
+    "k": "none"
+   }
+  },
+  {
+   "a": "thr4",
+   "d": "roll",
+   "tr": false,
+   "side": "N",
+   "short": "n/a",
+   "title": "After a sweep he rolls as he lands: no setup is ready",
+   "basis": "data",
+   "ev": {
+    "k": "none"
+   }
+  },
+  {
+   "a": "bait",
+   "d": "roll",
+   "tr": false,
+   "side": "N",
+   "short": "n/a",
+   "title": "After a sweep he rolls as he lands: no setup is ready",
+   "basis": "data",
+   "ev": {
+    "k": "none"
+   }
+  },
+  {
+   "a": "psy",
+   "d": "roll",
+   "tr": false,
+   "side": "N",
+   "short": "n/a",
+   "title": "After a sweep he rolls as he lands: no setup is ready",
+   "basis": "data",
+   "ev": {
+    "k": "none"
+   }
+  },
+  {
+   "a": "pass",
+   "d": "roll",
+   "tr": false,
+   "side": "N",
+   "short": "n/a",
+   "title": "After a sweep he rolls as he lands: no setup is ready",
+   "basis": "inferred",
+   "ev": {
+    "k": "none"
+   }
+  },
+  {
+   "a": "late",
+   "d": "roll",
+   "tr": false,
+   "side": "N",
+   "short": "n/a",
+   "title": "After a sweep he rolls as he lands: no setup is ready",
+   "basis": "data",
+   "ev": {
+    "k": "none"
+   }
+  },
+  {
+   "a": "thr1",
+   "d": "roll",
+   "tr": false,
+   "side": "N",
+   "short": "n/a",
+   "title": "After a sweep he rolls as he lands: no setup is ready",
+   "basis": "data",
+   "ev": {
+    "k": "none"
+   }
+  },
+  {
+   "a": "meaty",
+   "d": "srk",
+   "tr": true,
+   "side": "R",
+   "short": "reversal",
+   "title": "Shoryuken (L) goes through and hits",
+   "basis": "data",
+   "ev": {
+    "k": "hitM",
+    "at": 4,
+    "by": "rev"
+   }
+  },
+  {
+   "a": "shk",
+   "d": "srk",
+   "tr": true,
+   "side": "R",
+   "short": "reversal",
+   "title": "Shoryuken (L) goes through and hits",
+   "basis": "data",
+   "ev": {
+    "k": "hitM",
+    "at": 4,
+    "by": "rev"
+   }
+  },
+  {
+   "a": "slp",
+   "d": "srk",
+   "tr": true,
+   "side": "R",
+   "short": "reversal",
+   "title": "Shoryuken (L) goes through and hits",
+   "basis": "data",
+   "ev": {
+    "k": "hitM",
+    "at": 4,
+    "by": "rev"
+   }
+  },
+  {
+   "a": "ioh",
+   "d": "srk",
+   "tr": true,
+   "side": "R",
+   "short": "reversal",
+   "title": "Shoryuken (L) goes through and hits",
+   "basis": "inferred",
+   "ev": {
+    "k": "hitM",
+    "at": 4,
+    "by": "rev",
+    "air": true
+   }
+  },
+  {
+   "a": "thr4",
+   "d": "srk",
+   "tr": true,
+   "side": "R",
+   "short": "reversal",
+   "title": "Shoryuken (L) can't be thrown",
+   "basis": "data",
+   "ev": {
+    "k": "hitM",
+    "at": 4,
+    "by": "rev"
+   }
+  },
+  {
+   "a": "bait",
+   "d": "srk",
+   "tr": true,
+   "side": "M",
+   "short": "punished",
+   "title": "Blocked: Ryu -18",
+   "basis": "inferred",
+   "ev": {
+    "k": "punish",
+    "at": 36,
+    "blocked": 4,
+    "why": "measured: bone_wolverine is free first and punishes: cr.LP hits on frame 53 for 4"
+   }
+  },
+  {
+   "a": "psy",
+   "d": "srk",
+   "tr": true,
+   "side": "R",
+   "short": "trade",
+   "title": "Hits Psylocke; Bone Wolverine answers from afar",
+   "basis": "inferred",
+   "ev": {
+    "k": "hitPsy",
+    "at": 4,
+    "then": 36,
+    "why": "A trade in Ryu's favour: Psylocke loses far more than Ryu (measured with Magneto against Ryu: 23 against 4)."
+   }
+  },
+  {
+   "a": "pass",
+   "d": "srk",
+   "tr": true,
+   "side": "R",
+   "short": "reversal",
+   "title": "Shoryuken (L) goes through and hits",
+   "basis": "inferred",
+   "ev": {
+    "k": "hitM",
+    "at": 4,
+    "by": "rev"
+   }
+  },
+  {
+   "a": "late",
+   "d": "srk",
+   "tr": true,
+   "side": "R",
+   "short": "reversal",
+   "title": "Shoryuken (L) goes through and hits",
+   "basis": "data",
+   "ev": {
+    "k": "hitM",
+    "at": 4,
+    "by": "rev"
+   }
+  },
+  {
+   "a": "thr1",
+   "d": "srk",
+   "tr": true,
+   "side": "R",
+   "short": "reversal",
+   "title": "Shoryuken (L) goes through and hits",
+   "basis": "data",
+   "ev": {
+    "k": "hitM",
+    "at": 4,
+    "by": "rev"
+   }
+  }
+ ],
+ "byDefender": {
+  "ryu": {
+   "M": 50,
+   "R": 12,
+   "N": 37,
+   "na": 76,
+   "unk": 11,
+   "columns": [
+    "meaty",
+    "shk",
+    "slp",
+    "ioh",
+    "thr4",
+    "bait",
+    "psy",
+    "pass",
+    "late",
+    "thr1"
+   ]
+  },
+  "zangief": {
+   "M": 60,
+   "R": 7,
+   "N": 32,
+   "na": 76,
+   "unk": 11,
+   "columns": [
+    "meaty",
+    "shk",
+    "slp",
+    "ioh",
+    "thr4",
+    "bait",
+    "psy",
+    "pass",
+    "late",
+    "thr1"
+   ]
+  },
+  "guile": {
+   "M": 50,
+   "R": 10,
+   "N": 39,
+   "na": 76,
+   "unk": 11,
+   "columns": [
+    "meaty",
+    "shk",
+    "slp",
+    "ioh",
+    "thr4",
+    "bait",
+    "psy",
+    "pass",
+    "late",
+    "thr1"
+   ]
+  },
+  "morrigan": {
+   "M": 51,
+   "R": 4,
+   "N": 33,
+   "na": 86,
+   "unk": 11,
+   "columns": [
+    "meaty",
+    "shk",
+    "slp",
+    "thr4",
+    "bait",
+    "psy",
+    "pass",
+    "late",
+    "thr1"
+   ]
+  },
+  "anakaris": {
+   "M": 61,
+   "R": 3,
+   "N": 35,
+   "na": 76,
+   "unk": 11,
+   "columns": [
+    "meaty",
+    "shk",
+    "slp",
+    "ioh",
+    "thr4",
+    "bait",
+    "psy",
+    "pass",
+    "late",
+    "thr1"
+   ]
+  },
+  "strider": {
+   "M": 51,
+   "R": 4,
+   "N": 33,
+   "na": 86,
+   "unk": 11,
+   "columns": [
+    "meaty",
+    "shk",
+    "slp",
+    "thr4",
+    "bait",
+    "psy",
+    "pass",
+    "late",
+    "thr1"
+   ]
+  },
+  "cyclops": {
+   "M": 50,
+   "R": 11,
+   "N": 38,
+   "na": 76,
+   "unk": 11,
+   "columns": [
+    "meaty",
+    "shk",
+    "slp",
+    "ioh",
+    "thr4",
+    "bait",
+    "psy",
+    "pass",
+    "late",
+    "thr1"
+   ]
+  },
+  "wolverine": {
+   "M": 51,
+   "R": 4,
+   "N": 33,
+   "na": 86,
+   "unk": 11,
+   "columns": [
+    "meaty",
+    "shk",
+    "slp",
+    "thr4",
+    "bait",
+    "psy",
+    "pass",
+    "late",
+    "thr1"
+   ]
+  },
+  "psylocke": {
+   "M": 52,
+   "R": 10,
+   "N": 37,
+   "na": 76,
+   "unk": 11,
+   "columns": [
+    "meaty",
+    "shk",
+    "slp",
+    "ioh",
+    "thr4",
+    "bait",
+    "psy",
+    "pass",
+    "late",
+    "thr1"
+   ]
+  },
+  "iceman": {
+   "M": 57,
+   "R": 4,
+   "N": 38,
+   "na": 76,
+   "unk": 11,
+   "columns": [
+    "meaty",
+    "shk",
+    "slp",
+    "ioh",
+    "thr4",
+    "bait",
+    "psy",
+    "pass",
+    "late",
+    "thr1"
+   ]
+  },
+  "rogue": {
+   "M": 58,
+   "R": 6,
+   "N": 35,
+   "na": 76,
+   "unk": 11,
+   "columns": [
+    "meaty",
+    "shk",
+    "slp",
+    "ioh",
+    "thr4",
+    "bait",
+    "psy",
+    "pass",
+    "late",
+    "thr1"
+   ]
+  },
+  "captain_america": {
+   "M": 60,
+   "R": 4,
+   "N": 35,
+   "na": 76,
+   "unk": 11,
+   "columns": [
+    "meaty",
+    "shk",
+    "slp",
+    "ioh",
+    "thr4",
+    "bait",
+    "psy",
+    "pass",
+    "late",
+    "thr1"
+   ]
+  },
+  "spider_man": {
+   "M": 47,
+   "R": 9,
+   "N": 32,
+   "na": 86,
+   "unk": 11,
+   "columns": [
+    "meaty",
+    "shk",
+    "slp",
+    "thr4",
+    "bait",
+    "psy",
+    "pass",
+    "late",
+    "thr1"
+   ]
+  },
+  "hulk": {
+   "M": 14,
+   "R": 21,
+   "N": 64,
+   "na": 76,
+   "unk": 11,
+   "columns": [
+    "meaty",
+    "shk",
+    "slp",
+    "ioh",
+    "thr4",
+    "bait",
+    "psy",
+    "pass",
+    "late",
+    "thr1"
+   ]
+  },
+  "venom": {
+   "M": 59,
+   "R": 5,
+   "N": 35,
+   "na": 76,
+   "unk": 11,
+   "columns": [
+    "meaty",
+    "shk",
+    "slp",
+    "ioh",
+    "thr4",
+    "bait",
+    "psy",
+    "pass",
+    "late",
+    "thr1"
+   ]
+  },
+  "doom": {
+   "M": 60,
+   "R": 4,
+   "N": 35,
+   "na": 76,
+   "unk": 11,
+   "columns": [
+    "meaty",
+    "shk",
+    "slp",
+    "ioh",
+    "thr4",
+    "bait",
+    "psy",
+    "pass",
+    "late",
+    "thr1"
+   ]
+  },
+  "tron": {
+   "M": 60,
+   "R": 4,
+   "N": 35,
+   "na": 76,
+   "unk": 11,
+   "columns": [
+    "meaty",
+    "shk",
+    "slp",
+    "ioh",
+    "thr4",
+    "bait",
+    "psy",
+    "pass",
+    "late",
+    "thr1"
+   ]
+  },
+  "jill": {
+   "M": 58,
+   "R": 5,
+   "N": 36,
+   "na": 76,
+   "unk": 11,
+   "columns": [
+    "meaty",
+    "shk",
+    "slp",
+    "ioh",
+    "thr4",
+    "bait",
+    "psy",
+    "pass",
+    "late",
+    "thr1"
+   ]
+  },
+  "hayato": {
+   "M": 60,
+   "R": 2,
+   "N": 37,
+   "na": 76,
+   "unk": 11,
+   "columns": [
+    "meaty",
+    "shk",
+    "slp",
+    "ioh",
+    "thr4",
+    "bait",
+    "psy",
+    "pass",
+    "late",
+    "thr1"
+   ]
+  },
+  "ruby_heart": {
+   "M": 60,
+   "R": 4,
+   "N": 35,
+   "na": 76,
+   "unk": 11,
+   "columns": [
+    "meaty",
+    "shk",
+    "slp",
+    "ioh",
+    "thr4",
+    "bait",
+    "psy",
+    "pass",
+    "late",
+    "thr1"
+   ]
+  },
+  "sonson": {
+   "M": 51,
+   "R": 4,
+   "N": 33,
+   "na": 86,
+   "unk": 11,
+   "columns": [
+    "meaty",
+    "shk",
+    "slp",
+    "thr4",
+    "bait",
+    "psy",
+    "pass",
+    "late",
+    "thr1"
+   ]
+  },
+  "amingo": {
+   "M": 59,
+   "R": 4,
+   "N": 36,
+   "na": 76,
+   "unk": 11,
+   "columns": [
+    "meaty",
+    "shk",
+    "slp",
+    "ioh",
+    "thr4",
+    "bait",
+    "psy",
+    "pass",
+    "late",
+    "thr1"
+   ]
+  },
+  "marrow": {
+   "M": 57,
+   "R": 6,
+   "N": 36,
+   "na": 76,
+   "unk": 11,
+   "columns": [
+    "meaty",
+    "shk",
+    "slp",
+    "ioh",
+    "thr4",
+    "bait",
+    "psy",
+    "pass",
+    "late",
+    "thr1"
+   ]
+  },
+  "cable": {
+   "M": 50,
+   "R": 13,
+   "N": 36,
+   "na": 76,
+   "unk": 11,
+   "columns": [
+    "meaty",
+    "shk",
+    "slp",
+    "ioh",
+    "thr4",
+    "bait",
+    "psy",
+    "pass",
+    "late",
+    "thr1"
+   ]
+  },
+  "chun_li": {
+   "M": 59,
+   "R": 4,
+   "N": 36,
+   "na": 76,
+   "unk": 11,
+   "columns": [
+    "meaty",
+    "shk",
+    "slp",
+    "ioh",
+    "thr4",
+    "bait",
+    "psy",
+    "pass",
+    "late",
+    "thr1"
+   ]
+  },
+  "mega_man": {
+   "M": 47,
+   "R": 5,
+   "N": 36,
+   "na": 86,
+   "unk": 11,
+   "columns": [
+    "meaty",
+    "shk",
+    "slp",
+    "thr4",
+    "bait",
+    "psy",
+    "pass",
+    "late",
+    "thr1"
+   ]
+  },
+  "roll": {
+   "M": 47,
+   "R": 10,
+   "N": 31,
+   "na": 86,
+   "unk": 11,
+   "columns": [
+    "meaty",
+    "shk",
+    "slp",
+    "thr4",
+    "bait",
+    "psy",
+    "pass",
+    "late",
+    "thr1"
+   ]
+  },
+  "akuma": {
+   "M": 52,
+   "R": 13,
+   "N": 34,
+   "na": 76,
+   "unk": 11,
+   "columns": [
+    "meaty",
+    "shk",
+    "slp",
+    "ioh",
+    "thr4",
+    "bait",
+    "psy",
+    "pass",
+    "late",
+    "thr1"
+   ]
+  },
+  "bb_hood": {
+   "M": 51,
+   "R": 4,
+   "N": 33,
+   "na": 86,
+   "unk": 11,
+   "columns": [
+    "meaty",
+    "shk",
+    "slp",
+    "thr4",
+    "bait",
+    "psy",
+    "pass",
+    "late",
+    "thr1"
+   ]
+  },
+  "felicia": {
+   "M": 60,
+   "R": 4,
+   "N": 35,
+   "na": 76,
+   "unk": 11,
+   "columns": [
+    "meaty",
+    "shk",
+    "slp",
+    "ioh",
+    "thr4",
+    "bait",
+    "psy",
+    "pass",
+    "late",
+    "thr1"
+   ]
+  },
+  "charlie": {
+   "M": 52,
+   "R": 10,
+   "N": 37,
+   "na": 76,
+   "unk": 11,
+   "columns": [
+    "meaty",
+    "shk",
+    "slp",
+    "ioh",
+    "thr4",
+    "bait",
+    "psy",
+    "pass",
+    "late",
+    "thr1"
+   ]
+  },
+  "sakura": {
+   "M": 51,
+   "R": 4,
+   "N": 33,
+   "na": 86,
+   "unk": 11,
+   "columns": [
+    "meaty",
+    "shk",
+    "slp",
+    "thr4",
+    "bait",
+    "psy",
+    "pass",
+    "late",
+    "thr1"
+   ]
+  },
+  "dan": {
+   "M": 52,
+   "R": 12,
+   "N": 35,
+   "na": 76,
+   "unk": 11,
+   "columns": [
+    "meaty",
+    "shk",
+    "slp",
+    "ioh",
+    "thr4",
+    "bait",
+    "psy",
+    "pass",
+    "late",
+    "thr1"
+   ]
+  },
+  "cammy": {
+   "M": 43,
+   "R": 13,
+   "N": 32,
+   "na": 86,
+   "unk": 11,
+   "columns": [
+    "meaty",
+    "shk",
+    "slp",
+    "thr4",
+    "bait",
+    "psy",
+    "pass",
+    "late",
+    "thr1"
+   ]
+  },
+  "dhalsim": {
+   "M": 60,
+   "R": 3,
+   "N": 36,
+   "na": 76,
+   "unk": 11,
+   "columns": [
+    "meaty",
+    "shk",
+    "slp",
+    "ioh",
+    "thr4",
+    "bait",
+    "psy",
+    "pass",
+    "late",
+    "thr1"
+   ]
+  },
+  "m_bison": {
+   "M": 48,
+   "R": 6,
+   "N": 34,
+   "na": 86,
+   "unk": 11,
+   "columns": [
+    "meaty",
+    "shk",
+    "slp",
+    "thr4",
+    "bait",
+    "psy",
+    "pass",
+    "late",
+    "thr1"
+   ]
+  },
+  "ken": {
+   "M": 52,
+   "R": 12,
+   "N": 35,
+   "na": 76,
+   "unk": 11,
+   "columns": [
+    "meaty",
+    "shk",
+    "slp",
+    "ioh",
+    "thr4",
+    "bait",
+    "psy",
+    "pass",
+    "late",
+    "thr1"
+   ]
+  },
+  "gambit": {
+   "M": 58,
+   "R": 6,
+   "N": 35,
+   "na": 76,
+   "unk": 11,
+   "columns": [
+    "meaty",
+    "shk",
+    "slp",
+    "ioh",
+    "thr4",
+    "bait",
+    "psy",
+    "pass",
+    "late",
+    "thr1"
+   ]
+  },
+  "juggernaut": {
+   "M": 13,
+   "R": 18,
+   "N": 68,
+   "na": 76,
+   "unk": 11,
+   "columns": [
+    "meaty",
+    "shk",
+    "slp",
+    "ioh",
+    "thr4",
+    "bait",
+    "psy",
+    "pass",
+    "late",
+    "thr1"
+   ]
+  },
+  "storm": {
+   "M": 60,
+   "R": 4,
+   "N": 35,
+   "na": 76,
+   "unk": 11,
+   "columns": [
+    "meaty",
+    "shk",
+    "slp",
+    "ioh",
+    "thr4",
+    "bait",
+    "psy",
+    "pass",
+    "late",
+    "thr1"
+   ]
+  },
+  "sabretooth": {
+   "M": 58,
+   "R": 6,
+   "N": 35,
+   "na": 76,
+   "unk": 11,
+   "columns": [
+    "meaty",
+    "shk",
+    "slp",
+    "ioh",
+    "thr4",
+    "bait",
+    "psy",
+    "pass",
+    "late",
+    "thr1"
+   ]
+  },
+  "magneto": {
+   "M": 59,
+   "R": 4,
+   "N": 36,
+   "na": 76,
+   "unk": 11,
+   "columns": [
+    "meaty",
+    "shk",
+    "slp",
+    "ioh",
+    "thr4",
+    "bait",
+    "psy",
+    "pass",
+    "late",
+    "thr1"
+   ]
+  },
+  "shuma_gorath": {
+   "M": 49,
+   "R": 6,
+   "N": 33,
+   "na": 86,
+   "unk": 11,
+   "columns": [
+    "meaty",
+    "shk",
+    "slp",
+    "thr4",
+    "bait",
+    "psy",
+    "pass",
+    "late",
+    "thr1"
+   ]
+  },
+  "war_machine": {
+   "M": 55,
+   "R": 6,
+   "N": 38,
+   "na": 76,
+   "unk": 11,
+   "columns": [
+    "meaty",
+    "shk",
+    "slp",
+    "ioh",
+    "thr4",
+    "bait",
+    "psy",
+    "pass",
+    "late",
+    "thr1"
+   ]
+  },
+  "silver_samurai": {
+   "M": 58,
+   "R": 6,
+   "N": 35,
+   "na": 76,
+   "unk": 11,
+   "columns": [
+    "meaty",
+    "shk",
+    "slp",
+    "ioh",
+    "thr4",
+    "bait",
+    "psy",
+    "pass",
+    "late",
+    "thr1"
+   ]
+  },
+  "omega_red": {
+   "M": 49,
+   "R": 7,
+   "N": 32,
+   "na": 86,
+   "unk": 11,
+   "columns": [
+    "meaty",
+    "shk",
+    "slp",
+    "thr4",
+    "bait",
+    "psy",
+    "pass",
+    "late",
+    "thr1"
+   ]
+  },
+  "spiral": {
+   "M": 51,
+   "R": 4,
+   "N": 33,
+   "na": 86,
+   "unk": 11,
+   "columns": [
+    "meaty",
+    "shk",
+    "slp",
+    "thr4",
+    "bait",
+    "psy",
+    "pass",
+    "late",
+    "thr1"
+   ]
+  },
+  "colossus": {
+   "M": 59,
+   "R": 5,
+   "N": 35,
+   "na": 76,
+   "unk": 11,
+   "columns": [
+    "meaty",
+    "shk",
+    "slp",
+    "ioh",
+    "thr4",
+    "bait",
+    "psy",
+    "pass",
+    "late",
+    "thr1"
+   ]
+  },
+  "iron_man": {
+   "M": 55,
+   "R": 6,
+   "N": 38,
+   "na": 76,
+   "unk": 11,
+   "columns": [
+    "meaty",
+    "shk",
+    "slp",
+    "ioh",
+    "thr4",
+    "bait",
+    "psy",
+    "pass",
+    "late",
+    "thr1"
+   ]
+  },
+  "sentinel": {
+   "M": 13,
+   "R": 15,
+   "N": 71,
+   "na": 76,
+   "unk": 11,
+   "columns": [
+    "meaty",
+    "shk",
+    "slp",
+    "ioh",
+    "thr4",
+    "bait",
+    "psy",
+    "pass",
+    "late",
+    "thr1"
+   ]
+  },
+  "blackheart": {
+   "M": 60,
+   "R": 3,
+   "N": 36,
+   "na": 76,
+   "unk": 11,
+   "columns": [
+    "meaty",
+    "shk",
+    "slp",
+    "ioh",
+    "thr4",
+    "bait",
+    "psy",
+    "pass",
+    "late",
+    "thr1"
+   ]
+  },
+  "thanos": {
+   "M": 60,
+   "R": 4,
+   "N": 35,
+   "na": 76,
+   "unk": 11,
+   "columns": [
+    "meaty",
+    "shk",
+    "slp",
+    "ioh",
+    "thr4",
+    "bait",
+    "psy",
+    "pass",
+    "late",
+    "thr1"
+   ]
+  },
+  "jin": {
+   "M": 60,
+   "R": 4,
+   "N": 35,
+   "na": 76,
+   "unk": 11,
+   "columns": [
+    "meaty",
+    "shk",
+    "slp",
+    "ioh",
+    "thr4",
+    "bait",
+    "psy",
+    "pass",
+    "late",
+    "thr1"
+   ]
+  },
+  "captain_commando": {
+   "M": 60,
+   "R": 4,
+   "N": 35,
+   "na": 76,
+   "unk": 11,
+   "columns": [
+    "meaty",
+    "shk",
+    "slp",
+    "ioh",
+    "thr4",
+    "bait",
+    "psy",
+    "pass",
+    "late",
+    "thr1"
+   ]
+  },
+  "bone_wolverine": {
+   "M": 51,
+   "R": 4,
+   "N": 33,
+   "na": 86,
+   "unk": 11,
+   "columns": [
+    "meaty",
+    "shk",
+    "slp",
+    "thr4",
+    "bait",
+    "psy",
+    "pass",
+    "late",
+    "thr1"
+   ]
+  },
+  "servbot": {
+   "M": 42,
+   "R": 3,
+   "N": 21,
+   "na": 106,
+   "unk": 11,
+   "columns": [
+    "meaty",
+    "thr4",
+    "bait",
+    "psy",
+    "pass",
+    "late",
+    "thr1"
+   ]
+  }
+ },
+ "total": {
+  "M": 2930,
+  "R": 375,
+  "N": 2041,
+  "na": 4436,
+  "unk": 616
+ }
+}

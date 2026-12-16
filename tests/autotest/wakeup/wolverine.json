@@ -1,0 +1,5407 @@
+{
+ "note": "Made by tests/autotest/wakeup_all.ts from web/src/design/allchars.ts and the disc data. Do not edit by hand.",
+ "character": {
+  "id": 7,
+  "name": "Wolverine",
+  "slug": "wolverine",
+  "moves": {
+   "low": {
+    "name": "cr.LK",
+    "anim": [
+     [
+      10,
+      0
+     ]
+    ],
+    "startup": 5,
+    "active": 2,
+    "total": 16,
+    "inv": 0,
+    "guard": "low",
+    "level": 1,
+    "down": 0,
+    "input": {
+     "stick": 2,
+     "btns": [
+      "LK"
+     ]
+    },
+    "reach": 94,
+    "height": [
+     -5,
+     11
+    ]
+   },
+   "sLP": {
+    "name": "s.LP",
+    "anim": [
+     [
+      7,
+      0
+     ]
+    ],
+    "startup": 3,
+    "active": 4,
+    "total": 21,
+    "inv": 0,
+    "guard": "mid",
+    "level": 1,
+    "down": 0,
+    "input": {
+     "stick": 5,
+     "btns": [
+      "LP"
+     ]
+    },
+    "reach": 78,
+    "height": [
+     52,
+     72
+    ]
+   },
+   "sHK": {
+    "name": "s.HK",
+    "anim": [
+     [
+      8,
+      2
+     ]
+    ],
+    "startup": 7,
+    "active": 4,
+    "total": 41,
+    "inv": 0,
+    "guard": "mid",
+    "level": 3,
+    "down": 0,
+    "input": {
+     "stick": 5,
+     "btns": [
+      "HK"
+     ]
+    },
+    "reach": 85,
+    "height": [
+     51,
+     127
+    ]
+   },
+   "sHP": {
+    "name": "s.HP",
+    "anim": [
+     [
+      7,
+      2
+     ]
+    ],
+    "startup": 7,
+    "active": 4,
+    "total": 44,
+    "inv": 0,
+    "guard": "mid",
+    "level": 3,
+    "down": 0,
+    "input": {
+     "stick": 5,
+     "btns": [
+      "HP"
+     ]
+    },
+    "reach": 148,
+    "height": [
+     1,
+     105
+    ]
+   },
+   "jLK": {
+    "name": "j.LK",
+    "anim": [
+     [
+      12,
+      0
+     ]
+    ],
+    "startup": 3,
+    "active": 13,
+    "total": 23,
+    "inv": 0,
+    "guard": "overhead",
+    "level": 1,
+    "down": 0,
+    "input": {
+     "stick": 5,
+     "btns": [
+      "LK"
+     ]
+    },
+    "reach": 84,
+    "height": [
+     33,
+     55
+    ]
+   },
+   "jHK": {
+    "name": "j.HK",
+    "anim": [
+     [
+      12,
+      2
+     ]
+    ],
+    "startup": 7,
+    "active": 28,
+    "total": 48,
+    "inv": 0,
+    "guard": "overhead",
+    "level": 2,
+    "down": 0,
+    "input": {
+     "stick": 5,
+     "btns": [
+      "HK"
+     ]
+    },
+    "reach": 103,
+    "height": [
+     48,
+     67
+    ]
+   },
+   "crLP": {
+    "name": "cr.LP",
+    "anim": [
+     [
+      9,
+      0
+     ]
+    ],
+    "startup": 3,
+    "active": 2,
+    "total": 16,
+    "inv": 0,
+    "guard": "mid",
+    "level": 1,
+    "down": 0,
+    "input": {
+     "stick": 2,
+     "btns": [
+      "LP"
+     ]
+    },
+    "reach": 96,
+    "height": [
+     21,
+     41
+    ]
+   },
+   "stepHP": {
+    "name": "s.HP",
+    "anim": [
+     [
+      7,
+      2
+     ]
+    ],
+    "startup": 7,
+    "active": 4,
+    "total": 44,
+    "inv": 0,
+    "guard": "mid",
+    "level": 3,
+    "down": 0,
+    "input": {
+     "stick": 5,
+     "btns": [
+      "HP"
+     ]
+    },
+    "reach": 148,
+    "height": [
+     1,
+     105
+    ]
+   },
+   "sweep": {
+    "name": "↘+cr.HP",
+    "anim": [
+     [
+      9,
+      5
+     ]
+    ],
+    "startup": 7,
+    "active": 15,
+    "total": 43,
+    "inv": 0,
+    "guard": "low",
+    "level": 3,
+    "down": 8,
+    "input": {
+     "stick": 3,
+     "btns": [
+      "HP"
+     ]
+    },
+    "reach": 84,
+    "height": [
+     -2,
+     18
+    ]
+   },
+   "ovh": null,
+   "ioh": {
+    "name": "j.LK",
+    "anim": [
+     [
+      12,
+      0
+     ]
+    ],
+    "startup": 3,
+    "active": 13,
+    "total": 23,
+    "inv": 0,
+    "guard": "overhead",
+    "level": 1,
+    "down": 0,
+    "input": {
+     "stick": 5,
+     "btns": [
+      "LK"
+     ]
+    },
+    "reach": 84,
+    "height": 30,
+    "airFrame": 3
+   }
+  },
+  "reversal": {
+   "name": "Tornado Claw (L)",
+   "anim": [
+    [
+     21,
+     0
+    ]
+   ],
+   "startup": 7,
+   "active": 11,
+   "total": 17,
+   "inv": 4,
+   "guard": null,
+   "down": 0,
+   "input": "→↓↘ + P",
+   "reach": 86,
+   "height": [
+    34,
+    151
+   ],
+   "kind": "special"
+  },
+  "hurt": {
+   "stand": {
+    "lo": -5,
+    "hi": 80,
+    "front": 47
+   },
+   "crouch": {
+    "lo": -10,
+    "hi": 63,
+    "front": 45
+   },
+   "standGuard": {
+    "lo": -5,
+    "hi": 80,
+    "front": 47
+   },
+   "crouchGuard": {
+    "lo": -10,
+    "hi": 63,
+    "front": 45
+   },
+   "jumpStart": {
+    "lo": 34,
+    "hi": 92,
+    "front": 49
+   },
+   "catch": {
+    "lo": 0,
+    "hi": 88,
+    "front": 33
+   }
+  },
+  "throwReach": 43,
+  "throwBtn": "HP",
+  "walkBack": 4.166666666666667,
+  "preJump": 4,
+  "jumpTotal": 44,
+  "dashTotal": 40,
+  "getUp": 30,
+  "rollF": {
+   "total": 42,
+   "inv": 42
+  },
+  "airDash": null,
+  "gaps": [],
+  "knockdown": {
+   "free": 2,
+   "lies": true
+  }
+ },
+ "psyBlade": {
+  "name": "Psy-Blade",
+  "anim": [
+   [
+    21,
+    12
+   ]
+  ],
+  "startup": 4,
+  "active": 62,
+  "total": 65,
+  "inv": 3,
+  "guard": "mid",
+  "level": 2,
+  "down": 0,
+  "reach": 84,
+  "height": [
+   16,
+   147
+  ]
+ },
+ "asAttacker": {
+  "vs": "ryu",
+  "attacker": "wolverine",
+  "defender": "ryu",
+  "pair": {
+   "thrA": 56,
+   "thrReach": 70,
+   "touch": 56,
+   "thrD": 66,
+   "gLow": 71,
+   "gShk": 71,
+   "gSlp": 71,
+   "gOvh": null,
+   "gIoh": 71,
+   "iohLow": 63.1875,
+   "cTop": 68,
+   "ioh": {
+    "s": true,
+    "c": true,
+    "j": true,
+    "cr": true
+   },
+   "ovh": {
+    "s": false,
+    "c": false,
+    "j": false,
+    "cr": false,
+    "ci": false
+   },
+   "low": {
+    "s": true,
+    "c": true,
+    "j": false,
+    "cr": true
+   },
+   "shk": {
+    "s": true,
+    "c": true,
+    "j": true,
+    "cr": true,
+    "ci": true
+   },
+   "slp": {
+    "s": true,
+    "c": true,
+    "j": true,
+    "cr": true,
+    "ci": true
+   },
+   "shp": {
+    "s": true,
+    "c": true,
+    "j": true,
+    "cr": true
+   },
+   "psy": {
+    "c": true,
+    "cr": true,
+    "j": true
+   }
+  },
+  "attacks": [
+   {
+    "id": "meaty",
+    "name": "Meaty cr.LK",
+    "short": "cr.LK"
+   },
+   {
+    "id": "shk",
+    "name": "Meaty s.HK",
+    "short": "s.HK"
+   },
+   {
+    "id": "slp",
+    "name": "Meaty s.LP",
+    "short": "s.LP"
+   },
+   {
+    "id": "ioh",
+    "name": "Instant overhead: j.LK on the way up",
+    "short": "Inst. OH"
+   },
+   {
+    "id": "thr4",
+    "name": "Throw on frame 4, the first one",
+    "short": "Throw f4"
+   },
+   {
+    "id": "bait",
+    "name": "Wait and block",
+    "short": "Bait"
+   },
+   {
+    "id": "psy",
+    "name": "Psylocke α assist alone",
+    "short": "Assist"
+   },
+   {
+    "id": "late",
+    "name": "Mistimed meaty: cr.LK pressed on frame 5",
+    "short": "Late f5",
+    "bad": true
+   },
+   {
+    "id": "thr1",
+    "name": "Throw on frame 1 (comes out as s.HP)",
+    "short": "Throw f1",
+    "bad": true
+   }
+  ],
+  "lacks": [
+   {
+    "id": "ovh",
+    "name": "Meaty overhead: none",
+    "why": "none of Wolverine's ground normals is guarded overhead"
+   },
+   {
+    "id": "tjf",
+    "name": "Tri-jump j.LK, in front",
+    "why": "n/a after a sweep: Wolverine is free on frame -26 after his ↘+cr.HP against Ryu (measured), and this setup's first input is on frame -40"
+   },
+   {
+    "id": "tjx",
+    "name": "Tri-jump j.HK, cross-up",
+    "why": "n/a after a sweep: Wolverine is free on frame -26 after his ↘+cr.HP against Ryu (measured), and this setup's first input is on frame -40"
+   },
+   {
+    "id": "dashpsy",
+    "name": "Dash, assist, jump over",
+    "why": "a cross-up: the explorer only draws it for the 8-way air dashers, and which plain jumps cross up isn't in the data"
+   },
+   {
+    "id": "tje",
+    "name": "Empty tri-jump, cr.LK on landing",
+    "why": "n/a after a sweep: Wolverine is free on frame -26 after his ↘+cr.HP against Ryu (measured), and this setup's first input is on frame -40"
+   }
+  ],
+  "defences": [
+   {
+    "id": "sg",
+    "name": "Hold ← (stand guard)",
+    "short": "← guard"
+   },
+   {
+    "id": "cg",
+    "name": "Hold ↙ (crouch guard)",
+    "short": "↙ guard"
+   },
+   {
+    "id": "xg",
+    "name": "Hold → (guard the cross-up)",
+    "short": "→ guard"
+   },
+   {
+    "id": "ub",
+    "name": "Hold ↖ (guard or jump back)",
+    "short": "↖ OS"
+   },
+   {
+    "id": "nj",
+    "name": "Jump straight up",
+    "short": "↑ jump"
+   },
+   {
+    "id": "fj",
+    "name": "Jump forward",
+    "short": "↗ jump"
+   },
+   {
+    "id": "tech",
+    "name": "Hold →, mash HP (tech; else →+s.HP)",
+    "short": "→+HP"
+   },
+   {
+    "id": "pb",
+    "name": "Hold ↙, press LP+HP (push block)",
+    "short": "↙ PP"
+   },
+   {
+    "id": "srk",
+    "name": "Reversal: Shoryuken (L)",
+    "short": "Reversal"
+   },
+   {
+    "id": "mash",
+    "name": "Mash cr.LP",
+    "short": "Mash"
+   },
+   {
+    "id": "roll",
+    "name": "Roll (as he lands from the sweep)",
+    "short": "Roll"
+   }
+  ],
+  "dLacks": [],
+  "cells": [
+   {
+    "a": "meaty",
+    "d": "sg",
+    "tr": false,
+    "side": "M",
+    "short": "hit",
+    "title": "The low hits a standing guard",
+    "why": [
+     "A low (guard type 4) is only blocked crouching (guard_ck)."
+    ],
+    "ev": {
+     "k": "hitR",
+     "at": 1,
+     "how": "lo",
+     "by": "att"
+    },
+    "basis": "data",
+    "uses": [
+     "cr.LK (low) reaches Ryu's standing guard: true"
+    ]
+   },
+   {
+    "a": "shk",
+    "d": "sg",
+    "tr": false,
+    "side": "N",
+    "short": "block",
+    "title": "Blocked standing: Wolverine -16, out of reach",
+    "why": [
+     "A mid is blocked standing or crouching."
+    ],
+    "ev": {
+     "k": "blk",
+     "at": 1,
+     "from": 1,
+     "crouch": false,
+     "by": "att",
+     "why": "Ryu is ahead, but Wolverine is about 217–255 units away: nothing of Ryu's reaches him before he is free, and a walk-up throw comes long after (measured with Magneto against Ryu)."
+    },
+    "basis": "inferred",
+    "uses": [
+     "s.HK (mid) reaches Ryu's standing guard: true",
+     "s.HK on block -16",
+     "a punish reaches Wolverine after the s.HK's pushback (not modelled; measured with Magneto's s.HK: out of reach)"
+    ]
+   },
+   {
+    "a": "slp",
+    "d": "sg",
+    "tr": false,
+    "side": "N",
+    "short": "block",
+    "title": "Blocked standing: Wolverine -7, out of reach",
+    "why": [
+     "A mid is blocked standing or crouching."
+    ],
+    "ev": {
+     "k": "blk",
+     "at": 1,
+     "from": 1,
+     "crouch": false,
+     "by": "att"
+    },
+    "basis": "inferred",
+    "uses": [
+     "s.LP (mid) reaches Ryu's standing guard: true",
+     "s.LP on block -7",
+     "a punish reaches Wolverine after the s.LP's pushback (not modelled; measured with Magneto's s.HK: out of reach)"
+    ]
+   },
+   {
+    "a": "ioh",
+    "d": "sg",
+    "tr": false,
+    "side": "N",
+    "short": "block",
+    "title": "Blocked standing; Wolverine lands with the turn",
+    "why": [
+     "An overhead (guard type 2) is only blocked standing (guard_ck)."
+    ],
+    "ev": {
+     "k": "blk",
+     "at": 1,
+     "from": 1,
+     "crouch": false,
+     "by": "att"
+    },
+    "basis": "inferred",
+    "uses": [
+     "j.LK guard: overhead",
+     "j.LK active 3 frames into Wolverine's jump (jump_spd_tbl), hit box from 63 dots up; Ryu's crouching guard tops out at 68",
+     "the press is taken on the first frame in the air: a frame either way moves the hit box 10 dots"
+    ]
+   },
+   {
+    "a": "thr4",
+    "d": "sg",
+    "tr": false,
+    "side": "M",
+    "short": "thrown",
+    "title": "Thrown on frame 4",
+    "why": [
+     "Ryu can't be thrown during the get-up nor before nml_catch_ng_timer is 0. It reaches 0 on frame 4 in Ryu's own move, and which side moves first swaps every frame (pl_list_set, game_timer0 & 1): a throw on frame 4 grabs only when Ryu's side moved first, and the setup makes it so (measured).",
+     "With nothing out Ryu isn't guarding, and can be thrown (catch_ck refuses only N_GUARD)."
+    ],
+    "ev": {
+     "k": "thrR",
+     "at": 4
+    },
+    "basis": "rule",
+    "uses": []
+   },
+   {
+    "a": "bait",
+    "d": "sg",
+    "tr": false,
+    "side": "N",
+    "short": "—",
+    "title": "Nothing happens",
+    "why": [
+     "Neither side does anything the other can punish."
+    ],
+    "ev": {
+     "k": "none"
+    },
+    "basis": "rule",
+    "uses": []
+   },
+   {
+    "a": "psy",
+    "d": "sg",
+    "tr": false,
+    "side": "M",
+    "short": "blocked, then low",
+    "title": "Blocks the assist; Wolverine dashes in low",
+    "why": [
+     "An assist's attack counts for proximity guard like the point's own.",
+     "A mid is blocked standing or crouching.",
+     "Wolverine is free while Ryu still guards standing: his cr.LK, a low, hits on frame 31."
+    ],
+    "ev": {
+     "k": "blk",
+     "at": 2,
+     "from": 2,
+     "crouch": false,
+     "by": "psy",
+     "then": 31
+    },
+    "basis": "inferred",
+    "uses": [
+     "cr.LK (low, start-up 5) reaches Ryu's standing guard: true",
+     "Wolverine is free first by Magneto's margin (a forward dash under the Psy-Blade), measured only with Magneto against Ryu"
+    ]
+   },
+   {
+    "a": "late",
+    "d": "sg",
+    "tr": false,
+    "side": "M",
+    "short": "hit",
+    "title": "The low hits a standing guard",
+    "why": [
+     "A low (guard type 4) is only blocked crouching (guard_ck)."
+    ],
+    "ev": {
+     "k": "hitR",
+     "at": 9,
+     "how": "lo",
+     "by": "att"
+    },
+    "basis": "data",
+    "uses": [
+     "cr.LK (low) reaches Ryu's standing guard: true"
+    ]
+   },
+   {
+    "a": "thr1",
+    "d": "sg",
+    "tr": false,
+    "side": "N",
+    "short": "block",
+    "title": "No throw yet: s.HP is blocked",
+    "why": [
+     "Ryu can't be thrown during the get-up nor before nml_catch_ng_timer is 0. It reaches 0 on frame 4 in Ryu's own move, and which side moves first swaps every frame (pl_list_set, game_timer0 & 1): a throw on frame 4 grabs only when Ryu's side moved first, and the setup makes it so (measured).",
+     "No throw comes out before frame 4 (nor on frame 4 when Wolverine's side moves first): the →+HP is Wolverine's s.HP (pl_nml_atck_ck)."
+    ],
+    "ev": {
+     "k": "blk",
+     "at": 7,
+     "from": 2,
+     "crouch": false,
+     "by": "att",
+     "why": "Ryu is ahead, but Wolverine is about 217–255 units away: nothing of Ryu's reaches him before he is free, and a walk-up throw comes long after (measured with Magneto against Ryu)."
+    },
+    "basis": "data",
+    "uses": [
+     "s.HP reaches the standing guard at throw range: true"
+    ]
+   },
+   {
+    "a": "meaty",
+    "d": "cg",
+    "tr": false,
+    "side": "N",
+    "short": "block",
+    "title": "Blocked crouching: Wolverine 0",
+    "why": [
+     "A low (guard type 4) is only blocked crouching (guard_ck)."
+    ],
+    "ev": {
+     "k": "blk",
+     "at": 1,
+     "from": 1,
+     "crouch": true,
+     "by": "att"
+    },
+    "basis": "data",
+    "uses": [
+     "cr.LK (low) reaches Ryu's crouching guard: true",
+     "cr.LK on block 0"
+    ]
+   },
+   {
+    "a": "shk",
+    "d": "cg",
+    "tr": false,
+    "side": "N",
+    "short": "block",
+    "title": "Blocked crouching: Wolverine -16, out of reach",
+    "why": [
+     "A mid is blocked standing or crouching."
+    ],
+    "ev": {
+     "k": "blk",
+     "at": 1,
+     "from": 1,
+     "crouch": true,
+     "by": "att",
+     "why": "Ryu is ahead, but Wolverine is about 217–255 units away: nothing of Ryu's reaches him before he is free, and a walk-up throw comes long after (measured with Magneto against Ryu)."
+    },
+    "basis": "inferred",
+    "uses": [
+     "s.HK (mid) reaches Ryu's crouching guard: true",
+     "s.HK on block -16",
+     "a punish reaches Wolverine after the s.HK's pushback (not modelled; measured with Magneto's s.HK: out of reach)"
+    ]
+   },
+   {
+    "a": "slp",
+    "d": "cg",
+    "tr": false,
+    "side": "N",
+    "short": "block",
+    "title": "Blocked crouching: Wolverine -7, out of reach",
+    "why": [
+     "A mid is blocked standing or crouching."
+    ],
+    "ev": {
+     "k": "blk",
+     "at": 1,
+     "from": 1,
+     "crouch": true,
+     "by": "att"
+    },
+    "basis": "inferred",
+    "uses": [
+     "s.LP (mid) reaches Ryu's crouching guard: true",
+     "s.LP on block -7",
+     "a punish reaches Wolverine after the s.LP's pushback (not modelled; measured with Magneto's s.HK: out of reach)"
+    ]
+   },
+   {
+    "a": "ioh",
+    "d": "cg",
+    "tr": false,
+    "side": "M",
+    "short": "hit",
+    "title": "The overhead hits a crouching guard",
+    "why": [
+     "An overhead (guard type 2) is only blocked standing (guard_ck)."
+    ],
+    "ev": {
+     "k": "hitR",
+     "at": 1,
+     "how": "cr",
+     "by": "att"
+    },
+    "basis": "inferred",
+    "uses": [
+     "j.LK guard: overhead",
+     "j.LK active 3 frames into Wolverine's jump (jump_spd_tbl), hit box from 63 dots up; Ryu's crouching guard tops out at 68",
+     "the press is taken on the first frame in the air: a frame either way moves the hit box 10 dots"
+    ]
+   },
+   {
+    "a": "thr4",
+    "d": "cg",
+    "tr": false,
+    "side": "M",
+    "short": "thrown",
+    "title": "Thrown on frame 4",
+    "why": [
+     "Ryu can't be thrown during the get-up nor before nml_catch_ng_timer is 0. It reaches 0 on frame 4 in Ryu's own move, and which side moves first swaps every frame (pl_list_set, game_timer0 & 1): a throw on frame 4 grabs only when Ryu's side moved first, and the setup makes it so (measured).",
+     "With nothing out Ryu isn't guarding, and can be thrown (catch_ck refuses only N_GUARD)."
+    ],
+    "ev": {
+     "k": "thrR",
+     "at": 4
+    },
+    "basis": "data",
+    "uses": [
+     "the throw-reach box meets Ryu's crouching catch boxes from 56: true"
+    ]
+   },
+   {
+    "a": "bait",
+    "d": "cg",
+    "tr": false,
+    "side": "N",
+    "short": "—",
+    "title": "Nothing happens",
+    "why": [
+     "Neither side does anything the other can punish."
+    ],
+    "ev": {
+     "k": "none"
+    },
+    "basis": "rule",
+    "uses": []
+   },
+   {
+    "a": "psy",
+    "d": "cg",
+    "tr": false,
+    "side": "N",
+    "short": "block",
+    "title": "Blocks the assist",
+    "why": [
+     "An assist's attack counts for proximity guard like the point's own.",
+     "A mid is blocked standing or crouching."
+    ],
+    "ev": {
+     "k": "blk",
+     "at": 2,
+     "from": 2,
+     "crouch": true,
+     "by": "psy",
+     "why": "Wolverine is ahead, but Ryu is crouch-guarding: his lows are blocked and no overhead of his is fast enough (measured with Magneto against Ryu)."
+    },
+    "basis": "data",
+    "uses": [
+     "the Psy-Blade reaches the height of Ryu's crouching guard: true"
+    ]
+   },
+   {
+    "a": "late",
+    "d": "cg",
+    "tr": false,
+    "side": "N",
+    "short": "block",
+    "title": "Blocked crouching: Wolverine 0",
+    "why": [
+     "A low (guard type 4) is only blocked crouching (guard_ck)."
+    ],
+    "ev": {
+     "k": "blk",
+     "at": 9,
+     "from": 5,
+     "crouch": true,
+     "by": "att"
+    },
+    "basis": "data",
+    "uses": [
+     "cr.LK (low) reaches Ryu's crouching guard: true",
+     "cr.LK on block 0"
+    ]
+   },
+   {
+    "a": "thr1",
+    "d": "cg",
+    "tr": false,
+    "side": "N",
+    "short": "block",
+    "title": "No throw yet: s.HP is blocked",
+    "why": [
+     "Ryu can't be thrown during the get-up nor before nml_catch_ng_timer is 0. It reaches 0 on frame 4 in Ryu's own move, and which side moves first swaps every frame (pl_list_set, game_timer0 & 1): a throw on frame 4 grabs only when Ryu's side moved first, and the setup makes it so (measured).",
+     "No throw comes out before frame 4 (nor on frame 4 when Wolverine's side moves first): the →+HP is Wolverine's s.HP (pl_nml_atck_ck)."
+    ],
+    "ev": {
+     "k": "blk",
+     "at": 7,
+     "from": 2,
+     "crouch": true,
+     "by": "att",
+     "why": "Ryu is ahead, but Wolverine is about 217–255 units away: nothing of Ryu's reaches him before he is free, and a walk-up throw comes long after (measured with Magneto against Ryu)."
+    },
+    "basis": "data",
+    "uses": [
+     "s.HP reaches the crouching guard at throw range: true"
+    ]
+   },
+   {
+    "a": "meaty",
+    "d": "xg",
+    "tr": false,
+    "side": "M",
+    "short": "hit",
+    "title": "Holding toward Wolverine is no guard",
+    "why": [
+     "Ryu only guards once an attack of Wolverine's side is out (proximity guard, pl_guard_req_ck): holding back with nothing out is a walk."
+    ],
+    "ev": {
+     "k": "hitR",
+     "at": 1,
+     "how": "lo",
+     "by": "att"
+    },
+    "basis": "data",
+    "uses": [
+     "cr.LK reaches the standing Ryu: true"
+    ]
+   },
+   {
+    "a": "shk",
+    "d": "xg",
+    "tr": false,
+    "side": "M",
+    "short": "hit",
+    "title": "Holding toward Wolverine is no guard",
+    "why": [
+     "Ryu only guards once an attack of Wolverine's side is out (proximity guard, pl_guard_req_ck): holding back with nothing out is a walk."
+    ],
+    "ev": {
+     "k": "hitR",
+     "at": 1,
+     "how": "hi",
+     "by": "att"
+    },
+    "basis": "data",
+    "uses": [
+     "s.HK reaches the standing Ryu: true"
+    ]
+   },
+   {
+    "a": "slp",
+    "d": "xg",
+    "tr": false,
+    "side": "M",
+    "short": "hit",
+    "title": "Holding toward Wolverine is no guard",
+    "why": [
+     "Ryu only guards once an attack of Wolverine's side is out (proximity guard, pl_guard_req_ck): holding back with nothing out is a walk."
+    ],
+    "ev": {
+     "k": "hitR",
+     "at": 1,
+     "how": "hi",
+     "by": "att"
+    },
+    "basis": "data",
+    "uses": [
+     "s.LP reaches the standing Ryu: true"
+    ]
+   },
+   {
+    "a": "ioh",
+    "d": "xg",
+    "tr": false,
+    "side": "M",
+    "short": "hit",
+    "title": "Holding toward Wolverine is no guard",
+    "why": [
+     "Ryu only guards once an attack of Wolverine's side is out (proximity guard, pl_guard_req_ck): holding back with nothing out is a walk."
+    ],
+    "ev": {
+     "k": "hitR",
+     "at": 1,
+     "how": "hi",
+     "by": "att"
+    },
+    "basis": "inferred",
+    "uses": [
+     "j.LK guard: overhead",
+     "j.LK active 3 frames into Wolverine's jump (jump_spd_tbl), hit box from 63 dots up; Ryu's crouching guard tops out at 68",
+     "the press is taken on the first frame in the air: a frame either way moves the hit box 10 dots"
+    ]
+   },
+   {
+    "a": "thr4",
+    "d": "xg",
+    "tr": false,
+    "side": "M",
+    "short": "thrown",
+    "title": "Thrown on frame 4",
+    "why": [
+     "Ryu can't be thrown during the get-up nor before nml_catch_ng_timer is 0. It reaches 0 on frame 4 in Ryu's own move, and which side moves first swaps every frame (pl_list_set, game_timer0 & 1): a throw on frame 4 grabs only when Ryu's side moved first, and the setup makes it so (measured).",
+     "With nothing out Ryu isn't guarding, and can be thrown (catch_ck refuses only N_GUARD)."
+    ],
+    "ev": {
+     "k": "thrR",
+     "at": 4
+    },
+    "basis": "rule",
+    "uses": []
+   },
+   {
+    "a": "bait",
+    "d": "xg",
+    "tr": false,
+    "side": "N",
+    "short": "—",
+    "title": "Nothing happens",
+    "why": [
+     "Neither side does anything the other can punish."
+    ],
+    "ev": {
+     "k": "none"
+    },
+    "basis": "rule",
+    "uses": []
+   },
+   {
+    "a": "psy",
+    "d": "xg",
+    "tr": false,
+    "side": "M",
+    "short": "hit",
+    "title": "Holding toward the assist is no guard",
+    "why": [
+     "An assist's attack counts for proximity guard like the point's own."
+    ],
+    "ev": {
+     "k": "hitR",
+     "at": 2,
+     "how": "hi",
+     "by": "psy"
+    },
+    "basis": "rule",
+    "uses": []
+   },
+   {
+    "a": "late",
+    "d": "xg",
+    "tr": false,
+    "side": "M",
+    "short": "hit",
+    "title": "Holding toward Wolverine is no guard",
+    "why": [
+     "Ryu only guards once an attack of Wolverine's side is out (proximity guard, pl_guard_req_ck): holding back with nothing out is a walk."
+    ],
+    "ev": {
+     "k": "hitR",
+     "at": 9,
+     "how": "lo",
+     "by": "att"
+    },
+    "basis": "data",
+    "uses": [
+     "cr.LK reaches the standing Ryu: true"
+    ]
+   },
+   {
+    "a": "thr1",
+    "d": "xg",
+    "tr": false,
+    "side": "M",
+    "short": "hit",
+    "title": "No throw yet: s.HP hits",
+    "why": [
+     "Ryu can't be thrown during the get-up nor before nml_catch_ng_timer is 0. It reaches 0 on frame 4 in Ryu's own move, and which side moves first swaps every frame (pl_list_set, game_timer0 & 1): a throw on frame 4 grabs only when Ryu's side moved first, and the setup makes it so (measured).",
+     "No throw comes out before frame 4 (nor on frame 4 when Wolverine's side moves first): the →+HP is Wolverine's s.HP (pl_nml_atck_ck).",
+     "Ryu only guards once an attack of Wolverine's side is out (proximity guard, pl_guard_req_ck): holding back with nothing out is a walk."
+    ],
+    "ev": {
+     "k": "hitR",
+     "at": 7,
+     "how": "hi",
+     "by": "att"
+    },
+    "basis": "data",
+    "uses": [
+     "s.HP active on 7"
+    ]
+   },
+   {
+    "a": "meaty",
+    "d": "ub",
+    "tr": false,
+    "side": "M",
+    "short": "hit",
+    "title": "Guards standing: the low hits",
+    "why": [
+     "pl_stand_ret checks guard before jump: with an attack out, ↖ is a standing guard.",
+     "A low (guard type 4) is only blocked crouching (guard_ck)."
+    ],
+    "ev": {
+     "k": "hitR",
+     "at": 1,
+     "how": "lo",
+     "by": "att"
+    },
+    "basis": "data",
+    "uses": [
+     "Ryu's pre-jump: 4 frames"
+    ]
+   },
+   {
+    "a": "shk",
+    "d": "ub",
+    "tr": false,
+    "side": "N",
+    "short": "block",
+    "title": "Guards standing: blocks the s.HK, Wolverine -16, out of reach",
+    "why": [
+     "pl_stand_ret checks guard before jump: with an attack out, ↖ is a standing guard.",
+     "A mid is blocked standing or crouching."
+    ],
+    "ev": {
+     "k": "blk",
+     "at": 1,
+     "from": -5,
+     "crouch": false,
+     "by": "att",
+     "why": "Ryu is ahead, but Wolverine is about 217–255 units away: nothing of Ryu's reaches him before he is free, and a walk-up throw comes long after (measured with Magneto against Ryu)."
+    },
+    "basis": "inferred",
+    "uses": [
+     "Ryu's pre-jump: 4 frames",
+     "a punish reaches Wolverine after the s.HK's pushback (not modelled; measured with Magneto's s.HK: out of reach)"
+    ]
+   },
+   {
+    "a": "slp",
+    "d": "ub",
+    "tr": false,
+    "side": "N",
+    "short": "block",
+    "title": "Guards standing: blocks the s.LP, Wolverine -7, out of reach",
+    "why": [
+     "pl_stand_ret checks guard before jump: with an attack out, ↖ is a standing guard.",
+     "A mid is blocked standing or crouching."
+    ],
+    "ev": {
+     "k": "blk",
+     "at": 1,
+     "from": -1,
+     "crouch": false,
+     "by": "att"
+    },
+    "basis": "inferred",
+    "uses": [
+     "Ryu's pre-jump: 4 frames",
+     "a punish reaches Wolverine after the s.LP's pushback (not modelled; measured with Magneto's s.HK: out of reach)"
+    ]
+   },
+   {
+    "a": "ioh",
+    "d": "ub",
+    "tr": false,
+    "side": "N",
+    "short": "block",
+    "title": "Guards standing: blocks the air attack",
+    "why": [
+     "pl_stand_ret checks guard before jump: with an attack out, ↖ is a standing guard.",
+     "An overhead (guard type 2) is only blocked standing (guard_ck)."
+    ],
+    "ev": {
+     "k": "blk",
+     "at": 1,
+     "from": 1,
+     "crouch": false,
+     "by": "att"
+    },
+    "basis": "inferred",
+    "uses": [
+     "the instant overhead is judged as a jump-in active on frame 1, though the attacker is rising, not falling",
+     "Ryu's pre-jump: 4 frames"
+    ]
+   },
+   {
+    "a": "thr4",
+    "d": "ub",
+    "tr": false,
+    "side": "N",
+    "short": "block",
+    "title": "Jumps clear of the throw; air-guards the normal",
+    "why": [
+     "Ryu can't be thrown during the get-up nor before nml_catch_ng_timer is 0. It reaches 0 on frame 4 in Ryu's own move, and which side moves first swaps every frame (pl_list_set, game_timer0 & 1): a throw on frame 4 grabs only when Ryu's side moved first, and the setup makes it so (measured).",
+     "Ryu leaves the ground on frame 5: a ground throw can't take an airborne fighter (catch_stance_ck), so →+HP comes out as Wolverine's s.HP (pl_nml_atck_ck).",
+     "Holding up-back, Ryu guards it in the air (measured with Ryu)."
+    ],
+    "ev": {
+     "k": "blk",
+     "at": 10,
+     "from": 4,
+     "crouch": false,
+     "by": "att",
+     "why": "Ryu is ahead, but Wolverine is about 217–255 units away: nothing of Ryu's reaches him before he is free, and a walk-up throw comes long after (measured with Magneto against Ryu)."
+    },
+    "basis": "data",
+    "uses": [
+     "Ryu's pre-jump: 4 frames",
+     "Ryu is on the ground through frame 4",
+     "s.HP active on 10; its boxes first reach the rising jump on 10"
+    ]
+   },
+   {
+    "a": "bait",
+    "d": "ub",
+    "tr": false,
+    "side": "N",
+    "short": "—",
+    "title": "Ryu jumps out; neutral",
+    "why": [
+     "Nothing is out, so the jump comes out."
+    ],
+    "ev": {
+     "k": "esc"
+    },
+    "basis": "data",
+    "uses": [
+     "Ryu's pre-jump: 4 frames"
+    ]
+   },
+   {
+    "a": "psy",
+    "d": "ub",
+    "tr": false,
+    "side": "M",
+    "short": "blocked, then low",
+    "title": "Blocks the assist; Wolverine dashes in low",
+    "why": [
+     "An assist's attack counts for proximity guard like the point's own.",
+     "pl_stand_ret checks guard before jump: with an attack out, ↖ is a standing guard.",
+     "Wolverine is free while Ryu still guards standing: his cr.LK, a low, hits on frame 31."
+    ],
+    "ev": {
+     "k": "blk",
+     "at": 2,
+     "from": 2,
+     "crouch": false,
+     "by": "psy",
+     "then": 31
+    },
+    "basis": "inferred",
+    "uses": [
+     "Ryu's pre-jump: 4 frames",
+     "cr.LK (low, start-up 5) reaches Ryu's standing guard: true",
+     "Wolverine is free first by Magneto's margin (a forward dash under the Psy-Blade), measured only with Magneto against Ryu"
+    ]
+   },
+   {
+    "a": "late",
+    "d": "ub",
+    "tr": false,
+    "side": "N",
+    "short": "escapes",
+    "title": "The cr.LK passes under the jump",
+    "why": [
+     "Up held as the get-up ends starts the jump on frame 1; its 4 pre-jump frames are on the ground but have the jump's hurt boxes.",
+     "By frame 9 the jump has risen 46 dots, clear of the cr.LK's hit box.",
+     "Wolverine has recovered by frame 21 and Ryu only lands on about 51: escaping gains nothing."
+    ],
+    "ev": {
+     "k": "esc"
+    },
+    "basis": "data",
+    "uses": [
+     "Ryu's pre-jump: 4 frames",
+     "cr.LK active on 9, 5 frames into the jump (46 dots up, 92 dots apart): it reaches the jump: false",
+     "Wolverine free on 21; Ryu lands on 51, his cr.LP active on 56"
+    ]
+   },
+   {
+    "a": "thr1",
+    "d": "ub",
+    "tr": false,
+    "side": "N",
+    "short": "block",
+    "title": "Jumps out of the guard; air-guards the normal",
+    "why": [
+     "No throw comes out before frame 4 (nor on frame 4 when Wolverine's side moves first): the →+HP is Wolverine's s.HP (pl_nml_atck_ck).",
+     "Ryu's standing guard lasts only its first picture with ↖ held: then, with nothing blocked, act_guard_hold starts the jump (pl_jump_ck) as an air guard."
+    ],
+    "ev": {
+     "k": "blk",
+     "at": 7,
+     "from": 2,
+     "crouch": false,
+     "by": "att",
+     "why": "Ryu is ahead, but Wolverine is about 217–255 units away: nothing of Ryu's reaches him before he is free, and a walk-up throw comes long after (measured with Magneto against Ryu)."
+    },
+    "basis": "inferred",
+    "uses": [
+     "Ryu's pre-jump: 4 frames",
+     "Ryu guards on 1 to 2, jumps from 3 and is on the ground through 6; s.HP active on 7, reaches the standing guard: true",
+     "the s.HP is active the frame Ryu leaves the ground",
+     "s.HP reaches the rising jump on 7"
+    ]
+   },
+   {
+    "a": "meaty",
+    "d": "nj",
+    "tr": false,
+    "side": "N",
+    "short": "escapes",
+    "title": "The cr.LK passes under the jump",
+    "why": [
+     "Up held as the get-up ends starts the jump on frame 1; its 4 pre-jump frames are on the ground but have the jump's hurt boxes.",
+     "The jump's hurt box doesn't come down to the cr.LK's hit box.",
+     "Wolverine has recovered by frame 13 and Ryu only lands on about 51: escaping gains nothing."
+    ],
+    "ev": {
+     "k": "esc"
+    },
+    "basis": "data",
+    "uses": [
+     "Ryu's pre-jump: 4 frames",
+     "cr.LK reaches Ryu's jump-start hurt box: false",
+     "Wolverine free on 13; Ryu lands on 51, his cr.LP active on 56"
+    ]
+   },
+   {
+    "a": "shk",
+    "d": "nj",
+    "tr": false,
+    "side": "M",
+    "short": "hit",
+    "title": "The s.HK catches the jump start",
+    "why": [
+     "Up held as the get-up ends starts the jump on frame 1; its 4 pre-jump frames are on the ground but have the jump's hurt boxes.",
+     "Its hit box overlaps the jump's hurt box."
+    ],
+    "ev": {
+     "k": "hitR",
+     "at": 1,
+     "how": "hi",
+     "by": "att"
+    },
+    "basis": "data",
+    "uses": [
+     "Ryu's pre-jump: 4 frames",
+     "s.HK reaches Ryu's jump-start hurt box: true"
+    ]
+   },
+   {
+    "a": "slp",
+    "d": "nj",
+    "tr": false,
+    "side": "M",
+    "short": "hit",
+    "title": "The s.LP catches the jump start",
+    "why": [
+     "Up held as the get-up ends starts the jump on frame 1; its 4 pre-jump frames are on the ground but have the jump's hurt boxes.",
+     "Its hit box overlaps the jump's hurt box."
+    ],
+    "ev": {
+     "k": "hitR",
+     "at": 1,
+     "how": "hi",
+     "by": "att"
+    },
+    "basis": "data",
+    "uses": [
+     "Ryu's pre-jump: 4 frames",
+     "s.LP reaches Ryu's jump-start hurt box: true"
+    ]
+   },
+   {
+    "a": "ioh",
+    "d": "nj",
+    "tr": false,
+    "side": "M",
+    "short": "hit",
+    "title": "The air attack hits the jump start",
+    "why": [
+     "Up held as the get-up ends starts the jump on frame 1; its 4 pre-jump frames are on the ground but have the jump's hurt boxes."
+    ],
+    "ev": {
+     "k": "hitR",
+     "at": 1,
+     "how": "hi",
+     "by": "att"
+    },
+    "basis": "inferred",
+    "uses": [
+     "the instant overhead is judged as a jump-in active on frame 1, though the attacker is rising, not falling",
+     "Ryu's pre-jump: 4 frames",
+     "an air attack falling onto the jump start reaches its hurt box (engine.ts's rule for Ryu)"
+    ]
+   },
+   {
+    "a": "thr4",
+    "d": "nj",
+    "tr": false,
+    "side": "N",
+    "short": "escapes",
+    "title": "Jumps clear of the throw and the s.HP",
+    "why": [
+     "Ryu can't be thrown during the get-up nor before nml_catch_ng_timer is 0. It reaches 0 on frame 4 in Ryu's own move, and which side moves first swaps every frame (pl_list_set, game_timer0 & 1): a throw on frame 4 grabs only when Ryu's side moved first, and the setup makes it so (measured).",
+     "Ryu leaves the ground on frame 5: a ground throw can't take an airborne fighter (catch_stance_ck), so →+HP comes out as Wolverine's s.HP (pl_nml_atck_ck).",
+     "Wolverine has recovered by frame 48 and Ryu only lands on about 51: escaping gains nothing."
+    ],
+    "ev": {
+     "k": "esc"
+    },
+    "basis": "data",
+    "uses": [
+     "Ryu's pre-jump: 4 frames",
+     "Ryu is on the ground through frame 4",
+     "s.HP active on 10: no active frame's boxes reach the rising jump",
+     "Wolverine free on 48; Ryu lands on 51, his cr.LP active on 56"
+    ]
+   },
+   {
+    "a": "bait",
+    "d": "nj",
+    "tr": false,
+    "side": "N",
+    "short": "—",
+    "title": "Ryu jumps out; neutral",
+    "why": [
+     "Nothing is out, so the jump comes out."
+    ],
+    "ev": {
+     "k": "esc"
+    },
+    "basis": "data",
+    "uses": [
+     "Ryu's pre-jump: 4 frames"
+    ]
+   },
+   {
+    "a": "psy",
+    "d": "nj",
+    "tr": false,
+    "side": "M",
+    "short": "hit",
+    "title": "The blade hits the jump start",
+    "why": [
+     "Up held as the get-up ends starts the jump on frame 1; its 4 pre-jump frames are on the ground but have the jump's hurt boxes.",
+     "An assist's attack counts for proximity guard like the point's own."
+    ],
+    "ev": {
+     "k": "hitR",
+     "at": 2,
+     "how": "hi",
+     "by": "psy"
+    },
+    "basis": "data",
+    "uses": [
+     "Ryu's pre-jump: 4 frames",
+     "the Psy-Blade reaches the height of the jump's box: true"
+    ]
+   },
+   {
+    "a": "late",
+    "d": "nj",
+    "tr": false,
+    "side": "N",
+    "short": "escapes",
+    "title": "The cr.LK passes under the jump",
+    "why": [
+     "Up held as the get-up ends starts the jump on frame 1; its 4 pre-jump frames are on the ground but have the jump's hurt boxes.",
+     "By frame 9 the jump has risen 43 dots, clear of the cr.LK's hit box.",
+     "Wolverine has recovered by frame 21 and Ryu only lands on about 51: escaping gains nothing."
+    ],
+    "ev": {
+     "k": "esc"
+    },
+    "basis": "data",
+    "uses": [
+     "Ryu's pre-jump: 4 frames",
+     "cr.LK active on 9, 5 frames into the jump (43 dots up, 71 dots apart): it reaches the jump: false",
+     "Wolverine free on 21; Ryu lands on 51, his cr.LP active on 56"
+    ]
+   },
+   {
+    "a": "thr1",
+    "d": "nj",
+    "tr": false,
+    "side": "M",
+    "short": "hit",
+    "title": "s.HP catches the jump",
+    "why": [
+     "Ryu can't be thrown during the get-up nor before nml_catch_ng_timer is 0. It reaches 0 on frame 4 in Ryu's own move, and which side moves first swaps every frame (pl_list_set, game_timer0 & 1): a throw on frame 4 grabs only when Ryu's side moved first, and the setup makes it so (measured).",
+     "No throw comes out before frame 4 (nor on frame 4 when Wolverine's side moves first): the →+HP is Wolverine's s.HP (pl_nml_atck_ck)."
+    ],
+    "ev": {
+     "k": "hitR",
+     "at": 7,
+     "how": "air",
+     "by": "att"
+    },
+    "basis": "data",
+    "uses": [
+     "Ryu's pre-jump: 4 frames",
+     "s.HP's boxes first reach the rising jump on 7"
+    ]
+   },
+   {
+    "a": "meaty",
+    "d": "fj",
+    "tr": false,
+    "side": "N",
+    "short": "escapes",
+    "title": "The cr.LK passes under the jump",
+    "why": [
+     "Up held as the get-up ends starts the jump on frame 1; its 4 pre-jump frames are on the ground but have the jump's hurt boxes.",
+     "The jump's hurt box doesn't come down to the cr.LK's hit box.",
+     "Wolverine has recovered by frame 13 and Ryu only lands on about 51: escaping gains nothing."
+    ],
+    "ev": {
+     "k": "esc"
+    },
+    "basis": "data",
+    "uses": [
+     "Ryu's pre-jump: 4 frames",
+     "cr.LK reaches Ryu's jump-start hurt box: false",
+     "Wolverine free on 13; Ryu lands on 51, his cr.LP active on 56"
+    ]
+   },
+   {
+    "a": "shk",
+    "d": "fj",
+    "tr": false,
+    "side": "M",
+    "short": "hit",
+    "title": "The s.HK catches the jump start",
+    "why": [
+     "Up held as the get-up ends starts the jump on frame 1; its 4 pre-jump frames are on the ground but have the jump's hurt boxes.",
+     "Its hit box overlaps the jump's hurt box."
+    ],
+    "ev": {
+     "k": "hitR",
+     "at": 1,
+     "how": "hi",
+     "by": "att"
+    },
+    "basis": "data",
+    "uses": [
+     "Ryu's pre-jump: 4 frames",
+     "s.HK reaches Ryu's jump-start hurt box: true"
+    ]
+   },
+   {
+    "a": "slp",
+    "d": "fj",
+    "tr": false,
+    "side": "M",
+    "short": "hit",
+    "title": "The s.LP catches the jump start",
+    "why": [
+     "Up held as the get-up ends starts the jump on frame 1; its 4 pre-jump frames are on the ground but have the jump's hurt boxes.",
+     "Its hit box overlaps the jump's hurt box."
+    ],
+    "ev": {
+     "k": "hitR",
+     "at": 1,
+     "how": "hi",
+     "by": "att"
+    },
+    "basis": "data",
+    "uses": [
+     "Ryu's pre-jump: 4 frames",
+     "s.LP reaches Ryu's jump-start hurt box: true"
+    ]
+   },
+   {
+    "a": "ioh",
+    "d": "fj",
+    "tr": false,
+    "side": "M",
+    "short": "hit",
+    "title": "The air attack hits the jump start",
+    "why": [
+     "Up held as the get-up ends starts the jump on frame 1; its 4 pre-jump frames are on the ground but have the jump's hurt boxes."
+    ],
+    "ev": {
+     "k": "hitR",
+     "at": 1,
+     "how": "hi",
+     "by": "att"
+    },
+    "basis": "inferred",
+    "uses": [
+     "the instant overhead is judged as a jump-in active on frame 1, though the attacker is rising, not falling",
+     "Ryu's pre-jump: 4 frames",
+     "an air attack falling onto the jump start reaches its hurt box (engine.ts's rule for Ryu)"
+    ]
+   },
+   {
+    "a": "thr4",
+    "d": "fj",
+    "tr": false,
+    "side": "N",
+    "short": "escapes",
+    "title": "Jumps clear of the throw and the s.HP",
+    "why": [
+     "Ryu can't be thrown during the get-up nor before nml_catch_ng_timer is 0. It reaches 0 on frame 4 in Ryu's own move, and which side moves first swaps every frame (pl_list_set, game_timer0 & 1): a throw on frame 4 grabs only when Ryu's side moved first, and the setup makes it so (measured).",
+     "Ryu leaves the ground on frame 5: a ground throw can't take an airborne fighter (catch_stance_ck), so →+HP comes out as Wolverine's s.HP (pl_nml_atck_ck).",
+     "Wolverine has recovered by frame 48 and Ryu only lands on about 51: escaping gains nothing."
+    ],
+    "ev": {
+     "k": "esc"
+    },
+    "basis": "data",
+    "uses": [
+     "Ryu's pre-jump: 4 frames",
+     "Ryu is on the ground through frame 4",
+     "s.HP active on 10: no active frame's boxes reach the rising jump",
+     "Wolverine free on 48; Ryu lands on 51, his cr.LP active on 56"
+    ]
+   },
+   {
+    "a": "bait",
+    "d": "fj",
+    "tr": false,
+    "side": "N",
+    "short": "—",
+    "title": "Ryu jumps in on Wolverine",
+    "why": [
+     "Nothing is out, so the jump comes out."
+    ],
+    "ev": {
+     "k": "esc"
+    },
+    "basis": "data",
+    "uses": [
+     "Ryu's pre-jump: 4 frames"
+    ]
+   },
+   {
+    "a": "psy",
+    "d": "fj",
+    "tr": false,
+    "side": "M",
+    "short": "hit",
+    "title": "The blade hits the jump start",
+    "why": [
+     "Up held as the get-up ends starts the jump on frame 1; its 4 pre-jump frames are on the ground but have the jump's hurt boxes.",
+     "An assist's attack counts for proximity guard like the point's own."
+    ],
+    "ev": {
+     "k": "hitR",
+     "at": 2,
+     "how": "hi",
+     "by": "psy"
+    },
+    "basis": "data",
+    "uses": [
+     "Ryu's pre-jump: 4 frames",
+     "the Psy-Blade reaches the height of the jump's box: true"
+    ]
+   },
+   {
+    "a": "late",
+    "d": "fj",
+    "tr": false,
+    "side": "N",
+    "short": "escapes",
+    "title": "The cr.LK passes under the jump",
+    "why": [
+     "Up held as the get-up ends starts the jump on frame 1; its 4 pre-jump frames are on the ground but have the jump's hurt boxes.",
+     "By frame 9 the jump has risen 44 dots, clear of the cr.LK's hit box.",
+     "Wolverine has recovered by frame 21 and Ryu only lands on about 51: escaping gains nothing."
+    ],
+    "ev": {
+     "k": "esc"
+    },
+    "basis": "data",
+    "uses": [
+     "Ryu's pre-jump: 4 frames",
+     "cr.LK active on 9, 5 frames into the jump (44 dots up, 52 dots apart): it reaches the jump: false",
+     "Wolverine free on 21; Ryu lands on 51, his cr.LP active on 56"
+    ]
+   },
+   {
+    "a": "thr1",
+    "d": "fj",
+    "tr": false,
+    "side": "M",
+    "short": "hit",
+    "title": "s.HP catches the jump",
+    "why": [
+     "Ryu can't be thrown during the get-up nor before nml_catch_ng_timer is 0. It reaches 0 on frame 4 in Ryu's own move, and which side moves first swaps every frame (pl_list_set, game_timer0 & 1): a throw on frame 4 grabs only when Ryu's side moved first, and the setup makes it so (measured).",
+     "No throw comes out before frame 4 (nor on frame 4 when Wolverine's side moves first): the →+HP is Wolverine's s.HP (pl_nml_atck_ck)."
+    ],
+    "ev": {
+     "k": "hitR",
+     "at": 7,
+     "how": "air",
+     "by": "att"
+    },
+    "basis": "data",
+    "uses": [
+     "Ryu's pre-jump: 4 frames",
+     "s.HP's boxes first reach the rising jump on 7"
+    ]
+   },
+   {
+    "a": "meaty",
+    "d": "tech",
+    "tr": false,
+    "side": "M",
+    "short": "hit",
+    "title": "Holding → is no guard",
+    "why": [
+     "Ryu only guards once an attack of Wolverine's side is out (proximity guard, pl_guard_req_ck): holding back with nothing out is a walk."
+    ],
+    "ev": {
+     "k": "hitR",
+     "at": 1,
+     "how": "lo",
+     "by": "att"
+    },
+    "basis": "rule",
+    "uses": []
+   },
+   {
+    "a": "shk",
+    "d": "tech",
+    "tr": false,
+    "side": "M",
+    "short": "hit",
+    "title": "Holding → is no guard",
+    "why": [
+     "Ryu only guards once an attack of Wolverine's side is out (proximity guard, pl_guard_req_ck): holding back with nothing out is a walk."
+    ],
+    "ev": {
+     "k": "hitR",
+     "at": 1,
+     "how": "hi",
+     "by": "att"
+    },
+    "basis": "rule",
+    "uses": []
+   },
+   {
+    "a": "slp",
+    "d": "tech",
+    "tr": false,
+    "side": "M",
+    "short": "hit",
+    "title": "Holding → is no guard",
+    "why": [
+     "Ryu only guards once an attack of Wolverine's side is out (proximity guard, pl_guard_req_ck): holding back with nothing out is a walk."
+    ],
+    "ev": {
+     "k": "hitR",
+     "at": 1,
+     "how": "hi",
+     "by": "att"
+    },
+    "basis": "rule",
+    "uses": []
+   },
+   {
+    "a": "ioh",
+    "d": "tech",
+    "tr": false,
+    "side": "M",
+    "short": "hit",
+    "title": "Holding → is no guard",
+    "why": [
+     "Ryu only guards once an attack of Wolverine's side is out (proximity guard, pl_guard_req_ck): holding back with nothing out is a walk."
+    ],
+    "ev": {
+     "k": "hitR",
+     "at": 1,
+     "how": "hi",
+     "by": "att"
+    },
+    "basis": "inferred",
+    "uses": [
+     "the instant overhead is judged as a jump-in active on frame 1, though the attacker is rising, not falling"
+    ]
+   },
+   {
+    "a": "thr4",
+    "d": "tech",
+    "tr": false,
+    "side": "N",
+    "short": "tech",
+    "title": "Throw broken: both knocked apart",
+    "why": [
+     "Ryu can't be thrown during the get-up nor before nml_catch_ng_timer is 0. It reaches 0 on frame 4 in Ryu's own move, and which side moves first swaps every frame (pl_list_set, game_timer0 & 1): a throw on frame 4 grabs only when Ryu's side moved first, and the setup makes it so (measured).",
+     "After the 10-frame freeze, ← or → with HP or HK breaks the throw for 4 frames (pl_catch_escape).",
+     "Grabbed on frame 4, knocked apart on 17 (measured with Ryu)."
+    ],
+    "ev": {
+     "k": "tech",
+     "at": 17,
+     "grab": 4
+    },
+    "basis": "rule",
+    "uses": []
+   },
+   {
+    "a": "bait",
+    "d": "tech",
+    "tr": false,
+    "side": "N",
+    "short": "block",
+    "title": "→+s.HP blocked: Ryu -13, out of reach",
+    "why": [
+     "Measured with Magneto against Ryu: the attacker blocks twice (27 and about 40) and ends about 255 units (153 dots) away, free 6 frames before Ryu; the punish has to reach Ryu's recovery from there. Magneto's s.LP does: it hits Ryu on 74 from 264 units.",
+     "Wolverine's cr.LP reaches 152."
+    ],
+    "ev": {
+     "k": "none"
+    },
+    "basis": "inferred",
+    "uses": [
+     "Ryu's throw reaches 66 dots; the baiting Wolverine is about 81.5 dots away on frame 5 (walk_spd_tbl, from the Magneto vs Ryu measurement)",
+     "→+s.HP on block: -13",
+     "Wolverine's cr.LP reaches 152 dots into Ryu's stepping punch recovery; about 153 apart once both are free",
+     "the two blocks push Wolverine about as far as Magneto from Ryu"
+    ]
+   },
+   {
+    "a": "psy",
+    "d": "tech",
+    "tr": false,
+    "side": "M",
+    "short": "hit",
+    "title": "Holding → is no guard",
+    "why": [
+     "An assist's attack counts for proximity guard like the point's own."
+    ],
+    "ev": {
+     "k": "hitR",
+     "at": 2,
+     "how": "hi",
+     "by": "psy"
+    },
+    "basis": "rule",
+    "uses": []
+   },
+   {
+    "a": "late",
+    "d": "tech",
+    "tr": false,
+    "side": "R",
+    "short": "throws",
+    "title": "Wolverine stands inside Ryu's throw reach: thrown on frame 5",
+    "why": [
+     "Throws are settled before the frame's hit check (play_move), so a throw beats an attack that becomes active that frame.",
+     "Wolverine is at 71, inside Ryu's throw reach (88), in the middle of his cr.LK on frame 5: a fighter in an attack can be thrown."
+    ],
+    "ev": {
+     "k": "thrM",
+     "at": 5
+    },
+    "basis": "data",
+    "uses": [
+     "Wolverine at 71 for the low; Ryu's throw reaches 72 then, 88 with his 4 frames' walk in"
+    ]
+   },
+   {
+    "a": "thr1",
+    "d": "tech",
+    "tr": false,
+    "side": "R",
+    "short": "throws",
+    "title": "Ryu's throw beats the s.HP",
+    "why": [
+     "No throw comes out before frame 4 (nor on frame 4 when Wolverine's side moves first): the →+HP is Wolverine's s.HP (pl_nml_atck_ck).",
+     "Throws are settled before the frame's hit check (play_move), so a throw beats an attack that becomes active that frame."
+    ],
+    "ev": {
+     "k": "thrM",
+     "at": 5
+    },
+    "basis": "data",
+    "uses": [
+     "Wolverine stands at 56 (the bodies touch); Ryu's reaches 66 on frame 5, 82 with his 4 frames' walk in; s.HP active on 7",
+     "Ryu's throw box meets Wolverine's catch boxes from -20 to 82"
+    ]
+   },
+   {
+    "a": "meaty",
+    "d": "pb",
+    "tr": false,
+    "side": "N",
+    "short": "push",
+    "title": "Blocks, then push-blocks Wolverine away",
+    "why": [
+     "In guard, LP+HP within 20 frames of a blocked hit is a push block (dash_cancel_ck, act_guard_back).",
+     "The push alone is even: nothing of Ryu's lands on Wolverine after it (measured with Magneto against Ryu)."
+    ],
+    "ev": {
+     "k": "blk",
+     "at": 1,
+     "from": 1,
+     "crouch": true,
+     "by": "att",
+     "pb": true,
+     "why": "Wolverine is ahead, but nothing he has reaches Ryu in time (measured with Magneto against Ryu)."
+    },
+    "basis": "data",
+    "uses": [
+     "cr.LK reaches the crouching guard: true"
+    ]
+   },
+   {
+    "a": "shk",
+    "d": "pb",
+    "tr": false,
+    "side": "N",
+    "short": "push",
+    "title": "Blocks, then push-blocks Wolverine away",
+    "why": [
+     "In guard, LP+HP within 20 frames of a blocked hit is a push block (dash_cancel_ck, act_guard_back).",
+     "The push alone is even: nothing of Ryu's lands on Wolverine after it (measured with Magneto against Ryu)."
+    ],
+    "ev": {
+     "k": "blk",
+     "at": 1,
+     "from": 1,
+     "crouch": true,
+     "by": "att",
+     "pb": true,
+     "why": "Ryu is ahead, but Wolverine is about 217–255 units away: nothing of Ryu's reaches him before he is free, and a walk-up throw comes long after (measured with Magneto against Ryu)."
+    },
+    "basis": "data",
+    "uses": [
+     "s.HK reaches the crouching guard: true"
+    ]
+   },
+   {
+    "a": "slp",
+    "d": "pb",
+    "tr": false,
+    "side": "N",
+    "short": "push",
+    "title": "Blocks, then push-blocks Wolverine away",
+    "why": [
+     "In guard, LP+HP within 20 frames of a blocked hit is a push block (dash_cancel_ck, act_guard_back).",
+     "The push alone is even: nothing of Ryu's lands on Wolverine after it (measured with Magneto against Ryu)."
+    ],
+    "ev": {
+     "k": "blk",
+     "at": 1,
+     "from": 1,
+     "crouch": true,
+     "by": "att",
+     "pb": true
+    },
+    "basis": "data",
+    "uses": [
+     "s.LP reaches the crouching guard: true"
+    ]
+   },
+   {
+    "a": "ioh",
+    "d": "pb",
+    "tr": false,
+    "side": "M",
+    "short": "hit",
+    "title": "The overhead hits the crouch",
+    "why": [
+     "An overhead (guard type 2) is only blocked standing (guard_ck)."
+    ],
+    "ev": {
+     "k": "hitR",
+     "at": 1,
+     "how": "cr",
+     "by": "att"
+    },
+    "basis": "inferred",
+    "uses": [
+     "the instant overhead is judged as a jump-in active on frame 1, though the attacker is rising, not falling",
+     "j.LK guard: overhead"
+    ]
+   },
+   {
+    "a": "thr4",
+    "d": "pb",
+    "tr": false,
+    "side": "N",
+    "short": "tech",
+    "title": "Thrown, but the mash breaks it",
+    "why": [
+     "Nothing was blocked, so LP+HP isn't a push block: in a crouch the game checks normals before the dash (act_crouching), so it is Ryu's cr.HP, pressed on frame 3 (frame 1's press is lost in the get-up; measured with Ryu) and active on 12.",
+     "Ryu can't be thrown during the get-up nor before nml_catch_ng_timer is 0. It reaches 0 on frame 4 in Ryu's own move, and which side moves first swaps every frame (pl_list_set, game_timer0 & 1): a throw on frame 4 grabs only when Ryu's side moved first, and the setup makes it so (measured).",
+     "A fighter starting an attack can be thrown, but ↙ holds back, so an HP pressed in the 4 frames after the throw's freeze breaks it (pl_catch_escape: ← or → with HP or HK). Grabbed on 4, apart on 17 (measured with Ryu)."
+    ],
+    "ev": {
+     "k": "tech",
+     "at": 17,
+     "grab": 4
+    },
+    "basis": "data",
+    "uses": [
+     "cr.HP active on 12",
+     "the throw-reach box meets Ryu's crouching catch boxes from 56: true"
+    ]
+   },
+   {
+    "a": "bait",
+    "d": "pb",
+    "tr": false,
+    "side": "N",
+    "short": "block",
+    "title": "Wolverine blocks the cr.HP, pushed out of reach",
+    "why": [
+     "Nothing was blocked, so LP+HP isn't a push block: in a crouch the game checks normals before the dash (act_crouching), so it is Ryu's cr.HP, pressed on frame 3 (frame 1's press is lost in the get-up; measured with Ryu) and active on 12.",
+     "Blocked it leaves Ryu -7, but the block pushes Wolverine away and nothing of his reaches before Ryu recovers."
+    ],
+    "ev": {
+     "k": "none",
+     "why": "Wolverine is ahead, but the push leaves him about 285 units away: nothing of his reaches (measured with Magneto against Ryu)."
+    },
+    "basis": "inferred",
+    "uses": [
+     "cr.HP on block: -7",
+     "Wolverine's punish doesn't reach after the cr.HP's pushback (measured with Ryu's cr.HP: about 285 units)"
+    ]
+   },
+   {
+    "a": "psy",
+    "d": "pb",
+    "tr": false,
+    "side": "N",
+    "short": "push",
+    "title": "Blocks; the push block moves Psylocke",
+    "why": [
+     "A push block moves the fighter whose attack was blocked (dm_at_w)."
+    ],
+    "ev": {
+     "k": "blk",
+     "at": 2,
+     "from": 2,
+     "crouch": true,
+     "by": "psy",
+     "pb": true,
+     "why": "Wolverine is ahead, but Ryu is crouch-guarding: his lows are blocked and no overhead of his is fast enough (measured with Magneto against Ryu)."
+    },
+    "basis": "data",
+    "uses": [
+     "the Psy-Blade reaches the crouching guard's height: true"
+    ]
+   },
+   {
+    "a": "late",
+    "d": "pb",
+    "tr": false,
+    "side": "M",
+    "short": "hit",
+    "title": "The cr.LK hits the cr.HP's start-up",
+    "why": [
+     "Nothing was blocked, so LP+HP isn't a push block: in a crouch the game checks normals before the dash (act_crouching), so it is Ryu's cr.HP, pressed on frame 3 (frame 1's press is lost in the get-up; measured with Ryu) and active on 12.",
+     "An attack's start-up is no guard."
+    ],
+    "ev": {
+     "k": "hitR",
+     "at": 9,
+     "how": "cr",
+     "by": "att"
+    },
+    "basis": "data",
+    "uses": [
+     "cr.HP active on 12; the cr.LK on 9, reaching the crouch: true",
+     "the cr.LK first reaches the cr.HP's hurt boxes on frame 9 of 9-12"
+    ]
+   },
+   {
+    "a": "thr1",
+    "d": "pb",
+    "tr": false,
+    "side": "M",
+    "short": "hit",
+    "title": "The s.HP hits the cr.HP's start-up",
+    "why": [
+     "Nothing was blocked, so LP+HP isn't a push block: in a crouch the game checks normals before the dash (act_crouching), so it is Ryu's cr.HP, pressed on frame 3 (frame 1's press is lost in the get-up; measured with Ryu) and active on 12.",
+     "An attack's start-up is no guard."
+    ],
+    "ev": {
+     "k": "hitR",
+     "at": 7,
+     "how": "cr",
+     "by": "att"
+    },
+    "basis": "inferred",
+    "uses": [
+     "the s.HP's start-up makes Ryu crouch-guard first, and the press after the guard is the cr.HP (measured with Ryu)",
+     "cr.HP active on 12; the s.HP on 7, reaching the crouch: true",
+     "the s.HP first reaches the cr.HP's hurt boxes on frame 7 of 7-12"
+    ]
+   },
+   {
+    "a": "meaty",
+    "d": "srk",
+    "tr": false,
+    "side": "M",
+    "short": "hit",
+    "title": "No reversal: the low hits",
+    "why": [
+     "In the original game a special pressed during the get-up is refused (sp_ok_ck, N_GET_UP) and the earliest one starts on frame 2: Ryu stands up holding the motion's last direction, not guarding."
+    ],
+    "ev": {
+     "k": "hitR",
+     "at": 1,
+     "how": "cr",
+     "by": "att"
+    },
+    "basis": "data",
+    "uses": [
+     "cr.LK reaches the crouch: true"
+    ]
+   },
+   {
+    "a": "shk",
+    "d": "srk",
+    "tr": false,
+    "side": "M",
+    "short": "hit",
+    "title": "No reversal: the s.HK hits",
+    "why": [
+     "In the original game a special pressed during the get-up is refused (sp_ok_ck, N_GET_UP) and the earliest one starts on frame 2: Ryu stands up holding the motion's last direction, not guarding."
+    ],
+    "ev": {
+     "k": "hitR",
+     "at": 1,
+     "how": "cr",
+     "by": "att"
+    },
+    "basis": "data",
+    "uses": [
+     "s.HK reaches the crouch: true; its first picture: true"
+    ]
+   },
+   {
+    "a": "slp",
+    "d": "srk",
+    "tr": false,
+    "side": "M",
+    "short": "hit",
+    "title": "No reversal: the s.LP hits",
+    "why": [
+     "In the original game a special pressed during the get-up is refused (sp_ok_ck, N_GET_UP) and the earliest one starts on frame 2: Ryu stands up holding the motion's last direction, not guarding."
+    ],
+    "ev": {
+     "k": "hitR",
+     "at": 1,
+     "how": "cr",
+     "by": "att"
+    },
+    "basis": "data",
+    "uses": [
+     "s.LP reaches the crouch: true; its first picture: true"
+    ]
+   },
+   {
+    "a": "ioh",
+    "d": "srk",
+    "tr": false,
+    "side": "M",
+    "short": "hit",
+    "title": "No reversal: the jump-in hits",
+    "why": [
+     "In the original game a special pressed during the get-up is refused (sp_ok_ck, N_GET_UP) and the earliest one starts on frame 2: Ryu stands up holding the motion's last direction, not guarding."
+    ],
+    "ev": {
+     "k": "hitR",
+     "at": 1,
+     "how": "cr",
+     "by": "att"
+    },
+    "basis": "inferred",
+    "uses": [
+     "the instant overhead is judged as a jump-in active on frame 1, though the attacker is rising, not falling"
+    ]
+   },
+   {
+    "a": "thr4",
+    "d": "srk",
+    "tr": false,
+    "side": "M",
+    "short": "thrown",
+    "title": "No reversal: thrown on frame 4",
+    "why": [
+     "In the original game a special pressed during the get-up is refused (sp_ok_ck, N_GET_UP) and the earliest one starts on frame 2: Ryu stands up holding the motion's last direction, not guarding.",
+     "Ryu can't be thrown during the get-up nor before nml_catch_ng_timer is 0. It reaches 0 on frame 4 in Ryu's own move, and which side moves first swaps every frame (pl_list_set, game_timer0 & 1): a throw on frame 4 grabs only when Ryu's side moved first, and the setup makes it so (measured)."
+    ],
+    "ev": {
+     "k": "thrR",
+     "at": 4
+    },
+    "basis": "data",
+    "uses": [
+     "the throw-reach box meets Ryu's crouching catch boxes from 56: true"
+    ]
+   },
+   {
+    "a": "bait",
+    "d": "srk",
+    "tr": false,
+    "side": "N",
+    "short": "—",
+    "title": "Nothing happens",
+    "why": [
+     "In the original game a special pressed during the get-up is refused (sp_ok_ck, N_GET_UP) and the earliest one starts on frame 2: Ryu stands up holding the motion's last direction, not guarding."
+    ],
+    "ev": {
+     "k": "none"
+    },
+    "basis": "rule",
+    "uses": []
+   },
+   {
+    "a": "psy",
+    "d": "srk",
+    "tr": false,
+    "side": "M",
+    "short": "hit",
+    "title": "No reversal: the blade hits",
+    "why": [
+     "In the original game a special pressed during the get-up is refused (sp_ok_ck, N_GET_UP) and the earliest one starts on frame 2: Ryu stands up holding the motion's last direction, not guarding.",
+     "An assist's attack counts for proximity guard like the point's own."
+    ],
+    "ev": {
+     "k": "hitR",
+     "at": 2,
+     "how": "cr",
+     "by": "psy"
+    },
+    "basis": "data",
+    "uses": [
+     "the blade reaches the crouch: true"
+    ]
+   },
+   {
+    "a": "late",
+    "d": "srk",
+    "tr": false,
+    "side": "M",
+    "short": "hit",
+    "title": "No reversal: the low hits",
+    "why": [
+     "In the original game a special pressed during the get-up is refused (sp_ok_ck, N_GET_UP) and the earliest one starts on frame 2: Ryu stands up holding the motion's last direction, not guarding."
+    ],
+    "ev": {
+     "k": "hitR",
+     "at": 9,
+     "how": "cr",
+     "by": "att"
+    },
+    "basis": "data",
+    "uses": [
+     "cr.LK reaches the crouch: true"
+    ]
+   },
+   {
+    "a": "thr1",
+    "d": "srk",
+    "tr": false,
+    "side": "M",
+    "short": "hit",
+    "title": "No reversal: the s.HP hits",
+    "why": [
+     "In the original game a special pressed during the get-up is refused (sp_ok_ck, N_GET_UP) and the earliest one starts on frame 2: Ryu stands up holding the motion's last direction, not guarding.",
+     "No throw comes out before frame 4 (nor on frame 4 when Wolverine's side moves first): the →+HP is Wolverine's s.HP (pl_nml_atck_ck)."
+    ],
+    "ev": {
+     "k": "hitR",
+     "at": 7,
+     "how": "cr",
+     "by": "att"
+    },
+    "basis": "data",
+    "uses": [
+     "s.HP reaches the crouch: true"
+    ]
+   },
+   {
+    "a": "meaty",
+    "d": "mash",
+    "tr": false,
+    "side": "M",
+    "short": "hit",
+    "title": "The attack is active first",
+    "why": [
+     "Normals are not held over from the get-up, so the jab has to be pressed on frame 1 itself; a mash does that.",
+     "It is active on frame 5."
+    ],
+    "ev": {
+     "k": "hitR",
+     "at": 1,
+     "how": "cr",
+     "by": "att"
+    },
+    "basis": "data",
+    "uses": [
+     "cr.LP pressed on frame 2 (the mash presses on even frames), active on 5",
+     "cr.LK reaches the crouch: true"
+    ]
+   },
+   {
+    "a": "shk",
+    "d": "mash",
+    "tr": false,
+    "side": "M",
+    "short": "hit",
+    "title": "The attack is active first",
+    "why": [
+     "Normals are not held over from the get-up, so the jab has to be pressed on frame 1 itself; a mash does that.",
+     "It is active on frame 5."
+    ],
+    "ev": {
+     "k": "hitR",
+     "at": 1,
+     "how": "cr",
+     "by": "att"
+    },
+    "basis": "data",
+    "uses": [
+     "cr.LP pressed on frame 2 (the mash presses on even frames), active on 5",
+     "s.HK reaches the crouch: true"
+    ]
+   },
+   {
+    "a": "slp",
+    "d": "mash",
+    "tr": false,
+    "side": "M",
+    "short": "hit",
+    "title": "The attack is active first",
+    "why": [
+     "Normals are not held over from the get-up, so the jab has to be pressed on frame 1 itself; a mash does that.",
+     "It is active on frame 5."
+    ],
+    "ev": {
+     "k": "hitR",
+     "at": 1,
+     "how": "cr",
+     "by": "att"
+    },
+    "basis": "data",
+    "uses": [
+     "cr.LP pressed on frame 2 (the mash presses on even frames), active on 5",
+     "s.LP reaches the crouch: true"
+    ]
+   },
+   {
+    "a": "ioh",
+    "d": "mash",
+    "tr": false,
+    "side": "M",
+    "short": "hit",
+    "title": "The jump-in is active first",
+    "why": [
+     "An overhead (guard type 2) is only blocked standing (guard_ck)."
+    ],
+    "ev": {
+     "k": "hitR",
+     "at": 1,
+     "how": "cr",
+     "by": "att"
+    },
+    "basis": "inferred",
+    "uses": [
+     "the instant overhead is judged as a jump-in active on frame 1, though the attacker is rising, not falling",
+     "cr.LP pressed on frame 2 (the mash presses on even frames), active on 5"
+    ]
+   },
+   {
+    "a": "thr4",
+    "d": "mash",
+    "tr": false,
+    "side": "M",
+    "short": "thrown",
+    "title": "Thrown as the jab comes out",
+    "why": [
+     "Ryu can't be thrown during the get-up nor before nml_catch_ng_timer is 0. It reaches 0 on frame 4 in Ryu's own move, and which side moves first swaps every frame (pl_list_set, game_timer0 & 1): a throw on frame 4 grabs only when Ryu's side moved first, and the setup makes it so (measured).",
+     "Throws are settled before the frame's hit check (play_move), so a throw beats an attack that becomes active that frame."
+    ],
+    "ev": {
+     "k": "thrR",
+     "at": 4
+    },
+    "basis": "data",
+    "uses": [
+     "cr.LP pressed on frame 2 (the mash presses on even frames), active on 5"
+    ]
+   },
+   {
+    "a": "bait",
+    "d": "mash",
+    "tr": false,
+    "side": "M",
+    "short": "punished",
+    "title": "The jabs are blocked; Wolverine punishes the crouching jabber",
+    "why": [
+     "Wolverine blocks the jab and is free before Ryu stops jabbing. Ryu crouches as he jabs, so the follow-up is the quickest normal that reaches a crouch (Magneto against Ryu: free on 26, his cr.LP reaches the crouching Ryu from 222 units and hits on 30 with no dash; the s.LP blast passes over a crouch; measured by the runner's s.punish)."
+    ],
+    "ev": {
+     "k": "punish",
+     "at": 30,
+     "blocked": 5
+    },
+    "basis": "inferred",
+    "uses": [
+     "cr.LP pressed on frame 2 (the mash presses on even frames), active on 5",
+     "cr.LP reaches the baiting Wolverine (about 81.5 dots away on frame 5): true",
+     "Wolverine is free while Ryu still jabs, and something of his reaches the crouching jabber (measured with Magneto against Ryu)"
+    ]
+   },
+   {
+    "a": "psy",
+    "d": "mash",
+    "tr": false,
+    "side": "M",
+    "short": "hit",
+    "title": "The blade is active first",
+    "why": [
+     "An assist's attack counts for proximity guard like the point's own."
+    ],
+    "ev": {
+     "k": "hitR",
+     "at": 2,
+     "how": "cr",
+     "by": "psy"
+    },
+    "basis": "data",
+    "uses": [
+     "cr.LP pressed on frame 2 (the mash presses on even frames), active on 5",
+     "the blade reaches the crouch: true"
+    ]
+   },
+   {
+    "a": "late",
+    "d": "mash",
+    "tr": false,
+    "side": "R",
+    "short": "jab",
+    "title": "The jab hits first",
+    "why": [
+     "The jab is active on 5 and reaches Wolverine on 5, the attack on 9."
+    ],
+    "ev": {
+     "k": "hitM",
+     "at": 5,
+     "by": "jab"
+    },
+    "basis": "data",
+    "uses": [
+     "cr.LP pressed on frame 2 (the mash presses on even frames), active on 5",
+     "cr.LK reaches the crouch: true",
+     "cr.LP reaches Wolverine at 71: first on frame 5 (the attack active on 9)"
+    ]
+   },
+   {
+    "a": "thr1",
+    "d": "mash",
+    "tr": false,
+    "side": "R",
+    "short": "jab",
+    "title": "The jab hits first",
+    "why": [
+     "The jab is active on 5 and reaches Wolverine on 5, the attack on 7."
+    ],
+    "ev": {
+     "k": "hitM",
+     "at": 5,
+     "by": "jab"
+    },
+    "basis": "data",
+    "uses": [
+     "cr.LP pressed on frame 2 (the mash presses on even frames), active on 5",
+     "s.HP reaches the crouch: true",
+     "cr.LP reaches Wolverine at 56: first on frame 5 (the attack active on 7)"
+    ]
+   },
+   {
+    "a": "meaty",
+    "d": "roll",
+    "tr": false,
+    "side": "N",
+    "short": "n/a",
+    "title": "After a sweep he rolls as he lands: no setup is ready",
+    "why": [
+     "Ryu can roll after a sweep: ← ↙ ↓ + a button during the knockdown, and he rolls forward (42 frames) as he lands, with no lying state (the sweep's reaction sets ukemi_flag, as a throw does; measured after Ken's and Magneto's sweeps on Ryu). The attacker is still recovering from his sweep then, so no setup here can be ready for it.",
+     "These cells assume the all-pairs knockdown, the attacker's sweep (the launcher, held down, for Hulk, Spiral and Blackheart). The explorer's Magneto vs Ryu knocks down with the air-combo slam instead, which gives no roll."
+    ],
+    "ev": {
+     "k": "none"
+    },
+    "basis": "data",
+    "uses": [
+     "he rolls as he lands from the sweep, before the attacker has recovered from it"
+    ]
+   },
+   {
+    "a": "shk",
+    "d": "roll",
+    "tr": false,
+    "side": "N",
+    "short": "n/a",
+    "title": "After a sweep he rolls as he lands: no setup is ready",
+    "why": [
+     "Ryu can roll after a sweep: ← ↙ ↓ + a button during the knockdown, and he rolls forward (42 frames) as he lands, with no lying state (the sweep's reaction sets ukemi_flag, as a throw does; measured after Ken's and Magneto's sweeps on Ryu). The attacker is still recovering from his sweep then, so no setup here can be ready for it.",
+     "These cells assume the all-pairs knockdown, the attacker's sweep (the launcher, held down, for Hulk, Spiral and Blackheart). The explorer's Magneto vs Ryu knocks down with the air-combo slam instead, which gives no roll."
+    ],
+    "ev": {
+     "k": "none"
+    },
+    "basis": "data",
+    "uses": [
+     "he rolls as he lands from the sweep, before the attacker has recovered from it"
+    ]
+   },
+   {
+    "a": "slp",
+    "d": "roll",
+    "tr": false,
+    "side": "N",
+    "short": "n/a",
+    "title": "After a sweep he rolls as he lands: no setup is ready",
+    "why": [
+     "Ryu can roll after a sweep: ← ↙ ↓ + a button during the knockdown, and he rolls forward (42 frames) as he lands, with no lying state (the sweep's reaction sets ukemi_flag, as a throw does; measured after Ken's and Magneto's sweeps on Ryu). The attacker is still recovering from his sweep then, so no setup here can be ready for it.",
+     "These cells assume the all-pairs knockdown, the attacker's sweep (the launcher, held down, for Hulk, Spiral and Blackheart). The explorer's Magneto vs Ryu knocks down with the air-combo slam instead, which gives no roll."
+    ],
+    "ev": {
+     "k": "none"
+    },
+    "basis": "data",
+    "uses": [
+     "he rolls as he lands from the sweep, before the attacker has recovered from it"
+    ]
+   },
+   {
+    "a": "ioh",
+    "d": "roll",
+    "tr": false,
+    "side": "N",
+    "short": "n/a",
+    "title": "After a sweep he rolls as he lands: no setup is ready",
+    "why": [
+     "Ryu can roll after a sweep: ← ↙ ↓ + a button during the knockdown, and he rolls forward (42 frames) as he lands, with no lying state (the sweep's reaction sets ukemi_flag, as a throw does; measured after Ken's and Magneto's sweeps on Ryu). The attacker is still recovering from his sweep then, so no setup here can be ready for it.",
+     "These cells assume the all-pairs knockdown, the attacker's sweep (the launcher, held down, for Hulk, Spiral and Blackheart). The explorer's Magneto vs Ryu knocks down with the air-combo slam instead, which gives no roll."
+    ],
+    "ev": {
+     "k": "none"
+    },
+    "basis": "inferred",
+    "uses": [
+     "the instant overhead is judged as a jump-in active on frame 1, though the attacker is rising, not falling",
+     "he rolls as he lands from the sweep, before the attacker has recovered from it"
+    ]
+   },
+   {
+    "a": "thr4",
+    "d": "roll",
+    "tr": false,
+    "side": "N",
+    "short": "n/a",
+    "title": "After a sweep he rolls as he lands: no setup is ready",
+    "why": [
+     "Ryu can roll after a sweep: ← ↙ ↓ + a button during the knockdown, and he rolls forward (42 frames) as he lands, with no lying state (the sweep's reaction sets ukemi_flag, as a throw does; measured after Ken's and Magneto's sweeps on Ryu). The attacker is still recovering from his sweep then, so no setup here can be ready for it.",
+     "These cells assume the all-pairs knockdown, the attacker's sweep (the launcher, held down, for Hulk, Spiral and Blackheart). The explorer's Magneto vs Ryu knocks down with the air-combo slam instead, which gives no roll."
+    ],
+    "ev": {
+     "k": "none"
+    },
+    "basis": "data",
+    "uses": [
+     "he rolls as he lands from the sweep, before the attacker has recovered from it"
+    ]
+   },
+   {
+    "a": "bait",
+    "d": "roll",
+    "tr": false,
+    "side": "N",
+    "short": "n/a",
+    "title": "After a sweep he rolls as he lands: no setup is ready",
+    "why": [
+     "Ryu can roll after a sweep: ← ↙ ↓ + a button during the knockdown, and he rolls forward (42 frames) as he lands, with no lying state (the sweep's reaction sets ukemi_flag, as a throw does; measured after Ken's and Magneto's sweeps on Ryu). The attacker is still recovering from his sweep then, so no setup here can be ready for it.",
+     "These cells assume the all-pairs knockdown, the attacker's sweep (the launcher, held down, for Hulk, Spiral and Blackheart). The explorer's Magneto vs Ryu knocks down with the air-combo slam instead, which gives no roll."
+    ],
+    "ev": {
+     "k": "none"
+    },
+    "basis": "data",
+    "uses": [
+     "he rolls as he lands from the sweep, before the attacker has recovered from it"
+    ]
+   },
+   {
+    "a": "psy",
+    "d": "roll",
+    "tr": false,
+    "side": "N",
+    "short": "n/a",
+    "title": "After a sweep he rolls as he lands: no setup is ready",
+    "why": [
+     "Ryu can roll after a sweep: ← ↙ ↓ + a button during the knockdown, and he rolls forward (42 frames) as he lands, with no lying state (the sweep's reaction sets ukemi_flag, as a throw does; measured after Ken's and Magneto's sweeps on Ryu). The attacker is still recovering from his sweep then, so no setup here can be ready for it.",
+     "These cells assume the all-pairs knockdown, the attacker's sweep (the launcher, held down, for Hulk, Spiral and Blackheart). The explorer's Magneto vs Ryu knocks down with the air-combo slam instead, which gives no roll."
+    ],
+    "ev": {
+     "k": "none"
+    },
+    "basis": "data",
+    "uses": [
+     "he rolls as he lands from the sweep, before the attacker has recovered from it"
+    ]
+   },
+   {
+    "a": "late",
+    "d": "roll",
+    "tr": false,
+    "side": "N",
+    "short": "n/a",
+    "title": "After a sweep he rolls as he lands: no setup is ready",
+    "why": [
+     "Ryu can roll after a sweep: ← ↙ ↓ + a button during the knockdown, and he rolls forward (42 frames) as he lands, with no lying state (the sweep's reaction sets ukemi_flag, as a throw does; measured after Ken's and Magneto's sweeps on Ryu). The attacker is still recovering from his sweep then, so no setup here can be ready for it.",
+     "These cells assume the all-pairs knockdown, the attacker's sweep (the launcher, held down, for Hulk, Spiral and Blackheart). The explorer's Magneto vs Ryu knocks down with the air-combo slam instead, which gives no roll."
+    ],
+    "ev": {
+     "k": "none"
+    },
+    "basis": "data",
+    "uses": [
+     "he rolls as he lands from the sweep, before the attacker has recovered from it"
+    ]
+   },
+   {
+    "a": "thr1",
+    "d": "roll",
+    "tr": false,
+    "side": "N",
+    "short": "n/a",
+    "title": "After a sweep he rolls as he lands: no setup is ready",
+    "why": [
+     "Ryu can roll after a sweep: ← ↙ ↓ + a button during the knockdown, and he rolls forward (42 frames) as he lands, with no lying state (the sweep's reaction sets ukemi_flag, as a throw does; measured after Ken's and Magneto's sweeps on Ryu). The attacker is still recovering from his sweep then, so no setup here can be ready for it.",
+     "These cells assume the all-pairs knockdown, the attacker's sweep (the launcher, held down, for Hulk, Spiral and Blackheart). The explorer's Magneto vs Ryu knocks down with the air-combo slam instead, which gives no roll."
+    ],
+    "ev": {
+     "k": "none"
+    },
+    "basis": "data",
+    "uses": [
+     "he rolls as he lands from the sweep, before the attacker has recovered from it"
+    ]
+   },
+   {
+    "a": "meaty",
+    "d": "srk",
+    "tr": true,
+    "side": "R",
+    "short": "reversal",
+    "title": "Shoryuken (L) goes through and hits",
+    "why": [
+     "True Reversals keeps the press from the get-up's last 10 frames and starts the special on frame 1.",
+     "No hurt box on frames 1–13; active on 4."
+    ],
+    "ev": {
+     "k": "hitM",
+     "at": 4,
+     "by": "rev"
+    },
+    "basis": "data",
+    "uses": [
+     "Shoryuken (L): starts on frame 1, active on 4, no hurt or throw box on 1–13, 40 frames",
+     "the attack first reaches Shoryuken (L)'s hurt boxes on frame none of 1-2",
+     "Shoryuken (L) reaches Wolverine at 71: true"
+    ]
+   },
+   {
+    "a": "shk",
+    "d": "srk",
+    "tr": true,
+    "side": "R",
+    "short": "reversal",
+    "title": "Shoryuken (L) goes through and hits",
+    "why": [
+     "True Reversals keeps the press from the get-up's last 10 frames and starts the special on frame 1.",
+     "No hurt box on frames 1–13; active on 4."
+    ],
+    "ev": {
+     "k": "hitM",
+     "at": 4,
+     "by": "rev"
+    },
+    "basis": "data",
+    "uses": [
+     "Shoryuken (L): starts on frame 1, active on 4, no hurt or throw box on 1–13, 40 frames",
+     "the attack first reaches Shoryuken (L)'s hurt boxes on frame none of 1-4",
+     "Shoryuken (L) reaches Wolverine at 71: true"
+    ]
+   },
+   {
+    "a": "slp",
+    "d": "srk",
+    "tr": true,
+    "side": "R",
+    "short": "reversal",
+    "title": "Shoryuken (L) goes through and hits",
+    "why": [
+     "True Reversals keeps the press from the get-up's last 10 frames and starts the special on frame 1.",
+     "No hurt box on frames 1–13; active on 4."
+    ],
+    "ev": {
+     "k": "hitM",
+     "at": 4,
+     "by": "rev"
+    },
+    "basis": "data",
+    "uses": [
+     "Shoryuken (L): starts on frame 1, active on 4, no hurt or throw box on 1–13, 40 frames",
+     "the attack first reaches Shoryuken (L)'s hurt boxes on frame none of 1-4",
+     "Shoryuken (L) reaches Wolverine at 71: true"
+    ]
+   },
+   {
+    "a": "ioh",
+    "d": "srk",
+    "tr": true,
+    "side": "R",
+    "short": "reversal",
+    "title": "Shoryuken (L) goes through and hits",
+    "why": [
+     "True Reversals keeps the press from the get-up's last 10 frames and starts the special on frame 1.",
+     "No hurt box on frames 1–13; active on 4."
+    ],
+    "ev": {
+     "k": "hitM",
+     "at": 4,
+     "by": "rev",
+     "air": true
+    },
+    "basis": "inferred",
+    "uses": [
+     "the instant overhead is judged as a jump-in active on frame 1, though the attacker is rising, not falling",
+     "Shoryuken (L): starts on frame 1, active on 4, no hurt or throw box on 1–13, 40 frames",
+     "Shoryuken (L)'s hit boxes first meet Wolverine's rising jump on frame 4 (71 dots apart)",
+     "Shoryuken (L) reaches Wolverine in the air"
+    ]
+   },
+   {
+    "a": "thr4",
+    "d": "srk",
+    "tr": true,
+    "side": "R",
+    "short": "reversal",
+    "title": "Shoryuken (L) can't be thrown",
+    "why": [
+     "True Reversals keeps the press from the get-up's last 10 frames and starts the special on frame 1.",
+     "Ryu can't be thrown during the get-up nor before nml_catch_ng_timer is 0. It reaches 0 on frame 4 in Ryu's own move, and which side moves first swaps every frame (pl_list_set, game_timer0 & 1): a throw on frame 4 grabs only when Ryu's side moved first, and the setup makes it so (measured)."
+    ],
+    "ev": {
+     "k": "hitM",
+     "at": 4,
+     "by": "rev"
+    },
+    "basis": "data",
+    "uses": [
+     "Shoryuken (L): starts on frame 1, active on 4, no hurt or throw box on 1–13, 40 frames",
+     "no hurt or throw box through frame 13; a catch box on frame 4: false"
+    ]
+   },
+   {
+    "a": "bait",
+    "d": "srk",
+    "tr": true,
+    "side": "M",
+    "short": "punished",
+    "title": "Blocked: Ryu -18",
+    "why": [
+     "True Reversals keeps the press from the get-up's last 10 frames and starts the special on frame 1.",
+     "The block pushes Wolverine away (about 220 units after Ryu's Shoryuken: measured), so he walks in, then his s.LP."
+    ],
+    "ev": {
+     "k": "punish",
+     "at": 36,
+     "blocked": 4
+    },
+    "basis": "inferred",
+    "uses": [
+     "Shoryuken (L): starts on frame 1, active on 4, no hurt or throw box on 1–13, 40 frames",
+     "Shoryuken (L) reaches 106 dots; the baiting Wolverine is about 82 dots away on frame 4",
+     "Shoryuken (L) blocked: -18 (18 frames of guard stun assumed)",
+     "Wolverine's fastest normal: s.LP, 3 frames, against a lead of 18",
+     "the s.LP reaches Ryu after the pushback"
+    ]
+   },
+   {
+    "a": "psy",
+    "d": "srk",
+    "tr": true,
+    "side": "R",
+    "short": "trade",
+    "title": "Hits Psylocke; Wolverine answers from afar",
+    "why": [
+     "True Reversals keeps the press from the get-up's last 10 frames and starts the special on frame 1.",
+     "The point is free while Psylocke attacks, but far away.",
+     "Measured with Magneto against Ryu: Psylocke takes 23; Magneto's s.LP blast hits Ryu on frame 42 (4 damage). A trade the defender wins."
+    ],
+    "ev": {
+     "k": "hitPsy",
+     "at": 4,
+     "then": 36,
+     "why": "A trade in Ryu's favour: Psylocke loses far more than Ryu (measured with Magneto against Ryu: 23 against 4)."
+    },
+    "basis": "inferred",
+    "uses": [
+     "Shoryuken (L): starts on frame 1, active on 4, no hurt or throw box on 1–13, 40 frames",
+     "Shoryuken (L) reaches Psylocke",
+     "Wolverine answers from afar with something that reaches (Magneto's s.LP blast, measured against Ryu), and Shoryuken (L) on Psylocke outdamages it"
+    ]
+   },
+   {
+    "a": "late",
+    "d": "srk",
+    "tr": true,
+    "side": "R",
+    "short": "reversal",
+    "title": "Shoryuken (L) goes through and hits",
+    "why": [
+     "True Reversals keeps the press from the get-up's last 10 frames and starts the special on frame 1.",
+     "No hurt box on frames 1–13; active on 4."
+    ],
+    "ev": {
+     "k": "hitM",
+     "at": 4,
+     "by": "rev"
+    },
+    "basis": "data",
+    "uses": [
+     "Shoryuken (L): starts on frame 1, active on 4, no hurt or throw box on 1–13, 40 frames",
+     "the attack first reaches Shoryuken (L)'s hurt boxes on frame none of 9-10",
+     "Shoryuken (L) reaches Wolverine at 71: true"
+    ]
+   },
+   {
+    "a": "thr1",
+    "d": "srk",
+    "tr": true,
+    "side": "R",
+    "short": "reversal",
+    "title": "Shoryuken (L) goes through and hits",
+    "why": [
+     "True Reversals keeps the press from the get-up's last 10 frames and starts the special on frame 1.",
+     "No hurt box on frames 1–13; active on 4."
+    ],
+    "ev": {
+     "k": "hitM",
+     "at": 4,
+     "by": "rev"
+    },
+    "basis": "data",
+    "uses": [
+     "Shoryuken (L): starts on frame 1, active on 4, no hurt or throw box on 1–13, 40 frames",
+     "the attack first reaches Shoryuken (L)'s hurt boxes on frame none of 7-10",
+     "Shoryuken (L) reaches Wolverine at 56: true"
+    ]
+   }
+  ],
+  "basis": {
+   "data": 69,
+   "inferred": 27,
+   "rule": 12
+  }
+ },
+ "asDefender": {
+  "vs": "magneto",
+  "attacker": "magneto",
+  "defender": "wolverine",
+  "pair": {
+   "thrA": 62,
+   "thrReach": 72,
+   "touch": 62,
+   "thrD": 77,
+   "gLow": 73,
+   "gShk": 73,
+   "gSlp": null,
+   "gOvh": null,
+   "gIoh": null,
+   "iohLow": 83.46875,
+   "cTop": 63,
+   "ioh": {
+    "s": false,
+    "c": false,
+    "j": false,
+    "cr": false
+   },
+   "ovh": {
+    "s": false,
+    "c": false,
+    "j": false,
+    "cr": false,
+    "ci": false
+   },
+   "low": {
+    "s": true,
+    "c": true,
+    "j": false,
+    "cr": true
+   },
+   "shk": {
+    "s": true,
+    "c": true,
+    "j": true,
+    "cr": true,
+    "ci": true
+   },
+   "slp": {
+    "s": false,
+    "c": false,
+    "j": false,
+    "cr": false,
+    "ci": false
+   },
+   "shp": {
+    "s": true,
+    "c": true,
+    "j": true,
+    "cr": true
+   },
+   "psy": {
+    "c": true,
+    "cr": true,
+    "j": true
+   }
+  },
+  "attacks": [
+   {
+    "id": "meaty",
+    "name": "Meaty cr.LK",
+    "short": "cr.LK"
+   },
+   {
+    "id": "shk",
+    "name": "Meaty s.HK",
+    "short": "s.HK"
+   },
+   {
+    "id": "tjf",
+    "name": "Tri-jump j.LK, in front",
+    "short": "TJ front"
+   },
+   {
+    "id": "thr4",
+    "name": "Throw on frame 4, the first one",
+    "short": "Throw f4"
+   },
+   {
+    "id": "bait",
+    "name": "Wait and block",
+    "short": "Bait"
+   },
+   {
+    "id": "late",
+    "name": "Mistimed meaty: cr.LK pressed on frame 5",
+    "short": "Late f5",
+    "bad": true
+   },
+   {
+    "id": "thr1",
+    "name": "Throw on frame 1 (comes out as s.HP)",
+    "short": "Throw f1",
+    "bad": true
+   }
+  ],
+  "lacks": [
+   {
+    "id": "slp",
+    "name": "Meaty s.LP",
+    "why": "s.LP's hit boxes don't reach Wolverine standing at any spacing"
+   },
+   {
+    "id": "ovh",
+    "name": "Meaty overhead: none",
+    "why": "none of Magneto's ground normals is guarded overhead"
+   },
+   {
+    "id": "ioh",
+    "name": "Instant overhead: j.HK on the way up",
+    "why": "j.HK comes out 7 frames into the jump, its hit box 83 dots up: above Wolverine's crouching guard (top 63), or out of reach"
+   },
+   {
+    "id": "tjx",
+    "name": "Tri-jump j.HK, cross-up",
+    "why": "n/a after a sweep: Magneto is free on frame -21 after his cr.HK against Wolverine (measured), and this setup's first input is on frame -24; the air-combo slam (test_wakeup.py's knockdown) doesn't knock Wolverine down (measured: the combo drops)"
+   },
+   {
+    "id": "psy",
+    "name": "Psylocke α assist alone",
+    "why": "n/a after a sweep: Magneto is free on frame -21 after his cr.HK against Wolverine (measured), and this setup's first input is on frame -26; the air-combo slam (test_wakeup.py's knockdown) doesn't knock Wolverine down (measured: the combo drops)"
+   },
+   {
+    "id": "dashpsy",
+    "name": "Dash, assist, jump over",
+    "why": "n/a after a sweep: Magneto is free on frame -21 after his cr.HK against Wolverine (measured), and this setup's first input is on frame -26; the air-combo slam (test_wakeup.py's knockdown) doesn't knock Wolverine down (measured: the combo drops)"
+   },
+   {
+    "id": "tje",
+    "name": "Empty tri-jump, cr.LK on landing",
+    "why": "Magneto's air dash comes out 10 frames into the super jump at the earliest and lasts 23 frames, skimming 16 dots up, then he falls for 10 more: the earliest empty tri-jump after a knockdown lands on frame 19 (measured)"
+   }
+  ],
+  "defences": [
+   {
+    "id": "sg",
+    "name": "Hold ← (stand guard)",
+    "short": "← guard"
+   },
+   {
+    "id": "cg",
+    "name": "Hold ↙ (crouch guard)",
+    "short": "↙ guard"
+   },
+   {
+    "id": "xg",
+    "name": "Hold → (guard the cross-up)",
+    "short": "→ guard"
+   },
+   {
+    "id": "ub",
+    "name": "Hold ↖ (guard or jump back)",
+    "short": "↖ OS"
+   },
+   {
+    "id": "nj",
+    "name": "Jump straight up",
+    "short": "↑ jump"
+   },
+   {
+    "id": "fj",
+    "name": "Jump forward",
+    "short": "↗ jump"
+   },
+   {
+    "id": "tech",
+    "name": "Hold →, mash HP (tech; else s.HP)",
+    "short": "→+HP"
+   },
+   {
+    "id": "pb",
+    "name": "Hold ↙, press LP+HP (push block)",
+    "short": "↙ PP"
+   },
+   {
+    "id": "srk",
+    "name": "Reversal: Tornado Claw (L)",
+    "short": "Reversal"
+   },
+   {
+    "id": "mash",
+    "name": "Mash cr.LP",
+    "short": "Mash"
+   },
+   {
+    "id": "roll",
+    "name": "Roll (as he lands from the sweep)",
+    "short": "Roll"
+   }
+  ],
+  "dLacks": [],
+  "cells": [
+   {
+    "a": "meaty",
+    "d": "sg",
+    "tr": false,
+    "side": "M",
+    "short": "hit",
+    "title": "The low hits a standing guard",
+    "why": [
+     "A low (guard type 4) is only blocked crouching (guard_ck)."
+    ],
+    "ev": {
+     "k": "hitR",
+     "at": 1,
+     "how": "lo",
+     "by": "att"
+    },
+    "basis": "data",
+    "uses": [
+     "cr.LK (low) reaches Wolverine's standing guard: true"
+    ]
+   },
+   {
+    "a": "shk",
+    "d": "sg",
+    "tr": false,
+    "side": "N",
+    "short": "block",
+    "title": "Blocked standing: Magneto -9, out of reach",
+    "why": [
+     "A mid is blocked standing or crouching."
+    ],
+    "ev": {
+     "k": "blk",
+     "at": 1,
+     "from": 1,
+     "crouch": false,
+     "by": "att",
+     "why": "Wolverine is ahead, but Magneto is about 217–255 units away: nothing of Wolverine's reaches him before he is free, and a walk-up throw comes long after (measured with Magneto against Ryu)."
+    },
+    "basis": "inferred",
+    "uses": [
+     "s.HK (mid) reaches Wolverine's standing guard: true",
+     "s.HK on block -9",
+     "a punish reaches Magneto after the s.HK's pushback (not modelled; measured with Magneto's s.HK: out of reach)"
+    ]
+   },
+   {
+    "a": "tjf",
+    "d": "sg",
+    "tr": false,
+    "side": "M",
+    "short": "blocked, then low",
+    "title": "Blocked high; Magneto lands first and goes low",
+    "why": [
+     "An overhead (guard type 2) is only blocked standing (guard_ck).",
+     "Magneto is free while Wolverine still guards standing: his cr.LK, a low, hits on frame 15."
+    ],
+    "ev": {
+     "k": "blk",
+     "at": 1,
+     "from": 1,
+     "crouch": false,
+     "by": "att",
+     "then": 15
+    },
+    "basis": "inferred",
+    "uses": [
+     "j.↓+LK guard: overhead",
+     "cr.LK (low, start-up 2) reaches Wolverine's standing guard: true",
+     "Magneto is free first by Magneto's margin (the tri-jump's landing), measured only with Magneto against Ryu"
+    ]
+   },
+   {
+    "a": "thr4",
+    "d": "sg",
+    "tr": false,
+    "side": "M",
+    "short": "thrown",
+    "title": "Thrown on frame 4",
+    "why": [
+     "Wolverine can't be thrown during the get-up nor before nml_catch_ng_timer is 0. It reaches 0 on frame 4 in Wolverine's own move, and which side moves first swaps every frame (pl_list_set, game_timer0 & 1): a throw on frame 4 grabs only when Wolverine's side moved first, and the setup makes it so (measured).",
+     "With nothing out Wolverine isn't guarding, and can be thrown (catch_ck refuses only N_GUARD)."
+    ],
+    "ev": {
+     "k": "thrR",
+     "at": 4
+    },
+    "basis": "rule",
+    "uses": []
+   },
+   {
+    "a": "bait",
+    "d": "sg",
+    "tr": false,
+    "side": "N",
+    "short": "—",
+    "title": "Nothing happens",
+    "why": [
+     "Neither side does anything the other can punish."
+    ],
+    "ev": {
+     "k": "none"
+    },
+    "basis": "rule",
+    "uses": []
+   },
+   {
+    "a": "late",
+    "d": "sg",
+    "tr": false,
+    "side": "M",
+    "short": "hit",
+    "title": "The low hits a standing guard",
+    "why": [
+     "A low (guard type 4) is only blocked crouching (guard_ck)."
+    ],
+    "ev": {
+     "k": "hitR",
+     "at": 6,
+     "how": "lo",
+     "by": "att"
+    },
+    "basis": "data",
+    "uses": [
+     "cr.LK (low) reaches Wolverine's standing guard: true"
+    ]
+   },
+   {
+    "a": "thr1",
+    "d": "sg",
+    "tr": false,
+    "side": "N",
+    "short": "block",
+    "title": "No throw yet: s.HP is blocked",
+    "why": [
+     "Wolverine can't be thrown during the get-up nor before nml_catch_ng_timer is 0. It reaches 0 on frame 4 in Wolverine's own move, and which side moves first swaps every frame (pl_list_set, game_timer0 & 1): a throw on frame 4 grabs only when Wolverine's side moved first, and the setup makes it so (measured).",
+     "No throw comes out before frame 4 (nor on frame 4 when Magneto's side moves first): the →+HP is Magneto's s.HP (pl_nml_atck_ck)."
+    ],
+    "ev": {
+     "k": "blk",
+     "at": 6,
+     "from": 2,
+     "crouch": false,
+     "by": "att",
+     "why": "Wolverine is ahead, but Magneto is about 217–255 units away: nothing of Wolverine's reaches him before he is free, and a walk-up throw comes long after (measured with Magneto against Ryu)."
+    },
+    "basis": "data",
+    "uses": [
+     "s.HP reaches the standing guard at throw range: true"
+    ]
+   },
+   {
+    "a": "meaty",
+    "d": "cg",
+    "tr": false,
+    "side": "N",
+    "short": "block",
+    "title": "Blocked crouching: Magneto -1",
+    "why": [
+     "A low (guard type 4) is only blocked crouching (guard_ck)."
+    ],
+    "ev": {
+     "k": "blk",
+     "at": 1,
+     "from": 1,
+     "crouch": true,
+     "by": "att"
+    },
+    "basis": "data",
+    "uses": [
+     "cr.LK (low) reaches Wolverine's crouching guard: true",
+     "cr.LK on block -1"
+    ]
+   },
+   {
+    "a": "shk",
+    "d": "cg",
+    "tr": false,
+    "side": "N",
+    "short": "block",
+    "title": "Blocked crouching: Magneto -9, out of reach",
+    "why": [
+     "A mid is blocked standing or crouching."
+    ],
+    "ev": {
+     "k": "blk",
+     "at": 1,
+     "from": 1,
+     "crouch": true,
+     "by": "att",
+     "why": "Wolverine is ahead, but Magneto is about 217–255 units away: nothing of Wolverine's reaches him before he is free, and a walk-up throw comes long after (measured with Magneto against Ryu)."
+    },
+    "basis": "inferred",
+    "uses": [
+     "s.HK (mid) reaches Wolverine's crouching guard: true",
+     "s.HK on block -9",
+     "a punish reaches Magneto after the s.HK's pushback (not modelled; measured with Magneto's s.HK: out of reach)"
+    ]
+   },
+   {
+    "a": "tjf",
+    "d": "cg",
+    "tr": false,
+    "side": "M",
+    "short": "hit",
+    "title": "The overhead hits a crouching guard",
+    "why": [
+     "An overhead (guard type 2) is only blocked standing (guard_ck)."
+    ],
+    "ev": {
+     "k": "hitR",
+     "at": 1,
+     "how": "cr",
+     "by": "att"
+    },
+    "basis": "data",
+    "uses": [
+     "Wolverine's crouching guard is 63 dots high; the j.↓+LK's bottom is 44.9 on frame 1",
+     "j.↓+LK guard: overhead"
+    ]
+   },
+   {
+    "a": "thr4",
+    "d": "cg",
+    "tr": false,
+    "side": "M",
+    "short": "thrown",
+    "title": "Thrown on frame 4",
+    "why": [
+     "Wolverine can't be thrown during the get-up nor before nml_catch_ng_timer is 0. It reaches 0 on frame 4 in Wolverine's own move, and which side moves first swaps every frame (pl_list_set, game_timer0 & 1): a throw on frame 4 grabs only when Wolverine's side moved first, and the setup makes it so (measured).",
+     "With nothing out Wolverine isn't guarding, and can be thrown (catch_ck refuses only N_GUARD)."
+    ],
+    "ev": {
+     "k": "thrR",
+     "at": 4
+    },
+    "basis": "data",
+    "uses": [
+     "the throw-reach box meets Wolverine's crouching catch boxes from 62: true"
+    ]
+   },
+   {
+    "a": "bait",
+    "d": "cg",
+    "tr": false,
+    "side": "N",
+    "short": "—",
+    "title": "Nothing happens",
+    "why": [
+     "Neither side does anything the other can punish."
+    ],
+    "ev": {
+     "k": "none"
+    },
+    "basis": "rule",
+    "uses": []
+   },
+   {
+    "a": "late",
+    "d": "cg",
+    "tr": false,
+    "side": "N",
+    "short": "block",
+    "title": "Blocked crouching: Magneto -1",
+    "why": [
+     "A low (guard type 4) is only blocked crouching (guard_ck)."
+    ],
+    "ev": {
+     "k": "blk",
+     "at": 6,
+     "from": 5,
+     "crouch": true,
+     "by": "att"
+    },
+    "basis": "data",
+    "uses": [
+     "cr.LK (low) reaches Wolverine's crouching guard: true",
+     "cr.LK on block -1"
+    ]
+   },
+   {
+    "a": "thr1",
+    "d": "cg",
+    "tr": false,
+    "side": "N",
+    "short": "block",
+    "title": "No throw yet: s.HP is blocked",
+    "why": [
+     "Wolverine can't be thrown during the get-up nor before nml_catch_ng_timer is 0. It reaches 0 on frame 4 in Wolverine's own move, and which side moves first swaps every frame (pl_list_set, game_timer0 & 1): a throw on frame 4 grabs only when Wolverine's side moved first, and the setup makes it so (measured).",
+     "No throw comes out before frame 4 (nor on frame 4 when Magneto's side moves first): the →+HP is Magneto's s.HP (pl_nml_atck_ck)."
+    ],
+    "ev": {
+     "k": "blk",
+     "at": 6,
+     "from": 2,
+     "crouch": true,
+     "by": "att",
+     "why": "Wolverine is ahead, but Magneto is about 217–255 units away: nothing of Wolverine's reaches him before he is free, and a walk-up throw comes long after (measured with Magneto against Ryu)."
+    },
+    "basis": "data",
+    "uses": [
+     "s.HP reaches the crouching guard at throw range: true"
+    ]
+   },
+   {
+    "a": "meaty",
+    "d": "xg",
+    "tr": false,
+    "side": "M",
+    "short": "hit",
+    "title": "Holding toward Magneto is no guard",
+    "why": [
+     "Wolverine only guards once an attack of Magneto's side is out (proximity guard, pl_guard_req_ck): holding back with nothing out is a walk."
+    ],
+    "ev": {
+     "k": "hitR",
+     "at": 1,
+     "how": "lo",
+     "by": "att"
+    },
+    "basis": "data",
+    "uses": [
+     "cr.LK reaches the standing Wolverine: true"
+    ]
+   },
+   {
+    "a": "shk",
+    "d": "xg",
+    "tr": false,
+    "side": "M",
+    "short": "hit",
+    "title": "Holding toward Magneto is no guard",
+    "why": [
+     "Wolverine only guards once an attack of Magneto's side is out (proximity guard, pl_guard_req_ck): holding back with nothing out is a walk."
+    ],
+    "ev": {
+     "k": "hitR",
+     "at": 1,
+     "how": "hi",
+     "by": "att"
+    },
+    "basis": "data",
+    "uses": [
+     "s.HK reaches the standing Wolverine: true"
+    ]
+   },
+   {
+    "a": "tjf",
+    "d": "xg",
+    "tr": false,
+    "side": "M",
+    "short": "hit",
+    "title": "Holding toward Magneto is no guard",
+    "why": [
+     "Wolverine only guards once an attack of Magneto's side is out (proximity guard, pl_guard_req_ck): holding back with nothing out is a walk."
+    ],
+    "ev": {
+     "k": "hitR",
+     "at": 1,
+     "how": "hi",
+     "by": "att"
+    },
+    "basis": "data",
+    "uses": [
+     "j.↓+LK guard: overhead"
+    ]
+   },
+   {
+    "a": "thr4",
+    "d": "xg",
+    "tr": false,
+    "side": "M",
+    "short": "thrown",
+    "title": "Thrown on frame 4",
+    "why": [
+     "Wolverine can't be thrown during the get-up nor before nml_catch_ng_timer is 0. It reaches 0 on frame 4 in Wolverine's own move, and which side moves first swaps every frame (pl_list_set, game_timer0 & 1): a throw on frame 4 grabs only when Wolverine's side moved first, and the setup makes it so (measured).",
+     "With nothing out Wolverine isn't guarding, and can be thrown (catch_ck refuses only N_GUARD)."
+    ],
+    "ev": {
+     "k": "thrR",
+     "at": 4
+    },
+    "basis": "rule",
+    "uses": []
+   },
+   {
+    "a": "bait",
+    "d": "xg",
+    "tr": false,
+    "side": "N",
+    "short": "—",
+    "title": "Nothing happens",
+    "why": [
+     "Neither side does anything the other can punish."
+    ],
+    "ev": {
+     "k": "none"
+    },
+    "basis": "rule",
+    "uses": []
+   },
+   {
+    "a": "late",
+    "d": "xg",
+    "tr": false,
+    "side": "M",
+    "short": "hit",
+    "title": "Holding toward Magneto is no guard",
+    "why": [
+     "Wolverine only guards once an attack of Magneto's side is out (proximity guard, pl_guard_req_ck): holding back with nothing out is a walk."
+    ],
+    "ev": {
+     "k": "hitR",
+     "at": 6,
+     "how": "lo",
+     "by": "att"
+    },
+    "basis": "data",
+    "uses": [
+     "cr.LK reaches the standing Wolverine: true"
+    ]
+   },
+   {
+    "a": "thr1",
+    "d": "xg",
+    "tr": false,
+    "side": "M",
+    "short": "hit",
+    "title": "No throw yet: s.HP hits",
+    "why": [
+     "Wolverine can't be thrown during the get-up nor before nml_catch_ng_timer is 0. It reaches 0 on frame 4 in Wolverine's own move, and which side moves first swaps every frame (pl_list_set, game_timer0 & 1): a throw on frame 4 grabs only when Wolverine's side moved first, and the setup makes it so (measured).",
+     "No throw comes out before frame 4 (nor on frame 4 when Magneto's side moves first): the →+HP is Magneto's s.HP (pl_nml_atck_ck).",
+     "Wolverine only guards once an attack of Magneto's side is out (proximity guard, pl_guard_req_ck): holding back with nothing out is a walk."
+    ],
+    "ev": {
+     "k": "hitR",
+     "at": 6,
+     "how": "hi",
+     "by": "att"
+    },
+    "basis": "data",
+    "uses": [
+     "s.HP active on 6"
+    ]
+   },
+   {
+    "a": "meaty",
+    "d": "ub",
+    "tr": false,
+    "side": "M",
+    "short": "hit",
+    "title": "Guards standing: the low hits",
+    "why": [
+     "pl_stand_ret checks guard before jump: with an attack out, ↖ is a standing guard.",
+     "A low (guard type 4) is only blocked crouching (guard_ck)."
+    ],
+    "ev": {
+     "k": "hitR",
+     "at": 1,
+     "how": "lo",
+     "by": "att"
+    },
+    "basis": "data",
+    "uses": [
+     "Wolverine's pre-jump: 4 frames"
+    ]
+   },
+   {
+    "a": "shk",
+    "d": "ub",
+    "tr": false,
+    "side": "N",
+    "short": "block",
+    "title": "Guards standing: blocks the s.HK, Magneto -9, out of reach",
+    "why": [
+     "pl_stand_ret checks guard before jump: with an attack out, ↖ is a standing guard.",
+     "A mid is blocked standing or crouching."
+    ],
+    "ev": {
+     "k": "blk",
+     "at": 1,
+     "from": -5,
+     "crouch": false,
+     "by": "att",
+     "why": "Wolverine is ahead, but Magneto is about 217–255 units away: nothing of Wolverine's reaches him before he is free, and a walk-up throw comes long after (measured with Magneto against Ryu)."
+    },
+    "basis": "inferred",
+    "uses": [
+     "Wolverine's pre-jump: 4 frames",
+     "a punish reaches Magneto after the s.HK's pushback (not modelled; measured with Magneto's s.HK: out of reach)"
+    ]
+   },
+   {
+    "a": "tjf",
+    "d": "ub",
+    "tr": false,
+    "side": "M",
+    "short": "blocked, then low",
+    "title": "Blocked high; Magneto lands first and goes low",
+    "why": [
+     "pl_stand_ret checks guard before jump: with an attack out, ↖ is a standing guard.",
+     "An overhead (guard type 2) is only blocked standing (guard_ck).",
+     "Magneto is free while Wolverine still guards standing: his cr.LK, a low, hits on frame 15."
+    ],
+    "ev": {
+     "k": "blk",
+     "at": 1,
+     "from": 1,
+     "crouch": false,
+     "by": "att",
+     "then": 15
+    },
+    "basis": "inferred",
+    "uses": [
+     "Wolverine's pre-jump: 4 frames",
+     "cr.LK (low, start-up 2) reaches Wolverine's standing guard: true",
+     "Magneto is free first by Magneto's margin (the tri-jump's landing), measured only with Magneto against Ryu"
+    ]
+   },
+   {
+    "a": "thr4",
+    "d": "ub",
+    "tr": false,
+    "side": "N",
+    "short": "block",
+    "title": "Jumps clear of the throw; air-guards the normal",
+    "why": [
+     "Wolverine can't be thrown during the get-up nor before nml_catch_ng_timer is 0. It reaches 0 on frame 4 in Wolverine's own move, and which side moves first swaps every frame (pl_list_set, game_timer0 & 1): a throw on frame 4 grabs only when Wolverine's side moved first, and the setup makes it so (measured).",
+     "Wolverine leaves the ground on frame 5: a ground throw can't take an airborne fighter (catch_stance_ck), so →+HP comes out as Magneto's s.HP (pl_nml_atck_ck).",
+     "Holding up-back, Wolverine guards it in the air (measured with Ryu)."
+    ],
+    "ev": {
+     "k": "blk",
+     "at": 12,
+     "from": 4,
+     "crouch": false,
+     "by": "att",
+     "why": "Wolverine is ahead, but Magneto is about 217–255 units away: nothing of Wolverine's reaches him before he is free, and a walk-up throw comes long after (measured with Magneto against Ryu)."
+    },
+    "basis": "data",
+    "uses": [
+     "Wolverine's pre-jump: 4 frames",
+     "Wolverine is on the ground through frame 4",
+     "s.HP active on 9; its boxes first reach the rising jump on 12"
+    ]
+   },
+   {
+    "a": "bait",
+    "d": "ub",
+    "tr": false,
+    "side": "N",
+    "short": "—",
+    "title": "Wolverine jumps out; neutral",
+    "why": [
+     "Nothing is out, so the jump comes out."
+    ],
+    "ev": {
+     "k": "esc"
+    },
+    "basis": "data",
+    "uses": [
+     "Wolverine's pre-jump: 4 frames"
+    ]
+   },
+   {
+    "a": "late",
+    "d": "ub",
+    "tr": false,
+    "side": "N",
+    "short": "escapes",
+    "title": "The cr.LK passes under the jump",
+    "why": [
+     "Up held as the get-up ends starts the jump on frame 1; its 4 pre-jump frames are on the ground but have the jump's hurt boxes.",
+     "By frame 6 the jump has risen 21 dots, clear of the cr.LK's hit box.",
+     "Magneto has recovered by frame 19 and Wolverine only lands on about 53: escaping gains nothing."
+    ],
+    "ev": {
+     "k": "esc"
+    },
+    "basis": "data",
+    "uses": [
+     "Wolverine's pre-jump: 4 frames",
+     "cr.LK active on 6, 2 frames into the jump (21 dots up, 80 dots apart): it reaches the jump: false",
+     "Magneto free on 19; Wolverine lands on 53, his cr.LP active on 57"
+    ]
+   },
+   {
+    "a": "thr1",
+    "d": "ub",
+    "tr": false,
+    "side": "N",
+    "short": "block",
+    "title": "Guards standing before the jump leaves",
+    "why": [
+     "No throw comes out before frame 4 (nor on frame 4 when Magneto's side moves first): the →+HP is Magneto's s.HP (pl_nml_atck_ck).",
+     "pl_stand_ret checks guard before jump: with an attack out, ↖ is a standing guard.",
+     "Wolverine's standing guard lasts only its first picture with ↖ held: then, with nothing blocked, act_guard_hold starts the jump (pl_jump_ck) as an air guard."
+    ],
+    "ev": {
+     "k": "blk",
+     "at": 6,
+     "from": 2,
+     "crouch": false,
+     "by": "att",
+     "why": "Wolverine is ahead, but Magneto is about 217–255 units away: nothing of Wolverine's reaches him before he is free, and a walk-up throw comes long after (measured with Magneto against Ryu)."
+    },
+    "basis": "data",
+    "uses": [
+     "Wolverine's pre-jump: 4 frames",
+     "Wolverine guards on 1 to 2, jumps from 3 and is on the ground through 6; s.HP active on 6, reaches the standing guard: true"
+    ]
+   },
+   {
+    "a": "meaty",
+    "d": "nj",
+    "tr": false,
+    "side": "N",
+    "short": "escapes",
+    "title": "The cr.LK passes under the jump",
+    "why": [
+     "Up held as the get-up ends starts the jump on frame 1; its 4 pre-jump frames are on the ground but have the jump's hurt boxes.",
+     "The jump's hurt box doesn't come down to the cr.LK's hit box.",
+     "Magneto has recovered by frame 14 and Wolverine only lands on about 53: escaping gains nothing."
+    ],
+    "ev": {
+     "k": "esc"
+    },
+    "basis": "data",
+    "uses": [
+     "Wolverine's pre-jump: 4 frames",
+     "cr.LK reaches Wolverine's jump-start hurt box: false",
+     "Magneto free on 14; Wolverine lands on 53, his cr.LP active on 57"
+    ]
+   },
+   {
+    "a": "shk",
+    "d": "nj",
+    "tr": false,
+    "side": "M",
+    "short": "hit",
+    "title": "The s.HK catches the jump start",
+    "why": [
+     "Up held as the get-up ends starts the jump on frame 1; its 4 pre-jump frames are on the ground but have the jump's hurt boxes.",
+     "Its hit box overlaps the jump's hurt box."
+    ],
+    "ev": {
+     "k": "hitR",
+     "at": 1,
+     "how": "hi",
+     "by": "att"
+    },
+    "basis": "data",
+    "uses": [
+     "Wolverine's pre-jump: 4 frames",
+     "s.HK reaches Wolverine's jump-start hurt box: true"
+    ]
+   },
+   {
+    "a": "tjf",
+    "d": "nj",
+    "tr": false,
+    "side": "M",
+    "short": "hit",
+    "title": "The air attack hits the jump start",
+    "why": [
+     "Up held as the get-up ends starts the jump on frame 1; its 4 pre-jump frames are on the ground but have the jump's hurt boxes."
+    ],
+    "ev": {
+     "k": "hitR",
+     "at": 1,
+     "how": "hi",
+     "by": "att"
+    },
+    "basis": "inferred",
+    "uses": [
+     "Wolverine's pre-jump: 4 frames",
+     "an air attack falling onto the jump start reaches its hurt box (engine.ts's rule for Ryu)"
+    ]
+   },
+   {
+    "a": "thr4",
+    "d": "nj",
+    "tr": false,
+    "side": "M",
+    "short": "hit",
+    "title": "Jumps clear of the throw; the s.HP catches the jump",
+    "why": [
+     "Wolverine can't be thrown during the get-up nor before nml_catch_ng_timer is 0. It reaches 0 on frame 4 in Wolverine's own move, and which side moves first swaps every frame (pl_list_set, game_timer0 & 1): a throw on frame 4 grabs only when Wolverine's side moved first, and the setup makes it so (measured).",
+     "Wolverine leaves the ground on frame 5: a ground throw can't take an airborne fighter (catch_stance_ck), so →+HP comes out as Magneto's s.HP (pl_nml_atck_ck)."
+    ],
+    "ev": {
+     "k": "hitR",
+     "at": 12,
+     "how": "air",
+     "by": "att"
+    },
+    "basis": "data",
+    "uses": [
+     "Wolverine's pre-jump: 4 frames",
+     "Wolverine is on the ground through frame 4",
+     "s.HP active on 9; its boxes first reach the rising jump on 12"
+    ]
+   },
+   {
+    "a": "bait",
+    "d": "nj",
+    "tr": false,
+    "side": "N",
+    "short": "—",
+    "title": "Wolverine jumps out; neutral",
+    "why": [
+     "Nothing is out, so the jump comes out."
+    ],
+    "ev": {
+     "k": "esc"
+    },
+    "basis": "data",
+    "uses": [
+     "Wolverine's pre-jump: 4 frames"
+    ]
+   },
+   {
+    "a": "late",
+    "d": "nj",
+    "tr": false,
+    "side": "N",
+    "short": "escapes",
+    "title": "The cr.LK passes under the jump",
+    "why": [
+     "Up held as the get-up ends starts the jump on frame 1; its 4 pre-jump frames are on the ground but have the jump's hurt boxes.",
+     "By frame 6 the jump has risen 21 dots, clear of the cr.LK's hit box.",
+     "Magneto has recovered by frame 19 and Wolverine only lands on about 53: escaping gains nothing."
+    ],
+    "ev": {
+     "k": "esc"
+    },
+    "basis": "data",
+    "uses": [
+     "Wolverine's pre-jump: 4 frames",
+     "cr.LK active on 6, 2 frames into the jump (21 dots up, 73 dots apart): it reaches the jump: false",
+     "Magneto free on 19; Wolverine lands on 53, his cr.LP active on 57"
+    ]
+   },
+   {
+    "a": "thr1",
+    "d": "nj",
+    "tr": false,
+    "side": "M",
+    "short": "hit",
+    "title": "s.HP catches the jump",
+    "why": [
+     "Wolverine can't be thrown during the get-up nor before nml_catch_ng_timer is 0. It reaches 0 on frame 4 in Wolverine's own move, and which side moves first swaps every frame (pl_list_set, game_timer0 & 1): a throw on frame 4 grabs only when Wolverine's side moved first, and the setup makes it so (measured).",
+     "No throw comes out before frame 4 (nor on frame 4 when Magneto's side moves first): the →+HP is Magneto's s.HP (pl_nml_atck_ck)."
+    ],
+    "ev": {
+     "k": "hitR",
+     "at": 6,
+     "how": "air",
+     "by": "att"
+    },
+    "basis": "data",
+    "uses": [
+     "Wolverine's pre-jump: 4 frames",
+     "s.HP's boxes first reach the rising jump on 6"
+    ]
+   },
+   {
+    "a": "meaty",
+    "d": "fj",
+    "tr": false,
+    "side": "N",
+    "short": "escapes",
+    "title": "The cr.LK passes under the jump",
+    "why": [
+     "Up held as the get-up ends starts the jump on frame 1; its 4 pre-jump frames are on the ground but have the jump's hurt boxes.",
+     "The jump's hurt box doesn't come down to the cr.LK's hit box.",
+     "Magneto has recovered by frame 14 and Wolverine only lands on about 53: escaping gains nothing."
+    ],
+    "ev": {
+     "k": "esc"
+    },
+    "basis": "data",
+    "uses": [
+     "Wolverine's pre-jump: 4 frames",
+     "cr.LK reaches Wolverine's jump-start hurt box: false",
+     "Magneto free on 14; Wolverine lands on 53, his cr.LP active on 57"
+    ]
+   },
+   {
+    "a": "shk",
+    "d": "fj",
+    "tr": false,
+    "side": "M",
+    "short": "hit",
+    "title": "The s.HK catches the jump start",
+    "why": [
+     "Up held as the get-up ends starts the jump on frame 1; its 4 pre-jump frames are on the ground but have the jump's hurt boxes.",
+     "Its hit box overlaps the jump's hurt box."
+    ],
+    "ev": {
+     "k": "hitR",
+     "at": 1,
+     "how": "hi",
+     "by": "att"
+    },
+    "basis": "data",
+    "uses": [
+     "Wolverine's pre-jump: 4 frames",
+     "s.HK reaches Wolverine's jump-start hurt box: true"
+    ]
+   },
+   {
+    "a": "tjf",
+    "d": "fj",
+    "tr": false,
+    "side": "M",
+    "short": "hit",
+    "title": "The air attack hits the jump start",
+    "why": [
+     "Up held as the get-up ends starts the jump on frame 1; its 4 pre-jump frames are on the ground but have the jump's hurt boxes."
+    ],
+    "ev": {
+     "k": "hitR",
+     "at": 1,
+     "how": "hi",
+     "by": "att"
+    },
+    "basis": "inferred",
+    "uses": [
+     "Wolverine's pre-jump: 4 frames",
+     "an air attack falling onto the jump start reaches its hurt box (engine.ts's rule for Ryu)"
+    ]
+   },
+   {
+    "a": "thr4",
+    "d": "fj",
+    "tr": false,
+    "side": "M",
+    "short": "hit",
+    "title": "Jumps clear of the throw; the s.HP catches the jump",
+    "why": [
+     "Wolverine can't be thrown during the get-up nor before nml_catch_ng_timer is 0. It reaches 0 on frame 4 in Wolverine's own move, and which side moves first swaps every frame (pl_list_set, game_timer0 & 1): a throw on frame 4 grabs only when Wolverine's side moved first, and the setup makes it so (measured).",
+     "Wolverine leaves the ground on frame 5: a ground throw can't take an airborne fighter (catch_stance_ck), so →+HP comes out as Magneto's s.HP (pl_nml_atck_ck)."
+    ],
+    "ev": {
+     "k": "hitR",
+     "at": 12,
+     "how": "air",
+     "by": "att"
+    },
+    "basis": "data",
+    "uses": [
+     "Wolverine's pre-jump: 4 frames",
+     "Wolverine is on the ground through frame 4",
+     "s.HP active on 9; its boxes first reach the rising jump on 12"
+    ]
+   },
+   {
+    "a": "bait",
+    "d": "fj",
+    "tr": false,
+    "side": "N",
+    "short": "—",
+    "title": "Wolverine jumps in on Magneto",
+    "why": [
+     "Nothing is out, so the jump comes out."
+    ],
+    "ev": {
+     "k": "esc"
+    },
+    "basis": "data",
+    "uses": [
+     "Wolverine's pre-jump: 4 frames"
+    ]
+   },
+   {
+    "a": "late",
+    "d": "fj",
+    "tr": false,
+    "side": "N",
+    "short": "escapes",
+    "title": "The cr.LK passes under the jump",
+    "why": [
+     "Up held as the get-up ends starts the jump on frame 1; its 4 pre-jump frames are on the ground but have the jump's hurt boxes.",
+     "By frame 6 the jump has risen 21 dots, clear of the cr.LK's hit box.",
+     "Magneto has recovered by frame 19 and Wolverine only lands on about 53: escaping gains nothing."
+    ],
+    "ev": {
+     "k": "esc"
+    },
+    "basis": "data",
+    "uses": [
+     "Wolverine's pre-jump: 4 frames",
+     "cr.LK active on 6, 2 frames into the jump (21 dots up, 66 dots apart): it reaches the jump: false",
+     "Magneto free on 19; Wolverine lands on 53, his cr.LP active on 57"
+    ]
+   },
+   {
+    "a": "thr1",
+    "d": "fj",
+    "tr": false,
+    "side": "M",
+    "short": "hit",
+    "title": "s.HP catches the jump",
+    "why": [
+     "Wolverine can't be thrown during the get-up nor before nml_catch_ng_timer is 0. It reaches 0 on frame 4 in Wolverine's own move, and which side moves first swaps every frame (pl_list_set, game_timer0 & 1): a throw on frame 4 grabs only when Wolverine's side moved first, and the setup makes it so (measured).",
+     "No throw comes out before frame 4 (nor on frame 4 when Magneto's side moves first): the →+HP is Magneto's s.HP (pl_nml_atck_ck)."
+    ],
+    "ev": {
+     "k": "hitR",
+     "at": 6,
+     "how": "air",
+     "by": "att"
+    },
+    "basis": "data",
+    "uses": [
+     "Wolverine's pre-jump: 4 frames",
+     "s.HP's boxes first reach the rising jump on 6"
+    ]
+   },
+   {
+    "a": "meaty",
+    "d": "tech",
+    "tr": false,
+    "side": "M",
+    "short": "hit",
+    "title": "Holding → is no guard",
+    "why": [
+     "Wolverine only guards once an attack of Magneto's side is out (proximity guard, pl_guard_req_ck): holding back with nothing out is a walk."
+    ],
+    "ev": {
+     "k": "hitR",
+     "at": 1,
+     "how": "lo",
+     "by": "att"
+    },
+    "basis": "rule",
+    "uses": []
+   },
+   {
+    "a": "shk",
+    "d": "tech",
+    "tr": false,
+    "side": "M",
+    "short": "hit",
+    "title": "Holding → is no guard",
+    "why": [
+     "Wolverine only guards once an attack of Magneto's side is out (proximity guard, pl_guard_req_ck): holding back with nothing out is a walk."
+    ],
+    "ev": {
+     "k": "hitR",
+     "at": 1,
+     "how": "hi",
+     "by": "att"
+    },
+    "basis": "rule",
+    "uses": []
+   },
+   {
+    "a": "tjf",
+    "d": "tech",
+    "tr": false,
+    "side": "M",
+    "short": "hit",
+    "title": "Holding → is no guard",
+    "why": [
+     "Wolverine only guards once an attack of Magneto's side is out (proximity guard, pl_guard_req_ck): holding back with nothing out is a walk."
+    ],
+    "ev": {
+     "k": "hitR",
+     "at": 1,
+     "how": "hi",
+     "by": "att"
+    },
+    "basis": "rule",
+    "uses": []
+   },
+   {
+    "a": "thr4",
+    "d": "tech",
+    "tr": false,
+    "side": "N",
+    "short": "tech",
+    "title": "Throw broken: both knocked apart",
+    "why": [
+     "Wolverine can't be thrown during the get-up nor before nml_catch_ng_timer is 0. It reaches 0 on frame 4 in Wolverine's own move, and which side moves first swaps every frame (pl_list_set, game_timer0 & 1): a throw on frame 4 grabs only when Wolverine's side moved first, and the setup makes it so (measured).",
+     "After the 10-frame freeze, ← or → with HP or HK breaks the throw for 4 frames (pl_catch_escape).",
+     "Grabbed on frame 4, knocked apart on 27 (measured with Ryu)."
+    ],
+    "ev": {
+     "k": "tech",
+     "at": 27,
+     "grab": 4
+    },
+    "basis": "rule",
+    "uses": []
+   },
+   {
+    "a": "bait",
+    "d": "tech",
+    "tr": false,
+    "side": "M",
+    "short": "punished",
+    "title": "s.HP blocked: Wolverine -19; the s.LP reaches his recovery",
+    "why": [
+     "Measured with Magneto against Ryu: the attacker blocks twice (27 and about 40) and ends about 255 units (153 dots) away, free 6 frames before Wolverine; the punish has to reach Wolverine's recovery from there. Magneto's s.LP does: it hits Ryu on 74 from 264 units.",
+     "Magneto's s.LP reaches 219."
+    ],
+    "ev": {
+     "k": "punish",
+     "at": 42,
+     "blocked": 11
+    },
+    "basis": "inferred",
+    "uses": [
+     "Wolverine's throw reaches 77 dots; the baiting Magneto is about 85.5 dots away on frame 5 (walk_spd_tbl, from the Magneto vs Ryu measurement)",
+     "s.HP on block: -19",
+     "Magneto's s.LP reaches 219 dots into Wolverine's stepping punch recovery; about 153 apart once both are free",
+     "the two blocks push Magneto about as far as Magneto from Ryu, and Wolverine's recovery reaches as far as his s.HP's first active frame"
+    ]
+   },
+   {
+    "a": "late",
+    "d": "tech",
+    "tr": false,
+    "side": "R",
+    "short": "throws",
+    "title": "Magneto stands inside Wolverine's throw reach: thrown on frame 5",
+    "why": [
+     "Throws are settled before the frame's hit check (play_move), so a throw beats an attack that becomes active that frame.",
+     "Magneto is at 73, inside Wolverine's throw reach (96), in the middle of his cr.LK on frame 5: a fighter in an attack can be thrown."
+    ],
+    "ev": {
+     "k": "thrM",
+     "at": 5
+    },
+    "basis": "data",
+    "uses": [
+     "Magneto at 73 for the low; Wolverine's throw reaches 84 then, 96 with his 4 frames' walk in"
+    ]
+   },
+   {
+    "a": "thr1",
+    "d": "tech",
+    "tr": false,
+    "side": "R",
+    "short": "throws",
+    "title": "Wolverine's throw beats the s.HP",
+    "why": [
+     "No throw comes out before frame 4 (nor on frame 4 when Magneto's side moves first): the →+HP is Magneto's s.HP (pl_nml_atck_ck).",
+     "Throws are settled before the frame's hit check (play_move), so a throw beats an attack that becomes active that frame."
+    ],
+    "ev": {
+     "k": "thrM",
+     "at": 5
+    },
+    "basis": "data",
+    "uses": [
+     "Magneto stands at 62 (the bodies touch); Wolverine's reaches 77 on frame 5, 89 with his 4 frames' walk in; s.HP active on 6",
+     "Wolverine's throw box meets Magneto's catch boxes from -17 to 89"
+    ]
+   },
+   {
+    "a": "meaty",
+    "d": "pb",
+    "tr": false,
+    "side": "N",
+    "short": "push",
+    "title": "Blocks, then push-blocks Magneto away",
+    "why": [
+     "In guard, LP+HP within 20 frames of a blocked hit is a push block (dash_cancel_ck, act_guard_back).",
+     "The push alone is even: nothing of Wolverine's lands on Magneto after it (measured with Magneto against Ryu)."
+    ],
+    "ev": {
+     "k": "blk",
+     "at": 1,
+     "from": 1,
+     "crouch": true,
+     "by": "att",
+     "pb": true,
+     "why": "Magneto is ahead, but nothing he has reaches Wolverine in time (measured with Magneto against Ryu)."
+    },
+    "basis": "data",
+    "uses": [
+     "cr.LK reaches the crouching guard: true"
+    ]
+   },
+   {
+    "a": "shk",
+    "d": "pb",
+    "tr": false,
+    "side": "N",
+    "short": "push",
+    "title": "Blocks, then push-blocks Magneto away",
+    "why": [
+     "In guard, LP+HP within 20 frames of a blocked hit is a push block (dash_cancel_ck, act_guard_back).",
+     "The push alone is even: nothing of Wolverine's lands on Magneto after it (measured with Magneto against Ryu)."
+    ],
+    "ev": {
+     "k": "blk",
+     "at": 1,
+     "from": 1,
+     "crouch": true,
+     "by": "att",
+     "pb": true,
+     "why": "Wolverine is ahead, but Magneto is about 217–255 units away: nothing of Wolverine's reaches him before he is free, and a walk-up throw comes long after (measured with Magneto against Ryu)."
+    },
+    "basis": "data",
+    "uses": [
+     "s.HK reaches the crouching guard: true"
+    ]
+   },
+   {
+    "a": "tjf",
+    "d": "pb",
+    "tr": false,
+    "side": "M",
+    "short": "hit",
+    "title": "The overhead hits the crouch",
+    "why": [
+     "An overhead (guard type 2) is only blocked standing (guard_ck)."
+    ],
+    "ev": {
+     "k": "hitR",
+     "at": 1,
+     "how": "cr",
+     "by": "att"
+    },
+    "basis": "data",
+    "uses": [
+     "Wolverine's crouching guard is 63 dots high; the j.↓+LK's bottom is 44.9 on frame 1",
+     "j.↓+LK guard: overhead"
+    ]
+   },
+   {
+    "a": "thr4",
+    "d": "pb",
+    "tr": false,
+    "side": "N",
+    "short": "tech",
+    "title": "Thrown, but the mash breaks it",
+    "why": [
+     "Nothing was blocked, so LP+HP isn't a push block: in a crouch the game checks normals before the dash (act_crouching), so it is Wolverine's cr.HP, pressed on frame 3 (frame 1's press is lost in the get-up; measured with Ryu) and active on 17.",
+     "Wolverine can't be thrown during the get-up nor before nml_catch_ng_timer is 0. It reaches 0 on frame 4 in Wolverine's own move, and which side moves first swaps every frame (pl_list_set, game_timer0 & 1): a throw on frame 4 grabs only when Wolverine's side moved first, and the setup makes it so (measured).",
+     "A fighter starting an attack can be thrown, but ↙ holds back, so an HP pressed in the 4 frames after the throw's freeze breaks it (pl_catch_escape: ← or → with HP or HK). Grabbed on 4, apart on 27 (measured with Ryu)."
+    ],
+    "ev": {
+     "k": "tech",
+     "at": 27,
+     "grab": 4
+    },
+    "basis": "data",
+    "uses": [
+     "cr.HP active on 17",
+     "the throw-reach box meets Wolverine's crouching catch boxes from 62: true"
+    ]
+   },
+   {
+    "a": "bait",
+    "d": "pb",
+    "tr": false,
+    "side": "N",
+    "short": "block",
+    "title": "Magneto blocks the cr.HP, pushed out of reach",
+    "why": [
+     "Nothing was blocked, so LP+HP isn't a push block: in a crouch the game checks normals before the dash (act_crouching), so it is Wolverine's cr.HP, pressed on frame 3 (frame 1's press is lost in the get-up; measured with Ryu) and active on 17.",
+     "Blocked it leaves Wolverine +1, but the block pushes Magneto away and nothing of his reaches before Wolverine recovers."
+    ],
+    "ev": {
+     "k": "none",
+     "why": "Magneto is ahead, but the push leaves him about 285 units away: nothing of his reaches (measured with Magneto against Ryu)."
+    },
+    "basis": "inferred",
+    "uses": [
+     "cr.HP on block: +1",
+     "Magneto's punish doesn't reach after the cr.HP's pushback (measured with Ryu's cr.HP: about 285 units)"
+    ]
+   },
+   {
+    "a": "late",
+    "d": "pb",
+    "tr": false,
+    "side": "R",
+    "short": "cr.HP",
+    "title": "The cr.LK passes over; the cr.HP hits",
+    "why": [
+     "Nothing was blocked, so LP+HP isn't a push block: in a crouch the game checks normals before the dash (act_crouching), so it is Wolverine's cr.HP, pressed on frame 3 (frame 1's press is lost in the get-up; measured with Ryu) and active on 17."
+    ],
+    "ev": {
+     "k": "hitM",
+     "at": 17,
+     "by": "chp"
+    },
+    "basis": "data",
+    "uses": [
+     "cr.HP active on 17; the cr.LK on 6, reaching the crouch: true",
+     "the cr.LK first reaches the cr.HP's hurt boxes on frame none of 6-17",
+     "Magneto free after the cr.LK on 19",
+     "cr.HP reaches Magneto at 73: true"
+    ]
+   },
+   {
+    "a": "thr1",
+    "d": "pb",
+    "tr": false,
+    "side": "R",
+    "short": "cr.HP",
+    "title": "The s.HP passes over; the cr.HP hits",
+    "why": [
+     "Nothing was blocked, so LP+HP isn't a push block: in a crouch the game checks normals before the dash (act_crouching), so it is Wolverine's cr.HP, pressed on frame 3 (frame 1's press is lost in the get-up; measured with Ryu) and active on 17."
+    ],
+    "ev": {
+     "k": "hitM",
+     "at": 17,
+     "by": "chp"
+    },
+    "basis": "inferred",
+    "uses": [
+     "the s.HP's start-up makes Wolverine crouch-guard first, and the press after the guard is the cr.HP (measured with Ryu)",
+     "cr.HP active on 17; the s.HP on 6, reaching the crouch: true",
+     "the s.HP first reaches the cr.HP's hurt boxes on frame none of 6-17",
+     "Magneto free after the s.HP on 37",
+     "cr.HP reaches Magneto at 62: true"
+    ]
+   },
+   {
+    "a": "meaty",
+    "d": "srk",
+    "tr": false,
+    "side": "M",
+    "short": "hit",
+    "title": "No reversal: the low hits",
+    "why": [
+     "In the original game a special pressed during the get-up is refused (sp_ok_ck, N_GET_UP) and the earliest one starts on frame 2: Wolverine stands up holding the motion's last direction, not guarding."
+    ],
+    "ev": {
+     "k": "hitR",
+     "at": 1,
+     "how": "cr",
+     "by": "att"
+    },
+    "basis": "data",
+    "uses": [
+     "cr.LK reaches the crouch: true"
+    ]
+   },
+   {
+    "a": "shk",
+    "d": "srk",
+    "tr": false,
+    "side": "M",
+    "short": "hit",
+    "title": "No reversal: the s.HK hits",
+    "why": [
+     "In the original game a special pressed during the get-up is refused (sp_ok_ck, N_GET_UP) and the earliest one starts on frame 2: Wolverine stands up holding the motion's last direction, not guarding."
+    ],
+    "ev": {
+     "k": "hitR",
+     "at": 1,
+     "how": "cr",
+     "by": "att"
+    },
+    "basis": "data",
+    "uses": [
+     "s.HK reaches the crouch: true; its first picture: true"
+    ]
+   },
+   {
+    "a": "tjf",
+    "d": "srk",
+    "tr": false,
+    "side": "M",
+    "short": "hit",
+    "title": "No reversal: the jump-in hits",
+    "why": [
+     "In the original game a special pressed during the get-up is refused (sp_ok_ck, N_GET_UP) and the earliest one starts on frame 2: Wolverine stands up holding the motion's last direction, not guarding."
+    ],
+    "ev": {
+     "k": "hitR",
+     "at": 1,
+     "how": "cr",
+     "by": "att"
+    },
+    "basis": "rule",
+    "uses": []
+   },
+   {
+    "a": "thr4",
+    "d": "srk",
+    "tr": false,
+    "side": "M",
+    "short": "thrown",
+    "title": "No reversal: thrown on frame 4",
+    "why": [
+     "In the original game a special pressed during the get-up is refused (sp_ok_ck, N_GET_UP) and the earliest one starts on frame 2: Wolverine stands up holding the motion's last direction, not guarding.",
+     "Wolverine can't be thrown during the get-up nor before nml_catch_ng_timer is 0. It reaches 0 on frame 4 in Wolverine's own move, and which side moves first swaps every frame (pl_list_set, game_timer0 & 1): a throw on frame 4 grabs only when Wolverine's side moved first, and the setup makes it so (measured)."
+    ],
+    "ev": {
+     "k": "thrR",
+     "at": 4
+    },
+    "basis": "data",
+    "uses": [
+     "the throw-reach box meets Wolverine's crouching catch boxes from 62: true"
+    ]
+   },
+   {
+    "a": "bait",
+    "d": "srk",
+    "tr": false,
+    "side": "N",
+    "short": "—",
+    "title": "Nothing happens",
+    "why": [
+     "In the original game a special pressed during the get-up is refused (sp_ok_ck, N_GET_UP) and the earliest one starts on frame 2: Wolverine stands up holding the motion's last direction, not guarding."
+    ],
+    "ev": {
+     "k": "none"
+    },
+    "basis": "rule",
+    "uses": []
+   },
+   {
+    "a": "late",
+    "d": "srk",
+    "tr": false,
+    "side": "M",
+    "short": "hit",
+    "title": "No reversal: the low hits",
+    "why": [
+     "In the original game a special pressed during the get-up is refused (sp_ok_ck, N_GET_UP) and the earliest one starts on frame 2: Wolverine stands up holding the motion's last direction, not guarding."
+    ],
+    "ev": {
+     "k": "hitR",
+     "at": 6,
+     "how": "cr",
+     "by": "att"
+    },
+    "basis": "data",
+    "uses": [
+     "cr.LK reaches the crouch: true"
+    ]
+   },
+   {
+    "a": "thr1",
+    "d": "srk",
+    "tr": false,
+    "side": "M",
+    "short": "hit",
+    "title": "No reversal: the s.HP hits",
+    "why": [
+     "In the original game a special pressed during the get-up is refused (sp_ok_ck, N_GET_UP) and the earliest one starts on frame 2: Wolverine stands up holding the motion's last direction, not guarding.",
+     "No throw comes out before frame 4 (nor on frame 4 when Magneto's side moves first): the →+HP is Magneto's s.HP (pl_nml_atck_ck)."
+    ],
+    "ev": {
+     "k": "hitR",
+     "at": 6,
+     "how": "cr",
+     "by": "att"
+    },
+    "basis": "data",
+    "uses": [
+     "s.HP reaches the crouch: true"
+    ]
+   },
+   {
+    "a": "meaty",
+    "d": "mash",
+    "tr": false,
+    "side": "M",
+    "short": "hit",
+    "title": "The attack is active first",
+    "why": [
+     "Normals are not held over from the get-up, so the jab has to be pressed on frame 1 itself; a mash does that.",
+     "It is active on frame 4."
+    ],
+    "ev": {
+     "k": "hitR",
+     "at": 1,
+     "how": "cr",
+     "by": "att"
+    },
+    "basis": "data",
+    "uses": [
+     "cr.LP pressed on frame 2 (the mash presses on even frames), active on 4",
+     "cr.LK reaches the crouch: true"
+    ]
+   },
+   {
+    "a": "shk",
+    "d": "mash",
+    "tr": false,
+    "side": "M",
+    "short": "hit",
+    "title": "The attack is active first",
+    "why": [
+     "Normals are not held over from the get-up, so the jab has to be pressed on frame 1 itself; a mash does that.",
+     "It is active on frame 4."
+    ],
+    "ev": {
+     "k": "hitR",
+     "at": 1,
+     "how": "cr",
+     "by": "att"
+    },
+    "basis": "data",
+    "uses": [
+     "cr.LP pressed on frame 2 (the mash presses on even frames), active on 4",
+     "s.HK reaches the crouch: true"
+    ]
+   },
+   {
+    "a": "tjf",
+    "d": "mash",
+    "tr": false,
+    "side": "M",
+    "short": "hit",
+    "title": "The jump-in is active first",
+    "why": [
+     "An overhead (guard type 2) is only blocked standing (guard_ck)."
+    ],
+    "ev": {
+     "k": "hitR",
+     "at": 1,
+     "how": "cr",
+     "by": "att"
+    },
+    "basis": "data",
+    "uses": [
+     "Wolverine's crouching guard is 63 dots high; the j.↓+LK's bottom is 44.9 on frame 1",
+     "cr.LP pressed on frame 2 (the mash presses on even frames), active on 4"
+    ]
+   },
+   {
+    "a": "thr4",
+    "d": "mash",
+    "tr": false,
+    "side": "M",
+    "short": "thrown",
+    "title": "Thrown as the jab comes out",
+    "why": [
+     "Wolverine can't be thrown during the get-up nor before nml_catch_ng_timer is 0. It reaches 0 on frame 4 in Wolverine's own move, and which side moves first swaps every frame (pl_list_set, game_timer0 & 1): a throw on frame 4 grabs only when Wolverine's side moved first, and the setup makes it so (measured).",
+     "Throws are settled before the frame's hit check (play_move), so a throw beats an attack that becomes active that frame."
+    ],
+    "ev": {
+     "k": "thrR",
+     "at": 4
+    },
+    "basis": "data",
+    "uses": [
+     "cr.LP pressed on frame 2 (the mash presses on even frames), active on 4"
+    ]
+   },
+   {
+    "a": "bait",
+    "d": "mash",
+    "tr": false,
+    "side": "M",
+    "short": "punished",
+    "title": "The jabs are blocked; Magneto punishes the crouching jabber",
+    "why": [
+     "Magneto blocks the jab and is free before Wolverine stops jabbing. Wolverine crouches as he jabs, so the follow-up is the quickest normal that reaches a crouch (Magneto against Ryu: free on 26, his cr.LP reaches the crouching Ryu from 222 units and hits on 30 with no dash; the s.LP blast passes over a crouch; measured by the runner's s.punish)."
+    ],
+    "ev": {
+     "k": "punish",
+     "at": 30,
+     "blocked": 5
+    },
+    "basis": "inferred",
+    "uses": [
+     "cr.LP pressed on frame 2 (the mash presses on even frames), active on 4",
+     "cr.LP reaches the baiting Magneto (about 85.5 dots away on frame 5): true",
+     "Magneto is free while Wolverine still jabs, and something of his reaches the crouching jabber (measured with Magneto against Ryu)"
+    ]
+   },
+   {
+    "a": "late",
+    "d": "mash",
+    "tr": false,
+    "side": "R",
+    "short": "jab",
+    "title": "The jab hits first",
+    "why": [
+     "The jab is active on 4 and reaches Magneto on 4, the attack on 6."
+    ],
+    "ev": {
+     "k": "hitM",
+     "at": 4,
+     "by": "jab"
+    },
+    "basis": "data",
+    "uses": [
+     "cr.LP pressed on frame 2 (the mash presses on even frames), active on 4",
+     "cr.LK reaches the crouch: true",
+     "cr.LP reaches Magneto at 73: first on frame 4 (the attack active on 6)"
+    ]
+   },
+   {
+    "a": "thr1",
+    "d": "mash",
+    "tr": false,
+    "side": "R",
+    "short": "jab",
+    "title": "The jab hits first",
+    "why": [
+     "The jab is active on 4 and reaches Magneto on 4, the attack on 6."
+    ],
+    "ev": {
+     "k": "hitM",
+     "at": 4,
+     "by": "jab"
+    },
+    "basis": "data",
+    "uses": [
+     "cr.LP pressed on frame 2 (the mash presses on even frames), active on 4",
+     "s.HP reaches the crouch: true",
+     "cr.LP reaches Magneto at 62: first on frame 4 (the attack active on 6)"
+    ]
+   },
+   {
+    "a": "meaty",
+    "d": "roll",
+    "tr": false,
+    "side": "N",
+    "short": "n/a",
+    "title": "After a sweep he rolls as he lands: no setup is ready",
+    "why": [
+     "Wolverine can roll after a sweep: ← ↙ ↓ + a button during the knockdown, and he rolls forward (42 frames) as he lands, with no lying state (the sweep's reaction sets ukemi_flag, as a throw does; measured after Ken's and Magneto's sweeps on Ryu). The attacker is still recovering from his sweep then, so no setup here can be ready for it.",
+     "These cells assume the all-pairs knockdown, the attacker's sweep (the launcher, held down, for Hulk, Spiral and Blackheart). The explorer's Magneto vs Ryu knocks down with the air-combo slam instead, which gives no roll."
+    ],
+    "ev": {
+     "k": "none"
+    },
+    "basis": "data",
+    "uses": [
+     "he rolls as he lands from the sweep, before the attacker has recovered from it"
+    ]
+   },
+   {
+    "a": "shk",
+    "d": "roll",
+    "tr": false,
+    "side": "N",
+    "short": "n/a",
+    "title": "After a sweep he rolls as he lands: no setup is ready",
+    "why": [
+     "Wolverine can roll after a sweep: ← ↙ ↓ + a button during the knockdown, and he rolls forward (42 frames) as he lands, with no lying state (the sweep's reaction sets ukemi_flag, as a throw does; measured after Ken's and Magneto's sweeps on Ryu). The attacker is still recovering from his sweep then, so no setup here can be ready for it.",
+     "These cells assume the all-pairs knockdown, the attacker's sweep (the launcher, held down, for Hulk, Spiral and Blackheart). The explorer's Magneto vs Ryu knocks down with the air-combo slam instead, which gives no roll."
+    ],
+    "ev": {
+     "k": "none"
+    },
+    "basis": "data",
+    "uses": [
+     "he rolls as he lands from the sweep, before the attacker has recovered from it"
+    ]
+   },
+   {
+    "a": "tjf",
+    "d": "roll",
+    "tr": false,
+    "side": "N",
+    "short": "n/a",
+    "title": "After a sweep he rolls as he lands: no setup is ready",
+    "why": [
+     "Wolverine can roll after a sweep: ← ↙ ↓ + a button during the knockdown, and he rolls forward (42 frames) as he lands, with no lying state (the sweep's reaction sets ukemi_flag, as a throw does; measured after Ken's and Magneto's sweeps on Ryu). The attacker is still recovering from his sweep then, so no setup here can be ready for it.",
+     "These cells assume the all-pairs knockdown, the attacker's sweep (the launcher, held down, for Hulk, Spiral and Blackheart). The explorer's Magneto vs Ryu knocks down with the air-combo slam instead, which gives no roll."
+    ],
+    "ev": {
+     "k": "none"
+    },
+    "basis": "data",
+    "uses": [
+     "he rolls as he lands from the sweep, before the attacker has recovered from it"
+    ]
+   },
+   {
+    "a": "thr4",
+    "d": "roll",
+    "tr": false,
+    "side": "N",
+    "short": "n/a",
+    "title": "After a sweep he rolls as he lands: no setup is ready",
+    "why": [
+     "Wolverine can roll after a sweep: ← ↙ ↓ + a button during the knockdown, and he rolls forward (42 frames) as he lands, with no lying state (the sweep's reaction sets ukemi_flag, as a throw does; measured after Ken's and Magneto's sweeps on Ryu). The attacker is still recovering from his sweep then, so no setup here can be ready for it.",
+     "These cells assume the all-pairs knockdown, the attacker's sweep (the launcher, held down, for Hulk, Spiral and Blackheart). The explorer's Magneto vs Ryu knocks down with the air-combo slam instead, which gives no roll."
+    ],
+    "ev": {
+     "k": "none"
+    },
+    "basis": "data",
+    "uses": [
+     "he rolls as he lands from the sweep, before the attacker has recovered from it"
+    ]
+   },
+   {
+    "a": "bait",
+    "d": "roll",
+    "tr": false,
+    "side": "N",
+    "short": "n/a",
+    "title": "After a sweep he rolls as he lands: no setup is ready",
+    "why": [
+     "Wolverine can roll after a sweep: ← ↙ ↓ + a button during the knockdown, and he rolls forward (42 frames) as he lands, with no lying state (the sweep's reaction sets ukemi_flag, as a throw does; measured after Ken's and Magneto's sweeps on Ryu). The attacker is still recovering from his sweep then, so no setup here can be ready for it.",
+     "These cells assume the all-pairs knockdown, the attacker's sweep (the launcher, held down, for Hulk, Spiral and Blackheart). The explorer's Magneto vs Ryu knocks down with the air-combo slam instead, which gives no roll."
+    ],
+    "ev": {
+     "k": "none"
+    },
+    "basis": "data",
+    "uses": [
+     "he rolls as he lands from the sweep, before the attacker has recovered from it"
+    ]
+   },
+   {
+    "a": "late",
+    "d": "roll",
+    "tr": false,
+    "side": "N",
+    "short": "n/a",
+    "title": "After a sweep he rolls as he lands: no setup is ready",
+    "why": [
+     "Wolverine can roll after a sweep: ← ↙ ↓ + a button during the knockdown, and he rolls forward (42 frames) as he lands, with no lying state (the sweep's reaction sets ukemi_flag, as a throw does; measured after Ken's and Magneto's sweeps on Ryu). The attacker is still recovering from his sweep then, so no setup here can be ready for it.",
+     "These cells assume the all-pairs knockdown, the attacker's sweep (the launcher, held down, for Hulk, Spiral and Blackheart). The explorer's Magneto vs Ryu knocks down with the air-combo slam instead, which gives no roll."
+    ],
+    "ev": {
+     "k": "none"
+    },
+    "basis": "data",
+    "uses": [
+     "he rolls as he lands from the sweep, before the attacker has recovered from it"
+    ]
+   },
+   {
+    "a": "thr1",
+    "d": "roll",
+    "tr": false,
+    "side": "N",
+    "short": "n/a",
+    "title": "After a sweep he rolls as he lands: no setup is ready",
+    "why": [
+     "Wolverine can roll after a sweep: ← ↙ ↓ + a button during the knockdown, and he rolls forward (42 frames) as he lands, with no lying state (the sweep's reaction sets ukemi_flag, as a throw does; measured after Ken's and Magneto's sweeps on Ryu). The attacker is still recovering from his sweep then, so no setup here can be ready for it.",
+     "These cells assume the all-pairs knockdown, the attacker's sweep (the launcher, held down, for Hulk, Spiral and Blackheart). The explorer's Magneto vs Ryu knocks down with the air-combo slam instead, which gives no roll."
+    ],
+    "ev": {
+     "k": "none"
+    },
+    "basis": "data",
+    "uses": [
+     "he rolls as he lands from the sweep, before the attacker has recovered from it"
+    ]
+   },
+   {
+    "a": "meaty",
+    "d": "srk",
+    "tr": true,
+    "side": "R",
+    "short": "reversal",
+    "title": "Tornado Claw (L) goes through and hits",
+    "why": [
+     "True Reversals keeps the press from the get-up's last 10 frames and starts the special on frame 1.",
+     "No hurt box on frames 1–4; active on 7."
+    ],
+    "ev": {
+     "k": "hitM",
+     "at": 7,
+     "by": "rev"
+    },
+    "basis": "data",
+    "uses": [
+     "Tornado Claw (L): starts on frame 1, active on 7, no hurt or throw box on 1–4, 17 frames",
+     "the attack first reaches Tornado Claw (L)'s hurt boxes on frame none of 1-4",
+     "Tornado Claw (L) reaches Magneto at 73: true"
+    ]
+   },
+   {
+    "a": "shk",
+    "d": "srk",
+    "tr": true,
+    "side": "R",
+    "short": "reversal",
+    "title": "Tornado Claw (L) goes through and hits",
+    "why": [
+     "True Reversals keeps the press from the get-up's last 10 frames and starts the special on frame 1.",
+     "No hurt box on frames 1–4; active on 7."
+    ],
+    "ev": {
+     "k": "hitM",
+     "at": 7,
+     "by": "rev"
+    },
+    "basis": "data",
+    "uses": [
+     "Tornado Claw (L): starts on frame 1, active on 7, no hurt or throw box on 1–4, 17 frames",
+     "the attack first reaches Tornado Claw (L)'s hurt boxes on frame 11 of 1-20",
+     "Tornado Claw (L) reaches Magneto at 73: true"
+    ]
+   },
+   {
+    "a": "tjf",
+    "d": "srk",
+    "tr": true,
+    "side": "N",
+    "short": "block",
+    "title": "Magneto lands and blocks: Wolverine +8",
+    "why": [
+     "True Reversals keeps the press from the get-up's last 10 frames and starts the special on frame 1.",
+     "The j.↓+LK never reaches Tornado Claw (L)'s hurt boxes before Magneto lands on frame 4; Tornado Claw (L) is active only on 7, and Magneto blocks it on the ground (measured: Magneto blocks Cammy's, Guile's and Spider-Man's)."
+    ],
+    "ev": {
+     "k": "none"
+    },
+    "basis": "inferred",
+    "uses": [
+     "Tornado Claw (L): starts on frame 1, active on 7, no hurt or throw box on 1–4, 17 frames",
+     "the tri-jump is timed 0 frames early; Magneto lands on frame 4",
+     "the attack first reaches Tornado Claw (L)'s hurt boxes on frame none of 1-3",
+     "Tornado Claw (L) reaches Magneto in the air",
+     "Tornado Claw (L) blocked: +8 (18 frames of guard stun assumed)"
+    ]
+   },
+   {
+    "a": "thr4",
+    "d": "srk",
+    "tr": true,
+    "side": "R",
+    "short": "reversal",
+    "title": "Tornado Claw (L) can't be thrown",
+    "why": [
+     "True Reversals keeps the press from the get-up's last 10 frames and starts the special on frame 1.",
+     "Wolverine can't be thrown during the get-up nor before nml_catch_ng_timer is 0. It reaches 0 on frame 4 in Wolverine's own move, and which side moves first swaps every frame (pl_list_set, game_timer0 & 1): a throw on frame 4 grabs only when Wolverine's side moved first, and the setup makes it so (measured)."
+    ],
+    "ev": {
+     "k": "hitM",
+     "at": 7,
+     "by": "rev"
+    },
+    "basis": "data",
+    "uses": [
+     "Tornado Claw (L): starts on frame 1, active on 7, no hurt or throw box on 1–4, 17 frames",
+     "no hurt or throw box through frame 4; a catch box on frame 4: true"
+    ]
+   },
+   {
+    "a": "bait",
+    "d": "srk",
+    "tr": true,
+    "side": "N",
+    "short": "block",
+    "title": "Blocked: Wolverine +8",
+    "why": [
+     "True Reversals keeps the press from the get-up's last 10 frames and starts the special on frame 1."
+    ],
+    "ev": {
+     "k": "none"
+    },
+    "basis": "data",
+    "uses": [
+     "Tornado Claw (L): starts on frame 1, active on 7, no hurt or throw box on 1–4, 17 frames",
+     "Tornado Claw (L) reaches 123 dots; the baiting Magneto is about 91 dots away on frame 7",
+     "Tornado Claw (L) blocked: +8 (18 frames of guard stun assumed)"
+    ]
+   },
+   {
+    "a": "late",
+    "d": "srk",
+    "tr": true,
+    "side": "M",
+    "short": "hit",
+    "title": "Tornado Claw (L) is hit before it is active",
+    "why": [
+     "True Reversals keeps the press from the get-up's last 10 frames and starts the special on frame 1.",
+     "Its hurt boxes come back on frame 5, and the attack reaches them on 6, while the attack is still active; it is active only on 7."
+    ],
+    "ev": {
+     "k": "hitR",
+     "at": 6,
+     "how": "cr",
+     "by": "att"
+    },
+    "basis": "data",
+    "uses": [
+     "Tornado Claw (L): starts on frame 1, active on 7, no hurt or throw box on 1–4, 17 frames",
+     "the attack first reaches Tornado Claw (L)'s hurt boxes on frame 6 of 6-9"
+    ]
+   },
+   {
+    "a": "thr1",
+    "d": "srk",
+    "tr": true,
+    "side": "R",
+    "short": "reversal",
+    "title": "Tornado Claw (L) goes through and hits",
+    "why": [
+     "True Reversals keeps the press from the get-up's last 10 frames and starts the special on frame 1.",
+     "No hurt box on frames 1–4; active on 7."
+    ],
+    "ev": {
+     "k": "hitM",
+     "at": 7,
+     "by": "rev"
+    },
+    "basis": "data",
+    "uses": [
+     "Tornado Claw (L): starts on frame 1, active on 7, no hurt or throw box on 1–4, 17 frames",
+     "the attack first reaches Tornado Claw (L)'s hurt boxes on frame 11 of 6-12",
+     "Tornado Claw (L) reaches Magneto at 62: true"
+    ]
+   }
+  ],
+  "basis": {
+   "data": 61,
+   "inferred": 12,
+   "rule": 11
+  }
+ },
+ "punish": {
+  "attOnRyu": {
+   "gainer": "wolverine",
+   "loser": "ryu",
+   "walk": 5,
+   "normals": [
+    {
+     "name": "cr.LK",
+     "startup": 5,
+     "input": {
+      "stick": 2,
+      "btns": [
+       "LK"
+      ]
+     },
+     "guard": "low",
+     "reach": {
+      "stand": 124,
+      "crouch": 126,
+      "air": null
+     },
+     "step": 124,
+     "rev": null
+    },
+    {
+     "name": "s.LP",
+     "startup": 3,
+     "input": {
+      "stick": 5,
+      "btns": [
+       "LP"
+      ]
+     },
+     "guard": "mid",
+     "reach": {
+      "stand": 105,
+      "crouch": 110,
+      "air": 109
+     },
+     "step": 145,
+     "rev": null
+    },
+    {
+     "name": "cr.LP",
+     "startup": 3,
+     "input": {
+      "stick": 2,
+      "btns": [
+       "LP"
+      ]
+     },
+     "guard": "mid",
+     "reach": {
+      "stand": 126,
+      "crouch": 128,
+      "air": 127
+     },
+     "step": 126,
+     "rev": null
+    },
+    {
+     "name": "s.HP",
+     "startup": 7,
+     "input": {
+      "stick": 5,
+      "btns": [
+       "HP"
+      ]
+     },
+     "guard": "mid",
+     "reach": {
+      "stand": 175,
+      "crouch": 158,
+      "air": 179
+     },
+     "step": 215,
+     "rev": null
+    },
+    {
+     "name": "s.HK",
+     "startup": 7,
+     "input": {
+      "stick": 5,
+      "btns": [
+       "HK"
+      ]
+     },
+     "guard": "mid",
+     "reach": {
+      "stand": 90,
+      "crouch": 95,
+      "air": 94
+     },
+     "step": 130,
+     "rev": null
+    },
+    {
+     "name": "cr.HP",
+     "startup": 15,
+     "input": {
+      "stick": 2,
+      "btns": [
+       "HP"
+      ]
+     },
+     "guard": "mid",
+     "reach": {
+      "stand": 105,
+      "crouch": 107,
+      "air": 106
+     },
+     "step": 105,
+     "rev": null
+    }
+   ]
+  },
+  "ryuOnAtt": {
+   "gainer": "ryu",
+   "loser": "wolverine",
+   "walk": 6.666666666666667,
+   "normals": [
+    {
+     "name": "cr.LK",
+     "startup": 5,
+     "input": {
+      "stick": 2,
+      "btns": [
+       "LK"
+      ]
+     },
+     "guard": "low",
+     "reach": {
+      "stand": 127,
+      "crouch": 125,
+      "air": null
+     },
+     "step": 154,
+     "rev": 122
+    },
+    {
+     "name": "s.LP",
+     "startup": 4,
+     "input": {
+      "stick": 5,
+      "btns": [
+       "LP"
+      ]
+     },
+     "guard": "mid",
+     "reach": {
+      "stand": 112,
+      "crouch": 110,
+      "air": 116
+     },
+     "step": 184,
+     "rev": null
+    },
+    {
+     "name": "cr.LP",
+     "startup": 4,
+     "input": {
+      "stick": 2,
+      "btns": [
+       "LP"
+      ]
+     },
+     "guard": "mid",
+     "reach": {
+      "stand": 115,
+      "crouch": 115,
+      "air": 119
+     },
+     "step": 143,
+     "rev": 112
+    },
+    {
+     "name": "s.HP",
+     "startup": 9,
+     "input": {
+      "stick": 5,
+      "btns": [
+       "HP"
+      ]
+     },
+     "guard": "mid",
+     "reach": {
+      "stand": 127,
+      "crouch": 125,
+      "air": 131
+     },
+     "step": 199,
+     "rev": null
+    },
+    {
+     "name": "s.HK",
+     "startup": 9,
+     "input": {
+      "stick": 5,
+      "btns": [
+       "HK"
+      ]
+     },
+     "guard": "mid",
+     "reach": {
+      "stand": 112,
+      "crouch": 110,
+      "air": 116
+     },
+     "step": 184,
+     "rev": 77
+    },
+    {
+     "name": "cr.HP",
+     "startup": 10,
+     "input": {
+      "stick": 2,
+      "btns": [
+       "HP"
+      ]
+     },
+     "guard": "mid",
+     "reach": {
+      "stand": 103,
+      "crouch": 103,
+      "air": 107
+     },
+     "step": 175,
+     "rev": null
+    }
+   ]
+  },
+  "magOnDef": {
+   "gainer": "magneto",
+   "loser": "wolverine",
+   "walk": 5,
+   "normals": [
+    {
+     "name": "cr.LK",
+     "startup": 2,
+     "input": {
+      "stick": 2,
+      "btns": [
+       "LK"
+      ]
+     },
+     "guard": "low",
+     "reach": {
+      "stand": 109,
+      "crouch": 107,
+      "air": null
+     },
+     "step": 136,
+     "rev": 104
+    },
+    {
+     "name": "s.LP",
+     "startup": 3,
+     "input": {
+      "stick": 5,
+      "btns": [
+       "LP"
+      ]
+     },
+     "guard": "mid",
+     "reach": {
+      "stand": null,
+      "crouch": null,
+      "air": 151
+     },
+     "step": 219,
+     "rev": null
+    },
+    {
+     "name": "cr.LP",
+     "startup": 4,
+     "input": {
+      "stick": 2,
+      "btns": [
+       "LP"
+      ]
+     },
+     "guard": "mid",
+     "reach": {
+      "stand": 148,
+      "crouch": 146,
+      "air": 150
+     },
+     "step": 175,
+     "rev": 143
+    },
+    {
+     "name": "s.HP",
+     "startup": 6,
+     "input": {
+      "stick": 5,
+      "btns": [
+       "HP"
+      ]
+     },
+     "guard": "mid",
+     "reach": {
+      "stand": 91,
+      "crouch": 89,
+      "air": 189
+     },
+     "step": 257,
+     "rev": null
+    },
+    {
+     "name": "s.HK",
+     "startup": 7,
+     "input": {
+      "stick": 5,
+      "btns": [
+       "HK"
+      ]
+     },
+     "guard": "mid",
+     "reach": {
+      "stand": 128,
+      "crouch": 126,
+      "air": 132
+     },
+     "step": 200,
+     "rev": null
+    },
+    {
+     "name": "cr.HP",
+     "startup": 7,
+     "input": {
+      "stick": 2,
+      "btns": [
+       "HP"
+      ]
+     },
+     "guard": "mid",
+     "reach": {
+      "stand": 111,
+      "crouch": 109,
+      "air": 113
+     },
+     "step": 181,
+     "rev": 106
+    }
+   ]
+  },
+  "defOnMag": {
+   "gainer": "wolverine",
+   "loser": "magneto",
+   "walk": 5,
+   "normals": [
+    {
+     "name": "cr.LK",
+     "startup": 5,
+     "input": {
+      "stick": 2,
+      "btns": [
+       "LK"
+      ]
+     },
+     "guard": "low",
+     "reach": {
+      "stand": 130,
+      "crouch": 137,
+      "air": null
+     },
+     "step": 136,
+     "rev": null
+    },
+    {
+     "name": "s.LP",
+     "startup": 3,
+     "input": {
+      "stick": 5,
+      "btns": [
+       "LP"
+      ]
+     },
+     "guard": "mid",
+     "reach": {
+      "stand": 115,
+      "crouch": 121,
+      "air": 116
+     },
+     "step": 120,
+     "rev": null
+    },
+    {
+     "name": "cr.LP",
+     "startup": 3,
+     "input": {
+      "stick": 2,
+      "btns": [
+       "LP"
+      ]
+     },
+     "guard": "mid",
+     "reach": {
+      "stand": 132,
+      "crouch": 139,
+      "air": null
+     },
+     "step": 138,
+     "rev": null
+    },
+    {
+     "name": "s.HP",
+     "startup": 7,
+     "input": {
+      "stick": 5,
+      "btns": [
+       "HP"
+      ]
+     },
+     "guard": "mid",
+     "reach": {
+      "stand": 185,
+      "crouch": 169,
+      "air": 186
+     },
+     "step": 189,
+     "rev": null
+    },
+    {
+     "name": "s.HK",
+     "startup": 7,
+     "input": {
+      "stick": 5,
+      "btns": [
+       "HK"
+      ]
+     },
+     "guard": "mid",
+     "reach": {
+      "stand": 122,
+      "crouch": 106,
+      "air": 123
+     },
+     "step": 126,
+     "rev": null
+    },
+    {
+     "name": "cr.HP",
+     "startup": 15,
+     "input": {
+      "stick": 2,
+      "btns": [
+       "HP"
+      ]
+     },
+     "guard": "mid",
+     "reach": {
+      "stand": 112,
+      "crouch": 118,
+      "air": 113
+     },
+     "step": 117,
+     "rev": null
+    }
+   ]
+  }
+ }
+}

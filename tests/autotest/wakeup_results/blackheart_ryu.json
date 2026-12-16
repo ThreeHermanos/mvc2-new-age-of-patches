@@ -1,0 +1,5748 @@
+{
+ "note": "Measured by the wake-up tests; written by tests/autotest/wakeup_results.py.",
+ "cells": [
+  {
+   "attacker": "blackheart",
+   "assist": "psylocke",
+   "defender": "ryu",
+   "a": "bait",
+   "d": "cg",
+   "tr": false,
+   "explorer": {
+    "side": "N",
+    "short": "—",
+    "title": "Nothing happens",
+    "ev": {
+     "k": "none"
+    }
+   },
+   "events": [],
+   "damage": {
+    "ryu": 0,
+    "blackheart": 0,
+    "psylocke": 0
+   },
+   "adv": null,
+   "free": null,
+   "consequence": null,
+   "knockdown": "launcher (untouched, no tech)",
+   "pass": true,
+   "on_frame": null,
+   "test": "att blackheart: cg vs bait",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "blackheart",
+   "assist": "psylocke",
+   "defender": "ryu",
+   "a": "dashpsy",
+   "d": "cg",
+   "tr": false,
+   "explorer": {
+    "side": "M",
+    "short": "hit",
+    "title": "The cross-up turns the guard around: the blade hits",
+    "ev": {
+     "k": "hitR",
+     "at": 2,
+     "how": "cr",
+     "by": "psy"
+    }
+   },
+   "events": [
+    [
+     2,
+     "def_dmg"
+    ],
+    [
+     2,
+     "def_hit"
+    ],
+    [
+     2,
+     "def_stun"
+    ]
+   ],
+   "damage": {
+    "ryu": 14,
+    "blackheart": 0,
+    "psylocke": 0
+   },
+   "adv": null,
+   "free": {
+    "last_contact": 9,
+    "defender": null,
+    "attacker": 10,
+    "ryu": null,
+    "blackheart": 10
+   },
+   "consequence": null,
+   "knockdown": "launcher (untouched, no tech)",
+   "pass": true,
+   "on_frame": true,
+   "test": "att blackheart: cg vs dashpsy",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "blackheart",
+   "assist": "psylocke",
+   "defender": "ryu",
+   "a": "late",
+   "d": "cg",
+   "tr": false,
+   "explorer": {
+    "side": "N",
+    "short": "block",
+    "title": "Blocked crouching: Blackheart +1",
+    "ev": {
+     "k": "blk",
+     "at": 9,
+     "from": 5,
+     "crouch": true,
+     "by": "att"
+    }
+   },
+   "events": [
+    [
+     9,
+     "def_block"
+    ],
+    [
+     9,
+     "def_dmg"
+    ]
+   ],
+   "damage": {
+    "ryu": 1,
+    "blackheart": 0,
+    "psylocke": 0
+   },
+   "adv": 0,
+   "free": {
+    "last_contact": 9,
+    "defender": 28,
+    "attacker": 28,
+    "ryu": 28,
+    "blackheart": 28
+   },
+   "consequence": null,
+   "knockdown": "launcher (untouched, no tech)",
+   "pass": true,
+   "on_frame": true,
+   "test": "att blackheart: cg vs late",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "blackheart",
+   "assist": "psylocke",
+   "defender": "ryu",
+   "a": "meaty",
+   "d": "cg",
+   "tr": false,
+   "explorer": {
+    "side": "N",
+    "short": "block",
+    "title": "Blocked crouching: Blackheart +1",
+    "ev": {
+     "k": "blk",
+     "at": 1,
+     "from": 1,
+     "crouch": true,
+     "by": "att"
+    }
+   },
+   "events": [
+    [
+     1,
+     "def_block"
+    ]
+   ],
+   "damage": {
+    "ryu": 0,
+    "blackheart": 0,
+    "psylocke": 0
+   },
+   "adv": 0,
+   "free": {
+    "last_contact": 1,
+    "defender": 20,
+    "attacker": 20,
+    "ryu": 20,
+    "blackheart": 20
+   },
+   "consequence": null,
+   "knockdown": "launcher (untouched, no tech)",
+   "pass": true,
+   "on_frame": true,
+   "test": "att blackheart: cg vs meaty",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "blackheart",
+   "assist": "psylocke",
+   "defender": "ryu",
+   "a": "psy",
+   "d": "cg",
+   "tr": false,
+   "explorer": {
+    "side": "N",
+    "short": "block",
+    "title": "Blocks the assist",
+    "ev": {
+     "k": "blk",
+     "at": 2,
+     "from": 2,
+     "crouch": true,
+     "by": "psy",
+     "why": "Blackheart is ahead, but Ryu is crouch-guarding: his lows are blocked and no overhead of his is fast enough (measured with Magneto against Ryu)."
+    }
+   },
+   "events": [
+    [
+     2,
+     "def_block"
+    ],
+    [
+     2,
+     "def_dmg"
+    ]
+   ],
+   "damage": {
+    "ryu": 1,
+    "blackheart": 0,
+    "psylocke": 0
+   },
+   "adv": 21,
+   "free": {
+    "last_contact": 2,
+    "defender": 24,
+    "attacker": 3,
+    "ryu": 24,
+    "blackheart": 3
+   },
+   "consequence": null,
+   "knockdown": "launcher (untouched, no tech)",
+   "pass": true,
+   "on_frame": true,
+   "test": "att blackheart: cg vs psy",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "blackheart",
+   "assist": "psylocke",
+   "defender": "ryu",
+   "a": "shk",
+   "d": "cg",
+   "tr": false,
+   "explorer": {
+    "side": "N",
+    "short": "block",
+    "title": "Blocked crouching: Blackheart -43, out of reach",
+    "ev": {
+     "k": "blk",
+     "at": 1,
+     "from": 1,
+     "crouch": true,
+     "by": "att",
+     "why": "Ryu is ahead, but Blackheart is about 217–255 units away: nothing of Ryu's reaches him before he is free, and a walk-up throw comes long after (measured with Magneto against Ryu)."
+    }
+   },
+   "events": [
+    [
+     1,
+     "def_block"
+    ]
+   ],
+   "damage": {
+    "ryu": 0,
+    "blackheart": 0,
+    "psylocke": 0
+   },
+   "adv": -40,
+   "free": {
+    "last_contact": 1,
+    "defender": 29,
+    "attacker": 69,
+    "ryu": 29,
+    "blackheart": 69
+   },
+   "consequence": null,
+   "knockdown": "launcher (untouched, no tech)",
+   "pass": true,
+   "on_frame": true,
+   "test": "att blackheart: cg vs shk",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "blackheart",
+   "assist": "psylocke",
+   "defender": "ryu",
+   "a": "slp",
+   "d": "cg",
+   "tr": false,
+   "explorer": {
+    "side": "N",
+    "short": "block",
+    "title": "Blocked crouching: Blackheart 0",
+    "ev": {
+     "k": "blk",
+     "at": 1,
+     "from": 1,
+     "crouch": true,
+     "by": "att",
+     "why": "measured: blackheart is free 3 frames first after the last contact (frame 1: ryu free on 20, blackheart on 17)"
+    }
+   },
+   "events": [
+    [
+     1,
+     "def_block"
+    ]
+   ],
+   "damage": {
+    "ryu": 0,
+    "blackheart": 0,
+    "psylocke": 0
+   },
+   "adv": 3,
+   "free": {
+    "last_contact": 1,
+    "defender": 20,
+    "attacker": 17,
+    "ryu": 20,
+    "blackheart": 17
+   },
+   "consequence": null,
+   "knockdown": "launcher (untouched, no tech)",
+   "pass": true,
+   "on_frame": true,
+   "test": "att blackheart: cg vs slp",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "blackheart",
+   "assist": "psylocke",
+   "defender": "ryu",
+   "a": "thr1",
+   "d": "cg",
+   "tr": false,
+   "explorer": {
+    "side": "N",
+    "short": "whiffs",
+    "title": "No throw yet; s.HP misses",
+    "ev": {
+     "k": "none",
+     "why": "measured: blackheart is free 10 frames first after the last contact (frame 46: ryu free on 67, blackheart on 57)"
+    }
+   },
+   "events": [
+    [
+     46,
+     "def_block"
+    ]
+   ],
+   "damage": {
+    "ryu": 0,
+    "blackheart": 0,
+    "psylocke": 0
+   },
+   "adv": 10,
+   "free": {
+    "last_contact": 46,
+    "defender": 67,
+    "attacker": 57,
+    "ryu": 67,
+    "blackheart": 57
+   },
+   "consequence": null,
+   "knockdown": "launcher (untouched, no tech)",
+   "pass": true,
+   "on_frame": null,
+   "test": "att blackheart: cg vs thr1",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "blackheart",
+   "assist": "psylocke",
+   "defender": "ryu",
+   "a": "thr4",
+   "d": "cg",
+   "tr": false,
+   "explorer": {
+    "side": "M",
+    "short": "thrown",
+    "title": "Thrown on frame 4",
+    "ev": {
+     "k": "thrR",
+     "at": 4
+    }
+   },
+   "events": [
+    [
+     4,
+     "def_thrown"
+    ],
+    [
+     129,
+     "def_dmg"
+    ],
+    [
+     129,
+     "def_hit"
+    ]
+   ],
+   "damage": {
+    "ryu": 16,
+    "blackheart": 0,
+    "psylocke": 0
+   },
+   "adv": null,
+   "free": {
+    "last_contact": 129,
+    "defender": null,
+    "attacker": null,
+    "ryu": null,
+    "blackheart": null
+   },
+   "consequence": null,
+   "knockdown": "launcher (untouched, no tech)",
+   "pass": true,
+   "on_frame": true,
+   "test": "att blackheart: cg vs thr4",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "blackheart",
+   "assist": "psylocke",
+   "defender": "ryu",
+   "a": "tjx",
+   "d": "cg",
+   "tr": false,
+   "explorer": {
+    "side": "N",
+    "short": "whiffs",
+    "title": "The j.LK can't reach behind Blackheart",
+    "ev": {
+     "k": "none"
+    }
+   },
+   "events": [],
+   "damage": {
+    "ryu": 0,
+    "blackheart": 0,
+    "psylocke": 0
+   },
+   "adv": null,
+   "free": null,
+   "consequence": null,
+   "knockdown": "launcher (untouched, no tech)",
+   "pass": true,
+   "on_frame": null,
+   "test": "att blackheart: cg vs tjx",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "blackheart",
+   "assist": "psylocke",
+   "defender": "ryu",
+   "a": "bait",
+   "d": "fj",
+   "tr": false,
+   "explorer": {
+    "side": "N",
+    "short": "—",
+    "title": "Ryu jumps in on Blackheart",
+    "ev": {
+     "k": "esc"
+    }
+   },
+   "events": [
+    [
+     4,
+     "def_airborne"
+    ]
+   ],
+   "damage": {
+    "ryu": 0,
+    "blackheart": 0,
+    "psylocke": 0
+   },
+   "adv": null,
+   "free": null,
+   "consequence": null,
+   "knockdown": "launcher (untouched, no tech)",
+   "pass": true,
+   "on_frame": null,
+   "test": "att blackheart: fj vs bait",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "blackheart",
+   "assist": "psylocke",
+   "defender": "ryu",
+   "a": "dashpsy",
+   "d": "fj",
+   "tr": false,
+   "explorer": {
+    "side": "N",
+    "short": "block",
+    "title": "↗ is up-back now: guards the blade standing",
+    "ev": {
+     "k": "blk",
+     "at": 2,
+     "from": 2,
+     "crouch": false,
+     "by": "psy",
+     "why": "Blackheart is ahead, but nothing he has reaches Ryu in time (measured with Magneto against Ryu)."
+    }
+   },
+   "events": [
+    [
+     2,
+     "def_block"
+    ],
+    [
+     2,
+     "def_dmg"
+    ]
+   ],
+   "events_after": [
+    [
+     32,
+     "def_airborne"
+    ]
+   ],
+   "damage": {
+    "ryu": 3,
+    "blackheart": 0,
+    "psylocke": 0
+   },
+   "adv": 21,
+   "free": {
+    "last_contact": 9,
+    "defender": 31,
+    "attacker": 10,
+    "ryu": 31,
+    "blackheart": 10
+   },
+   "consequence": null,
+   "knockdown": "launcher (untouched, no tech)",
+   "pass": true,
+   "on_frame": true,
+   "test": "att blackheart: fj vs dashpsy",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "blackheart",
+   "assist": "psylocke",
+   "defender": "ryu",
+   "a": "late",
+   "d": "fj",
+   "tr": false,
+   "explorer": {
+    "side": "N",
+    "short": "escapes",
+    "title": "The cr.LK passes under the jump",
+    "ev": {
+     "k": "esc"
+    }
+   },
+   "events": [
+    [
+     4,
+     "def_airborne"
+    ]
+   ],
+   "damage": {
+    "ryu": 0,
+    "blackheart": 0,
+    "psylocke": 0
+   },
+   "adv": null,
+   "free": null,
+   "consequence": null,
+   "knockdown": "launcher (untouched, no tech)",
+   "pass": true,
+   "on_frame": null,
+   "test": "att blackheart: fj vs late",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "blackheart",
+   "assist": "psylocke",
+   "defender": "ryu",
+   "a": "meaty",
+   "d": "fj",
+   "tr": false,
+   "explorer": {
+    "side": "N",
+    "short": "escapes",
+    "title": "The cr.LK passes under the jump",
+    "ev": {
+     "k": "esc"
+    }
+   },
+   "events": [
+    [
+     4,
+     "def_airborne"
+    ]
+   ],
+   "damage": {
+    "ryu": 0,
+    "blackheart": 0,
+    "psylocke": 0
+   },
+   "adv": null,
+   "free": null,
+   "consequence": null,
+   "knockdown": "launcher (untouched, no tech)",
+   "pass": true,
+   "on_frame": null,
+   "test": "att blackheart: fj vs meaty",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "blackheart",
+   "assist": "psylocke",
+   "defender": "ryu",
+   "a": "psy",
+   "d": "fj",
+   "tr": false,
+   "explorer": {
+    "side": "M",
+    "short": "hit",
+    "title": "The blade hits the jump start",
+    "ev": {
+     "k": "hitR",
+     "at": 2,
+     "how": "hi",
+     "by": "psy"
+    }
+   },
+   "events": [
+    [
+     2,
+     "def_dmg"
+    ],
+    [
+     2,
+     "def_hit"
+    ],
+    [
+     2,
+     "def_stun"
+    ]
+   ],
+   "damage": {
+    "ryu": 14,
+    "blackheart": 0,
+    "psylocke": 0
+   },
+   "adv": null,
+   "free": {
+    "last_contact": 9,
+    "defender": null,
+    "attacker": 10,
+    "ryu": null,
+    "blackheart": 10
+   },
+   "consequence": null,
+   "knockdown": "launcher (untouched, no tech)",
+   "pass": true,
+   "on_frame": true,
+   "test": "att blackheart: fj vs psy",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "blackheart",
+   "assist": "psylocke",
+   "defender": "ryu",
+   "a": "shk",
+   "d": "fj",
+   "tr": false,
+   "explorer": {
+    "side": "M",
+    "short": "hit",
+    "title": "The s.HK catches the jump start",
+    "ev": {
+     "k": "hitR",
+     "at": 1,
+     "how": "hi",
+     "by": "att"
+    }
+   },
+   "events": [
+    [
+     1,
+     "def_dmg"
+    ],
+    [
+     1,
+     "def_hit"
+    ],
+    [
+     1,
+     "def_stun"
+    ]
+   ],
+   "damage": {
+    "ryu": 24,
+    "blackheart": 0,
+    "psylocke": 0
+   },
+   "adv": null,
+   "free": {
+    "last_contact": 46,
+    "defender": null,
+    "attacker": 69,
+    "ryu": null,
+    "blackheart": 69
+   },
+   "consequence": null,
+   "knockdown": "launcher (untouched, no tech)",
+   "pass": true,
+   "on_frame": true,
+   "test": "att blackheart: fj vs shk",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "blackheart",
+   "assist": "psylocke",
+   "defender": "ryu",
+   "a": "slp",
+   "d": "fj",
+   "tr": false,
+   "explorer": {
+    "side": "M",
+    "short": "hit",
+    "title": "The s.LP catches the jump start",
+    "ev": {
+     "k": "hitR",
+     "at": 1,
+     "how": "hi",
+     "by": "att"
+    }
+   },
+   "events": [
+    [
+     1,
+     "def_dmg"
+    ],
+    [
+     1,
+     "def_hit"
+    ],
+    [
+     1,
+     "def_stun"
+    ],
+    [
+     24,
+     "def_airborne"
+    ]
+   ],
+   "damage": {
+    "ryu": 6,
+    "blackheart": 0,
+    "psylocke": 0
+   },
+   "adv": 7,
+   "free": {
+    "last_contact": 1,
+    "defender": 24,
+    "attacker": 17,
+    "ryu": 24,
+    "blackheart": 17
+   },
+   "consequence": null,
+   "knockdown": "launcher (untouched, no tech)",
+   "pass": true,
+   "on_frame": true,
+   "test": "att blackheart: fj vs slp",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "blackheart",
+   "assist": "psylocke",
+   "defender": "ryu",
+   "a": "thr1",
+   "d": "fj",
+   "tr": false,
+   "explorer": {
+    "side": "M",
+    "short": "hit",
+    "title": "s.HP catches the jump",
+    "ev": {
+     "k": "hitR",
+     "at": 17,
+     "how": "air",
+     "by": "att"
+    }
+   },
+   "events": [
+    [
+     4,
+     "def_airborne"
+    ],
+    [
+     17,
+     "def_dmg"
+    ],
+    [
+     17,
+     "def_hit"
+    ],
+    [
+     17,
+     "def_stun"
+    ]
+   ],
+   "damage": {
+    "ryu": 2,
+    "blackheart": 0,
+    "psylocke": 0
+   },
+   "adv": null,
+   "free": {
+    "last_contact": 17,
+    "defender": null,
+    "attacker": 67,
+    "ryu": null,
+    "blackheart": 67
+   },
+   "consequence": null,
+   "knockdown": "launcher (untouched, no tech)",
+   "pass": true,
+   "on_frame": true,
+   "test": "att blackheart: fj vs thr1",
+   "result": "PASS",
+   "clip": null,
+   "adv_first": 5,
+   "free_first": {
+    "last_contact": 17,
+    "defender": 72,
+    "attacker": 67,
+    "ryu": 72,
+    "blackheart": 67
+   },
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "blackheart",
+   "assist": "psylocke",
+   "defender": "ryu",
+   "a": "thr4",
+   "d": "fj",
+   "tr": false,
+   "explorer": {
+    "side": "M",
+    "short": "hit",
+    "title": "Jumps clear of the throw; the s.HP catches the jump",
+    "ev": {
+     "k": "hitR",
+     "at": 20,
+     "how": "air",
+     "by": "att"
+    }
+   },
+   "events": [
+    [
+     4,
+     "def_airborne"
+    ],
+    [
+     20,
+     "def_dmg"
+    ],
+    [
+     20,
+     "def_hit"
+    ],
+    [
+     20,
+     "def_stun"
+    ]
+   ],
+   "damage": {
+    "ryu": 2,
+    "blackheart": 0,
+    "psylocke": 0
+   },
+   "adv": null,
+   "free": {
+    "last_contact": 20,
+    "defender": null,
+    "attacker": 70,
+    "ryu": null,
+    "blackheart": 70
+   },
+   "consequence": null,
+   "knockdown": "launcher (untouched, no tech)",
+   "pass": true,
+   "on_frame": true,
+   "test": "att blackheart: fj vs thr4",
+   "result": "PASS",
+   "clip": null,
+   "adv_first": 5,
+   "free_first": {
+    "last_contact": 20,
+    "defender": 75,
+    "attacker": 70,
+    "ryu": 75,
+    "blackheart": 70
+   },
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "blackheart",
+   "assist": "psylocke",
+   "defender": "ryu",
+   "a": "tjx",
+   "d": "fj",
+   "tr": false,
+   "explorer": {
+    "side": "N",
+    "short": "whiffs",
+    "title": "The j.LK can't reach behind Blackheart",
+    "ev": {
+     "k": "none"
+    }
+   },
+   "events": [
+    [
+     8,
+     "def_airborne"
+    ]
+   ],
+   "damage": {
+    "ryu": 0,
+    "blackheart": 0,
+    "psylocke": 0
+   },
+   "adv": null,
+   "free": null,
+   "consequence": null,
+   "knockdown": "launcher (untouched, no tech)",
+   "pass": true,
+   "on_frame": null,
+   "test": "att blackheart: fj vs tjx",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "blackheart",
+   "assist": "psylocke",
+   "defender": "ryu",
+   "a": "bait",
+   "d": "mash",
+   "tr": false,
+   "explorer": {
+    "side": "M",
+    "short": "hit",
+    "title": "The jabs are blocked; Blackheart punishes the crouching jabber",
+    "ev": {
+     "k": "punish",
+     "at": 30,
+     "blocked": 5,
+     "why": "measured damage in the cell (to frame 86): ryu 4, blackheart and psylocke 0; measured: blackheart is free first, but can't use it: tried cr.LK, cr.LK (walked in), s.LP, s.LP (walked in), cr.LP, cr.LP (walked in), s.HP, s.HP (walked in), s.HK, s.HK (walked in), cr.HP, cr.HP (walked in) from frame 9, due by frame None: None"
+    }
+   },
+   "events": [
+    [
+     2,
+     "def_attacks"
+    ],
+    [
+     5,
+     "att_block"
+    ],
+    [
+     52,
+     "def_hit"
+    ],
+    [
+     52,
+     "def_stun"
+    ]
+   ],
+   "damage": {
+    "ryu": 4,
+    "blackheart": 0,
+    "psylocke": 0
+   },
+   "adv": -14,
+   "free": {
+    "last_contact": 52,
+    "defender": 72,
+    "attacker": 86,
+    "ryu": 72,
+    "blackheart": 86
+   },
+   "adv_first": 0,
+   "free_first": {
+    "last_contact": 5,
+    "defender": 47,
+    "attacker": 47,
+    "ryu": 47,
+    "blackheart": 47
+   },
+   "adv_first_after": "the first exchange",
+   "adv_after": "the follow-up",
+   "consequence": {
+    "gainer": "blackheart",
+    "from": 9,
+    "hit": 52,
+    "damage": 0,
+    "move": "cr.LK",
+    "probe": true,
+    "why_not": null,
+    "tried": [
+     "cr.LK",
+     "cr.LK (walked in)",
+     "s.LP",
+     "s.LP (walked in)",
+     "cr.LP",
+     "cr.LP (walked in)",
+     "s.HP",
+     "s.HP (walked in)",
+     "s.HK",
+     "s.HK (walked in)",
+     "cr.HP",
+     "cr.HP (walked in)"
+    ],
+    "by": null
+   },
+   "knockdown": "launcher (untouched, no tech)",
+   "pass": true,
+   "on_frame": null,
+   "test": "att blackheart: mash vs bait",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "blackheart",
+   "assist": "psylocke",
+   "defender": "ryu",
+   "a": "dashpsy",
+   "d": "mash",
+   "tr": false,
+   "explorer": {
+    "side": "M",
+    "short": "hit",
+    "title": "The blade is active first",
+    "ev": {
+     "k": "hitR",
+     "at": 2,
+     "how": "cr",
+     "by": "psy"
+    }
+   },
+   "events": [
+    [
+     2,
+     "def_dmg"
+    ],
+    [
+     2,
+     "def_hit"
+    ],
+    [
+     2,
+     "def_stun"
+    ]
+   ],
+   "damage": {
+    "ryu": 14,
+    "blackheart": 0,
+    "psylocke": 0
+   },
+   "adv": null,
+   "free": {
+    "last_contact": 9,
+    "defender": null,
+    "attacker": 10,
+    "ryu": null,
+    "blackheart": 10
+   },
+   "consequence": null,
+   "knockdown": "launcher (untouched, no tech)",
+   "pass": true,
+   "on_frame": true,
+   "test": "att blackheart: mash vs dashpsy",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "blackheart",
+   "assist": "psylocke",
+   "defender": "ryu",
+   "a": "late",
+   "d": "mash",
+   "tr": false,
+   "explorer": {
+    "side": "R",
+    "short": "jab",
+    "title": "The jab hits first",
+    "ev": {
+     "k": "hitM",
+     "at": 5,
+     "by": "jab"
+    }
+   },
+   "events": [
+    [
+     2,
+     "def_attacks"
+    ],
+    [
+     5,
+     "att_hit"
+    ]
+   ],
+   "damage": {
+    "ryu": 0,
+    "blackheart": 9,
+    "psylocke": 0
+   },
+   "adv": -5,
+   "free": {
+    "last_contact": 22,
+    "defender": 47,
+    "attacker": 52,
+    "ryu": 47,
+    "blackheart": 52
+   },
+   "consequence": null,
+   "knockdown": "launcher (untouched, no tech)",
+   "pass": true,
+   "on_frame": true,
+   "test": "att blackheart: mash vs late",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "blackheart",
+   "assist": "psylocke",
+   "defender": "ryu",
+   "a": "meaty",
+   "d": "mash",
+   "tr": false,
+   "explorer": {
+    "side": "M",
+    "short": "hit",
+    "title": "The attack is active first",
+    "ev": {
+     "k": "hitR",
+     "at": 1,
+     "how": "cr",
+     "by": "att"
+    }
+   },
+   "events": [
+    [
+     1,
+     "def_dmg"
+    ],
+    [
+     1,
+     "def_hit"
+    ],
+    [
+     1,
+     "def_stun"
+    ]
+   ],
+   "events_after": [
+    [
+     22,
+     "def_attacks"
+    ],
+    [
+     25,
+     "att_block"
+    ]
+   ],
+   "damage": {
+    "ryu": 6,
+    "blackheart": 0,
+    "psylocke": 0
+   },
+   "adv": 1,
+   "free": {
+    "last_contact": 1,
+    "defender": 21,
+    "attacker": 20,
+    "ryu": 21,
+    "blackheart": 20
+   },
+   "consequence": null,
+   "knockdown": "launcher (untouched, no tech)",
+   "pass": true,
+   "on_frame": true,
+   "test": "att blackheart: mash vs meaty",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "blackheart",
+   "assist": "psylocke",
+   "defender": "ryu",
+   "a": "psy",
+   "d": "mash",
+   "tr": false,
+   "explorer": {
+    "side": "M",
+    "short": "hit",
+    "title": "The blade is active first",
+    "ev": {
+     "k": "hitR",
+     "at": 2,
+     "how": "cr",
+     "by": "psy"
+    }
+   },
+   "events": [
+    [
+     2,
+     "def_dmg"
+    ],
+    [
+     2,
+     "def_hit"
+    ],
+    [
+     2,
+     "def_stun"
+    ]
+   ],
+   "damage": {
+    "ryu": 14,
+    "blackheart": 0,
+    "psylocke": 0
+   },
+   "adv": null,
+   "free": {
+    "last_contact": 9,
+    "defender": null,
+    "attacker": 10,
+    "ryu": null,
+    "blackheart": 10
+   },
+   "consequence": null,
+   "knockdown": "launcher (untouched, no tech)",
+   "pass": true,
+   "on_frame": true,
+   "test": "att blackheart: mash vs psy",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "blackheart",
+   "assist": "psylocke",
+   "defender": "ryu",
+   "a": "shk",
+   "d": "mash",
+   "tr": false,
+   "explorer": {
+    "side": "M",
+    "short": "hit",
+    "title": "The attack is active first",
+    "ev": {
+     "k": "hitR",
+     "at": 1,
+     "how": "cr",
+     "by": "att"
+    }
+   },
+   "events": [
+    [
+     1,
+     "def_dmg"
+    ],
+    [
+     1,
+     "def_hit"
+    ],
+    [
+     1,
+     "def_stun"
+    ]
+   ],
+   "damage": {
+    "ryu": 24,
+    "blackheart": 0,
+    "psylocke": 0
+   },
+   "adv": null,
+   "free": {
+    "last_contact": 46,
+    "defender": null,
+    "attacker": 69,
+    "ryu": null,
+    "blackheart": 69
+   },
+   "consequence": null,
+   "knockdown": "launcher (untouched, no tech)",
+   "pass": true,
+   "on_frame": true,
+   "test": "att blackheart: mash vs shk",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "blackheart",
+   "assist": "psylocke",
+   "defender": "ryu",
+   "a": "slp",
+   "d": "mash",
+   "tr": false,
+   "explorer": {
+    "side": "M",
+    "short": "hit",
+    "title": "The attack is active first",
+    "ev": {
+     "k": "hitR",
+     "at": 1,
+     "how": "cr",
+     "by": "att"
+    }
+   },
+   "events": [
+    [
+     1,
+     "def_dmg"
+    ],
+    [
+     1,
+     "def_hit"
+    ],
+    [
+     1,
+     "def_stun"
+    ]
+   ],
+   "events_after": [
+    [
+     22,
+     "def_attacks"
+    ],
+    [
+     25,
+     "att_block"
+    ]
+   ],
+   "damage": {
+    "ryu": 6,
+    "blackheart": 0,
+    "psylocke": 0
+   },
+   "adv": 4,
+   "free": {
+    "last_contact": 1,
+    "defender": 21,
+    "attacker": 17,
+    "ryu": 21,
+    "blackheart": 17
+   },
+   "consequence": null,
+   "knockdown": "launcher (untouched, no tech)",
+   "pass": true,
+   "on_frame": true,
+   "test": "att blackheart: mash vs slp",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "blackheart",
+   "assist": "psylocke",
+   "defender": "ryu",
+   "a": "thr1",
+   "d": "mash",
+   "tr": false,
+   "explorer": {
+    "side": "R",
+    "short": "jab",
+    "title": "Under the s.HP, the jab hits",
+    "ev": {
+     "k": "hitM",
+     "at": 5,
+     "by": "jab"
+    }
+   },
+   "events": [
+    [
+     2,
+     "def_attacks"
+    ],
+    [
+     5,
+     "att_hit"
+    ]
+   ],
+   "damage": {
+    "ryu": 0,
+    "blackheart": 9,
+    "psylocke": 0
+   },
+   "adv": -5,
+   "free": {
+    "last_contact": 22,
+    "defender": 47,
+    "attacker": 52,
+    "ryu": 47,
+    "blackheart": 52
+   },
+   "consequence": null,
+   "knockdown": "launcher (untouched, no tech)",
+   "pass": true,
+   "on_frame": true,
+   "test": "att blackheart: mash vs thr1",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "blackheart",
+   "assist": "psylocke",
+   "defender": "ryu",
+   "a": "thr4",
+   "d": "mash",
+   "tr": false,
+   "explorer": {
+    "side": "M",
+    "short": "thrown",
+    "title": "Thrown as the jab comes out",
+    "ev": {
+     "k": "thrR",
+     "at": 4
+    }
+   },
+   "events": [
+    [
+     2,
+     "def_attacks"
+    ],
+    [
+     4,
+     "def_thrown"
+    ],
+    [
+     129,
+     "def_dmg"
+    ],
+    [
+     129,
+     "def_hit"
+    ]
+   ],
+   "damage": {
+    "ryu": 16,
+    "blackheart": 0,
+    "psylocke": 0
+   },
+   "adv": null,
+   "free": {
+    "last_contact": 129,
+    "defender": null,
+    "attacker": null,
+    "ryu": null,
+    "blackheart": null
+   },
+   "consequence": null,
+   "knockdown": "launcher (untouched, no tech)",
+   "pass": true,
+   "on_frame": true,
+   "test": "att blackheart: mash vs thr4",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "blackheart",
+   "assist": "psylocke",
+   "defender": "ryu",
+   "a": "tjx",
+   "d": "mash",
+   "tr": false,
+   "explorer": {
+    "side": "N",
+    "short": "whiffs",
+    "title": "Nothing connects: Blackheart passes high over Ryu",
+    "ev": {
+     "k": "none"
+    }
+   },
+   "events": [
+    [
+     2,
+     "def_attacks"
+    ]
+   ],
+   "damage": {
+    "ryu": 0,
+    "blackheart": 0,
+    "psylocke": 0
+   },
+   "adv": null,
+   "free": null,
+   "consequence": null,
+   "knockdown": "launcher (untouched, no tech)",
+   "pass": true,
+   "on_frame": null,
+   "test": "att blackheart: mash vs tjx",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "blackheart",
+   "assist": "psylocke",
+   "defender": "ryu",
+   "a": "bait",
+   "d": "nj",
+   "tr": false,
+   "explorer": {
+    "side": "N",
+    "short": "—",
+    "title": "Ryu jumps out; neutral",
+    "ev": {
+     "k": "esc"
+    }
+   },
+   "events": [
+    [
+     4,
+     "def_airborne"
+    ]
+   ],
+   "damage": {
+    "ryu": 0,
+    "blackheart": 0,
+    "psylocke": 0
+   },
+   "adv": null,
+   "free": null,
+   "consequence": null,
+   "knockdown": "launcher (untouched, no tech)",
+   "pass": true,
+   "on_frame": null,
+   "test": "att blackheart: nj vs bait",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "blackheart",
+   "assist": "psylocke",
+   "defender": "ryu",
+   "a": "dashpsy",
+   "d": "nj",
+   "tr": false,
+   "explorer": {
+    "side": "M",
+    "short": "hit",
+    "title": "The blade hits the jump start",
+    "ev": {
+     "k": "hitR",
+     "at": 2,
+     "how": "hi",
+     "by": "psy"
+    }
+   },
+   "events": [
+    [
+     2,
+     "def_dmg"
+    ],
+    [
+     2,
+     "def_hit"
+    ],
+    [
+     2,
+     "def_stun"
+    ]
+   ],
+   "damage": {
+    "ryu": 14,
+    "blackheart": 0,
+    "psylocke": 0
+   },
+   "adv": null,
+   "free": {
+    "last_contact": 9,
+    "defender": null,
+    "attacker": 10,
+    "ryu": null,
+    "blackheart": 10
+   },
+   "consequence": null,
+   "knockdown": "launcher (untouched, no tech)",
+   "pass": true,
+   "on_frame": true,
+   "test": "att blackheart: nj vs dashpsy",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "blackheart",
+   "assist": "psylocke",
+   "defender": "ryu",
+   "a": "late",
+   "d": "nj",
+   "tr": false,
+   "explorer": {
+    "side": "N",
+    "short": "escapes",
+    "title": "The cr.LK passes under the jump",
+    "ev": {
+     "k": "esc"
+    }
+   },
+   "events": [
+    [
+     4,
+     "def_airborne"
+    ]
+   ],
+   "damage": {
+    "ryu": 0,
+    "blackheart": 0,
+    "psylocke": 0
+   },
+   "adv": null,
+   "free": null,
+   "consequence": null,
+   "knockdown": "launcher (untouched, no tech)",
+   "pass": true,
+   "on_frame": null,
+   "test": "att blackheart: nj vs late",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "blackheart",
+   "assist": "psylocke",
+   "defender": "ryu",
+   "a": "meaty",
+   "d": "nj",
+   "tr": false,
+   "explorer": {
+    "side": "N",
+    "short": "escapes",
+    "title": "The cr.LK passes under the jump",
+    "ev": {
+     "k": "esc"
+    }
+   },
+   "events": [
+    [
+     4,
+     "def_airborne"
+    ]
+   ],
+   "damage": {
+    "ryu": 0,
+    "blackheart": 0,
+    "psylocke": 0
+   },
+   "adv": null,
+   "free": null,
+   "consequence": null,
+   "knockdown": "launcher (untouched, no tech)",
+   "pass": true,
+   "on_frame": null,
+   "test": "att blackheart: nj vs meaty",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "blackheart",
+   "assist": "psylocke",
+   "defender": "ryu",
+   "a": "psy",
+   "d": "nj",
+   "tr": false,
+   "explorer": {
+    "side": "M",
+    "short": "hit",
+    "title": "The blade hits the jump start",
+    "ev": {
+     "k": "hitR",
+     "at": 2,
+     "how": "hi",
+     "by": "psy"
+    }
+   },
+   "events": [
+    [
+     2,
+     "def_dmg"
+    ],
+    [
+     2,
+     "def_hit"
+    ],
+    [
+     2,
+     "def_stun"
+    ]
+   ],
+   "damage": {
+    "ryu": 14,
+    "blackheart": 0,
+    "psylocke": 0
+   },
+   "adv": null,
+   "free": {
+    "last_contact": 9,
+    "defender": null,
+    "attacker": 10,
+    "ryu": null,
+    "blackheart": 10
+   },
+   "consequence": null,
+   "knockdown": "launcher (untouched, no tech)",
+   "pass": true,
+   "on_frame": true,
+   "test": "att blackheart: nj vs psy",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "blackheart",
+   "assist": "psylocke",
+   "defender": "ryu",
+   "a": "shk",
+   "d": "nj",
+   "tr": false,
+   "explorer": {
+    "side": "M",
+    "short": "hit",
+    "title": "The s.HK catches the jump start",
+    "ev": {
+     "k": "hitR",
+     "at": 1,
+     "how": "hi",
+     "by": "att"
+    }
+   },
+   "events": [
+    [
+     1,
+     "def_dmg"
+    ],
+    [
+     1,
+     "def_hit"
+    ],
+    [
+     1,
+     "def_stun"
+    ]
+   ],
+   "damage": {
+    "ryu": 24,
+    "blackheart": 0,
+    "psylocke": 0
+   },
+   "adv": null,
+   "free": {
+    "last_contact": 46,
+    "defender": null,
+    "attacker": 69,
+    "ryu": null,
+    "blackheart": 69
+   },
+   "consequence": null,
+   "knockdown": "launcher (untouched, no tech)",
+   "pass": true,
+   "on_frame": true,
+   "test": "att blackheart: nj vs shk",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "blackheart",
+   "assist": "psylocke",
+   "defender": "ryu",
+   "a": "slp",
+   "d": "nj",
+   "tr": false,
+   "explorer": {
+    "side": "M",
+    "short": "hit",
+    "title": "The s.LP catches the jump start",
+    "ev": {
+     "k": "hitR",
+     "at": 1,
+     "how": "hi",
+     "by": "att"
+    }
+   },
+   "events": [
+    [
+     1,
+     "def_dmg"
+    ],
+    [
+     1,
+     "def_hit"
+    ],
+    [
+     1,
+     "def_stun"
+    ],
+    [
+     24,
+     "def_airborne"
+    ]
+   ],
+   "damage": {
+    "ryu": 6,
+    "blackheart": 0,
+    "psylocke": 0
+   },
+   "adv": 7,
+   "free": {
+    "last_contact": 1,
+    "defender": 24,
+    "attacker": 17,
+    "ryu": 24,
+    "blackheart": 17
+   },
+   "consequence": null,
+   "knockdown": "launcher (untouched, no tech)",
+   "pass": true,
+   "on_frame": true,
+   "test": "att blackheart: nj vs slp",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "blackheart",
+   "assist": "psylocke",
+   "defender": "ryu",
+   "a": "thr1",
+   "d": "nj",
+   "tr": false,
+   "explorer": {
+    "side": "M",
+    "short": "hit",
+    "title": "s.HP misses the jump; his fiends come down on Ryu",
+    "ev": {
+     "k": "hitR",
+     "at": 38,
+     "how": "hi",
+     "by": "att"
+    }
+   },
+   "events": [
+    [
+     4,
+     "def_airborne"
+    ],
+    [
+     38,
+     "def_dmg"
+    ],
+    [
+     38,
+     "def_hit"
+    ],
+    [
+     38,
+     "def_stun"
+    ]
+   ],
+   "damage": {
+    "ryu": 6,
+    "blackheart": 0,
+    "psylocke": 0
+   },
+   "adv": null,
+   "free": {
+    "last_contact": 40,
+    "defender": null,
+    "attacker": 57,
+    "ryu": null,
+    "blackheart": 57
+   },
+   "consequence": null,
+   "knockdown": "launcher (untouched, no tech)",
+   "pass": true,
+   "on_frame": true,
+   "test": "att blackheart: nj vs thr1",
+   "result": "PASS",
+   "clip": null,
+   "adv_first": 24,
+   "free_first": {
+    "last_contact": 40,
+    "defender": 81,
+    "attacker": 57,
+    "ryu": 81,
+    "blackheart": 57
+   },
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "blackheart",
+   "assist": "psylocke",
+   "defender": "ryu",
+   "a": "thr4",
+   "d": "nj",
+   "tr": false,
+   "explorer": {
+    "side": "M",
+    "short": "hit",
+    "title": "Jumps clear of the throw and the s.HP; his fiends come down on Ryu",
+    "ev": {
+     "k": "hitR",
+     "at": 39,
+     "how": "hi",
+     "by": "att"
+    }
+   },
+   "events": [
+    [
+     4,
+     "def_airborne"
+    ],
+    [
+     39,
+     "def_dmg"
+    ],
+    [
+     39,
+     "def_hit"
+    ],
+    [
+     39,
+     "def_stun"
+    ]
+   ],
+   "damage": {
+    "ryu": 9,
+    "blackheart": 0,
+    "psylocke": 0
+   },
+   "adv": null,
+   "free": {
+    "last_contact": 43,
+    "defender": null,
+    "attacker": 60,
+    "ryu": null,
+    "blackheart": 60
+   },
+   "consequence": null,
+   "knockdown": "launcher (untouched, no tech)",
+   "pass": true,
+   "on_frame": true,
+   "test": "att blackheart: nj vs thr4",
+   "result": "PASS",
+   "clip": null,
+   "adv_first": 24,
+   "free_first": {
+    "last_contact": 43,
+    "defender": 84,
+    "attacker": 60,
+    "ryu": 84,
+    "blackheart": 60
+   },
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "blackheart",
+   "assist": "psylocke",
+   "defender": "ryu",
+   "a": "tjx",
+   "d": "nj",
+   "tr": false,
+   "explorer": {
+    "side": "N",
+    "short": "whiffs",
+    "title": "The j.LK can't reach behind Blackheart",
+    "ev": {
+     "k": "none"
+    }
+   },
+   "events": [
+    [
+     5,
+     "def_airborne"
+    ]
+   ],
+   "damage": {
+    "ryu": 0,
+    "blackheart": 0,
+    "psylocke": 0
+   },
+   "adv": null,
+   "free": null,
+   "consequence": null,
+   "knockdown": "launcher (untouched, no tech)",
+   "pass": true,
+   "on_frame": null,
+   "test": "att blackheart: nj vs tjx",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "blackheart",
+   "assist": "psylocke",
+   "defender": "ryu",
+   "a": "bait",
+   "d": "pb",
+   "tr": false,
+   "explorer": {
+    "side": "N",
+    "short": "block",
+    "title": "Blackheart blocks the cr.HP, pushed out of reach",
+    "ev": {
+     "k": "none",
+     "why": "Blackheart is ahead, but the push leaves him about 285 units away: nothing of his reaches (measured with Magneto against Ryu)."
+    }
+   },
+   "events": [
+    [
+     3,
+     "def_attacks"
+    ],
+    [
+     12,
+     "att_block"
+    ]
+   ],
+   "damage": {
+    "ryu": 0,
+    "blackheart": 0,
+    "psylocke": 0
+   },
+   "adv": 6,
+   "free": {
+    "last_contact": 12,
+    "defender": 46,
+    "attacker": 40,
+    "ryu": 46,
+    "blackheart": 40
+   },
+   "consequence": null,
+   "knockdown": "launcher (untouched, no tech)",
+   "pass": true,
+   "on_frame": null,
+   "test": "att blackheart: pb vs bait",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "blackheart",
+   "assist": "psylocke",
+   "defender": "ryu",
+   "a": "dashpsy",
+   "d": "pb",
+   "tr": false,
+   "explorer": {
+    "side": "M",
+    "short": "hit",
+    "title": "The cross-up: ↙ points at the attacker",
+    "ev": {
+     "k": "hitR",
+     "at": 2,
+     "how": "cr",
+     "by": "psy"
+    }
+   },
+   "events": [
+    [
+     2,
+     "def_dmg"
+    ],
+    [
+     2,
+     "def_hit"
+    ],
+    [
+     2,
+     "def_stun"
+    ]
+   ],
+   "damage": {
+    "ryu": 14,
+    "blackheart": 0,
+    "psylocke": 0
+   },
+   "adv": null,
+   "free": {
+    "last_contact": 9,
+    "defender": null,
+    "attacker": 10,
+    "ryu": null,
+    "blackheart": 10
+   },
+   "consequence": null,
+   "knockdown": "launcher (untouched, no tech)",
+   "pass": true,
+   "on_frame": true,
+   "test": "att blackheart: pb vs dashpsy",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "blackheart",
+   "assist": "psylocke",
+   "defender": "ryu",
+   "a": "late",
+   "d": "pb",
+   "tr": false,
+   "explorer": {
+    "side": "M",
+    "short": "hit",
+    "title": "The cr.LK hits the cr.HP's start-up",
+    "ev": {
+     "k": "hitR",
+     "at": 9,
+     "how": "cr",
+     "by": "att"
+    }
+   },
+   "events": [
+    [
+     3,
+     "def_attacks"
+    ],
+    [
+     9,
+     "def_dmg"
+    ],
+    [
+     9,
+     "def_hit"
+    ],
+    [
+     9,
+     "def_stun"
+    ]
+   ],
+   "damage": {
+    "ryu": 6,
+    "blackheart": 0,
+    "psylocke": 0
+   },
+   "adv": 1,
+   "free": {
+    "last_contact": 9,
+    "defender": 29,
+    "attacker": 28,
+    "ryu": 29,
+    "blackheart": 28
+   },
+   "consequence": null,
+   "knockdown": "launcher (untouched, no tech)",
+   "pass": true,
+   "on_frame": true,
+   "test": "att blackheart: pb vs late",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "blackheart",
+   "assist": "psylocke",
+   "defender": "ryu",
+   "a": "meaty",
+   "d": "pb",
+   "tr": false,
+   "explorer": {
+    "side": "N",
+    "short": "push",
+    "title": "Blocks, then push-blocks Blackheart away",
+    "ev": {
+     "k": "blk",
+     "at": 1,
+     "from": 1,
+     "crouch": true,
+     "by": "att",
+     "pb": true,
+     "why": "Blackheart is ahead, but nothing he has reaches Ryu in time (measured with Magneto against Ryu)."
+    }
+   },
+   "events": [
+    [
+     1,
+     "def_block"
+    ]
+   ],
+   "damage": {
+    "ryu": 0,
+    "blackheart": 0,
+    "psylocke": 0
+   },
+   "adv": 18,
+   "free": {
+    "last_contact": 1,
+    "defender": 38,
+    "attacker": 20,
+    "ryu": 38,
+    "blackheart": 20
+   },
+   "consequence": null,
+   "knockdown": "launcher (untouched, no tech)",
+   "pass": true,
+   "on_frame": true,
+   "test": "att blackheart: pb vs meaty",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "blackheart",
+   "assist": "psylocke",
+   "defender": "ryu",
+   "a": "psy",
+   "d": "pb",
+   "tr": false,
+   "explorer": {
+    "side": "N",
+    "short": "push",
+    "title": "Blocks; the push block moves Psylocke",
+    "ev": {
+     "k": "blk",
+     "at": 2,
+     "from": 2,
+     "crouch": true,
+     "by": "psy",
+     "pb": true,
+     "why": "Blackheart is ahead, but Ryu is crouch-guarding: his lows are blocked and no overhead of his is fast enough (measured with Magneto against Ryu)."
+    }
+   },
+   "events": [
+    [
+     2,
+     "def_block"
+    ],
+    [
+     2,
+     "def_dmg"
+    ]
+   ],
+   "damage": {
+    "ryu": 1,
+    "blackheart": 0,
+    "psylocke": 0
+   },
+   "adv": 32,
+   "free": {
+    "last_contact": 2,
+    "defender": 35,
+    "attacker": 3,
+    "ryu": 35,
+    "blackheart": 3
+   },
+   "consequence": null,
+   "knockdown": "launcher (untouched, no tech)",
+   "pass": true,
+   "on_frame": true,
+   "test": "att blackheart: pb vs psy",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "blackheart",
+   "assist": "psylocke",
+   "defender": "ryu",
+   "a": "shk",
+   "d": "pb",
+   "tr": false,
+   "explorer": {
+    "side": "N",
+    "short": "push",
+    "title": "Blocks, then push-blocks Blackheart away",
+    "ev": {
+     "k": "blk",
+     "at": 1,
+     "from": 1,
+     "crouch": true,
+     "by": "att",
+     "pb": true,
+     "why": "Ryu is ahead, but Blackheart is about 217–255 units away: nothing of Ryu's reaches him before he is free, and a walk-up throw comes long after (measured with Magneto against Ryu)."
+    }
+   },
+   "events": [
+    [
+     1,
+     "def_block"
+    ]
+   ],
+   "damage": {
+    "ryu": 0,
+    "blackheart": 0,
+    "psylocke": 0
+   },
+   "adv": -5,
+   "free": {
+    "last_contact": 1,
+    "defender": 64,
+    "attacker": 69,
+    "ryu": 64,
+    "blackheart": 69
+   },
+   "consequence": null,
+   "knockdown": "launcher (untouched, no tech)",
+   "pass": true,
+   "on_frame": true,
+   "test": "att blackheart: pb vs shk",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "blackheart",
+   "assist": "psylocke",
+   "defender": "ryu",
+   "a": "slp",
+   "d": "pb",
+   "tr": false,
+   "explorer": {
+    "side": "N",
+    "short": "push",
+    "title": "Blocks, then push-blocks Blackheart away",
+    "ev": {
+     "k": "blk",
+     "at": 1,
+     "from": 1,
+     "crouch": true,
+     "by": "att",
+     "pb": true,
+     "why": "measured: blackheart is free 21 frames first after the last contact (frame 1: ryu free on 38, blackheart on 17)"
+    }
+   },
+   "events": [
+    [
+     1,
+     "def_block"
+    ]
+   ],
+   "damage": {
+    "ryu": 0,
+    "blackheart": 0,
+    "psylocke": 0
+   },
+   "adv": 21,
+   "free": {
+    "last_contact": 1,
+    "defender": 38,
+    "attacker": 17,
+    "ryu": 38,
+    "blackheart": 17
+   },
+   "consequence": null,
+   "knockdown": "launcher (untouched, no tech)",
+   "pass": true,
+   "on_frame": true,
+   "test": "att blackheart: pb vs slp",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "blackheart",
+   "assist": "psylocke",
+   "defender": "ryu",
+   "a": "thr1",
+   "d": "pb",
+   "tr": false,
+   "explorer": {
+    "side": "R",
+    "short": "cr.HP",
+    "title": "The s.HP passes over; the cr.HP hits",
+    "ev": {
+     "k": "hitM",
+     "at": 12,
+     "by": "chp"
+    }
+   },
+   "events": [
+    [
+     3,
+     "def_attacks"
+    ],
+    [
+     12,
+     "att_hit"
+    ]
+   ],
+   "damage": {
+    "ryu": 0,
+    "blackheart": 9,
+    "psylocke": 0
+   },
+   "adv": -23,
+   "free": {
+    "last_contact": 12,
+    "defender": 46,
+    "attacker": 69,
+    "ryu": 46,
+    "blackheart": 69
+   },
+   "consequence": null,
+   "knockdown": "launcher (untouched, no tech)",
+   "pass": true,
+   "on_frame": true,
+   "test": "att blackheart: pb vs thr1",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "blackheart",
+   "assist": "psylocke",
+   "defender": "ryu",
+   "a": "thr4",
+   "d": "pb",
+   "tr": false,
+   "explorer": {
+    "side": "N",
+    "short": "tech",
+    "title": "Thrown, but the mash breaks it",
+    "ev": {
+     "k": "tech",
+     "at": 27,
+     "grab": 4,
+     "why": "measured: blackheart is free 9 frames first after the last contact (frame 4: ryu free on 36, blackheart on 27)"
+    }
+   },
+   "events": [
+    [
+     3,
+     "def_attacks"
+    ],
+    [
+     4,
+     "def_thrown"
+    ],
+    [
+     27,
+     "def_airborne"
+    ],
+    [
+     27,
+     "tech"
+    ]
+   ],
+   "damage": {
+    "ryu": 0,
+    "blackheart": 0,
+    "psylocke": 0
+   },
+   "adv": 9,
+   "free": {
+    "last_contact": 4,
+    "defender": 36,
+    "attacker": 27,
+    "ryu": 36,
+    "blackheart": 27
+   },
+   "consequence": null,
+   "knockdown": "launcher (untouched, no tech)",
+   "pass": true,
+   "on_frame": true,
+   "test": "att blackheart: pb vs thr4",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "blackheart",
+   "assist": "psylocke",
+   "defender": "ryu",
+   "a": "tjx",
+   "d": "pb",
+   "tr": false,
+   "explorer": {
+    "side": "N",
+    "short": "whiffs",
+    "title": "The j.LK can't reach behind Blackheart",
+    "ev": {
+     "k": "none"
+    }
+   },
+   "events": [
+    [
+     5,
+     "def_attacks"
+    ]
+   ],
+   "damage": {
+    "ryu": 0,
+    "blackheart": 0,
+    "psylocke": 0
+   },
+   "adv": null,
+   "free": null,
+   "consequence": null,
+   "knockdown": "launcher (untouched, no tech)",
+   "pass": true,
+   "on_frame": null,
+   "test": "att blackheart: pb vs tjx",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "blackheart",
+   "assist": "psylocke",
+   "defender": "ryu",
+   "a": "bait",
+   "d": "sg",
+   "tr": false,
+   "explorer": {
+    "side": "N",
+    "short": "—",
+    "title": "Nothing happens",
+    "ev": {
+     "k": "none"
+    }
+   },
+   "events": [],
+   "damage": {
+    "ryu": 0,
+    "blackheart": 0,
+    "psylocke": 0
+   },
+   "adv": null,
+   "free": null,
+   "consequence": null,
+   "knockdown": "launcher (untouched, no tech)",
+   "pass": true,
+   "on_frame": null,
+   "test": "att blackheart: sg vs bait",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "blackheart",
+   "assist": "psylocke",
+   "defender": "ryu",
+   "a": "dashpsy",
+   "d": "sg",
+   "tr": false,
+   "explorer": {
+    "side": "M",
+    "short": "hit",
+    "title": "The cross-up turns the guard around: the blade hits",
+    "ev": {
+     "k": "hitR",
+     "at": 2,
+     "how": "hi",
+     "by": "psy"
+    }
+   },
+   "events": [
+    [
+     2,
+     "def_dmg"
+    ],
+    [
+     2,
+     "def_hit"
+    ],
+    [
+     2,
+     "def_stun"
+    ]
+   ],
+   "damage": {
+    "ryu": 14,
+    "blackheart": 0,
+    "psylocke": 0
+   },
+   "adv": null,
+   "free": {
+    "last_contact": 9,
+    "defender": null,
+    "attacker": 10,
+    "ryu": null,
+    "blackheart": 10
+   },
+   "consequence": null,
+   "knockdown": "launcher (untouched, no tech)",
+   "pass": true,
+   "on_frame": true,
+   "test": "att blackheart: sg vs dashpsy",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "blackheart",
+   "assist": "psylocke",
+   "defender": "ryu",
+   "a": "late",
+   "d": "sg",
+   "tr": false,
+   "explorer": {
+    "side": "M",
+    "short": "hit",
+    "title": "The low hits a standing guard",
+    "ev": {
+     "k": "hitR",
+     "at": 9,
+     "how": "lo",
+     "by": "att"
+    }
+   },
+   "events": [
+    [
+     9,
+     "def_dmg"
+    ],
+    [
+     9,
+     "def_hit"
+    ],
+    [
+     9,
+     "def_stun"
+    ]
+   ],
+   "damage": {
+    "ryu": 7,
+    "blackheart": 0,
+    "psylocke": 0
+   },
+   "adv": 1,
+   "free": {
+    "last_contact": 9,
+    "defender": 29,
+    "attacker": 28,
+    "ryu": 29,
+    "blackheart": 28
+   },
+   "consequence": null,
+   "knockdown": "launcher (untouched, no tech)",
+   "pass": true,
+   "on_frame": true,
+   "test": "att blackheart: sg vs late",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "blackheart",
+   "assist": "psylocke",
+   "defender": "ryu",
+   "a": "meaty",
+   "d": "sg",
+   "tr": false,
+   "explorer": {
+    "side": "M",
+    "short": "hit",
+    "title": "The low hits a standing guard",
+    "ev": {
+     "k": "hitR",
+     "at": 1,
+     "how": "lo",
+     "by": "att"
+    }
+   },
+   "events": [
+    [
+     1,
+     "def_dmg"
+    ],
+    [
+     1,
+     "def_hit"
+    ],
+    [
+     1,
+     "def_stun"
+    ]
+   ],
+   "damage": {
+    "ryu": 6,
+    "blackheart": 0,
+    "psylocke": 0
+   },
+   "adv": 1,
+   "free": {
+    "last_contact": 1,
+    "defender": 21,
+    "attacker": 20,
+    "ryu": 21,
+    "blackheart": 20
+   },
+   "consequence": null,
+   "knockdown": "launcher (untouched, no tech)",
+   "pass": true,
+   "on_frame": true,
+   "test": "att blackheart: sg vs meaty",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "blackheart",
+   "assist": "psylocke",
+   "defender": "ryu",
+   "a": "psy",
+   "d": "sg",
+   "tr": false,
+   "explorer": {
+    "side": "M",
+    "short": "blocked, then low",
+    "title": "Blocks the assist; Blackheart dashes in low",
+    "ev": {
+     "k": "blk",
+     "at": 2,
+     "from": 2,
+     "crouch": false,
+     "by": "psy",
+     "then": 31,
+     "why": "measured: blackheart is free 21 frames first (frame 3) and punishes: cr.LK (walked in) hits on frame 34 for 6"
+    }
+   },
+   "events": [
+    [
+     2,
+     "def_block"
+    ],
+    [
+     2,
+     "def_dmg"
+    ],
+    [
+     34,
+     "def_hit"
+    ],
+    [
+     34,
+     "def_stun"
+    ]
+   ],
+   "damage": {
+    "ryu": 7,
+    "blackheart": 0,
+    "psylocke": 0
+   },
+   "adv": -14,
+   "free": {
+    "last_contact": 34,
+    "defender": 54,
+    "attacker": 68,
+    "ryu": 54,
+    "blackheart": 68
+   },
+   "adv_first": 21,
+   "free_first": {
+    "last_contact": 2,
+    "defender": 24,
+    "attacker": 3,
+    "ryu": 24,
+    "blackheart": 3
+   },
+   "adv_first_after": "the first exchange",
+   "adv_after": "the follow-up",
+   "consequence": {
+    "gainer": "blackheart",
+    "from": 3,
+    "hit": 34,
+    "damage": 6,
+    "move": "cr.LK (walked in)",
+    "probe": true,
+    "why_not": null,
+    "tried": [
+     "cr.LK",
+     "cr.LK (walked in)",
+     "s.LP",
+     "s.LP (walked in)",
+     "cr.LP",
+     "cr.LP (walked in)",
+     "s.HP",
+     "s.HP (walked in)",
+     "s.HK",
+     "s.HK (walked in)",
+     "cr.HP",
+     "cr.HP (walked in)"
+    ],
+    "by": null
+   },
+   "knockdown": "launcher (untouched, no tech)",
+   "pass": true,
+   "on_frame": true,
+   "test": "att blackheart: sg vs psy",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "blackheart",
+   "assist": "psylocke",
+   "defender": "ryu",
+   "a": "shk",
+   "d": "sg",
+   "tr": false,
+   "explorer": {
+    "side": "N",
+    "short": "block",
+    "title": "Blocked standing: Blackheart -43, out of reach",
+    "ev": {
+     "k": "blk",
+     "at": 1,
+     "from": 1,
+     "crouch": false,
+     "by": "att",
+     "why": "Ryu is ahead, but Blackheart is about 217–255 units away: nothing of Ryu's reaches him before he is free, and a walk-up throw comes long after (measured with Magneto against Ryu)."
+    }
+   },
+   "events": [
+    [
+     1,
+     "def_block"
+    ]
+   ],
+   "damage": {
+    "ryu": 0,
+    "blackheart": 0,
+    "psylocke": 0
+   },
+   "adv": -40,
+   "free": {
+    "last_contact": 1,
+    "defender": 29,
+    "attacker": 69,
+    "ryu": 29,
+    "blackheart": 69
+   },
+   "consequence": null,
+   "knockdown": "launcher (untouched, no tech)",
+   "pass": true,
+   "on_frame": true,
+   "test": "att blackheart: sg vs shk",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "blackheart",
+   "assist": "psylocke",
+   "defender": "ryu",
+   "a": "slp",
+   "d": "sg",
+   "tr": false,
+   "explorer": {
+    "side": "N",
+    "short": "block",
+    "title": "Blocked standing: Blackheart 0",
+    "ev": {
+     "k": "blk",
+     "at": 1,
+     "from": 1,
+     "crouch": false,
+     "by": "att",
+     "why": "measured: blackheart is free 3 frames first after the last contact (frame 1: ryu free on 20, blackheart on 17)"
+    }
+   },
+   "events": [
+    [
+     1,
+     "def_block"
+    ]
+   ],
+   "damage": {
+    "ryu": 0,
+    "blackheart": 0,
+    "psylocke": 0
+   },
+   "adv": 3,
+   "free": {
+    "last_contact": 1,
+    "defender": 20,
+    "attacker": 17,
+    "ryu": 20,
+    "blackheart": 17
+   },
+   "consequence": null,
+   "knockdown": "launcher (untouched, no tech)",
+   "pass": true,
+   "on_frame": true,
+   "test": "att blackheart: sg vs slp",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "blackheart",
+   "assist": "psylocke",
+   "defender": "ryu",
+   "a": "thr1",
+   "d": "sg",
+   "tr": false,
+   "explorer": {
+    "side": "N",
+    "short": "whiffs",
+    "title": "No throw yet; s.HP misses",
+    "ev": {
+     "k": "none",
+     "why": "measured: blackheart is free 9 frames first after the last contact (frame 36: ryu free on 66, blackheart on 57)"
+    }
+   },
+   "events": [
+    [
+     36,
+     "def_block"
+    ]
+   ],
+   "damage": {
+    "ryu": 0,
+    "blackheart": 0,
+    "psylocke": 0
+   },
+   "adv": 9,
+   "free": {
+    "last_contact": 36,
+    "defender": 66,
+    "attacker": 57,
+    "ryu": 66,
+    "blackheart": 57
+   },
+   "consequence": null,
+   "knockdown": "launcher (untouched, no tech)",
+   "pass": true,
+   "on_frame": null,
+   "test": "att blackheart: sg vs thr1",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "blackheart",
+   "assist": "psylocke",
+   "defender": "ryu",
+   "a": "thr4",
+   "d": "sg",
+   "tr": false,
+   "explorer": {
+    "side": "M",
+    "short": "thrown",
+    "title": "Thrown on frame 4",
+    "ev": {
+     "k": "thrR",
+     "at": 4
+    }
+   },
+   "events": [
+    [
+     4,
+     "def_thrown"
+    ],
+    [
+     129,
+     "def_dmg"
+    ],
+    [
+     129,
+     "def_hit"
+    ]
+   ],
+   "damage": {
+    "ryu": 16,
+    "blackheart": 0,
+    "psylocke": 0
+   },
+   "adv": null,
+   "free": {
+    "last_contact": 129,
+    "defender": null,
+    "attacker": null,
+    "ryu": null,
+    "blackheart": null
+   },
+   "consequence": null,
+   "knockdown": "launcher (untouched, no tech)",
+   "pass": true,
+   "on_frame": true,
+   "test": "att blackheart: sg vs thr4",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "blackheart",
+   "assist": "psylocke",
+   "defender": "ryu",
+   "a": "tjx",
+   "d": "sg",
+   "tr": false,
+   "explorer": {
+    "side": "N",
+    "short": "whiffs",
+    "title": "The j.LK can't reach behind Blackheart",
+    "ev": {
+     "k": "none"
+    }
+   },
+   "events": [],
+   "damage": {
+    "ryu": 0,
+    "blackheart": 0,
+    "psylocke": 0
+   },
+   "adv": null,
+   "free": null,
+   "consequence": null,
+   "knockdown": "launcher (untouched, no tech)",
+   "pass": true,
+   "on_frame": null,
+   "test": "att blackheart: sg vs tjx",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "blackheart",
+   "assist": "psylocke",
+   "defender": "ryu",
+   "a": "bait",
+   "d": "srk",
+   "tr": false,
+   "explorer": {
+    "side": "N",
+    "short": "—",
+    "title": "Nothing happens",
+    "ev": {
+     "k": "none"
+    }
+   },
+   "events": [],
+   "damage": {
+    "ryu": 0,
+    "blackheart": 0,
+    "psylocke": 0
+   },
+   "adv": null,
+   "free": null,
+   "consequence": null,
+   "knockdown": "launcher (untouched, no tech)",
+   "pass": true,
+   "on_frame": null,
+   "test": "att blackheart: srk vs bait",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "blackheart",
+   "assist": "psylocke",
+   "defender": "ryu",
+   "a": "dashpsy",
+   "d": "srk",
+   "tr": false,
+   "explorer": {
+    "side": "N",
+    "short": "block",
+    "title": "No reversal; ↘ is now a crouching guard",
+    "ev": {
+     "k": "blk",
+     "at": 2,
+     "from": 2,
+     "crouch": true,
+     "by": "psy",
+     "why": "Blackheart is ahead, but nothing he has reaches Ryu in time (measured with Magneto against Ryu)."
+    }
+   },
+   "events": [
+    [
+     2,
+     "def_block"
+    ],
+    [
+     2,
+     "def_dmg"
+    ]
+   ],
+   "damage": {
+    "ryu": 1,
+    "blackheart": 0,
+    "psylocke": 0
+   },
+   "adv": 21,
+   "free": {
+    "last_contact": 2,
+    "defender": 24,
+    "attacker": 3,
+    "ryu": 24,
+    "blackheart": 3
+   },
+   "consequence": null,
+   "knockdown": "launcher (untouched, no tech)",
+   "pass": true,
+   "on_frame": true,
+   "test": "att blackheart: srk vs dashpsy",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "blackheart",
+   "assist": "psylocke",
+   "defender": "ryu",
+   "a": "late",
+   "d": "srk",
+   "tr": false,
+   "explorer": {
+    "side": "M",
+    "short": "hit",
+    "title": "No reversal: the low hits",
+    "ev": {
+     "k": "hitR",
+     "at": 9,
+     "how": "cr",
+     "by": "att"
+    }
+   },
+   "events": [
+    [
+     9,
+     "def_dmg"
+    ],
+    [
+     9,
+     "def_hit"
+    ],
+    [
+     9,
+     "def_stun"
+    ]
+   ],
+   "damage": {
+    "ryu": 7,
+    "blackheart": 0,
+    "psylocke": 0
+   },
+   "adv": 1,
+   "free": {
+    "last_contact": 9,
+    "defender": 29,
+    "attacker": 28,
+    "ryu": 29,
+    "blackheart": 28
+   },
+   "consequence": null,
+   "knockdown": "launcher (untouched, no tech)",
+   "pass": true,
+   "on_frame": true,
+   "test": "att blackheart: srk vs late",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "blackheart",
+   "assist": "psylocke",
+   "defender": "ryu",
+   "a": "meaty",
+   "d": "srk",
+   "tr": false,
+   "explorer": {
+    "side": "M",
+    "short": "hit",
+    "title": "No reversal: the low hits",
+    "ev": {
+     "k": "hitR",
+     "at": 1,
+     "how": "cr",
+     "by": "att"
+    }
+   },
+   "events": [
+    [
+     1,
+     "def_dmg"
+    ],
+    [
+     1,
+     "def_hit"
+    ],
+    [
+     1,
+     "def_stun"
+    ]
+   ],
+   "damage": {
+    "ryu": 6,
+    "blackheart": 0,
+    "psylocke": 0
+   },
+   "adv": 1,
+   "free": {
+    "last_contact": 1,
+    "defender": 21,
+    "attacker": 20,
+    "ryu": 21,
+    "blackheart": 20
+   },
+   "consequence": null,
+   "knockdown": "launcher (untouched, no tech)",
+   "pass": true,
+   "on_frame": true,
+   "test": "att blackheart: srk vs meaty",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "blackheart",
+   "assist": "psylocke",
+   "defender": "ryu",
+   "a": "psy",
+   "d": "srk",
+   "tr": false,
+   "explorer": {
+    "side": "M",
+    "short": "hit",
+    "title": "No reversal: the blade hits",
+    "ev": {
+     "k": "hitR",
+     "at": 2,
+     "how": "cr",
+     "by": "psy"
+    }
+   },
+   "events": [
+    [
+     2,
+     "def_dmg"
+    ],
+    [
+     2,
+     "def_hit"
+    ],
+    [
+     2,
+     "def_stun"
+    ]
+   ],
+   "damage": {
+    "ryu": 14,
+    "blackheart": 0,
+    "psylocke": 0
+   },
+   "adv": null,
+   "free": {
+    "last_contact": 9,
+    "defender": null,
+    "attacker": 10,
+    "ryu": null,
+    "blackheart": 10
+   },
+   "consequence": null,
+   "knockdown": "launcher (untouched, no tech)",
+   "pass": true,
+   "on_frame": true,
+   "test": "att blackheart: srk vs psy",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "blackheart",
+   "assist": "psylocke",
+   "defender": "ryu",
+   "a": "shk",
+   "d": "srk",
+   "tr": false,
+   "explorer": {
+    "side": "M",
+    "short": "hit",
+    "title": "No reversal: the s.HK hits",
+    "ev": {
+     "k": "hitR",
+     "at": 1,
+     "how": "cr",
+     "by": "att"
+    }
+   },
+   "events": [
+    [
+     1,
+     "def_dmg"
+    ],
+    [
+     1,
+     "def_hit"
+    ],
+    [
+     1,
+     "def_stun"
+    ]
+   ],
+   "damage": {
+    "ryu": 24,
+    "blackheart": 0,
+    "psylocke": 0
+   },
+   "adv": null,
+   "free": {
+    "last_contact": 46,
+    "defender": null,
+    "attacker": 69,
+    "ryu": null,
+    "blackheart": 69
+   },
+   "consequence": null,
+   "knockdown": "launcher (untouched, no tech)",
+   "pass": true,
+   "on_frame": true,
+   "test": "att blackheart: srk vs shk",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "blackheart",
+   "assist": "psylocke",
+   "defender": "ryu",
+   "a": "slp",
+   "d": "srk",
+   "tr": false,
+   "explorer": {
+    "side": "M",
+    "short": "hit",
+    "title": "No reversal: the s.LP hits",
+    "ev": {
+     "k": "hitR",
+     "at": 1,
+     "how": "cr",
+     "by": "att"
+    }
+   },
+   "events": [
+    [
+     1,
+     "def_dmg"
+    ],
+    [
+     1,
+     "def_hit"
+    ],
+    [
+     1,
+     "def_stun"
+    ]
+   ],
+   "damage": {
+    "ryu": 6,
+    "blackheart": 0,
+    "psylocke": 0
+   },
+   "adv": 4,
+   "free": {
+    "last_contact": 1,
+    "defender": 21,
+    "attacker": 17,
+    "ryu": 21,
+    "blackheart": 17
+   },
+   "consequence": null,
+   "knockdown": "launcher (untouched, no tech)",
+   "pass": true,
+   "on_frame": true,
+   "test": "att blackheart: srk vs slp",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "blackheart",
+   "assist": "psylocke",
+   "defender": "ryu",
+   "a": "thr1",
+   "d": "srk",
+   "tr": false,
+   "explorer": {
+    "side": "M",
+    "short": "hit",
+    "title": "No reversal; the normal misses the crouch; his fiends come down on Ryu",
+    "ev": {
+     "k": "hitR",
+     "at": 46,
+     "how": "hi",
+     "by": "att"
+    }
+   },
+   "events": [
+    [
+     46,
+     "def_dmg"
+    ],
+    [
+     46,
+     "def_hit"
+    ],
+    [
+     46,
+     "def_stun"
+    ]
+   ],
+   "damage": {
+    "ryu": 6,
+    "blackheart": 0,
+    "psylocke": 0
+   },
+   "adv": null,
+   "free": {
+    "last_contact": 58,
+    "defender": null,
+    "attacker": 59,
+    "ryu": null,
+    "blackheart": 59
+   },
+   "consequence": null,
+   "knockdown": "launcher (untouched, no tech)",
+   "pass": true,
+   "on_frame": true,
+   "test": "att blackheart: srk vs thr1",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "blackheart",
+   "assist": "psylocke",
+   "defender": "ryu",
+   "a": "thr4",
+   "d": "srk",
+   "tr": false,
+   "explorer": {
+    "side": "M",
+    "short": "thrown",
+    "title": "No reversal: thrown on frame 4",
+    "ev": {
+     "k": "thrR",
+     "at": 4
+    }
+   },
+   "events": [
+    [
+     4,
+     "def_thrown"
+    ],
+    [
+     129,
+     "def_dmg"
+    ],
+    [
+     129,
+     "def_hit"
+    ]
+   ],
+   "damage": {
+    "ryu": 16,
+    "blackheart": 0,
+    "psylocke": 0
+   },
+   "adv": null,
+   "free": {
+    "last_contact": 129,
+    "defender": null,
+    "attacker": null,
+    "ryu": null,
+    "blackheart": null
+   },
+   "consequence": null,
+   "knockdown": "launcher (untouched, no tech)",
+   "pass": true,
+   "on_frame": true,
+   "test": "att blackheart: srk vs thr4",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "blackheart",
+   "assist": "psylocke",
+   "defender": "ryu",
+   "a": "tjx",
+   "d": "srk",
+   "tr": false,
+   "explorer": {
+    "side": "N",
+    "short": "whiffs",
+    "title": "No reversal; the j.LK can't reach behind Blackheart",
+    "ev": {
+     "k": "none"
+    }
+   },
+   "events": [],
+   "damage": {
+    "ryu": 0,
+    "blackheart": 0,
+    "psylocke": 0
+   },
+   "adv": null,
+   "free": null,
+   "consequence": null,
+   "knockdown": "launcher (untouched, no tech)",
+   "pass": true,
+   "on_frame": null,
+   "test": "att blackheart: srk vs tjx",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "blackheart",
+   "assist": "psylocke",
+   "defender": "ryu",
+   "a": "bait",
+   "d": "tech",
+   "tr": false,
+   "explorer": {
+    "side": "R",
+    "short": "throws",
+    "title": "Ryu's →+HP throws Blackheart as he backs off",
+    "ev": {
+     "k": "thrM",
+     "at": 5
+    }
+   },
+   "events": [
+    [
+     5,
+     "att_thrown"
+    ],
+    [
+     37,
+     "att_hit"
+    ]
+   ],
+   "damage": {
+    "ryu": 0,
+    "blackheart": 14,
+    "psylocke": 0
+   },
+   "adv": -14,
+   "free": {
+    "last_contact": 37,
+    "defender": 65,
+    "attacker": 79,
+    "ryu": 65,
+    "blackheart": 79
+   },
+   "consequence": null,
+   "knockdown": "launcher (untouched, no tech)",
+   "pass": true,
+   "on_frame": true,
+   "test": "att blackheart: tech vs bait",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "blackheart",
+   "assist": "psylocke",
+   "defender": "ryu",
+   "a": "dashpsy",
+   "d": "tech",
+   "tr": false,
+   "explorer": {
+    "side": "N",
+    "short": "block",
+    "title": "→ happens to guard the cross-up",
+    "ev": {
+     "k": "blk",
+     "at": 2,
+     "from": 2,
+     "crouch": false,
+     "by": "psy",
+     "why": "Blackheart is ahead, but nothing he has reaches Ryu in time (measured with Magneto against Ryu)."
+    }
+   },
+   "events": [
+    [
+     2,
+     "def_block"
+    ],
+    [
+     2,
+     "def_dmg"
+    ]
+   ],
+   "damage": {
+    "ryu": 2,
+    "blackheart": 0,
+    "psylocke": 0
+   },
+   "adv": 21,
+   "free": {
+    "last_contact": 9,
+    "defender": 31,
+    "attacker": 10,
+    "ryu": 31,
+    "blackheart": 10
+   },
+   "consequence": null,
+   "knockdown": "launcher (untouched, no tech)",
+   "pass": true,
+   "on_frame": true,
+   "test": "att blackheart: tech vs dashpsy",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "blackheart",
+   "assist": "psylocke",
+   "defender": "ryu",
+   "a": "late",
+   "d": "tech",
+   "tr": false,
+   "explorer": {
+    "side": "R",
+    "short": "throws",
+    "title": "Blackheart stands inside Ryu's throw reach: thrown on frame 5",
+    "ev": {
+     "k": "thrM",
+     "at": 5
+    }
+   },
+   "events": [
+    [
+     5,
+     "att_thrown"
+    ],
+    [
+     37,
+     "att_hit"
+    ]
+   ],
+   "damage": {
+    "ryu": 0,
+    "blackheart": 14,
+    "psylocke": 0
+   },
+   "adv": -14,
+   "free": {
+    "last_contact": 37,
+    "defender": 65,
+    "attacker": 79,
+    "ryu": 65,
+    "blackheart": 79
+   },
+   "consequence": null,
+   "knockdown": "launcher (untouched, no tech)",
+   "pass": true,
+   "on_frame": true,
+   "test": "att blackheart: tech vs late",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "blackheart",
+   "assist": "psylocke",
+   "defender": "ryu",
+   "a": "meaty",
+   "d": "tech",
+   "tr": false,
+   "explorer": {
+    "side": "M",
+    "short": "hit",
+    "title": "Holding → is no guard",
+    "ev": {
+     "k": "hitR",
+     "at": 1,
+     "how": "lo",
+     "by": "att"
+    }
+   },
+   "events": [
+    [
+     1,
+     "def_dmg"
+    ],
+    [
+     1,
+     "def_hit"
+    ],
+    [
+     1,
+     "def_stun"
+    ]
+   ],
+   "events_after": [
+    [
+     23,
+     "def_attacks"
+    ],
+    [
+     45,
+     "att_block"
+    ]
+   ],
+   "damage": {
+    "ryu": 6,
+    "blackheart": 0,
+    "psylocke": 0
+   },
+   "adv": 1,
+   "free": {
+    "last_contact": 1,
+    "defender": 21,
+    "attacker": 20,
+    "ryu": 21,
+    "blackheart": 20
+   },
+   "consequence": null,
+   "knockdown": "launcher (untouched, no tech)",
+   "pass": true,
+   "on_frame": true,
+   "test": "att blackheart: tech vs meaty",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "blackheart",
+   "assist": "psylocke",
+   "defender": "ryu",
+   "a": "psy",
+   "d": "tech",
+   "tr": false,
+   "explorer": {
+    "side": "M",
+    "short": "hit",
+    "title": "Holding → is no guard",
+    "ev": {
+     "k": "hitR",
+     "at": 2,
+     "how": "hi",
+     "by": "psy"
+    }
+   },
+   "events": [
+    [
+     2,
+     "def_dmg"
+    ],
+    [
+     2,
+     "def_hit"
+    ],
+    [
+     2,
+     "def_stun"
+    ]
+   ],
+   "damage": {
+    "ryu": 14,
+    "blackheart": 0,
+    "psylocke": 0
+   },
+   "adv": null,
+   "free": {
+    "last_contact": 9,
+    "defender": null,
+    "attacker": 10,
+    "ryu": null,
+    "blackheart": 10
+   },
+   "consequence": null,
+   "knockdown": "launcher (untouched, no tech)",
+   "pass": true,
+   "on_frame": true,
+   "test": "att blackheart: tech vs psy",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "blackheart",
+   "assist": "psylocke",
+   "defender": "ryu",
+   "a": "shk",
+   "d": "tech",
+   "tr": false,
+   "explorer": {
+    "side": "M",
+    "short": "hit",
+    "title": "Holding → is no guard",
+    "ev": {
+     "k": "hitR",
+     "at": 1,
+     "how": "hi",
+     "by": "att"
+    }
+   },
+   "events": [
+    [
+     1,
+     "def_dmg"
+    ],
+    [
+     1,
+     "def_hit"
+    ],
+    [
+     1,
+     "def_stun"
+    ]
+   ],
+   "damage": {
+    "ryu": 24,
+    "blackheart": 0,
+    "psylocke": 0
+   },
+   "adv": null,
+   "free": {
+    "last_contact": 46,
+    "defender": null,
+    "attacker": 69,
+    "ryu": null,
+    "blackheart": 69
+   },
+   "consequence": null,
+   "knockdown": "launcher (untouched, no tech)",
+   "pass": true,
+   "on_frame": true,
+   "test": "att blackheart: tech vs shk",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "blackheart",
+   "assist": "psylocke",
+   "defender": "ryu",
+   "a": "slp",
+   "d": "tech",
+   "tr": false,
+   "explorer": {
+    "side": "M",
+    "short": "hit",
+    "title": "Holding → is no guard",
+    "ev": {
+     "k": "hitR",
+     "at": 1,
+     "how": "hi",
+     "by": "att"
+    }
+   },
+   "events": [
+    [
+     1,
+     "def_dmg"
+    ],
+    [
+     1,
+     "def_hit"
+    ],
+    [
+     1,
+     "def_stun"
+    ]
+   ],
+   "events_after": [
+    [
+     23,
+     "def_attacks"
+    ],
+    [
+     45,
+     "att_block"
+    ]
+   ],
+   "damage": {
+    "ryu": 6,
+    "blackheart": 0,
+    "psylocke": 0
+   },
+   "adv": 4,
+   "free": {
+    "last_contact": 1,
+    "defender": 21,
+    "attacker": 17,
+    "ryu": 21,
+    "blackheart": 17
+   },
+   "consequence": null,
+   "knockdown": "launcher (untouched, no tech)",
+   "pass": true,
+   "on_frame": true,
+   "test": "att blackheart: tech vs slp",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "blackheart",
+   "assist": "psylocke",
+   "defender": "ryu",
+   "a": "thr1",
+   "d": "tech",
+   "tr": false,
+   "explorer": {
+    "side": "R",
+    "short": "throws",
+    "title": "Ryu's throw beats the s.HP",
+    "ev": {
+     "k": "thrM",
+     "at": 5
+    }
+   },
+   "events": [
+    [
+     5,
+     "att_thrown"
+    ],
+    [
+     37,
+     "att_hit"
+    ]
+   ],
+   "damage": {
+    "ryu": 0,
+    "blackheart": 14,
+    "psylocke": 0
+   },
+   "adv": -14,
+   "free": {
+    "last_contact": 37,
+    "defender": 65,
+    "attacker": 79,
+    "ryu": 65,
+    "blackheart": 79
+   },
+   "consequence": null,
+   "knockdown": "launcher (untouched, no tech)",
+   "pass": true,
+   "on_frame": true,
+   "test": "att blackheart: tech vs thr1",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "blackheart",
+   "assist": "psylocke",
+   "defender": "ryu",
+   "a": "thr4",
+   "d": "tech",
+   "tr": false,
+   "explorer": {
+    "side": "N",
+    "short": "tech",
+    "title": "Throw broken: both knocked apart",
+    "ev": {
+     "k": "tech",
+     "at": 27,
+     "grab": 4,
+     "why": "measured: blackheart is free 9 frames first after the last contact (frame 4: ryu free on 36, blackheart on 27)"
+    }
+   },
+   "events": [
+    [
+     4,
+     "def_thrown"
+    ],
+    [
+     27,
+     "def_airborne"
+    ],
+    [
+     27,
+     "tech"
+    ]
+   ],
+   "damage": {
+    "ryu": 0,
+    "blackheart": 0,
+    "psylocke": 0
+   },
+   "adv": 9,
+   "free": {
+    "last_contact": 4,
+    "defender": 36,
+    "attacker": 27,
+    "ryu": 36,
+    "blackheart": 27
+   },
+   "consequence": null,
+   "knockdown": "launcher (untouched, no tech)",
+   "pass": true,
+   "on_frame": true,
+   "test": "att blackheart: tech vs thr4",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "blackheart",
+   "assist": "psylocke",
+   "defender": "ryu",
+   "a": "tjx",
+   "d": "tech",
+   "tr": false,
+   "explorer": {
+    "side": "N",
+    "short": "whiffs",
+    "title": "Nothing connects: Blackheart passes high over Ryu",
+    "ev": {
+     "k": "none"
+    }
+   },
+   "events": [
+    [
+     5,
+     "def_attacks"
+    ]
+   ],
+   "damage": {
+    "ryu": 0,
+    "blackheart": 0,
+    "psylocke": 0
+   },
+   "adv": null,
+   "free": null,
+   "consequence": null,
+   "knockdown": "launcher (untouched, no tech)",
+   "pass": true,
+   "on_frame": null,
+   "test": "att blackheart: tech vs tjx",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "blackheart",
+   "assist": "psylocke",
+   "defender": "ryu",
+   "a": "bait",
+   "d": "ub",
+   "tr": false,
+   "explorer": {
+    "side": "N",
+    "short": "—",
+    "title": "Ryu jumps out; neutral",
+    "ev": {
+     "k": "esc"
+    }
+   },
+   "events": [
+    [
+     4,
+     "def_airborne"
+    ]
+   ],
+   "damage": {
+    "ryu": 0,
+    "blackheart": 0,
+    "psylocke": 0
+   },
+   "adv": null,
+   "free": null,
+   "consequence": null,
+   "knockdown": "launcher (untouched, no tech)",
+   "pass": true,
+   "on_frame": null,
+   "test": "att blackheart: ub vs bait",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "blackheart",
+   "assist": "psylocke",
+   "defender": "ryu",
+   "a": "dashpsy",
+   "d": "ub",
+   "tr": false,
+   "explorer": {
+    "side": "M",
+    "short": "hit",
+    "title": "↖ points at the attacker now: the blade hits the jump",
+    "ev": {
+     "k": "hitR",
+     "at": 2,
+     "how": "hi",
+     "by": "psy"
+    }
+   },
+   "events": [
+    [
+     2,
+     "def_dmg"
+    ],
+    [
+     2,
+     "def_hit"
+    ],
+    [
+     2,
+     "def_stun"
+    ]
+   ],
+   "damage": {
+    "ryu": 14,
+    "blackheart": 0,
+    "psylocke": 0
+   },
+   "adv": null,
+   "free": {
+    "last_contact": 9,
+    "defender": null,
+    "attacker": 10,
+    "ryu": null,
+    "blackheart": 10
+   },
+   "consequence": null,
+   "knockdown": "launcher (untouched, no tech)",
+   "pass": true,
+   "on_frame": true,
+   "test": "att blackheart: ub vs dashpsy",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "blackheart",
+   "assist": "psylocke",
+   "defender": "ryu",
+   "a": "late",
+   "d": "ub",
+   "tr": false,
+   "explorer": {
+    "side": "N",
+    "short": "escapes",
+    "title": "The cr.LK passes under the jump",
+    "ev": {
+     "k": "esc"
+    }
+   },
+   "events": [
+    [
+     4,
+     "def_airborne"
+    ]
+   ],
+   "damage": {
+    "ryu": 0,
+    "blackheart": 0,
+    "psylocke": 0
+   },
+   "adv": null,
+   "free": null,
+   "consequence": null,
+   "knockdown": "launcher (untouched, no tech)",
+   "pass": true,
+   "on_frame": null,
+   "test": "att blackheart: ub vs late",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "blackheart",
+   "assist": "psylocke",
+   "defender": "ryu",
+   "a": "meaty",
+   "d": "ub",
+   "tr": false,
+   "explorer": {
+    "side": "M",
+    "short": "hit",
+    "title": "Guards standing: the low hits",
+    "ev": {
+     "k": "hitR",
+     "at": 1,
+     "how": "lo",
+     "by": "att"
+    }
+   },
+   "events": [
+    [
+     1,
+     "def_dmg"
+    ],
+    [
+     1,
+     "def_hit"
+    ],
+    [
+     1,
+     "def_stun"
+    ],
+    [
+     24,
+     "def_airborne"
+    ]
+   ],
+   "damage": {
+    "ryu": 6,
+    "blackheart": 0,
+    "psylocke": 0
+   },
+   "adv": 4,
+   "free": {
+    "last_contact": 1,
+    "defender": 24,
+    "attacker": 20,
+    "ryu": 24,
+    "blackheart": 20
+   },
+   "consequence": null,
+   "knockdown": "launcher (untouched, no tech)",
+   "pass": true,
+   "on_frame": true,
+   "test": "att blackheart: ub vs meaty",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "blackheart",
+   "assist": "psylocke",
+   "defender": "ryu",
+   "a": "psy",
+   "d": "ub",
+   "tr": false,
+   "explorer": {
+    "side": "N",
+    "short": "blocked",
+    "title": "Blocks the assist; Blackheart dashes in low",
+    "ev": {
+     "k": "blk",
+     "at": 2,
+     "from": 2,
+     "crouch": false,
+     "by": "psy",
+     "then": 31,
+     "why": "measured: blackheart is free 21 frames first (frame 3), but can't use it: tried cr.LK, cr.LK (walked in), s.LP, s.LP (walked in), cr.LP, cr.LP (walked in), s.HP, s.HP (walked in), s.HK, s.HK (walked in), cr.HP, cr.HP (walked in) from frame 3, due by frame None: cr.LK (walked in): missed"
+    }
+   },
+   "matrix": {
+    "side": "M",
+    "ev": {
+     "k": "blk",
+     "at": 2,
+     "from": 2,
+     "crouch": false,
+     "by": "psy",
+     "then": 31
+    }
+   },
+   "events": [
+    [
+     2,
+     "def_block"
+    ],
+    [
+     2,
+     "def_dmg"
+    ]
+   ],
+   "events_after": [
+    [
+     25,
+     "def_airborne"
+    ]
+   ],
+   "damage": {
+    "ryu": 1,
+    "blackheart": 0,
+    "psylocke": 0
+   },
+   "adv": 21,
+   "free": {
+    "last_contact": 2,
+    "defender": 24,
+    "attacker": 3,
+    "ryu": 24,
+    "blackheart": 3
+   },
+   "adv_first": 21,
+   "free_first": {
+    "last_contact": 2,
+    "defender": 24,
+    "attacker": 3,
+    "ryu": 24,
+    "blackheart": 3
+   },
+   "adv_first_after": "the first exchange",
+   "adv_after": "the follow-up",
+   "consequence": {
+    "gainer": "blackheart",
+    "from": 3,
+    "hit": null,
+    "damage": 0,
+    "move": "cr.LK (walked in)",
+    "probe": true,
+    "why_not": "cr.LK (walked in): missed",
+    "tried": [
+     "cr.LK",
+     "cr.LK (walked in)",
+     "s.LP",
+     "s.LP (walked in)",
+     "cr.LP",
+     "cr.LP (walked in)",
+     "s.HP",
+     "s.HP (walked in)",
+     "s.HK",
+     "s.HK (walked in)",
+     "cr.HP",
+     "cr.HP (walked in)"
+    ],
+    "by": null
+   },
+   "knockdown": "launcher (untouched, no tech)",
+   "pass": true,
+   "on_frame": true,
+   "test": "att blackheart: ub vs psy",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "blackheart",
+   "assist": "psylocke",
+   "defender": "ryu",
+   "a": "shk",
+   "d": "ub",
+   "tr": false,
+   "explorer": {
+    "side": "N",
+    "short": "block",
+    "title": "Guards standing: blocks the s.HK, Blackheart -43, out of reach",
+    "ev": {
+     "k": "blk",
+     "at": 1,
+     "from": -9,
+     "crouch": false,
+     "by": "att",
+     "why": "Ryu is ahead, but Blackheart is about 217–255 units away: nothing of Ryu's reaches him before he is free, and a walk-up throw comes long after (measured with Magneto against Ryu)."
+    }
+   },
+   "events": [
+    [
+     1,
+     "def_block"
+    ],
+    [
+     30,
+     "def_airborne"
+    ]
+   ],
+   "damage": {
+    "ryu": 0,
+    "blackheart": 0,
+    "psylocke": 0
+   },
+   "adv": -11,
+   "free": {
+    "last_contact": 32,
+    "defender": 58,
+    "attacker": 69,
+    "ryu": 58,
+    "blackheart": 69
+   },
+   "consequence": null,
+   "knockdown": "launcher (untouched, no tech)",
+   "pass": true,
+   "on_frame": true,
+   "test": "att blackheart: ub vs shk",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "blackheart",
+   "assist": "psylocke",
+   "defender": "ryu",
+   "a": "slp",
+   "d": "ub",
+   "tr": false,
+   "explorer": {
+    "side": "N",
+    "short": "block",
+    "title": "Guards standing: blocks the s.LP, Blackheart 0",
+    "ev": {
+     "k": "blk",
+     "at": 1,
+     "from": -4,
+     "crouch": false,
+     "by": "att",
+     "why": "measured: blackheart is free 3 frames first after the last contact (frame 1: ryu free on 20, blackheart on 17)"
+    }
+   },
+   "events": [
+    [
+     1,
+     "def_block"
+    ]
+   ],
+   "events_after": [
+    [
+     21,
+     "def_airborne"
+    ]
+   ],
+   "damage": {
+    "ryu": 0,
+    "blackheart": 0,
+    "psylocke": 0
+   },
+   "adv": 3,
+   "free": {
+    "last_contact": 1,
+    "defender": 20,
+    "attacker": 17,
+    "ryu": 20,
+    "blackheart": 17
+   },
+   "consequence": null,
+   "knockdown": "launcher (untouched, no tech)",
+   "pass": true,
+   "on_frame": true,
+   "test": "att blackheart: ub vs slp",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "blackheart",
+   "assist": "psylocke",
+   "defender": "ryu",
+   "a": "thr1",
+   "d": "ub",
+   "tr": false,
+   "explorer": {
+    "side": "N",
+    "short": "whiffs",
+    "title": "Jumps out of the guard; the s.HP misses",
+    "ev": {
+     "k": "none"
+    }
+   },
+   "events": [
+    [
+     7,
+     "def_airborne"
+    ]
+   ],
+   "damage": {
+    "ryu": 0,
+    "blackheart": 0,
+    "psylocke": 0
+   },
+   "adv": null,
+   "free": null,
+   "consequence": null,
+   "knockdown": "launcher (untouched, no tech)",
+   "pass": true,
+   "on_frame": null,
+   "test": "att blackheart: ub vs thr1",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "blackheart",
+   "assist": "psylocke",
+   "defender": "ryu",
+   "a": "thr4",
+   "d": "ub",
+   "tr": false,
+   "explorer": {
+    "side": "N",
+    "short": "whiffs",
+    "title": "Jumps clear of the throw; the s.HP misses",
+    "ev": {
+     "k": "none"
+    }
+   },
+   "events": [
+    [
+     4,
+     "def_airborne"
+    ]
+   ],
+   "damage": {
+    "ryu": 0,
+    "blackheart": 0,
+    "psylocke": 0
+   },
+   "adv": null,
+   "free": null,
+   "consequence": null,
+   "knockdown": "launcher (untouched, no tech)",
+   "pass": true,
+   "on_frame": null,
+   "test": "att blackheart: ub vs thr4",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "blackheart",
+   "assist": "psylocke",
+   "defender": "ryu",
+   "a": "tjx",
+   "d": "ub",
+   "tr": false,
+   "explorer": {
+    "side": "N",
+    "short": "whiffs",
+    "title": "The j.LK can't reach behind Blackheart",
+    "ev": {
+     "k": "none"
+    }
+   },
+   "events": [
+    [
+     5,
+     "def_airborne"
+    ]
+   ],
+   "damage": {
+    "ryu": 0,
+    "blackheart": 0,
+    "psylocke": 0
+   },
+   "adv": null,
+   "free": null,
+   "consequence": null,
+   "knockdown": "launcher (untouched, no tech)",
+   "pass": true,
+   "on_frame": null,
+   "test": "att blackheart: ub vs tjx",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "blackheart",
+   "assist": "psylocke",
+   "defender": "ryu",
+   "a": "bait",
+   "d": "xg",
+   "tr": false,
+   "explorer": {
+    "side": "N",
+    "short": "—",
+    "title": "Nothing happens",
+    "ev": {
+     "k": "none"
+    }
+   },
+   "events": [],
+   "damage": {
+    "ryu": 0,
+    "blackheart": 0,
+    "psylocke": 0
+   },
+   "adv": null,
+   "free": null,
+   "consequence": null,
+   "knockdown": "launcher (untouched, no tech)",
+   "pass": true,
+   "on_frame": null,
+   "test": "att blackheart: xg vs bait",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "blackheart",
+   "assist": "psylocke",
+   "defender": "ryu",
+   "a": "dashpsy",
+   "d": "xg",
+   "tr": false,
+   "explorer": {
+    "side": "N",
+    "short": "block",
+    "title": "Holding toward the blade guards it",
+    "ev": {
+     "k": "blk",
+     "at": 2,
+     "from": 2,
+     "crouch": false,
+     "by": "psy",
+     "why": "Blackheart is ahead, but nothing he has reaches Ryu in time (measured with Magneto against Ryu)."
+    }
+   },
+   "events": [
+    [
+     2,
+     "def_block"
+    ],
+    [
+     2,
+     "def_dmg"
+    ]
+   ],
+   "damage": {
+    "ryu": 3,
+    "blackheart": 0,
+    "psylocke": 0
+   },
+   "adv": 21,
+   "free": {
+    "last_contact": 9,
+    "defender": 31,
+    "attacker": 10,
+    "ryu": 31,
+    "blackheart": 10
+   },
+   "consequence": null,
+   "knockdown": "launcher (untouched, no tech)",
+   "pass": true,
+   "on_frame": true,
+   "test": "att blackheart: xg vs dashpsy",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "blackheart",
+   "assist": "psylocke",
+   "defender": "ryu",
+   "a": "late",
+   "d": "xg",
+   "tr": false,
+   "explorer": {
+    "side": "M",
+    "short": "hit",
+    "title": "Holding toward Blackheart is no guard",
+    "ev": {
+     "k": "hitR",
+     "at": 9,
+     "how": "lo",
+     "by": "att"
+    }
+   },
+   "events": [
+    [
+     9,
+     "def_dmg"
+    ],
+    [
+     9,
+     "def_hit"
+    ],
+    [
+     9,
+     "def_stun"
+    ]
+   ],
+   "damage": {
+    "ryu": 7,
+    "blackheart": 0,
+    "psylocke": 0
+   },
+   "adv": 1,
+   "free": {
+    "last_contact": 9,
+    "defender": 29,
+    "attacker": 28,
+    "ryu": 29,
+    "blackheart": 28
+   },
+   "consequence": null,
+   "knockdown": "launcher (untouched, no tech)",
+   "pass": true,
+   "on_frame": true,
+   "test": "att blackheart: xg vs late",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "blackheart",
+   "assist": "psylocke",
+   "defender": "ryu",
+   "a": "meaty",
+   "d": "xg",
+   "tr": false,
+   "explorer": {
+    "side": "M",
+    "short": "hit",
+    "title": "Holding toward Blackheart is no guard",
+    "ev": {
+     "k": "hitR",
+     "at": 1,
+     "how": "lo",
+     "by": "att"
+    }
+   },
+   "events": [
+    [
+     1,
+     "def_dmg"
+    ],
+    [
+     1,
+     "def_hit"
+    ],
+    [
+     1,
+     "def_stun"
+    ]
+   ],
+   "damage": {
+    "ryu": 6,
+    "blackheart": 0,
+    "psylocke": 0
+   },
+   "adv": 1,
+   "free": {
+    "last_contact": 1,
+    "defender": 21,
+    "attacker": 20,
+    "ryu": 21,
+    "blackheart": 20
+   },
+   "consequence": null,
+   "knockdown": "launcher (untouched, no tech)",
+   "pass": true,
+   "on_frame": true,
+   "test": "att blackheart: xg vs meaty",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "blackheart",
+   "assist": "psylocke",
+   "defender": "ryu",
+   "a": "psy",
+   "d": "xg",
+   "tr": false,
+   "explorer": {
+    "side": "M",
+    "short": "hit",
+    "title": "Holding toward the assist is no guard",
+    "ev": {
+     "k": "hitR",
+     "at": 2,
+     "how": "hi",
+     "by": "psy"
+    }
+   },
+   "events": [
+    [
+     2,
+     "def_dmg"
+    ],
+    [
+     2,
+     "def_hit"
+    ],
+    [
+     2,
+     "def_stun"
+    ]
+   ],
+   "damage": {
+    "ryu": 14,
+    "blackheart": 0,
+    "psylocke": 0
+   },
+   "adv": null,
+   "free": {
+    "last_contact": 9,
+    "defender": null,
+    "attacker": 10,
+    "ryu": null,
+    "blackheart": 10
+   },
+   "consequence": null,
+   "knockdown": "launcher (untouched, no tech)",
+   "pass": true,
+   "on_frame": true,
+   "test": "att blackheart: xg vs psy",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "blackheart",
+   "assist": "psylocke",
+   "defender": "ryu",
+   "a": "shk",
+   "d": "xg",
+   "tr": false,
+   "explorer": {
+    "side": "M",
+    "short": "hit",
+    "title": "Holding toward Blackheart is no guard",
+    "ev": {
+     "k": "hitR",
+     "at": 1,
+     "how": "hi",
+     "by": "att"
+    }
+   },
+   "events": [
+    [
+     1,
+     "def_dmg"
+    ],
+    [
+     1,
+     "def_hit"
+    ],
+    [
+     1,
+     "def_stun"
+    ]
+   ],
+   "damage": {
+    "ryu": 24,
+    "blackheart": 0,
+    "psylocke": 0
+   },
+   "adv": null,
+   "free": {
+    "last_contact": 46,
+    "defender": null,
+    "attacker": 69,
+    "ryu": null,
+    "blackheart": 69
+   },
+   "consequence": null,
+   "knockdown": "launcher (untouched, no tech)",
+   "pass": true,
+   "on_frame": true,
+   "test": "att blackheart: xg vs shk",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "blackheart",
+   "assist": "psylocke",
+   "defender": "ryu",
+   "a": "slp",
+   "d": "xg",
+   "tr": false,
+   "explorer": {
+    "side": "M",
+    "short": "hit",
+    "title": "Holding toward Blackheart is no guard",
+    "ev": {
+     "k": "hitR",
+     "at": 1,
+     "how": "hi",
+     "by": "att"
+    }
+   },
+   "events": [
+    [
+     1,
+     "def_dmg"
+    ],
+    [
+     1,
+     "def_hit"
+    ],
+    [
+     1,
+     "def_stun"
+    ]
+   ],
+   "damage": {
+    "ryu": 6,
+    "blackheart": 0,
+    "psylocke": 0
+   },
+   "adv": 4,
+   "free": {
+    "last_contact": 1,
+    "defender": 21,
+    "attacker": 17,
+    "ryu": 21,
+    "blackheart": 17
+   },
+   "consequence": null,
+   "knockdown": "launcher (untouched, no tech)",
+   "pass": true,
+   "on_frame": true,
+   "test": "att blackheart: xg vs slp",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "blackheart",
+   "assist": "psylocke",
+   "defender": "ryu",
+   "a": "thr1",
+   "d": "xg",
+   "tr": false,
+   "explorer": {
+    "side": "M",
+    "short": "hit",
+    "title": "The s.HP misses; his fiends come down on Ryu",
+    "ev": {
+     "k": "hitR",
+     "at": 31,
+     "how": "hi",
+     "by": "att"
+    }
+   },
+   "events": [
+    [
+     31,
+     "def_dmg"
+    ],
+    [
+     31,
+     "def_hit"
+    ],
+    [
+     31,
+     "def_stun"
+    ]
+   ],
+   "damage": {
+    "ryu": 13,
+    "blackheart": 0,
+    "psylocke": 0
+   },
+   "adv": null,
+   "free": {
+    "last_contact": 46,
+    "defender": null,
+    "attacker": 57,
+    "ryu": null,
+    "blackheart": 57
+   },
+   "consequence": null,
+   "knockdown": "launcher (untouched, no tech)",
+   "pass": true,
+   "on_frame": true,
+   "test": "att blackheart: xg vs thr1",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "blackheart",
+   "assist": "psylocke",
+   "defender": "ryu",
+   "a": "thr4",
+   "d": "xg",
+   "tr": false,
+   "explorer": {
+    "side": "M",
+    "short": "thrown",
+    "title": "Thrown on frame 4",
+    "ev": {
+     "k": "thrR",
+     "at": 4
+    }
+   },
+   "events": [
+    [
+     4,
+     "def_thrown"
+    ],
+    [
+     129,
+     "def_dmg"
+    ],
+    [
+     129,
+     "def_hit"
+    ]
+   ],
+   "damage": {
+    "ryu": 16,
+    "blackheart": 0,
+    "psylocke": 0
+   },
+   "adv": null,
+   "free": {
+    "last_contact": 129,
+    "defender": null,
+    "attacker": null,
+    "ryu": null,
+    "blackheart": null
+   },
+   "consequence": null,
+   "knockdown": "launcher (untouched, no tech)",
+   "pass": true,
+   "on_frame": true,
+   "test": "att blackheart: xg vs thr4",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "blackheart",
+   "assist": "psylocke",
+   "defender": "ryu",
+   "a": "tjx",
+   "d": "xg",
+   "tr": false,
+   "explorer": {
+    "side": "N",
+    "short": "whiffs",
+    "title": "The j.LK can't reach behind Blackheart",
+    "ev": {
+     "k": "none"
+    }
+   },
+   "events": [],
+   "damage": {
+    "ryu": 0,
+    "blackheart": 0,
+    "psylocke": 0
+   },
+   "adv": null,
+   "free": null,
+   "consequence": null,
+   "knockdown": "launcher (untouched, no tech)",
+   "pass": true,
+   "on_frame": null,
+   "test": "att blackheart: xg vs tjx",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "blackheart",
+   "assist": "psylocke",
+   "defender": "ryu",
+   "a": "bait",
+   "d": "srk",
+   "tr": true,
+   "explorer": {
+    "side": "M",
+    "short": "punished",
+    "title": "Blocked: Ryu -18",
+    "ev": {
+     "k": "punish",
+     "at": 36,
+     "blocked": 4,
+     "why": "measured: blackheart is free first and punishes: cr.LP hits on frame 53 for 6"
+    }
+   },
+   "events": [
+    [
+     1,
+     "def_attacks"
+    ],
+    [
+     4,
+     "att_block"
+    ],
+    [
+     19,
+     "def_airborne"
+    ],
+    [
+     53,
+     "def_dmg"
+    ],
+    [
+     53,
+     "def_hit"
+    ],
+    [
+     53,
+     "def_stun"
+    ]
+   ],
+   "damage": {
+    "ryu": 6,
+    "blackheart": 2,
+    "psylocke": 0
+   },
+   "adv": -33,
+   "free": {
+    "last_contact": 53,
+    "defender": 71,
+    "attacker": 104,
+    "ryu": 71,
+    "blackheart": 104
+   },
+   "adv_first": null,
+   "free_first": {
+    "last_contact": 4,
+    "defender": null,
+    "attacker": 32,
+    "hit_by_follow_up": 53,
+    "ryu": null,
+    "blackheart": 32
+   },
+   "adv_first_after": "the first exchange",
+   "adv_after": "the follow-up",
+   "adv_first_why": "the follow-up hit on frame 53, before ryu was free",
+   "consequence": {
+    "gainer": "blackheart",
+    "from": 8,
+    "hit": 53,
+    "damage": 6,
+    "move": "cr.LP",
+    "probe": true,
+    "why_not": null,
+    "tried": [
+     "cr.LK",
+     "cr.LK (walked in)",
+     "s.LP",
+     "s.LP (walked in)",
+     "cr.LP",
+     "cr.LP (walked in)",
+     "s.HP",
+     "s.HP (walked in)",
+     "s.HK",
+     "s.HK (walked in)",
+     "cr.HP",
+     "cr.HP (walked in)"
+    ],
+    "by": 39
+   },
+   "knockdown": "launcher (untouched, no tech)",
+   "pass": true,
+   "on_frame": null,
+   "test": "att blackheart: srk vs bait (True Reversals)",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "blackheart",
+   "assist": "psylocke",
+   "defender": "ryu",
+   "a": "dashpsy",
+   "d": "srk",
+   "tr": true,
+   "explorer": {
+    "side": "R",
+    "short": "reversal",
+    "title": "Shoryuken (L) turns toward Blackheart and hits him coming down",
+    "ev": {
+     "k": "hitM",
+     "at": 9,
+     "by": "rev",
+     "air": true
+    }
+   },
+   "events": [
+    [
+     1,
+     "def_attacks"
+    ],
+    [
+     9,
+     "att_hit"
+    ],
+    [
+     9,
+     "def_airborne"
+    ]
+   ],
+   "damage": {
+    "ryu": 0,
+    "blackheart": 15,
+    "psylocke": 0
+   },
+   "adv": -5,
+   "free": {
+    "last_contact": 9,
+    "defender": 64,
+    "attacker": 69,
+    "ryu": 64,
+    "blackheart": 69
+   },
+   "consequence": null,
+   "knockdown": "launcher (untouched, no tech)",
+   "pass": true,
+   "on_frame": true,
+   "test": "att blackheart: srk vs dashpsy (True Reversals)",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "blackheart",
+   "assist": "psylocke",
+   "defender": "ryu",
+   "a": "late",
+   "d": "srk",
+   "tr": true,
+   "explorer": {
+    "side": "R",
+    "short": "reversal",
+    "title": "Shoryuken (L) goes through and hits",
+    "ev": {
+     "k": "hitM",
+     "at": 4,
+     "by": "rev"
+    }
+   },
+   "events": [
+    [
+     1,
+     "def_attacks"
+    ],
+    [
+     4,
+     "att_hit"
+    ],
+    [
+     19,
+     "def_airborne"
+    ]
+   ],
+   "damage": {
+    "ryu": 0,
+    "blackheart": 17,
+    "psylocke": 0
+   },
+   "adv": -1,
+   "free": {
+    "last_contact": 4,
+    "defender": 66,
+    "attacker": 67,
+    "ryu": 66,
+    "blackheart": 67
+   },
+   "consequence": null,
+   "knockdown": "launcher (untouched, no tech)",
+   "pass": true,
+   "on_frame": true,
+   "test": "att blackheart: srk vs late (True Reversals)",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "blackheart",
+   "assist": "psylocke",
+   "defender": "ryu",
+   "a": "meaty",
+   "d": "srk",
+   "tr": true,
+   "explorer": {
+    "side": "R",
+    "short": "reversal",
+    "title": "Shoryuken (L) goes through and hits",
+    "ev": {
+     "k": "hitM",
+     "at": 4,
+     "by": "rev"
+    }
+   },
+   "events": [
+    [
+     1,
+     "def_attacks"
+    ],
+    [
+     4,
+     "att_hit"
+    ],
+    [
+     19,
+     "def_airborne"
+    ]
+   ],
+   "damage": {
+    "ryu": 0,
+    "blackheart": 17,
+    "psylocke": 0
+   },
+   "adv": -1,
+   "free": {
+    "last_contact": 4,
+    "defender": 66,
+    "attacker": 67,
+    "ryu": 66,
+    "blackheart": 67
+   },
+   "consequence": null,
+   "knockdown": "launcher (untouched, no tech)",
+   "pass": true,
+   "on_frame": true,
+   "test": "att blackheart: srk vs meaty (True Reversals)",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "blackheart",
+   "assist": "psylocke",
+   "defender": "ryu",
+   "a": "psy",
+   "d": "srk",
+   "tr": true,
+   "explorer": {
+    "side": "R",
+    "short": "hits the assist",
+    "title": "Hits Psylocke; Blackheart answers from afar",
+    "ev": {
+     "k": "hitPsy",
+     "at": 4,
+     "then": 36,
+     "why": "A trade in Ryu's favour: Psylocke loses far more than Ryu (measured with Magneto against Ryu: 23 against 4)."
+    }
+   },
+   "events": [
+    [
+     1,
+     "def_attacks"
+    ],
+    [
+     4,
+     "psy_hit"
+    ],
+    [
+     19,
+     "def_airborne"
+    ]
+   ],
+   "damage": {
+    "ryu": 0,
+    "blackheart": 0,
+    "psylocke": 23
+   },
+   "adv": 61,
+   "free": {
+    "last_contact": 4,
+    "defender": 66,
+    "attacker": 5,
+    "ryu": 66,
+    "blackheart": 5
+   },
+   "consequence": null,
+   "knockdown": "launcher (untouched, no tech)",
+   "pass": true,
+   "on_frame": true,
+   "test": "att blackheart: srk vs psy (True Reversals)",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "blackheart",
+   "assist": "psylocke",
+   "defender": "ryu",
+   "a": "shk",
+   "d": "srk",
+   "tr": true,
+   "explorer": {
+    "side": "R",
+    "short": "reversal",
+    "title": "Shoryuken (L) goes through and hits on frame 8",
+    "ev": {
+     "k": "hitM",
+     "at": 8,
+     "by": "rev"
+    }
+   },
+   "events": [
+    [
+     1,
+     "def_attacks"
+    ],
+    [
+     8,
+     "att_hit"
+    ],
+    [
+     17,
+     "def_airborne"
+    ]
+   ],
+   "damage": {
+    "ryu": 0,
+    "blackheart": 15,
+    "psylocke": 0
+   },
+   "adv": -1,
+   "free": {
+    "last_contact": 8,
+    "defender": 64,
+    "attacker": 65,
+    "ryu": 64,
+    "blackheart": 65
+   },
+   "consequence": null,
+   "knockdown": "launcher (untouched, no tech)",
+   "pass": true,
+   "on_frame": true,
+   "test": "att blackheart: srk vs shk (True Reversals)",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "blackheart",
+   "assist": "psylocke",
+   "defender": "ryu",
+   "a": "slp",
+   "d": "srk",
+   "tr": true,
+   "explorer": {
+    "side": "R",
+    "short": "reversal",
+    "title": "Shoryuken (L) goes through and hits",
+    "ev": {
+     "k": "hitM",
+     "at": 4,
+     "by": "rev"
+    }
+   },
+   "events": [
+    [
+     1,
+     "def_attacks"
+    ],
+    [
+     4,
+     "att_hit"
+    ],
+    [
+     19,
+     "def_airborne"
+    ]
+   ],
+   "damage": {
+    "ryu": 0,
+    "blackheart": 17,
+    "psylocke": 0
+   },
+   "adv": -1,
+   "free": {
+    "last_contact": 4,
+    "defender": 66,
+    "attacker": 67,
+    "ryu": 66,
+    "blackheart": 67
+   },
+   "consequence": null,
+   "knockdown": "launcher (untouched, no tech)",
+   "pass": true,
+   "on_frame": true,
+   "test": "att blackheart: srk vs slp (True Reversals)",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "blackheart",
+   "assist": "psylocke",
+   "defender": "ryu",
+   "a": "thr1",
+   "d": "srk",
+   "tr": true,
+   "explorer": {
+    "side": "R",
+    "short": "reversal",
+    "title": "Shoryuken (L) goes through and hits",
+    "ev": {
+     "k": "hitM",
+     "at": 4,
+     "by": "rev"
+    }
+   },
+   "events": [
+    [
+     1,
+     "def_attacks"
+    ],
+    [
+     4,
+     "att_hit"
+    ],
+    [
+     19,
+     "def_airborne"
+    ]
+   ],
+   "damage": {
+    "ryu": 0,
+    "blackheart": 17,
+    "psylocke": 0
+   },
+   "adv": -1,
+   "free": {
+    "last_contact": 4,
+    "defender": 66,
+    "attacker": 67,
+    "ryu": 66,
+    "blackheart": 67
+   },
+   "consequence": null,
+   "knockdown": "launcher (untouched, no tech)",
+   "pass": true,
+   "on_frame": true,
+   "test": "att blackheart: srk vs thr1 (True Reversals)",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "blackheart",
+   "assist": "psylocke",
+   "defender": "ryu",
+   "a": "thr4",
+   "d": "srk",
+   "tr": true,
+   "explorer": {
+    "side": "R",
+    "short": "reversal",
+    "title": "Shoryuken (L) can't be thrown",
+    "ev": {
+     "k": "hitM",
+     "at": 4,
+     "by": "rev"
+    }
+   },
+   "events": [
+    [
+     1,
+     "def_attacks"
+    ],
+    [
+     4,
+     "att_hit"
+    ],
+    [
+     19,
+     "def_airborne"
+    ]
+   ],
+   "damage": {
+    "ryu": 0,
+    "blackheart": 17,
+    "psylocke": 0
+   },
+   "adv": -1,
+   "free": {
+    "last_contact": 4,
+    "defender": 66,
+    "attacker": 67,
+    "ryu": 66,
+    "blackheart": 67
+   },
+   "consequence": null,
+   "knockdown": "launcher (untouched, no tech)",
+   "pass": true,
+   "on_frame": true,
+   "test": "att blackheart: srk vs thr4 (True Reversals)",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "blackheart",
+   "assist": "psylocke",
+   "defender": "ryu",
+   "a": "tjx",
+   "d": "srk",
+   "tr": true,
+   "explorer": {
+    "side": "N",
+    "short": "whiffs",
+    "title": "Nothing connects: Blackheart passes high over Ryu",
+    "ev": {
+     "k": "none"
+    }
+   },
+   "events": [
+    [
+     1,
+     "def_attacks"
+    ],
+    [
+     9,
+     "def_airborne"
+    ]
+   ],
+   "damage": {
+    "ryu": 0,
+    "blackheart": 0,
+    "psylocke": 0
+   },
+   "adv": null,
+   "free": null,
+   "consequence": null,
+   "knockdown": "launcher (untouched, no tech)",
+   "pass": true,
+   "on_frame": null,
+   "test": "att blackheart: srk vs tjx (True Reversals)",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  }
+ ]
+}
