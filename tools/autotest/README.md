@@ -133,6 +133,17 @@ Limits:
   missing: `python tools/autotest/locked.py python tools/mvc2.py check`. Hotkeys go to each
   Flycast's own windows, so the instances don't disturb each other. 16 tests in
   8 sessions: 95 s on 1 job, 43 s on 3.
+- **One run at a time.** Every run.py, in the main checkout or a copy of it under
+  `build/autotest/`, waits for `build/autotest_flycast.lock` in the main checkout
+  before it starts a Flycast ("waiting for another autotest run to finish"), so runs
+  from different sessions queue instead of sharing the machine. Its own child runs (a
+  repeat, a recapture, the filmed pass) inherit it. `--dry` and `--list` don't wait.
+- **Filming a sample.** The wake-up matrix files (`wakeup`, `wakeup_hit`,
+  `wakeup_cancel`) run unfilmed by default, then film a stable 2% of their tests
+  (`--video-sample PCT`, chosen by a hash of the test id, so the same ones each run)
+  plus any `--film TEXT` tests in a second pass, `report_video.json`. `--video`
+  films every test; `--video-sample 0` films none. `--ids FILE` runs exactly the test
+  ids in a JSON list.
 - **How many at once (`--jobs`, default 3).** `tools/autotest/perf.py` times the
   base suite (75 tests, 37 sessions) at each level, on a warm boot cache with
   nothing else running. On an 8-core / 16-thread machine with an integrated GPU:
@@ -341,6 +352,20 @@ def _(s):
   can't come before it. Flycast saves it 1 frame after the step (the key goes
   through the window; the emulator is held until it is sent). Every test that loads it, the saving one included, carries on from that
   frame, so timing after a checkpoint is the same in all of them.
+  `s.checkpoint(name, keep=True, settle=N)` is the kind that skips further into a
+  test. keep: every test sharing it also gets what the saving test logged before it
+  (watch rows of the game frames before the saved one, marks, notes), moved onto its
+  own screen frames, so its log runs from its first frame as if it had played them;
+  marks may come before it. settle: every test, the saving one too, carries on from
+  the game frame N after the step, so the save's landing frame doesn't move what
+  follows; nothing may play on either port there (a running sequence skips the
+  checkpoint: the test plays on whole) and a test without it waits the same N frames.
+  A test may have two checkpoints (a knockdown, then a later one): one that loads
+  skips to the last of its own that is saved. The second-layer wake-up tests
+  (`test_wakeup2.play`) put one just before both sides' second choices, a state's
+  tests sharing it: their verdicts and every watched value on every frame are the same
+  as when each test plays whole, and a state runs about a fifth faster. A filmed run
+  (`--video`) plays every test whole, and `AUTOTEST_DECISION_CP=0` turns it off.
 - **Screenshots.** `s.shot('label')` saves a picture of the game window to
   `build/autotest/shots/`: the emulator is held on that frame until it is taken
   (PrintWindow draws the window even under others). For a test that also runs on the original game, the report

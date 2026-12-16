@@ -477,7 +477,7 @@ class Script:
         self.until(f'u8(0x{SPEED_RATE:08X})==0 or u8(0x{SPEED_CNT:08X})==u8(0x{SPEED_RATE:08X})',
                    timeout, 'just after a turbo frame')
 
-    def checkpoint(self, name: str = 'checkpoint'):
+    def checkpoint(self, name: str = 'checkpoint', keep: bool = False, settle: int | None = None):
         """Save the game here once; later tests skip to it. The first test in a
         session to reach a checkpoint saves a state there (Flycast's state slot on
         disk; the fight's start stays in the memory slot) and loads it straight back,
@@ -489,12 +489,28 @@ class Script:
         test would log them). The game runs on for a few frames while Flycast saves
         (the key goes through the window), so put it where that doesn't matter: a
         character lying down, say, not mid-combo. run.py runs the tests that share a
-        checkpoint one after another."""
-        bad = [st['op'] for st in self.steps if st['op'] in ('snap', 'mark')]
+        checkpoint one after another.
+
+        keep: every test sharing it gets what the saving test logged before it, as if it had
+        played those frames itself: watch rows, marks and notes (run.py shifts them onto the
+        loading test's screen frames), so its log runs from its first frame. Marks may then
+        come before it (snaps still can't). A test may have more than one checkpoint: one that
+        loads skips to the last of its own that is saved.
+
+        settle: the game frames from this step to where every test carries on, the saving
+        one too (the save lands a frame or two after the step). Nothing may play on either
+        port (a sequence) here, and the inputs held stay as they are until then; a test
+        without the checkpoint waits the same frames (s.wait(settle))."""
+        bad = [st['op'] for st in self.steps if st['op'] in (('snap',) if keep else ('snap', 'mark'))]
         if bad:
             raise ValueError(f'{bad[0]} before a checkpoint: only the test that saves it would log it')
-        key = hashlib.sha1(json.dumps([name, self.steps], sort_keys=True).encode()).hexdigest()[:12]
-        self.steps.append({'op': 'checkpoint', 'name': name, 'key': key})
+        key = hashlib.sha1(json.dumps([name, keep, settle, self.steps], sort_keys=True).encode()).hexdigest()[:12]
+        step = {'op': 'checkpoint', 'name': name, 'key': key}
+        if keep:
+            step['keep'] = True
+        if settle is not None:
+            step['settle'] = int(settle)
+        self.steps.append(step)
 
     def check(self, name: str, fn: Callable):
         self.checks.append(Check(name, fn))

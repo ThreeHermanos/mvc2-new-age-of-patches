@@ -280,7 +280,10 @@ function ops.note(s) W('N', current, s.text) end
 function ops.pick(s)
   local yes = compile(s.cond)() and true or false
   W('N', current, 'pick ' .. s.label .. ' ' .. (yes and 'yes' or 'no'))
-  ops.seq({port = s.port, seq = yes and s.yes or s.no, async = s.async})
+  local seq = yes and s.yes or s.no
+  -- an empty branch plays nothing: the sequence already playing on the port goes on
+  if #seq == 0 then return end
+  ops.seq({port = s.port, seq = seq, async = s.async})
 end
 function ops.fail(s) if compile(s.cond)() then error(s.text) end end
 
@@ -342,7 +345,11 @@ local function load_state(key)
 end
 
 -- Checkpoints (s.checkpoint in dsl.py): a test's state saved once, on disk, for
--- the tests after it whose steps up to it are the same.
+-- the tests after it whose steps up to it are the same. A kept checkpoint (keep) also
+-- carries what the saving test logged before it: its marks here (shifted onto the loading
+-- test's screen frames), its rows and notes in run.py; one with settle runs on to the game
+-- frame `settle` after its step, so every test carries on from the same frame however late
+-- the save landed.
 local cp = { key = nil, gf = nil }
 local SETUP_OPS = { watch = true, unwatch = true, pin = true, unpin = true, hold = true, release = true }
 
@@ -511,22 +518,65 @@ function ops.touch(s)
   if f then f:write(tostring(vbl)); f:close() end
 end
 
-local function at_checkpoint(name)
+-- CP test name vbl gframe key mode veq: mode save/load (kept: ksave/kload); veq, the
+-- saving test's screen frame for this game frame (run.py shifts its rows by it)
+local function at_checkpoint(name, key, mode, veq)
   for _, w in pairs(watches) do w.last = nil end      -- a full row of every watch from here
-  W('CP', current, name, vbl, GFRAME())
+  W('CP', current, name, vbl, GFRAME(), key or '-', mode or '-', veq or vbl)
+end
+
+local PORT_KEYS = { 'dir', 'btn', 'right', 'track', 'track_right' }
+local function port_state()
+  local held = {}
+  for p = 1, 2 do
+    held[p] = {}
+    for _, k in ipairs(PORT_KEYS) do held[p][k] = ports[p][k] end
+  end
+  return held
+end
+local function set_ports(held)
+  for p = 1, 2 do for _, k in ipairs(PORT_KEYS) do ports[p][k] = held[p][k] end end
+end
+
+-- on to game frame `target`, the checkpoint's step + its settle
+local function settle_to(name, target)
+  if GFRAME() > target then
+    error(string.format('checkpoint %s: on game frame %d, past %d: settle longer', name, GFRAME(), target))
+  end
+  for _ = 1, 600 do
+    if GFRAME() >= target then return end
+    yield()
+  end
+  error('checkpoint ' .. name .. ': game frames did not advance')
 end
 
 function ops.checkpoint(s)
+  if s.settle then
+    -- a sequence playing can't be carried over: no checkpoint, the test plays on whole
+    for p = 1, 2 do
+      if ports[p].seq then
+        W('N', current, 'checkpoint ' .. s.name .. ' skipped: a sequence plays on port ' .. p)
+        for _ = 1, s.settle do yield() end              -- as s.wait(settle)
+        return
+      end
+    end
+  end
   local held = {}
   for p = 1, 2 do local st = ports[p]; held[p] = { st.dir, st.btn, st.right } end
+  local ports0 = port_state()
   cp.key, cp.gf = nil, nil
   -- Frame skip off: fast-forward then runs at the screen's 60 frames a second, so
   -- the save lands a frame or two after this step, not dozens (turbo).
   local skip
   pcall(function() skip = flycast.config.video.SkipFrame; flycast.config.video.SkipFrame = 0 end)
-  local g0 = GFRAME()
+  local g0, seen = GFRAME(), {}
+  seen[g0] = vbl
   if not request_held(CP_SAVE) then error('checkpoint: Flycast did not take the save key') end
-  for _ = 1, 30 do yield() end                        -- the save happens as the key is read
+  for _ = 1, 30 do                                    -- the save happens as the key is read
+    yield()
+    local g = GFRAME()
+    if seen[g] == nil then seen[g] = vbl end
+  end
   if skip then pcall(function() flycast.config.video.SkipFrame = skip end) end
   local g1 = GFRAME()
   local g = load_state(CP_LOAD)                        -- back to the saved frame, as the others will be
@@ -538,15 +588,26 @@ function ops.checkpoint(s)
   for p = 1, 2 do local st = ports[p]; st.dir, st.btn, st.right = held[p][1], held[p][2], held[p][3] end
   W('N', current, string.format('checkpoint %s saved at game frame %d, %d frames after the step',
                                 s.name, g, g - g0))
-  at_checkpoint(s.name)
+  if s.keep then
+    set_ports(ports0)
+    cp.g0, cp.veq, cp.ports, cp.marks = g0, seen[g], ports0, {}
+    for k, v in pairs(MARKS) do cp.marks[k] = v end
+    at_checkpoint(s.name, s.key, 'ksave', seen[g])
+  else
+    at_checkpoint(s.name, s.key, 'save')
+  end
+  if s.settle then settle_to(s.name, g0 + s.settle) end
 end
 
 -- A test whose checkpoint is saved: load it, set up the runner as the steps before
 -- it left it, and run the rest. False if it couldn't (the test then starts over).
 local function from_checkpoint(t)
+  -- the last of its checkpoints that is the one saved
   local ci
-  for k, st in ipairs(t.steps) do if st.op == 'checkpoint' then ci = k; break end end
-  if not ci or cp.key ~= t.steps[ci].key then return false end
+  for k, st in ipairs(t.steps) do
+    if st.op == 'checkpoint' and cp.key ~= nil and st.key == cp.key then ci = k end
+  end
+  if not ci then return false end
   local g = load_state(CP_LOAD)
   if g ~= cp.gf then
     W('N', t.name, 'checkpoint load failed (game frame ' .. tostring(g) .. '): from the start')
@@ -557,7 +618,15 @@ local function from_checkpoint(t)
     local st = t.steps[k]
     if SETUP_OPS[st.op] then ops[st.op](st) end
   end
-  at_checkpoint(t.steps[ci].name)
+  local s = t.steps[ci]
+  if s.keep then
+    set_ports(cp.ports)
+    for k, v in pairs(cp.marks) do MARKS[k] = v + (vbl - cp.veq) end
+    at_checkpoint(s.name, s.key, 'kload', vbl)
+  else
+    at_checkpoint(s.name, s.key, 'load')
+  end
+  if s.settle then settle_to(s.name, cp.g0 + s.settle) end
   local clip_before = false             -- a clip_start before the checkpoint starts here
   for k = 1, ci - 1 do if t.steps[k].op == 'clip_start' then clip_before = true end end
   if clip_before or not test_films_itself(t) then film_start(t.name) end   -- filmed from the checkpoint
