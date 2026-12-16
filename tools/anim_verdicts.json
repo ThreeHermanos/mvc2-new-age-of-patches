@@ -1,0 +1,4545 @@
+{
+ "about": "Animations read by hand from the decompiled code, for tools/anim_groups.py: used (where and how the game plays animations the sorting cannot place), unused and undetermined (why nothing plays them). Keyed by character id.",
+ "0": {
+  "used": [
+   {
+    "anims": [
+     [
+      23,
+      3
+     ],
+     [
+      23,
+      4
+     ],
+     [
+      23,
+      5
+     ]
+    ],
+    "kind": "effect",
+    "text": "A copy of Ryu drawn over him during the Shinkuu Hadouken on the ground, following his pose as he fires.",
+    "code": "pls00_00.c pls00_00_sync (from s_pl00.c sp_shinkuu, 22/4)",
+    "item": "Shinkuu Hadouken (ground)",
+    "with": null
+   },
+   {
+    "anims": [
+     [
+      23,
+      6
+     ],
+     [
+      23,
+      7
+     ],
+     [
+      23,
+      8
+     ]
+    ],
+    "kind": "effect",
+    "text": "A copy of Ryu drawn over him during the Shinkuu Hadouken in the air, following his pose as he fires.",
+    "code": "pls00_00.c pls00_00_sync (from s_pl00.c sp_shinkuu, 22/6)",
+    "item": "Shinkuu Hadouken (air)",
+    "with": null
+   }
+  ],
+  "unused": [
+   {
+    "anim": [
+     21,
+     9
+    ],
+    "text": "The Hadouken fireballs use 21/11, 21/12 and 21/16, and none of Ryu's moves sets 21/9.",
+    "code": "shl00_00.c shl00_00_shot_set, shl00_00_tbl; s_pl00.c"
+   },
+   {
+    "anim": [
+     21,
+     22
+    ],
+    "text": "The Hadouken fireballs use 21/11, 21/12 and 21/16, and none of Ryu's moves sets 21/22.",
+    "code": "shl00_00.c shl00_00_shot_set, shl00_00_tbl; s_pl00.c"
+   },
+   {
+    "anim": [
+     25,
+     2
+    ],
+    "text": "A Shinkuu Hadouken beam part shows the piece for the beam's step only once the head has reached it, and no part is reached on the first step, so 25/2 is never set.",
+    "code": "shl00_01.c shl00_01_char_set, shl00_01_part_cnt, shl00_01_anm_up"
+   },
+   {
+    "anim": [
+     11,
+     1
+    ],
+    "text": "Same frames as 11/4, and no code sets either entry.",
+    "code": ""
+   },
+   {
+    "anim": [
+     21,
+     20
+    ],
+    "text": "Same frames as 21/21, and no code sets either entry.",
+    "code": ""
+   }
+  ],
+  "undetermined": []
+ },
+ "4": {
+  "used": [
+   {
+    "anims": [
+     [
+      22,
+      11
+     ],
+     [
+      22,
+      12
+     ],
+     [
+      22,
+      13
+     ]
+    ],
+    "kind": "effect",
+    "text": "The three slanting shots of Pharaoh Magic, on the ground or in the air: 22/11 is the first, 22/12 the second, 22/13 the third.",
+    "code": "shl04_01.c shl04_01_magic_init (from s_pl04.c magic_shot)",
+    "item": "Pharaoh Magic (ground)",
+    "with": null
+   }
+  ],
+  "unused": [
+   {
+    "anim": [
+     22,
+     15
+    ],
+    "text": "Pharaoh Magic fires only three shots (22/11 to 22/13), and none of Anakaris's other moves sets 22/15.",
+    "code": "shl04_01.c shl04_01_magic_init; s_pl04.c magic_shot; shl04_05.c shl04_05_move_tbl"
+   },
+   {
+    "anim": [
+     22,
+     23
+    ],
+    "text": "Pharaoh Magic fires only three shots (22/11 to 22/13), and none of Anakaris's other moves sets 22/23.",
+    "code": "shl04_01.c shl04_01_magic_init; s_pl04.c magic_shot; shl04_05.c shl04_05_move_tbl"
+   },
+   {
+    "anim": [
+     22,
+     24
+    ],
+    "text": "Pharaoh Magic fires only three shots (22/11 to 22/13), and none of Anakaris's other moves sets 22/24.",
+    "code": "shl04_01.c shl04_01_magic_init; s_pl04.c magic_shot; shl04_05.c shl04_05_move_tbl"
+   }
+  ],
+  "undetermined": []
+ },
+ "5": {
+  "used": [],
+  "unused": [
+   {
+    "anim": [
+     23,
+     28
+    ],
+    "text": "Same frames as 23/29, and no code sets either entry.",
+    "code": ""
+   }
+  ],
+  "undetermined": []
+ },
+ "6": {
+  "used": [
+   {
+    "anims": [
+     [
+      15,
+      4
+     ]
+    ],
+    "kind": "throw",
+    "text": "Cyclops's optic blast throw with forward or back held: he blasts the opponent away at an angle, turning round first when back is held. With the stick neutral he uses 15/5.",
+    "code": "s_pl06.c beam_throw_catch",
+    "item": "Throw (beam_throw_set)",
+    "with": null
+   },
+   {
+    "anims": [
+     [
+      21,
+      11
+     ],
+     [
+      21,
+      12
+     ],
+     [
+      21,
+      13
+     ],
+     [
+      21,
+      14
+     ],
+     [
+      21,
+      15
+     ],
+     [
+      21,
+      16
+     ],
+     [
+      21,
+      17
+     ],
+     [
+      21,
+      18
+     ],
+     [
+      21,
+      19
+     ],
+     [
+      21,
+      20
+     ],
+     [
+      21,
+      21
+     ],
+     [
+      21,
+      22
+     ],
+     [
+      21,
+      23
+     ],
+     [
+      21,
+      24
+     ],
+     [
+      21,
+      25
+     ]
+    ],
+    "kind": "move",
+    "text": "One of the 16 aims of the Super Optic Blast on the ground: the beam points where the stick steers it.",
+    "code": "s_pl06.c super_char_set (super_start, super_aim)",
+    "item": "Super Optic Blast (ground)",
+    "with": null
+   },
+   {
+    "anims": [
+     [
+      21,
+      29
+     ],
+     [
+      21,
+      30
+     ],
+     [
+      21,
+      31
+     ],
+     [
+      21,
+      32
+     ],
+     [
+      21,
+      33
+     ],
+     [
+      21,
+      34
+     ],
+     [
+      21,
+      35
+     ],
+     [
+      21,
+      36
+     ],
+     [
+      21,
+      37
+     ],
+     [
+      21,
+      38
+     ],
+     [
+      21,
+      39
+     ],
+     [
+      21,
+      40
+     ],
+     [
+      21,
+      41
+     ],
+     [
+      21,
+      42
+     ],
+     [
+      21,
+      43
+     ]
+    ],
+    "kind": "move",
+    "text": "One of the 16 aims of the Super Optic Blast in the air: the beam points where the stick steers it.",
+    "code": "s_pl06.c super_char_set (super_start, super_aim)",
+    "item": "Super Optic Blast (air)",
+    "with": null
+   }
+  ],
+  "unused": [
+   {
+    "anim": [
+     21,
+     1
+    ],
+    "text": "The Optic Blast sets only the even entries 21/0 and 21/2 for its light and heavy versions, and nothing else sets an odd entry below 10, so 21/1 (a medium Optic Blast) is never set.",
+    "code": "s_pl06.c blast_init, blast_stop, super_init, super_stop, super_char_set"
+   },
+   {
+    "anim": [
+     21,
+     5
+    ],
+    "text": "The Optic Blast ends in 21/4, 21/6 or 21/7, and nothing else sets an odd entry below 10, so 21/5 (a medium ending) is never set.",
+    "code": "s_pl06.c blast_init, blast_stop, super_init, super_stop, super_char_set"
+   }
+  ],
+  "undetermined": []
+ },
+ "7": {
+  "used": [
+   {
+    "anims": [
+     [
+      21,
+      12
+     ],
+     [
+      21,
+      14
+     ]
+    ],
+    "kind": "move",
+    "text": "The Drill Claw dash aimed up at an angle (21/12) or straight forward (21/14), from the ground or chained in the air.",
+    "code": "s_pl07.c drill_dir_set (drill_stick_tbl, drill_next_tbl, drill_air_next_tbl)",
+    "item": "Drill Claw (ground, miss)",
+    "with": null
+   },
+   {
+    "anims": [
+     [
+      21,
+      16
+     ],
+     [
+      21,
+      18
+     ]
+    ],
+    "kind": "move",
+    "text": "The Drill Claw dash aimed down at an angle (21/16) or straight down (21/18), which only a dash started in the air can aim.",
+    "code": "s_pl07.c drill_dir_set (drill_stick_tbl, drill_air_next_tbl)",
+    "item": "Drill Claw (air, miss)",
+    "with": null
+   },
+   {
+    "anims": [
+     [
+      21,
+      13
+     ],
+     [
+      21,
+      15
+     ],
+     [
+      21,
+      17
+     ]
+    ],
+    "kind": "move",
+    "text": "The end of a Drill Claw dash that runs out in mid-air without hitting, a wall or the floor: after the up-angled (21/13), forward (21/15) or down-angled (21/17) dash.",
+    "code": "s_pl07.c drill_fly",
+    "item": "Drill Claw (air, miss)",
+    "with": null
+   }
+  ],
+  "unused": [
+   {
+    "anim": [
+     22,
+     9
+    ],
+    "text": "Berserker Barrage X alternates between 22/7 and 22/8 only, so 22/9 is never set.",
+    "code": "s_pl07.c barrage_x_move"
+   },
+   {
+    "anim": [
+     23,
+     15
+    ],
+    "text": "The Berserker Barrage slash layers use 23/2 to 23/13 and the Fatal Claw slash uses 23/14 and 23/16 to 23/19, so 23/15 is never set.",
+    "code": "shl07_00.c shl07_00_init; shl07_02.c shl07_02_set"
+   }
+  ],
+  "undetermined": []
+ },
+ "8": {
+  "used": [],
+  "unused": [
+   {
+    "anim": [
+     21,
+     42
+    ],
+    "text": "Nothing in Psylocke's moves sets 21/42: the Butterfly Hide blade uses 21/17 to 21/22 and the Ninjutsu its own entries around it.",
+    "code": "shl08_01.c (blade, 21/22 down to 21/17); s_pl08.c sp_ninjitsu"
+   }
+  ],
+  "undetermined": []
+ },
+ "10": {
+  "used": [
+   {
+    "anims": [
+     [
+      0,
+      13
+     ],
+     [
+      0,
+      14
+     ],
+     [
+      0,
+      15
+     ],
+     [
+      0,
+      16
+     ],
+     [
+      0,
+      17
+     ],
+     [
+      0,
+      18
+     ],
+     [
+      0,
+      19
+     ],
+     [
+      0,
+      20
+     ],
+     [
+      0,
+      21
+     ],
+     [
+      0,
+      22
+     ],
+     [
+      0,
+      23
+     ],
+     [
+      0,
+      24
+     ],
+     [
+      0,
+      25
+     ],
+     [
+      0,
+      26
+     ],
+     [
+      0,
+      27
+     ],
+     [
+      0,
+      28
+     ],
+     [
+      0,
+      29
+     ],
+     [
+      0,
+      30
+     ],
+     [
+      0,
+      31
+     ]
+    ],
+    "kind": "system",
+    "text": "When the heavy armour Rogue drains from an armoured opponent wears off while she walks forward, she carries on in her normal walk from the matching step: one entry for each frame of the heavy walk.",
+    "code": "s_pl0a.c pl0a_main (lose path; power_set case 7, TM_POWER_7)",
+    "item": null,
+    "with": [
+     0,
+     8
+    ]
+   },
+   {
+    "anims": [
+     [
+      0,
+      33
+     ],
+     [
+      0,
+      34
+     ],
+     [
+      0,
+      35
+     ],
+     [
+      0,
+      36
+     ],
+     [
+      0,
+      37
+     ],
+     [
+      0,
+      38
+     ],
+     [
+      0,
+      39
+     ],
+     [
+      0,
+      40
+     ],
+     [
+      0,
+      41
+     ],
+     [
+      0,
+      42
+     ],
+     [
+      0,
+      43
+     ],
+     [
+      0,
+      44
+     ],
+     [
+      0,
+      45
+     ],
+     [
+      0,
+      46
+     ],
+     [
+      0,
+      47
+     ],
+     [
+      0,
+      48
+     ],
+     [
+      0,
+      49
+     ],
+     [
+      0,
+      50
+     ],
+     [
+      0,
+      51
+     ]
+    ],
+    "kind": "system",
+    "text": "When the heavy armour Rogue drains wears off while she walks back, she carries on in her normal walk from the matching step: one entry for each frame of the heavy walk back.",
+    "code": "s_pl0a.c pl0a_main (lose path; power_set case 7, TM_POWER_7)",
+    "item": null,
+    "with": [
+     0,
+     9
+    ]
+   },
+   {
+    "anims": [
+     [
+      0,
+      53
+     ],
+     [
+      0,
+      54
+     ],
+     [
+      0,
+      55
+     ],
+     [
+      0,
+      56
+     ],
+     [
+      0,
+      57
+     ],
+     [
+      0,
+      58
+     ],
+     [
+      0,
+      59
+     ],
+     [
+      0,
+      60
+     ],
+     [
+      0,
+      61
+     ]
+    ],
+    "kind": "system",
+    "text": "When the heavy armour Rogue drains wears off while she stands, she carries on in her normal stance from the matching frame: one entry for each frame of the heavy stance.",
+    "code": "s_pl0a.c pl0a_main (lose path; power_set case 7, TM_POWER_7)",
+    "item": null,
+    "with": [
+     0,
+     1
+    ]
+   },
+   {
+    "anims": [
+     [
+      23,
+      4
+     ],
+     [
+      23,
+      5
+     ]
+    ],
+    "kind": "effect",
+    "text": "The claw-slash sparks of the Berserker Barrage Rogue steals from Wolverine, and of its hyper, Berserker Barrage X: a pair on each swipe.",
+    "code": "pls0a_03.c pls0a_03_init (from s_pl0a.c sp_barrage, sp_barragex)",
+    "item": "Berserker Barrage (stolen)",
+    "with": null
+   },
+   {
+    "anims": [
+     [
+      27,
+      0
+     ]
+    ],
+    "kind": "shared",
+    "text": "An overlay entry (the one drawn on Rogue's standing HK, launcher and Goodnight Sugar) with the same frames as 27/1, which the game plays; entry 27/0 itself is never set.",
+    "code": "pls0a_01.c pls0a_01_move (no is never 0)",
+    "item": "Standing HK",
+    "with": [
+     27,
+     1
+    ]
+   },
+   {
+    "anims": [
+     [
+      27,
+      2
+     ],
+     [
+      27,
+      3
+     ],
+     [
+      27,
+      4
+     ]
+    ],
+    "kind": "effect",
+    "text": "An overlay drawn on Rogue during her standing HK, her launcher and Goodnight Sugar, following the frames of those moves.",
+    "code": "pls0a_01.c pls0a_01_move (HI_BYTE cg_rival on 8/2, 20/23, 22/3)",
+    "item": "Standing HK",
+    "with": null
+   },
+   {
+    "anims": [
+     [
+      27,
+      5
+     ]
+    ],
+    "kind": "shared",
+    "text": "An overlay entry (the one drawn on Rogue's stolen leap and Shoryu-Reppa) with the same frames as 27/12, which the game plays; entry 27/5 itself is never set.",
+    "code": "pls0a_01.c pls0a_01_move (no 5 never asked for)",
+    "item": "Leap (stolen from Ken) (H)",
+    "with": [
+     27,
+     12
+    ]
+   },
+   {
+    "anims": [
+     [
+      27,
+      13
+     ],
+     [
+      27,
+      14
+     ],
+     [
+      27,
+      15
+     ],
+     [
+      27,
+      16
+     ]
+    ],
+    "kind": "effect",
+    "text": "An overlay drawn on Rogue during the heavy leap and the Shoryu-Reppa she steals from Ken, following the frames of those moves.",
+    "code": "pls0a_01.c pls0a_01_move (HI_BYTE cg_rival on 21/20, 22/15)",
+    "item": "Leap (stolen from Ken) (H)",
+    "with": null
+   },
+   {
+    "anims": [
+     [
+      27,
+      17
+     ]
+    ],
+    "kind": "effect",
+    "text": "An overlay drawn on Rogue during the Berserker Barrage and Berserker Barrage X she steals from Wolverine.",
+    "code": "pls0a_01.c pls0a_01_move (HI_BYTE cg_rival on 21/37-41, 22/11-12)",
+    "item": "Berserker Barrage (stolen)",
+    "with": null
+   }
+  ],
+  "unused": [
+   {
+    "anim": [
+     23,
+     1
+    ],
+    "text": "Rogue's claw-slash sparks start at 23/3, and her other effects in this group use 23/0, 23/11 and 23/12, so 23/1 is never set.",
+    "code": "pls0a_03.c pls0a_03_init, pls0a_03_move; shl0a_00.c"
+   },
+   {
+    "anim": [
+     23,
+     2
+    ],
+    "text": "Rogue's claw-slash sparks start at 23/3, and her other effects in this group use 23/0, 23/11 and 23/12, so 23/2 is never set.",
+    "code": "pls0a_03.c pls0a_03_init, pls0a_03_move; shl0a_00.c"
+   }
+  ],
+  "undetermined": []
+ },
+ "11": {
+  "used": [
+   {
+    "anims": [
+     [
+      19,
+      0
+     ]
+    ],
+    "kind": "win",
+    "text": "One of Captain America's two usual win poses after a KO, picked at random.",
+    "code": "s_pl0b.c win_ko_set",
+    "item": "Win pose (win ko)",
+    "with": null
+   },
+   {
+    "anims": [
+     [
+      19,
+      4
+     ]
+    ],
+    "kind": "win",
+    "text": "The other usual win pose after a KO, picked at random; it brings in his shield.",
+    "code": "s_pl0b.c win_ko_set (shield_req)",
+    "item": "Win pose (win ko)",
+    "with": null
+   },
+   {
+    "anims": [
+     [
+      19,
+      7
+     ]
+    ],
+    "kind": "win",
+    "text": "His win pose when he wins the match as the last of his team standing, on about half the occasions and always in the ending.",
+    "code": "s_pl0b.c win_ko_set (pls0b_00_set)",
+    "item": "Win pose (win ko)",
+    "with": null
+   },
+   {
+    "anims": [
+     [
+      23,
+      22
+     ]
+    ],
+    "kind": "effect",
+    "text": "The flying shield of the Shield Slash thrown on the ground with HP.",
+    "code": "shl0b_00.c shl0b_00_throw_init (from s_pl0b.c sp_slash)",
+    "item": "Shield Slash (H, ground)",
+    "with": null
+   },
+   {
+    "anims": [
+     [
+      23,
+      23
+     ]
+    ],
+    "kind": "effect",
+    "text": "The flying shield of the Shield Slash thrown in the air with LP.",
+    "code": "shl0b_00.c shl0b_00_throw_init (from s_pl0b.c sp_slash)",
+    "item": "Shield Slash (L, air)",
+    "with": null
+   },
+   {
+    "anims": [
+     [
+      27,
+      0
+     ]
+    ],
+    "kind": "shared",
+    "text": "A shield-hit flash entry (the one for a ground Shield Slash with LP) with the same frames as 27/1, which the game plays; entry 27/0 itself is never set.",
+    "code": "pls0b_00.c pls0b_00_hit_init (sub_type is the shield state, 1 to 6)",
+    "item": "Shield Slash (L, ground)",
+    "with": [
+     27,
+     1
+    ]
+   },
+   {
+    "anims": [
+     [
+      27,
+      2
+     ]
+    ],
+    "kind": "effect",
+    "text": "The flash where the shield of a ground Shield Slash with HP hits.",
+    "code": "pls0b_00.c pls0b_00_hit_init (from shl0b_00.c shl0b_00_throw_fly)",
+    "item": "Shield Slash (H, ground)",
+    "with": null
+   },
+   {
+    "anims": [
+     [
+      27,
+      6
+     ]
+    ],
+    "kind": "effect",
+    "text": "The flash where the shield of an air Shield Slash with LP hits.",
+    "code": "pls0b_00.c pls0b_00_hit_init (from shl0b_00.c shl0b_00_throw_fly)",
+    "item": "Shield Slash (L, air)",
+    "with": null
+   }
+  ],
+  "unused": [],
+  "undetermined": []
+ },
+ "12": {
+  "used": [
+   {
+    "anims": [
+     [
+      23,
+      26
+     ],
+     [
+      23,
+      27
+     ],
+     [
+      23,
+      28
+     ],
+     [
+      23,
+      30
+     ],
+     [
+      23,
+      31
+     ]
+    ],
+    "kind": "effect",
+    "text": "The web piece of Spider-Man's taunt: which one depends on the stick (forward, back or down, or random with the stick neutral), drawn for either side.",
+    "code": "pls0c_03.c pls0c_03_c_init (from s_pl0c.c chouhatsu_move)",
+    "item": "Taunt",
+    "with": null
+   },
+   {
+    "anims": [
+     [
+      23,
+      39
+     ]
+    ],
+    "kind": "effect",
+    "text": "A copy of Spider-Man drawn over him while he guards standing.",
+    "code": "pls0c_01.c pls0c_01_move (HI_BYTE cg_rival on 5/0-5/3)",
+    "item": "Standing guard",
+    "with": null
+   },
+   {
+    "anims": [
+     [
+      23,
+      40
+     ]
+    ],
+    "kind": "effect",
+    "text": "A copy of Spider-Man drawn over him while he guards crouching.",
+    "code": "pls0c_01.c pls0c_01_move (HI_BYTE cg_rival on 5/4-5/7)",
+    "item": "Crouching guard",
+    "with": null
+   },
+   {
+    "anims": [
+     [
+      23,
+      41
+     ]
+    ],
+    "kind": "effect",
+    "text": "A copy of Spider-Man drawn over him while he guards in the air.",
+    "code": "pls0c_01.c pls0c_01_move (HI_BYTE cg_rival on 6/0-6/2)",
+    "item": "Air guard",
+    "with": null
+   },
+   {
+    "anims": [
+     [
+      23,
+      45
+     ],
+     [
+      23,
+      46
+     ],
+     [
+      23,
+      47
+     ],
+     [
+      23,
+      48
+     ],
+     [
+      23,
+      49
+     ],
+     [
+      23,
+      50
+     ],
+     [
+      23,
+      51
+     ],
+     [
+      23,
+      52
+     ],
+     [
+      23,
+      53
+     ]
+    ],
+    "kind": "effect",
+    "text": "The web ball a light Web Throw leaves when its line is cut short: if Spider-Man is hit or cancels while the line is out, the ball matches the line's length (a full miss gives 23/54).",
+    "code": "shl0c_01.c shl0c_01_line (shl0c_01_char_tbl)",
+    "item": "Web Throw (L, miss)",
+    "with": null
+   },
+   {
+    "anims": [
+     [
+      23,
+      55
+     ],
+     [
+      23,
+      56
+     ],
+     [
+      23,
+      57
+     ],
+     [
+      23,
+      58
+     ],
+     [
+      23,
+      59
+     ],
+     [
+      23,
+      60
+     ],
+     [
+      23,
+      61
+     ],
+     [
+      23,
+      62
+     ],
+     [
+      23,
+      63
+     ]
+    ],
+    "kind": "effect",
+    "text": "The web ball a heavy Web Throw leaves when its line is cut short: if Spider-Man is hit or cancels while the line is out, the ball matches the line's length (a full miss gives 23/64).",
+    "code": "shl0c_01.c shl0c_01_line (shl0c_01_char_tbl)",
+    "item": "Web Throw (H, miss)",
+    "with": null
+   }
+  ],
+  "unused": [
+   {
+    "anim": [
+     23,
+     9
+    ],
+    "text": "Spider-Man's web marks use only the even entries 23/8 to 23/14, and the guard copies start at 23/39, so 23/9 is never set.",
+    "code": "pls0c_00.c pls0c_00_init; pls0c_01.c pls0c_01_move"
+   },
+   {
+    "anim": [
+     23,
+     11
+    ],
+    "text": "Spider-Man's web marks use only the even entries 23/8 to 23/14, and the guard copies start at 23/39, so 23/11 is never set.",
+    "code": "pls0c_00.c pls0c_00_init; pls0c_01.c pls0c_01_move"
+   },
+   {
+    "anim": [
+     23,
+     13
+    ],
+    "text": "Spider-Man's web marks use only the even entries 23/8 to 23/14, and the guard copies start at 23/39, so 23/13 is never set.",
+    "code": "pls0c_00.c pls0c_00_init; pls0c_01.c pls0c_01_move"
+   },
+   {
+    "anim": [
+     23,
+     15
+    ],
+    "text": "Spider-Man's web marks use only the even entries 23/8 to 23/14, and the guard copies start at 23/39, so 23/15 is never set.",
+    "code": "pls0c_00.c pls0c_00_init; pls0c_01.c pls0c_01_move"
+   },
+   {
+    "anim": [
+     23,
+     32
+    ],
+    "text": "The taunt's web pieces stop at 23/31 and the guard copies start at 23/39, so 23/32 is never set.",
+    "code": "pls0c_03.c pls0c_03_c_init; pls0c_01.c pls0c_01_move"
+   },
+   {
+    "anim": [
+     23,
+     33
+    ],
+    "text": "The taunt's web pieces stop at 23/31 and the guard copies start at 23/39, so 23/33 is never set.",
+    "code": "pls0c_03.c pls0c_03_c_init; pls0c_01.c pls0c_01_move"
+   },
+   {
+    "anim": [
+     23,
+     34
+    ],
+    "text": "The taunt's web pieces stop at 23/31 and the guard copies start at 23/39, so 23/34 is never set.",
+    "code": "pls0c_03.c pls0c_03_c_init; pls0c_01.c pls0c_01_move"
+   },
+   {
+    "anim": [
+     23,
+     35
+    ],
+    "text": "The taunt's web pieces stop at 23/31 and the guard copies start at 23/39, so 23/35 is never set.",
+    "code": "pls0c_03.c pls0c_03_c_init; pls0c_01.c pls0c_01_move"
+   },
+   {
+    "anim": [
+     23,
+     42
+    ],
+    "text": "The guard copy picks its entry from his guard frames, which only ask for 23/39 to 23/41, so 23/42 is never set.",
+    "code": "pls0c_01.c pls0c_01_move (HI_BYTE cg_rival 1-3 only)"
+   },
+   {
+    "anim": [
+     23,
+     43
+    ],
+    "text": "The guard copy picks its entry from his guard frames, which only ask for 23/39 to 23/41, so 23/43 is never set.",
+    "code": "pls0c_01.c pls0c_01_move (HI_BYTE cg_rival 1-3 only)"
+   },
+   {
+    "anim": [
+     23,
+     44
+    ],
+    "text": "The guard copy picks its entry from his guard frames, which only ask for 23/39 to 23/41, so 23/44 is never set.",
+    "code": "pls0c_01.c pls0c_01_move (HI_BYTE cg_rival 1-3 only)"
+   }
+  ],
+  "undetermined": []
+ },
+ "13": {
+  "used": [
+   {
+    "anims": [
+     [
+      22,
+      7
+     ],
+     [
+      22,
+      8
+     ]
+    ],
+    "kind": "effect",
+    "text": "The attack that rides on Hulk as he comes down in Gamma Crush: 22/7 when he drops back, 22/8 when he drops straight down (stick down, or the opponent right below him).",
+    "code": "shl0d_00.c shl0d_00_atck_init (from s_pl0d.c crush_turn)",
+    "item": "Gamma Crush",
+    "with": null
+   }
+  ],
+  "unused": [
+   {
+    "anim": [
+     22,
+     9
+    ],
+    "text": "The Gamma Crush attack uses only 22/6 to 22/8 (forward, back or down), and none of Hulk's other moves sets 22/9.",
+    "code": "shl0d_00.c shl0d_00_atck_init; s_pl0d.c crush_turn"
+   },
+   {
+    "anim": [
+     22,
+     12
+    ],
+    "text": "The Gamma Crush attack uses only 22/6 to 22/8, and none of Hulk's other moves sets 22/12.",
+    "code": "shl0d_00.c shl0d_00_atck_init; s_pl0d.c"
+   }
+  ],
+  "undetermined": []
+ },
+ "14": {
+  "used": [
+   {
+    "anims": [
+     [
+      23,
+      21
+     ],
+     [
+      23,
+      22
+     ],
+     [
+      23,
+      23
+     ],
+     [
+      23,
+      24
+     ]
+    ],
+    "kind": "effect",
+    "text": "The sparks that flash on Venom as he lands from his tag-in attack: one of two, picked at random, drawn for the way he faces.",
+    "code": "pls0e_06.c pls0e_06_spark_move, type 2 (from s_pl0e.c pl0e_t_kick)",
+    "item": "Tag in (variable attack)",
+    "with": null
+   },
+   {
+    "anims": [
+     [
+      23,
+      25
+     ],
+     [
+      23,
+      26
+     ],
+     [
+      23,
+      27
+     ],
+     [
+      23,
+      28
+     ]
+    ],
+    "kind": "effect",
+    "text": "The sparks that flash on Venom during his taunt: one of two, picked at random, drawn for the way he faces.",
+    "code": "pls0e_06.c pls0e_06_spark_move, type 1 (from s_pl0e.c sp_chouhatsu)",
+    "item": "Taunt",
+    "with": null
+   },
+   {
+    "anims": [
+     [
+      23,
+      45
+     ],
+     [
+      23,
+      46
+     ],
+     [
+      23,
+      47
+     ],
+     [
+      23,
+      48
+     ],
+     [
+      23,
+      49
+     ],
+     [
+      23,
+      50
+     ],
+     [
+      23,
+      51
+     ],
+     [
+      23,
+      52
+     ],
+     [
+      23,
+      53
+     ]
+    ],
+    "kind": "effect",
+    "text": "The web ball a light Web Throw leaves when its line is cut short: if Venom is hit or leaves the move while the line is out, the ball matches the line's length (a full miss gives 23/54).",
+    "code": "shl0e_03.c (shl0e_03_char_tbl)",
+    "item": "Web Throw (L)",
+    "with": null
+   },
+   {
+    "anims": [
+     [
+      23,
+      55
+     ],
+     [
+      23,
+      56
+     ],
+     [
+      23,
+      57
+     ],
+     [
+      23,
+      58
+     ],
+     [
+      23,
+      59
+     ],
+     [
+      23,
+      60
+     ],
+     [
+      23,
+      61
+     ],
+     [
+      23,
+      62
+     ],
+     [
+      23,
+      63
+     ]
+    ],
+    "kind": "effect",
+    "text": "The web ball a heavy Web Throw leaves when its line is cut short: if Venom is hit or leaves the move while the line is out, the ball matches the line's length (a full miss gives 23/64).",
+    "code": "shl0e_03.c (shl0e_03_char_tbl)",
+    "item": "Web Throw (H)",
+    "with": null
+   }
+  ],
+  "unused": [
+   {
+    "anim": [
+     23,
+     32
+    ],
+    "text": "The sparks of the web that holds the opponent only use the first of each set of four, 23/31 or 23/35, so 23/32 is never set.",
+    "code": "pls0e_04.c pls0e_04_spark_init"
+   },
+   {
+    "anim": [
+     23,
+     33
+    ],
+    "text": "The sparks of the web that holds the opponent only use the first of each set of four, 23/31 or 23/35, so 23/33 is never set.",
+    "code": "pls0e_04.c pls0e_04_spark_init"
+   },
+   {
+    "anim": [
+     23,
+     34
+    ],
+    "text": "The sparks of the web that holds the opponent only use the first of each set of four, 23/31 or 23/35, so 23/34 is never set.",
+    "code": "pls0e_04.c pls0e_04_spark_init"
+   },
+   {
+    "anim": [
+     23,
+     36
+    ],
+    "text": "The sparks of the web that holds the opponent only use the first of each set of four, 23/31 or 23/35, so 23/36 is never set.",
+    "code": "pls0e_04.c pls0e_04_spark_init"
+   },
+   {
+    "anim": [
+     23,
+     37
+    ],
+    "text": "The sparks of the web that holds the opponent only use the first of each set of four, 23/31 or 23/35, so 23/37 is never set.",
+    "code": "pls0e_04.c pls0e_04_spark_init"
+   },
+   {
+    "anim": [
+     23,
+     38
+    ],
+    "text": "The sparks of the web that holds the opponent only use the first of each set of four, 23/31 or 23/35, so 23/38 is never set.",
+    "code": "pls0e_04.c pls0e_04_spark_init"
+   }
+  ],
+  "undetermined": []
+ },
+ "16": {
+  "used": [
+   {
+    "anims": [
+     [
+      23,
+      3
+     ],
+     [
+      23,
+      4
+     ],
+     [
+      23,
+      5
+     ]
+    ],
+    "kind": "effect",
+    "text": "The Servbot that follows Tron crouching to jump along with her super jump, one for each direction of her jump.",
+    "code": "pls10_03.c pls10_03_jump_init",
+    "item": "Servbot",
+    "with": null
+   },
+   {
+    "anims": [
+     [
+      23,
+      6
+     ],
+     [
+      23,
+      8
+     ]
+    ],
+    "kind": "effect",
+    "text": "The following Servbot at the top of a super jump back or forward, as Tron's rise slows.",
+    "code": "pls10_03.c pls10_03_jump_up",
+    "item": "Servbot",
+    "with": null
+   },
+   {
+    "anims": [
+     [
+      23,
+      9
+     ],
+     [
+      23,
+      11
+     ]
+    ],
+    "kind": "effect",
+    "text": "The following Servbot landing from a super jump back or forward.",
+    "code": "pls10_03.c pls10_03_jump_fall",
+    "item": "Servbot",
+    "with": null
+   }
+  ],
+  "unused": [],
+  "undetermined": []
+ },
+ "17": {
+  "used": [
+   {
+    "anims": [
+     [
+      18,
+      1
+     ]
+    ],
+    "kind": "intro",
+    "text": "Jill's second entrance; the game picks one of her two entrances at random.",
+    "code": "s_pl11.c appear_init",
+    "item": "Entrance",
+    "with": null
+   },
+   {
+    "anims": [
+     [
+      21,
+      20
+     ]
+    ],
+    "kind": "assist",
+    "text": "The start of Jill's herb heal, her α assist: one of two versions picked by the game frame (the other is 21/19).",
+    "code": "s_pl11.c heal_init (from sp_heal)",
+    "item": "Assist α: Heal (herb)",
+    "with": null
+   },
+   {
+    "anims": [
+     [
+      21,
+      21
+     ]
+    ],
+    "kind": "assist",
+    "text": "Jill's herb heal reaching the partner on the point: the version that goes with the start she used (the other is 21/22).",
+    "code": "s_pl11.c heal_hit",
+    "item": "Assist α: Heal (herb)",
+    "with": null
+   },
+   {
+    "anims": [
+     [
+      21,
+      24
+     ]
+    ],
+    "kind": "assist",
+    "text": "Jill's herb heal running out without reaching the partner: the version that goes with the start she used (the other is 21/23).",
+    "code": "s_pl11.c heal_hit",
+    "item": "Assist α: Heal (herb)",
+    "with": null
+   },
+   {
+    "anims": [
+     [
+      27,
+      4
+     ]
+    ],
+    "kind": "effect",
+    "text": "A piece of Jill's entrance; the game picks it or 27/3 at random.",
+    "code": "pls11_00.c pls11_00_appear_init (from s_pl11.c appear_move)",
+    "item": "Entrance",
+    "with": null
+   },
+   {
+    "anims": [
+     [
+      27,
+      6
+     ]
+    ],
+    "kind": "effect",
+    "text": "The piece that rides on Jill's Charging Stars on the ground when the move is charged; uncharged it is 27/5.",
+    "code": "pls11_00.c pls11_00_stars_init (from s_pl11.c stars_start)",
+    "item": "Charging Stars (L)",
+    "with": null
+   },
+   {
+    "anims": [
+     [
+      27,
+      8
+     ]
+    ],
+    "kind": "effect",
+    "text": "The piece that rides on Jill's Charging Stars in the air when the move is charged; uncharged it is 27/7.",
+    "code": "pls11_00.c pls11_00_stars_init (from s_pl11.c stars_j_start)",
+    "item": "Charging Stars (L)",
+    "with": null
+   },
+   {
+    "anims": [
+     [
+      27,
+      13
+     ]
+    ],
+    "kind": "effect",
+    "text": "A piece of the Hyper Charging Stars done in the air, shown once Jill moves on to the next part of the move.",
+    "code": "pls11_00.c pls11_00_hstars_move (from s_pl11.c hstars_j_start)",
+    "item": "Hyper Charging Stars",
+    "with": null
+   },
+   {
+    "anims": [
+     [
+      27,
+      17
+     ]
+    ],
+    "kind": "effect",
+    "text": "A piece of Jill's herb heal when it reaches the partner: one of two, matching the version of the heal (the other is 27/16).",
+    "code": "pls11_00.c pls11_00_heal_init (from s_pl11.c heal_hit)",
+    "item": "Assist α: Heal (herb)",
+    "with": null
+   },
+   {
+    "anims": [
+     [
+      27,
+      20
+     ],
+     [
+      27,
+      21
+     ]
+    ],
+    "kind": "effect",
+    "text": "A piece of the Tyrant's holds in Jill's Tyrant Escape: 27/20 on the close and final holds, 27/21 on the far one.",
+    "code": "pls11_00.c pls11_00_tyrant_atck_init (from shl11_03.c shl11_03_b_near_hit, shl11_03_b_far_hit, shl11_03_b_last_hit)",
+    "item": "Code T-002 (Tyrant) hand",
+    "with": null
+   }
+  ],
+  "unused": [],
+  "undetermined": []
+ },
+ "18": {
+  "used": [
+   {
+    "anims": [
+     [
+      27,
+      1
+     ],
+     [
+      27,
+      2
+     ],
+     [
+      27,
+      3
+     ],
+     [
+      27,
+      4
+     ],
+     [
+      27,
+      5
+     ],
+     [
+      27,
+      6
+     ],
+     [
+      27,
+      7
+     ]
+    ],
+    "kind": "effect",
+    "text": "The sword slashes that flash along Hayato's Shiden dash, a different one for each slash in a row, up to seven.",
+    "code": "pls12_00.c pls12_00_shiden_init (from s_pl12.c shiden_dash, shiden_next_dash)",
+    "item": "Shiden (L)",
+    "with": null
+   }
+  ],
+  "unused": [
+   {
+    "anim": [
+     27,
+     8
+    ],
+    "text": "Same frames as 28/8, and no code sets either entry.",
+    "code": ""
+   }
+  ],
+  "undetermined": []
+ },
+ "19": {
+  "used": [
+   {
+    "anims": [
+     [
+      21,
+      4
+     ],
+     [
+      21,
+      5
+     ],
+     [
+      21,
+      7
+     ]
+    ],
+    "kind": "move",
+    "text": "Ruby Heart turning in Schwarzaile to fly in a new direction chosen with the stick: up at an angle (21/4), straight up (21/5) or straight down (21/7).",
+    "code": "s_pl13.c schwarz_turn (schwarz_next, schwarz_spd)",
+    "item": "Schwarzaile (H, ground)",
+    "with": null
+   },
+   {
+    "anims": [
+     [
+      21,
+      16
+     ],
+     [
+      21,
+      17
+     ],
+     [
+      21,
+      18
+     ],
+     [
+      21,
+      19
+     ],
+     [
+      21,
+      20
+     ],
+     [
+      21,
+      21
+     ],
+     [
+      21,
+      22
+     ],
+     [
+      21,
+      23
+     ],
+     [
+      21,
+      24
+     ],
+     [
+      21,
+      25
+     ]
+    ],
+    "kind": "move",
+    "text": "The light Rafale Cannon once its anchor hits: Ruby Heart pulls back from the length the chain had reached, one entry for each of its ten lengths.",
+    "code": "s_pl13.c rafale_shot (id from shl13_00.c ef_rafale_reach, ef_rafale_catch_ck)",
+    "item": "Rafale Cannon (L)",
+    "with": null
+   },
+   {
+    "anims": [
+     [
+      22,
+      4
+     ],
+     [
+      22,
+      5
+     ],
+     [
+      22,
+      6
+     ],
+     [
+      22,
+      7
+     ]
+    ],
+    "kind": "move",
+    "text": "Ruby Heart turning during the Flammeile to fly in a new direction, chosen with the stick or by the computer: one entry for each direction.",
+    "code": "s_pl13.c flammeile_turn (flammeile_next, flammeile_auto)",
+    "item": "Flammeile",
+    "with": null
+   },
+   {
+    "anims": [
+     [
+      23,
+      4
+     ]
+    ],
+    "kind": "effect",
+    "text": "The blast of Ruby Heart's Pare-tonn're hyper.",
+    "code": "shl13_00.c ef_paretonnre_blast_init (from shl13_00_part_set2)",
+    "item": "Pare-tonn're",
+    "with": null
+   },
+   {
+    "anims": [
+     [
+      23,
+      9
+     ],
+     [
+      23,
+      10
+     ],
+     [
+      23,
+      11
+     ],
+     [
+      23,
+      12
+     ]
+    ],
+    "kind": "effect",
+    "text": "The front piece of the effect around Ruby Heart in Schwarzaile and Flammeile, one for each direction she flies in (23/8 is the first).",
+    "code": "shl13_00.c ef_schwarz_front_init (from s_pl13.c schwarz_start, schwarz_turn, flammeile_start, flammeile_turn)",
+    "item": "Schwarzaile (H, ground)",
+    "with": null
+   },
+   {
+    "anims": [
+     [
+      23,
+      14
+     ],
+     [
+      23,
+      15
+     ],
+     [
+      23,
+      16
+     ],
+     [
+      23,
+      17
+     ]
+    ],
+    "kind": "effect",
+    "text": "The middle piece of the effect around Ruby Heart in Schwarzaile and Flammeile, one for each direction she flies in (23/13 is the first).",
+    "code": "shl13_00.c ef_schwarz_mid_init (from s_pl13.c schwarz_start, schwarz_turn, flammeile_start, flammeile_turn)",
+    "item": "Schwarzaile (H, ground)",
+    "with": null
+   },
+   {
+    "anims": [
+     [
+      23,
+      19
+     ],
+     [
+      23,
+      20
+     ],
+     [
+      23,
+      21
+     ],
+     [
+      23,
+      22
+     ]
+    ],
+    "kind": "effect",
+    "text": "The back piece of the effect around Ruby Heart in Schwarzaile and Flammeile, one for each direction she flies in (23/18 is the first).",
+    "code": "shl13_00.c ef_schwarz_back_init (from s_pl13.c schwarz_start, schwarz_turn, flammeile_start, flammeile_turn)",
+    "item": "Schwarzaile (H, ground)",
+    "with": null
+   },
+   {
+    "anims": [
+     [
+      23,
+      36
+     ]
+    ],
+    "kind": "effect",
+    "text": "A link of the chain Ruby Heart fires in the light Rafale Cannon.",
+    "code": "shl13_00.c ef_rafale_link_init (from ef_rafale_reach)",
+    "item": "Rafale Cannon (L)",
+    "with": null
+   },
+   {
+    "anims": [
+     [
+      23,
+      51
+     ],
+     [
+      23,
+      52
+     ],
+     [
+      23,
+      53
+     ],
+     [
+      23,
+      54
+     ]
+    ],
+    "kind": "effect",
+    "text": "The flame of the Flammeile, one for each direction Ruby Heart flies in (23/50 is the first).",
+    "code": "shl13_00.c ef_flammeile_init (from s_pl13.c flammeile_fly)",
+    "item": "Flammeile",
+    "with": null
+   }
+  ],
+  "unused": [
+   {
+    "anim": [
+     23,
+     5
+    ],
+    "text": "The front piece of the Schwarzaile and Flammeile effect starts at 23/8, and nothing else of Ruby Heart's sets 23/5.",
+    "code": "shl13_00.c ef_schwarz_front_init (routine_3 0-4)"
+   },
+   {
+    "anim": [
+     23,
+     6
+    ],
+    "text": "The front piece of the Schwarzaile and Flammeile effect starts at 23/8, and nothing else of Ruby Heart's sets 23/6.",
+    "code": "shl13_00.c ef_schwarz_front_init (routine_3 0-4)"
+   },
+   {
+    "anim": [
+     23,
+     7
+    ],
+    "text": "The front piece of the Schwarzaile and Flammeile effect starts at 23/8, and nothing else of Ruby Heart's sets 23/7.",
+    "code": "shl13_00.c ef_schwarz_front_init (routine_3 0-4)"
+   },
+   {
+    "anim": [
+     15,
+     5
+    ],
+    "text": "Same frames as 23/40, and no code sets either entry.",
+    "code": ""
+   },
+   {
+    "anim": [
+     15,
+     6
+    ],
+    "text": "Same frames as 23/41, and no code sets either entry.",
+    "code": ""
+   },
+   {
+    "anim": [
+     15,
+     7
+    ],
+    "text": "Same frames as 23/42, and no code sets either entry.",
+    "code": ""
+   }
+  ],
+  "undetermined": []
+ },
+ "20": {
+  "used": [
+   {
+    "anims": [
+     [
+      22,
+      17
+     ],
+     [
+      22,
+      18
+     ],
+     [
+      22,
+      21
+     ],
+     [
+      22,
+      22
+     ],
+     [
+      22,
+      25
+     ],
+     [
+      22,
+      26
+     ]
+    ],
+    "kind": "effect",
+    "text": "The Pow hyper's catching shot while it holds the opponent: it steps down twice as SonSon rides it, for each of its three kinds (22/17-18, 22/21-22, 22/25-26).",
+    "code": "shl14_02.c shl14_02_hold (pow_ride_tbl; s_pl14.c pow_ride2, pow_ride3, pow_off)",
+    "item": "Pow",
+    "with": null
+   },
+   {
+    "anims": [
+     [
+      22,
+      45
+     ],
+     [
+      22,
+      46
+     ],
+     [
+      22,
+      51
+     ]
+    ],
+    "kind": "effect",
+    "text": "An effect drawn with SonSon during the En'Ou rush, copying the body animation she is in (22/38, 22/39 or 22/44).",
+    "code": "shl14_04.c (from s_pl14.c enou_rush_*, enou_auto_rush_*)",
+    "item": "En'Ou",
+    "with": null
+   },
+   {
+    "anims": [
+     [
+      27,
+      36
+     ],
+     [
+      27,
+      37
+     ],
+     [
+      27,
+      38
+     ],
+     [
+      27,
+      39
+     ],
+     [
+      27,
+      40
+     ],
+     [
+      27,
+      41
+     ]
+    ],
+    "kind": "effect",
+    "text": "The after-image of SonSon in her kick throw, following the frame of the throw she is in.",
+    "code": "pls14_00.c pls14_00_catch_wait, pls14_00_catch_move (15/5)",
+    "item": "Kick throw",
+    "with": null
+   }
+  ],
+  "unused": [
+   {
+    "anim": [
+     22,
+     12
+    ],
+    "text": "None of SonSon's moves sets 22/12: her hypers' own entries skip it, and the Pow shot and En'Ou effects use other numbers.",
+    "code": "s_pl14.c (Char_Super constants); shl14_02.c; shl14_04.c"
+   },
+   {
+    "anim": [
+     22,
+     13
+    ],
+    "text": "None of SonSon's moves sets 22/13: her hypers' own entries skip it, and the Pow shot and En'Ou effects use other numbers.",
+    "code": "s_pl14.c (Char_Super constants); shl14_02.c; shl14_04.c"
+   },
+   {
+    "anim": [
+     22,
+     19
+    ],
+    "text": "The Pow shot starts its count one step down once it takes hold, so its top step 22/19 is never set.",
+    "code": "shl14_02.c shl14_02_stretch2, shl14_02_hold"
+   },
+   {
+    "anim": [
+     22,
+     23
+    ],
+    "text": "The Pow shot starts its count one step down once it takes hold, so its top step 22/23 is never set.",
+    "code": "shl14_02.c shl14_02_stretch2, shl14_02_hold"
+   },
+   {
+    "anim": [
+     22,
+     27
+    ],
+    "text": "The Pow shot starts its count one step down once it takes hold, so its top step 22/27 is never set.",
+    "code": "shl14_02.c shl14_02_stretch2, shl14_02_hold"
+   },
+   {
+    "anim": [
+     22,
+     56
+    ],
+    "text": "The En'Ou rush effect copies SonSon's animation 7 entries on, and she never uses 22/49, so 22/56 is never set.",
+    "code": "shl14_04.c (master no + 7)"
+   },
+   {
+    "anim": [
+     27,
+     25
+    ],
+    "text": "The pieces that use this table only show 27/0 to 27/3, and nothing else sets 27/25.",
+    "code": "pls14_00.c pls14_00_pos_tbl"
+   }
+  ],
+  "undetermined": []
+ },
+ "21": {
+  "used": [],
+  "unused": [
+   {
+    "anim": [
+     21,
+     3
+    ],
+    "text": "Same frames as 21/4, and no code sets either entry.",
+    "code": ""
+   }
+  ],
+  "undetermined": []
+ },
+ "23": {
+  "used": [],
+  "unused": [
+   {
+    "anim": [
+     27,
+     18
+    ],
+    "text": "The Viper Beam overlay sets only 27/17 on the ground and 27/20 in the air; the ground one runs on into the frames stored under 27/18, but 27/18 itself is never set.",
+    "code": "pls17_00.c pls17_00_move2 (from s_pl17.c viper_init, viper_move)"
+   },
+   {
+    "anim": [
+     27,
+     21
+    ],
+    "text": "The Viper Beam overlay sets only 27/17 and 27/20, and the air one never reaches the frames stored under 27/21, so 27/21 is never set.",
+    "code": "pls17_00.c pls17_00_move2 (from s_pl17.c viper_init, viper_move)"
+   },
+   {
+    "anim": [
+     27,
+     19
+    ],
+    "text": "No code sets 27/19: Cable's overlays use 27/17, 27/20, 27/23 and 27/26, and his other pieces other numbers.",
+    "code": "pls17_00.c; pls17_03-06.c; shl17_01.c"
+   },
+   {
+    "anim": [
+     27,
+     22
+    ],
+    "text": "No code sets 27/22: Cable's overlays use 27/17, 27/20, 27/23 and 27/26, and his other pieces other numbers.",
+    "code": "pls17_00.c; pls17_03-06.c; shl17_01.c"
+   },
+   {
+    "anim": [
+     27,
+     24
+    ],
+    "text": "The Hyper Viper Beam overlay sets only 27/23 and 27/26; it shows the frames stored under 27/24 by running on from 27/23, but 27/24 itself is never set.",
+    "code": "pls17_00.c pls17_00_move3 (from s_pl17.c hviper_init)"
+   },
+   {
+    "anim": [
+     27,
+     27
+    ],
+    "text": "The Hyper Viper Beam overlay sets only 27/23 and 27/26; it shows the frames stored under 27/27 by running on from 27/26, but 27/27 itself is never set.",
+    "code": "pls17_00.c pls17_00_move3 (from s_pl17.c hviper_init)"
+   }
+  ],
+  "undetermined": []
+ },
+ "24": {
+  "used": [],
+  "unused": [
+   {
+    "anim": [
+     19,
+     1
+    ],
+    "text": "Same frames as 19/2, and no code sets either entry.",
+    "code": ""
+   },
+   {
+    "anim": [
+     25,
+     21
+    ],
+    "text": "Same frames as 26/21, and no code sets either entry.",
+    "code": ""
+   },
+   {
+    "anim": [
+     25,
+     22
+    ],
+    "text": "Same frames as 26/22, and no code sets either entry.",
+    "code": ""
+   },
+   {
+    "anim": [
+     25,
+     23
+    ],
+    "text": "Same frames as 26/23, and no code sets either entry.",
+    "code": ""
+   }
+  ],
+  "undetermined": []
+ },
+ "27": {
+  "used": [],
+  "unused": [
+   {
+    "anim": [
+     19,
+     5
+    ],
+    "text": "Same frames as 20/10, and no code sets either entry.",
+    "code": ""
+   }
+  ],
+  "undetermined": []
+ },
+ "28": {
+  "used": [],
+  "unused": [
+   {
+    "anim": [
+     25,
+     30
+    ],
+    "text": "Same frames as 26/30, and no code sets either entry.",
+    "code": ""
+   }
+  ],
+  "undetermined": []
+ },
+ "29": {
+  "used": [],
+  "unused": [
+   {
+    "anim": [
+     25,
+     0
+    ],
+    "text": "Same frames as 26/0, and no code sets either entry.",
+    "code": ""
+   },
+   {
+    "anim": [
+     25,
+     30
+    ],
+    "text": "Same frames as 26/30, and no code sets either entry.",
+    "code": ""
+   },
+   {
+    "anim": [
+     25,
+     31
+    ],
+    "text": "Same frames as 26/31, and no code sets either entry.",
+    "code": ""
+   },
+   {
+    "anim": [
+     25,
+     32
+    ],
+    "text": "Same frames as 26/32, and no code sets either entry.",
+    "code": ""
+   }
+  ],
+  "undetermined": []
+ },
+ "30": {
+  "used": [
+   {
+    "anims": [
+     [
+      23,
+      3
+     ]
+    ],
+    "kind": "effect",
+    "text": "A copy of Akuma drawn over him as he fires the Messatsu Gou Hadou beam, following his pose.",
+    "code": "pls1e_00.c pls1e_00_follow (HI_BYTE cg_rival on 22/8)",
+    "item": "Messatsu Gou Hadou",
+    "with": null
+   },
+   {
+    "anims": [
+     [
+      23,
+      13
+     ],
+     [
+      23,
+      14
+     ],
+     [
+      23,
+      15
+     ],
+     [
+      23,
+      16
+     ]
+    ],
+    "kind": "effect",
+    "text": "A copy of Akuma drawn over him in his rising uppercuts, the Gou Shouryuuken (either strength) and the Messatsu Gou Shouryuu, following his pose.",
+    "code": "pls1e_00.c pls1e_00_follow (HI_BYTE cg_rival on 21/2, 21/3, 22/7)",
+    "item": "Gou Shouryuuken (L)",
+    "with": null
+   }
+  ],
+  "unused": [
+   {
+    "anim": [
+     21,
+     9
+    ],
+    "text": "The Gou Hadouken fireballs use 21/11, 21/12, 21/16 and 21/17, and none of Akuma's other moves sets 21/9.",
+    "code": "shl1e_00.c shl1e_00_hit_set, shl1e_00_data; s_pl1e.c"
+   },
+   {
+    "anim": [
+     21,
+     23
+    ],
+    "text": "The Gou Hadouken fireballs use 21/11, 21/12, 21/16 and 21/17, and none of Akuma's other moves sets 21/23.",
+    "code": "shl1e_00.c shl1e_00_hit_set, shl1e_00_data; s_pl1e.c"
+   },
+   {
+    "anim": [
+     21,
+     24
+    ],
+    "text": "The Gou Hadouken fireballs use 21/11, 21/12, 21/16 and 21/17, and none of Akuma's other moves sets 21/24.",
+    "code": "shl1e_00.c shl1e_00_hit_set, shl1e_00_data; s_pl1e.c"
+   },
+   {
+    "anim": [
+     25,
+     2
+    ],
+    "text": "A Messatsu Gou Hadou beam part would show 25/2 only if the beam ended while some of its twelve parts were still to come, and the beam always lasts long enough for all of them, so 25/2 is never set.",
+    "code": "shl1e_01.c shl1e_01_char_set; s_pl1e.c gou_hadou_beam"
+   },
+   {
+    "anim": [
+     25,
+     24
+    ],
+    "text": "The Messatsu Gou Hadou beam's step cycles from 7 back to 5, so its pieces stop at 25/23 and 25/24 is never set.",
+    "code": "shl1e_01.c shl1e_01_char_set, shl1e_01_anim_up"
+   },
+   {
+    "anim": [
+     25,
+     25
+    ],
+    "text": "The Messatsu Gou Hadou beam's step cycles from 7 back to 5, so its pieces stop at 25/23 and 25/25 is never set.",
+    "code": "shl1e_01.c shl1e_01_char_set, shl1e_01_anim_up"
+   },
+   {
+    "anim": [
+     25,
+     26
+    ],
+    "text": "The Messatsu Gou Hadou beam's step cycles from 7 back to 5, so its pieces stop at 25/23 and 25/26 is never set.",
+    "code": "shl1e_01.c shl1e_01_char_set, shl1e_01_anim_up"
+   },
+   {
+    "anim": [
+     25,
+     27
+    ],
+    "text": "The Messatsu Gou Hadou beam's step cycles from 7 back to 5, so its pieces stop at 25/23 and 25/27 is never set.",
+    "code": "shl1e_01.c shl1e_01_char_set, shl1e_01_anim_up"
+   },
+   {
+    "anim": [
+     25,
+     28
+    ],
+    "text": "The Messatsu Gou Hadou beam's step cycles from 7 back to 5, so its pieces stop at 25/23 and 25/28 is never set.",
+    "code": "shl1e_01.c shl1e_01_char_set, shl1e_01_anim_up"
+   },
+   {
+    "anim": [
+     21,
+     19
+    ],
+    "text": "Same frames as 21/20, and no code sets either entry.",
+    "code": ""
+   }
+  ],
+  "undetermined": []
+ },
+ "31": {
+  "used": [
+   {
+    "anims": [
+     [
+      19,
+      0
+     ]
+    ],
+    "kind": "win",
+    "text": "A win pose: holding LP or LK as she wins picks it, and with no button held the game can pick it at random.",
+    "code": "s_pl1f.c win_ko (win_tbl)",
+    "item": null,
+    "with": null
+   },
+   {
+    "anims": [
+     [
+      19,
+      1
+     ]
+    ],
+    "kind": "win",
+    "text": "A win pose: holding HP or HK as she wins picks it, and with no button held the game can pick it at random.",
+    "code": "s_pl1f.c win_ko (win_tbl)",
+    "item": null,
+    "with": null
+   },
+   {
+    "anims": [
+     [
+      27,
+      34
+     ]
+    ],
+    "kind": "effect",
+    "text": "Beautiful Memory: the effect shown with the second round of hits on the opponent she has caught.",
+    "code": "pls1f_03.c pls1f_03_t3 (from s_pl1f.c memory_catch)",
+    "item": "Beautiful Memory effect (blocked/hit)",
+    "with": null
+   },
+   {
+    "anims": [
+     [
+      27,
+      35
+     ]
+    ],
+    "kind": "effect",
+    "text": "Beautiful Memory: the effect shown as she leaps away and pulls the caught opponent along.",
+    "code": "pls1f_03.c pls1f_03_t3 (from s_pl1f.c memory_jump)",
+    "item": "Beautiful Memory effect (blocked/hit)",
+    "with": null
+   }
+  ],
+  "unused": [
+   {
+    "anim": [
+     27,
+     14
+    ],
+    "text": "B.B. Hood's effects never ask for 27/14: Beautiful Memory picks only 33 to 36, and her other effects use other numbers.",
+    "code": "pls1f_03.c pls1f_03_t3 (ef_char_no from s_pl1f.c memory_*); pls1f_00.c, pls1f_01b.c, pls1f_02.c"
+   },
+   {
+    "anim": [
+     27,
+     39
+    ],
+    "text": "B.B. Hood's effects never ask for 27/39: Beautiful Memory picks only 33 to 36, and her other effects use other numbers.",
+    "code": "pls1f_03.c pls1f_03_t3 (ef_char_no from s_pl1f.c memory_*); pls1f_00.c, pls1f_01b.c, pls1f_02.c"
+   },
+   {
+    "anim": [
+     27,
+     40
+    ],
+    "text": "B.B. Hood's effects never ask for 27/40: Beautiful Memory picks only 33 to 36, and her other effects use other numbers.",
+    "code": "pls1f_03.c pls1f_03_t3 (ef_char_no from s_pl1f.c memory_*); pls1f_00.c, pls1f_01b.c, pls1f_02.c"
+   },
+   {
+    "anim": [
+     27,
+     45
+    ],
+    "text": "B.B. Hood's effects never ask for 27/45: Beautiful Memory picks only 33 to 36, and her other effects use other numbers.",
+    "code": "pls1f_03.c pls1f_03_t3 (ef_char_no from s_pl1f.c memory_*); pls1f_00.c, pls1f_01b.c, pls1f_02.c"
+   },
+   {
+    "anim": [
+     27,
+     46
+    ],
+    "text": "B.B. Hood's effects never ask for 27/46: Beautiful Memory picks only 33 to 36, and her other effects use other numbers.",
+    "code": "pls1f_03.c pls1f_03_t3 (ef_char_no from s_pl1f.c memory_*); pls1f_00.c, pls1f_01b.c, pls1f_02.c"
+   },
+   {
+    "anim": [
+     27,
+     47
+    ],
+    "text": "B.B. Hood's effects never ask for 27/47: Beautiful Memory picks only 33 to 36, and her other effects use other numbers.",
+    "code": "pls1f_03.c pls1f_03_t3 (ef_char_no from s_pl1f.c memory_*); pls1f_00.c, pls1f_01b.c, pls1f_02.c"
+   },
+   {
+    "anim": [
+     27,
+     48
+    ],
+    "text": "B.B. Hood's effects never ask for 27/48: Beautiful Memory picks only 33 to 36, and her other effects use other numbers.",
+    "code": "pls1f_03.c pls1f_03_t3 (ef_char_no from s_pl1f.c memory_*); pls1f_00.c, pls1f_01b.c, pls1f_02.c"
+   },
+   {
+    "anim": [
+     27,
+     49
+    ],
+    "text": "B.B. Hood's effects never ask for 27/49: Beautiful Memory picks only 33 to 36, and her other effects use other numbers.",
+    "code": "pls1f_03.c pls1f_03_t3 (ef_char_no from s_pl1f.c memory_*); pls1f_00.c, pls1f_01b.c, pls1f_02.c"
+   },
+   {
+    "anim": [
+     27,
+     50
+    ],
+    "text": "B.B. Hood's effects never ask for 27/50: Beautiful Memory picks only 33 to 36, and her other effects use other numbers.",
+    "code": "pls1f_03.c pls1f_03_t3 (ef_char_no from s_pl1f.c memory_*); pls1f_00.c, pls1f_01b.c, pls1f_02.c"
+   },
+   {
+    "anim": [
+     27,
+     51
+    ],
+    "text": "B.B. Hood's effects never ask for 27/51: Beautiful Memory picks only 33 to 36, and her other effects use other numbers.",
+    "code": "pls1f_03.c pls1f_03_t3 (ef_char_no from s_pl1f.c memory_*); pls1f_00.c, pls1f_01b.c, pls1f_02.c"
+   },
+   {
+    "anim": [
+     27,
+     52
+    ],
+    "text": "B.B. Hood's effects never ask for 27/52: Beautiful Memory picks only 33 to 36, and her other effects use other numbers.",
+    "code": "pls1f_03.c pls1f_03_t3 (ef_char_no from s_pl1f.c memory_*); pls1f_00.c, pls1f_01b.c, pls1f_02.c"
+   },
+   {
+    "anim": [
+     27,
+     54
+    ],
+    "text": "B.B. Hood's effects never ask for 27/54: Beautiful Memory picks only 33 to 36, and her other effects use other numbers.",
+    "code": "pls1f_03.c pls1f_03_t3 (ef_char_no from s_pl1f.c memory_*); pls1f_00.c, pls1f_01b.c, pls1f_02.c"
+   },
+   {
+    "anim": [
+     27,
+     55
+    ],
+    "text": "B.B. Hood's effects never ask for 27/55: Beautiful Memory picks only 33 to 36, and her other effects use other numbers.",
+    "code": "pls1f_03.c pls1f_03_t3 (ef_char_no from s_pl1f.c memory_*); pls1f_00.c, pls1f_01b.c, pls1f_02.c"
+   },
+   {
+    "anim": [
+     27,
+     56
+    ],
+    "text": "B.B. Hood's effects never ask for 27/56: Beautiful Memory picks only 33 to 36, and her other effects use other numbers.",
+    "code": "pls1f_03.c pls1f_03_t3 (ef_char_no from s_pl1f.c memory_*); pls1f_00.c, pls1f_01b.c, pls1f_02.c"
+   },
+   {
+    "anim": [
+     27,
+     57
+    ],
+    "text": "B.B. Hood's effects never ask for 27/57: Beautiful Memory picks only 33 to 36, and her other effects use other numbers.",
+    "code": "pls1f_03.c pls1f_03_t3 (ef_char_no from s_pl1f.c memory_*); pls1f_00.c, pls1f_01b.c, pls1f_02.c"
+   },
+   {
+    "anim": [
+     27,
+     58
+    ],
+    "text": "B.B. Hood's effects never ask for 27/58: Beautiful Memory picks only 33 to 36, and her other effects use other numbers.",
+    "code": "pls1f_03.c pls1f_03_t3 (ef_char_no from s_pl1f.c memory_*); pls1f_00.c, pls1f_01b.c, pls1f_02.c"
+   },
+   {
+    "anim": [
+     27,
+     62
+    ],
+    "text": "B.B. Hood's effects never ask for 27/62: Beautiful Memory picks only 33 to 36, and her other effects use other numbers.",
+    "code": "pls1f_03.c pls1f_03_t3 (ef_char_no from s_pl1f.c memory_*); pls1f_00.c, pls1f_01b.c, pls1f_02.c"
+   },
+   {
+    "anim": [
+     27,
+     63
+    ],
+    "text": "B.B. Hood's effects never ask for 27/63: Beautiful Memory picks only 33 to 36, and her other effects use other numbers.",
+    "code": "pls1f_03.c pls1f_03_t3 (ef_char_no from s_pl1f.c memory_*); pls1f_00.c, pls1f_01b.c, pls1f_02.c"
+   }
+  ],
+  "undetermined": []
+ },
+ "32": {
+  "used": [
+   {
+    "anims": [
+     [
+      23,
+      59
+     ],
+     [
+      23,
+      60
+     ]
+    ],
+    "kind": "effect",
+    "text": "The last two of the 20 pieces that trail the Super Sand Splash wave.",
+    "code": "shl20_00.c shl20_00_ssand_part_init (from s_pl20.c sp_ssand)",
+    "item": "Super Sand Splash type 0",
+    "with": null
+   }
+  ],
+  "unused": [
+   {
+    "anim": [
+     23,
+     63
+    ],
+    "text": "The win pose effect uses only 23/62 and 23/66 and the Super Sand Splash pieces stop at 23/60, so 23/63 is never set.",
+    "code": "pls20_00.c pls20_00_win_init (from s_pl20.c win_ko_move_e); shl20_00.c shl20_00_ssand_part_init"
+   }
+  ],
+  "undetermined": [
+   {
+    "anim": [
+     27,
+     4
+    ],
+    "text": "Only a third strength of Cat Spike shows 27/4, and players get two; whether a computer opponent's script picks the third is not in the decompiled code.",
+    "code": "pls20_00.c pls20_00_spike_move (from s_pl20.c spike_init, 21/20)"
+   },
+   {
+    "anim": [
+     27,
+     5
+    ],
+    "text": "Only a third strength of Cat Spike shows 27/5, and players get two; whether a computer opponent's script picks the third is not in the decompiled code.",
+    "code": "pls20_00.c pls20_00_spike_move (from s_pl20.c spike_init, 21/20)"
+   },
+   {
+    "anim": [
+     27,
+     6
+    ],
+    "text": "Only a third strength of Cat Spike shows 27/6, and players get two; whether a computer opponent's script picks the third is not in the decompiled code.",
+    "code": "pls20_00.c pls20_00_spike_move (from s_pl20.c spike_init, 21/20)"
+   }
+  ]
+ },
+ "34": {
+  "used": [
+   {
+    "anims": [
+     [
+      19,
+      1
+     ]
+    ],
+    "kind": "win",
+    "text": "A win pose: holding HP as she wins the match picks it, and with no button held the game can pick it at random.",
+    "code": "s_pl22.c pl22_win (win_rnd_tbl)",
+    "item": null,
+    "with": null
+   },
+   {
+    "anims": [
+     [
+      19,
+      2
+     ]
+    ],
+    "kind": "win",
+    "text": "A win pose: holding LP and HP together as she wins the match picks it, and with no button held the game can pick it at random.",
+    "code": "s_pl22.c pl22_win (win_rnd_tbl)",
+    "item": null,
+    "with": null
+   }
+  ],
+  "unused": [],
+  "undetermined": []
+ },
+ "35": {
+  "used": [],
+  "unused": [
+   {
+    "anim": [
+     21,
+     1
+    ],
+    "text": "Same frames as 21/2, and no code sets either entry.",
+    "code": ""
+   }
+  ],
+  "undetermined": []
+ },
+ "38": {
+  "used": [],
+  "unused": [
+   {
+    "anim": [
+     21,
+     27
+    ],
+    "text": "Same frames as 21/30, and no code sets either entry.",
+    "code": ""
+   }
+  ],
+  "undetermined": []
+ },
+ "39": {
+  "used": [
+   {
+    "anims": [
+     [
+      23,
+      1
+     ],
+     [
+      23,
+      2
+     ],
+     [
+      23,
+      3
+     ],
+     [
+      23,
+      4
+     ],
+     [
+      23,
+      5
+     ]
+    ],
+    "kind": "effect",
+    "text": "The flaming fist drawn over Ken in the Shouryuuken; the frame he is in picks the piece. It also shows in the air Shouryuuken, Shouryuu Reppa and Shinryuuken.",
+    "code": "pls27_00.c pls27_00_follow (frame code of s_pl27.c sp_shouryuu, sp_jshouryuu, sp_reppa, sp_shinryuu)",
+    "item": "Shouryuuken (L)",
+    "with": null
+   },
+   {
+    "anims": [
+     [
+      23,
+      11
+     ],
+     [
+      23,
+      18
+     ],
+     [
+      23,
+      19
+     ],
+     [
+      23,
+      20
+     ],
+     [
+      23,
+      21
+     ],
+     [
+      23,
+      22
+     ]
+    ],
+    "kind": "effect",
+    "text": "The fire that wraps Ken as he rises in the Shinryuuken; the frame he is in picks the piece.",
+    "code": "pls27_00.c pls27_00_follow (frame code of s_pl27.c sp_shinryuu)",
+    "item": "Shinryuuken",
+    "with": null
+   }
+  ],
+  "unused": [
+   {
+    "anim": [
+     21,
+     9
+    ],
+    "text": "No move of Ken's picks 21/9: his specials and Hadouken shots use other entries.",
+    "code": "s_pl27.c (Char_Special setters); shl27_00.c shl27_00_shot_set (shl27_00_tbl)"
+   },
+   {
+    "anim": [
+     21,
+     19
+    ],
+    "text": "No move of Ken's picks 21/19: his specials and Hadouken shots use other entries.",
+    "code": "s_pl27.c (Char_Special setters); shl27_00.c shl27_00_shot_set (shl27_00_tbl)"
+   },
+   {
+    "anim": [
+     21,
+     20
+    ],
+    "text": "No move of Ken's picks 21/20: his specials and Hadouken shots use other entries.",
+    "code": "s_pl27.c (Char_Special setters); shl27_00.c shl27_00_shot_set (shl27_00_tbl)"
+   },
+   {
+    "anim": [
+     21,
+     26
+    ],
+    "text": "No move of Ken's picks 21/26: his specials and Hadouken shots use other entries.",
+    "code": "s_pl27.c (Char_Special setters); shl27_00.c shl27_00_shot_set (shl27_00_tbl)"
+   },
+   {
+    "anim": [
+     23,
+     8
+    ],
+    "text": "Ken's flaming fist only shows the pieces his frames ask for (1 to 5, 11, 18 to 22, 31, 32), and his other effects use 0, 23 to 25 and 36, so 23/8 is never set.",
+    "code": "pls27_00.c pls27_00_follow; pls27_01.c; pls27_02.c"
+   },
+   {
+    "anim": [
+     23,
+     9
+    ],
+    "text": "Ken's flaming fist only shows the pieces his frames ask for (1 to 5, 11, 18 to 22, 31, 32), and his other effects use 0, 23 to 25 and 36, so 23/9 is never set.",
+    "code": "pls27_00.c pls27_00_follow; pls27_01.c; pls27_02.c"
+   },
+   {
+    "anim": [
+     23,
+     10
+    ],
+    "text": "Ken's flaming fist only shows the pieces his frames ask for (1 to 5, 11, 18 to 22, 31, 32), and his other effects use 0, 23 to 25 and 36, so 23/10 is never set.",
+    "code": "pls27_00.c pls27_00_follow; pls27_01.c; pls27_02.c"
+   },
+   {
+    "anim": [
+     23,
+     12
+    ],
+    "text": "Ken's flaming fist only shows the pieces his frames ask for (1 to 5, 11, 18 to 22, 31, 32), and his other effects use 0, 23 to 25 and 36, so 23/12 is never set.",
+    "code": "pls27_00.c pls27_00_follow; pls27_01.c; pls27_02.c"
+   },
+   {
+    "anim": [
+     23,
+     13
+    ],
+    "text": "Ken's flaming fist only shows the pieces his frames ask for (1 to 5, 11, 18 to 22, 31, 32), and his other effects use 0, 23 to 25 and 36, so 23/13 is never set.",
+    "code": "pls27_00.c pls27_00_follow; pls27_01.c; pls27_02.c"
+   },
+   {
+    "anim": [
+     23,
+     14
+    ],
+    "text": "Ken's flaming fist only shows the pieces his frames ask for (1 to 5, 11, 18 to 22, 31, 32), and his other effects use 0, 23 to 25 and 36, so 23/14 is never set.",
+    "code": "pls27_00.c pls27_00_follow; pls27_01.c; pls27_02.c"
+   },
+   {
+    "anim": [
+     23,
+     15
+    ],
+    "text": "Ken's flaming fist only shows the pieces his frames ask for (1 to 5, 11, 18 to 22, 31, 32), and his other effects use 0, 23 to 25 and 36, so 23/15 is never set.",
+    "code": "pls27_00.c pls27_00_follow; pls27_01.c; pls27_02.c"
+   },
+   {
+    "anim": [
+     23,
+     16
+    ],
+    "text": "Ken's flaming fist only shows the pieces his frames ask for (1 to 5, 11, 18 to 22, 31, 32), and his other effects use 0, 23 to 25 and 36, so 23/16 is never set.",
+    "code": "pls27_00.c pls27_00_follow; pls27_01.c; pls27_02.c"
+   },
+   {
+    "anim": [
+     23,
+     17
+    ],
+    "text": "Ken's flaming fist only shows the pieces his frames ask for (1 to 5, 11, 18 to 22, 31, 32), and his other effects use 0, 23 to 25 and 36, so 23/17 is never set.",
+    "code": "pls27_00.c pls27_00_follow; pls27_01.c; pls27_02.c"
+   },
+   {
+    "anim": [
+     23,
+     26
+    ],
+    "text": "Ken's flaming fist only shows the pieces his frames ask for (1 to 5, 11, 18 to 22, 31, 32), and his other effects use 0, 23 to 25 and 36, so 23/26 is never set.",
+    "code": "pls27_00.c pls27_00_follow; pls27_01.c; pls27_02.c"
+   },
+   {
+    "anim": [
+     23,
+     27
+    ],
+    "text": "Ken's flaming fist only shows the pieces his frames ask for (1 to 5, 11, 18 to 22, 31, 32), and his other effects use 0, 23 to 25 and 36, so 23/27 is never set.",
+    "code": "pls27_00.c pls27_00_follow; pls27_01.c; pls27_02.c"
+   },
+   {
+    "anim": [
+     23,
+     6
+    ],
+    "text": "Same frames as 23/34, and no code sets either entry.",
+    "code": ""
+   },
+   {
+    "anim": [
+     23,
+     7
+    ],
+    "text": "Same frames as 23/35, and no code sets either entry.",
+    "code": ""
+   }
+  ],
+  "undetermined": []
+ },
+ "41": {
+  "used": [],
+  "unused": [
+   {
+    "anim": [
+     23,
+     5
+    ],
+    "text": "Same frames as 23/9, and no code sets either entry.",
+    "code": ""
+   }
+  ],
+  "undetermined": []
+ },
+ "42": {
+  "used": [
+   {
+    "anims": [
+     [
+      21,
+      5
+     ],
+     [
+      21,
+      6
+     ],
+     [
+      21,
+      7
+     ],
+     [
+      21,
+      9
+     ],
+     [
+      21,
+      10
+     ],
+     [
+      21,
+      12
+     ],
+     [
+      21,
+      28
+     ],
+     [
+      21,
+      30
+     ],
+     [
+      21,
+      32
+     ],
+     [
+      21,
+      33
+     ],
+     [
+      21,
+      35
+     ]
+    ],
+    "kind": "effect",
+    "text": "Lightning Storm bolts: each of the eight bolts round her picks one of four shapes at random.",
+    "code": "shl2a_02.c shl2a_02_init (shl2a_02_jump_tbl, from s_pl2a.c sp_lstorm)",
+    "item": "Lightning Storm bolts",
+    "with": null
+   },
+   {
+    "anims": [
+     [
+      22,
+      1
+     ],
+     [
+      22,
+      2
+     ],
+     [
+      22,
+      3
+     ],
+     [
+      22,
+      4
+     ],
+     [
+      22,
+      5
+     ],
+     [
+      22,
+      6
+     ],
+     [
+      22,
+      8
+     ]
+    ],
+    "kind": "move",
+    "text": "Lightning Attack: the dash in one of the eight directions the stick picks (straight down only when she is high enough).",
+    "code": "s_pl2a.c lattack_start (lattack_dir)",
+    "item": "Lightning Attack (hit/miss)",
+    "with": null
+   },
+   {
+    "anims": [
+     [
+      27,
+      26
+     ]
+    ],
+    "kind": "system",
+    "text": "The back of Storm's cape, drawn with her body while standing; her frame picks it.",
+    "code": "pls2a_03.c pls2a_03_move type 0 (pls2a_03_tbl0)",
+    "item": "Stand",
+    "with": null
+   },
+   {
+    "anims": [
+     [
+      27,
+      27
+     ]
+    ],
+    "kind": "system",
+    "text": "The back of Storm's cape, drawn with her body while walking forward; her frame picks it.",
+    "code": "pls2a_03.c pls2a_03_move type 0 (pls2a_03_tbl0)",
+    "item": "Walk forward",
+    "with": null
+   },
+   {
+    "anims": [
+     [
+      27,
+      28
+     ]
+    ],
+    "kind": "system",
+    "text": "The back of Storm's cape, drawn with her body while walking back; her frame picks it.",
+    "code": "pls2a_03.c pls2a_03_move type 0 (pls2a_03_tbl0)",
+    "item": "Walk back",
+    "with": null
+   },
+   {
+    "anims": [
+     [
+      27,
+      29
+     ]
+    ],
+    "kind": "system",
+    "text": "The back of Storm's cape, drawn with her body while dashing forward; her frame picks it.",
+    "code": "pls2a_03.c pls2a_03_move type 0 (pls2a_03_tbl0)",
+    "item": "Dash forward",
+    "with": null
+   },
+   {
+    "anims": [
+     [
+      27,
+      30
+     ]
+    ],
+    "kind": "system",
+    "text": "The back of Storm's cape, drawn with her body while dashing back; her frame picks it.",
+    "code": "pls2a_03.c pls2a_03_move type 0 (pls2a_03_tbl0)",
+    "item": "Dash back",
+    "with": null
+   },
+   {
+    "anims": [
+     [
+      27,
+      31
+     ]
+    ],
+    "kind": "system",
+    "text": "The back of Storm's cape, drawn with her body while guarding in the air; her frame picks it.",
+    "code": "pls2a_03.c pls2a_03_move type 0 (pls2a_03_tbl0)",
+    "item": "Air guard",
+    "with": null
+   },
+   {
+    "anims": [
+     [
+      27,
+      32
+     ]
+    ],
+    "kind": "system",
+    "text": "The back of Storm's cape, drawn with her body while her standing HP, her throw and her snapback; her frame picks it.",
+    "code": "pls2a_03.c pls2a_03_move type 0 (pls2a_03_tbl0)",
+    "item": "Standing HP",
+    "with": null
+   },
+   {
+    "anims": [
+     [
+      27,
+      33
+     ]
+    ],
+    "kind": "system",
+    "text": "The back of Storm's cape, drawn with her body while her crouching HK; her frame picks it.",
+    "code": "pls2a_03.c pls2a_03_move type 0 (pls2a_03_tbl0)",
+    "item": "Crouching HK",
+    "with": null
+   },
+   {
+    "anims": [
+     [
+      27,
+      34
+     ]
+    ],
+    "kind": "system",
+    "text": "The back of Storm's cape, drawn with her body while her jumping LP; her frame picks it.",
+    "code": "pls2a_03.c pls2a_03_move type 0 (pls2a_03_tbl0)",
+    "item": "Jumping LP",
+    "with": null
+   },
+   {
+    "anims": [
+     [
+      27,
+      35
+     ]
+    ],
+    "kind": "system",
+    "text": "The back of Storm's cape, drawn with her body while her jumping LK; her frame picks it.",
+    "code": "pls2a_03.c pls2a_03_move type 0 (pls2a_03_tbl0)",
+    "item": "Jumping LK",
+    "with": null
+   },
+   {
+    "anims": [
+     [
+      27,
+      36
+     ]
+    ],
+    "kind": "system",
+    "text": "The back of Storm's cape, drawn with her body while her throw; her frame picks it.",
+    "code": "pls2a_03.c pls2a_03_move type 0 (pls2a_03_tbl0)",
+    "item": "Throw",
+    "with": null
+   },
+   {
+    "anims": [
+     [
+      27,
+      37
+     ]
+    ],
+    "kind": "system",
+    "text": "The back of Storm's cape, drawn with her body while the Lightning Storm; her frame picks it.",
+    "code": "pls2a_03.c pls2a_03_move type 0 (pls2a_03_tbl0)",
+    "item": "Lightning Storm",
+    "with": null
+   },
+   {
+    "anims": [
+     [
+      27,
+      38
+     ]
+    ],
+    "kind": "system",
+    "text": "The back of Storm's cape, drawn with her body while the Double Typhoon; her frame picks it.",
+    "code": "pls2a_03.c pls2a_03_move type 0 (pls2a_03_tbl0)",
+    "item": "Double Typhoon",
+    "with": null
+   },
+   {
+    "anims": [
+     [
+      27,
+      39
+     ]
+    ],
+    "kind": "system",
+    "text": "The front ends of Storm's cape, drawn with her body while standing; her frame picks it.",
+    "code": "pls2a_03.c pls2a_03_move type 1 (pls2a_03_tbl1)",
+    "item": "Stand",
+    "with": null
+   },
+   {
+    "anims": [
+     [
+      27,
+      40
+     ]
+    ],
+    "kind": "system",
+    "text": "The front ends of Storm's cape, drawn with her body while walking forward; her frame picks it.",
+    "code": "pls2a_03.c pls2a_03_move type 1 (pls2a_03_tbl1)",
+    "item": "Walk forward",
+    "with": null
+   },
+   {
+    "anims": [
+     [
+      27,
+      41
+     ]
+    ],
+    "kind": "system",
+    "text": "The front ends of Storm's cape, drawn with her body while walking back; her frame picks it.",
+    "code": "pls2a_03.c pls2a_03_move type 1 (pls2a_03_tbl1)",
+    "item": "Walk back",
+    "with": null
+   },
+   {
+    "anims": [
+     [
+      27,
+      42
+     ]
+    ],
+    "kind": "system",
+    "text": "The front ends of Storm's cape, drawn with her body while dashing forward; her frame picks it.",
+    "code": "pls2a_03.c pls2a_03_move type 1 (pls2a_03_tbl1)",
+    "item": "Dash forward",
+    "with": null
+   },
+   {
+    "anims": [
+     [
+      27,
+      43
+     ]
+    ],
+    "kind": "system",
+    "text": "The front ends of Storm's cape, drawn with her body while dashing back; her frame picks it.",
+    "code": "pls2a_03.c pls2a_03_move type 1 (pls2a_03_tbl1)",
+    "item": "Dash back",
+    "with": null
+   },
+   {
+    "anims": [
+     [
+      27,
+      44
+     ]
+    ],
+    "kind": "system",
+    "text": "The front ends of Storm's cape, drawn with her body while guarding in the air; her frame picks it.",
+    "code": "pls2a_03.c pls2a_03_move type 1 (pls2a_03_tbl1)",
+    "item": "Air guard",
+    "with": null
+   }
+  ],
+  "unused": [
+   {
+    "anim": [
+     21,
+     3
+    ],
+    "text": "Typhoon picks its entry by attack strength, and a player's strength never reaches 3, so 21/3 is never set.",
+    "code": "s_pl2a.c sp_typhoon (21/atck_level)"
+   },
+   {
+    "anim": [
+     21,
+     13
+    ],
+    "text": "The Lightning Storm bolts only use 21/5 to 21/12 and 21/28 to 21/35, and none of Storm's moves picks 21/13.",
+    "code": "shl2a_02.c shl2a_02_jump_tbl; s_pl2a.c (Char_Special setters)"
+   },
+   {
+    "anim": [
+     21,
+     14
+    ],
+    "text": "The Lightning Storm bolts only use 21/5 to 21/12 and 21/28 to 21/35, and none of Storm's moves picks 21/14.",
+    "code": "shl2a_02.c shl2a_02_jump_tbl; s_pl2a.c (Char_Special setters)"
+   },
+   {
+    "anim": [
+     21,
+     15
+    ],
+    "text": "The Lightning Storm bolts only use 21/5 to 21/12 and 21/28 to 21/35, and none of Storm's moves picks 21/15.",
+    "code": "shl2a_02.c shl2a_02_jump_tbl; s_pl2a.c (Char_Special setters)"
+   },
+   {
+    "anim": [
+     21,
+     16
+    ],
+    "text": "The Lightning Storm bolts only use 21/5 to 21/12 and 21/28 to 21/35, and none of Storm's moves picks 21/16.",
+    "code": "shl2a_02.c shl2a_02_jump_tbl; s_pl2a.c (Char_Special setters)"
+   },
+   {
+    "anim": [
+     21,
+     17
+    ],
+    "text": "The Lightning Storm bolts only use 21/5 to 21/12 and 21/28 to 21/35, and none of Storm's moves picks 21/17.",
+    "code": "shl2a_02.c shl2a_02_jump_tbl; s_pl2a.c (Char_Special setters)"
+   },
+   {
+    "anim": [
+     21,
+     18
+    ],
+    "text": "The Lightning Storm bolts only use 21/5 to 21/12 and 21/28 to 21/35, and none of Storm's moves picks 21/18.",
+    "code": "shl2a_02.c shl2a_02_jump_tbl; s_pl2a.c (Char_Special setters)"
+   },
+   {
+    "anim": [
+     21,
+     19
+    ],
+    "text": "The Lightning Storm bolts only use 21/5 to 21/12 and 21/28 to 21/35, and none of Storm's moves picks 21/19.",
+    "code": "shl2a_02.c shl2a_02_jump_tbl; s_pl2a.c (Char_Special setters)"
+   },
+   {
+    "anim": [
+     21,
+     22
+    ],
+    "text": "The Lightning Storm bolts only use 21/5 to 21/12 and 21/28 to 21/35, and none of Storm's moves picks 21/22.",
+    "code": "shl2a_02.c shl2a_02_jump_tbl; s_pl2a.c (Char_Special setters)"
+   },
+   {
+    "anim": [
+     22,
+     9
+    ],
+    "text": "Lightning Attack's eight directions use 22/1 to 22/8, and her other hyper entries are 0, 10 and 11, so 22/9 is never set.",
+    "code": "s_pl2a.c lattack_start, lattack_init"
+   },
+   {
+    "anim": [
+     27,
+     45
+    ],
+    "text": "Her cape layers stop at 27/44 and the throw after-image uses only 27/46 and 27/47, so 27/45 is never set.",
+    "code": "pls2a_03.c; pls2a_00.c pls2a_00_init (from s_pl2a.c pl2a_catch_set, pl2a_catch)"
+   }
+  ],
+  "undetermined": []
+ },
+ "44": {
+  "used": [
+   {
+    "anims": [
+     [
+      27,
+      0
+     ]
+    ],
+    "kind": "system",
+    "text": "Magneto's cape, drawn behind him while he stands and in most of his moves; his frame picks it.",
+    "code": "pls2c_00.c pls2c_00_move (27/(frame code - 1))",
+    "item": "Stand",
+    "with": null
+   },
+   {
+    "anims": [
+     [
+      27,
+      1
+     ]
+    ],
+    "kind": "system",
+    "text": "Magneto's cape as it shows during the Magnetic Forcefield.",
+    "code": "pls2c_00.c pls2c_00_move (frame code of s_pl2c.c sp_field)",
+    "item": "Magnetic Forcefield",
+    "with": null
+   },
+   {
+    "anims": [
+     [
+      27,
+      6
+     ],
+     [
+      27,
+      8
+     ],
+     [
+      27,
+      9
+     ]
+    ],
+    "kind": "effect",
+    "text": "His first throw: the pieces that fall off the opponent he holds, one kind picked by the timer each frame.",
+    "code": "pls2c_02.c pls2c_02_piece (from pls2c_02_copy, s_pl2c.c catch)",
+    "item": "Throw what",
+    "with": null
+   },
+   {
+    "anims": [
+     [
+      27,
+      11
+     ],
+     [
+      27,
+      12
+     ],
+     [
+      27,
+      13
+     ]
+    ],
+    "kind": "effect",
+    "text": "His first throw: the small chips the falling pieces throw off, one kind picked at random.",
+    "code": "pls2c_02.c pls2c_02_chip",
+    "item": "Throw what",
+    "with": null
+   }
+  ],
+  "unused": [],
+  "undetermined": []
+ },
+ "45": {
+  "used": [],
+  "unused": [
+   {
+    "anim": [
+     22,
+     5
+    ],
+    "text": "Same frames as 22/6, and no code sets either entry.",
+    "code": ""
+   }
+  ],
+  "undetermined": []
+ },
+ "46": {
+  "used": [],
+  "unused": [
+   {
+    "anim": [
+     23,
+     19
+    ],
+    "text": "This entry belongs to a copy of Iron Man's Proton Cannon pieces in War Machine's code, which nothing ever creates, so 23/19 is never set.",
+    "code": "shl2e_04.c (never set); shl2e_05.c, pls2e_00.c"
+   },
+   {
+    "anim": [
+     23,
+     20
+    ],
+    "text": "This entry belongs to a copy of Iron Man's Proton Cannon pieces in War Machine's code, which nothing ever creates, so 23/20 is never set.",
+    "code": "shl2e_04.c (never set); shl2e_05.c, pls2e_00.c"
+   },
+   {
+    "anim": [
+     23,
+     21
+    ],
+    "text": "This entry belongs to a copy of Iron Man's Proton Cannon pieces in War Machine's code, which nothing ever creates, so 23/21 is never set.",
+    "code": "shl2e_04.c (never set); shl2e_05.c, pls2e_00.c"
+   },
+   {
+    "anim": [
+     23,
+     22
+    ],
+    "text": "This entry belongs to a copy of Iron Man's Proton Cannon pieces in War Machine's code, which nothing ever creates, so 23/22 is never set.",
+    "code": "shl2e_04.c (never set); shl2e_05.c, pls2e_00.c"
+   },
+   {
+    "anim": [
+     23,
+     23
+    ],
+    "text": "This entry belongs to a copy of Iron Man's Proton Cannon pieces in War Machine's code, which nothing ever creates, so 23/23 is never set.",
+    "code": "shl2e_04.c (never set); shl2e_05.c, pls2e_00.c"
+   },
+   {
+    "anim": [
+     23,
+     24
+    ],
+    "text": "This entry belongs to a copy of Iron Man's Proton Cannon pieces in War Machine's code, which nothing ever creates, so 23/24 is never set.",
+    "code": "shl2e_04.c (never set); shl2e_05.c, pls2e_00.c"
+   },
+   {
+    "anim": [
+     23,
+     25
+    ],
+    "text": "This entry belongs to a copy of Iron Man's Proton Cannon pieces in War Machine's code, which nothing ever creates, so 23/25 is never set.",
+    "code": "shl2e_04.c (never set); shl2e_05.c, pls2e_00.c"
+   },
+   {
+    "anim": [
+     23,
+     26
+    ],
+    "text": "This entry belongs to a copy of Iron Man's Proton Cannon pieces in War Machine's code, which nothing ever creates, so 23/26 is never set.",
+    "code": "shl2e_04.c (never set); shl2e_05.c, pls2e_00.c"
+   },
+   {
+    "anim": [
+     23,
+     27
+    ],
+    "text": "This entry belongs to a copy of Iron Man's Proton Cannon pieces in War Machine's code, which nothing ever creates, so 23/27 is never set.",
+    "code": "shl2e_04.c (never set); shl2e_05.c, pls2e_00.c"
+   },
+   {
+    "anim": [
+     23,
+     28
+    ],
+    "text": "This entry belongs to a copy of Iron Man's Proton Cannon pieces in War Machine's code, which nothing ever creates, so 23/28 is never set.",
+    "code": "shl2e_04.c (never set); shl2e_05.c, pls2e_00.c"
+   },
+   {
+    "anim": [
+     23,
+     29
+    ],
+    "text": "This entry belongs to a copy of Iron Man's Proton Cannon pieces in War Machine's code, which nothing ever creates, so 23/29 is never set.",
+    "code": "shl2e_04.c (never set); shl2e_05.c, pls2e_00.c"
+   },
+   {
+    "anim": [
+     23,
+     14
+    ],
+    "text": "None of War Machine's effects picks 23/14: the War Destroyer bombs use 32 to 35, their bursts 38 to 48, and his own effect 7, 15 to 18, 36, 37 and 49.",
+    "code": "shl2e_05.c shl2e_05_destroyer_init (from s_pl2e.c destroyer_fire); pls2e_00.c"
+   },
+   {
+    "anim": [
+     23,
+     42
+    ],
+    "text": "None of War Machine's effects picks 23/42: the War Destroyer bombs use 32 to 35, their bursts 38 to 48, and his own effect 7, 15 to 18, 36, 37 and 49.",
+    "code": "shl2e_05.c shl2e_05_destroyer_init (from s_pl2e.c destroyer_fire); pls2e_00.c"
+   },
+   {
+    "anim": [
+     23,
+     44
+    ],
+    "text": "None of War Machine's effects picks 23/44: the War Destroyer bombs use 32 to 35, their bursts 38 to 48, and his own effect 7, 15 to 18, 36, 37 and 49.",
+    "code": "shl2e_05.c shl2e_05_destroyer_init (from s_pl2e.c destroyer_fire); pls2e_00.c"
+   },
+   {
+    "anim": [
+     23,
+     50
+    ],
+    "text": "None of War Machine's effects picks 23/50: the War Destroyer bombs use 32 to 35, their bursts 38 to 48, and his own effect 7, 15 to 18, 36, 37 and 49.",
+    "code": "shl2e_05.c shl2e_05_destroyer_init (from s_pl2e.c destroyer_fire); pls2e_00.c"
+   },
+   {
+    "anim": [
+     23,
+     51
+    ],
+    "text": "None of War Machine's effects picks 23/51: the War Destroyer bombs use 32 to 35, their bursts 38 to 48, and his own effect 7, 15 to 18, 36, 37 and 49.",
+    "code": "shl2e_05.c shl2e_05_destroyer_init (from s_pl2e.c destroyer_fire); pls2e_00.c"
+   },
+   {
+    "anim": [
+     23,
+     52
+    ],
+    "text": "None of War Machine's effects picks 23/52: the War Destroyer bombs use 32 to 35, their bursts 38 to 48, and his own effect 7, 15 to 18, 36, 37 and 49.",
+    "code": "shl2e_05.c shl2e_05_destroyer_init (from s_pl2e.c destroyer_fire); pls2e_00.c"
+   }
+  ],
+  "undetermined": []
+ },
+ "47": {
+  "used": [
+   {
+    "anims": [
+     [
+      21,
+      46
+     ],
+     [
+      21,
+      50
+     ]
+    ],
+    "kind": "move",
+    "text": "The light Hyakuretsutou's finish when the mashing stops, with the ice (21/46) or fire (21/50) element from Touki.",
+    "code": "s_pl2f.c rapid_move (char_no + 1 after rapid_init's rapid_char_tbl)",
+    "item": "Hyakuretsutou (L)",
+    "with": null
+   },
+   {
+    "anims": [
+     [
+      21,
+      48
+     ],
+     [
+      21,
+      52
+     ]
+    ],
+    "kind": "move",
+    "text": "The heavy Hyakuretsutou's finish when the mashing stops, with the ice (21/48) or fire (21/52) element from Touki.",
+    "code": "s_pl2f.c rapid_move (char_no + 1 after rapid_init's rapid_char_tbl)",
+    "item": "Hyakuretsutou (H)",
+    "with": null
+   },
+   {
+    "anims": [
+     [
+      21,
+      57
+     ],
+     [
+      21,
+      58
+     ],
+     [
+      21,
+      59
+     ]
+    ],
+    "kind": "move",
+    "text": "Shuriken on the ground with the lightning (21/57), ice (21/58) or fire (21/59) element from Touki.",
+    "code": "s_pl2f.c sp_shuriken (elem + 56, elem from elem_k_set)",
+    "item": "Shuriken",
+    "with": null
+   },
+   {
+    "anims": [
+     [
+      21,
+      61
+     ],
+     [
+      21,
+      62
+     ],
+     [
+      21,
+      63
+     ]
+    ],
+    "kind": "move",
+    "text": "Shuriken in the air with the lightning (21/61), ice (21/62) or fire (21/63) element from Touki.",
+    "code": "s_pl2f.c sp_jshuriken (elem + 60)",
+    "item": "Shuriken (air)",
+    "with": null
+   }
+  ],
+  "unused": [
+   {
+    "anim": [
+     21,
+     10
+    ],
+    "text": "None of Silver Samurai's moves or effects picks 21/10: the shuriken, Hyakuretsutou and Raimeiken entries all lie elsewhere.",
+    "code": "s_pl2f.c (Char_Special setters); shl2f_00.c, shl2f_01.c, shl2f_02.c, pls2f_00.c"
+   },
+   {
+    "anim": [
+     21,
+     12
+    ],
+    "text": "None of Silver Samurai's moves or effects picks 21/12: the shuriken, Hyakuretsutou and Raimeiken entries all lie elsewhere.",
+    "code": "s_pl2f.c (Char_Special setters); shl2f_00.c, shl2f_01.c, shl2f_02.c, pls2f_00.c"
+   },
+   {
+    "anim": [
+     21,
+     18
+    ],
+    "text": "None of Silver Samurai's moves or effects picks 21/18: the shuriken, Hyakuretsutou and Raimeiken entries all lie elsewhere.",
+    "code": "s_pl2f.c (Char_Special setters); shl2f_00.c, shl2f_01.c, shl2f_02.c, pls2f_00.c"
+   }
+  ],
+  "undetermined": []
+ },
+ "48": {
+  "used": [
+   {
+    "anims": [
+     [
+      20,
+      4
+     ],
+     [
+      20,
+      5
+     ],
+     [
+      20,
+      6
+     ],
+     [
+      20,
+      7
+     ],
+     [
+      20,
+      8
+     ],
+     [
+      20,
+      9
+     ],
+     [
+      20,
+      10
+     ],
+     [
+      20,
+      11
+     ],
+     [
+      20,
+      12
+     ],
+     [
+      20,
+      13
+     ],
+     [
+      20,
+      14
+     ],
+     [
+      20,
+      15
+     ]
+    ],
+    "kind": "effect",
+    "text": "The Carbonadium Coil wound round the opponent it has caught: one of three angles for each of four body sizes, following the coil as it swings.",
+    "code": "shl30_01.c shl30_01_catch_pos (tbl_e no + tbl_d[tbl_c[opponent]])",
+    "item": "Carbonadium Coil (L)",
+    "with": null
+   }
+  ],
+  "unused": [
+   {
+    "anim": [
+     20,
+     16
+    ],
+    "text": "The wound coil's entries stop at 20/15 (largest body size, last angle), and Omega Red's other moves use 20/0 to 20/3 and 20/17, so 20/16 is never set.",
+    "code": "shl30_01.c shl30_01_catch_pos; s_pl30.c"
+   }
+  ],
+  "undetermined": []
+ },
+ "51": {
+  "used": [],
+  "unused": [
+   {
+    "anim": [
+     23,
+     30
+    ],
+    "text": "The Proton Cannon's parts count only from 23/15 to 23/22, so 23/30 is never set.",
+    "code": "shl33_04.c shl33_04_part_init (sub_type + 15, sub_type 0 to 7)"
+   },
+   {
+    "anim": [
+     23,
+     32
+    ],
+    "text": "The Proton Cannon's parts count only from 23/15 to 23/22, so 23/32 is never set.",
+    "code": "shl33_04.c shl33_04_part_init (sub_type + 15, sub_type 0 to 7)"
+   }
+  ],
+  "undetermined": []
+ },
+ "52": {
+  "used": [],
+  "unused": [
+   {
+    "anim": [
+     21,
+     28
+    ],
+    "text": "The Rocket Punch's links show only 21/4, 21/8 or 21/12, so 21/28 is never set.",
+    "code": "shl34_00.c shl34_00_link_init, trail_move"
+   }
+  ],
+  "undetermined": []
+ },
+ "53": {
+  "used": [
+   {
+    "anims": [
+     [
+      25,
+      7
+     ],
+     [
+      25,
+      8
+     ],
+     [
+      25,
+      9
+     ]
+    ],
+    "kind": "effect",
+    "text": "Standing HK: the fiends that hold beside the opponent; which of the three shows depends on the opponent and the fiend's place.",
+    "code": "shl35_04.c shl35_04_hk_hold (shl35_04_place_tbl, from s_pl35.c stand_kick_move)",
+    "item": "Standing HK bats and fiends",
+    "with": null
+   }
+  ],
+  "unused": [
+   {
+    "anim": [
+     18,
+     63
+    ],
+    "text": "His entrance counts only from 18/0 to 18/11, so 18/63 is never set.",
+    "code": "s_pl35.c appear_move (timer0 capped at 11)"
+   },
+   {
+    "anim": [
+     25,
+     11
+    ],
+    "text": "None of Blackheart's bats and fiends picks 25/11: his attacks use 0 to 10, 13, 17 and 19 to 27.",
+    "code": "shl35_04.c (place_tbl and other group-25 setters)"
+   },
+   {
+    "anim": [
+     25,
+     12
+    ],
+    "text": "None of Blackheart's bats and fiends picks 25/12: his attacks use 0 to 10, 13, 17 and 19 to 27.",
+    "code": "shl35_04.c (place_tbl and other group-25 setters)"
+   },
+   {
+    "anim": [
+     25,
+     14
+    ],
+    "text": "None of Blackheart's bats and fiends picks 25/14: his attacks use 0 to 10, 13, 17 and 19 to 27.",
+    "code": "shl35_04.c (place_tbl and other group-25 setters)"
+   },
+   {
+    "anim": [
+     25,
+     15
+    ],
+    "text": "None of Blackheart's bats and fiends picks 25/15: his attacks use 0 to 10, 13, 17 and 19 to 27.",
+    "code": "shl35_04.c (place_tbl and other group-25 setters)"
+   },
+   {
+    "anim": [
+     25,
+     16
+    ],
+    "text": "None of Blackheart's bats and fiends picks 25/16: his attacks use 0 to 10, 13, 17 and 19 to 27.",
+    "code": "shl35_04.c (place_tbl and other group-25 setters)"
+   },
+   {
+    "anim": [
+     25,
+     18
+    ],
+    "text": "None of Blackheart's bats and fiends picks 25/18: his attacks use 0 to 10, 13, 17 and 19 to 27.",
+    "code": "shl35_04.c (place_tbl and other group-25 setters)"
+   },
+   {
+    "anim": [
+     17,
+     5
+    ],
+    "text": "Same frames as 17/6, and no code sets either entry.",
+    "code": ""
+   }
+  ],
+  "undetermined": []
+ },
+ "54": {
+  "used": [
+   {
+    "anims": [
+     [
+      12,
+      6
+     ]
+    ],
+    "kind": "move",
+    "text": "Jumping down + HK: the bounce off the opponent when the stomp hits.",
+    "code": "s_pl36.c jump_kick_stomp_hit (++char_no after 12/5)",
+    "item": null,
+    "with": [
+     12,
+     5
+    ]
+   }
+  ],
+  "unused": [
+   {
+    "anim": [
+     22,
+     10
+    ],
+    "text": "Same frames as 22/11, and no code sets either entry.",
+    "code": ""
+   },
+   {
+    "anim": [
+     22,
+     26
+    ],
+    "text": "Same frames as 22/27, and no code sets either entry.",
+    "code": ""
+   }
+  ],
+  "undetermined": []
+ },
+ "55": {
+  "used": [],
+  "unused": [
+   {
+    "anim": [
+     23,
+     3
+    ],
+    "text": "Same frames as 23/4, and no code sets either entry.",
+    "code": ""
+   }
+  ],
+  "undetermined": []
+ },
+ "56": {
+  "used": [
+   {
+    "anims": [
+     [
+      18,
+      7
+     ],
+     [
+      18,
+      8
+     ],
+     [
+      18,
+      9
+     ],
+     [
+      18,
+      10
+     ],
+     [
+      18,
+      11
+     ]
+    ],
+    "kind": "intro",
+    "text": "His entrance: the five pieces that stay on the ground once the falling pieces have landed.",
+    "code": "pls38_00.c pls38_00_keep (sub_type + 7, pls38_00_burst_tbl)",
+    "item": "Entrance script of effects",
+    "with": null
+   },
+   {
+    "anims": [
+     [
+      21,
+      14
+     ]
+    ],
+    "kind": "move",
+    "text": "Commando Strike with HK: Captain Commando's own pose as he calls in the commando.",
+    "code": "s_pl38.c sp_strike ((strike_level << 1) + 12)",
+    "item": "Commando Strike (Sho, Genity)",
+    "with": null
+   },
+   {
+    "anims": [
+     [
+      21,
+      15
+     ]
+    ],
+    "kind": "move",
+    "text": "Commando Strike with HK: the held part of his pose that the game runs on into after 21/14.",
+    "code": "s_pl38.c sp_strike (21/14's next pointer)",
+    "item": "Commando Strike (Sho, Genity)",
+    "with": null
+   },
+   {
+    "anims": [
+     [
+      21,
+      16
+     ]
+    ],
+    "kind": "move",
+    "text": "Commando Strike with HP and LK together: Captain Commando's own pose as he calls in the commando.",
+    "code": "s_pl38.c sp_strike ((strike_level << 1) + 12, strike_pk_ck)",
+    "item": "Commando Strike (Sho, Genity)",
+    "with": null
+   },
+   {
+    "anims": [
+     [
+      21,
+      17
+     ]
+    ],
+    "kind": "move",
+    "text": "Commando Strike with HP and LK: the held part of his pose that the game runs on into after 21/16.",
+    "code": "s_pl38.c sp_strike (21/16's next pointer)",
+    "item": "Commando Strike (Sho, Genity)",
+    "with": null
+   },
+   {
+    "anims": [
+     [
+      21,
+      22
+     ]
+    ],
+    "kind": "effect",
+    "text": "The commando that comes in for Commando Strike with HK.",
+    "code": "shl38_00.c shl38_00_strike_h_init (from s_pl38.c sp_strike)",
+    "item": "Commando Strike (Sho, Genity) hits and shots",
+    "with": null
+   },
+   {
+    "anims": [
+     [
+      21,
+      24
+     ],
+     [
+      21,
+      25
+     ],
+     [
+      21,
+      30
+     ]
+    ],
+    "kind": "effect",
+    "text": "The commando of Commando Strike with HP and LK: coming in (21/24), landing (21/25), then waiting and striking (21/30).",
+    "code": "shl38_00.c shl38_00_strike_x_init, strike_x_land, strike_x_wait, strike_x_hit",
+    "item": "Commando Strike (Sho, Genity) hits and shots",
+    "with": null
+   },
+   {
+    "anims": [
+     [
+      21,
+      26
+     ],
+     [
+      21,
+      27
+     ],
+     [
+      21,
+      28
+     ],
+     [
+      21,
+      29
+     ]
+    ],
+    "kind": "effect",
+    "text": "The shot of Commando Strike with HP and LK: fired (21/26), in flight (21/27), hitting (21/28) or missing (21/29).",
+    "code": "shl38_00.c shl38_00_strike_x_shot_init, _move, _hit, _miss",
+    "item": "Commando Strike (Sho, Genity) hits and shots",
+    "with": null
+   },
+   {
+    "anims": [
+     [
+      21,
+      31
+     ]
+    ],
+    "kind": "effect",
+    "text": "The extra piece that goes out with the shot of Commando Strike with HP and LK.",
+    "code": "shl38_00.c shl38_00_t14_init (from shl38_00_strike_x_shot_init)",
+    "item": "Commando Strike (Sho, Genity) hits and shots",
+    "with": null
+   },
+   {
+    "anims": [
+     [
+      23,
+      0
+     ]
+    ],
+    "kind": "shared",
+    "text": "Same frames as 23/1 (the start of the flame on his standing HP), which the game plays; entry 23/0 itself is never set.",
+    "code": "pls38_01.c pls38_01_main (skips 0; 23/0 and 23/1 share offset 26520)",
+    "item": "Standing HP",
+    "with": [
+     23,
+     1
+    ]
+   },
+   {
+    "anims": [
+     [
+      23,
+      2
+     ],
+     [
+      23,
+      3
+     ],
+     [
+      23,
+      4
+     ],
+     [
+      23,
+      5
+     ],
+     [
+      23,
+      6
+     ],
+     [
+      23,
+      7
+     ],
+     [
+      23,
+      8
+     ],
+     [
+      23,
+      9
+     ],
+     [
+      23,
+      10
+     ],
+     [
+      23,
+      11
+     ]
+    ],
+    "kind": "effect",
+    "text": "The flame that rides on Captain Commando's standing HP (also his snapback); his frame picks each step of it.",
+    "code": "pls38_01.c pls38_01_main (frame code of 7/2 and 21/38)",
+    "item": "Standing HP",
+    "with": null
+   },
+   {
+    "anims": [
+     [
+      23,
+      12
+     ],
+     [
+      23,
+      13
+     ],
+     [
+      23,
+      14
+     ]
+    ],
+    "kind": "effect",
+    "text": "The flash that rides on his crouching HP; his frame picks each step of it.",
+    "code": "pls38_01.c pls38_01_main (frame code of 9/2)",
+    "item": "Crouching HP",
+    "with": null
+   },
+   {
+    "anims": [
+     [
+      23,
+      15
+     ]
+    ],
+    "kind": "shared",
+    "text": "Same frames as 23/16 (the flash on his jumping HP), which the game plays; entry 23/15 itself is never set.",
+    "code": "pls38_01.c pls38_01_main (23/15 and 23/16 share offset 26988)",
+    "item": "Jumping HP",
+    "with": [
+     23,
+     16
+    ]
+   },
+   {
+    "anims": [
+     [
+      23,
+      18
+     ]
+    ],
+    "kind": "effect",
+    "text": "The streak that rides on his Captain Kick.",
+    "code": "pls38_01.c pls38_01_main (frame code of 21/32 to 21/34, from s_pl38.c sp_kick)",
+    "item": "Captain Kick (L)",
+    "with": null
+   }
+  ],
+  "unused": [
+   {
+    "anim": [
+     18,
+     5
+    ],
+    "text": "His entrance pieces use 18/2 to 18/4 and 18/6 to 18/12, and his own entrance 0, 1, 13 and 18, so 18/5 is never set.",
+    "code": "pls38_00.c; s_pl38.c pl38_appear; shl38_01.c"
+   },
+   {
+    "anim": [
+     21,
+     9
+    ],
+    "text": "None of Captain Commando's moves or effects picks 21/9, and no played animation runs on into it.",
+    "code": "s_pl38.c (sp_strike, fire_init, sp_kick); shl38_00.c"
+   },
+   {
+    "anim": [
+     21,
+     11
+    ],
+    "text": "None of Captain Commando's moves or effects picks 21/11, and no played animation runs on into it.",
+    "code": "s_pl38.c (sp_strike, fire_init, sp_kick); shl38_00.c"
+   },
+   {
+    "anim": [
+     21,
+     23
+    ],
+    "text": "None of Captain Commando's moves or effects picks 21/23, and no played animation runs on into it.",
+    "code": "s_pl38.c (sp_strike, fire_init, sp_kick); shl38_00.c"
+   },
+   {
+    "anim": [
+     21,
+     33
+    ],
+    "text": "None of Captain Commando's moves or effects picks 21/33, and no played animation runs on into it.",
+    "code": "s_pl38.c (sp_strike, fire_init, sp_kick); shl38_00.c"
+   },
+   {
+    "anim": [
+     21,
+     13
+    ],
+    "text": "21/13 starts in the middle of 21/12, so those frames show only as part of 21/12; nothing sets 21/13 itself.",
+    "code": "s_pl38.c sp_strike (21/12)"
+   },
+   {
+    "anim": [
+     23,
+     17
+    ],
+    "text": "None of his frames asks for 23/17, and no other effect sets it.",
+    "code": "pls38_01.c pls38_01_main"
+   },
+   {
+    "anim": [
+     25,
+     0
+    ],
+    "text": "Same frames as 26/0, and no code sets either entry.",
+    "code": ""
+   }
+  ],
+  "undetermined": []
+ },
+ "57": {
+  "used": [
+   {
+    "anims": [
+     [
+      21,
+      12
+     ],
+     [
+      21,
+      14
+     ]
+    ],
+    "kind": "move",
+    "text": "Drill Claw dashing up at an angle (21/12) or straight across (21/14), as the stick picks, on the ground or in the air.",
+    "code": "s_pl39.c drill_dir_set (drill_stick_tbl)",
+    "item": "Drill Claw (ground, miss)",
+    "with": null
+   },
+   {
+    "anims": [
+     [
+      21,
+      16
+     ],
+     [
+      21,
+      18
+     ]
+    ],
+    "kind": "move",
+    "text": "Drill Claw from the air dashing down at an angle (21/16) or straight down (21/18), as the stick picks.",
+    "code": "s_pl39.c drill_dir_set (drill_stick_tbl, drill_air_next_tbl)",
+    "item": "Drill Claw (air, miss)",
+    "with": null
+   },
+   {
+    "anims": [
+     [
+      21,
+      13
+     ],
+     [
+      21,
+      15
+     ],
+     [
+      21,
+      17
+     ]
+    ],
+    "kind": "move",
+    "text": "The end of a Drill Claw dash that runs out in the air without hitting, for the up-angled (21/13), straight across (21/15) and down-angled (21/17) dashes.",
+    "code": "s_pl39.c drill_fly (char_no + 1)",
+    "item": "Drill Claw (air, miss)",
+    "with": null
+   }
+  ],
+  "unused": [
+   {
+    "anim": [
+     21,
+     23
+    ],
+    "text": "None of Bone Wolverine's moves picks 21/23: Berserker Barrage uses 25 to 30 and his other specials use other entries.",
+    "code": "s_pl39.c (Char_Special setters)"
+   },
+   {
+    "anim": [
+     21,
+     24
+    ],
+    "text": "None of Bone Wolverine's moves picks 21/24: Berserker Barrage uses 25 to 30 and his other specials use other entries.",
+    "code": "s_pl39.c (Char_Special setters)"
+   },
+   {
+    "anim": [
+     21,
+     32
+    ],
+    "text": "None of Bone Wolverine's moves picks 21/32: Berserker Barrage uses 25 to 30 and his other specials use other entries.",
+    "code": "s_pl39.c (Char_Special setters)"
+   },
+   {
+    "anim": [
+     21,
+     33
+    ],
+    "text": "None of Bone Wolverine's moves picks 21/33: Berserker Barrage uses 25 to 30 and his other specials use other entries.",
+    "code": "s_pl39.c (Char_Special setters)"
+   },
+   {
+    "anim": [
+     21,
+     37
+    ],
+    "text": "None of Bone Wolverine's moves picks 21/37: Berserker Barrage uses 25 to 30 and his other specials use other entries.",
+    "code": "s_pl39.c (Char_Special setters)"
+   },
+   {
+    "anim": [
+     21,
+     38
+    ],
+    "text": "None of Bone Wolverine's moves picks 21/38: Berserker Barrage uses 25 to 30 and his other specials use other entries.",
+    "code": "s_pl39.c (Char_Special setters)"
+   },
+   {
+    "anim": [
+     22,
+     9
+    ],
+    "text": "Berserker Barrage X switches only between 22/7 and 22/8, so 22/9 is never set.",
+    "code": "s_pl39.c berserker_x_move"
+   },
+   {
+    "anim": [
+     23,
+     15
+    ],
+    "text": "His slash effects use only 23/2 to 23/13, so 23/15 is never set.",
+    "code": "shl07_00.c"
+   }
+  ],
+  "undetermined": []
+ },
+ "58": {
+  "used": [
+   {
+    "anims": [
+     [
+      23,
+      3
+     ],
+     [
+      23,
+      5
+     ],
+     [
+      23,
+      7
+     ],
+     [
+      23,
+      9
+     ],
+     [
+      23,
+      11
+     ],
+     [
+      23,
+      13
+     ],
+     [
+      23,
+      19
+     ],
+     [
+      23,
+      21
+     ],
+     [
+      23,
+      25
+     ],
+     [
+      23,
+      27
+     ],
+     [
+      23,
+      29
+     ]
+    ],
+    "kind": "effect",
+    "text": "One of the Servbots that run in for Call Servbot (punch) or the Lunch Rush burst; each picks one of these at random.",
+    "code": "shl3a_01.c shl3a_01_mode_set cases 0 and 2",
+    "item": "Call Servbot (punch) pieces of Servbot's attack (L)",
+    "with": null
+   },
+   {
+    "anims": [
+     [
+      23,
+      4
+     ],
+     [
+      23,
+      6
+     ],
+     [
+      23,
+      8
+     ],
+     [
+      23,
+      10
+     ],
+     [
+      23,
+      12
+     ],
+     [
+      23,
+      14
+     ],
+     [
+      23,
+      16
+     ],
+     [
+      23,
+      18
+     ],
+     [
+      23,
+      20
+     ],
+     [
+      23,
+      24
+     ],
+     [
+      23,
+      26
+     ],
+     [
+      23,
+      28
+     ],
+     [
+      23,
+      30
+     ]
+    ],
+    "kind": "effect",
+    "text": "One of the forty pieces of the Lunch Rush line; every kind comes up in each Lunch Rush.",
+    "code": "shl3a_01.c shl3a_01_mode_set case 1 (from shl3a_01_line_main, s_pl3a.c lunch_init)",
+    "item": "Lunch Rush effect",
+    "with": null
+   },
+   {
+    "anims": [
+     [
+      23,
+      31
+     ]
+    ],
+    "kind": "effect",
+    "text": "A Lunch Rush piece of the last kind as it passes behind her.",
+    "code": "shl3a_01.c shl3a_01_mode_lunch (char_no + 1 after 23/30)",
+    "item": "Lunch Rush effect",
+    "with": null
+   },
+   {
+    "anims": [
+     [
+      23,
+      35
+     ]
+    ],
+    "kind": "effect",
+    "text": "The Paper Airplane bursting when its time runs out.",
+    "code": "shl3a_02.c shl3a_02_move (char_no + 1 after 23/34)",
+    "item": "Paper Airplane piece",
+    "with": null
+   }
+  ],
+  "unused": [
+   {
+    "anim": [
+     21,
+     0
+    ],
+    "text": "Mech Attack's entries run only from 21/8 to 21/13, and nothing else in her code sets 21/0.",
+    "code": "s_pl3a.c bull_init, bull_roll, bull_wait"
+   },
+   {
+    "anim": [
+     21,
+     2
+    ],
+    "text": "Mech Attack's entries run only from 21/8 to 21/13, and nothing else in her code sets 21/2.",
+    "code": "s_pl3a.c bull_init, bull_roll, bull_wait"
+   }
+  ],
+  "undetermined": []
+ }
+}
