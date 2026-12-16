@@ -159,6 +159,14 @@ class Pad:
         self.s.steps.append({'op': 'seq', 'port': self.port, 'seq': seq, 'async': not wait})
         return self
 
+    def raw(self, entries, wait=True):
+        """A recorded pad: entries [(mask, vblanks)], mask in Flycast's button bits
+        (pressed = 1; record_play.lua's b1 column is the inverse), as pressed: absolute
+        directions, not turned by the facing."""
+        seq = [{'d': 5, 'b': [], 'n': n, 'raw': mask} for mask, n in entries]
+        self.s.steps.append({'op': 'seq', 'port': self.port, 'seq': seq, 'async': not wait})
+        return self
+
     def pick(self, cond: str, yes, no, label='pick', wait=True):
         """Play `yes` if the Lua condition holds on this frame, else `no` (both
         [(dir, [buttons], vblanks)]). The choice is logged as a note: 'pick <label> yes'."""
@@ -177,9 +185,22 @@ class Pad:
         e.append((last, list(buttons), hold))
         return self.seq(e)
 
-    def hold(self, d=5, *buttons):
-        self.s.steps.append({'op': 'hold', 'port': self.port, 'dir': d, 'btn': list(buttons)})
+    def hold(self, d=5, *buttons, track=False):
+        """Hold a direction (and buttons) until release() or the next hold. Plain: 6 and
+        4 stay as the point faced when the hold began, even after a cross-over.
+        track=True: 6 and 4 are toward and away from the other side's point on every
+        frame, switching the frame they cross over."""
+        step = {'op': 'hold', 'port': self.port, 'dir': d, 'btn': list(buttons)}
+        if track:
+            step['track'] = True
+        self.s.steps.append(step)
         return self
+
+    def guard(self, kind='crouch', track=True):
+        """Guard as a player would: hold down-back ('crouch') or back ('stand'), with
+        back away from the opponent's point on every frame (track=True), so a
+        cross-over is blocked. track=False is a plain hold(1) / hold(4)."""
+        return self.hold({'crouch': 1, 'stand': 4}[kind], track=track)
 
     def release(self):
         self.s.steps.append({'op': 'release', 'port': self.port})
@@ -372,6 +393,11 @@ class Script:
     def note(self, text: str):
         self.steps.append({'op': 'note', 'text': text})
 
+    def touch(self, path: str):
+        """Write a file on this frame (its vblank inside): a marker for a tool watching the game
+        in real time (record_sound.py, the game's sound for a clip)."""
+        self.steps.append({'op': 'touch', 'path': str(path).replace('\\', '/')})
+
     def shot(self, label: str):
         """A screenshot of the game now (Flycast is paused for it, so it is a few
         frames after this step). Labels are words: [A-Za-z0-9_-]. A test that also
@@ -451,7 +477,7 @@ class Script:
         self.until(f'u8(0x{SPEED_RATE:08X})==0 or u8(0x{SPEED_CNT:08X})==u8(0x{SPEED_RATE:08X})',
                    timeout, 'just after a turbo frame')
 
-    def checkpoint(self, name: str = 'checkpoint'):
+    def checkpoint(self, name: str = 'checkpoint', keep: bool = False, settle: int | None = None):
         """Save the game here once; later tests skip to it. The first test in a
         session to reach a checkpoint saves a state there (Flycast's state slot on
         disk; the fight's start stays in the memory slot) and loads it straight back,
@@ -463,12 +489,28 @@ class Script:
         test would log them). The game runs on for a few frames while Flycast saves
         (the key goes through the window), so put it where that doesn't matter: a
         character lying down, say, not mid-combo. run.py runs the tests that share a
-        checkpoint one after another."""
-        bad = [st['op'] for st in self.steps if st['op'] in ('snap', 'mark')]
+        checkpoint one after another.
+
+        keep: every test sharing it gets what the saving test logged before it, as if it had
+        played those frames itself: watch rows, marks and notes (run.py shifts them onto the
+        loading test's screen frames), so its log runs from its first frame. Marks may then
+        come before it (snaps still can't). A test may have more than one checkpoint: one that
+        loads skips to the last of its own that is saved.
+
+        settle: the game frames from this step to where every test carries on, the saving
+        one too (the save lands a frame or two after the step). Nothing may play on either
+        port (a sequence) here, and the inputs held stay as they are until then; a test
+        without the checkpoint waits the same frames (s.wait(settle))."""
+        bad = [st['op'] for st in self.steps if st['op'] in (('snap',) if keep else ('snap', 'mark'))]
         if bad:
             raise ValueError(f'{bad[0]} before a checkpoint: only the test that saves it would log it')
-        key = hashlib.sha1(json.dumps([name, self.steps], sort_keys=True).encode()).hexdigest()[:12]
-        self.steps.append({'op': 'checkpoint', 'name': name, 'key': key})
+        key = hashlib.sha1(json.dumps([name, keep, settle, self.steps], sort_keys=True).encode()).hexdigest()[:12]
+        step = {'op': 'checkpoint', 'name': name, 'key': key}
+        if keep:
+            step['keep'] = True
+        if settle is not None:
+            step['settle'] = int(settle)
+        self.steps.append(step)
 
     def check(self, name: str, fn: Callable):
         self.checks.append(Check(name, fn))
