@@ -332,7 +332,7 @@ export const SECTIONS: Section[] = [
           beats (see <a href="#wake-jump">the jump start</a>).</>}
         note={<>Mazroth's 2001 FAQ calls the air-guard limit the normal-jump guard break <Cite id="faqMaz" />. This project's <Tool f="patches/throw_tech_super_jump.patch">throw_tech_super_jump</Tool> and incoming_super_jump put those falls in a super jump.</>} />
       <Spec name="Super jump" trigger="Down, then up within 15 frames; or up held as a launcher hits."
-        numbers="Up 16 dots a frame; no steering for 7 frames; unlimited air normals and air guards; the first hit taken slows the rise."
+        numbers="Up 16 dots a frame; no steering for 7 frames; unlimited air normals and air guards; the first hit taken slows the rise. Some air normals clear the super jump: Dhalsim's ↓ + HP and ↓ + K drills, Morrigan's, Wolverine's and Bone Wolverine's ↓ + HK, Doom's j.HK, Jin's j.HK and the dives of Zangief, Anakaris, Rogue, Hayato, Shuma-Gorath, War Machine, Iron Man and Thanos. Most end on the ground. One that leaves the fighter in the air (a bounce off a hit or block, a drill whose time runs out, Jin's j.HK every time) leaves a normal jump's fall with the air normals and air guard it had left, usually none (Dhalsim's ↓ + HP from a super jump: none, measured). Chun-Li's stomp gives a fresh normal jump on contact."
         code={<><Code f="src/pl_com.c" l="203-286" fn="pl_sjump_ck, pl_sjump_set" /></>}
         play="Air combos happen in super jumps; a super jump is also the safe way to block in the air." />
       <Spec name="Close and far normals" tags={['Dhalsim']}
@@ -358,7 +358,7 @@ export const SECTIONS: Section[] = [
           height). Anakaris's plain normals also set gravity, but only when it is 0, which in a jump it never is.</li></ul>}
         code={<><Code f="src/s_pl2c.c" l="993-1012" fn="fly_init" />, <Code f="src/pl_fly.c" l="53-98" fn="pl_fly" />, <Code f="src/s_pl10.c" l="416-429" fn="jump_atck_ck" />, <Code f="src/s_pl0d.c" l="720-725" /></>}
         play={<>Unfly drops him into a fall; after an air recovery the fall keeps unlimited air normals, the basis of flight combos <Cite id="unfly" />.</>}
-        note={<>This project's <Tool f="patches/unfly_refill.patch">unfly_refill</Tool> gives the same allowance on any flight start.</>} />
+        note={<>This project's <Tool f="patches/unfly_refill.patch">unfly_refill</Tool> gives the same allowance on any flight start, and on Dhalsim's dive kicks from a super jump.</>} />
       <h3 id="move-def">Defence</h3>
       <Spec name="Push block" trigger="LP+HP on the same frame while guarding, after a blocked hit, still in blockstun (it can be entered during the hit stop)."
         numbers={<ul><li>Moves the <b>attacker</b> (the fighter whose hit was blocked) back about 212 dots (353 u) over 27 frames; nobody at a wall is moved.</li>

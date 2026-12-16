@@ -310,6 +310,40 @@ Measured with `run.py --file base`, every fix against the original game:
 - **Unfly from a super jump** (Sentinel): +0x1D6 is 0 after the unfly on the original,
   so no air normal comes out before landing; with unfly_refill it is 0xFF and a j.LK
   comes out 5 frames after the flight ends.
+- **Air normals that end the super jump.** In the air, `atck_type_set` (`pl_act.c` 207)
+  makes an attack type 1 in a normal jump and 2 in a super jump (`sjump_flag`, +0x1FC,
+  2 through a super jump). Type 1 goes through `jump_atck_ck`, which needs a punch (low
+  nibble) or kick (high nibble) left in `jump_atk_cnt` (+0x1D6; a normal jump starts at
+  0x11) and no air special or air guard used. Type 2 skips it. `pl_guard_ok` (`pl_act.c`
+  780) uses the same test, so it also gates air guard. `act_sjump` doesn't set
+  +0x1D6. These air normals clear `sjump_flag` and take the kick nibble (or mask it to
+  0), so a character still in the air afterwards is in a normal jump with no air normals
+  (decomp, each `s_plXX.c` `jump_kick` unless named):
+  - left in the air: Morrigan ↓ + HK and Wolverine / Bone Wolverine ↓ + HK (from high
+    enough) after a hit or block (they bounce); Doom's j.HK in any direction and ↓ + HK
+    after a hit, a block or the screen edge (it also clears `fly_flag`); Jin's plain
+    j.HK in any direction, every time, at the end of the move; Dhalsim's ↓ + HP
+    (`lever_atck0_start`, 0x8CE31426) and ↓ + LK/MK/HK (`lever_atck1_start`,
+    0x8CE3158A, S_PL25A-F at 0x8CE30000) when their timer (40; 88/96/128) runs out
+    before the ground. Measured on Dhalsim: from a super jump his ↓ + HP ends in the
+    air after a hit or a block (action 3, y about 98) with +0x1D6 at 0, and a j.HP
+    pressed then gives nothing until he lands; from a normal jump +0x1D6 goes 17 → 16.
+    With Permanent Unfly (`dhalsim_dive_unfly.patch`) both dive starts set +0x1D6 =
+    0xFF when +0x1FC is still set (a super jump): after the ↓ + HP, hit or blocked, a
+    j.HP comes out before he lands (measured); from a normal jump they leave +0x1D6 as
+    it was (↓ + HP 17 → 16, ↓ + LK 17 → 1).
+  - always to the ground: Zangief ↓ + LP (`jump_punch`), Anakaris ↓ + K and → + K, Rogue
+    ↓ + HK (`jump_atck`), Hayato ↓ + HK, Shuma-Gorath ↓ + HK, War Machine and Iron Man
+    ↓ + HK (both clear `fly_flag`), Thanos ↓ + HK (`jump_atck`), Jin ↓ + HK.
+  - Chun-Li's ↓ + HK stomp clears it only on contact (`s_pl1b.c` 842) and then sets
+    +0x1D6 = 0x11 and `jump_com_cnt` = 0 (861): a fresh normal jump.
+
+  Other code that clears it or sets +0x1D6 is a special, a hyper, a ground move or
+  shared code: Wolverine's Drill Claw (`drill_fall`; on a whiff or block +0x1D6 = 0),
+  Spiral's teleport landing (`tele_land`, 0x11), an air throw escape (`act_escape`,
+  `pl_act.c` 1607, 0x11), `dm_curse_jump_set` (`pl_dm.c` 1304), Zangief's
+  `russian_jump`, Felicia's `tjump_init`. Both of Dhalsim's dive starts zero +0x5C and
+  +0x60 and then set both again on every path.
 - **Berserker Charge** (Wolverine, down, down-forward, forward + LK+HK, action 0x1D)
   sets +0x200 = 1 and +0x3EA counts down from about 453. In the corner, sped up:
   s.HP leaves him +5 (free 23 frames after the hit, the victim 28), cr.LK +6. An

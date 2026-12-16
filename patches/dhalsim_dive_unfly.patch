@@ -1,0 +1,41 @@
+# Permanent Unfly, Dhalsim's dive kicks: a dive from a super jump gives the full
+# air allotment, as unflying does (unfly_refill.patch). Only Dhalsim's code.
+#
+# His dive kicks (j.2+HP, j.2+LK/MK/HK) leave a super jump for a normal jump (they
+# clear the super-jump flag +0x1FC), where the normal-jump air allotment +0x1D6
+# applies; after a super jump it reads 0 (measured), so a dive that ends in the
+# air (j.2+HP, hit or blocked) has no air normal after it. With this patch, a dive
+# started from a super jump sets +0x1D6 = 0xFF (a full set, as an air recovery or
+# an unfly gives); a dive from a normal jump keeps the allotment it had.
+#
+# S_PL25x.BIN (overlay at 0x8CE30000; the same bytes in all six copies A-F), in
+# place, no new code:
+#  - lever_atck0 start (j.2+HP, 0x8CE31426) zeroes +92, +96, +104 and +108 at
+#    0x8CE31488, then sets all four again on every path (+104, +108 to 0 again),
+#    and clears +0x1FC at its end. The eight zero-store instructions become: if
+#    +0x1FC (still the super jump's) is set, +0x1D6 = 0xFF (literal 0x01FC at
+#    0x8CE314DA, - 38 = 0x1D6).
+#  - lever_atck1 start (j.2+LK/MK/HK, 0x8CE3158A) zeroes +92, +96 (set again on
+#    every path), +104 and +108 (kept), clears +0x1FC (again at its end,
+#    0x8CE316A8, with nothing reading it between) and loads nml_no (+0x1E8) with a
+#    redundant extu.b (0x61-0x63). 0x8CE315F0-0x8CE31609 become: +104 = +108 = 0;
+#    if +0x1FC is set, +0x1D6 = 0xFF; nml_no reloaded (literal 0x01E8 at 0x8CE31760).
+# r3 is reloaded before its next use in both.
+file /S_PL25A.BIN
+00001488  5c e0 f7 fe 60 e0 f7 fe 68 e0 f7 fe 6c e0 f7 fe -> 27 90 ec 03 38 23 02 8d da 70 ff e3 34 0e 09 00
+000015F0  5c e0 f7 fe 60 e0 f7 fe 68 e0 f7 fe 6c e0 f7 fe 17 90 54 0e ec 70 ec 00 0c 60 -> 68 e0 f7 fe 04 70 f7 fe 1b 90 ec 03 38 23 02 8d da 70 ff e3 34 0e ab 90 ec 00
+file /S_PL25B.BIN
+00001488  5c e0 f7 fe 60 e0 f7 fe 68 e0 f7 fe 6c e0 f7 fe -> 27 90 ec 03 38 23 02 8d da 70 ff e3 34 0e 09 00
+000015F0  5c e0 f7 fe 60 e0 f7 fe 68 e0 f7 fe 6c e0 f7 fe 17 90 54 0e ec 70 ec 00 0c 60 -> 68 e0 f7 fe 04 70 f7 fe 1b 90 ec 03 38 23 02 8d da 70 ff e3 34 0e ab 90 ec 00
+file /S_PL25C.BIN
+00001488  5c e0 f7 fe 60 e0 f7 fe 68 e0 f7 fe 6c e0 f7 fe -> 27 90 ec 03 38 23 02 8d da 70 ff e3 34 0e 09 00
+000015F0  5c e0 f7 fe 60 e0 f7 fe 68 e0 f7 fe 6c e0 f7 fe 17 90 54 0e ec 70 ec 00 0c 60 -> 68 e0 f7 fe 04 70 f7 fe 1b 90 ec 03 38 23 02 8d da 70 ff e3 34 0e ab 90 ec 00
+file /S_PL25D.BIN
+00001488  5c e0 f7 fe 60 e0 f7 fe 68 e0 f7 fe 6c e0 f7 fe -> 27 90 ec 03 38 23 02 8d da 70 ff e3 34 0e 09 00
+000015F0  5c e0 f7 fe 60 e0 f7 fe 68 e0 f7 fe 6c e0 f7 fe 17 90 54 0e ec 70 ec 00 0c 60 -> 68 e0 f7 fe 04 70 f7 fe 1b 90 ec 03 38 23 02 8d da 70 ff e3 34 0e ab 90 ec 00
+file /S_PL25E.BIN
+00001488  5c e0 f7 fe 60 e0 f7 fe 68 e0 f7 fe 6c e0 f7 fe -> 27 90 ec 03 38 23 02 8d da 70 ff e3 34 0e 09 00
+000015F0  5c e0 f7 fe 60 e0 f7 fe 68 e0 f7 fe 6c e0 f7 fe 17 90 54 0e ec 70 ec 00 0c 60 -> 68 e0 f7 fe 04 70 f7 fe 1b 90 ec 03 38 23 02 8d da 70 ff e3 34 0e ab 90 ec 00
+file /S_PL25F.BIN
+00001488  5c e0 f7 fe 60 e0 f7 fe 68 e0 f7 fe 6c e0 f7 fe -> 27 90 ec 03 38 23 02 8d da 70 ff e3 34 0e 09 00
+000015F0  5c e0 f7 fe 60 e0 f7 fe 68 e0 f7 fe 6c e0 f7 fe 17 90 54 0e ec 70 ec 00 0c 60 -> 68 e0 f7 fe 04 70 f7 fe 1b 90 ec 03 38 23 02 8d da 70 ff e3 34 0e ab 90 ec 00
