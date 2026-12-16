@@ -73,6 +73,9 @@ they were play-tested):
  3. Flight movement animation. The two calls in the flight tick load the animation
     setter from one literal (0x8C05AD6C) only they use; it points at `anim`, which
     swaps group 26 for the falling loop when +0x201 == MARK (not for NATIVE).
+    A character whose byte in the piece flight.rules has RULE_KEEP_JUMP (1) set
+    (Anakaris, step 8) keeps his jump (group 1, 0) when it is already playing: the
+    call does nothing, so a change of direction or a turn doesn't restart it.
  4. Takeoff (Sentinel's flight start, S_PL34A.BIN special 4: rise at 6.43 a frame,
     slowing by 0.536, 16 frames after its first, an attack allowed once 8 have
     passed). The start path in step 1 goes through `start`: set_action(0x18), the
@@ -102,9 +105,22 @@ they were play-tested):
     (+0x201 = 0), so an uppercut falls and lands after it, and a move that drops to
     the ground (Zangief's piledriver) reaches it. Flight holds a flying character
     above a minimum height, so such a move used to wait for the ground forever.
-    Flight zeroes both at its start; fireballs, hurricane kicks and air normals
-    don't set them and stay in flight. Storm's and Magneto's own flight (+0x201
-    not MARK) is untouched.
+    Flight zeroes both at its start; fireballs and hurricane kicks don't set them
+    and stay in flight. Normals (0x14) that rise or fall: a per-character switch,
+    RULE_NORMALS_END (2) in the character's byte of the piece flight.rules (one
+    byte per character id). With it set, a normal that has set either ends the
+    flight the same way (Anakaris's down + LK, down + HK and forward + HK); with it
+    clear, normals never end flight. It is set for Anakaris only (step 8).
+    Switching it on for another character is one byte: in tools/flight.py, add the
+    character's id to NORMALS_END. These air normals set vertical speed or gravity
+    (s_plXX.c), so they are the ones it would end flight on: every air normal of
+    Tron (jump_atck_ck and jump_atck set gravity) and, through her float
+    (pl2a_float, every frame of her jump moves), likely Storm's; Hulk's j.HP and
+    Cable's j.HP (a rise at an animation mark); Doom's j.HK; and the down + button
+    dives of Zangief (down + LP), Morrigan, Wolverine, Rogue, Hayato, Chun-Li (a
+    bounce on hit), Shuma-Gorath, War Machine, Iron Man, Thanos, Jin and Bone
+    Wolverine (down + HK; several only above a height). Storm's and Magneto's own
+    flight (+0x201 not MARK) is untouched.
  6. Timer, as Magneto's (S_PL2CA.BIN). His flight start (0x8CE31704) sets +0x2AA
     = 600; his frame routine (function table entry 0, called just before the call
     `land` replaces) counts it down while +0x201 != 0 and +5 == 0, and at 0 waits
@@ -122,6 +138,65 @@ they were play-tested):
     the flight end, then the original 0x8C0506F8. A play test against Magneto's
     timer counted the same (both drop ~1.25 per screen frame at the game speed
     used) and ended the same.
+ 8. Anakaris (flight.anakaris only; his code is S_PL04A.BIN to S_PL04F.BIN, one
+    copy per player slot, loaded 0x8000 apart from 0x0CE30000; s_pl04.c):
+    - His byte in flight.rules is RULE_KEEP_JUMP | RULE_NORMALS_END (3): his
+      normals that rise or fall end flight (step 5), and his leg loop (below).
+    - Level normals. jump_punch_move (+0x1084) and jump_kick_nml (+0x10BA) set his
+      gravity (+0x6C) to -0.804 (-DOT_Y(0.375), the float at +0x1114) when it is 0,
+      which in his jumps it never is, so in our flight each normal sank. Each
+      loads that float with mova; the three instructions after it (+0x1098,
+      +0x10CE) become mov.l @r0,r0 / jsr @r0 / mov r14,r4, and the float becomes
+      the address of `flight.anakaris_grav`, which sets the same gravity unless he
+      is in our flight (+0x201 == MARK). Out of our flight nothing changes.
+    - The super jump's normals against a far or airborne opponent. pl04_atck_set's table
+      entry 1 (+0x3834, attack type 1: a normal jump, and our flight) is
+      jump_atck_ck (+0x0AD0); it points at `flight.anakaris_set` instead. In our
+      flight, he uses his normal jump's set only against an opponent (+0x20C) on
+      the ground (+0x1F9 != 2) and close: within 186.67 sideways (DOT_X(112)), as
+      Dhalsim's close normals (s_pl25.c near_range, his jump kicks' range, read
+      by the shared pl_far_ck 0x8C05145E, which compares only x). Against one
+      airborne, or on the ground farther away, as the attack starts, it sets
+      sjump_flag (+0x1FC) = 2, calls jump_atck_ck in his copy
+      (0x0CE30000 + work_no +0x1A4 * 0x8000 + 0xAD0), then puts sjump_flag back to
+      0. jump_punch and jump_kick read sjump_flag only to pick the move: the super
+      jump's kicks (group 20, 8 to 10, pl04_at_sjump_lk/mk/hk) and the super-jump
+      chain tables (+0x3F4) for all six. The opponent is read at each attack's
+      start, a chained one too. Nothing else sees the flag: the attack runs as
+      any normal in flight (type 1, jump_move), so no flying screen. The super
+      jump's HK (20/10) reaches farther, so from afar it zones a grounded opponent:
+      against a standing Ryu it hits 320 apart (misses at 370), the normal jump's
+      (12/2) 220 (misses at 270). Elsewhere
+      (a jump, a super jump, the ground) the call goes straight to jump_atck_ck.
+    - Level specials and hypers. Every one of his air specials and hypers (Coffin
+      Dance, Royal Judgement, Cobra Blow, Mummy Drop, Pharaoh Magic, Pharaoh
+      Cobra Throw, Coffin Fall) starts by zeroing his speed and setting the same
+      -0.804 gravity, a slow sink and nothing more, which step 5 took for vertical
+      motion. pl04_tbl[8] (+0x37E0, pl04_sp_atck +0x1A94, their every frame) points
+      at `flight.anakaris_sp`: it calls pl04_sp_atck in his copy, then in our
+      flight, still in a special (0x15) or hyper (0x1D), zeroes vertical speed and
+      gravity, so he stays level and flight goes on. A throw (Mummy Drop's catch,
+      action 0x1C) is left alone and ends flight as before.
+    - His flying look: his jump's leg loop. Flight shows group 1, 10 (the fall),
+      which for him is one still picture (138, held). His jump (group 1, 0: 27
+      frames, then that still picture) pumps his legs short, long, short twice,
+      before and after a flip; frames 17 to 26 (pictures 128 to 138, 3 game frames
+      each) start and end on the same short pose. pl04_tbl[0] (+0x37C0) is
+      pl04_main (+0x068E), empty and run every frame; it points at
+      `flight.anakaris_main` instead: in our flight (action 0x18, not taking off:
+      gravity 0), when his animation is group 1, 10, or group 1, 0 at the end of
+      its last frame (26, a CG_END record that loops to itself, which group 1, 9
+      and 10 point at too), it calls pl_char_set2(him, 1, 0, 17), so frames 17 to
+      26 loop. The takeoff's jump plays on into it at its own speed. His byte in
+      flight.rules has RULE_KEEP_JUMP (step 3), so the flight's movement animations (a change of
+      direction, a turn) leave the loop where it is; only a flight start (after an
+      attack) sets the fall, and with it frame 17. From frame 17
+      on, the loop runs at half speed: every other frame (flight's time left,
+      +0x568, is odd) it adds 1 to cg_ctr (+0x142, the frames left on the picture,
+      which pl_char_move counts down by 1 a frame) while that is at most 3 (each of
+      these frames' own hold), so each picture shows 6 game frames, not 3: the
+      loop takes 60, not 30. Frame 26 ends the same way: the restart comes on an
+      even frame with cg_ctr at 1, the frame its own hold would end.
 MARK is 0x5A: Storm sets 1, Magneto 0xFF, Mega Man and Roll 1 (Beat Plane).
 """
 import struct
@@ -178,6 +253,7 @@ ANIM_ADV = 0x8C034DEE          # animation advance (r4 char)
 LAND_LIT = 0x8C047918          # frame routine: literal of its call after the action tick
 LAND_ORIG = 0x8C0506F8         # what that call runs (r4 char)
 GROUNDING = (0x15, 0x1C, 0x1D) # special, throw, hyper: these end flight once they move vertically
+NORMAL = 0x14                  # a normal that moves vertically ends it too (a dive or drill kick)
 TIMER = 0x568                  # flight time left (word; no code on the disc refers to it)
 DURATION = 600                 # frames: Magneto's (S_PL2CA.BIN 0x171E; Storm and Sentinel 900)
 RISE, SLOW = 6.4285712242126465, -0.5357142686843872   # Sentinel's (S_PL34A.BIN 0x1F4C)
@@ -215,6 +291,31 @@ CODE4 = (0x8C11D470, 0x8C11D4AA)   # takeoff start
 CODE5 = (0x8C125A60, 0x8C125AC8)   # takeoff tick
 CODE6 = (0x8C11FAF0, 0x8C11FB64)   # flight timer, vertical-motion check (never ran in a tripwire play test)
 CODE7 = (0x8C11F7B0, 0x8C11F7CA)   # flight start: set the timer (never ran in a tripwire play test)
+ANA = 0x04                         # Anakaris (step 8)
+RULE_KEEP_JUMP = 1                 # flight.rules bits: keep the jump (group 1, 0) through flight's animations
+RULE_NORMALS_END = 2               # a normal that sets vertical speed or gravity ends flight (step 5)
+KEEP_JUMP = {ANA}                  # the characters with each bit set
+NORMALS_END = {ANA}
+ANA_FILES = [f'S_PL04{s}.BIN' for s in 'ABCDEF']   # his code, one copy per slot
+ANA_SLOT0, ANA_SLOT = 0x0CE30000, 0x8000
+ANA_ATCK_CK = 0x0AD0               # jump_atck_ck
+ANA_SET_ENTRY = 0x3834             # pl04_atck_set's table, entry 1 (attack type 1)
+FAR_CK = 0x8C05145E                # pl_far_ck(pl, range in fr4): 1 if the opponent is more than range away sideways
+ANA_NEAR = 112 * 1.6666666         # DOT_X(112), 186.67: Dhalsim's close range for his jump kicks (s_pl25.c near_range)
+ANA_SP = 0x1A94                    # pl04_sp_atck: his specials' and hypers' every frame
+ANA_SP_ENTRY = 0x37E0              # pl04_tbl[8], which points at it
+ANA_MAIN, ANA_MAIN_ENTRY = 0x068E, 0x37C0   # pl04_main (empty: rts) and pl04_tbl[0], every frame
+ANA_LOOP = 17                      # his jump (group 1, 0) from this frame on: legs short, long, short
+ANA_LAST = 26                      # its last frame (CG_END, looping to itself: the held picture)
+ANA_HOLD = 3                       # each of frames 17 to 26 holds 3 game frames; in flight twice that
+CHAR_DATA = 0x14                   # an animation frame record
+CG_CTR = 0x142                     # frames left on the animation's current frame
+CHAR_SET2 = 0x8C034F54             # pl_char_set2(char, group, number, frame)
+ANA_GRAV_LIT = 0x1114              # -DOT_Y(0.375), loaded by mova in the two routines below
+ANA_GRAV_SITES = (0x1098, 0x10CE)  # jump_punch_move, jump_kick_nml: after their mova
+ANA_GRAV_OLD = bytes.fromhex('08f26ce027fe')   # fmov @r0,fr2 / mov #108,r0 / fmov fr2,@(r0,r14)
+ANA_GRAV_NEW = struct.pack('<3H', 0x6002, 0x400B, 0x64E3)   # mov.l @r0,r0 / jsr @r0 / mov r14,r4
+ANA_GRAV = 0xBF4DB6DB              # -0.8035714
 DATA = (0x8C11EA20, 0x8C11EA72)    # table (one byte per id), command record
 TABLE = DATA[0]
 RECORD = (DATA[0] + 0x3B + 3) & ~3
@@ -572,7 +673,18 @@ def code_land():
     a.w(0x4F26)               #  lds.l @r15+,pr
     a.label('moves')
     a.w(0x2338)               # tst r3,r3
-    a.bt('orig')              #                       not a special, throw or hyper
+    a.bf('vert')              #                       a special, throw or hyper
+    a.movw(0, 'K1D0')         # mov.w 0x1D0,r0
+    a.w(0x004C)               # mov.b @(r0,r4),r0     action
+    a.w(0x8800 | NORMAL)      # cmp/eq #0x14,r0
+    a.bf('orig')              #                       not a normal either
+    a.w(0x8441)               # mov.b @(1,r4),r0      a normal: character id
+    a.w(0x600C)               # extu.b r0,r0
+    a.movl(1, 'RULES')        # mov.l flight.rules,r1
+    a.w(0x001C)               # mov.b @(r0,r1),r0
+    a.w(0xC800 | RULE_NORMALS_END)  # tst #RULE_NORMALS_END,r0
+    a.bt('orig')              #                       switched off: normals keep flying
+    a.label('vert')
     a.w(0x2778)               # tst r7,r7
     a.bf('orig')              #                       a flyer: their own moves handle flight
     a.w(0xE060)               # mov #96,r0
@@ -597,6 +709,7 @@ def code_land():
     a.long('ORIG', LAND_ORIG)
     a.long('FLYEND', Sym('flight.unfly:restore'))  # restore, then the flight end
     a.long('NAT', Sym('flight.native'))
+    a.long('RULES', Sym('flight.rules'))
     out = a.build()
     return out, a.labels, a.relocs
 
@@ -647,6 +760,19 @@ def code_init():
     native(a)                 # r0 = flyer? (uses r1)
     a.w(0x2008)               # tst r0,r0
     a.bf('set')               #                       a flyer: their own (group 26)
+    a.w(0x8441)               # mov.b @(1,r4),r0      character id
+    a.w(0x600C)               # extu.b r0,r0
+    a.movl(1, 'RULES')        # mov.l flight.rules,r1
+    a.w(0x001C)               # mov.b @(r0,r1),r0
+    a.w(0xC800 | RULE_KEEP_JUMP)  # tst #RULE_KEEP_JUMP,r0
+    a.bt('jump')              #                       not one who keeps the jump
+    a.movw(0, 'K158')         # mov.w 0x158,r0
+    a.w(0x004D)               # mov.w @(r0,r4),r0     char_no: group << 8 | number
+    a.movw(1, 'KJUMP')        # mov.w 0x0100,r1
+    a.w(0x3010)               # cmp/eq r1,r0          already in the jump (his leg loop):
+    a.bf('jump')
+    a.w(0x000B)               # rts                   left as it is, through any turn
+    a.w(0x0009)               #  nop
     a.label('jump')
     a.w(0xE501)               # mov #1,r5             group 1 index FALL: the
     a.w(0xE600 | FALL)        # mov #FALL,r6          neutral falling loop
@@ -656,9 +782,12 @@ def code_init():
     a.w(0x0009)               #  nop
     a.word('K201', 0x0201)
     a.word('K1F9', 0x01F9)
+    a.word('K158', 0x0158)
+    a.word('KJUMP', 1 << 8 | 0)
     a.long('INIT', FLIGHT_INIT)
     a.long('ANIM', ANIM)
     a.long('NAT', Sym('flight.native'))
+    a.long('RULES', Sym('flight.rules'))
     out = a.build()
     return out, a.labels, a.relocs
 
@@ -742,6 +871,266 @@ HEADER = """# Flight core. Generated by tools/flight.py; edit that, not this fil
 # See tools/flight.py for how it works."""
 
 
+def code_ana_grav():
+    """Anakaris's air normals (r4 = r14 = him; called in place of storing the
+    gravity, which they do only when it is 0): set it unless in our flight."""
+    a = Asm(0x8C000000)
+    a.movw(0, 'K201')         # mov.w 0x201,r0
+    a.w(0x004C)               # mov.b @(r0,r4),r0
+    a.w(0x8800 | MARK)        # cmp/eq #MARK,r0
+    a.bt('out')               #                       our flight: no gravity, he stays level
+    a.movl(1, 'GRAV')         # mov.l GRAV,r1
+    a.w(0xE06C)               # mov #108,r0
+    a.w(0x0416)               # mov.l r1,@(r0,r4)     gravity -0.804, as his code does
+    a.label('out')
+    a.w(0x000B)               # rts
+    a.w(0x0009)               #  nop
+    a.word('K201', 0x0201)
+    a.long('GRAV', ANA_GRAV)
+    return a.build(), a.relocs
+
+
+def ana_copy(a, reg, off_label):
+    """reg = his code copy's routine: 0x0CE30000 + work_no (+0x1A4) * 0x8000 + the
+    offset in the literal off_label (r14 = him; uses r0 and r2)."""
+    a.movw(0, 'K1A4')                  # mov.w 0x1A4,r0
+    a.w(0x00EC | reg << 8)             # mov.b @(r0,r14),reg   work_no
+    a.w(0x600C | reg << 8 | reg << 4)  # extu.b reg,reg
+    a.w(0x4028 | reg << 8)             # shll16 reg
+    a.w(0x4001 | reg << 8)             # shlr reg              * 0x8000
+    a.movl(2, off_label)               # mov.l 0x0CE30000 + offset,r2
+    a.w(0x302C | reg << 8)             # add r2,reg
+
+
+def code_ana_sp():
+    """pl04_tbl[8] (r4 = Anakaris): his specials and hypers as usual; then in our
+    flight, still in a special or hyper, no vertical speed or gravity."""
+    a = Asm(0x8C000000)
+    a.w(0x4F22)               # sts.l pr,@-r15
+    a.w(0x2FE6)               # mov.l r14,@-r15
+    a.w(0x6E43)               # mov r4,r14
+    ana_copy(a, 1, 'SP')
+    a.w(0x410B)               # jsr @r1               pl04_sp_atck
+    a.w(0x64E3)               #  mov r14,r4
+    a.movw(0, 'K201')         # mov.w 0x201,r0
+    a.w(0x00EC)               # mov.b @(r0,r14),r0
+    a.w(0x8800 | MARK)        # cmp/eq #MARK,r0
+    a.bf('out')               #                       not in our flight
+    a.movw(0, 'K1D0')         # mov.w 0x1D0,r0
+    a.w(0x00EC)               # mov.b @(r0,r14),r0    action
+    a.w(0x8815)               # cmp/eq #0x15,r0       special
+    a.bt('level')
+    a.w(0x881D)               # cmp/eq #0x1D,r0       hyper
+    a.bf('out')               #                       anything else (a throw): as before
+    a.label('level')
+    a.w(0xE100)               # mov #0,r1
+    a.w(0xE060)               # mov #96,r0
+    a.w(0x0E16)               # mov.l r1,@(r0,r14)    vertical speed 0
+    a.w(0xE06C)               # mov #108,r0
+    a.w(0x0E16)               # mov.l r1,@(r0,r14)    gravity 0: level, flight goes on
+    a.label('out')
+    a.w(0x6EF6)               # mov.l @r15+,r14
+    a.w(0x4F26)               # lds.l @r15+,pr
+    a.w(0x000B)               # rts
+    a.w(0x0009)               #  nop
+    a.word('K1A4', 0x01A4)
+    a.word('K201', 0x0201)
+    a.word('K1D0', 0x01D0)
+    a.long('SP', ANA_SLOT0 + ANA_SP)
+    return a.build(), a.relocs
+
+
+def code_ana_main():
+    """pl04_tbl[0], every frame (r4 = Anakaris; pl04_main is empty): in our flight
+    his jump's frames ANA_LOOP to ANA_LAST, over and over, at half speed, in place
+    of the still fall."""
+    a = Asm(0x8C000000)
+    a.movw(0, 'K201')         # mov.w 0x201,r0
+    a.w(0x004C)               # mov.b @(r0,r4),r0
+    a.w(0x8800 | MARK)        # cmp/eq #MARK,r0
+    a.bf('ret')               #                       not in our flight
+    a.movw(0, 'K1D0')         # mov.w 0x1D0,r0
+    a.w(0x004C)               # mov.b @(r0,r4),r0     action
+    a.w(0x8818)               # cmp/eq #0x18,r0       flying (not attacking)
+    a.bf('ret')
+    a.w(0xE06C)               # mov #108,r0
+    a.w(0x004E)               # mov.l @(r0,r4),r0     gravity: nonzero while taking off
+    a.w(0x4000)               # shll r0
+    a.w(0x2008)               # tst r0,r0
+    a.bf('ret')               #                       taking off: its jump plays on
+    a.movw(0, 'K158')         # mov.w 0x158,r0
+    a.w(0x014D)               # mov.w @(r0,r4),r1     char_no: group << 8 | number
+    a.movw(2, 'KFALL')        # mov.w 0x010A,r2
+    a.w(0x3120)               # cmp/eq r2,r1          the fall flight sets
+    a.bt('set')
+    a.movw(2, 'KJUMP')        # mov.w 0x0100,r2
+    a.w(0x3120)               # cmp/eq r2,r1          his jump
+    a.bf('ret')
+    a.movw(0, 'K168')         # mov.w 0x168,r0
+    a.w(0x054E)               # mov.l @(r0,r4),r5     char_adrs
+    a.movw(0, 'K132')         # mov.w 0x132,r0
+    a.w(0x064D)               # mov.w @(r0,r4),r6     char_ofs
+    a.w(0x666D)               # extu.w r6,r6
+    a.w(0x365C)               # add r5,r6             the groups' table
+    a.w(0x5661)               # mov.l @(4,r6),r6      group 1's offset
+    a.w(0x365C)               # add r5,r6
+    a.w(0x6662)               # mov.l @r6,r6          its number 0, the jump
+    a.w(0x365C)               # add r5,r6             r6 = its first frame record
+    a.movw(0, 'K154')         # mov.w 0x154,r0
+    a.w(0x014E)               # mov.l @(r0,r4),r1     cg_adrs: the frame shown
+    a.w(0x6213)               # mov r1,r2
+    a.w(0x3268)               # sub r6,r2             bytes into the jump
+    a.movw(3, 'KF17')         # mov.w ANA_LOOP * 0x14,r3
+    a.w(0x3233)               # cmp/ge r3,r2
+    a.bf('ret')               #                       before frame 17 (after the takeoff): plays on
+    a.movw(3, 'KF26')         # mov.w ANA_LAST * 0x14,r3
+    a.w(0x3230)               # cmp/eq r3,r2          the last frame, which holds itself
+    a.w(0x0729)               # movt r7
+                              # half speed: +1 to the hold every other frame (flight's time
+    a.movw(0, 'KT')           # mov.w TIMER,r0        left counts down by 1 each frame),
+    a.w(0x004D)               # mov.w @(r0,r4),r0     only while it is at most the frame's
+    a.w(0xC801)               # tst #1,r0             own, so a frame never holds longer than
+    a.bt('even')              #                       twice that (a frozen game included)
+    a.movw(0, 'KCTR')         # mov.w 0x142,r0
+    a.w(0x014C)               # mov.b @(r0,r4),r1     cg_ctr
+    a.w(0xE200 | ANA_HOLD)    # mov #ANA_HOLD,r2
+    a.w(0x3127)               # cmp/gt r2,r1
+    a.bt('ret')
+    a.w(0x7101)               # add #1,r1
+    a.w(0x000B)               # rts
+    a.w(0x0414)               #  mov.b r1,@(r0,r4)    cg_ctr + 1
+    a.label('even')           # on the other frames, the last frame's hold ending: back to 17
+    a.w(0x2778)               # tst r7,r7
+    a.bt('ret')
+    a.movw(0, 'KCTR')         # mov.w 0x142,r0
+    a.w(0x004C)               # mov.b @(r0,r4),r0     cg_ctr
+    a.w(0x8801)               # cmp/eq #1,r0
+    a.bt('set')
+    bra(a, 'ret')
+    a.w(0x0009)               #  nop
+    a.label('set')
+    a.movl(0, 'SET2')         # mov.l pl_char_set2,r0
+    a.w(0xE501)               # mov #1,r5             group 1
+    a.w(0xE600)               # mov #0,r6             number 0, his jump
+    a.w(0x402B)               # jmp @r0               pl_char_set2(him, 1, 0, ANA_LOOP)
+    a.w(0xE700 | ANA_LOOP)    #  mov #ANA_LOOP,r7
+    a.label('ret')
+    a.w(0x000B)               # rts
+    a.w(0x0009)               #  nop
+    a.word('K201', 0x0201)
+    a.word('K1D0', 0x01D0)
+    a.word('K158', 0x0158)
+    a.word('KFALL', 1 << 8 | FALL)
+    a.word('KJUMP', 1 << 8 | 0)
+    a.word('K168', 0x0168)
+    a.word('K132', 0x0132)
+    a.word('K154', 0x0154)
+    a.word('KF17', ANA_LOOP * CHAR_DATA)
+    a.word('KF26', ANA_LAST * CHAR_DATA)
+    a.word('KCTR', CG_CTR)
+    a.word('KT', TIMER)
+    a.long('SET2', CHAR_SET2)
+    return a.build(), a.relocs
+
+
+def code_ana_set():
+    """pl04_atck_set, attack type 1 (r4 = Anakaris): in our flight with the
+    opponent airborne, or grounded and far, his super jump's normals; then
+    jump_atck_ck in his copy."""
+    a = Asm(0x8C000000)
+    a.w(0x4F22)               # sts.l pr,@-r15
+    a.w(0x2FE6)               # mov.l r14,@-r15
+    a.w(0x6E43)               # mov r4,r14
+    a.movw(0, 'K201')         # mov.w 0x201,r0
+    a.w(0x00EC)               # mov.b @(r0,r14),r0
+    a.w(0x8800 | MARK)        # cmp/eq #MARK,r0
+    a.bf('call')              #                       not in our flight
+    a.movw(0, 'K20C')         # mov.w 0x20C,r0
+    a.w(0x01EE)               # mov.l @(r0,r14),r1    the opponent
+    a.w(0x2118)               # tst r1,r1
+    a.bt('call')
+    a.movw(0, 'K1F9')         # mov.w 0x1F9,r0
+    a.w(0x001C)               # mov.b @(r0,r1),r0     its stance
+    a.w(0x8802)               # cmp/eq #2,r0          airborne
+    a.bt('sj')
+    a.movl(0, 'NEAR')         # mov.l ANA_NEAR,r0     grounded: close or far, as Dhalsim's
+    a.w(0x405A)               # lds r0,fpul           close and far normals pick
+    a.w(0xF40D)               # fsts fpul,fr4
+    a.movl(1, 'FAR')          # mov.l pl_far_ck,r1
+    a.w(0x410B)               # jsr @r1               1: more than ANA_NEAR away sideways
+    a.w(0x64E3)               #  mov r14,r4
+    a.w(0x2008)               # tst r0,r0
+    a.bt('call')              #                       close: the normal jump's set
+    a.label('sj')
+    a.movw(0, 'K1FC')         # mov.w 0x1FC,r0
+    a.w(0xE102)               # mov #2,r1
+    a.w(0x0E14)               # mov.b r1,@(r0,r14)    sjump_flag: the super jump's set
+    a.label('call')
+    ana_copy(a, 1, 'CK')      # r1 = jump_atck_ck in his copy
+    a.w(0x410B)               # jsr @r1               jump_atck_ck: the attack starts
+    a.w(0x64E3)               #  mov r14,r4
+    a.movw(0, 'K201')         # mov.w 0x201,r0
+    a.w(0x00EC)               # mov.b @(r0,r14),r0
+    a.w(0x8800 | MARK)        # cmp/eq #MARK,r0
+    a.bf('out')
+    a.movw(0, 'K1FC')         # mov.w 0x1FC,r0
+    a.w(0xE100)               # mov #0,r1
+    a.w(0x0E14)               # mov.b r1,@(r0,r14)    our flight keeps sjump_flag 0
+    a.label('out')
+    a.w(0x6EF6)               # mov.l @r15+,r14
+    a.w(0x4F26)               # lds.l @r15+,pr
+    a.w(0x000B)               # rts
+    a.w(0x0009)               #  nop
+    a.word('K201', 0x0201)
+    a.word('K20C', 0x020C)
+    a.word('K1F9', 0x01F9)
+    a.word('K1FC', 0x01FC)
+    a.word('K1A4', 0x01A4)
+    a.long('CK', ANA_SLOT0 + ANA_ATCK_CK)
+    a.long('FAR', FAR_CK)
+    a.long('NEAR', struct.unpack('<I', struct.pack('<f', ANA_NEAR))[0])
+    return a.build(), a.relocs
+
+
+def ana_lines():
+    """Anakaris's extra lines in patches/flight/anakaris.patch (step 8)."""
+    L = []
+    for k, name in enumerate(ANA_FILES):
+        d = game_files.read(name)
+        base = ANA_SLOT0 + k * ANA_SLOT
+        assert struct.unpack_from('<I', d, ANA_SET_ENTRY)[0] == base + ANA_ATCK_CK, name
+        assert struct.unpack_from('<I', d, ANA_GRAV_LIT)[0] == ANA_GRAV, name
+        assert struct.unpack_from('<I', d, ANA_SP_ENTRY)[0] == base + ANA_SP, name
+        assert struct.unpack_from('<I', d, ANA_MAIN_ENTRY)[0] == base + ANA_MAIN, name
+        assert d[ANA_MAIN:ANA_MAIN + 4] == bytes.fromhex('0b000900'), name   # pl04_main: rts / nop
+        L.append(f'file /{name}    # Anakaris, code copy {"ABCDEF"[k]}')
+        for at in ANA_GRAV_SITES:
+            assert d[at:at + 6] == ANA_GRAV_OLD, name
+            L.append(caves.edit_line(f'{at:08X}', ANA_GRAV_OLD, ANA_GRAV_NEW.hex(' '),
+                                     'air normal: call flight.anakaris_grav in place of storing the gravity'))
+        L.append(caves.edit_line(f'{ANA_GRAV_LIT:08X}', d[ANA_GRAV_LIT:ANA_GRAV_LIT + 4],
+                                 '{flight.anakaris_grav}', 'the gravity float -> the address of that check'))
+        L.append(caves.edit_line(f'{ANA_SET_ENTRY:08X}', d[ANA_SET_ENTRY:ANA_SET_ENTRY + 4],
+                                 '{flight.anakaris_set}', 'attack type 1 -> super-jump normals check'))
+        L.append(caves.edit_line(f'{ANA_SP_ENTRY:08X}', d[ANA_SP_ENTRY:ANA_SP_ENTRY + 4],
+                                 '{flight.anakaris_sp}', 'specials and hypers -> level in our flight'))
+        L.append(caves.edit_line(f'{ANA_MAIN_ENTRY:08X}', d[ANA_MAIN_ENTRY:ANA_MAIN_ENTRY + 4],
+                                 '{flight.anakaris_main}', 'every frame (pl04_main, empty) -> the flying leg loop'))
+    g, rg = code_ana_grav()
+    s_, rs = code_ana_set()
+    p, rp = code_ana_sp()
+    m, rm = code_ana_main()
+    L += ['', 'file ' + FILE]
+    L += caves.piece_lines('flight.anakaris_grav', g, rg, note="his air normals' gravity, none in our flight")
+    L += caves.piece_lines('flight.anakaris_set', s_, rs,
+                           note="in our flight against an airborne opponent, his super jump's normals")
+    L += caves.piece_lines('flight.anakaris_sp', p, rp,
+                           note='his specials and hypers stay level in our flight')
+    L += caves.piece_lines('flight.anakaris_main', m, rm,
+                           note="in our flight, his jump's leg loop (frames 17 to 26) in place of the fall")
+    return L
+
+
 def write_features():
     """The flight block of features.txt (between the markers, in [mayhem])."""
     L = [MARK_BEGIN,
@@ -801,6 +1190,9 @@ def pieces():
          "flight time, a u16 per character id (Magneto's 600; the flyers' own)"),
         ('flight.native', b''.join(struct.pack('<H', NATIVE.get(i, 0)) for i in range(0x3C)), [], None, {},
          "the flyers' own flight timers, a u16 per character id (offset, +1 a long; 0 not a flyer)"),
+        ('flight.rules', bytes(0x3C), [], None, {},
+         "a byte per character id, flight's switches: 1 keeps the jump (group 1, 0) through the "
+         "flight's movement animations, 2 lets a normal that rises or falls end flight"),
         ('flight.data', data, [], TABLE, {'flight.data:record': RECORD - TABLE},
          "flight table (a byte per character id, MARK = picked), then the command record "
          "(Storm's qcb + LK+HK)"),
@@ -834,11 +1226,20 @@ def main():
     for f in CHARDIR.glob('*.patch'):
         f.unlink()
     for i in IDS:
+        extra = ['', *ana_lines()] if i == ANA else []
+        rules = (RULE_KEEP_JUMP if i in KEEP_JUMP else 0) | (RULE_NORMALS_END if i in NORMALS_END else 0)
+        if rules:
+            extra = ['', 'file ' + FILE, caves.edit_line(
+                f'flight.rules+{i:02X}', b'\0', f'{rules:02x}', 'flight switches: '
+                + ', '.join(t for b, t in ((RULE_KEEP_JUMP, 'keep the jump through the movement animations'),
+                                           (RULE_NORMALS_END, 'normals that rise or fall end flight'))
+                            if rules & b)), *extra]
         (CHARDIR / f'{slug(i)}.patch').write_text(
             f'# Flight: {NAMES[i]}. Generated by tools/flight.py; edit that, not this file.\n'
             '# Needs patches/flight.patch (the build adds it).\n'
             f'file {FILE}\n' + caves.edit_line(f'flight.data+{i:02X}', b'\0', f'{MARK:02x}',
-                                               f'flight table entry {i:02X}') + '\n')
+                                               f'flight table entry {i:02X}') + '\n'
+            + ''.join(x + '\n' for x in extra))
     write_features()
     assert set(NATIVE) == set(FLYERS) == set(OWN_TIME) == set(OWN_TAKEOFF)
     print(f'wrote {CORE.name} and {len(IDS)} character patches in patches/flight/')

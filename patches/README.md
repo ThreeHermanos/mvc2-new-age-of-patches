@@ -23,6 +23,18 @@ Magic ROM and flight are picked by character: `tools/magic_rom_gen.py` and
 python tools/mvc2.py build flight.ryu flight.guile   # flight for just these two
 ```
 
+Flight has per-character switches: a byte per character id in the piece
+`flight.rules`, written by that character's `flight.<character>` patch. Bit 1 keeps
+the character's jump animation playing through Flight's movement animations
+(Anakaris's leg loop). Bit 2 makes an air normal that sets a vertical speed or
+gravity end the flight, so a dive drops to the ground; with it clear, every normal
+keeps flight. Only Anakaris has them. To switch one on for another character, add
+its id to `KEEP_JUMP` or `NORMALS_END` in `tools/flight.py`. Bit 2 would end flight
+on every air normal of Tron's and likely Storm's, on Hulk's and Cable's j.HP and
+Doom's j.HK, and on the dives (↓ + LP of Zangief; ↓ + HK of Morrigan, Wolverine,
+Rogue, Hayato, Chun-Li, Shuma-Gorath, War Machine, Iron Man, Thanos, Jin and Bone
+Wolverine); see `docs/memory-layout.md`.
+
 Some features are generated instead of written as a `.patch` file (`@name` in
 `features.txt`: `tools/name.py` makes the edits) and take settings:
 
