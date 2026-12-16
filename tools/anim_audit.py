@@ -35,7 +35,8 @@ EFFECT = {'ew', 'nw', 'w', 'ef_w', 'tw'}
 OPP = {'em', 'em_w', 'catch_w', 'target_w'}
 # fields whose values the game keeps in a known range
 DOMAIN = {'atck_level': range(3), 'nml_no': range(3), 'atck_pk': range(2), 'pl_stance': range(3),
-          'dm_dir': range(32)}    # a direction in 32nds of a turn
+          'dm_dir': range(32),    # a direction in 32nds of a turn
+          'pl_no': range(2)}      # player 1 or 2
 INCLUDES = []
 INT_TYPES = r'(?:Uint8|Sint8|Uint16|Sint16|Uint32|Sint32|int|char|short|unsigned|signed|u8|s8|u16|s16)'
 CAP = 64
@@ -132,6 +133,10 @@ class Unit:
         if k == 'cast': return self.vals(e[1], fn, depth)
         if k == 'mem':
             if e[2] in DOMAIN: return set(DOMAIN[e[2]])
+            if e[1][0] == 'index' and e[1][1][0] == 'id' and fn in self.funcs:
+                # tbl[...].field: that column of a table of structs (SonSon's pos_tbl[sub_type].no)
+                v = self.struct_column(self.funcs[fn][0], e[1][1][1], e[2], depth)
+                if v is not False: return v
             if e[2] == 'no' and e[1][0] == 'mem' and e[1][2] == 'b':
                 # what this function stored there before setting it; else the animation
                 # already playing (nothing new)
@@ -181,9 +186,16 @@ class Unit:
             return out if len(out) <= CAP else None
         if k == 'index':
             if e[1][0] == 'id' and fn in self.funcs and self.local_vals(fn, e[1][1], depth) is not False:
-                # an element of a local array: what the function stores in it
                 nm = e[1][1]
-                return self.stores(fn, lambda l: l[0] == 'index' and l[1] == ('id', nm), depth)
+                # a static table declared in the function (Bison's pls26_00_tbl[] = { 8, 8, 9, 10 })
+                if self.local_table(fn, nm): return self.table_vals(e, fn, depth)
+                # a pointer to a row of a table (anm = pls1f_00_anm_tbl[no] ; ... anm[0])
+                row = self.row_vals(fn, nm, e[2], depth)
+                if row is not False: return row
+                # an element of a local array: what the function stores in it; nothing stored
+                # is a number not worked out, not an animation never set
+                v = self.stores(fn, lambda l: l[0] == 'index' and l[1] == ('id', nm), depth)
+                return v or None
             return self.table_vals(e, fn, depth)
         return None
 
@@ -252,24 +264,72 @@ class Unit:
             while a[0] in ('un', 'cast', 'bin', 'index') and a[0] != 'id':
                 a = a[2] if a[0] == 'un' else a[1]
             if a[0] != 'id': return False
-            m = re.search(r'\b(\w+)\s+' + re.escape(a[1]) + r'\s*(?:\[[^\]]*\]\s*)+=\s*\{', self.src[f])
-            if not m or m.group(1) not in self.structs: return None
-            names = self.structs[m.group(1)]
-            if field not in names: return None
-            col = names.index(field)
-            i = m.end(); d = 1; start = i
-            while d and i < len(self.src[f]):
-                d += {'{': 1, '}': -1}.get(self.src[f][i], 0); i += 1
-            body_t = self.src[f][start:i - 1]
-            for row in re.findall(r'\{([^{}]*)\}', body_t):
-                items = [x.strip() for x in row.split(',') if x.strip()]
-                if len(items) != len(names): return None
-                try:
-                    v = self.vals(M.P(M.tokenize(items[col])).expr(), None, depth + 1)
-                except Exception:
-                    return None
-                if v is None: return None
-                out |= v
+            v = self.struct_column(f, a[1], field, depth)
+            if v is False: return None
+            if v is None: return None
+            out |= v
+        return out
+
+    def struct_column(self, f, tname, field, depth):
+        """every value of one field in a table of structs (TYPE tname[] = { { ... }, ... });
+        False when tname is not such a table in the file"""
+        m = re.search(r'\b(\w+)\s+' + re.escape(tname) + r'\s*(?:\[[^\]]*\]\s*)+=\s*\{', self.src[f])
+        if not m or m.group(1) not in self.structs: return False
+        names = self.structs[m.group(1)]
+        if field not in names: return None
+        col = names.index(field)
+        i = m.end(); d = 1; start = i
+        while d and i < len(self.src[f]):
+            d += {'{': 1, '}': -1}.get(self.src[f][i], 0); i += 1
+        out = set()
+        for row in re.findall(r'\{([^{}]*)\}', self.src[f][start:i - 1]):
+            items = [x.strip() for x in row.split(',') if x.strip()]
+            if len(items) != len(names): return None
+            try:
+                v = self.vals(M.P(M.tokenize(items[col])).expr(), None, depth + 1)
+            except Exception:
+                return None
+            if v is None: return None
+            out |= v
+        return out
+
+    def local_table(self, fn, name):
+        """whether the function declares name as a table with its values (static Uint8 t[] = {...})"""
+        found = [False]
+        def see(node):
+            if node[0] == 'decl':
+                for n, init in node[1]:
+                    if n == name and init is not None and init[0] in ('list', 'table'): found[0] = True
+        walk(self.funcs[fn][2], see)
+        return found[0]
+
+    def row_vals(self, fn, name, ix, depth):
+        """p[k] where the function sets p = tbl[...] and tbl is a table of rows (Uint8 tbl[62][2]):
+        column k of every row; False when p is not set so"""
+        f, params, body = self.funcs[fn]
+        src = []
+        def see(node):
+            if node[0] == 'assign' and node[1] == '=' and node[2] == ('id', name): src.append(node[3])
+            if node[0] == 'decl':
+                for n, init in node[1]:
+                    if n == name and init is not None and init[0] not in ('list', 'table', 'struct'): src.append(init)
+        walk(body, see)
+        if not src: return False
+        ks = self.vals(ix, fn, depth + 1)
+        if not ks: return None
+        out = set()
+        for a in src:
+            while a[0] in ('cast', 'un') and a[0] != 'id': a = a[1] if a[0] == 'cast' else a[2]
+            if a[0] != 'index' or a[1][0] != 'id': return False
+            t = a[1][1]
+            m = re.search(r'\b' + re.escape(t) + r'\s*\[[^\]]*\]\s*\[\s*(\d+)\s*\]\s*=\s*\{', self.src[f])
+            if not m: return None
+            w = int(m.group(1))
+            seq = self.leaves(t, f, fn, depth, ordered=True)
+            if not seq or len(seq) % w: return None
+            for k in ks:
+                if not 0 <= k < w: return None
+                out |= set(seq[k::w])
         return out
 
     def param_vals(self, fn, ix, depth):
@@ -398,26 +458,41 @@ class Unit:
     # ---- char_no.b.grp / .b.no stored by hand, along each path through the function
     def pairs(self, fn):
         """[(group values or None, number values or None, whose)] for each store to char_no.b.no,
-        with the group stored last on the way there"""
+        with the group stored last on the way there. A number stored before any group on its
+        path waits for the group stored next, before the next animation set (Captain America's
+        wins: b.no = 7 ... b.grp = Char_Win ; pl_char_set( pl_w, b.grp, b.no ))"""
         out = []
         isf = lambda l, fld: l[0] == 'mem' and l[2] == fld and l[1][0] == 'mem' and l[1][2] == 'b'
         def owner(l):
             w = root_name(l[1][1]); return 'self' if w in SELF else 'effect' if w in EFFECT else 'opp' if w in OPP else 'self'
+        # cur: (group values or None, whose, numbers waiting for a group) or None
         def expr(e, cur):
             if not isinstance(e, tuple): return cur
             if e[0] == 'assign' and e[1] == '=':
                 cur = expr(e[3], cur)
-                if isf(e[2], 'grp'): return (self.vals(e[3], fn), owner(e[2]))
-                if isf(e[2], 'no'): out.append((cur[0] if cur else None, self.vals(e[3], fn), owner(e[2])))
+                if isf(e[2], 'grp'):
+                    g = self.vals(e[3], fn)
+                    for v, w in (cur[2] if cur else ()):
+                        out.append((g, v, w))
+                    return (g, owner(e[2]), ())
+                if isf(e[2], 'no'):
+                    v = self.vals(e[3], fn)
+                    out.append((cur[0] if cur else None, v, owner(e[2])))
+                    if not cur or cur[0] is None:
+                        return (None, cur[1] if cur else None, (cur[2] if cur else ()) + ((v, owner(e[2])),))
                 return cur
             for x in e[1:]:
                 if isinstance(x, tuple): cur = expr(x, cur)
                 elif isinstance(x, list):
                     for y in x: cur = expr(y, cur)
+            if e[0] == 'call' and e[1][0] == 'id' and e[1][1] in SETTERS and cur and cur[2]:
+                cur = (cur[0], cur[1], ())       # set: the numbers waiting are used up
             return cur
         def join(a, b):
-            if a is None or b is None or a[0] is None or b[0] is None: return a or b
-            return (a[0] | b[0], a[1])
+            if a is None or b is None: return a or b
+            pend = a[2] + tuple(x for x in b[2] if x not in a[2])
+            if a[0] is None or b[0] is None: return (a[0] if b[0] is None else b[0], a[1] or b[1], pend)
+            return (a[0] | b[0], a[1], pend)
         def st(node, cur):
             if not isinstance(node, tuple) or not node: return cur
             k = node[0]

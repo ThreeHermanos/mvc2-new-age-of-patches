@@ -14,7 +14,8 @@ The output:
 
   window.MVC2_ANIM_GROUPS[character id] = {
     groups: [ { name, items: [ { name, anims, source, note? } ] } ],
-    unsorted: [ { anim, why } ]
+    used: [ { anims, kind, text, code, item?, with? } ],
+    unsorted: [ { anim, state, why, dup?, lines?, lines_from? } ]
   }
 
   groups    in a fixed order (CATEGORIES below), those with nothing left out; a few characters
@@ -27,7 +28,20 @@ The output:
   source    the code that plays it: 'pl_act.c act_walk' (the engine every character runs),
             's_pl00.c sp_hadou' (the character's own file), 'shl00_00.c' (an effect's file)
   note      what else is worth knowing: what the code's comments say, a case it needs
-  unsorted  the animations no code was found to play, each once, and why
+  used      animations the game plays that the steps below can't place, read by hand from the
+            code (tools/anim_verdicts.json): kind (move, effect, win, intro, throw, assist,
+            system, shared), text (where and how the game plays them), code (the routine), item
+            ([group index, item index] of the move that plays them, when it has one) or with
+            (the played [group, animation] they are shown with: for shared, the entry with the
+            same frames)
+  unsorted  the animations nothing plays, each once: state 'unused', or 'undetermined' when a
+            number the code works out in a match might still reach it; why says which; dup,
+            when every picture it shows is one another animation shows and the other way round
+            (pictures below), whatever the timing or order: [group, animation] of that one, a
+            played animation if one matches, else the first unsorted one
+            lines, when the game's code recolours its pictures' palette lines where it plays them
+            (ef_color_set; recolour_unsorted below): {line: [file palette for LP, LK, HP, HK, A1,
+            A2]}, and lines_from, where those colours come from
 
 Every animation (a distinct animation offset among a character's groups) is in at least one
 item or in unsorted. One that several moves play is in each of them; it is first put in
@@ -81,6 +95,10 @@ SHARED = [
     (STAND, 'Walk back', [(0, 3)], 'pl_act.c act_walk', None),
     (STAND, 'Walk forward (heavy armour)', [(0, 8)], 'pl_act.c act_walk', 'While a move gives heavy armour.'),
     (STAND, 'Walk back (heavy armour)', [(0, 9)], 'pl_act.c act_walk', 'While a move gives heavy armour.'),
+    (STAND, 'Walk forward: stopping', [(0, 4)], 'pl_main.c act_walk', 'When the stick is let go mid-walk (Captain Commando and Servbot run code of their own).'),
+    (STAND, 'Walk back: stopping', [(0, 5)], 'pl_main.c act_walk', 'When the stick is let go mid-walk (Captain Commando and Servbot run code of their own).'),
+    (STAND, 'Step forward (before the fight)', [(0, 6)], 'pl_main.c act_walk', 'The short steps of the round start, when only walking is allowed (vs_sys ctrl_flag CTRL_WALK).'),
+    (STAND, 'Step back (before the fight)', [(0, 7)], 'pl_main.c act_walk', 'The short steps of the round start, when only walking is allowed (vs_sys ctrl_flag CTRL_WALK).'),
     (STAND, 'Turn around', [(4, 0)], 'pl_act.c act_turn', None),
     (CROUCH, 'Crouch', [(3, 0), (3, 1), (3, 2)], 'pl_act.c act_crouch, act_crouching, act_stand_up', 'Going down, held, standing up.'),
     (CROUCH, 'Turn around (crouching)', [(4, 1)], 'pl_act.c act_crouch_turn', None),
@@ -185,7 +203,191 @@ def load_char(cid):
     t = open(p, encoding='utf-8').read()
     d = json.JSONDecoder().raw_decode(t, t.index(']=') + 2)[0]
     return {'groups': d['groups'], 'next': {int(k): v[1] for k, v in d['anims'].items()},
-            'caught': d.get('caught') or [], 'name': d['name']}
+            'caught': d.get('caught') or [], 'name': d['name'],
+            'frames': {int(k): v[0] for k, v in d['anims'].items()}, 'sprites': d['sprites'], 'zoom': d.get('zoom') or []}
+
+
+def pictures(C, p, marks):
+    """The set of distinct pictures animation p shows (its own frames, without timing, order or
+    repeats): each frame's sprite cells [x, y, part, flags, palette line] and zoom record, with
+    its marks (bytes 0-1 cg_prm/cg_type, 16-17 cg_rival) when the character has an overlay that
+    reads them (move_effects.js MVC2_OVERLAYS: Magneto's cape...)."""
+    sp, zoom, out = C['sprites'], C['zoom'], set()
+    for f in C['frames'].get(p, []):
+        n = f[1] & 0x7fff; cells = sp[n] if n < len(sp) and sp[n] else []
+        h = f[2]; z = int(h[26:28], 16)
+        out.add((tuple(tuple(c[:5]) for c in cells), tuple(zoom[z]) if 0 < z < len(zoom) and zoom[z] else (),
+                 (h[0:4], h[32:36]) if marks else None))
+    return frozenset(out)
+
+
+# ---------------------------------------------------------------- palette lines the code recolours
+# ef_color_set(w, no, col, cnt) (pl_char.c) copies effect palettes col..col+cnt-1 into the
+# player's palette lines no.. for as long as the move runs: what is drawn in those lines takes
+# the effect palettes (file palette 48 + 8 * col_cnt + col, after the 48 colour lines and the 8
+# status sets). An animation nothing plays has no move to do that for it, so it takes the lines
+# of the played animations that draw the same pictures.
+EF_CALL = re.compile(r'ef_color_set\(\s*(\w+)\s*,\s*(\d+)\s*,\s*([^,;]+?)\s*,\s*(\d+)\s*\)')
+PARITY = re.compile(r'if\s*\(\s*(!?)\s*\(?\s*pl_w->pl_color\s*&\s*1\s*\)?\s*\)')
+
+
+def eff_line(line):
+    """the colour line a cell's palette line stands for: a line past a colour's 8 (Blackheart's
+    23/10 has 26) is the same line of a palette further along the window, another player's
+    (sprite.c: col_no * 16 + the cell's line), drawn here with the character's own"""
+    return line if line < 8 else line & 7
+
+
+def color_calls(body, fn):
+    """[(line, [effect palette per colour LP..A2, None where the call doesn't apply], code)] of
+    the ef_color_set calls in a function body, in code order; a colour test (pl_color & 1)
+    before a call keeps it to the colours it holds for. Calls whose palette the colour alone
+    doesn't give (a timer, a table) are left out."""
+    out = []
+    for m in EF_CALL.finditer(body):
+        pre = body[:m.start()]; tests = list(PARITY.finditer(pre)); par = None
+        if tests:
+            t = tests[-1]; neg = bool(t.group(1))
+            par = (0 if neg else 1) if 'else' not in pre[t.end():] else (1 if neg else 0)
+        vals = []
+        for c in range(6):
+            e = m.group(3).replace('pl_w->pl_color', str(c)).replace('ew->pl_color', str(c))
+            v = eval(e) if re.fullmatch(r'[\d\s+*()]+', e) else None
+            vals.append(None if par is not None and c % 2 != par else v)
+        if any(v is not None for v in vals):
+            code = f"{fn}: ef_color_set({m.group(2)}, {m.group(3)}, {m.group(4)})"
+            for k in range(int(m.group(4))):
+                out.append((int(m.group(2)) + k, [None if v is None else v + k for v in vals], code))
+    return out
+
+
+def recolour_unsorted(cid, C, groups, used, unsorted, effects, dec):
+    """Give each animation nothing plays the palette lines the game's code gives its pictures:
+    u['lines'] {line: [file palette per colour LP..A2]} and u['lines_from'] (where they come
+    from), for those the code recolours.
+
+    1. a move's recolours: the ef_color_set calls of the routines its item names and those they
+       call or list in a routine table (the character's own files), and of its effects (their
+       palette calls, move_effects.js pal_expr); an effect also takes the recolours of the move
+       that spawns it
+    2. a played sprite takes a line's recolour when every played animation that draws it gives
+       that line the same one
+    3. an animation nothing plays takes, line by line, what its played sprites have, or else
+       what the played sprites drawing the same sprite parts in that line have (the most of its
+       cells); a line no played sprite draws in its own colours takes the recolour of the
+       nearest played animation in the table that draws that line"""
+    hx = f'{cid:02x}'; funcs = {}; tables = {}
+    for p in [os.path.join(dec, 'src', f's_pl{hx}.c')] + sorted(glob.glob(os.path.join(dec, 'src', f'pls{hx}_*.c')) + glob.glob(os.path.join(dec, 'src', f'shl{hx}_*.c'))):
+        if not os.path.exists(p): continue
+        t = open(p, encoding='utf-8', errors='replace').read(); f = os.path.basename(p)
+        for k, (b, _) in c_functions(t).items(): funcs[k] = (b, f)
+        for m in re.finditer(r'(\w+)\s*\[\s*\w*\s*\]\s*(?:\)\s*\([^)]*\))?\s*=\s*\{([^;]*)\}\s*;', t):
+            tables[m.group(1)] = set(re.findall(r'\b(\w+)\b', m.group(2)))
+    edges = {}
+    for k, (b, _) in funcs.items():
+        toks = set(re.findall(r'\b(\w+)\b', b)); e = toks & set(funcs)
+        for tb in toks & set(tables): e |= tables[tb] & set(funcs)
+        edges[k] = e - {k}
+    def recol(roots):
+        seen, st, s = [], list(roots), set(roots)
+        while st:
+            f = st.pop(0); seen.append(f)
+            for n in sorted(edges.get(f, ())):
+                if n not in s: s.add(n); st.append(n)
+        rc = {}
+        for f in seen:
+            for ln, vals, code in color_calls(funcs[f][0], f'{funcs[f][1]} {f}'):
+                if ln in rc: rc[ln] = ([a if a is not None else b for a, b in zip(rc[ln][0], vals)], rc[ln][1])
+                else: rc[ln] = (vals, code)
+        return rc
+    m = re.search(r'col_cnt_tbl\[\d*\]\s*=\s*\{([^}]*)\}', open(os.path.join(dec, 'src', 'pl_data_tbl.c'), encoding='utf-8', errors='replace').read())
+    cnt = [int(x) for x in re.findall(r'-?\d+', m.group(1))] if m else []
+    first = 48 + 8 * (cnt[cid] if cid < len(cnt) else 1)
+    sp, frames = C['sprites'], C['frames']
+    def offset(a):
+        g, i = a
+        return C['groups'][g][i] if g < len(C['groups']) and i < len(C['groups'][g] or []) else 0
+    def sprites_of(a): return {f[1] & 0x7fff for f in frames.get(offset(a), [])}
+    def cells(n): return (sp[n] if n < len(sp) else None) or []
+    def lines_of(n): return {eff_line(c[4]) for c in cells(n)}
+
+    # 1. each played animation's recolours, with the animation (and item) they are seen in
+    arc = {}; played = set(); item_rc = {}
+    def put(a, rc, src):
+        d = arc.setdefault(a, {})
+        for ln, (v, code) in rc.items():
+            if ln in d and d[ln][0] != v: d[ln] = ('X', None, None)
+            elif ln not in d: d[ln] = (v, code, src)
+    for gi, g in enumerate(groups):
+        for ii, it in enumerate(g['items']):
+            rc = recol([t for t in re.findall(r'\b(\w+)\b', it['source']) if t in funcs])
+            item_rc[(gi, ii)] = rc
+            for a in it['anims']: played.add(tuple(a)); put(tuple(a), rc, it['name'])
+    for u in used:
+        for a in u['anims']:
+            played.add(tuple(a))
+            if 'item' in u: put(tuple(a), item_rc.get(tuple(u['item']), {}), groups[u['item'][0]]['items'][u['item'][1]]['name'])
+    for e in effects:
+        rc = {}
+        for pa in e.get('player', []):
+            for (gi, ii), r in item_rc.items():
+                if pa in groups[gi]['items'][ii]['anims']:
+                    for ln, v in r.items(): rc.setdefault(ln, v)
+        for m in re.finditer(r'ef_color_set\(([^)]*)\)', e.get('pal_expr') or ''):
+            for ln, vals, code in color_calls(f"ef_color_set( pl_w, {m.group(1)} )", e['effect']): rc.setdefault(ln, (vals, code))
+        for a in e.get('anims', []): put(tuple(a), rc, e.get('name') or e['effect'])
+    # 2. a played sprite's lines
+    votes = {}
+    for a in played:
+        d = arc.get(a, {})
+        for n in sprites_of(a):
+            for ln in lines_of(n):
+                v = d.get(ln)
+                votes.setdefault(n, {}).setdefault(ln, {})[None if v is None else 'X' if v[0] == 'X' else tuple(v[0])] = (a, v)
+    sprite_rc = {}
+    for n, d in votes.items():
+        for ln, vs in d.items():
+            if len(vs) == 1:
+                k, (a, v) = next(iter(vs.items()))
+                if k and k != 'X': sprite_rc.setdefault(n, {})[ln] = (k, a, v[1], v[2])
+    shown_plain = {ln for d in votes.values() for ln, vs in d.items() if None in vs}
+    part_rc = {}
+    for n, d in votes.items():
+        for c in cells(n):
+            ln = eff_line(c[4])
+            if len(d.get(ln, {})) == 1: part_rc.setdefault((c[2], ln), set()).add(sprite_rc.get(n, {}).get(ln))
+    order = sorted({(g, i) for g, row in enumerate(C['groups']) for i in range(len(row or []))})
+    pos = {a: k for k, a in enumerate(order)}
+    # 3. the animations nothing plays
+    for u in unsorted:
+        a = tuple(u['anim']); ns = sprites_of(a); res = {}
+        for ln in sorted({ln for n in ns for ln in lines_of(n)}):
+            tally = {}
+            for n in ns:
+                if n in votes:
+                    if len(votes[n].get(ln, {})) == 1:
+                        r = sprite_rc.get(n, {}).get(ln); tally.setdefault(r and r[0], [0, r])[0] += len(cells(n))
+                    continue
+                for c in cells(n):
+                    if eff_line(c[4]) == ln and len(part_rc.get((c[2], ln), ())) == 1:
+                        r = next(iter(part_rc[(c[2], ln)])); tally.setdefault(r and r[0], [0, r])[0] += 1
+            how = 'pictures'
+            if not tally and ln not in shown_plain:
+                best = None
+                for b in played:
+                    for n in sprites_of(b):
+                        r = sprite_rc.get(n, {}).get(ln)
+                        if r and (best is None or abs(pos.get(b, 1e9) - pos[a]) < best[0]): best = (abs(pos.get(b, 1e9) - pos[a]), r)
+                if best: tally[best[1][0]] = [1, best[1]]; how = 'nearest'
+            if tally:
+                k, (_, r) = max(tally.items(), key=lambda kv: kv[1][0])
+                if k: res[ln] = ([None if v is None else first + v for v in k], r, how)
+        if res:
+            u['lines'] = {str(ln): v for ln, (v, _, _) in res.items()}
+            ln, (v, r, how) = next(iter(res.items()))
+            seen_in = f"{r[1][0]}/{r[1][1]} ({r[3]})"
+            u['lines_from'] = (f"its pictures are drawn in {seen_in}, where {r[2]} recolours line {ln}" if how == 'pictures'
+                               else f"no played animation draws its pictures and the game never shows line {ln} in its own colours: taken from the nearest played animation drawing that line, {seen_in} ({r[2]})")
 
 
 # ---------------------------------------------------------------- reading the code
@@ -417,6 +619,7 @@ def build(cid, data, dec):
 
     # ---- 3 (first, so the engine's moves are their animations' homes). the engine's own
     for cat, name, anims, src, note in SHARED:
+        if name.endswith(': stopping') and cid in (0x38, 0x3A): continue   # their own walk-stop code
         it = X.add(cat, name, anims, src, note)
         if it and cat in (THROW, TEAM): it['late'] = True   # after the character's own
     caught = [i for i in X.C['caught'] if X.at(16, i)]
@@ -721,17 +924,10 @@ def build(cid, data, dec):
         best = [r for n, r in cands if n == cands[0][0]]
         its = {id(it): it for r in best for it in roots[r]}
         return list(its.values())[0] if len(its) == 1 else None
-    for p, (g, i) in sorted(X.first.items(), key=lambda kv: kv[1]):
-        if p in X.home: continue
-        fns = []
-        for gg, ii in [(gg, ii) for gg, l in enumerate(X.C['groups']) for ii, q in enumerate(l or []) if q == p]:
-            fns += [(fn, gg, ii) for fn in where_fns(gg, ii) if fn not in [x[0] for x in fns]]
-        if not fns: continue
-        # the normals' groups: the button data (MVC2_NORMALS, from running the code) decides
-        # them, and the audit can pair a group with the wrong number there
-        if data['normals'].get(sid):
-            fns = [x for x in fns if not (7 <= x[1] <= 12 or x[1] == 20) or x[0] not in reach(f'pl{hx}_atck_set')]
-            if not fns: continue
+    NORMAL_CASE = ('A case of a normals routine that the button data leaves out: the routine picks '
+                   'it by a held direction, the distance to the opponent, a chain or a state of the '
+                   'character.')
+    def place_routine(fns, extra=None):
         fn, gg, ii = fns[0]
         it = None
         for f2, g2, i2 in fns:
@@ -739,7 +935,7 @@ def build(cid, data, dec):
             if it: fn, gg, ii = f2, g2, i2; break
         if it:
             X.put(it, gg, ii)
-            continue
+            return
         wk = win_kind(gg, ii) if gg == 19 else None
         if wk == 'taunt': wk = 'Taunt'
         if gg == 19 and not wk and re.search(r'win', fn): wk = f'Win pose ({humanize(fn).lower()})'
@@ -757,7 +953,29 @@ def build(cid, data, dec):
             if cat == WIN and re.search(r'appear', fn): name = 'Entrance' + ('' if name.lower() in ('entrance', 'entrance start') else f' ({name.lower()})')
         cmt = funcs.get(fn, (None, ''))[1]
         it = X.add(cat, name, [(gg, ii)], f'{files.get(fn, f"s_pl{hx}.c")} {fn}',
-                   (cmt + '. ' if cmt and not cmt.endswith('.') else cmt + ' ' if cmt else '') + 'Which button or case plays it was not worked out.')
+                   (cmt + '. ' if cmt and not cmt.endswith('.') else cmt + ' ' if cmt else '') + (extra or 'Which button or case plays it was not worked out.'))
+    held = []
+    for p, (g, i) in sorted(X.first.items(), key=lambda kv: kv[1]):
+        if p in X.home: continue
+        fns = []
+        for gg, ii in [(gg, ii) for gg, l in enumerate(X.C['groups']) for ii, q in enumerate(l or []) if q == p]:
+            fns += [(fn, gg, ii) for fn in where_fns(gg, ii) if fn not in [x[0] for x in fns]]
+        if not fns: continue
+        # the normals' groups: the button data (MVC2_NORMALS, from running the code) decides
+        # them first, and the audit can pair a group with the wrong number there. A normals
+        # routine's own setter is held back, not dropped: the button run presses each button
+        # once, so it misses the cases a routine picks by a held direction, the range, a chain
+        # or a state (Doom's down+j.HK, Dhalsim's far normals, Captain America's shieldless HP)
+        if data['normals'].get(sid):
+            kept = [x for x in fns if not (7 <= x[1] <= 12 or x[1] == 20) or x[0] not in reach(f'pl{hx}_atck_set')]
+            if not kept:
+                held.append((p, fns)); continue
+            fns = kept
+        place_routine(fns)
+    follow()
+    # what the button data and the other code left of the held-back normals' setters
+    for p, fns in held:
+        if p not in X.home: place_routine(fns, NORMAL_CASE)
     follow()
 
     # ---- 8. the effects' own code
@@ -766,7 +984,8 @@ def build(cid, data, dec):
         ws = []
         for gg, l in enumerate(X.C['groups']):
             for ii, q in enumerate(l or []):
-                if q == p: ws += [(w, gg, ii) for w in aud('effect', gg, ii)]
+                # an effect's file that the audit lists under the character's own code counts too
+                if q == p: ws += [(w, gg, ii) for w in aud('effect', gg, ii) + [w for w in aud('self', gg, ii) if re.match(r'(pls|shl)', w)]]
         if not ws: continue
         w, gg, ii = ws[0]
         f = w.split('.c')[0]
@@ -797,7 +1016,26 @@ def build(cid, data, dec):
             why = f"not found in the code; {u['where']}{' (' + what + ')' if what else ''} sets group {g} with a number not worked out ({u['expr']})"
         elif p in unexplained: why = 'not played by any code path found (no move, effect or other code the tools read plays it, nor runs on into it)'
         else: why = 'not played by any code path found'
-        unsorted.append({'anim': [g, i], 'why': why})
+        unsorted.append({'anim': [g, i], 'state': 'undetermined' if why.startswith('not found in the code;') else 'unused', 'why': why})
+    # the hand-read verdicts (tools/anim_verdicts.json): played ones leave unsorted for used
+    H = data['verdicts'].get(sid, {})
+    for k in ('unused', 'undetermined'):
+        for v in H.get(k, []):
+            for u in unsorted:
+                if u['anim'] == v['anim']: u['state'] = k; u['why'] = v['text'] + (f" ({v['code']})" if v.get('code') else '')
+    used_at = {X.at(g, i) for v in H.get('used', []) for g, i in v['anims']}
+    unsorted = [u for u in unsorted if X.at(*u['anim']) not in used_at]
+    # a duplicate: the same pictures as another animation of the character (a played one first,
+    # else an earlier unsorted one)
+    marks = bool(data['overlays'].get(sid))
+    un = {X.at(*u['anim']) for u in unsorted}
+    pics = {p: pictures(X.C, p, marks) for p in X.first}
+    order = sorted(X.first, key=lambda p: (p in un, X.first[p]))
+    for u in unsorted:
+        p = X.at(*u['anim'])
+        for q in order:   # the played ones, then the unsorted ones before it
+            if q == p: break
+            if pics[q] == pics[p]: u['dup'] = list(X.first[q]); break
 
     # ---- out, in the fixed order of the groups
     cats = [c for c in CATEGORIES if c]
@@ -844,8 +1082,17 @@ def build(cid, data, dec):
             if it['note']: o['note'] = it['note']
             out.append(o)
         groups.append({'name': c, 'items': out})
-    sorted_n = len(X.home)
-    return {'groups': groups, 'unsorted': unsorted}, X.problems, (sorted_n, len(unsorted))
+    used = []
+    for v in H.get('used', []):
+        o = {'anims': v['anims'], 'kind': v['kind'], 'text': v['text'], 'code': v['code']}
+        at = [(a, b) for a, gr in enumerate(groups) for b, it in enumerate(gr['items']) if it['name'] == v.get('item')]
+        if v.get('item') and not at: X.problems.append(f"verdicts: no item named {v['item']!r}")
+        if at: o['item'] = list(at[0])
+        elif v.get('with'): o['with'] = v['with']
+        used.append(o)
+    recolour_unsorted(cid, C, groups, used, unsorted, data['effects'].get(sid, []), dec)
+    sorted_n = len(X.home) + len({p for p in used_at if p not in X.home})
+    return {'groups': groups, 'used': used, 'unsorted': unsorted}, X.problems, (sorted_n, len(unsorted))
 
 
 HEADER = '''/* Every animation of each character, sorted the way a player thinks of the character: what
@@ -867,7 +1114,18 @@ HEADER = '''/* Every animation of each character, sorted the way a player thinks
          anims  [group, animation] in the order the game plays them, each animation once
          source the code that plays it ('pl_act.c act_walk', 's_pl00.c sp_hadou', 'shl00_00.c')
          note   what the code says of it, or a case it needs
-     unsorted: [ { anim: [group, animation], why } ]   the animations no code was found to play
+     used: [ { anims, kind, text, code, item?, with? } ]   animations the game plays that the
+       sorting can't place, read by hand from the code (tools/anim_verdicts.json)
+         kind   move, effect, win, intro, throw, assist, system, shared (same frames as a
+                played entry)
+         text   where and how the game plays them; code: the routine
+         item   [group index, item index] of the move that plays them; else with: the played
+                [group, animation] they are shown with
+     unsorted: [ { anim: [group, animation], state, why, dup? } ]   the animations nothing plays:
+       state 'unused', or 'undetermined' when a number worked out in a match might reach it;
+       dup: the animation it duplicates (the same pictures, whatever the timing or order)
+       lines: {palette line: [file palette per colour LP..A2]}, the colours the game's code gives
+       its pictures where it plays them (ef_color_set); lines_from: where they come from
    }
    An animation several moves play is in each of their items. Used by moves.html. */
 '''
@@ -889,9 +1147,10 @@ def main():
     data = {
         'list': js_globals(os.path.join(DOCS, 'move_list.js')).get('MVC2_MOVE_LIST', {}),
         'normals': seqs.get('MVC2_NORMALS', {}), 'seq': seq,
-        'effects': eff.get('MVC2_EFFECTS', {}), 'unexplained': eff.get('MVC2_EFFECTS_UNEXPLAINED', {}),
+        'effects': eff.get('MVC2_EFFECTS', {}), 'overlays': eff.get('MVC2_OVERLAYS', {}), 'unexplained': eff.get('MVC2_EFFECTS_UNEXPLAINED', {}),
         'audit': js_globals(os.path.join(DOCS, 'anim_audit.js')).get('MVC2_ANIM_AUDIT', {}),
         'names': js_globals(os.path.join(DOCS, 'move_names.js')).get('MVC2_MOVE_NAMES', {}),
+        'verdicts': json.load(open(os.path.join(ROOT, 'tools', 'anim_verdicts.json'), encoding='utf-8')),
     }
     index = js_globals(os.path.join(DOCS, 'sprites', 'index.js')).get('MVC2_SPRITE_INDEX', [])
     if not index: sys.exit('docs/sprites/index.js is missing: run python tools/sprite_dump.py first')
