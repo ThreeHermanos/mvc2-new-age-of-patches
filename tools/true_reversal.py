@@ -37,6 +37,11 @@ piece the build places in free space, tools/caves.py):
        again, now that the character stands: a command waiting for one of those
        buttons comes out this frame, the get-up's last, so the move's first
        frame is the first free frame. Then the buffer is emptied.
+     - an assist call still counting (pl_com.c partner_ck, +0x24A) goes through in
+       that same check, and every character's command check tries the call
+       (pl_assist_ck) before its specials and stops there. So if the check set
+       delay_change_flag (+0x29C), pl_wait_com_ck runs once more and reads the
+       specials: the partner comes in and the special starts, both on frame 1.
    Only the attack buttons are buffered (not the assists or Start), and only the
    command reader reads +0x34C, so normal attacks (+0x348) are not repeated.
 """
@@ -61,6 +66,7 @@ RISE = 0x8C048E3C
 ROLL = 0x8C048E74
 GATE = 0x8C053CF4              # pl_wait_com_ck (r4 char): the command reader
 ACT = 0x1D0                    # char +0x1D0: act_st
+DCF = 0x29C                    # char +0x29C: delay_change_flag (an assist call this frame)
 GET_UP = 17                    # N_GET_UP
 SW_NEW = 0x34A                 # held this frame (turned for facing)
 SW_OLD = 0x34C                 # held the frame before
@@ -142,6 +148,13 @@ def code():
     a.movl(3, 'GATE')          # mov.l GATE,r3
     a.w(0x430B)                # jsr @r3               the command reader, standing
     a.w(0x64E3)                #  mov r14,r4
+    a.movw(0, 'KDCF')          # mov.w 0x29C,r0
+    a.w(0x00EC)                # mov.b @(r0,r14),r0    delay_change_flag: the reader called an assist
+    a.w(0x2008)                # tst r0,r0             (pl_assist_ck returns before the specials)
+    a.bt('done')
+    a.movl(3, 'GATE')          # mov.l GATE,r3
+    a.w(0x430B)                # jsr @r3               the command reader once more: the specials
+    a.w(0x64E3)                #  mov r14,r4
     a.label('done')
     a.w(0x4F26)                # lds.l @r15+,pr
     a.w(0x6DF6)                # mov.l @r15+,r13
@@ -150,6 +163,7 @@ def code():
     a.word('KNEW', SW_NEW)
     a.word('KBUT', BUTTONS)
     a.word('KACT', ACT)
+    a.word('KDCF', DCF)
     a.long('RISE', RISE)
     a.long('ROLL', ROLL)
     a.long('GATE', GATE)
