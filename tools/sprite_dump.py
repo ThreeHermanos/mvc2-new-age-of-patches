@@ -4,7 +4,8 @@
   python tools/sprite_dump.py ryu storm    only these (slugs as in features.txt)
 
 Reads game/PLxx_DAT.BIN and game/1ST_READ.BIN (python tools/mvc2.py extract) and
-writes docs/sprites/PLxx.js, one per character, plus docs/sprites/index.js. The
+writes docs/sprites/PLxx.js, one per character, plus docs/sprites/index.js (and
+docs/sprites/marks.js, the hit and guard marks: tools/hit_marks.py --web). The
 memory map page loads them to show every animation group frame by frame. These
 are the game's own pictures: docs/sprites/ is in .gitignore and is never
 committed or shared. Each player makes it from their own disc.
@@ -344,6 +345,10 @@ def main(args):
     (OUT / 'index.js').write_text(
         'window.MVC2_SPRITE_INDEX=' + json.dumps([[i, NAMES[i]] for i in have]) + ';\n',
         encoding='utf-8')
+    # the hit and guard marks, for the explorer's scenes (design/marks.ts)
+    if (GAME / 'EFKYPOL.BIN').exists() and (GAME / 'EFKYTEX.BIN').exists():
+        import hit_marks
+        print(f'{hit_marks.web(OUT / "marks.js").name}: the hit and guard marks')
 
 
 if __name__ == '__main__':

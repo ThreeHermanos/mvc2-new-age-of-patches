@@ -13,7 +13,7 @@ import { CreditList } from '../credits';
 import {
   GROUPS, animAt, attackFlag, auditClass, auditLists, auditOf, auditTitle, buildAudit, buildMove, dur, entries, fbox,
   animGroups, hasHit, hitRows, inflate, loadChar, loadShared, moveList, moveTitle, names, nearest, normalGrid, recName, movesRecs, repeats, seqCounts,
-  seqList, seqOk, seqPart, COLOURS, palInfo, effectNames, effectsOf, type Aud, type Blk, type CharData, type Col, type Edits, type FxKind, type Move, type Pick, type RecUse,
+  seqList, seqOk, seqPart, usedOf, usedOfItem, USED_KINDS, dupOf, dupsOfAll, linesOf, COLOURS, palInfo, effectNames, effectsOf, type Aud, type Blk, type CharData, type Col, type Edits, type FxKind, type Move, type Pick, type RecUse,
 } from './model';
 
 const MM = siteHref('memory', 'moves');
@@ -50,6 +50,15 @@ function HitData({ C, recs: all }: { C: CharData; recs: RecUse[] }) {
 
 function AnimPanel({ L, pick, onPick, raw }: { L: Loaded; pick: Pick | null; onPick: (p: Pick) => void; raw: boolean }) {
   const { C, aud } = L, g = C.groups, fxn = effectNames(C);
+  const [kind, setKind] = useState('');
+  // the duplicates (an unplayed animation with the same pictures as another) are hidden unless asked for
+  const [showDup, setShowDupState] = useState(() => localStorage.getItem('mvc2moves.dups') === '1');
+  const setShowDup = (on: boolean) => { setShowDupState(on); try { localStorage.setItem('mvc2moves.dups', on ? '1' : '0'); } catch { /* private mode */ } };
+  const isDup = (gr: number, i: number) => !!dupOf(C, gr, i);
+  const dupTitle = (gr: number, i: number) => { const d = dupOf(C, gr, i); return d ? `Duplicate of ${d[0]}/${d[1]}: the same pictures. ` : ''; };
+  const dupBtns = (anims: [number, number][]) => { const d = dupsOfAll(C, anims); return d.length ? <span className="mlvars mlused" title="Animations no code plays that show the same pictures">
+    <span className="note">Duplicates:</span>{d.map(([a, b]) => <button type="button" data-nav key={a + '/' + b} className={'dup' + (onAnim(a, [b]) ? ' on' : '')}
+      title={`${a}/${b}: never played, the same pictures`} onClick={() => onPick({ t: 'anim', gr: a, ix: b })}>{a}/{b}</button>)}</span> : null; };
   const fxTitle = (gr: number, i: number) => { const n = fxn.get(animAt(C, gr, i)); return n ? `Effect of ${n.join(', ')}. ` : ''; };
   const onAnim = (gr: number, ix: number[]) => pick?.t === 'anim' && pick.gr === gr && ix.includes(pick.ix);
   const groupButtons = (gr: number, from = 0) => entries(C, gr, from).map(({ ix, lab }) =>
@@ -89,12 +98,18 @@ function AnimPanel({ L, pick, onPick, raw }: { L: Loaded; pick: Pick | null; onP
   }).filter(Boolean);
   const auditBtn = ([gr, i]: [number, number]) => <button type="button" key={gr + '/' + i} className={(auditClass(C, aud, gr, i) + (onAnim(gr, [i]) ? ' on' : '')).trim()}
     title={auditTitle(C, aud, gr, i)} onClick={() => onPick({ t: 'anim', gr, ix: i })}>{gr}/{i}</button>;
-  const lists = aud ? auditLists(C, aud) : null;
+  const lists0 = aud ? auditLists(C, aud) : null;
+  const lists = lists0 && (showDup ? lists0 : { ...lists0, un: lists0.un.filter(([a, b]) => !isDup(a, b)), mb: lists0.mb.filter(([a, b]) => !isDup(a, b)) });
 
   const G = animGroups(C);
   const onItem = (g: number, n: number) => pick?.t === 'grp' && pick.g === g && pick.n === n;
   const unsortedBtn = ({ anim: [gr, i], why }: { anim: [number, number]; why: string }) => <button type="button" data-nav key={gr + '/' + i}
-    className={(auditClass(C, aud, gr, i) + (onAnim(gr, [i]) ? ' on' : '')).trim() || undefined} title={why} onClick={() => onPick({ t: 'anim', gr, ix: i })}>{gr}/{i}</button>;
+    className={(auditClass(C, aud, gr, i) + (isDup(gr, i) ? ' dup' : '') + (onAnim(gr, [i]) ? ' on' : '')).trim() || undefined} title={dupTitle(gr, i) + why} onClick={() => onPick({ t: 'anim', gr, ix: i })}>{gr}/{i}</button>;
+  const usedBtns = (anims: [number, number][], title: string) => anims.map(([a, b]) => <button type="button" data-nav key={a + '/' + b}
+    className={onAnim(a, [b]) ? 'on' : undefined} title={title} onClick={() => onPick({ t: 'anim', gr: a, ix: b })}>{a}/{b}</button>);
+  const shown = G?.unsorted.filter(u => showDup || !u.dup) ?? [], nDup = G?.unsorted.filter(u => u.dup).length ?? 0;
+  const never = shown.filter(u => u.state !== 'undetermined'), undet = shown.filter(u => u.state === 'undetermined');
+  const used = G?.used ?? [], kinds = Object.keys(USED_KINDS).filter(k => used.some(u => u.kind === k));
   if (!raw) return <>
     <h2>Animation list <span className="note keys">← → keys: previous / next</span></h2>
     {G ? G.groups.map((grp, g) => <div key={g}><h3>{grp.name}</h3>
@@ -105,12 +120,25 @@ function AnimPanel({ L, pick, onPick, raw }: { L: Loaded; pick: Pick | null; onP
           className={(auditClass(C, aud, a, b) + (onAnim(a, [b]) ? ' on' : '')).trim() || undefined}
           title={`Only animation ${a}/${b}. ` + auditTitle(C, aud, a, b)} onClick={() => onPick({ t: 'anim', gr: a, ix: b })}>{a}/{b}</button>)}</span>
           : <span className="inp">{it.anims[0]?.join('/')}</span>}
+        {dupBtns(it.anims)}
+        {usedOfItem(C, g, n).map((u, k) => <span className="mlvars mlused" key={'u' + k} title={u.text}>
+          <span className="note">picked in the match:</span>{usedBtns(u.anims, u.text)}</span>)}
       </div>)}
     </div>) : <p className="note">anim_groups.js is missing: run python tools/anim_groups.py. Every animation is in the Raw tab, by the game's numbering.</p>}
   </>;
   return <>
     <h2>Raw <span className="note keys">← → keys: previous / next</span><Info>Every animation by the data's own group and entry numbers, with the sequences the move code chains, the animations the Animation list could not place, and the audit of what plays each one.</Info></h2>
-      {G?.unsorted.length ? <div><h3>Not sorted ({G.unsorted.length})<Info>Animations no move or engine routine could be traced to: hover one for why. Most are never played (left over in the data), or set by a number the code works out in a match.</Info></h3>{G.unsorted.map(unsortedBtn)}</div> : null}
+      {nDup ? <label className="dupsw"><input type="checkbox" checked={showDup} onChange={e => setShowDup(e.target.checked)} /> Show duplicates ({nDup})<Info>An animation no code plays whose pictures (each frame's sprite cells, zoom and, for a character with an always-on overlay, the marks it reads) are all the same as another animation's, whatever their timing, order or repeats. It duplicates a played animation, or an earlier one of these. Hidden here unless ticked; the animation it copies lists it under Duplicates.</Info></label> : null}
+      {never.length ? <div><h3>Never played ({never.length})<Info>Animations nothing in the game plays: no code sets them and no played animation runs on into them, or the only code that sets them never runs. Hover one for why.</Info></h3>{never.map(unsortedBtn)}</div> : null}
+      {undet.length ? <div><h3>Undetermined ({undet.length})<Info>Animations set only by a number the code works out in a match, from data the decompilation doesn't hold, so they may still be played. Hover one for why.</Info></h3>{undet.map(unsortedBtn)}</div> : null}
+      {used.length ? <details className="used"><summary>Played, read by hand from the code ({used.reduce((s, u) => s + u.anims.length, 0)})<Info>Animations the game plays that the animation list's sorting can't place: an effect's piece or a pose the code picks by a number it works out in the match, or an entry with the same frames as a played one. Each says where and how the game plays it; the arrow opens the move that plays it.</Info></summary>
+        <div className="kinds"><select value={kind} onChange={e => setKind(e.target.value)}><option value="">Every kind</option>{kinds.map(k => <option key={k} value={k}>{USED_KINDS[k]}</option>)}</select></div>
+        {used.filter(u => !kind || u.kind === kind).map((u, k) => <div className="usedrow" key={k}>
+          <div>{usedBtns(u.anims, u.text)}{u.item ? <button type="button" className="go" title="Open the move that plays it" onClick={() => onPick({ t: 'grp', g: u.item![0], n: u.item![1] })}>→ {G!.groups[u.item[0]]?.items[u.item[1]]?.name}</button>
+            : u.with ? <button type="button" className="go" title="Open the animation it is shown with" onClick={() => onPick({ t: 'anim', gr: u.with![0], ix: u.with![1] })}>→ {u.with.join('/')}</button> : null}</div>
+          <div className="note"><span className="kind">{USED_KINDS[u.kind] || u.kind}</span> {u.text} <span className="mono">{u.code}</span></div>
+        </div>)}
+      </details> : null}
     <h3>Normals<Info>Each button plays the animation the character's code sets for it. A small arrow button next to one is the same button with the stick held that way (SJ: in a super jump only).</Info></h3>
       <NormalsGrid C={C} aud={aud} pick={pick} onPick={onPick} />
       {extra.length ? <><h3>Other animations in the normals' groups</h3>{extra}</> : null}
@@ -129,6 +157,7 @@ function AnimPanel({ L, pick, onPick, raw }: { L: Loaded; pick: Pick | null; onP
         : <details className="audit" open={lists.un.length > 0}>
           <summary>Animation audit: {lists.un.length} not played, {lists.mb.length} unclear, of {lists.total}<Info>Every place the game's code sets an animation was read from the decompilation: this character's code, its effect objects, the engine code every character shares, and throws that set the victim's animation (with the hold tables in the throwers' data). Animations an animation in use continues into count too, and entries that point at the same animation share its result. Hover a button to see what plays it, or what the audit could not work out.</Info></summary>
           <div className="key"><span><button type="button" className="unused" tabIndex={-1}>n</button>nothing found that plays it: most likely left over</span><span><button type="button" className="maybe" tabIndex={-1}>n</button>not found, but its group is also set by a number the code works out in a match</span></div>
+          {!showDup && lists0!.un.length + lists0!.mb.length > lists.un.length + lists.mb.length ? <p className="note">{lists0!.un.length + lists0!.mb.length - lists.un.length - lists.mb.length} duplicates hidden (Show duplicates, above).</p> : null}
           {lists.un.length ? <><h3>Not played</h3>{lists.un.map(auditBtn)}</> : <p className="note">Every animation is played by something.</p>}
           {lists.mb.length ? <><h3>Unclear</h3>{lists.mb.map(auditBtn)}</> : null}
         </details>}
@@ -300,6 +329,11 @@ export function App() {
   const part = (k: number) => move?.seq ? seqPart(move, k) : null;
   const curPart = part(cur);
   const a = C && move && !move.seq ? auditOf(C, L!.aud, move.gr!, move.ix!) : null;
+  const hand = C && move && !move.seq ? usedOf(C, move.gr!, move.ix!) : null;
+  const also = C && pick?.t === 'grp' ? usedOfItem(C, pick.g, pick.n) : [];
+  const dupT = C && move && !move.seq ? dupOf(C, move.gr!, move.ix!) : null;
+  const linesT = C && move && !move.seq && move.gr != null ? linesOf(C, move.gr, move.ix!) : null;
+  const dupL = C && move ? dupsOfAll(C, move.seq ? move.seq.parts.map(p => [p.g, p.i] as [number, number]) : [[move.gr!, move.ix!]]) : [];
   const statRows: [string, ReactNode][] = [];
   if (move) {
     if (move.first >= 0) statRows.push(['Start-up (first active frame)', move.first + 1], ['Active frames', move.lastA - move.first], ['Recovery frames', move.total - move.lastA]);
@@ -373,10 +407,18 @@ export function App() {
         {side === 'Move' ? <div id="info">
           {move?.show ? <p className="showbox"><b>A custom move, not in the game.</b> {move.show.note}</p> : null}
           <Stats rows={statRows}>
-            {a ? <div className="note"><b style={{ color: a.state === 'used' ? 'var(--ink)' : a.state === 'maybe' ? 'var(--gold)' : '#f7768e' }}>
+            {a && !(hand && a.state === 'used' && a.hits.every(h => h[0] === 'the code, read by hand')) ? <div className="note"><b style={{ color: a.state === 'used' ? 'var(--ink)' : a.state === 'maybe' ? 'var(--gold)' : '#f7768e' }}>
               {a.state === 'used' ? 'Played by' : a.state === 'maybe' ? 'Unclear' : 'Not played'}</b>: {a.state === 'used'
                 ? a.hits.map(([h, w], j) => <span key={j}>{j ? '; ' : ''}{h}{w ? <> <span className="mono">{w}</span></> : null}</span>)
                 : auditTitle(C!, L!.aud, move!.gr!, move!.ix!)}</div> : null}
+            {hand ? <div className="note"><b>How the game plays it</b> <span className="kind">{USED_KINDS[hand.kind] || hand.kind}</span> {hand.text} <span className="mono">{hand.code}</span>
+              {hand.item ? <> <button type="button" className="go" onClick={() => choose({ t: 'grp', g: hand.item![0], n: hand.item![1] })}>→ {animGroups(C!)?.groups[hand.item[0]]?.items[hand.item[1]]?.name}</button></>
+                : hand.with ? <> <button type="button" className="go" onClick={() => choose({ t: 'anim', gr: hand.with![0], ix: hand.with![1] })}>→ {hand.with.join('/')}</button></> : null}</div> : null}
+            {linesT ? <div className="note"><b>Colours</b>: drawn in the palette lines the game's code gives its pictures. {linesT.from[0].toUpperCase() + linesT.from.slice(1)}.</div> : null}
+            {dupT ? <div className="note"><b>Duplicate</b> of {dupT[0]}/{dupT[1]}: no code plays it, and it shows the same pictures as {dupT[0]}/{dupT[1]}. <button type="button" className="go" onClick={() => choose({ t: 'anim', gr: dupT[0], ix: dupT[1] })}>→ {dupT[0]}/{dupT[1]}</button></div> : null}
+            {dupL.length ? <div className="note"><b>Duplicates</b><Info>Animations no code plays that show the same pictures as {move?.seq ? 'one this move plays' : 'this one'}, whatever their timing or order.</Info> {dupL.map(([g2, i2]) => <button type="button" key={g2 + '/' + i2} className="go" onClick={() => choose({ t: 'anim', gr: g2, ix: i2 })}>{g2}/{i2}</button>)}</div> : null}
+            {also.length ? <div className="note"><b>Also plays, picked in the match</b><Info>Animations this move's code picks by a number it works out while it runs (an aim, a piece, a random pose), read by hand from the code. Click one to play it alone.</Info>
+              {also.map((u, k) => <div key={k} className="steps">{u.anims.map(([g2, i2]) => <button type="button" key={g2 + '/' + i2} title={u.text} onClick={() => choose({ t: 'anim', gr: g2, ix: i2 })}>{g2}/{i2}</button>)} <span className="note">{u.text}</span></div>)}</div> : null}
             {move?.seq ? <div className="note">
               <b>Animations played</b>{move.seq.s.note || move.seq.v.note ? <Info>{move.seq.s.note}{move.seq.v.note ? <><br />{move.seq.v.note}</> : null}</Info> : null}
               <div className="steps">{move.seq.parts.filter(p => !p.after).map((p, j) => <span key={j}>{j ? '→ ' : ''}

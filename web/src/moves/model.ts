@@ -137,7 +137,11 @@ export type Col = { colour: number; status: number; force: number };
 /** palette numbers past the data's: a flash fills the body with one colour */
 export const FLASH = 1000;
 /** the palette a sprite cell of this line is drawn with, on an even or odd game frame */
-export function palFor(C: CharData, col: Col, line: number, odd = false) {
+/** lines: the palette lines the game's code recolours for an animation nothing plays (linesOf).
+ *  A line past a colour's 8 (Blackheart's 23/10 has 26) is the same line of a palette further
+ *  along the game's window, another player's (sprite.c: col_no * 16 + the cell's line): it is
+ *  drawn with the character's own, line & 7 */
+export function palFor(C: CharData, col: Col, line: number, odd = false, lines?: AnimLines | null) {
   if (col.force >= 0) return col.force;
   const P = palInfo(C);
   if (col.status >= 0 && line < P.col_cnt) {
@@ -146,7 +150,9 @@ export function palFor(C: CharData, col: Col, line: number, odd = false) {
     if (fx?.flash) return FLASH + col.status - 100;
     if (fx?.sets) return 48 + fx.sets[odd ? 1 : 0] * P.col_cnt + line;
   }
-  const i = col.colour * 8 + line;
+  const own = line < 8 ? line : line & 7, rc = lines?.[line]?.[col.colour] ?? lines?.[own]?.[col.colour];
+  if (rc != null && rc < C.palettes.length) return rc;
+  const i = col.colour * 8 + own;
   return i < C.palettes.length ? i : col.colour * 8;
 }
 /** whether the colours change from one game frame to the next */
@@ -194,7 +200,7 @@ export const hasHit = (C: CharData, f: Frame) => { const b = fbox(C, f); return 
 export const dur = (f: Frame) => f[0] === 0 || f[0] === 255 ? 1 : f[0];
 
 // ---- the animation audit (anim_audit.js): what can play each animation ----
-export interface Aud { by: Map<number, [string, string][]>; unk: Record<number, { g: number | null; where: string; expr: string }[]> }
+export interface Aud { by: Map<number, [string, string][]>; unk: Record<number, { g: number | null; where: string; expr: string }[]>; st: Map<number, 'unused' | 'undetermined'> }
 const whereIs = (C: CharData, p: number) => {
   for (const [g, l] of C.groups.entries()) if (l) { const i = l.indexOf(p); if (i >= 0) return g + '/' + i; }
   return '';
@@ -220,6 +226,9 @@ export function buildAudit(C: CharData): Aud | null {
   const ch = A.chars[C.id] || {};
   from(ch.self, 'its own code'); from(ch.effect, 'its effect objects'); from(A.shared, 'the shared engine code'); from(A.opp, 'a thrower\'s code');
   (C.caught || []).forEach(i => add(animAt(C, 16, i), 'a thrower\'s hold table', ''));
+  // the animations read by hand from the code (anim_groups.js used)
+  const G = animGroups(C);
+  G?.used?.forEach(u => u.anims.forEach(([g, i]) => add(animAt(C, g, i), 'the code, read by hand', u.code)));
   for (const [k, l] of Object.entries(window.MVC2_NORMALS?.[C.id] || {})) l.forEach((n, j) => add(animAt(C, n[1], n[2]), 'a normal\'s button', normalName(k, n, j === 0)));
   for (const sec of Object.values(window.MVC2_SEQUENCES?.[C.id] || {})) for (const m of sec) for (const v of m.variants)
     flat(v.steps).forEach(([g, i]) => add(animAt(C, g, i), 'a move the sequence tool ran', m.name));
@@ -240,18 +249,27 @@ export function buildAudit(C: CharData): Aud | null {
   [...(A.unknown[C.id] || []), ...(A.unknown.shared || [])].forEach(u => {
     if (u.g == null || (u.g === 16 && C.caught)) return; (unk[u.g] = unk[u.g] || []).push(u);
   });
-  return { by, unk };
+  // what the animation list sorted by other means (the move list, effects): its item
+  G?.groups.forEach(gr => gr.items.forEach(it => it.anims.forEach(([g, i]) => { const p = animAt(C, g, i); if (p && !by.has(p)) add(p, 'the move', it.name); })));
+  const st: Aud['st'] = new Map();
+  // the animation list's unsorted entries are what nothing plays (it knows the engine's stores that
+  // are overwritten before they show, like act_get_up's 17/1)
+  G?.unsorted.forEach(u => { const p = animAt(C, u.anim[0], u.anim[1]); if (p) { by.delete(p); st.set(p, u.state || 'unused'); } });
+  return { by, unk, st };
 }
 export type AuditState = { state: 'used'; hits: [string, string][] } | { state: 'maybe' | 'unused'; unk: Aud['unk'][number] };
 export function auditOf(C: CharData, A: Aud | null, g: number, i: number): AuditState | null {
   if (!A) return null; const p = animAt(C, g, i); if (!p) return null;
   const hits = A.by.get(p); if (hits) return { state: 'used', hits };
+  const s = A.st.get(p); if (s) return s === 'unused' ? { state: 'unused', unk: [] } : { state: 'maybe', unk: A.unk[g] || [] };
   return A.unk[g] ? { state: 'maybe', unk: A.unk[g] } : { state: 'unused', unk: [] };
 }
 export const auditClass = (C: CharData, A: Aud | null, g: number, i: number) => { const a = auditOf(C, A, g, i); return !a || a.state === 'used' ? '' : a.state; };
 export function auditTitle(C: CharData, A: Aud | null, g: number, i: number) {
   const a = auditOf(C, A, g, i); if (!a) return '';
   if (a.state === 'used') return 'Played by ' + a.hits.map(([h, w]) => h + (w ? ' (' + w + ')' : '')).join('; ');
+  const why = animGroups(C)?.unsorted.find(u => animAt(C, u.anim[0], u.anim[1]) === animAt(C, g, i))?.why;
+  if (why) return (a.state === 'maybe' ? 'Undetermined: ' : 'Never played: ') + why;
   if (a.state === 'maybe') return 'Not found in the code, but this group is also set by a number the audit could not work out: ' + a.unk.slice(0, 3).map(u => u.expr + ' in ' + u.where).join('; ');
   return 'Not found: no code sets this animation and none continues into it';
 }
@@ -380,6 +398,16 @@ export interface Effect {
   /** game units from the player, facing right, y up */
   pos: [number, number] | null; spd?: [number, number]; follows?: boolean;
   pal: number | null; pal_expr?: string; layer: 'front' | 'back' | null; note: string;
+  /** the layer holds against every fighter, not only its maker: a draw priority of its own,
+   *  nearer or further than every player's (disp.c prio_z) */
+  layer_all?: boolean;
+  /** the code sets the piece's own facing, away from the player when he faces right (disp_dir:
+   *  Fatal Claw's slash behind him) */
+  turned?: boolean;
+  /** the code gives the piece a facing of its own that doesn't follow the player's (disp_dir set
+   *  to a constant: Fatal Claw's slashes): with him facing left it faces as `turned` says for him
+   *  facing right, so drawn mirrored relative to him the other way */
+  fixed?: boolean;
   when?: string; delay?: number; anim_delay?: number; engine?: boolean; static?: boolean;
   /** projectile (flies off or hits), particle (only to be seen), body (part of the player); a label to show; what was assumed to place it */
   /** the same piece made at more than one place (game units); pos is the first */
@@ -407,7 +435,10 @@ export interface Timeline { e: number[][]; v: [number, number][]; p: [number, nu
   /** [frame, zoom record] the effect's code picked itself, over its frames' own (from then, until it sets an animation) */
   z?: [number, number][];
   /** [frame, x, y]: the size the piece is drawn at from then (its work's scale; 1 before the first) */
-  s?: [number, number, number][] }
+  s?: [number, number, number][];
+  /** [frame, alpha]: how solid the piece is drawn from then (its work's alpha, sprite.c spr.trnsl;
+   *  1 before the first) */
+  a?: [number, number][] }
 /** an effect the shared code keeps with the character all round, run against each of his
  *  animations: what it shows while that animation plays from its start */
 export interface Overlay { effect: string; piece: number; label: string | null; layer: 'front' | 'back' | null; pal: number | null; anims: Record<string, Timeline> }
@@ -420,8 +451,10 @@ export const effectsOf = (C: CharData): Effect[] => window.MVC2_EFFECTS?.[C.id] 
 /** game units to sprite dots (DOT_X(n) = n * 5/3, DOT_Y(n) = n * 15/7) */
 const dots = (v: [number, number]): [number, number] => [v[0] * 3 / 5, v[1] * 7 / 15];
 export interface FxLayer { e: Effect; name: string; kind: FxKind; placed: boolean; frames: Frame[]; starts: number[]; total: number; loops: boolean; at: number; pos: [number, number]; spd: [number, number]; pal: number; front: boolean;
+  /** drawn mirrored: a piece the code turns away from the player (Effect.turned) */
+  turned?: boolean;
   /** played from its timeline: each game frame from `at`, what it shows and where (dots), or null */
-  seq?: ({ fr: Frame; x: number; y: number; sx?: number; sy?: number } | null)[] }
+  seq?: ({ fr: Frame; x: number; y: number; sx?: number; sy?: number; alpha?: number } | null)[] }
 /** a timeline played against the character's animations, for n frames: as pl_char.c steps them.
  *  openEnd: a timeline whose recording ended while the piece still showed keeps showing, its
  *  animation stepping on (a round-long overlay, Magneto's cape, through a stance longer than the
@@ -438,8 +471,8 @@ export function playTimeline(C: CharData, tl: Timeline, n: number, openEnd = fal
     for (let k = 0; !ctr && k < 256; k++) adv();
   };
   const step = () => { if (!p) return; ctr = (ctr - 1) & 0xff; for (let k = 0; !ctr && k < 256; k++) adv(); };
-  const out: ({ fr: Frame; x: number; y: number; sx?: number; sy?: number } | null)[] = [];
-  let zi = 0, zv = -1, si = 0, sx = 1, sy = 1;
+  const out: ({ fr: Frame; x: number; y: number; sx?: number; sy?: number; alpha?: number } | null)[] = [];
+  let zi = 0, zv = -1, si = 0, sx = 1, sy = 1, ai = 0, al = 1;
   const end = Math.max(0, ...ops.map(o => o[0] + 1), ...tl.v.map(r => r[1]));
   const vis = tl.v.map(r => [r[0], r[1]]);
   if (openEnd && vis.length && vis[vis.length - 1][1] >= end) vis[vis.length - 1][1] = Infinity;
@@ -448,13 +481,14 @@ export function playTimeline(C: CharData, tl: Timeline, n: number, openEnd = fal
     if (openEnd && f >= end) step();
     while (tl.z && zi < tl.z.length && tl.z[zi][0] <= f) zv = tl.z[zi++][1];
     while (tl.s && si < tl.s.length && tl.s[si][0] <= f) { sx = tl.s[si][1]; sy = tl.s[si++][2]; }
+    while (tl.a && ai < tl.a.length && tl.a[ai][0] <= f) al = tl.a[ai++][1];
     const shown = vis.some(([a, b]) => f >= a && f < b);
     let fr = p ? cur() : null;
     if (!shown || !fr) { out.push(null); continue; }
     if (zv >= 0) fr = [fr[0], fr[1], fr[2].slice(0, 26) + zv.toString(16).padStart(2, '0') + fr[2].slice(28)] as Frame;
     let sg = tl.p[0]; tl.p.forEach(q => { if (q[0] <= f) sg = q; });
     const x = sg ? sg[1] + sg[3] * (f - sg[0]) : 0, y = sg ? sg[2] + sg[4] * (f - sg[0]) : 0;
-    out.push(sx !== 1 || sy !== 1 ? { fr, x: x * 3 / 5, y: y * 7 / 15, sx, sy } : { fr, x: x * 3 / 5, y: y * 7 / 15 });
+    out.push({ fr, x: x * 3 / 5, y: y * 7 / 15, ...(sx !== 1 || sy !== 1 ? { sx, sy } : {}), ...(al !== 1 ? { alpha: al } : {}) });
   }
   return out;
 }
@@ -538,8 +572,9 @@ export function moveFx(C: CharData, frames: Frame[], starts: number[], total: nu
       const t1 = Math.max(0, starts[pt.at] + off);
       const t0 = tl ? t1 : t1 + (e.delay || 0) + (e.anim_delay || 0);
       // the same effect twice (from two scenarios) is drawn once; pieces of one effect (a beam's
-      // trail: the same setter and animation at the same time) differ in their timelines
-      const key = [e.effect, JSON.stringify(e.anims), JSON.stringify(e.pos), t0, tl ? JSON.stringify([tl.v, tl.p[0], tl.e[0]]) : ''].join('|'); if (seen.has(key)) return; seen.add(key);
+      // trail: the same setter and animation at the same time) differ in their timelines, or in
+      // their facing (Fatal Claw's two slashes, one turned each way)
+      const key = [e.effect, JSON.stringify(e.anims), JSON.stringify(e.pos), t0, tl ? JSON.stringify([tl.v, tl.p[0], tl.e[0]]) : '', e.turned ? 'turned' : ''].join('|'); if (seen.has(key)) return; seen.add(key);
       const fs: Frame[] = []; let loops = false;
       e.anims.forEach(([g, i]) => { const q = animAt(C, g, i); if (q) { const c = chain(C, q); fs.push(...c.frames); loops = c.loops; } });
       if (!fs.length) return;
@@ -548,11 +583,11 @@ export function moveFx(C: CharData, frames: Frame[], starts: number[], total: nu
         // (one the move waits on plays to its end: waitHolds lengthens the move to match)
         const seq = playTimeline(C, tl, Math.max(0, total - t0, e.waits ? Math.max(0, ...tl.v.map(r => r[1])) : 0));
         if (seq.some(Boolean)) out.push({ e, name: e.label || e.name, kind: fxKind(e), placed: true, frames: fs, starts: ss, total: t,
-          loops: false, at: t0, pos: dots(e.pos || [0, 0]), spd: [0, 0], pal: e.pal || 0, front: e.layer !== 'back', seq });
+          loops: false, at: t0, pos: dots(e.pos || [0, 0]), spd: [0, 0], pal: e.pal || 0, front: e.layer !== 'back', seq, ...(e.turned ? { turned: true } : {}) });
         return;
       }
       (e.places?.length ? e.places : [e.pos]).forEach(at => out.push({ e, name: e.label || e.name, kind: fxKind(e), placed: !!at, frames: fs, starts: ss, total: t,
-        loops: loops || !!e.spd || !!e.loop, at: t0, pos: dots(at || [0, 0]), spd: dots(e.spd || [0, 0]), pal: e.pal || 0, front: e.layer !== 'back' }));
+        loops: loops || !!e.spd || !!e.loop, at: t0, pos: dots(at || [0, 0]), spd: dots(e.spd || [0, 0]), pal: e.pal || 0, front: e.layer !== 'back', ...(e.turned ? { turned: true } : {}) }));
       });
     });
   });
@@ -572,8 +607,49 @@ export type Pick = { t: 'anim'; gr: number; ix: number } | { t: 'seq'; key: stri
 export const moveList = (C: CharData): ListMove[] => window.MVC2_MOVE_LIST?.[C.id] || [];
 // ---- the animation catalogue (anim_groups.js, tools/anim_groups.py): every animation sorted the way a player thinks of the character ----
 export interface AnimItem { name: string; anims: [number, number][]; source: string; note?: string }
-export interface AnimGroups { groups: { name: string; items: AnimItem[] }[]; unsorted: { anim: [number, number]; why: string }[] }
+/** an animation the game plays that the catalogue's sorting can't place, read by hand from the code
+ *  (tools/anim_verdicts.json): where and how the game plays it, and the move that does (item:
+ *  [group index, item index] of the catalogue) or the played animation it is shown with */
+export interface UsedRec { anims: [number, number][]; kind: string; text: string; code: string; item?: [number, number]; with?: [number, number] }
+/** palette line -> the file palette it takes in each colour (LP..A2; null: the line's own) */
+export type AnimLines = Record<string, (number | null)[]>;
+export interface AnimGroups { groups: { name: string; items: AnimItem[] }[]; used?: UsedRec[]; unsorted: { anim: [number, number]; state?: 'unused' | 'undetermined'; why: string; dup?: [number, number]; lines?: AnimLines; lines_from?: string }[] }
 export const animGroups = (C: CharData): AnimGroups | null => window.MVC2_ANIM_GROUPS?.[C.id] ?? null;
+export const USED_KINDS: Record<string, string> = {
+  move: 'Moves', effect: 'Effects', throw: 'Throws', assist: 'Assists', win: 'Win poses', intro: 'Intros',
+  system: 'Stances and engine', shared: 'Same frames as a played entry',
+};
+/** the hand-read record of an animation (entries sharing its frames count) */
+export function usedOf(C: CharData, gr: number, ix: number): UsedRec | null {
+  const p = animAt(C, gr, ix); if (!p) return null;
+  return animGroups(C)?.used?.find(u => u.anims.some(([a, b]) => animAt(C, a, b) === p)) ?? null;
+}
+/** the animation an unplayed one duplicates (the same pictures: tools/anim_groups.py pictures), or null */
+export function dupOf(C: CharData, gr: number, ix: number): [number, number] | null {
+  const p = animAt(C, gr, ix); if (!p) return null;
+  return animGroups(C)?.unsorted.find(u => u.dup && animAt(C, u.anim[0], u.anim[1]) === p)?.dup ?? null;
+}
+/** the palette lines an unplayed animation takes: those the game's code recolours where it plays
+ *  the same pictures (ef_color_set; tools/anim_groups.py recolour_unsorted), and where they come from */
+export function linesOf(C: CharData, gr: number, ix: number): { lines: AnimLines; from: string } | null {
+  const p = animAt(C, gr, ix); if (!p) return null;
+  const u = animGroups(C)?.unsorted.find(u => u.lines && animAt(C, u.anim[0], u.anim[1]) === p);
+  return u?.lines ? { lines: u.lines, from: u.lines_from || '' } : null;
+}
+/** the unplayed animations that duplicate this one */
+export function dupsOf(C: CharData, gr: number, ix: number): [number, number][] {
+  const p = animAt(C, gr, ix); if (!p) return [];
+  return animGroups(C)?.unsorted.filter(u => u.dup && animAt(C, u.dup[0], u.dup[1]) === p).map(u => u.anim) ?? [];
+}
+/** the duplicates of a list of animations, once each */
+export const dupsOfAll = (C: CharData, anims: [number, number][]) => {
+  const seen = new Set<number>(), o: [number, number][] = [];
+  anims.forEach(([g, i]) => { const p = animAt(C, g, i); if (p && !seen.has(p)) { seen.add(p); o.push(...dupsOf(C, g, i)); } });
+  return o;
+};
+/** the hand-read records of the animations a catalogue item's move also plays */
+export const usedOfItem = (C: CharData, g: number, n: number): UsedRec[] =>
+  animGroups(C)?.used?.filter(u => u.item && u.item[0] === g && u.item[1] === n) ?? [];
 /** the catalogue's item an animation belongs to (its first home), by animation offset */
 export function itemOfAnim(C: CharData, gr: number, ix: number): AnimItem | null {
   const G = animGroups(C), p = animAt(C, gr, ix); if (!G || !p) return null;
