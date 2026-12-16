@@ -5,7 +5,7 @@
 Her air hyper combo from Marvel vs. Capcom (1998), 七星閃空脚 "Seven Star Flashing Air
 Leg". In the air, down, down-forward, forward + LK+HK, with 1 bar: she tucks, the
 hyper flash plays on her wind-up, and she dashes forward in a flying side kick. On a
-hit the screen goes dark and both freeze, the opponent at the tip of her foot, while
+hit the screen goes dark and both freeze, the opponent behind her back, while
 the seven stars of the Big Dipper come out one by one (one time in eight an eighth,
 Alcor, beside the handle's second star). Then the opponent is knocked away and she
 falls and lands. Blocked, she bounces off and falls.
@@ -15,8 +15,8 @@ which is her Marvel vs. Capcom 3 hyper; the code is the MvC1 move): s_pl1b.c
 sp_shichisei (pl_sp_type 11, in her special table), its command com_shichisei (air,
 down, down-forward, forward, both kicks), its effect shl1b_00 kind 8 with the stars
 (kind 10) and five pictures (kind 9, the move's five kanji, two columns read right
-to left), the knock-away record 0x22, and grip 9 of her hold table (the victim in
-front of her foot, set for all 59 victims). What it lacks, and this adds (names are
+to left), the knock-away record 0x22, and grip 9 of her hold table (the victim
+behind her back, set for all 59 victims). What it lacks, and this adds (names are
 the decompilation's):
 
  - The command. Nothing checks com_shichisei. Her routine table's pl_tbl[1]
@@ -45,24 +45,21 @@ the decompilation's):
            to 90 dots up and passes over him from any height.
      22/13 bounced off (blocked, or a victim it can't catch): falling (1/9).
      22/14 the freeze: the side kick (12/0 frame 2, no attack box) with grip 9.
-           Grip 9's x (in each of the 56 victims' rows) is mirrored: as the data
-           has it, catch_pos_set puts the victim behind her back. With the
-           victim in front, shichisei_throw no longer turns it round (its xor at
-           file 0x2F4A of each copy becomes a nop), and the knock-away record
-           0x22's vector (+8) is mirrored, 4 -> 28: catch_blow_spd_fix flings a
-           caught victim by the record's vector, its x negated by the thrower's
-           pl_dir, so as the data has it the victim flies back behind her. The
-           move was made to pass through: the victim behind her, turned round,
-           thrown on backward. Here the victim stays at the tip of her kick,
-           facing her, and is knocked away in front of her. The code
-           never steps it (shichisei_throw holds the pose).
+           The data's own hold, as in MvC1: she passes through the victim,
+           catch_pos_set puts it behind her back (grip 9's x), drawn behind
+           her (grip 9's prio 1: the thrower goes in front), shichisei_throw
+           turns it round (xor #1 at file 0x2F4A of each copy), and the
+           knock-away record 0x22 (vector 4; catch_blow_spd_fix negates its x
+           by the thrower's pl_dir) flings it on backward. The code never steps
+           the pose (shichisei_throw holds it).
      22/15 landing: her jump landing (1/3).
  - The stars. 23/14 to 23/16 point at her entrance; they become a twinkling
    point of light (16: the first two frames of the Kikoushou ball, sprites 416
    and 417), a steady one (15: 416) and Alcor (14: the Kikouken's spark, 382).
    Those sprites are drawn away from their origin, so the stars' places
    (shl1b_00_10_pos, 0x8C1548BC) move by each sprite's offset, to put each light
-   where the code places its star.
+   where the code places its star. The places are MvC1's: the shape and size
+   are kept, moved right so the constellation covers the screen as in MvC1.
  - The kanji. There is no art for them (23/9 to 23/13 point at her entrance,
    like 23/14 to 23/16). Kind 9 shows the first frame of its animation without
    moving it, at frames 36, 46, 74, 84 and 98 of the freeze, until the freeze
@@ -82,8 +79,9 @@ the decompilation's):
        bits of vs_sys_w->hyper_bg_req, steps through BG_COLOURS every 8 frames
        (ef06's colours: 1 blue, 2 green, 3 red, 4 white);
      the hold's last BURST frames, every 2nd frame: a hit mark (hitmark_set
-       kind SPARK_KIND) at a random point on the victim, a burst after the
-       after-images, just before the knock-away.
+       kind SPARK_KIND) at a random point on the victim, each with a hit sound
+       (hit_se_req(victim, SPARK_SE), the sound her hyper hits make through
+       hit_se_tbl), a burst after the after-images, just before the knock-away.
  - The contact hit. Record 0x5D (pl1b_at_shichisei) is empty: it becomes her
    Senretsu Kyaku kick (record 0x45) at CONTACT_DAMAGE, one hit. The knock-away
    is the game's own record 0x22 (32 damage).
@@ -135,7 +133,9 @@ FX_TABLE = 0x8C154848          # shl1b_00_shichisei_move's table: wait, count, h
 FX_ORIG = [0x8C08B366, 0x8C08B3B0, 0x8C08B3F4]
 SYS, FLASH_WHITE_SET, SCR_QUAKE = 0x8C26823C, 0x8C030F9E, 0x8C26A518 + 5
 VIB_REQ, VS_SYS_W, NLRAND, HITMARK_SET = 0x8C031B48, 0x8C2896B0, 0x8C11E730, 0x8C0FD966
+HIT_SE_REQ = 0x8C0424A6
 BURST = 24                     # the hold's last frames with sparks
+SPARK_SE = 3                   # hit_se_req's sound: the common bank's heaviest hit (her hyper hits' own)
 SPARK_KIND = 4                 # hitmark_set's mark
 BG_COLOURS = [3, 2, 3, 4]      # the hold's background colours, 8 frames each (red, green, red, white)
 STAR_POS = 0x8C1548BC          # shl1b_00_10_pos: 8 x (x, y) floats
@@ -145,12 +145,10 @@ DOT_X, DOT_Y = 1.6666666, 2.142857
 CONTACT_DAMAGE = 4
 SENRETSU_REC, CONTACT_REC, THROW_REC = 0x45, 0x5D, 0x22
 
-GRIP = 9                       # the hold table's grip for the freeze
-TURN = 0x2F4A                  # shichisei_throw: em->pl_dir = em->disp_dir = em->pl_dir ^ 1 (the xor)
-THROW_VECTOR = 28              # record 0x22's knock-away angle (32 a turn), mirrored from 4
-ZOOM_STAR, STAR_SCALE = 1, 2500    # the stars' zoom record and size (thousandths)
+TURN = 0x2F4A                  # shichisei_throw: em->pl_dir = em->disp_dir = em->pl_dir ^ 1 (the xor, kept)
+ZOOM_STAR, STAR_SCALE = 1, 4000    # the stars' zoom record and size (thousandths)
 ZOOM_ALCOR, ALCOR_SCALE = 2, 1500
-FIT, FIT_TO = 0.45, (328.0, 183.0)  # the constellation's scale and top-left place (see star_lines)
+FIT, FIT_TO = 1.0, (355.0, 65.0)    # the constellation's scale and top-left place (see star_lines)
 FREE = 0x3DE4                  # section 5 offset of the unreached span the frames go in
 FREE_LEN = 244
 
@@ -295,22 +293,7 @@ def dat_lines():
     r[0x18] = 0                             # one hit
     L.append(line(rec(CONTACT_REC), bytes(28), bytes(r),
                   f'record 0x5D, the contact hit: Senretsu Kyaku\'s kick (0x45), {CONTACT_DAMAGE} damage, 1 hit'))
-    v = rec(THROW_REC) + 8
-    assert d[v] == 4
-    L.append(line(v, d[v:v + 1], bytes([THROW_VECTOR]),
-                  f'record 0x22 (only this move\'s), vector 4 -> {THROW_VECTOR}: knocked up and on past her foot'))
-    # grip 9 (section 3: 1024 bytes a victim, 8 a grip): its x, mirrored to the kick's side
-    s3 = S[3]
-    L.append('# hold table, grip 9 for each victim: x mirrored, the victim at the tip of her kick')
-    flipped = 0
-    for v in range(64):
-        a = s3 + 1024 * v + 8 * GRIP
-        x, y, no, gdir, prio, rot = struct.unpack_from('<hhBBbB', d, a)
-        if not (0 < x < 400 and gdir == 1 and prio == 1):
-            continue                        # no character in that slot: text and padding
-        L.append(line(a, d[a:a + 2], struct.pack('<h', -x), f'victim {v:02X}: x {x} -> {-x}'))
-        flipped += 1
-    assert flipped == 56, flipped
+    assert d[rec(THROW_REC) + 8] == 4       # the knock-away, backward past her back (kept)
     centre = {k: sprite_centre(d, s0, s1, k) for k in (416, 382)}
     return L, centre
 
@@ -329,12 +312,13 @@ def star_lines(centre):
     old = d[o:o + 64]
     pos = struct.unpack('<16f', old)
     new = []
-    # The game's places put the top star on the timer, the end of the handle (with
-    # Alcor) off the left edge, and two stars behind the fighters (the stars are
-    # drawn behind them; in the freeze she is at the camera's middle, the victim to
-    # her right). On screen a place shows at about (x - 318, y - 33) pixels. The
-    # shape is kept, scaled by FIT about the table's top-left corner, and moved to
-    # the clear left third: x 10 to 250, y 150 to 335 of the 640 x 480 picture.
+    # The table is MvC1's Big Dipper at MvC1's size: 480 by 412 pixels, the bowl's
+    # top star at the top right and the handle's end at the bottom left, as MvC1
+    # shows it. On MvC2's screen a place shows at about (x - 318, y - 33) pixels, so
+    # the game's places put the top star on the timer and the handle off the left
+    # edge. The shape is kept (FIT 1) and moved right, its corner to (37, 32) of the
+    # 640 x 480 picture, where MvC1 shows it: the bowl's top star at the top right,
+    # the handle's end at the bottom left, the stars spread over the whole screen.
     x0 = min(pos[0::2])
     y0 = min(pos[1::2])
     orig = pos
@@ -502,6 +486,8 @@ def code_fx():
     a.w(0xF13B); a.w(0xF12B); a.w(0xF11B)        # the VEC3 on the stack
     a.movl(1, 'HITMARK_SET')
     a.w(0x64F3); a.w(0xE500); a.w(0xE600 | SPARK_KIND); a.w(0x410B); a.w(0xE700)   # hitmark_set(&pos, 0, kind, 0)
+    a.movl(1, 'HIT_SE_REQ')
+    a.w(0x64D3); a.w(0x410B); a.w(0xE500 | SPARK_SE)   # hit_se_req(victim, SPARK_SE)
     a.label('done')
     a.w(0x84E5); a.w(0x600C); a.w(0x4008); a.w(0x6203)   # r2 = routine_1 * 4
     mova(a, 'ORIG')
@@ -512,7 +498,7 @@ def code_fx():
     a.long('COLOURS', struct.unpack('<I', bytes(BG_COLOURS))[0])
     for k, v in enumerate(FX_ORIG):
         a.long('ORIG' if k == 0 else f'ORIG{k}', v)
-    for k in ('SYS', 'FLASH_WHITE_SET', 'SCR_QUAKE', 'VIB_REQ', 'VS_SYS_W', 'NLRAND', 'HITMARK_SET'):
+    for k in ('SYS', 'FLASH_WHITE_SET', 'SCR_QUAKE', 'VIB_REQ', 'VS_SYS_W', 'NLRAND', 'HITMARK_SET', 'HIT_SE_REQ'):
         a.long(k, globals()[k])
     return a.build(), a.relocs
 
@@ -540,9 +526,7 @@ def main():
         L += [f'file /{name}    # Chun-Li, code copy {"ABCDEF"[k]}',
               caves.edit_line(f'{TBL_COM:08X}', d[TBL_COM:TBL_COM + 4], '{chun_li_shichisei.com}',
                               'pl_tbl[1] com_ck -> the hyper\'s command, then her own'),
-              line(HOLD_LIT, d[HOLD_LIT:HOLD_LIT + 2], struct.pack('<H', HOLD), f'the freeze: 300 -> {HOLD} frames'),
-              line(TURN, d[TURN:TURN + 2], b'\x09\x00',
-                   'shichisei_throw: xor #1,r0 -> nop, the victim keeps facing her: knocked away past her foot')]
+              line(HOLD_LIT, d[HOLD_LIT:HOLD_LIT + 2], struct.pack('<H', HOLD), f'the freeze: 300 -> {HOLD} frames')]
     dl, centre = dat_lines()
     L += [''] + dl + [''] + star_lines(centre)
     c, rc = code_com()
