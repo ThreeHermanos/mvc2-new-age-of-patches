@@ -583,6 +583,46 @@ Measured with `run.py --file base`, every fix against the original game:
   after the last hitstop. Weights with infinite_rework (meter from 40): c.HP 1, sj.HK
   3, LK 1-2.
 
+- **Anakaris's air normals and gravity.** His `jump_punch_move` and `jump_kick_nml`
+  (`s_pl04.c` 770, 777) set gravity (+0x6C) to −0.804 (−DOT_Y(0.375)) when it is 0; no
+  other character's code does this. In his jumps it never is (measured: 0.126 in a
+  normal jump, 0.67 rising and 0.84 falling in a super jump, the same height with or
+  without a normal). With gravity 0 (Mayhem Flight) each of his normals would fall, with a
+  vertical speed up to 37; Flight's `flight.anakaris` hooks the two stores (tools/flight.py
+  step 8), so in it they stay level. His ↓ + K and → + K zero speed and gravity at their start and
+  drop faster (up to 42). Morrigan's ↓ + HK sets a vertical speed of 25.7 and no gravity.
+- **Anakaris's normals, normal jump against super jump** (`s_pl04.c` `jump_punch`,
+  `jump_kick`; measured): LP, MP, HP are the same moves in both (picture group 11, 0 to
+  2). In a super jump LK, MK, HK are other moves: group 20, pictures 8 to 10, attacks
+  `pl04_at_sjump_lk/mk/hk`, against group 12, 0 to 2 in a normal jump. Chain tables
+  (+0x3F4, a byte per button LP, HP, LK, HK: the next strength, −1 none): normal jump
+  LP 1 2 1 2, MP −1 2 −1 2, HP none; super jump LP 1 2 0 2, MP −1 2 1 2, HP −1 −1 −1 2;
+  the kicks' are the same in both. Lengths: LP and MP 24 frames, HP 31, kicks 39.
+  Flight (Mayhem) clears `sjump_flag`, so there he has the normal jump's set.
+  Reach of his HK against a standing Ryu, from flight height (measured): the normal
+  jump's (12/2) hits 220 units apart and misses at 270; the super jump's (20/10, its
+  attack box 198 dots forward) hits 320 apart and misses at 370.
+- **Close and far normals** (`pl_sub.c` 1558 `pl_far_ck`, 0x8C05145E): 1 when the
+  opponent (`target_w`) is more than the range (fr4) away sideways; x only.
+  `pl_far_xy_ck` (0x8C051480) also checks the height. Dhalsim's table (`s_pl25.c`
+  `near_range`, at 0x3EB0 in `S_PL25A.BIN`): 186.67 (DOT_X(112), 112 dots) for every
+  close normal, standing, crouching and jumping; his jump LP and HP also need the
+  opponent within 171.43 (DOT_Y(80)) and 205.71 (DOT_Y(96)) below (`pl_far_xy_ck`).
+- **Air normals that set a vertical speed (+0x60) or gravity (+0x6C).** Traced from each
+  character's attack tables in `s_plXX.c`; the rest only move by the shared
+  `pl_jump_move`, `pl_sjump_top_ck` and `pl_jump_hit_ck` (the shared `nml_atck_set` and
+  `act_nml_atck` set neither). Every air normal: Tron (`jump_atck_ck`, `jump_atck`,
+  `s_pl10.c` 420, 428: gravity −0.804, always) and Storm (`pl2a_float` every frame of her
+  jump moves, `s_pl2a.c` 1630–1641). One plain normal: Hulk's j.HP (`s_pl0d.c` 724: on
+  its animation mark, speed +6.4, gravity −0.804; measured in flight: top vertical speed
+  16, the flight kept), Cable's j.HP (`s_pl17.c` 797: +8.33, −1.5625), Doom's j.HK
+  (`s_pl0f.c` 793). Dives: Zangief's ↓ + LP (`s_pl01.c` 926); ↓ + HK of Morrigan
+  (`s_pl03.c` 792: −25.7, no gravity), Wolverine and Bone Wolverine (above 240 units),
+  Rogue, Hayato, Chun-Li (a new jump on a hit, `pl_jump_spd_set`), Shuma-Gorath, War
+  Machine, Iron Man, Thanos and Jin (each above a height); Anakaris's (above). Doom,
+  War Machine and Iron Man also scale or reset both for any air normal during their
+  flight's take-off.
+
 ## Unused animations and dead move routines
 
 Each character's animations sit in section 5 of `PLxx_DAT.BIN`, which the game keeps at the

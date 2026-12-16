@@ -335,6 +335,11 @@ export const SECTIONS: Section[] = [
         numbers="Up 16 dots a frame; no steering for 7 frames; unlimited air normals and air guards; the first hit taken slows the rise."
         code={<><Code f="src/pl_com.c" l="203-286" fn="pl_sjump_ck, pl_sjump_set" /></>}
         play="Air combos happen in super jumps; a super jump is also the safe way to block in the air." />
+      <Spec name="Close and far normals" tags={['Dhalsim']}
+        trigger="The same button gives a close or a far normal by the sideways distance to the opponent as it is pressed."
+        numbers="Dhalsim: close within 186.67 units (112 dots) sideways, for every standing, crouching and jumping normal; his jump LP and HP also need the opponent within 171.43 and 205.71 below. Only the distance across counts for the rest."
+        code={<><Code f="src/pl_sub.c" l="1558-1565" fn="pl_far_ck" />, <Code f="src/s_pl25.c" l="393-399" fn="near_range" /></>}
+        play="His far normals are the stretching limbs; up close the same buttons give short punches and kicks." />
       <Spec name="Air dash and the tri-jump" tags={['Magneto']}
         trigger="LP+HP in the air with any of 8 directions (Magneto, Storm, Doom, Dhalsim, War Machine, Iron Man); forward only for others."
         numbers={<ul><li>One per jump. Magneto needs to be 56 dots up; 25 frames, about 421 u forward; a normal can start on the dash's 2nd frame and keeps its speed.</li>
@@ -345,8 +350,13 @@ export const SECTIONS: Section[] = [
           The code has no name for it; this is the community's.</>}
         note={<>Mazroth's FAQ calls this the "triangle jump" <Cite id="faqMaz" />; the ludo.guide FAQ uses the same words for a wall jump <Cite id="ludo" />.</>} />
       <Spec name="Flight and unfly" tags={['Magneto']} trigger="↓ ↙ ← + LK+HK, on the ground or in the air; the same again ends it."
-        numbers="600 frames, counted while free. 8-way steering, unlimited normals and air dashes, no air guard. A hit, a throw or a tag ends it; landing does not."
-        code={<><Code f="src/s_pl2c.c" l="993-1012" fn="fly_init" />, <Code f="src/pl_fly.c" l="53-98" fn="pl_fly" /></>}
+        numbers={<ul><li>600 frames, counted while free. 8-way steering, unlimited normals and air dashes, no air guard. A hit, a throw or a tag ends it; landing does not.</li>
+          <li>Most air normals set no vertical speed or gravity of their own, so a flier stays at his height through them. Some do:
+          every air normal of Tron's (gravity) and Storm's (her float); Hulk's j.HP (a hop up and back down: top vertical speed 16,
+          measured), Cable's j.HP and Doom's j.HK; and the dives, Zangief's ↓ + LP and the ↓ + HK of Morrigan, Wolverine, Bone
+          Wolverine, Rogue, Hayato, Chun-Li, Shuma-Gorath, War Machine, Iron Man, Thanos, Jin and Anakaris (several only from a
+          height). Anakaris's plain normals also set gravity, but only when it is 0, which in a jump it never is.</li></ul>}
+        code={<><Code f="src/s_pl2c.c" l="993-1012" fn="fly_init" />, <Code f="src/pl_fly.c" l="53-98" fn="pl_fly" />, <Code f="src/s_pl10.c" l="416-429" fn="jump_atck_ck" />, <Code f="src/s_pl0d.c" l="720-725" /></>}
         play={<>Unfly drops him into a fall; after an air recovery the fall keeps unlimited air normals, the basis of flight combos <Cite id="unfly" />.</>}
         note={<>This project's <Tool f="patches/unfly_refill.patch">unfly_refill</Tool> gives the same allowance on any flight start.</>} />
       <h3 id="move-def">Defence</h3>
