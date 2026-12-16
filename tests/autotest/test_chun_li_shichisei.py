@@ -73,8 +73,9 @@ def _(s):
         return (r.true(4 in ph and 5 in ph, 'phases', 'catch, freeze (4) and fall (5)', ph)
                 and r.eq(r['after.bars'], r['before.bars'] - 1, 'bars after')
                 and r.ge(dmg, 20, 'damage to Ryu')
-                and r.true(r['after.x2'] > r['after.x1'], 'Ryu after the knock-away',
-                           'on her kick side (she faces right)', (r['after.x1'], r['after.x2'])))
+                and r.true(r['after.x2'] < r['after.x1'], 'Ryu after the knock-away',
+                           'behind her, flung on backward as in MvC1 (she faces right)',
+                           (r['after.x1'], r['after.x2'])))
     s.check('the hyper hits and costs a bar', chk)
 
 
