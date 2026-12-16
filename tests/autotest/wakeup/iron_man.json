@@ -1,0 +1,6716 @@
+{
+ "note": "Made by tests/autotest/wakeup_all.ts from web/src/design/allchars.ts and the disc data. Do not edit by hand.",
+ "character": {
+  "id": 51,
+  "name": "Iron Man",
+  "slug": "iron_man",
+  "moves": {
+   "low": {
+    "name": "cr.LK",
+    "anim": [
+     [
+      10,
+      0
+     ]
+    ],
+    "startup": 4,
+    "active": 4,
+    "total": 16,
+    "inv": 0,
+    "guard": "low",
+    "level": 1,
+    "down": 0,
+    "input": {
+     "stick": 2,
+     "btns": [
+      "LK"
+     ]
+    },
+    "reach": 92,
+    "height": [
+     -2,
+     10
+    ]
+   },
+   "sLP": {
+    "name": "s.LP",
+    "anim": [
+     [
+      7,
+      0
+     ]
+    ],
+    "startup": 4,
+    "active": 4,
+    "total": 13,
+    "inv": 0,
+    "guard": "mid",
+    "level": 1,
+    "down": 0,
+    "input": {
+     "stick": 5,
+     "btns": [
+      "LP"
+     ]
+    },
+    "reach": 84,
+    "height": [
+     69,
+     85
+    ]
+   },
+   "sHK": {
+    "name": "s.HK",
+    "anim": [
+     [
+      8,
+      2
+     ]
+    ],
+    "startup": 4,
+    "active": 13,
+    "total": 52,
+    "inv": 0,
+    "guard": "mid",
+    "level": 3,
+    "down": 0,
+    "input": {
+     "stick": 5,
+     "btns": [
+      "HK"
+     ]
+    },
+    "reach": 67,
+    "height": [
+     49,
+     145
+    ]
+   },
+   "sHP": {
+    "name": "s.HP",
+    "anim": [
+     [
+      7,
+      2
+     ]
+    ],
+    "startup": 12,
+    "active": 12,
+    "total": 23,
+    "inv": 0,
+    "guard": "mid",
+    "level": 3,
+    "down": 0,
+    "input": {
+     "stick": 5,
+     "btns": [
+      "HP"
+     ]
+    },
+    "reach": 103,
+    "height": [
+     43,
+     85
+    ]
+   },
+   "jLK": {
+    "name": "j.LK",
+    "anim": [
+     [
+      12,
+      0
+     ]
+    ],
+    "startup": 3,
+    "active": 9,
+    "total": 18,
+    "inv": 0,
+    "guard": "overhead",
+    "level": 1,
+    "down": 0,
+    "input": {
+     "stick": 5,
+     "btns": [
+      "LK"
+     ]
+    },
+    "reach": 72,
+    "height": [
+     22,
+     46
+    ]
+   },
+   "jHK": {
+    "name": "j.HK",
+    "anim": [
+     [
+      12,
+      2
+     ]
+    ],
+    "startup": 13,
+    "active": 6,
+    "total": 34,
+    "inv": 0,
+    "guard": "overhead",
+    "level": 2,
+    "down": 0,
+    "input": {
+     "stick": 5,
+     "btns": [
+      "HK"
+     ]
+    },
+    "reach": 26,
+    "height": [
+     -4,
+     48
+    ]
+   },
+   "crLP": {
+    "name": "cr.LP",
+    "anim": [
+     [
+      9,
+      0
+     ]
+    ],
+    "startup": 5,
+    "active": 3,
+    "total": 14,
+    "inv": 0,
+    "guard": "mid",
+    "level": 1,
+    "down": 0,
+    "input": {
+     "stick": 2,
+     "btns": [
+      "LP"
+     ]
+    },
+    "reach": 94,
+    "height": [
+     45,
+     61
+    ]
+   },
+   "stepHP": {
+    "name": "s.HP",
+    "anim": [
+     [
+      7,
+      2
+     ]
+    ],
+    "startup": 12,
+    "active": 12,
+    "total": 23,
+    "inv": 0,
+    "guard": "mid",
+    "level": 3,
+    "down": 0,
+    "input": {
+     "stick": 5,
+     "btns": [
+      "HP"
+     ]
+    },
+    "reach": 103,
+    "height": [
+     43,
+     85
+    ]
+   },
+   "sweep": {
+    "name": "cr.MK",
+    "anim": [
+     [
+      10,
+      1
+     ]
+    ],
+    "startup": 0,
+    "active": 0,
+    "total": 33,
+    "inv": 0,
+    "guard": "low",
+    "level": 2,
+    "down": 8,
+    "input": {
+     "stick": 2,
+     "btns": [
+      "LK"
+     ],
+     "chain": true
+    },
+    "reach": null,
+    "height": null
+   },
+   "ovh": null,
+   "ioh": {
+    "name": "j.LK",
+    "anim": [
+     [
+      12,
+      0
+     ]
+    ],
+    "startup": 3,
+    "active": 9,
+    "total": 18,
+    "inv": 0,
+    "guard": "overhead",
+    "level": 1,
+    "down": 0,
+    "input": {
+     "stick": 5,
+     "btns": [
+      "LK"
+     ]
+    },
+    "reach": 72,
+    "height": 32,
+    "airFrame": 3
+   }
+  },
+  "reversal": null,
+  "hurt": {
+   "stand": {
+    "lo": -7,
+    "hi": 108,
+    "front": 44
+   },
+   "crouch": {
+    "lo": -1,
+    "hi": 68,
+    "front": 55
+   },
+   "standGuard": {
+    "lo": -7,
+    "hi": 108,
+    "front": 44
+   },
+   "crouchGuard": {
+    "lo": -1,
+    "hi": 68,
+    "front": 55
+   },
+   "jumpStart": {
+    "lo": 39,
+    "hi": 105,
+    "front": 26
+   },
+   "catch": {
+    "lo": -7,
+    "hi": 93,
+    "front": 34
+   }
+  },
+  "throwReach": 39,
+  "throwBtn": "HP",
+  "walkBack": 4.166666666666667,
+  "preJump": 4,
+  "jumpTotal": 53,
+  "dashTotal": 22,
+  "getUp": 30,
+  "rollF": {
+   "total": 42,
+   "inv": 42
+  },
+  "airDash": "8way",
+  "gaps": [
+   "cr.MK: its attack is an effect's (a projectile), placed as the effect run has it",
+   "cr.HP: its attack is an effect's (a projectile), placed as the effect run has it",
+   "no ground special or hyper starts with frames free of hurt boxes",
+   "s.HP: its attack is an effect's (a projectile), placed as the effect run has it",
+   "cr.HP: its attack is an effect's (a projectile), placed as the effect run has it",
+   "s.HP: its attack is an effect's (a projectile), placed as the effect run has it"
+  ],
+  "knockdown": {
+   "free": -10,
+   "lies": true
+  }
+ },
+ "psyBlade": {
+  "name": "Psy-Blade",
+  "anim": [
+   [
+    21,
+    12
+   ]
+  ],
+  "startup": 4,
+  "active": 62,
+  "total": 65,
+  "inv": 3,
+  "guard": "mid",
+  "level": 2,
+  "down": 0,
+  "reach": 84,
+  "height": [
+   16,
+   147
+  ]
+ },
+ "asAttacker": {
+  "vs": "ryu",
+  "attacker": "iron_man",
+  "defender": "ryu",
+  "pair": {
+   "thrA": 56,
+   "thrReach": 66,
+   "touch": 56,
+   "thrD": 67,
+   "gLow": 67,
+   "gShk": 67,
+   "gSlp": 67,
+   "gOvh": null,
+   "gIoh": 67,
+   "iohLow": 53.59375,
+   "cTop": 68,
+   "ioh": {
+    "s": true,
+    "c": true,
+    "j": true,
+    "cr": true
+   },
+   "ovh": {
+    "s": false,
+    "c": false,
+    "j": false,
+    "cr": false,
+    "ci": false
+   },
+   "low": {
+    "s": true,
+    "c": true,
+    "j": false,
+    "cr": true
+   },
+   "shk": {
+    "s": true,
+    "c": true,
+    "j": true,
+    "cr": true,
+    "ci": true
+   },
+   "slp": {
+    "s": true,
+    "c": false,
+    "j": true,
+    "cr": false,
+    "ci": false
+   },
+   "shp": {
+    "s": true,
+    "c": true,
+    "j": true,
+    "cr": true
+   },
+   "psy": {
+    "c": true,
+    "cr": true,
+    "j": true
+   }
+  },
+  "attacks": [
+   {
+    "id": "meaty",
+    "name": "Meaty cr.LK",
+    "short": "cr.LK"
+   },
+   {
+    "id": "shk",
+    "name": "Meaty s.HK",
+    "short": "s.HK"
+   },
+   {
+    "id": "slp",
+    "name": "Meaty s.LP",
+    "short": "s.LP"
+   },
+   {
+    "id": "ioh",
+    "name": "Instant overhead: j.LK on the way up",
+    "short": "Inst. OH"
+   },
+   {
+    "id": "tjf",
+    "name": "Tri-jump j.LK, in front",
+    "short": "TJ front"
+   },
+   {
+    "id": "thr4",
+    "name": "Throw on frame 4, the first one",
+    "short": "Throw f4"
+   },
+   {
+    "id": "bait",
+    "name": "Wait and block",
+    "short": "Bait"
+   },
+   {
+    "id": "psy",
+    "name": "Psylocke α assist alone",
+    "short": "Assist"
+   },
+   {
+    "id": "late",
+    "name": "Mistimed meaty: cr.LK pressed on frame 5",
+    "short": "Late f5",
+    "bad": true
+   },
+   {
+    "id": "thr1",
+    "name": "Throw on frame 1 (comes out as s.HP)",
+    "short": "Throw f1",
+    "bad": true
+   }
+  ],
+  "lacks": [
+   {
+    "id": "ovh",
+    "name": "Meaty overhead: none",
+    "why": "none of Iron Man's ground normals is guarded overhead"
+   },
+   {
+    "id": "tjx",
+    "name": "Tri-jump j.HK, cross-up",
+    "why": "Iron Man's forward air dash barely moves him: from 50 dots he was still 43-53 units in front on frame 0, so no spacing the push boxes allow ends behind Ryu (measured)"
+   },
+   {
+    "id": "dashpsy",
+    "name": "Dash, assist, jump over",
+    "why": "Iron Man's forward air dash barely moves him: called and dashed as Magneto does, he was still 36 units in front on frame 0 and 5 on frame 2 (measured), so the dash never crosses over before the blade"
+   },
+   {
+    "id": "tje",
+    "name": "Empty tri-jump, cr.LK on landing",
+    "why": "the air dash comes out 10 frames into the super jump at the earliest (on -14 from his first free frame, -24) and lasts to frame 3, holding him about 34 units up: a low pressed on 4 comes out in the air (measured)"
+   }
+  ],
+  "defences": [
+   {
+    "id": "sg",
+    "name": "Hold ← (stand guard)",
+    "short": "← guard"
+   },
+   {
+    "id": "cg",
+    "name": "Hold ↙ (crouch guard)",
+    "short": "↙ guard"
+   },
+   {
+    "id": "xg",
+    "name": "Hold → (guard the cross-up)",
+    "short": "→ guard"
+   },
+   {
+    "id": "ub",
+    "name": "Hold ↖ (guard or jump back)",
+    "short": "↖ OS"
+   },
+   {
+    "id": "nj",
+    "name": "Jump straight up",
+    "short": "↑ jump"
+   },
+   {
+    "id": "fj",
+    "name": "Jump forward",
+    "short": "↗ jump"
+   },
+   {
+    "id": "tech",
+    "name": "Hold →, mash HP (tech; else →+s.HP)",
+    "short": "→+HP"
+   },
+   {
+    "id": "pb",
+    "name": "Hold ↙, press LP+HP (push block)",
+    "short": "↙ PP"
+   },
+   {
+    "id": "srk",
+    "name": "Reversal: Shoryuken (L)",
+    "short": "Reversal"
+   },
+   {
+    "id": "mash",
+    "name": "Mash cr.LP",
+    "short": "Mash"
+   },
+   {
+    "id": "roll",
+    "name": "Roll (as he lands from the sweep)",
+    "short": "Roll"
+   }
+  ],
+  "dLacks": [],
+  "cells": [
+   {
+    "a": "meaty",
+    "d": "sg",
+    "tr": false,
+    "side": "M",
+    "short": "hit",
+    "title": "The low hits a standing guard",
+    "why": [
+     "A low (guard type 4) is only blocked crouching (guard_ck)."
+    ],
+    "ev": {
+     "k": "hitR",
+     "at": 1,
+     "how": "lo",
+     "by": "att"
+    },
+    "basis": "data",
+    "uses": [
+     "cr.LK (low) reaches Ryu's standing guard: true"
+    ]
+   },
+   {
+    "a": "shk",
+    "d": "sg",
+    "tr": false,
+    "side": "N",
+    "short": "block",
+    "title": "Blocked standing: Iron Man -30, out of reach",
+    "why": [
+     "A mid is blocked standing or crouching."
+    ],
+    "ev": {
+     "k": "blk",
+     "at": 1,
+     "from": 1,
+     "crouch": false,
+     "by": "att",
+     "why": "Ryu is ahead, but Iron Man is about 217–255 units away: nothing of Ryu's reaches him before he is free, and a walk-up throw comes long after (measured with Magneto against Ryu)."
+    },
+    "basis": "inferred",
+    "uses": [
+     "s.HK (mid) reaches Ryu's standing guard: true",
+     "s.HK on block -30",
+     "a punish reaches Iron Man after the s.HK's pushback (not modelled; measured with Magneto's s.HK: out of reach)"
+    ]
+   },
+   {
+    "a": "slp",
+    "d": "sg",
+    "tr": false,
+    "side": "M",
+    "short": "blocked, then low",
+    "title": "Blocked standing: +2, then low",
+    "why": [
+     "A mid is blocked standing or crouching.",
+     "Iron Man is 2 frames ahead: his cr.LK, a low, is active on frame 23, inside Ryu's guard stun."
+    ],
+    "ev": {
+     "k": "blk",
+     "at": 1,
+     "from": 1,
+     "crouch": false,
+     "by": "att",
+     "then": 23
+    },
+    "basis": "inferred",
+    "uses": [
+     "s.LP (mid) reaches Ryu's standing guard: true",
+     "s.LP on block +2",
+     "s.LP blocked: Iron Man +2; cr.LK (low, start-up 4) reaches the standing guard",
+     "the low's frame from Magneto's (measured against Ryu): 19 + its start-up"
+    ]
+   },
+   {
+    "a": "ioh",
+    "d": "sg",
+    "tr": false,
+    "side": "N",
+    "short": "block",
+    "title": "Blocked standing; Iron Man lands with the turn",
+    "why": [
+     "An overhead (guard type 2) is only blocked standing (guard_ck)."
+    ],
+    "ev": {
+     "k": "blk",
+     "at": 1,
+     "from": 1,
+     "crouch": false,
+     "by": "att"
+    },
+    "basis": "inferred",
+    "uses": [
+     "j.LK guard: overhead",
+     "j.LK active 3 frames into Iron Man's jump (jump_spd_tbl), hit box from 54 dots up; Ryu's crouching guard tops out at 68",
+     "the press is taken on the first frame in the air: a frame either way moves the hit box 10 dots"
+    ]
+   },
+   {
+    "a": "tjf",
+    "d": "sg",
+    "tr": false,
+    "side": "M",
+    "short": "blocked, then low",
+    "title": "Blocked high; Iron Man lands first and goes low",
+    "why": [
+     "An overhead (guard type 2) is only blocked standing (guard_ck).",
+     "Iron Man is free while Ryu still guards standing: his cr.LK, a low, hits on frame 17."
+    ],
+    "ev": {
+     "k": "blk",
+     "at": 1,
+     "from": 1,
+     "crouch": false,
+     "by": "att",
+     "then": 17
+    },
+    "basis": "inferred",
+    "uses": [
+     "j.LK guard: overhead",
+     "cr.LK (low, start-up 4) reaches Ryu's standing guard: true",
+     "Iron Man is free first by Magneto's margin (the tri-jump's landing), measured only with Magneto against Ryu"
+    ]
+   },
+   {
+    "a": "thr4",
+    "d": "sg",
+    "tr": false,
+    "side": "M",
+    "short": "thrown",
+    "title": "Thrown on frame 4",
+    "why": [
+     "Ryu can't be thrown during the get-up nor before nml_catch_ng_timer is 0. It reaches 0 on frame 4 in Ryu's own move, and which side moves first swaps every frame (pl_list_set, game_timer0 & 1): a throw on frame 4 grabs only when Ryu's side moved first, and the setup makes it so (measured).",
+     "With nothing out Ryu isn't guarding, and can be thrown (catch_ck refuses only N_GUARD)."
+    ],
+    "ev": {
+     "k": "thrR",
+     "at": 4
+    },
+    "basis": "rule",
+    "uses": []
+   },
+   {
+    "a": "bait",
+    "d": "sg",
+    "tr": false,
+    "side": "N",
+    "short": "—",
+    "title": "Nothing happens",
+    "why": [
+     "Neither side does anything the other can punish."
+    ],
+    "ev": {
+     "k": "none"
+    },
+    "basis": "rule",
+    "uses": []
+   },
+   {
+    "a": "psy",
+    "d": "sg",
+    "tr": false,
+    "side": "M",
+    "short": "blocked, then low",
+    "title": "Blocks the assist; Iron Man dashes in low",
+    "why": [
+     "An assist's attack counts for proximity guard like the point's own.",
+     "A mid is blocked standing or crouching.",
+     "Iron Man is free while Ryu still guards standing: his cr.LK, a low, hits on frame 30."
+    ],
+    "ev": {
+     "k": "blk",
+     "at": 2,
+     "from": 2,
+     "crouch": false,
+     "by": "psy",
+     "then": 30
+    },
+    "basis": "inferred",
+    "uses": [
+     "cr.LK (low, start-up 4) reaches Ryu's standing guard: true",
+     "Iron Man is free first by Magneto's margin (a forward dash under the Psy-Blade), measured only with Magneto against Ryu"
+    ]
+   },
+   {
+    "a": "late",
+    "d": "sg",
+    "tr": false,
+    "side": "M",
+    "short": "hit",
+    "title": "The low hits a standing guard",
+    "why": [
+     "A low (guard type 4) is only blocked crouching (guard_ck)."
+    ],
+    "ev": {
+     "k": "hitR",
+     "at": 8,
+     "how": "lo",
+     "by": "att"
+    },
+    "basis": "data",
+    "uses": [
+     "cr.LK (low) reaches Ryu's standing guard: true"
+    ]
+   },
+   {
+    "a": "thr1",
+    "d": "sg",
+    "tr": false,
+    "side": "N",
+    "short": "block",
+    "title": "No throw yet: s.HP is blocked",
+    "why": [
+     "Ryu can't be thrown during the get-up nor before nml_catch_ng_timer is 0. It reaches 0 on frame 4 in Ryu's own move, and which side moves first swaps every frame (pl_list_set, game_timer0 & 1): a throw on frame 4 grabs only when Ryu's side moved first, and the setup makes it so (measured).",
+     "No throw comes out before frame 4 (nor on frame 4 when Iron Man's side moves first): the →+HP is Iron Man's s.HP (pl_nml_atck_ck)."
+    ],
+    "ev": {
+     "k": "blk",
+     "at": 12,
+     "from": 2,
+     "crouch": false,
+     "by": "att",
+     "why": "Ryu is ahead, but Iron Man is about 217–255 units away: nothing of Ryu's reaches him before he is free, and a walk-up throw comes long after (measured with Magneto against Ryu)."
+    },
+    "basis": "data",
+    "uses": [
+     "s.HP reaches the standing guard at throw range: true"
+    ]
+   },
+   {
+    "a": "meaty",
+    "d": "cg",
+    "tr": false,
+    "side": "N",
+    "short": "block",
+    "title": "Blocked crouching: Iron Man -1",
+    "why": [
+     "A low (guard type 4) is only blocked crouching (guard_ck)."
+    ],
+    "ev": {
+     "k": "blk",
+     "at": 1,
+     "from": 1,
+     "crouch": true,
+     "by": "att"
+    },
+    "basis": "data",
+    "uses": [
+     "cr.LK (low) reaches Ryu's crouching guard: true",
+     "cr.LK on block -1"
+    ]
+   },
+   {
+    "a": "shk",
+    "d": "cg",
+    "tr": false,
+    "side": "N",
+    "short": "block",
+    "title": "Blocked crouching: Iron Man -30, out of reach",
+    "why": [
+     "A mid is blocked standing or crouching."
+    ],
+    "ev": {
+     "k": "blk",
+     "at": 1,
+     "from": 1,
+     "crouch": true,
+     "by": "att",
+     "why": "Ryu is ahead, but Iron Man is about 217–255 units away: nothing of Ryu's reaches him before he is free, and a walk-up throw comes long after (measured with Magneto against Ryu)."
+    },
+    "basis": "inferred",
+    "uses": [
+     "s.HK (mid) reaches Ryu's crouching guard: true",
+     "s.HK on block -30",
+     "a punish reaches Iron Man after the s.HK's pushback (not modelled; measured with Magneto's s.HK: out of reach)"
+    ]
+   },
+   {
+    "a": "slp",
+    "d": "cg",
+    "tr": false,
+    "side": "N",
+    "short": "whiffs",
+    "title": "The s.LP misses the crouching guard",
+    "why": [
+     "Its hit box doesn't reach Ryu's crouching guard boxes at this spacing."
+    ],
+    "ev": {
+     "k": "none"
+    },
+    "basis": "data",
+    "uses": [
+     "s.LP (mid) reaches Ryu's crouching guard: false"
+    ]
+   },
+   {
+    "a": "ioh",
+    "d": "cg",
+    "tr": false,
+    "side": "M",
+    "short": "hit",
+    "title": "The overhead hits a crouching guard",
+    "why": [
+     "An overhead (guard type 2) is only blocked standing (guard_ck)."
+    ],
+    "ev": {
+     "k": "hitR",
+     "at": 1,
+     "how": "cr",
+     "by": "att"
+    },
+    "basis": "inferred",
+    "uses": [
+     "j.LK guard: overhead",
+     "j.LK active 3 frames into Iron Man's jump (jump_spd_tbl), hit box from 54 dots up; Ryu's crouching guard tops out at 68",
+     "the press is taken on the first frame in the air: a frame either way moves the hit box 10 dots"
+    ]
+   },
+   {
+    "a": "tjf",
+    "d": "cg",
+    "tr": false,
+    "side": "M",
+    "short": "hit",
+    "title": "The overhead hits a crouching guard",
+    "why": [
+     "An overhead (guard type 2) is only blocked standing (guard_ck)."
+    ],
+    "ev": {
+     "k": "hitR",
+     "at": 1,
+     "how": "cr",
+     "by": "att"
+    },
+    "basis": "data",
+    "uses": [
+     "j.LK guard: overhead"
+    ]
+   },
+   {
+    "a": "thr4",
+    "d": "cg",
+    "tr": false,
+    "side": "M",
+    "short": "thrown",
+    "title": "Thrown on frame 4",
+    "why": [
+     "Ryu can't be thrown during the get-up nor before nml_catch_ng_timer is 0. It reaches 0 on frame 4 in Ryu's own move, and which side moves first swaps every frame (pl_list_set, game_timer0 & 1): a throw on frame 4 grabs only when Ryu's side moved first, and the setup makes it so (measured).",
+     "With nothing out Ryu isn't guarding, and can be thrown (catch_ck refuses only N_GUARD)."
+    ],
+    "ev": {
+     "k": "thrR",
+     "at": 4
+    },
+    "basis": "data",
+    "uses": [
+     "the throw-reach box meets Ryu's crouching catch boxes from 56: true"
+    ]
+   },
+   {
+    "a": "bait",
+    "d": "cg",
+    "tr": false,
+    "side": "N",
+    "short": "—",
+    "title": "Nothing happens",
+    "why": [
+     "Neither side does anything the other can punish."
+    ],
+    "ev": {
+     "k": "none"
+    },
+    "basis": "rule",
+    "uses": []
+   },
+   {
+    "a": "psy",
+    "d": "cg",
+    "tr": false,
+    "side": "N",
+    "short": "block",
+    "title": "Blocks the assist",
+    "why": [
+     "An assist's attack counts for proximity guard like the point's own.",
+     "A mid is blocked standing or crouching."
+    ],
+    "ev": {
+     "k": "blk",
+     "at": 2,
+     "from": 2,
+     "crouch": true,
+     "by": "psy",
+     "why": "Iron Man is ahead, but Ryu is crouch-guarding: his lows are blocked and no overhead of his is fast enough (measured with Magneto against Ryu)."
+    },
+    "basis": "data",
+    "uses": [
+     "the Psy-Blade reaches the height of Ryu's crouching guard: true"
+    ]
+   },
+   {
+    "a": "late",
+    "d": "cg",
+    "tr": false,
+    "side": "N",
+    "short": "block",
+    "title": "Blocked crouching: Iron Man -1",
+    "why": [
+     "A low (guard type 4) is only blocked crouching (guard_ck)."
+    ],
+    "ev": {
+     "k": "blk",
+     "at": 8,
+     "from": 5,
+     "crouch": true,
+     "by": "att"
+    },
+    "basis": "data",
+    "uses": [
+     "cr.LK (low) reaches Ryu's crouching guard: true",
+     "cr.LK on block -1"
+    ]
+   },
+   {
+    "a": "thr1",
+    "d": "cg",
+    "tr": false,
+    "side": "N",
+    "short": "block",
+    "title": "No throw yet: s.HP is blocked",
+    "why": [
+     "Ryu can't be thrown during the get-up nor before nml_catch_ng_timer is 0. It reaches 0 on frame 4 in Ryu's own move, and which side moves first swaps every frame (pl_list_set, game_timer0 & 1): a throw on frame 4 grabs only when Ryu's side moved first, and the setup makes it so (measured).",
+     "No throw comes out before frame 4 (nor on frame 4 when Iron Man's side moves first): the →+HP is Iron Man's s.HP (pl_nml_atck_ck)."
+    ],
+    "ev": {
+     "k": "blk",
+     "at": 12,
+     "from": 2,
+     "crouch": true,
+     "by": "att",
+     "why": "Ryu is ahead, but Iron Man is about 217–255 units away: nothing of Ryu's reaches him before he is free, and a walk-up throw comes long after (measured with Magneto against Ryu)."
+    },
+    "basis": "data",
+    "uses": [
+     "s.HP reaches the crouching guard at throw range: true"
+    ]
+   },
+   {
+    "a": "meaty",
+    "d": "xg",
+    "tr": false,
+    "side": "M",
+    "short": "hit",
+    "title": "Holding toward Iron Man is no guard",
+    "why": [
+     "Ryu only guards once an attack of Iron Man's side is out (proximity guard, pl_guard_req_ck): holding back with nothing out is a walk."
+    ],
+    "ev": {
+     "k": "hitR",
+     "at": 1,
+     "how": "lo",
+     "by": "att"
+    },
+    "basis": "data",
+    "uses": [
+     "cr.LK reaches the standing Ryu: true"
+    ]
+   },
+   {
+    "a": "shk",
+    "d": "xg",
+    "tr": false,
+    "side": "M",
+    "short": "hit",
+    "title": "Holding toward Iron Man is no guard",
+    "why": [
+     "Ryu only guards once an attack of Iron Man's side is out (proximity guard, pl_guard_req_ck): holding back with nothing out is a walk."
+    ],
+    "ev": {
+     "k": "hitR",
+     "at": 1,
+     "how": "hi",
+     "by": "att"
+    },
+    "basis": "data",
+    "uses": [
+     "s.HK reaches the standing Ryu: true"
+    ]
+   },
+   {
+    "a": "slp",
+    "d": "xg",
+    "tr": false,
+    "side": "M",
+    "short": "hit",
+    "title": "Holding toward Iron Man is no guard",
+    "why": [
+     "Ryu only guards once an attack of Iron Man's side is out (proximity guard, pl_guard_req_ck): holding back with nothing out is a walk."
+    ],
+    "ev": {
+     "k": "hitR",
+     "at": 1,
+     "how": "hi",
+     "by": "att"
+    },
+    "basis": "data",
+    "uses": [
+     "s.LP reaches the standing Ryu: true"
+    ]
+   },
+   {
+    "a": "ioh",
+    "d": "xg",
+    "tr": false,
+    "side": "M",
+    "short": "hit",
+    "title": "Holding toward Iron Man is no guard",
+    "why": [
+     "Ryu only guards once an attack of Iron Man's side is out (proximity guard, pl_guard_req_ck): holding back with nothing out is a walk."
+    ],
+    "ev": {
+     "k": "hitR",
+     "at": 1,
+     "how": "hi",
+     "by": "att"
+    },
+    "basis": "inferred",
+    "uses": [
+     "j.LK guard: overhead",
+     "j.LK active 3 frames into Iron Man's jump (jump_spd_tbl), hit box from 54 dots up; Ryu's crouching guard tops out at 68",
+     "the press is taken on the first frame in the air: a frame either way moves the hit box 10 dots"
+    ]
+   },
+   {
+    "a": "tjf",
+    "d": "xg",
+    "tr": false,
+    "side": "M",
+    "short": "hit",
+    "title": "Holding toward Iron Man is no guard",
+    "why": [
+     "Ryu only guards once an attack of Iron Man's side is out (proximity guard, pl_guard_req_ck): holding back with nothing out is a walk."
+    ],
+    "ev": {
+     "k": "hitR",
+     "at": 1,
+     "how": "hi",
+     "by": "att"
+    },
+    "basis": "data",
+    "uses": [
+     "j.LK guard: overhead"
+    ]
+   },
+   {
+    "a": "thr4",
+    "d": "xg",
+    "tr": false,
+    "side": "M",
+    "short": "thrown",
+    "title": "Thrown on frame 4",
+    "why": [
+     "Ryu can't be thrown during the get-up nor before nml_catch_ng_timer is 0. It reaches 0 on frame 4 in Ryu's own move, and which side moves first swaps every frame (pl_list_set, game_timer0 & 1): a throw on frame 4 grabs only when Ryu's side moved first, and the setup makes it so (measured).",
+     "With nothing out Ryu isn't guarding, and can be thrown (catch_ck refuses only N_GUARD)."
+    ],
+    "ev": {
+     "k": "thrR",
+     "at": 4
+    },
+    "basis": "rule",
+    "uses": []
+   },
+   {
+    "a": "bait",
+    "d": "xg",
+    "tr": false,
+    "side": "N",
+    "short": "—",
+    "title": "Nothing happens",
+    "why": [
+     "Neither side does anything the other can punish."
+    ],
+    "ev": {
+     "k": "none"
+    },
+    "basis": "rule",
+    "uses": []
+   },
+   {
+    "a": "psy",
+    "d": "xg",
+    "tr": false,
+    "side": "M",
+    "short": "hit",
+    "title": "Holding toward the assist is no guard",
+    "why": [
+     "An assist's attack counts for proximity guard like the point's own."
+    ],
+    "ev": {
+     "k": "hitR",
+     "at": 2,
+     "how": "hi",
+     "by": "psy"
+    },
+    "basis": "rule",
+    "uses": []
+   },
+   {
+    "a": "late",
+    "d": "xg",
+    "tr": false,
+    "side": "M",
+    "short": "hit",
+    "title": "Holding toward Iron Man is no guard",
+    "why": [
+     "Ryu only guards once an attack of Iron Man's side is out (proximity guard, pl_guard_req_ck): holding back with nothing out is a walk."
+    ],
+    "ev": {
+     "k": "hitR",
+     "at": 8,
+     "how": "lo",
+     "by": "att"
+    },
+    "basis": "data",
+    "uses": [
+     "cr.LK reaches the standing Ryu: true"
+    ]
+   },
+   {
+    "a": "thr1",
+    "d": "xg",
+    "tr": false,
+    "side": "M",
+    "short": "hit",
+    "title": "No throw yet: s.HP hits",
+    "why": [
+     "Ryu can't be thrown during the get-up nor before nml_catch_ng_timer is 0. It reaches 0 on frame 4 in Ryu's own move, and which side moves first swaps every frame (pl_list_set, game_timer0 & 1): a throw on frame 4 grabs only when Ryu's side moved first, and the setup makes it so (measured).",
+     "No throw comes out before frame 4 (nor on frame 4 when Iron Man's side moves first): the →+HP is Iron Man's s.HP (pl_nml_atck_ck).",
+     "Ryu only guards once an attack of Iron Man's side is out (proximity guard, pl_guard_req_ck): holding back with nothing out is a walk."
+    ],
+    "ev": {
+     "k": "hitR",
+     "at": 12,
+     "how": "hi",
+     "by": "att"
+    },
+    "basis": "data",
+    "uses": [
+     "s.HP active on 12"
+    ]
+   },
+   {
+    "a": "meaty",
+    "d": "ub",
+    "tr": false,
+    "side": "M",
+    "short": "hit",
+    "title": "Guards standing: the low hits",
+    "why": [
+     "pl_stand_ret checks guard before jump: with an attack out, ↖ is a standing guard.",
+     "A low (guard type 4) is only blocked crouching (guard_ck)."
+    ],
+    "ev": {
+     "k": "hitR",
+     "at": 1,
+     "how": "lo",
+     "by": "att"
+    },
+    "basis": "data",
+    "uses": [
+     "Ryu's pre-jump: 4 frames"
+    ]
+   },
+   {
+    "a": "shk",
+    "d": "ub",
+    "tr": false,
+    "side": "N",
+    "short": "block",
+    "title": "Guards standing: blocks the s.HK, Iron Man -30, out of reach",
+    "why": [
+     "pl_stand_ret checks guard before jump: with an attack out, ↖ is a standing guard.",
+     "A mid is blocked standing or crouching."
+    ],
+    "ev": {
+     "k": "blk",
+     "at": 1,
+     "from": -2,
+     "crouch": false,
+     "by": "att",
+     "why": "Ryu is ahead, but Iron Man is about 217–255 units away: nothing of Ryu's reaches him before he is free, and a walk-up throw comes long after (measured with Magneto against Ryu)."
+    },
+    "basis": "inferred",
+    "uses": [
+     "Ryu's pre-jump: 4 frames",
+     "a punish reaches Iron Man after the s.HK's pushback (not modelled; measured with Magneto's s.HK: out of reach)"
+    ]
+   },
+   {
+    "a": "slp",
+    "d": "ub",
+    "tr": false,
+    "side": "N",
+    "short": "block",
+    "title": "Guards standing: blocks the s.LP, Iron Man +2",
+    "why": [
+     "pl_stand_ret checks guard before jump: with an attack out, ↖ is a standing guard.",
+     "A mid is blocked standing or crouching."
+    ],
+    "ev": {
+     "k": "blk",
+     "at": 1,
+     "from": -2,
+     "crouch": false,
+     "by": "att"
+    },
+    "basis": "data",
+    "uses": [
+     "Ryu's pre-jump: 4 frames"
+    ]
+   },
+   {
+    "a": "ioh",
+    "d": "ub",
+    "tr": false,
+    "side": "N",
+    "short": "block",
+    "title": "Guards standing: blocks the air attack",
+    "why": [
+     "pl_stand_ret checks guard before jump: with an attack out, ↖ is a standing guard.",
+     "An overhead (guard type 2) is only blocked standing (guard_ck)."
+    ],
+    "ev": {
+     "k": "blk",
+     "at": 1,
+     "from": 1,
+     "crouch": false,
+     "by": "att"
+    },
+    "basis": "inferred",
+    "uses": [
+     "the instant overhead is judged as a jump-in active on frame 1, though the attacker is rising, not falling",
+     "Ryu's pre-jump: 4 frames"
+    ]
+   },
+   {
+    "a": "tjf",
+    "d": "ub",
+    "tr": false,
+    "side": "M",
+    "short": "blocked, then low",
+    "title": "Blocked high; Iron Man lands first and goes low",
+    "why": [
+     "pl_stand_ret checks guard before jump: with an attack out, ↖ is a standing guard.",
+     "An overhead (guard type 2) is only blocked standing (guard_ck).",
+     "Iron Man is free while Ryu still guards standing: his cr.LK, a low, hits on frame 17."
+    ],
+    "ev": {
+     "k": "blk",
+     "at": 1,
+     "from": 1,
+     "crouch": false,
+     "by": "att",
+     "then": 17
+    },
+    "basis": "inferred",
+    "uses": [
+     "Ryu's pre-jump: 4 frames",
+     "cr.LK (low, start-up 4) reaches Ryu's standing guard: true",
+     "Iron Man is free first by Magneto's margin (the tri-jump's landing), measured only with Magneto against Ryu"
+    ]
+   },
+   {
+    "a": "thr4",
+    "d": "ub",
+    "tr": false,
+    "side": "N",
+    "short": "whiffs",
+    "title": "Jumps clear of the throw; the s.HP misses",
+    "why": [
+     "Ryu can't be thrown during the get-up nor before nml_catch_ng_timer is 0. It reaches 0 on frame 4 in Ryu's own move, and which side moves first swaps every frame (pl_list_set, game_timer0 & 1): a throw on frame 4 grabs only when Ryu's side moved first, and the setup makes it so (measured).",
+     "Ryu leaves the ground on frame 5: a ground throw can't take an airborne fighter (catch_stance_ck), so →+HP comes out as Iron Man's s.HP (pl_nml_atck_ck)."
+    ],
+    "ev": {
+     "k": "none"
+    },
+    "basis": "data",
+    "uses": [
+     "Ryu's pre-jump: 4 frames",
+     "Ryu is on the ground through frame 4",
+     "s.HP active on 15: no active frame's boxes reach the rising jump"
+    ]
+   },
+   {
+    "a": "bait",
+    "d": "ub",
+    "tr": false,
+    "side": "N",
+    "short": "—",
+    "title": "Ryu jumps out; neutral",
+    "why": [
+     "Nothing is out, so the jump comes out."
+    ],
+    "ev": {
+     "k": "esc"
+    },
+    "basis": "data",
+    "uses": [
+     "Ryu's pre-jump: 4 frames"
+    ]
+   },
+   {
+    "a": "psy",
+    "d": "ub",
+    "tr": false,
+    "side": "M",
+    "short": "blocked, then low",
+    "title": "Blocks the assist; Iron Man dashes in low",
+    "why": [
+     "An assist's attack counts for proximity guard like the point's own.",
+     "pl_stand_ret checks guard before jump: with an attack out, ↖ is a standing guard.",
+     "Iron Man is free while Ryu still guards standing: his cr.LK, a low, hits on frame 30."
+    ],
+    "ev": {
+     "k": "blk",
+     "at": 2,
+     "from": 2,
+     "crouch": false,
+     "by": "psy",
+     "then": 30
+    },
+    "basis": "inferred",
+    "uses": [
+     "Ryu's pre-jump: 4 frames",
+     "cr.LK (low, start-up 4) reaches Ryu's standing guard: true",
+     "Iron Man is free first by Magneto's margin (a forward dash under the Psy-Blade), measured only with Magneto against Ryu"
+    ]
+   },
+   {
+    "a": "late",
+    "d": "ub",
+    "tr": false,
+    "side": "N",
+    "short": "escapes",
+    "title": "The cr.LK passes under the jump",
+    "why": [
+     "Up held as the get-up ends starts the jump on frame 1; its 4 pre-jump frames are on the ground but have the jump's hurt boxes.",
+     "By frame 8 the jump has risen 37 dots, clear of the cr.LK's hit box.",
+     "Iron Man has recovered by frame 21 and Ryu only lands on about 51: escaping gains nothing."
+    ],
+    "ev": {
+     "k": "esc"
+    },
+    "basis": "data",
+    "uses": [
+     "Ryu's pre-jump: 4 frames",
+     "cr.LK active on 8, 4 frames into the jump (37 dots up, 84 dots apart): it reaches the jump: false",
+     "Iron Man free on 21; Ryu lands on 51, his cr.LP active on 56"
+    ]
+   },
+   {
+    "a": "thr1",
+    "d": "ub",
+    "tr": false,
+    "side": "N",
+    "short": "whiffs",
+    "title": "Jumps out of the guard; the s.HP misses",
+    "why": [
+     "No throw comes out before frame 4 (nor on frame 4 when Iron Man's side moves first): the →+HP is Iron Man's s.HP (pl_nml_atck_ck).",
+     "Ryu's standing guard lasts only its first picture with ↖ held: then, with nothing blocked, act_guard_hold starts the jump (pl_jump_ck) as an air guard."
+    ],
+    "ev": {
+     "k": "none"
+    },
+    "basis": "data",
+    "uses": [
+     "Ryu's pre-jump: 4 frames",
+     "Ryu guards on 1 to 2, jumps from 3 and is on the ground through 6; s.HP active on 12, reaches the standing guard: true",
+     "s.HP: no active frame reaches the rising jump"
+    ]
+   },
+   {
+    "a": "meaty",
+    "d": "nj",
+    "tr": false,
+    "side": "N",
+    "short": "escapes",
+    "title": "The cr.LK passes under the jump",
+    "why": [
+     "Up held as the get-up ends starts the jump on frame 1; its 4 pre-jump frames are on the ground but have the jump's hurt boxes.",
+     "The jump's hurt box doesn't come down to the cr.LK's hit box.",
+     "Iron Man has recovered by frame 14 and Ryu only lands on about 51: escaping gains nothing."
+    ],
+    "ev": {
+     "k": "esc"
+    },
+    "basis": "data",
+    "uses": [
+     "Ryu's pre-jump: 4 frames",
+     "cr.LK reaches Ryu's jump-start hurt box: false",
+     "Iron Man free on 14; Ryu lands on 51, his cr.LP active on 56"
+    ]
+   },
+   {
+    "a": "shk",
+    "d": "nj",
+    "tr": false,
+    "side": "M",
+    "short": "hit",
+    "title": "The s.HK catches the jump start",
+    "why": [
+     "Up held as the get-up ends starts the jump on frame 1; its 4 pre-jump frames are on the ground but have the jump's hurt boxes.",
+     "Its hit box overlaps the jump's hurt box."
+    ],
+    "ev": {
+     "k": "hitR",
+     "at": 1,
+     "how": "hi",
+     "by": "att"
+    },
+    "basis": "data",
+    "uses": [
+     "Ryu's pre-jump: 4 frames",
+     "s.HK reaches Ryu's jump-start hurt box: true"
+    ]
+   },
+   {
+    "a": "slp",
+    "d": "nj",
+    "tr": false,
+    "side": "M",
+    "short": "hit",
+    "title": "The s.LP catches the jump start",
+    "why": [
+     "Up held as the get-up ends starts the jump on frame 1; its 4 pre-jump frames are on the ground but have the jump's hurt boxes.",
+     "Its hit box overlaps the jump's hurt box."
+    ],
+    "ev": {
+     "k": "hitR",
+     "at": 1,
+     "how": "hi",
+     "by": "att"
+    },
+    "basis": "data",
+    "uses": [
+     "Ryu's pre-jump: 4 frames",
+     "s.LP reaches Ryu's jump-start hurt box: true"
+    ]
+   },
+   {
+    "a": "ioh",
+    "d": "nj",
+    "tr": false,
+    "side": "M",
+    "short": "hit",
+    "title": "The air attack hits the jump start",
+    "why": [
+     "Up held as the get-up ends starts the jump on frame 1; its 4 pre-jump frames are on the ground but have the jump's hurt boxes."
+    ],
+    "ev": {
+     "k": "hitR",
+     "at": 1,
+     "how": "hi",
+     "by": "att"
+    },
+    "basis": "inferred",
+    "uses": [
+     "the instant overhead is judged as a jump-in active on frame 1, though the attacker is rising, not falling",
+     "Ryu's pre-jump: 4 frames",
+     "an air attack falling onto the jump start reaches its hurt box (engine.ts's rule for Ryu)"
+    ]
+   },
+   {
+    "a": "tjf",
+    "d": "nj",
+    "tr": false,
+    "side": "M",
+    "short": "hit",
+    "title": "The air attack hits the jump start",
+    "why": [
+     "Up held as the get-up ends starts the jump on frame 1; its 4 pre-jump frames are on the ground but have the jump's hurt boxes."
+    ],
+    "ev": {
+     "k": "hitR",
+     "at": 1,
+     "how": "hi",
+     "by": "att"
+    },
+    "basis": "inferred",
+    "uses": [
+     "Ryu's pre-jump: 4 frames",
+     "an air attack falling onto the jump start reaches its hurt box (engine.ts's rule for Ryu)"
+    ]
+   },
+   {
+    "a": "thr4",
+    "d": "nj",
+    "tr": false,
+    "side": "N",
+    "short": "escapes",
+    "title": "Jumps clear of the throw and the s.HP",
+    "why": [
+     "Ryu can't be thrown during the get-up nor before nml_catch_ng_timer is 0. It reaches 0 on frame 4 in Ryu's own move, and which side moves first swaps every frame (pl_list_set, game_timer0 & 1): a throw on frame 4 grabs only when Ryu's side moved first, and the setup makes it so (measured).",
+     "Ryu leaves the ground on frame 5: a ground throw can't take an airborne fighter (catch_stance_ck), so →+HP comes out as Iron Man's s.HP (pl_nml_atck_ck).",
+     "Iron Man has recovered by frame 27 and Ryu only lands on about 51: escaping gains nothing."
+    ],
+    "ev": {
+     "k": "esc"
+    },
+    "basis": "data",
+    "uses": [
+     "Ryu's pre-jump: 4 frames",
+     "Ryu is on the ground through frame 4",
+     "s.HP active on 15: no active frame's boxes reach the rising jump",
+     "Iron Man free on 27; Ryu lands on 51, his cr.LP active on 56"
+    ]
+   },
+   {
+    "a": "bait",
+    "d": "nj",
+    "tr": false,
+    "side": "N",
+    "short": "—",
+    "title": "Ryu jumps out; neutral",
+    "why": [
+     "Nothing is out, so the jump comes out."
+    ],
+    "ev": {
+     "k": "esc"
+    },
+    "basis": "data",
+    "uses": [
+     "Ryu's pre-jump: 4 frames"
+    ]
+   },
+   {
+    "a": "psy",
+    "d": "nj",
+    "tr": false,
+    "side": "M",
+    "short": "hit",
+    "title": "The blade hits the jump start",
+    "why": [
+     "Up held as the get-up ends starts the jump on frame 1; its 4 pre-jump frames are on the ground but have the jump's hurt boxes.",
+     "An assist's attack counts for proximity guard like the point's own."
+    ],
+    "ev": {
+     "k": "hitR",
+     "at": 2,
+     "how": "hi",
+     "by": "psy"
+    },
+    "basis": "data",
+    "uses": [
+     "Ryu's pre-jump: 4 frames",
+     "the Psy-Blade reaches the height of the jump's box: true"
+    ]
+   },
+   {
+    "a": "late",
+    "d": "nj",
+    "tr": false,
+    "side": "N",
+    "short": "escapes",
+    "title": "The cr.LK passes under the jump",
+    "why": [
+     "Up held as the get-up ends starts the jump on frame 1; its 4 pre-jump frames are on the ground but have the jump's hurt boxes.",
+     "By frame 8 the jump has risen 35 dots, clear of the cr.LK's hit box.",
+     "Iron Man has recovered by frame 21 and Ryu only lands on about 51: escaping gains nothing."
+    ],
+    "ev": {
+     "k": "esc"
+    },
+    "basis": "data",
+    "uses": [
+     "Ryu's pre-jump: 4 frames",
+     "cr.LK active on 8, 4 frames into the jump (35 dots up, 67 dots apart): it reaches the jump: false",
+     "Iron Man free on 21; Ryu lands on 51, his cr.LP active on 56"
+    ]
+   },
+   {
+    "a": "thr1",
+    "d": "nj",
+    "tr": false,
+    "side": "N",
+    "short": "escapes",
+    "title": "s.HP misses the jump",
+    "why": [
+     "No throw comes out before frame 4 (nor on frame 4 when Iron Man's side moves first): the →+HP is Iron Man's s.HP (pl_nml_atck_ck).",
+     "Iron Man has recovered by frame 24 and Ryu only lands on about 51: escaping gains nothing."
+    ],
+    "ev": {
+     "k": "esc"
+    },
+    "basis": "data",
+    "uses": [
+     "Ryu's pre-jump: 4 frames",
+     "s.HP: no active frame's boxes reach the rising jump",
+     "Iron Man free on 24; Ryu lands on 51, his cr.LP active on 56"
+    ]
+   },
+   {
+    "a": "meaty",
+    "d": "fj",
+    "tr": false,
+    "side": "N",
+    "short": "escapes",
+    "title": "The cr.LK passes under the jump",
+    "why": [
+     "Up held as the get-up ends starts the jump on frame 1; its 4 pre-jump frames are on the ground but have the jump's hurt boxes.",
+     "The jump's hurt box doesn't come down to the cr.LK's hit box.",
+     "Iron Man has recovered by frame 14 and Ryu only lands on about 51: escaping gains nothing."
+    ],
+    "ev": {
+     "k": "esc"
+    },
+    "basis": "data",
+    "uses": [
+     "Ryu's pre-jump: 4 frames",
+     "cr.LK reaches Ryu's jump-start hurt box: false",
+     "Iron Man free on 14; Ryu lands on 51, his cr.LP active on 56"
+    ]
+   },
+   {
+    "a": "shk",
+    "d": "fj",
+    "tr": false,
+    "side": "M",
+    "short": "hit",
+    "title": "The s.HK catches the jump start",
+    "why": [
+     "Up held as the get-up ends starts the jump on frame 1; its 4 pre-jump frames are on the ground but have the jump's hurt boxes.",
+     "Its hit box overlaps the jump's hurt box."
+    ],
+    "ev": {
+     "k": "hitR",
+     "at": 1,
+     "how": "hi",
+     "by": "att"
+    },
+    "basis": "data",
+    "uses": [
+     "Ryu's pre-jump: 4 frames",
+     "s.HK reaches Ryu's jump-start hurt box: true"
+    ]
+   },
+   {
+    "a": "slp",
+    "d": "fj",
+    "tr": false,
+    "side": "M",
+    "short": "hit",
+    "title": "The s.LP catches the jump start",
+    "why": [
+     "Up held as the get-up ends starts the jump on frame 1; its 4 pre-jump frames are on the ground but have the jump's hurt boxes.",
+     "Its hit box overlaps the jump's hurt box."
+    ],
+    "ev": {
+     "k": "hitR",
+     "at": 1,
+     "how": "hi",
+     "by": "att"
+    },
+    "basis": "data",
+    "uses": [
+     "Ryu's pre-jump: 4 frames",
+     "s.LP reaches Ryu's jump-start hurt box: true"
+    ]
+   },
+   {
+    "a": "ioh",
+    "d": "fj",
+    "tr": false,
+    "side": "M",
+    "short": "hit",
+    "title": "The air attack hits the jump start",
+    "why": [
+     "Up held as the get-up ends starts the jump on frame 1; its 4 pre-jump frames are on the ground but have the jump's hurt boxes."
+    ],
+    "ev": {
+     "k": "hitR",
+     "at": 1,
+     "how": "hi",
+     "by": "att"
+    },
+    "basis": "inferred",
+    "uses": [
+     "the instant overhead is judged as a jump-in active on frame 1, though the attacker is rising, not falling",
+     "Ryu's pre-jump: 4 frames",
+     "an air attack falling onto the jump start reaches its hurt box (engine.ts's rule for Ryu)"
+    ]
+   },
+   {
+    "a": "tjf",
+    "d": "fj",
+    "tr": false,
+    "side": "M",
+    "short": "hit",
+    "title": "The air attack hits the jump start",
+    "why": [
+     "Up held as the get-up ends starts the jump on frame 1; its 4 pre-jump frames are on the ground but have the jump's hurt boxes."
+    ],
+    "ev": {
+     "k": "hitR",
+     "at": 1,
+     "how": "hi",
+     "by": "att"
+    },
+    "basis": "inferred",
+    "uses": [
+     "Ryu's pre-jump: 4 frames",
+     "an air attack falling onto the jump start reaches its hurt box (engine.ts's rule for Ryu)"
+    ]
+   },
+   {
+    "a": "thr4",
+    "d": "fj",
+    "tr": false,
+    "side": "N",
+    "short": "escapes",
+    "title": "Jumps clear of the throw and the s.HP",
+    "why": [
+     "Ryu can't be thrown during the get-up nor before nml_catch_ng_timer is 0. It reaches 0 on frame 4 in Ryu's own move, and which side moves first swaps every frame (pl_list_set, game_timer0 & 1): a throw on frame 4 grabs only when Ryu's side moved first, and the setup makes it so (measured).",
+     "Ryu leaves the ground on frame 5: a ground throw can't take an airborne fighter (catch_stance_ck), so →+HP comes out as Iron Man's s.HP (pl_nml_atck_ck).",
+     "Iron Man has recovered by frame 27 and Ryu only lands on about 51: escaping gains nothing."
+    ],
+    "ev": {
+     "k": "esc"
+    },
+    "basis": "data",
+    "uses": [
+     "Ryu's pre-jump: 4 frames",
+     "Ryu is on the ground through frame 4",
+     "s.HP active on 15: no active frame's boxes reach the rising jump",
+     "Iron Man free on 27; Ryu lands on 51, his cr.LP active on 56"
+    ]
+   },
+   {
+    "a": "bait",
+    "d": "fj",
+    "tr": false,
+    "side": "N",
+    "short": "—",
+    "title": "Ryu jumps in on Iron Man",
+    "why": [
+     "Nothing is out, so the jump comes out."
+    ],
+    "ev": {
+     "k": "esc"
+    },
+    "basis": "data",
+    "uses": [
+     "Ryu's pre-jump: 4 frames"
+    ]
+   },
+   {
+    "a": "psy",
+    "d": "fj",
+    "tr": false,
+    "side": "M",
+    "short": "hit",
+    "title": "The blade hits the jump start",
+    "why": [
+     "Up held as the get-up ends starts the jump on frame 1; its 4 pre-jump frames are on the ground but have the jump's hurt boxes.",
+     "An assist's attack counts for proximity guard like the point's own."
+    ],
+    "ev": {
+     "k": "hitR",
+     "at": 2,
+     "how": "hi",
+     "by": "psy"
+    },
+    "basis": "data",
+    "uses": [
+     "Ryu's pre-jump: 4 frames",
+     "the Psy-Blade reaches the height of the jump's box: true"
+    ]
+   },
+   {
+    "a": "late",
+    "d": "fj",
+    "tr": false,
+    "side": "N",
+    "short": "escapes",
+    "title": "The cr.LK passes under the jump",
+    "why": [
+     "Up held as the get-up ends starts the jump on frame 1; its 4 pre-jump frames are on the ground but have the jump's hurt boxes.",
+     "By frame 8 the jump has risen 36 dots, clear of the cr.LK's hit box.",
+     "Iron Man has recovered by frame 21 and Ryu only lands on about 51: escaping gains nothing."
+    ],
+    "ev": {
+     "k": "esc"
+    },
+    "basis": "data",
+    "uses": [
+     "Ryu's pre-jump: 4 frames",
+     "cr.LK active on 8, 4 frames into the jump (36 dots up, 52 dots apart): it reaches the jump: false",
+     "Iron Man free on 21; Ryu lands on 51, his cr.LP active on 56"
+    ]
+   },
+   {
+    "a": "thr1",
+    "d": "fj",
+    "tr": false,
+    "side": "N",
+    "short": "escapes",
+    "title": "s.HP misses the jump",
+    "why": [
+     "No throw comes out before frame 4 (nor on frame 4 when Iron Man's side moves first): the →+HP is Iron Man's s.HP (pl_nml_atck_ck).",
+     "Iron Man has recovered by frame 24 and Ryu only lands on about 51: escaping gains nothing."
+    ],
+    "ev": {
+     "k": "esc"
+    },
+    "basis": "data",
+    "uses": [
+     "Ryu's pre-jump: 4 frames",
+     "s.HP: no active frame's boxes reach the rising jump",
+     "Iron Man free on 24; Ryu lands on 51, his cr.LP active on 56"
+    ]
+   },
+   {
+    "a": "meaty",
+    "d": "tech",
+    "tr": false,
+    "side": "M",
+    "short": "hit",
+    "title": "Holding → is no guard",
+    "why": [
+     "Ryu only guards once an attack of Iron Man's side is out (proximity guard, pl_guard_req_ck): holding back with nothing out is a walk."
+    ],
+    "ev": {
+     "k": "hitR",
+     "at": 1,
+     "how": "lo",
+     "by": "att"
+    },
+    "basis": "rule",
+    "uses": []
+   },
+   {
+    "a": "shk",
+    "d": "tech",
+    "tr": false,
+    "side": "M",
+    "short": "hit",
+    "title": "Holding → is no guard",
+    "why": [
+     "Ryu only guards once an attack of Iron Man's side is out (proximity guard, pl_guard_req_ck): holding back with nothing out is a walk."
+    ],
+    "ev": {
+     "k": "hitR",
+     "at": 1,
+     "how": "hi",
+     "by": "att"
+    },
+    "basis": "rule",
+    "uses": []
+   },
+   {
+    "a": "slp",
+    "d": "tech",
+    "tr": false,
+    "side": "M",
+    "short": "hit",
+    "title": "Holding → is no guard",
+    "why": [
+     "Ryu only guards once an attack of Iron Man's side is out (proximity guard, pl_guard_req_ck): holding back with nothing out is a walk."
+    ],
+    "ev": {
+     "k": "hitR",
+     "at": 1,
+     "how": "hi",
+     "by": "att"
+    },
+    "basis": "rule",
+    "uses": []
+   },
+   {
+    "a": "ioh",
+    "d": "tech",
+    "tr": false,
+    "side": "M",
+    "short": "hit",
+    "title": "Holding → is no guard",
+    "why": [
+     "Ryu only guards once an attack of Iron Man's side is out (proximity guard, pl_guard_req_ck): holding back with nothing out is a walk."
+    ],
+    "ev": {
+     "k": "hitR",
+     "at": 1,
+     "how": "hi",
+     "by": "att"
+    },
+    "basis": "inferred",
+    "uses": [
+     "the instant overhead is judged as a jump-in active on frame 1, though the attacker is rising, not falling"
+    ]
+   },
+   {
+    "a": "tjf",
+    "d": "tech",
+    "tr": false,
+    "side": "M",
+    "short": "hit",
+    "title": "Holding → is no guard",
+    "why": [
+     "Ryu only guards once an attack of Iron Man's side is out (proximity guard, pl_guard_req_ck): holding back with nothing out is a walk."
+    ],
+    "ev": {
+     "k": "hitR",
+     "at": 1,
+     "how": "hi",
+     "by": "att"
+    },
+    "basis": "rule",
+    "uses": []
+   },
+   {
+    "a": "thr4",
+    "d": "tech",
+    "tr": false,
+    "side": "N",
+    "short": "tech",
+    "title": "Throw broken: both knocked apart",
+    "why": [
+     "Ryu can't be thrown during the get-up nor before nml_catch_ng_timer is 0. It reaches 0 on frame 4 in Ryu's own move, and which side moves first swaps every frame (pl_list_set, game_timer0 & 1): a throw on frame 4 grabs only when Ryu's side moved first, and the setup makes it so (measured).",
+     "After the 10-frame freeze, ← or → with HP or HK breaks the throw for 4 frames (pl_catch_escape).",
+     "Grabbed on frame 4, knocked apart on 27 (measured with Ryu)."
+    ],
+    "ev": {
+     "k": "tech",
+     "at": 27,
+     "grab": 4
+    },
+    "basis": "rule",
+    "uses": []
+   },
+   {
+    "a": "bait",
+    "d": "tech",
+    "tr": false,
+    "side": "N",
+    "short": "block",
+    "title": "→+s.HP blocked: Ryu -13, out of reach",
+    "why": [
+     "Measured with Magneto against Ryu: the attacker blocks twice (27 and about 40) and ends about 255 units (153 dots) away, free 6 frames before Ryu; the punish has to reach Ryu's recovery from there. Magneto's s.LP does: it hits Ryu on 74 from 264 units.",
+     "Iron Man's cr.LP reaches 150."
+    ],
+    "ev": {
+     "k": "none"
+    },
+    "basis": "inferred",
+    "uses": [
+     "Ryu's throw reaches 67 dots; the baiting Iron Man is about 81.5 dots away on frame 5 (walk_spd_tbl, from the Magneto vs Ryu measurement)",
+     "→+s.HP on block: -13",
+     "Iron Man's cr.LP reaches 150 dots into Ryu's stepping punch recovery; about 153 apart once both are free",
+     "the two blocks push Iron Man about as far as Magneto from Ryu"
+    ]
+   },
+   {
+    "a": "psy",
+    "d": "tech",
+    "tr": false,
+    "side": "M",
+    "short": "hit",
+    "title": "Holding → is no guard",
+    "why": [
+     "An assist's attack counts for proximity guard like the point's own."
+    ],
+    "ev": {
+     "k": "hitR",
+     "at": 2,
+     "how": "hi",
+     "by": "psy"
+    },
+    "basis": "rule",
+    "uses": []
+   },
+   {
+    "a": "late",
+    "d": "tech",
+    "tr": false,
+    "side": "R",
+    "short": "throws",
+    "title": "Iron Man stands inside Ryu's throw reach: thrown on frame 5",
+    "why": [
+     "Throws are settled before the frame's hit check (play_move), so a throw beats an attack that becomes active that frame.",
+     "Iron Man is at 67, inside Ryu's throw reach (83), in the middle of his cr.LK on frame 5: a fighter in an attack can be thrown."
+    ],
+    "ev": {
+     "k": "thrM",
+     "at": 5
+    },
+    "basis": "data",
+    "uses": [
+     "Iron Man at 67 for the low; Ryu's throw reaches 67 then, 83 with his 4 frames' walk in"
+    ]
+   },
+   {
+    "a": "thr1",
+    "d": "tech",
+    "tr": false,
+    "side": "R",
+    "short": "throws",
+    "title": "Ryu's throw beats the s.HP",
+    "why": [
+     "No throw comes out before frame 4 (nor on frame 4 when Iron Man's side moves first): the →+HP is Iron Man's s.HP (pl_nml_atck_ck).",
+     "Throws are settled before the frame's hit check (play_move), so a throw beats an attack that becomes active that frame."
+    ],
+    "ev": {
+     "k": "thrM",
+     "at": 5
+    },
+    "basis": "data",
+    "uses": [
+     "Iron Man stands at 56 (the bodies touch); Ryu's reaches 67 on frame 5, 83 with his 4 frames' walk in; s.HP active on 12",
+     "Ryu's throw box meets Iron Man's catch boxes from -33 to 83"
+    ]
+   },
+   {
+    "a": "meaty",
+    "d": "pb",
+    "tr": false,
+    "side": "N",
+    "short": "push",
+    "title": "Blocks, then push-blocks Iron Man away",
+    "why": [
+     "In guard, LP+HP within 20 frames of a blocked hit is a push block (dash_cancel_ck, act_guard_back).",
+     "The push alone is even: nothing of Ryu's lands on Iron Man after it (measured with Magneto against Ryu)."
+    ],
+    "ev": {
+     "k": "blk",
+     "at": 1,
+     "from": 1,
+     "crouch": true,
+     "by": "att",
+     "pb": true,
+     "why": "Iron Man is ahead, but nothing he has reaches Ryu in time (measured with Magneto against Ryu)."
+    },
+    "basis": "data",
+    "uses": [
+     "cr.LK reaches the crouching guard: true"
+    ]
+   },
+   {
+    "a": "shk",
+    "d": "pb",
+    "tr": false,
+    "side": "N",
+    "short": "push",
+    "title": "Blocks, then push-blocks Iron Man away",
+    "why": [
+     "In guard, LP+HP within 20 frames of a blocked hit is a push block (dash_cancel_ck, act_guard_back).",
+     "The push alone is even: nothing of Ryu's lands on Iron Man after it (measured with Magneto against Ryu)."
+    ],
+    "ev": {
+     "k": "blk",
+     "at": 1,
+     "from": 1,
+     "crouch": true,
+     "by": "att",
+     "pb": true,
+     "why": "Ryu is ahead, but Iron Man is about 217–255 units away: nothing of Ryu's reaches him before he is free, and a walk-up throw comes long after (measured with Magneto against Ryu)."
+    },
+    "basis": "data",
+    "uses": [
+     "s.HK reaches the crouching guard: true"
+    ]
+   },
+   {
+    "a": "slp",
+    "d": "pb",
+    "tr": false,
+    "side": "N",
+    "short": "block",
+    "title": "The s.LP passes over; Iron Man is free on 11 and blocks the cr.HP",
+    "why": [
+     "Nothing was blocked, so LP+HP isn't a push block: in a crouch the game checks normals before the dash (act_crouching), so it is Ryu's cr.HP, pressed on frame 3 (frame 1's press is lost in the get-up; measured with Ryu) and active on 12."
+    ],
+    "ev": {
+     "k": "none"
+    },
+    "basis": "data",
+    "uses": [
+     "s.LP reaches the crouching guard: false",
+     "cr.HP active on 12; the s.LP on 1, reaching the crouch: false",
+     "the s.LP first reaches the cr.HP's hurt boxes on frame none of 3-12",
+     "the s.LP reaches the cr.HP's first picture on frame 3: false",
+     "Iron Man free after the s.LP on 11"
+    ]
+   },
+   {
+    "a": "ioh",
+    "d": "pb",
+    "tr": false,
+    "side": "M",
+    "short": "hit",
+    "title": "The overhead hits the crouch",
+    "why": [
+     "An overhead (guard type 2) is only blocked standing (guard_ck)."
+    ],
+    "ev": {
+     "k": "hitR",
+     "at": 1,
+     "how": "cr",
+     "by": "att"
+    },
+    "basis": "inferred",
+    "uses": [
+     "the instant overhead is judged as a jump-in active on frame 1, though the attacker is rising, not falling",
+     "j.LK guard: overhead"
+    ]
+   },
+   {
+    "a": "tjf",
+    "d": "pb",
+    "tr": false,
+    "side": "M",
+    "short": "hit",
+    "title": "The overhead hits the crouch",
+    "why": [
+     "An overhead (guard type 2) is only blocked standing (guard_ck)."
+    ],
+    "ev": {
+     "k": "hitR",
+     "at": 1,
+     "how": "cr",
+     "by": "att"
+    },
+    "basis": "data",
+    "uses": [
+     "j.LK guard: overhead"
+    ]
+   },
+   {
+    "a": "thr4",
+    "d": "pb",
+    "tr": false,
+    "side": "N",
+    "short": "tech",
+    "title": "Thrown, but the mash breaks it",
+    "why": [
+     "Nothing was blocked, so LP+HP isn't a push block: in a crouch the game checks normals before the dash (act_crouching), so it is Ryu's cr.HP, pressed on frame 3 (frame 1's press is lost in the get-up; measured with Ryu) and active on 12.",
+     "Ryu can't be thrown during the get-up nor before nml_catch_ng_timer is 0. It reaches 0 on frame 4 in Ryu's own move, and which side moves first swaps every frame (pl_list_set, game_timer0 & 1): a throw on frame 4 grabs only when Ryu's side moved first, and the setup makes it so (measured).",
+     "A fighter starting an attack can be thrown, but ↙ holds back, so an HP pressed in the 4 frames after the throw's freeze breaks it (pl_catch_escape: ← or → with HP or HK). Grabbed on 4, apart on 27 (measured with Ryu)."
+    ],
+    "ev": {
+     "k": "tech",
+     "at": 27,
+     "grab": 4
+    },
+    "basis": "data",
+    "uses": [
+     "cr.HP active on 12",
+     "the throw-reach box meets Ryu's crouching catch boxes from 56: true"
+    ]
+   },
+   {
+    "a": "bait",
+    "d": "pb",
+    "tr": false,
+    "side": "N",
+    "short": "block",
+    "title": "Iron Man blocks the cr.HP, pushed out of reach",
+    "why": [
+     "Nothing was blocked, so LP+HP isn't a push block: in a crouch the game checks normals before the dash (act_crouching), so it is Ryu's cr.HP, pressed on frame 3 (frame 1's press is lost in the get-up; measured with Ryu) and active on 12.",
+     "Blocked it leaves Ryu -7, but the block pushes Iron Man away and nothing of his reaches before Ryu recovers."
+    ],
+    "ev": {
+     "k": "none",
+     "why": "Iron Man is ahead, but the push leaves him about 285 units away: nothing of his reaches (measured with Magneto against Ryu)."
+    },
+    "basis": "inferred",
+    "uses": [
+     "cr.HP on block: -7",
+     "Iron Man's punish doesn't reach after the cr.HP's pushback (measured with Ryu's cr.HP: about 285 units)"
+    ]
+   },
+   {
+    "a": "psy",
+    "d": "pb",
+    "tr": false,
+    "side": "N",
+    "short": "push",
+    "title": "Blocks; the push block moves Psylocke",
+    "why": [
+     "A push block moves the fighter whose attack was blocked (dm_at_w)."
+    ],
+    "ev": {
+     "k": "blk",
+     "at": 2,
+     "from": 2,
+     "crouch": true,
+     "by": "psy",
+     "pb": true,
+     "why": "Iron Man is ahead, but Ryu is crouch-guarding: his lows are blocked and no overhead of his is fast enough (measured with Magneto against Ryu)."
+    },
+    "basis": "data",
+    "uses": [
+     "the Psy-Blade reaches the crouching guard's height: true"
+    ]
+   },
+   {
+    "a": "late",
+    "d": "pb",
+    "tr": false,
+    "side": "M",
+    "short": "hit",
+    "title": "The cr.LK hits the cr.HP's start-up",
+    "why": [
+     "Nothing was blocked, so LP+HP isn't a push block: in a crouch the game checks normals before the dash (act_crouching), so it is Ryu's cr.HP, pressed on frame 3 (frame 1's press is lost in the get-up; measured with Ryu) and active on 12.",
+     "An attack's start-up is no guard."
+    ],
+    "ev": {
+     "k": "hitR",
+     "at": 8,
+     "how": "cr",
+     "by": "att"
+    },
+    "basis": "data",
+    "uses": [
+     "cr.HP active on 12; the cr.LK on 8, reaching the crouch: true",
+     "the cr.LK first reaches the cr.HP's hurt boxes on frame 8 of 8-12"
+    ]
+   },
+   {
+    "a": "thr1",
+    "d": "pb",
+    "tr": false,
+    "side": "N",
+    "short": "trade",
+    "title": "The s.HP and the cr.HP trade",
+    "why": [
+     "Nothing was blocked, so LP+HP isn't a push block: in a crouch the game checks normals before the dash (act_crouching), so it is Ryu's cr.HP, pressed on frame 3 (frame 1's press is lost in the get-up; measured with Ryu) and active on 12."
+    ],
+    "ev": {
+     "k": "trade",
+     "at": 12,
+     "then": 12
+    },
+    "basis": "inferred",
+    "uses": [
+     "the s.HP's start-up makes Ryu crouch-guard first, and the press after the guard is the cr.HP (measured with Ryu)",
+     "cr.HP active on 12; the s.HP on 12, reaching the crouch: true",
+     "the s.HP first reaches the cr.HP's hurt boxes on frame 12 of 12-12",
+     "cr.HP reaches Iron Man at 56: true"
+    ]
+   },
+   {
+    "a": "meaty",
+    "d": "srk",
+    "tr": false,
+    "side": "M",
+    "short": "hit",
+    "title": "No reversal: the low hits",
+    "why": [
+     "In the original game a special pressed during the get-up is refused (sp_ok_ck, N_GET_UP) and the earliest one starts on frame 2: Ryu stands up holding the motion's last direction, not guarding."
+    ],
+    "ev": {
+     "k": "hitR",
+     "at": 1,
+     "how": "cr",
+     "by": "att"
+    },
+    "basis": "data",
+    "uses": [
+     "cr.LK reaches the crouch: true"
+    ]
+   },
+   {
+    "a": "shk",
+    "d": "srk",
+    "tr": false,
+    "side": "M",
+    "short": "hit",
+    "title": "No reversal: the s.HK hits",
+    "why": [
+     "In the original game a special pressed during the get-up is refused (sp_ok_ck, N_GET_UP) and the earliest one starts on frame 2: Ryu stands up holding the motion's last direction, not guarding."
+    ],
+    "ev": {
+     "k": "hitR",
+     "at": 1,
+     "how": "cr",
+     "by": "att"
+    },
+    "basis": "data",
+    "uses": [
+     "s.HK reaches the crouch: true; its first picture: true"
+    ]
+   },
+   {
+    "a": "slp",
+    "d": "srk",
+    "tr": false,
+    "side": "N",
+    "short": "whiffs",
+    "title": "No reversal, but the s.LP passes over",
+    "why": [
+     "In the original game a special pressed during the get-up is refused (sp_ok_ck, N_GET_UP) and the earliest one starts on frame 2: Ryu stands up holding the motion's last direction, not guarding."
+    ],
+    "ev": {
+     "k": "none"
+    },
+    "basis": "data",
+    "uses": [
+     "s.LP reaches the crouch: false; its first picture: false"
+    ]
+   },
+   {
+    "a": "ioh",
+    "d": "srk",
+    "tr": false,
+    "side": "M",
+    "short": "hit",
+    "title": "No reversal: the jump-in hits",
+    "why": [
+     "In the original game a special pressed during the get-up is refused (sp_ok_ck, N_GET_UP) and the earliest one starts on frame 2: Ryu stands up holding the motion's last direction, not guarding."
+    ],
+    "ev": {
+     "k": "hitR",
+     "at": 1,
+     "how": "cr",
+     "by": "att"
+    },
+    "basis": "inferred",
+    "uses": [
+     "the instant overhead is judged as a jump-in active on frame 1, though the attacker is rising, not falling"
+    ]
+   },
+   {
+    "a": "tjf",
+    "d": "srk",
+    "tr": false,
+    "side": "M",
+    "short": "hit",
+    "title": "No reversal: the jump-in hits",
+    "why": [
+     "In the original game a special pressed during the get-up is refused (sp_ok_ck, N_GET_UP) and the earliest one starts on frame 2: Ryu stands up holding the motion's last direction, not guarding."
+    ],
+    "ev": {
+     "k": "hitR",
+     "at": 1,
+     "how": "cr",
+     "by": "att"
+    },
+    "basis": "rule",
+    "uses": []
+   },
+   {
+    "a": "thr4",
+    "d": "srk",
+    "tr": false,
+    "side": "M",
+    "short": "thrown",
+    "title": "No reversal: thrown on frame 4",
+    "why": [
+     "In the original game a special pressed during the get-up is refused (sp_ok_ck, N_GET_UP) and the earliest one starts on frame 2: Ryu stands up holding the motion's last direction, not guarding.",
+     "Ryu can't be thrown during the get-up nor before nml_catch_ng_timer is 0. It reaches 0 on frame 4 in Ryu's own move, and which side moves first swaps every frame (pl_list_set, game_timer0 & 1): a throw on frame 4 grabs only when Ryu's side moved first, and the setup makes it so (measured)."
+    ],
+    "ev": {
+     "k": "thrR",
+     "at": 4
+    },
+    "basis": "data",
+    "uses": [
+     "the throw-reach box meets Ryu's crouching catch boxes from 56: true"
+    ]
+   },
+   {
+    "a": "bait",
+    "d": "srk",
+    "tr": false,
+    "side": "N",
+    "short": "—",
+    "title": "Nothing happens",
+    "why": [
+     "In the original game a special pressed during the get-up is refused (sp_ok_ck, N_GET_UP) and the earliest one starts on frame 2: Ryu stands up holding the motion's last direction, not guarding."
+    ],
+    "ev": {
+     "k": "none"
+    },
+    "basis": "rule",
+    "uses": []
+   },
+   {
+    "a": "psy",
+    "d": "srk",
+    "tr": false,
+    "side": "M",
+    "short": "hit",
+    "title": "No reversal: the blade hits",
+    "why": [
+     "In the original game a special pressed during the get-up is refused (sp_ok_ck, N_GET_UP) and the earliest one starts on frame 2: Ryu stands up holding the motion's last direction, not guarding.",
+     "An assist's attack counts for proximity guard like the point's own."
+    ],
+    "ev": {
+     "k": "hitR",
+     "at": 2,
+     "how": "cr",
+     "by": "psy"
+    },
+    "basis": "data",
+    "uses": [
+     "the blade reaches the crouch: true"
+    ]
+   },
+   {
+    "a": "late",
+    "d": "srk",
+    "tr": false,
+    "side": "M",
+    "short": "hit",
+    "title": "No reversal: the low hits",
+    "why": [
+     "In the original game a special pressed during the get-up is refused (sp_ok_ck, N_GET_UP) and the earliest one starts on frame 2: Ryu stands up holding the motion's last direction, not guarding."
+    ],
+    "ev": {
+     "k": "hitR",
+     "at": 8,
+     "how": "cr",
+     "by": "att"
+    },
+    "basis": "data",
+    "uses": [
+     "cr.LK reaches the crouch: true"
+    ]
+   },
+   {
+    "a": "thr1",
+    "d": "srk",
+    "tr": false,
+    "side": "M",
+    "short": "hit",
+    "title": "No reversal: the s.HP hits",
+    "why": [
+     "In the original game a special pressed during the get-up is refused (sp_ok_ck, N_GET_UP) and the earliest one starts on frame 2: Ryu stands up holding the motion's last direction, not guarding.",
+     "No throw comes out before frame 4 (nor on frame 4 when Iron Man's side moves first): the →+HP is Iron Man's s.HP (pl_nml_atck_ck)."
+    ],
+    "ev": {
+     "k": "hitR",
+     "at": 12,
+     "how": "cr",
+     "by": "att"
+    },
+    "basis": "data",
+    "uses": [
+     "s.HP reaches the crouch: true"
+    ]
+   },
+   {
+    "a": "meaty",
+    "d": "mash",
+    "tr": false,
+    "side": "M",
+    "short": "hit",
+    "title": "The attack is active first",
+    "why": [
+     "Normals are not held over from the get-up, so the jab has to be pressed on frame 1 itself; a mash does that.",
+     "It is active on frame 5."
+    ],
+    "ev": {
+     "k": "hitR",
+     "at": 1,
+     "how": "cr",
+     "by": "att"
+    },
+    "basis": "data",
+    "uses": [
+     "cr.LP pressed on frame 2 (the mash presses on even frames), active on 5",
+     "cr.LK reaches the crouch: true"
+    ]
+   },
+   {
+    "a": "shk",
+    "d": "mash",
+    "tr": false,
+    "side": "M",
+    "short": "hit",
+    "title": "The attack is active first",
+    "why": [
+     "Normals are not held over from the get-up, so the jab has to be pressed on frame 1 itself; a mash does that.",
+     "It is active on frame 5."
+    ],
+    "ev": {
+     "k": "hitR",
+     "at": 1,
+     "how": "cr",
+     "by": "att"
+    },
+    "basis": "data",
+    "uses": [
+     "cr.LP pressed on frame 2 (the mash presses on even frames), active on 5",
+     "s.HK reaches the crouch: true"
+    ]
+   },
+   {
+    "a": "slp",
+    "d": "mash",
+    "tr": false,
+    "side": "R",
+    "short": "jab",
+    "title": "Under the s.LP, the jab hits",
+    "why": [
+     "The s.LP passes over the crouching Ryu."
+    ],
+    "ev": {
+     "k": "hitM",
+     "at": 5,
+     "by": "jab"
+    },
+    "basis": "data",
+    "uses": [
+     "cr.LP pressed on frame 2 (the mash presses on even frames), active on 5",
+     "s.LP reaches the crouch: false",
+     "cr.LP reaches Iron Man at 67: true"
+    ]
+   },
+   {
+    "a": "ioh",
+    "d": "mash",
+    "tr": false,
+    "side": "M",
+    "short": "hit",
+    "title": "The jump-in is active first",
+    "why": [
+     "An overhead (guard type 2) is only blocked standing (guard_ck)."
+    ],
+    "ev": {
+     "k": "hitR",
+     "at": 1,
+     "how": "cr",
+     "by": "att"
+    },
+    "basis": "inferred",
+    "uses": [
+     "the instant overhead is judged as a jump-in active on frame 1, though the attacker is rising, not falling",
+     "cr.LP pressed on frame 2 (the mash presses on even frames), active on 5"
+    ]
+   },
+   {
+    "a": "tjf",
+    "d": "mash",
+    "tr": false,
+    "side": "M",
+    "short": "hit",
+    "title": "The jump-in is active first",
+    "why": [
+     "An overhead (guard type 2) is only blocked standing (guard_ck)."
+    ],
+    "ev": {
+     "k": "hitR",
+     "at": 1,
+     "how": "cr",
+     "by": "att"
+    },
+    "basis": "data",
+    "uses": [
+     "cr.LP pressed on frame 2 (the mash presses on even frames), active on 5"
+    ]
+   },
+   {
+    "a": "thr4",
+    "d": "mash",
+    "tr": false,
+    "side": "M",
+    "short": "thrown",
+    "title": "Thrown as the jab comes out",
+    "why": [
+     "Ryu can't be thrown during the get-up nor before nml_catch_ng_timer is 0. It reaches 0 on frame 4 in Ryu's own move, and which side moves first swaps every frame (pl_list_set, game_timer0 & 1): a throw on frame 4 grabs only when Ryu's side moved first, and the setup makes it so (measured).",
+     "Throws are settled before the frame's hit check (play_move), so a throw beats an attack that becomes active that frame."
+    ],
+    "ev": {
+     "k": "thrR",
+     "at": 4
+    },
+    "basis": "data",
+    "uses": [
+     "cr.LP pressed on frame 2 (the mash presses on even frames), active on 5"
+    ]
+   },
+   {
+    "a": "bait",
+    "d": "mash",
+    "tr": false,
+    "side": "M",
+    "short": "punished",
+    "title": "The jabs are blocked; Iron Man punishes the crouching jabber",
+    "why": [
+     "Iron Man blocks the jab and is free before Ryu stops jabbing. Ryu crouches as he jabs, so the follow-up is the quickest normal that reaches a crouch (Magneto against Ryu: free on 26, his cr.LP reaches the crouching Ryu from 222 units and hits on 30 with no dash; the s.LP blast passes over a crouch; measured by the runner's s.punish)."
+    ],
+    "ev": {
+     "k": "punish",
+     "at": 30,
+     "blocked": 5
+    },
+    "basis": "inferred",
+    "uses": [
+     "cr.LP pressed on frame 2 (the mash presses on even frames), active on 5",
+     "cr.LP reaches the baiting Iron Man (about 81.5 dots away on frame 5): true",
+     "Iron Man is free while Ryu still jabs, and something of his reaches the crouching jabber (measured with Magneto against Ryu)"
+    ]
+   },
+   {
+    "a": "psy",
+    "d": "mash",
+    "tr": false,
+    "side": "M",
+    "short": "hit",
+    "title": "The blade is active first",
+    "why": [
+     "An assist's attack counts for proximity guard like the point's own."
+    ],
+    "ev": {
+     "k": "hitR",
+     "at": 2,
+     "how": "cr",
+     "by": "psy"
+    },
+    "basis": "data",
+    "uses": [
+     "cr.LP pressed on frame 2 (the mash presses on even frames), active on 5",
+     "the blade reaches the crouch: true"
+    ]
+   },
+   {
+    "a": "late",
+    "d": "mash",
+    "tr": false,
+    "side": "R",
+    "short": "jab",
+    "title": "The jab hits first",
+    "why": [
+     "The jab is active on 5 and reaches Iron Man on 5, the attack on 8."
+    ],
+    "ev": {
+     "k": "hitM",
+     "at": 5,
+     "by": "jab"
+    },
+    "basis": "data",
+    "uses": [
+     "cr.LP pressed on frame 2 (the mash presses on even frames), active on 5",
+     "cr.LK reaches the crouch: true",
+     "cr.LP reaches Iron Man at 67: first on frame 5 (the attack active on 8)"
+    ]
+   },
+   {
+    "a": "thr1",
+    "d": "mash",
+    "tr": false,
+    "side": "R",
+    "short": "jab",
+    "title": "The jab hits first",
+    "why": [
+     "The jab is active on 5 and reaches Iron Man on 5, the attack on 12."
+    ],
+    "ev": {
+     "k": "hitM",
+     "at": 5,
+     "by": "jab"
+    },
+    "basis": "data",
+    "uses": [
+     "cr.LP pressed on frame 2 (the mash presses on even frames), active on 5",
+     "s.HP reaches the crouch: true",
+     "cr.LP reaches Iron Man at 56: first on frame 5 (the attack active on 12)"
+    ]
+   },
+   {
+    "a": "meaty",
+    "d": "roll",
+    "tr": false,
+    "side": "N",
+    "short": "n/a",
+    "title": "After a sweep he rolls as he lands: no setup is ready",
+    "why": [
+     "Ryu can roll after a sweep: ← ↙ ↓ + a button during the knockdown, and he rolls forward (42 frames) as he lands, with no lying state (the sweep's reaction sets ukemi_flag, as a throw does; measured after Ken's and Magneto's sweeps on Ryu). The attacker is still recovering from his sweep then, so no setup here can be ready for it.",
+     "These cells assume the all-pairs knockdown, the attacker's sweep (the launcher, held down, for Hulk, Spiral and Blackheart). The explorer's Magneto vs Ryu knocks down with the air-combo slam instead, which gives no roll."
+    ],
+    "ev": {
+     "k": "none"
+    },
+    "basis": "data",
+    "uses": [
+     "he rolls as he lands from the sweep, before the attacker has recovered from it"
+    ]
+   },
+   {
+    "a": "shk",
+    "d": "roll",
+    "tr": false,
+    "side": "N",
+    "short": "n/a",
+    "title": "After a sweep he rolls as he lands: no setup is ready",
+    "why": [
+     "Ryu can roll after a sweep: ← ↙ ↓ + a button during the knockdown, and he rolls forward (42 frames) as he lands, with no lying state (the sweep's reaction sets ukemi_flag, as a throw does; measured after Ken's and Magneto's sweeps on Ryu). The attacker is still recovering from his sweep then, so no setup here can be ready for it.",
+     "These cells assume the all-pairs knockdown, the attacker's sweep (the launcher, held down, for Hulk, Spiral and Blackheart). The explorer's Magneto vs Ryu knocks down with the air-combo slam instead, which gives no roll."
+    ],
+    "ev": {
+     "k": "none"
+    },
+    "basis": "data",
+    "uses": [
+     "he rolls as he lands from the sweep, before the attacker has recovered from it"
+    ]
+   },
+   {
+    "a": "slp",
+    "d": "roll",
+    "tr": false,
+    "side": "N",
+    "short": "n/a",
+    "title": "After a sweep he rolls as he lands: no setup is ready",
+    "why": [
+     "Ryu can roll after a sweep: ← ↙ ↓ + a button during the knockdown, and he rolls forward (42 frames) as he lands, with no lying state (the sweep's reaction sets ukemi_flag, as a throw does; measured after Ken's and Magneto's sweeps on Ryu). The attacker is still recovering from his sweep then, so no setup here can be ready for it.",
+     "These cells assume the all-pairs knockdown, the attacker's sweep (the launcher, held down, for Hulk, Spiral and Blackheart). The explorer's Magneto vs Ryu knocks down with the air-combo slam instead, which gives no roll."
+    ],
+    "ev": {
+     "k": "none"
+    },
+    "basis": "data",
+    "uses": [
+     "he rolls as he lands from the sweep, before the attacker has recovered from it"
+    ]
+   },
+   {
+    "a": "ioh",
+    "d": "roll",
+    "tr": false,
+    "side": "N",
+    "short": "n/a",
+    "title": "After a sweep he rolls as he lands: no setup is ready",
+    "why": [
+     "Ryu can roll after a sweep: ← ↙ ↓ + a button during the knockdown, and he rolls forward (42 frames) as he lands, with no lying state (the sweep's reaction sets ukemi_flag, as a throw does; measured after Ken's and Magneto's sweeps on Ryu). The attacker is still recovering from his sweep then, so no setup here can be ready for it.",
+     "These cells assume the all-pairs knockdown, the attacker's sweep (the launcher, held down, for Hulk, Spiral and Blackheart). The explorer's Magneto vs Ryu knocks down with the air-combo slam instead, which gives no roll."
+    ],
+    "ev": {
+     "k": "none"
+    },
+    "basis": "inferred",
+    "uses": [
+     "the instant overhead is judged as a jump-in active on frame 1, though the attacker is rising, not falling",
+     "he rolls as he lands from the sweep, before the attacker has recovered from it"
+    ]
+   },
+   {
+    "a": "tjf",
+    "d": "roll",
+    "tr": false,
+    "side": "N",
+    "short": "n/a",
+    "title": "After a sweep he rolls as he lands: no setup is ready",
+    "why": [
+     "Ryu can roll after a sweep: ← ↙ ↓ + a button during the knockdown, and he rolls forward (42 frames) as he lands, with no lying state (the sweep's reaction sets ukemi_flag, as a throw does; measured after Ken's and Magneto's sweeps on Ryu). The attacker is still recovering from his sweep then, so no setup here can be ready for it.",
+     "These cells assume the all-pairs knockdown, the attacker's sweep (the launcher, held down, for Hulk, Spiral and Blackheart). The explorer's Magneto vs Ryu knocks down with the air-combo slam instead, which gives no roll."
+    ],
+    "ev": {
+     "k": "none"
+    },
+    "basis": "data",
+    "uses": [
+     "he rolls as he lands from the sweep, before the attacker has recovered from it"
+    ]
+   },
+   {
+    "a": "thr4",
+    "d": "roll",
+    "tr": false,
+    "side": "N",
+    "short": "n/a",
+    "title": "After a sweep he rolls as he lands: no setup is ready",
+    "why": [
+     "Ryu can roll after a sweep: ← ↙ ↓ + a button during the knockdown, and he rolls forward (42 frames) as he lands, with no lying state (the sweep's reaction sets ukemi_flag, as a throw does; measured after Ken's and Magneto's sweeps on Ryu). The attacker is still recovering from his sweep then, so no setup here can be ready for it.",
+     "These cells assume the all-pairs knockdown, the attacker's sweep (the launcher, held down, for Hulk, Spiral and Blackheart). The explorer's Magneto vs Ryu knocks down with the air-combo slam instead, which gives no roll."
+    ],
+    "ev": {
+     "k": "none"
+    },
+    "basis": "data",
+    "uses": [
+     "he rolls as he lands from the sweep, before the attacker has recovered from it"
+    ]
+   },
+   {
+    "a": "bait",
+    "d": "roll",
+    "tr": false,
+    "side": "N",
+    "short": "n/a",
+    "title": "After a sweep he rolls as he lands: no setup is ready",
+    "why": [
+     "Ryu can roll after a sweep: ← ↙ ↓ + a button during the knockdown, and he rolls forward (42 frames) as he lands, with no lying state (the sweep's reaction sets ukemi_flag, as a throw does; measured after Ken's and Magneto's sweeps on Ryu). The attacker is still recovering from his sweep then, so no setup here can be ready for it.",
+     "These cells assume the all-pairs knockdown, the attacker's sweep (the launcher, held down, for Hulk, Spiral and Blackheart). The explorer's Magneto vs Ryu knocks down with the air-combo slam instead, which gives no roll."
+    ],
+    "ev": {
+     "k": "none"
+    },
+    "basis": "data",
+    "uses": [
+     "he rolls as he lands from the sweep, before the attacker has recovered from it"
+    ]
+   },
+   {
+    "a": "psy",
+    "d": "roll",
+    "tr": false,
+    "side": "N",
+    "short": "n/a",
+    "title": "After a sweep he rolls as he lands: no setup is ready",
+    "why": [
+     "Ryu can roll after a sweep: ← ↙ ↓ + a button during the knockdown, and he rolls forward (42 frames) as he lands, with no lying state (the sweep's reaction sets ukemi_flag, as a throw does; measured after Ken's and Magneto's sweeps on Ryu). The attacker is still recovering from his sweep then, so no setup here can be ready for it.",
+     "These cells assume the all-pairs knockdown, the attacker's sweep (the launcher, held down, for Hulk, Spiral and Blackheart). The explorer's Magneto vs Ryu knocks down with the air-combo slam instead, which gives no roll."
+    ],
+    "ev": {
+     "k": "none"
+    },
+    "basis": "data",
+    "uses": [
+     "he rolls as he lands from the sweep, before the attacker has recovered from it"
+    ]
+   },
+   {
+    "a": "late",
+    "d": "roll",
+    "tr": false,
+    "side": "N",
+    "short": "n/a",
+    "title": "After a sweep he rolls as he lands: no setup is ready",
+    "why": [
+     "Ryu can roll after a sweep: ← ↙ ↓ + a button during the knockdown, and he rolls forward (42 frames) as he lands, with no lying state (the sweep's reaction sets ukemi_flag, as a throw does; measured after Ken's and Magneto's sweeps on Ryu). The attacker is still recovering from his sweep then, so no setup here can be ready for it.",
+     "These cells assume the all-pairs knockdown, the attacker's sweep (the launcher, held down, for Hulk, Spiral and Blackheart). The explorer's Magneto vs Ryu knocks down with the air-combo slam instead, which gives no roll."
+    ],
+    "ev": {
+     "k": "none"
+    },
+    "basis": "data",
+    "uses": [
+     "he rolls as he lands from the sweep, before the attacker has recovered from it"
+    ]
+   },
+   {
+    "a": "thr1",
+    "d": "roll",
+    "tr": false,
+    "side": "N",
+    "short": "n/a",
+    "title": "After a sweep he rolls as he lands: no setup is ready",
+    "why": [
+     "Ryu can roll after a sweep: ← ↙ ↓ + a button during the knockdown, and he rolls forward (42 frames) as he lands, with no lying state (the sweep's reaction sets ukemi_flag, as a throw does; measured after Ken's and Magneto's sweeps on Ryu). The attacker is still recovering from his sweep then, so no setup here can be ready for it.",
+     "These cells assume the all-pairs knockdown, the attacker's sweep (the launcher, held down, for Hulk, Spiral and Blackheart). The explorer's Magneto vs Ryu knocks down with the air-combo slam instead, which gives no roll."
+    ],
+    "ev": {
+     "k": "none"
+    },
+    "basis": "data",
+    "uses": [
+     "he rolls as he lands from the sweep, before the attacker has recovered from it"
+    ]
+   },
+   {
+    "a": "meaty",
+    "d": "srk",
+    "tr": true,
+    "side": "R",
+    "short": "reversal",
+    "title": "Shoryuken (L) goes through and hits",
+    "why": [
+     "True Reversals keeps the press from the get-up's last 10 frames and starts the special on frame 1.",
+     "No hurt box on frames 1–13; active on 4."
+    ],
+    "ev": {
+     "k": "hitM",
+     "at": 4,
+     "by": "rev"
+    },
+    "basis": "data",
+    "uses": [
+     "Shoryuken (L): starts on frame 1, active on 4, no hurt or throw box on 1–13, 40 frames",
+     "the attack first reaches Shoryuken (L)'s hurt boxes on frame none of 1-4",
+     "Shoryuken (L) reaches Iron Man at 67: true"
+    ]
+   },
+   {
+    "a": "shk",
+    "d": "srk",
+    "tr": true,
+    "side": "R",
+    "short": "reversal",
+    "title": "Shoryuken (L) goes through and hits",
+    "why": [
+     "True Reversals keeps the press from the get-up's last 10 frames and starts the special on frame 1.",
+     "No hurt box on frames 1–13; active on 4."
+    ],
+    "ev": {
+     "k": "hitM",
+     "at": 4,
+     "by": "rev"
+    },
+    "basis": "data",
+    "uses": [
+     "Shoryuken (L): starts on frame 1, active on 4, no hurt or throw box on 1–13, 40 frames",
+     "the attack first reaches Shoryuken (L)'s hurt boxes on frame none of 1-13",
+     "Shoryuken (L) reaches Iron Man at 67: true"
+    ]
+   },
+   {
+    "a": "slp",
+    "d": "srk",
+    "tr": true,
+    "side": "R",
+    "short": "reversal",
+    "title": "Shoryuken (L) goes through and hits",
+    "why": [
+     "True Reversals keeps the press from the get-up's last 10 frames and starts the special on frame 1.",
+     "No hurt box on frames 1–13; active on 4."
+    ],
+    "ev": {
+     "k": "hitM",
+     "at": 4,
+     "by": "rev"
+    },
+    "basis": "data",
+    "uses": [
+     "Shoryuken (L): starts on frame 1, active on 4, no hurt or throw box on 1–13, 40 frames",
+     "the attack first reaches Shoryuken (L)'s hurt boxes on frame none of 1-4",
+     "Shoryuken (L) reaches Iron Man at 67: true"
+    ]
+   },
+   {
+    "a": "ioh",
+    "d": "srk",
+    "tr": true,
+    "side": "R",
+    "short": "reversal",
+    "title": "Shoryuken (L) goes through and hits",
+    "why": [
+     "True Reversals keeps the press from the get-up's last 10 frames and starts the special on frame 1.",
+     "No hurt box on frames 1–13; active on 4."
+    ],
+    "ev": {
+     "k": "hitM",
+     "at": 4,
+     "by": "rev",
+     "air": true
+    },
+    "basis": "inferred",
+    "uses": [
+     "the instant overhead is judged as a jump-in active on frame 1, though the attacker is rising, not falling",
+     "Shoryuken (L): starts on frame 1, active on 4, no hurt or throw box on 1–13, 40 frames",
+     "Shoryuken (L)'s hit boxes first meet Iron Man's rising jump on frame 4 (67 dots apart)",
+     "Shoryuken (L) reaches Iron Man in the air"
+    ]
+   },
+   {
+    "a": "tjf",
+    "d": "srk",
+    "tr": true,
+    "side": "R",
+    "short": "reversal",
+    "title": "Shoryuken (L) goes through and hits",
+    "why": [
+     "True Reversals keeps the press from the get-up's last 10 frames and starts the special on frame 1.",
+     "No hurt box on frames 1–13; active on 4."
+    ],
+    "ev": {
+     "k": "hitM",
+     "at": 4,
+     "by": "rev",
+     "air": true
+    },
+    "basis": "inferred",
+    "uses": [
+     "Shoryuken (L): starts on frame 1, active on 4, no hurt or throw box on 1–13, 40 frames",
+     "Shoryuken (L) reaches Iron Man in the air"
+    ]
+   },
+   {
+    "a": "thr4",
+    "d": "srk",
+    "tr": true,
+    "side": "R",
+    "short": "reversal",
+    "title": "Shoryuken (L) can't be thrown",
+    "why": [
+     "True Reversals keeps the press from the get-up's last 10 frames and starts the special on frame 1.",
+     "Ryu can't be thrown during the get-up nor before nml_catch_ng_timer is 0. It reaches 0 on frame 4 in Ryu's own move, and which side moves first swaps every frame (pl_list_set, game_timer0 & 1): a throw on frame 4 grabs only when Ryu's side moved first, and the setup makes it so (measured)."
+    ],
+    "ev": {
+     "k": "hitM",
+     "at": 4,
+     "by": "rev"
+    },
+    "basis": "data",
+    "uses": [
+     "Shoryuken (L): starts on frame 1, active on 4, no hurt or throw box on 1–13, 40 frames",
+     "no hurt or throw box through frame 13; a catch box on frame 4: false"
+    ]
+   },
+   {
+    "a": "bait",
+    "d": "srk",
+    "tr": true,
+    "side": "M",
+    "short": "punished",
+    "title": "Blocked: Ryu -18",
+    "why": [
+     "True Reversals keeps the press from the get-up's last 10 frames and starts the special on frame 1.",
+     "The block pushes Iron Man away (about 220 units after Ryu's Shoryuken: measured), so he walks in, then his s.LP."
+    ],
+    "ev": {
+     "k": "punish",
+     "at": 36,
+     "blocked": 4
+    },
+    "basis": "inferred",
+    "uses": [
+     "Shoryuken (L): starts on frame 1, active on 4, no hurt or throw box on 1–13, 40 frames",
+     "Shoryuken (L) reaches 98 dots; the baiting Iron Man is about 82 dots away on frame 4",
+     "Shoryuken (L) blocked: -18 (18 frames of guard stun assumed)",
+     "Iron Man's fastest normal: s.LP, 4 frames, against a lead of 18",
+     "the s.LP reaches Ryu after the pushback"
+    ]
+   },
+   {
+    "a": "psy",
+    "d": "srk",
+    "tr": true,
+    "side": "R",
+    "short": "trade",
+    "title": "Hits Psylocke; Iron Man answers from afar",
+    "why": [
+     "True Reversals keeps the press from the get-up's last 10 frames and starts the special on frame 1.",
+     "The point is free while Psylocke attacks, but far away.",
+     "Measured with Magneto against Ryu: Psylocke takes 23; Magneto's s.LP blast hits Ryu on frame 42 (4 damage). A trade the defender wins."
+    ],
+    "ev": {
+     "k": "hitPsy",
+     "at": 4,
+     "then": 36,
+     "why": "A trade in Ryu's favour: Psylocke loses far more than Ryu (measured with Magneto against Ryu: 23 against 4)."
+    },
+    "basis": "inferred",
+    "uses": [
+     "Shoryuken (L): starts on frame 1, active on 4, no hurt or throw box on 1–13, 40 frames",
+     "Shoryuken (L) reaches Psylocke",
+     "Iron Man answers from afar with something that reaches (Magneto's s.LP blast, measured against Ryu), and Shoryuken (L) on Psylocke outdamages it"
+    ]
+   },
+   {
+    "a": "late",
+    "d": "srk",
+    "tr": true,
+    "side": "R",
+    "short": "reversal",
+    "title": "Shoryuken (L) goes through and hits",
+    "why": [
+     "True Reversals keeps the press from the get-up's last 10 frames and starts the special on frame 1.",
+     "No hurt box on frames 1–13; active on 4."
+    ],
+    "ev": {
+     "k": "hitM",
+     "at": 4,
+     "by": "rev"
+    },
+    "basis": "data",
+    "uses": [
+     "Shoryuken (L): starts on frame 1, active on 4, no hurt or throw box on 1–13, 40 frames",
+     "the attack first reaches Shoryuken (L)'s hurt boxes on frame none of 8-11",
+     "Shoryuken (L) reaches Iron Man at 67: true"
+    ]
+   },
+   {
+    "a": "thr1",
+    "d": "srk",
+    "tr": true,
+    "side": "R",
+    "short": "reversal",
+    "title": "Shoryuken (L) goes through and hits",
+    "why": [
+     "True Reversals keeps the press from the get-up's last 10 frames and starts the special on frame 1.",
+     "No hurt box on frames 1–13; active on 4."
+    ],
+    "ev": {
+     "k": "hitM",
+     "at": 4,
+     "by": "rev"
+    },
+    "basis": "data",
+    "uses": [
+     "Shoryuken (L): starts on frame 1, active on 4, no hurt or throw box on 1–13, 40 frames",
+     "the attack first reaches Shoryuken (L)'s hurt boxes on frame 14 of 12-23",
+     "Shoryuken (L) reaches Iron Man at 56: true"
+    ]
+   }
+  ],
+  "basis": {
+   "data": 77,
+   "inferred": 29,
+   "rule": 14
+  }
+ },
+ "asDefender": {
+  "vs": "magneto",
+  "attacker": "magneto",
+  "defender": "iron_man",
+  "pair": {
+   "thrA": 62,
+   "thrReach": 73,
+   "touch": 62,
+   "thrD": 73,
+   "gLow": 74,
+   "gShk": 74,
+   "gSlp": 74,
+   "gOvh": null,
+   "gIoh": 74,
+   "iohLow": 83.46875,
+   "cTop": 68,
+   "ioh": {
+    "s": true,
+    "c": false,
+    "j": true,
+    "cr": false
+   },
+   "ovh": {
+    "s": false,
+    "c": false,
+    "j": false,
+    "cr": false,
+    "ci": false
+   },
+   "low": {
+    "s": true,
+    "c": true,
+    "j": false,
+    "cr": true
+   },
+   "shk": {
+    "s": true,
+    "c": true,
+    "j": true,
+    "cr": true,
+    "ci": true
+   },
+   "slp": {
+    "s": true,
+    "c": false,
+    "j": true,
+    "cr": false,
+    "ci": false
+   },
+   "shp": {
+    "s": true,
+    "c": true,
+    "j": true,
+    "cr": true
+   },
+   "psy": {
+    "c": true,
+    "cr": true,
+    "j": true
+   }
+  },
+  "attacks": [
+   {
+    "id": "meaty",
+    "name": "Meaty cr.LK",
+    "short": "cr.LK"
+   },
+   {
+    "id": "shk",
+    "name": "Meaty s.HK",
+    "short": "s.HK"
+   },
+   {
+    "id": "slp",
+    "name": "Meaty s.LP",
+    "short": "s.LP"
+   },
+   {
+    "id": "tjf",
+    "name": "Tri-jump j.LK, in front",
+    "short": "TJ front"
+   },
+   {
+    "id": "tjx",
+    "name": "Tri-jump j.HK, cross-up",
+    "short": "TJ cross",
+    "kd": "slam"
+   },
+   {
+    "id": "thr4",
+    "name": "Throw on frame 4, the first one",
+    "short": "Throw f4"
+   },
+   {
+    "id": "bait",
+    "name": "Wait and block",
+    "short": "Bait"
+   },
+   {
+    "id": "psy",
+    "name": "Psylocke α assist alone",
+    "short": "Assist",
+    "kd": "slam"
+   },
+   {
+    "id": "dashpsy",
+    "name": "Dash, assist, jump over",
+    "short": "Dash+A",
+    "kd": "slam"
+   },
+   {
+    "id": "late",
+    "name": "Mistimed meaty: cr.LK pressed on frame 5",
+    "short": "Late f5",
+    "bad": true
+   },
+   {
+    "id": "thr1",
+    "name": "Throw on frame 1 (comes out as s.HP)",
+    "short": "Throw f1",
+    "bad": true
+   }
+  ],
+  "lacks": [
+   {
+    "id": "ovh",
+    "name": "Meaty overhead: none",
+    "why": "none of Magneto's ground normals is guarded overhead"
+   },
+   {
+    "id": "ioh",
+    "name": "Instant overhead: j.HK on the way up",
+    "why": "j.HK comes out 7 frames into the jump, its hit box 83 dots up: above Iron Man's crouching guard (top 68)"
+   },
+   {
+    "id": "tje",
+    "name": "Empty tri-jump, cr.LK on landing",
+    "why": "Magneto's air dash comes out 10 frames into the super jump at the earliest and lasts 23 frames, skimming 16 dots up, then he falls for 10 more: the earliest empty tri-jump after a knockdown lands on frame 19 (measured)"
+   }
+  ],
+  "defences": [
+   {
+    "id": "sg",
+    "name": "Hold ← (stand guard)",
+    "short": "← guard"
+   },
+   {
+    "id": "cg",
+    "name": "Hold ↙ (crouch guard)",
+    "short": "↙ guard"
+   },
+   {
+    "id": "xg",
+    "name": "Hold → (guard the cross-up)",
+    "short": "→ guard"
+   },
+   {
+    "id": "ub",
+    "name": "Hold ↖ (guard or jump back)",
+    "short": "↖ OS"
+   },
+   {
+    "id": "nj",
+    "name": "Jump straight up",
+    "short": "↑ jump"
+   },
+   {
+    "id": "fj",
+    "name": "Jump forward",
+    "short": "↗ jump"
+   },
+   {
+    "id": "tech",
+    "name": "Hold →, mash HP (tech; else s.HP)",
+    "short": "→+HP"
+   },
+   {
+    "id": "pb",
+    "name": "Hold ↙, press LP+HP (push block)",
+    "short": "↙ PP"
+   },
+   {
+    "id": "srk",
+    "name": "Reversal (none found)",
+    "short": "No rev."
+   },
+   {
+    "id": "mash",
+    "name": "Mash cr.LP",
+    "short": "Mash"
+   },
+   {
+    "id": "roll",
+    "name": "Roll (as he lands from the sweep)",
+    "short": "Roll"
+   }
+  ],
+  "dLacks": [],
+  "cells": [
+   {
+    "a": "meaty",
+    "d": "sg",
+    "tr": false,
+    "side": "M",
+    "short": "hit",
+    "title": "The low hits a standing guard",
+    "why": [
+     "A low (guard type 4) is only blocked crouching (guard_ck)."
+    ],
+    "ev": {
+     "k": "hitR",
+     "at": 1,
+     "how": "lo",
+     "by": "att"
+    },
+    "basis": "data",
+    "uses": [
+     "cr.LK (low) reaches Iron Man's standing guard: true"
+    ]
+   },
+   {
+    "a": "shk",
+    "d": "sg",
+    "tr": false,
+    "side": "N",
+    "short": "block",
+    "title": "Blocked standing: Magneto -9, out of reach",
+    "why": [
+     "A mid is blocked standing or crouching."
+    ],
+    "ev": {
+     "k": "blk",
+     "at": 1,
+     "from": 1,
+     "crouch": false,
+     "by": "att",
+     "why": "Iron Man is ahead, but Magneto is about 217–255 units away: nothing of Iron Man's reaches him before he is free, and a walk-up throw comes long after (measured with Magneto against Ryu)."
+    },
+    "basis": "inferred",
+    "uses": [
+     "s.HK (mid) reaches Iron Man's standing guard: true",
+     "s.HK on block -9",
+     "a punish reaches Magneto after the s.HK's pushback (not modelled; measured with Magneto's s.HK: out of reach)"
+    ]
+   },
+   {
+    "a": "slp",
+    "d": "sg",
+    "tr": false,
+    "side": "M",
+    "short": "blocked, then low",
+    "title": "Blocked standing: +2, then low",
+    "why": [
+     "A mid is blocked standing or crouching.",
+     "Magneto is 2 frames ahead: his cr.LK, a low, is active on frame 21, inside Iron Man's guard stun."
+    ],
+    "ev": {
+     "k": "blk",
+     "at": 1,
+     "from": 1,
+     "crouch": false,
+     "by": "att",
+     "then": 21
+    },
+    "basis": "inferred",
+    "uses": [
+     "s.LP (mid) reaches Iron Man's standing guard: true",
+     "s.LP on block +2",
+     "s.LP blocked: Magneto +2; cr.LK (low, start-up 2) reaches the standing guard",
+     "the low's frame from Magneto's (measured against Ryu): 19 + its start-up"
+    ]
+   },
+   {
+    "a": "tjf",
+    "d": "sg",
+    "tr": false,
+    "side": "M",
+    "short": "blocked, then low",
+    "title": "Blocked high; Magneto lands first and goes low",
+    "why": [
+     "An overhead (guard type 2) is only blocked standing (guard_ck).",
+     "Magneto is free while Iron Man still guards standing: his cr.LK, a low, hits on frame 15."
+    ],
+    "ev": {
+     "k": "blk",
+     "at": 1,
+     "from": 1,
+     "crouch": false,
+     "by": "att",
+     "then": 15
+    },
+    "basis": "inferred",
+    "uses": [
+     "j.↓+LK guard: overhead",
+     "cr.LK (low, start-up 2) reaches Iron Man's standing guard: true",
+     "Magneto is free first by Magneto's margin (the tri-jump's landing), measured only with Magneto against Ryu"
+    ]
+   },
+   {
+    "a": "tjx",
+    "d": "sg",
+    "tr": false,
+    "side": "M",
+    "short": "hit",
+    "title": "The cross-up turns the guard around",
+    "why": [
+     "Magneto lands behind Iron Man: back is now the other way."
+    ],
+    "ev": {
+     "k": "hitR",
+     "at": 1,
+     "how": "hi",
+     "by": "att"
+    },
+    "basis": "data",
+    "uses": [
+     "j.HK guard: overhead",
+     "j.HK's box starts 3 dots ahead of Magneto; Iron Man's standing front edge is 44 dots out: it touches from up to 41 dots behind, and the cross-up needs more than 14"
+    ],
+    "kd": "slam"
+   },
+   {
+    "a": "thr4",
+    "d": "sg",
+    "tr": false,
+    "side": "M",
+    "short": "thrown",
+    "title": "Thrown on frame 4",
+    "why": [
+     "Iron Man can't be thrown during the get-up nor before nml_catch_ng_timer is 0. It reaches 0 on frame 4 in Iron Man's own move, and which side moves first swaps every frame (pl_list_set, game_timer0 & 1): a throw on frame 4 grabs only when Iron Man's side moved first, and the setup makes it so (measured).",
+     "With nothing out Iron Man isn't guarding, and can be thrown (catch_ck refuses only N_GUARD)."
+    ],
+    "ev": {
+     "k": "thrR",
+     "at": 4
+    },
+    "basis": "rule",
+    "uses": []
+   },
+   {
+    "a": "bait",
+    "d": "sg",
+    "tr": false,
+    "side": "N",
+    "short": "—",
+    "title": "Nothing happens",
+    "why": [
+     "Neither side does anything the other can punish."
+    ],
+    "ev": {
+     "k": "none"
+    },
+    "basis": "rule",
+    "uses": []
+   },
+   {
+    "a": "psy",
+    "d": "sg",
+    "tr": false,
+    "side": "M",
+    "short": "blocked, then low",
+    "title": "Blocks the assist; Magneto dashes in low",
+    "why": [
+     "An assist's attack counts for proximity guard like the point's own.",
+     "A mid is blocked standing or crouching.",
+     "Magneto is free while Iron Man still guards standing: his cr.LK, a low, hits on frame 28."
+    ],
+    "ev": {
+     "k": "blk",
+     "at": 3,
+     "from": 3,
+     "crouch": false,
+     "by": "psy",
+     "then": 28
+    },
+    "basis": "inferred",
+    "uses": [
+     "cr.LK (low, start-up 2) reaches Iron Man's standing guard: true",
+     "Magneto is free first by Magneto's margin (a forward dash under the Psy-Blade), measured only with Magneto against Ryu"
+    ],
+    "kd": "slam"
+   },
+   {
+    "a": "dashpsy",
+    "d": "sg",
+    "tr": false,
+    "side": "M",
+    "short": "hit",
+    "title": "The cross-up turns the guard around: the blade hits",
+    "why": [
+     "An assist's attack counts for proximity guard like the point's own."
+    ],
+    "ev": {
+     "k": "hitR",
+     "at": 3,
+     "how": "hi",
+     "by": "psy"
+    },
+    "basis": "inferred",
+    "uses": [
+     "the dash and jump over put the attacker behind on frame 1 (drawn, not measured)"
+    ],
+    "kd": "slam"
+   },
+   {
+    "a": "late",
+    "d": "sg",
+    "tr": false,
+    "side": "M",
+    "short": "hit",
+    "title": "The low hits a standing guard",
+    "why": [
+     "A low (guard type 4) is only blocked crouching (guard_ck)."
+    ],
+    "ev": {
+     "k": "hitR",
+     "at": 6,
+     "how": "lo",
+     "by": "att"
+    },
+    "basis": "data",
+    "uses": [
+     "cr.LK (low) reaches Iron Man's standing guard: true"
+    ]
+   },
+   {
+    "a": "thr1",
+    "d": "sg",
+    "tr": false,
+    "side": "N",
+    "short": "block",
+    "title": "No throw yet: s.HP is blocked",
+    "why": [
+     "Iron Man can't be thrown during the get-up nor before nml_catch_ng_timer is 0. It reaches 0 on frame 4 in Iron Man's own move, and which side moves first swaps every frame (pl_list_set, game_timer0 & 1): a throw on frame 4 grabs only when Iron Man's side moved first, and the setup makes it so (measured).",
+     "No throw comes out before frame 4 (nor on frame 4 when Magneto's side moves first): the →+HP is Magneto's s.HP (pl_nml_atck_ck)."
+    ],
+    "ev": {
+     "k": "blk",
+     "at": 6,
+     "from": 2,
+     "crouch": false,
+     "by": "att",
+     "why": "Iron Man is ahead, but Magneto is about 217–255 units away: nothing of Iron Man's reaches him before he is free, and a walk-up throw comes long after (measured with Magneto against Ryu)."
+    },
+    "basis": "data",
+    "uses": [
+     "s.HP reaches the standing guard at throw range: true"
+    ]
+   },
+   {
+    "a": "meaty",
+    "d": "cg",
+    "tr": false,
+    "side": "N",
+    "short": "block",
+    "title": "Blocked crouching: Magneto -1",
+    "why": [
+     "A low (guard type 4) is only blocked crouching (guard_ck)."
+    ],
+    "ev": {
+     "k": "blk",
+     "at": 1,
+     "from": 1,
+     "crouch": true,
+     "by": "att"
+    },
+    "basis": "data",
+    "uses": [
+     "cr.LK (low) reaches Iron Man's crouching guard: true",
+     "cr.LK on block -1"
+    ]
+   },
+   {
+    "a": "shk",
+    "d": "cg",
+    "tr": false,
+    "side": "N",
+    "short": "block",
+    "title": "Blocked crouching: Magneto -9, out of reach",
+    "why": [
+     "A mid is blocked standing or crouching."
+    ],
+    "ev": {
+     "k": "blk",
+     "at": 1,
+     "from": 1,
+     "crouch": true,
+     "by": "att",
+     "why": "Iron Man is ahead, but Magneto is about 217–255 units away: nothing of Iron Man's reaches him before he is free, and a walk-up throw comes long after (measured with Magneto against Ryu)."
+    },
+    "basis": "inferred",
+    "uses": [
+     "s.HK (mid) reaches Iron Man's crouching guard: true",
+     "s.HK on block -9",
+     "a punish reaches Magneto after the s.HK's pushback (not modelled; measured with Magneto's s.HK: out of reach)"
+    ]
+   },
+   {
+    "a": "slp",
+    "d": "cg",
+    "tr": false,
+    "side": "N",
+    "short": "whiffs",
+    "title": "The s.LP misses the crouching guard",
+    "why": [
+     "Its hit box doesn't reach Iron Man's crouching guard boxes at this spacing."
+    ],
+    "ev": {
+     "k": "none"
+    },
+    "basis": "data",
+    "uses": [
+     "s.LP (mid) reaches Iron Man's crouching guard: false"
+    ]
+   },
+   {
+    "a": "tjf",
+    "d": "cg",
+    "tr": false,
+    "side": "M",
+    "short": "hit",
+    "title": "The overhead hits a crouching guard",
+    "why": [
+     "An overhead (guard type 2) is only blocked standing (guard_ck)."
+    ],
+    "ev": {
+     "k": "hitR",
+     "at": 1,
+     "how": "cr",
+     "by": "att"
+    },
+    "basis": "data",
+    "uses": [
+     "Iron Man's crouching guard is 68 dots high; the j.↓+LK's bottom is 44.9 on frame 1",
+     "j.↓+LK guard: overhead"
+    ]
+   },
+   {
+    "a": "tjx",
+    "d": "cg",
+    "tr": false,
+    "side": "M",
+    "short": "hit",
+    "title": "The cross-up turns the guard around",
+    "why": [
+     "Magneto lands behind Iron Man: back is now the other way."
+    ],
+    "ev": {
+     "k": "hitR",
+     "at": 1,
+     "how": "cr",
+     "by": "att"
+    },
+    "basis": "data",
+    "uses": [
+     "j.HK guard: overhead",
+     "j.HK's box starts 3 dots ahead of Magneto; Iron Man's crouching front edge is 55 dots out: it touches from up to 52 dots behind, and the cross-up needs more than 14"
+    ],
+    "kd": "slam"
+   },
+   {
+    "a": "thr4",
+    "d": "cg",
+    "tr": false,
+    "side": "M",
+    "short": "thrown",
+    "title": "Thrown on frame 4",
+    "why": [
+     "Iron Man can't be thrown during the get-up nor before nml_catch_ng_timer is 0. It reaches 0 on frame 4 in Iron Man's own move, and which side moves first swaps every frame (pl_list_set, game_timer0 & 1): a throw on frame 4 grabs only when Iron Man's side moved first, and the setup makes it so (measured).",
+     "With nothing out Iron Man isn't guarding, and can be thrown (catch_ck refuses only N_GUARD)."
+    ],
+    "ev": {
+     "k": "thrR",
+     "at": 4
+    },
+    "basis": "data",
+    "uses": [
+     "the throw-reach box meets Iron Man's crouching catch boxes from 62: true"
+    ]
+   },
+   {
+    "a": "bait",
+    "d": "cg",
+    "tr": false,
+    "side": "N",
+    "short": "—",
+    "title": "Nothing happens",
+    "why": [
+     "Neither side does anything the other can punish."
+    ],
+    "ev": {
+     "k": "none"
+    },
+    "basis": "rule",
+    "uses": []
+   },
+   {
+    "a": "psy",
+    "d": "cg",
+    "tr": false,
+    "side": "N",
+    "short": "block",
+    "title": "Blocks the assist",
+    "why": [
+     "An assist's attack counts for proximity guard like the point's own.",
+     "A mid is blocked standing or crouching."
+    ],
+    "ev": {
+     "k": "blk",
+     "at": 3,
+     "from": 3,
+     "crouch": true,
+     "by": "psy",
+     "why": "Magneto is ahead, but Iron Man is crouch-guarding: his lows are blocked and no overhead of his is fast enough (measured with Magneto against Ryu)."
+    },
+    "basis": "data",
+    "uses": [
+     "the Psy-Blade reaches the height of Iron Man's crouching guard: true"
+    ],
+    "kd": "slam"
+   },
+   {
+    "a": "dashpsy",
+    "d": "cg",
+    "tr": false,
+    "side": "M",
+    "short": "hit",
+    "title": "The cross-up turns the guard around: the blade hits",
+    "why": [
+     "An assist's attack counts for proximity guard like the point's own."
+    ],
+    "ev": {
+     "k": "hitR",
+     "at": 3,
+     "how": "cr",
+     "by": "psy"
+    },
+    "basis": "inferred",
+    "uses": [
+     "the dash and jump over put the attacker behind on frame 1 (drawn, not measured)"
+    ],
+    "kd": "slam"
+   },
+   {
+    "a": "late",
+    "d": "cg",
+    "tr": false,
+    "side": "N",
+    "short": "block",
+    "title": "Blocked crouching: Magneto -1",
+    "why": [
+     "A low (guard type 4) is only blocked crouching (guard_ck)."
+    ],
+    "ev": {
+     "k": "blk",
+     "at": 6,
+     "from": 5,
+     "crouch": true,
+     "by": "att"
+    },
+    "basis": "data",
+    "uses": [
+     "cr.LK (low) reaches Iron Man's crouching guard: true",
+     "cr.LK on block -1"
+    ]
+   },
+   {
+    "a": "thr1",
+    "d": "cg",
+    "tr": false,
+    "side": "N",
+    "short": "block",
+    "title": "No throw yet: s.HP is blocked",
+    "why": [
+     "Iron Man can't be thrown during the get-up nor before nml_catch_ng_timer is 0. It reaches 0 on frame 4 in Iron Man's own move, and which side moves first swaps every frame (pl_list_set, game_timer0 & 1): a throw on frame 4 grabs only when Iron Man's side moved first, and the setup makes it so (measured).",
+     "No throw comes out before frame 4 (nor on frame 4 when Magneto's side moves first): the →+HP is Magneto's s.HP (pl_nml_atck_ck)."
+    ],
+    "ev": {
+     "k": "blk",
+     "at": 6,
+     "from": 2,
+     "crouch": true,
+     "by": "att",
+     "why": "Iron Man is ahead, but Magneto is about 217–255 units away: nothing of Iron Man's reaches him before he is free, and a walk-up throw comes long after (measured with Magneto against Ryu)."
+    },
+    "basis": "data",
+    "uses": [
+     "s.HP reaches the crouching guard at throw range: true"
+    ]
+   },
+   {
+    "a": "meaty",
+    "d": "xg",
+    "tr": false,
+    "side": "M",
+    "short": "hit",
+    "title": "Holding toward Magneto is no guard",
+    "why": [
+     "Iron Man only guards once an attack of Magneto's side is out (proximity guard, pl_guard_req_ck): holding back with nothing out is a walk."
+    ],
+    "ev": {
+     "k": "hitR",
+     "at": 1,
+     "how": "lo",
+     "by": "att"
+    },
+    "basis": "data",
+    "uses": [
+     "cr.LK reaches the standing Iron Man: true"
+    ]
+   },
+   {
+    "a": "shk",
+    "d": "xg",
+    "tr": false,
+    "side": "M",
+    "short": "hit",
+    "title": "Holding toward Magneto is no guard",
+    "why": [
+     "Iron Man only guards once an attack of Magneto's side is out (proximity guard, pl_guard_req_ck): holding back with nothing out is a walk."
+    ],
+    "ev": {
+     "k": "hitR",
+     "at": 1,
+     "how": "hi",
+     "by": "att"
+    },
+    "basis": "data",
+    "uses": [
+     "s.HK reaches the standing Iron Man: true"
+    ]
+   },
+   {
+    "a": "slp",
+    "d": "xg",
+    "tr": false,
+    "side": "M",
+    "short": "hit",
+    "title": "Holding toward Magneto is no guard",
+    "why": [
+     "Iron Man only guards once an attack of Magneto's side is out (proximity guard, pl_guard_req_ck): holding back with nothing out is a walk."
+    ],
+    "ev": {
+     "k": "hitR",
+     "at": 1,
+     "how": "hi",
+     "by": "att"
+    },
+    "basis": "data",
+    "uses": [
+     "s.LP reaches the standing Iron Man: true"
+    ]
+   },
+   {
+    "a": "tjf",
+    "d": "xg",
+    "tr": false,
+    "side": "M",
+    "short": "hit",
+    "title": "Holding toward Magneto is no guard",
+    "why": [
+     "Iron Man only guards once an attack of Magneto's side is out (proximity guard, pl_guard_req_ck): holding back with nothing out is a walk."
+    ],
+    "ev": {
+     "k": "hitR",
+     "at": 1,
+     "how": "hi",
+     "by": "att"
+    },
+    "basis": "data",
+    "uses": [
+     "j.↓+LK guard: overhead"
+    ]
+   },
+   {
+    "a": "tjx",
+    "d": "xg",
+    "tr": false,
+    "side": "M",
+    "short": "blocked, then low",
+    "title": "Blocked the cross-up; Magneto goes low",
+    "why": [
+     "An overhead (guard type 2) is only blocked standing (guard_ck).",
+     "Magneto is free while Iron Man still guards standing: his cr.LK, a low, hits on frame 19."
+    ],
+    "ev": {
+     "k": "blk",
+     "at": 1,
+     "from": 1,
+     "crouch": false,
+     "by": "att",
+     "then": 19
+    },
+    "basis": "inferred",
+    "uses": [
+     "j.HK guard: overhead",
+     "j.HK's box starts 3 dots ahead of Magneto; Iron Man's standing front edge is 44 dots out: it touches from up to 41 dots behind, and the cross-up needs more than 14",
+     "cr.LK (low, start-up 2) reaches Iron Man's standing guard: true",
+     "Magneto is free first by Magneto's margin (the tri-jump's landing), measured only with Magneto against Ryu"
+    ],
+    "kd": "slam"
+   },
+   {
+    "a": "thr4",
+    "d": "xg",
+    "tr": false,
+    "side": "M",
+    "short": "thrown",
+    "title": "Thrown on frame 4",
+    "why": [
+     "Iron Man can't be thrown during the get-up nor before nml_catch_ng_timer is 0. It reaches 0 on frame 4 in Iron Man's own move, and which side moves first swaps every frame (pl_list_set, game_timer0 & 1): a throw on frame 4 grabs only when Iron Man's side moved first, and the setup makes it so (measured).",
+     "With nothing out Iron Man isn't guarding, and can be thrown (catch_ck refuses only N_GUARD)."
+    ],
+    "ev": {
+     "k": "thrR",
+     "at": 4
+    },
+    "basis": "rule",
+    "uses": []
+   },
+   {
+    "a": "bait",
+    "d": "xg",
+    "tr": false,
+    "side": "N",
+    "short": "—",
+    "title": "Nothing happens",
+    "why": [
+     "Neither side does anything the other can punish."
+    ],
+    "ev": {
+     "k": "none"
+    },
+    "basis": "rule",
+    "uses": []
+   },
+   {
+    "a": "psy",
+    "d": "xg",
+    "tr": false,
+    "side": "M",
+    "short": "hit",
+    "title": "Holding toward the assist is no guard",
+    "why": [
+     "An assist's attack counts for proximity guard like the point's own."
+    ],
+    "ev": {
+     "k": "hitR",
+     "at": 3,
+     "how": "hi",
+     "by": "psy"
+    },
+    "basis": "rule",
+    "uses": [],
+    "kd": "slam"
+   },
+   {
+    "a": "dashpsy",
+    "d": "xg",
+    "tr": false,
+    "side": "N",
+    "short": "block",
+    "title": "Holding toward the blade guards it",
+    "why": [
+     "An assist's attack counts for proximity guard like the point's own.",
+     "A mid is blocked standing or crouching."
+    ],
+    "ev": {
+     "k": "blk",
+     "at": 3,
+     "from": 3,
+     "crouch": false,
+     "by": "psy",
+     "why": "Magneto is ahead, but nothing he has reaches Iron Man in time (measured with Magneto against Ryu)."
+    },
+    "basis": "inferred",
+    "uses": [
+     "the dash and jump over put the attacker behind on frame 1 (drawn, not measured)"
+    ],
+    "kd": "slam"
+   },
+   {
+    "a": "late",
+    "d": "xg",
+    "tr": false,
+    "side": "M",
+    "short": "hit",
+    "title": "Holding toward Magneto is no guard",
+    "why": [
+     "Iron Man only guards once an attack of Magneto's side is out (proximity guard, pl_guard_req_ck): holding back with nothing out is a walk."
+    ],
+    "ev": {
+     "k": "hitR",
+     "at": 6,
+     "how": "lo",
+     "by": "att"
+    },
+    "basis": "data",
+    "uses": [
+     "cr.LK reaches the standing Iron Man: true"
+    ]
+   },
+   {
+    "a": "thr1",
+    "d": "xg",
+    "tr": false,
+    "side": "M",
+    "short": "hit",
+    "title": "No throw yet: s.HP hits",
+    "why": [
+     "Iron Man can't be thrown during the get-up nor before nml_catch_ng_timer is 0. It reaches 0 on frame 4 in Iron Man's own move, and which side moves first swaps every frame (pl_list_set, game_timer0 & 1): a throw on frame 4 grabs only when Iron Man's side moved first, and the setup makes it so (measured).",
+     "No throw comes out before frame 4 (nor on frame 4 when Magneto's side moves first): the →+HP is Magneto's s.HP (pl_nml_atck_ck).",
+     "Iron Man only guards once an attack of Magneto's side is out (proximity guard, pl_guard_req_ck): holding back with nothing out is a walk."
+    ],
+    "ev": {
+     "k": "hitR",
+     "at": 6,
+     "how": "hi",
+     "by": "att"
+    },
+    "basis": "data",
+    "uses": [
+     "s.HP active on 6"
+    ]
+   },
+   {
+    "a": "meaty",
+    "d": "ub",
+    "tr": false,
+    "side": "M",
+    "short": "hit",
+    "title": "Guards standing: the low hits",
+    "why": [
+     "pl_stand_ret checks guard before jump: with an attack out, ↖ is a standing guard.",
+     "A low (guard type 4) is only blocked crouching (guard_ck)."
+    ],
+    "ev": {
+     "k": "hitR",
+     "at": 1,
+     "how": "lo",
+     "by": "att"
+    },
+    "basis": "data",
+    "uses": [
+     "Iron Man's pre-jump: 4 frames"
+    ]
+   },
+   {
+    "a": "shk",
+    "d": "ub",
+    "tr": false,
+    "side": "N",
+    "short": "block",
+    "title": "Guards standing: blocks the s.HK, Magneto -9, out of reach",
+    "why": [
+     "pl_stand_ret checks guard before jump: with an attack out, ↖ is a standing guard.",
+     "A mid is blocked standing or crouching."
+    ],
+    "ev": {
+     "k": "blk",
+     "at": 1,
+     "from": -5,
+     "crouch": false,
+     "by": "att",
+     "why": "Iron Man is ahead, but Magneto is about 217–255 units away: nothing of Iron Man's reaches him before he is free, and a walk-up throw comes long after (measured with Magneto against Ryu)."
+    },
+    "basis": "inferred",
+    "uses": [
+     "Iron Man's pre-jump: 4 frames",
+     "a punish reaches Magneto after the s.HK's pushback (not modelled; measured with Magneto's s.HK: out of reach)"
+    ]
+   },
+   {
+    "a": "slp",
+    "d": "ub",
+    "tr": false,
+    "side": "M",
+    "short": "blocked, then low",
+    "title": "Guards standing; Magneto goes low before the jump",
+    "why": [
+     "pl_stand_ret checks guard before jump: with an attack out, ↖ is a standing guard.",
+     "A mid is blocked standing or crouching.",
+     "Magneto is 2 frames ahead: his cr.LK, a low, is active on frame 21, inside Iron Man's guard stun."
+    ],
+    "ev": {
+     "k": "blk",
+     "at": 1,
+     "from": -1,
+     "crouch": false,
+     "by": "att",
+     "then": 21
+    },
+    "basis": "inferred",
+    "uses": [
+     "Iron Man's pre-jump: 4 frames",
+     "s.LP blocked: Magneto +2; cr.LK (low, start-up 2) reaches the standing guard",
+     "the low's frame from Magneto's (measured against Ryu): 19 + its start-up; Iron Man's jump leaves the ground about frame 23"
+    ]
+   },
+   {
+    "a": "tjf",
+    "d": "ub",
+    "tr": false,
+    "side": "M",
+    "short": "blocked, then low",
+    "title": "Blocked high; Magneto lands first and goes low",
+    "why": [
+     "pl_stand_ret checks guard before jump: with an attack out, ↖ is a standing guard.",
+     "An overhead (guard type 2) is only blocked standing (guard_ck).",
+     "Magneto is free while Iron Man still guards standing: his cr.LK, a low, hits on frame 15."
+    ],
+    "ev": {
+     "k": "blk",
+     "at": 1,
+     "from": 1,
+     "crouch": false,
+     "by": "att",
+     "then": 15
+    },
+    "basis": "inferred",
+    "uses": [
+     "Iron Man's pre-jump: 4 frames",
+     "cr.LK (low, start-up 2) reaches Iron Man's standing guard: true",
+     "Magneto is free first by Magneto's margin (the tri-jump's landing), measured only with Magneto against Ryu"
+    ]
+   },
+   {
+    "a": "tjx",
+    "d": "ub",
+    "tr": false,
+    "side": "M",
+    "short": "hit",
+    "title": "↖ points at the attacker now: no guard",
+    "why": [
+     "Up held as the get-up ends starts the jump on frame 1; its 4 pre-jump frames are on the ground but have the jump's hurt boxes."
+    ],
+    "ev": {
+     "k": "hitR",
+     "at": 1,
+     "how": "hi",
+     "by": "att"
+    },
+    "basis": "inferred",
+    "uses": [
+     "Iron Man's pre-jump: 4 frames",
+     "an air attack falling onto the jump start reaches its hurt box (engine.ts's rule for Ryu)"
+    ],
+    "kd": "slam"
+   },
+   {
+    "a": "thr4",
+    "d": "ub",
+    "tr": false,
+    "side": "N",
+    "short": "block",
+    "title": "Jumps clear of the throw; air-guards the normal",
+    "why": [
+     "Iron Man can't be thrown during the get-up nor before nml_catch_ng_timer is 0. It reaches 0 on frame 4 in Iron Man's own move, and which side moves first swaps every frame (pl_list_set, game_timer0 & 1): a throw on frame 4 grabs only when Iron Man's side moved first, and the setup makes it so (measured).",
+     "Iron Man leaves the ground on frame 5: a ground throw can't take an airborne fighter (catch_stance_ck), so →+HP comes out as Magneto's s.HP (pl_nml_atck_ck).",
+     "Holding up-back, Iron Man guards it in the air (measured with Ryu)."
+    ],
+    "ev": {
+     "k": "blk",
+     "at": 12,
+     "from": 4,
+     "crouch": false,
+     "by": "att",
+     "why": "Iron Man is ahead, but Magneto is about 217–255 units away: nothing of Iron Man's reaches him before he is free, and a walk-up throw comes long after (measured with Magneto against Ryu)."
+    },
+    "basis": "data",
+    "uses": [
+     "Iron Man's pre-jump: 4 frames",
+     "Iron Man is on the ground through frame 4",
+     "s.HP active on 9; its boxes first reach the rising jump on 12"
+    ]
+   },
+   {
+    "a": "bait",
+    "d": "ub",
+    "tr": false,
+    "side": "N",
+    "short": "—",
+    "title": "Iron Man jumps out; neutral",
+    "why": [
+     "Nothing is out, so the jump comes out."
+    ],
+    "ev": {
+     "k": "esc"
+    },
+    "basis": "data",
+    "uses": [
+     "Iron Man's pre-jump: 4 frames"
+    ]
+   },
+   {
+    "a": "psy",
+    "d": "ub",
+    "tr": false,
+    "side": "M",
+    "short": "blocked, then low",
+    "title": "Blocks the assist; Magneto dashes in low",
+    "why": [
+     "An assist's attack counts for proximity guard like the point's own.",
+     "pl_stand_ret checks guard before jump: with an attack out, ↖ is a standing guard.",
+     "Magneto is free while Iron Man still guards standing: his cr.LK, a low, hits on frame 28."
+    ],
+    "ev": {
+     "k": "blk",
+     "at": 3,
+     "from": 3,
+     "crouch": false,
+     "by": "psy",
+     "then": 28
+    },
+    "basis": "inferred",
+    "uses": [
+     "Iron Man's pre-jump: 4 frames",
+     "cr.LK (low, start-up 2) reaches Iron Man's standing guard: true",
+     "Magneto is free first by Magneto's margin (a forward dash under the Psy-Blade), measured only with Magneto against Ryu"
+    ],
+    "kd": "slam"
+   },
+   {
+    "a": "dashpsy",
+    "d": "ub",
+    "tr": false,
+    "side": "M",
+    "short": "hit",
+    "title": "↖ points at the attacker now: the blade hits the jump",
+    "why": [
+     "Iron Man turns to face Magneto as the get-up ends, and the stick is read from the new facing (pl_guard_req_ck takes back from the opposing point, wherever it is): a held ↗ is now up-back and a held ↘ is now ↙ (measured with Ryu).",
+     "Up held as the get-up ends starts the jump on frame 1; its 4 pre-jump frames are on the ground but have the jump's hurt boxes.",
+     "An assist's attack counts for proximity guard like the point's own."
+    ],
+    "ev": {
+     "k": "hitR",
+     "at": 3,
+     "how": "hi",
+     "by": "psy"
+    },
+    "basis": "data",
+    "uses": [
+     "Iron Man's pre-jump: 4 frames",
+     "the Psy-Blade reaches the height of the jump's box: true"
+    ],
+    "kd": "slam"
+   },
+   {
+    "a": "late",
+    "d": "ub",
+    "tr": false,
+    "side": "N",
+    "short": "escapes",
+    "title": "The cr.LK passes under the jump",
+    "why": [
+     "Up held as the get-up ends starts the jump on frame 1; its 4 pre-jump frames are on the ground but have the jump's hurt boxes.",
+     "By frame 6 the jump has risen 22 dots, clear of the cr.LK's hit box.",
+     "Magneto has recovered by frame 19 and Iron Man only lands on about 52: escaping gains nothing."
+    ],
+    "ev": {
+     "k": "esc"
+    },
+    "basis": "data",
+    "uses": [
+     "Iron Man's pre-jump: 4 frames",
+     "cr.LK active on 6, 2 frames into the jump (22 dots up, 80 dots apart): it reaches the jump: false",
+     "Magneto free on 19; Iron Man lands on 52, his s.LP active on 57"
+    ]
+   },
+   {
+    "a": "thr1",
+    "d": "ub",
+    "tr": false,
+    "side": "N",
+    "short": "block",
+    "title": "Guards standing before the jump leaves",
+    "why": [
+     "No throw comes out before frame 4 (nor on frame 4 when Magneto's side moves first): the →+HP is Magneto's s.HP (pl_nml_atck_ck).",
+     "pl_stand_ret checks guard before jump: with an attack out, ↖ is a standing guard.",
+     "Iron Man's standing guard lasts only its first picture with ↖ held: then, with nothing blocked, act_guard_hold starts the jump (pl_jump_ck) as an air guard."
+    ],
+    "ev": {
+     "k": "blk",
+     "at": 6,
+     "from": 2,
+     "crouch": false,
+     "by": "att",
+     "why": "Iron Man is ahead, but Magneto is about 217–255 units away: nothing of Iron Man's reaches him before he is free, and a walk-up throw comes long after (measured with Magneto against Ryu)."
+    },
+    "basis": "data",
+    "uses": [
+     "Iron Man's pre-jump: 4 frames",
+     "Iron Man guards on 1 to 4, jumps from 5 and is on the ground through 8; s.HP active on 6, reaches the standing guard: true"
+    ]
+   },
+   {
+    "a": "meaty",
+    "d": "nj",
+    "tr": false,
+    "side": "N",
+    "short": "escapes",
+    "title": "The cr.LK passes under the jump",
+    "why": [
+     "Up held as the get-up ends starts the jump on frame 1; its 4 pre-jump frames are on the ground but have the jump's hurt boxes.",
+     "The jump's hurt box doesn't come down to the cr.LK's hit box.",
+     "Magneto has recovered by frame 14 and Iron Man only lands on about 52: escaping gains nothing."
+    ],
+    "ev": {
+     "k": "esc"
+    },
+    "basis": "data",
+    "uses": [
+     "Iron Man's pre-jump: 4 frames",
+     "cr.LK reaches Iron Man's jump-start hurt box: false",
+     "Magneto free on 14; Iron Man lands on 52, his s.LP active on 57"
+    ]
+   },
+   {
+    "a": "shk",
+    "d": "nj",
+    "tr": false,
+    "side": "M",
+    "short": "hit",
+    "title": "The s.HK catches the jump start",
+    "why": [
+     "Up held as the get-up ends starts the jump on frame 1; its 4 pre-jump frames are on the ground but have the jump's hurt boxes.",
+     "Its hit box overlaps the jump's hurt box."
+    ],
+    "ev": {
+     "k": "hitR",
+     "at": 1,
+     "how": "hi",
+     "by": "att"
+    },
+    "basis": "data",
+    "uses": [
+     "Iron Man's pre-jump: 4 frames",
+     "s.HK reaches Iron Man's jump-start hurt box: true"
+    ]
+   },
+   {
+    "a": "slp",
+    "d": "nj",
+    "tr": false,
+    "side": "M",
+    "short": "hit",
+    "title": "The s.LP catches the jump start",
+    "why": [
+     "Up held as the get-up ends starts the jump on frame 1; its 4 pre-jump frames are on the ground but have the jump's hurt boxes.",
+     "Its hit box overlaps the jump's hurt box."
+    ],
+    "ev": {
+     "k": "hitR",
+     "at": 1,
+     "how": "hi",
+     "by": "att"
+    },
+    "basis": "data",
+    "uses": [
+     "Iron Man's pre-jump: 4 frames",
+     "s.LP reaches Iron Man's jump-start hurt box: true"
+    ]
+   },
+   {
+    "a": "tjf",
+    "d": "nj",
+    "tr": false,
+    "side": "M",
+    "short": "hit",
+    "title": "The air attack hits the jump start",
+    "why": [
+     "Up held as the get-up ends starts the jump on frame 1; its 4 pre-jump frames are on the ground but have the jump's hurt boxes."
+    ],
+    "ev": {
+     "k": "hitR",
+     "at": 1,
+     "how": "hi",
+     "by": "att"
+    },
+    "basis": "inferred",
+    "uses": [
+     "Iron Man's pre-jump: 4 frames",
+     "an air attack falling onto the jump start reaches its hurt box (engine.ts's rule for Ryu)"
+    ]
+   },
+   {
+    "a": "tjx",
+    "d": "nj",
+    "tr": false,
+    "side": "N",
+    "short": "whiffs",
+    "title": "The j.HK misses the pre-jump",
+    "why": [
+     "Timed to meet Iron Man's crouching guard on frame 1, Magneto's cross-up touches nothing of the pre-jump (measured)."
+    ],
+    "ev": {
+     "k": "none"
+    },
+    "basis": "inferred",
+    "uses": [
+     "Iron Man's pre-jump: 4 frames",
+     "an air attack falling onto the jump start reaches its hurt box (engine.ts's rule for Ryu)",
+     "Magneto's cross-up against Iron Man's the pre-jump: no contact (measured)"
+    ],
+    "kd": "slam"
+   },
+   {
+    "a": "thr4",
+    "d": "nj",
+    "tr": false,
+    "side": "M",
+    "short": "hit",
+    "title": "Jumps clear of the throw; the s.HP catches the jump",
+    "why": [
+     "Iron Man can't be thrown during the get-up nor before nml_catch_ng_timer is 0. It reaches 0 on frame 4 in Iron Man's own move, and which side moves first swaps every frame (pl_list_set, game_timer0 & 1): a throw on frame 4 grabs only when Iron Man's side moved first, and the setup makes it so (measured).",
+     "Iron Man leaves the ground on frame 5: a ground throw can't take an airborne fighter (catch_stance_ck), so →+HP comes out as Magneto's s.HP (pl_nml_atck_ck)."
+    ],
+    "ev": {
+     "k": "hitR",
+     "at": 12,
+     "how": "air",
+     "by": "att"
+    },
+    "basis": "data",
+    "uses": [
+     "Iron Man's pre-jump: 4 frames",
+     "Iron Man is on the ground through frame 4",
+     "s.HP active on 9; its boxes first reach the rising jump on 12"
+    ]
+   },
+   {
+    "a": "bait",
+    "d": "nj",
+    "tr": false,
+    "side": "N",
+    "short": "—",
+    "title": "Iron Man jumps out; neutral",
+    "why": [
+     "Nothing is out, so the jump comes out."
+    ],
+    "ev": {
+     "k": "esc"
+    },
+    "basis": "data",
+    "uses": [
+     "Iron Man's pre-jump: 4 frames"
+    ]
+   },
+   {
+    "a": "psy",
+    "d": "nj",
+    "tr": false,
+    "side": "M",
+    "short": "hit",
+    "title": "The blade hits the jump start",
+    "why": [
+     "Up held as the get-up ends starts the jump on frame 1; its 4 pre-jump frames are on the ground but have the jump's hurt boxes.",
+     "An assist's attack counts for proximity guard like the point's own."
+    ],
+    "ev": {
+     "k": "hitR",
+     "at": 3,
+     "how": "hi",
+     "by": "psy"
+    },
+    "basis": "data",
+    "uses": [
+     "Iron Man's pre-jump: 4 frames",
+     "the Psy-Blade reaches the height of the jump's box: true"
+    ],
+    "kd": "slam"
+   },
+   {
+    "a": "dashpsy",
+    "d": "nj",
+    "tr": false,
+    "side": "M",
+    "short": "hit",
+    "title": "The blade hits the jump start",
+    "why": [
+     "Up held as the get-up ends starts the jump on frame 1; its 4 pre-jump frames are on the ground but have the jump's hurt boxes.",
+     "An assist's attack counts for proximity guard like the point's own."
+    ],
+    "ev": {
+     "k": "hitR",
+     "at": 3,
+     "how": "hi",
+     "by": "psy"
+    },
+    "basis": "data",
+    "uses": [
+     "Iron Man's pre-jump: 4 frames",
+     "the Psy-Blade reaches the height of the jump's box: true"
+    ],
+    "kd": "slam"
+   },
+   {
+    "a": "late",
+    "d": "nj",
+    "tr": false,
+    "side": "N",
+    "short": "escapes",
+    "title": "The cr.LK passes under the jump",
+    "why": [
+     "Up held as the get-up ends starts the jump on frame 1; its 4 pre-jump frames are on the ground but have the jump's hurt boxes.",
+     "By frame 6 the jump has risen 22 dots, clear of the cr.LK's hit box.",
+     "Magneto has recovered by frame 19 and Iron Man only lands on about 52: escaping gains nothing."
+    ],
+    "ev": {
+     "k": "esc"
+    },
+    "basis": "data",
+    "uses": [
+     "Iron Man's pre-jump: 4 frames",
+     "cr.LK active on 6, 2 frames into the jump (22 dots up, 74 dots apart): it reaches the jump: false",
+     "Magneto free on 19; Iron Man lands on 52, his s.LP active on 57"
+    ]
+   },
+   {
+    "a": "thr1",
+    "d": "nj",
+    "tr": false,
+    "side": "M",
+    "short": "hit",
+    "title": "s.HP catches the jump",
+    "why": [
+     "Iron Man can't be thrown during the get-up nor before nml_catch_ng_timer is 0. It reaches 0 on frame 4 in Iron Man's own move, and which side moves first swaps every frame (pl_list_set, game_timer0 & 1): a throw on frame 4 grabs only when Iron Man's side moved first, and the setup makes it so (measured).",
+     "No throw comes out before frame 4 (nor on frame 4 when Magneto's side moves first): the →+HP is Magneto's s.HP (pl_nml_atck_ck)."
+    ],
+    "ev": {
+     "k": "hitR",
+     "at": 6,
+     "how": "air",
+     "by": "att"
+    },
+    "basis": "data",
+    "uses": [
+     "Iron Man's pre-jump: 4 frames",
+     "s.HP's boxes first reach the rising jump on 6"
+    ]
+   },
+   {
+    "a": "meaty",
+    "d": "fj",
+    "tr": false,
+    "side": "N",
+    "short": "escapes",
+    "title": "The cr.LK passes under the jump",
+    "why": [
+     "Up held as the get-up ends starts the jump on frame 1; its 4 pre-jump frames are on the ground but have the jump's hurt boxes.",
+     "The jump's hurt box doesn't come down to the cr.LK's hit box.",
+     "Magneto has recovered by frame 14 and Iron Man only lands on about 52: escaping gains nothing."
+    ],
+    "ev": {
+     "k": "esc"
+    },
+    "basis": "data",
+    "uses": [
+     "Iron Man's pre-jump: 4 frames",
+     "cr.LK reaches Iron Man's jump-start hurt box: false",
+     "Magneto free on 14; Iron Man lands on 52, his s.LP active on 57"
+    ]
+   },
+   {
+    "a": "shk",
+    "d": "fj",
+    "tr": false,
+    "side": "M",
+    "short": "hit",
+    "title": "The s.HK catches the jump start",
+    "why": [
+     "Up held as the get-up ends starts the jump on frame 1; its 4 pre-jump frames are on the ground but have the jump's hurt boxes.",
+     "Its hit box overlaps the jump's hurt box."
+    ],
+    "ev": {
+     "k": "hitR",
+     "at": 1,
+     "how": "hi",
+     "by": "att"
+    },
+    "basis": "data",
+    "uses": [
+     "Iron Man's pre-jump: 4 frames",
+     "s.HK reaches Iron Man's jump-start hurt box: true"
+    ]
+   },
+   {
+    "a": "slp",
+    "d": "fj",
+    "tr": false,
+    "side": "M",
+    "short": "hit",
+    "title": "The s.LP catches the jump start",
+    "why": [
+     "Up held as the get-up ends starts the jump on frame 1; its 4 pre-jump frames are on the ground but have the jump's hurt boxes.",
+     "Its hit box overlaps the jump's hurt box."
+    ],
+    "ev": {
+     "k": "hitR",
+     "at": 1,
+     "how": "hi",
+     "by": "att"
+    },
+    "basis": "data",
+    "uses": [
+     "Iron Man's pre-jump: 4 frames",
+     "s.LP reaches Iron Man's jump-start hurt box: true"
+    ]
+   },
+   {
+    "a": "tjf",
+    "d": "fj",
+    "tr": false,
+    "side": "M",
+    "short": "hit",
+    "title": "The air attack hits the jump start",
+    "why": [
+     "Up held as the get-up ends starts the jump on frame 1; its 4 pre-jump frames are on the ground but have the jump's hurt boxes."
+    ],
+    "ev": {
+     "k": "hitR",
+     "at": 1,
+     "how": "hi",
+     "by": "att"
+    },
+    "basis": "inferred",
+    "uses": [
+     "Iron Man's pre-jump: 4 frames",
+     "an air attack falling onto the jump start reaches its hurt box (engine.ts's rule for Ryu)"
+    ]
+   },
+   {
+    "a": "tjx",
+    "d": "fj",
+    "tr": false,
+    "side": "M",
+    "short": "blocked, then low",
+    "title": "Blocked the cross-up; Magneto goes low",
+    "why": [
+     "Iron Man turns to face Magneto as the get-up ends, and the stick is read from the new facing (pl_guard_req_ck takes back from the opposing point, wherever it is): a held ↗ is now up-back and a held ↘ is now ↙ (measured with Ryu).",
+     "pl_stand_ret checks guard before jump: with an attack out, ↖ is a standing guard.",
+     "Magneto is free while Iron Man still guards standing: his cr.LK, a low, hits on frame 19."
+    ],
+    "ev": {
+     "k": "blk",
+     "at": 1,
+     "from": 1,
+     "crouch": false,
+     "by": "att",
+     "then": 19
+    },
+    "basis": "inferred",
+    "uses": [
+     "Iron Man's pre-jump: 4 frames",
+     "cr.LK (low, start-up 2) reaches Iron Man's standing guard: true",
+     "Magneto is free first by Magneto's margin (the tri-jump's landing), measured only with Magneto against Ryu"
+    ],
+    "kd": "slam"
+   },
+   {
+    "a": "thr4",
+    "d": "fj",
+    "tr": false,
+    "side": "M",
+    "short": "hit",
+    "title": "Jumps clear of the throw; the s.HP catches the jump",
+    "why": [
+     "Iron Man can't be thrown during the get-up nor before nml_catch_ng_timer is 0. It reaches 0 on frame 4 in Iron Man's own move, and which side moves first swaps every frame (pl_list_set, game_timer0 & 1): a throw on frame 4 grabs only when Iron Man's side moved first, and the setup makes it so (measured).",
+     "Iron Man leaves the ground on frame 5: a ground throw can't take an airborne fighter (catch_stance_ck), so →+HP comes out as Magneto's s.HP (pl_nml_atck_ck)."
+    ],
+    "ev": {
+     "k": "hitR",
+     "at": 12,
+     "how": "air",
+     "by": "att"
+    },
+    "basis": "data",
+    "uses": [
+     "Iron Man's pre-jump: 4 frames",
+     "Iron Man is on the ground through frame 4",
+     "s.HP active on 9; its boxes first reach the rising jump on 12"
+    ]
+   },
+   {
+    "a": "bait",
+    "d": "fj",
+    "tr": false,
+    "side": "N",
+    "short": "—",
+    "title": "Iron Man jumps in on Magneto",
+    "why": [
+     "Nothing is out, so the jump comes out."
+    ],
+    "ev": {
+     "k": "esc"
+    },
+    "basis": "data",
+    "uses": [
+     "Iron Man's pre-jump: 4 frames"
+    ]
+   },
+   {
+    "a": "psy",
+    "d": "fj",
+    "tr": false,
+    "side": "M",
+    "short": "hit",
+    "title": "The blade hits the jump start",
+    "why": [
+     "Up held as the get-up ends starts the jump on frame 1; its 4 pre-jump frames are on the ground but have the jump's hurt boxes.",
+     "An assist's attack counts for proximity guard like the point's own."
+    ],
+    "ev": {
+     "k": "hitR",
+     "at": 3,
+     "how": "hi",
+     "by": "psy"
+    },
+    "basis": "data",
+    "uses": [
+     "Iron Man's pre-jump: 4 frames",
+     "the Psy-Blade reaches the height of the jump's box: true"
+    ],
+    "kd": "slam"
+   },
+   {
+    "a": "dashpsy",
+    "d": "fj",
+    "tr": false,
+    "side": "N",
+    "short": "block",
+    "title": "↗ is up-back now: guards the blade standing",
+    "why": [
+     "Iron Man turns to face Magneto as the get-up ends, and the stick is read from the new facing (pl_guard_req_ck takes back from the opposing point, wherever it is): a held ↗ is now up-back and a held ↘ is now ↙ (measured with Ryu).",
+     "pl_stand_ret checks guard before jump: with an attack out, ↖ is a standing guard.",
+     "An assist's attack counts for proximity guard like the point's own."
+    ],
+    "ev": {
+     "k": "blk",
+     "at": 3,
+     "from": 3,
+     "crouch": false,
+     "by": "psy",
+     "why": "Magneto is ahead, but nothing he has reaches Iron Man in time (measured with Magneto against Ryu)."
+    },
+    "basis": "inferred",
+    "uses": [
+     "Iron Man's pre-jump: 4 frames",
+     "the dash and jump over put the attacker behind on frame 1"
+    ],
+    "kd": "slam"
+   },
+   {
+    "a": "late",
+    "d": "fj",
+    "tr": false,
+    "side": "N",
+    "short": "escapes",
+    "title": "The cr.LK passes under the jump",
+    "why": [
+     "Up held as the get-up ends starts the jump on frame 1; its 4 pre-jump frames are on the ground but have the jump's hurt boxes.",
+     "By frame 6 the jump has risen 22 dots, clear of the cr.LK's hit box.",
+     "Magneto has recovered by frame 19 and Iron Man only lands on about 52: escaping gains nothing."
+    ],
+    "ev": {
+     "k": "esc"
+    },
+    "basis": "data",
+    "uses": [
+     "Iron Man's pre-jump: 4 frames",
+     "cr.LK active on 6, 2 frames into the jump (22 dots up, 68 dots apart): it reaches the jump: false",
+     "Magneto free on 19; Iron Man lands on 52, his s.LP active on 57"
+    ]
+   },
+   {
+    "a": "thr1",
+    "d": "fj",
+    "tr": false,
+    "side": "M",
+    "short": "hit",
+    "title": "s.HP catches the jump",
+    "why": [
+     "Iron Man can't be thrown during the get-up nor before nml_catch_ng_timer is 0. It reaches 0 on frame 4 in Iron Man's own move, and which side moves first swaps every frame (pl_list_set, game_timer0 & 1): a throw on frame 4 grabs only when Iron Man's side moved first, and the setup makes it so (measured).",
+     "No throw comes out before frame 4 (nor on frame 4 when Magneto's side moves first): the →+HP is Magneto's s.HP (pl_nml_atck_ck)."
+    ],
+    "ev": {
+     "k": "hitR",
+     "at": 6,
+     "how": "air",
+     "by": "att"
+    },
+    "basis": "data",
+    "uses": [
+     "Iron Man's pre-jump: 4 frames",
+     "s.HP's boxes first reach the rising jump on 6"
+    ]
+   },
+   {
+    "a": "meaty",
+    "d": "tech",
+    "tr": false,
+    "side": "M",
+    "short": "hit",
+    "title": "Holding → is no guard",
+    "why": [
+     "Iron Man only guards once an attack of Magneto's side is out (proximity guard, pl_guard_req_ck): holding back with nothing out is a walk."
+    ],
+    "ev": {
+     "k": "hitR",
+     "at": 1,
+     "how": "lo",
+     "by": "att"
+    },
+    "basis": "rule",
+    "uses": []
+   },
+   {
+    "a": "shk",
+    "d": "tech",
+    "tr": false,
+    "side": "M",
+    "short": "hit",
+    "title": "Holding → is no guard",
+    "why": [
+     "Iron Man only guards once an attack of Magneto's side is out (proximity guard, pl_guard_req_ck): holding back with nothing out is a walk."
+    ],
+    "ev": {
+     "k": "hitR",
+     "at": 1,
+     "how": "hi",
+     "by": "att"
+    },
+    "basis": "rule",
+    "uses": []
+   },
+   {
+    "a": "slp",
+    "d": "tech",
+    "tr": false,
+    "side": "M",
+    "short": "hit",
+    "title": "Holding → is no guard",
+    "why": [
+     "Iron Man only guards once an attack of Magneto's side is out (proximity guard, pl_guard_req_ck): holding back with nothing out is a walk."
+    ],
+    "ev": {
+     "k": "hitR",
+     "at": 1,
+     "how": "hi",
+     "by": "att"
+    },
+    "basis": "rule",
+    "uses": []
+   },
+   {
+    "a": "tjf",
+    "d": "tech",
+    "tr": false,
+    "side": "M",
+    "short": "hit",
+    "title": "Holding → is no guard",
+    "why": [
+     "Iron Man only guards once an attack of Magneto's side is out (proximity guard, pl_guard_req_ck): holding back with nothing out is a walk."
+    ],
+    "ev": {
+     "k": "hitR",
+     "at": 1,
+     "how": "hi",
+     "by": "att"
+    },
+    "basis": "rule",
+    "uses": []
+   },
+   {
+    "a": "tjx",
+    "d": "tech",
+    "tr": false,
+    "side": "M",
+    "short": "blocked, then low",
+    "title": "Blocked the cross-up; Magneto goes low",
+    "why": [
+     "Magneto lands behind Iron Man: back is now the other way.",
+     "Magneto is free while Iron Man still guards standing: his cr.LK, a low, hits on frame 19."
+    ],
+    "ev": {
+     "k": "blk",
+     "at": 1,
+     "from": 1,
+     "crouch": false,
+     "by": "att",
+     "then": 19
+    },
+    "basis": "inferred",
+    "uses": [
+     "cr.LK (low, start-up 2) reaches Iron Man's standing guard: true",
+     "Magneto is free first by Magneto's margin (the tri-jump's landing), measured only with Magneto against Ryu"
+    ],
+    "kd": "slam"
+   },
+   {
+    "a": "thr4",
+    "d": "tech",
+    "tr": false,
+    "side": "N",
+    "short": "tech",
+    "title": "Throw broken: both knocked apart",
+    "why": [
+     "Iron Man can't be thrown during the get-up nor before nml_catch_ng_timer is 0. It reaches 0 on frame 4 in Iron Man's own move, and which side moves first swaps every frame (pl_list_set, game_timer0 & 1): a throw on frame 4 grabs only when Iron Man's side moved first, and the setup makes it so (measured).",
+     "After the 10-frame freeze, ← or → with HP or HK breaks the throw for 4 frames (pl_catch_escape).",
+     "Grabbed on frame 4, knocked apart on 27 (measured with Ryu)."
+    ],
+    "ev": {
+     "k": "tech",
+     "at": 27,
+     "grab": 4
+    },
+    "basis": "rule",
+    "uses": []
+   },
+   {
+    "a": "bait",
+    "d": "tech",
+    "tr": false,
+    "side": "N",
+    "short": "block",
+    "title": "s.HP blocked: Iron Man +7",
+    "why": [],
+    "ev": {
+     "k": "none"
+    },
+    "basis": "data",
+    "uses": [
+     "Iron Man's throw reaches 73 dots; the baiting Magneto is about 85.5 dots away on frame 5 (walk_spd_tbl, from the Magneto vs Ryu measurement)",
+     "s.HP on block: +7"
+    ]
+   },
+   {
+    "a": "psy",
+    "d": "tech",
+    "tr": false,
+    "side": "M",
+    "short": "hit",
+    "title": "Holding → is no guard",
+    "why": [
+     "An assist's attack counts for proximity guard like the point's own."
+    ],
+    "ev": {
+     "k": "hitR",
+     "at": 3,
+     "how": "hi",
+     "by": "psy"
+    },
+    "basis": "rule",
+    "uses": [],
+    "kd": "slam"
+   },
+   {
+    "a": "dashpsy",
+    "d": "tech",
+    "tr": false,
+    "side": "N",
+    "short": "block",
+    "title": "→ happens to guard the cross-up",
+    "why": [
+     "An assist's attack counts for proximity guard like the point's own."
+    ],
+    "ev": {
+     "k": "blk",
+     "at": 3,
+     "from": 3,
+     "crouch": false,
+     "by": "psy",
+     "why": "Magneto is ahead, but nothing he has reaches Iron Man in time (measured with Magneto against Ryu)."
+    },
+    "basis": "inferred",
+    "uses": [
+     "the dash and jump over put the attacker behind on frame 1"
+    ],
+    "kd": "slam"
+   },
+   {
+    "a": "late",
+    "d": "tech",
+    "tr": false,
+    "side": "R",
+    "short": "throws",
+    "title": "Magneto stands inside Iron Man's throw reach: thrown on frame 5",
+    "why": [
+     "Throws are settled before the frame's hit check (play_move), so a throw beats an attack that becomes active that frame.",
+     "Magneto is at 74, inside Iron Man's throw reach (92), in the middle of his cr.LK on frame 5: a fighter in an attack can be thrown."
+    ],
+    "ev": {
+     "k": "thrM",
+     "at": 5
+    },
+    "basis": "data",
+    "uses": [
+     "Magneto at 74 for the low; Iron Man's throw reaches 80 then, 92 with his 4 frames' walk in"
+    ]
+   },
+   {
+    "a": "thr1",
+    "d": "tech",
+    "tr": false,
+    "side": "R",
+    "short": "throws",
+    "title": "Iron Man's throw beats the s.HP",
+    "why": [
+     "No throw comes out before frame 4 (nor on frame 4 when Magneto's side moves first): the →+HP is Magneto's s.HP (pl_nml_atck_ck).",
+     "Throws are settled before the frame's hit check (play_move), so a throw beats an attack that becomes active that frame."
+    ],
+    "ev": {
+     "k": "thrM",
+     "at": 5
+    },
+    "basis": "data",
+    "uses": [
+     "Magneto stands at 62 (the bodies touch); Iron Man's reaches 73 on frame 5, 85 with his 4 frames' walk in; s.HP active on 6",
+     "Iron Man's throw box meets Magneto's catch boxes from -29 to 85"
+    ]
+   },
+   {
+    "a": "meaty",
+    "d": "pb",
+    "tr": false,
+    "side": "N",
+    "short": "push",
+    "title": "Blocks, then push-blocks Magneto away",
+    "why": [
+     "In guard, LP+HP within 20 frames of a blocked hit is a push block (dash_cancel_ck, act_guard_back).",
+     "The push alone is even: nothing of Iron Man's lands on Magneto after it (measured with Magneto against Ryu)."
+    ],
+    "ev": {
+     "k": "blk",
+     "at": 1,
+     "from": 1,
+     "crouch": true,
+     "by": "att",
+     "pb": true,
+     "why": "Magneto is ahead, but nothing he has reaches Iron Man in time (measured with Magneto against Ryu)."
+    },
+    "basis": "data",
+    "uses": [
+     "cr.LK reaches the crouching guard: true"
+    ]
+   },
+   {
+    "a": "shk",
+    "d": "pb",
+    "tr": false,
+    "side": "N",
+    "short": "push",
+    "title": "Blocks, then push-blocks Magneto away",
+    "why": [
+     "In guard, LP+HP within 20 frames of a blocked hit is a push block (dash_cancel_ck, act_guard_back).",
+     "The push alone is even: nothing of Iron Man's lands on Magneto after it (measured with Magneto against Ryu)."
+    ],
+    "ev": {
+     "k": "blk",
+     "at": 1,
+     "from": 1,
+     "crouch": true,
+     "by": "att",
+     "pb": true,
+     "why": "Iron Man is ahead, but Magneto is about 217–255 units away: nothing of Iron Man's reaches him before he is free, and a walk-up throw comes long after (measured with Magneto against Ryu)."
+    },
+    "basis": "data",
+    "uses": [
+     "s.HK reaches the crouching guard: true"
+    ]
+   },
+   {
+    "a": "slp",
+    "d": "pb",
+    "tr": false,
+    "side": "N",
+    "short": "block",
+    "title": "The s.LP passes over; Magneto is free on 13 and blocks the cr.HP",
+    "why": [
+     "Nothing was blocked, so LP+HP isn't a push block: in a crouch the game checks normals before the dash (act_crouching), so it is Iron Man's cr.HP, pressed on frame 3 (frame 1's press is lost in the get-up; measured with Ryu) and active on 22."
+    ],
+    "ev": {
+     "k": "none"
+    },
+    "basis": "data",
+    "uses": [
+     "s.LP reaches the crouching guard: false",
+     "cr.HP active on 22; the s.LP on 1, reaching the crouch: false",
+     "the s.LP first reaches the cr.HP's hurt boxes on frame none of 3-22",
+     "the s.LP reaches the cr.HP's first picture on frame 3: false",
+     "Magneto free after the s.LP on 13"
+    ]
+   },
+   {
+    "a": "tjf",
+    "d": "pb",
+    "tr": false,
+    "side": "M",
+    "short": "hit",
+    "title": "The overhead hits the crouch",
+    "why": [
+     "An overhead (guard type 2) is only blocked standing (guard_ck)."
+    ],
+    "ev": {
+     "k": "hitR",
+     "at": 1,
+     "how": "cr",
+     "by": "att"
+    },
+    "basis": "data",
+    "uses": [
+     "Iron Man's crouching guard is 68 dots high; the j.↓+LK's bottom is 44.9 on frame 1",
+     "j.↓+LK guard: overhead"
+    ]
+   },
+   {
+    "a": "tjx",
+    "d": "pb",
+    "tr": false,
+    "side": "M",
+    "short": "hit",
+    "title": "The cross-up: ↙ points at the attacker",
+    "why": [
+     "An overhead (guard type 2) is only blocked standing (guard_ck)."
+    ],
+    "ev": {
+     "k": "hitR",
+     "at": 1,
+     "how": "cr",
+     "by": "att"
+    },
+    "basis": "data",
+    "uses": [
+     "j.HK guard: overhead"
+    ],
+    "kd": "slam"
+   },
+   {
+    "a": "thr4",
+    "d": "pb",
+    "tr": false,
+    "side": "N",
+    "short": "tech",
+    "title": "Thrown, but the mash breaks it",
+    "why": [
+     "Nothing was blocked, so LP+HP isn't a push block: in a crouch the game checks normals before the dash (act_crouching), so it is Iron Man's cr.HP, pressed on frame 3 (frame 1's press is lost in the get-up; measured with Ryu) and active on 22.",
+     "Iron Man can't be thrown during the get-up nor before nml_catch_ng_timer is 0. It reaches 0 on frame 4 in Iron Man's own move, and which side moves first swaps every frame (pl_list_set, game_timer0 & 1): a throw on frame 4 grabs only when Iron Man's side moved first, and the setup makes it so (measured).",
+     "A fighter starting an attack can be thrown, but ↙ holds back, so an HP pressed in the 4 frames after the throw's freeze breaks it (pl_catch_escape: ← or → with HP or HK). Grabbed on 4, apart on 27 (measured with Ryu)."
+    ],
+    "ev": {
+     "k": "tech",
+     "at": 27,
+     "grab": 4
+    },
+    "basis": "data",
+    "uses": [
+     "cr.HP active on 22",
+     "the throw-reach box meets Iron Man's crouching catch boxes from 62: true"
+    ]
+   },
+   {
+    "a": "bait",
+    "d": "pb",
+    "tr": false,
+    "side": "N",
+    "short": "block",
+    "title": "Magneto blocks the cr.HP, pushed out of reach",
+    "why": [
+     "Nothing was blocked, so LP+HP isn't a push block: in a crouch the game checks normals before the dash (act_crouching), so it is Iron Man's cr.HP, pressed on frame 3 (frame 1's press is lost in the get-up; measured with Ryu) and active on 22.",
+     "Blocked it leaves Iron Man -21, but the block pushes Magneto away and nothing of his reaches before Iron Man recovers."
+    ],
+    "ev": {
+     "k": "none",
+     "why": "Magneto is ahead, but the push leaves him about 285 units away: nothing of his reaches (measured with Magneto against Ryu)."
+    },
+    "basis": "inferred",
+    "uses": [
+     "cr.HP on block: -21",
+     "Magneto's punish doesn't reach after the cr.HP's pushback (measured with Ryu's cr.HP: about 285 units)"
+    ]
+   },
+   {
+    "a": "psy",
+    "d": "pb",
+    "tr": false,
+    "side": "M",
+    "short": "hit",
+    "title": "The blade comes after the press: it hits the cr.HP's start-up",
+    "why": [
+     "An assist's attack counts for proximity guard like the point's own.",
+     "Nothing is blocked by frame 3, so LP+HP is Iron Man's cr.HP (an attack's start-up is no guard), and the blade is active on 3 after Magneto's slam (measured)."
+    ],
+    "ev": {
+     "k": "hitR",
+     "at": 3,
+     "how": "cr",
+     "by": "psy"
+    },
+    "basis": "data",
+    "uses": [
+     "the Psy-Blade reaches the crouching guard's height: true",
+     "the blade is active on 3, the press on 3"
+    ],
+    "kd": "slam"
+   },
+   {
+    "a": "dashpsy",
+    "d": "pb",
+    "tr": false,
+    "side": "M",
+    "short": "hit",
+    "title": "The cross-up: ↙ points at the attacker",
+    "why": [
+     "Iron Man turns to face Magneto as the get-up ends, and the stick is read from the new facing (pl_guard_req_ck takes back from the opposing point, wherever it is): a held ↗ is now up-back and a held ↘ is now ↙ (measured with Ryu).",
+     "An assist's attack counts for proximity guard like the point's own."
+    ],
+    "ev": {
+     "k": "hitR",
+     "at": 3,
+     "how": "cr",
+     "by": "psy"
+    },
+    "basis": "inferred",
+    "uses": [
+     "the dash and jump over put the attacker behind on frame 1"
+    ],
+    "kd": "slam"
+   },
+   {
+    "a": "late",
+    "d": "pb",
+    "tr": false,
+    "side": "M",
+    "short": "hit",
+    "title": "The cr.LK hits the cr.HP's start-up",
+    "why": [
+     "Nothing was blocked, so LP+HP isn't a push block: in a crouch the game checks normals before the dash (act_crouching), so it is Iron Man's cr.HP, pressed on frame 3 (frame 1's press is lost in the get-up; measured with Ryu) and active on 22.",
+     "An attack's start-up is no guard."
+    ],
+    "ev": {
+     "k": "hitR",
+     "at": 6,
+     "how": "cr",
+     "by": "att"
+    },
+    "basis": "data",
+    "uses": [
+     "cr.HP active on 22; the cr.LK on 6, reaching the crouch: true",
+     "the cr.LK first reaches the cr.HP's hurt boxes on frame 6 of 6-22"
+    ]
+   },
+   {
+    "a": "thr1",
+    "d": "pb",
+    "tr": false,
+    "side": "M",
+    "short": "hit",
+    "title": "The s.HP hits the cr.HP's start-up",
+    "why": [
+     "Nothing was blocked, so LP+HP isn't a push block: in a crouch the game checks normals before the dash (act_crouching), so it is Iron Man's cr.HP, pressed on frame 3 (frame 1's press is lost in the get-up; measured with Ryu) and active on 22.",
+     "An attack's start-up is no guard."
+    ],
+    "ev": {
+     "k": "hitR",
+     "at": 6,
+     "how": "cr",
+     "by": "att"
+    },
+    "basis": "inferred",
+    "uses": [
+     "the s.HP's start-up makes Iron Man crouch-guard first, and the press after the guard is the cr.HP (measured with Ryu)",
+     "cr.HP active on 22; the s.HP on 6, reaching the crouch: true",
+     "the s.HP first reaches the cr.HP's hurt boxes on frame 6 of 6-22"
+    ]
+   },
+   {
+    "a": "meaty",
+    "d": "srk",
+    "tr": false,
+    "side": "M",
+    "short": "hit",
+    "title": "No reversal: the low hits",
+    "why": [
+     "In the original game a special pressed during the get-up is refused (sp_ok_ck, N_GET_UP) and the earliest one starts on frame 2: Iron Man stands up holding the motion's last direction, not guarding."
+    ],
+    "ev": {
+     "k": "hitR",
+     "at": 1,
+     "how": "cr",
+     "by": "att"
+    },
+    "basis": "data",
+    "uses": [
+     "cr.LK reaches the crouch: true"
+    ]
+   },
+   {
+    "a": "shk",
+    "d": "srk",
+    "tr": false,
+    "side": "M",
+    "short": "hit",
+    "title": "No reversal: the s.HK hits",
+    "why": [
+     "In the original game a special pressed during the get-up is refused (sp_ok_ck, N_GET_UP) and the earliest one starts on frame 2: Iron Man stands up holding the motion's last direction, not guarding."
+    ],
+    "ev": {
+     "k": "hitR",
+     "at": 1,
+     "how": "cr",
+     "by": "att"
+    },
+    "basis": "data",
+    "uses": [
+     "s.HK reaches the crouch: true; its first picture: true"
+    ]
+   },
+   {
+    "a": "slp",
+    "d": "srk",
+    "tr": false,
+    "side": "N",
+    "short": "whiffs",
+    "title": "No reversal, but the s.LP passes over",
+    "why": [
+     "In the original game a special pressed during the get-up is refused (sp_ok_ck, N_GET_UP) and the earliest one starts on frame 2: Iron Man stands up holding the motion's last direction, not guarding."
+    ],
+    "ev": {
+     "k": "none"
+    },
+    "basis": "data",
+    "uses": [
+     "s.LP reaches the crouch: false; its first picture: false"
+    ]
+   },
+   {
+    "a": "tjf",
+    "d": "srk",
+    "tr": false,
+    "side": "M",
+    "short": "hit",
+    "title": "No reversal: the jump-in hits",
+    "why": [
+     "In the original game a special pressed during the get-up is refused (sp_ok_ck, N_GET_UP) and the earliest one starts on frame 2: Iron Man stands up holding the motion's last direction, not guarding."
+    ],
+    "ev": {
+     "k": "hitR",
+     "at": 1,
+     "how": "cr",
+     "by": "att"
+    },
+    "basis": "rule",
+    "uses": []
+   },
+   {
+    "a": "tjx",
+    "d": "srk",
+    "tr": false,
+    "side": "M",
+    "short": "hit",
+    "title": "The j.HK hits the →↓↘ motion's crouch on frame 4",
+    "why": [
+     "Timed to meet Iron Man's crouching guard on frame 1, Magneto's cross-up meets the →↓↘ motion's crouch only on frame 4 (measured)."
+    ],
+    "ev": {
+     "k": "hitR",
+     "at": 4,
+     "how": "cr",
+     "by": "att"
+    },
+    "basis": "data",
+    "uses": [
+     "j.HK guard: overhead",
+     "j.HK touches the turned crouch from up to 52 dots behind",
+     "Magneto's cross-up against Iron Man's the →↓↘ motion's crouch: hit on frame 4 (measured)"
+    ],
+    "kd": "slam"
+   },
+   {
+    "a": "thr4",
+    "d": "srk",
+    "tr": false,
+    "side": "M",
+    "short": "thrown",
+    "title": "No reversal: thrown on frame 4",
+    "why": [
+     "In the original game a special pressed during the get-up is refused (sp_ok_ck, N_GET_UP) and the earliest one starts on frame 2: Iron Man stands up holding the motion's last direction, not guarding.",
+     "Iron Man can't be thrown during the get-up nor before nml_catch_ng_timer is 0. It reaches 0 on frame 4 in Iron Man's own move, and which side moves first swaps every frame (pl_list_set, game_timer0 & 1): a throw on frame 4 grabs only when Iron Man's side moved first, and the setup makes it so (measured)."
+    ],
+    "ev": {
+     "k": "thrR",
+     "at": 4
+    },
+    "basis": "data",
+    "uses": [
+     "the throw-reach box meets Iron Man's crouching catch boxes from 62: true"
+    ]
+   },
+   {
+    "a": "bait",
+    "d": "srk",
+    "tr": false,
+    "side": "N",
+    "short": "—",
+    "title": "Nothing happens",
+    "why": [
+     "In the original game a special pressed during the get-up is refused (sp_ok_ck, N_GET_UP) and the earliest one starts on frame 2: Iron Man stands up holding the motion's last direction, not guarding."
+    ],
+    "ev": {
+     "k": "none"
+    },
+    "basis": "rule",
+    "uses": []
+   },
+   {
+    "a": "psy",
+    "d": "srk",
+    "tr": false,
+    "side": "M",
+    "short": "hit",
+    "title": "No reversal: the blade hits",
+    "why": [
+     "In the original game a special pressed during the get-up is refused (sp_ok_ck, N_GET_UP) and the earliest one starts on frame 2: Iron Man stands up holding the motion's last direction, not guarding.",
+     "An assist's attack counts for proximity guard like the point's own."
+    ],
+    "ev": {
+     "k": "hitR",
+     "at": 3,
+     "how": "cr",
+     "by": "psy"
+    },
+    "basis": "data",
+    "uses": [
+     "the blade reaches the crouch: true"
+    ],
+    "kd": "slam"
+   },
+   {
+    "a": "dashpsy",
+    "d": "srk",
+    "tr": false,
+    "side": "N",
+    "short": "block",
+    "title": "No reversal; ↘ is now a crouching guard",
+    "why": [
+     "In the original game a special pressed during the get-up is refused (sp_ok_ck, N_GET_UP) and the earliest one starts on frame 2: Iron Man stands up holding the motion's last direction, not guarding.",
+     "Iron Man turns to face Magneto as the get-up ends, and the stick is read from the new facing (pl_guard_req_ck takes back from the opposing point, wherever it is): a held ↗ is now up-back and a held ↘ is now ↙ (measured with Ryu).",
+     "An assist's attack counts for proximity guard like the point's own.",
+     "A mid is blocked standing or crouching."
+    ],
+    "ev": {
+     "k": "blk",
+     "at": 3,
+     "from": 3,
+     "crouch": true,
+     "by": "psy",
+     "why": "Magneto is ahead, but nothing he has reaches Iron Man in time (measured with Magneto against Ryu)."
+    },
+    "basis": "inferred",
+    "uses": [
+     "the dash and jump over put the attacker behind on frame 1"
+    ],
+    "kd": "slam"
+   },
+   {
+    "a": "late",
+    "d": "srk",
+    "tr": false,
+    "side": "M",
+    "short": "hit",
+    "title": "No reversal: the low hits",
+    "why": [
+     "In the original game a special pressed during the get-up is refused (sp_ok_ck, N_GET_UP) and the earliest one starts on frame 2: Iron Man stands up holding the motion's last direction, not guarding."
+    ],
+    "ev": {
+     "k": "hitR",
+     "at": 6,
+     "how": "cr",
+     "by": "att"
+    },
+    "basis": "data",
+    "uses": [
+     "cr.LK reaches the crouch: true"
+    ]
+   },
+   {
+    "a": "thr1",
+    "d": "srk",
+    "tr": false,
+    "side": "M",
+    "short": "hit",
+    "title": "No reversal: the s.HP hits",
+    "why": [
+     "In the original game a special pressed during the get-up is refused (sp_ok_ck, N_GET_UP) and the earliest one starts on frame 2: Iron Man stands up holding the motion's last direction, not guarding.",
+     "No throw comes out before frame 4 (nor on frame 4 when Magneto's side moves first): the →+HP is Magneto's s.HP (pl_nml_atck_ck)."
+    ],
+    "ev": {
+     "k": "hitR",
+     "at": 6,
+     "how": "cr",
+     "by": "att"
+    },
+    "basis": "data",
+    "uses": [
+     "s.HP reaches the crouch: true"
+    ]
+   },
+   {
+    "a": "meaty",
+    "d": "mash",
+    "tr": false,
+    "side": "M",
+    "short": "hit",
+    "title": "The attack is active first",
+    "why": [
+     "Normals are not held over from the get-up, so the jab has to be pressed on frame 1 itself; a mash does that.",
+     "It is active on frame 6."
+    ],
+    "ev": {
+     "k": "hitR",
+     "at": 1,
+     "how": "cr",
+     "by": "att"
+    },
+    "basis": "data",
+    "uses": [
+     "cr.LP pressed on frame 2 (the mash presses on even frames), active on 6",
+     "cr.LK reaches the crouch: true"
+    ]
+   },
+   {
+    "a": "shk",
+    "d": "mash",
+    "tr": false,
+    "side": "M",
+    "short": "hit",
+    "title": "The attack is active first",
+    "why": [
+     "Normals are not held over from the get-up, so the jab has to be pressed on frame 1 itself; a mash does that.",
+     "It is active on frame 6."
+    ],
+    "ev": {
+     "k": "hitR",
+     "at": 1,
+     "how": "cr",
+     "by": "att"
+    },
+    "basis": "data",
+    "uses": [
+     "cr.LP pressed on frame 2 (the mash presses on even frames), active on 6",
+     "s.HK reaches the crouch: true"
+    ]
+   },
+   {
+    "a": "slp",
+    "d": "mash",
+    "tr": false,
+    "side": "R",
+    "short": "jab",
+    "title": "Under the s.LP, the jab hits",
+    "why": [
+     "The s.LP passes over the crouching Iron Man."
+    ],
+    "ev": {
+     "k": "hitM",
+     "at": 6,
+     "by": "jab"
+    },
+    "basis": "data",
+    "uses": [
+     "cr.LP pressed on frame 2 (the mash presses on even frames), active on 6",
+     "s.LP reaches the crouch: false",
+     "cr.LP reaches Magneto at 74: true"
+    ]
+   },
+   {
+    "a": "tjf",
+    "d": "mash",
+    "tr": false,
+    "side": "M",
+    "short": "hit",
+    "title": "The jump-in is active first",
+    "why": [
+     "An overhead (guard type 2) is only blocked standing (guard_ck)."
+    ],
+    "ev": {
+     "k": "hitR",
+     "at": 1,
+     "how": "cr",
+     "by": "att"
+    },
+    "basis": "data",
+    "uses": [
+     "Iron Man's crouching guard is 68 dots high; the j.↓+LK's bottom is 44.9 on frame 1",
+     "cr.LP pressed on frame 2 (the mash presses on even frames), active on 6"
+    ]
+   },
+   {
+    "a": "tjx",
+    "d": "mash",
+    "tr": false,
+    "side": "M",
+    "short": "hit",
+    "title": "The jump-in is active first",
+    "why": [
+     "An overhead (guard type 2) is only blocked standing (guard_ck)."
+    ],
+    "ev": {
+     "k": "hitR",
+     "at": 1,
+     "how": "cr",
+     "by": "att"
+    },
+    "basis": "data",
+    "uses": [
+     "cr.LP pressed on frame 2 (the mash presses on even frames), active on 6"
+    ],
+    "kd": "slam"
+   },
+   {
+    "a": "thr4",
+    "d": "mash",
+    "tr": false,
+    "side": "M",
+    "short": "thrown",
+    "title": "Thrown as the jab comes out",
+    "why": [
+     "Iron Man can't be thrown during the get-up nor before nml_catch_ng_timer is 0. It reaches 0 on frame 4 in Iron Man's own move, and which side moves first swaps every frame (pl_list_set, game_timer0 & 1): a throw on frame 4 grabs only when Iron Man's side moved first, and the setup makes it so (measured).",
+     "Throws are settled before the frame's hit check (play_move), so a throw beats an attack that becomes active that frame."
+    ],
+    "ev": {
+     "k": "thrR",
+     "at": 4
+    },
+    "basis": "data",
+    "uses": [
+     "cr.LP pressed on frame 2 (the mash presses on even frames), active on 6"
+    ]
+   },
+   {
+    "a": "bait",
+    "d": "mash",
+    "tr": false,
+    "side": "M",
+    "short": "punished",
+    "title": "The jabs are blocked; Magneto punishes the crouching jabber",
+    "why": [
+     "Magneto blocks the jab and is free before Iron Man stops jabbing. Iron Man crouches as he jabs, so the follow-up is the quickest normal that reaches a crouch (Magneto against Ryu: free on 26, his cr.LP reaches the crouching Ryu from 222 units and hits on 30 with no dash; the s.LP blast passes over a crouch; measured by the runner's s.punish)."
+    ],
+    "ev": {
+     "k": "punish",
+     "at": 30,
+     "blocked": 5
+    },
+    "basis": "inferred",
+    "uses": [
+     "cr.LP pressed on frame 2 (the mash presses on even frames), active on 6",
+     "cr.LP reaches the baiting Magneto (about 85.5 dots away on frame 5): true",
+     "Magneto is free while Iron Man still jabs, and something of his reaches the crouching jabber (measured with Magneto against Ryu)"
+    ]
+   },
+   {
+    "a": "psy",
+    "d": "mash",
+    "tr": false,
+    "side": "M",
+    "short": "hit",
+    "title": "The blade is active first",
+    "why": [
+     "An assist's attack counts for proximity guard like the point's own."
+    ],
+    "ev": {
+     "k": "hitR",
+     "at": 3,
+     "how": "cr",
+     "by": "psy"
+    },
+    "basis": "data",
+    "uses": [
+     "cr.LP pressed on frame 2 (the mash presses on even frames), active on 6",
+     "the blade reaches the crouch: true"
+    ],
+    "kd": "slam"
+   },
+   {
+    "a": "dashpsy",
+    "d": "mash",
+    "tr": false,
+    "side": "M",
+    "short": "hit",
+    "title": "The blade is active first",
+    "why": [
+     "An assist's attack counts for proximity guard like the point's own."
+    ],
+    "ev": {
+     "k": "hitR",
+     "at": 3,
+     "how": "cr",
+     "by": "psy"
+    },
+    "basis": "data",
+    "uses": [
+     "cr.LP pressed on frame 2 (the mash presses on even frames), active on 6",
+     "the blade reaches the crouch: true"
+    ],
+    "kd": "slam"
+   },
+   {
+    "a": "late",
+    "d": "mash",
+    "tr": false,
+    "side": "N",
+    "short": "trade",
+    "title": "Trade",
+    "why": [],
+    "ev": {
+     "k": "trade",
+     "at": 6,
+     "then": 6
+    },
+    "basis": "data",
+    "uses": [
+     "cr.LP pressed on frame 2 (the mash presses on even frames), active on 6",
+     "cr.LK reaches the crouch: true"
+    ]
+   },
+   {
+    "a": "thr1",
+    "d": "mash",
+    "tr": false,
+    "side": "N",
+    "short": "trade",
+    "title": "Trade",
+    "why": [],
+    "ev": {
+     "k": "trade",
+     "at": 6,
+     "then": 6
+    },
+    "basis": "data",
+    "uses": [
+     "cr.LP pressed on frame 2 (the mash presses on even frames), active on 6",
+     "s.HP reaches the crouch: true"
+    ]
+   },
+   {
+    "a": "meaty",
+    "d": "roll",
+    "tr": false,
+    "side": "N",
+    "short": "n/a",
+    "title": "After a sweep he rolls as he lands: no setup is ready",
+    "why": [
+     "Iron Man can roll after a sweep: ← ↙ ↓ + a button during the knockdown, and he rolls forward (42 frames) as he lands, with no lying state (the sweep's reaction sets ukemi_flag, as a throw does; measured after Ken's and Magneto's sweeps on Ryu). The attacker is still recovering from his sweep then, so no setup here can be ready for it.",
+     "These cells assume the all-pairs knockdown, the attacker's sweep (the launcher, held down, for Hulk, Spiral and Blackheart). The explorer's Magneto vs Ryu knocks down with the air-combo slam instead, which gives no roll."
+    ],
+    "ev": {
+     "k": "none"
+    },
+    "basis": "data",
+    "uses": [
+     "he rolls as he lands from the sweep, before the attacker has recovered from it"
+    ]
+   },
+   {
+    "a": "shk",
+    "d": "roll",
+    "tr": false,
+    "side": "N",
+    "short": "n/a",
+    "title": "After a sweep he rolls as he lands: no setup is ready",
+    "why": [
+     "Iron Man can roll after a sweep: ← ↙ ↓ + a button during the knockdown, and he rolls forward (42 frames) as he lands, with no lying state (the sweep's reaction sets ukemi_flag, as a throw does; measured after Ken's and Magneto's sweeps on Ryu). The attacker is still recovering from his sweep then, so no setup here can be ready for it.",
+     "These cells assume the all-pairs knockdown, the attacker's sweep (the launcher, held down, for Hulk, Spiral and Blackheart). The explorer's Magneto vs Ryu knocks down with the air-combo slam instead, which gives no roll."
+    ],
+    "ev": {
+     "k": "none"
+    },
+    "basis": "data",
+    "uses": [
+     "he rolls as he lands from the sweep, before the attacker has recovered from it"
+    ]
+   },
+   {
+    "a": "slp",
+    "d": "roll",
+    "tr": false,
+    "side": "N",
+    "short": "n/a",
+    "title": "After a sweep he rolls as he lands: no setup is ready",
+    "why": [
+     "Iron Man can roll after a sweep: ← ↙ ↓ + a button during the knockdown, and he rolls forward (42 frames) as he lands, with no lying state (the sweep's reaction sets ukemi_flag, as a throw does; measured after Ken's and Magneto's sweeps on Ryu). The attacker is still recovering from his sweep then, so no setup here can be ready for it.",
+     "These cells assume the all-pairs knockdown, the attacker's sweep (the launcher, held down, for Hulk, Spiral and Blackheart). The explorer's Magneto vs Ryu knocks down with the air-combo slam instead, which gives no roll."
+    ],
+    "ev": {
+     "k": "none"
+    },
+    "basis": "data",
+    "uses": [
+     "he rolls as he lands from the sweep, before the attacker has recovered from it"
+    ]
+   },
+   {
+    "a": "tjf",
+    "d": "roll",
+    "tr": false,
+    "side": "N",
+    "short": "n/a",
+    "title": "After a sweep he rolls as he lands: no setup is ready",
+    "why": [
+     "Iron Man can roll after a sweep: ← ↙ ↓ + a button during the knockdown, and he rolls forward (42 frames) as he lands, with no lying state (the sweep's reaction sets ukemi_flag, as a throw does; measured after Ken's and Magneto's sweeps on Ryu). The attacker is still recovering from his sweep then, so no setup here can be ready for it.",
+     "These cells assume the all-pairs knockdown, the attacker's sweep (the launcher, held down, for Hulk, Spiral and Blackheart). The explorer's Magneto vs Ryu knocks down with the air-combo slam instead, which gives no roll."
+    ],
+    "ev": {
+     "k": "none"
+    },
+    "basis": "data",
+    "uses": [
+     "he rolls as he lands from the sweep, before the attacker has recovered from it"
+    ]
+   },
+   {
+    "a": "tjx",
+    "d": "roll",
+    "tr": false,
+    "side": "N",
+    "short": "n/a",
+    "title": "After a sweep he rolls as he lands: no setup is ready",
+    "why": [
+     "Iron Man can roll after a sweep: ← ↙ ↓ + a button during the knockdown, and he rolls forward (42 frames) as he lands, with no lying state (the sweep's reaction sets ukemi_flag, as a throw does; measured after Ken's and Magneto's sweeps on Ryu). The attacker is still recovering from his sweep then, so no setup here can be ready for it.",
+     "These cells assume the all-pairs knockdown, the attacker's sweep (the launcher, held down, for Hulk, Spiral and Blackheart). The explorer's Magneto vs Ryu knocks down with the air-combo slam instead, which gives no roll."
+    ],
+    "ev": {
+     "k": "none"
+    },
+    "basis": "data",
+    "uses": [
+     "he rolls as he lands from the sweep, before the attacker has recovered from it"
+    ],
+    "kd": "slam"
+   },
+   {
+    "a": "thr4",
+    "d": "roll",
+    "tr": false,
+    "side": "N",
+    "short": "n/a",
+    "title": "After a sweep he rolls as he lands: no setup is ready",
+    "why": [
+     "Iron Man can roll after a sweep: ← ↙ ↓ + a button during the knockdown, and he rolls forward (42 frames) as he lands, with no lying state (the sweep's reaction sets ukemi_flag, as a throw does; measured after Ken's and Magneto's sweeps on Ryu). The attacker is still recovering from his sweep then, so no setup here can be ready for it.",
+     "These cells assume the all-pairs knockdown, the attacker's sweep (the launcher, held down, for Hulk, Spiral and Blackheart). The explorer's Magneto vs Ryu knocks down with the air-combo slam instead, which gives no roll."
+    ],
+    "ev": {
+     "k": "none"
+    },
+    "basis": "data",
+    "uses": [
+     "he rolls as he lands from the sweep, before the attacker has recovered from it"
+    ]
+   },
+   {
+    "a": "bait",
+    "d": "roll",
+    "tr": false,
+    "side": "N",
+    "short": "n/a",
+    "title": "After a sweep he rolls as he lands: no setup is ready",
+    "why": [
+     "Iron Man can roll after a sweep: ← ↙ ↓ + a button during the knockdown, and he rolls forward (42 frames) as he lands, with no lying state (the sweep's reaction sets ukemi_flag, as a throw does; measured after Ken's and Magneto's sweeps on Ryu). The attacker is still recovering from his sweep then, so no setup here can be ready for it.",
+     "These cells assume the all-pairs knockdown, the attacker's sweep (the launcher, held down, for Hulk, Spiral and Blackheart). The explorer's Magneto vs Ryu knocks down with the air-combo slam instead, which gives no roll."
+    ],
+    "ev": {
+     "k": "none"
+    },
+    "basis": "data",
+    "uses": [
+     "he rolls as he lands from the sweep, before the attacker has recovered from it"
+    ]
+   },
+   {
+    "a": "psy",
+    "d": "roll",
+    "tr": false,
+    "side": "N",
+    "short": "n/a",
+    "title": "After a sweep he rolls as he lands: no setup is ready",
+    "why": [
+     "Iron Man can roll after a sweep: ← ↙ ↓ + a button during the knockdown, and he rolls forward (42 frames) as he lands, with no lying state (the sweep's reaction sets ukemi_flag, as a throw does; measured after Ken's and Magneto's sweeps on Ryu). The attacker is still recovering from his sweep then, so no setup here can be ready for it.",
+     "These cells assume the all-pairs knockdown, the attacker's sweep (the launcher, held down, for Hulk, Spiral and Blackheart). The explorer's Magneto vs Ryu knocks down with the air-combo slam instead, which gives no roll."
+    ],
+    "ev": {
+     "k": "none"
+    },
+    "basis": "data",
+    "uses": [
+     "he rolls as he lands from the sweep, before the attacker has recovered from it"
+    ],
+    "kd": "slam"
+   },
+   {
+    "a": "dashpsy",
+    "d": "roll",
+    "tr": false,
+    "side": "N",
+    "short": "n/a",
+    "title": "After a sweep he rolls as he lands: no setup is ready",
+    "why": [
+     "Iron Man can roll after a sweep: ← ↙ ↓ + a button during the knockdown, and he rolls forward (42 frames) as he lands, with no lying state (the sweep's reaction sets ukemi_flag, as a throw does; measured after Ken's and Magneto's sweeps on Ryu). The attacker is still recovering from his sweep then, so no setup here can be ready for it.",
+     "These cells assume the all-pairs knockdown, the attacker's sweep (the launcher, held down, for Hulk, Spiral and Blackheart). The explorer's Magneto vs Ryu knocks down with the air-combo slam instead, which gives no roll."
+    ],
+    "ev": {
+     "k": "none"
+    },
+    "basis": "data",
+    "uses": [
+     "he rolls as he lands from the sweep, before the attacker has recovered from it"
+    ],
+    "kd": "slam"
+   },
+   {
+    "a": "late",
+    "d": "roll",
+    "tr": false,
+    "side": "N",
+    "short": "n/a",
+    "title": "After a sweep he rolls as he lands: no setup is ready",
+    "why": [
+     "Iron Man can roll after a sweep: ← ↙ ↓ + a button during the knockdown, and he rolls forward (42 frames) as he lands, with no lying state (the sweep's reaction sets ukemi_flag, as a throw does; measured after Ken's and Magneto's sweeps on Ryu). The attacker is still recovering from his sweep then, so no setup here can be ready for it.",
+     "These cells assume the all-pairs knockdown, the attacker's sweep (the launcher, held down, for Hulk, Spiral and Blackheart). The explorer's Magneto vs Ryu knocks down with the air-combo slam instead, which gives no roll."
+    ],
+    "ev": {
+     "k": "none"
+    },
+    "basis": "data",
+    "uses": [
+     "he rolls as he lands from the sweep, before the attacker has recovered from it"
+    ]
+   },
+   {
+    "a": "thr1",
+    "d": "roll",
+    "tr": false,
+    "side": "N",
+    "short": "n/a",
+    "title": "After a sweep he rolls as he lands: no setup is ready",
+    "why": [
+     "Iron Man can roll after a sweep: ← ↙ ↓ + a button during the knockdown, and he rolls forward (42 frames) as he lands, with no lying state (the sweep's reaction sets ukemi_flag, as a throw does; measured after Ken's and Magneto's sweeps on Ryu). The attacker is still recovering from his sweep then, so no setup here can be ready for it.",
+     "These cells assume the all-pairs knockdown, the attacker's sweep (the launcher, held down, for Hulk, Spiral and Blackheart). The explorer's Magneto vs Ryu knocks down with the air-combo slam instead, which gives no roll."
+    ],
+    "ev": {
+     "k": "none"
+    },
+    "basis": "data",
+    "uses": [
+     "he rolls as he lands from the sweep, before the attacker has recovered from it"
+    ]
+   },
+   {
+    "a": "meaty",
+    "d": "srk",
+    "tr": true,
+    "side": "M",
+    "short": "hit",
+    "title": "No invincible reversal: the low hits",
+    "why": [
+     "No ground special or hyper of Iron Man's starts without hurt boxes."
+    ],
+    "ev": {
+     "k": "hitR",
+     "at": 1,
+     "how": "cr",
+     "by": "att"
+    },
+    "basis": "inferred",
+    "uses": [
+     "Iron Man has no special starting with frames free of hurt boxes (invincibility set in code is not read)",
+     "cr.LK reaches the crouch: true"
+    ]
+   },
+   {
+    "a": "shk",
+    "d": "srk",
+    "tr": true,
+    "side": "M",
+    "short": "hit",
+    "title": "No invincible reversal: the s.HK hits",
+    "why": [
+     "No ground special or hyper of Iron Man's starts without hurt boxes."
+    ],
+    "ev": {
+     "k": "hitR",
+     "at": 1,
+     "how": "cr",
+     "by": "att"
+    },
+    "basis": "inferred",
+    "uses": [
+     "Iron Man has no special starting with frames free of hurt boxes (invincibility set in code is not read)",
+     "s.HK reaches the crouch: true; its first picture: true"
+    ]
+   },
+   {
+    "a": "slp",
+    "d": "srk",
+    "tr": true,
+    "side": "N",
+    "short": "whiffs",
+    "title": "No invincible reversal, but the s.LP passes over",
+    "why": [
+     "No ground special or hyper of Iron Man's starts without hurt boxes."
+    ],
+    "ev": {
+     "k": "none"
+    },
+    "basis": "inferred",
+    "uses": [
+     "Iron Man has no special starting with frames free of hurt boxes (invincibility set in code is not read)",
+     "s.LP reaches the crouch: false; its first picture: false"
+    ]
+   },
+   {
+    "a": "tjf",
+    "d": "srk",
+    "tr": true,
+    "side": "M",
+    "short": "hit",
+    "title": "No invincible reversal: the jump-in hits",
+    "why": [
+     "No ground special or hyper of Iron Man's starts without hurt boxes."
+    ],
+    "ev": {
+     "k": "hitR",
+     "at": 1,
+     "how": "cr",
+     "by": "att"
+    },
+    "basis": "inferred",
+    "uses": [
+     "Iron Man has no special starting with frames free of hurt boxes (invincibility set in code is not read)"
+    ]
+   },
+   {
+    "a": "tjx",
+    "d": "srk",
+    "tr": true,
+    "side": "M",
+    "short": "hit",
+    "title": "The j.HK hits the →↓↘ motion's crouch on frame 4",
+    "why": [
+     "Timed to meet Iron Man's crouching guard on frame 1, Magneto's cross-up meets the →↓↘ motion's crouch only on frame 4 (measured)."
+    ],
+    "ev": {
+     "k": "hitR",
+     "at": 4,
+     "how": "cr",
+     "by": "att"
+    },
+    "basis": "inferred",
+    "uses": [
+     "Iron Man has no special starting with frames free of hurt boxes (invincibility set in code is not read)",
+     "j.HK guard: overhead",
+     "j.HK touches the turned crouch from up to 52 dots behind",
+     "Magneto's cross-up against Iron Man's the →↓↘ motion's crouch: hit on frame 4 (measured)"
+    ],
+    "kd": "slam"
+   },
+   {
+    "a": "thr4",
+    "d": "srk",
+    "tr": true,
+    "side": "M",
+    "short": "thrown",
+    "title": "No invincible reversal: thrown on frame 4",
+    "why": [
+     "No ground special or hyper of Iron Man's starts without hurt boxes."
+    ],
+    "ev": {
+     "k": "thrR",
+     "at": 4
+    },
+    "basis": "inferred",
+    "uses": [
+     "Iron Man has no special starting with frames free of hurt boxes (invincibility set in code is not read)",
+     "the throw-reach box meets Iron Man's crouching catch boxes from 62: true"
+    ]
+   },
+   {
+    "a": "bait",
+    "d": "srk",
+    "tr": true,
+    "side": "N",
+    "short": "—",
+    "title": "Nothing happens",
+    "why": [
+     "No ground special or hyper of Iron Man's starts without hurt boxes."
+    ],
+    "ev": {
+     "k": "none"
+    },
+    "basis": "inferred",
+    "uses": [
+     "Iron Man has no special starting with frames free of hurt boxes (invincibility set in code is not read)"
+    ]
+   },
+   {
+    "a": "psy",
+    "d": "srk",
+    "tr": true,
+    "side": "M",
+    "short": "hit",
+    "title": "No invincible reversal: the blade hits",
+    "why": [
+     "No ground special or hyper of Iron Man's starts without hurt boxes."
+    ],
+    "ev": {
+     "k": "hitR",
+     "at": 3,
+     "how": "cr",
+     "by": "psy"
+    },
+    "basis": "inferred",
+    "uses": [
+     "Iron Man has no special starting with frames free of hurt boxes (invincibility set in code is not read)",
+     "the blade reaches the crouch: true"
+    ],
+    "kd": "slam"
+   },
+   {
+    "a": "dashpsy",
+    "d": "srk",
+    "tr": true,
+    "side": "N",
+    "short": "block",
+    "title": "No invincible reversal; ↘ is now a crouching guard",
+    "why": [
+     "No ground special or hyper of Iron Man's starts without hurt boxes."
+    ],
+    "ev": {
+     "k": "blk",
+     "at": 3,
+     "from": 3,
+     "crouch": true,
+     "by": "psy",
+     "why": "Magneto is ahead, but nothing he has reaches Iron Man in time (measured with Magneto against Ryu)."
+    },
+    "basis": "inferred",
+    "uses": [
+     "Iron Man has no special starting with frames free of hurt boxes (invincibility set in code is not read)",
+     "the dash and jump over put the attacker behind on frame 1"
+    ],
+    "kd": "slam"
+   },
+   {
+    "a": "late",
+    "d": "srk",
+    "tr": true,
+    "side": "M",
+    "short": "hit",
+    "title": "No invincible reversal: the low hits",
+    "why": [
+     "No ground special or hyper of Iron Man's starts without hurt boxes."
+    ],
+    "ev": {
+     "k": "hitR",
+     "at": 6,
+     "how": "cr",
+     "by": "att"
+    },
+    "basis": "inferred",
+    "uses": [
+     "Iron Man has no special starting with frames free of hurt boxes (invincibility set in code is not read)",
+     "cr.LK reaches the crouch: true"
+    ]
+   },
+   {
+    "a": "thr1",
+    "d": "srk",
+    "tr": true,
+    "side": "M",
+    "short": "hit",
+    "title": "No invincible reversal: the s.HP hits",
+    "why": [
+     "No ground special or hyper of Iron Man's starts without hurt boxes."
+    ],
+    "ev": {
+     "k": "hitR",
+     "at": 6,
+     "how": "cr",
+     "by": "att"
+    },
+    "basis": "inferred",
+    "uses": [
+     "Iron Man has no special starting with frames free of hurt boxes (invincibility set in code is not read)",
+     "s.HP reaches the crouch: true"
+    ]
+   }
+  ],
+  "basis": {
+   "data": 81,
+   "inferred": 37,
+   "rule": 14
+  }
+ },
+ "punish": {
+  "attOnRyu": {
+   "gainer": "iron_man",
+   "loser": "ryu",
+   "walk": 5,
+   "normals": [
+    {
+     "name": "cr.LK",
+     "startup": 4,
+     "input": {
+      "stick": 2,
+      "btns": [
+       "LK"
+      ]
+     },
+     "guard": "low",
+     "reach": {
+      "stand": 122,
+      "crouch": 124,
+      "air": null
+     },
+     "step": 122,
+     "rev": null
+    },
+    {
+     "name": "s.LP",
+     "startup": 4,
+     "input": {
+      "stick": 5,
+      "btns": [
+       "LP"
+      ]
+     },
+     "guard": "mid",
+     "reach": {
+      "stand": 111,
+      "crouch": null,
+      "air": 115
+     },
+     "step": 151,
+     "rev": null
+    },
+    {
+     "name": "cr.LP",
+     "startup": 5,
+     "input": {
+      "stick": 2,
+      "btns": [
+       "LP"
+      ]
+     },
+     "guard": "mid",
+     "reach": {
+      "stand": 121,
+      "crouch": 126,
+      "air": 125
+     },
+     "step": 161,
+     "rev": null
+    },
+    {
+     "name": "s.HP",
+     "startup": 12,
+     "input": {
+      "stick": 5,
+      "btns": [
+       "HP"
+      ]
+     },
+     "guard": "mid",
+     "reach": {
+      "stand": 130,
+      "crouch": 135,
+      "air": 134
+     },
+     "step": 170,
+     "rev": null
+    },
+    {
+     "name": "s.HK",
+     "startup": 4,
+     "input": {
+      "stick": 5,
+      "btns": [
+       "HK"
+      ]
+     },
+     "guard": "mid",
+     "reach": {
+      "stand": 94,
+      "crouch": 99,
+      "air": 98
+     },
+     "step": 134,
+     "rev": null
+    },
+    {
+     "name": "cr.HP",
+     "startup": 20,
+     "input": {
+      "stick": 2,
+      "btns": [
+       "HP"
+      ]
+     },
+     "guard": "mid",
+     "reach": {
+      "stand": 464,
+      "crouch": 469,
+      "air": 468
+     },
+     "step": 504,
+     "rev": null
+    }
+   ]
+  },
+  "ryuOnAtt": {
+   "gainer": "ryu",
+   "loser": "iron_man",
+   "walk": 6.666666666666667,
+   "normals": [
+    {
+     "name": "cr.LK",
+     "startup": 5,
+     "input": {
+      "stick": 2,
+      "btns": [
+       "LK"
+      ]
+     },
+     "guard": "low",
+     "reach": {
+      "stand": 124,
+      "crouch": 135,
+      "air": null
+     },
+     "step": 140,
+     "rev": null
+    },
+    {
+     "name": "s.LP",
+     "startup": 4,
+     "input": {
+      "stick": 5,
+      "btns": [
+       "LP"
+      ]
+     },
+     "guard": "mid",
+     "reach": {
+      "stand": 104,
+      "crouch": 102,
+      "air": 93
+     },
+     "step": 96,
+     "rev": null
+    },
+    {
+     "name": "cr.LP",
+     "startup": 4,
+     "input": {
+      "stick": 2,
+      "btns": [
+       "LP"
+      ]
+     },
+     "guard": "mid",
+     "reach": {
+      "stand": 107,
+      "crouch": 125,
+      "air": 96
+     },
+     "step": 99,
+     "rev": null
+    },
+    {
+     "name": "s.HP",
+     "startup": 9,
+     "input": {
+      "stick": 5,
+      "btns": [
+       "HP"
+      ]
+     },
+     "guard": "mid",
+     "reach": {
+      "stand": 119,
+      "crouch": 117,
+      "air": 108
+     },
+     "step": 111,
+     "rev": null
+    },
+    {
+     "name": "s.HK",
+     "startup": 9,
+     "input": {
+      "stick": 5,
+      "btns": [
+       "HK"
+      ]
+     },
+     "guard": "mid",
+     "reach": {
+      "stand": 104,
+      "crouch": 102,
+      "air": 93
+     },
+     "step": 96,
+     "rev": null
+    },
+    {
+     "name": "cr.HP",
+     "startup": 10,
+     "input": {
+      "stick": 2,
+      "btns": [
+       "HP"
+      ]
+     },
+     "guard": "mid",
+     "reach": {
+      "stand": 95,
+      "crouch": 93,
+      "air": 84
+     },
+     "step": 87,
+     "rev": null
+    }
+   ]
+  },
+  "magOnDef": {
+   "gainer": "magneto",
+   "loser": "iron_man",
+   "walk": 5,
+   "normals": [
+    {
+     "name": "cr.LK",
+     "startup": 2,
+     "input": {
+      "stick": 2,
+      "btns": [
+       "LK"
+      ]
+     },
+     "guard": "low",
+     "reach": {
+      "stand": 106,
+      "crouch": 117,
+      "air": null
+     },
+     "step": 122,
+     "rev": null
+    },
+    {
+     "name": "s.LP",
+     "startup": 3,
+     "input": {
+      "stick": 5,
+      "btns": [
+       "LP"
+      ]
+     },
+     "guard": "mid",
+     "reach": {
+      "stand": 129,
+      "crouch": null,
+      "air": 128
+     },
+     "step": null,
+     "rev": null
+    },
+    {
+     "name": "cr.LP",
+     "startup": 4,
+     "input": {
+      "stick": 2,
+      "btns": [
+       "LP"
+      ]
+     },
+     "guard": "mid",
+     "reach": {
+      "stand": 145,
+      "crouch": 156,
+      "air": 127
+     },
+     "step": 130,
+     "rev": null
+    },
+    {
+     "name": "s.HP",
+     "startup": 6,
+     "input": {
+      "stick": 5,
+      "btns": [
+       "HP"
+      ]
+     },
+     "guard": "mid",
+     "reach": {
+      "stand": 167,
+      "crouch": 81,
+      "air": 166
+     },
+     "step": 75,
+     "rev": null
+    },
+    {
+     "name": "s.HK",
+     "startup": 7,
+     "input": {
+      "stick": 5,
+      "btns": [
+       "HK"
+      ]
+     },
+     "guard": "mid",
+     "reach": {
+      "stand": 120,
+      "crouch": 118,
+      "air": 109
+     },
+     "step": 112,
+     "rev": null
+    },
+    {
+     "name": "cr.HP",
+     "startup": 7,
+     "input": {
+      "stick": 2,
+      "btns": [
+       "HP"
+      ]
+     },
+     "guard": "mid",
+     "reach": {
+      "stand": 101,
+      "crouch": 119,
+      "air": 90
+     },
+     "step": 93,
+     "rev": null
+    }
+   ]
+  },
+  "defOnMag": {
+   "gainer": "iron_man",
+   "loser": "magneto",
+   "walk": 5,
+   "normals": [
+    {
+     "name": "cr.LK",
+     "startup": 4,
+     "input": {
+      "stick": 2,
+      "btns": [
+       "LK"
+      ]
+     },
+     "guard": "low",
+     "reach": {
+      "stand": 128,
+      "crouch": 135,
+      "air": null
+     },
+     "step": 134,
+     "rev": null
+    },
+    {
+     "name": "s.LP",
+     "startup": 4,
+     "input": {
+      "stick": 5,
+      "btns": [
+       "LP"
+      ]
+     },
+     "guard": "mid",
+     "reach": {
+      "stand": 121,
+      "crouch": null,
+      "air": 122
+     },
+     "step": 125,
+     "rev": null
+    },
+    {
+     "name": "cr.LP",
+     "startup": 5,
+     "input": {
+      "stick": 2,
+      "btns": [
+       "LP"
+      ]
+     },
+     "guard": "mid",
+     "reach": {
+      "stand": 131,
+      "crouch": 137,
+      "air": 132
+     },
+     "step": 136,
+     "rev": null
+    },
+    {
+     "name": "s.HP",
+     "startup": 12,
+     "input": {
+      "stick": 5,
+      "btns": [
+       "HP"
+      ]
+     },
+     "guard": "mid",
+     "reach": {
+      "stand": 140,
+      "crouch": 146,
+      "air": 141
+     },
+     "step": 145,
+     "rev": null
+    },
+    {
+     "name": "s.HK",
+     "startup": 4,
+     "input": {
+      "stick": 5,
+      "btns": [
+       "HK"
+      ]
+     },
+     "guard": "mid",
+     "reach": {
+      "stand": 104,
+      "crouch": 110,
+      "air": 105
+     },
+     "step": 109,
+     "rev": null
+    },
+    {
+     "name": "cr.HP",
+     "startup": 20,
+     "input": {
+      "stick": 2,
+      "btns": [
+       "HP"
+      ]
+     },
+     "guard": "mid",
+     "reach": {
+      "stand": 474,
+      "crouch": 480,
+      "air": 475
+     },
+     "step": 479,
+     "rev": null
+    }
+   ]
+  }
+ }
+}

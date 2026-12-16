@@ -1,0 +1,30 @@
+{
+ "crhp_sblk+call": {
+  "ryu": 30,
+  "magneto": 37
+ },
+ "crhp_cblk+call": {
+  "ryu": 30,
+  "magneto": 37
+ },
+ "thr1_sblk+call": {
+  "ryu": 35,
+  "magneto": 37
+ },
+ "thr1_cblk+call": {
+  "ryu": 35,
+  "magneto": 37
+ },
+ "thr1_jblk+call": {
+  "ryu": 28,
+  "magneto": 37
+ },
+ "thr4_sblk+call": {
+  "ryu": 41,
+  "magneto": 37
+ },
+ "thr4_jblk+call": {
+  "ryu": 41,
+  "magneto": 37
+ }
+}

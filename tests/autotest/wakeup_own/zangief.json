@@ -1,0 +1,3327 @@
+{
+ "attacker": "zangief",
+ "defender": "ryu",
+ "knockdowns": [
+  {
+   "name": "cr.HK",
+   "free": -32
+  }
+ ],
+ "attacks": [
+  {
+   "id": "meaty",
+   "name": "Meaty cr.LK",
+   "short": "cr.LK",
+   "kind": "low",
+   "via": "meaty",
+   "first": -7,
+   "timing": "measured",
+   "timingWhy": "First input on frame -7 (measured: test_wakeup_probe.py).",
+   "after": {
+    "name": "cr.HK",
+    "free": -32
+   }
+  },
+  {
+   "id": "shk",
+   "name": "Meaty s.HK",
+   "short": "s.HK",
+   "kind": "mid",
+   "via": "shk",
+   "first": -7,
+   "timing": "measured",
+   "timingWhy": "First input on frame -7 (measured: test_wakeup_probe.py).",
+   "after": {
+    "name": "cr.HK",
+    "free": -32
+   }
+  },
+  {
+   "id": "slp",
+   "name": "Meaty s.LP",
+   "short": "s.LP",
+   "kind": "high",
+   "via": "slp",
+   "first": -3,
+   "timing": "measured",
+   "timingWhy": "First input on frame -3 (measured: test_wakeup_probe.py).",
+   "after": {
+    "name": "cr.HK",
+    "free": -32
+   }
+  },
+  {
+   "id": "thr4",
+   "name": "Throw on frame 4, the first one",
+   "short": "Throw f4",
+   "kind": "thr4",
+   "via": "thr4",
+   "first": 4,
+   "timing": "measured",
+   "timingWhy": "First input on frame 4 (measured: test_wakeup_probe.py).",
+   "after": {
+    "name": "cr.HK",
+    "free": -32
+   }
+  },
+  {
+   "id": "bait",
+   "name": "Wait and block",
+   "short": "Bait",
+   "kind": "bait",
+   "via": "bait",
+   "first": null,
+   "timing": "measured",
+   "timingWhy": "Nothing to time: he only has to be free and stand there.",
+   "after": {
+    "name": "cr.HK",
+    "free": -32
+   }
+  },
+  {
+   "id": "psy",
+   "name": "Psylocke α assist alone",
+   "short": "Assist",
+   "kind": "psy",
+   "via": "psy",
+   "first": -26,
+   "timing": "measured",
+   "timingWhy": "First input on frame -26 (measured: test_wakeup_probe.py).",
+   "after": {
+    "name": "cr.HK",
+    "free": -32
+   }
+  },
+  {
+   "id": "grab0",
+   "name": "Spinning Pile Driver on frame 1",
+   "short": "SPD",
+   "kind": "grab",
+   "first": -10,
+   "timing": "inferred",
+   "timingWhy": "Its catch is checked as its 6-frame start animation ends, on its 7th frame (inferred: the data has no box for it; the move code's catch state follows the start), so it is pressed on frame -5; Zangief first has to walk from the meaty spacing into its reach, about 3 frames after the meaty's start (-7, measured): frame -10.",
+   "assumed": [
+    "the catch on the frame after its 6-frame start animation (no catch box in the data)",
+    "about 3 frames of walk from the meaty spacing into its reach"
+   ],
+   "after": {
+    "name": "cr.HK",
+    "free": -32
+   }
+  },
+  {
+   "id": "air0",
+   "name": "j.↓ + LP on frame 1",
+   "short": "j.↓+LP",
+   "kind": "dive",
+   "via": "tjf",
+   "first": -30,
+   "timing": "assumed",
+   "timingWhy": "Jumping ↓ + LP (↓ + LP (in the air)), active 15 frames after the press. Along the plain jump's fall its hit box first reaches Ryu's standing top 27 frames into the air, a jump on frame -30; the knockdown gives that time. Its own travel is set by its move code, not the disc data.",
+   "assumed": [
+    "the move falls along the plain jump's arc (its own speed is in the move code)",
+    "a forward jump from the meaty spacing carries him over the defender's front"
+   ],
+   "after": {
+    "name": "cr.HK",
+    "free": -32
+   }
+  },
+  {
+   "id": "air1",
+   "name": "j.→ + HP on frame 1",
+   "short": "j.→+HP",
+   "kind": "dive",
+   "via": "tjf",
+   "first": -31,
+   "timing": "assumed",
+   "timingWhy": "Jumping → + HP (→ + HP (in the air)), active 12 frames after the press. Along the plain jump's fall its hit box first reaches Ryu's standing top 28 frames into the air, a jump on frame -31; the knockdown gives that time. Its own travel is set by its move code, not the disc data.",
+   "assumed": [
+    "the move falls along the plain jump's arc (its own speed is in the move code)",
+    "a forward jump from the meaty spacing carries him over the defender's front"
+   ],
+   "after": {
+    "name": "cr.HK",
+    "free": -32
+   }
+  },
+  {
+   "id": "late",
+   "name": "Mistimed meaty: cr.LK pressed on frame 5",
+   "short": "Late f5",
+   "kind": "late",
+   "via": "late",
+   "first": 3,
+   "timing": "measured",
+   "timingWhy": "First input on frame 3 (measured: test_wakeup_probe.py).",
+   "after": {
+    "name": "cr.HK",
+    "free": -32
+   },
+   "bad": true
+  },
+  {
+   "id": "thr1",
+   "name": "Throw on frame 1 (comes out as s.HP)",
+   "short": "Throw f1",
+   "kind": "thr1",
+   "via": "thr1",
+   "first": 1,
+   "timing": "measured",
+   "timingWhy": "First input on frame 1 (measured: test_wakeup_probe.py).",
+   "after": {
+    "name": "cr.HK",
+    "free": -32
+   },
+   "bad": true
+  }
+ ],
+ "lacks": [
+  {
+   "id": "ovh",
+   "name": "Meaty overhead: none",
+   "why": "none of Zangief's ground normals is guarded overhead",
+   "kind": "ovh"
+  },
+  {
+   "id": "ioh",
+   "name": "Instant overhead: j.LK on the way up",
+   "why": "j.LK comes out 7 frames into the jump, its hit box 112 dots up: above Ryu's crouching guard (top 68), or out of reach",
+   "kind": "ioh"
+  },
+  {
+   "id": "tjf",
+   "name": "Tri-jump j.LK, in front",
+   "why": "n/a after a sweep: Zangief is free on frame -32 after his cr.HK against Ryu (measured), and this setup's first input is on frame -39",
+   "kind": "tjf"
+  },
+  {
+   "id": "tjx",
+   "name": "Tri-jump j.HK, cross-up",
+   "why": "n/a after a sweep: Zangief is free on frame -32 after his cr.HK against Ryu (measured), and this setup's first input is on frame -39",
+   "kind": "tjx"
+  },
+  {
+   "id": "dashpsy",
+   "name": "Dash, assist, jump over",
+   "why": "a cross-up: the explorer only draws it for the 8-way air dashers, and which plain jumps cross up isn't in the data",
+   "kind": "dashpsy"
+  },
+  {
+   "id": "tje",
+   "name": "Empty tri-jump, cr.LK on landing",
+   "why": "n/a after a sweep: Zangief is free on frame -32 after his cr.HK against Ryu (measured), and this setup's first input is on frame -39",
+   "kind": "tje"
+  },
+  {
+   "id": "ji",
+   "name": "Jump-in j.HK",
+   "kind": "ji",
+   "why": "n/a: free on frame -32 after his cr.HK against Ryu (measured), and this setup's first input is on frame -33. After 5 pre-jump frames, Zangief's jump (jump_spd_tbl) comes down so that the j.HK's hit box (its bottom 50 dots above his feet) first reaches Ryu's standing top (94 dots) 30 frames into the air: the jump starts on frame -33. That a forward jump from the meaty spacing carries him there is assumed."
+  },
+  {
+   "id": "grab1",
+   "name": "Flying Power Bomb on frame 1",
+   "kind": "grab",
+   "why": "n/a: free on frame -32 after his cr.HK against Ryu (measured), and this setup's first input is on frame -67. Its catch is checked as its 68-frame start animation ends, on its 69th frame (inferred: the data has no box for it; the move code's catch state follows the start), so it is pressed on frame -67; Zangief first has to walk from the meaty spacing into its reach, about 3 frames after the meaty's start (-7, measured): frame -67."
+  },
+  {
+   "id": "ioh2",
+   "name": "Instant overhead: Jumping ↓ + LK (ends on landing)",
+   "kind": "ioh2",
+   "why": "Jumping ↓ + LK (ends on landing) comes out 9 frames into the jump, its hit box 111 dots up: above Ryu's crouching guard (top 68), or out of reach"
+  }
+ ],
+ "notCovered": [
+  "Banishing Flat as an overhead-like lunge",
+  "Final Atomic Buster (a hyper grab)"
+ ],
+ "tally": {
+  "M": 64,
+  "R": 21,
+  "N": 36,
+  "na": 110,
+  "unk": 0
+ },
+ "cells": [
+  {
+   "a": "meaty",
+   "d": "sg",
+   "tr": false,
+   "side": "M",
+   "short": "hit",
+   "title": "The low hits a standing guard",
+   "basis": "data",
+   "ev": {
+    "k": "hitR",
+    "at": 1,
+    "how": "lo",
+    "by": "att"
+   }
+  },
+  {
+   "a": "shk",
+   "d": "sg",
+   "tr": false,
+   "side": "N",
+   "short": "block",
+   "title": "Blocked standing: Zangief -21, out of reach",
+   "basis": "inferred",
+   "ev": {
+    "k": "blk",
+    "at": 1,
+    "from": 1,
+    "crouch": false,
+    "by": "att",
+    "why": "Ryu is ahead, but Zangief is about 217–255 units away: nothing of Ryu's reaches him before he is free, and a walk-up throw comes long after (measured with Magneto against Ryu)."
+   }
+  },
+  {
+   "a": "slp",
+   "d": "sg",
+   "tr": false,
+   "side": "N",
+   "short": "block",
+   "title": "Blocked standing: Zangief 0",
+   "basis": "data",
+   "ev": {
+    "k": "blk",
+    "at": 1,
+    "from": 1,
+    "crouch": false,
+    "by": "att",
+    "why": "measured: ryu is free 1 frames first after the last contact (frame 1: ryu free on 22, zangief on 23)"
+   }
+  },
+  {
+   "a": "thr4",
+   "d": "sg",
+   "tr": false,
+   "side": "M",
+   "short": "thrown",
+   "title": "Thrown on frame 4",
+   "basis": "rule",
+   "ev": {
+    "k": "thrR",
+    "at": 4
+   }
+  },
+  {
+   "a": "bait",
+   "d": "sg",
+   "tr": false,
+   "side": "N",
+   "short": "—",
+   "title": "Nothing happens",
+   "basis": "rule",
+   "ev": {
+    "k": "none"
+   }
+  },
+  {
+   "a": "psy",
+   "d": "sg",
+   "tr": false,
+   "side": "N",
+   "short": "blocked",
+   "title": "Blocks the assist; Zangief dashes in low",
+   "basis": "measured",
+   "ev": {
+    "k": "blk",
+    "at": 2,
+    "from": 2,
+    "crouch": false,
+    "by": "psy",
+    "then": 33,
+    "why": "measured: zangief is free 21 frames first (frame 3), but can't use it: tried cr.LK, cr.LK (walked in), s.LP, s.LP (walked in), cr.LP, cr.LP (walked in), s.HP, s.HP (walked in), s.HK, s.HK (walked in), cr.HP, cr.HP (walked in) from frame 3, due by frame None: cr.LK (walked in): missed"
+   }
+  },
+  {
+   "a": "grab0",
+   "d": "sg",
+   "tr": false,
+   "side": "M",
+   "short": "grabbed",
+   "title": "Grabbed on frame 1",
+   "basis": "inferred",
+   "ev": {
+    "k": "thrR",
+    "at": 1
+   }
+  },
+  {
+   "a": "air0",
+   "d": "sg",
+   "tr": false,
+   "side": "M",
+   "short": "blocked, then low",
+   "title": "Blocked high; Zangief lands first and goes low",
+   "basis": "inferred",
+   "ev": {
+    "k": "blk",
+    "at": 1,
+    "from": 1,
+    "crouch": false,
+    "by": "att",
+    "then": 20
+   }
+  },
+  {
+   "a": "air1",
+   "d": "sg",
+   "tr": false,
+   "side": "M",
+   "short": "blocked, then low",
+   "title": "Blocked high; Zangief lands first and goes low",
+   "basis": "inferred",
+   "ev": {
+    "k": "blk",
+    "at": 1,
+    "from": 1,
+    "crouch": false,
+    "by": "att",
+    "then": 20
+   }
+  },
+  {
+   "a": "late",
+   "d": "sg",
+   "tr": false,
+   "side": "M",
+   "short": "hit",
+   "title": "The low hits a standing guard",
+   "basis": "data",
+   "ev": {
+    "k": "hitR",
+    "at": 11,
+    "how": "lo",
+    "by": "att"
+   }
+  },
+  {
+   "a": "thr1",
+   "d": "sg",
+   "tr": false,
+   "side": "N",
+   "short": "block",
+   "title": "No throw yet: s.HP is blocked",
+   "basis": "data",
+   "ev": {
+    "k": "blk",
+    "at": 17,
+    "from": 2,
+    "crouch": false,
+    "by": "att",
+    "why": "Ryu is ahead, but Zangief is about 217–255 units away: nothing of Ryu's reaches him before he is free, and a walk-up throw comes long after (measured with Magneto against Ryu)."
+   }
+  },
+  {
+   "a": "meaty",
+   "d": "cg",
+   "tr": false,
+   "side": "N",
+   "short": "block",
+   "title": "Blocked crouching: Zangief 0",
+   "basis": "data",
+   "ev": {
+    "k": "blk",
+    "at": 1,
+    "from": 1,
+    "crouch": true,
+    "by": "att",
+    "why": "measured: ryu is free 1 frames first after the last contact (frame 1: ryu free on 22, zangief on 23)"
+   }
+  },
+  {
+   "a": "shk",
+   "d": "cg",
+   "tr": false,
+   "side": "N",
+   "short": "block",
+   "title": "Blocked crouching: Zangief -21, out of reach",
+   "basis": "inferred",
+   "ev": {
+    "k": "blk",
+    "at": 1,
+    "from": 1,
+    "crouch": true,
+    "by": "att",
+    "why": "Ryu is ahead, but Zangief is about 217–255 units away: nothing of Ryu's reaches him before he is free, and a walk-up throw comes long after (measured with Magneto against Ryu)."
+   }
+  },
+  {
+   "a": "slp",
+   "d": "cg",
+   "tr": false,
+   "side": "N",
+   "short": "block",
+   "title": "Blocked crouching: Zangief 0",
+   "basis": "data",
+   "ev": {
+    "k": "blk",
+    "at": 1,
+    "from": 1,
+    "crouch": true,
+    "by": "att",
+    "why": "measured: ryu is free 1 frames first after the last contact (frame 1: ryu free on 22, zangief on 23)"
+   }
+  },
+  {
+   "a": "thr4",
+   "d": "cg",
+   "tr": false,
+   "side": "M",
+   "short": "thrown",
+   "title": "Thrown on frame 4",
+   "basis": "rule",
+   "ev": {
+    "k": "thrR",
+    "at": 4
+   }
+  },
+  {
+   "a": "bait",
+   "d": "cg",
+   "tr": false,
+   "side": "N",
+   "short": "—",
+   "title": "Nothing happens",
+   "basis": "rule",
+   "ev": {
+    "k": "none"
+   }
+  },
+  {
+   "a": "psy",
+   "d": "cg",
+   "tr": false,
+   "side": "N",
+   "short": "block",
+   "title": "Blocks the assist",
+   "basis": "data",
+   "ev": {
+    "k": "blk",
+    "at": 2,
+    "from": 2,
+    "crouch": true,
+    "by": "psy",
+    "why": "Zangief is ahead, but Ryu is crouch-guarding: his lows are blocked and no overhead of his is fast enough (measured with Magneto against Ryu)."
+   }
+  },
+  {
+   "a": "grab0",
+   "d": "cg",
+   "tr": false,
+   "side": "M",
+   "short": "grabbed",
+   "title": "Grabbed on frame 1",
+   "basis": "inferred",
+   "ev": {
+    "k": "thrR",
+    "at": 1
+   }
+  },
+  {
+   "a": "air0",
+   "d": "cg",
+   "tr": false,
+   "side": "N",
+   "short": "block",
+   "title": "Blocked crouching; Zangief lands with the turn",
+   "basis": "inferred",
+   "ev": {
+    "k": "blk",
+    "at": 1,
+    "from": 1,
+    "crouch": true,
+    "by": "att"
+   }
+  },
+  {
+   "a": "air1",
+   "d": "cg",
+   "tr": false,
+   "side": "M",
+   "short": "hit",
+   "title": "The overhead hits a crouching guard",
+   "basis": "inferred",
+   "ev": {
+    "k": "hitR",
+    "at": 1,
+    "how": "cr",
+    "by": "att"
+   }
+  },
+  {
+   "a": "late",
+   "d": "cg",
+   "tr": false,
+   "side": "N",
+   "short": "block",
+   "title": "Blocked crouching: Zangief 0",
+   "basis": "data",
+   "ev": {
+    "k": "blk",
+    "at": 11,
+    "from": 5,
+    "crouch": true,
+    "by": "att",
+    "why": "measured: ryu is free 1 frames first after the last contact (frame 11: ryu free on 32, zangief on 33)"
+   }
+  },
+  {
+   "a": "thr1",
+   "d": "cg",
+   "tr": false,
+   "side": "N",
+   "short": "block",
+   "title": "No throw yet: s.HP is blocked",
+   "basis": "data",
+   "ev": {
+    "k": "blk",
+    "at": 17,
+    "from": 2,
+    "crouch": true,
+    "by": "att",
+    "why": "Ryu is ahead, but Zangief is about 217–255 units away: nothing of Ryu's reaches him before he is free, and a walk-up throw comes long after (measured with Magneto against Ryu)."
+   }
+  },
+  {
+   "a": "meaty",
+   "d": "xg",
+   "tr": false,
+   "side": "M",
+   "short": "hit",
+   "title": "Holding toward Zangief is no guard",
+   "basis": "data",
+   "ev": {
+    "k": "hitR",
+    "at": 1,
+    "how": "lo",
+    "by": "att"
+   }
+  },
+  {
+   "a": "shk",
+   "d": "xg",
+   "tr": false,
+   "side": "M",
+   "short": "hit",
+   "title": "Holding toward Zangief is no guard",
+   "basis": "data",
+   "ev": {
+    "k": "hitR",
+    "at": 1,
+    "how": "hi",
+    "by": "att",
+    "why": "measured: ryu is free 3 frames first after the last contact (frame 13: ryu free on 57, zangief on 60)"
+   }
+  },
+  {
+   "a": "slp",
+   "d": "xg",
+   "tr": false,
+   "side": "M",
+   "short": "hit",
+   "title": "Holding toward Zangief is no guard",
+   "basis": "data",
+   "ev": {
+    "k": "hitR",
+    "at": 1,
+    "how": "hi",
+    "by": "att"
+   }
+  },
+  {
+   "a": "thr4",
+   "d": "xg",
+   "tr": false,
+   "side": "M",
+   "short": "thrown",
+   "title": "Thrown on frame 4",
+   "basis": "rule",
+   "ev": {
+    "k": "thrR",
+    "at": 4
+   }
+  },
+  {
+   "a": "bait",
+   "d": "xg",
+   "tr": false,
+   "side": "N",
+   "short": "—",
+   "title": "Nothing happens",
+   "basis": "rule",
+   "ev": {
+    "k": "none"
+   }
+  },
+  {
+   "a": "psy",
+   "d": "xg",
+   "tr": false,
+   "side": "M",
+   "short": "hit",
+   "title": "Holding toward the assist is no guard",
+   "basis": "rule",
+   "ev": {
+    "k": "hitR",
+    "at": 2,
+    "how": "hi",
+    "by": "psy"
+   }
+  },
+  {
+   "a": "grab0",
+   "d": "xg",
+   "tr": false,
+   "side": "M",
+   "short": "grabbed",
+   "title": "Grabbed on frame 1",
+   "basis": "inferred",
+   "ev": {
+    "k": "thrR",
+    "at": 1
+   }
+  },
+  {
+   "a": "air0",
+   "d": "xg",
+   "tr": false,
+   "side": "M",
+   "short": "hit",
+   "title": "Holding toward Zangief is no guard",
+   "basis": "inferred",
+   "ev": {
+    "k": "hitR",
+    "at": 1,
+    "how": "hi",
+    "by": "att"
+   }
+  },
+  {
+   "a": "air1",
+   "d": "xg",
+   "tr": false,
+   "side": "M",
+   "short": "hit",
+   "title": "Holding toward Zangief is no guard",
+   "basis": "inferred",
+   "ev": {
+    "k": "hitR",
+    "at": 1,
+    "how": "hi",
+    "by": "att"
+   }
+  },
+  {
+   "a": "late",
+   "d": "xg",
+   "tr": false,
+   "side": "M",
+   "short": "hit",
+   "title": "Holding toward Zangief is no guard",
+   "basis": "data",
+   "ev": {
+    "k": "hitR",
+    "at": 11,
+    "how": "lo",
+    "by": "att"
+   }
+  },
+  {
+   "a": "thr1",
+   "d": "xg",
+   "tr": false,
+   "side": "M",
+   "short": "hit",
+   "title": "No throw yet: s.HP hits",
+   "basis": "data",
+   "ev": {
+    "k": "hitR",
+    "at": 17,
+    "how": "hi",
+    "by": "att"
+   }
+  },
+  {
+   "a": "meaty",
+   "d": "ub",
+   "tr": false,
+   "side": "M",
+   "short": "hit",
+   "title": "Guards standing: the low hits",
+   "basis": "data",
+   "ev": {
+    "k": "hitR",
+    "at": 1,
+    "how": "lo",
+    "by": "att"
+   }
+  },
+  {
+   "a": "shk",
+   "d": "ub",
+   "tr": false,
+   "side": "N",
+   "short": "block",
+   "title": "Guards standing: blocks the s.HK, Zangief -21, out of reach",
+   "basis": "inferred",
+   "ev": {
+    "k": "blk",
+    "at": 1,
+    "from": -7,
+    "crouch": false,
+    "by": "att",
+    "why": "Ryu is ahead, but Zangief is about 217–255 units away: nothing of Ryu's reaches him before he is free, and a walk-up throw comes long after (measured with Magneto against Ryu)."
+   }
+  },
+  {
+   "a": "slp",
+   "d": "ub",
+   "tr": false,
+   "side": "N",
+   "short": "block",
+   "title": "Guards standing: blocks the s.LP, Zangief 0",
+   "basis": "data",
+   "ev": {
+    "k": "blk",
+    "at": 1,
+    "from": -3,
+    "crouch": false,
+    "by": "att",
+    "why": "measured: ryu is free 1 frames first after the last contact (frame 1: ryu free on 22, zangief on 23)"
+   }
+  },
+  {
+   "a": "thr4",
+   "d": "ub",
+   "tr": false,
+   "side": "N",
+   "short": "whiffs",
+   "title": "Jumps clear of the throw; the s.HP misses",
+   "basis": "data",
+   "ev": {
+    "k": "none"
+   }
+  },
+  {
+   "a": "bait",
+   "d": "ub",
+   "tr": false,
+   "side": "N",
+   "short": "—",
+   "title": "Ryu jumps out; neutral",
+   "basis": "data",
+   "ev": {
+    "k": "esc"
+   }
+  },
+  {
+   "a": "psy",
+   "d": "ub",
+   "tr": false,
+   "side": "N",
+   "short": "blocked",
+   "title": "Blocks the assist; Zangief dashes in low",
+   "basis": "measured",
+   "ev": {
+    "k": "blk",
+    "at": 2,
+    "from": 2,
+    "crouch": false,
+    "by": "psy",
+    "then": 33,
+    "why": "measured: zangief is free 21 frames first (frame 3), but can't use it: tried cr.LK, cr.LK (walked in), s.LP, s.LP (walked in), cr.LP, cr.LP (walked in), s.HP, s.HP (walked in), s.HK, s.HK (walked in), cr.HP, cr.HP (walked in) from frame 3, due by frame None: cr.LK (walked in): missed"
+   }
+  },
+  {
+   "a": "grab0",
+   "d": "ub",
+   "tr": false,
+   "side": "M",
+   "short": "grabbed",
+   "title": "Grabbed in the pre-jump",
+   "basis": "inferred",
+   "ev": {
+    "k": "thrR",
+    "at": 1
+   }
+  },
+  {
+   "a": "air0",
+   "d": "ub",
+   "tr": false,
+   "side": "M",
+   "short": "blocked, then low",
+   "title": "Blocked high; Zangief lands first and goes low",
+   "basis": "inferred",
+   "ev": {
+    "k": "blk",
+    "at": 1,
+    "from": 1,
+    "crouch": false,
+    "by": "att",
+    "then": 20
+   }
+  },
+  {
+   "a": "air1",
+   "d": "ub",
+   "tr": false,
+   "side": "M",
+   "short": "blocked, then low",
+   "title": "Blocked high; Zangief lands first and goes low",
+   "basis": "inferred",
+   "ev": {
+    "k": "blk",
+    "at": 1,
+    "from": 1,
+    "crouch": false,
+    "by": "att",
+    "then": 20
+   }
+  },
+  {
+   "a": "late",
+   "d": "ub",
+   "tr": false,
+   "side": "N",
+   "short": "escapes",
+   "title": "The cr.LK passes under the jump",
+   "basis": "data",
+   "ev": {
+    "k": "esc"
+   }
+  },
+  {
+   "a": "thr1",
+   "d": "ub",
+   "tr": false,
+   "side": "N",
+   "short": "block",
+   "title": "The jump turns into a guard",
+   "basis": "data",
+   "ev": {
+    "k": "blk",
+    "at": 17,
+    "from": 2,
+    "crouch": false,
+    "by": "att",
+    "why": "Ryu is ahead, but Zangief is about 217–255 units away: nothing of Ryu's reaches him before he is free, and a walk-up throw comes long after (measured with Magneto against Ryu)."
+   }
+  },
+  {
+   "a": "meaty",
+   "d": "nj",
+   "tr": false,
+   "side": "N",
+   "short": "escapes",
+   "title": "The cr.LK passes under the jump",
+   "basis": "data",
+   "ev": {
+    "k": "esc"
+   }
+  },
+  {
+   "a": "shk",
+   "d": "nj",
+   "tr": false,
+   "side": "M",
+   "short": "hit",
+   "title": "The s.HK catches the jump start",
+   "basis": "data",
+   "ev": {
+    "k": "hitR",
+    "at": 1,
+    "how": "hi",
+    "by": "att",
+    "why": "measured: ryu is free 3 frames first after the last contact (frame 13: ryu free on 57, zangief on 60)"
+   }
+  },
+  {
+   "a": "slp",
+   "d": "nj",
+   "tr": false,
+   "side": "M",
+   "short": "hit",
+   "title": "The s.LP catches the jump start",
+   "basis": "data",
+   "ev": {
+    "k": "hitR",
+    "at": 1,
+    "how": "hi",
+    "by": "att"
+   }
+  },
+  {
+   "a": "thr4",
+   "d": "nj",
+   "tr": false,
+   "side": "R",
+   "short": "escapes",
+   "title": "Jumps clear of the throw and the s.HP",
+   "basis": "data",
+   "ev": {
+    "k": "esc"
+   }
+  },
+  {
+   "a": "bait",
+   "d": "nj",
+   "tr": false,
+   "side": "N",
+   "short": "—",
+   "title": "Ryu jumps out; neutral",
+   "basis": "data",
+   "ev": {
+    "k": "esc"
+   }
+  },
+  {
+   "a": "psy",
+   "d": "nj",
+   "tr": false,
+   "side": "M",
+   "short": "hit",
+   "title": "The blade hits the jump start",
+   "basis": "data",
+   "ev": {
+    "k": "hitR",
+    "at": 2,
+    "how": "hi",
+    "by": "psy"
+   }
+  },
+  {
+   "a": "grab0",
+   "d": "nj",
+   "tr": false,
+   "side": "M",
+   "short": "grabbed",
+   "title": "Grabbed in the pre-jump",
+   "basis": "inferred",
+   "ev": {
+    "k": "thrR",
+    "at": 1
+   }
+  },
+  {
+   "a": "air0",
+   "d": "nj",
+   "tr": false,
+   "side": "M",
+   "short": "hit",
+   "title": "The air attack hits the jump start",
+   "basis": "inferred",
+   "ev": {
+    "k": "hitR",
+    "at": 1,
+    "how": "hi",
+    "by": "att"
+   }
+  },
+  {
+   "a": "air1",
+   "d": "nj",
+   "tr": false,
+   "side": "M",
+   "short": "hit",
+   "title": "The air attack hits the jump start",
+   "basis": "inferred",
+   "ev": {
+    "k": "hitR",
+    "at": 1,
+    "how": "hi",
+    "by": "att"
+   }
+  },
+  {
+   "a": "late",
+   "d": "nj",
+   "tr": false,
+   "side": "N",
+   "short": "escapes",
+   "title": "The cr.LK passes under the jump",
+   "basis": "data",
+   "ev": {
+    "k": "esc"
+   }
+  },
+  {
+   "a": "thr1",
+   "d": "nj",
+   "tr": false,
+   "side": "R",
+   "short": "escapes",
+   "title": "s.HP misses the jump",
+   "basis": "data",
+   "ev": {
+    "k": "esc"
+   }
+  },
+  {
+   "a": "meaty",
+   "d": "fj",
+   "tr": false,
+   "side": "N",
+   "short": "escapes",
+   "title": "The cr.LK passes under the jump",
+   "basis": "data",
+   "ev": {
+    "k": "esc"
+   }
+  },
+  {
+   "a": "shk",
+   "d": "fj",
+   "tr": false,
+   "side": "M",
+   "short": "hit",
+   "title": "The s.HK catches the jump start",
+   "basis": "data",
+   "ev": {
+    "k": "hitR",
+    "at": 1,
+    "how": "hi",
+    "by": "att",
+    "why": "measured: ryu is free 3 frames first after the last contact (frame 13: ryu free on 57, zangief on 60)"
+   }
+  },
+  {
+   "a": "slp",
+   "d": "fj",
+   "tr": false,
+   "side": "M",
+   "short": "hit",
+   "title": "The s.LP catches the jump start",
+   "basis": "data",
+   "ev": {
+    "k": "hitR",
+    "at": 1,
+    "how": "hi",
+    "by": "att"
+   }
+  },
+  {
+   "a": "thr4",
+   "d": "fj",
+   "tr": false,
+   "side": "R",
+   "short": "escapes",
+   "title": "Jumps clear of the throw and the s.HP",
+   "basis": "data",
+   "ev": {
+    "k": "esc"
+   }
+  },
+  {
+   "a": "bait",
+   "d": "fj",
+   "tr": false,
+   "side": "N",
+   "short": "—",
+   "title": "Ryu jumps in on Zangief",
+   "basis": "data",
+   "ev": {
+    "k": "esc"
+   }
+  },
+  {
+   "a": "psy",
+   "d": "fj",
+   "tr": false,
+   "side": "M",
+   "short": "hit",
+   "title": "The blade hits the jump start",
+   "basis": "data",
+   "ev": {
+    "k": "hitR",
+    "at": 2,
+    "how": "hi",
+    "by": "psy"
+   }
+  },
+  {
+   "a": "grab0",
+   "d": "fj",
+   "tr": false,
+   "side": "M",
+   "short": "grabbed",
+   "title": "Grabbed in the pre-jump",
+   "basis": "inferred",
+   "ev": {
+    "k": "thrR",
+    "at": 1
+   }
+  },
+  {
+   "a": "air0",
+   "d": "fj",
+   "tr": false,
+   "side": "M",
+   "short": "hit",
+   "title": "The air attack hits the jump start",
+   "basis": "inferred",
+   "ev": {
+    "k": "hitR",
+    "at": 1,
+    "how": "hi",
+    "by": "att"
+   }
+  },
+  {
+   "a": "air1",
+   "d": "fj",
+   "tr": false,
+   "side": "M",
+   "short": "hit",
+   "title": "The air attack hits the jump start",
+   "basis": "inferred",
+   "ev": {
+    "k": "hitR",
+    "at": 1,
+    "how": "hi",
+    "by": "att"
+   }
+  },
+  {
+   "a": "late",
+   "d": "fj",
+   "tr": false,
+   "side": "N",
+   "short": "escapes",
+   "title": "The cr.LK passes under the jump",
+   "basis": "data",
+   "ev": {
+    "k": "esc"
+   }
+  },
+  {
+   "a": "thr1",
+   "d": "fj",
+   "tr": false,
+   "side": "R",
+   "short": "escapes",
+   "title": "s.HP misses the jump",
+   "basis": "data",
+   "ev": {
+    "k": "esc"
+   }
+  },
+  {
+   "a": "meaty",
+   "d": "tech",
+   "tr": false,
+   "side": "M",
+   "short": "hit",
+   "title": "Holding → is no guard",
+   "basis": "rule",
+   "ev": {
+    "k": "hitR",
+    "at": 1,
+    "how": "lo",
+    "by": "att"
+   }
+  },
+  {
+   "a": "shk",
+   "d": "tech",
+   "tr": false,
+   "side": "M",
+   "short": "hit",
+   "title": "Holding → is no guard",
+   "basis": "rule",
+   "ev": {
+    "k": "hitR",
+    "at": 1,
+    "how": "hi",
+    "by": "att",
+    "why": "measured: ryu is free 3 frames first after the last contact (frame 13: ryu free on 57, zangief on 60)"
+   }
+  },
+  {
+   "a": "slp",
+   "d": "tech",
+   "tr": false,
+   "side": "M",
+   "short": "hit",
+   "title": "Holding → is no guard",
+   "basis": "rule",
+   "ev": {
+    "k": "hitR",
+    "at": 1,
+    "how": "hi",
+    "by": "att"
+   }
+  },
+  {
+   "a": "thr4",
+   "d": "tech",
+   "tr": false,
+   "side": "N",
+   "short": "tech",
+   "title": "Throw broken: both knocked apart",
+   "basis": "rule",
+   "ev": {
+    "k": "tech",
+    "at": 27,
+    "grab": 4,
+    "why": "measured: zangief is free 9 frames first after the last contact (frame 4: ryu free on 36, zangief on 27)"
+   }
+  },
+  {
+   "a": "bait",
+   "d": "tech",
+   "tr": false,
+   "side": "R",
+   "short": "throws",
+   "title": "Ryu's →+HP throws Zangief as he backs off",
+   "basis": "data",
+   "ev": {
+    "k": "thrM",
+    "at": 5
+   }
+  },
+  {
+   "a": "psy",
+   "d": "tech",
+   "tr": false,
+   "side": "M",
+   "short": "hit",
+   "title": "Holding → is no guard",
+   "basis": "rule",
+   "ev": {
+    "k": "hitR",
+    "at": 2,
+    "how": "hi",
+    "by": "psy"
+   }
+  },
+  {
+   "a": "grab0",
+   "d": "tech",
+   "tr": false,
+   "side": "M",
+   "short": "grabbed",
+   "title": "Grabbed: a command grab can't be teched",
+   "basis": "inferred",
+   "ev": {
+    "k": "thrR",
+    "at": 1
+   }
+  },
+  {
+   "a": "air0",
+   "d": "tech",
+   "tr": false,
+   "side": "M",
+   "short": "hit",
+   "title": "Holding → is no guard",
+   "basis": "inferred",
+   "ev": {
+    "k": "hitR",
+    "at": 1,
+    "how": "hi",
+    "by": "att"
+   }
+  },
+  {
+   "a": "air1",
+   "d": "tech",
+   "tr": false,
+   "side": "M",
+   "short": "hit",
+   "title": "Holding → is no guard",
+   "basis": "inferred",
+   "ev": {
+    "k": "hitR",
+    "at": 1,
+    "how": "hi",
+    "by": "att"
+   }
+  },
+  {
+   "a": "late",
+   "d": "tech",
+   "tr": false,
+   "side": "R",
+   "short": "throws",
+   "title": "Zangief stands inside Ryu's throw reach: thrown on frame 5",
+   "basis": "data",
+   "ev": {
+    "k": "thrM",
+    "at": 5
+   }
+  },
+  {
+   "a": "thr1",
+   "d": "tech",
+   "tr": false,
+   "side": "R",
+   "short": "throws",
+   "title": "Ryu's throw beats the s.HP",
+   "basis": "data",
+   "ev": {
+    "k": "thrM",
+    "at": 5
+   }
+  },
+  {
+   "a": "meaty",
+   "d": "pb",
+   "tr": false,
+   "side": "N",
+   "short": "push",
+   "title": "Blocks, then push-blocks Zangief away",
+   "basis": "data",
+   "ev": {
+    "k": "blk",
+    "at": 1,
+    "from": 1,
+    "crouch": true,
+    "by": "att",
+    "pb": true,
+    "why": "Zangief is ahead, but nothing he has reaches Ryu in time (measured with Magneto against Ryu)."
+   }
+  },
+  {
+   "a": "shk",
+   "d": "pb",
+   "tr": false,
+   "side": "N",
+   "short": "push",
+   "title": "Blocks, then push-blocks Zangief away",
+   "basis": "data",
+   "ev": {
+    "k": "blk",
+    "at": 1,
+    "from": 1,
+    "crouch": true,
+    "by": "att",
+    "pb": true,
+    "why": "Ryu is ahead, but Zangief is about 217–255 units away: nothing of Ryu's reaches him before he is free, and a walk-up throw comes long after (measured with Magneto against Ryu)."
+   }
+  },
+  {
+   "a": "slp",
+   "d": "pb",
+   "tr": false,
+   "side": "N",
+   "short": "push",
+   "title": "Blocks, then push-blocks Zangief away",
+   "basis": "data",
+   "ev": {
+    "k": "blk",
+    "at": 1,
+    "from": 1,
+    "crouch": true,
+    "by": "att",
+    "pb": true,
+    "why": "measured: zangief is free 17 frames first after the last contact (frame 1: ryu free on 40, zangief on 23)"
+   }
+  },
+  {
+   "a": "thr4",
+   "d": "pb",
+   "tr": false,
+   "side": "N",
+   "short": "tech",
+   "title": "Thrown, but the mash breaks it",
+   "basis": "data",
+   "ev": {
+    "k": "tech",
+    "at": 27,
+    "grab": 4,
+    "why": "measured: zangief is free 9 frames first after the last contact (frame 4: ryu free on 36, zangief on 27)"
+   }
+  },
+  {
+   "a": "bait",
+   "d": "pb",
+   "tr": false,
+   "side": "N",
+   "short": "block",
+   "title": "Zangief blocks the cr.HP, pushed out of reach",
+   "basis": "inferred",
+   "ev": {
+    "k": "none",
+    "why": "Zangief is ahead, but the push leaves him about 285 units away: nothing of his reaches (measured with Magneto against Ryu)."
+   }
+  },
+  {
+   "a": "psy",
+   "d": "pb",
+   "tr": false,
+   "side": "N",
+   "short": "push",
+   "title": "Blocks; the push block moves Psylocke",
+   "basis": "data",
+   "ev": {
+    "k": "blk",
+    "at": 2,
+    "from": 2,
+    "crouch": true,
+    "by": "psy",
+    "pb": true,
+    "why": "Zangief is ahead, but Ryu is crouch-guarding: his lows are blocked and no overhead of his is fast enough (measured with Magneto against Ryu)."
+   }
+  },
+  {
+   "a": "grab0",
+   "d": "pb",
+   "tr": false,
+   "side": "M",
+   "short": "grabbed",
+   "title": "Grabbed on frame 1",
+   "basis": "inferred",
+   "ev": {
+    "k": "thrR",
+    "at": 1
+   }
+  },
+  {
+   "a": "air0",
+   "d": "pb",
+   "tr": false,
+   "side": "N",
+   "short": "push",
+   "title": "Blocks low, then push-blocks",
+   "basis": "inferred",
+   "ev": {
+    "k": "blk",
+    "at": 1,
+    "from": 1,
+    "crouch": true,
+    "by": "att",
+    "pb": true
+   }
+  },
+  {
+   "a": "air1",
+   "d": "pb",
+   "tr": false,
+   "side": "M",
+   "short": "hit",
+   "title": "The overhead hits the crouch",
+   "basis": "inferred",
+   "ev": {
+    "k": "hitR",
+    "at": 1,
+    "how": "cr",
+    "by": "att"
+   }
+  },
+  {
+   "a": "late",
+   "d": "pb",
+   "tr": false,
+   "side": "R",
+   "short": "trade",
+   "title": "The cr.LK hits the cr.HP's start-up",
+   "basis": "measured",
+   "ev": {
+    "k": "trade",
+    "at": 11,
+    "how": "cr",
+    "by": "att",
+    "why": "measured damage in the cell (to frame 67): ryu 6, zangief and psylocke 9"
+   }
+  },
+  {
+   "a": "thr1",
+   "d": "pb",
+   "tr": false,
+   "side": "R",
+   "short": "cr.HP",
+   "title": "The cr.HP is out first",
+   "basis": "inferred",
+   "ev": {
+    "k": "hitM",
+    "at": 12,
+    "by": "chp"
+   }
+  },
+  {
+   "a": "meaty",
+   "d": "srk",
+   "tr": false,
+   "side": "M",
+   "short": "hit",
+   "title": "No reversal: the low hits",
+   "basis": "data",
+   "ev": {
+    "k": "hitR",
+    "at": 1,
+    "how": "cr",
+    "by": "att"
+   }
+  },
+  {
+   "a": "shk",
+   "d": "srk",
+   "tr": false,
+   "side": "M",
+   "short": "hit",
+   "title": "No reversal: the s.HK hits",
+   "basis": "data",
+   "ev": {
+    "k": "hitR",
+    "at": 1,
+    "how": "cr",
+    "by": "att",
+    "why": "measured: ryu is free 3 frames first after the last contact (frame 13: ryu free on 57, zangief on 60)"
+   }
+  },
+  {
+   "a": "slp",
+   "d": "srk",
+   "tr": false,
+   "side": "M",
+   "short": "hit",
+   "title": "No reversal: the s.LP hits",
+   "basis": "data",
+   "ev": {
+    "k": "hitR",
+    "at": 1,
+    "how": "cr",
+    "by": "att"
+   }
+  },
+  {
+   "a": "thr4",
+   "d": "srk",
+   "tr": false,
+   "side": "M",
+   "short": "thrown",
+   "title": "No reversal: thrown on frame 4",
+   "basis": "rule",
+   "ev": {
+    "k": "thrR",
+    "at": 4
+   }
+  },
+  {
+   "a": "bait",
+   "d": "srk",
+   "tr": false,
+   "side": "N",
+   "short": "—",
+   "title": "Nothing happens",
+   "basis": "rule",
+   "ev": {
+    "k": "none"
+   }
+  },
+  {
+   "a": "psy",
+   "d": "srk",
+   "tr": false,
+   "side": "M",
+   "short": "hit",
+   "title": "No reversal: the blade hits",
+   "basis": "data",
+   "ev": {
+    "k": "hitR",
+    "at": 2,
+    "how": "cr",
+    "by": "psy"
+   }
+  },
+  {
+   "a": "grab0",
+   "d": "srk",
+   "tr": false,
+   "side": "M",
+   "short": "grabbed",
+   "title": "No reversal yet: grabbed on frame 1",
+   "basis": "inferred",
+   "ev": {
+    "k": "thrR",
+    "at": 1
+   }
+  },
+  {
+   "a": "air0",
+   "d": "srk",
+   "tr": false,
+   "side": "M",
+   "short": "hit",
+   "title": "No reversal: the jump-in hits",
+   "basis": "inferred",
+   "ev": {
+    "k": "hitR",
+    "at": 1,
+    "how": "cr",
+    "by": "att"
+   }
+  },
+  {
+   "a": "air1",
+   "d": "srk",
+   "tr": false,
+   "side": "M",
+   "short": "hit",
+   "title": "No reversal: the jump-in hits",
+   "basis": "inferred",
+   "ev": {
+    "k": "hitR",
+    "at": 1,
+    "how": "cr",
+    "by": "att"
+   }
+  },
+  {
+   "a": "late",
+   "d": "srk",
+   "tr": false,
+   "side": "M",
+   "short": "hit",
+   "title": "No reversal: the low hits",
+   "basis": "data",
+   "ev": {
+    "k": "hitR",
+    "at": 11,
+    "how": "cr",
+    "by": "att"
+   }
+  },
+  {
+   "a": "thr1",
+   "d": "srk",
+   "tr": false,
+   "side": "M",
+   "short": "hit",
+   "title": "No reversal: the s.HP hits",
+   "basis": "data",
+   "ev": {
+    "k": "hitR",
+    "at": 17,
+    "how": "cr",
+    "by": "att"
+   }
+  },
+  {
+   "a": "meaty",
+   "d": "mash",
+   "tr": false,
+   "side": "M",
+   "short": "hit",
+   "title": "The attack is active first",
+   "basis": "data",
+   "ev": {
+    "k": "hitR",
+    "at": 1,
+    "how": "cr",
+    "by": "att"
+   }
+  },
+  {
+   "a": "shk",
+   "d": "mash",
+   "tr": false,
+   "side": "M",
+   "short": "hit",
+   "title": "The attack is active first",
+   "basis": "data",
+   "ev": {
+    "k": "hitR",
+    "at": 1,
+    "how": "cr",
+    "by": "att",
+    "why": "measured: ryu is free 3 frames first after the last contact (frame 13: ryu free on 57, zangief on 60)"
+   }
+  },
+  {
+   "a": "slp",
+   "d": "mash",
+   "tr": false,
+   "side": "M",
+   "short": "hit",
+   "title": "The attack is active first",
+   "basis": "data",
+   "ev": {
+    "k": "hitR",
+    "at": 1,
+    "how": "cr",
+    "by": "att"
+   }
+  },
+  {
+   "a": "thr4",
+   "d": "mash",
+   "tr": false,
+   "side": "M",
+   "short": "thrown",
+   "title": "Thrown as the jab comes out",
+   "basis": "data",
+   "ev": {
+    "k": "thrR",
+    "at": 4
+   }
+  },
+  {
+   "a": "bait",
+   "d": "mash",
+   "tr": false,
+   "side": "M",
+   "short": "punished",
+   "title": "The jabs are blocked; Zangief punishes the crouching jabber",
+   "basis": "inferred",
+   "ev": {
+    "k": "punish",
+    "at": 30,
+    "blocked": 5,
+    "why": "measured: zangief is free first and punishes: cr.LP (walked in) hits on frame 61 for 6"
+   }
+  },
+  {
+   "a": "psy",
+   "d": "mash",
+   "tr": false,
+   "side": "M",
+   "short": "hit",
+   "title": "The blade is active first",
+   "basis": "data",
+   "ev": {
+    "k": "hitR",
+    "at": 2,
+    "how": "cr",
+    "by": "psy"
+   }
+  },
+  {
+   "a": "grab0",
+   "d": "mash",
+   "tr": false,
+   "side": "M",
+   "short": "grabbed",
+   "title": "Grabbed on frame 1",
+   "basis": "inferred",
+   "ev": {
+    "k": "thrR",
+    "at": 1
+   }
+  },
+  {
+   "a": "air0",
+   "d": "mash",
+   "tr": false,
+   "side": "M",
+   "short": "hit",
+   "title": "The jump-in is active first",
+   "basis": "inferred",
+   "ev": {
+    "k": "hitR",
+    "at": 1,
+    "how": "cr",
+    "by": "att"
+   }
+  },
+  {
+   "a": "air1",
+   "d": "mash",
+   "tr": false,
+   "side": "M",
+   "short": "hit",
+   "title": "The jump-in is active first",
+   "basis": "inferred",
+   "ev": {
+    "k": "hitR",
+    "at": 1,
+    "how": "cr",
+    "by": "att"
+   }
+  },
+  {
+   "a": "late",
+   "d": "mash",
+   "tr": false,
+   "side": "R",
+   "short": "jab",
+   "title": "The jab hits first",
+   "basis": "data",
+   "ev": {
+    "k": "hitM",
+    "at": 5,
+    "by": "jab"
+   }
+  },
+  {
+   "a": "thr1",
+   "d": "mash",
+   "tr": false,
+   "side": "R",
+   "short": "jab",
+   "title": "The jab hits first",
+   "basis": "data",
+   "ev": {
+    "k": "hitM",
+    "at": 5,
+    "by": "jab"
+   }
+  },
+  {
+   "a": "meaty",
+   "d": "roll",
+   "tr": false,
+   "side": "N",
+   "short": "n/a",
+   "title": "After a sweep he rolls as he lands: no setup is ready",
+   "basis": "data",
+   "ev": {
+    "k": "none"
+   }
+  },
+  {
+   "a": "shk",
+   "d": "roll",
+   "tr": false,
+   "side": "N",
+   "short": "n/a",
+   "title": "After a sweep he rolls as he lands: no setup is ready",
+   "basis": "data",
+   "ev": {
+    "k": "none"
+   }
+  },
+  {
+   "a": "slp",
+   "d": "roll",
+   "tr": false,
+   "side": "N",
+   "short": "n/a",
+   "title": "After a sweep he rolls as he lands: no setup is ready",
+   "basis": "data",
+   "ev": {
+    "k": "none"
+   }
+  },
+  {
+   "a": "thr4",
+   "d": "roll",
+   "tr": false,
+   "side": "N",
+   "short": "n/a",
+   "title": "After a sweep he rolls as he lands: no setup is ready",
+   "basis": "data",
+   "ev": {
+    "k": "none"
+   }
+  },
+  {
+   "a": "bait",
+   "d": "roll",
+   "tr": false,
+   "side": "N",
+   "short": "n/a",
+   "title": "After a sweep he rolls as he lands: no setup is ready",
+   "basis": "data",
+   "ev": {
+    "k": "none"
+   }
+  },
+  {
+   "a": "psy",
+   "d": "roll",
+   "tr": false,
+   "side": "N",
+   "short": "n/a",
+   "title": "After a sweep he rolls as he lands: no setup is ready",
+   "basis": "data",
+   "ev": {
+    "k": "none"
+   }
+  },
+  {
+   "a": "grab0",
+   "d": "roll",
+   "tr": false,
+   "side": "N",
+   "short": "n/a",
+   "title": "After a sweep he rolls as he lands: no setup is ready",
+   "basis": "inferred",
+   "ev": {
+    "k": "none"
+   }
+  },
+  {
+   "a": "air0",
+   "d": "roll",
+   "tr": false,
+   "side": "N",
+   "short": "n/a",
+   "title": "After a sweep he rolls as he lands: no setup is ready",
+   "basis": "inferred",
+   "ev": {
+    "k": "none"
+   }
+  },
+  {
+   "a": "air1",
+   "d": "roll",
+   "tr": false,
+   "side": "N",
+   "short": "n/a",
+   "title": "After a sweep he rolls as he lands: no setup is ready",
+   "basis": "inferred",
+   "ev": {
+    "k": "none"
+   }
+  },
+  {
+   "a": "late",
+   "d": "roll",
+   "tr": false,
+   "side": "N",
+   "short": "n/a",
+   "title": "After a sweep he rolls as he lands: no setup is ready",
+   "basis": "data",
+   "ev": {
+    "k": "none"
+   }
+  },
+  {
+   "a": "thr1",
+   "d": "roll",
+   "tr": false,
+   "side": "N",
+   "short": "n/a",
+   "title": "After a sweep he rolls as he lands: no setup is ready",
+   "basis": "data",
+   "ev": {
+    "k": "none"
+   }
+  },
+  {
+   "a": "meaty",
+   "d": "srk",
+   "tr": true,
+   "side": "R",
+   "short": "reversal",
+   "title": "Shoryuken (L) goes through and hits",
+   "basis": "data",
+   "ev": {
+    "k": "hitM",
+    "at": 4,
+    "by": "rev",
+    "why": "measured: zangief is free 2 frames first after the last contact (frame 4: ryu free on 66, zangief on 64)"
+   }
+  },
+  {
+   "a": "shk",
+   "d": "srk",
+   "tr": true,
+   "side": "R",
+   "short": "reversal",
+   "title": "Shoryuken (L) goes through and hits",
+   "basis": "data",
+   "ev": {
+    "k": "hitM",
+    "at": 4,
+    "by": "rev",
+    "why": "measured: zangief is free 2 frames first after the last contact (frame 4: ryu free on 66, zangief on 64)"
+   }
+  },
+  {
+   "a": "slp",
+   "d": "srk",
+   "tr": true,
+   "side": "R",
+   "short": "reversal",
+   "title": "Shoryuken (L) goes through and hits",
+   "basis": "data",
+   "ev": {
+    "k": "hitM",
+    "at": 4,
+    "by": "rev",
+    "why": "measured: zangief is free 2 frames first after the last contact (frame 4: ryu free on 66, zangief on 64)"
+   }
+  },
+  {
+   "a": "thr4",
+   "d": "srk",
+   "tr": true,
+   "side": "R",
+   "short": "reversal",
+   "title": "Shoryuken (L) can't be thrown",
+   "basis": "data",
+   "ev": {
+    "k": "hitM",
+    "at": 4,
+    "by": "rev",
+    "why": "measured: zangief is free 2 frames first after the last contact (frame 4: ryu free on 66, zangief on 64)"
+   }
+  },
+  {
+   "a": "bait",
+   "d": "srk",
+   "tr": true,
+   "side": "M",
+   "short": "punished",
+   "title": "Blocked: Ryu -18",
+   "basis": "inferred",
+   "ev": {
+    "k": "punish",
+    "at": 36,
+    "blocked": 4,
+    "why": "measured: zangief is free first and punishes: cr.LP hits on frame 55 for 6"
+   }
+  },
+  {
+   "a": "psy",
+   "d": "srk",
+   "tr": true,
+   "side": "R",
+   "short": "trade",
+   "title": "Hits Psylocke; Zangief answers from afar",
+   "basis": "inferred",
+   "ev": {
+    "k": "hitPsy",
+    "at": 4,
+    "then": 36,
+    "why": "A trade in Ryu's favour: Psylocke loses far more than Ryu (measured with Magneto against Ryu: 23 against 4)."
+   }
+  },
+  {
+   "a": "grab0",
+   "d": "srk",
+   "tr": true,
+   "side": "R",
+   "short": "reversal",
+   "title": "Shoryuken (L) can't be grabbed",
+   "basis": "inferred",
+   "ev": {
+    "k": "hitM",
+    "at": 4,
+    "by": "rev"
+   }
+  },
+  {
+   "a": "air0",
+   "d": "srk",
+   "tr": true,
+   "side": "R",
+   "short": "reversal",
+   "title": "Shoryuken (L) goes through and hits",
+   "basis": "inferred",
+   "ev": {
+    "k": "hitM",
+    "at": 4,
+    "by": "rev",
+    "air": true
+   }
+  },
+  {
+   "a": "air1",
+   "d": "srk",
+   "tr": true,
+   "side": "R",
+   "short": "reversal",
+   "title": "Shoryuken (L) goes through and hits",
+   "basis": "inferred",
+   "ev": {
+    "k": "hitM",
+    "at": 4,
+    "by": "rev",
+    "air": true
+   }
+  },
+  {
+   "a": "late",
+   "d": "srk",
+   "tr": true,
+   "side": "R",
+   "short": "reversal",
+   "title": "Shoryuken (L) goes through and hits",
+   "basis": "data",
+   "ev": {
+    "k": "hitM",
+    "at": 4,
+    "by": "rev",
+    "why": "measured: zangief is free 2 frames first after the last contact (frame 4: ryu free on 66, zangief on 64)"
+   }
+  },
+  {
+   "a": "thr1",
+   "d": "srk",
+   "tr": true,
+   "side": "R",
+   "short": "reversal",
+   "title": "Shoryuken (L) goes through and hits",
+   "basis": "data",
+   "ev": {
+    "k": "hitM",
+    "at": 4,
+    "by": "rev",
+    "why": "measured: zangief is free 2 frames first after the last contact (frame 4: ryu free on 66, zangief on 64)"
+   }
+  }
+ ],
+ "byDefender": {
+  "ryu": {
+   "M": 64,
+   "R": 21,
+   "N": 36,
+   "na": 110,
+   "unk": 0,
+   "columns": [
+    "meaty",
+    "shk",
+    "slp",
+    "thr4",
+    "bait",
+    "psy",
+    "grab0",
+    "air0",
+    "air1",
+    "late",
+    "thr1"
+   ]
+  },
+  "zangief": {
+   "M": 85,
+   "R": 15,
+   "N": 32,
+   "na": 100,
+   "unk": 0,
+   "columns": [
+    "meaty",
+    "shk",
+    "slp",
+    "thr4",
+    "bait",
+    "psy",
+    "ji",
+    "grab0",
+    "air0",
+    "air1",
+    "late",
+    "thr1"
+   ]
+  },
+  "guile": {
+   "M": 70,
+   "R": 25,
+   "N": 37,
+   "na": 100,
+   "unk": 0,
+   "columns": [
+    "meaty",
+    "shk",
+    "slp",
+    "thr4",
+    "bait",
+    "psy",
+    "ji",
+    "grab0",
+    "air0",
+    "air1",
+    "late",
+    "thr1"
+   ]
+  },
+  "morrigan": {
+   "M": 74,
+   "R": 10,
+   "N": 37,
+   "na": 110,
+   "unk": 0,
+   "columns": [
+    "meaty",
+    "shk",
+    "slp",
+    "thr4",
+    "bait",
+    "psy",
+    "grab0",
+    "air0",
+    "air1",
+    "late",
+    "thr1"
+   ]
+  },
+  "anakaris": {
+   "M": 92,
+   "R": 5,
+   "N": 35,
+   "na": 100,
+   "unk": 0,
+   "columns": [
+    "meaty",
+    "shk",
+    "slp",
+    "thr4",
+    "bait",
+    "psy",
+    "ji",
+    "grab0",
+    "air0",
+    "air1",
+    "late",
+    "thr1"
+   ]
+  },
+  "strider": {
+   "M": 63,
+   "R": 10,
+   "N": 37,
+   "na": 110,
+   "unk": 11,
+   "columns": [
+    "meaty",
+    "shk",
+    "slp",
+    "thr4",
+    "bait",
+    "psy",
+    "grab0",
+    "air0",
+    "air1",
+    "late",
+    "thr1"
+   ]
+  },
+  "cyclops": {
+   "M": 76,
+   "R": 20,
+   "N": 36,
+   "na": 100,
+   "unk": 0,
+   "columns": [
+    "meaty",
+    "shk",
+    "slp",
+    "thr4",
+    "bait",
+    "psy",
+    "ji",
+    "grab0",
+    "air0",
+    "air1",
+    "late",
+    "thr1"
+   ]
+  },
+  "wolverine": {
+   "M": 54,
+   "R": 10,
+   "N": 35,
+   "na": 110,
+   "unk": 22,
+   "columns": [
+    "meaty",
+    "shk",
+    "slp",
+    "thr4",
+    "bait",
+    "psy",
+    "grab0",
+    "air0",
+    "air1",
+    "late",
+    "thr1"
+   ]
+  },
+  "psylocke": {
+   "M": 76,
+   "R": 18,
+   "N": 38,
+   "na": 100,
+   "unk": 0,
+   "columns": [
+    "meaty",
+    "shk",
+    "slp",
+    "thr4",
+    "bait",
+    "psy",
+    "ji",
+    "grab0",
+    "air0",
+    "air1",
+    "late",
+    "thr1"
+   ]
+  },
+  "iceman": {
+   "M": 75,
+   "R": 9,
+   "N": 37,
+   "na": 110,
+   "unk": 0,
+   "columns": [
+    "meaty",
+    "shk",
+    "slp",
+    "thr4",
+    "bait",
+    "psy",
+    "grab0",
+    "air0",
+    "air1",
+    "late",
+    "thr1"
+   ]
+  },
+  "rogue": {
+   "M": 87,
+   "R": 10,
+   "N": 35,
+   "na": 100,
+   "unk": 0,
+   "columns": [
+    "meaty",
+    "shk",
+    "slp",
+    "thr4",
+    "bait",
+    "psy",
+    "ji",
+    "grab0",
+    "air0",
+    "air1",
+    "late",
+    "thr1"
+   ]
+  },
+  "captain_america": {
+   "M": 89,
+   "R": 8,
+   "N": 35,
+   "na": 100,
+   "unk": 0,
+   "columns": [
+    "meaty",
+    "shk",
+    "slp",
+    "thr4",
+    "bait",
+    "psy",
+    "ji",
+    "grab0",
+    "air0",
+    "air1",
+    "late",
+    "thr1"
+   ]
+  },
+  "spider_man": {
+   "M": 72,
+   "R": 14,
+   "N": 35,
+   "na": 110,
+   "unk": 0,
+   "columns": [
+    "meaty",
+    "shk",
+    "slp",
+    "thr4",
+    "bait",
+    "psy",
+    "grab0",
+    "air0",
+    "air1",
+    "late",
+    "thr1"
+   ]
+  },
+  "hulk": {
+   "M": 66,
+   "R": 14,
+   "N": 52,
+   "na": 100,
+   "unk": 0,
+   "columns": [
+    "meaty",
+    "shk",
+    "slp",
+    "thr4",
+    "bait",
+    "psy",
+    "ji",
+    "grab0",
+    "air0",
+    "air1",
+    "late",
+    "thr1"
+   ]
+  },
+  "venom": {
+   "M": 65,
+   "R": 10,
+   "N": 35,
+   "na": 110,
+   "unk": 11,
+   "columns": [
+    "meaty",
+    "shk",
+    "slp",
+    "thr4",
+    "bait",
+    "psy",
+    "grab0",
+    "air0",
+    "air1",
+    "late",
+    "thr1"
+   ]
+  },
+  "doom": {
+   "M": 89,
+   "R": 8,
+   "N": 35,
+   "na": 100,
+   "unk": 0,
+   "columns": [
+    "meaty",
+    "shk",
+    "slp",
+    "thr4",
+    "bait",
+    "psy",
+    "ji",
+    "grab0",
+    "air0",
+    "air1",
+    "late",
+    "thr1"
+   ]
+  },
+  "tron": {
+   "M": 87,
+   "R": 10,
+   "N": 35,
+   "na": 100,
+   "unk": 0,
+   "columns": [
+    "meaty",
+    "shk",
+    "slp",
+    "thr4",
+    "bait",
+    "psy",
+    "ji",
+    "grab0",
+    "air0",
+    "air1",
+    "late",
+    "thr1"
+   ]
+  },
+  "jill": {
+   "M": 75,
+   "R": 11,
+   "N": 35,
+   "na": 110,
+   "unk": 0,
+   "columns": [
+    "meaty",
+    "shk",
+    "slp",
+    "thr4",
+    "bait",
+    "psy",
+    "grab0",
+    "air0",
+    "air1",
+    "late",
+    "thr1"
+   ]
+  },
+  "hayato": {
+   "M": 78,
+   "R": 8,
+   "N": 35,
+   "na": 110,
+   "unk": 0,
+   "columns": [
+    "meaty",
+    "shk",
+    "slp",
+    "thr4",
+    "bait",
+    "psy",
+    "grab0",
+    "air0",
+    "air1",
+    "late",
+    "thr1"
+   ]
+  },
+  "ruby_heart": {
+   "M": 88,
+   "R": 9,
+   "N": 35,
+   "na": 100,
+   "unk": 0,
+   "columns": [
+    "meaty",
+    "shk",
+    "slp",
+    "thr4",
+    "bait",
+    "psy",
+    "ji",
+    "grab0",
+    "air0",
+    "air1",
+    "late",
+    "thr1"
+   ]
+  },
+  "sonson": {
+   "M": 55,
+   "R": 9,
+   "N": 35,
+   "na": 110,
+   "unk": 22,
+   "columns": [
+    "meaty",
+    "shk",
+    "slp",
+    "thr4",
+    "bait",
+    "psy",
+    "grab0",
+    "air0",
+    "air1",
+    "late",
+    "thr1"
+   ]
+  },
+  "amingo": {
+   "M": 89,
+   "R": 8,
+   "N": 35,
+   "na": 100,
+   "unk": 0,
+   "columns": [
+    "meaty",
+    "shk",
+    "slp",
+    "thr4",
+    "bait",
+    "psy",
+    "ji",
+    "grab0",
+    "air0",
+    "air1",
+    "late",
+    "thr1"
+   ]
+  },
+  "marrow": {
+   "M": 78,
+   "R": 8,
+   "N": 35,
+   "na": 110,
+   "unk": 0,
+   "columns": [
+    "meaty",
+    "shk",
+    "slp",
+    "thr4",
+    "bait",
+    "psy",
+    "grab0",
+    "air0",
+    "air1",
+    "late",
+    "thr1"
+   ]
+  },
+  "cable": {
+   "M": 76,
+   "R": 19,
+   "N": 37,
+   "na": 100,
+   "unk": 0,
+   "columns": [
+    "meaty",
+    "shk",
+    "slp",
+    "thr4",
+    "bait",
+    "psy",
+    "ji",
+    "grab0",
+    "air0",
+    "air1",
+    "late",
+    "thr1"
+   ]
+  },
+  "chun_li": {
+   "M": 64,
+   "R": 11,
+   "N": 35,
+   "na": 110,
+   "unk": 11,
+   "columns": [
+    "meaty",
+    "shk",
+    "slp",
+    "thr4",
+    "bait",
+    "psy",
+    "grab0",
+    "air0",
+    "air1",
+    "late",
+    "thr1"
+   ]
+  },
+  "mega_man": {
+   "M": 52,
+   "R": 9,
+   "N": 38,
+   "na": 110,
+   "unk": 22,
+   "columns": [
+    "meaty",
+    "shk",
+    "slp",
+    "thr4",
+    "bait",
+    "psy",
+    "grab0",
+    "air0",
+    "air1",
+    "late",
+    "thr1"
+   ]
+  },
+  "roll": {
+   "M": 61,
+   "R": 6,
+   "N": 32,
+   "na": 110,
+   "unk": 22,
+   "columns": [
+    "meaty",
+    "shk",
+    "slp",
+    "thr4",
+    "bait",
+    "psy",
+    "grab0",
+    "air0",
+    "air1",
+    "late",
+    "thr1"
+   ]
+  },
+  "akuma": {
+   "M": 76,
+   "R": 22,
+   "N": 34,
+   "na": 100,
+   "unk": 0,
+   "columns": [
+    "meaty",
+    "shk",
+    "slp",
+    "thr4",
+    "bait",
+    "psy",
+    "ji",
+    "grab0",
+    "air0",
+    "air1",
+    "late",
+    "thr1"
+   ]
+  },
+  "bb_hood": {
+   "M": 75,
+   "R": 9,
+   "N": 37,
+   "na": 110,
+   "unk": 0,
+   "columns": [
+    "meaty",
+    "shk",
+    "slp",
+    "thr4",
+    "bait",
+    "psy",
+    "grab0",
+    "air0",
+    "air1",
+    "late",
+    "thr1"
+   ]
+  },
+  "felicia": {
+   "M": 86,
+   "R": 10,
+   "N": 36,
+   "na": 100,
+   "unk": 0,
+   "columns": [
+    "meaty",
+    "shk",
+    "slp",
+    "thr4",
+    "bait",
+    "psy",
+    "ji",
+    "grab0",
+    "air0",
+    "air1",
+    "late",
+    "thr1"
+   ]
+  },
+  "charlie": {
+   "M": 71,
+   "R": 24,
+   "N": 37,
+   "na": 100,
+   "unk": 0,
+   "columns": [
+    "meaty",
+    "shk",
+    "slp",
+    "thr4",
+    "bait",
+    "psy",
+    "ji",
+    "grab0",
+    "air0",
+    "air1",
+    "late",
+    "thr1"
+   ]
+  },
+  "sakura": {
+   "M": 75,
+   "R": 9,
+   "N": 37,
+   "na": 110,
+   "unk": 0,
+   "columns": [
+    "meaty",
+    "shk",
+    "slp",
+    "thr4",
+    "bait",
+    "psy",
+    "grab0",
+    "air0",
+    "air1",
+    "late",
+    "thr1"
+   ]
+  },
+  "dan": {
+   "M": 76,
+   "R": 22,
+   "N": 34,
+   "na": 100,
+   "unk": 0,
+   "columns": [
+    "meaty",
+    "shk",
+    "slp",
+    "thr4",
+    "bait",
+    "psy",
+    "ji",
+    "grab0",
+    "air0",
+    "air1",
+    "late",
+    "thr1"
+   ]
+  },
+  "cammy": {
+   "M": 78,
+   "R": 19,
+   "N": 35,
+   "na": 100,
+   "unk": 0,
+   "columns": [
+    "meaty",
+    "shk",
+    "slp",
+    "thr4",
+    "bait",
+    "psy",
+    "ji",
+    "grab0",
+    "air0",
+    "air1",
+    "late",
+    "thr1"
+   ]
+  },
+  "dhalsim": {
+   "M": 88,
+   "R": 9,
+   "N": 35,
+   "na": 100,
+   "unk": 0,
+   "columns": [
+    "meaty",
+    "shk",
+    "slp",
+    "thr4",
+    "bait",
+    "psy",
+    "ji",
+    "grab0",
+    "air0",
+    "air1",
+    "late",
+    "thr1"
+   ]
+  },
+  "m_bison": {
+   "M": 87,
+   "R": 8,
+   "N": 37,
+   "na": 100,
+   "unk": 0,
+   "columns": [
+    "meaty",
+    "shk",
+    "slp",
+    "thr4",
+    "bait",
+    "psy",
+    "ji",
+    "grab0",
+    "air0",
+    "air1",
+    "late",
+    "thr1"
+   ]
+  },
+  "ken": {
+   "M": 67,
+   "R": 20,
+   "N": 34,
+   "na": 110,
+   "unk": 0,
+   "columns": [
+    "meaty",
+    "shk",
+    "slp",
+    "thr4",
+    "bait",
+    "psy",
+    "grab0",
+    "air0",
+    "air1",
+    "late",
+    "thr1"
+   ]
+  },
+  "gambit": {
+   "M": 88,
+   "R": 9,
+   "N": 35,
+   "na": 100,
+   "unk": 0,
+   "columns": [
+    "meaty",
+    "shk",
+    "slp",
+    "thr4",
+    "bait",
+    "psy",
+    "ji",
+    "grab0",
+    "air0",
+    "air1",
+    "late",
+    "thr1"
+   ]
+  },
+  "juggernaut": {
+   "M": 62,
+   "R": 12,
+   "N": 58,
+   "na": 100,
+   "unk": 0,
+   "columns": [
+    "meaty",
+    "shk",
+    "slp",
+    "thr4",
+    "bait",
+    "psy",
+    "ji",
+    "grab0",
+    "air0",
+    "air1",
+    "late",
+    "thr1"
+   ]
+  },
+  "storm": {
+   "M": 87,
+   "R": 10,
+   "N": 35,
+   "na": 100,
+   "unk": 0,
+   "columns": [
+    "meaty",
+    "shk",
+    "slp",
+    "thr4",
+    "bait",
+    "psy",
+    "ji",
+    "grab0",
+    "air0",
+    "air1",
+    "late",
+    "thr1"
+   ]
+  },
+  "sabretooth": {
+   "M": 87,
+   "R": 10,
+   "N": 35,
+   "na": 100,
+   "unk": 0,
+   "columns": [
+    "meaty",
+    "shk",
+    "slp",
+    "thr4",
+    "bait",
+    "psy",
+    "ji",
+    "grab0",
+    "air0",
+    "air1",
+    "late",
+    "thr1"
+   ]
+  },
+  "magneto": {
+   "M": 89,
+   "R": 10,
+   "N": 33,
+   "na": 100,
+   "unk": 0,
+   "columns": [
+    "meaty",
+    "shk",
+    "slp",
+    "thr4",
+    "bait",
+    "psy",
+    "ji",
+    "grab0",
+    "air3",
+    "air1",
+    "late",
+    "thr1"
+   ]
+  },
+  "shuma_gorath": {
+   "M": 85,
+   "R": 10,
+   "N": 37,
+   "na": 100,
+   "unk": 0,
+   "columns": [
+    "meaty",
+    "shk",
+    "slp",
+    "thr4",
+    "bait",
+    "psy",
+    "ji",
+    "grab0",
+    "air0",
+    "air1",
+    "late",
+    "thr1"
+   ]
+  },
+  "war_machine": {
+   "M": 87,
+   "R": 7,
+   "N": 38,
+   "na": 100,
+   "unk": 0,
+   "columns": [
+    "meaty",
+    "shk",
+    "slp",
+    "thr4",
+    "bait",
+    "psy",
+    "ji",
+    "grab0",
+    "air0",
+    "air1",
+    "late",
+    "thr1"
+   ]
+  },
+  "silver_samurai": {
+   "M": 89,
+   "R": 8,
+   "N": 35,
+   "na": 100,
+   "unk": 0,
+   "columns": [
+    "meaty",
+    "shk",
+    "slp",
+    "thr4",
+    "bait",
+    "psy",
+    "ji",
+    "grab0",
+    "air0",
+    "air1",
+    "late",
+    "thr1"
+   ]
+  },
+  "omega_red": {
+   "M": 80,
+   "R": 17,
+   "N": 35,
+   "na": 100,
+   "unk": 0,
+   "columns": [
+    "meaty",
+    "shk",
+    "slp",
+    "thr4",
+    "bait",
+    "psy",
+    "ji",
+    "grab0",
+    "air0",
+    "air1",
+    "late",
+    "thr1"
+   ]
+  },
+  "spiral": {
+   "M": 87,
+   "R": 8,
+   "N": 37,
+   "na": 100,
+   "unk": 0,
+   "columns": [
+    "meaty",
+    "shk",
+    "slp",
+    "thr4",
+    "bait",
+    "psy",
+    "ji",
+    "grab0",
+    "air0",
+    "air1",
+    "late",
+    "thr1"
+   ]
+  },
+  "colossus": {
+   "M": 89,
+   "R": 8,
+   "N": 35,
+   "na": 100,
+   "unk": 0,
+   "columns": [
+    "meaty",
+    "shk",
+    "slp",
+    "thr4",
+    "bait",
+    "psy",
+    "ji",
+    "grab0",
+    "air0",
+    "air1",
+    "late",
+    "thr1"
+   ]
+  },
+  "iron_man": {
+   "M": 87,
+   "R": 7,
+   "N": 38,
+   "na": 100,
+   "unk": 0,
+   "columns": [
+    "meaty",
+    "shk",
+    "slp",
+    "thr4",
+    "bait",
+    "psy",
+    "ji",
+    "grab0",
+    "air0",
+    "air1",
+    "late",
+    "thr1"
+   ]
+  },
+  "sentinel": {
+   "M": 53,
+   "R": 15,
+   "N": 64,
+   "na": 100,
+   "unk": 0,
+   "columns": [
+    "meaty",
+    "shk",
+    "slp",
+    "thr4",
+    "bait",
+    "psy",
+    "ji",
+    "grab0",
+    "air3",
+    "air1",
+    "late",
+    "thr1"
+   ]
+  },
+  "blackheart": {
+   "M": 91,
+   "R": 8,
+   "N": 33,
+   "na": 100,
+   "unk": 0,
+   "columns": [
+    "meaty",
+    "shk",
+    "slp",
+    "thr4",
+    "bait",
+    "psy",
+    "ji",
+    "grab0",
+    "air3",
+    "air1",
+    "late",
+    "thr1"
+   ]
+  },
+  "thanos": {
+   "M": 89,
+   "R": 8,
+   "N": 35,
+   "na": 100,
+   "unk": 0,
+   "columns": [
+    "meaty",
+    "shk",
+    "slp",
+    "thr4",
+    "bait",
+    "psy",
+    "ji",
+    "grab0",
+    "air0",
+    "air1",
+    "late",
+    "thr1"
+   ]
+  },
+  "jin": {
+   "M": 78,
+   "R": 8,
+   "N": 35,
+   "na": 110,
+   "unk": 0,
+   "columns": [
+    "meaty",
+    "shk",
+    "slp",
+    "thr4",
+    "bait",
+    "psy",
+    "grab0",
+    "air0",
+    "air1",
+    "late",
+    "thr1"
+   ]
+  },
+  "captain_commando": {
+   "M": 87,
+   "R": 10,
+   "N": 35,
+   "na": 100,
+   "unk": 0,
+   "columns": [
+    "meaty",
+    "shk",
+    "slp",
+    "thr4",
+    "bait",
+    "psy",
+    "ji",
+    "grab0",
+    "air0",
+    "air1",
+    "late",
+    "thr1"
+   ]
+  },
+  "bone_wolverine": {
+   "M": 54,
+   "R": 10,
+   "N": 35,
+   "na": 110,
+   "unk": 22,
+   "columns": [
+    "meaty",
+    "shk",
+    "slp",
+    "thr4",
+    "bait",
+    "psy",
+    "grab0",
+    "air0",
+    "air1",
+    "late",
+    "thr1"
+   ]
+  },
+  "servbot": {
+   "M": 53,
+   "R": 14,
+   "N": 32,
+   "na": 110,
+   "unk": 22,
+   "columns": [
+    "meaty",
+    "shk",
+    "slp",
+    "thr4",
+    "bait",
+    "psy",
+    "grab0",
+    "air0",
+    "air1",
+    "late",
+    "thr1"
+   ]
+  }
+ },
+ "total": {
+  "M": 4301,
+  "R": 656,
+  "N": 2050,
+  "na": 5800,
+  "unk": 165
+ }
+}

@@ -1,0 +1,23 @@
+{
+ "crhp_sblk+call em": 1,
+ "crhp_sblk+call shock": 1,
+ "crhp_sblk+call flight": 1,
+ "crhp_cblk+call em": 1,
+ "crhp_cblk+call shock": 1,
+ "crhp_cblk+call flight": 1,
+ "thr1_sblk+call em": 1,
+ "thr1_sblk+call shock": 1,
+ "thr1_sblk+call flight": 1,
+ "thr1_cblk+call em": 1,
+ "thr1_cblk+call shock": 1,
+ "thr1_cblk+call flight": 1,
+ "thr1_jblk+call em": 1,
+ "thr1_jblk+call shock": 1,
+ "thr1_jblk+call flight": 1,
+ "thr4_sblk+call em": 1,
+ "thr4_sblk+call shock": 1,
+ "thr4_sblk+call flight": 1,
+ "thr4_jblk+call em": 1,
+ "thr4_jblk+call shock": 1,
+ "thr4_jblk+call flight": 1
+}

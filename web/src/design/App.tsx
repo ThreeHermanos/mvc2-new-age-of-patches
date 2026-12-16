@@ -21,7 +21,8 @@ export function App() {
         <a href="#top" aria-current={tab === 'doc' ? 'page' : undefined} onClick={() => setTab('doc')}>Design document</a>
         <a href="#explorer" aria-current={tab === 'explorer' ? 'page' : undefined}>Wake-up explorer</a>
       </nav>
-      <p className="sub">Marvel vs. Capcom 2 (Dreamcast) as a fighting game design system, read from the game's code.</p>
+      {/* the explorer puts its settings gear and what is on here (Explorer.tsx) */}
+      <div id="header-tools" className="header-tools" />
     </header>
     {tab === 'doc' ? <Doc /> : <Explorer />}
   </>;

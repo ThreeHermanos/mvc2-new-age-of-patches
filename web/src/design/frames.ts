@@ -3,7 +3,7 @@
    tools/sprite_dump.py), else the same numbers as this project read them (FALLBACK). */
 import { animAt, chain, dur, fbox, inflate, loadChar, loadShared, type CharData } from '../moves/model';
 
-export const RYU = 0x00, MAGNETO = 0x2C, PSYLOCKE = 0x08;
+export const RYU = 0x00, MAGNETO = 0x2C, PSYLOCKE = 0x08, CAPTAIN_COMMANDO = 0x38;
 
 /** an animation's timing: the game frame its attack box first shows (1 = the first frame), how
  *  many frames it shows, how long the whole animation runs, and how many frames from its start
@@ -20,11 +20,12 @@ export const MOVES = {
   magCrLK: [MAGNETO, 10, 0, 9], magJLK: [MAGNETO, 12, 0, 15], magSHP: [MAGNETO, 7, 2, 2], magLaunch: [MAGNETO, 20, 7, 65],
   magCrMK: [MAGNETO, 10, 1, 10], magThrow: [MAGNETO, 15, 0, -1], magDash: [MAGNETO, 2, 0, -1], magJump: [MAGNETO, 1, 1, -1],
   magAirDash: [MAGNETO, 26, 2, -1], magSLK: [MAGNETO, 8, 0, 3], magSLP: [MAGNETO, 7, 0, 0], magSHK: [MAGNETO, 8, 2, 5],
+  magJHK: [MAGNETO, 12, 2, 17], magCrLP: [MAGNETO, 9, 0, 6], ryuCrHP: [RYU, 9, 2, 8],
   psyBlade: [PSYLOCKE, 21, 12, 60],
 } as const;
 export type MoveKey = keyof typeof MOVES;
 
-/** as tools/sprite_dump.py's data gives them (checked against docs/ on 2026-12-11) */
+/** as tools/sprite_dump.py's data gives them (checked against docs/) */
 const FALLBACK: Record<MoveKey, Omit<MoveData, 'anim' | 'fromDisc'>> = {
   ryuSrkL: { startup: 4, active: 14, total: 40, inv: 13, rec: { damage: 20, guard: 'mid', level: 3, hitstop: 10, guardStun: null } },
   ryuSrkH: { startup: 5, active: 22, total: 49, inv: 14, rec: { damage: 20, guard: 'mid', level: 3, hitstop: 10, guardStun: null } },
@@ -47,7 +48,10 @@ const FALLBACK: Record<MoveKey, Omit<MoveData, 'anim' | 'fromDisc'>> = {
   magAirDash: { startup: 0, active: 0, total: 8 },
   magSLK: { startup: 7, active: 6, total: 22, rec: { damage: 4, guard: 'mid', level: 1, hitstop: 10, guardStun: null } },
   magSLP: { startup: 3, active: 3, total: 14, rec: { damage: 4, guard: 'mid', level: 1, hitstop: 10, guardStun: null } },
+  magCrLP: { startup: 3, active: 2, total: 13, rec: { damage: 4, guard: 'mid', level: 1, hitstop: 10, guardStun: null } },
   magSHK: { startup: 7, active: 20, total: 42, rec: { damage: 9, guard: 'mid', level: 3, hitstop: 10, guardStun: null } },
+  magJHK: { startup: 7, active: 6, total: 27, rec: { damage: 9, guard: 'overhead', level: 3, hitstop: 10, guardStun: null } },
+  ryuCrHP: { startup: 10, active: 5, total: 35, rec: { damage: 13, guard: 'mid', level: 3, hitstop: 12, guardStun: null } },
   psyBlade: { startup: 4, active: 31, total: 34, rec: { damage: 14, guard: 'mid', level: 2, hitstop: 10, guardStun: null } },
 };
 
@@ -85,7 +89,7 @@ export function fallbackMoves(): Record<MoveKey, MoveData> {
 export async function loadAll(): Promise<Loaded> {
   await loadShared();
   const chars: Loaded['chars'] = {};
-  for (const id of [RYU, MAGNETO, PSYLOCKE]) {
+  for (const id of [RYU, MAGNETO, PSYLOCKE, CAPTAIN_COMMANDO]) {
     const C = await loadChar(id); if (!C) continue;
     chars[id] = { C, pix: await inflate(C.pixels) };
   }

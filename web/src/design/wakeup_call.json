@@ -1,0 +1,3461 @@
+{
+ "note": "Made by tests/autotest/wakeup_call_results.py from test_wakeup_assist.py's \"call:\" cells. Do not edit by hand.",
+ "cells": {
+  "bait.cfj": {
+   "fate": "block",
+   "pass": true,
+   "damage": {
+    "ryu": 0,
+    "magneto": 2,
+    "psylocke": 0
+   },
+   "events": [
+    [
+     4,
+     "ryu_airborne"
+    ],
+    [
+     37,
+     "mag_block"
+    ]
+   ]
+  },
+  "bait.cg": {
+   "fate": "block",
+   "pass": true,
+   "damage": {
+    "ryu": 0,
+    "magneto": 2,
+    "psylocke": 0
+   },
+   "events": [
+    [
+     37,
+     "mag_block"
+    ]
+   ]
+  },
+  "bait.cnj": {
+   "fate": "block",
+   "pass": true,
+   "damage": {
+    "ryu": 0,
+    "magneto": 2,
+    "psylocke": 0
+   },
+   "events": [
+    [
+     4,
+     "ryu_airborne"
+    ],
+    [
+     37,
+     "mag_block"
+    ]
+   ]
+  },
+  "bait.fj": {
+   "fate": "block",
+   "pass": true,
+   "damage": {
+    "ryu": 0,
+    "magneto": 2,
+    "psylocke": 0
+   },
+   "events": [
+    [
+     4,
+     "ryu_airborne"
+    ],
+    [
+     37,
+     "mag_block"
+    ]
+   ]
+  },
+  "bait.mash": {
+   "fate": "hit",
+   "pass": true,
+   "damage": {
+    "ryu": 2,
+    "magneto": 23,
+    "psylocke": 0
+   },
+   "events": [
+    [
+     2,
+     "ryu_attacks"
+    ],
+    [
+     5,
+     "mag_block"
+    ],
+    [
+     27,
+     "mag_attacks"
+    ],
+    [
+     30,
+     "ryu_hit"
+    ],
+    [
+     37,
+     "mag_hit"
+    ]
+   ],
+   "ryu_hit": 30
+  },
+  "bait.nj": {
+   "fate": "block",
+   "pass": true,
+   "damage": {
+    "ryu": 0,
+    "magneto": 2,
+    "psylocke": 0
+   },
+   "events": [
+    [
+     4,
+     "ryu_airborne"
+    ],
+    [
+     37,
+     "mag_block"
+    ]
+   ]
+  },
+  "bait.pb": {
+   "fate": "block",
+   "pass": true,
+   "damage": {
+    "ryu": 0,
+    "magneto": 2,
+    "psylocke": 0
+   },
+   "events": [
+    [
+     3,
+     "ryu_attacks"
+    ],
+    [
+     37,
+     "mag_block"
+    ]
+   ]
+  },
+  "bait.roll": {
+   "fate": "block",
+   "pass": true,
+   "damage": {
+    "ryu": 0,
+    "magneto": 2,
+    "psylocke": 0
+   },
+   "events": [
+    [
+     37,
+     "mag_block"
+    ]
+   ]
+  },
+  "bait.sg": {
+   "fate": "block",
+   "pass": true,
+   "damage": {
+    "ryu": 0,
+    "magneto": 2,
+    "psylocke": 0
+   },
+   "events": [
+    [
+     37,
+     "mag_block"
+    ]
+   ]
+  },
+  "bait.srk": {
+   "fate": "hit",
+   "pass": true,
+   "damage": {
+    "ryu": 3,
+    "magneto": 25,
+    "psylocke": 0
+   },
+   "events": [
+    [
+     2,
+     "ryu_attacks"
+    ],
+    [
+     5,
+     "mag_block"
+    ],
+    [
+     20,
+     "ryu_airborne"
+    ],
+    [
+     34,
+     "mag_attacks"
+    ],
+    [
+     36,
+     "ryu_hit"
+    ],
+    [
+     37,
+     "mag_hit"
+    ]
+   ],
+   "ryu_hit": 36
+  },
+  "bait.srk.tr": {
+   "fate": "hit",
+   "pass": true,
+   "damage": {
+    "ryu": 2,
+    "magneto": 25,
+    "psylocke": 0
+   },
+   "events": [
+    [
+     1,
+     "ryu_attacks"
+    ],
+    [
+     4,
+     "mag_block"
+    ],
+    [
+     19,
+     "ryu_airborne"
+    ],
+    [
+     33,
+     "mag_attacks"
+    ],
+    [
+     35,
+     "ryu_hit"
+    ],
+    [
+     37,
+     "mag_hit"
+    ]
+   ],
+   "ryu_hit": 35
+  },
+  "bait.tech": {
+   "fate": "whiff",
+   "pass": true,
+   "damage": {
+    "ryu": 4,
+    "magneto": 2,
+    "psylocke": 0
+   },
+   "events": [
+    [
+     5,
+     "ryu_attacks"
+    ],
+    [
+     27,
+     "mag_block"
+    ],
+    [
+     72,
+     "mag_attacks"
+    ],
+    [
+     74,
+     "ryu_hit"
+    ]
+   ]
+  },
+  "bait.ub": {
+   "fate": "block",
+   "pass": true,
+   "damage": {
+    "ryu": 0,
+    "magneto": 2,
+    "psylocke": 0
+   },
+   "events": [
+    [
+     4,
+     "ryu_airborne"
+    ],
+    [
+     37,
+     "mag_block"
+    ]
+   ]
+  },
+  "bait.xg": {
+   "fate": "block",
+   "pass": true,
+   "damage": {
+    "ryu": 0,
+    "magneto": 2,
+    "psylocke": 0
+   },
+   "events": [
+    [
+     37,
+     "mag_block"
+    ]
+   ]
+  },
+  "crhp.cfj": {
+   "fate": "leave",
+   "pass": true,
+   "damage": {
+    "ryu": 13,
+    "magneto": 0,
+    "psylocke": 0
+   },
+   "events": [
+    [
+     1,
+     "mag_attacks"
+    ],
+    [
+     1,
+     "ryu_hit"
+    ],
+    [
+     43,
+     "ryu_airborne"
+    ]
+   ]
+  },
+  "crhp.cg": {
+   "fate": "hit",
+   "pass": true,
+   "damage": {
+    "ryu": 0,
+    "magneto": 23,
+    "psylocke": 0
+   },
+   "events": [
+    [
+     1,
+     "mag_attacks"
+    ],
+    [
+     1,
+     "ryu_block"
+    ],
+    [
+     37,
+     "mag_hit"
+    ]
+   ]
+  },
+  "crhp.cnj": {
+   "fate": "leave",
+   "pass": true,
+   "damage": {
+    "ryu": 13,
+    "magneto": 0,
+    "psylocke": 0
+   },
+   "events": [
+    [
+     1,
+     "mag_attacks"
+    ],
+    [
+     1,
+     "ryu_hit"
+    ],
+    [
+     43,
+     "ryu_airborne"
+    ]
+   ]
+  },
+  "crhp.fj": {
+   "fate": "leave",
+   "pass": true,
+   "damage": {
+    "ryu": 13,
+    "magneto": 0,
+    "psylocke": 0
+   },
+   "events": [
+    [
+     1,
+     "mag_attacks"
+    ],
+    [
+     1,
+     "ryu_hit"
+    ],
+    [
+     43,
+     "ryu_airborne"
+    ]
+   ]
+  },
+  "crhp.mash": {
+   "fate": "leave",
+   "pass": true,
+   "damage": {
+    "ryu": 13,
+    "magneto": 0,
+    "psylocke": 0
+   },
+   "events": [
+    [
+     1,
+     "mag_attacks"
+    ],
+    [
+     1,
+     "ryu_hit"
+    ],
+    [
+     43,
+     "ryu_airborne"
+    ]
+   ]
+  },
+  "crhp.nj": {
+   "fate": "leave",
+   "pass": true,
+   "damage": {
+    "ryu": 13,
+    "magneto": 0,
+    "psylocke": 0
+   },
+   "events": [
+    [
+     1,
+     "mag_attacks"
+    ],
+    [
+     1,
+     "ryu_hit"
+    ],
+    [
+     43,
+     "ryu_airborne"
+    ]
+   ]
+  },
+  "crhp.pb": {
+   "fate": "leave",
+   "pass": true,
+   "damage": {
+    "ryu": 13,
+    "magneto": 0,
+    "psylocke": 0
+   },
+   "events": [
+    [
+     1,
+     "mag_attacks"
+    ],
+    [
+     1,
+     "ryu_hit"
+    ],
+    [
+     43,
+     "ryu_airborne"
+    ]
+   ]
+  },
+  "crhp.roll": {
+   "fate": "leave",
+   "pass": true,
+   "damage": {
+    "ryu": 13,
+    "magneto": 0,
+    "psylocke": 0
+   },
+   "events": [
+    [
+     1,
+     "mag_attacks"
+    ],
+    [
+     1,
+     "ryu_hit"
+    ],
+    [
+     43,
+     "ryu_airborne"
+    ]
+   ]
+  },
+  "crhp.sg": {
+   "fate": "hit",
+   "pass": true,
+   "damage": {
+    "ryu": 0,
+    "magneto": 23,
+    "psylocke": 0
+   },
+   "events": [
+    [
+     1,
+     "mag_attacks"
+    ],
+    [
+     1,
+     "ryu_block"
+    ],
+    [
+     37,
+     "mag_hit"
+    ]
+   ]
+  },
+  "crhp.srk": {
+   "fate": "leave",
+   "pass": true,
+   "damage": {
+    "ryu": 13,
+    "magneto": 0,
+    "psylocke": 0
+   },
+   "events": [
+    [
+     1,
+     "mag_attacks"
+    ],
+    [
+     1,
+     "ryu_hit"
+    ],
+    [
+     43,
+     "ryu_airborne"
+    ]
+   ]
+  },
+  "crhp.srk.tr": {
+   "fate": "whiff",
+   "pass": true,
+   "damage": {
+    "ryu": 0,
+    "magneto": 21,
+    "psylocke": 0
+   },
+   "events": [
+    [
+     1,
+     "mag_attacks"
+    ],
+    [
+     1,
+     "ryu_attacks"
+    ],
+    [
+     4,
+     "mag_hit"
+    ],
+    [
+     19,
+     "ryu_airborne"
+    ]
+   ]
+  },
+  "crhp.tech": {
+   "fate": "leave",
+   "pass": true,
+   "damage": {
+    "ryu": 13,
+    "magneto": 0,
+    "psylocke": 0
+   },
+   "events": [
+    [
+     1,
+     "mag_attacks"
+    ],
+    [
+     1,
+     "ryu_hit"
+    ],
+    [
+     43,
+     "ryu_airborne"
+    ]
+   ]
+  },
+  "crhp.ub": {
+   "fate": "hit",
+   "pass": true,
+   "damage": {
+    "ryu": 0,
+    "magneto": 23,
+    "psylocke": 0
+   },
+   "events": [
+    [
+     1,
+     "mag_attacks"
+    ],
+    [
+     1,
+     "ryu_block"
+    ],
+    [
+     30,
+     "ryu_airborne"
+    ],
+    [
+     37,
+     "mag_hit"
+    ]
+   ]
+  },
+  "crhp.xg": {
+   "fate": "leave",
+   "pass": true,
+   "damage": {
+    "ryu": 13,
+    "magneto": 0,
+    "psylocke": 0
+   },
+   "events": [
+    [
+     1,
+     "mag_attacks"
+    ],
+    [
+     1,
+     "ryu_hit"
+    ],
+    [
+     43,
+     "ryu_airborne"
+    ]
+   ]
+  },
+  "dashpsy.cfj": {
+   "fate": "block",
+   "pass": true,
+   "damage": {
+    "ryu": 2,
+    "magneto": 2,
+    "psylocke": 0
+   },
+   "events": [
+    [
+     2,
+     "ryu_block"
+    ],
+    [
+     37,
+     "mag_block"
+    ]
+   ]
+  },
+  "dashpsy.cg": {
+   "fate": "leave",
+   "pass": true,
+   "damage": {
+    "ryu": 14,
+    "magneto": 0,
+    "psylocke": 0
+   },
+   "events": [
+    [
+     2,
+     "ryu_hit"
+    ]
+   ]
+  },
+  "dashpsy.cnj": {
+   "fate": "leave",
+   "pass": true,
+   "damage": {
+    "ryu": 14,
+    "magneto": 0,
+    "psylocke": 0
+   },
+   "events": [
+    [
+     2,
+     "ryu_hit"
+    ]
+   ]
+  },
+  "dashpsy.fj": {
+   "fate": "block",
+   "pass": true,
+   "damage": {
+    "ryu": 2,
+    "magneto": 2,
+    "psylocke": 0
+   },
+   "events": [
+    [
+     2,
+     "ryu_block"
+    ],
+    [
+     32,
+     "ryu_airborne"
+    ],
+    [
+     37,
+     "mag_block"
+    ]
+   ]
+  },
+  "dashpsy.mash": {
+   "fate": "leave",
+   "pass": true,
+   "damage": {
+    "ryu": 14,
+    "magneto": 0,
+    "psylocke": 0
+   },
+   "events": [
+    [
+     2,
+     "ryu_hit"
+    ]
+   ]
+  },
+  "dashpsy.nj": {
+   "fate": "leave",
+   "pass": true,
+   "damage": {
+    "ryu": 14,
+    "magneto": 0,
+    "psylocke": 0
+   },
+   "events": [
+    [
+     2,
+     "ryu_hit"
+    ]
+   ]
+  },
+  "dashpsy.pb": {
+   "fate": "leave",
+   "pass": true,
+   "damage": {
+    "ryu": 14,
+    "magneto": 0,
+    "psylocke": 0
+   },
+   "events": [
+    [
+     2,
+     "ryu_hit"
+    ]
+   ]
+  },
+  "dashpsy.roll": {
+   "fate": "leave",
+   "pass": true,
+   "damage": {
+    "ryu": 14,
+    "magneto": 0,
+    "psylocke": 0
+   },
+   "events": [
+    [
+     2,
+     "ryu_hit"
+    ]
+   ]
+  },
+  "dashpsy.sg": {
+   "fate": "leave",
+   "pass": true,
+   "damage": {
+    "ryu": 14,
+    "magneto": 0,
+    "psylocke": 0
+   },
+   "events": [
+    [
+     2,
+     "ryu_hit"
+    ]
+   ]
+  },
+  "dashpsy.srk": {
+   "fate": "leave",
+   "pass": true,
+   "damage": {
+    "ryu": 14,
+    "magneto": 0,
+    "psylocke": 0
+   },
+   "events": [
+    [
+     2,
+     "ryu_hit"
+    ]
+   ]
+  },
+  "dashpsy.srk.tr": {
+   "fate": "block",
+   "pass": true,
+   "damage": {
+    "ryu": 0,
+    "magneto": 2,
+    "psylocke": 0
+   },
+   "events": [
+    [
+     1,
+     "ryu_attacks"
+    ],
+    [
+     9,
+     "ryu_airborne"
+    ],
+    [
+     37,
+     "mag_block"
+    ]
+   ]
+  },
+  "dashpsy.tech": {
+   "fate": "block",
+   "pass": true,
+   "damage": {
+    "ryu": 2,
+    "magneto": 2,
+    "psylocke": 0
+   },
+   "events": [
+    [
+     2,
+     "ryu_block"
+    ],
+    [
+     37,
+     "mag_block"
+    ]
+   ]
+  },
+  "dashpsy.ub": {
+   "fate": "leave",
+   "pass": true,
+   "damage": {
+    "ryu": 14,
+    "magneto": 0,
+    "psylocke": 0
+   },
+   "events": [
+    [
+     2,
+     "ryu_hit"
+    ]
+   ]
+  },
+  "dashpsy.xg": {
+   "fate": "block",
+   "pass": true,
+   "damage": {
+    "ryu": 2,
+    "magneto": 2,
+    "psylocke": 0
+   },
+   "events": [
+    [
+     2,
+     "ryu_block"
+    ],
+    [
+     37,
+     "mag_block"
+    ]
+   ]
+  },
+  "late.cfj": {
+   "fate": "block",
+   "pass": true,
+   "damage": {
+    "ryu": 0,
+    "magneto": 2,
+    "psylocke": 0
+   },
+   "events": [
+    [
+     4,
+     "ryu_airborne"
+    ],
+    [
+     5,
+     "mag_attacks"
+    ],
+    [
+     37,
+     "mag_block"
+    ]
+   ]
+  },
+  "late.cg": {
+   "fate": "block",
+   "pass": true,
+   "damage": {
+    "ryu": 0,
+    "magneto": 2,
+    "psylocke": 0
+   },
+   "events": [
+    [
+     5,
+     "mag_attacks"
+    ],
+    [
+     6,
+     "ryu_block"
+    ],
+    [
+     37,
+     "mag_block"
+    ]
+   ]
+  },
+  "late.cnj": {
+   "fate": "block",
+   "pass": true,
+   "damage": {
+    "ryu": 0,
+    "magneto": 2,
+    "psylocke": 0
+   },
+   "events": [
+    [
+     4,
+     "ryu_airborne"
+    ],
+    [
+     5,
+     "mag_attacks"
+    ],
+    [
+     37,
+     "mag_block"
+    ]
+   ]
+  },
+  "late.fj": {
+   "fate": "block",
+   "pass": true,
+   "damage": {
+    "ryu": 0,
+    "magneto": 2,
+    "psylocke": 0
+   },
+   "events": [
+    [
+     4,
+     "ryu_airborne"
+    ],
+    [
+     5,
+     "mag_attacks"
+    ],
+    [
+     37,
+     "mag_block"
+    ]
+   ]
+  },
+  "late.mash": {
+   "fate": "whiff",
+   "pass": true,
+   "damage": {
+    "ryu": 0,
+    "magneto": 34,
+    "psylocke": 0
+   },
+   "events": [
+    [
+     2,
+     "ryu_attacks"
+    ],
+    [
+     5,
+     "mag_hit"
+    ]
+   ]
+  },
+  "late.nj": {
+   "fate": "block",
+   "pass": true,
+   "damage": {
+    "ryu": 0,
+    "magneto": 2,
+    "psylocke": 0
+   },
+   "events": [
+    [
+     4,
+     "ryu_airborne"
+    ],
+    [
+     5,
+     "mag_attacks"
+    ],
+    [
+     37,
+     "mag_block"
+    ]
+   ]
+  },
+  "late.pb": {
+   "fate": "block",
+   "pass": true,
+   "damage": {
+    "ryu": 0,
+    "magneto": 2,
+    "psylocke": 0
+   },
+   "events": [
+    [
+     3,
+     "ryu_attacks"
+    ],
+    [
+     5,
+     "mag_attacks"
+    ],
+    [
+     37,
+     "mag_block"
+    ]
+   ]
+  },
+  "late.roll": {
+   "fate": "leave",
+   "pass": true,
+   "damage": {
+    "ryu": 4,
+    "magneto": 0,
+    "psylocke": 0
+   },
+   "events": [
+    [
+     5,
+     "mag_attacks"
+    ],
+    [
+     6,
+     "ryu_hit"
+    ]
+   ]
+  },
+  "late.sg": {
+   "fate": "leave",
+   "pass": true,
+   "damage": {
+    "ryu": 4,
+    "magneto": 0,
+    "psylocke": 0
+   },
+   "events": [
+    [
+     5,
+     "mag_attacks"
+    ],
+    [
+     6,
+     "ryu_hit"
+    ]
+   ]
+  },
+  "late.srk": {
+   "fate": "whiff",
+   "pass": true,
+   "damage": {
+    "ryu": 0,
+    "magneto": 21,
+    "psylocke": 0
+   },
+   "events": [
+    [
+     2,
+     "ryu_attacks"
+    ],
+    [
+     5,
+     "mag_hit"
+    ],
+    [
+     20,
+     "ryu_airborne"
+    ]
+   ]
+  },
+  "late.srk.tr": {
+   "fate": "whiff",
+   "pass": true,
+   "damage": {
+    "ryu": 0,
+    "magneto": 21,
+    "psylocke": 0
+   },
+   "events": [
+    [
+     1,
+     "ryu_attacks"
+    ],
+    [
+     4,
+     "mag_hit"
+    ],
+    [
+     19,
+     "ryu_airborne"
+    ]
+   ]
+  },
+  "late.tech": {
+   "fate": "whiff",
+   "pass": true,
+   "damage": {
+    "ryu": 0,
+    "magneto": 17,
+    "psylocke": 0
+   },
+   "events": [
+    [
+     5,
+     "mag_thrown"
+    ]
+   ]
+  },
+  "late.ub": {
+   "fate": "block",
+   "pass": true,
+   "damage": {
+    "ryu": 0,
+    "magneto": 2,
+    "psylocke": 0
+   },
+   "events": [
+    [
+     4,
+     "ryu_airborne"
+    ],
+    [
+     5,
+     "mag_attacks"
+    ],
+    [
+     37,
+     "mag_block"
+    ]
+   ]
+  },
+  "late.xg": {
+   "fate": "leave",
+   "pass": true,
+   "damage": {
+    "ryu": 4,
+    "magneto": 0,
+    "psylocke": 0
+   },
+   "events": [
+    [
+     5,
+     "mag_attacks"
+    ],
+    [
+     6,
+     "ryu_hit"
+    ]
+   ]
+  },
+  "meaty.cfj": {
+   "fate": "block",
+   "pass": true,
+   "damage": {
+    "ryu": 0,
+    "magneto": 2,
+    "psylocke": 0
+   },
+   "events": [
+    [
+     0,
+     "mag_attacks"
+    ],
+    [
+     4,
+     "ryu_airborne"
+    ],
+    [
+     37,
+     "mag_block"
+    ]
+   ]
+  },
+  "meaty.cg": {
+   "fate": "block",
+   "pass": true,
+   "damage": {
+    "ryu": 0,
+    "magneto": 2,
+    "psylocke": 0
+   },
+   "events": [
+    [
+     0,
+     "mag_attacks"
+    ],
+    [
+     1,
+     "ryu_block"
+    ],
+    [
+     37,
+     "mag_block"
+    ]
+   ]
+  },
+  "meaty.cnj": {
+   "fate": "block",
+   "pass": true,
+   "damage": {
+    "ryu": 0,
+    "magneto": 2,
+    "psylocke": 0
+   },
+   "events": [
+    [
+     0,
+     "mag_attacks"
+    ],
+    [
+     4,
+     "ryu_airborne"
+    ],
+    [
+     37,
+     "mag_block"
+    ]
+   ]
+  },
+  "meaty.fj": {
+   "fate": "block",
+   "pass": true,
+   "damage": {
+    "ryu": 0,
+    "magneto": 2,
+    "psylocke": 0
+   },
+   "events": [
+    [
+     0,
+     "mag_attacks"
+    ],
+    [
+     4,
+     "ryu_airborne"
+    ],
+    [
+     37,
+     "mag_block"
+    ]
+   ]
+  },
+  "meaty.mash": {
+   "fate": "block",
+   "pass": true,
+   "damage": {
+    "ryu": 4,
+    "magneto": 2,
+    "psylocke": 0
+   },
+   "events": [
+    [
+     0,
+     "mag_attacks"
+    ],
+    [
+     1,
+     "ryu_hit"
+    ],
+    [
+     24,
+     "ryu_attacks"
+    ],
+    [
+     37,
+     "mag_block"
+    ]
+   ]
+  },
+  "meaty.nj": {
+   "fate": "block",
+   "pass": true,
+   "damage": {
+    "ryu": 0,
+    "magneto": 2,
+    "psylocke": 0
+   },
+   "events": [
+    [
+     0,
+     "mag_attacks"
+    ],
+    [
+     4,
+     "ryu_airborne"
+    ],
+    [
+     37,
+     "mag_block"
+    ]
+   ]
+  },
+  "meaty.pb": {
+   "fate": "block",
+   "pass": true,
+   "damage": {
+    "ryu": 4,
+    "magneto": 2,
+    "psylocke": 0
+   },
+   "events": [
+    [
+     0,
+     "mag_attacks"
+    ],
+    [
+     1,
+     "ryu_hit"
+    ],
+    [
+     25,
+     "ryu_attacks"
+    ],
+    [
+     37,
+     "mag_block"
+    ]
+   ]
+  },
+  "meaty.roll": {
+   "fate": "block",
+   "pass": true,
+   "damage": {
+    "ryu": 4,
+    "magneto": 2,
+    "psylocke": 0
+   },
+   "events": [
+    [
+     0,
+     "mag_attacks"
+    ],
+    [
+     1,
+     "ryu_hit"
+    ],
+    [
+     37,
+     "mag_block"
+    ]
+   ]
+  },
+  "meaty.sg": {
+   "fate": "block",
+   "pass": true,
+   "damage": {
+    "ryu": 4,
+    "magneto": 2,
+    "psylocke": 0
+   },
+   "events": [
+    [
+     0,
+     "mag_attacks"
+    ],
+    [
+     1,
+     "ryu_hit"
+    ],
+    [
+     37,
+     "mag_block"
+    ]
+   ]
+  },
+  "meaty.srk": {
+   "fate": "block",
+   "pass": true,
+   "damage": {
+    "ryu": 4,
+    "magneto": 2,
+    "psylocke": 0
+   },
+   "events": [
+    [
+     0,
+     "mag_attacks"
+    ],
+    [
+     1,
+     "ryu_hit"
+    ],
+    [
+     37,
+     "mag_block"
+    ]
+   ]
+  },
+  "meaty.srk.tr": {
+   "fate": "whiff",
+   "pass": true,
+   "damage": {
+    "ryu": 0,
+    "magneto": 21,
+    "psylocke": 0
+   },
+   "events": [
+    [
+     0,
+     "mag_attacks"
+    ],
+    [
+     1,
+     "ryu_attacks"
+    ],
+    [
+     4,
+     "mag_hit"
+    ],
+    [
+     19,
+     "ryu_airborne"
+    ]
+   ]
+  },
+  "meaty.tech": {
+   "fate": "block",
+   "pass": true,
+   "damage": {
+    "ryu": 4,
+    "magneto": 14,
+    "psylocke": 0
+   },
+   "events": [
+    [
+     0,
+     "mag_attacks"
+    ],
+    [
+     1,
+     "ryu_hit"
+    ],
+    [
+     25,
+     "ryu_attacks"
+    ],
+    [
+     37,
+     "mag_block"
+    ],
+    [
+     47,
+     "mag_hit"
+    ]
+   ],
+   "mag_hit_after": 47
+  },
+  "meaty.ub": {
+   "fate": "block",
+   "pass": true,
+   "damage": {
+    "ryu": 4,
+    "magneto": 2,
+    "psylocke": 0
+   },
+   "events": [
+    [
+     0,
+     "mag_attacks"
+    ],
+    [
+     1,
+     "ryu_hit"
+    ],
+    [
+     26,
+     "ryu_airborne"
+    ],
+    [
+     37,
+     "mag_block"
+    ]
+   ]
+  },
+  "meaty.xg": {
+   "fate": "block",
+   "pass": true,
+   "damage": {
+    "ryu": 4,
+    "magneto": 2,
+    "psylocke": 0
+   },
+   "events": [
+    [
+     0,
+     "mag_attacks"
+    ],
+    [
+     1,
+     "ryu_hit"
+    ],
+    [
+     37,
+     "mag_block"
+    ]
+   ]
+  },
+  "psy.cfj": {
+   "fate": "leave",
+   "pass": true,
+   "damage": {
+    "ryu": 14,
+    "magneto": 0,
+    "psylocke": 0
+   },
+   "events": [
+    [
+     2,
+     "ryu_hit"
+    ]
+   ]
+  },
+  "psy.cg": {
+   "fate": "block",
+   "pass": true,
+   "damage": {
+    "ryu": 1,
+    "magneto": 2,
+    "psylocke": 0
+   },
+   "events": [
+    [
+     2,
+     "ryu_block"
+    ],
+    [
+     37,
+     "mag_block"
+    ]
+   ]
+  },
+  "psy.cnj": {
+   "fate": "leave",
+   "pass": true,
+   "damage": {
+    "ryu": 14,
+    "magneto": 0,
+    "psylocke": 0
+   },
+   "events": [
+    [
+     2,
+     "ryu_hit"
+    ]
+   ]
+  },
+  "psy.fj": {
+   "fate": "leave",
+   "pass": true,
+   "damage": {
+    "ryu": 14,
+    "magneto": 0,
+    "psylocke": 0
+   },
+   "events": [
+    [
+     2,
+     "ryu_hit"
+    ]
+   ]
+  },
+  "psy.mash": {
+   "fate": "leave",
+   "pass": true,
+   "damage": {
+    "ryu": 14,
+    "magneto": 0,
+    "psylocke": 0
+   },
+   "events": [
+    [
+     2,
+     "ryu_hit"
+    ]
+   ]
+  },
+  "psy.nj": {
+   "fate": "leave",
+   "pass": true,
+   "damage": {
+    "ryu": 14,
+    "magneto": 0,
+    "psylocke": 0
+   },
+   "events": [
+    [
+     2,
+     "ryu_hit"
+    ]
+   ]
+  },
+  "psy.pb": {
+   "fate": "leave",
+   "pass": true,
+   "damage": {
+    "ryu": 14,
+    "magneto": 0,
+    "psylocke": 0
+   },
+   "events": [
+    [
+     2,
+     "ryu_hit"
+    ]
+   ]
+  },
+  "psy.roll": {
+   "fate": "leave",
+   "pass": true,
+   "damage": {
+    "ryu": 14,
+    "magneto": 0,
+    "psylocke": 0
+   },
+   "events": [
+    [
+     2,
+     "ryu_hit"
+    ]
+   ]
+  },
+  "psy.sg": {
+   "fate": "hit",
+   "pass": true,
+   "damage": {
+    "ryu": 2,
+    "magneto": 23,
+    "psylocke": 26
+   },
+   "events": [
+    [
+     2,
+     "ryu_block"
+    ],
+    [
+     11,
+     "mag_attacks"
+    ],
+    [
+     37,
+     "mag_hit"
+    ],
+    [
+     37,
+     "psy_hit"
+    ]
+   ]
+  },
+  "psy.srk": {
+   "fate": "block",
+   "pass": true,
+   "damage": {
+    "ryu": 0,
+    "magneto": 2,
+    "psylocke": 47
+   },
+   "events": [
+    [
+     2,
+     "ryu_attacks"
+    ],
+    [
+     9,
+     "psy_hit"
+    ],
+    [
+     18,
+     "ryu_airborne"
+    ],
+    [
+     37,
+     "mag_block"
+    ]
+   ]
+  },
+  "psy.srk.tr": {
+   "fate": "block",
+   "pass": true,
+   "damage": {
+    "ryu": 0,
+    "magneto": 2,
+    "psylocke": 49
+   },
+   "events": [
+    [
+     1,
+     "ryu_attacks"
+    ],
+    [
+     4,
+     "psy_hit"
+    ],
+    [
+     19,
+     "ryu_airborne"
+    ],
+    [
+     37,
+     "mag_block"
+    ]
+   ]
+  },
+  "psy.tech": {
+   "fate": "leave",
+   "pass": true,
+   "damage": {
+    "ryu": 14,
+    "magneto": 0,
+    "psylocke": 0
+   },
+   "events": [
+    [
+     2,
+     "ryu_hit"
+    ]
+   ]
+  },
+  "psy.ub": {
+   "fate": "hit",
+   "pass": true,
+   "damage": {
+    "ryu": 2,
+    "magneto": 23,
+    "psylocke": 26
+   },
+   "events": [
+    [
+     2,
+     "ryu_block"
+    ],
+    [
+     11,
+     "mag_attacks"
+    ],
+    [
+     32,
+     "ryu_airborne"
+    ],
+    [
+     37,
+     "mag_hit"
+    ],
+    [
+     37,
+     "psy_hit"
+    ]
+   ]
+  },
+  "psy.xg": {
+   "fate": "leave",
+   "pass": true,
+   "damage": {
+    "ryu": 14,
+    "magneto": 0,
+    "psylocke": 0
+   },
+   "events": [
+    [
+     2,
+     "ryu_hit"
+    ]
+   ]
+  },
+  "slp.cfj": {
+   "fate": "block",
+   "pass": true,
+   "damage": {
+    "ryu": 4,
+    "magneto": 2,
+    "psylocke": 0
+   },
+   "events": [
+    [
+     -1,
+     "mag_attacks"
+    ],
+    [
+     1,
+     "ryu_hit"
+    ],
+    [
+     37,
+     "mag_block"
+    ]
+   ]
+  },
+  "slp.cg": {
+   "fate": "block",
+   "pass": true,
+   "damage": {
+    "ryu": 0,
+    "magneto": 2,
+    "psylocke": 0
+   },
+   "events": [
+    [
+     -1,
+     "mag_attacks"
+    ],
+    [
+     37,
+     "mag_block"
+    ]
+   ]
+  },
+  "slp.cnj": {
+   "fate": "block",
+   "pass": true,
+   "damage": {
+    "ryu": 4,
+    "magneto": 2,
+    "psylocke": 0
+   },
+   "events": [
+    [
+     -1,
+     "mag_attacks"
+    ],
+    [
+     1,
+     "ryu_hit"
+    ],
+    [
+     37,
+     "mag_block"
+    ]
+   ]
+  },
+  "slp.fj": {
+   "fate": "block",
+   "pass": true,
+   "damage": {
+    "ryu": 4,
+    "magneto": 2,
+    "psylocke": 0
+   },
+   "events": [
+    [
+     -1,
+     "mag_attacks"
+    ],
+    [
+     1,
+     "ryu_hit"
+    ],
+    [
+     26,
+     "ryu_airborne"
+    ],
+    [
+     37,
+     "mag_block"
+    ]
+   ]
+  },
+  "slp.mash": {
+   "fate": "whiff",
+   "pass": true,
+   "damage": {
+    "ryu": 0,
+    "magneto": 34,
+    "psylocke": 0
+   },
+   "events": [
+    [
+     -1,
+     "mag_attacks"
+    ],
+    [
+     2,
+     "ryu_attacks"
+    ],
+    [
+     5,
+     "mag_hit"
+    ]
+   ]
+  },
+  "slp.nj": {
+   "fate": "block",
+   "pass": true,
+   "damage": {
+    "ryu": 4,
+    "magneto": 2,
+    "psylocke": 0
+   },
+   "events": [
+    [
+     -1,
+     "mag_attacks"
+    ],
+    [
+     1,
+     "ryu_hit"
+    ],
+    [
+     26,
+     "ryu_airborne"
+    ],
+    [
+     37,
+     "mag_block"
+    ]
+   ]
+  },
+  "slp.pb": {
+   "fate": "block",
+   "pass": true,
+   "damage": {
+    "ryu": 4,
+    "magneto": 2,
+    "psylocke": 0
+   },
+   "events": [
+    [
+     -1,
+     "mag_attacks"
+    ],
+    [
+     1,
+     "ryu_hit"
+    ],
+    [
+     25,
+     "ryu_attacks"
+    ],
+    [
+     37,
+     "mag_block"
+    ]
+   ]
+  },
+  "slp.roll": {
+   "fate": "block",
+   "pass": true,
+   "damage": {
+    "ryu": 4,
+    "magneto": 2,
+    "psylocke": 0
+   },
+   "events": [
+    [
+     -1,
+     "mag_attacks"
+    ],
+    [
+     1,
+     "ryu_hit"
+    ],
+    [
+     37,
+     "mag_block"
+    ]
+   ]
+  },
+  "slp.sg": {
+   "fate": "leave",
+   "pass": true,
+   "damage": {
+    "ryu": 5,
+    "magneto": 0,
+    "psylocke": 0
+   },
+   "events": [
+    [
+     -1,
+     "mag_attacks"
+    ],
+    [
+     1,
+     "ryu_block"
+    ],
+    [
+     21,
+     "ryu_hit"
+    ]
+   ]
+  },
+  "slp.srk": {
+   "fate": "whiff",
+   "pass": true,
+   "damage": {
+    "ryu": 0,
+    "magneto": 21,
+    "psylocke": 0
+   },
+   "events": [
+    [
+     -1,
+     "mag_attacks"
+    ],
+    [
+     2,
+     "ryu_attacks"
+    ],
+    [
+     5,
+     "mag_hit"
+    ],
+    [
+     20,
+     "ryu_airborne"
+    ]
+   ]
+  },
+  "slp.srk.tr": {
+   "fate": "whiff",
+   "pass": true,
+   "damage": {
+    "ryu": 0,
+    "magneto": 21,
+    "psylocke": 0
+   },
+   "events": [
+    [
+     -1,
+     "mag_attacks"
+    ],
+    [
+     1,
+     "ryu_attacks"
+    ],
+    [
+     4,
+     "mag_hit"
+    ],
+    [
+     19,
+     "ryu_airborne"
+    ]
+   ]
+  },
+  "slp.tech": {
+   "fate": "block",
+   "pass": true,
+   "damage": {
+    "ryu": 4,
+    "magneto": 14,
+    "psylocke": 0
+   },
+   "events": [
+    [
+     -1,
+     "mag_attacks"
+    ],
+    [
+     1,
+     "ryu_hit"
+    ],
+    [
+     25,
+     "ryu_attacks"
+    ],
+    [
+     37,
+     "mag_block"
+    ],
+    [
+     47,
+     "mag_hit"
+    ]
+   ],
+   "mag_hit_after": 47
+  },
+  "slp.ub": {
+   "fate": "leave",
+   "pass": true,
+   "damage": {
+    "ryu": 5,
+    "magneto": 0,
+    "psylocke": 0
+   },
+   "events": [
+    [
+     -1,
+     "mag_attacks"
+    ],
+    [
+     1,
+     "ryu_block"
+    ],
+    [
+     21,
+     "ryu_hit"
+    ],
+    [
+     53,
+     "ryu_airborne"
+    ]
+   ]
+  },
+  "slp.xg": {
+   "fate": "block",
+   "pass": true,
+   "damage": {
+    "ryu": 4,
+    "magneto": 2,
+    "psylocke": 0
+   },
+   "events": [
+    [
+     -1,
+     "mag_attacks"
+    ],
+    [
+     1,
+     "ryu_hit"
+    ],
+    [
+     37,
+     "mag_block"
+    ]
+   ]
+  },
+  "thr1.cfj": {
+   "fate": "hit",
+   "pass": true,
+   "damage": {
+    "ryu": 0,
+    "magneto": 23,
+    "psylocke": 0
+   },
+   "events": [
+    [
+     1,
+     "mag_attacks"
+    ],
+    [
+     4,
+     "ryu_airborne"
+    ],
+    [
+     6,
+     "ryu_block"
+    ],
+    [
+     37,
+     "mag_hit"
+    ]
+   ]
+  },
+  "thr1.cg": {
+   "fate": "hit",
+   "pass": true,
+   "damage": {
+    "ryu": 0,
+    "magneto": 23,
+    "psylocke": 0
+   },
+   "events": [
+    [
+     1,
+     "mag_attacks"
+    ],
+    [
+     6,
+     "ryu_block"
+    ],
+    [
+     37,
+     "mag_hit"
+    ]
+   ]
+  },
+  "thr1.cnj": {
+   "fate": "hit",
+   "pass": true,
+   "damage": {
+    "ryu": 0,
+    "magneto": 23,
+    "psylocke": 0
+   },
+   "events": [
+    [
+     1,
+     "mag_attacks"
+    ],
+    [
+     4,
+     "ryu_airborne"
+    ],
+    [
+     6,
+     "ryu_block"
+    ],
+    [
+     37,
+     "mag_hit"
+    ]
+   ]
+  },
+  "thr1.fj": {
+   "fate": "leave",
+   "pass": true,
+   "damage": {
+    "ryu": 13,
+    "magneto": 0,
+    "psylocke": 0
+   },
+   "events": [
+    [
+     1,
+     "mag_attacks"
+    ],
+    [
+     4,
+     "ryu_airborne"
+    ],
+    [
+     6,
+     "ryu_hit"
+    ]
+   ]
+  },
+  "thr1.mash": {
+   "fate": "whiff",
+   "pass": true,
+   "damage": {
+    "ryu": 0,
+    "magneto": 34,
+    "psylocke": 0
+   },
+   "events": [
+    [
+     1,
+     "mag_attacks"
+    ],
+    [
+     2,
+     "ryu_attacks"
+    ],
+    [
+     5,
+     "mag_hit"
+    ]
+   ]
+  },
+  "thr1.nj": {
+   "fate": "leave",
+   "pass": true,
+   "damage": {
+    "ryu": 13,
+    "magneto": 0,
+    "psylocke": 0
+   },
+   "events": [
+    [
+     1,
+     "mag_attacks"
+    ],
+    [
+     4,
+     "ryu_airborne"
+    ],
+    [
+     6,
+     "ryu_hit"
+    ]
+   ]
+  },
+  "thr1.pb": {
+   "fate": "block",
+   "pass": true,
+   "damage": {
+    "ryu": 0,
+    "magneto": 2,
+    "psylocke": 0
+   },
+   "events": [
+    [
+     1,
+     "mag_attacks"
+    ],
+    [
+     3,
+     "ryu_attacks"
+    ],
+    [
+     37,
+     "mag_block"
+    ]
+   ]
+  },
+  "thr1.roll": {
+   "fate": "leave",
+   "pass": true,
+   "damage": {
+    "ryu": 13,
+    "magneto": 0,
+    "psylocke": 0
+   },
+   "events": [
+    [
+     1,
+     "mag_attacks"
+    ],
+    [
+     6,
+     "ryu_hit"
+    ],
+    [
+     47,
+     "ryu_airborne"
+    ]
+   ]
+  },
+  "thr1.sg": {
+   "fate": "hit",
+   "pass": true,
+   "damage": {
+    "ryu": 0,
+    "magneto": 23,
+    "psylocke": 0
+   },
+   "events": [
+    [
+     1,
+     "mag_attacks"
+    ],
+    [
+     6,
+     "ryu_block"
+    ],
+    [
+     37,
+     "mag_hit"
+    ]
+   ]
+  },
+  "thr1.srk": {
+   "fate": "whiff",
+   "pass": true,
+   "damage": {
+    "ryu": 0,
+    "magneto": 21,
+    "psylocke": 0
+   },
+   "events": [
+    [
+     1,
+     "mag_attacks"
+    ],
+    [
+     2,
+     "ryu_attacks"
+    ],
+    [
+     5,
+     "mag_hit"
+    ],
+    [
+     20,
+     "ryu_airborne"
+    ]
+   ]
+  },
+  "thr1.srk.tr": {
+   "fate": "whiff",
+   "pass": true,
+   "damage": {
+    "ryu": 0,
+    "magneto": 21,
+    "psylocke": 0
+   },
+   "events": [
+    [
+     1,
+     "mag_attacks"
+    ],
+    [
+     1,
+     "ryu_attacks"
+    ],
+    [
+     4,
+     "mag_hit"
+    ],
+    [
+     19,
+     "ryu_airborne"
+    ]
+   ]
+  },
+  "thr1.tech": {
+   "fate": "whiff",
+   "pass": true,
+   "damage": {
+    "ryu": 0,
+    "magneto": 17,
+    "psylocke": 0
+   },
+   "events": [
+    [
+     1,
+     "mag_attacks"
+    ],
+    [
+     5,
+     "mag_thrown"
+    ]
+   ]
+  },
+  "thr1.ub": {
+   "fate": "hit",
+   "pass": true,
+   "damage": {
+    "ryu": 0,
+    "magneto": 23,
+    "psylocke": 0
+   },
+   "events": [
+    [
+     1,
+     "mag_attacks"
+    ],
+    [
+     6,
+     "ryu_block"
+    ],
+    [
+     35,
+     "ryu_airborne"
+    ],
+    [
+     37,
+     "mag_hit"
+    ]
+   ]
+  },
+  "thr1.xg": {
+   "fate": "leave",
+   "pass": true,
+   "damage": {
+    "ryu": 13,
+    "magneto": 0,
+    "psylocke": 0
+   },
+   "events": [
+    [
+     1,
+     "mag_attacks"
+    ],
+    [
+     6,
+     "ryu_hit"
+    ],
+    [
+     47,
+     "ryu_airborne"
+    ]
+   ]
+  },
+  "thr4.cfj": {
+   "fate": "hit",
+   "pass": true,
+   "damage": {
+    "ryu": 0,
+    "magneto": 23,
+    "psylocke": 0
+   },
+   "events": [
+    [
+     4,
+     "mag_attacks"
+    ],
+    [
+     4,
+     "ryu_airborne"
+    ],
+    [
+     12,
+     "ryu_block"
+    ],
+    [
+     37,
+     "mag_hit"
+    ]
+   ]
+  },
+  "thr4.cg": {
+   "fate": "leave",
+   "pass": true,
+   "damage": {
+    "ryu": 8,
+    "magneto": 0,
+    "psylocke": 0
+   },
+   "events": [
+    [
+     4,
+     "ryu_thrown"
+    ],
+    [
+     56,
+     "ryu_hit"
+    ]
+   ]
+  },
+  "thr4.cnj": {
+   "fate": "hit",
+   "pass": true,
+   "damage": {
+    "ryu": 0,
+    "magneto": 23,
+    "psylocke": 0
+   },
+   "events": [
+    [
+     4,
+     "mag_attacks"
+    ],
+    [
+     4,
+     "ryu_airborne"
+    ],
+    [
+     12,
+     "ryu_block"
+    ],
+    [
+     37,
+     "mag_hit"
+    ]
+   ]
+  },
+  "thr4.fj": {
+   "fate": "leave",
+   "pass": true,
+   "damage": {
+    "ryu": 13,
+    "magneto": 0,
+    "psylocke": 0
+   },
+   "events": [
+    [
+     4,
+     "mag_attacks"
+    ],
+    [
+     4,
+     "ryu_airborne"
+    ],
+    [
+     12,
+     "ryu_hit"
+    ]
+   ]
+  },
+  "thr4.mash": {
+   "fate": "leave",
+   "pass": true,
+   "damage": {
+    "ryu": 8,
+    "magneto": 0,
+    "psylocke": 0
+   },
+   "events": [
+    [
+     2,
+     "ryu_attacks"
+    ],
+    [
+     4,
+     "ryu_thrown"
+    ],
+    [
+     56,
+     "ryu_hit"
+    ]
+   ]
+  },
+  "thr4.nj": {
+   "fate": "leave",
+   "pass": true,
+   "damage": {
+    "ryu": 13,
+    "magneto": 0,
+    "psylocke": 0
+   },
+   "events": [
+    [
+     4,
+     "mag_attacks"
+    ],
+    [
+     4,
+     "ryu_airborne"
+    ],
+    [
+     12,
+     "ryu_hit"
+    ]
+   ]
+  },
+  "thr4.pb": {
+   "fate": "leave",
+   "pass": true,
+   "damage": {
+    "ryu": 13,
+    "magneto": 0,
+    "psylocke": 0
+   },
+   "events": [
+    [
+     3,
+     "ryu_attacks"
+    ],
+    [
+     4,
+     "mag_attacks"
+    ],
+    [
+     14,
+     "ryu_hit"
+    ],
+    [
+     55,
+     "ryu_airborne"
+    ]
+   ]
+  },
+  "thr4.roll": {
+   "fate": "leave",
+   "pass": true,
+   "damage": {
+    "ryu": 8,
+    "magneto": 0,
+    "psylocke": 0
+   },
+   "events": [
+    [
+     4,
+     "ryu_thrown"
+    ],
+    [
+     56,
+     "ryu_hit"
+    ]
+   ]
+  },
+  "thr4.sg": {
+   "fate": "leave",
+   "pass": true,
+   "damage": {
+    "ryu": 8,
+    "magneto": 0,
+    "psylocke": 0
+   },
+   "events": [
+    [
+     4,
+     "ryu_thrown"
+    ],
+    [
+     56,
+     "ryu_hit"
+    ]
+   ]
+  },
+  "thr4.srk": {
+   "fate": "whiff",
+   "pass": true,
+   "damage": {
+    "ryu": 0,
+    "magneto": 21,
+    "psylocke": 0
+   },
+   "events": [
+    [
+     2,
+     "ryu_attacks"
+    ],
+    [
+     4,
+     "mag_attacks"
+    ],
+    [
+     5,
+     "mag_hit"
+    ],
+    [
+     20,
+     "ryu_airborne"
+    ]
+   ]
+  },
+  "thr4.srk.tr": {
+   "fate": "whiff",
+   "pass": true,
+   "damage": {
+    "ryu": 0,
+    "magneto": 21,
+    "psylocke": 0
+   },
+   "events": [
+    [
+     1,
+     "ryu_attacks"
+    ],
+    [
+     4,
+     "mag_hit"
+    ],
+    [
+     19,
+     "ryu_airborne"
+    ]
+   ]
+  },
+  "thr4.tech": {
+   "fate": "leave",
+   "pass": true,
+   "damage": {
+    "ryu": 0,
+    "magneto": 0,
+    "psylocke": 0
+   },
+   "events": [
+    [
+     4,
+     "ryu_thrown"
+    ],
+    [
+     27,
+     "ryu_airborne"
+    ],
+    [
+     27,
+     "tech"
+    ]
+   ]
+  },
+  "thr4.ub": {
+   "fate": "hit",
+   "pass": true,
+   "damage": {
+    "ryu": 0,
+    "magneto": 23,
+    "psylocke": 0
+   },
+   "events": [
+    [
+     4,
+     "mag_attacks"
+    ],
+    [
+     4,
+     "ryu_airborne"
+    ],
+    [
+     12,
+     "ryu_block"
+    ],
+    [
+     37,
+     "mag_hit"
+    ]
+   ]
+  },
+  "thr4.xg": {
+   "fate": "leave",
+   "pass": true,
+   "damage": {
+    "ryu": 8,
+    "magneto": 0,
+    "psylocke": 0
+   },
+   "events": [
+    [
+     4,
+     "ryu_thrown"
+    ],
+    [
+     56,
+     "ryu_hit"
+    ]
+   ]
+  },
+  "tjf.cfj": {
+   "fate": "block",
+   "pass": true,
+   "damage": {
+    "ryu": 4,
+    "magneto": 2,
+    "psylocke": 0
+   },
+   "events": [
+    [
+     -2,
+     "mag_attacks"
+    ],
+    [
+     1,
+     "ryu_hit"
+    ],
+    [
+     37,
+     "mag_block"
+    ]
+   ]
+  },
+  "tjf.cg": {
+   "fate": "block",
+   "pass": true,
+   "damage": {
+    "ryu": 4,
+    "magneto": 2,
+    "psylocke": 0
+   },
+   "events": [
+    [
+     -2,
+     "mag_attacks"
+    ],
+    [
+     1,
+     "ryu_hit"
+    ],
+    [
+     37,
+     "mag_block"
+    ]
+   ]
+  },
+  "tjf.cnj": {
+   "fate": "block",
+   "pass": true,
+   "damage": {
+    "ryu": 4,
+    "magneto": 2,
+    "psylocke": 0
+   },
+   "events": [
+    [
+     -2,
+     "mag_attacks"
+    ],
+    [
+     1,
+     "ryu_hit"
+    ],
+    [
+     37,
+     "mag_block"
+    ]
+   ]
+  },
+  "tjf.fj": {
+   "fate": "block",
+   "pass": true,
+   "damage": {
+    "ryu": 4,
+    "magneto": 2,
+    "psylocke": 0
+   },
+   "events": [
+    [
+     -2,
+     "mag_attacks"
+    ],
+    [
+     1,
+     "ryu_hit"
+    ],
+    [
+     26,
+     "ryu_airborne"
+    ],
+    [
+     37,
+     "mag_block"
+    ]
+   ]
+  },
+  "tjf.mash": {
+   "fate": "block",
+   "pass": true,
+   "damage": {
+    "ryu": 4,
+    "magneto": 2,
+    "psylocke": 0
+   },
+   "events": [
+    [
+     -2,
+     "mag_attacks"
+    ],
+    [
+     1,
+     "ryu_hit"
+    ],
+    [
+     24,
+     "ryu_attacks"
+    ],
+    [
+     37,
+     "mag_block"
+    ]
+   ]
+  },
+  "tjf.nj": {
+   "fate": "block",
+   "pass": true,
+   "damage": {
+    "ryu": 4,
+    "magneto": 2,
+    "psylocke": 0
+   },
+   "events": [
+    [
+     -2,
+     "mag_attacks"
+    ],
+    [
+     1,
+     "ryu_hit"
+    ],
+    [
+     26,
+     "ryu_airborne"
+    ],
+    [
+     37,
+     "mag_block"
+    ]
+   ]
+  },
+  "tjf.pb": {
+   "fate": "block",
+   "pass": true,
+   "damage": {
+    "ryu": 4,
+    "magneto": 2,
+    "psylocke": 0
+   },
+   "events": [
+    [
+     -2,
+     "mag_attacks"
+    ],
+    [
+     1,
+     "ryu_hit"
+    ],
+    [
+     25,
+     "ryu_attacks"
+    ],
+    [
+     37,
+     "mag_block"
+    ]
+   ]
+  },
+  "tjf.roll": {
+   "fate": "block",
+   "pass": true,
+   "damage": {
+    "ryu": 4,
+    "magneto": 2,
+    "psylocke": 0
+   },
+   "events": [
+    [
+     -2,
+     "mag_attacks"
+    ],
+    [
+     1,
+     "ryu_hit"
+    ],
+    [
+     37,
+     "mag_block"
+    ]
+   ]
+  },
+  "tjf.sg": {
+   "fate": "leave",
+   "pass": true,
+   "damage": {
+    "ryu": 4,
+    "magneto": 0,
+    "psylocke": 0
+   },
+   "events": [
+    [
+     -2,
+     "mag_attacks"
+    ],
+    [
+     1,
+     "ryu_block"
+    ],
+    [
+     15,
+     "ryu_hit"
+    ]
+   ]
+  },
+  "tjf.srk": {
+   "fate": "block",
+   "pass": true,
+   "damage": {
+    "ryu": 4,
+    "magneto": 2,
+    "psylocke": 0
+   },
+   "events": [
+    [
+     -2,
+     "mag_attacks"
+    ],
+    [
+     1,
+     "ryu_hit"
+    ],
+    [
+     37,
+     "mag_block"
+    ]
+   ]
+  },
+  "tjf.srk.tr": {
+   "fate": "whiff",
+   "pass": true,
+   "damage": {
+    "ryu": 0,
+    "magneto": 21,
+    "psylocke": 0
+   },
+   "events": [
+    [
+     -2,
+     "mag_attacks"
+    ],
+    [
+     1,
+     "ryu_attacks"
+    ],
+    [
+     4,
+     "mag_hit"
+    ],
+    [
+     19,
+     "ryu_airborne"
+    ]
+   ]
+  },
+  "tjf.tech": {
+   "fate": "block",
+   "pass": true,
+   "damage": {
+    "ryu": 4,
+    "magneto": 14,
+    "psylocke": 0
+   },
+   "events": [
+    [
+     -2,
+     "mag_attacks"
+    ],
+    [
+     1,
+     "ryu_hit"
+    ],
+    [
+     25,
+     "ryu_attacks"
+    ],
+    [
+     37,
+     "mag_block"
+    ],
+    [
+     47,
+     "mag_hit"
+    ]
+   ],
+   "mag_hit_after": 47
+  },
+  "tjf.ub": {
+   "fate": "leave",
+   "pass": true,
+   "damage": {
+    "ryu": 4,
+    "magneto": 0,
+    "psylocke": 0
+   },
+   "events": [
+    [
+     -2,
+     "mag_attacks"
+    ],
+    [
+     1,
+     "ryu_block"
+    ],
+    [
+     15,
+     "ryu_hit"
+    ],
+    [
+     40,
+     "ryu_airborne"
+    ]
+   ]
+  },
+  "tjf.xg": {
+   "fate": "block",
+   "pass": true,
+   "damage": {
+    "ryu": 4,
+    "magneto": 2,
+    "psylocke": 0
+   },
+   "events": [
+    [
+     -2,
+     "mag_attacks"
+    ],
+    [
+     1,
+     "ryu_hit"
+    ],
+    [
+     37,
+     "mag_block"
+    ]
+   ]
+  },
+  "tjx.cfj": {
+   "fate": "leave",
+   "pass": true,
+   "damage": {
+    "ryu": 4,
+    "magneto": 0,
+    "psylocke": 0
+   },
+   "events": [
+    [
+     -2,
+     "mag_attacks"
+    ],
+    [
+     1,
+     "ryu_block"
+    ],
+    [
+     19,
+     "ryu_hit"
+    ]
+   ]
+  },
+  "tjx.cg": {
+   "fate": "leave",
+   "pass": true,
+   "damage": {
+    "ryu": 13,
+    "magneto": 0,
+    "psylocke": 0
+   },
+   "events": [
+    [
+     -2,
+     "mag_attacks"
+    ],
+    [
+     1,
+     "ryu_hit"
+    ]
+   ]
+  },
+  "tjx.cnj": {
+   "fate": "leave",
+   "pass": true,
+   "damage": {
+    "ryu": 13,
+    "magneto": 0,
+    "psylocke": 0
+   },
+   "events": [
+    [
+     -2,
+     "mag_attacks"
+    ],
+    [
+     1,
+     "ryu_hit"
+    ]
+   ]
+  },
+  "tjx.fj": {
+   "fate": "leave",
+   "pass": true,
+   "damage": {
+    "ryu": 4,
+    "magneto": 0,
+    "psylocke": 0
+   },
+   "events": [
+    [
+     -2,
+     "mag_attacks"
+    ],
+    [
+     1,
+     "ryu_block"
+    ],
+    [
+     19,
+     "ryu_hit"
+    ],
+    [
+     44,
+     "ryu_airborne"
+    ]
+   ]
+  },
+  "tjx.mash": {
+   "fate": "leave",
+   "pass": true,
+   "damage": {
+    "ryu": 13,
+    "magneto": 0,
+    "psylocke": 0
+   },
+   "events": [
+    [
+     -2,
+     "mag_attacks"
+    ],
+    [
+     1,
+     "ryu_hit"
+    ]
+   ]
+  },
+  "tjx.nj": {
+   "fate": "leave",
+   "pass": true,
+   "damage": {
+    "ryu": 13,
+    "magneto": 0,
+    "psylocke": 0
+   },
+   "events": [
+    [
+     -2,
+     "mag_attacks"
+    ],
+    [
+     1,
+     "ryu_hit"
+    ],
+    [
+     33,
+     "ryu_airborne"
+    ]
+   ]
+  },
+  "tjx.pb": {
+   "fate": "leave",
+   "pass": true,
+   "damage": {
+    "ryu": 13,
+    "magneto": 0,
+    "psylocke": 0
+   },
+   "events": [
+    [
+     -2,
+     "mag_attacks"
+    ],
+    [
+     1,
+     "ryu_hit"
+    ]
+   ]
+  },
+  "tjx.roll": {
+   "fate": "leave",
+   "pass": true,
+   "damage": {
+    "ryu": 13,
+    "magneto": 0,
+    "psylocke": 0
+   },
+   "events": [
+    [
+     -2,
+     "mag_attacks"
+    ],
+    [
+     1,
+     "ryu_hit"
+    ]
+   ]
+  },
+  "tjx.sg": {
+   "fate": "leave",
+   "pass": true,
+   "damage": {
+    "ryu": 13,
+    "magneto": 0,
+    "psylocke": 0
+   },
+   "events": [
+    [
+     -2,
+     "mag_attacks"
+    ],
+    [
+     1,
+     "ryu_hit"
+    ]
+   ]
+  },
+  "tjx.srk": {
+   "fate": "leave",
+   "pass": true,
+   "damage": {
+    "ryu": 13,
+    "magneto": 0,
+    "psylocke": 0
+   },
+   "events": [
+    [
+     -2,
+     "mag_attacks"
+    ],
+    [
+     1,
+     "ryu_hit"
+    ]
+   ]
+  },
+  "tjx.srk.tr": {
+   "fate": "whiff",
+   "pass": true,
+   "damage": {
+    "ryu": 0,
+    "magneto": 21,
+    "psylocke": 0
+   },
+   "events": [
+    [
+     -2,
+     "mag_attacks"
+    ],
+    [
+     1,
+     "ryu_attacks"
+    ],
+    [
+     4,
+     "mag_hit"
+    ],
+    [
+     19,
+     "ryu_airborne"
+    ]
+   ]
+  },
+  "tjx.tech": {
+   "fate": "leave",
+   "pass": true,
+   "damage": {
+    "ryu": 4,
+    "magneto": 0,
+    "psylocke": 0
+   },
+   "events": [
+    [
+     -2,
+     "mag_attacks"
+    ],
+    [
+     1,
+     "ryu_block"
+    ],
+    [
+     19,
+     "ryu_hit"
+    ]
+   ]
+  },
+  "tjx.ub": {
+   "fate": "leave",
+   "pass": true,
+   "damage": {
+    "ryu": 13,
+    "magneto": 0,
+    "psylocke": 0
+   },
+   "events": [
+    [
+     -2,
+     "mag_attacks"
+    ],
+    [
+     1,
+     "ryu_hit"
+    ],
+    [
+     33,
+     "ryu_airborne"
+    ]
+   ]
+  },
+  "tjx.xg": {
+   "fate": "leave",
+   "pass": true,
+   "damage": {
+    "ryu": 4,
+    "magneto": 0,
+    "psylocke": 0
+   },
+   "events": [
+    [
+     -2,
+     "mag_attacks"
+    ],
+    [
+     1,
+     "ryu_block"
+    ],
+    [
+     19,
+     "ryu_hit"
+    ]
+   ]
+  }
+ }
+}

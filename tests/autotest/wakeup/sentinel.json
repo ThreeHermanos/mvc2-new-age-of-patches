@@ -1,0 +1,5762 @@
+{
+ "note": "Made by tests/autotest/wakeup_all.ts from web/src/design/allchars.ts and the disc data. Do not edit by hand.",
+ "character": {
+  "id": 52,
+  "name": "Sentinel",
+  "slug": "sentinel",
+  "moves": {
+   "low": {
+    "name": "cr.LK",
+    "anim": [
+     [
+      10,
+      0
+     ]
+    ],
+    "startup": 9,
+    "active": 3,
+    "total": 31,
+    "inv": 0,
+    "guard": "low",
+    "level": 1,
+    "down": 0,
+    "input": {
+     "stick": 2,
+     "btns": [
+      "LK"
+     ]
+    },
+    "reach": 94,
+    "height": [
+     12,
+     52
+    ]
+   },
+   "sLP": {
+    "name": "s.LP",
+    "anim": [
+     [
+      7,
+      0
+     ]
+    ],
+    "startup": 9,
+    "active": 4,
+    "total": 24,
+    "inv": 0,
+    "guard": "mid",
+    "level": 1,
+    "down": 0,
+    "input": {
+     "stick": 5,
+     "btns": [
+      "LP"
+     ]
+    },
+    "reach": 121,
+    "height": [
+     61,
+     91
+    ]
+   },
+   "sHK": {
+    "name": "s.HK",
+    "anim": [
+     [
+      8,
+      2
+     ]
+    ],
+    "startup": 13,
+    "active": 6,
+    "total": 56,
+    "inv": 0,
+    "guard": "mid",
+    "level": 3,
+    "down": 0,
+    "input": {
+     "stick": 5,
+     "btns": [
+      "HK"
+     ]
+    },
+    "reach": 141,
+    "height": [
+     29,
+     174
+    ]
+   },
+   "sHP": {
+    "name": "s.HP",
+    "anim": [
+     [
+      7,
+      2
+     ]
+    ],
+    "startup": 15,
+    "active": 40,
+    "total": 71,
+    "inv": 0,
+    "guard": "mid",
+    "level": 3,
+    "down": 0,
+    "input": {
+     "stick": 5,
+     "btns": [
+      "HP"
+     ]
+    },
+    "reach": 456,
+    "height": [
+     89,
+     119
+    ]
+   },
+   "jLK": {
+    "name": "j.LK",
+    "anim": [
+     [
+      12,
+      0
+     ]
+    ],
+    "startup": 6,
+    "active": 5,
+    "total": 31,
+    "inv": 0,
+    "guard": "overhead",
+    "level": 1,
+    "down": 0,
+    "input": {
+     "stick": 5,
+     "btns": [
+      "LK"
+     ]
+    },
+    "reach": 181,
+    "height": [
+     1,
+     73
+    ]
+   },
+   "jHK": {
+    "name": "j.HK",
+    "anim": [
+     [
+      12,
+      2
+     ]
+    ],
+    "startup": 11,
+    "active": 5,
+    "total": 38,
+    "inv": 0,
+    "guard": "overhead",
+    "level": 3,
+    "down": 0,
+    "input": {
+     "stick": 5,
+     "btns": [
+      "HK"
+     ]
+    },
+    "reach": 157,
+    "height": [
+     -40,
+     58
+    ]
+   },
+   "crLP": {
+    "name": "cr.LP",
+    "anim": [
+     [
+      9,
+      0
+     ]
+    ],
+    "startup": 8,
+    "active": 2,
+    "total": 25,
+    "inv": 0,
+    "guard": "mid",
+    "level": 1,
+    "down": 0,
+    "input": {
+     "stick": 2,
+     "btns": [
+      "LP"
+     ]
+    },
+    "reach": 125,
+    "height": [
+     30,
+     54
+    ]
+   },
+   "stepHP": {
+    "name": "s.HP",
+    "anim": [
+     [
+      7,
+      2
+     ]
+    ],
+    "startup": 15,
+    "active": 40,
+    "total": 71,
+    "inv": 0,
+    "guard": "mid",
+    "level": 3,
+    "down": 0,
+    "input": {
+     "stick": 5,
+     "btns": [
+      "HP"
+     ]
+    },
+    "reach": 456,
+    "height": [
+     89,
+     119
+    ]
+   },
+   "sweep": {
+    "name": "cr.HK",
+    "anim": [
+     [
+      10,
+      2
+     ]
+    ],
+    "startup": 12,
+    "active": 19,
+    "total": 66,
+    "inv": 0,
+    "guard": "low",
+    "level": 3,
+    "down": 9,
+    "input": {
+     "stick": 2,
+     "btns": [
+      "HK"
+     ]
+    },
+    "reach": 185,
+    "height": [
+     12,
+     52
+    ]
+   },
+   "ovh": null,
+   "ioh": {
+    "name": "j.HK",
+    "anim": [
+     [
+      12,
+      2
+     ]
+    ],
+    "startup": 11,
+    "active": 5,
+    "total": 38,
+    "inv": 0,
+    "guard": "overhead",
+    "level": 3,
+    "down": 0,
+    "input": {
+     "stick": 5,
+     "btns": [
+      "HK"
+     ]
+    },
+    "reach": 157,
+    "height": 54,
+    "airFrame": 11
+   }
+  },
+  "reversal": null,
+  "hurt": {
+   "stand": {
+    "lo": -4,
+    "hi": 155,
+    "front": 57
+   },
+   "crouch": {
+    "lo": -2,
+    "hi": 103,
+    "front": 43
+   },
+   "standGuard": {
+    "lo": -4,
+    "hi": 155,
+    "front": 57
+   },
+   "crouchGuard": {
+    "lo": -2,
+    "hi": 103,
+    "front": 43
+   },
+   "jumpStart": {
+    "lo": 52,
+    "hi": 156,
+    "front": 17
+   },
+   "catch": {
+    "lo": 0,
+    "hi": 150,
+    "front": 49
+   }
+  },
+  "throwReach": 51,
+  "throwBtn": "HP",
+  "walkBack": 5,
+  "preJump": 4,
+  "jumpTotal": 16,
+  "dashTotal": 10,
+  "getUp": 30,
+  "rollF": {
+   "total": 42,
+   "inv": 42
+  },
+  "airDash": null,
+  "gaps": [
+   "cr.HP: its attack is an effect's (a projectile), placed as the effect run has it",
+   "no ground special or hyper starts with frames free of hurt boxes",
+   "s.HP: its attack is an effect's (a projectile), placed as the effect run has it",
+   "cr.HP: its attack is an effect's (a projectile), placed as the effect run has it",
+   "s.HP: its attack is an effect's (a projectile), placed as the effect run has it"
+  ],
+  "knockdown": {
+   "free": 9,
+   "lies": false
+  }
+ },
+ "psyBlade": {
+  "name": "Psy-Blade",
+  "anim": [
+   [
+    21,
+    12
+   ]
+  ],
+  "startup": 4,
+  "active": 62,
+  "total": 65,
+  "inv": 3,
+  "guard": "mid",
+  "level": 2,
+  "down": 0,
+  "reach": 84,
+  "height": [
+   16,
+   147
+  ]
+ },
+ "asAttacker": {
+  "vs": "ryu",
+  "attacker": "sentinel",
+  "defender": "ryu",
+  "pair": {
+   "thrA": 62,
+   "thrReach": 78,
+   "touch": 62,
+   "thrD": 82,
+   "gLow": 79,
+   "gShk": 79,
+   "gSlp": 79,
+   "gOvh": null,
+   "gIoh": 79,
+   "iohLow": 13.96875,
+   "cTop": 68,
+   "ioh": {
+    "s": true,
+    "c": true,
+    "j": true,
+    "cr": true
+   },
+   "ovh": {
+    "s": false,
+    "c": false,
+    "j": false,
+    "cr": false,
+    "ci": false
+   },
+   "low": {
+    "s": true,
+    "c": true,
+    "j": true,
+    "cr": true
+   },
+   "shk": {
+    "s": true,
+    "c": true,
+    "j": true,
+    "cr": true,
+    "ci": true
+   },
+   "slp": {
+    "s": true,
+    "c": true,
+    "j": true,
+    "cr": true,
+    "ci": true
+   },
+   "shp": {
+    "s": true,
+    "c": false,
+    "j": true,
+    "cr": false
+   },
+   "psy": {
+    "c": true,
+    "cr": true,
+    "j": true
+   }
+  },
+  "attacks": [
+   {
+    "id": "meaty",
+    "name": "Meaty cr.LK",
+    "short": "cr.LK"
+   },
+   {
+    "id": "shk",
+    "name": "Meaty s.HK",
+    "short": "s.HK"
+   },
+   {
+    "id": "slp",
+    "name": "Meaty s.LP",
+    "short": "s.LP"
+   },
+   {
+    "id": "ioh",
+    "name": "Instant overhead: j.HK on the way up",
+    "short": "Inst. OH"
+   },
+   {
+    "id": "thr4",
+    "name": "Throw on frame 4, the first one",
+    "short": "Throw f4"
+   },
+   {
+    "id": "bait",
+    "name": "Wait and block",
+    "short": "Bait"
+   },
+   {
+    "id": "late",
+    "name": "Mistimed meaty: cr.LK pressed on frame 5",
+    "short": "Late f5",
+    "bad": true
+   },
+   {
+    "id": "thr1",
+    "name": "Throw on frame 1 (comes out as s.HP)",
+    "short": "Throw f1",
+    "bad": true
+   }
+  ],
+  "lacks": [
+   {
+    "id": "ovh",
+    "name": "Meaty overhead: none",
+    "why": "none of Sentinel's ground normals is guarded overhead"
+   },
+   {
+    "id": "tjf",
+    "name": "Tri-jump j.LK, in front",
+    "why": "a tri-jump is a super jump with an air dash down-forward: Sentinel has no air dash"
+   },
+   {
+    "id": "tjx",
+    "name": "Tri-jump j.HK, cross-up",
+    "why": "a tri-jump is a super jump with an air dash down-forward: Sentinel has no air dash"
+   },
+   {
+    "id": "psy",
+    "name": "Psylocke α assist alone",
+    "why": "n/a after a sweep: Sentinel is free on frame -20 after his cr.HK against Ryu (measured), and this setup's first input is on frame -26"
+   },
+   {
+    "id": "dashpsy",
+    "name": "Dash, assist, jump over",
+    "why": "n/a after a sweep: Sentinel is free on frame -20 after his cr.HK against Ryu (measured), and this setup's first input is on frame -26"
+   },
+   {
+    "id": "tje",
+    "name": "Empty tri-jump, cr.LK on landing",
+    "why": "a tri-jump is a super jump with an air dash down-forward: Sentinel has no air dash"
+   }
+  ],
+  "defences": [
+   {
+    "id": "sg",
+    "name": "Hold ← (stand guard)",
+    "short": "← guard"
+   },
+   {
+    "id": "cg",
+    "name": "Hold ↙ (crouch guard)",
+    "short": "↙ guard"
+   },
+   {
+    "id": "xg",
+    "name": "Hold → (guard the cross-up)",
+    "short": "→ guard"
+   },
+   {
+    "id": "ub",
+    "name": "Hold ↖ (guard or jump back)",
+    "short": "↖ OS"
+   },
+   {
+    "id": "nj",
+    "name": "Jump straight up",
+    "short": "↑ jump"
+   },
+   {
+    "id": "fj",
+    "name": "Jump forward",
+    "short": "↗ jump"
+   },
+   {
+    "id": "tech",
+    "name": "Hold →, mash HP (tech; else →+s.HP)",
+    "short": "→+HP"
+   },
+   {
+    "id": "pb",
+    "name": "Hold ↙, press LP+HP (push block)",
+    "short": "↙ PP"
+   },
+   {
+    "id": "srk",
+    "name": "Reversal: Shoryuken (L)",
+    "short": "Reversal"
+   },
+   {
+    "id": "mash",
+    "name": "Mash cr.LP",
+    "short": "Mash"
+   },
+   {
+    "id": "roll",
+    "name": "Roll (as he lands from the sweep)",
+    "short": "Roll"
+   }
+  ],
+  "dLacks": [],
+  "cells": [
+   {
+    "a": "meaty",
+    "d": "sg",
+    "tr": false,
+    "side": "M",
+    "short": "hit",
+    "title": "The low hits a standing guard",
+    "why": [
+     "A low (guard type 4) is only blocked crouching (guard_ck)."
+    ],
+    "ev": {
+     "k": "hitR",
+     "at": 1,
+     "how": "lo",
+     "by": "att"
+    },
+    "basis": "data",
+    "uses": [
+     "cr.LK (low) reaches Ryu's standing guard: true"
+    ]
+   },
+   {
+    "a": "shk",
+    "d": "sg",
+    "tr": false,
+    "side": "N",
+    "short": "block",
+    "title": "Blocked standing: Sentinel -25, out of reach",
+    "why": [
+     "A mid is blocked standing or crouching."
+    ],
+    "ev": {
+     "k": "blk",
+     "at": 1,
+     "from": 1,
+     "crouch": false,
+     "by": "att",
+     "why": "Ryu is ahead, but Sentinel is about 217–255 units away: nothing of Ryu's reaches him before he is free, and a walk-up throw comes long after (measured with Magneto against Ryu)."
+    },
+    "basis": "inferred",
+    "uses": [
+     "s.HK (mid) reaches Ryu's standing guard: true",
+     "s.HK on block -25",
+     "a punish reaches Sentinel after the s.HK's pushback (not modelled; measured with Magneto's s.HK: out of reach)"
+    ]
+   },
+   {
+    "a": "slp",
+    "d": "sg",
+    "tr": false,
+    "side": "N",
+    "short": "block",
+    "title": "Blocked standing: Sentinel -4, out of reach",
+    "why": [
+     "A mid is blocked standing or crouching."
+    ],
+    "ev": {
+     "k": "blk",
+     "at": 1,
+     "from": 1,
+     "crouch": false,
+     "by": "att"
+    },
+    "basis": "inferred",
+    "uses": [
+     "s.LP (mid) reaches Ryu's standing guard: true",
+     "s.LP on block -4",
+     "a punish reaches Sentinel after the s.LP's pushback (not modelled; measured with Magneto's s.HK: out of reach)"
+    ]
+   },
+   {
+    "a": "ioh",
+    "d": "sg",
+    "tr": false,
+    "side": "N",
+    "short": "block",
+    "title": "Blocked standing; Sentinel lands with the turn",
+    "why": [
+     "An overhead (guard type 2) is only blocked standing (guard_ck)."
+    ],
+    "ev": {
+     "k": "blk",
+     "at": 1,
+     "from": 1,
+     "crouch": false,
+     "by": "att"
+    },
+    "basis": "inferred",
+    "uses": [
+     "j.HK guard: overhead",
+     "j.HK active 11 frames into Sentinel's jump (jump_spd_tbl), hit box from 14 dots up; Ryu's crouching guard tops out at 68",
+     "the press is taken on the first frame in the air: a frame either way moves the hit box 4 dots"
+    ]
+   },
+   {
+    "a": "thr4",
+    "d": "sg",
+    "tr": false,
+    "side": "M",
+    "short": "thrown",
+    "title": "Thrown on frame 4",
+    "why": [
+     "Ryu can't be thrown during the get-up nor before nml_catch_ng_timer is 0. It reaches 0 on frame 4 in Ryu's own move, and which side moves first swaps every frame (pl_list_set, game_timer0 & 1): a throw on frame 4 grabs only when Ryu's side moved first, and the setup makes it so (measured).",
+     "With nothing out Ryu isn't guarding, and can be thrown (catch_ck refuses only N_GUARD)."
+    ],
+    "ev": {
+     "k": "thrR",
+     "at": 4
+    },
+    "basis": "rule",
+    "uses": []
+   },
+   {
+    "a": "bait",
+    "d": "sg",
+    "tr": false,
+    "side": "N",
+    "short": "—",
+    "title": "Nothing happens",
+    "why": [
+     "Neither side does anything the other can punish."
+    ],
+    "ev": {
+     "k": "none"
+    },
+    "basis": "rule",
+    "uses": []
+   },
+   {
+    "a": "late",
+    "d": "sg",
+    "tr": false,
+    "side": "M",
+    "short": "hit",
+    "title": "The low hits a standing guard",
+    "why": [
+     "A low (guard type 4) is only blocked crouching (guard_ck)."
+    ],
+    "ev": {
+     "k": "hitR",
+     "at": 13,
+     "how": "lo",
+     "by": "att"
+    },
+    "basis": "data",
+    "uses": [
+     "cr.LK (low) reaches Ryu's standing guard: true"
+    ]
+   },
+   {
+    "a": "thr1",
+    "d": "sg",
+    "tr": false,
+    "side": "N",
+    "short": "whiffs",
+    "title": "The s.HP's arm misses",
+    "why": [
+     "The throw input on frame 1 comes out as the s.HP; its arm connects with nothing (measured).",
+     "Model gap: Sentinel's s.HP is the rocket arm (shl34_03.c): a head 88 dots out and 104 up, and parts 32 dots further each. The boxes are as modelled (RAM: the head's box 72 to 104 dots out, 89 to 119 up, over Ryu's head box, 74 to 94), but the head enters the hit check (hit_work_set) only in its init, before it has a box, and the parts only while the head's b is set, on even frames. At the throw spacing only the head overlaps Ryu, so nothing connects; the parts reach the walking-back Magneto. The model doesn't know which pieces are checked."
+    ],
+    "ev": {
+     "k": "none"
+    },
+    "basis": "measured",
+    "uses": [
+     "s.HP reaches the standing guard at throw range: true",
+     "measured cell"
+    ]
+   },
+   {
+    "a": "meaty",
+    "d": "cg",
+    "tr": false,
+    "side": "N",
+    "short": "block",
+    "title": "Blocked crouching: Sentinel -11, out of reach",
+    "why": [
+     "A low (guard type 4) is only blocked crouching (guard_ck)."
+    ],
+    "ev": {
+     "k": "blk",
+     "at": 1,
+     "from": 1,
+     "crouch": true,
+     "by": "att"
+    },
+    "basis": "inferred",
+    "uses": [
+     "cr.LK (low) reaches Ryu's crouching guard: true",
+     "cr.LK on block -11",
+     "a punish reaches Sentinel after the cr.LK's pushback (not modelled; measured with Magneto's s.HK: out of reach)"
+    ]
+   },
+   {
+    "a": "shk",
+    "d": "cg",
+    "tr": false,
+    "side": "N",
+    "short": "block",
+    "title": "Blocked crouching: Sentinel -25, out of reach",
+    "why": [
+     "A mid is blocked standing or crouching."
+    ],
+    "ev": {
+     "k": "blk",
+     "at": 1,
+     "from": 1,
+     "crouch": true,
+     "by": "att",
+     "why": "Ryu is ahead, but Sentinel is about 217–255 units away: nothing of Ryu's reaches him before he is free, and a walk-up throw comes long after (measured with Magneto against Ryu)."
+    },
+    "basis": "inferred",
+    "uses": [
+     "s.HK (mid) reaches Ryu's crouching guard: true",
+     "s.HK on block -25",
+     "a punish reaches Sentinel after the s.HK's pushback (not modelled; measured with Magneto's s.HK: out of reach)"
+    ]
+   },
+   {
+    "a": "slp",
+    "d": "cg",
+    "tr": false,
+    "side": "N",
+    "short": "block",
+    "title": "Blocked crouching: Sentinel -4, out of reach",
+    "why": [
+     "A mid is blocked standing or crouching."
+    ],
+    "ev": {
+     "k": "blk",
+     "at": 1,
+     "from": 1,
+     "crouch": true,
+     "by": "att"
+    },
+    "basis": "inferred",
+    "uses": [
+     "s.LP (mid) reaches Ryu's crouching guard: true",
+     "s.LP on block -4",
+     "a punish reaches Sentinel after the s.LP's pushback (not modelled; measured with Magneto's s.HK: out of reach)"
+    ]
+   },
+   {
+    "a": "ioh",
+    "d": "cg",
+    "tr": false,
+    "side": "M",
+    "short": "hit",
+    "title": "The overhead hits a crouching guard",
+    "why": [
+     "An overhead (guard type 2) is only blocked standing (guard_ck)."
+    ],
+    "ev": {
+     "k": "hitR",
+     "at": 1,
+     "how": "cr",
+     "by": "att"
+    },
+    "basis": "inferred",
+    "uses": [
+     "j.HK guard: overhead",
+     "j.HK active 11 frames into Sentinel's jump (jump_spd_tbl), hit box from 14 dots up; Ryu's crouching guard tops out at 68",
+     "the press is taken on the first frame in the air: a frame either way moves the hit box 4 dots"
+    ]
+   },
+   {
+    "a": "thr4",
+    "d": "cg",
+    "tr": false,
+    "side": "M",
+    "short": "thrown",
+    "title": "Thrown on frame 4",
+    "why": [
+     "Ryu can't be thrown during the get-up nor before nml_catch_ng_timer is 0. It reaches 0 on frame 4 in Ryu's own move, and which side moves first swaps every frame (pl_list_set, game_timer0 & 1): a throw on frame 4 grabs only when Ryu's side moved first, and the setup makes it so (measured).",
+     "With nothing out Ryu isn't guarding, and can be thrown (catch_ck refuses only N_GUARD)."
+    ],
+    "ev": {
+     "k": "thrR",
+     "at": 4
+    },
+    "basis": "data",
+    "uses": [
+     "the throw-reach box meets Ryu's crouching catch boxes from 62: true"
+    ]
+   },
+   {
+    "a": "bait",
+    "d": "cg",
+    "tr": false,
+    "side": "N",
+    "short": "—",
+    "title": "Nothing happens",
+    "why": [
+     "Neither side does anything the other can punish."
+    ],
+    "ev": {
+     "k": "none"
+    },
+    "basis": "rule",
+    "uses": []
+   },
+   {
+    "a": "late",
+    "d": "cg",
+    "tr": false,
+    "side": "N",
+    "short": "block",
+    "title": "Blocked crouching: Sentinel -11, out of reach",
+    "why": [
+     "A low (guard type 4) is only blocked crouching (guard_ck)."
+    ],
+    "ev": {
+     "k": "blk",
+     "at": 13,
+     "from": 5,
+     "crouch": true,
+     "by": "att"
+    },
+    "basis": "inferred",
+    "uses": [
+     "cr.LK (low) reaches Ryu's crouching guard: true",
+     "cr.LK on block -11",
+     "a punish reaches Sentinel after the cr.LK's pushback (not modelled; measured with Magneto's s.HK: out of reach)"
+    ]
+   },
+   {
+    "a": "thr1",
+    "d": "cg",
+    "tr": false,
+    "side": "N",
+    "short": "whiffs",
+    "title": "No throw yet; s.HP misses",
+    "why": [
+     "Ryu can't be thrown during the get-up nor before nml_catch_ng_timer is 0. It reaches 0 on frame 4 in Ryu's own move, and which side moves first swaps every frame (pl_list_set, game_timer0 & 1): a throw on frame 4 grabs only when Ryu's side moved first, and the setup makes it so (measured).",
+     "No throw comes out before frame 4 (nor on frame 4 when Sentinel's side moves first): the →+HP is Sentinel's s.HP (pl_nml_atck_ck)."
+    ],
+    "ev": {
+     "k": "none"
+    },
+    "basis": "data",
+    "uses": [
+     "s.HP reaches the crouching guard at throw range: false"
+    ]
+   },
+   {
+    "a": "meaty",
+    "d": "xg",
+    "tr": false,
+    "side": "M",
+    "short": "hit",
+    "title": "Holding toward Sentinel is no guard",
+    "why": [
+     "Ryu only guards once an attack of Sentinel's side is out (proximity guard, pl_guard_req_ck): holding back with nothing out is a walk."
+    ],
+    "ev": {
+     "k": "hitR",
+     "at": 1,
+     "how": "lo",
+     "by": "att"
+    },
+    "basis": "data",
+    "uses": [
+     "cr.LK reaches the standing Ryu: true"
+    ]
+   },
+   {
+    "a": "shk",
+    "d": "xg",
+    "tr": false,
+    "side": "M",
+    "short": "hit",
+    "title": "Holding toward Sentinel is no guard",
+    "why": [
+     "Ryu only guards once an attack of Sentinel's side is out (proximity guard, pl_guard_req_ck): holding back with nothing out is a walk."
+    ],
+    "ev": {
+     "k": "hitR",
+     "at": 1,
+     "how": "hi",
+     "by": "att"
+    },
+    "basis": "data",
+    "uses": [
+     "s.HK reaches the standing Ryu: true"
+    ]
+   },
+   {
+    "a": "slp",
+    "d": "xg",
+    "tr": false,
+    "side": "M",
+    "short": "hit",
+    "title": "Holding toward Sentinel is no guard",
+    "why": [
+     "Ryu only guards once an attack of Sentinel's side is out (proximity guard, pl_guard_req_ck): holding back with nothing out is a walk."
+    ],
+    "ev": {
+     "k": "hitR",
+     "at": 1,
+     "how": "hi",
+     "by": "att"
+    },
+    "basis": "data",
+    "uses": [
+     "s.LP reaches the standing Ryu: true"
+    ]
+   },
+   {
+    "a": "ioh",
+    "d": "xg",
+    "tr": false,
+    "side": "M",
+    "short": "hit",
+    "title": "Holding toward Sentinel is no guard",
+    "why": [
+     "Ryu only guards once an attack of Sentinel's side is out (proximity guard, pl_guard_req_ck): holding back with nothing out is a walk."
+    ],
+    "ev": {
+     "k": "hitR",
+     "at": 1,
+     "how": "hi",
+     "by": "att"
+    },
+    "basis": "inferred",
+    "uses": [
+     "j.HK guard: overhead",
+     "j.HK active 11 frames into Sentinel's jump (jump_spd_tbl), hit box from 14 dots up; Ryu's crouching guard tops out at 68",
+     "the press is taken on the first frame in the air: a frame either way moves the hit box 4 dots"
+    ]
+   },
+   {
+    "a": "thr4",
+    "d": "xg",
+    "tr": false,
+    "side": "M",
+    "short": "thrown",
+    "title": "Thrown on frame 4",
+    "why": [
+     "Ryu can't be thrown during the get-up nor before nml_catch_ng_timer is 0. It reaches 0 on frame 4 in Ryu's own move, and which side moves first swaps every frame (pl_list_set, game_timer0 & 1): a throw on frame 4 grabs only when Ryu's side moved first, and the setup makes it so (measured).",
+     "With nothing out Ryu isn't guarding, and can be thrown (catch_ck refuses only N_GUARD)."
+    ],
+    "ev": {
+     "k": "thrR",
+     "at": 4
+    },
+    "basis": "rule",
+    "uses": []
+   },
+   {
+    "a": "bait",
+    "d": "xg",
+    "tr": false,
+    "side": "N",
+    "short": "—",
+    "title": "Nothing happens",
+    "why": [
+     "Neither side does anything the other can punish."
+    ],
+    "ev": {
+     "k": "none"
+    },
+    "basis": "rule",
+    "uses": []
+   },
+   {
+    "a": "late",
+    "d": "xg",
+    "tr": false,
+    "side": "M",
+    "short": "hit",
+    "title": "Holding toward Sentinel is no guard",
+    "why": [
+     "Ryu only guards once an attack of Sentinel's side is out (proximity guard, pl_guard_req_ck): holding back with nothing out is a walk."
+    ],
+    "ev": {
+     "k": "hitR",
+     "at": 13,
+     "how": "lo",
+     "by": "att"
+    },
+    "basis": "data",
+    "uses": [
+     "cr.LK reaches the standing Ryu: true"
+    ]
+   },
+   {
+    "a": "thr1",
+    "d": "xg",
+    "tr": false,
+    "side": "N",
+    "short": "whiffs",
+    "title": "The s.HP's arm misses",
+    "why": [
+     "The throw input on frame 1 comes out as the s.HP; its arm connects with nothing (measured).",
+     "Model gap: Sentinel's s.HP is the rocket arm (shl34_03.c): a head 88 dots out and 104 up, and parts 32 dots further each. The boxes are as modelled (RAM: the head's box 72 to 104 dots out, 89 to 119 up, over Ryu's head box, 74 to 94), but the head enters the hit check (hit_work_set) only in its init, before it has a box, and the parts only while the head's b is set, on even frames. At the throw spacing only the head overlaps Ryu, so nothing connects; the parts reach the walking-back Magneto. The model doesn't know which pieces are checked."
+    ],
+    "ev": {
+     "k": "none"
+    },
+    "basis": "measured",
+    "uses": [
+     "s.HP active on 15",
+     "measured cell"
+    ]
+   },
+   {
+    "a": "meaty",
+    "d": "ub",
+    "tr": false,
+    "side": "M",
+    "short": "hit",
+    "title": "Guards standing: the low hits",
+    "why": [
+     "pl_stand_ret checks guard before jump: with an attack out, ↖ is a standing guard.",
+     "A low (guard type 4) is only blocked crouching (guard_ck)."
+    ],
+    "ev": {
+     "k": "hitR",
+     "at": 1,
+     "how": "lo",
+     "by": "att"
+    },
+    "basis": "data",
+    "uses": [
+     "Ryu's pre-jump: 4 frames"
+    ]
+   },
+   {
+    "a": "shk",
+    "d": "ub",
+    "tr": false,
+    "side": "N",
+    "short": "block",
+    "title": "Guards standing: blocks the s.HK, Sentinel -25, out of reach",
+    "why": [
+     "pl_stand_ret checks guard before jump: with an attack out, ↖ is a standing guard.",
+     "A mid is blocked standing or crouching."
+    ],
+    "ev": {
+     "k": "blk",
+     "at": 1,
+     "from": -11,
+     "crouch": false,
+     "by": "att",
+     "why": "Ryu is ahead, but Sentinel is about 217–255 units away: nothing of Ryu's reaches him before he is free, and a walk-up throw comes long after (measured with Magneto against Ryu)."
+    },
+    "basis": "inferred",
+    "uses": [
+     "Ryu's pre-jump: 4 frames",
+     "a punish reaches Sentinel after the s.HK's pushback (not modelled; measured with Magneto's s.HK: out of reach)"
+    ]
+   },
+   {
+    "a": "slp",
+    "d": "ub",
+    "tr": false,
+    "side": "N",
+    "short": "block",
+    "title": "Guards standing: blocks the s.LP, Sentinel -4, out of reach",
+    "why": [
+     "pl_stand_ret checks guard before jump: with an attack out, ↖ is a standing guard.",
+     "A mid is blocked standing or crouching."
+    ],
+    "ev": {
+     "k": "blk",
+     "at": 1,
+     "from": -7,
+     "crouch": false,
+     "by": "att"
+    },
+    "basis": "inferred",
+    "uses": [
+     "Ryu's pre-jump: 4 frames",
+     "a punish reaches Sentinel after the s.LP's pushback (not modelled; measured with Magneto's s.HK: out of reach)"
+    ]
+   },
+   {
+    "a": "ioh",
+    "d": "ub",
+    "tr": false,
+    "side": "N",
+    "short": "block",
+    "title": "Guards standing: blocks the air attack",
+    "why": [
+     "pl_stand_ret checks guard before jump: with an attack out, ↖ is a standing guard.",
+     "An overhead (guard type 2) is only blocked standing (guard_ck)."
+    ],
+    "ev": {
+     "k": "blk",
+     "at": 1,
+     "from": 1,
+     "crouch": false,
+     "by": "att"
+    },
+    "basis": "inferred",
+    "uses": [
+     "the instant overhead is judged as a jump-in active on frame 1, though the attacker is rising, not falling",
+     "Ryu's pre-jump: 4 frames"
+    ]
+   },
+   {
+    "a": "thr4",
+    "d": "ub",
+    "tr": false,
+    "side": "N",
+    "short": "escapes",
+    "title": "Jumps clear; the arm misses",
+    "why": [
+     "Ryu is in the air from 4; the s.HP's arm connects with nothing (measured).",
+     "Model gap: Sentinel's s.HP is the rocket arm (shl34_03.c): a head 88 dots out and 104 up, and parts 32 dots further each. The boxes are as modelled (RAM: the head's box 72 to 104 dots out, 89 to 119 up, over Ryu's head box, 74 to 94), but the head enters the hit check (hit_work_set) only in its init, before it has a box, and the parts only while the head's b is set, on even frames. At the throw spacing only the head overlaps Ryu, so nothing connects; the parts reach the walking-back Magneto. The model doesn't know which pieces are checked."
+    ],
+    "ev": {
+     "k": "esc"
+    },
+    "basis": "measured",
+    "uses": [
+     "Ryu's pre-jump: 4 frames",
+     "Ryu is on the ground through frame 4",
+     "s.HP active on 18; its boxes first reach the rising jump on 41",
+     "measured cell"
+    ]
+   },
+   {
+    "a": "bait",
+    "d": "ub",
+    "tr": false,
+    "side": "N",
+    "short": "—",
+    "title": "Ryu jumps out; neutral",
+    "why": [
+     "Nothing is out, so the jump comes out."
+    ],
+    "ev": {
+     "k": "esc"
+    },
+    "basis": "data",
+    "uses": [
+     "Ryu's pre-jump: 4 frames"
+    ]
+   },
+   {
+    "a": "late",
+    "d": "ub",
+    "tr": false,
+    "side": "N",
+    "short": "escapes",
+    "title": "The cr.LK passes under the jump",
+    "why": [
+     "Up held as the get-up ends starts the jump on frame 1; its 4 pre-jump frames are on the ground but have the jump's hurt boxes.",
+     "By frame 13 the jump has risen 75 dots, clear of the cr.LK's hit box.",
+     "Sentinel has recovered by frame 36 and Ryu only lands on about 51: escaping gains nothing."
+    ],
+    "ev": {
+     "k": "esc"
+    },
+    "basis": "data",
+    "uses": [
+     "Ryu's pre-jump: 4 frames",
+     "cr.LK active on 13, 9 frames into the jump (75 dots up, 116 dots apart): it reaches the jump: false",
+     "Sentinel free on 36; Ryu lands on 51, his cr.LP active on 56"
+    ]
+   },
+   {
+    "a": "thr1",
+    "d": "ub",
+    "tr": false,
+    "side": "N",
+    "short": "escapes",
+    "title": "Jumps clear; the arm misses",
+    "why": [
+     "Ryu is in the air from 7; the s.HP's arm connects with nothing (measured).",
+     "Model gap: Sentinel's s.HP is the rocket arm (shl34_03.c): a head 88 dots out and 104 up, and parts 32 dots further each. The boxes are as modelled (RAM: the head's box 72 to 104 dots out, 89 to 119 up, over Ryu's head box, 74 to 94), but the head enters the hit check (hit_work_set) only in its init, before it has a box, and the parts only while the head's b is set, on even frames. At the throw spacing only the head overlaps Ryu, so nothing connects; the parts reach the walking-back Magneto. The model doesn't know which pieces are checked."
+    ],
+    "ev": {
+     "k": "esc"
+    },
+    "basis": "measured",
+    "uses": [
+     "Ryu's pre-jump: 4 frames",
+     "Ryu guards on 1 to 2, jumps from 3 and is on the ground through 6; s.HP active on 15, reaches the standing guard: true",
+     "s.HP reaches the rising jump on 15",
+     "measured cell"
+    ]
+   },
+   {
+    "a": "meaty",
+    "d": "nj",
+    "tr": false,
+    "side": "M",
+    "short": "hit",
+    "title": "The cr.LK catches the jump start",
+    "why": [
+     "Up held as the get-up ends starts the jump on frame 1; its 4 pre-jump frames are on the ground but have the jump's hurt boxes.",
+     "Its hit box overlaps the jump's hurt box."
+    ],
+    "ev": {
+     "k": "hitR",
+     "at": 1,
+     "how": "hi",
+     "by": "att"
+    },
+    "basis": "data",
+    "uses": [
+     "Ryu's pre-jump: 4 frames",
+     "cr.LK reaches Ryu's jump-start hurt box: true"
+    ]
+   },
+   {
+    "a": "shk",
+    "d": "nj",
+    "tr": false,
+    "side": "M",
+    "short": "hit",
+    "title": "The s.HK catches the jump start",
+    "why": [
+     "Up held as the get-up ends starts the jump on frame 1; its 4 pre-jump frames are on the ground but have the jump's hurt boxes.",
+     "Its hit box overlaps the jump's hurt box."
+    ],
+    "ev": {
+     "k": "hitR",
+     "at": 1,
+     "how": "hi",
+     "by": "att"
+    },
+    "basis": "data",
+    "uses": [
+     "Ryu's pre-jump: 4 frames",
+     "s.HK reaches Ryu's jump-start hurt box: true"
+    ]
+   },
+   {
+    "a": "slp",
+    "d": "nj",
+    "tr": false,
+    "side": "M",
+    "short": "hit",
+    "title": "The s.LP catches the jump start",
+    "why": [
+     "Up held as the get-up ends starts the jump on frame 1; its 4 pre-jump frames are on the ground but have the jump's hurt boxes.",
+     "Its hit box overlaps the jump's hurt box."
+    ],
+    "ev": {
+     "k": "hitR",
+     "at": 1,
+     "how": "hi",
+     "by": "att"
+    },
+    "basis": "data",
+    "uses": [
+     "Ryu's pre-jump: 4 frames",
+     "s.LP reaches Ryu's jump-start hurt box: true"
+    ]
+   },
+   {
+    "a": "ioh",
+    "d": "nj",
+    "tr": false,
+    "side": "M",
+    "short": "hit",
+    "title": "The air attack hits the jump start",
+    "why": [
+     "Up held as the get-up ends starts the jump on frame 1; its 4 pre-jump frames are on the ground but have the jump's hurt boxes."
+    ],
+    "ev": {
+     "k": "hitR",
+     "at": 1,
+     "how": "hi",
+     "by": "att"
+    },
+    "basis": "inferred",
+    "uses": [
+     "the instant overhead is judged as a jump-in active on frame 1, though the attacker is rising, not falling",
+     "Ryu's pre-jump: 4 frames",
+     "an air attack falling onto the jump start reaches its hurt box (engine.ts's rule for Ryu)"
+    ]
+   },
+   {
+    "a": "thr4",
+    "d": "nj",
+    "tr": false,
+    "side": "N",
+    "short": "escapes",
+    "title": "Jumps clear; the arm misses",
+    "why": [
+     "Ryu is in the air from 4; the s.HP's arm connects with nothing (measured).",
+     "Model gap: Sentinel's s.HP is the rocket arm (shl34_03.c): a head 88 dots out and 104 up, and parts 32 dots further each. The boxes are as modelled (RAM: the head's box 72 to 104 dots out, 89 to 119 up, over Ryu's head box, 74 to 94), but the head enters the hit check (hit_work_set) only in its init, before it has a box, and the parts only while the head's b is set, on even frames. At the throw spacing only the head overlaps Ryu, so nothing connects; the parts reach the walking-back Magneto. The model doesn't know which pieces are checked."
+    ],
+    "ev": {
+     "k": "esc"
+    },
+    "basis": "measured",
+    "uses": [
+     "Ryu's pre-jump: 4 frames",
+     "Ryu is on the ground through frame 4",
+     "s.HP active on 18; its boxes first reach the rising jump on 37",
+     "measured cell"
+    ]
+   },
+   {
+    "a": "bait",
+    "d": "nj",
+    "tr": false,
+    "side": "N",
+    "short": "—",
+    "title": "Ryu jumps out; neutral",
+    "why": [
+     "Nothing is out, so the jump comes out."
+    ],
+    "ev": {
+     "k": "esc"
+    },
+    "basis": "data",
+    "uses": [
+     "Ryu's pre-jump: 4 frames"
+    ]
+   },
+   {
+    "a": "late",
+    "d": "nj",
+    "tr": false,
+    "side": "N",
+    "short": "escapes",
+    "title": "The cr.LK passes under the jump",
+    "why": [
+     "Up held as the get-up ends starts the jump on frame 1; its 4 pre-jump frames are on the ground but have the jump's hurt boxes.",
+     "By frame 13 the jump has risen 70 dots, clear of the cr.LK's hit box.",
+     "Sentinel has recovered by frame 36 and Ryu only lands on about 51: escaping gains nothing."
+    ],
+    "ev": {
+     "k": "esc"
+    },
+    "basis": "data",
+    "uses": [
+     "Ryu's pre-jump: 4 frames",
+     "cr.LK active on 13, 9 frames into the jump (70 dots up, 79 dots apart): it reaches the jump: false",
+     "Sentinel free on 36; Ryu lands on 51, his cr.LP active on 56"
+    ]
+   },
+   {
+    "a": "thr1",
+    "d": "nj",
+    "tr": false,
+    "side": "N",
+    "short": "escapes",
+    "title": "Jumps clear; the arm misses",
+    "why": [
+     "Ryu is in the air from 4; the s.HP's arm connects with nothing (measured).",
+     "Model gap: Sentinel's s.HP is the rocket arm (shl34_03.c): a head 88 dots out and 104 up, and parts 32 dots further each. The boxes are as modelled (RAM: the head's box 72 to 104 dots out, 89 to 119 up, over Ryu's head box, 74 to 94), but the head enters the hit check (hit_work_set) only in its init, before it has a box, and the parts only while the head's b is set, on even frames. At the throw spacing only the head overlaps Ryu, so nothing connects; the parts reach the walking-back Magneto. The model doesn't know which pieces are checked."
+    ],
+    "ev": {
+     "k": "esc"
+    },
+    "basis": "measured",
+    "uses": [
+     "Ryu's pre-jump: 4 frames",
+     "s.HP's boxes first reach the rising jump on 15",
+     "measured cell"
+    ]
+   },
+   {
+    "a": "meaty",
+    "d": "fj",
+    "tr": false,
+    "side": "M",
+    "short": "hit",
+    "title": "The cr.LK catches the jump start",
+    "why": [
+     "Up held as the get-up ends starts the jump on frame 1; its 4 pre-jump frames are on the ground but have the jump's hurt boxes.",
+     "Its hit box overlaps the jump's hurt box."
+    ],
+    "ev": {
+     "k": "hitR",
+     "at": 1,
+     "how": "hi",
+     "by": "att"
+    },
+    "basis": "data",
+    "uses": [
+     "Ryu's pre-jump: 4 frames",
+     "cr.LK reaches Ryu's jump-start hurt box: true"
+    ]
+   },
+   {
+    "a": "shk",
+    "d": "fj",
+    "tr": false,
+    "side": "M",
+    "short": "hit",
+    "title": "The s.HK catches the jump start",
+    "why": [
+     "Up held as the get-up ends starts the jump on frame 1; its 4 pre-jump frames are on the ground but have the jump's hurt boxes.",
+     "Its hit box overlaps the jump's hurt box."
+    ],
+    "ev": {
+     "k": "hitR",
+     "at": 1,
+     "how": "hi",
+     "by": "att"
+    },
+    "basis": "data",
+    "uses": [
+     "Ryu's pre-jump: 4 frames",
+     "s.HK reaches Ryu's jump-start hurt box: true"
+    ]
+   },
+   {
+    "a": "slp",
+    "d": "fj",
+    "tr": false,
+    "side": "M",
+    "short": "hit",
+    "title": "The s.LP catches the jump start",
+    "why": [
+     "Up held as the get-up ends starts the jump on frame 1; its 4 pre-jump frames are on the ground but have the jump's hurt boxes.",
+     "Its hit box overlaps the jump's hurt box."
+    ],
+    "ev": {
+     "k": "hitR",
+     "at": 1,
+     "how": "hi",
+     "by": "att"
+    },
+    "basis": "data",
+    "uses": [
+     "Ryu's pre-jump: 4 frames",
+     "s.LP reaches Ryu's jump-start hurt box: true"
+    ]
+   },
+   {
+    "a": "ioh",
+    "d": "fj",
+    "tr": false,
+    "side": "M",
+    "short": "hit",
+    "title": "The air attack hits the jump start",
+    "why": [
+     "Up held as the get-up ends starts the jump on frame 1; its 4 pre-jump frames are on the ground but have the jump's hurt boxes."
+    ],
+    "ev": {
+     "k": "hitR",
+     "at": 1,
+     "how": "hi",
+     "by": "att"
+    },
+    "basis": "inferred",
+    "uses": [
+     "the instant overhead is judged as a jump-in active on frame 1, though the attacker is rising, not falling",
+     "Ryu's pre-jump: 4 frames",
+     "an air attack falling onto the jump start reaches its hurt box (engine.ts's rule for Ryu)"
+    ]
+   },
+   {
+    "a": "thr4",
+    "d": "fj",
+    "tr": false,
+    "side": "R",
+    "short": "escapes",
+    "title": "Jumps clear of the throw and the s.HP",
+    "why": [
+     "Ryu can't be thrown during the get-up nor before nml_catch_ng_timer is 0. It reaches 0 on frame 4 in Ryu's own move, and which side moves first swaps every frame (pl_list_set, game_timer0 & 1): a throw on frame 4 grabs only when Ryu's side moved first, and the setup makes it so (measured).",
+     "Ryu leaves the ground on frame 5: a ground throw can't take an airborne fighter (catch_stance_ck), so →+HP comes out as Sentinel's s.HP (pl_nml_atck_ck)."
+    ],
+    "ev": {
+     "k": "esc"
+    },
+    "basis": "data",
+    "uses": [
+     "Ryu's pre-jump: 4 frames",
+     "Ryu is on the ground through frame 4",
+     "s.HP active on 18: no active frame's boxes reach the rising jump",
+     "Sentinel free on 75; Ryu lands on 51, his cr.LP active on 56"
+    ]
+   },
+   {
+    "a": "bait",
+    "d": "fj",
+    "tr": false,
+    "side": "N",
+    "short": "—",
+    "title": "Ryu jumps in on Sentinel",
+    "why": [
+     "Nothing is out, so the jump comes out."
+    ],
+    "ev": {
+     "k": "esc"
+    },
+    "basis": "data",
+    "uses": [
+     "Ryu's pre-jump: 4 frames"
+    ]
+   },
+   {
+    "a": "late",
+    "d": "fj",
+    "tr": false,
+    "side": "N",
+    "short": "escapes",
+    "title": "The cr.LK passes under the jump",
+    "why": [
+     "Up held as the get-up ends starts the jump on frame 1; its 4 pre-jump frames are on the ground but have the jump's hurt boxes.",
+     "By frame 13 the jump has risen 71 dots, clear of the cr.LK's hit box.",
+     "Sentinel has recovered by frame 36 and Ryu only lands on about 51: escaping gains nothing."
+    ],
+    "ev": {
+     "k": "esc"
+    },
+    "basis": "data",
+    "uses": [
+     "Ryu's pre-jump: 4 frames",
+     "cr.LK active on 13, 9 frames into the jump (71 dots up, 45 dots apart): it reaches the jump: false",
+     "Sentinel free on 36; Ryu lands on 51, his cr.LP active on 56"
+    ]
+   },
+   {
+    "a": "thr1",
+    "d": "fj",
+    "tr": false,
+    "side": "R",
+    "short": "escapes",
+    "title": "s.HP misses the jump",
+    "why": [
+     "No throw comes out before frame 4 (nor on frame 4 when Sentinel's side moves first): the →+HP is Sentinel's s.HP (pl_nml_atck_ck)."
+    ],
+    "ev": {
+     "k": "esc"
+    },
+    "basis": "data",
+    "uses": [
+     "Ryu's pre-jump: 4 frames",
+     "s.HP: no active frame's boxes reach the rising jump",
+     "Sentinel free on 72; Ryu lands on 51, his cr.LP active on 56"
+    ]
+   },
+   {
+    "a": "meaty",
+    "d": "tech",
+    "tr": false,
+    "side": "M",
+    "short": "hit",
+    "title": "Holding → is no guard",
+    "why": [
+     "Ryu only guards once an attack of Sentinel's side is out (proximity guard, pl_guard_req_ck): holding back with nothing out is a walk."
+    ],
+    "ev": {
+     "k": "hitR",
+     "at": 1,
+     "how": "lo",
+     "by": "att"
+    },
+    "basis": "rule",
+    "uses": []
+   },
+   {
+    "a": "shk",
+    "d": "tech",
+    "tr": false,
+    "side": "M",
+    "short": "hit",
+    "title": "Holding → is no guard",
+    "why": [
+     "Ryu only guards once an attack of Sentinel's side is out (proximity guard, pl_guard_req_ck): holding back with nothing out is a walk."
+    ],
+    "ev": {
+     "k": "hitR",
+     "at": 1,
+     "how": "hi",
+     "by": "att"
+    },
+    "basis": "rule",
+    "uses": []
+   },
+   {
+    "a": "slp",
+    "d": "tech",
+    "tr": false,
+    "side": "M",
+    "short": "hit",
+    "title": "Holding → is no guard",
+    "why": [
+     "Ryu only guards once an attack of Sentinel's side is out (proximity guard, pl_guard_req_ck): holding back with nothing out is a walk."
+    ],
+    "ev": {
+     "k": "hitR",
+     "at": 1,
+     "how": "hi",
+     "by": "att"
+    },
+    "basis": "rule",
+    "uses": []
+   },
+   {
+    "a": "ioh",
+    "d": "tech",
+    "tr": false,
+    "side": "M",
+    "short": "hit",
+    "title": "Holding → is no guard",
+    "why": [
+     "Ryu only guards once an attack of Sentinel's side is out (proximity guard, pl_guard_req_ck): holding back with nothing out is a walk."
+    ],
+    "ev": {
+     "k": "hitR",
+     "at": 1,
+     "how": "hi",
+     "by": "att"
+    },
+    "basis": "inferred",
+    "uses": [
+     "the instant overhead is judged as a jump-in active on frame 1, though the attacker is rising, not falling"
+    ]
+   },
+   {
+    "a": "thr4",
+    "d": "tech",
+    "tr": false,
+    "side": "N",
+    "short": "tech",
+    "title": "Throw broken: both knocked apart",
+    "why": [
+     "Ryu can't be thrown during the get-up nor before nml_catch_ng_timer is 0. It reaches 0 on frame 4 in Ryu's own move, and which side moves first swaps every frame (pl_list_set, game_timer0 & 1): a throw on frame 4 grabs only when Ryu's side moved first, and the setup makes it so (measured).",
+     "After the 10-frame freeze, ← or → with HP or HK breaks the throw for 4 frames (pl_catch_escape).",
+     "Grabbed on frame 4, knocked apart on 27 (measured with Ryu)."
+    ],
+    "ev": {
+     "k": "tech",
+     "at": 27,
+     "grab": 4
+    },
+    "basis": "rule",
+    "uses": []
+   },
+   {
+    "a": "bait",
+    "d": "tech",
+    "tr": false,
+    "side": "R",
+    "short": "throws",
+    "title": "Ryu's throw grabs the baiting Sentinel",
+    "why": [
+     "Sentinel is still in Ryu's throw reach as he walks back: thrown on 5 (measured).",
+     "Model gap: The bait's distance comes from an even walk; Sentinel's walk creeps in steps with still frames, so he is still in Ryu's throw reach on 5."
+    ],
+    "ev": {
+     "k": "thrM",
+     "at": 5
+    },
+    "basis": "measured",
+    "uses": [
+     "Ryu's throw reaches 82 dots; the baiting Sentinel is about 86.5 dots away on frame 5 (walk_spd_tbl, from the Magneto vs Ryu measurement)",
+     "→+s.HP on block: -13",
+     "Sentinel's cr.LP reaches 181 dots into Ryu's stepping punch recovery; about 153 apart once both are free",
+     "the two blocks push Sentinel about as far as Magneto from Ryu",
+     "measured cell"
+    ]
+   },
+   {
+    "a": "late",
+    "d": "tech",
+    "tr": false,
+    "side": "R",
+    "short": "throws",
+    "title": "Sentinel stands inside Ryu's throw reach: thrown on frame 5",
+    "why": [
+     "Throws are settled before the frame's hit check (play_move), so a throw beats an attack that becomes active that frame.",
+     "Sentinel is at 79, inside Ryu's throw reach (98), in the middle of his cr.LK on frame 5: a fighter in an attack can be thrown."
+    ],
+    "ev": {
+     "k": "thrM",
+     "at": 5
+    },
+    "basis": "data",
+    "uses": [
+     "Sentinel at 79 for the low; Ryu's throw reaches 82 then, 98 with his 4 frames' walk in"
+    ]
+   },
+   {
+    "a": "thr1",
+    "d": "tech",
+    "tr": false,
+    "side": "R",
+    "short": "throws",
+    "title": "Ryu's throw beats the s.HP",
+    "why": [
+     "No throw comes out before frame 4 (nor on frame 4 when Sentinel's side moves first): the →+HP is Sentinel's s.HP (pl_nml_atck_ck).",
+     "Throws are settled before the frame's hit check (play_move), so a throw beats an attack that becomes active that frame."
+    ],
+    "ev": {
+     "k": "thrM",
+     "at": 5
+    },
+    "basis": "data",
+    "uses": [
+     "Sentinel stands at 62 (the bodies touch); Ryu's reaches 82 on frame 5, 98 with his 4 frames' walk in; s.HP active on 15",
+     "Ryu's throw box meets Sentinel's catch boxes from -34 to 98"
+    ]
+   },
+   {
+    "a": "meaty",
+    "d": "pb",
+    "tr": false,
+    "side": "N",
+    "short": "push",
+    "title": "Blocks, then push-blocks Sentinel away",
+    "why": [
+     "In guard, LP+HP within 20 frames of a blocked hit is a push block (dash_cancel_ck, act_guard_back).",
+     "The push alone is even: nothing of Ryu's lands on Sentinel after it (measured with Magneto against Ryu)."
+    ],
+    "ev": {
+     "k": "blk",
+     "at": 1,
+     "from": 1,
+     "crouch": true,
+     "by": "att",
+     "pb": true,
+     "why": "Sentinel is ahead, but nothing he has reaches Ryu in time (measured with Magneto against Ryu)."
+    },
+    "basis": "data",
+    "uses": [
+     "cr.LK reaches the crouching guard: true"
+    ]
+   },
+   {
+    "a": "shk",
+    "d": "pb",
+    "tr": false,
+    "side": "N",
+    "short": "push",
+    "title": "Blocks, then push-blocks Sentinel away",
+    "why": [
+     "In guard, LP+HP within 20 frames of a blocked hit is a push block (dash_cancel_ck, act_guard_back).",
+     "The push alone is even: nothing of Ryu's lands on Sentinel after it (measured with Magneto against Ryu)."
+    ],
+    "ev": {
+     "k": "blk",
+     "at": 1,
+     "from": 1,
+     "crouch": true,
+     "by": "att",
+     "pb": true,
+     "why": "Ryu is ahead, but Sentinel is about 217–255 units away: nothing of Ryu's reaches him before he is free, and a walk-up throw comes long after (measured with Magneto against Ryu)."
+    },
+    "basis": "data",
+    "uses": [
+     "s.HK reaches the crouching guard: true"
+    ]
+   },
+   {
+    "a": "slp",
+    "d": "pb",
+    "tr": false,
+    "side": "N",
+    "short": "push",
+    "title": "Blocks, then push-blocks Sentinel away",
+    "why": [
+     "In guard, LP+HP within 20 frames of a blocked hit is a push block (dash_cancel_ck, act_guard_back).",
+     "The push alone is even: nothing of Ryu's lands on Sentinel after it (measured with Magneto against Ryu)."
+    ],
+    "ev": {
+     "k": "blk",
+     "at": 1,
+     "from": 1,
+     "crouch": true,
+     "by": "att",
+     "pb": true
+    },
+    "basis": "data",
+    "uses": [
+     "s.LP reaches the crouching guard: true"
+    ]
+   },
+   {
+    "a": "ioh",
+    "d": "pb",
+    "tr": false,
+    "side": "M",
+    "short": "hit",
+    "title": "The overhead hits the crouch",
+    "why": [
+     "An overhead (guard type 2) is only blocked standing (guard_ck)."
+    ],
+    "ev": {
+     "k": "hitR",
+     "at": 1,
+     "how": "cr",
+     "by": "att"
+    },
+    "basis": "inferred",
+    "uses": [
+     "the instant overhead is judged as a jump-in active on frame 1, though the attacker is rising, not falling",
+     "j.HK guard: overhead"
+    ]
+   },
+   {
+    "a": "thr4",
+    "d": "pb",
+    "tr": false,
+    "side": "N",
+    "short": "tech",
+    "title": "Thrown, but the mash breaks it",
+    "why": [
+     "Nothing was blocked, so LP+HP isn't a push block: in a crouch the game checks normals before the dash (act_crouching), so it is Ryu's cr.HP, pressed on frame 3 (frame 1's press is lost in the get-up; measured with Ryu) and active on 12.",
+     "Ryu can't be thrown during the get-up nor before nml_catch_ng_timer is 0. It reaches 0 on frame 4 in Ryu's own move, and which side moves first swaps every frame (pl_list_set, game_timer0 & 1): a throw on frame 4 grabs only when Ryu's side moved first, and the setup makes it so (measured).",
+     "A fighter starting an attack can be thrown, but ↙ holds back, so an HP pressed in the 4 frames after the throw's freeze breaks it (pl_catch_escape: ← or → with HP or HK). Grabbed on 4, apart on 27 (measured with Ryu)."
+    ],
+    "ev": {
+     "k": "tech",
+     "at": 27,
+     "grab": 4
+    },
+    "basis": "data",
+    "uses": [
+     "cr.HP active on 12",
+     "the throw-reach box meets Ryu's crouching catch boxes from 62: true"
+    ]
+   },
+   {
+    "a": "bait",
+    "d": "pb",
+    "tr": false,
+    "side": "N",
+    "short": "block",
+    "title": "Sentinel blocks the cr.HP, pushed out of reach",
+    "why": [
+     "Nothing was blocked, so LP+HP isn't a push block: in a crouch the game checks normals before the dash (act_crouching), so it is Ryu's cr.HP, pressed on frame 3 (frame 1's press is lost in the get-up; measured with Ryu) and active on 12.",
+     "Blocked it leaves Ryu -7, but the block pushes Sentinel away and nothing of his reaches before Ryu recovers."
+    ],
+    "ev": {
+     "k": "none",
+     "why": "Sentinel is ahead, but the push leaves him about 285 units away: nothing of his reaches (measured with Magneto against Ryu)."
+    },
+    "basis": "inferred",
+    "uses": [
+     "cr.HP on block: -7",
+     "Sentinel's punish doesn't reach after the cr.HP's pushback (measured with Ryu's cr.HP: about 285 units)"
+    ]
+   },
+   {
+    "a": "late",
+    "d": "pb",
+    "tr": false,
+    "side": "N",
+    "short": "trade",
+    "title": "Armour takes the cr.HP; the cr.LK lands on 29",
+    "why": [
+     "Nothing was blocked, so LP+HP isn't a push block: in a crouch the game checks normals before the dash (act_crouching), so it is Ryu's cr.HP, pressed on frame 3 (frame 1's press is lost in the get-up; measured with Ryu) and active on 12.",
+     "Sentinel has armour all the time: the cr.HP does its damage with no flinch, and his cr.LK goes on, frozen for the hit stop and 6 more frames (armor_hit_wait), then hits Ryu."
+    ],
+    "ev": {
+     "k": "trade",
+     "at": 12,
+     "then": 29
+    },
+    "basis": "data",
+    "uses": [
+     "cr.HP active on 12; the cr.LK on 13, reaching the crouch: true",
+     "the cr.LK first reaches the cr.HP's hurt boxes on frame none of 13-12",
+     "Sentinel free after the cr.LK on 36",
+     "cr.HP reaches Sentinel at 79: true",
+     "cr.HP adds 50 to Sentinel's armour count; it breaks at 60"
+    ]
+   },
+   {
+    "a": "thr1",
+    "d": "pb",
+    "tr": false,
+    "side": "R",
+    "short": "cr.HP",
+    "title": "The s.HP passes over; the cr.HP hits",
+    "why": [
+     "Nothing was blocked, so LP+HP isn't a push block: in a crouch the game checks normals before the dash (act_crouching), so it is Ryu's cr.HP, pressed on frame 3 (frame 1's press is lost in the get-up; measured with Ryu) and active on 12."
+    ],
+    "ev": {
+     "k": "hitM",
+     "at": 12,
+     "by": "chp"
+    },
+    "basis": "inferred",
+    "uses": [
+     "the s.HP's start-up makes Ryu crouch-guard first, and the press after the guard is the cr.HP (measured with Ryu)",
+     "cr.HP active on 12; the s.HP on 15, reaching the crouch: false",
+     "the s.HP first reaches the cr.HP's hurt boxes on frame none of 15-12",
+     "Sentinel free after the s.HP on 72",
+     "cr.HP reaches Sentinel at 62: true"
+    ]
+   },
+   {
+    "a": "meaty",
+    "d": "srk",
+    "tr": false,
+    "side": "M",
+    "short": "hit",
+    "title": "No reversal: the low hits",
+    "why": [
+     "In the original game a special pressed during the get-up is refused (sp_ok_ck, N_GET_UP) and the earliest one starts on frame 2: Ryu stands up holding the motion's last direction, not guarding."
+    ],
+    "ev": {
+     "k": "hitR",
+     "at": 1,
+     "how": "cr",
+     "by": "att"
+    },
+    "basis": "data",
+    "uses": [
+     "cr.LK reaches the crouch: true"
+    ]
+   },
+   {
+    "a": "shk",
+    "d": "srk",
+    "tr": false,
+    "side": "M",
+    "short": "hit",
+    "title": "No reversal: the s.HK hits",
+    "why": [
+     "In the original game a special pressed during the get-up is refused (sp_ok_ck, N_GET_UP) and the earliest one starts on frame 2: Ryu stands up holding the motion's last direction, not guarding."
+    ],
+    "ev": {
+     "k": "hitR",
+     "at": 1,
+     "how": "cr",
+     "by": "att"
+    },
+    "basis": "data",
+    "uses": [
+     "s.HK reaches the crouch: true; its first picture: true"
+    ]
+   },
+   {
+    "a": "slp",
+    "d": "srk",
+    "tr": false,
+    "side": "M",
+    "short": "hit",
+    "title": "No reversal: the s.LP hits",
+    "why": [
+     "In the original game a special pressed during the get-up is refused (sp_ok_ck, N_GET_UP) and the earliest one starts on frame 2: Ryu stands up holding the motion's last direction, not guarding."
+    ],
+    "ev": {
+     "k": "hitR",
+     "at": 1,
+     "how": "cr",
+     "by": "att"
+    },
+    "basis": "data",
+    "uses": [
+     "s.LP reaches the crouch: true; its first picture: true"
+    ]
+   },
+   {
+    "a": "ioh",
+    "d": "srk",
+    "tr": false,
+    "side": "M",
+    "short": "hit",
+    "title": "No reversal: the jump-in hits",
+    "why": [
+     "In the original game a special pressed during the get-up is refused (sp_ok_ck, N_GET_UP) and the earliest one starts on frame 2: Ryu stands up holding the motion's last direction, not guarding."
+    ],
+    "ev": {
+     "k": "hitR",
+     "at": 1,
+     "how": "cr",
+     "by": "att"
+    },
+    "basis": "inferred",
+    "uses": [
+     "the instant overhead is judged as a jump-in active on frame 1, though the attacker is rising, not falling"
+    ]
+   },
+   {
+    "a": "thr4",
+    "d": "srk",
+    "tr": false,
+    "side": "M",
+    "short": "thrown",
+    "title": "No reversal: thrown on frame 4",
+    "why": [
+     "In the original game a special pressed during the get-up is refused (sp_ok_ck, N_GET_UP) and the earliest one starts on frame 2: Ryu stands up holding the motion's last direction, not guarding.",
+     "Ryu can't be thrown during the get-up nor before nml_catch_ng_timer is 0. It reaches 0 on frame 4 in Ryu's own move, and which side moves first swaps every frame (pl_list_set, game_timer0 & 1): a throw on frame 4 grabs only when Ryu's side moved first, and the setup makes it so (measured)."
+    ],
+    "ev": {
+     "k": "thrR",
+     "at": 4
+    },
+    "basis": "data",
+    "uses": [
+     "the throw-reach box meets Ryu's crouching catch boxes from 62: true"
+    ]
+   },
+   {
+    "a": "bait",
+    "d": "srk",
+    "tr": false,
+    "side": "N",
+    "short": "—",
+    "title": "Nothing happens",
+    "why": [
+     "In the original game a special pressed during the get-up is refused (sp_ok_ck, N_GET_UP) and the earliest one starts on frame 2: Ryu stands up holding the motion's last direction, not guarding."
+    ],
+    "ev": {
+     "k": "none"
+    },
+    "basis": "rule",
+    "uses": []
+   },
+   {
+    "a": "late",
+    "d": "srk",
+    "tr": false,
+    "side": "M",
+    "short": "hit",
+    "title": "No reversal: the low hits",
+    "why": [
+     "In the original game a special pressed during the get-up is refused (sp_ok_ck, N_GET_UP) and the earliest one starts on frame 2: Ryu stands up holding the motion's last direction, not guarding."
+    ],
+    "ev": {
+     "k": "hitR",
+     "at": 13,
+     "how": "cr",
+     "by": "att"
+    },
+    "basis": "data",
+    "uses": [
+     "cr.LK reaches the crouch: true"
+    ]
+   },
+   {
+    "a": "thr1",
+    "d": "srk",
+    "tr": false,
+    "side": "N",
+    "short": "whiffs",
+    "title": "No reversal; the normal misses the crouch",
+    "why": [
+     "In the original game a special pressed during the get-up is refused (sp_ok_ck, N_GET_UP) and the earliest one starts on frame 2: Ryu stands up holding the motion's last direction, not guarding."
+    ],
+    "ev": {
+     "k": "none"
+    },
+    "basis": "data",
+    "uses": [
+     "s.HP reaches the crouch: false"
+    ]
+   },
+   {
+    "a": "meaty",
+    "d": "mash",
+    "tr": false,
+    "side": "M",
+    "short": "hit",
+    "title": "The attack is active first",
+    "why": [
+     "Normals are not held over from the get-up, so the jab has to be pressed on frame 1 itself; a mash does that.",
+     "It is active on frame 5."
+    ],
+    "ev": {
+     "k": "hitR",
+     "at": 1,
+     "how": "cr",
+     "by": "att"
+    },
+    "basis": "data",
+    "uses": [
+     "cr.LP pressed on frame 2 (the mash presses on even frames), active on 5",
+     "cr.LK reaches the crouch: true"
+    ]
+   },
+   {
+    "a": "shk",
+    "d": "mash",
+    "tr": false,
+    "side": "M",
+    "short": "hit",
+    "title": "The attack is active first",
+    "why": [
+     "Normals are not held over from the get-up, so the jab has to be pressed on frame 1 itself; a mash does that.",
+     "It is active on frame 5."
+    ],
+    "ev": {
+     "k": "hitR",
+     "at": 1,
+     "how": "cr",
+     "by": "att"
+    },
+    "basis": "data",
+    "uses": [
+     "cr.LP pressed on frame 2 (the mash presses on even frames), active on 5",
+     "s.HK reaches the crouch: true"
+    ]
+   },
+   {
+    "a": "slp",
+    "d": "mash",
+    "tr": false,
+    "side": "M",
+    "short": "hit",
+    "title": "The attack is active first",
+    "why": [
+     "Normals are not held over from the get-up, so the jab has to be pressed on frame 1 itself; a mash does that.",
+     "It is active on frame 5."
+    ],
+    "ev": {
+     "k": "hitR",
+     "at": 1,
+     "how": "cr",
+     "by": "att"
+    },
+    "basis": "data",
+    "uses": [
+     "cr.LP pressed on frame 2 (the mash presses on even frames), active on 5",
+     "s.LP reaches the crouch: true"
+    ]
+   },
+   {
+    "a": "ioh",
+    "d": "mash",
+    "tr": false,
+    "side": "M",
+    "short": "hit",
+    "title": "The jump-in is active first",
+    "why": [
+     "An overhead (guard type 2) is only blocked standing (guard_ck)."
+    ],
+    "ev": {
+     "k": "hitR",
+     "at": 1,
+     "how": "cr",
+     "by": "att"
+    },
+    "basis": "inferred",
+    "uses": [
+     "the instant overhead is judged as a jump-in active on frame 1, though the attacker is rising, not falling",
+     "cr.LP pressed on frame 2 (the mash presses on even frames), active on 5"
+    ]
+   },
+   {
+    "a": "thr4",
+    "d": "mash",
+    "tr": false,
+    "side": "M",
+    "short": "thrown",
+    "title": "Thrown as the jab comes out",
+    "why": [
+     "Ryu can't be thrown during the get-up nor before nml_catch_ng_timer is 0. It reaches 0 on frame 4 in Ryu's own move, and which side moves first swaps every frame (pl_list_set, game_timer0 & 1): a throw on frame 4 grabs only when Ryu's side moved first, and the setup makes it so (measured).",
+     "Throws are settled before the frame's hit check (play_move), so a throw beats an attack that becomes active that frame."
+    ],
+    "ev": {
+     "k": "thrR",
+     "at": 4
+    },
+    "basis": "data",
+    "uses": [
+     "cr.LP pressed on frame 2 (the mash presses on even frames), active on 5"
+    ]
+   },
+   {
+    "a": "bait",
+    "d": "mash",
+    "tr": false,
+    "side": "M",
+    "short": "punished",
+    "title": "The jabs are blocked; Sentinel punishes the crouching jabber",
+    "why": [
+     "Sentinel blocks the jab and is free before Ryu stops jabbing. Ryu crouches as he jabs, so the follow-up is the quickest normal that reaches a crouch (Magneto against Ryu: free on 26, his cr.LP reaches the crouching Ryu from 222 units and hits on 30 with no dash; the s.LP blast passes over a crouch; measured by the runner's s.punish)."
+    ],
+    "ev": {
+     "k": "punish",
+     "at": 30,
+     "blocked": 5
+    },
+    "basis": "inferred",
+    "uses": [
+     "cr.LP pressed on frame 2 (the mash presses on even frames), active on 5",
+     "cr.LP reaches the baiting Sentinel (about 86.5 dots away on frame 5): true",
+     "Sentinel is free while Ryu still jabs, and something of his reaches the crouching jabber (measured with Magneto against Ryu)"
+    ]
+   },
+   {
+    "a": "late",
+    "d": "mash",
+    "tr": false,
+    "side": "R",
+    "short": "jab",
+    "title": "The jab hits first",
+    "why": [
+     "The jab is active on 5 and reaches Sentinel on 5, the attack on 13."
+    ],
+    "ev": {
+     "k": "hitM",
+     "at": 5,
+     "by": "jab"
+    },
+    "basis": "data",
+    "uses": [
+     "cr.LP pressed on frame 2 (the mash presses on even frames), active on 5",
+     "cr.LK reaches the crouch: true",
+     "cr.LP reaches Sentinel at 79: first on frame 5 (the attack active on 13)"
+    ]
+   },
+   {
+    "a": "thr1",
+    "d": "mash",
+    "tr": false,
+    "side": "R",
+    "short": "jab",
+    "title": "Under the s.HP, the jab hits",
+    "why": [
+     "The s.HP passes over the crouching Ryu."
+    ],
+    "ev": {
+     "k": "hitM",
+     "at": 5,
+     "by": "jab"
+    },
+    "basis": "data",
+    "uses": [
+     "cr.LP pressed on frame 2 (the mash presses on even frames), active on 5",
+     "s.HP reaches the crouch: false",
+     "cr.LP reaches Sentinel at 62: true"
+    ]
+   },
+   {
+    "a": "meaty",
+    "d": "roll",
+    "tr": false,
+    "side": "N",
+    "short": "n/a",
+    "title": "After a sweep he rolls as he lands: no setup is ready",
+    "why": [
+     "Ryu can roll after a sweep: ← ↙ ↓ + a button during the knockdown, and he rolls forward (42 frames) as he lands, with no lying state (the sweep's reaction sets ukemi_flag, as a throw does; measured after Ken's and Magneto's sweeps on Ryu). The attacker is still recovering from his sweep then, so no setup here can be ready for it.",
+     "These cells assume the all-pairs knockdown, the attacker's sweep (the launcher, held down, for Hulk, Spiral and Blackheart). The explorer's Magneto vs Ryu knocks down with the air-combo slam instead, which gives no roll."
+    ],
+    "ev": {
+     "k": "none"
+    },
+    "basis": "data",
+    "uses": [
+     "he rolls as he lands from the sweep, before the attacker has recovered from it"
+    ]
+   },
+   {
+    "a": "shk",
+    "d": "roll",
+    "tr": false,
+    "side": "N",
+    "short": "n/a",
+    "title": "After a sweep he rolls as he lands: no setup is ready",
+    "why": [
+     "Ryu can roll after a sweep: ← ↙ ↓ + a button during the knockdown, and he rolls forward (42 frames) as he lands, with no lying state (the sweep's reaction sets ukemi_flag, as a throw does; measured after Ken's and Magneto's sweeps on Ryu). The attacker is still recovering from his sweep then, so no setup here can be ready for it.",
+     "These cells assume the all-pairs knockdown, the attacker's sweep (the launcher, held down, for Hulk, Spiral and Blackheart). The explorer's Magneto vs Ryu knocks down with the air-combo slam instead, which gives no roll."
+    ],
+    "ev": {
+     "k": "none"
+    },
+    "basis": "data",
+    "uses": [
+     "he rolls as he lands from the sweep, before the attacker has recovered from it"
+    ]
+   },
+   {
+    "a": "slp",
+    "d": "roll",
+    "tr": false,
+    "side": "N",
+    "short": "n/a",
+    "title": "After a sweep he rolls as he lands: no setup is ready",
+    "why": [
+     "Ryu can roll after a sweep: ← ↙ ↓ + a button during the knockdown, and he rolls forward (42 frames) as he lands, with no lying state (the sweep's reaction sets ukemi_flag, as a throw does; measured after Ken's and Magneto's sweeps on Ryu). The attacker is still recovering from his sweep then, so no setup here can be ready for it.",
+     "These cells assume the all-pairs knockdown, the attacker's sweep (the launcher, held down, for Hulk, Spiral and Blackheart). The explorer's Magneto vs Ryu knocks down with the air-combo slam instead, which gives no roll."
+    ],
+    "ev": {
+     "k": "none"
+    },
+    "basis": "data",
+    "uses": [
+     "he rolls as he lands from the sweep, before the attacker has recovered from it"
+    ]
+   },
+   {
+    "a": "ioh",
+    "d": "roll",
+    "tr": false,
+    "side": "N",
+    "short": "n/a",
+    "title": "After a sweep he rolls as he lands: no setup is ready",
+    "why": [
+     "Ryu can roll after a sweep: ← ↙ ↓ + a button during the knockdown, and he rolls forward (42 frames) as he lands, with no lying state (the sweep's reaction sets ukemi_flag, as a throw does; measured after Ken's and Magneto's sweeps on Ryu). The attacker is still recovering from his sweep then, so no setup here can be ready for it.",
+     "These cells assume the all-pairs knockdown, the attacker's sweep (the launcher, held down, for Hulk, Spiral and Blackheart). The explorer's Magneto vs Ryu knocks down with the air-combo slam instead, which gives no roll."
+    ],
+    "ev": {
+     "k": "none"
+    },
+    "basis": "inferred",
+    "uses": [
+     "the instant overhead is judged as a jump-in active on frame 1, though the attacker is rising, not falling",
+     "he rolls as he lands from the sweep, before the attacker has recovered from it"
+    ]
+   },
+   {
+    "a": "thr4",
+    "d": "roll",
+    "tr": false,
+    "side": "N",
+    "short": "n/a",
+    "title": "After a sweep he rolls as he lands: no setup is ready",
+    "why": [
+     "Ryu can roll after a sweep: ← ↙ ↓ + a button during the knockdown, and he rolls forward (42 frames) as he lands, with no lying state (the sweep's reaction sets ukemi_flag, as a throw does; measured after Ken's and Magneto's sweeps on Ryu). The attacker is still recovering from his sweep then, so no setup here can be ready for it.",
+     "These cells assume the all-pairs knockdown, the attacker's sweep (the launcher, held down, for Hulk, Spiral and Blackheart). The explorer's Magneto vs Ryu knocks down with the air-combo slam instead, which gives no roll."
+    ],
+    "ev": {
+     "k": "none"
+    },
+    "basis": "data",
+    "uses": [
+     "he rolls as he lands from the sweep, before the attacker has recovered from it"
+    ]
+   },
+   {
+    "a": "bait",
+    "d": "roll",
+    "tr": false,
+    "side": "N",
+    "short": "n/a",
+    "title": "After a sweep he rolls as he lands: no setup is ready",
+    "why": [
+     "Ryu can roll after a sweep: ← ↙ ↓ + a button during the knockdown, and he rolls forward (42 frames) as he lands, with no lying state (the sweep's reaction sets ukemi_flag, as a throw does; measured after Ken's and Magneto's sweeps on Ryu). The attacker is still recovering from his sweep then, so no setup here can be ready for it.",
+     "These cells assume the all-pairs knockdown, the attacker's sweep (the launcher, held down, for Hulk, Spiral and Blackheart). The explorer's Magneto vs Ryu knocks down with the air-combo slam instead, which gives no roll."
+    ],
+    "ev": {
+     "k": "none"
+    },
+    "basis": "data",
+    "uses": [
+     "he rolls as he lands from the sweep, before the attacker has recovered from it"
+    ]
+   },
+   {
+    "a": "late",
+    "d": "roll",
+    "tr": false,
+    "side": "N",
+    "short": "n/a",
+    "title": "After a sweep he rolls as he lands: no setup is ready",
+    "why": [
+     "Ryu can roll after a sweep: ← ↙ ↓ + a button during the knockdown, and he rolls forward (42 frames) as he lands, with no lying state (the sweep's reaction sets ukemi_flag, as a throw does; measured after Ken's and Magneto's sweeps on Ryu). The attacker is still recovering from his sweep then, so no setup here can be ready for it.",
+     "These cells assume the all-pairs knockdown, the attacker's sweep (the launcher, held down, for Hulk, Spiral and Blackheart). The explorer's Magneto vs Ryu knocks down with the air-combo slam instead, which gives no roll."
+    ],
+    "ev": {
+     "k": "none"
+    },
+    "basis": "data",
+    "uses": [
+     "he rolls as he lands from the sweep, before the attacker has recovered from it"
+    ]
+   },
+   {
+    "a": "thr1",
+    "d": "roll",
+    "tr": false,
+    "side": "N",
+    "short": "n/a",
+    "title": "After a sweep he rolls as he lands: no setup is ready",
+    "why": [
+     "Ryu can roll after a sweep: ← ↙ ↓ + a button during the knockdown, and he rolls forward (42 frames) as he lands, with no lying state (the sweep's reaction sets ukemi_flag, as a throw does; measured after Ken's and Magneto's sweeps on Ryu). The attacker is still recovering from his sweep then, so no setup here can be ready for it.",
+     "These cells assume the all-pairs knockdown, the attacker's sweep (the launcher, held down, for Hulk, Spiral and Blackheart). The explorer's Magneto vs Ryu knocks down with the air-combo slam instead, which gives no roll."
+    ],
+    "ev": {
+     "k": "none"
+    },
+    "basis": "data",
+    "uses": [
+     "he rolls as he lands from the sweep, before the attacker has recovered from it"
+    ]
+   },
+   {
+    "a": "meaty",
+    "d": "srk",
+    "tr": true,
+    "side": "R",
+    "short": "reversal",
+    "title": "Shoryuken (L) goes through and hits",
+    "why": [
+     "True Reversals keeps the press from the get-up's last 10 frames and starts the special on frame 1.",
+     "No hurt box on frames 1–13; active on 4."
+    ],
+    "ev": {
+     "k": "hitM",
+     "at": 4,
+     "by": "rev"
+    },
+    "basis": "data",
+    "uses": [
+     "Shoryuken (L): starts on frame 1, active on 4, no hurt or throw box on 1–13, 40 frames",
+     "the attack first reaches Shoryuken (L)'s hurt boxes on frame none of 1-3",
+     "Shoryuken (L) reaches Sentinel at 79: true"
+    ]
+   },
+   {
+    "a": "shk",
+    "d": "srk",
+    "tr": true,
+    "side": "R",
+    "short": "reversal",
+    "title": "Shoryuken (L) goes through and hits",
+    "why": [
+     "True Reversals keeps the press from the get-up's last 10 frames and starts the special on frame 1.",
+     "No hurt box on frames 1–13; active on 4."
+    ],
+    "ev": {
+     "k": "hitM",
+     "at": 4,
+     "by": "rev"
+    },
+    "basis": "data",
+    "uses": [
+     "Shoryuken (L): starts on frame 1, active on 4, no hurt or throw box on 1–13, 40 frames",
+     "the attack first reaches Shoryuken (L)'s hurt boxes on frame none of 1-6",
+     "Shoryuken (L) reaches Sentinel at 79: true"
+    ]
+   },
+   {
+    "a": "slp",
+    "d": "srk",
+    "tr": true,
+    "side": "R",
+    "short": "reversal",
+    "title": "Shoryuken (L) goes through and hits",
+    "why": [
+     "True Reversals keeps the press from the get-up's last 10 frames and starts the special on frame 1.",
+     "No hurt box on frames 1–13; active on 4."
+    ],
+    "ev": {
+     "k": "hitM",
+     "at": 4,
+     "by": "rev"
+    },
+    "basis": "data",
+    "uses": [
+     "Shoryuken (L): starts on frame 1, active on 4, no hurt or throw box on 1–13, 40 frames",
+     "the attack first reaches Shoryuken (L)'s hurt boxes on frame none of 1-4",
+     "Shoryuken (L) reaches Sentinel at 79: true"
+    ]
+   },
+   {
+    "a": "ioh",
+    "d": "srk",
+    "tr": true,
+    "side": "R",
+    "short": "reversal",
+    "title": "Shoryuken (L) goes through and hits",
+    "why": [
+     "True Reversals keeps the press from the get-up's last 10 frames and starts the special on frame 1.",
+     "No hurt box on frames 1–13; active on 4."
+    ],
+    "ev": {
+     "k": "hitM",
+     "at": 4,
+     "by": "rev",
+     "air": true
+    },
+    "basis": "inferred",
+    "uses": [
+     "the instant overhead is judged as a jump-in active on frame 1, though the attacker is rising, not falling",
+     "Shoryuken (L): starts on frame 1, active on 4, no hurt or throw box on 1–13, 40 frames",
+     "Shoryuken (L)'s hit boxes first meet Sentinel's rising jump on frame 4 (79 dots apart)",
+     "Shoryuken (L) reaches Sentinel in the air"
+    ]
+   },
+   {
+    "a": "thr4",
+    "d": "srk",
+    "tr": true,
+    "side": "R",
+    "short": "reversal",
+    "title": "Shoryuken (L) can't be thrown",
+    "why": [
+     "True Reversals keeps the press from the get-up's last 10 frames and starts the special on frame 1.",
+     "Ryu can't be thrown during the get-up nor before nml_catch_ng_timer is 0. It reaches 0 on frame 4 in Ryu's own move, and which side moves first swaps every frame (pl_list_set, game_timer0 & 1): a throw on frame 4 grabs only when Ryu's side moved first, and the setup makes it so (measured)."
+    ],
+    "ev": {
+     "k": "hitM",
+     "at": 4,
+     "by": "rev"
+    },
+    "basis": "data",
+    "uses": [
+     "Shoryuken (L): starts on frame 1, active on 4, no hurt or throw box on 1–13, 40 frames",
+     "no hurt or throw box through frame 13; a catch box on frame 4: false"
+    ]
+   },
+   {
+    "a": "bait",
+    "d": "srk",
+    "tr": true,
+    "side": "M",
+    "short": "punished",
+    "title": "Blocked: Ryu -18",
+    "why": [
+     "True Reversals keeps the press from the get-up's last 10 frames and starts the special on frame 1.",
+     "The block pushes Sentinel away (about 220 units after Ryu's Shoryuken: measured), so he walks in, then his cr.LP."
+    ],
+    "ev": {
+     "k": "punish",
+     "at": 36,
+     "blocked": 4
+    },
+    "basis": "inferred",
+    "uses": [
+     "Shoryuken (L): starts on frame 1, active on 4, no hurt or throw box on 1–13, 40 frames",
+     "Shoryuken (L) reaches 118 dots; the baiting Sentinel is about 87 dots away on frame 4",
+     "Shoryuken (L) blocked: -18 (18 frames of guard stun assumed)",
+     "Sentinel's fastest normal: cr.LP, 8 frames, against a lead of 18",
+     "the cr.LP reaches Ryu after the pushback"
+    ]
+   },
+   {
+    "a": "late",
+    "d": "srk",
+    "tr": true,
+    "side": "R",
+    "short": "reversal",
+    "title": "Shoryuken (L) goes through and hits",
+    "why": [
+     "True Reversals keeps the press from the get-up's last 10 frames and starts the special on frame 1.",
+     "No hurt box on frames 1–13; active on 4."
+    ],
+    "ev": {
+     "k": "hitM",
+     "at": 4,
+     "by": "rev"
+    },
+    "basis": "data",
+    "uses": [
+     "Shoryuken (L): starts on frame 1, active on 4, no hurt or throw box on 1–13, 40 frames",
+     "the attack first reaches Shoryuken (L)'s hurt boxes on frame 14 of 13-15",
+     "Shoryuken (L) reaches Sentinel at 79: true"
+    ]
+   },
+   {
+    "a": "thr1",
+    "d": "srk",
+    "tr": true,
+    "side": "R",
+    "short": "reversal",
+    "title": "Shoryuken (L) goes through and hits",
+    "why": [
+     "True Reversals keeps the press from the get-up's last 10 frames and starts the special on frame 1.",
+     "No hurt box on frames 1–13; active on 4."
+    ],
+    "ev": {
+     "k": "hitM",
+     "at": 4,
+     "by": "rev"
+    },
+    "basis": "data",
+    "uses": [
+     "Shoryuken (L): starts on frame 1, active on 4, no hurt or throw box on 1–13, 40 frames",
+     "the attack first reaches Shoryuken (L)'s hurt boxes on frame 15 of 15-54",
+     "Shoryuken (L) reaches Sentinel at 62: true"
+    ]
+   }
+  ],
+  "basis": {
+   "data": 55,
+   "inferred": 24,
+   "rule": 10,
+   "measured": 7
+  }
+ },
+ "asDefender": {
+  "vs": "magneto",
+  "attacker": "magneto",
+  "defender": "sentinel",
+  "pair": {
+   "thrA": 68,
+   "thrReach": 88,
+   "touch": 68,
+   "thrD": 85,
+   "gLow": 89,
+   "gShk": 89,
+   "gSlp": 89,
+   "gOvh": null,
+   "gIoh": 89,
+   "iohLow": 83.46875,
+   "cTop": 103,
+   "ioh": {
+    "s": true,
+    "c": true,
+    "j": true,
+    "cr": true
+   },
+   "ovh": {
+    "s": false,
+    "c": false,
+    "j": false,
+    "cr": false,
+    "ci": false
+   },
+   "low": {
+    "s": true,
+    "c": true,
+    "j": false,
+    "cr": true
+   },
+   "shk": {
+    "s": true,
+    "c": true,
+    "j": true,
+    "cr": true,
+    "ci": true
+   },
+   "slp": {
+    "s": true,
+    "c": true,
+    "j": true,
+    "cr": true,
+    "ci": true
+   },
+   "shp": {
+    "s": true,
+    "c": true,
+    "j": true,
+    "cr": true
+   },
+   "psy": {
+    "c": true,
+    "cr": true,
+    "j": true
+   }
+  },
+  "attacks": [
+   {
+    "id": "meaty",
+    "name": "Meaty cr.LK",
+    "short": "cr.LK"
+   },
+   {
+    "id": "shk",
+    "name": "Meaty s.HK",
+    "short": "s.HK"
+   },
+   {
+    "id": "slp",
+    "name": "Meaty s.LP",
+    "short": "s.LP"
+   },
+   {
+    "id": "ioh",
+    "name": "Instant overhead: j.HK on the way up",
+    "short": "Inst. OH"
+   },
+   {
+    "id": "tjf",
+    "name": "Tri-jump j.LK, in front",
+    "short": "TJ front"
+   },
+   {
+    "id": "thr4",
+    "name": "Throw on frame 4, the first one",
+    "short": "Throw f4"
+   },
+   {
+    "id": "bait",
+    "name": "Wait and block",
+    "short": "Bait"
+   },
+   {
+    "id": "late",
+    "name": "Mistimed meaty: cr.LK pressed on frame 5",
+    "short": "Late f5",
+    "bad": true
+   },
+   {
+    "id": "thr1",
+    "name": "Throw on frame 1 (comes out as s.HP)",
+    "short": "Throw f1",
+    "bad": true
+   }
+  ],
+  "lacks": [
+   {
+    "id": "ovh",
+    "name": "Meaty overhead: none",
+    "why": "none of Magneto's ground normals is guarded overhead"
+   },
+   {
+    "id": "tjx",
+    "name": "Tri-jump j.HK, cross-up",
+    "why": "n/a after a sweep: Magneto is free on frame -21 after his cr.HK against Sentinel (measured), and this setup's first input is on frame -24; the air-combo slam (test_wakeup.py's knockdown) doesn't knock Sentinel down (measured: the combo drops)"
+   },
+   {
+    "id": "psy",
+    "name": "Psylocke α assist alone",
+    "why": "n/a after a sweep: Magneto is free on frame -21 after his cr.HK against Sentinel (measured), and this setup's first input is on frame -26; the air-combo slam (test_wakeup.py's knockdown) doesn't knock Sentinel down (measured: the combo drops)"
+   },
+   {
+    "id": "dashpsy",
+    "name": "Dash, assist, jump over",
+    "why": "n/a after a sweep: Magneto is free on frame -21 after his cr.HK against Sentinel (measured), and this setup's first input is on frame -26; the air-combo slam (test_wakeup.py's knockdown) doesn't knock Sentinel down (measured: the combo drops)"
+   },
+   {
+    "id": "tje",
+    "name": "Empty tri-jump, cr.LK on landing",
+    "why": "Magneto's air dash comes out 10 frames into the super jump at the earliest and lasts 23 frames, skimming 16 dots up, then he falls for 10 more: the earliest empty tri-jump after a knockdown lands on frame 19 (measured)"
+   }
+  ],
+  "defences": [
+   {
+    "id": "sg",
+    "name": "Hold ← (stand guard)",
+    "short": "← guard"
+   },
+   {
+    "id": "cg",
+    "name": "Hold ↙ (crouch guard)",
+    "short": "↙ guard"
+   },
+   {
+    "id": "xg",
+    "name": "Hold → (guard the cross-up)",
+    "short": "→ guard"
+   },
+   {
+    "id": "ub",
+    "name": "Hold ↖ (guard or jump back)",
+    "short": "↖ OS"
+   },
+   {
+    "id": "nj",
+    "name": "Jump straight up",
+    "short": "↑ jump"
+   },
+   {
+    "id": "fj",
+    "name": "Jump forward",
+    "short": "↗ jump"
+   },
+   {
+    "id": "tech",
+    "name": "Hold →, mash HP (tech; else s.HP)",
+    "short": "→+HP"
+   },
+   {
+    "id": "pb",
+    "name": "Hold ↙, press LP+HP (push block)",
+    "short": "↙ PP"
+   },
+   {
+    "id": "srk",
+    "name": "Reversal (none found)",
+    "short": "No rev."
+   },
+   {
+    "id": "mash",
+    "name": "Mash cr.LP",
+    "short": "Mash"
+   },
+   {
+    "id": "roll",
+    "name": "Roll (as he lands from the sweep)",
+    "short": "Roll"
+   }
+  ],
+  "dLacks": [],
+  "cells": [
+   {
+    "a": "meaty",
+    "d": "sg",
+    "tr": false,
+    "side": "N",
+    "short": "armour",
+    "title": "Armour takes the cr.LK: damage, no flinch",
+    "why": [
+     "Sentinel has armour all the time (s_pl34.c pl34_main refreshes armor_timer every frame): a hit on the ground, outside hitstun, is taken while the count stays under 60 (armor_ck, pl_dmg.c).",
+     "The cr.LK still does its damage, with no hitstun: Sentinel slides back for 5 frames and freezes 6 frames longer than Magneto (armor_hit_wait), then carries on."
+    ],
+    "ev": {
+     "k": "arm",
+     "at": 1,
+     "how": "lo",
+     "by": "att"
+    },
+    "basis": "rule",
+    "uses": [
+     "cr.LK (low) reaches Sentinel's standing guard: true",
+     "cr.LK adds 20 to Sentinel's armour count; it breaks at 60"
+    ]
+   },
+   {
+    "a": "shk",
+    "d": "sg",
+    "tr": false,
+    "side": "N",
+    "short": "block",
+    "title": "Blocked standing: Magneto -9, out of reach",
+    "why": [
+     "A mid is blocked standing or crouching."
+    ],
+    "ev": {
+     "k": "blk",
+     "at": 1,
+     "from": 1,
+     "crouch": false,
+     "by": "att",
+     "why": "Sentinel is ahead, but Magneto is about 217–255 units away: nothing of Sentinel's reaches him before he is free, and a walk-up throw comes long after (measured with Magneto against Ryu)."
+    },
+    "basis": "inferred",
+    "uses": [
+     "s.HK (mid) reaches Sentinel's standing guard: true",
+     "s.HK on block -9",
+     "a punish reaches Magneto after the s.HK's pushback (not modelled; measured with Magneto's s.HK: out of reach)"
+    ]
+   },
+   {
+    "a": "slp",
+    "d": "sg",
+    "tr": false,
+    "side": "M",
+    "short": "blocked, then low",
+    "title": "Blocked standing: +2, then low",
+    "why": [
+     "A mid is blocked standing or crouching.",
+     "Magneto is 2 frames ahead: his cr.LK, a low, is active on frame 21, inside Sentinel's guard stun."
+    ],
+    "ev": {
+     "k": "blk",
+     "at": 1,
+     "from": 1,
+     "crouch": false,
+     "by": "att",
+     "then": 21
+    },
+    "basis": "inferred",
+    "uses": [
+     "s.LP (mid) reaches Sentinel's standing guard: true",
+     "s.LP on block +2",
+     "s.LP blocked: Magneto +2; cr.LK (low, start-up 2) reaches the standing guard",
+     "the low's frame from Magneto's (measured against Ryu): 19 + its start-up"
+    ]
+   },
+   {
+    "a": "ioh",
+    "d": "sg",
+    "tr": false,
+    "side": "N",
+    "short": "block",
+    "title": "Blocked standing; Magneto lands with the turn",
+    "why": [
+     "An overhead (guard type 2) is only blocked standing (guard_ck)."
+    ],
+    "ev": {
+     "k": "blk",
+     "at": 1,
+     "from": 1,
+     "crouch": false,
+     "by": "att"
+    },
+    "basis": "inferred",
+    "uses": [
+     "j.HK guard: overhead",
+     "j.HK active 7 frames into Magneto's jump (jump_spd_tbl), hit box from 83 dots up; Sentinel's crouching guard tops out at 103",
+     "the press is taken on the first frame in the air: a frame either way moves the hit box 6 dots"
+    ]
+   },
+   {
+    "a": "tjf",
+    "d": "sg",
+    "tr": false,
+    "side": "M",
+    "short": "blocked, then low",
+    "title": "Blocked high; Magneto lands first and goes low",
+    "why": [
+     "An overhead (guard type 2) is only blocked standing (guard_ck).",
+     "Magneto is free while Sentinel still guards standing: his cr.LK, a low, hits on frame 15."
+    ],
+    "ev": {
+     "k": "blk",
+     "at": 1,
+     "from": 1,
+     "crouch": false,
+     "by": "att",
+     "then": 15
+    },
+    "basis": "inferred",
+    "uses": [
+     "j.↓+LK guard: overhead",
+     "cr.LK (low, start-up 2) reaches Sentinel's standing guard: true",
+     "Magneto is free first by Magneto's margin (the tri-jump's landing), measured only with Magneto against Ryu"
+    ]
+   },
+   {
+    "a": "thr4",
+    "d": "sg",
+    "tr": false,
+    "side": "M",
+    "short": "thrown",
+    "title": "Thrown on frame 4",
+    "why": [
+     "Sentinel can't be thrown during the get-up nor before nml_catch_ng_timer is 0. It reaches 0 on frame 4 in Sentinel's own move, and which side moves first swaps every frame (pl_list_set, game_timer0 & 1): a throw on frame 4 grabs only when Sentinel's side moved first, and the setup makes it so (measured).",
+     "With nothing out Sentinel isn't guarding, and can be thrown (catch_ck refuses only N_GUARD)."
+    ],
+    "ev": {
+     "k": "thrR",
+     "at": 4
+    },
+    "basis": "rule",
+    "uses": []
+   },
+   {
+    "a": "bait",
+    "d": "sg",
+    "tr": false,
+    "side": "N",
+    "short": "—",
+    "title": "Nothing happens",
+    "why": [
+     "Neither side does anything the other can punish."
+    ],
+    "ev": {
+     "k": "none"
+    },
+    "basis": "rule",
+    "uses": []
+   },
+   {
+    "a": "late",
+    "d": "sg",
+    "tr": false,
+    "side": "N",
+    "short": "armour",
+    "title": "Armour takes the cr.LK: damage, no flinch",
+    "why": [
+     "Sentinel has armour all the time (s_pl34.c pl34_main refreshes armor_timer every frame): a hit on the ground, outside hitstun, is taken while the count stays under 60 (armor_ck, pl_dmg.c).",
+     "The cr.LK still does its damage, with no hitstun: Sentinel slides back for 5 frames and freezes 6 frames longer than Magneto (armor_hit_wait), then carries on."
+    ],
+    "ev": {
+     "k": "arm",
+     "at": 6,
+     "how": "lo",
+     "by": "att"
+    },
+    "basis": "rule",
+    "uses": [
+     "cr.LK (low) reaches Sentinel's standing guard: true",
+     "cr.LK adds 20 to Sentinel's armour count; it breaks at 60"
+    ]
+   },
+   {
+    "a": "thr1",
+    "d": "sg",
+    "tr": false,
+    "side": "N",
+    "short": "block",
+    "title": "No throw yet: s.HP is blocked",
+    "why": [
+     "Sentinel can't be thrown during the get-up nor before nml_catch_ng_timer is 0. It reaches 0 on frame 4 in Sentinel's own move, and which side moves first swaps every frame (pl_list_set, game_timer0 & 1): a throw on frame 4 grabs only when Sentinel's side moved first, and the setup makes it so (measured).",
+     "No throw comes out before frame 4 (nor on frame 4 when Magneto's side moves first): the →+HP is Magneto's s.HP (pl_nml_atck_ck)."
+    ],
+    "ev": {
+     "k": "blk",
+     "at": 6,
+     "from": 2,
+     "crouch": false,
+     "by": "att",
+     "why": "Sentinel is ahead, but Magneto is about 217–255 units away: nothing of Sentinel's reaches him before he is free, and a walk-up throw comes long after (measured with Magneto against Ryu)."
+    },
+    "basis": "data",
+    "uses": [
+     "s.HP reaches the standing guard at throw range: true"
+    ]
+   },
+   {
+    "a": "meaty",
+    "d": "cg",
+    "tr": false,
+    "side": "N",
+    "short": "block",
+    "title": "Blocked crouching: Magneto -1",
+    "why": [
+     "A low (guard type 4) is only blocked crouching (guard_ck)."
+    ],
+    "ev": {
+     "k": "blk",
+     "at": 1,
+     "from": 1,
+     "crouch": true,
+     "by": "att"
+    },
+    "basis": "data",
+    "uses": [
+     "cr.LK (low) reaches Sentinel's crouching guard: true",
+     "cr.LK on block -1"
+    ]
+   },
+   {
+    "a": "shk",
+    "d": "cg",
+    "tr": false,
+    "side": "N",
+    "short": "block",
+    "title": "Blocked crouching: Magneto -9, out of reach",
+    "why": [
+     "A mid is blocked standing or crouching."
+    ],
+    "ev": {
+     "k": "blk",
+     "at": 1,
+     "from": 1,
+     "crouch": true,
+     "by": "att",
+     "why": "Sentinel is ahead, but Magneto is about 217–255 units away: nothing of Sentinel's reaches him before he is free, and a walk-up throw comes long after (measured with Magneto against Ryu)."
+    },
+    "basis": "inferred",
+    "uses": [
+     "s.HK (mid) reaches Sentinel's crouching guard: true",
+     "s.HK on block -9",
+     "a punish reaches Magneto after the s.HK's pushback (not modelled; measured with Magneto's s.HK: out of reach)"
+    ]
+   },
+   {
+    "a": "slp",
+    "d": "cg",
+    "tr": false,
+    "side": "N",
+    "short": "block",
+    "title": "Blocked crouching: Magneto +2",
+    "why": [
+     "A mid is blocked standing or crouching."
+    ],
+    "ev": {
+     "k": "blk",
+     "at": 1,
+     "from": 1,
+     "crouch": true,
+     "by": "att"
+    },
+    "basis": "data",
+    "uses": [
+     "s.LP (mid) reaches Sentinel's crouching guard: true",
+     "s.LP on block +2"
+    ]
+   },
+   {
+    "a": "ioh",
+    "d": "cg",
+    "tr": false,
+    "side": "M",
+    "short": "hit",
+    "title": "The overhead hits a crouching guard",
+    "why": [
+     "An overhead (guard type 2) is only blocked standing (guard_ck).",
+     "Sentinel's armour doesn't take it: j.HK adds 60, at or over the 60 that breaks it."
+    ],
+    "ev": {
+     "k": "hitR",
+     "at": 1,
+     "how": "cr",
+     "by": "att"
+    },
+    "basis": "inferred",
+    "uses": [
+     "j.HK guard: overhead",
+     "j.HK active 7 frames into Magneto's jump (jump_spd_tbl), hit box from 83 dots up; Sentinel's crouching guard tops out at 103",
+     "the press is taken on the first frame in the air: a frame either way moves the hit box 6 dots",
+     "j.HK adds 60 to Sentinel's armour count; it breaks at 60"
+    ]
+   },
+   {
+    "a": "tjf",
+    "d": "cg",
+    "tr": false,
+    "side": "N",
+    "short": "armour",
+    "title": "Armour takes the j.LK: damage, no flinch",
+    "why": [
+     "Sentinel has armour all the time (s_pl34.c pl34_main refreshes armor_timer every frame): a hit on the ground, outside hitstun, is taken while the count stays under 60 (armor_ck, pl_dmg.c).",
+     "The j.LK still does its damage, with no hitstun: Sentinel slides back for 5 frames and freezes 6 frames longer than Magneto (armor_hit_wait), then carries on."
+    ],
+    "ev": {
+     "k": "arm",
+     "at": 1,
+     "how": "cr",
+     "by": "att"
+    },
+    "basis": "rule",
+    "uses": [
+     "Sentinel's crouching guard is 103 dots high; the j.↓+LK's bottom is 44.9 on frame 1",
+     "j.↓+LK guard: overhead",
+     "j.LK adds 20 to Sentinel's armour count; it breaks at 60"
+    ]
+   },
+   {
+    "a": "thr4",
+    "d": "cg",
+    "tr": false,
+    "side": "M",
+    "short": "thrown",
+    "title": "Thrown on frame 4",
+    "why": [
+     "Sentinel can't be thrown during the get-up nor before nml_catch_ng_timer is 0. It reaches 0 on frame 4 in Sentinel's own move, and which side moves first swaps every frame (pl_list_set, game_timer0 & 1): a throw on frame 4 grabs only when Sentinel's side moved first, and the setup makes it so (measured).",
+     "With nothing out Sentinel isn't guarding, and can be thrown (catch_ck refuses only N_GUARD)."
+    ],
+    "ev": {
+     "k": "thrR",
+     "at": 4
+    },
+    "basis": "data",
+    "uses": [
+     "the throw-reach box meets Sentinel's crouching catch boxes from 68: true"
+    ]
+   },
+   {
+    "a": "bait",
+    "d": "cg",
+    "tr": false,
+    "side": "N",
+    "short": "—",
+    "title": "Nothing happens",
+    "why": [
+     "Neither side does anything the other can punish."
+    ],
+    "ev": {
+     "k": "none"
+    },
+    "basis": "rule",
+    "uses": []
+   },
+   {
+    "a": "late",
+    "d": "cg",
+    "tr": false,
+    "side": "N",
+    "short": "block",
+    "title": "Blocked crouching: Magneto -1",
+    "why": [
+     "A low (guard type 4) is only blocked crouching (guard_ck)."
+    ],
+    "ev": {
+     "k": "blk",
+     "at": 6,
+     "from": 5,
+     "crouch": true,
+     "by": "att"
+    },
+    "basis": "data",
+    "uses": [
+     "cr.LK (low) reaches Sentinel's crouching guard: true",
+     "cr.LK on block -1"
+    ]
+   },
+   {
+    "a": "thr1",
+    "d": "cg",
+    "tr": false,
+    "side": "N",
+    "short": "block",
+    "title": "No throw yet: s.HP is blocked",
+    "why": [
+     "Sentinel can't be thrown during the get-up nor before nml_catch_ng_timer is 0. It reaches 0 on frame 4 in Sentinel's own move, and which side moves first swaps every frame (pl_list_set, game_timer0 & 1): a throw on frame 4 grabs only when Sentinel's side moved first, and the setup makes it so (measured).",
+     "No throw comes out before frame 4 (nor on frame 4 when Magneto's side moves first): the →+HP is Magneto's s.HP (pl_nml_atck_ck)."
+    ],
+    "ev": {
+     "k": "blk",
+     "at": 6,
+     "from": 2,
+     "crouch": true,
+     "by": "att",
+     "why": "Sentinel is ahead, but Magneto is about 217–255 units away: nothing of Sentinel's reaches him before he is free, and a walk-up throw comes long after (measured with Magneto against Ryu)."
+    },
+    "basis": "data",
+    "uses": [
+     "s.HP reaches the crouching guard at throw range: true"
+    ]
+   },
+   {
+    "a": "meaty",
+    "d": "xg",
+    "tr": false,
+    "side": "N",
+    "short": "armour",
+    "title": "Armour takes the cr.LK: damage, no flinch",
+    "why": [
+     "Sentinel has armour all the time (s_pl34.c pl34_main refreshes armor_timer every frame): a hit on the ground, outside hitstun, is taken while the count stays under 60 (armor_ck, pl_dmg.c).",
+     "The cr.LK still does its damage, with no hitstun: Sentinel slides back for 5 frames and freezes 6 frames longer than Magneto (armor_hit_wait), then carries on."
+    ],
+    "ev": {
+     "k": "arm",
+     "at": 1,
+     "how": "lo",
+     "by": "att"
+    },
+    "basis": "rule",
+    "uses": [
+     "cr.LK reaches the standing Sentinel: true",
+     "cr.LK adds 20 to Sentinel's armour count; it breaks at 60"
+    ]
+   },
+   {
+    "a": "shk",
+    "d": "xg",
+    "tr": false,
+    "side": "M",
+    "short": "armour",
+    "title": "Armour takes the first s.HK hit; the second breaks it",
+    "why": [
+     "Sentinel has armour all the time (s_pl34.c pl34_main refreshes armor_timer every frame): a hit on the ground, outside hitstun, is taken while the count stays under 60 (armor_ck, pl_dmg.c).",
+     "The s.HK still does its damage, with no hitstun: Sentinel slides back for 5 frames and freezes 6 frames longer than Magneto (armor_hit_wait), then carries on.",
+     "The s.HK hits twice: each adds 50, 100 in all, at or over the 60 that breaks the armour. The second hit lands on frame 13, before anything Sentinel started can beat it (measured)."
+    ],
+    "ev": {
+     "k": "arm",
+     "at": 1,
+     "how": "hi",
+     "by": "att",
+     "brk": 13
+    },
+    "basis": "rule",
+    "uses": [
+     "s.HK reaches the standing Sentinel: true",
+     "s.HK adds 50 to Sentinel's armour count; it breaks at 60",
+     "s.HK's second hit: active frame 9, landing on 13"
+    ]
+   },
+   {
+    "a": "slp",
+    "d": "xg",
+    "tr": false,
+    "side": "N",
+    "short": "armour",
+    "title": "Armour takes the s.LP: damage, no flinch",
+    "why": [
+     "Sentinel has armour all the time (s_pl34.c pl34_main refreshes armor_timer every frame): a hit on the ground, outside hitstun, is taken while the count stays under 60 (armor_ck, pl_dmg.c).",
+     "The s.LP still does its damage, with no hitstun: Sentinel slides back for 5 frames and freezes 6 frames longer than Magneto (armor_hit_wait), then carries on."
+    ],
+    "ev": {
+     "k": "arm",
+     "at": 1,
+     "how": "hi",
+     "by": "att"
+    },
+    "basis": "rule",
+    "uses": [
+     "s.LP reaches the standing Sentinel: true",
+     "s.LP adds 20 to Sentinel's armour count; it breaks at 60"
+    ]
+   },
+   {
+    "a": "ioh",
+    "d": "xg",
+    "tr": false,
+    "side": "M",
+    "short": "hit",
+    "title": "Holding toward Magneto is no guard",
+    "why": [
+     "Sentinel only guards once an attack of Magneto's side is out (proximity guard, pl_guard_req_ck): holding back with nothing out is a walk.",
+     "Sentinel's armour doesn't take it: j.HK adds 60, at or over the 60 that breaks it."
+    ],
+    "ev": {
+     "k": "hitR",
+     "at": 1,
+     "how": "hi",
+     "by": "att"
+    },
+    "basis": "inferred",
+    "uses": [
+     "j.HK guard: overhead",
+     "j.HK active 7 frames into Magneto's jump (jump_spd_tbl), hit box from 83 dots up; Sentinel's crouching guard tops out at 103",
+     "the press is taken on the first frame in the air: a frame either way moves the hit box 6 dots",
+     "j.HK adds 60 to Sentinel's armour count; it breaks at 60"
+    ]
+   },
+   {
+    "a": "tjf",
+    "d": "xg",
+    "tr": false,
+    "side": "N",
+    "short": "armour",
+    "title": "Armour takes the j.LK: damage, no flinch",
+    "why": [
+     "Sentinel has armour all the time (s_pl34.c pl34_main refreshes armor_timer every frame): a hit on the ground, outside hitstun, is taken while the count stays under 60 (armor_ck, pl_dmg.c).",
+     "The j.LK still does its damage, with no hitstun: Sentinel slides back for 5 frames and freezes 6 frames longer than Magneto (armor_hit_wait), then carries on."
+    ],
+    "ev": {
+     "k": "arm",
+     "at": 1,
+     "how": "hi",
+     "by": "att"
+    },
+    "basis": "rule",
+    "uses": [
+     "j.↓+LK guard: overhead",
+     "j.LK adds 20 to Sentinel's armour count; it breaks at 60"
+    ]
+   },
+   {
+    "a": "thr4",
+    "d": "xg",
+    "tr": false,
+    "side": "M",
+    "short": "thrown",
+    "title": "Thrown on frame 4",
+    "why": [
+     "Sentinel can't be thrown during the get-up nor before nml_catch_ng_timer is 0. It reaches 0 on frame 4 in Sentinel's own move, and which side moves first swaps every frame (pl_list_set, game_timer0 & 1): a throw on frame 4 grabs only when Sentinel's side moved first, and the setup makes it so (measured).",
+     "With nothing out Sentinel isn't guarding, and can be thrown (catch_ck refuses only N_GUARD)."
+    ],
+    "ev": {
+     "k": "thrR",
+     "at": 4
+    },
+    "basis": "rule",
+    "uses": []
+   },
+   {
+    "a": "bait",
+    "d": "xg",
+    "tr": false,
+    "side": "N",
+    "short": "—",
+    "title": "Nothing happens",
+    "why": [
+     "Neither side does anything the other can punish."
+    ],
+    "ev": {
+     "k": "none"
+    },
+    "basis": "rule",
+    "uses": []
+   },
+   {
+    "a": "late",
+    "d": "xg",
+    "tr": false,
+    "side": "N",
+    "short": "armour",
+    "title": "Armour takes the cr.LK: damage, no flinch",
+    "why": [
+     "Sentinel has armour all the time (s_pl34.c pl34_main refreshes armor_timer every frame): a hit on the ground, outside hitstun, is taken while the count stays under 60 (armor_ck, pl_dmg.c).",
+     "The cr.LK still does its damage, with no hitstun: Sentinel slides back for 5 frames and freezes 6 frames longer than Magneto (armor_hit_wait), then carries on."
+    ],
+    "ev": {
+     "k": "arm",
+     "at": 6,
+     "how": "lo",
+     "by": "att"
+    },
+    "basis": "rule",
+    "uses": [
+     "cr.LK reaches the standing Sentinel: true",
+     "cr.LK adds 20 to Sentinel's armour count; it breaks at 60"
+    ]
+   },
+   {
+    "a": "thr1",
+    "d": "xg",
+    "tr": false,
+    "side": "N",
+    "short": "armour",
+    "title": "Armour takes the s.HP: damage, no flinch",
+    "why": [
+     "Sentinel has armour all the time (s_pl34.c pl34_main refreshes armor_timer every frame): a hit on the ground, outside hitstun, is taken while the count stays under 60 (armor_ck, pl_dmg.c).",
+     "The s.HP still does its damage, with no hitstun: Sentinel slides back for 5 frames and freezes 6 frames longer than Magneto (armor_hit_wait), then carries on."
+    ],
+    "ev": {
+     "k": "arm",
+     "at": 6,
+     "how": "hi",
+     "by": "att"
+    },
+    "basis": "rule",
+    "uses": [
+     "s.HP active on 6",
+     "s.HP adds 50 to Sentinel's armour count; it breaks at 60"
+    ]
+   },
+   {
+    "a": "meaty",
+    "d": "ub",
+    "tr": false,
+    "side": "R",
+    "short": "armour",
+    "title": "Armour takes the cr.LK; the jump goes on",
+    "why": [
+     "Sentinel has armour all the time (s_pl34.c pl34_main refreshes armor_timer every frame): a hit on the ground, outside hitstun, is taken while the count stays under 60 (armor_ck, pl_dmg.c).",
+     "The cr.LK still does its damage, with no hitstun: Sentinel slides back for 5 frames and freezes 6 frames longer than Magneto (armor_hit_wait), then carries on.",
+     "A pre-jump frame counts as standing (act_jump), so the armour takes it and the jump carries on, 6 frames late."
+    ],
+    "ev": {
+     "k": "arm",
+     "at": 1,
+     "how": "lo",
+     "by": "att",
+     "jump": true
+    },
+    "basis": "rule",
+    "uses": [
+     "Sentinel's pre-jump: 4 frames",
+     "cr.LK adds 20 to Sentinel's armour count; it breaks at 60"
+    ]
+   },
+   {
+    "a": "shk",
+    "d": "ub",
+    "tr": false,
+    "side": "N",
+    "short": "block",
+    "title": "Guards standing: blocks the s.HK, Magneto -9, out of reach",
+    "why": [
+     "pl_stand_ret checks guard before jump: with an attack out, ↖ is a standing guard.",
+     "A mid is blocked standing or crouching."
+    ],
+    "ev": {
+     "k": "blk",
+     "at": 1,
+     "from": -5,
+     "crouch": false,
+     "by": "att",
+     "why": "Sentinel is ahead, but Magneto is about 217–255 units away: nothing of Sentinel's reaches him before he is free, and a walk-up throw comes long after (measured with Magneto against Ryu)."
+    },
+    "basis": "inferred",
+    "uses": [
+     "Sentinel's pre-jump: 4 frames",
+     "a punish reaches Magneto after the s.HK's pushback (not modelled; measured with Magneto's s.HK: out of reach)"
+    ]
+   },
+   {
+    "a": "slp",
+    "d": "ub",
+    "tr": false,
+    "side": "M",
+    "short": "blocked, then low",
+    "title": "Guards standing; Magneto goes low before the jump",
+    "why": [
+     "pl_stand_ret checks guard before jump: with an attack out, ↖ is a standing guard.",
+     "A mid is blocked standing or crouching.",
+     "Magneto is 2 frames ahead: his cr.LK, a low, is active on frame 21, inside Sentinel's guard stun."
+    ],
+    "ev": {
+     "k": "blk",
+     "at": 1,
+     "from": -1,
+     "crouch": false,
+     "by": "att",
+     "then": 21
+    },
+    "basis": "inferred",
+    "uses": [
+     "Sentinel's pre-jump: 4 frames",
+     "s.LP blocked: Magneto +2; cr.LK (low, start-up 2) reaches the standing guard",
+     "the low's frame from Magneto's (measured against Ryu): 19 + its start-up; Sentinel's jump leaves the ground about frame 23"
+    ]
+   },
+   {
+    "a": "ioh",
+    "d": "ub",
+    "tr": false,
+    "side": "N",
+    "short": "block",
+    "title": "Guards standing: blocks the air attack",
+    "why": [
+     "pl_stand_ret checks guard before jump: with an attack out, ↖ is a standing guard.",
+     "An overhead (guard type 2) is only blocked standing (guard_ck)."
+    ],
+    "ev": {
+     "k": "blk",
+     "at": 1,
+     "from": 1,
+     "crouch": false,
+     "by": "att"
+    },
+    "basis": "inferred",
+    "uses": [
+     "the instant overhead is judged as a jump-in active on frame 1, though the attacker is rising, not falling",
+     "Sentinel's pre-jump: 4 frames"
+    ]
+   },
+   {
+    "a": "tjf",
+    "d": "ub",
+    "tr": false,
+    "side": "M",
+    "short": "blocked, then low",
+    "title": "Blocked high; Magneto lands first and goes low",
+    "why": [
+     "pl_stand_ret checks guard before jump: with an attack out, ↖ is a standing guard.",
+     "An overhead (guard type 2) is only blocked standing (guard_ck).",
+     "Magneto is free while Sentinel still guards standing: his cr.LK, a low, hits on frame 15."
+    ],
+    "ev": {
+     "k": "blk",
+     "at": 1,
+     "from": 1,
+     "crouch": false,
+     "by": "att",
+     "then": 15
+    },
+    "basis": "inferred",
+    "uses": [
+     "Sentinel's pre-jump: 4 frames",
+     "cr.LK (low, start-up 2) reaches Sentinel's standing guard: true",
+     "Magneto is free first by Magneto's margin (the tri-jump's landing), measured only with Magneto against Ryu"
+    ]
+   },
+   {
+    "a": "thr4",
+    "d": "ub",
+    "tr": false,
+    "side": "N",
+    "short": "block",
+    "title": "Jumps clear of the throw; air-guards the normal",
+    "why": [
+     "Sentinel can't be thrown during the get-up nor before nml_catch_ng_timer is 0. It reaches 0 on frame 4 in Sentinel's own move, and which side moves first swaps every frame (pl_list_set, game_timer0 & 1): a throw on frame 4 grabs only when Sentinel's side moved first, and the setup makes it so (measured).",
+     "Sentinel leaves the ground on frame 5: a ground throw can't take an airborne fighter (catch_stance_ck), so →+HP comes out as Magneto's s.HP (pl_nml_atck_ck).",
+     "Holding up-back, Sentinel guards it in the air (measured with Ryu)."
+    ],
+    "ev": {
+     "k": "blk",
+     "at": 12,
+     "from": 4,
+     "crouch": false,
+     "by": "att",
+     "why": "Sentinel is ahead, but Magneto is about 217–255 units away: nothing of Sentinel's reaches him before he is free, and a walk-up throw comes long after (measured with Magneto against Ryu)."
+    },
+    "basis": "data",
+    "uses": [
+     "Sentinel's pre-jump: 4 frames",
+     "Sentinel is on the ground through frame 4",
+     "s.HP active on 9; its boxes first reach the rising jump on 12"
+    ]
+   },
+   {
+    "a": "bait",
+    "d": "ub",
+    "tr": false,
+    "side": "N",
+    "short": "—",
+    "title": "Sentinel jumps out; neutral",
+    "why": [
+     "Nothing is out, so the jump comes out."
+    ],
+    "ev": {
+     "k": "esc"
+    },
+    "basis": "data",
+    "uses": [
+     "Sentinel's pre-jump: 4 frames"
+    ]
+   },
+   {
+    "a": "late",
+    "d": "ub",
+    "tr": false,
+    "side": "N",
+    "short": "escapes",
+    "title": "The cr.LK passes under the jump",
+    "why": [
+     "Up held as the get-up ends starts the jump on frame 1; its 4 pre-jump frames are on the ground but have the jump's hurt boxes.",
+     "By frame 6 the jump has risen 12 dots, clear of the cr.LK's hit box.",
+     "Magneto has recovered by frame 19 and Sentinel only lands on about 60: escaping gains nothing."
+    ],
+    "ev": {
+     "k": "esc"
+    },
+    "basis": "data",
+    "uses": [
+     "Sentinel's pre-jump: 4 frames",
+     "cr.LK active on 6, 2 frames into the jump (12 dots up, 93 dots apart): it reaches the jump: false",
+     "Magneto free on 19; Sentinel lands on 60, his cr.LP active on 69"
+    ]
+   },
+   {
+    "a": "thr1",
+    "d": "ub",
+    "tr": false,
+    "side": "N",
+    "short": "block",
+    "title": "Guards standing before the jump leaves",
+    "why": [
+     "No throw comes out before frame 4 (nor on frame 4 when Magneto's side moves first): the →+HP is Magneto's s.HP (pl_nml_atck_ck).",
+     "pl_stand_ret checks guard before jump: with an attack out, ↖ is a standing guard.",
+     "Sentinel's standing guard lasts only its first picture with ↖ held: then, with nothing blocked, act_guard_hold starts the jump (pl_jump_ck) as an air guard."
+    ],
+    "ev": {
+     "k": "blk",
+     "at": 6,
+     "from": 2,
+     "crouch": false,
+     "by": "att",
+     "why": "Sentinel is ahead, but Magneto is about 217–255 units away: nothing of Sentinel's reaches him before he is free, and a walk-up throw comes long after (measured with Magneto against Ryu)."
+    },
+    "basis": "data",
+    "uses": [
+     "Sentinel's pre-jump: 4 frames",
+     "Sentinel guards on 1 to 2, jumps from 3 and is on the ground through 6; s.HP active on 6, reaches the standing guard: true"
+    ]
+   },
+   {
+    "a": "meaty",
+    "d": "nj",
+    "tr": false,
+    "side": "N",
+    "short": "escapes",
+    "title": "The cr.LK passes under the jump",
+    "why": [
+     "Up held as the get-up ends starts the jump on frame 1; its 4 pre-jump frames are on the ground but have the jump's hurt boxes.",
+     "The jump's hurt box doesn't come down to the cr.LK's hit box.",
+     "Magneto has recovered by frame 14 and Sentinel only lands on about 60: escaping gains nothing."
+    ],
+    "ev": {
+     "k": "esc"
+    },
+    "basis": "data",
+    "uses": [
+     "Sentinel's pre-jump: 4 frames",
+     "cr.LK reaches Sentinel's jump-start hurt box: false",
+     "Magneto free on 14; Sentinel lands on 60, his cr.LP active on 69"
+    ]
+   },
+   {
+    "a": "shk",
+    "d": "nj",
+    "tr": false,
+    "side": "M",
+    "short": "armour",
+    "title": "Armour takes the first s.HK hit; the second breaks it",
+    "why": [
+     "Sentinel has armour all the time (s_pl34.c pl34_main refreshes armor_timer every frame): a hit on the ground, outside hitstun, is taken while the count stays under 60 (armor_ck, pl_dmg.c).",
+     "The s.HK still does its damage, with no hitstun: Sentinel slides back for 5 frames and freezes 6 frames longer than Magneto (armor_hit_wait), then carries on.",
+     "The s.HK hits twice: each adds 50, 100 in all, at or over the 60 that breaks the armour. The second hit lands on frame 13, before anything Sentinel started can beat it (measured)."
+    ],
+    "ev": {
+     "k": "arm",
+     "at": 1,
+     "how": "hi",
+     "by": "att",
+     "brk": 13
+    },
+    "basis": "rule",
+    "uses": [
+     "Sentinel's pre-jump: 4 frames",
+     "s.HK reaches Sentinel's jump-start hurt box: true",
+     "s.HK adds 50 to Sentinel's armour count; it breaks at 60",
+     "s.HK's second hit: active frame 9, landing on 13"
+    ]
+   },
+   {
+    "a": "slp",
+    "d": "nj",
+    "tr": false,
+    "side": "R",
+    "short": "armour",
+    "title": "Armour takes the s.LP; the jump goes on",
+    "why": [
+     "Sentinel has armour all the time (s_pl34.c pl34_main refreshes armor_timer every frame): a hit on the ground, outside hitstun, is taken while the count stays under 60 (armor_ck, pl_dmg.c).",
+     "The s.LP still does its damage, with no hitstun: Sentinel slides back for 5 frames and freezes 6 frames longer than Magneto (armor_hit_wait), then carries on.",
+     "A pre-jump frame counts as standing (act_jump), so the armour takes it and the jump carries on, 6 frames late."
+    ],
+    "ev": {
+     "k": "arm",
+     "at": 1,
+     "how": "hi",
+     "by": "att",
+     "jump": true
+    },
+    "basis": "rule",
+    "uses": [
+     "Sentinel's pre-jump: 4 frames",
+     "s.LP reaches Sentinel's jump-start hurt box: true",
+     "s.LP adds 20 to Sentinel's armour count; it breaks at 60"
+    ]
+   },
+   {
+    "a": "ioh",
+    "d": "nj",
+    "tr": false,
+    "side": "M",
+    "short": "hit",
+    "title": "The air attack hits the jump start",
+    "why": [
+     "Up held as the get-up ends starts the jump on frame 1; its 4 pre-jump frames are on the ground but have the jump's hurt boxes.",
+     "Sentinel's armour doesn't take it: j.HK adds 60, at or over the 60 that breaks it."
+    ],
+    "ev": {
+     "k": "hitR",
+     "at": 1,
+     "how": "hi",
+     "by": "att"
+    },
+    "basis": "inferred",
+    "uses": [
+     "the instant overhead is judged as a jump-in active on frame 1, though the attacker is rising, not falling",
+     "Sentinel's pre-jump: 4 frames",
+     "an air attack falling onto the jump start reaches its hurt box (engine.ts's rule for Ryu)",
+     "j.HK adds 60 to Sentinel's armour count; it breaks at 60"
+    ]
+   },
+   {
+    "a": "tjf",
+    "d": "nj",
+    "tr": false,
+    "side": "R",
+    "short": "armour",
+    "title": "Armour takes the j.LK; the jump goes on",
+    "why": [
+     "Sentinel has armour all the time (s_pl34.c pl34_main refreshes armor_timer every frame): a hit on the ground, outside hitstun, is taken while the count stays under 60 (armor_ck, pl_dmg.c).",
+     "The j.LK still does its damage, with no hitstun: Sentinel slides back for 5 frames and freezes 6 frames longer than Magneto (armor_hit_wait), then carries on.",
+     "A pre-jump frame counts as standing (act_jump), so the armour takes it and the jump carries on, 6 frames late."
+    ],
+    "ev": {
+     "k": "arm",
+     "at": 1,
+     "how": "hi",
+     "by": "att",
+     "jump": true
+    },
+    "basis": "inferred",
+    "uses": [
+     "Sentinel's pre-jump: 4 frames",
+     "an air attack falling onto the jump start reaches its hurt box (engine.ts's rule for Ryu)",
+     "j.LK adds 20 to Sentinel's armour count; it breaks at 60"
+    ]
+   },
+   {
+    "a": "thr4",
+    "d": "nj",
+    "tr": false,
+    "side": "M",
+    "short": "hit",
+    "title": "Jumps clear of the throw; the s.HP catches the jump",
+    "why": [
+     "Sentinel can't be thrown during the get-up nor before nml_catch_ng_timer is 0. It reaches 0 on frame 4 in Sentinel's own move, and which side moves first swaps every frame (pl_list_set, game_timer0 & 1): a throw on frame 4 grabs only when Sentinel's side moved first, and the setup makes it so (measured).",
+     "Sentinel leaves the ground on frame 5: a ground throw can't take an airborne fighter (catch_stance_ck), so →+HP comes out as Magneto's s.HP (pl_nml_atck_ck)."
+    ],
+    "ev": {
+     "k": "hitR",
+     "at": 12,
+     "how": "air",
+     "by": "att"
+    },
+    "basis": "data",
+    "uses": [
+     "Sentinel's pre-jump: 4 frames",
+     "Sentinel is on the ground through frame 4",
+     "s.HP active on 9; its boxes first reach the rising jump on 12"
+    ]
+   },
+   {
+    "a": "bait",
+    "d": "nj",
+    "tr": false,
+    "side": "N",
+    "short": "—",
+    "title": "Sentinel jumps out; neutral",
+    "why": [
+     "Nothing is out, so the jump comes out."
+    ],
+    "ev": {
+     "k": "esc"
+    },
+    "basis": "data",
+    "uses": [
+     "Sentinel's pre-jump: 4 frames"
+    ]
+   },
+   {
+    "a": "late",
+    "d": "nj",
+    "tr": false,
+    "side": "N",
+    "short": "escapes",
+    "title": "The cr.LK passes under the jump",
+    "why": [
+     "Up held as the get-up ends starts the jump on frame 1; its 4 pre-jump frames are on the ground but have the jump's hurt boxes.",
+     "By frame 6 the jump has risen 12 dots, clear of the cr.LK's hit box.",
+     "Magneto has recovered by frame 19 and Sentinel only lands on about 60: escaping gains nothing."
+    ],
+    "ev": {
+     "k": "esc"
+    },
+    "basis": "data",
+    "uses": [
+     "Sentinel's pre-jump: 4 frames",
+     "cr.LK active on 6, 2 frames into the jump (12 dots up, 89 dots apart): it reaches the jump: false",
+     "Magneto free on 19; Sentinel lands on 60, his cr.LP active on 69"
+    ]
+   },
+   {
+    "a": "thr1",
+    "d": "nj",
+    "tr": false,
+    "side": "M",
+    "short": "hit",
+    "title": "s.HP catches the jump",
+    "why": [
+     "Sentinel can't be thrown during the get-up nor before nml_catch_ng_timer is 0. It reaches 0 on frame 4 in Sentinel's own move, and which side moves first swaps every frame (pl_list_set, game_timer0 & 1): a throw on frame 4 grabs only when Sentinel's side moved first, and the setup makes it so (measured).",
+     "No throw comes out before frame 4 (nor on frame 4 when Magneto's side moves first): the →+HP is Magneto's s.HP (pl_nml_atck_ck)."
+    ],
+    "ev": {
+     "k": "hitR",
+     "at": 9,
+     "how": "air",
+     "by": "att"
+    },
+    "basis": "data",
+    "uses": [
+     "Sentinel's pre-jump: 4 frames",
+     "s.HP's boxes first reach the rising jump on 9"
+    ]
+   },
+   {
+    "a": "meaty",
+    "d": "fj",
+    "tr": false,
+    "side": "N",
+    "short": "escapes",
+    "title": "The cr.LK passes under the jump",
+    "why": [
+     "Up held as the get-up ends starts the jump on frame 1; its 4 pre-jump frames are on the ground but have the jump's hurt boxes.",
+     "The jump's hurt box doesn't come down to the cr.LK's hit box.",
+     "Magneto has recovered by frame 14 and Sentinel only lands on about 60: escaping gains nothing."
+    ],
+    "ev": {
+     "k": "esc"
+    },
+    "basis": "data",
+    "uses": [
+     "Sentinel's pre-jump: 4 frames",
+     "cr.LK reaches Sentinel's jump-start hurt box: false",
+     "Magneto free on 14; Sentinel lands on 60, his cr.LP active on 69"
+    ]
+   },
+   {
+    "a": "shk",
+    "d": "fj",
+    "tr": false,
+    "side": "M",
+    "short": "armour",
+    "title": "Armour takes the first s.HK hit; the second breaks it",
+    "why": [
+     "Sentinel has armour all the time (s_pl34.c pl34_main refreshes armor_timer every frame): a hit on the ground, outside hitstun, is taken while the count stays under 60 (armor_ck, pl_dmg.c).",
+     "The s.HK still does its damage, with no hitstun: Sentinel slides back for 5 frames and freezes 6 frames longer than Magneto (armor_hit_wait), then carries on.",
+     "The s.HK hits twice: each adds 50, 100 in all, at or over the 60 that breaks the armour. The second hit lands on frame 13, before anything Sentinel started can beat it (measured)."
+    ],
+    "ev": {
+     "k": "arm",
+     "at": 1,
+     "how": "hi",
+     "by": "att",
+     "brk": 13
+    },
+    "basis": "rule",
+    "uses": [
+     "Sentinel's pre-jump: 4 frames",
+     "s.HK reaches Sentinel's jump-start hurt box: true",
+     "s.HK adds 50 to Sentinel's armour count; it breaks at 60",
+     "s.HK's second hit: active frame 9, landing on 13"
+    ]
+   },
+   {
+    "a": "slp",
+    "d": "fj",
+    "tr": false,
+    "side": "R",
+    "short": "armour",
+    "title": "Armour takes the s.LP; the jump goes on",
+    "why": [
+     "Sentinel has armour all the time (s_pl34.c pl34_main refreshes armor_timer every frame): a hit on the ground, outside hitstun, is taken while the count stays under 60 (armor_ck, pl_dmg.c).",
+     "The s.LP still does its damage, with no hitstun: Sentinel slides back for 5 frames and freezes 6 frames longer than Magneto (armor_hit_wait), then carries on.",
+     "A pre-jump frame counts as standing (act_jump), so the armour takes it and the jump carries on, 6 frames late."
+    ],
+    "ev": {
+     "k": "arm",
+     "at": 1,
+     "how": "hi",
+     "by": "att",
+     "jump": true
+    },
+    "basis": "rule",
+    "uses": [
+     "Sentinel's pre-jump: 4 frames",
+     "s.LP reaches Sentinel's jump-start hurt box: true",
+     "s.LP adds 20 to Sentinel's armour count; it breaks at 60"
+    ]
+   },
+   {
+    "a": "ioh",
+    "d": "fj",
+    "tr": false,
+    "side": "M",
+    "short": "hit",
+    "title": "The air attack hits the jump start",
+    "why": [
+     "Up held as the get-up ends starts the jump on frame 1; its 4 pre-jump frames are on the ground but have the jump's hurt boxes.",
+     "Sentinel's armour doesn't take it: j.HK adds 60, at or over the 60 that breaks it."
+    ],
+    "ev": {
+     "k": "hitR",
+     "at": 1,
+     "how": "hi",
+     "by": "att"
+    },
+    "basis": "inferred",
+    "uses": [
+     "the instant overhead is judged as a jump-in active on frame 1, though the attacker is rising, not falling",
+     "Sentinel's pre-jump: 4 frames",
+     "an air attack falling onto the jump start reaches its hurt box (engine.ts's rule for Ryu)",
+     "j.HK adds 60 to Sentinel's armour count; it breaks at 60"
+    ]
+   },
+   {
+    "a": "tjf",
+    "d": "fj",
+    "tr": false,
+    "side": "R",
+    "short": "armour",
+    "title": "Armour takes the j.LK; the jump goes on",
+    "why": [
+     "Sentinel has armour all the time (s_pl34.c pl34_main refreshes armor_timer every frame): a hit on the ground, outside hitstun, is taken while the count stays under 60 (armor_ck, pl_dmg.c).",
+     "The j.LK still does its damage, with no hitstun: Sentinel slides back for 5 frames and freezes 6 frames longer than Magneto (armor_hit_wait), then carries on.",
+     "A pre-jump frame counts as standing (act_jump), so the armour takes it and the jump carries on, 6 frames late."
+    ],
+    "ev": {
+     "k": "arm",
+     "at": 1,
+     "how": "hi",
+     "by": "att",
+     "jump": true
+    },
+    "basis": "inferred",
+    "uses": [
+     "Sentinel's pre-jump: 4 frames",
+     "an air attack falling onto the jump start reaches its hurt box (engine.ts's rule for Ryu)",
+     "j.LK adds 20 to Sentinel's armour count; it breaks at 60"
+    ]
+   },
+   {
+    "a": "thr4",
+    "d": "fj",
+    "tr": false,
+    "side": "M",
+    "short": "hit",
+    "title": "Jumps clear of the throw; the s.HP catches the jump",
+    "why": [
+     "Sentinel can't be thrown during the get-up nor before nml_catch_ng_timer is 0. It reaches 0 on frame 4 in Sentinel's own move, and which side moves first swaps every frame (pl_list_set, game_timer0 & 1): a throw on frame 4 grabs only when Sentinel's side moved first, and the setup makes it so (measured).",
+     "Sentinel leaves the ground on frame 5: a ground throw can't take an airborne fighter (catch_stance_ck), so →+HP comes out as Magneto's s.HP (pl_nml_atck_ck)."
+    ],
+    "ev": {
+     "k": "hitR",
+     "at": 12,
+     "how": "air",
+     "by": "att"
+    },
+    "basis": "data",
+    "uses": [
+     "Sentinel's pre-jump: 4 frames",
+     "Sentinel is on the ground through frame 4",
+     "s.HP active on 9; its boxes first reach the rising jump on 12"
+    ]
+   },
+   {
+    "a": "bait",
+    "d": "fj",
+    "tr": false,
+    "side": "N",
+    "short": "—",
+    "title": "Sentinel jumps in on Magneto",
+    "why": [
+     "Nothing is out, so the jump comes out."
+    ],
+    "ev": {
+     "k": "esc"
+    },
+    "basis": "data",
+    "uses": [
+     "Sentinel's pre-jump: 4 frames"
+    ]
+   },
+   {
+    "a": "late",
+    "d": "fj",
+    "tr": false,
+    "side": "N",
+    "short": "escapes",
+    "title": "The cr.LK passes under the jump",
+    "why": [
+     "Up held as the get-up ends starts the jump on frame 1; its 4 pre-jump frames are on the ground but have the jump's hurt boxes.",
+     "By frame 6 the jump has risen 12 dots, clear of the cr.LK's hit box.",
+     "Magneto has recovered by frame 19 and Sentinel only lands on about 60: escaping gains nothing."
+    ],
+    "ev": {
+     "k": "esc"
+    },
+    "basis": "data",
+    "uses": [
+     "Sentinel's pre-jump: 4 frames",
+     "cr.LK active on 6, 2 frames into the jump (12 dots up, 82 dots apart): it reaches the jump: false",
+     "Magneto free on 19; Sentinel lands on 60, his cr.LP active on 69"
+    ]
+   },
+   {
+    "a": "thr1",
+    "d": "fj",
+    "tr": false,
+    "side": "M",
+    "short": "hit",
+    "title": "s.HP catches the jump",
+    "why": [
+     "Sentinel can't be thrown during the get-up nor before nml_catch_ng_timer is 0. It reaches 0 on frame 4 in Sentinel's own move, and which side moves first swaps every frame (pl_list_set, game_timer0 & 1): a throw on frame 4 grabs only when Sentinel's side moved first, and the setup makes it so (measured).",
+     "No throw comes out before frame 4 (nor on frame 4 when Magneto's side moves first): the →+HP is Magneto's s.HP (pl_nml_atck_ck)."
+    ],
+    "ev": {
+     "k": "hitR",
+     "at": 6,
+     "how": "air",
+     "by": "att"
+    },
+    "basis": "data",
+    "uses": [
+     "Sentinel's pre-jump: 4 frames",
+     "s.HP's boxes first reach the rising jump on 6"
+    ]
+   },
+   {
+    "a": "meaty",
+    "d": "tech",
+    "tr": false,
+    "side": "N",
+    "short": "armour",
+    "title": "Armour takes the cr.LK; Magneto recovers before the s.HP",
+    "why": [
+     "Sentinel has armour all the time (s_pl34.c pl34_main refreshes armor_timer every frame): a hit on the ground, outside hitstun, is taken while the count stays under 60 (armor_ck, pl_dmg.c).",
+     "The cr.LK still does its damage, with no hitstun: Sentinel slides back for 5 frames and freezes 6 frames longer than Magneto (armor_hit_wait), then carries on.",
+     "The s.HP is active on frame 35; Magneto's cr.LK ends on 23."
+    ],
+    "ev": {
+     "k": "arm",
+     "at": 1,
+     "how": "lo",
+     "by": "att"
+    },
+    "basis": "rule",
+    "uses": [
+     "cr.LK adds 20 to Sentinel's armour count; it breaks at 60"
+    ]
+   },
+   {
+    "a": "shk",
+    "d": "tech",
+    "tr": false,
+    "side": "M",
+    "short": "armour",
+    "title": "Armour takes the first s.HK hit; the second breaks it",
+    "why": [
+     "Sentinel has armour all the time (s_pl34.c pl34_main refreshes armor_timer every frame): a hit on the ground, outside hitstun, is taken while the count stays under 60 (armor_ck, pl_dmg.c).",
+     "The s.HK still does its damage, with no hitstun: Sentinel slides back for 5 frames and freezes 6 frames longer than Magneto (armor_hit_wait), then carries on.",
+     "The s.HK hits twice: each adds 50, 100 in all, at or over the 60 that breaks the armour. The second hit lands on frame 13, before anything Sentinel started can beat it (measured)."
+    ],
+    "ev": {
+     "k": "arm",
+     "at": 1,
+     "how": "hi",
+     "by": "att",
+     "brk": 13
+    },
+    "basis": "rule",
+    "uses": [
+     "s.HK adds 50 to Sentinel's armour count; it breaks at 60",
+     "s.HK's second hit: active frame 9, landing on 13"
+    ]
+   },
+   {
+    "a": "slp",
+    "d": "tech",
+    "tr": false,
+    "side": "N",
+    "short": "armour",
+    "title": "Armour takes the s.LP; Magneto recovers before the s.HP",
+    "why": [
+     "Sentinel has armour all the time (s_pl34.c pl34_main refreshes armor_timer every frame): a hit on the ground, outside hitstun, is taken while the count stays under 60 (armor_ck, pl_dmg.c).",
+     "The s.LP still does its damage, with no hitstun: Sentinel slides back for 5 frames and freezes 6 frames longer than Magneto (armor_hit_wait), then carries on.",
+     "The s.HP is active on frame 35; Magneto's s.LP ends on 22."
+    ],
+    "ev": {
+     "k": "arm",
+     "at": 1,
+     "how": "hi",
+     "by": "att"
+    },
+    "basis": "rule",
+    "uses": [
+     "s.LP adds 20 to Sentinel's armour count; it breaks at 60"
+    ]
+   },
+   {
+    "a": "ioh",
+    "d": "tech",
+    "tr": false,
+    "side": "M",
+    "short": "hit",
+    "title": "Holding → is no guard",
+    "why": [
+     "Sentinel only guards once an attack of Magneto's side is out (proximity guard, pl_guard_req_ck): holding back with nothing out is a walk.",
+     "Sentinel's armour doesn't take it: j.HK adds 60, at or over the 60 that breaks it."
+    ],
+    "ev": {
+     "k": "hitR",
+     "at": 1,
+     "how": "hi",
+     "by": "att"
+    },
+    "basis": "inferred",
+    "uses": [
+     "the instant overhead is judged as a jump-in active on frame 1, though the attacker is rising, not falling",
+     "j.HK adds 60 to Sentinel's armour count; it breaks at 60"
+    ]
+   },
+   {
+    "a": "tjf",
+    "d": "tech",
+    "tr": false,
+    "side": "N",
+    "short": "armour",
+    "title": "Armour takes the j.LK; Magneto recovers before the s.HP",
+    "why": [
+     "Sentinel has armour all the time (s_pl34.c pl34_main refreshes armor_timer every frame): a hit on the ground, outside hitstun, is taken while the count stays under 60 (armor_ck, pl_dmg.c).",
+     "The j.LK still does its damage, with no hitstun: Sentinel slides back for 5 frames and freezes 6 frames longer than Magneto (armor_hit_wait), then carries on.",
+     "The s.HP is active on frame 35; Magneto's j.LK ends on 22."
+    ],
+    "ev": {
+     "k": "arm",
+     "at": 1,
+     "how": "hi",
+     "by": "att"
+    },
+    "basis": "rule",
+    "uses": [
+     "j.LK adds 20 to Sentinel's armour count; it breaks at 60"
+    ]
+   },
+   {
+    "a": "thr4",
+    "d": "tech",
+    "tr": false,
+    "side": "N",
+    "short": "tech",
+    "title": "Throw broken: both knocked apart",
+    "why": [
+     "Sentinel can't be thrown during the get-up nor before nml_catch_ng_timer is 0. It reaches 0 on frame 4 in Sentinel's own move, and which side moves first swaps every frame (pl_list_set, game_timer0 & 1): a throw on frame 4 grabs only when Sentinel's side moved first, and the setup makes it so (measured).",
+     "After the 10-frame freeze, ← or → with HP or HK breaks the throw for 4 frames (pl_catch_escape).",
+     "Grabbed on frame 4, knocked apart on 27 (measured with Ryu)."
+    ],
+    "ev": {
+     "k": "tech",
+     "at": 27,
+     "grab": 4
+    },
+    "basis": "rule",
+    "uses": []
+   },
+   {
+    "a": "bait",
+    "d": "tech",
+    "tr": false,
+    "side": "N",
+    "short": "blocked",
+    "title": "The arm is blocked late, on 27: Magneto +22, out of reach",
+    "why": [
+     "→+HP is Sentinel's s.HP: its arm reaches the walking-back Magneto only on 27, where he blocks it. He is free on 57 and Sentinel on 79, but too far away to punish (measured). Attacking before he blocks, from 23, he is hit by the arm on 39.",
+     "Model gap: The model has the walking-back Magneto block Sentinel's s.HP on 19; only the arm's parts, checked on even frames while the head's b is set (shl34_03.c), reach him, on 27."
+    ],
+    "ev": {
+     "k": "none"
+    },
+    "basis": "measured",
+    "uses": [
+     "Sentinel's throw reaches 85 dots; the baiting Magneto is about 85.5 dots away on frame 5 (walk_spd_tbl, from the Magneto vs Ryu measurement)",
+     "s.HP on block: -38",
+     "Magneto's s.LP reaches 214 dots into Sentinel's stepping punch recovery; about 153 apart once both are free",
+     "the two blocks push Magneto about as far as Magneto from Ryu, and Sentinel's recovery reaches as far as his s.HP's first active frame",
+     "measured cell"
+    ]
+   },
+   {
+    "a": "late",
+    "d": "tech",
+    "tr": false,
+    "side": "R",
+    "short": "throws",
+    "title": "Magneto stands inside Sentinel's throw reach: thrown on frame 5",
+    "why": [
+     "Throws are settled before the frame's hit check (play_move), so a throw beats an attack that becomes active that frame.",
+     "Magneto is at 89, inside Sentinel's throw reach (104), in the middle of his cr.LK on frame 5: a fighter in an attack can be thrown."
+    ],
+    "ev": {
+     "k": "thrM",
+     "at": 5
+    },
+    "basis": "data",
+    "uses": [
+     "Magneto at 89 for the low; Sentinel's throw reaches 92 then, 104 with his 4 frames' walk in"
+    ]
+   },
+   {
+    "a": "thr1",
+    "d": "tech",
+    "tr": false,
+    "side": "R",
+    "short": "throws",
+    "title": "Sentinel's throw beats the s.HP",
+    "why": [
+     "No throw comes out before frame 4 (nor on frame 4 when Magneto's side moves first): the →+HP is Magneto's s.HP (pl_nml_atck_ck).",
+     "Throws are settled before the frame's hit check (play_move), so a throw beats an attack that becomes active that frame."
+    ],
+    "ev": {
+     "k": "thrM",
+     "at": 5
+    },
+    "basis": "data",
+    "uses": [
+     "Magneto stands at 68 (the bodies touch); Sentinel's reaches 85 on frame 5, 97 with his 4 frames' walk in; s.HP active on 6",
+     "Sentinel's throw box meets Magneto's catch boxes from -9 to 97"
+    ]
+   },
+   {
+    "a": "meaty",
+    "d": "pb",
+    "tr": false,
+    "side": "N",
+    "short": "push",
+    "title": "Blocks, then push-blocks Magneto away",
+    "why": [
+     "In guard, LP+HP within 20 frames of a blocked hit is a push block (dash_cancel_ck, act_guard_back).",
+     "The push alone is even: nothing of Sentinel's lands on Magneto after it (measured with Magneto against Ryu)."
+    ],
+    "ev": {
+     "k": "blk",
+     "at": 1,
+     "from": 1,
+     "crouch": true,
+     "by": "att",
+     "pb": true,
+     "why": "Magneto is ahead, but nothing he has reaches Sentinel in time (measured with Magneto against Ryu)."
+    },
+    "basis": "data",
+    "uses": [
+     "cr.LK reaches the crouching guard: true"
+    ]
+   },
+   {
+    "a": "shk",
+    "d": "pb",
+    "tr": false,
+    "side": "N",
+    "short": "push",
+    "title": "Blocks, then push-blocks Magneto away",
+    "why": [
+     "In guard, LP+HP within 20 frames of a blocked hit is a push block (dash_cancel_ck, act_guard_back).",
+     "The push alone is even: nothing of Sentinel's lands on Magneto after it (measured with Magneto against Ryu)."
+    ],
+    "ev": {
+     "k": "blk",
+     "at": 1,
+     "from": 1,
+     "crouch": true,
+     "by": "att",
+     "pb": true,
+     "why": "Sentinel is ahead, but Magneto is about 217–255 units away: nothing of Sentinel's reaches him before he is free, and a walk-up throw comes long after (measured with Magneto against Ryu)."
+    },
+    "basis": "data",
+    "uses": [
+     "s.HK reaches the crouching guard: true"
+    ]
+   },
+   {
+    "a": "slp",
+    "d": "pb",
+    "tr": false,
+    "side": "N",
+    "short": "push",
+    "title": "Blocks, then push-blocks Magneto away",
+    "why": [
+     "In guard, LP+HP within 20 frames of a blocked hit is a push block (dash_cancel_ck, act_guard_back).",
+     "The push alone is even: nothing of Sentinel's lands on Magneto after it (measured with Magneto against Ryu)."
+    ],
+    "ev": {
+     "k": "blk",
+     "at": 1,
+     "from": 1,
+     "crouch": true,
+     "by": "att",
+     "pb": true
+    },
+    "basis": "data",
+    "uses": [
+     "s.LP reaches the crouching guard: true"
+    ]
+   },
+   {
+    "a": "ioh",
+    "d": "pb",
+    "tr": false,
+    "side": "M",
+    "short": "hit",
+    "title": "The overhead hits the crouch",
+    "why": [
+     "An overhead (guard type 2) is only blocked standing (guard_ck).",
+     "Sentinel's armour doesn't take it: j.HK adds 60, at or over the 60 that breaks it."
+    ],
+    "ev": {
+     "k": "hitR",
+     "at": 1,
+     "how": "cr",
+     "by": "att"
+    },
+    "basis": "inferred",
+    "uses": [
+     "the instant overhead is judged as a jump-in active on frame 1, though the attacker is rising, not falling",
+     "j.HK guard: overhead",
+     "j.HK adds 60 to Sentinel's armour count; it breaks at 60"
+    ]
+   },
+   {
+    "a": "tjf",
+    "d": "pb",
+    "tr": false,
+    "side": "N",
+    "short": "armour",
+    "title": "Armour takes the j.LK: damage, no flinch",
+    "why": [
+     "Sentinel has armour all the time (s_pl34.c pl34_main refreshes armor_timer every frame): a hit on the ground, outside hitstun, is taken while the count stays under 60 (armor_ck, pl_dmg.c).",
+     "The j.LK still does its damage, with no hitstun: Sentinel slides back for 5 frames and freezes 6 frames longer than Magneto (armor_hit_wait), then carries on."
+    ],
+    "ev": {
+     "k": "arm",
+     "at": 1,
+     "how": "cr",
+     "by": "att"
+    },
+    "basis": "rule",
+    "uses": [
+     "Sentinel's crouching guard is 103 dots high; the j.↓+LK's bottom is 44.9 on frame 1",
+     "j.↓+LK guard: overhead",
+     "j.LK adds 20 to Sentinel's armour count; it breaks at 60"
+    ]
+   },
+   {
+    "a": "thr4",
+    "d": "pb",
+    "tr": false,
+    "side": "N",
+    "short": "tech",
+    "title": "Thrown, but the mash breaks it",
+    "why": [
+     "Nothing was blocked, so LP+HP isn't a push block: in a crouch the game checks normals before the dash (act_crouching), so it is Sentinel's cr.HP, pressed on frame 3 (frame 1's press is lost in the get-up; measured with Ryu) and active on 13.",
+     "Sentinel can't be thrown during the get-up nor before nml_catch_ng_timer is 0. It reaches 0 on frame 4 in Sentinel's own move, and which side moves first swaps every frame (pl_list_set, game_timer0 & 1): a throw on frame 4 grabs only when Sentinel's side moved first, and the setup makes it so (measured).",
+     "A fighter starting an attack can be thrown, but ↙ holds back, so an HP pressed in the 4 frames after the throw's freeze breaks it (pl_catch_escape: ← or → with HP or HK). Grabbed on 4, apart on 27 (measured with Ryu)."
+    ],
+    "ev": {
+     "k": "tech",
+     "at": 27,
+     "grab": 4
+    },
+    "basis": "data",
+    "uses": [
+     "cr.HP active on 13",
+     "the throw-reach box meets Sentinel's crouching catch boxes from 68: true"
+    ]
+   },
+   {
+    "a": "bait",
+    "d": "pb",
+    "tr": false,
+    "side": "N",
+    "short": "block",
+    "title": "Magneto blocks the cr.HP, pushed out of reach",
+    "why": [
+     "Nothing was blocked, so LP+HP isn't a push block: in a crouch the game checks normals before the dash (act_crouching), so it is Sentinel's cr.HP, pressed on frame 3 (frame 1's press is lost in the get-up; measured with Ryu) and active on 13.",
+     "Blocked it leaves Sentinel -34, but the block pushes Magneto away and nothing of his reaches before Sentinel recovers."
+    ],
+    "ev": {
+     "k": "none",
+     "why": "Magneto is ahead, but the push leaves him about 285 units away: nothing of his reaches (measured with Magneto against Ryu)."
+    },
+    "basis": "inferred",
+    "uses": [
+     "cr.HP on block: -34",
+     "Magneto's punish doesn't reach after the cr.HP's pushback (measured with Ryu's cr.HP: about 285 units)"
+    ]
+   },
+   {
+    "a": "late",
+    "d": "pb",
+    "tr": false,
+    "side": "N",
+    "short": "armour",
+    "title": "Armour takes the cr.LK: damage, no flinch",
+    "why": [
+     "Sentinel has armour all the time (s_pl34.c pl34_main refreshes armor_timer every frame): a hit on the ground, outside hitstun, is taken while the count stays under 60 (armor_ck, pl_dmg.c).",
+     "The cr.LK still does its damage, with no hitstun: Sentinel slides back for 5 frames and freezes 6 frames longer than Magneto (armor_hit_wait), then carries on."
+    ],
+    "ev": {
+     "k": "arm",
+     "at": 6,
+     "how": "cr",
+     "by": "att"
+    },
+    "basis": "rule",
+    "uses": [
+     "cr.HP active on 13; the cr.LK on 6, reaching the crouch: true",
+     "the cr.LK first reaches the cr.HP's hurt boxes on frame 6 of 6-13",
+     "cr.LK adds 20 to Sentinel's armour count; it breaks at 60"
+    ]
+   },
+   {
+    "a": "thr1",
+    "d": "pb",
+    "tr": false,
+    "side": "N",
+    "short": "armour",
+    "title": "Armour takes the s.HP: damage, no flinch",
+    "why": [
+     "Sentinel has armour all the time (s_pl34.c pl34_main refreshes armor_timer every frame): a hit on the ground, outside hitstun, is taken while the count stays under 60 (armor_ck, pl_dmg.c).",
+     "The s.HP still does its damage, with no hitstun: Sentinel slides back for 5 frames and freezes 6 frames longer than Magneto (armor_hit_wait), then carries on."
+    ],
+    "ev": {
+     "k": "arm",
+     "at": 6,
+     "how": "cr",
+     "by": "att"
+    },
+    "basis": "inferred",
+    "uses": [
+     "the s.HP's start-up makes Sentinel crouch-guard first, and the press after the guard is the cr.HP (measured with Ryu)",
+     "cr.HP active on 13; the s.HP on 6, reaching the crouch: true",
+     "the s.HP first reaches the cr.HP's hurt boxes on frame 6 of 6-13",
+     "s.HP adds 50 to Sentinel's armour count; it breaks at 60"
+    ]
+   },
+   {
+    "a": "meaty",
+    "d": "srk",
+    "tr": false,
+    "side": "N",
+    "short": "armour",
+    "title": "Armour takes the cr.LK: damage, no flinch",
+    "why": [
+     "Sentinel has armour all the time (s_pl34.c pl34_main refreshes armor_timer every frame): a hit on the ground, outside hitstun, is taken while the count stays under 60 (armor_ck, pl_dmg.c).",
+     "The cr.LK still does its damage, with no hitstun: Sentinel slides back for 5 frames and freezes 6 frames longer than Magneto (armor_hit_wait), then carries on."
+    ],
+    "ev": {
+     "k": "arm",
+     "at": 1,
+     "how": "cr",
+     "by": "att"
+    },
+    "basis": "rule",
+    "uses": [
+     "cr.LK reaches the crouch: true",
+     "cr.LK adds 20 to Sentinel's armour count; it breaks at 60"
+    ]
+   },
+   {
+    "a": "shk",
+    "d": "srk",
+    "tr": false,
+    "side": "M",
+    "short": "armour",
+    "title": "Armour takes the first s.HK hit; the second breaks it",
+    "why": [
+     "Sentinel has armour all the time (s_pl34.c pl34_main refreshes armor_timer every frame): a hit on the ground, outside hitstun, is taken while the count stays under 60 (armor_ck, pl_dmg.c).",
+     "The s.HK still does its damage, with no hitstun: Sentinel slides back for 5 frames and freezes 6 frames longer than Magneto (armor_hit_wait), then carries on.",
+     "The s.HK hits twice: each adds 50, 100 in all, at or over the 60 that breaks the armour. The second hit lands on frame 13, before anything Sentinel started can beat it (measured)."
+    ],
+    "ev": {
+     "k": "arm",
+     "at": 1,
+     "how": "cr",
+     "by": "att",
+     "brk": 13
+    },
+    "basis": "rule",
+    "uses": [
+     "s.HK reaches the crouch: true; its first picture: true",
+     "s.HK adds 50 to Sentinel's armour count; it breaks at 60",
+     "s.HK's second hit: active frame 9, landing on 13"
+    ]
+   },
+   {
+    "a": "slp",
+    "d": "srk",
+    "tr": false,
+    "side": "N",
+    "short": "armour",
+    "title": "Armour takes the s.LP: damage, no flinch",
+    "why": [
+     "Sentinel has armour all the time (s_pl34.c pl34_main refreshes armor_timer every frame): a hit on the ground, outside hitstun, is taken while the count stays under 60 (armor_ck, pl_dmg.c).",
+     "The s.LP still does its damage, with no hitstun: Sentinel slides back for 5 frames and freezes 6 frames longer than Magneto (armor_hit_wait), then carries on."
+    ],
+    "ev": {
+     "k": "arm",
+     "at": 1,
+     "how": "cr",
+     "by": "att"
+    },
+    "basis": "rule",
+    "uses": [
+     "s.LP reaches the crouch: true; its first picture: true",
+     "s.LP adds 20 to Sentinel's armour count; it breaks at 60"
+    ]
+   },
+   {
+    "a": "ioh",
+    "d": "srk",
+    "tr": false,
+    "side": "M",
+    "short": "hit",
+    "title": "No reversal: the jump-in hits",
+    "why": [
+     "In the original game a special pressed during the get-up is refused (sp_ok_ck, N_GET_UP) and the earliest one starts on frame 2: Sentinel stands up holding the motion's last direction, not guarding.",
+     "Sentinel's armour doesn't take it: j.HK adds 60, at or over the 60 that breaks it."
+    ],
+    "ev": {
+     "k": "hitR",
+     "at": 1,
+     "how": "cr",
+     "by": "att"
+    },
+    "basis": "inferred",
+    "uses": [
+     "the instant overhead is judged as a jump-in active on frame 1, though the attacker is rising, not falling",
+     "j.HK adds 60 to Sentinel's armour count; it breaks at 60"
+    ]
+   },
+   {
+    "a": "tjf",
+    "d": "srk",
+    "tr": false,
+    "side": "N",
+    "short": "armour",
+    "title": "Armour takes the j.LK: damage, no flinch",
+    "why": [
+     "Sentinel has armour all the time (s_pl34.c pl34_main refreshes armor_timer every frame): a hit on the ground, outside hitstun, is taken while the count stays under 60 (armor_ck, pl_dmg.c).",
+     "The j.LK still does its damage, with no hitstun: Sentinel slides back for 5 frames and freezes 6 frames longer than Magneto (armor_hit_wait), then carries on."
+    ],
+    "ev": {
+     "k": "arm",
+     "at": 1,
+     "how": "cr",
+     "by": "att"
+    },
+    "basis": "rule",
+    "uses": [
+     "j.LK adds 20 to Sentinel's armour count; it breaks at 60"
+    ]
+   },
+   {
+    "a": "thr4",
+    "d": "srk",
+    "tr": false,
+    "side": "M",
+    "short": "thrown",
+    "title": "No reversal: thrown on frame 4",
+    "why": [
+     "In the original game a special pressed during the get-up is refused (sp_ok_ck, N_GET_UP) and the earliest one starts on frame 2: Sentinel stands up holding the motion's last direction, not guarding.",
+     "Sentinel can't be thrown during the get-up nor before nml_catch_ng_timer is 0. It reaches 0 on frame 4 in Sentinel's own move, and which side moves first swaps every frame (pl_list_set, game_timer0 & 1): a throw on frame 4 grabs only when Sentinel's side moved first, and the setup makes it so (measured)."
+    ],
+    "ev": {
+     "k": "thrR",
+     "at": 4
+    },
+    "basis": "data",
+    "uses": [
+     "the throw-reach box meets Sentinel's crouching catch boxes from 68: true"
+    ]
+   },
+   {
+    "a": "bait",
+    "d": "srk",
+    "tr": false,
+    "side": "N",
+    "short": "—",
+    "title": "Nothing happens",
+    "why": [
+     "In the original game a special pressed during the get-up is refused (sp_ok_ck, N_GET_UP) and the earliest one starts on frame 2: Sentinel stands up holding the motion's last direction, not guarding."
+    ],
+    "ev": {
+     "k": "none"
+    },
+    "basis": "rule",
+    "uses": []
+   },
+   {
+    "a": "late",
+    "d": "srk",
+    "tr": false,
+    "side": "N",
+    "short": "armour",
+    "title": "Armour takes the cr.LK: damage, no flinch",
+    "why": [
+     "Sentinel has armour all the time (s_pl34.c pl34_main refreshes armor_timer every frame): a hit on the ground, outside hitstun, is taken while the count stays under 60 (armor_ck, pl_dmg.c).",
+     "The cr.LK still does its damage, with no hitstun: Sentinel slides back for 5 frames and freezes 6 frames longer than Magneto (armor_hit_wait), then carries on."
+    ],
+    "ev": {
+     "k": "arm",
+     "at": 6,
+     "how": "cr",
+     "by": "att"
+    },
+    "basis": "rule",
+    "uses": [
+     "cr.LK reaches the crouch: true",
+     "cr.LK adds 20 to Sentinel's armour count; it breaks at 60"
+    ]
+   },
+   {
+    "a": "thr1",
+    "d": "srk",
+    "tr": false,
+    "side": "N",
+    "short": "armour",
+    "title": "Armour takes the s.HP: damage, no flinch",
+    "why": [
+     "Sentinel has armour all the time (s_pl34.c pl34_main refreshes armor_timer every frame): a hit on the ground, outside hitstun, is taken while the count stays under 60 (armor_ck, pl_dmg.c).",
+     "The s.HP still does its damage, with no hitstun: Sentinel slides back for 5 frames and freezes 6 frames longer than Magneto (armor_hit_wait), then carries on."
+    ],
+    "ev": {
+     "k": "arm",
+     "at": 6,
+     "how": "cr",
+     "by": "att"
+    },
+    "basis": "rule",
+    "uses": [
+     "s.HP reaches the crouch: true",
+     "s.HP adds 50 to Sentinel's armour count; it breaks at 60"
+    ]
+   },
+   {
+    "a": "meaty",
+    "d": "mash",
+    "tr": false,
+    "side": "N",
+    "short": "armour",
+    "title": "Armour takes the cr.LK; Magneto recovers before the cr.LP",
+    "why": [
+     "Sentinel has armour all the time (s_pl34.c pl34_main refreshes armor_timer every frame): a hit on the ground, outside hitstun, is taken while the count stays under 60 (armor_ck, pl_dmg.c).",
+     "The cr.LK still does its damage, with no hitstun: Sentinel slides back for 5 frames and freezes 6 frames longer than Magneto (armor_hit_wait), then carries on.",
+     "The cr.LP is active on frame 25; Magneto's cr.LK ends on 23."
+    ],
+    "ev": {
+     "k": "arm",
+     "at": 1,
+     "how": "cr",
+     "by": "att"
+    },
+    "basis": "rule",
+    "uses": [
+     "cr.LP pressed on frame 2 (the mash presses on even frames), active on 9",
+     "cr.LK reaches the crouch: true",
+     "cr.LK adds 20 to Sentinel's armour count; it breaks at 60"
+    ]
+   },
+   {
+    "a": "shk",
+    "d": "mash",
+    "tr": false,
+    "side": "M",
+    "short": "armour",
+    "title": "Armour takes the first s.HK hit; the second breaks it",
+    "why": [
+     "Sentinel has armour all the time (s_pl34.c pl34_main refreshes armor_timer every frame): a hit on the ground, outside hitstun, is taken while the count stays under 60 (armor_ck, pl_dmg.c).",
+     "The s.HK still does its damage, with no hitstun: Sentinel slides back for 5 frames and freezes 6 frames longer than Magneto (armor_hit_wait), then carries on.",
+     "The s.HK hits twice: each adds 50, 100 in all, at or over the 60 that breaks the armour. The second hit lands on frame 13, before anything Sentinel started can beat it (measured)."
+    ],
+    "ev": {
+     "k": "arm",
+     "at": 1,
+     "how": "cr",
+     "by": "att",
+     "brk": 13
+    },
+    "basis": "rule",
+    "uses": [
+     "cr.LP pressed on frame 2 (the mash presses on even frames), active on 9",
+     "s.HK reaches the crouch: true",
+     "s.HK adds 50 to Sentinel's armour count; it breaks at 60",
+     "s.HK's second hit: active frame 9, landing on 13"
+    ]
+   },
+   {
+    "a": "slp",
+    "d": "mash",
+    "tr": false,
+    "side": "N",
+    "short": "armour",
+    "title": "Armour takes the s.LP; Magneto recovers before the cr.LP",
+    "why": [
+     "Sentinel has armour all the time (s_pl34.c pl34_main refreshes armor_timer every frame): a hit on the ground, outside hitstun, is taken while the count stays under 60 (armor_ck, pl_dmg.c).",
+     "The s.LP still does its damage, with no hitstun: Sentinel slides back for 5 frames and freezes 6 frames longer than Magneto (armor_hit_wait), then carries on.",
+     "The cr.LP is active on frame 25; Magneto's s.LP ends on 22."
+    ],
+    "ev": {
+     "k": "arm",
+     "at": 1,
+     "how": "cr",
+     "by": "att"
+    },
+    "basis": "rule",
+    "uses": [
+     "cr.LP pressed on frame 2 (the mash presses on even frames), active on 9",
+     "s.LP reaches the crouch: true",
+     "s.LP adds 20 to Sentinel's armour count; it breaks at 60"
+    ]
+   },
+   {
+    "a": "ioh",
+    "d": "mash",
+    "tr": false,
+    "side": "M",
+    "short": "hit",
+    "title": "The jump-in is active first",
+    "why": [
+     "An overhead (guard type 2) is only blocked standing (guard_ck).",
+     "Sentinel's armour doesn't take it: j.HK adds 60, at or over the 60 that breaks it."
+    ],
+    "ev": {
+     "k": "hitR",
+     "at": 1,
+     "how": "cr",
+     "by": "att"
+    },
+    "basis": "inferred",
+    "uses": [
+     "the instant overhead is judged as a jump-in active on frame 1, though the attacker is rising, not falling",
+     "cr.LP pressed on frame 2 (the mash presses on even frames), active on 9",
+     "j.HK adds 60 to Sentinel's armour count; it breaks at 60"
+    ]
+   },
+   {
+    "a": "tjf",
+    "d": "mash",
+    "tr": false,
+    "side": "N",
+    "short": "armour",
+    "title": "Armour takes the j.LK; Magneto recovers before the cr.LP",
+    "why": [
+     "Sentinel has armour all the time (s_pl34.c pl34_main refreshes armor_timer every frame): a hit on the ground, outside hitstun, is taken while the count stays under 60 (armor_ck, pl_dmg.c).",
+     "The j.LK still does its damage, with no hitstun: Sentinel slides back for 5 frames and freezes 6 frames longer than Magneto (armor_hit_wait), then carries on.",
+     "The cr.LP is active on frame 25; Magneto's j.LK ends on 22."
+    ],
+    "ev": {
+     "k": "arm",
+     "at": 1,
+     "how": "cr",
+     "by": "att"
+    },
+    "basis": "rule",
+    "uses": [
+     "Sentinel's crouching guard is 103 dots high; the j.↓+LK's bottom is 44.9 on frame 1",
+     "cr.LP pressed on frame 2 (the mash presses on even frames), active on 9",
+     "j.LK adds 20 to Sentinel's armour count; it breaks at 60"
+    ]
+   },
+   {
+    "a": "thr4",
+    "d": "mash",
+    "tr": false,
+    "side": "M",
+    "short": "thrown",
+    "title": "Thrown as the jab comes out",
+    "why": [
+     "Sentinel can't be thrown during the get-up nor before nml_catch_ng_timer is 0. It reaches 0 on frame 4 in Sentinel's own move, and which side moves first swaps every frame (pl_list_set, game_timer0 & 1): a throw on frame 4 grabs only when Sentinel's side moved first, and the setup makes it so (measured).",
+     "Throws are settled before the frame's hit check (play_move), so a throw beats an attack that becomes active that frame."
+    ],
+    "ev": {
+     "k": "thrR",
+     "at": 4
+    },
+    "basis": "data",
+    "uses": [
+     "cr.LP pressed on frame 2 (the mash presses on even frames), active on 9"
+    ]
+   },
+   {
+    "a": "bait",
+    "d": "mash",
+    "tr": false,
+    "side": "M",
+    "short": "punished",
+    "title": "The jabs are blocked; Magneto punishes the crouching jabber",
+    "why": [
+     "Magneto blocks the jab and is free before Sentinel stops jabbing. Sentinel crouches as he jabs, so the follow-up is the quickest normal that reaches a crouch (Magneto against Ryu: free on 26, his cr.LP reaches the crouching Ryu from 222 units and hits on 30 with no dash; the s.LP blast passes over a crouch; measured by the runner's s.punish)."
+    ],
+    "ev": {
+     "k": "punish",
+     "at": 30,
+     "blocked": 5
+    },
+    "basis": "inferred",
+    "uses": [
+     "cr.LP pressed on frame 2 (the mash presses on even frames), active on 9",
+     "cr.LP reaches the baiting Magneto (about 85.5 dots away on frame 5): true",
+     "Magneto is free while Sentinel still jabs, and something of his reaches the crouching jabber (measured with Magneto against Ryu)"
+    ]
+   },
+   {
+    "a": "late",
+    "d": "mash",
+    "tr": false,
+    "side": "R",
+    "short": "armour",
+    "title": "Armour takes the cr.LK; the cr.LP hits back",
+    "why": [
+     "Sentinel has armour all the time (s_pl34.c pl34_main refreshes armor_timer every frame): a hit on the ground, outside hitstun, is taken while the count stays under 60 (armor_ck, pl_dmg.c).",
+     "The cr.LK still does its damage, with no hitstun: Sentinel slides back for 5 frames and freezes 6 frames longer than Magneto (armor_hit_wait), then carries on.",
+     "The cr.LP is active on frame 25, while the cr.LK recovers (to frame 28). Its reach after the slide is assumed."
+    ],
+    "ev": {
+     "k": "arm",
+     "at": 6,
+     "how": "cr",
+     "by": "att",
+     "back": {
+      "at": 25,
+      "by": "jab"
+     }
+    },
+    "basis": "inferred",
+    "uses": [
+     "cr.LP pressed on frame 2 (the mash presses on even frames), active on 9",
+     "cr.LK reaches the crouch: true",
+     "cr.LK adds 20 to Sentinel's armour count; it breaks at 60"
+    ]
+   },
+   {
+    "a": "thr1",
+    "d": "mash",
+    "tr": false,
+    "side": "R",
+    "short": "armour",
+    "title": "Armour takes the s.HP; the cr.LP hits back",
+    "why": [
+     "Sentinel has armour all the time (s_pl34.c pl34_main refreshes armor_timer every frame): a hit on the ground, outside hitstun, is taken while the count stays under 60 (armor_ck, pl_dmg.c).",
+     "The s.HP still does its damage, with no hitstun: Sentinel slides back for 5 frames and freezes 6 frames longer than Magneto (armor_hit_wait), then carries on.",
+     "The cr.LP is active on frame 25, while the s.HP recovers (to frame 46). Its reach after the slide is assumed."
+    ],
+    "ev": {
+     "k": "arm",
+     "at": 6,
+     "how": "cr",
+     "by": "att",
+     "back": {
+      "at": 25,
+      "by": "jab"
+     }
+    },
+    "basis": "inferred",
+    "uses": [
+     "cr.LP pressed on frame 2 (the mash presses on even frames), active on 9",
+     "s.HP reaches the crouch: true",
+     "s.HP adds 50 to Sentinel's armour count; it breaks at 60"
+    ]
+   },
+   {
+    "a": "meaty",
+    "d": "roll",
+    "tr": false,
+    "side": "N",
+    "short": "n/a",
+    "title": "After a sweep he rolls as he lands: no setup is ready",
+    "why": [
+     "Sentinel can roll after a sweep: ← ↙ ↓ + a button during the knockdown, and he rolls forward (42 frames) as he lands, with no lying state (the sweep's reaction sets ukemi_flag, as a throw does; measured after Ken's and Magneto's sweeps on Ryu). The attacker is still recovering from his sweep then, so no setup here can be ready for it.",
+     "These cells assume the all-pairs knockdown, the attacker's sweep (the launcher, held down, for Hulk, Spiral and Blackheart). The explorer's Magneto vs Ryu knocks down with the air-combo slam instead, which gives no roll."
+    ],
+    "ev": {
+     "k": "none"
+    },
+    "basis": "data",
+    "uses": [
+     "he rolls as he lands from the sweep, before the attacker has recovered from it"
+    ]
+   },
+   {
+    "a": "shk",
+    "d": "roll",
+    "tr": false,
+    "side": "N",
+    "short": "n/a",
+    "title": "After a sweep he rolls as he lands: no setup is ready",
+    "why": [
+     "Sentinel can roll after a sweep: ← ↙ ↓ + a button during the knockdown, and he rolls forward (42 frames) as he lands, with no lying state (the sweep's reaction sets ukemi_flag, as a throw does; measured after Ken's and Magneto's sweeps on Ryu). The attacker is still recovering from his sweep then, so no setup here can be ready for it.",
+     "These cells assume the all-pairs knockdown, the attacker's sweep (the launcher, held down, for Hulk, Spiral and Blackheart). The explorer's Magneto vs Ryu knocks down with the air-combo slam instead, which gives no roll."
+    ],
+    "ev": {
+     "k": "none"
+    },
+    "basis": "data",
+    "uses": [
+     "he rolls as he lands from the sweep, before the attacker has recovered from it"
+    ]
+   },
+   {
+    "a": "slp",
+    "d": "roll",
+    "tr": false,
+    "side": "N",
+    "short": "n/a",
+    "title": "After a sweep he rolls as he lands: no setup is ready",
+    "why": [
+     "Sentinel can roll after a sweep: ← ↙ ↓ + a button during the knockdown, and he rolls forward (42 frames) as he lands, with no lying state (the sweep's reaction sets ukemi_flag, as a throw does; measured after Ken's and Magneto's sweeps on Ryu). The attacker is still recovering from his sweep then, so no setup here can be ready for it.",
+     "These cells assume the all-pairs knockdown, the attacker's sweep (the launcher, held down, for Hulk, Spiral and Blackheart). The explorer's Magneto vs Ryu knocks down with the air-combo slam instead, which gives no roll."
+    ],
+    "ev": {
+     "k": "none"
+    },
+    "basis": "data",
+    "uses": [
+     "he rolls as he lands from the sweep, before the attacker has recovered from it"
+    ]
+   },
+   {
+    "a": "ioh",
+    "d": "roll",
+    "tr": false,
+    "side": "N",
+    "short": "n/a",
+    "title": "After a sweep he rolls as he lands: no setup is ready",
+    "why": [
+     "Sentinel can roll after a sweep: ← ↙ ↓ + a button during the knockdown, and he rolls forward (42 frames) as he lands, with no lying state (the sweep's reaction sets ukemi_flag, as a throw does; measured after Ken's and Magneto's sweeps on Ryu). The attacker is still recovering from his sweep then, so no setup here can be ready for it.",
+     "These cells assume the all-pairs knockdown, the attacker's sweep (the launcher, held down, for Hulk, Spiral and Blackheart). The explorer's Magneto vs Ryu knocks down with the air-combo slam instead, which gives no roll."
+    ],
+    "ev": {
+     "k": "none"
+    },
+    "basis": "inferred",
+    "uses": [
+     "the instant overhead is judged as a jump-in active on frame 1, though the attacker is rising, not falling",
+     "he rolls as he lands from the sweep, before the attacker has recovered from it"
+    ]
+   },
+   {
+    "a": "tjf",
+    "d": "roll",
+    "tr": false,
+    "side": "N",
+    "short": "n/a",
+    "title": "After a sweep he rolls as he lands: no setup is ready",
+    "why": [
+     "Sentinel can roll after a sweep: ← ↙ ↓ + a button during the knockdown, and he rolls forward (42 frames) as he lands, with no lying state (the sweep's reaction sets ukemi_flag, as a throw does; measured after Ken's and Magneto's sweeps on Ryu). The attacker is still recovering from his sweep then, so no setup here can be ready for it.",
+     "These cells assume the all-pairs knockdown, the attacker's sweep (the launcher, held down, for Hulk, Spiral and Blackheart). The explorer's Magneto vs Ryu knocks down with the air-combo slam instead, which gives no roll."
+    ],
+    "ev": {
+     "k": "none"
+    },
+    "basis": "data",
+    "uses": [
+     "he rolls as he lands from the sweep, before the attacker has recovered from it"
+    ]
+   },
+   {
+    "a": "thr4",
+    "d": "roll",
+    "tr": false,
+    "side": "N",
+    "short": "n/a",
+    "title": "After a sweep he rolls as he lands: no setup is ready",
+    "why": [
+     "Sentinel can roll after a sweep: ← ↙ ↓ + a button during the knockdown, and he rolls forward (42 frames) as he lands, with no lying state (the sweep's reaction sets ukemi_flag, as a throw does; measured after Ken's and Magneto's sweeps on Ryu). The attacker is still recovering from his sweep then, so no setup here can be ready for it.",
+     "These cells assume the all-pairs knockdown, the attacker's sweep (the launcher, held down, for Hulk, Spiral and Blackheart). The explorer's Magneto vs Ryu knocks down with the air-combo slam instead, which gives no roll."
+    ],
+    "ev": {
+     "k": "none"
+    },
+    "basis": "data",
+    "uses": [
+     "he rolls as he lands from the sweep, before the attacker has recovered from it"
+    ]
+   },
+   {
+    "a": "bait",
+    "d": "roll",
+    "tr": false,
+    "side": "N",
+    "short": "n/a",
+    "title": "After a sweep he rolls as he lands: no setup is ready",
+    "why": [
+     "Sentinel can roll after a sweep: ← ↙ ↓ + a button during the knockdown, and he rolls forward (42 frames) as he lands, with no lying state (the sweep's reaction sets ukemi_flag, as a throw does; measured after Ken's and Magneto's sweeps on Ryu). The attacker is still recovering from his sweep then, so no setup here can be ready for it.",
+     "These cells assume the all-pairs knockdown, the attacker's sweep (the launcher, held down, for Hulk, Spiral and Blackheart). The explorer's Magneto vs Ryu knocks down with the air-combo slam instead, which gives no roll."
+    ],
+    "ev": {
+     "k": "none"
+    },
+    "basis": "data",
+    "uses": [
+     "he rolls as he lands from the sweep, before the attacker has recovered from it"
+    ]
+   },
+   {
+    "a": "late",
+    "d": "roll",
+    "tr": false,
+    "side": "N",
+    "short": "n/a",
+    "title": "After a sweep he rolls as he lands: no setup is ready",
+    "why": [
+     "Sentinel can roll after a sweep: ← ↙ ↓ + a button during the knockdown, and he rolls forward (42 frames) as he lands, with no lying state (the sweep's reaction sets ukemi_flag, as a throw does; measured after Ken's and Magneto's sweeps on Ryu). The attacker is still recovering from his sweep then, so no setup here can be ready for it.",
+     "These cells assume the all-pairs knockdown, the attacker's sweep (the launcher, held down, for Hulk, Spiral and Blackheart). The explorer's Magneto vs Ryu knocks down with the air-combo slam instead, which gives no roll."
+    ],
+    "ev": {
+     "k": "none"
+    },
+    "basis": "data",
+    "uses": [
+     "he rolls as he lands from the sweep, before the attacker has recovered from it"
+    ]
+   },
+   {
+    "a": "thr1",
+    "d": "roll",
+    "tr": false,
+    "side": "N",
+    "short": "n/a",
+    "title": "After a sweep he rolls as he lands: no setup is ready",
+    "why": [
+     "Sentinel can roll after a sweep: ← ↙ ↓ + a button during the knockdown, and he rolls forward (42 frames) as he lands, with no lying state (the sweep's reaction sets ukemi_flag, as a throw does; measured after Ken's and Magneto's sweeps on Ryu). The attacker is still recovering from his sweep then, so no setup here can be ready for it.",
+     "These cells assume the all-pairs knockdown, the attacker's sweep (the launcher, held down, for Hulk, Spiral and Blackheart). The explorer's Magneto vs Ryu knocks down with the air-combo slam instead, which gives no roll."
+    ],
+    "ev": {
+     "k": "none"
+    },
+    "basis": "data",
+    "uses": [
+     "he rolls as he lands from the sweep, before the attacker has recovered from it"
+    ]
+   },
+   {
+    "a": "meaty",
+    "d": "srk",
+    "tr": true,
+    "side": "N",
+    "short": "armour",
+    "title": "Armour takes the cr.LK: damage, no flinch",
+    "why": [
+     "Sentinel has armour all the time (s_pl34.c pl34_main refreshes armor_timer every frame): a hit on the ground, outside hitstun, is taken while the count stays under 60 (armor_ck, pl_dmg.c).",
+     "The cr.LK still does its damage, with no hitstun: Sentinel slides back for 5 frames and freezes 6 frames longer than Magneto (armor_hit_wait), then carries on."
+    ],
+    "ev": {
+     "k": "arm",
+     "at": 1,
+     "how": "cr",
+     "by": "att"
+    },
+    "basis": "inferred",
+    "uses": [
+     "Sentinel has no special starting with frames free of hurt boxes (invincibility set in code is not read)",
+     "cr.LK reaches the crouch: true",
+     "cr.LK adds 20 to Sentinel's armour count; it breaks at 60"
+    ]
+   },
+   {
+    "a": "shk",
+    "d": "srk",
+    "tr": true,
+    "side": "M",
+    "short": "armour",
+    "title": "Armour takes the first s.HK hit; the second breaks it",
+    "why": [
+     "Sentinel has armour all the time (s_pl34.c pl34_main refreshes armor_timer every frame): a hit on the ground, outside hitstun, is taken while the count stays under 60 (armor_ck, pl_dmg.c).",
+     "The s.HK still does its damage, with no hitstun: Sentinel slides back for 5 frames and freezes 6 frames longer than Magneto (armor_hit_wait), then carries on.",
+     "The s.HK hits twice: each adds 50, 100 in all, at or over the 60 that breaks the armour. The second hit lands on frame 13, before anything Sentinel started can beat it (measured)."
+    ],
+    "ev": {
+     "k": "arm",
+     "at": 1,
+     "how": "hi",
+     "by": "att",
+     "brk": 13
+    },
+    "basis": "rule",
+    "uses": [
+     "s.HK reaches the Rocket Punch (upward)'s first picture: true",
+     "s.HK adds 50 to Sentinel's armour count; it breaks at 60",
+     "s.HK's second hit: active frame 9, landing on 13"
+    ]
+   },
+   {
+    "a": "slp",
+    "d": "srk",
+    "tr": true,
+    "side": "N",
+    "short": "armour",
+    "title": "Armour takes the s.LP: damage, no flinch",
+    "why": [
+     "Sentinel has armour all the time (s_pl34.c pl34_main refreshes armor_timer every frame): a hit on the ground, outside hitstun, is taken while the count stays under 60 (armor_ck, pl_dmg.c).",
+     "The s.LP still does its damage, with no hitstun: Sentinel slides back for 5 frames and freezes 6 frames longer than Magneto (armor_hit_wait), then carries on."
+    ],
+    "ev": {
+     "k": "arm",
+     "at": 1,
+     "how": "hi",
+     "by": "att"
+    },
+    "basis": "rule",
+    "uses": [
+     "s.LP reaches the Rocket Punch (upward)'s first picture: true",
+     "s.LP adds 20 to Sentinel's armour count; it breaks at 60"
+    ]
+   },
+   {
+    "a": "ioh",
+    "d": "srk",
+    "tr": true,
+    "side": "M",
+    "short": "hit",
+    "title": "No invincible reversal: the jump-in hits",
+    "why": [
+     "No ground special or hyper of Sentinel's starts without hurt boxes.",
+     "Sentinel's armour doesn't take it: j.HK adds 60, at or over the 60 that breaks it."
+    ],
+    "ev": {
+     "k": "hitR",
+     "at": 1,
+     "how": "cr",
+     "by": "att"
+    },
+    "basis": "inferred",
+    "uses": [
+     "the instant overhead is judged as a jump-in active on frame 1, though the attacker is rising, not falling",
+     "Sentinel has no special starting with frames free of hurt boxes (invincibility set in code is not read)",
+     "j.HK adds 60 to Sentinel's armour count; it breaks at 60"
+    ]
+   },
+   {
+    "a": "tjf",
+    "d": "srk",
+    "tr": true,
+    "side": "N",
+    "short": "armour",
+    "title": "Armour takes the j.LK: damage, no flinch",
+    "why": [
+     "Sentinel has armour all the time (s_pl34.c pl34_main refreshes armor_timer every frame): a hit on the ground, outside hitstun, is taken while the count stays under 60 (armor_ck, pl_dmg.c).",
+     "The j.LK still does its damage, with no hitstun: Sentinel slides back for 5 frames and freezes 6 frames longer than Magneto (armor_hit_wait), then carries on."
+    ],
+    "ev": {
+     "k": "arm",
+     "at": 1,
+     "how": "cr",
+     "by": "att"
+    },
+    "basis": "inferred",
+    "uses": [
+     "Sentinel has no special starting with frames free of hurt boxes (invincibility set in code is not read)",
+     "j.LK adds 20 to Sentinel's armour count; it breaks at 60"
+    ]
+   },
+   {
+    "a": "thr4",
+    "d": "srk",
+    "tr": true,
+    "side": "M",
+    "short": "thrown",
+    "title": "No invincible reversal: thrown on frame 4",
+    "why": [
+     "No ground special or hyper of Sentinel's starts without hurt boxes."
+    ],
+    "ev": {
+     "k": "thrR",
+     "at": 4
+    },
+    "basis": "inferred",
+    "uses": [
+     "Sentinel has no special starting with frames free of hurt boxes (invincibility set in code is not read)",
+     "the throw-reach box meets Sentinel's crouching catch boxes from 68: true"
+    ]
+   },
+   {
+    "a": "bait",
+    "d": "srk",
+    "tr": true,
+    "side": "N",
+    "short": "—",
+    "title": "Nothing happens",
+    "why": [
+     "No ground special or hyper of Sentinel's starts without hurt boxes."
+    ],
+    "ev": {
+     "k": "none"
+    },
+    "basis": "inferred",
+    "uses": [
+     "Sentinel has no special starting with frames free of hurt boxes (invincibility set in code is not read)"
+    ]
+   },
+   {
+    "a": "late",
+    "d": "srk",
+    "tr": true,
+    "side": "N",
+    "short": "armour",
+    "title": "Armour takes the cr.LK: damage, no flinch",
+    "why": [
+     "Sentinel has armour all the time (s_pl34.c pl34_main refreshes armor_timer every frame): a hit on the ground, outside hitstun, is taken while the count stays under 60 (armor_ck, pl_dmg.c).",
+     "The cr.LK still does its damage, with no hitstun: Sentinel slides back for 5 frames and freezes 6 frames longer than Magneto (armor_hit_wait), then carries on."
+    ],
+    "ev": {
+     "k": "arm",
+     "at": 6,
+     "how": "cr",
+     "by": "att"
+    },
+    "basis": "inferred",
+    "uses": [
+     "Sentinel has no special starting with frames free of hurt boxes (invincibility set in code is not read)",
+     "cr.LK reaches the crouch: true",
+     "cr.LK adds 20 to Sentinel's armour count; it breaks at 60"
+    ]
+   },
+   {
+    "a": "thr1",
+    "d": "srk",
+    "tr": true,
+    "side": "N",
+    "short": "armour",
+    "title": "Armour takes the s.HP: damage, no flinch",
+    "why": [
+     "Sentinel has armour all the time (s_pl34.c pl34_main refreshes armor_timer every frame): a hit on the ground, outside hitstun, is taken while the count stays under 60 (armor_ck, pl_dmg.c).",
+     "The s.HP still does its damage, with no hitstun: Sentinel slides back for 5 frames and freezes 6 frames longer than Magneto (armor_hit_wait), then carries on."
+    ],
+    "ev": {
+     "k": "arm",
+     "at": 6,
+     "how": "cr",
+     "by": "att"
+    },
+    "basis": "inferred",
+    "uses": [
+     "Sentinel has no special starting with frames free of hurt boxes (invincibility set in code is not read)",
+     "s.HP reaches the crouch: true",
+     "s.HP adds 50 to Sentinel's armour count; it breaks at 60"
+    ]
+   }
+  ],
+  "basis": {
+   "rule": 39,
+   "inferred": 32,
+   "data": 36,
+   "measured": 1
+  }
+ },
+ "punish": {
+  "attOnRyu": {
+   "gainer": "sentinel",
+   "loser": "ryu",
+   "walk": 5,
+   "normals": [
+    {
+     "name": "cr.LK",
+     "startup": 9,
+     "input": {
+      "stick": 2,
+      "btns": [
+       "LK"
+      ]
+     },
+     "guard": "low",
+     "reach": {
+      "stand": 124,
+      "crouch": 126,
+      "air": 125
+     },
+     "step": 124,
+     "rev": null
+    },
+    {
+     "name": "s.LP",
+     "startup": 9,
+     "input": {
+      "stick": 5,
+      "btns": [
+       "LP"
+      ]
+     },
+     "guard": "mid",
+     "reach": {
+      "stand": 148,
+      "crouch": 143,
+      "air": 152
+     },
+     "step": 188,
+     "rev": null
+    },
+    {
+     "name": "cr.LP",
+     "startup": 8,
+     "input": {
+      "stick": 2,
+      "btns": [
+       "LP"
+      ]
+     },
+     "guard": "mid",
+     "reach": {
+      "stand": 155,
+      "crouch": 157,
+      "air": 156
+     },
+     "step": 155,
+     "rev": null
+    },
+    {
+     "name": "s.HP",
+     "startup": 15,
+     "input": {
+      "stick": 5,
+      "btns": [
+       "HP"
+      ]
+     },
+     "guard": "mid",
+     "reach": {
+      "stand": 480,
+      "crouch": null,
+      "air": 487
+     },
+     "step": 523,
+     "rev": null
+    },
+    {
+     "name": "s.HK",
+     "startup": 13,
+     "input": {
+      "stick": 5,
+      "btns": [
+       "HK"
+      ]
+     },
+     "guard": "mid",
+     "reach": {
+      "stand": 168,
+      "crouch": 116,
+      "air": 172
+     },
+     "step": 208,
+     "rev": null
+    },
+    {
+     "name": "cr.HP",
+     "startup": 11,
+     "input": {
+      "stick": 2,
+      "btns": [
+       "HP"
+      ]
+     },
+     "guard": "mid",
+     "reach": {
+      "stand": 483,
+      "crouch": 488,
+      "air": 487
+     },
+     "step": 523,
+     "rev": null
+    }
+   ]
+  },
+  "ryuOnAtt": {
+   "gainer": "ryu",
+   "loser": "sentinel",
+   "walk": 6.666666666666667,
+   "normals": [
+    {
+     "name": "cr.LK",
+     "startup": 5,
+     "input": {
+      "stick": 2,
+      "btns": [
+       "LK"
+      ]
+     },
+     "guard": "low",
+     "reach": {
+      "stand": 127,
+      "crouch": 115,
+      "air": null
+     },
+     "step": 160,
+     "rev": null
+    },
+    {
+     "name": "s.LP",
+     "startup": 4,
+     "input": {
+      "stick": 5,
+      "btns": [
+       "LP"
+      ]
+     },
+     "guard": "mid",
+     "reach": {
+      "stand": 114,
+      "crouch": 110,
+      "air": 84
+     },
+     "step": 147,
+     "rev": null
+    },
+    {
+     "name": "cr.LP",
+     "startup": 4,
+     "input": {
+      "stick": 2,
+      "btns": [
+       "LP"
+      ]
+     },
+     "guard": "mid",
+     "reach": {
+      "stand": 117,
+      "crouch": 105,
+      "air": 87
+     },
+     "step": 150,
+     "rev": null
+    },
+    {
+     "name": "s.HP",
+     "startup": 9,
+     "input": {
+      "stick": 5,
+      "btns": [
+       "HP"
+      ]
+     },
+     "guard": "mid",
+     "reach": {
+      "stand": 129,
+      "crouch": 125,
+      "air": 99
+     },
+     "step": 162,
+     "rev": null
+    },
+    {
+     "name": "s.HK",
+     "startup": 9,
+     "input": {
+      "stick": 5,
+      "btns": [
+       "HK"
+      ]
+     },
+     "guard": "mid",
+     "reach": {
+      "stand": 124,
+      "crouch": 110,
+      "air": 84
+     },
+     "step": 179,
+     "rev": null
+    },
+    {
+     "name": "cr.HP",
+     "startup": 10,
+     "input": {
+      "stick": 2,
+      "btns": [
+       "HP"
+      ]
+     },
+     "guard": "mid",
+     "reach": {
+      "stand": 115,
+      "crouch": 101,
+      "air": 75
+     },
+     "step": 170,
+     "rev": null
+    }
+   ]
+  },
+  "magOnDef": {
+   "gainer": "magneto",
+   "loser": "sentinel",
+   "walk": 5,
+   "normals": [
+    {
+     "name": "cr.LK",
+     "startup": 2,
+     "input": {
+      "stick": 2,
+      "btns": [
+       "LK"
+      ]
+     },
+     "guard": "low",
+     "reach": {
+      "stand": 109,
+      "crouch": 97,
+      "air": null
+     },
+     "step": 142,
+     "rev": null
+    },
+    {
+     "name": "s.LP",
+     "startup": 3,
+     "input": {
+      "stick": 5,
+      "btns": [
+       "LP"
+      ]
+     },
+     "guard": "mid",
+     "reach": {
+      "stand": 159,
+      "crouch": 145,
+      "air": 119
+     },
+     "step": 214,
+     "rev": null
+    },
+    {
+     "name": "cr.LP",
+     "startup": 4,
+     "input": {
+      "stick": 2,
+      "btns": [
+       "LP"
+      ]
+     },
+     "guard": "mid",
+     "reach": {
+      "stand": 148,
+      "crouch": 136,
+      "air": null
+     },
+     "step": 181,
+     "rev": null
+    },
+    {
+     "name": "s.HP",
+     "startup": 6,
+     "input": {
+      "stick": 5,
+      "btns": [
+       "HP"
+      ]
+     },
+     "guard": "mid",
+     "reach": {
+      "stand": 197,
+      "crouch": 183,
+      "air": 157
+     },
+     "step": 252,
+     "rev": null
+    },
+    {
+     "name": "s.HK",
+     "startup": 7,
+     "input": {
+      "stick": 5,
+      "btns": [
+       "HK"
+      ]
+     },
+     "guard": "mid",
+     "reach": {
+      "stand": 140,
+      "crouch": 126,
+      "air": 100
+     },
+     "step": 195,
+     "rev": null
+    },
+    {
+     "name": "cr.HP",
+     "startup": 7,
+     "input": {
+      "stick": 2,
+      "btns": [
+       "HP"
+      ]
+     },
+     "guard": "mid",
+     "reach": {
+      "stand": 121,
+      "crouch": 107,
+      "air": 81
+     },
+     "step": 176,
+     "rev": null
+    }
+   ]
+  },
+  "defOnMag": {
+   "gainer": "sentinel",
+   "loser": "magneto",
+   "walk": 5,
+   "normals": [
+    {
+     "name": "cr.LK",
+     "startup": 9,
+     "input": {
+      "stick": 2,
+      "btns": [
+       "LK"
+      ]
+     },
+     "guard": "low",
+     "reach": {
+      "stand": 131,
+      "crouch": 137,
+      "air": 132
+     },
+     "step": 136,
+     "rev": null
+    },
+    {
+     "name": "s.LP",
+     "startup": 9,
+     "input": {
+      "stick": 5,
+      "btns": [
+       "LP"
+      ]
+     },
+     "guard": "mid",
+     "reach": {
+      "stand": 158,
+      "crouch": 155,
+      "air": 159
+     },
+     "step": 163,
+     "rev": null
+    },
+    {
+     "name": "cr.LP",
+     "startup": 8,
+     "input": {
+      "stick": 2,
+      "btns": [
+       "LP"
+      ]
+     },
+     "guard": "mid",
+     "reach": {
+      "stand": 162,
+      "crouch": 168,
+      "air": 163
+     },
+     "step": 167,
+     "rev": null
+    },
+    {
+     "name": "s.HP",
+     "startup": 15,
+     "input": {
+      "stick": 5,
+      "btns": [
+       "HP"
+      ]
+     },
+     "guard": "mid",
+     "reach": {
+      "stand": 493,
+      "crouch": null,
+      "air": 494
+     },
+     "step": 497,
+     "rev": null
+    },
+    {
+     "name": "s.HK",
+     "startup": 13,
+     "input": {
+      "stick": 5,
+      "btns": [
+       "HK"
+      ]
+     },
+     "guard": "mid",
+     "reach": {
+      "stand": 178,
+      "crouch": 127,
+      "air": 179
+     },
+     "step": 182,
+     "rev": null
+    },
+    {
+     "name": "cr.HP",
+     "startup": 11,
+     "input": {
+      "stick": 2,
+      "btns": [
+       "HP"
+      ]
+     },
+     "guard": "mid",
+     "reach": {
+      "stand": 493,
+      "crouch": 499,
+      "air": 494
+     },
+     "step": 498,
+     "rev": null
+    }
+   ]
+  }
+ }
+}
