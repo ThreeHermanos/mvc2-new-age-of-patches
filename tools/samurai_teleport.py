@@ -45,14 +45,14 @@ build places in free space in 1ST_READ.BIN, tools/caves.py):
    teleport by routine_2 (+6), as Bison's sp_warp does; any other goes on to
    pl2f_sp_atck. 0: face the opponent (pl_dir_set), stop, the special's start
    effect on the ground (pl_sp_ef_set), 2 of meter (pl_gauge_add, as Bison),
-   animation ANIM_OUT, voice 30 (Bushin's). 1: to the animation's end. 2: hidden
+   animation ANIM_OUT, no sound. 1: to the animation's end. 2: hidden
    (disp_flag +0x12C = 0), not pushed (+0x1F5) and not
    hittable or throwable (catch_ng_timer +0x1ED = 2: the frame routine counts it
    down, then clears dm_flag while it is set). Then the place: the buttons held
    (pl_new_lvbt +0x340; none for the computer, cpu_flag +0x525) pick one of
    Spiral's, added to the opponent's (target_w +0x20C) position; above the floor
    (ground_y +0x41C) he is in the air with a fresh jump, else standing on it.
-   pl_dir_set faces him to the opponent. Animation ANIM_IN, voice 21.
+   pl_dir_set faces him to the opponent. Animation ANIM_IN, his voice (VOICE).
    3: when the animation ends, standing (pl_stand_ret) or falling (pl_jump_ret,
    which keeps spd.x: the drift). In 1 and 3 pl_char_move runs SPEED times a frame.
 """
@@ -83,7 +83,9 @@ DRIFT = 3.0                    # dots a frame sideways, left or right held as he
 # Bushin's after-images (shl2f_03, a hyper whose command is never checked) play these:
 ANIM_OUT = (20, 3)             # he dissolves upwards: 7 frames of 6
 ANIM_IN = (20, 4)              # the same frames backwards, then 5 settling (12 of 5)
-VOICE_OUT, VOICE_IN = 30, 21   # Bushin's
+VOICE = 21                     # his shout as he forms again (Bushin's second call; also his
+                               # element change and taunt). Bushin's first, 30, is a shrill
+                               # falling whine, so the vanish has no sound
 
 COM_NML_CK = 0x8C054E58
 COM_SW_SET = 0x8C055C3A
@@ -286,7 +288,6 @@ def code_sp():
     a.label('s0_air')
     call(a, 'PL_GAUGE_ADD', 2)
     call(a, 'PL_CHAR_SET', *ANIM_OUT)
-    call(a, 'PL_VOICE_REQ', VOICE_OUT)
     bra(a, 'ret')
     a.w(0x0009)                #  nop
 
@@ -395,7 +396,7 @@ def code_sp():
     a.label('placed')
     call(a, 'PL_DIR_SET')      # face the opponent
     call(a, 'PL_CHAR_SET', *ANIM_IN)
-    call(a, 'PL_VOICE_REQ', VOICE_IN)
+    call(a, 'PL_VOICE_REQ', VOICE)
     bra(a, 'ret')
     a.w(0x0009)                #  nop
 
