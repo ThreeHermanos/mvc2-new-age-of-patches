@@ -298,3 +298,102 @@ def _(s):
               f'first hit vblank {hv[0] if hv else None}, last {hv[-1] if hv else None} ({span:.1f} s)')
         return r.true(cc >= 20, 'the combo counter', 'reaches 20+', cc)
     s.check('the loop keeps hitting', combo)
+
+
+@test('speed_up', 'demo: charge then faster', features=['speed_up.bone_wolverine'], p1=BONE, timeout=2500)
+def _(s):
+    """The Charge, then him visibly faster: a walk in and out, a dash, two quick strings."""
+    s.clip_start()
+    from record_sound import dsl_mark
+    m = dsl_mark('demo-charge-then-faster')
+    if m: s.touch(m)
+    s.meter(0, bars=3)
+    s.wait(30)
+    s.p1.motion('214', 'LK', 'HK')
+    s.until(f'{s.pt[0].act}=={N_SUPER}', 30, 'charge')
+    s.until(f'{s.pt[0].speed_up_timer}>0', 200, 'sped up')
+    s.until(f'{s.pt[0].act}<=1', 200, 'free')
+    s.p1.hold(6)                                     # walk in, fast
+    s.wait(36)
+    s.p1.hold(4)                                     # and back out
+    s.wait(40)
+    s.p1.release()
+    s.wait(4)
+    s.p1.seq([(4, [], 1), (5, [], 1), (4, [], 2), (5, [], 1)])   # a back dash
+    s.wait(30)
+    s.watch('c', hp=s.pt[1].health, cc=s.pt[0].combo_cnt, su=s.pt[0].speed_up)
+    stop = f'{s.pt[1].dizzy}~=0 or {s.pt[0].speed_up}==0'
+    s.p1.seq(DASH)
+    s.until(f'{s.pt[0].act}==0x0A', 10, 'dashing')
+    s.close_in(70)
+    for k in range(2):
+        for i, b in enumerate(DEMO_SERIES):
+            s.p1.pick(stop, [(5, [], 1)], [(5, [b], 2)], label=f'{b}{k}.{i}')
+            demo_soft(s, f'{s.pt[1].hitstop}>0 or {stop}', 30, f'rep {k}: {b} hits')
+            if i < len(DEMO_SERIES) - 1:
+                demo_soft(s, f'{s.pt[1].hitstop}==0 or {stop}', 30, 'hitstop over')
+        if k == 0:
+            demo_soft(s, stop, DEMO_DASH_AT - 1, 'the dash is due')
+            s.p1.pick(stop, [(5, [], 1)], DASH, label=f'dash{k}')
+    s.wait(90)
+    s.clip_stop()
+    s.unwatch('c')
+    s.wait(60)
+
+    def hits(r):
+        rs = [d for _, _, d in r.watches.get('c', [])]
+        n = sum(1 for a, b in zip(rs, rs[1:]) if b['hp'] < a['hp'])
+        r.say(f"hits {n}, combo counter up to {max((d['cc'] for d in rs), default=0)}, "
+              f"sped up throughout {all(d['su'] for d in rs)}")
+        return r.true(n >= 6, 'the strings', 'hit 6+ times', n)
+    s.check('sped up and hitting', hits)
+
+
+@test('speed_up', 'demo: charge into an 8-hit combo', features=['speed_up.bone_wolverine'], p1=BONE,
+      timeout=2500)
+def _(s):
+    """The Charge, then while sped up: dash, s.LP, s.LK, s.MP, s.MK, dash, s.LP, s.LK, s.MP, s.MK."""
+    s.clip_start()
+    from record_sound import dsl_mark
+    m = dsl_mark('demo-charge-into-an-8-hit-combo')
+    if m: s.touch(m)
+    s.watch('c', hp=s.pt[1].health, cc=s.pt[0].combo_cnt, su=s.pt[0].speed_up, act=s.pt[0].act)
+    s.meter(0, bars=3)
+    s.close_in(170)                                  # a short walk in (the Charge's start is itself a hit)
+    s.p1.release()
+    s.wait(4)
+    s.p1.motion('214', 'LK', 'HK')
+    s.until(f'{s.pt[0].act}=={N_SUPER}', 30, 'charge')
+    s.until(f'{s.pt[0].speed_up_timer}>0', 200, 'sped up')
+    s.until(f'{s.pt[0].act}<=1', 200, 'free')
+    s.until(f'{s.pt[0].act}==0', 30, 'standing')
+    s.wait(2)
+    stop = f'{s.pt[1].dizzy}~=0 or {s.pt[0].speed_up}==0'
+    s.p1.seq(DASH)
+    s.until(f'{s.pt[0].act}==0x0A', 10, 'dashing')
+    for k in range(2):
+        for i, b in enumerate(DEMO_SERIES):
+            s.p1.pick(stop, [(5, [], 1)], [(5, [b], 2)], label=f'{b}{k}.{i}')
+            demo_soft(s, f'{s.pt[1].hitstop}>0 or {stop}', 30, f'rep {k}: {b} hits')
+            if i < len(DEMO_SERIES) - 1:
+                demo_soft(s, f'{s.pt[1].hitstop}==0 or {stop}', 30, 'hitstop over')
+        if k == 0:
+            demo_soft(s, stop, DEMO_DASH_AT - 1, 'the dash is due')
+            s.p1.pick(stop, [(5, [], 1)], DASH, label=f'dash{k}')
+    s.wait(75)
+    s.clip_stop()
+    s.unwatch('c')
+    s.wait(60)
+
+    def combo(r):
+        ws = r.watches.get('c', [])
+        rs = [d for _, _, d in ws]
+        hv = [ws[i][0] for i in range(1, len(rs)) if rs[i]['hp'] < rs[i - 1]['hp']]
+        charge = next((v for v, _, d in ws if d['act'] == N_SUPER), None)
+        cc = max((d['cc'] for d in rs), default=0)
+        sped = [d['su'] for v, _, d in ws if hv and hv[0] <= v <= hv[-1]]
+        r.say(f'charge at vblank {charge}; hits {len(hv)} at vblanks {hv}; combo counter up to {cc}; '
+              f'sped up through the hits {bool(sped) and all(sped)}')
+        return r.true(cc >= 8 and len(hv) >= 8 and bool(sped) and all(sped), 'the combo',
+                      '8+ hits on the counter, all while sped up', (cc, len(hv)))
+    s.check('an 8-hit combo while sped up', combo)

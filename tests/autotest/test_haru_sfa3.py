@@ -245,3 +245,38 @@ def _(s):
     s.clip_stop()
     s.neutral(60)
     full_move(s)
+
+
+@test(FEAT, 'demo: cr.LK, s.HK, cancelled into Haru Ichiban', p1=TEAM, p2=FOE)
+def _(s):
+    """For the highlight video: crouching LK, standing HK, and the hyper input while the s.HK
+    hits (a cancel), then the whole move and Ryu landing and getting up."""
+    from record_sound import dsl_mark
+    s.clip_start()
+    m = dsl_mark('demo-cr-lk-s-hk-cancelled-into-haru-ichiban')
+    if m:
+        s.touch(m)
+    a = s.pt[0]
+    setup(s)
+    s.wait(30)
+    s.snap('pre', bars=s.bars(0), hp=s.pt[1].health)
+    s.watch('w', act=a.act, sp=sp_type(s), hp=s.pt[1].health, oact=s.pt[1].act, oy=s.pt[1].y,
+            c0=a.combo_cnt, c1=s.pt[1].combo_cnt)
+    s.p1.seq([(2, ['LK'], 3), (2, [], 2)])                   # cr.LK
+    s.until(f'{a.combo_cnt}>=1', 30, 'the cr.LK hits')
+    s.p1.seq([(5, ['HK'], 3)])                               # s.HK
+    s.until(f'{a.combo_cnt}>=2', 30, 'the s.HK hits')
+    s.p1.motion('236', 'LK', 'HK')                           # cancelled into the hyper
+    s.wait(330)
+    s.unwatch('w')
+    s.snap('post', bars=s.bars(0), hp=s.pt[1].health)
+    s.clip_stop()
+    s.check('the move', lambda r: r.true(ours(r), 'action / special type', 'hyper (0x1D) with type 15',
+                                         (sorted(set(r.values('w', 'act'))), sorted(set(r.values('w', 'sp'))))))
+    s.check('one combo', lambda r: r.true(combo(r) >= 10, 'combo count', '>= 10 (cr.LK, s.HK, 8 hits)', combo(r)))
+
+    def damage(r):
+        hp = r.values('w', 'hp')
+        return r.true(bool(hp), 'damage to Ryu (total, each hit)', 'measured',
+                      (r['pre.hp'] - min(hp), [x - y for x, y in zip(hp, hp[1:]) if y < x]) if hp else None)
+    s.check('damage', damage)
