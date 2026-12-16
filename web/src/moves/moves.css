@@ -195,3 +195,14 @@ h2 .info,h3 .info,summary .info{margin-left:6px}
 .pesel{display:flex;flex-wrap:wrap;align-items:center;gap:4px 10px;margin:-2px 0 6px;font-size:12px}
 /* the Status menu kept narrow: its longest option would make the header wrap */
 header .status select{width:140px}
+.mlrow .mlused{flex-basis:100%;padding-left:14px}
+.mlused .note{margin-right:6px;font-size:11.5px}
+details.used>summary{cursor:pointer;font-weight:600;margin:10px 0 6px}
+details.used .kinds{margin:0 0 6px}
+.usedrow{border-top:1px solid var(--line);padding:5px 0}
+.moves .usedrow button{margin:0 3px 3px 0;padding:2px 6px;font-size:11.5px}
+.usedrow .note,.stats .note .kind{font-size:12px}
+.kind{color:var(--gold);font-size:11px;margin-right:4px}
+.moves button.go{color:var(--ink);font-size:11.5px;padding:2px 6px}
+.moves button.dup{font-style:italic;opacity:.75}
+.dupsw{display:block;margin:8px 0 4px;color:var(--dim);font-size:12.5px;cursor:pointer}
