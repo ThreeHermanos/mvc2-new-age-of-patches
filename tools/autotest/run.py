@@ -6,6 +6,12 @@
   python tools/autotest/run.py --priority       the features not yet play-tested first
   python tools/autotest/run.py --list           list the tests, run nothing
   python tools/autotest/run.py --dry            build the sessions' Lua, run nothing
+  python tools/autotest/run.py --file wakeup --video-sample 2 --film "srk vs bait"
+                                                every test unfilmed, then a stable 2% of them
+                                                and the --film ones filmed (report_video.json)
+
+One run.py at a time drives Flycast, across sessions and checkouts: a run waits for
+build/autotest_flycast.lock (in the main checkout) before it starts.
 
 Each group of tests that needs the same build (features and the six characters)
 is one session: build the disc with those features plus Quick Start (straight into
@@ -20,6 +26,7 @@ Standard library only.
 from __future__ import annotations
 
 import argparse
+import contextlib
 import hashlib
 import importlib.util
 import json
@@ -161,17 +168,110 @@ class _BuildLock:
 GENERATED = False                          # the generated patches written this run
 
 
+def _main_checkout() -> Path:
+    """the checkout whose build/ holds the shared locks: this one, or the one a nested
+    checkout (build/autotest/<name>/, a session's own copy) sits in"""
+    p = ROOT
+    while p.parent.name == 'autotest' and p.parent.parent.name == 'build':
+        p = p.parent.parent.parent
+    return p
+
+
+class _FlycastLock:
+    """One run.py driving Flycast at a time, across sessions and checkouts. An OS file lock:
+    a run that dies lets go of it. A run started by one holding it (a repeat, a recapture,
+    the filmed pass) inherits it through AUTOTEST_FLYCAST_LOCK_HELD."""
+    path = _main_checkout() / 'build' / 'autotest_flycast.lock'
+
+    def __enter__(self):
+        self.f = None
+        if os.environ.get('AUTOTEST_FLYCAST_LOCK_HELD'):
+            return self
+        self.path.parent.mkdir(parents=True, exist_ok=True)
+        self.f = open(self.path, 'a+b')
+        said, t0 = False, time.time()
+        while True:
+            try:
+                if os.name == 'nt':
+                    import msvcrt
+                    self.f.seek(0)
+                    msvcrt.locking(self.f.fileno(), msvcrt.LK_NBLCK, 1)
+                else:
+                    import fcntl
+                    fcntl.flock(self.f, fcntl.LOCK_EX | fcntl.LOCK_NB)
+                break
+            except OSError:
+                if not said:
+                    print(f'waiting for another autotest run to finish ({self.path.name})', flush=True)
+                    said = True
+                time.sleep(2)
+        if said:
+            print(f'Flycast free after {time.time() - t0:.0f}s', flush=True)
+        os.environ['AUTOTEST_FLYCAST_LOCK_HELD'] = str(os.getpid())
+        return self
+
+    def __exit__(self, *exc):
+        if self.f is None:
+            return
+        os.environ.pop('AUTOTEST_FLYCAST_LOCK_HELD', None)
+        try:
+            if os.name == 'nt':
+                import msvcrt
+                self.f.seek(0)
+                msvcrt.locking(self.f.fileno(), msvcrt.LK_UNLCK, 1)
+        finally:
+            self.f.close()
+
+
+# the files whose runs film a sample by default (--video-sample's default for them)
+SAMPLED = {'wakeup': 2.0, 'wakeup_hit': 2.0, 'wakeup_cancel': 2.0}
+
+
+def sampled(test_id: str, pct: float) -> bool:
+    """a stable pct% of the tests, by their id: the same tests on every run and machine"""
+    import zlib
+    return zlib.crc32(test_id.encode('utf-8')) % 10000 < pct * 100
+
+
 BOOT_CACHE = WORK / 'bootcache'
 SOURCES = ''        # a digest of everything a build reads (set once a run: source_digest)
 
 
+def build_tools() -> list:
+    """tools/*.py a build can run: mvc2.py and the generators it names (GENERATED, features.txt's
+    @name), then every tools module any of them imports or names in a string (importlib),
+    followed through. The others (the renderers, the simulators) don't change the disc, so
+    editing them keeps the boot cache."""
+    import ast
+    local = {p.stem: p for p in (ROOT / 'tools').glob('*.py')}
+    feats = ROOT / 'patches' / 'features.txt'
+    todo = {'mvc2'} | (set(re.findall(r'@(\w+)', feats.read_text(encoding='utf-8'))) if feats.exists() else set())
+    seen = set()
+    while todo:
+        name = todo.pop()
+        if name in seen or name not in local:
+            continue
+        seen.add(name)
+        try:
+            tree = ast.parse(local[name].read_text(encoding='utf-8'))
+        except (SyntaxError, UnicodeDecodeError):
+            return sorted(local.values())          # can't follow it: every tool counts
+        for n in ast.walk(tree):
+            if isinstance(n, ast.Import):
+                todo |= {a.name.split('.')[0] for a in n.names}
+            elif isinstance(n, ast.ImportFrom) and n.module and not n.level:
+                todo.add(n.module.split('.')[0])
+            elif isinstance(n, ast.Constant) and isinstance(n.value, str) and n.value in local:
+                todo.add(n.value)
+    return sorted(local[n] for n in seen)
+
+
 def source_digest() -> str:
-    """The patches (generated ones included), the build tools and the game's files:
-    two builds with the same features and characters and the same digest are the same
-    disc, so a boot of one can stand in for the other."""
+    """The patches (generated ones included), the build tools (build_tools) and the game's
+    files: two builds with the same features and characters and the same digest are the
+    same disc, so a boot of one can stand in for the other."""
     h = hashlib.sha1()
-    files = sorted((ROOT / 'patches').rglob('*')) + sorted((ROOT / 'tools').glob('*.py')) \
-        + [HERE / 'build.py']
+    files = sorted((ROOT / 'patches').rglob('*')) + build_tools() + [HERE / 'build.py']
     for f in files:
         if f.is_file():
             h.update(f.relative_to(ROOT).as_posix().encode())
@@ -264,6 +364,7 @@ def reset_zero(syms):
 def parse(lines):
     """results.txt -> {test name: Results}, session-level messages."""
     res, session, heads = {}, [], {}
+    kept = {}               # a kept checkpoint's key -> what its saving test logged before it
     for ln in lines:
         p = ln.split(' ')
         kind = p[0]
@@ -285,6 +386,26 @@ def parse(lines):
             keys = heads.get((t, p[2]), [])
             vals = [dsl.num(x) for x in p[5:]]
             r.watches.setdefault(p[2], []).append((int(p[3]), int(p[4]), dict(zip(keys, vals))))
+        elif kind == 'CP' and len(p) > 7 and p[6] in ('ksave', 'kload'):
+            # a kept checkpoint (dsl.checkpoint keep): every test sharing it has what the
+            # saving test logged before it, the rows of the game frames before the saved one
+            # (not those it played on while the save landed) and its marks, notes and snaps,
+            # shifted onto this test's screen frames
+            key, vbl, veq, g = p[5], int(p[3]), int(p[7]), int(p[4])
+            if p[6] == 'ksave':
+                kept[key] = {'rows': {k: [x for x in rows if x[1] < g] for k, rows in r.watches.items()},
+                             'marks': dict(r.marks), 'notes': list(r.notes), 'snaps': dict(r), 'veq': veq}
+            k = kept.get(key)
+            if k is None:
+                r.errors.append(f'checkpoint {p[2]} loaded with no saving test before it')
+                continue
+            d = vbl - k['veq']
+            r.watches = {w: [(v + d, gf, row) for v, gf, row in rows] for w, rows in k['rows'].items()}
+            r.marks = {m: (v[0] + d,) + tuple(v[1:]) for m, v in k['marks'].items()}
+            if p[6] == 'kload':
+                r.notes = k['notes'] + r.notes
+                for name, v in k['snaps'].items():
+                    r.setdefault(name, v)
         elif kind == 'CP':
             # the test is at its checkpoint: drop what its watches logged before it
             # (only the test that saved it played those frames), so every test
@@ -364,6 +485,14 @@ def main():
     ap.add_argument('--no-boot-cache', action='store_true',
                     help='boot every session (by default a build booted before loads its fight-start state '
                          'from build/autotest/bootcache/ instead)')
+    ap.add_argument('--video-sample', type=float, default=None, metavar='PCT',
+                    help='run every test unfilmed, then film a stable PCT%% of them and the --film ones '
+                         'in a second pass (report_video.json); the default for the wake-up files is '
+                         + ', '.join(f'{k} {v:g}' for k, v in SAMPLED.items()) + '; 0: none')
+    ap.add_argument('--film', action='append', default=[], metavar='K',
+                    help='with --video-sample: also film the tests whose id contains this')
+    ap.add_argument('--ids', default=None, help='a JSON list of test ids: run exactly these')
+    ap.add_argument('--report-name', default='report', help='write <name>.json and <name>.md (default report)')
     ap.add_argument('--video', action='store_true',
                     help='film every test frame by frame from its first step: '
                          'build/autotest/clips/<feature>/<test>/{original,fixed,side_by_side}.mp4')
@@ -386,9 +515,20 @@ def main():
         if not args.list and not args.dry and not args.no_suite_checks:
             pre = suite_checks()
 
+    global REPORT_NAME
+    REPORT_NAME = args.report_name
     tests = load_tests(args.file)
     sel = [t for t in tests if (not args.k or any(k in t.id for k in args.k))
            and (not args.priority or t.priority)]
+    if args.ids:
+        want = set(json.loads(Path(args.ids).read_text(encoding='utf-8')))
+        sel = [t for t in sel if t.id in want]
+    if args.video_sample is None and not args.video and args.file and all(f in SAMPLED for f in args.file):
+        args.video_sample = min(SAMPLED[f] for f in args.file)
+    film = []
+    if args.video_sample and not args.video and not args.dry:
+        film = [t.id for t in sel if not t.manual and (sampled(t.id, args.video_sample)
+                                                       or any(k in t.id for k in args.film))]
     if args.recapture:
         queued = set(json.loads(RECAPTURE.read_text(encoding='utf-8'))) if RECAPTURE.exists() else set()
         sel = [t for t in sel if t.id in queued]
@@ -405,6 +545,27 @@ def main():
         return
 
     WORK.mkdir(parents=True, exist_ok=True)
+    with (contextlib.nullcontext() if args.dry else _FlycastLock()):     # --dry starts no Flycast
+        _run(args, sel, pre, before if args.recapture else None, started_suite if args.suite else None)
+        if film:
+            ids = WORK / 'film_ids.json'
+            ids.write_text(json.dumps(film), encoding='utf-8')
+            again = [sys.executable, __file__, '--video', '--ids', str(ids), '--report-name', 'report_video',
+                     '--video-sample', '0'] + sum((['--file', f] for f in args.file), [])
+            again += ['--flycast', args.flycast] if args.flycast else []
+            print(f'\nfilming {len(film)} of the {len(sel)} tests (--video-sample {args.video_sample:g}'
+                  + (f", --film {', '.join(args.film)}" if args.film else '') + '): report_video.json', flush=True)
+            subprocess.run(again, cwd=ROOT)
+
+
+REPORT_NAME = 'report'
+
+
+def _run(args, sel, pre, before, started_suite):
+    if args.video:
+        os.environ['AUTOTEST_VIDEO'] = '1'      # tests that skip ahead (a checkpoint) play whole
+    if not args.dry:
+        (WORK / f'{REPORT_NAME}_captures.jsonl').unlink(missing_ok=True)
     rows, pending, shots = [], [], {}
     for t in sel:
         if t.manual:
@@ -492,6 +653,14 @@ def main():
                     continue
                 scripts.append(s)
                 steps.append((f't{i}', s.steps))
+            # A settled checkpoint no other test here shares saves nothing: its wait alone
+            uses = {}
+            for _, st in steps:
+                for x in st:
+                    if x['op'] == 'checkpoint':
+                        uses[x['key']] = uses.get(x['key'], 0) + 1
+            steps = [(n, [{'op': 'wait', 'n': x['settle']} if x['op'] == 'checkpoint' and 'settle' in x
+                          and uses[x['key']] == 1 else x for x in st]) for n, st in steps]
             # Tests sharing a checkpoint run one after another (one state slot on disk)
             def cp_key(st):
                 return next((x['key'] for x in st if x['op'] == 'checkpoint'), None)
@@ -545,6 +714,11 @@ def main():
                 if not ln.startswith('READY'):
                     say.append('  ' + ln)
             caps = read_captures(sb.dir / 'captures.jsonl')
+            if (sb.dir / 'captures.jsonl').exists():
+                # every session's capture log kept for the run (each picture's time and how
+                # long it took), as the sandbox's own is cleared at the next session
+                with open(WORK / f'{REPORT_NAME}_captures.jsonl', 'a', encoding='utf-8') as f:
+                    f.write((sb.dir / 'captures.jsonl').read_text(encoding='utf-8'))
             for i, t in enumerate(ts):
                 r = res.get(f't{i}')
                 c = caps.get(f's{n}_t{i}')
@@ -570,7 +744,14 @@ def main():
             for i, (t, s) in enumerate(zip(ts, scripts)):
                 if s is not None:
                     r = res.get(f't{i}')
-                    pend.append((t, s, r, sess, sb.shots))
+                    if r is not None and r.shots and sb.shots != WORK / 'shots':
+                        # every job's pictures in the run's one folder (their names are the
+                        # session's: s<n>_t<i>_<label>), where the report points
+                        (WORK / 'shots').mkdir(parents=True, exist_ok=True)
+                        for v in r.shots.values():
+                            if (sb.shots / v).exists():
+                                os.replace(sb.shots / v, WORK / 'shots' / v)
+                    pend.append((t, s, r, sess, WORK / 'shots'))
                     if r is not None and r.errors:
                         say.append(f'  ERROR  {t.title}: {"; ".join(r.errors)[:300]}')
             return say, logged, done, pend
@@ -597,6 +778,7 @@ def main():
             rows.append((t, status, detail))
             if r is not None and r.shots:
                 shots[t.id] = {k: shot_dir / v for k, v in r.shots.items()}
+                SHOTS[t.id] = {k: p.relative_to(ROOT).as_posix() for k, p in shots[t.id].items()}
     finally:
         for sb in sandboxes:
             sb.stop()
@@ -656,6 +838,7 @@ def main():
                 subprocess.run(again, cwd=ROOT)
 
 
+SHOTS = {}       # test id -> {s.shot label: its picture, from the repo's root}
 CLIPS = {}       # test id -> its clip (report.json 'clip'): path, fps, start_vbl, frames, shots (0-based)
 CAPTURES = {}    # test id -> its pictures: count, how, locked, bad (report.json 'captures')
 RECAPTURE = WORK / 'recapture.json'
@@ -835,11 +1018,11 @@ def report(rows, secs, pictures=None):
         if cap and cap['bad']:
             pic += f" needs recapture ({cap['bad'][0]['bad']}{', PC locked' if cap['locked'] else ''})"
         md.append(f'| {t.feature} | {t.title} | {st} | {d} | {pic} |')
-    (WORK / 'report.md').write_text('\n'.join(md) + '\n', encoding='utf-8')
-    (WORK / 'report.json').write_text(json.dumps(
+    (WORK / f'{REPORT_NAME}.md').write_text('\n'.join(md) + '\n', encoding='utf-8')
+    (WORK / f'{REPORT_NAME}.json').write_text(json.dumps(
         [{'feature': t.feature, 'test': t.title, 'id': t.id, 'result': st, 'detail': d,
           'pictures': str(pictures[t.id]) if t.id in pictures else None,
-          'clip': CLIPS.get(t.id), 'captures': CAPTURES.get(t.id),
+          'clip': CLIPS.get(t.id), 'shots': SHOTS.get(t.id), 'captures': CAPTURES.get(t.id),
           'needs_recapture': bool(CAPTURES.get(t.id, {}).get('bad'))} for t, st, d in rows],
         indent=1), encoding='utf-8')
     redo = sorted(t.id for t, _, _ in rows if CAPTURES.get(t.id, {}).get('bad'))
@@ -852,7 +1035,7 @@ def report(rows, secs, pictures=None):
         if st in ('FAIL', 'ERROR'):
             print(f'{st:6} {t.id}\n       {d[:500]}')
     print('\n' + '\n'.join(md[:3]))
-    print(f'report: {WORK / "report.md"}')
+    print(f'report: {WORK / (REPORT_NAME + ".md")}')
     try:                                       # late Flycast pictures of this run, out of the user's folder
         with _ShotLock():
             n = clean_orphans()

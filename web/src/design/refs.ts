@@ -49,6 +49,8 @@ export const REFS = {
     what: 'The tri-jump j.LK, j.HP loop.' },
   unfly: { name: 'MvC2: Magneto Unfly to Rom', by: 'Romneto', url: 'https://www.youtube.com/watch?v=q0Gwh0gWlu0', video: true,
     what: 'Flight, unfly, and the ROM that follows.' },
+  turbo: { name: 'Turbo Speed Mechanics', by: 'Sonic Hurricane', url: 'https://sonichurricane.com/?p=1864',
+    what: 'How Capcom\'s turbo speeds work across its fighting games: extra internal frames at a fixed interval by speed, not more pictures, and what that does to 1-frame links.' },
 } satisfies Record<string, Ref>;
 
 export type RefKey = keyof typeof REFS;

@@ -1,0 +1,5085 @@
+{
+ "note": "Measured by the wake-up tests; written by tests/autotest/wakeup_results.py.",
+ "cells": [
+  {
+   "attacker": "magneto",
+   "assist": "psylocke",
+   "defender": "rogue",
+   "a": "bait",
+   "d": "cg",
+   "tr": false,
+   "explorer": {
+    "side": "N",
+    "short": "—",
+    "title": "Nothing happens",
+    "ev": {
+     "k": "none"
+    }
+   },
+   "events": [],
+   "damage": {
+    "rogue": 0,
+    "magneto": 0,
+    "psylocke": 0
+   },
+   "adv": null,
+   "free": null,
+   "consequence": null,
+   "knockdown": "sweep",
+   "pass": true,
+   "on_frame": null,
+   "test": "def rogue: cg vs bait",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "magneto",
+   "assist": "psylocke",
+   "defender": "rogue",
+   "a": "late",
+   "d": "cg",
+   "tr": false,
+   "explorer": {
+    "side": "N",
+    "short": "block",
+    "title": "Blocked crouching: Magneto -1",
+    "ev": {
+     "k": "blk",
+     "at": 6,
+     "from": 5,
+     "crouch": true,
+     "by": "att",
+     "why": "measured: rogue is free 2 frames first after the last contact (frame 6: rogue free on 27, magneto on 29)"
+    }
+   },
+   "events": [
+    [
+     6,
+     "def_block"
+    ]
+   ],
+   "damage": {
+    "rogue": 0,
+    "magneto": 0,
+    "psylocke": 0
+   },
+   "adv": -2,
+   "free": {
+    "last_contact": 6,
+    "defender": 27,
+    "attacker": 29,
+    "rogue": 27,
+    "magneto": 29
+   },
+   "consequence": null,
+   "knockdown": "sweep",
+   "pass": true,
+   "on_frame": true,
+   "test": "def rogue: cg vs late",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "magneto",
+   "assist": "psylocke",
+   "defender": "rogue",
+   "a": "meaty",
+   "d": "cg",
+   "tr": false,
+   "explorer": {
+    "side": "N",
+    "short": "block",
+    "title": "Blocked crouching: Magneto -1",
+    "ev": {
+     "k": "blk",
+     "at": 1,
+     "from": 1,
+     "crouch": true,
+     "by": "att",
+     "why": "measured: rogue is free 2 frames first after the last contact (frame 1: rogue free on 22, magneto on 24)"
+    }
+   },
+   "events": [
+    [
+     1,
+     "def_block"
+    ]
+   ],
+   "damage": {
+    "rogue": 0,
+    "magneto": 0,
+    "psylocke": 0
+   },
+   "adv": -2,
+   "free": {
+    "last_contact": 1,
+    "defender": 22,
+    "attacker": 24,
+    "rogue": 22,
+    "magneto": 24
+   },
+   "consequence": null,
+   "knockdown": "sweep",
+   "pass": true,
+   "on_frame": true,
+   "test": "def rogue: cg vs meaty",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "magneto",
+   "assist": "psylocke",
+   "defender": "rogue",
+   "a": "shk",
+   "d": "cg",
+   "tr": false,
+   "explorer": {
+    "side": "N",
+    "short": "block",
+    "title": "Blocked crouching: Magneto -9, out of reach",
+    "ev": {
+     "k": "blk",
+     "at": 1,
+     "from": 1,
+     "crouch": true,
+     "by": "att",
+     "why": "Rogue is ahead, but Magneto is about 217–255 units away: nothing of Rogue's reaches him before he is free, and a walk-up throw comes long after (measured with Magneto against Ryu)."
+    }
+   },
+   "events": [
+    [
+     1,
+     "def_block"
+    ]
+   ],
+   "damage": {
+    "rogue": 0,
+    "magneto": 0,
+    "psylocke": 0
+   },
+   "adv": -12,
+   "free": {
+    "last_contact": 1,
+    "defender": 29,
+    "attacker": 41,
+    "rogue": 29,
+    "magneto": 41
+   },
+   "consequence": null,
+   "knockdown": "sweep",
+   "pass": true,
+   "on_frame": true,
+   "test": "def rogue: cg vs shk",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "magneto",
+   "assist": "psylocke",
+   "defender": "rogue",
+   "a": "slp",
+   "d": "cg",
+   "tr": false,
+   "explorer": {
+    "side": "N",
+    "short": "whiffs",
+    "title": "The s.LP misses the crouching guard",
+    "ev": {
+     "k": "none"
+    }
+   },
+   "events": [],
+   "damage": {
+    "rogue": 0,
+    "magneto": 0,
+    "psylocke": 0
+   },
+   "adv": null,
+   "free": null,
+   "consequence": null,
+   "knockdown": "sweep",
+   "pass": true,
+   "on_frame": null,
+   "test": "def rogue: cg vs slp",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "magneto",
+   "assist": "psylocke",
+   "defender": "rogue",
+   "a": "thr1",
+   "d": "cg",
+   "tr": false,
+   "explorer": {
+    "side": "N",
+    "short": "block",
+    "title": "No throw yet: s.HP is blocked",
+    "ev": {
+     "k": "blk",
+     "at": 6,
+     "from": 2,
+     "crouch": true,
+     "by": "att",
+     "why": "Rogue is ahead, but Magneto is about 217–255 units away: nothing of Rogue's reaches him before he is free, and a walk-up throw comes long after (measured with Magneto against Ryu)."
+    }
+   },
+   "events": [
+    [
+     6,
+     "def_block"
+    ]
+   ],
+   "damage": {
+    "rogue": 0,
+    "magneto": 0,
+    "psylocke": 0
+   },
+   "adv": -10,
+   "free": {
+    "last_contact": 6,
+    "defender": 34,
+    "attacker": 44,
+    "rogue": 34,
+    "magneto": 44
+   },
+   "consequence": null,
+   "knockdown": "sweep",
+   "pass": true,
+   "on_frame": true,
+   "test": "def rogue: cg vs thr1",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "magneto",
+   "assist": "psylocke",
+   "defender": "rogue",
+   "a": "thr4",
+   "d": "cg",
+   "tr": false,
+   "explorer": {
+    "side": "M",
+    "short": "thrown",
+    "title": "Thrown on frame 4",
+    "ev": {
+     "k": "thrR",
+     "at": 4
+    }
+   },
+   "events": [
+    [
+     4,
+     "def_thrown"
+    ],
+    [
+     56,
+     "def_dmg"
+    ],
+    [
+     56,
+     "def_hit"
+    ],
+    [
+     56,
+     "def_stun"
+    ]
+   ],
+   "damage": {
+    "rogue": 7,
+    "magneto": 0,
+    "psylocke": 0
+   },
+   "adv": null,
+   "free": {
+    "last_contact": 56,
+    "defender": null,
+    "attacker": 78,
+    "rogue": null,
+    "magneto": 78
+   },
+   "consequence": null,
+   "knockdown": "sweep",
+   "pass": true,
+   "on_frame": true,
+   "test": "def rogue: cg vs thr4",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "magneto",
+   "assist": "psylocke",
+   "defender": "rogue",
+   "a": "tjf",
+   "d": "cg",
+   "tr": false,
+   "explorer": {
+    "side": "M",
+    "short": "hit",
+    "title": "The overhead hits a crouching guard",
+    "ev": {
+     "k": "hitR",
+     "at": 1,
+     "how": "cr",
+     "by": "att"
+    }
+   },
+   "events": [
+    [
+     1,
+     "def_dmg"
+    ],
+    [
+     1,
+     "def_hit"
+    ],
+    [
+     1,
+     "def_stun"
+    ]
+   ],
+   "damage": {
+    "rogue": 3,
+    "magneto": 0,
+    "psylocke": 0
+   },
+   "adv": 11,
+   "free": {
+    "last_contact": 1,
+    "defender": 23,
+    "attacker": 12,
+    "rogue": 23,
+    "magneto": 12
+   },
+   "consequence": null,
+   "knockdown": "sweep",
+   "pass": true,
+   "on_frame": true,
+   "test": "def rogue: cg vs tjf",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "magneto",
+   "assist": "psylocke",
+   "defender": "rogue",
+   "a": "bait",
+   "d": "fj",
+   "tr": false,
+   "explorer": {
+    "side": "N",
+    "short": "—",
+    "title": "Rogue jumps in on Magneto",
+    "ev": {
+     "k": "esc"
+    }
+   },
+   "events": [
+    [
+     4,
+     "def_airborne"
+    ]
+   ],
+   "damage": {
+    "rogue": 0,
+    "magneto": 0,
+    "psylocke": 0
+   },
+   "adv": null,
+   "free": null,
+   "consequence": null,
+   "knockdown": "sweep",
+   "pass": true,
+   "on_frame": null,
+   "test": "def rogue: fj vs bait",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "magneto",
+   "assist": "psylocke",
+   "defender": "rogue",
+   "a": "late",
+   "d": "fj",
+   "tr": false,
+   "explorer": {
+    "side": "N",
+    "short": "escapes",
+    "title": "The cr.LK passes under the jump",
+    "ev": {
+     "k": "esc"
+    }
+   },
+   "events": [
+    [
+     4,
+     "def_airborne"
+    ]
+   ],
+   "damage": {
+    "rogue": 0,
+    "magneto": 0,
+    "psylocke": 0
+   },
+   "adv": null,
+   "free": null,
+   "consequence": null,
+   "knockdown": "sweep",
+   "pass": true,
+   "on_frame": null,
+   "test": "def rogue: fj vs late",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "magneto",
+   "assist": "psylocke",
+   "defender": "rogue",
+   "a": "meaty",
+   "d": "fj",
+   "tr": false,
+   "explorer": {
+    "side": "N",
+    "short": "escapes",
+    "title": "The cr.LK passes under the jump",
+    "ev": {
+     "k": "esc"
+    }
+   },
+   "events": [
+    [
+     4,
+     "def_airborne"
+    ]
+   ],
+   "damage": {
+    "rogue": 0,
+    "magneto": 0,
+    "psylocke": 0
+   },
+   "adv": null,
+   "free": null,
+   "consequence": null,
+   "knockdown": "sweep",
+   "pass": true,
+   "on_frame": null,
+   "test": "def rogue: fj vs meaty",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "magneto",
+   "assist": "psylocke",
+   "defender": "rogue",
+   "a": "shk",
+   "d": "fj",
+   "tr": false,
+   "explorer": {
+    "side": "M",
+    "short": "hit",
+    "title": "The s.HK catches the jump start",
+    "ev": {
+     "k": "hitR",
+     "at": 1,
+     "how": "hi",
+     "by": "att"
+    }
+   },
+   "events": [
+    [
+     1,
+     "def_dmg"
+    ],
+    [
+     1,
+     "def_hit"
+    ],
+    [
+     1,
+     "def_stun"
+    ],
+    [
+     54,
+     "def_airborne"
+    ]
+   ],
+   "damage": {
+    "rogue": 11,
+    "magneto": 0,
+    "psylocke": 0
+   },
+   "adv": 16,
+   "free": {
+    "last_contact": 13,
+    "defender": 67,
+    "attacker": 51,
+    "rogue": 67,
+    "magneto": 51
+   },
+   "consequence": null,
+   "knockdown": "sweep",
+   "pass": true,
+   "on_frame": true,
+   "test": "def rogue: fj vs shk",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "magneto",
+   "assist": "psylocke",
+   "defender": "rogue",
+   "a": "slp",
+   "d": "fj",
+   "tr": false,
+   "explorer": {
+    "side": "M",
+    "short": "hit",
+    "title": "The s.LP catches the jump start",
+    "ev": {
+     "k": "hitR",
+     "at": 1,
+     "how": "hi",
+     "by": "att"
+    }
+   },
+   "events": [
+    [
+     1,
+     "def_dmg"
+    ],
+    [
+     1,
+     "def_hit"
+    ],
+    [
+     1,
+     "def_stun"
+    ],
+    [
+     26,
+     "def_airborne"
+    ]
+   ],
+   "damage": {
+    "rogue": 3,
+    "magneto": 0,
+    "psylocke": 0
+   },
+   "adv": 5,
+   "free": {
+    "last_contact": 1,
+    "defender": 26,
+    "attacker": 21,
+    "rogue": 26,
+    "magneto": 21
+   },
+   "consequence": null,
+   "knockdown": "sweep",
+   "pass": true,
+   "on_frame": true,
+   "test": "def rogue: fj vs slp",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "magneto",
+   "assist": "psylocke",
+   "defender": "rogue",
+   "a": "thr1",
+   "d": "fj",
+   "tr": false,
+   "explorer": {
+    "side": "M",
+    "short": "hit",
+    "title": "s.HP catches the jump",
+    "ev": {
+     "k": "hitR",
+     "at": 6,
+     "how": "air",
+     "by": "att"
+    }
+   },
+   "events": [
+    [
+     4,
+     "def_airborne"
+    ],
+    [
+     6,
+     "def_dmg"
+    ],
+    [
+     6,
+     "def_hit"
+    ],
+    [
+     6,
+     "def_stun"
+    ]
+   ],
+   "damage": {
+    "rogue": 12,
+    "magneto": 0,
+    "psylocke": 0
+   },
+   "adv": 10,
+   "free": {
+    "last_contact": 6,
+    "defender": 54,
+    "attacker": 44,
+    "rogue": 54,
+    "magneto": 44
+   },
+   "consequence": null,
+   "knockdown": "sweep",
+   "pass": true,
+   "on_frame": true,
+   "test": "def rogue: fj vs thr1",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "magneto",
+   "assist": "psylocke",
+   "defender": "rogue",
+   "a": "thr4",
+   "d": "fj",
+   "tr": false,
+   "explorer": {
+    "side": "N",
+    "short": "escapes",
+    "title": "Jumps clear of the throw and the s.HP",
+    "ev": {
+     "k": "esc"
+    }
+   },
+   "events": [
+    [
+     4,
+     "def_airborne"
+    ]
+   ],
+   "damage": {
+    "rogue": 0,
+    "magneto": 0,
+    "psylocke": 0
+   },
+   "adv": null,
+   "free": null,
+   "consequence": null,
+   "knockdown": "sweep",
+   "pass": true,
+   "on_frame": null,
+   "test": "def rogue: fj vs thr4",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "magneto",
+   "assist": "psylocke",
+   "defender": "rogue",
+   "a": "tjf",
+   "d": "fj",
+   "tr": false,
+   "explorer": {
+    "side": "M",
+    "short": "hit",
+    "title": "The air attack hits the jump start",
+    "ev": {
+     "k": "hitR",
+     "at": 1,
+     "how": "hi",
+     "by": "att"
+    }
+   },
+   "events": [
+    [
+     1,
+     "def_dmg"
+    ],
+    [
+     1,
+     "def_hit"
+    ],
+    [
+     1,
+     "def_stun"
+    ],
+    [
+     26,
+     "def_airborne"
+    ]
+   ],
+   "damage": {
+    "rogue": 3,
+    "magneto": 0,
+    "psylocke": 0
+   },
+   "adv": 14,
+   "free": {
+    "last_contact": 1,
+    "defender": 26,
+    "attacker": 12,
+    "rogue": 26,
+    "magneto": 12
+   },
+   "consequence": null,
+   "knockdown": "sweep",
+   "pass": true,
+   "on_frame": true,
+   "test": "def rogue: fj vs tjf",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "magneto",
+   "assist": "psylocke",
+   "defender": "rogue",
+   "a": "bait",
+   "d": "mash",
+   "tr": false,
+   "explorer": {
+    "side": "R",
+    "short": "hit",
+    "title": "The jabs are blocked; Magneto punishes the crouching jabber",
+    "ev": {
+     "k": "punish",
+     "at": 30,
+     "blocked": 5,
+     "why": "measured damage in the cell (to frame 59): rogue 0, magneto and psylocke 8; measured: magneto is free 2 frames first (frame 59), but can't use it: tried cr.LK, cr.LK (walked in), s.LP, s.LP (walked in), cr.LP, cr.LP (walked in), s.HP, s.HP (walked in), s.HK, s.HK (walked in), cr.HP, cr.HP (walked in) from frame 9, due by frame None: cr.LP: missed"
+    }
+   },
+   "matrix": {
+    "side": "M",
+    "ev": {
+     "k": "punish",
+     "at": 30,
+     "blocked": 5
+    }
+   },
+   "events": [
+    [
+     2,
+     "def_attacks"
+    ],
+    [
+     6,
+     "att_block"
+    ],
+    [
+     30,
+     "att_hit"
+    ]
+   ],
+   "damage": {
+    "rogue": 0,
+    "magneto": 8,
+    "psylocke": 0
+   },
+   "adv": -2,
+   "free": {
+    "last_contact": 30,
+    "defender": 57,
+    "attacker": 59,
+    "rogue": 57,
+    "magneto": 59
+   },
+   "adv_first": -2,
+   "free_first": {
+    "last_contact": 30,
+    "defender": 57,
+    "attacker": 59,
+    "rogue": 57,
+    "magneto": 59
+   },
+   "adv_first_after": "the first exchange",
+   "adv_after": "the follow-up",
+   "consequence": {
+    "gainer": "magneto",
+    "from": 9,
+    "hit": null,
+    "damage": 0,
+    "move": "cr.LP",
+    "probe": true,
+    "why_not": "cr.LP: missed",
+    "tried": [
+     "cr.LK",
+     "cr.LK (walked in)",
+     "s.LP",
+     "s.LP (walked in)",
+     "cr.LP",
+     "cr.LP (walked in)",
+     "s.HP",
+     "s.HP (walked in)",
+     "s.HK",
+     "s.HK (walked in)",
+     "cr.HP",
+     "cr.HP (walked in)"
+    ],
+    "by": null
+   },
+   "knockdown": "sweep",
+   "pass": true,
+   "on_frame": null,
+   "test": "def rogue: mash vs bait",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "magneto",
+   "assist": "psylocke",
+   "defender": "rogue",
+   "a": "late",
+   "d": "mash",
+   "tr": false,
+   "explorer": {
+    "side": "N",
+    "short": "trade",
+    "title": "Trade",
+    "ev": {
+     "k": "trade",
+     "at": 6,
+     "then": 6,
+     "why": "measured damage: rogue 3, magneto 5, psylocke 0"
+    }
+   },
+   "events": [
+    [
+     2,
+     "def_attacks"
+    ],
+    [
+     6,
+     "att_hit"
+    ],
+    [
+     6,
+     "def_dmg"
+    ],
+    [
+     6,
+     "def_hit"
+    ],
+    [
+     6,
+     "def_stun"
+    ]
+   ],
+   "damage": {
+    "rogue": 3,
+    "magneto": 5,
+    "psylocke": 0
+   },
+   "adv": 0,
+   "free": {
+    "last_contact": 6,
+    "defender": 28,
+    "attacker": 28,
+    "rogue": 28,
+    "magneto": 28
+   },
+   "consequence": null,
+   "knockdown": "sweep",
+   "pass": true,
+   "on_frame": true,
+   "test": "def rogue: mash vs late",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "magneto",
+   "assist": "psylocke",
+   "defender": "rogue",
+   "a": "meaty",
+   "d": "mash",
+   "tr": false,
+   "explorer": {
+    "side": "M",
+    "short": "hit",
+    "title": "The attack is active first",
+    "ev": {
+     "k": "hitR",
+     "at": 1,
+     "how": "cr",
+     "by": "att",
+     "why": "measured: rogue is free 1 frames first after the last contact (frame 1: rogue free on 23, magneto on 24)"
+    }
+   },
+   "events": [
+    [
+     1,
+     "def_dmg"
+    ],
+    [
+     1,
+     "def_hit"
+    ],
+    [
+     1,
+     "def_stun"
+    ],
+    [
+     24,
+     "def_attacks"
+    ]
+   ],
+   "events_after": [
+    [
+     28,
+     "att_block"
+    ]
+   ],
+   "damage": {
+    "rogue": 3,
+    "magneto": 0,
+    "psylocke": 0
+   },
+   "adv": -1,
+   "free": {
+    "last_contact": 1,
+    "defender": 23,
+    "attacker": 24,
+    "rogue": 23,
+    "magneto": 24
+   },
+   "consequence": null,
+   "knockdown": "sweep",
+   "pass": true,
+   "on_frame": true,
+   "test": "def rogue: mash vs meaty",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "magneto",
+   "assist": "psylocke",
+   "defender": "rogue",
+   "a": "shk",
+   "d": "mash",
+   "tr": false,
+   "explorer": {
+    "side": "M",
+    "short": "hit",
+    "title": "The attack is active first",
+    "ev": {
+     "k": "hitR",
+     "at": 1,
+     "how": "cr",
+     "by": "att"
+    }
+   },
+   "events": [
+    [
+     1,
+     "def_dmg"
+    ],
+    [
+     1,
+     "def_hit"
+    ],
+    [
+     1,
+     "def_stun"
+    ],
+    [
+     54,
+     "def_airborne"
+    ]
+   ],
+   "damage": {
+    "rogue": 11,
+    "magneto": 0,
+    "psylocke": 0
+   },
+   "adv": 16,
+   "free": {
+    "last_contact": 13,
+    "defender": 67,
+    "attacker": 51,
+    "rogue": 67,
+    "magneto": 51
+   },
+   "consequence": null,
+   "knockdown": "sweep",
+   "pass": true,
+   "on_frame": true,
+   "test": "def rogue: mash vs shk",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "magneto",
+   "assist": "psylocke",
+   "defender": "rogue",
+   "a": "slp",
+   "d": "mash",
+   "tr": false,
+   "explorer": {
+    "side": "R",
+    "short": "jab",
+    "title": "Under the s.LP, the jab hits",
+    "ev": {
+     "k": "hitM",
+     "at": 6,
+     "by": "jab",
+     "why": "measured: magneto is free 1 frames first after the last contact (frame 28: rogue free on 57, magneto on 56)"
+    }
+   },
+   "events": [
+    [
+     2,
+     "def_attacks"
+    ],
+    [
+     6,
+     "att_hit"
+    ],
+    [
+     28,
+     "att_block"
+    ]
+   ],
+   "damage": {
+    "rogue": 0,
+    "magneto": 6,
+    "psylocke": 0
+   },
+   "adv": 1,
+   "free": {
+    "last_contact": 28,
+    "defender": 57,
+    "attacker": 56,
+    "rogue": 57,
+    "magneto": 56
+   },
+   "consequence": null,
+   "knockdown": "sweep",
+   "pass": true,
+   "on_frame": true,
+   "test": "def rogue: mash vs slp",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "magneto",
+   "assist": "psylocke",
+   "defender": "rogue",
+   "a": "thr1",
+   "d": "mash",
+   "tr": false,
+   "explorer": {
+    "side": "N",
+    "short": "trade",
+    "title": "Trade",
+    "ev": {
+     "k": "trade",
+     "at": 6,
+     "then": 6,
+     "why": "measured: magneto is free 24 frames first after the last contact (frame 6: rogue free on 52, magneto on 28); measured damage: rogue 12, magneto 5, psylocke 0"
+    }
+   },
+   "events": [
+    [
+     2,
+     "def_attacks"
+    ],
+    [
+     6,
+     "att_hit"
+    ],
+    [
+     6,
+     "def_dmg"
+    ],
+    [
+     6,
+     "def_hit"
+    ],
+    [
+     6,
+     "def_stun"
+    ],
+    [
+     47,
+     "def_airborne"
+    ]
+   ],
+   "damage": {
+    "rogue": 12,
+    "magneto": 5,
+    "psylocke": 0
+   },
+   "adv": 24,
+   "free": {
+    "last_contact": 6,
+    "defender": 52,
+    "attacker": 28,
+    "rogue": 52,
+    "magneto": 28
+   },
+   "consequence": null,
+   "knockdown": "sweep",
+   "pass": true,
+   "on_frame": true,
+   "test": "def rogue: mash vs thr1",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "magneto",
+   "assist": "psylocke",
+   "defender": "rogue",
+   "a": "thr4",
+   "d": "mash",
+   "tr": false,
+   "explorer": {
+    "side": "M",
+    "short": "thrown",
+    "title": "Thrown as the jab comes out",
+    "ev": {
+     "k": "thrR",
+     "at": 4
+    }
+   },
+   "events": [
+    [
+     2,
+     "def_attacks"
+    ],
+    [
+     4,
+     "def_thrown"
+    ],
+    [
+     56,
+     "def_dmg"
+    ],
+    [
+     56,
+     "def_hit"
+    ],
+    [
+     56,
+     "def_stun"
+    ]
+   ],
+   "damage": {
+    "rogue": 7,
+    "magneto": 0,
+    "psylocke": 0
+   },
+   "adv": null,
+   "free": {
+    "last_contact": 56,
+    "defender": null,
+    "attacker": 78,
+    "rogue": null,
+    "magneto": 78
+   },
+   "consequence": null,
+   "knockdown": "sweep",
+   "pass": true,
+   "on_frame": true,
+   "test": "def rogue: mash vs thr4",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "magneto",
+   "assist": "psylocke",
+   "defender": "rogue",
+   "a": "tjf",
+   "d": "mash",
+   "tr": false,
+   "explorer": {
+    "side": "M",
+    "short": "hit",
+    "title": "The jump-in is active first",
+    "ev": {
+     "k": "hitR",
+     "at": 1,
+     "how": "cr",
+     "by": "att"
+    }
+   },
+   "events": [
+    [
+     1,
+     "def_dmg"
+    ],
+    [
+     1,
+     "def_hit"
+    ],
+    [
+     1,
+     "def_stun"
+    ]
+   ],
+   "events_after": [
+    [
+     24,
+     "def_attacks"
+    ]
+   ],
+   "damage": {
+    "rogue": 3,
+    "magneto": 0,
+    "psylocke": 0
+   },
+   "adv": 11,
+   "free": {
+    "last_contact": 1,
+    "defender": 23,
+    "attacker": 12,
+    "rogue": 23,
+    "magneto": 12
+   },
+   "consequence": null,
+   "knockdown": "sweep",
+   "pass": true,
+   "on_frame": true,
+   "test": "def rogue: mash vs tjf",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "magneto",
+   "assist": "psylocke",
+   "defender": "rogue",
+   "a": "bait",
+   "d": "nj",
+   "tr": false,
+   "explorer": {
+    "side": "N",
+    "short": "—",
+    "title": "Rogue jumps out; neutral",
+    "ev": {
+     "k": "esc"
+    }
+   },
+   "events": [
+    [
+     4,
+     "def_airborne"
+    ]
+   ],
+   "damage": {
+    "rogue": 0,
+    "magneto": 0,
+    "psylocke": 0
+   },
+   "adv": null,
+   "free": null,
+   "consequence": null,
+   "knockdown": "sweep",
+   "pass": true,
+   "on_frame": null,
+   "test": "def rogue: nj vs bait",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "magneto",
+   "assist": "psylocke",
+   "defender": "rogue",
+   "a": "late",
+   "d": "nj",
+   "tr": false,
+   "explorer": {
+    "side": "N",
+    "short": "escapes",
+    "title": "The cr.LK passes under the jump",
+    "ev": {
+     "k": "esc"
+    }
+   },
+   "events": [
+    [
+     4,
+     "def_airborne"
+    ]
+   ],
+   "damage": {
+    "rogue": 0,
+    "magneto": 0,
+    "psylocke": 0
+   },
+   "adv": null,
+   "free": null,
+   "consequence": null,
+   "knockdown": "sweep",
+   "pass": true,
+   "on_frame": null,
+   "test": "def rogue: nj vs late",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "magneto",
+   "assist": "psylocke",
+   "defender": "rogue",
+   "a": "meaty",
+   "d": "nj",
+   "tr": false,
+   "explorer": {
+    "side": "N",
+    "short": "escapes",
+    "title": "The cr.LK passes under the jump",
+    "ev": {
+     "k": "esc"
+    }
+   },
+   "events": [
+    [
+     4,
+     "def_airborne"
+    ]
+   ],
+   "damage": {
+    "rogue": 0,
+    "magneto": 0,
+    "psylocke": 0
+   },
+   "adv": null,
+   "free": null,
+   "consequence": null,
+   "knockdown": "sweep",
+   "pass": true,
+   "on_frame": null,
+   "test": "def rogue: nj vs meaty",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "magneto",
+   "assist": "psylocke",
+   "defender": "rogue",
+   "a": "shk",
+   "d": "nj",
+   "tr": false,
+   "explorer": {
+    "side": "M",
+    "short": "hit",
+    "title": "The s.HK catches the jump start",
+    "ev": {
+     "k": "hitR",
+     "at": 1,
+     "how": "hi",
+     "by": "att"
+    }
+   },
+   "events": [
+    [
+     1,
+     "def_dmg"
+    ],
+    [
+     1,
+     "def_hit"
+    ],
+    [
+     1,
+     "def_stun"
+    ],
+    [
+     54,
+     "def_airborne"
+    ]
+   ],
+   "damage": {
+    "rogue": 11,
+    "magneto": 0,
+    "psylocke": 0
+   },
+   "adv": 16,
+   "free": {
+    "last_contact": 13,
+    "defender": 67,
+    "attacker": 51,
+    "rogue": 67,
+    "magneto": 51
+   },
+   "consequence": null,
+   "knockdown": "sweep",
+   "pass": true,
+   "on_frame": true,
+   "test": "def rogue: nj vs shk",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "magneto",
+   "assist": "psylocke",
+   "defender": "rogue",
+   "a": "slp",
+   "d": "nj",
+   "tr": false,
+   "explorer": {
+    "side": "M",
+    "short": "hit",
+    "title": "The s.LP catches the jump start",
+    "ev": {
+     "k": "hitR",
+     "at": 1,
+     "how": "hi",
+     "by": "att"
+    }
+   },
+   "events": [
+    [
+     1,
+     "def_dmg"
+    ],
+    [
+     1,
+     "def_hit"
+    ],
+    [
+     1,
+     "def_stun"
+    ],
+    [
+     26,
+     "def_airborne"
+    ]
+   ],
+   "damage": {
+    "rogue": 3,
+    "magneto": 0,
+    "psylocke": 0
+   },
+   "adv": 5,
+   "free": {
+    "last_contact": 1,
+    "defender": 26,
+    "attacker": 21,
+    "rogue": 26,
+    "magneto": 21
+   },
+   "consequence": null,
+   "knockdown": "sweep",
+   "pass": true,
+   "on_frame": true,
+   "test": "def rogue: nj vs slp",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "magneto",
+   "assist": "psylocke",
+   "defender": "rogue",
+   "a": "thr1",
+   "d": "nj",
+   "tr": false,
+   "explorer": {
+    "side": "M",
+    "short": "hit",
+    "title": "s.HP catches the jump",
+    "ev": {
+     "k": "hitR",
+     "at": 6,
+     "how": "air",
+     "by": "att"
+    }
+   },
+   "events": [
+    [
+     4,
+     "def_airborne"
+    ],
+    [
+     6,
+     "def_dmg"
+    ],
+    [
+     6,
+     "def_hit"
+    ],
+    [
+     6,
+     "def_stun"
+    ]
+   ],
+   "damage": {
+    "rogue": 12,
+    "magneto": 0,
+    "psylocke": 0
+   },
+   "adv": 10,
+   "free": {
+    "last_contact": 6,
+    "defender": 54,
+    "attacker": 44,
+    "rogue": 54,
+    "magneto": 44
+   },
+   "consequence": null,
+   "knockdown": "sweep",
+   "pass": true,
+   "on_frame": true,
+   "test": "def rogue: nj vs thr1",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "magneto",
+   "assist": "psylocke",
+   "defender": "rogue",
+   "a": "thr4",
+   "d": "nj",
+   "tr": false,
+   "explorer": {
+    "side": "N",
+    "short": "escapes",
+    "title": "Jumps clear of the throw and the s.HP",
+    "ev": {
+     "k": "esc"
+    }
+   },
+   "events": [
+    [
+     4,
+     "def_airborne"
+    ]
+   ],
+   "damage": {
+    "rogue": 0,
+    "magneto": 0,
+    "psylocke": 0
+   },
+   "adv": null,
+   "free": null,
+   "consequence": null,
+   "knockdown": "sweep",
+   "pass": true,
+   "on_frame": null,
+   "test": "def rogue: nj vs thr4",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "magneto",
+   "assist": "psylocke",
+   "defender": "rogue",
+   "a": "tjf",
+   "d": "nj",
+   "tr": false,
+   "explorer": {
+    "side": "M",
+    "short": "hit",
+    "title": "The air attack hits the jump start",
+    "ev": {
+     "k": "hitR",
+     "at": 1,
+     "how": "hi",
+     "by": "att"
+    }
+   },
+   "events": [
+    [
+     1,
+     "def_dmg"
+    ],
+    [
+     1,
+     "def_hit"
+    ],
+    [
+     1,
+     "def_stun"
+    ],
+    [
+     26,
+     "def_airborne"
+    ]
+   ],
+   "damage": {
+    "rogue": 3,
+    "magneto": 0,
+    "psylocke": 0
+   },
+   "adv": 14,
+   "free": {
+    "last_contact": 1,
+    "defender": 26,
+    "attacker": 12,
+    "rogue": 26,
+    "magneto": 12
+   },
+   "consequence": null,
+   "knockdown": "sweep",
+   "pass": true,
+   "on_frame": true,
+   "test": "def rogue: nj vs tjf",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "magneto",
+   "assist": "psylocke",
+   "defender": "rogue",
+   "a": "bait",
+   "d": "pb",
+   "tr": false,
+   "explorer": {
+    "side": "N",
+    "short": "block",
+    "title": "Magneto blocks the cr.HP, pushed out of reach",
+    "ev": {
+     "k": "none",
+     "why": "Magneto is ahead, but the push leaves him about 285 units away: nothing of his reaches (measured with Magneto against Ryu)."
+    }
+   },
+   "events": [
+    [
+     3,
+     "def_attacks"
+    ],
+    [
+     11,
+     "att_block"
+    ]
+   ],
+   "damage": {
+    "rogue": 0,
+    "magneto": 0,
+    "psylocke": 0
+   },
+   "adv": 24,
+   "free": {
+    "last_contact": 11,
+    "defender": 63,
+    "attacker": 39,
+    "rogue": 63,
+    "magneto": 39
+   },
+   "consequence": null,
+   "knockdown": "sweep",
+   "pass": true,
+   "on_frame": null,
+   "test": "def rogue: pb vs bait",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "magneto",
+   "assist": "psylocke",
+   "defender": "rogue",
+   "a": "late",
+   "d": "pb",
+   "tr": false,
+   "explorer": {
+    "side": "M",
+    "short": "hit",
+    "title": "The cr.LK hits the cr.HP's start-up",
+    "ev": {
+     "k": "hitR",
+     "at": 6,
+     "how": "cr",
+     "by": "att",
+     "why": "measured: rogue is free 1 frames first after the last contact (frame 6: rogue free on 28, magneto on 29)"
+    }
+   },
+   "events": [
+    [
+     3,
+     "def_attacks"
+    ],
+    [
+     6,
+     "def_dmg"
+    ],
+    [
+     6,
+     "def_hit"
+    ],
+    [
+     6,
+     "def_stun"
+    ]
+   ],
+   "events_after": [
+    [
+     37,
+     "att_block"
+    ]
+   ],
+   "damage": {
+    "rogue": 3,
+    "magneto": 0,
+    "psylocke": 0
+   },
+   "adv": -1,
+   "free": {
+    "last_contact": 6,
+    "defender": 28,
+    "attacker": 29,
+    "rogue": 28,
+    "magneto": 29
+   },
+   "consequence": null,
+   "knockdown": "sweep",
+   "pass": true,
+   "on_frame": true,
+   "test": "def rogue: pb vs late",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "magneto",
+   "assist": "psylocke",
+   "defender": "rogue",
+   "a": "meaty",
+   "d": "pb",
+   "tr": false,
+   "explorer": {
+    "side": "N",
+    "short": "push",
+    "title": "Blocks, then push-blocks Magneto away",
+    "ev": {
+     "k": "blk",
+     "at": 1,
+     "from": 1,
+     "crouch": true,
+     "by": "att",
+     "pb": true,
+     "why": "Magneto is ahead, but nothing he has reaches Rogue in time (measured with Magneto against Ryu)."
+    }
+   },
+   "events": [
+    [
+     1,
+     "def_block"
+    ]
+   ],
+   "damage": {
+    "rogue": 0,
+    "magneto": 0,
+    "psylocke": 0
+   },
+   "adv": 16,
+   "free": {
+    "last_contact": 1,
+    "defender": 40,
+    "attacker": 24,
+    "rogue": 40,
+    "magneto": 24
+   },
+   "consequence": null,
+   "knockdown": "sweep",
+   "pass": true,
+   "on_frame": true,
+   "test": "def rogue: pb vs meaty",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "magneto",
+   "assist": "psylocke",
+   "defender": "rogue",
+   "a": "shk",
+   "d": "pb",
+   "tr": false,
+   "explorer": {
+    "side": "N",
+    "short": "push",
+    "title": "Blocks, then push-blocks Magneto away",
+    "ev": {
+     "k": "blk",
+     "at": 1,
+     "from": 1,
+     "crouch": true,
+     "by": "att",
+     "pb": true,
+     "why": "Rogue is ahead, but Magneto is about 217–255 units away: nothing of Rogue's reaches him before he is free, and a walk-up throw comes long after (measured with Magneto against Ryu)."
+    }
+   },
+   "events": [
+    [
+     1,
+     "def_block"
+    ]
+   ],
+   "damage": {
+    "rogue": 0,
+    "magneto": 0,
+    "psylocke": 0
+   },
+   "adv": -1,
+   "free": {
+    "last_contact": 1,
+    "defender": 40,
+    "attacker": 41,
+    "rogue": 40,
+    "magneto": 41
+   },
+   "consequence": null,
+   "knockdown": "sweep",
+   "pass": true,
+   "on_frame": true,
+   "test": "def rogue: pb vs shk",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "magneto",
+   "assist": "psylocke",
+   "defender": "rogue",
+   "a": "slp",
+   "d": "pb",
+   "tr": false,
+   "explorer": {
+    "side": "R",
+    "short": "cr.HP",
+    "title": "The s.LP passes over; the cr.HP hits",
+    "ev": {
+     "k": "hitM",
+     "at": 11,
+     "by": "chp"
+    }
+   },
+   "events": [
+    [
+     3,
+     "def_attacks"
+    ],
+    [
+     11,
+     "att_hit"
+    ]
+   ],
+   "damage": {
+    "rogue": 0,
+    "magneto": 14,
+    "psylocke": 0
+   },
+   "adv": -4,
+   "free": {
+    "last_contact": 11,
+    "defender": 63,
+    "attacker": 67,
+    "rogue": 63,
+    "magneto": 67
+   },
+   "consequence": null,
+   "knockdown": "sweep",
+   "pass": true,
+   "on_frame": true,
+   "test": "def rogue: pb vs slp",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "magneto",
+   "assist": "psylocke",
+   "defender": "rogue",
+   "a": "thr1",
+   "d": "pb",
+   "tr": false,
+   "explorer": {
+    "side": "M",
+    "short": "hit",
+    "title": "The s.HP hits the cr.HP's start-up",
+    "ev": {
+     "k": "hitR",
+     "at": 6,
+     "how": "cr",
+     "by": "att"
+    }
+   },
+   "events": [
+    [
+     3,
+     "def_attacks"
+    ],
+    [
+     6,
+     "def_dmg"
+    ],
+    [
+     6,
+     "def_hit"
+    ],
+    [
+     6,
+     "def_stun"
+    ],
+    [
+     47,
+     "def_airborne"
+    ]
+   ],
+   "damage": {
+    "rogue": 12,
+    "magneto": 0,
+    "psylocke": 0
+   },
+   "adv": 8,
+   "free": {
+    "last_contact": 6,
+    "defender": 52,
+    "attacker": 44,
+    "rogue": 52,
+    "magneto": 44
+   },
+   "consequence": null,
+   "knockdown": "sweep",
+   "pass": true,
+   "on_frame": true,
+   "test": "def rogue: pb vs thr1",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "magneto",
+   "assist": "psylocke",
+   "defender": "rogue",
+   "a": "thr4",
+   "d": "pb",
+   "tr": false,
+   "explorer": {
+    "side": "N",
+    "short": "tech",
+    "title": "Thrown, but the mash breaks it",
+    "ev": {
+     "k": "tech",
+     "at": 27,
+     "grab": 4,
+     "why": "measured: magneto is free 11 frames first after the last contact (frame 4: rogue free on 38, magneto on 27)"
+    }
+   },
+   "events": [
+    [
+     3,
+     "def_attacks"
+    ],
+    [
+     4,
+     "def_thrown"
+    ],
+    [
+     27,
+     "def_airborne"
+    ],
+    [
+     27,
+     "tech"
+    ]
+   ],
+   "damage": {
+    "rogue": 0,
+    "magneto": 0,
+    "psylocke": 0
+   },
+   "adv": 11,
+   "free": {
+    "last_contact": 4,
+    "defender": 38,
+    "attacker": 27,
+    "rogue": 38,
+    "magneto": 27
+   },
+   "consequence": null,
+   "knockdown": "sweep",
+   "pass": true,
+   "on_frame": true,
+   "test": "def rogue: pb vs thr4",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "magneto",
+   "assist": "psylocke",
+   "defender": "rogue",
+   "a": "tjf",
+   "d": "pb",
+   "tr": false,
+   "explorer": {
+    "side": "M",
+    "short": "hit",
+    "title": "The overhead hits the crouch",
+    "ev": {
+     "k": "hitR",
+     "at": 1,
+     "how": "cr",
+     "by": "att"
+    }
+   },
+   "events": [
+    [
+     1,
+     "def_dmg"
+    ],
+    [
+     1,
+     "def_hit"
+    ],
+    [
+     1,
+     "def_stun"
+    ]
+   ],
+   "events_after": [
+    [
+     25,
+     "def_attacks"
+    ]
+   ],
+   "damage": {
+    "rogue": 3,
+    "magneto": 0,
+    "psylocke": 0
+   },
+   "adv": 11,
+   "free": {
+    "last_contact": 1,
+    "defender": 23,
+    "attacker": 12,
+    "rogue": 23,
+    "magneto": 12
+   },
+   "consequence": null,
+   "knockdown": "sweep",
+   "pass": true,
+   "on_frame": true,
+   "test": "def rogue: pb vs tjf",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "magneto",
+   "assist": "psylocke",
+   "defender": "rogue",
+   "a": "bait",
+   "d": "sg",
+   "tr": false,
+   "explorer": {
+    "side": "N",
+    "short": "—",
+    "title": "Nothing happens",
+    "ev": {
+     "k": "none"
+    }
+   },
+   "events": [],
+   "damage": {
+    "rogue": 0,
+    "magneto": 0,
+    "psylocke": 0
+   },
+   "adv": null,
+   "free": null,
+   "consequence": null,
+   "knockdown": "sweep",
+   "pass": true,
+   "on_frame": null,
+   "test": "def rogue: sg vs bait",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "magneto",
+   "assist": "psylocke",
+   "defender": "rogue",
+   "a": "late",
+   "d": "sg",
+   "tr": false,
+   "explorer": {
+    "side": "M",
+    "short": "hit",
+    "title": "The low hits a standing guard",
+    "ev": {
+     "k": "hitR",
+     "at": 6,
+     "how": "lo",
+     "by": "att",
+     "why": "measured: rogue is free 1 frames first after the last contact (frame 6: rogue free on 28, magneto on 29)"
+    }
+   },
+   "events": [
+    [
+     6,
+     "def_dmg"
+    ],
+    [
+     6,
+     "def_hit"
+    ],
+    [
+     6,
+     "def_stun"
+    ]
+   ],
+   "damage": {
+    "rogue": 3,
+    "magneto": 0,
+    "psylocke": 0
+   },
+   "adv": -1,
+   "free": {
+    "last_contact": 6,
+    "defender": 28,
+    "attacker": 29,
+    "rogue": 28,
+    "magneto": 29
+   },
+   "consequence": null,
+   "knockdown": "sweep",
+   "pass": true,
+   "on_frame": true,
+   "test": "def rogue: sg vs late",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "magneto",
+   "assist": "psylocke",
+   "defender": "rogue",
+   "a": "meaty",
+   "d": "sg",
+   "tr": false,
+   "explorer": {
+    "side": "M",
+    "short": "hit",
+    "title": "The low hits a standing guard",
+    "ev": {
+     "k": "hitR",
+     "at": 1,
+     "how": "lo",
+     "by": "att",
+     "why": "measured: rogue is free 1 frames first after the last contact (frame 1: rogue free on 23, magneto on 24)"
+    }
+   },
+   "events": [
+    [
+     1,
+     "def_dmg"
+    ],
+    [
+     1,
+     "def_hit"
+    ],
+    [
+     1,
+     "def_stun"
+    ]
+   ],
+   "damage": {
+    "rogue": 3,
+    "magneto": 0,
+    "psylocke": 0
+   },
+   "adv": -1,
+   "free": {
+    "last_contact": 1,
+    "defender": 23,
+    "attacker": 24,
+    "rogue": 23,
+    "magneto": 24
+   },
+   "consequence": null,
+   "knockdown": "sweep",
+   "pass": true,
+   "on_frame": true,
+   "test": "def rogue: sg vs meaty",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "magneto",
+   "assist": "psylocke",
+   "defender": "rogue",
+   "a": "shk",
+   "d": "sg",
+   "tr": false,
+   "explorer": {
+    "side": "N",
+    "short": "block",
+    "title": "Blocked standing: Magneto -9, out of reach",
+    "ev": {
+     "k": "blk",
+     "at": 1,
+     "from": 1,
+     "crouch": false,
+     "by": "att",
+     "why": "Rogue is ahead, but Magneto is about 217–255 units away: nothing of Rogue's reaches him before he is free, and a walk-up throw comes long after (measured with Magneto against Ryu)."
+    }
+   },
+   "events": [
+    [
+     1,
+     "def_block"
+    ]
+   ],
+   "damage": {
+    "rogue": 0,
+    "magneto": 0,
+    "psylocke": 0
+   },
+   "adv": -10,
+   "free": {
+    "last_contact": 1,
+    "defender": 41,
+    "attacker": 51,
+    "rogue": 41,
+    "magneto": 51
+   },
+   "consequence": null,
+   "knockdown": "sweep",
+   "pass": true,
+   "on_frame": true,
+   "test": "def rogue: sg vs shk",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "magneto",
+   "assist": "psylocke",
+   "defender": "rogue",
+   "a": "slp",
+   "d": "sg",
+   "tr": false,
+   "explorer": {
+    "side": "M",
+    "short": "blocked, then low",
+    "title": "Blocked standing: +2, then low",
+    "ev": {
+     "k": "blk",
+     "at": 1,
+     "from": 1,
+     "crouch": false,
+     "by": "att",
+     "then": 21,
+     "why": "measured: magneto is free 1 frames first (frame 21) and punishes: cr.LK hits on frame 24 for 9"
+    }
+   },
+   "events": [
+    [
+     1,
+     "def_block"
+    ],
+    [
+     24,
+     "def_dmg"
+    ],
+    [
+     24,
+     "def_hit"
+    ],
+    [
+     24,
+     "def_stun"
+    ]
+   ],
+   "damage": {
+    "rogue": 9,
+    "magneto": 0,
+    "psylocke": 0
+   },
+   "adv": -2,
+   "free": {
+    "last_contact": 37,
+    "defender": 66,
+    "attacker": 68,
+    "rogue": 66,
+    "magneto": 68
+   },
+   "adv_first": 1,
+   "free_first": {
+    "last_contact": 1,
+    "defender": 22,
+    "attacker": 21,
+    "rogue": 22,
+    "magneto": 21
+   },
+   "adv_first_after": "the first exchange",
+   "adv_after": "the follow-up",
+   "consequence": {
+    "gainer": "magneto",
+    "from": 17,
+    "hit": 24,
+    "damage": 9,
+    "move": "cr.LK",
+    "probe": true,
+    "why_not": null,
+    "tried": [
+     "cr.LK",
+     "cr.LK (walked in)",
+     "s.LP",
+     "s.LP (walked in)",
+     "cr.LP",
+     "cr.LP (walked in)",
+     "s.HP",
+     "s.HP (walked in)",
+     "s.HK",
+     "s.HK (walked in)",
+     "cr.HP",
+     "cr.HP (walked in)"
+    ],
+    "by": null
+   },
+   "knockdown": "sweep",
+   "pass": true,
+   "on_frame": true,
+   "test": "def rogue: sg vs slp",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "magneto",
+   "assist": "psylocke",
+   "defender": "rogue",
+   "a": "thr1",
+   "d": "sg",
+   "tr": false,
+   "explorer": {
+    "side": "N",
+    "short": "block",
+    "title": "No throw yet: s.HP is blocked",
+    "ev": {
+     "k": "blk",
+     "at": 6,
+     "from": 2,
+     "crouch": false,
+     "by": "att",
+     "why": "Rogue is ahead, but Magneto is about 217–255 units away: nothing of Rogue's reaches him before he is free, and a walk-up throw comes long after (measured with Magneto against Ryu)."
+    }
+   },
+   "events": [
+    [
+     6,
+     "def_block"
+    ]
+   ],
+   "damage": {
+    "rogue": 0,
+    "magneto": 0,
+    "psylocke": 0
+   },
+   "adv": -10,
+   "free": {
+    "last_contact": 6,
+    "defender": 34,
+    "attacker": 44,
+    "rogue": 34,
+    "magneto": 44
+   },
+   "consequence": null,
+   "knockdown": "sweep",
+   "pass": true,
+   "on_frame": true,
+   "test": "def rogue: sg vs thr1",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "magneto",
+   "assist": "psylocke",
+   "defender": "rogue",
+   "a": "thr4",
+   "d": "sg",
+   "tr": false,
+   "explorer": {
+    "side": "M",
+    "short": "thrown",
+    "title": "Thrown on frame 4",
+    "ev": {
+     "k": "thrR",
+     "at": 4
+    }
+   },
+   "events": [
+    [
+     4,
+     "def_thrown"
+    ],
+    [
+     56,
+     "def_dmg"
+    ],
+    [
+     56,
+     "def_hit"
+    ],
+    [
+     56,
+     "def_stun"
+    ]
+   ],
+   "damage": {
+    "rogue": 7,
+    "magneto": 0,
+    "psylocke": 0
+   },
+   "adv": null,
+   "free": {
+    "last_contact": 56,
+    "defender": null,
+    "attacker": 78,
+    "rogue": null,
+    "magneto": 78
+   },
+   "consequence": null,
+   "knockdown": "sweep",
+   "pass": true,
+   "on_frame": true,
+   "test": "def rogue: sg vs thr4",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "magneto",
+   "assist": "psylocke",
+   "defender": "rogue",
+   "a": "tjf",
+   "d": "sg",
+   "tr": false,
+   "explorer": {
+    "side": "M",
+    "short": "blocked, then low",
+    "title": "Blocked high; Magneto lands first and goes low",
+    "ev": {
+     "k": "blk",
+     "at": 1,
+     "from": 1,
+     "crouch": false,
+     "by": "att",
+     "then": 15,
+     "why": "measured: magneto is free 10 frames first (frame 12) and punishes: cr.LK (walked in) hits on frame 29 for 9"
+    }
+   },
+   "events": [
+    [
+     1,
+     "def_block"
+    ],
+    [
+     29,
+     "def_dmg"
+    ],
+    [
+     29,
+     "def_hit"
+    ],
+    [
+     29,
+     "def_stun"
+    ]
+   ],
+   "damage": {
+    "rogue": 9,
+    "magneto": 0,
+    "psylocke": 0
+   },
+   "adv": -2,
+   "free": {
+    "last_contact": 42,
+    "defender": 71,
+    "attacker": 73,
+    "rogue": 71,
+    "magneto": 73
+   },
+   "adv_first": 10,
+   "free_first": {
+    "last_contact": 1,
+    "defender": 22,
+    "attacker": 12,
+    "rogue": 22,
+    "magneto": 12
+   },
+   "adv_first_after": "the first exchange",
+   "adv_after": "the follow-up",
+   "consequence": {
+    "gainer": "magneto",
+    "from": 11,
+    "hit": 29,
+    "damage": 9,
+    "move": "cr.LK (walked in)",
+    "probe": true,
+    "why_not": null,
+    "tried": [
+     "cr.LK",
+     "cr.LK (walked in)",
+     "s.LP",
+     "s.LP (walked in)",
+     "cr.LP",
+     "cr.LP (walked in)",
+     "s.HP",
+     "s.HP (walked in)",
+     "s.HK",
+     "s.HK (walked in)",
+     "cr.HP",
+     "cr.HP (walked in)"
+    ],
+    "by": null
+   },
+   "knockdown": "sweep",
+   "pass": true,
+   "on_frame": true,
+   "test": "def rogue: sg vs tjf",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "magneto",
+   "assist": "psylocke",
+   "defender": "rogue",
+   "a": "bait",
+   "d": "srk",
+   "tr": false,
+   "explorer": {
+    "side": "N",
+    "short": "—",
+    "title": "Nothing happens",
+    "ev": {
+     "k": "none"
+    }
+   },
+   "events": [],
+   "damage": {
+    "rogue": 0,
+    "magneto": 0,
+    "psylocke": 0
+   },
+   "adv": null,
+   "free": null,
+   "consequence": null,
+   "knockdown": "sweep",
+   "pass": true,
+   "on_frame": null,
+   "test": "def rogue: srk vs bait",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "magneto",
+   "assist": "psylocke",
+   "defender": "rogue",
+   "a": "late",
+   "d": "srk",
+   "tr": false,
+   "explorer": {
+    "side": "M",
+    "short": "hit",
+    "title": "No reversal: the low hits",
+    "ev": {
+     "k": "hitR",
+     "at": 6,
+     "how": "cr",
+     "by": "att",
+     "why": "measured: rogue is free 1 frames first after the last contact (frame 6: rogue free on 28, magneto on 29)"
+    }
+   },
+   "events": [
+    [
+     6,
+     "def_dmg"
+    ],
+    [
+     6,
+     "def_hit"
+    ],
+    [
+     6,
+     "def_stun"
+    ]
+   ],
+   "damage": {
+    "rogue": 3,
+    "magneto": 0,
+    "psylocke": 0
+   },
+   "adv": -1,
+   "free": {
+    "last_contact": 6,
+    "defender": 28,
+    "attacker": 29,
+    "rogue": 28,
+    "magneto": 29
+   },
+   "consequence": null,
+   "knockdown": "sweep",
+   "pass": true,
+   "on_frame": true,
+   "test": "def rogue: srk vs late",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "magneto",
+   "assist": "psylocke",
+   "defender": "rogue",
+   "a": "meaty",
+   "d": "srk",
+   "tr": false,
+   "explorer": {
+    "side": "M",
+    "short": "hit",
+    "title": "No reversal: the low hits",
+    "ev": {
+     "k": "hitR",
+     "at": 1,
+     "how": "cr",
+     "by": "att",
+     "why": "measured: rogue is free 1 frames first after the last contact (frame 1: rogue free on 23, magneto on 24)"
+    }
+   },
+   "events": [
+    [
+     1,
+     "def_dmg"
+    ],
+    [
+     1,
+     "def_hit"
+    ],
+    [
+     1,
+     "def_stun"
+    ]
+   ],
+   "damage": {
+    "rogue": 3,
+    "magneto": 0,
+    "psylocke": 0
+   },
+   "adv": -1,
+   "free": {
+    "last_contact": 1,
+    "defender": 23,
+    "attacker": 24,
+    "rogue": 23,
+    "magneto": 24
+   },
+   "consequence": null,
+   "knockdown": "sweep",
+   "pass": true,
+   "on_frame": true,
+   "test": "def rogue: srk vs meaty",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "magneto",
+   "assist": "psylocke",
+   "defender": "rogue",
+   "a": "shk",
+   "d": "srk",
+   "tr": false,
+   "explorer": {
+    "side": "M",
+    "short": "hit",
+    "title": "No reversal: the s.HK hits",
+    "ev": {
+     "k": "hitR",
+     "at": 1,
+     "how": "cr",
+     "by": "att"
+    }
+   },
+   "events": [
+    [
+     1,
+     "def_dmg"
+    ],
+    [
+     1,
+     "def_hit"
+    ],
+    [
+     1,
+     "def_stun"
+    ],
+    [
+     54,
+     "def_airborne"
+    ]
+   ],
+   "damage": {
+    "rogue": 11,
+    "magneto": 0,
+    "psylocke": 0
+   },
+   "adv": 16,
+   "free": {
+    "last_contact": 13,
+    "defender": 67,
+    "attacker": 51,
+    "rogue": 67,
+    "magneto": 51
+   },
+   "consequence": null,
+   "knockdown": "sweep",
+   "pass": true,
+   "on_frame": true,
+   "test": "def rogue: srk vs shk",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "magneto",
+   "assist": "psylocke",
+   "defender": "rogue",
+   "a": "slp",
+   "d": "srk",
+   "tr": false,
+   "explorer": {
+    "side": "N",
+    "short": "whiffs",
+    "title": "No reversal, but the s.LP passes over",
+    "ev": {
+     "k": "none"
+    }
+   },
+   "events": [],
+   "damage": {
+    "rogue": 0,
+    "magneto": 0,
+    "psylocke": 0
+   },
+   "adv": null,
+   "free": null,
+   "consequence": null,
+   "knockdown": "sweep",
+   "pass": true,
+   "on_frame": null,
+   "test": "def rogue: srk vs slp",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "magneto",
+   "assist": "psylocke",
+   "defender": "rogue",
+   "a": "thr1",
+   "d": "srk",
+   "tr": false,
+   "explorer": {
+    "side": "M",
+    "short": "hit",
+    "title": "No reversal: the s.HP hits",
+    "ev": {
+     "k": "hitR",
+     "at": 6,
+     "how": "cr",
+     "by": "att"
+    }
+   },
+   "events": [
+    [
+     6,
+     "def_dmg"
+    ],
+    [
+     6,
+     "def_hit"
+    ],
+    [
+     6,
+     "def_stun"
+    ],
+    [
+     47,
+     "def_airborne"
+    ]
+   ],
+   "damage": {
+    "rogue": 12,
+    "magneto": 0,
+    "psylocke": 0
+   },
+   "adv": 8,
+   "free": {
+    "last_contact": 6,
+    "defender": 52,
+    "attacker": 44,
+    "rogue": 52,
+    "magneto": 44
+   },
+   "consequence": null,
+   "knockdown": "sweep",
+   "pass": true,
+   "on_frame": true,
+   "test": "def rogue: srk vs thr1",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "magneto",
+   "assist": "psylocke",
+   "defender": "rogue",
+   "a": "thr4",
+   "d": "srk",
+   "tr": false,
+   "explorer": {
+    "side": "M",
+    "short": "thrown",
+    "title": "No reversal: thrown on frame 4",
+    "ev": {
+     "k": "thrR",
+     "at": 4
+    }
+   },
+   "events": [
+    [
+     4,
+     "def_thrown"
+    ],
+    [
+     56,
+     "def_dmg"
+    ],
+    [
+     56,
+     "def_hit"
+    ],
+    [
+     56,
+     "def_stun"
+    ]
+   ],
+   "damage": {
+    "rogue": 7,
+    "magneto": 0,
+    "psylocke": 0
+   },
+   "adv": null,
+   "free": {
+    "last_contact": 56,
+    "defender": null,
+    "attacker": 78,
+    "rogue": null,
+    "magneto": 78
+   },
+   "consequence": null,
+   "knockdown": "sweep",
+   "pass": true,
+   "on_frame": true,
+   "test": "def rogue: srk vs thr4",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "magneto",
+   "assist": "psylocke",
+   "defender": "rogue",
+   "a": "tjf",
+   "d": "srk",
+   "tr": false,
+   "explorer": {
+    "side": "M",
+    "short": "hit",
+    "title": "No reversal: the jump-in hits",
+    "ev": {
+     "k": "hitR",
+     "at": 1,
+     "how": "cr",
+     "by": "att"
+    }
+   },
+   "events": [
+    [
+     1,
+     "def_dmg"
+    ],
+    [
+     1,
+     "def_hit"
+    ],
+    [
+     1,
+     "def_stun"
+    ]
+   ],
+   "damage": {
+    "rogue": 3,
+    "magneto": 0,
+    "psylocke": 0
+   },
+   "adv": 11,
+   "free": {
+    "last_contact": 1,
+    "defender": 23,
+    "attacker": 12,
+    "rogue": 23,
+    "magneto": 12
+   },
+   "consequence": null,
+   "knockdown": "sweep",
+   "pass": true,
+   "on_frame": true,
+   "test": "def rogue: srk vs tjf",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "magneto",
+   "assist": "psylocke",
+   "defender": "rogue",
+   "a": "bait",
+   "d": "tech",
+   "tr": false,
+   "explorer": {
+    "side": "N",
+    "short": "no follow-up",
+    "title": "s.HP blocked: Rogue -21; the s.LP reaches his recovery",
+    "ev": {
+     "k": "punish",
+     "at": 50,
+     "blocked": 17,
+     "why": "measured: magneto is free 11 frames first (frame 45), but can't use it: tried cr.LK, cr.LK (walked in), s.LP, s.LP (walked in), cr.LP, cr.LP (walked in), s.HP, s.HP (walked in), s.HK, s.HK (walked in), cr.HP, cr.HP (walked in) from frame 21, due by frame 53: cr.LP: missed"
+    }
+   },
+   "matrix": {
+    "side": "M",
+    "ev": {
+     "k": "punish",
+     "at": 50,
+     "blocked": 17
+    }
+   },
+   "events": [
+    [
+     5,
+     "def_attacks"
+    ],
+    [
+     17,
+     "att_block"
+    ]
+   ],
+   "damage": {
+    "rogue": 0,
+    "magneto": 0,
+    "psylocke": 0
+   },
+   "adv": 11,
+   "free": {
+    "last_contact": 17,
+    "defender": 56,
+    "attacker": 45,
+    "rogue": 56,
+    "magneto": 45
+   },
+   "adv_first": 11,
+   "free_first": {
+    "last_contact": 17,
+    "defender": 56,
+    "attacker": 45,
+    "rogue": 56,
+    "magneto": 45
+   },
+   "adv_first_after": "the first exchange",
+   "adv_after": "the follow-up",
+   "consequence": {
+    "gainer": "magneto",
+    "from": 21,
+    "hit": null,
+    "damage": 0,
+    "move": "cr.LP",
+    "probe": true,
+    "why_not": "cr.LP: missed",
+    "tried": [
+     "cr.LK",
+     "cr.LK (walked in)",
+     "s.LP",
+     "s.LP (walked in)",
+     "cr.LP",
+     "cr.LP (walked in)",
+     "s.HP",
+     "s.HP (walked in)",
+     "s.HK",
+     "s.HK (walked in)",
+     "cr.HP",
+     "cr.HP (walked in)"
+    ],
+    "by": 53
+   },
+   "knockdown": "sweep",
+   "pass": true,
+   "on_frame": null,
+   "test": "def rogue: tech vs bait",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "magneto",
+   "assist": "psylocke",
+   "defender": "rogue",
+   "a": "late",
+   "d": "tech",
+   "tr": false,
+   "explorer": {
+    "side": "R",
+    "short": "throws",
+    "title": "Magneto stands inside Rogue's throw reach: thrown on frame 5",
+    "ev": {
+     "k": "thrM",
+     "at": 5
+    }
+   },
+   "events": [
+    [
+     5,
+     "att_thrown"
+    ],
+    [
+     91,
+     "att_hit"
+    ],
+    [
+     117,
+     "def_airborne"
+    ]
+   ],
+   "damage": {
+    "rogue": 0,
+    "magneto": 19,
+    "psylocke": 0
+   },
+   "adv": null,
+   "free": {
+    "last_contact": 91,
+    "defender": 117,
+    "attacker": null,
+    "rogue": 117,
+    "magneto": null
+   },
+   "consequence": null,
+   "knockdown": "sweep",
+   "pass": true,
+   "on_frame": true,
+   "test": "def rogue: tech vs late",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "magneto",
+   "assist": "psylocke",
+   "defender": "rogue",
+   "a": "meaty",
+   "d": "tech",
+   "tr": false,
+   "explorer": {
+    "side": "M",
+    "short": "hit",
+    "title": "Holding → is no guard",
+    "ev": {
+     "k": "hitR",
+     "at": 1,
+     "how": "lo",
+     "by": "att",
+     "why": "measured: rogue is free 1 frames first after the last contact (frame 1: rogue free on 23, magneto on 24)"
+    }
+   },
+   "events": [
+    [
+     1,
+     "def_dmg"
+    ],
+    [
+     1,
+     "def_hit"
+    ],
+    [
+     1,
+     "def_stun"
+    ]
+   ],
+   "events_after": [
+    [
+     25,
+     "def_attacks"
+    ],
+    [
+     37,
+     "att_block"
+    ]
+   ],
+   "damage": {
+    "rogue": 3,
+    "magneto": 0,
+    "psylocke": 0
+   },
+   "adv": -1,
+   "free": {
+    "last_contact": 1,
+    "defender": 23,
+    "attacker": 24,
+    "rogue": 23,
+    "magneto": 24
+   },
+   "consequence": null,
+   "knockdown": "sweep",
+   "pass": true,
+   "on_frame": true,
+   "test": "def rogue: tech vs meaty",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "magneto",
+   "assist": "psylocke",
+   "defender": "rogue",
+   "a": "shk",
+   "d": "tech",
+   "tr": false,
+   "explorer": {
+    "side": "M",
+    "short": "hit",
+    "title": "Holding → is no guard",
+    "ev": {
+     "k": "hitR",
+     "at": 1,
+     "how": "hi",
+     "by": "att"
+    }
+   },
+   "events": [
+    [
+     1,
+     "def_dmg"
+    ],
+    [
+     1,
+     "def_hit"
+    ],
+    [
+     1,
+     "def_stun"
+    ],
+    [
+     54,
+     "def_airborne"
+    ]
+   ],
+   "damage": {
+    "rogue": 11,
+    "magneto": 0,
+    "psylocke": 0
+   },
+   "adv": 16,
+   "free": {
+    "last_contact": 13,
+    "defender": 67,
+    "attacker": 51,
+    "rogue": 67,
+    "magneto": 51
+   },
+   "consequence": null,
+   "knockdown": "sweep",
+   "pass": true,
+   "on_frame": true,
+   "test": "def rogue: tech vs shk",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "magneto",
+   "assist": "psylocke",
+   "defender": "rogue",
+   "a": "slp",
+   "d": "tech",
+   "tr": false,
+   "explorer": {
+    "side": "M",
+    "short": "hit",
+    "title": "Holding → is no guard",
+    "ev": {
+     "k": "hitR",
+     "at": 1,
+     "how": "hi",
+     "by": "att"
+    }
+   },
+   "events": [
+    [
+     1,
+     "def_dmg"
+    ],
+    [
+     1,
+     "def_hit"
+    ],
+    [
+     1,
+     "def_stun"
+    ]
+   ],
+   "events_after": [
+    [
+     25,
+     "def_attacks"
+    ],
+    [
+     37,
+     "att_block"
+    ]
+   ],
+   "damage": {
+    "rogue": 3,
+    "magneto": 0,
+    "psylocke": 0
+   },
+   "adv": 2,
+   "free": {
+    "last_contact": 1,
+    "defender": 23,
+    "attacker": 21,
+    "rogue": 23,
+    "magneto": 21
+   },
+   "consequence": null,
+   "knockdown": "sweep",
+   "pass": true,
+   "on_frame": true,
+   "test": "def rogue: tech vs slp",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "magneto",
+   "assist": "psylocke",
+   "defender": "rogue",
+   "a": "thr1",
+   "d": "tech",
+   "tr": false,
+   "explorer": {
+    "side": "R",
+    "short": "throws",
+    "title": "Rogue's throw beats the s.HP",
+    "ev": {
+     "k": "thrM",
+     "at": 5
+    }
+   },
+   "events": [
+    [
+     5,
+     "att_thrown"
+    ],
+    [
+     91,
+     "att_hit"
+    ],
+    [
+     117,
+     "def_airborne"
+    ]
+   ],
+   "damage": {
+    "rogue": 0,
+    "magneto": 19,
+    "psylocke": 0
+   },
+   "adv": null,
+   "free": {
+    "last_contact": 91,
+    "defender": 117,
+    "attacker": null,
+    "rogue": 117,
+    "magneto": null
+   },
+   "consequence": null,
+   "knockdown": "sweep",
+   "pass": true,
+   "on_frame": true,
+   "test": "def rogue: tech vs thr1",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "magneto",
+   "assist": "psylocke",
+   "defender": "rogue",
+   "a": "thr4",
+   "d": "tech",
+   "tr": false,
+   "explorer": {
+    "side": "N",
+    "short": "tech",
+    "title": "Throw broken: both knocked apart",
+    "ev": {
+     "k": "tech",
+     "at": 27,
+     "grab": 4,
+     "why": "measured: magneto is free 11 frames first after the last contact (frame 4: rogue free on 38, magneto on 27)"
+    }
+   },
+   "events": [
+    [
+     4,
+     "def_thrown"
+    ],
+    [
+     27,
+     "def_airborne"
+    ],
+    [
+     27,
+     "tech"
+    ]
+   ],
+   "damage": {
+    "rogue": 0,
+    "magneto": 0,
+    "psylocke": 0
+   },
+   "adv": 11,
+   "free": {
+    "last_contact": 4,
+    "defender": 38,
+    "attacker": 27,
+    "rogue": 38,
+    "magneto": 27
+   },
+   "consequence": null,
+   "knockdown": "sweep",
+   "pass": true,
+   "on_frame": true,
+   "test": "def rogue: tech vs thr4",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "magneto",
+   "assist": "psylocke",
+   "defender": "rogue",
+   "a": "tjf",
+   "d": "tech",
+   "tr": false,
+   "explorer": {
+    "side": "M",
+    "short": "hit",
+    "title": "Holding → is no guard",
+    "ev": {
+     "k": "hitR",
+     "at": 1,
+     "how": "hi",
+     "by": "att"
+    }
+   },
+   "events": [
+    [
+     1,
+     "def_dmg"
+    ],
+    [
+     1,
+     "def_hit"
+    ],
+    [
+     1,
+     "def_stun"
+    ]
+   ],
+   "events_after": [
+    [
+     25,
+     "def_attacks"
+    ],
+    [
+     37,
+     "att_block"
+    ]
+   ],
+   "damage": {
+    "rogue": 3,
+    "magneto": 0,
+    "psylocke": 0
+   },
+   "adv": 11,
+   "free": {
+    "last_contact": 1,
+    "defender": 23,
+    "attacker": 12,
+    "rogue": 23,
+    "magneto": 12
+   },
+   "consequence": null,
+   "knockdown": "sweep",
+   "pass": true,
+   "on_frame": true,
+   "test": "def rogue: tech vs tjf",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "magneto",
+   "assist": "psylocke",
+   "defender": "rogue",
+   "a": "bait",
+   "d": "ub",
+   "tr": false,
+   "explorer": {
+    "side": "N",
+    "short": "—",
+    "title": "Rogue jumps out; neutral",
+    "ev": {
+     "k": "esc"
+    }
+   },
+   "events": [
+    [
+     4,
+     "def_airborne"
+    ]
+   ],
+   "damage": {
+    "rogue": 0,
+    "magneto": 0,
+    "psylocke": 0
+   },
+   "adv": null,
+   "free": null,
+   "consequence": null,
+   "knockdown": "sweep",
+   "pass": true,
+   "on_frame": null,
+   "test": "def rogue: ub vs bait",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "magneto",
+   "assist": "psylocke",
+   "defender": "rogue",
+   "a": "late",
+   "d": "ub",
+   "tr": false,
+   "explorer": {
+    "side": "N",
+    "short": "escapes",
+    "title": "The cr.LK passes under the jump",
+    "ev": {
+     "k": "esc"
+    }
+   },
+   "events": [
+    [
+     4,
+     "def_airborne"
+    ]
+   ],
+   "damage": {
+    "rogue": 0,
+    "magneto": 0,
+    "psylocke": 0
+   },
+   "adv": null,
+   "free": null,
+   "consequence": null,
+   "knockdown": "sweep",
+   "pass": true,
+   "on_frame": null,
+   "test": "def rogue: ub vs late",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "magneto",
+   "assist": "psylocke",
+   "defender": "rogue",
+   "a": "meaty",
+   "d": "ub",
+   "tr": false,
+   "explorer": {
+    "side": "M",
+    "short": "hit",
+    "title": "Guards standing: the low hits",
+    "ev": {
+     "k": "hitR",
+     "at": 1,
+     "how": "lo",
+     "by": "att"
+    }
+   },
+   "events": [
+    [
+     1,
+     "def_dmg"
+    ],
+    [
+     1,
+     "def_hit"
+    ],
+    [
+     1,
+     "def_stun"
+    ],
+    [
+     26,
+     "def_airborne"
+    ]
+   ],
+   "damage": {
+    "rogue": 3,
+    "magneto": 0,
+    "psylocke": 0
+   },
+   "adv": 2,
+   "free": {
+    "last_contact": 1,
+    "defender": 26,
+    "attacker": 24,
+    "rogue": 26,
+    "magneto": 24
+   },
+   "consequence": null,
+   "knockdown": "sweep",
+   "pass": true,
+   "on_frame": true,
+   "test": "def rogue: ub vs meaty",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "magneto",
+   "assist": "psylocke",
+   "defender": "rogue",
+   "a": "shk",
+   "d": "ub",
+   "tr": false,
+   "explorer": {
+    "side": "N",
+    "short": "block",
+    "title": "Guards standing: blocks the s.HK, Magneto -9, out of reach",
+    "ev": {
+     "k": "blk",
+     "at": 1,
+     "from": -5,
+     "crouch": false,
+     "by": "att",
+     "why": "Rogue is ahead, but Magneto is about 217–255 units away: nothing of Rogue's reaches him before he is free, and a walk-up throw comes long after (measured with Magneto against Ryu)."
+    }
+   },
+   "events": [
+    [
+     1,
+     "def_block"
+    ],
+    [
+     42,
+     "def_airborne"
+    ]
+   ],
+   "damage": {
+    "rogue": 0,
+    "magneto": 0,
+    "psylocke": 0
+   },
+   "adv": -10,
+   "free": {
+    "last_contact": 1,
+    "defender": 41,
+    "attacker": 51,
+    "rogue": 41,
+    "magneto": 51
+   },
+   "consequence": null,
+   "knockdown": "sweep",
+   "pass": true,
+   "on_frame": true,
+   "test": "def rogue: ub vs shk",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "magneto",
+   "assist": "psylocke",
+   "defender": "rogue",
+   "a": "slp",
+   "d": "ub",
+   "tr": false,
+   "explorer": {
+    "side": "N",
+    "short": "blocked",
+    "title": "Guards standing; Magneto goes low before the jump",
+    "ev": {
+     "k": "blk",
+     "at": 1,
+     "from": -1,
+     "crouch": false,
+     "by": "att",
+     "then": 21,
+     "why": "measured: magneto is free 1 frames first (frame 21), but can't use it: tried cr.LK, cr.LK (walked in), s.LP, s.LP (walked in), cr.LP, cr.LP (walked in), s.HP, s.HP (walked in), s.HK, s.HK (walked in), cr.HP, cr.HP (walked in) from frame 17, due by frame None: cr.LK: missed"
+    }
+   },
+   "matrix": {
+    "side": "M",
+    "ev": {
+     "k": "blk",
+     "at": 1,
+     "from": -1,
+     "crouch": false,
+     "by": "att",
+     "then": 21
+    }
+   },
+   "events": [
+    [
+     1,
+     "def_block"
+    ]
+   ],
+   "events_after": [
+    [
+     23,
+     "def_airborne"
+    ]
+   ],
+   "damage": {
+    "rogue": 0,
+    "magneto": 0,
+    "psylocke": 0
+   },
+   "adv": 1,
+   "free": {
+    "last_contact": 1,
+    "defender": 22,
+    "attacker": 21,
+    "rogue": 22,
+    "magneto": 21
+   },
+   "adv_first": 1,
+   "free_first": {
+    "last_contact": 1,
+    "defender": 22,
+    "attacker": 21,
+    "rogue": 22,
+    "magneto": 21
+   },
+   "adv_first_after": "the first exchange",
+   "adv_after": "the follow-up",
+   "consequence": {
+    "gainer": "magneto",
+    "from": 17,
+    "hit": null,
+    "damage": 0,
+    "move": "cr.LK",
+    "probe": true,
+    "why_not": "cr.LK: missed",
+    "tried": [
+     "cr.LK",
+     "cr.LK (walked in)",
+     "s.LP",
+     "s.LP (walked in)",
+     "cr.LP",
+     "cr.LP (walked in)",
+     "s.HP",
+     "s.HP (walked in)",
+     "s.HK",
+     "s.HK (walked in)",
+     "cr.HP",
+     "cr.HP (walked in)"
+    ],
+    "by": null
+   },
+   "knockdown": "sweep",
+   "pass": true,
+   "on_frame": true,
+   "test": "def rogue: ub vs slp",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "magneto",
+   "assist": "psylocke",
+   "defender": "rogue",
+   "a": "thr1",
+   "d": "ub",
+   "tr": false,
+   "explorer": {
+    "side": "N",
+    "short": "block",
+    "title": "Guards standing before the jump leaves",
+    "ev": {
+     "k": "blk",
+     "at": 6,
+     "from": 2,
+     "crouch": false,
+     "by": "att",
+     "why": "Rogue is ahead, but Magneto is about 217–255 units away: nothing of Rogue's reaches him before he is free, and a walk-up throw comes long after (measured with Magneto against Ryu)."
+    }
+   },
+   "events": [
+    [
+     6,
+     "def_block"
+    ],
+    [
+     35,
+     "def_airborne"
+    ]
+   ],
+   "damage": {
+    "rogue": 0,
+    "magneto": 0,
+    "psylocke": 0
+   },
+   "adv": -10,
+   "free": {
+    "last_contact": 6,
+    "defender": 34,
+    "attacker": 44,
+    "rogue": 34,
+    "magneto": 44
+   },
+   "consequence": null,
+   "knockdown": "sweep",
+   "pass": true,
+   "on_frame": true,
+   "test": "def rogue: ub vs thr1",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "magneto",
+   "assist": "psylocke",
+   "defender": "rogue",
+   "a": "thr4",
+   "d": "ub",
+   "tr": false,
+   "explorer": {
+    "side": "N",
+    "short": "whiffs",
+    "title": "Jumps clear of the throw; the s.HP misses",
+    "ev": {
+     "k": "none"
+    }
+   },
+   "events": [
+    [
+     4,
+     "def_airborne"
+    ]
+   ],
+   "damage": {
+    "rogue": 0,
+    "magneto": 0,
+    "psylocke": 0
+   },
+   "adv": null,
+   "free": null,
+   "consequence": null,
+   "knockdown": "sweep",
+   "pass": true,
+   "on_frame": null,
+   "test": "def rogue: ub vs thr4",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "magneto",
+   "assist": "psylocke",
+   "defender": "rogue",
+   "a": "tjf",
+   "d": "ub",
+   "tr": false,
+   "explorer": {
+    "side": "N",
+    "short": "blocked",
+    "title": "Blocked high; Magneto lands first and goes low",
+    "ev": {
+     "k": "blk",
+     "at": 1,
+     "from": 1,
+     "crouch": false,
+     "by": "att",
+     "then": 15,
+     "why": "measured: magneto is free 10 frames first (frame 12), but can't use it: tried cr.LK, cr.LK (walked in), s.LP, s.LP (walked in), cr.LP, cr.LP (walked in), s.HP, s.HP (walked in), s.HK, s.HK (walked in), cr.HP, cr.HP (walked in) from frame 11, due by frame None: cr.LK (walked in): missed"
+    }
+   },
+   "matrix": {
+    "side": "M",
+    "ev": {
+     "k": "blk",
+     "at": 1,
+     "from": 1,
+     "crouch": false,
+     "by": "att",
+     "then": 15
+    }
+   },
+   "events": [
+    [
+     1,
+     "def_block"
+    ]
+   ],
+   "events_after": [
+    [
+     23,
+     "def_airborne"
+    ]
+   ],
+   "damage": {
+    "rogue": 0,
+    "magneto": 0,
+    "psylocke": 0
+   },
+   "adv": 10,
+   "free": {
+    "last_contact": 1,
+    "defender": 22,
+    "attacker": 12,
+    "rogue": 22,
+    "magneto": 12
+   },
+   "adv_first": 10,
+   "free_first": {
+    "last_contact": 1,
+    "defender": 22,
+    "attacker": 12,
+    "rogue": 22,
+    "magneto": 12
+   },
+   "adv_first_after": "the first exchange",
+   "adv_after": "the follow-up",
+   "consequence": {
+    "gainer": "magneto",
+    "from": 11,
+    "hit": null,
+    "damage": 0,
+    "move": "cr.LK (walked in)",
+    "probe": true,
+    "why_not": "cr.LK (walked in): missed",
+    "tried": [
+     "cr.LK",
+     "cr.LK (walked in)",
+     "s.LP",
+     "s.LP (walked in)",
+     "cr.LP",
+     "cr.LP (walked in)",
+     "s.HP",
+     "s.HP (walked in)",
+     "s.HK",
+     "s.HK (walked in)",
+     "cr.HP",
+     "cr.HP (walked in)"
+    ],
+    "by": null
+   },
+   "knockdown": "sweep",
+   "pass": true,
+   "on_frame": true,
+   "test": "def rogue: ub vs tjf",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "magneto",
+   "assist": "psylocke",
+   "defender": "rogue",
+   "a": "bait",
+   "d": "xg",
+   "tr": false,
+   "explorer": {
+    "side": "N",
+    "short": "—",
+    "title": "Nothing happens",
+    "ev": {
+     "k": "none"
+    }
+   },
+   "events": [],
+   "damage": {
+    "rogue": 0,
+    "magneto": 0,
+    "psylocke": 0
+   },
+   "adv": null,
+   "free": null,
+   "consequence": null,
+   "knockdown": "sweep",
+   "pass": true,
+   "on_frame": null,
+   "test": "def rogue: xg vs bait",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "magneto",
+   "assist": "psylocke",
+   "defender": "rogue",
+   "a": "late",
+   "d": "xg",
+   "tr": false,
+   "explorer": {
+    "side": "M",
+    "short": "hit",
+    "title": "Holding toward Magneto is no guard",
+    "ev": {
+     "k": "hitR",
+     "at": 6,
+     "how": "lo",
+     "by": "att",
+     "why": "measured: rogue is free 1 frames first after the last contact (frame 6: rogue free on 28, magneto on 29)"
+    }
+   },
+   "events": [
+    [
+     6,
+     "def_dmg"
+    ],
+    [
+     6,
+     "def_hit"
+    ],
+    [
+     6,
+     "def_stun"
+    ]
+   ],
+   "damage": {
+    "rogue": 3,
+    "magneto": 0,
+    "psylocke": 0
+   },
+   "adv": -1,
+   "free": {
+    "last_contact": 6,
+    "defender": 28,
+    "attacker": 29,
+    "rogue": 28,
+    "magneto": 29
+   },
+   "consequence": null,
+   "knockdown": "sweep",
+   "pass": true,
+   "on_frame": true,
+   "test": "def rogue: xg vs late",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "magneto",
+   "assist": "psylocke",
+   "defender": "rogue",
+   "a": "meaty",
+   "d": "xg",
+   "tr": false,
+   "explorer": {
+    "side": "M",
+    "short": "hit",
+    "title": "Holding toward Magneto is no guard",
+    "ev": {
+     "k": "hitR",
+     "at": 1,
+     "how": "lo",
+     "by": "att",
+     "why": "measured: rogue is free 1 frames first after the last contact (frame 1: rogue free on 23, magneto on 24)"
+    }
+   },
+   "events": [
+    [
+     1,
+     "def_dmg"
+    ],
+    [
+     1,
+     "def_hit"
+    ],
+    [
+     1,
+     "def_stun"
+    ]
+   ],
+   "damage": {
+    "rogue": 3,
+    "magneto": 0,
+    "psylocke": 0
+   },
+   "adv": -1,
+   "free": {
+    "last_contact": 1,
+    "defender": 23,
+    "attacker": 24,
+    "rogue": 23,
+    "magneto": 24
+   },
+   "consequence": null,
+   "knockdown": "sweep",
+   "pass": true,
+   "on_frame": true,
+   "test": "def rogue: xg vs meaty",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "magneto",
+   "assist": "psylocke",
+   "defender": "rogue",
+   "a": "shk",
+   "d": "xg",
+   "tr": false,
+   "explorer": {
+    "side": "M",
+    "short": "hit",
+    "title": "Holding toward Magneto is no guard",
+    "ev": {
+     "k": "hitR",
+     "at": 1,
+     "how": "hi",
+     "by": "att"
+    }
+   },
+   "events": [
+    [
+     1,
+     "def_dmg"
+    ],
+    [
+     1,
+     "def_hit"
+    ],
+    [
+     1,
+     "def_stun"
+    ],
+    [
+     54,
+     "def_airborne"
+    ]
+   ],
+   "damage": {
+    "rogue": 11,
+    "magneto": 0,
+    "psylocke": 0
+   },
+   "adv": 16,
+   "free": {
+    "last_contact": 13,
+    "defender": 67,
+    "attacker": 51,
+    "rogue": 67,
+    "magneto": 51
+   },
+   "consequence": null,
+   "knockdown": "sweep",
+   "pass": true,
+   "on_frame": true,
+   "test": "def rogue: xg vs shk",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "magneto",
+   "assist": "psylocke",
+   "defender": "rogue",
+   "a": "slp",
+   "d": "xg",
+   "tr": false,
+   "explorer": {
+    "side": "M",
+    "short": "hit",
+    "title": "Holding toward Magneto is no guard",
+    "ev": {
+     "k": "hitR",
+     "at": 1,
+     "how": "hi",
+     "by": "att"
+    }
+   },
+   "events": [
+    [
+     1,
+     "def_dmg"
+    ],
+    [
+     1,
+     "def_hit"
+    ],
+    [
+     1,
+     "def_stun"
+    ]
+   ],
+   "damage": {
+    "rogue": 3,
+    "magneto": 0,
+    "psylocke": 0
+   },
+   "adv": 2,
+   "free": {
+    "last_contact": 1,
+    "defender": 23,
+    "attacker": 21,
+    "rogue": 23,
+    "magneto": 21
+   },
+   "consequence": null,
+   "knockdown": "sweep",
+   "pass": true,
+   "on_frame": true,
+   "test": "def rogue: xg vs slp",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "magneto",
+   "assist": "psylocke",
+   "defender": "rogue",
+   "a": "thr1",
+   "d": "xg",
+   "tr": false,
+   "explorer": {
+    "side": "M",
+    "short": "hit",
+    "title": "No throw yet: s.HP hits",
+    "ev": {
+     "k": "hitR",
+     "at": 6,
+     "how": "hi",
+     "by": "att"
+    }
+   },
+   "events": [
+    [
+     6,
+     "def_dmg"
+    ],
+    [
+     6,
+     "def_hit"
+    ],
+    [
+     6,
+     "def_stun"
+    ],
+    [
+     47,
+     "def_airborne"
+    ]
+   ],
+   "damage": {
+    "rogue": 12,
+    "magneto": 0,
+    "psylocke": 0
+   },
+   "adv": 8,
+   "free": {
+    "last_contact": 6,
+    "defender": 52,
+    "attacker": 44,
+    "rogue": 52,
+    "magneto": 44
+   },
+   "consequence": null,
+   "knockdown": "sweep",
+   "pass": true,
+   "on_frame": true,
+   "test": "def rogue: xg vs thr1",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "magneto",
+   "assist": "psylocke",
+   "defender": "rogue",
+   "a": "thr4",
+   "d": "xg",
+   "tr": false,
+   "explorer": {
+    "side": "M",
+    "short": "thrown",
+    "title": "Thrown on frame 4",
+    "ev": {
+     "k": "thrR",
+     "at": 4
+    }
+   },
+   "events": [
+    [
+     4,
+     "def_thrown"
+    ],
+    [
+     56,
+     "def_dmg"
+    ],
+    [
+     56,
+     "def_hit"
+    ],
+    [
+     56,
+     "def_stun"
+    ]
+   ],
+   "damage": {
+    "rogue": 7,
+    "magneto": 0,
+    "psylocke": 0
+   },
+   "adv": null,
+   "free": {
+    "last_contact": 56,
+    "defender": null,
+    "attacker": 78,
+    "rogue": null,
+    "magneto": 78
+   },
+   "consequence": null,
+   "knockdown": "sweep",
+   "pass": true,
+   "on_frame": true,
+   "test": "def rogue: xg vs thr4",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "magneto",
+   "assist": "psylocke",
+   "defender": "rogue",
+   "a": "tjf",
+   "d": "xg",
+   "tr": false,
+   "explorer": {
+    "side": "M",
+    "short": "hit",
+    "title": "Holding toward Magneto is no guard",
+    "ev": {
+     "k": "hitR",
+     "at": 1,
+     "how": "hi",
+     "by": "att"
+    }
+   },
+   "events": [
+    [
+     1,
+     "def_dmg"
+    ],
+    [
+     1,
+     "def_hit"
+    ],
+    [
+     1,
+     "def_stun"
+    ]
+   ],
+   "damage": {
+    "rogue": 3,
+    "magneto": 0,
+    "psylocke": 0
+   },
+   "adv": 11,
+   "free": {
+    "last_contact": 1,
+    "defender": 23,
+    "attacker": 12,
+    "rogue": 23,
+    "magneto": 12
+   },
+   "consequence": null,
+   "knockdown": "sweep",
+   "pass": true,
+   "on_frame": true,
+   "test": "def rogue: xg vs tjf",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "magneto",
+   "assist": "psylocke",
+   "defender": "rogue",
+   "a": "bait",
+   "d": "srk",
+   "tr": true,
+   "explorer": {
+    "side": "R",
+    "short": "trade",
+    "title": "Blocked: Rogue -13",
+    "ev": {
+     "k": "trade",
+     "at": 31,
+     "blocked": 4,
+     "why": "measured damage in the cell (to frame 123): rogue 3, magneto and psylocke 13"
+    }
+   },
+   "matrix": {
+    "side": "M",
+    "ev": {
+     "k": "punish",
+     "at": 31,
+     "blocked": 4
+    }
+   },
+   "events": [
+    [
+     1,
+     "def_attacks"
+    ],
+    [
+     4,
+     "att_block"
+    ],
+    [
+     15,
+     "def_airborne"
+    ],
+    [
+     42,
+     "att_hit"
+    ],
+    [
+     100,
+     "def_dmg"
+    ],
+    [
+     100,
+     "def_hit"
+    ],
+    [
+     100,
+     "def_stun"
+    ]
+   ],
+   "damage": {
+    "rogue": 3,
+    "magneto": 13,
+    "psylocke": 0
+   },
+   "adv": -1,
+   "free": {
+    "last_contact": 100,
+    "defender": 122,
+    "attacker": 123,
+    "rogue": 122,
+    "magneto": 123
+   },
+   "adv_first": -10,
+   "free_first": {
+    "last_contact": 42,
+    "defender": 87,
+    "attacker": 97,
+    "rogue": 87,
+    "magneto": 97
+   },
+   "adv_first_after": "the first exchange",
+   "adv_after": "the follow-up",
+   "consequence": {
+    "gainer": "magneto",
+    "from": 8,
+    "hit": 100,
+    "damage": 3,
+    "move": "cr.LK",
+    "probe": true,
+    "why_not": null,
+    "tried": [
+     "cr.LK",
+     "cr.LK (walked in)",
+     "s.LP",
+     "s.LP (walked in)",
+     "cr.LP",
+     "cr.LP (walked in)",
+     "s.HP",
+     "s.HP (walked in)",
+     "s.HK",
+     "s.HK (walked in)",
+     "cr.HP",
+     "cr.HP (walked in)"
+    ],
+    "by": 34
+   },
+   "knockdown": "sweep",
+   "pass": true,
+   "on_frame": null,
+   "test": "def rogue: srk vs bait (True Reversals)",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "magneto",
+   "assist": "psylocke",
+   "defender": "rogue",
+   "a": "late",
+   "d": "srk",
+   "tr": true,
+   "explorer": {
+    "side": "R",
+    "short": "reversal",
+    "title": "Rising Repeating Punches (L) goes through and hits",
+    "ev": {
+     "k": "hitM",
+     "at": 4,
+     "by": "rev"
+    }
+   },
+   "events": [
+    [
+     1,
+     "def_attacks"
+    ],
+    [
+     4,
+     "att_hit"
+    ],
+    [
+     15,
+     "def_airborne"
+    ]
+   ],
+   "damage": {
+    "rogue": 0,
+    "magneto": 20,
+    "psylocke": 0
+   },
+   "adv": null,
+   "free": {
+    "last_contact": 47,
+    "defender": null,
+    "attacker": null,
+    "rogue": null,
+    "magneto": null
+   },
+   "consequence": null,
+   "knockdown": "sweep",
+   "pass": true,
+   "on_frame": true,
+   "test": "def rogue: srk vs late (True Reversals)",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "magneto",
+   "assist": "psylocke",
+   "defender": "rogue",
+   "a": "meaty",
+   "d": "srk",
+   "tr": true,
+   "explorer": {
+    "side": "M",
+    "short": "hit",
+    "title": "No invincible reversal: the low hits",
+    "ev": {
+     "k": "hitR",
+     "at": 1,
+     "how": "cr",
+     "by": "att",
+     "why": "measured: rogue is free 1 frames first after the last contact (frame 1: rogue free on 23, magneto on 24)"
+    }
+   },
+   "events": [
+    [
+     1,
+     "def_dmg"
+    ],
+    [
+     1,
+     "def_hit"
+    ],
+    [
+     1,
+     "def_stun"
+    ]
+   ],
+   "damage": {
+    "rogue": 3,
+    "magneto": 0,
+    "psylocke": 0
+   },
+   "adv": -1,
+   "free": {
+    "last_contact": 1,
+    "defender": 23,
+    "attacker": 24,
+    "rogue": 23,
+    "magneto": 24
+   },
+   "consequence": null,
+   "knockdown": "sweep",
+   "pass": true,
+   "on_frame": true,
+   "test": "def rogue: srk vs meaty (True Reversals)",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "magneto",
+   "assist": "psylocke",
+   "defender": "rogue",
+   "a": "shk",
+   "d": "srk",
+   "tr": true,
+   "explorer": {
+    "side": "M",
+    "short": "hit",
+    "title": "No invincible reversal: the s.HK hits",
+    "ev": {
+     "k": "hitR",
+     "at": 1,
+     "how": "cr",
+     "by": "att"
+    }
+   },
+   "events": [
+    [
+     1,
+     "def_dmg"
+    ],
+    [
+     1,
+     "def_hit"
+    ],
+    [
+     1,
+     "def_stun"
+    ],
+    [
+     54,
+     "def_airborne"
+    ]
+   ],
+   "damage": {
+    "rogue": 11,
+    "magneto": 0,
+    "psylocke": 0
+   },
+   "adv": 16,
+   "free": {
+    "last_contact": 13,
+    "defender": 67,
+    "attacker": 51,
+    "rogue": 67,
+    "magneto": 51
+   },
+   "consequence": null,
+   "knockdown": "sweep",
+   "pass": true,
+   "on_frame": true,
+   "test": "def rogue: srk vs shk (True Reversals)",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "magneto",
+   "assist": "psylocke",
+   "defender": "rogue",
+   "a": "slp",
+   "d": "srk",
+   "tr": true,
+   "explorer": {
+    "side": "R",
+    "short": "reversal",
+    "title": "Rising Repeating Punches (L) goes through and hits",
+    "ev": {
+     "k": "hitM",
+     "at": 4,
+     "by": "rev"
+    }
+   },
+   "events": [
+    [
+     1,
+     "def_attacks"
+    ],
+    [
+     4,
+     "att_hit"
+    ],
+    [
+     15,
+     "def_airborne"
+    ]
+   ],
+   "damage": {
+    "rogue": 0,
+    "magneto": 20,
+    "psylocke": 0
+   },
+   "adv": null,
+   "free": {
+    "last_contact": 47,
+    "defender": null,
+    "attacker": null,
+    "rogue": null,
+    "magneto": null
+   },
+   "consequence": null,
+   "knockdown": "sweep",
+   "pass": true,
+   "on_frame": true,
+   "test": "def rogue: srk vs slp (True Reversals)",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "magneto",
+   "assist": "psylocke",
+   "defender": "rogue",
+   "a": "thr1",
+   "d": "srk",
+   "tr": true,
+   "explorer": {
+    "side": "R",
+    "short": "reversal",
+    "title": "Rising Repeating Punches (L) goes through and hits",
+    "ev": {
+     "k": "hitM",
+     "at": 4,
+     "by": "rev"
+    }
+   },
+   "events": [
+    [
+     1,
+     "def_attacks"
+    ],
+    [
+     4,
+     "att_hit"
+    ],
+    [
+     15,
+     "def_airborne"
+    ]
+   ],
+   "damage": {
+    "rogue": 0,
+    "magneto": 20,
+    "psylocke": 0
+   },
+   "adv": null,
+   "free": {
+    "last_contact": 47,
+    "defender": null,
+    "attacker": null,
+    "rogue": null,
+    "magneto": null
+   },
+   "consequence": null,
+   "knockdown": "sweep",
+   "pass": true,
+   "on_frame": true,
+   "test": "def rogue: srk vs thr1 (True Reversals)",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "magneto",
+   "assist": "psylocke",
+   "defender": "rogue",
+   "a": "thr4",
+   "d": "srk",
+   "tr": true,
+   "explorer": {
+    "side": "M",
+    "short": "thrown",
+    "title": "No invincible reversal: thrown on frame 4",
+    "ev": {
+     "k": "thrR",
+     "at": 4
+    }
+   },
+   "events": [
+    [
+     1,
+     "def_attacks"
+    ],
+    [
+     4,
+     "def_thrown"
+    ],
+    [
+     56,
+     "def_dmg"
+    ],
+    [
+     56,
+     "def_hit"
+    ],
+    [
+     56,
+     "def_stun"
+    ]
+   ],
+   "damage": {
+    "rogue": 7,
+    "magneto": 0,
+    "psylocke": 0
+   },
+   "adv": null,
+   "free": {
+    "last_contact": 56,
+    "defender": null,
+    "attacker": 78,
+    "rogue": null,
+    "magneto": 78
+   },
+   "consequence": null,
+   "trace": [
+    [
+     -1,
+     80.0,
+     1,
+     17,
+     0,
+     0,
+     0.0,
+     0.0,
+     1.0,
+     1.0,
+     64,
+     64,
+     64,
+     64,
+     128,
+     0,
+     4,
+     0,
+     -32672,
+     0
+    ],
+    [
+     0,
+     80.0,
+     1,
+     17,
+     0,
+     0,
+     0.0,
+     0.0,
+     1.0,
+     1.0,
+     64,
+     64,
+     64,
+     64,
+     128,
+     0,
+     4,
+     0,
+     -32672,
+     0
+    ],
+    [
+     1,
+     80.0,
+     1,
+     21,
+     0,
+     0,
+     0.0,
+     0.0,
+     1.0,
+     1.0,
+     64,
+     64,
+     64,
+     64,
+     128,
+     0,
+     3,
+     -128,
+     -32672,
+     0
+    ],
+    [
+     2,
+     80.0,
+     1,
+     21,
+     0,
+     0,
+     0.0,
+     0.0,
+     1.0,
+     1.0,
+     64,
+     64,
+     64,
+     64,
+     128,
+     0,
+     2,
+     -128,
+     -32672,
+     0
+    ],
+    [
+     3,
+     80.0,
+     1,
+     21,
+     0,
+     0,
+     0.0,
+     0.0,
+     1.0,
+     1.0,
+     64,
+     64,
+     64,
+     64,
+     128,
+     0,
+     1,
+     -128,
+     -32672,
+     0
+    ],
+    [
+     4,
+     83.3,
+     30,
+     31,
+     1,
+     2,
+     0.0,
+     137.1,
+     1.0,
+     1.0,
+     64,
+     64,
+     64,
+     64,
+     0,
+     -32672,
+     0,
+     0,
+     0,
+     0
+    ]
+   ],
+   "knockdown": "sweep",
+   "pass": true,
+   "on_frame": true,
+   "test": "def rogue: srk vs thr4 (True Reversals)",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "magneto",
+   "assist": "psylocke",
+   "defender": "rogue",
+   "a": "tjf",
+   "d": "srk",
+   "tr": true,
+   "explorer": {
+    "side": "M",
+    "short": "hit",
+    "title": "Rising Repeating Punches (L) is hit before it is active",
+    "ev": {
+     "k": "hitR",
+     "at": 1,
+     "how": "cr",
+     "by": "att"
+    }
+   },
+   "events": [
+    [
+     1,
+     "def_dmg"
+    ],
+    [
+     1,
+     "def_hit"
+    ],
+    [
+     1,
+     "def_stun"
+    ]
+   ],
+   "damage": {
+    "rogue": 3,
+    "magneto": 0,
+    "psylocke": 0
+   },
+   "adv": 11,
+   "free": {
+    "last_contact": 1,
+    "defender": 23,
+    "attacker": 12,
+    "rogue": 23,
+    "magneto": 12
+   },
+   "consequence": null,
+   "knockdown": "sweep",
+   "pass": true,
+   "on_frame": true,
+   "test": "def rogue: srk vs tjf (True Reversals)",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  }
+ ]
+}

@@ -1,0 +1,4729 @@
+{
+ "note": "Measured by the wake-up tests; written by tests/autotest/wakeup_results.py.",
+ "cells": [
+  {
+   "attacker": "colossus",
+   "assist": "psylocke",
+   "defender": "ryu",
+   "a": "bait",
+   "d": "cg",
+   "tr": false,
+   "explorer": {
+    "side": "N",
+    "short": "—",
+    "title": "Nothing happens",
+    "ev": {
+     "k": "none"
+    }
+   },
+   "events": [],
+   "damage": {
+    "ryu": 0,
+    "colossus": 0,
+    "psylocke": 0
+   },
+   "adv": null,
+   "free": null,
+   "consequence": null,
+   "knockdown": "sweep",
+   "pass": true,
+   "on_frame": null,
+   "test": "att colossus: cg vs bait",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "colossus",
+   "assist": "psylocke",
+   "defender": "ryu",
+   "a": "late",
+   "d": "cg",
+   "tr": false,
+   "explorer": {
+    "side": "N",
+    "short": "block",
+    "title": "Blocked crouching: Colossus -3, out of reach",
+    "ev": {
+     "k": "blk",
+     "at": 9,
+     "from": 5,
+     "crouch": true,
+     "by": "att",
+     "why": "measured: ryu is free 2 frames first after the last contact (frame 9: ryu free on 31, colossus on 33)"
+    }
+   },
+   "events": [
+    [
+     9,
+     "def_block"
+    ]
+   ],
+   "damage": {
+    "ryu": 0,
+    "colossus": 0,
+    "psylocke": 0
+   },
+   "adv": -2,
+   "free": {
+    "last_contact": 9,
+    "defender": 31,
+    "attacker": 33,
+    "ryu": 31,
+    "colossus": 33
+   },
+   "consequence": null,
+   "knockdown": "sweep",
+   "pass": true,
+   "on_frame": true,
+   "test": "att colossus: cg vs late",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "colossus",
+   "assist": "psylocke",
+   "defender": "ryu",
+   "a": "meaty",
+   "d": "cg",
+   "tr": false,
+   "explorer": {
+    "side": "N",
+    "short": "block",
+    "title": "Blocked crouching: Colossus -3, out of reach",
+    "ev": {
+     "k": "blk",
+     "at": 1,
+     "from": 1,
+     "crouch": true,
+     "by": "att",
+     "why": "measured: ryu is free 2 frames first after the last contact (frame 1: ryu free on 23, colossus on 25)"
+    }
+   },
+   "events": [
+    [
+     1,
+     "def_block"
+    ]
+   ],
+   "damage": {
+    "ryu": 0,
+    "colossus": 0,
+    "psylocke": 0
+   },
+   "adv": -2,
+   "free": {
+    "last_contact": 1,
+    "defender": 23,
+    "attacker": 25,
+    "ryu": 23,
+    "colossus": 25
+   },
+   "consequence": null,
+   "knockdown": "sweep",
+   "pass": true,
+   "on_frame": true,
+   "test": "att colossus: cg vs meaty",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "colossus",
+   "assist": "psylocke",
+   "defender": "ryu",
+   "a": "psy",
+   "d": "cg",
+   "tr": false,
+   "explorer": {
+    "side": "N",
+    "short": "block",
+    "title": "Blocks the assist",
+    "ev": {
+     "k": "blk",
+     "at": 2,
+     "from": 2,
+     "crouch": true,
+     "by": "psy",
+     "why": "Colossus is ahead, but Ryu is crouch-guarding: his lows are blocked and no overhead of his is fast enough (measured with Magneto against Ryu)."
+    }
+   },
+   "events": [
+    [
+     2,
+     "def_block"
+    ],
+    [
+     2,
+     "def_dmg"
+    ]
+   ],
+   "damage": {
+    "ryu": 1,
+    "colossus": 0,
+    "psylocke": 0
+   },
+   "adv": 21,
+   "free": {
+    "last_contact": 2,
+    "defender": 24,
+    "attacker": 3,
+    "ryu": 24,
+    "colossus": 3
+   },
+   "consequence": null,
+   "knockdown": "sweep",
+   "pass": true,
+   "on_frame": true,
+   "test": "att colossus: cg vs psy",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "colossus",
+   "assist": "psylocke",
+   "defender": "ryu",
+   "a": "shk",
+   "d": "cg",
+   "tr": false,
+   "explorer": {
+    "side": "N",
+    "short": "block",
+    "title": "Blocked crouching: Colossus -12, out of reach",
+    "ev": {
+     "k": "blk",
+     "at": 1,
+     "from": 1,
+     "crouch": true,
+     "by": "att",
+     "why": "Ryu is ahead, but Colossus is about 217–255 units away: nothing of Ryu's reaches him before he is free, and a walk-up throw comes long after (measured with Magneto against Ryu)."
+    }
+   },
+   "events": [
+    [
+     1,
+     "def_block"
+    ]
+   ],
+   "damage": {
+    "ryu": 0,
+    "colossus": 0,
+    "psylocke": 0
+   },
+   "adv": -11,
+   "free": {
+    "last_contact": 1,
+    "defender": 36,
+    "attacker": 47,
+    "ryu": 36,
+    "colossus": 47
+   },
+   "consequence": null,
+   "knockdown": "sweep",
+   "pass": true,
+   "on_frame": true,
+   "test": "att colossus: cg vs shk",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "colossus",
+   "assist": "psylocke",
+   "defender": "ryu",
+   "a": "slp",
+   "d": "cg",
+   "tr": false,
+   "explorer": {
+    "side": "N",
+    "short": "block",
+    "title": "Blocked crouching: Colossus +3",
+    "ev": {
+     "k": "blk",
+     "at": 1,
+     "from": 1,
+     "crouch": true,
+     "by": "att",
+     "why": "measured: colossus is free 3 frames first after the last contact (frame 1: ryu free on 23, colossus on 20)"
+    }
+   },
+   "events": [
+    [
+     1,
+     "def_block"
+    ]
+   ],
+   "damage": {
+    "ryu": 0,
+    "colossus": 0,
+    "psylocke": 0
+   },
+   "adv": 3,
+   "free": {
+    "last_contact": 1,
+    "defender": 23,
+    "attacker": 20,
+    "ryu": 23,
+    "colossus": 20
+   },
+   "consequence": null,
+   "knockdown": "sweep",
+   "pass": true,
+   "on_frame": true,
+   "test": "att colossus: cg vs slp",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "colossus",
+   "assist": "psylocke",
+   "defender": "ryu",
+   "a": "thr1",
+   "d": "cg",
+   "tr": false,
+   "explorer": {
+    "side": "N",
+    "short": "block",
+    "title": "No throw yet: s.HP is blocked",
+    "ev": {
+     "k": "blk",
+     "at": 13,
+     "from": 2,
+     "crouch": true,
+     "by": "att",
+     "why": "Ryu is ahead, but Colossus is about 217–255 units away: nothing of Ryu's reaches him before he is free, and a walk-up throw comes long after (measured with Magneto against Ryu)."
+    }
+   },
+   "events": [
+    [
+     13,
+     "def_block"
+    ]
+   ],
+   "damage": {
+    "ryu": 0,
+    "colossus": 0,
+    "psylocke": 0
+   },
+   "adv": -10,
+   "free": {
+    "last_contact": 13,
+    "defender": 48,
+    "attacker": 58,
+    "ryu": 48,
+    "colossus": 58
+   },
+   "consequence": null,
+   "knockdown": "sweep",
+   "pass": true,
+   "on_frame": true,
+   "test": "att colossus: cg vs thr1",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "colossus",
+   "assist": "psylocke",
+   "defender": "ryu",
+   "a": "thr4",
+   "d": "cg",
+   "tr": false,
+   "explorer": {
+    "side": "M",
+    "short": "thrown",
+    "title": "Thrown on frame 4",
+    "ev": {
+     "k": "thrR",
+     "at": 4
+    }
+   },
+   "events": [
+    [
+     4,
+     "def_thrown"
+    ],
+    [
+     36,
+     "def_dmg"
+    ],
+    [
+     36,
+     "def_hit"
+    ]
+   ],
+   "damage": {
+    "ryu": 16,
+    "colossus": 0,
+    "psylocke": 0
+   },
+   "adv": 38,
+   "free": {
+    "last_contact": 36,
+    "defender": 105,
+    "attacker": 67,
+    "ryu": 105,
+    "colossus": 67
+   },
+   "consequence": null,
+   "knockdown": "sweep",
+   "pass": true,
+   "on_frame": true,
+   "test": "att colossus: cg vs thr4",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "colossus",
+   "assist": "psylocke",
+   "defender": "ryu",
+   "a": "bait",
+   "d": "fj",
+   "tr": false,
+   "explorer": {
+    "side": "N",
+    "short": "—",
+    "title": "Ryu jumps in on Colossus",
+    "ev": {
+     "k": "esc"
+    }
+   },
+   "events": [
+    [
+     4,
+     "def_airborne"
+    ]
+   ],
+   "damage": {
+    "ryu": 0,
+    "colossus": 0,
+    "psylocke": 0
+   },
+   "adv": null,
+   "free": null,
+   "consequence": null,
+   "knockdown": "sweep",
+   "pass": true,
+   "on_frame": null,
+   "test": "att colossus: fj vs bait",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "colossus",
+   "assist": "psylocke",
+   "defender": "ryu",
+   "a": "late",
+   "d": "fj",
+   "tr": false,
+   "explorer": {
+    "side": "N",
+    "short": "escapes",
+    "title": "The cr.LK passes under the jump",
+    "ev": {
+     "k": "esc"
+    }
+   },
+   "events": [
+    [
+     4,
+     "def_airborne"
+    ]
+   ],
+   "damage": {
+    "ryu": 0,
+    "colossus": 0,
+    "psylocke": 0
+   },
+   "adv": null,
+   "free": null,
+   "consequence": null,
+   "knockdown": "sweep",
+   "pass": true,
+   "on_frame": null,
+   "test": "att colossus: fj vs late",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "colossus",
+   "assist": "psylocke",
+   "defender": "ryu",
+   "a": "meaty",
+   "d": "fj",
+   "tr": false,
+   "explorer": {
+    "side": "N",
+    "short": "escapes",
+    "title": "The cr.LK passes under the jump",
+    "ev": {
+     "k": "esc"
+    }
+   },
+   "events": [
+    [
+     4,
+     "def_airborne"
+    ]
+   ],
+   "damage": {
+    "ryu": 0,
+    "colossus": 0,
+    "psylocke": 0
+   },
+   "adv": null,
+   "free": null,
+   "consequence": null,
+   "knockdown": "sweep",
+   "pass": true,
+   "on_frame": null,
+   "test": "att colossus: fj vs meaty",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "colossus",
+   "assist": "psylocke",
+   "defender": "ryu",
+   "a": "psy",
+   "d": "fj",
+   "tr": false,
+   "explorer": {
+    "side": "M",
+    "short": "hit",
+    "title": "The blade hits the jump start",
+    "ev": {
+     "k": "hitR",
+     "at": 2,
+     "how": "hi",
+     "by": "psy"
+    }
+   },
+   "events": [
+    [
+     2,
+     "def_dmg"
+    ],
+    [
+     2,
+     "def_hit"
+    ],
+    [
+     2,
+     "def_stun"
+    ]
+   ],
+   "damage": {
+    "ryu": 14,
+    "colossus": 0,
+    "psylocke": 0
+   },
+   "adv": null,
+   "free": {
+    "last_contact": 9,
+    "defender": null,
+    "attacker": 10,
+    "ryu": null,
+    "colossus": 10
+   },
+   "consequence": null,
+   "knockdown": "sweep",
+   "pass": true,
+   "on_frame": true,
+   "test": "att colossus: fj vs psy",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "colossus",
+   "assist": "psylocke",
+   "defender": "ryu",
+   "a": "shk",
+   "d": "fj",
+   "tr": false,
+   "explorer": {
+    "side": "M",
+    "short": "hit",
+    "title": "The s.HK catches the jump start",
+    "ev": {
+     "k": "hitR",
+     "at": 1,
+     "how": "hi",
+     "by": "att"
+    }
+   },
+   "events": [
+    [
+     1,
+     "def_dmg"
+    ],
+    [
+     1,
+     "def_hit"
+    ],
+    [
+     1,
+     "def_stun"
+    ],
+    [
+     50,
+     "def_airborne"
+    ]
+   ],
+   "damage": {
+    "ryu": 16,
+    "colossus": 0,
+    "psylocke": 0
+   },
+   "adv": 12,
+   "free": {
+    "last_contact": 1,
+    "defender": 59,
+    "attacker": 47,
+    "ryu": 59,
+    "colossus": 47
+   },
+   "consequence": null,
+   "knockdown": "sweep",
+   "pass": true,
+   "on_frame": true,
+   "test": "att colossus: fj vs shk",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "colossus",
+   "assist": "psylocke",
+   "defender": "ryu",
+   "a": "slp",
+   "d": "fj",
+   "tr": false,
+   "explorer": {
+    "side": "M",
+    "short": "hit",
+    "title": "The s.LP catches the jump start",
+    "ev": {
+     "k": "hitR",
+     "at": 1,
+     "how": "hi",
+     "by": "att"
+    }
+   },
+   "events": [
+    [
+     1,
+     "def_dmg"
+    ],
+    [
+     1,
+     "def_hit"
+    ],
+    [
+     1,
+     "def_stun"
+    ],
+    [
+     27,
+     "def_airborne"
+    ]
+   ],
+   "damage": {
+    "ryu": 6,
+    "colossus": 0,
+    "psylocke": 0
+   },
+   "adv": 7,
+   "free": {
+    "last_contact": 1,
+    "defender": 27,
+    "attacker": 20,
+    "ryu": 27,
+    "colossus": 20
+   },
+   "consequence": null,
+   "knockdown": "sweep",
+   "pass": true,
+   "on_frame": true,
+   "test": "att colossus: fj vs slp",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "colossus",
+   "assist": "psylocke",
+   "defender": "ryu",
+   "a": "thr1",
+   "d": "fj",
+   "tr": false,
+   "explorer": {
+    "side": "N",
+    "short": "escapes",
+    "title": "s.HP misses the jump",
+    "ev": {
+     "k": "esc"
+    }
+   },
+   "events": [
+    [
+     4,
+     "def_airborne"
+    ]
+   ],
+   "damage": {
+    "ryu": 0,
+    "colossus": 0,
+    "psylocke": 0
+   },
+   "adv": null,
+   "free": null,
+   "consequence": null,
+   "knockdown": "sweep",
+   "pass": true,
+   "on_frame": null,
+   "test": "att colossus: fj vs thr1",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "colossus",
+   "assist": "psylocke",
+   "defender": "ryu",
+   "a": "thr4",
+   "d": "fj",
+   "tr": false,
+   "explorer": {
+    "side": "N",
+    "short": "escapes",
+    "title": "Jumps clear of the throw and the s.HP",
+    "ev": {
+     "k": "esc"
+    }
+   },
+   "events": [
+    [
+     4,
+     "def_airborne"
+    ]
+   ],
+   "damage": {
+    "ryu": 0,
+    "colossus": 0,
+    "psylocke": 0
+   },
+   "adv": null,
+   "free": null,
+   "consequence": null,
+   "knockdown": "sweep",
+   "pass": true,
+   "on_frame": null,
+   "test": "att colossus: fj vs thr4",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "colossus",
+   "assist": "psylocke",
+   "defender": "ryu",
+   "a": "bait",
+   "d": "mash",
+   "tr": false,
+   "explorer": {
+    "side": "M",
+    "short": "punished",
+    "title": "The jabs are blocked; Colossus punishes the crouching jabber",
+    "ev": {
+     "k": "punish",
+     "at": 30,
+     "blocked": 5,
+     "why": "measured: colossus is free first and punishes: cr.LP hits on frame 52 for 6"
+    }
+   },
+   "events": [
+    [
+     2,
+     "def_attacks"
+    ],
+    [
+     5,
+     "att_block"
+    ],
+    [
+     52,
+     "def_dmg"
+    ],
+    [
+     52,
+     "def_hit"
+    ],
+    [
+     52,
+     "def_stun"
+    ]
+   ],
+   "damage": {
+    "ryu": 6,
+    "colossus": 0,
+    "psylocke": 0
+   },
+   "adv": -13,
+   "free": {
+    "last_contact": 52,
+    "defender": 75,
+    "attacker": 88,
+    "ryu": 75,
+    "colossus": 88
+   },
+   "adv_first": 0,
+   "free_first": {
+    "last_contact": 5,
+    "defender": 47,
+    "attacker": 47,
+    "ryu": 47,
+    "colossus": 47
+   },
+   "adv_first_after": "the first exchange",
+   "adv_after": "the follow-up",
+   "consequence": {
+    "gainer": "colossus",
+    "from": 9,
+    "hit": 52,
+    "damage": 6,
+    "move": "cr.LP",
+    "probe": true,
+    "why_not": null,
+    "tried": [
+     "cr.LK",
+     "cr.LK (walked in)",
+     "s.LP",
+     "s.LP (walked in)",
+     "cr.LP",
+     "cr.LP (walked in)",
+     "s.HP",
+     "s.HP (walked in)",
+     "s.HK",
+     "s.HK (walked in)",
+     "cr.HP",
+     "cr.HP (walked in)"
+    ],
+    "by": null
+   },
+   "knockdown": "sweep",
+   "pass": true,
+   "on_frame": null,
+   "test": "att colossus: mash vs bait",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "colossus",
+   "assist": "psylocke",
+   "defender": "ryu",
+   "a": "late",
+   "d": "mash",
+   "tr": false,
+   "explorer": {
+    "side": "R",
+    "short": "jab",
+    "title": "The jab hits first",
+    "ev": {
+     "k": "hitM",
+     "at": 5,
+     "by": "jab"
+    }
+   },
+   "events": [
+    [
+     2,
+     "def_attacks"
+    ],
+    [
+     5,
+     "att_hit"
+    ]
+   ],
+   "damage": {
+    "ryu": 0,
+    "colossus": 8,
+    "psylocke": 0
+   },
+   "adv": -5,
+   "free": {
+    "last_contact": 22,
+    "defender": 47,
+    "attacker": 52,
+    "ryu": 47,
+    "colossus": 52
+   },
+   "consequence": null,
+   "knockdown": "sweep",
+   "pass": true,
+   "on_frame": true,
+   "test": "att colossus: mash vs late",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "colossus",
+   "assist": "psylocke",
+   "defender": "ryu",
+   "a": "meaty",
+   "d": "mash",
+   "tr": false,
+   "explorer": {
+    "side": "M",
+    "short": "hit",
+    "title": "The attack is active first",
+    "ev": {
+     "k": "hitR",
+     "at": 1,
+     "how": "cr",
+     "by": "att",
+     "why": "measured: ryu is free 1 frames first after the last contact (frame 1: ryu free on 24, colossus on 25)"
+    }
+   },
+   "events": [
+    [
+     1,
+     "def_dmg"
+    ],
+    [
+     1,
+     "def_hit"
+    ],
+    [
+     1,
+     "def_stun"
+    ]
+   ],
+   "events_after": [
+    [
+     26,
+     "def_attacks"
+    ],
+    [
+     29,
+     "att_block"
+    ]
+   ],
+   "damage": {
+    "ryu": 6,
+    "colossus": 0,
+    "psylocke": 0
+   },
+   "adv": -1,
+   "free": {
+    "last_contact": 1,
+    "defender": 24,
+    "attacker": 25,
+    "ryu": 24,
+    "colossus": 25
+   },
+   "consequence": null,
+   "knockdown": "sweep",
+   "pass": true,
+   "on_frame": true,
+   "test": "att colossus: mash vs meaty",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "colossus",
+   "assist": "psylocke",
+   "defender": "ryu",
+   "a": "psy",
+   "d": "mash",
+   "tr": false,
+   "explorer": {
+    "side": "M",
+    "short": "hit",
+    "title": "The blade is active first",
+    "ev": {
+     "k": "hitR",
+     "at": 2,
+     "how": "cr",
+     "by": "psy"
+    }
+   },
+   "events": [
+    [
+     2,
+     "def_dmg"
+    ],
+    [
+     2,
+     "def_hit"
+    ],
+    [
+     2,
+     "def_stun"
+    ]
+   ],
+   "damage": {
+    "ryu": 14,
+    "colossus": 0,
+    "psylocke": 0
+   },
+   "adv": null,
+   "free": {
+    "last_contact": 9,
+    "defender": null,
+    "attacker": 10,
+    "ryu": null,
+    "colossus": 10
+   },
+   "consequence": null,
+   "knockdown": "sweep",
+   "pass": true,
+   "on_frame": true,
+   "test": "att colossus: mash vs psy",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "colossus",
+   "assist": "psylocke",
+   "defender": "ryu",
+   "a": "shk",
+   "d": "mash",
+   "tr": false,
+   "explorer": {
+    "side": "M",
+    "short": "hit",
+    "title": "The attack is active first",
+    "ev": {
+     "k": "hitR",
+     "at": 1,
+     "how": "cr",
+     "by": "att"
+    }
+   },
+   "events": [
+    [
+     1,
+     "def_dmg"
+    ],
+    [
+     1,
+     "def_hit"
+    ],
+    [
+     1,
+     "def_stun"
+    ],
+    [
+     50,
+     "def_airborne"
+    ]
+   ],
+   "damage": {
+    "ryu": 16,
+    "colossus": 0,
+    "psylocke": 0
+   },
+   "adv": 12,
+   "free": {
+    "last_contact": 1,
+    "defender": 59,
+    "attacker": 47,
+    "ryu": 59,
+    "colossus": 47
+   },
+   "consequence": null,
+   "knockdown": "sweep",
+   "pass": true,
+   "on_frame": true,
+   "test": "att colossus: mash vs shk",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "colossus",
+   "assist": "psylocke",
+   "defender": "ryu",
+   "a": "slp",
+   "d": "mash",
+   "tr": false,
+   "explorer": {
+    "side": "M",
+    "short": "hit",
+    "title": "The attack is active first",
+    "ev": {
+     "k": "hitR",
+     "at": 1,
+     "how": "cr",
+     "by": "att"
+    }
+   },
+   "events": [
+    [
+     1,
+     "def_dmg"
+    ],
+    [
+     1,
+     "def_hit"
+    ],
+    [
+     1,
+     "def_stun"
+    ]
+   ],
+   "events_after": [
+    [
+     26,
+     "def_attacks"
+    ],
+    [
+     29,
+     "att_block"
+    ]
+   ],
+   "damage": {
+    "ryu": 6,
+    "colossus": 0,
+    "psylocke": 0
+   },
+   "adv": 4,
+   "free": {
+    "last_contact": 1,
+    "defender": 24,
+    "attacker": 20,
+    "ryu": 24,
+    "colossus": 20
+   },
+   "consequence": null,
+   "knockdown": "sweep",
+   "pass": true,
+   "on_frame": true,
+   "test": "att colossus: mash vs slp",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "colossus",
+   "assist": "psylocke",
+   "defender": "ryu",
+   "a": "thr1",
+   "d": "mash",
+   "tr": false,
+   "explorer": {
+    "side": "R",
+    "short": "jab",
+    "title": "The jab hits first",
+    "ev": {
+     "k": "hitM",
+     "at": 5,
+     "by": "jab"
+    }
+   },
+   "events": [
+    [
+     2,
+     "def_attacks"
+    ],
+    [
+     5,
+     "att_hit"
+    ]
+   ],
+   "damage": {
+    "ryu": 0,
+    "colossus": 8,
+    "psylocke": 0
+   },
+   "adv": -5,
+   "free": {
+    "last_contact": 22,
+    "defender": 47,
+    "attacker": 52,
+    "ryu": 47,
+    "colossus": 52
+   },
+   "consequence": null,
+   "knockdown": "sweep",
+   "pass": true,
+   "on_frame": true,
+   "test": "att colossus: mash vs thr1",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "colossus",
+   "assist": "psylocke",
+   "defender": "ryu",
+   "a": "thr4",
+   "d": "mash",
+   "tr": false,
+   "explorer": {
+    "side": "M",
+    "short": "thrown",
+    "title": "Thrown as the jab comes out",
+    "ev": {
+     "k": "thrR",
+     "at": 4
+    }
+   },
+   "events": [
+    [
+     2,
+     "def_attacks"
+    ],
+    [
+     4,
+     "def_thrown"
+    ],
+    [
+     36,
+     "def_dmg"
+    ],
+    [
+     36,
+     "def_hit"
+    ]
+   ],
+   "damage": {
+    "ryu": 16,
+    "colossus": 0,
+    "psylocke": 0
+   },
+   "adv": 38,
+   "free": {
+    "last_contact": 36,
+    "defender": 105,
+    "attacker": 67,
+    "ryu": 105,
+    "colossus": 67
+   },
+   "consequence": null,
+   "knockdown": "sweep",
+   "pass": true,
+   "on_frame": true,
+   "test": "att colossus: mash vs thr4",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "colossus",
+   "assist": "psylocke",
+   "defender": "ryu",
+   "a": "bait",
+   "d": "nj",
+   "tr": false,
+   "explorer": {
+    "side": "N",
+    "short": "—",
+    "title": "Ryu jumps out; neutral",
+    "ev": {
+     "k": "esc"
+    }
+   },
+   "events": [
+    [
+     4,
+     "def_airborne"
+    ]
+   ],
+   "damage": {
+    "ryu": 0,
+    "colossus": 0,
+    "psylocke": 0
+   },
+   "adv": null,
+   "free": null,
+   "consequence": null,
+   "knockdown": "sweep",
+   "pass": true,
+   "on_frame": null,
+   "test": "att colossus: nj vs bait",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "colossus",
+   "assist": "psylocke",
+   "defender": "ryu",
+   "a": "late",
+   "d": "nj",
+   "tr": false,
+   "explorer": {
+    "side": "N",
+    "short": "escapes",
+    "title": "The cr.LK passes under the jump",
+    "ev": {
+     "k": "esc"
+    }
+   },
+   "events": [
+    [
+     4,
+     "def_airborne"
+    ]
+   ],
+   "damage": {
+    "ryu": 0,
+    "colossus": 0,
+    "psylocke": 0
+   },
+   "adv": null,
+   "free": null,
+   "consequence": null,
+   "knockdown": "sweep",
+   "pass": true,
+   "on_frame": null,
+   "test": "att colossus: nj vs late",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "colossus",
+   "assist": "psylocke",
+   "defender": "ryu",
+   "a": "meaty",
+   "d": "nj",
+   "tr": false,
+   "explorer": {
+    "side": "N",
+    "short": "escapes",
+    "title": "The cr.LK passes under the jump",
+    "ev": {
+     "k": "esc"
+    }
+   },
+   "events": [
+    [
+     4,
+     "def_airborne"
+    ]
+   ],
+   "damage": {
+    "ryu": 0,
+    "colossus": 0,
+    "psylocke": 0
+   },
+   "adv": null,
+   "free": null,
+   "consequence": null,
+   "knockdown": "sweep",
+   "pass": true,
+   "on_frame": null,
+   "test": "att colossus: nj vs meaty",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "colossus",
+   "assist": "psylocke",
+   "defender": "ryu",
+   "a": "psy",
+   "d": "nj",
+   "tr": false,
+   "explorer": {
+    "side": "M",
+    "short": "hit",
+    "title": "The blade hits the jump start",
+    "ev": {
+     "k": "hitR",
+     "at": 2,
+     "how": "hi",
+     "by": "psy"
+    }
+   },
+   "events": [
+    [
+     2,
+     "def_dmg"
+    ],
+    [
+     2,
+     "def_hit"
+    ],
+    [
+     2,
+     "def_stun"
+    ]
+   ],
+   "damage": {
+    "ryu": 14,
+    "colossus": 0,
+    "psylocke": 0
+   },
+   "adv": null,
+   "free": {
+    "last_contact": 9,
+    "defender": null,
+    "attacker": 10,
+    "ryu": null,
+    "colossus": 10
+   },
+   "consequence": null,
+   "knockdown": "sweep",
+   "pass": true,
+   "on_frame": true,
+   "test": "att colossus: nj vs psy",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "colossus",
+   "assist": "psylocke",
+   "defender": "ryu",
+   "a": "shk",
+   "d": "nj",
+   "tr": false,
+   "explorer": {
+    "side": "M",
+    "short": "hit",
+    "title": "The s.HK catches the jump start",
+    "ev": {
+     "k": "hitR",
+     "at": 1,
+     "how": "hi",
+     "by": "att"
+    }
+   },
+   "events": [
+    [
+     1,
+     "def_dmg"
+    ],
+    [
+     1,
+     "def_hit"
+    ],
+    [
+     1,
+     "def_stun"
+    ],
+    [
+     50,
+     "def_airborne"
+    ]
+   ],
+   "damage": {
+    "ryu": 16,
+    "colossus": 0,
+    "psylocke": 0
+   },
+   "adv": 12,
+   "free": {
+    "last_contact": 1,
+    "defender": 59,
+    "attacker": 47,
+    "ryu": 59,
+    "colossus": 47
+   },
+   "consequence": null,
+   "knockdown": "sweep",
+   "pass": true,
+   "on_frame": true,
+   "test": "att colossus: nj vs shk",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "colossus",
+   "assist": "psylocke",
+   "defender": "ryu",
+   "a": "slp",
+   "d": "nj",
+   "tr": false,
+   "explorer": {
+    "side": "M",
+    "short": "hit",
+    "title": "The s.LP catches the jump start",
+    "ev": {
+     "k": "hitR",
+     "at": 1,
+     "how": "hi",
+     "by": "att"
+    }
+   },
+   "events": [
+    [
+     1,
+     "def_dmg"
+    ],
+    [
+     1,
+     "def_hit"
+    ],
+    [
+     1,
+     "def_stun"
+    ],
+    [
+     27,
+     "def_airborne"
+    ]
+   ],
+   "damage": {
+    "ryu": 6,
+    "colossus": 0,
+    "psylocke": 0
+   },
+   "adv": 7,
+   "free": {
+    "last_contact": 1,
+    "defender": 27,
+    "attacker": 20,
+    "ryu": 27,
+    "colossus": 20
+   },
+   "consequence": null,
+   "knockdown": "sweep",
+   "pass": true,
+   "on_frame": true,
+   "test": "att colossus: nj vs slp",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "colossus",
+   "assist": "psylocke",
+   "defender": "ryu",
+   "a": "thr1",
+   "d": "nj",
+   "tr": false,
+   "explorer": {
+    "side": "N",
+    "short": "escapes",
+    "title": "s.HP misses the jump",
+    "ev": {
+     "k": "esc"
+    }
+   },
+   "events": [
+    [
+     4,
+     "def_airborne"
+    ]
+   ],
+   "damage": {
+    "ryu": 0,
+    "colossus": 0,
+    "psylocke": 0
+   },
+   "adv": null,
+   "free": null,
+   "consequence": null,
+   "knockdown": "sweep",
+   "pass": true,
+   "on_frame": null,
+   "test": "att colossus: nj vs thr1",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "colossus",
+   "assist": "psylocke",
+   "defender": "ryu",
+   "a": "thr4",
+   "d": "nj",
+   "tr": false,
+   "explorer": {
+    "side": "N",
+    "short": "escapes",
+    "title": "Jumps clear of the throw and the s.HP",
+    "ev": {
+     "k": "esc"
+    }
+   },
+   "events": [
+    [
+     4,
+     "def_airborne"
+    ]
+   ],
+   "damage": {
+    "ryu": 0,
+    "colossus": 0,
+    "psylocke": 0
+   },
+   "adv": null,
+   "free": null,
+   "consequence": null,
+   "knockdown": "sweep",
+   "pass": true,
+   "on_frame": null,
+   "test": "att colossus: nj vs thr4",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "colossus",
+   "assist": "psylocke",
+   "defender": "ryu",
+   "a": "bait",
+   "d": "pb",
+   "tr": false,
+   "explorer": {
+    "side": "N",
+    "short": "block",
+    "title": "Colossus blocks the cr.HP, pushed out of reach",
+    "ev": {
+     "k": "none",
+     "why": "Colossus is ahead, but the push leaves him about 285 units away: nothing of his reaches (measured with Magneto against Ryu)."
+    }
+   },
+   "events": [
+    [
+     3,
+     "def_attacks"
+    ],
+    [
+     12,
+     "att_block"
+    ]
+   ],
+   "damage": {
+    "ryu": 0,
+    "colossus": 0,
+    "psylocke": 0
+   },
+   "adv": 6,
+   "free": {
+    "last_contact": 12,
+    "defender": 46,
+    "attacker": 40,
+    "ryu": 46,
+    "colossus": 40
+   },
+   "consequence": null,
+   "knockdown": "sweep",
+   "pass": true,
+   "on_frame": null,
+   "test": "att colossus: pb vs bait",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "colossus",
+   "assist": "psylocke",
+   "defender": "ryu",
+   "a": "late",
+   "d": "pb",
+   "tr": false,
+   "explorer": {
+    "side": "M",
+    "short": "hit",
+    "title": "The cr.LK hits the cr.HP's start-up",
+    "ev": {
+     "k": "hitR",
+     "at": 9,
+     "how": "cr",
+     "by": "att",
+     "why": "measured: ryu is free 1 frames first after the last contact (frame 9: ryu free on 32, colossus on 33)"
+    }
+   },
+   "events": [
+    [
+     3,
+     "def_attacks"
+    ],
+    [
+     9,
+     "def_dmg"
+    ],
+    [
+     9,
+     "def_hit"
+    ],
+    [
+     9,
+     "def_stun"
+    ]
+   ],
+   "damage": {
+    "ryu": 6,
+    "colossus": 0,
+    "psylocke": 0
+   },
+   "adv": -1,
+   "free": {
+    "last_contact": 9,
+    "defender": 32,
+    "attacker": 33,
+    "ryu": 32,
+    "colossus": 33
+   },
+   "consequence": null,
+   "knockdown": "sweep",
+   "pass": true,
+   "on_frame": true,
+   "test": "att colossus: pb vs late",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "colossus",
+   "assist": "psylocke",
+   "defender": "ryu",
+   "a": "meaty",
+   "d": "pb",
+   "tr": false,
+   "explorer": {
+    "side": "N",
+    "short": "push",
+    "title": "Blocks, then push-blocks Colossus away",
+    "ev": {
+     "k": "blk",
+     "at": 1,
+     "from": 1,
+     "crouch": true,
+     "by": "att",
+     "pb": true,
+     "why": "Colossus is ahead, but nothing he has reaches Ryu in time (measured with Magneto against Ryu)."
+    }
+   },
+   "events": [
+    [
+     1,
+     "def_block"
+    ]
+   ],
+   "damage": {
+    "ryu": 0,
+    "colossus": 0,
+    "psylocke": 0
+   },
+   "adv": 16,
+   "free": {
+    "last_contact": 1,
+    "defender": 41,
+    "attacker": 25,
+    "ryu": 41,
+    "colossus": 25
+   },
+   "consequence": null,
+   "knockdown": "sweep",
+   "pass": true,
+   "on_frame": true,
+   "test": "att colossus: pb vs meaty",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "colossus",
+   "assist": "psylocke",
+   "defender": "ryu",
+   "a": "psy",
+   "d": "pb",
+   "tr": false,
+   "explorer": {
+    "side": "N",
+    "short": "push",
+    "title": "Blocks; the push block moves Psylocke",
+    "ev": {
+     "k": "blk",
+     "at": 2,
+     "from": 2,
+     "crouch": true,
+     "by": "psy",
+     "pb": true,
+     "why": "Colossus is ahead, but Ryu is crouch-guarding: his lows are blocked and no overhead of his is fast enough (measured with Magneto against Ryu)."
+    }
+   },
+   "events": [
+    [
+     2,
+     "def_block"
+    ],
+    [
+     2,
+     "def_dmg"
+    ]
+   ],
+   "damage": {
+    "ryu": 1,
+    "colossus": 0,
+    "psylocke": 0
+   },
+   "adv": 32,
+   "free": {
+    "last_contact": 2,
+    "defender": 35,
+    "attacker": 3,
+    "ryu": 35,
+    "colossus": 3
+   },
+   "consequence": null,
+   "knockdown": "sweep",
+   "pass": true,
+   "on_frame": true,
+   "test": "att colossus: pb vs psy",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "colossus",
+   "assist": "psylocke",
+   "defender": "ryu",
+   "a": "shk",
+   "d": "pb",
+   "tr": false,
+   "explorer": {
+    "side": "N",
+    "short": "push",
+    "title": "Blocks, then push-blocks Colossus away",
+    "ev": {
+     "k": "blk",
+     "at": 1,
+     "from": 1,
+     "crouch": true,
+     "by": "att",
+     "pb": true,
+     "why": "Ryu is ahead, but Colossus is about 217–255 units away: nothing of Ryu's reaches him before he is free, and a walk-up throw comes long after (measured with Magneto against Ryu)."
+    }
+   },
+   "events": [
+    [
+     1,
+     "def_block"
+    ]
+   ],
+   "damage": {
+    "ryu": 0,
+    "colossus": 0,
+    "psylocke": 0
+   },
+   "adv": 0,
+   "free": {
+    "last_contact": 1,
+    "defender": 47,
+    "attacker": 47,
+    "ryu": 47,
+    "colossus": 47
+   },
+   "consequence": null,
+   "knockdown": "sweep",
+   "pass": true,
+   "on_frame": true,
+   "test": "att colossus: pb vs shk",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "colossus",
+   "assist": "psylocke",
+   "defender": "ryu",
+   "a": "slp",
+   "d": "pb",
+   "tr": false,
+   "explorer": {
+    "side": "N",
+    "short": "push",
+    "title": "Blocks, then push-blocks Colossus away",
+    "ev": {
+     "k": "blk",
+     "at": 1,
+     "from": 1,
+     "crouch": true,
+     "by": "att",
+     "pb": true,
+     "why": "measured: colossus is free 21 frames first after the last contact (frame 1: ryu free on 41, colossus on 20)"
+    }
+   },
+   "events": [
+    [
+     1,
+     "def_block"
+    ]
+   ],
+   "damage": {
+    "ryu": 0,
+    "colossus": 0,
+    "psylocke": 0
+   },
+   "adv": 21,
+   "free": {
+    "last_contact": 1,
+    "defender": 41,
+    "attacker": 20,
+    "ryu": 41,
+    "colossus": 20
+   },
+   "consequence": null,
+   "knockdown": "sweep",
+   "pass": true,
+   "on_frame": true,
+   "test": "att colossus: pb vs slp",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "colossus",
+   "assist": "psylocke",
+   "defender": "ryu",
+   "a": "thr1",
+   "d": "pb",
+   "tr": false,
+   "explorer": {
+    "side": "R",
+    "short": "cr.HP",
+    "title": "The cr.HP is out first",
+    "ev": {
+     "k": "hitM",
+     "at": 12,
+     "by": "chp"
+    }
+   },
+   "events": [
+    [
+     3,
+     "def_attacks"
+    ],
+    [
+     12,
+     "att_hit"
+    ]
+   ],
+   "damage": {
+    "ryu": 0,
+    "colossus": 8,
+    "psylocke": 0
+   },
+   "adv": -23,
+   "free": {
+    "last_contact": 12,
+    "defender": 46,
+    "attacker": 69,
+    "ryu": 46,
+    "colossus": 69
+   },
+   "consequence": null,
+   "knockdown": "sweep",
+   "pass": true,
+   "on_frame": true,
+   "test": "att colossus: pb vs thr1",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "colossus",
+   "assist": "psylocke",
+   "defender": "ryu",
+   "a": "thr4",
+   "d": "pb",
+   "tr": false,
+   "explorer": {
+    "side": "N",
+    "short": "tech",
+    "title": "Thrown, but the mash breaks it",
+    "ev": {
+     "k": "tech",
+     "at": 27,
+     "grab": 4,
+     "why": "measured: colossus is free 9 frames first after the last contact (frame 4: ryu free on 36, colossus on 27)"
+    }
+   },
+   "events": [
+    [
+     3,
+     "def_attacks"
+    ],
+    [
+     4,
+     "def_thrown"
+    ],
+    [
+     27,
+     "def_airborne"
+    ],
+    [
+     27,
+     "tech"
+    ]
+   ],
+   "damage": {
+    "ryu": 0,
+    "colossus": 0,
+    "psylocke": 0
+   },
+   "adv": 9,
+   "free": {
+    "last_contact": 4,
+    "defender": 36,
+    "attacker": 27,
+    "ryu": 36,
+    "colossus": 27
+   },
+   "consequence": null,
+   "knockdown": "sweep",
+   "pass": true,
+   "on_frame": true,
+   "test": "att colossus: pb vs thr4",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "colossus",
+   "assist": "psylocke",
+   "defender": "ryu",
+   "a": "bait",
+   "d": "sg",
+   "tr": false,
+   "explorer": {
+    "side": "N",
+    "short": "—",
+    "title": "Nothing happens",
+    "ev": {
+     "k": "none"
+    }
+   },
+   "events": [],
+   "damage": {
+    "ryu": 0,
+    "colossus": 0,
+    "psylocke": 0
+   },
+   "adv": null,
+   "free": null,
+   "consequence": null,
+   "knockdown": "sweep",
+   "pass": true,
+   "on_frame": null,
+   "test": "att colossus: sg vs bait",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "colossus",
+   "assist": "psylocke",
+   "defender": "ryu",
+   "a": "late",
+   "d": "sg",
+   "tr": false,
+   "explorer": {
+    "side": "M",
+    "short": "hit",
+    "title": "The low hits a standing guard",
+    "ev": {
+     "k": "hitR",
+     "at": 9,
+     "how": "lo",
+     "by": "att",
+     "why": "measured: ryu is free 1 frames first after the last contact (frame 9: ryu free on 32, colossus on 33)"
+    }
+   },
+   "events": [
+    [
+     9,
+     "def_dmg"
+    ],
+    [
+     9,
+     "def_hit"
+    ],
+    [
+     9,
+     "def_stun"
+    ]
+   ],
+   "damage": {
+    "ryu": 6,
+    "colossus": 0,
+    "psylocke": 0
+   },
+   "adv": -1,
+   "free": {
+    "last_contact": 9,
+    "defender": 32,
+    "attacker": 33,
+    "ryu": 32,
+    "colossus": 33
+   },
+   "consequence": null,
+   "knockdown": "sweep",
+   "pass": true,
+   "on_frame": true,
+   "test": "att colossus: sg vs late",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "colossus",
+   "assist": "psylocke",
+   "defender": "ryu",
+   "a": "meaty",
+   "d": "sg",
+   "tr": false,
+   "explorer": {
+    "side": "M",
+    "short": "hit",
+    "title": "The low hits a standing guard",
+    "ev": {
+     "k": "hitR",
+     "at": 1,
+     "how": "lo",
+     "by": "att",
+     "why": "measured: ryu is free 1 frames first after the last contact (frame 1: ryu free on 24, colossus on 25)"
+    }
+   },
+   "events": [
+    [
+     1,
+     "def_dmg"
+    ],
+    [
+     1,
+     "def_hit"
+    ],
+    [
+     1,
+     "def_stun"
+    ]
+   ],
+   "damage": {
+    "ryu": 6,
+    "colossus": 0,
+    "psylocke": 0
+   },
+   "adv": -1,
+   "free": {
+    "last_contact": 1,
+    "defender": 24,
+    "attacker": 25,
+    "ryu": 24,
+    "colossus": 25
+   },
+   "consequence": null,
+   "knockdown": "sweep",
+   "pass": true,
+   "on_frame": true,
+   "test": "att colossus: sg vs meaty",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "colossus",
+   "assist": "psylocke",
+   "defender": "ryu",
+   "a": "psy",
+   "d": "sg",
+   "tr": false,
+   "explorer": {
+    "side": "N",
+    "short": "blocked",
+    "title": "Blocks the assist; Colossus dashes in low",
+    "ev": {
+     "k": "blk",
+     "at": 2,
+     "from": 2,
+     "crouch": false,
+     "by": "psy",
+     "then": 31,
+     "why": "measured: colossus is free 21 frames first (frame 10), but can't use it: tried cr.LK, cr.LK (walked in), s.LP, s.LP (walked in), cr.LP, cr.LP (walked in), s.HP, s.HP (walked in), s.HK, s.HK (walked in), cr.HP, cr.HP (walked in) from frame 3, due by frame None: cr.LK (walked in): missed"
+    }
+   },
+   "matrix": {
+    "side": "M",
+    "ev": {
+     "k": "blk",
+     "at": 2,
+     "from": 2,
+     "crouch": false,
+     "by": "psy",
+     "then": 31
+    }
+   },
+   "events": [
+    [
+     2,
+     "def_block"
+    ],
+    [
+     2,
+     "def_dmg"
+    ]
+   ],
+   "damage": {
+    "ryu": 2,
+    "colossus": 0,
+    "psylocke": 0
+   },
+   "adv": 21,
+   "free": {
+    "last_contact": 9,
+    "defender": 31,
+    "attacker": 10,
+    "ryu": 31,
+    "colossus": 10
+   },
+   "adv_first": 21,
+   "free_first": {
+    "last_contact": 9,
+    "defender": 31,
+    "attacker": 10,
+    "ryu": 31,
+    "colossus": 10
+   },
+   "adv_first_after": "the first exchange",
+   "adv_after": "the follow-up",
+   "consequence": {
+    "gainer": "colossus",
+    "from": 3,
+    "hit": null,
+    "damage": 1,
+    "move": "cr.LK (walked in)",
+    "probe": true,
+    "why_not": "cr.LK (walked in): missed",
+    "tried": [
+     "cr.LK",
+     "cr.LK (walked in)",
+     "s.LP",
+     "s.LP (walked in)",
+     "cr.LP",
+     "cr.LP (walked in)",
+     "s.HP",
+     "s.HP (walked in)",
+     "s.HK",
+     "s.HK (walked in)",
+     "cr.HP",
+     "cr.HP (walked in)"
+    ],
+    "by": null
+   },
+   "knockdown": "sweep",
+   "pass": true,
+   "on_frame": true,
+   "test": "att colossus: sg vs psy",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "colossus",
+   "assist": "psylocke",
+   "defender": "ryu",
+   "a": "shk",
+   "d": "sg",
+   "tr": false,
+   "explorer": {
+    "side": "N",
+    "short": "block",
+    "title": "Blocked standing: Colossus -12, out of reach",
+    "ev": {
+     "k": "blk",
+     "at": 1,
+     "from": 1,
+     "crouch": false,
+     "by": "att",
+     "why": "Ryu is ahead, but Colossus is about 217–255 units away: nothing of Ryu's reaches him before he is free, and a walk-up throw comes long after (measured with Magneto against Ryu)."
+    }
+   },
+   "events": [
+    [
+     1,
+     "def_block"
+    ]
+   ],
+   "damage": {
+    "ryu": 0,
+    "colossus": 0,
+    "psylocke": 0
+   },
+   "adv": -11,
+   "free": {
+    "last_contact": 1,
+    "defender": 36,
+    "attacker": 47,
+    "ryu": 36,
+    "colossus": 47
+   },
+   "consequence": null,
+   "knockdown": "sweep",
+   "pass": true,
+   "on_frame": true,
+   "test": "att colossus: sg vs shk",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "colossus",
+   "assist": "psylocke",
+   "defender": "ryu",
+   "a": "slp",
+   "d": "sg",
+   "tr": false,
+   "explorer": {
+    "side": "M",
+    "short": "blocked, then low",
+    "title": "Blocked standing: +3, then low",
+    "ev": {
+     "k": "blk",
+     "at": 1,
+     "from": 1,
+     "crouch": false,
+     "by": "att",
+     "then": 24,
+     "why": "measured: colossus is free 3 frames first (frame 20) and punishes: cr.LK hits on frame 26 for 15"
+    }
+   },
+   "events": [
+    [
+     1,
+     "def_block"
+    ],
+    [
+     26,
+     "def_dmg"
+    ],
+    [
+     26,
+     "def_hit"
+    ],
+    [
+     26,
+     "def_stun"
+    ]
+   ],
+   "damage": {
+    "ryu": 15,
+    "colossus": 0,
+    "psylocke": 0
+   },
+   "adv": -4,
+   "free": {
+    "last_contact": 47,
+    "defender": 80,
+    "attacker": 84,
+    "ryu": 80,
+    "colossus": 84
+   },
+   "adv_first": 3,
+   "free_first": {
+    "last_contact": 1,
+    "defender": 23,
+    "attacker": 20,
+    "ryu": 23,
+    "colossus": 20
+   },
+   "adv_first_after": "the first exchange",
+   "adv_after": "the follow-up",
+   "consequence": {
+    "gainer": "colossus",
+    "from": 17,
+    "hit": 26,
+    "damage": 15,
+    "move": "cr.LK",
+    "probe": true,
+    "why_not": null,
+    "tried": [
+     "cr.LK",
+     "cr.LK (walked in)",
+     "s.LP",
+     "s.LP (walked in)",
+     "cr.LP",
+     "cr.LP (walked in)",
+     "s.HP",
+     "s.HP (walked in)",
+     "s.HK",
+     "s.HK (walked in)",
+     "cr.HP",
+     "cr.HP (walked in)"
+    ],
+    "by": null
+   },
+   "knockdown": "sweep",
+   "pass": true,
+   "on_frame": true,
+   "test": "att colossus: sg vs slp",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "colossus",
+   "assist": "psylocke",
+   "defender": "ryu",
+   "a": "thr1",
+   "d": "sg",
+   "tr": false,
+   "explorer": {
+    "side": "N",
+    "short": "block",
+    "title": "No throw yet: s.HP is blocked",
+    "ev": {
+     "k": "blk",
+     "at": 13,
+     "from": 2,
+     "crouch": false,
+     "by": "att",
+     "why": "Ryu is ahead, but Colossus is about 217–255 units away: nothing of Ryu's reaches him before he is free, and a walk-up throw comes long after (measured with Magneto against Ryu)."
+    }
+   },
+   "events": [
+    [
+     13,
+     "def_block"
+    ]
+   ],
+   "damage": {
+    "ryu": 0,
+    "colossus": 0,
+    "psylocke": 0
+   },
+   "adv": -10,
+   "free": {
+    "last_contact": 13,
+    "defender": 48,
+    "attacker": 58,
+    "ryu": 48,
+    "colossus": 58
+   },
+   "consequence": null,
+   "knockdown": "sweep",
+   "pass": true,
+   "on_frame": true,
+   "test": "att colossus: sg vs thr1",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "colossus",
+   "assist": "psylocke",
+   "defender": "ryu",
+   "a": "thr4",
+   "d": "sg",
+   "tr": false,
+   "explorer": {
+    "side": "M",
+    "short": "thrown",
+    "title": "Thrown on frame 4",
+    "ev": {
+     "k": "thrR",
+     "at": 4
+    }
+   },
+   "events": [
+    [
+     4,
+     "def_thrown"
+    ],
+    [
+     36,
+     "def_dmg"
+    ],
+    [
+     36,
+     "def_hit"
+    ]
+   ],
+   "damage": {
+    "ryu": 16,
+    "colossus": 0,
+    "psylocke": 0
+   },
+   "adv": 38,
+   "free": {
+    "last_contact": 36,
+    "defender": 105,
+    "attacker": 67,
+    "ryu": 105,
+    "colossus": 67
+   },
+   "consequence": null,
+   "knockdown": "sweep",
+   "pass": true,
+   "on_frame": true,
+   "test": "att colossus: sg vs thr4",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "colossus",
+   "assist": "psylocke",
+   "defender": "ryu",
+   "a": "bait",
+   "d": "srk",
+   "tr": false,
+   "explorer": {
+    "side": "N",
+    "short": "—",
+    "title": "Nothing happens",
+    "ev": {
+     "k": "none"
+    }
+   },
+   "events": [],
+   "damage": {
+    "ryu": 0,
+    "colossus": 0,
+    "psylocke": 0
+   },
+   "adv": null,
+   "free": null,
+   "consequence": null,
+   "knockdown": "sweep",
+   "pass": true,
+   "on_frame": null,
+   "test": "att colossus: srk vs bait",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "colossus",
+   "assist": "psylocke",
+   "defender": "ryu",
+   "a": "late",
+   "d": "srk",
+   "tr": false,
+   "explorer": {
+    "side": "M",
+    "short": "hit",
+    "title": "No reversal: the low hits",
+    "ev": {
+     "k": "hitR",
+     "at": 9,
+     "how": "cr",
+     "by": "att",
+     "why": "measured: ryu is free 1 frames first after the last contact (frame 9: ryu free on 32, colossus on 33)"
+    }
+   },
+   "events": [
+    [
+     9,
+     "def_dmg"
+    ],
+    [
+     9,
+     "def_hit"
+    ],
+    [
+     9,
+     "def_stun"
+    ]
+   ],
+   "damage": {
+    "ryu": 6,
+    "colossus": 0,
+    "psylocke": 0
+   },
+   "adv": -1,
+   "free": {
+    "last_contact": 9,
+    "defender": 32,
+    "attacker": 33,
+    "ryu": 32,
+    "colossus": 33
+   },
+   "consequence": null,
+   "knockdown": "sweep",
+   "pass": true,
+   "on_frame": true,
+   "test": "att colossus: srk vs late",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "colossus",
+   "assist": "psylocke",
+   "defender": "ryu",
+   "a": "meaty",
+   "d": "srk",
+   "tr": false,
+   "explorer": {
+    "side": "M",
+    "short": "hit",
+    "title": "No reversal: the low hits",
+    "ev": {
+     "k": "hitR",
+     "at": 1,
+     "how": "cr",
+     "by": "att",
+     "why": "measured: ryu is free 1 frames first after the last contact (frame 1: ryu free on 24, colossus on 25)"
+    }
+   },
+   "events": [
+    [
+     1,
+     "def_dmg"
+    ],
+    [
+     1,
+     "def_hit"
+    ],
+    [
+     1,
+     "def_stun"
+    ]
+   ],
+   "damage": {
+    "ryu": 6,
+    "colossus": 0,
+    "psylocke": 0
+   },
+   "adv": -1,
+   "free": {
+    "last_contact": 1,
+    "defender": 24,
+    "attacker": 25,
+    "ryu": 24,
+    "colossus": 25
+   },
+   "consequence": null,
+   "knockdown": "sweep",
+   "pass": true,
+   "on_frame": true,
+   "test": "att colossus: srk vs meaty",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "colossus",
+   "assist": "psylocke",
+   "defender": "ryu",
+   "a": "psy",
+   "d": "srk",
+   "tr": false,
+   "explorer": {
+    "side": "M",
+    "short": "hit",
+    "title": "No reversal: the blade hits",
+    "ev": {
+     "k": "hitR",
+     "at": 2,
+     "how": "cr",
+     "by": "psy"
+    }
+   },
+   "events": [
+    [
+     2,
+     "def_dmg"
+    ],
+    [
+     2,
+     "def_hit"
+    ],
+    [
+     2,
+     "def_stun"
+    ]
+   ],
+   "damage": {
+    "ryu": 14,
+    "colossus": 0,
+    "psylocke": 0
+   },
+   "adv": null,
+   "free": {
+    "last_contact": 9,
+    "defender": null,
+    "attacker": 10,
+    "ryu": null,
+    "colossus": 10
+   },
+   "consequence": null,
+   "knockdown": "sweep",
+   "pass": true,
+   "on_frame": true,
+   "test": "att colossus: srk vs psy",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "colossus",
+   "assist": "psylocke",
+   "defender": "ryu",
+   "a": "shk",
+   "d": "srk",
+   "tr": false,
+   "explorer": {
+    "side": "M",
+    "short": "hit",
+    "title": "No reversal: the s.HK hits",
+    "ev": {
+     "k": "hitR",
+     "at": 1,
+     "how": "cr",
+     "by": "att"
+    }
+   },
+   "events": [
+    [
+     1,
+     "def_dmg"
+    ],
+    [
+     1,
+     "def_hit"
+    ],
+    [
+     1,
+     "def_stun"
+    ],
+    [
+     50,
+     "def_airborne"
+    ]
+   ],
+   "damage": {
+    "ryu": 16,
+    "colossus": 0,
+    "psylocke": 0
+   },
+   "adv": 12,
+   "free": {
+    "last_contact": 1,
+    "defender": 59,
+    "attacker": 47,
+    "ryu": 59,
+    "colossus": 47
+   },
+   "consequence": null,
+   "knockdown": "sweep",
+   "pass": true,
+   "on_frame": true,
+   "test": "att colossus: srk vs shk",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "colossus",
+   "assist": "psylocke",
+   "defender": "ryu",
+   "a": "slp",
+   "d": "srk",
+   "tr": false,
+   "explorer": {
+    "side": "M",
+    "short": "hit",
+    "title": "No reversal: the s.LP hits",
+    "ev": {
+     "k": "hitR",
+     "at": 1,
+     "how": "cr",
+     "by": "att"
+    }
+   },
+   "events": [
+    [
+     1,
+     "def_dmg"
+    ],
+    [
+     1,
+     "def_hit"
+    ],
+    [
+     1,
+     "def_stun"
+    ]
+   ],
+   "damage": {
+    "ryu": 6,
+    "colossus": 0,
+    "psylocke": 0
+   },
+   "adv": 4,
+   "free": {
+    "last_contact": 1,
+    "defender": 24,
+    "attacker": 20,
+    "ryu": 24,
+    "colossus": 20
+   },
+   "consequence": null,
+   "knockdown": "sweep",
+   "pass": true,
+   "on_frame": true,
+   "test": "att colossus: srk vs slp",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "colossus",
+   "assist": "psylocke",
+   "defender": "ryu",
+   "a": "thr1",
+   "d": "srk",
+   "tr": false,
+   "explorer": {
+    "side": "M",
+    "short": "hit",
+    "title": "No reversal: the s.HP hits",
+    "ev": {
+     "k": "hitR",
+     "at": 13,
+     "how": "cr",
+     "by": "att",
+     "why": "measured: ryu is free 5 frames first after the last contact (frame 13: ryu free on 53, colossus on 58)"
+    }
+   },
+   "events": [
+    [
+     13,
+     "def_dmg"
+    ],
+    [
+     13,
+     "def_hit"
+    ],
+    [
+     13,
+     "def_stun"
+    ],
+    [
+     50,
+     "def_airborne"
+    ]
+   ],
+   "damage": {
+    "ryu": 16,
+    "colossus": 0,
+    "psylocke": 0
+   },
+   "adv": -5,
+   "free": {
+    "last_contact": 13,
+    "defender": 53,
+    "attacker": 58,
+    "ryu": 53,
+    "colossus": 58
+   },
+   "consequence": null,
+   "knockdown": "sweep",
+   "pass": true,
+   "on_frame": true,
+   "test": "att colossus: srk vs thr1",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "colossus",
+   "assist": "psylocke",
+   "defender": "ryu",
+   "a": "thr4",
+   "d": "srk",
+   "tr": false,
+   "explorer": {
+    "side": "M",
+    "short": "thrown",
+    "title": "No reversal: thrown on frame 4",
+    "ev": {
+     "k": "thrR",
+     "at": 4
+    }
+   },
+   "events": [
+    [
+     4,
+     "def_thrown"
+    ],
+    [
+     36,
+     "def_dmg"
+    ],
+    [
+     36,
+     "def_hit"
+    ]
+   ],
+   "damage": {
+    "ryu": 16,
+    "colossus": 0,
+    "psylocke": 0
+   },
+   "adv": 38,
+   "free": {
+    "last_contact": 36,
+    "defender": 105,
+    "attacker": 67,
+    "ryu": 105,
+    "colossus": 67
+   },
+   "consequence": null,
+   "knockdown": "sweep",
+   "pass": true,
+   "on_frame": true,
+   "test": "att colossus: srk vs thr4",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "colossus",
+   "assist": "psylocke",
+   "defender": "ryu",
+   "a": "bait",
+   "d": "tech",
+   "tr": false,
+   "explorer": {
+    "side": "R",
+    "short": "throws",
+    "title": "Ryu's →+HP throws Colossus as he backs off",
+    "ev": {
+     "k": "thrM",
+     "at": 5
+    }
+   },
+   "events": [
+    [
+     5,
+     "att_thrown"
+    ],
+    [
+     37,
+     "att_hit"
+    ]
+   ],
+   "damage": {
+    "ryu": 0,
+    "colossus": 13,
+    "psylocke": 0
+   },
+   "adv": -14,
+   "free": {
+    "last_contact": 37,
+    "defender": 65,
+    "attacker": 79,
+    "ryu": 65,
+    "colossus": 79
+   },
+   "consequence": null,
+   "knockdown": "sweep",
+   "pass": true,
+   "on_frame": true,
+   "test": "att colossus: tech vs bait",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "colossus",
+   "assist": "psylocke",
+   "defender": "ryu",
+   "a": "late",
+   "d": "tech",
+   "tr": false,
+   "explorer": {
+    "side": "R",
+    "short": "throws",
+    "title": "Colossus stands inside Ryu's throw reach: thrown on frame 5",
+    "ev": {
+     "k": "thrM",
+     "at": 5
+    }
+   },
+   "events": [
+    [
+     5,
+     "att_thrown"
+    ],
+    [
+     37,
+     "att_hit"
+    ]
+   ],
+   "damage": {
+    "ryu": 0,
+    "colossus": 13,
+    "psylocke": 0
+   },
+   "adv": -14,
+   "free": {
+    "last_contact": 37,
+    "defender": 65,
+    "attacker": 79,
+    "ryu": 65,
+    "colossus": 79
+   },
+   "consequence": null,
+   "knockdown": "sweep",
+   "pass": true,
+   "on_frame": true,
+   "test": "att colossus: tech vs late",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "colossus",
+   "assist": "psylocke",
+   "defender": "ryu",
+   "a": "meaty",
+   "d": "tech",
+   "tr": false,
+   "explorer": {
+    "side": "M",
+    "short": "hit",
+    "title": "Holding → is no guard",
+    "ev": {
+     "k": "hitR",
+     "at": 1,
+     "how": "lo",
+     "by": "att",
+     "why": "measured: ryu is free 1 frames first after the last contact (frame 1: ryu free on 24, colossus on 25)"
+    }
+   },
+   "events": [
+    [
+     1,
+     "def_dmg"
+    ],
+    [
+     1,
+     "def_hit"
+    ],
+    [
+     1,
+     "def_stun"
+    ],
+    [
+     25,
+     "def_attacks"
+    ]
+   ],
+   "events_after": [
+    [
+     47,
+     "att_block"
+    ]
+   ],
+   "damage": {
+    "ryu": 6,
+    "colossus": 0,
+    "psylocke": 0
+   },
+   "adv": -1,
+   "free": {
+    "last_contact": 1,
+    "defender": 24,
+    "attacker": 25,
+    "ryu": 24,
+    "colossus": 25
+   },
+   "consequence": null,
+   "knockdown": "sweep",
+   "pass": true,
+   "on_frame": true,
+   "test": "att colossus: tech vs meaty",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "colossus",
+   "assist": "psylocke",
+   "defender": "ryu",
+   "a": "psy",
+   "d": "tech",
+   "tr": false,
+   "explorer": {
+    "side": "M",
+    "short": "hit",
+    "title": "Holding → is no guard",
+    "ev": {
+     "k": "hitR",
+     "at": 2,
+     "how": "hi",
+     "by": "psy"
+    }
+   },
+   "events": [
+    [
+     2,
+     "def_dmg"
+    ],
+    [
+     2,
+     "def_hit"
+    ],
+    [
+     2,
+     "def_stun"
+    ]
+   ],
+   "damage": {
+    "ryu": 14,
+    "colossus": 0,
+    "psylocke": 0
+   },
+   "adv": null,
+   "free": {
+    "last_contact": 9,
+    "defender": null,
+    "attacker": 10,
+    "ryu": null,
+    "colossus": 10
+   },
+   "consequence": null,
+   "knockdown": "sweep",
+   "pass": true,
+   "on_frame": true,
+   "test": "att colossus: tech vs psy",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "colossus",
+   "assist": "psylocke",
+   "defender": "ryu",
+   "a": "shk",
+   "d": "tech",
+   "tr": false,
+   "explorer": {
+    "side": "M",
+    "short": "hit",
+    "title": "Holding → is no guard",
+    "ev": {
+     "k": "hitR",
+     "at": 1,
+     "how": "hi",
+     "by": "att"
+    }
+   },
+   "events": [
+    [
+     1,
+     "def_dmg"
+    ],
+    [
+     1,
+     "def_hit"
+    ],
+    [
+     1,
+     "def_stun"
+    ],
+    [
+     50,
+     "def_airborne"
+    ]
+   ],
+   "damage": {
+    "ryu": 16,
+    "colossus": 0,
+    "psylocke": 0
+   },
+   "adv": 12,
+   "free": {
+    "last_contact": 1,
+    "defender": 59,
+    "attacker": 47,
+    "ryu": 59,
+    "colossus": 47
+   },
+   "consequence": null,
+   "knockdown": "sweep",
+   "pass": true,
+   "on_frame": true,
+   "test": "att colossus: tech vs shk",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "colossus",
+   "assist": "psylocke",
+   "defender": "ryu",
+   "a": "slp",
+   "d": "tech",
+   "tr": false,
+   "explorer": {
+    "side": "M",
+    "short": "hit",
+    "title": "Holding → is no guard",
+    "ev": {
+     "k": "hitR",
+     "at": 1,
+     "how": "hi",
+     "by": "att"
+    }
+   },
+   "events": [
+    [
+     1,
+     "def_dmg"
+    ],
+    [
+     1,
+     "def_hit"
+    ],
+    [
+     1,
+     "def_stun"
+    ]
+   ],
+   "events_after": [
+    [
+     25,
+     "def_attacks"
+    ],
+    [
+     47,
+     "att_block"
+    ]
+   ],
+   "damage": {
+    "ryu": 6,
+    "colossus": 0,
+    "psylocke": 0
+   },
+   "adv": 4,
+   "free": {
+    "last_contact": 1,
+    "defender": 24,
+    "attacker": 20,
+    "ryu": 24,
+    "colossus": 20
+   },
+   "consequence": null,
+   "knockdown": "sweep",
+   "pass": true,
+   "on_frame": true,
+   "test": "att colossus: tech vs slp",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "colossus",
+   "assist": "psylocke",
+   "defender": "ryu",
+   "a": "thr1",
+   "d": "tech",
+   "tr": false,
+   "explorer": {
+    "side": "R",
+    "short": "throws",
+    "title": "Ryu's throw beats the s.HP",
+    "ev": {
+     "k": "thrM",
+     "at": 5
+    }
+   },
+   "events": [
+    [
+     5,
+     "att_thrown"
+    ],
+    [
+     37,
+     "att_hit"
+    ]
+   ],
+   "damage": {
+    "ryu": 0,
+    "colossus": 13,
+    "psylocke": 0
+   },
+   "adv": -14,
+   "free": {
+    "last_contact": 37,
+    "defender": 65,
+    "attacker": 79,
+    "ryu": 65,
+    "colossus": 79
+   },
+   "consequence": null,
+   "knockdown": "sweep",
+   "pass": true,
+   "on_frame": true,
+   "test": "att colossus: tech vs thr1",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "colossus",
+   "assist": "psylocke",
+   "defender": "ryu",
+   "a": "thr4",
+   "d": "tech",
+   "tr": false,
+   "explorer": {
+    "side": "N",
+    "short": "tech",
+    "title": "Throw broken: both knocked apart",
+    "ev": {
+     "k": "tech",
+     "at": 27,
+     "grab": 4,
+     "why": "measured: colossus is free 9 frames first after the last contact (frame 4: ryu free on 36, colossus on 27)"
+    }
+   },
+   "events": [
+    [
+     4,
+     "def_thrown"
+    ],
+    [
+     27,
+     "def_airborne"
+    ],
+    [
+     27,
+     "tech"
+    ]
+   ],
+   "damage": {
+    "ryu": 0,
+    "colossus": 0,
+    "psylocke": 0
+   },
+   "adv": 9,
+   "free": {
+    "last_contact": 4,
+    "defender": 36,
+    "attacker": 27,
+    "ryu": 36,
+    "colossus": 27
+   },
+   "consequence": null,
+   "knockdown": "sweep",
+   "pass": true,
+   "on_frame": true,
+   "test": "att colossus: tech vs thr4",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "colossus",
+   "assist": "psylocke",
+   "defender": "ryu",
+   "a": "bait",
+   "d": "ub",
+   "tr": false,
+   "explorer": {
+    "side": "N",
+    "short": "—",
+    "title": "Ryu jumps out; neutral",
+    "ev": {
+     "k": "esc"
+    }
+   },
+   "events": [
+    [
+     4,
+     "def_airborne"
+    ]
+   ],
+   "damage": {
+    "ryu": 0,
+    "colossus": 0,
+    "psylocke": 0
+   },
+   "adv": null,
+   "free": null,
+   "consequence": null,
+   "knockdown": "sweep",
+   "pass": true,
+   "on_frame": null,
+   "test": "att colossus: ub vs bait",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "colossus",
+   "assist": "psylocke",
+   "defender": "ryu",
+   "a": "late",
+   "d": "ub",
+   "tr": false,
+   "explorer": {
+    "side": "N",
+    "short": "escapes",
+    "title": "The cr.LK passes under the jump",
+    "ev": {
+     "k": "esc"
+    }
+   },
+   "events": [
+    [
+     4,
+     "def_airborne"
+    ]
+   ],
+   "damage": {
+    "ryu": 0,
+    "colossus": 0,
+    "psylocke": 0
+   },
+   "adv": null,
+   "free": null,
+   "consequence": null,
+   "knockdown": "sweep",
+   "pass": true,
+   "on_frame": null,
+   "test": "att colossus: ub vs late",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "colossus",
+   "assist": "psylocke",
+   "defender": "ryu",
+   "a": "meaty",
+   "d": "ub",
+   "tr": false,
+   "explorer": {
+    "side": "M",
+    "short": "hit",
+    "title": "Guards standing: the low hits",
+    "ev": {
+     "k": "hitR",
+     "at": 1,
+     "how": "lo",
+     "by": "att"
+    }
+   },
+   "events": [
+    [
+     1,
+     "def_dmg"
+    ],
+    [
+     1,
+     "def_hit"
+    ],
+    [
+     1,
+     "def_stun"
+    ],
+    [
+     27,
+     "def_airborne"
+    ]
+   ],
+   "damage": {
+    "ryu": 6,
+    "colossus": 0,
+    "psylocke": 0
+   },
+   "adv": 2,
+   "free": {
+    "last_contact": 1,
+    "defender": 27,
+    "attacker": 25,
+    "ryu": 27,
+    "colossus": 25
+   },
+   "consequence": null,
+   "knockdown": "sweep",
+   "pass": true,
+   "on_frame": true,
+   "test": "att colossus: ub vs meaty",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "colossus",
+   "assist": "psylocke",
+   "defender": "ryu",
+   "a": "psy",
+   "d": "ub",
+   "tr": false,
+   "explorer": {
+    "side": "N",
+    "short": "blocked",
+    "title": "Blocks the assist; Colossus dashes in low",
+    "ev": {
+     "k": "blk",
+     "at": 2,
+     "from": 2,
+     "crouch": false,
+     "by": "psy",
+     "then": 31,
+     "why": "measured: colossus is free 21 frames first (frame 10), but can't use it: tried cr.LK, cr.LK (walked in), s.LP, s.LP (walked in), cr.LP, cr.LP (walked in), s.HP, s.HP (walked in), s.HK, s.HK (walked in), cr.HP, cr.HP (walked in) from frame 3, due by frame None: cr.LK (walked in): missed"
+    }
+   },
+   "matrix": {
+    "side": "M",
+    "ev": {
+     "k": "blk",
+     "at": 2,
+     "from": 2,
+     "crouch": false,
+     "by": "psy",
+     "then": 31
+    }
+   },
+   "events": [
+    [
+     2,
+     "def_block"
+    ],
+    [
+     2,
+     "def_dmg"
+    ]
+   ],
+   "events_after": [
+    [
+     32,
+     "def_airborne"
+    ]
+   ],
+   "damage": {
+    "ryu": 2,
+    "colossus": 0,
+    "psylocke": 0
+   },
+   "adv": 21,
+   "free": {
+    "last_contact": 9,
+    "defender": 31,
+    "attacker": 10,
+    "ryu": 31,
+    "colossus": 10
+   },
+   "adv_first": 21,
+   "free_first": {
+    "last_contact": 9,
+    "defender": 31,
+    "attacker": 10,
+    "ryu": 31,
+    "colossus": 10
+   },
+   "adv_first_after": "the first exchange",
+   "adv_after": "the follow-up",
+   "consequence": {
+    "gainer": "colossus",
+    "from": 3,
+    "hit": null,
+    "damage": 1,
+    "move": "cr.LK (walked in)",
+    "probe": true,
+    "why_not": "cr.LK (walked in): missed",
+    "tried": [
+     "cr.LK",
+     "cr.LK (walked in)",
+     "s.LP",
+     "s.LP (walked in)",
+     "cr.LP",
+     "cr.LP (walked in)",
+     "s.HP",
+     "s.HP (walked in)",
+     "s.HK",
+     "s.HK (walked in)",
+     "cr.HP",
+     "cr.HP (walked in)"
+    ],
+    "by": null
+   },
+   "knockdown": "sweep",
+   "pass": true,
+   "on_frame": true,
+   "test": "att colossus: ub vs psy",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "colossus",
+   "assist": "psylocke",
+   "defender": "ryu",
+   "a": "shk",
+   "d": "ub",
+   "tr": false,
+   "explorer": {
+    "side": "N",
+    "short": "block",
+    "title": "Guards standing: blocks the s.HK, Colossus -12, out of reach",
+    "ev": {
+     "k": "blk",
+     "at": 1,
+     "from": -10,
+     "crouch": false,
+     "by": "att",
+     "why": "Ryu is ahead, but Colossus is about 217–255 units away: nothing of Ryu's reaches him before he is free, and a walk-up throw comes long after (measured with Magneto against Ryu)."
+    }
+   },
+   "events": [
+    [
+     1,
+     "def_block"
+    ],
+    [
+     37,
+     "def_airborne"
+    ]
+   ],
+   "damage": {
+    "ryu": 0,
+    "colossus": 0,
+    "psylocke": 0
+   },
+   "adv": -11,
+   "free": {
+    "last_contact": 1,
+    "defender": 36,
+    "attacker": 47,
+    "ryu": 36,
+    "colossus": 47
+   },
+   "consequence": null,
+   "knockdown": "sweep",
+   "pass": true,
+   "on_frame": true,
+   "test": "att colossus: ub vs shk",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "colossus",
+   "assist": "psylocke",
+   "defender": "ryu",
+   "a": "slp",
+   "d": "ub",
+   "tr": false,
+   "explorer": {
+    "side": "N",
+    "short": "block",
+    "title": "Guards standing: blocks the s.LP, Colossus +3",
+    "ev": {
+     "k": "blk",
+     "at": 1,
+     "from": -2,
+     "crouch": false,
+     "by": "att",
+     "why": "measured: colossus is free 3 frames first after the last contact (frame 1: ryu free on 23, colossus on 20)"
+    }
+   },
+   "events": [
+    [
+     1,
+     "def_block"
+    ]
+   ],
+   "events_after": [
+    [
+     24,
+     "def_airborne"
+    ]
+   ],
+   "damage": {
+    "ryu": 0,
+    "colossus": 0,
+    "psylocke": 0
+   },
+   "adv": 3,
+   "free": {
+    "last_contact": 1,
+    "defender": 23,
+    "attacker": 20,
+    "ryu": 23,
+    "colossus": 20
+   },
+   "consequence": null,
+   "knockdown": "sweep",
+   "pass": true,
+   "on_frame": true,
+   "test": "att colossus: ub vs slp",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "colossus",
+   "assist": "psylocke",
+   "defender": "ryu",
+   "a": "thr1",
+   "d": "ub",
+   "tr": false,
+   "explorer": {
+    "side": "N",
+    "short": "whiffs",
+    "title": "Jumps out of the guard; the s.HP misses",
+    "ev": {
+     "k": "none"
+    }
+   },
+   "events": [
+    [
+     7,
+     "def_airborne"
+    ]
+   ],
+   "damage": {
+    "ryu": 0,
+    "colossus": 0,
+    "psylocke": 0
+   },
+   "adv": null,
+   "free": null,
+   "consequence": null,
+   "knockdown": "sweep",
+   "pass": true,
+   "on_frame": null,
+   "test": "att colossus: ub vs thr1",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "colossus",
+   "assist": "psylocke",
+   "defender": "ryu",
+   "a": "thr4",
+   "d": "ub",
+   "tr": false,
+   "explorer": {
+    "side": "N",
+    "short": "whiffs",
+    "title": "Jumps clear of the throw; the s.HP misses",
+    "ev": {
+     "k": "none"
+    }
+   },
+   "events": [
+    [
+     4,
+     "def_airborne"
+    ]
+   ],
+   "damage": {
+    "ryu": 0,
+    "colossus": 0,
+    "psylocke": 0
+   },
+   "adv": null,
+   "free": null,
+   "consequence": null,
+   "knockdown": "sweep",
+   "pass": true,
+   "on_frame": null,
+   "test": "att colossus: ub vs thr4",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "colossus",
+   "assist": "psylocke",
+   "defender": "ryu",
+   "a": "bait",
+   "d": "xg",
+   "tr": false,
+   "explorer": {
+    "side": "N",
+    "short": "—",
+    "title": "Nothing happens",
+    "ev": {
+     "k": "none"
+    }
+   },
+   "events": [],
+   "damage": {
+    "ryu": 0,
+    "colossus": 0,
+    "psylocke": 0
+   },
+   "adv": null,
+   "free": null,
+   "consequence": null,
+   "knockdown": "sweep",
+   "pass": true,
+   "on_frame": null,
+   "test": "att colossus: xg vs bait",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "colossus",
+   "assist": "psylocke",
+   "defender": "ryu",
+   "a": "late",
+   "d": "xg",
+   "tr": false,
+   "explorer": {
+    "side": "M",
+    "short": "hit",
+    "title": "Holding toward Colossus is no guard",
+    "ev": {
+     "k": "hitR",
+     "at": 9,
+     "how": "lo",
+     "by": "att",
+     "why": "measured: ryu is free 1 frames first after the last contact (frame 9: ryu free on 32, colossus on 33)"
+    }
+   },
+   "events": [
+    [
+     9,
+     "def_dmg"
+    ],
+    [
+     9,
+     "def_hit"
+    ],
+    [
+     9,
+     "def_stun"
+    ]
+   ],
+   "damage": {
+    "ryu": 6,
+    "colossus": 0,
+    "psylocke": 0
+   },
+   "adv": -1,
+   "free": {
+    "last_contact": 9,
+    "defender": 32,
+    "attacker": 33,
+    "ryu": 32,
+    "colossus": 33
+   },
+   "consequence": null,
+   "knockdown": "sweep",
+   "pass": true,
+   "on_frame": true,
+   "test": "att colossus: xg vs late",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "colossus",
+   "assist": "psylocke",
+   "defender": "ryu",
+   "a": "meaty",
+   "d": "xg",
+   "tr": false,
+   "explorer": {
+    "side": "M",
+    "short": "hit",
+    "title": "Holding toward Colossus is no guard",
+    "ev": {
+     "k": "hitR",
+     "at": 1,
+     "how": "lo",
+     "by": "att",
+     "why": "measured: ryu is free 1 frames first after the last contact (frame 1: ryu free on 24, colossus on 25)"
+    }
+   },
+   "events": [
+    [
+     1,
+     "def_dmg"
+    ],
+    [
+     1,
+     "def_hit"
+    ],
+    [
+     1,
+     "def_stun"
+    ]
+   ],
+   "damage": {
+    "ryu": 6,
+    "colossus": 0,
+    "psylocke": 0
+   },
+   "adv": -1,
+   "free": {
+    "last_contact": 1,
+    "defender": 24,
+    "attacker": 25,
+    "ryu": 24,
+    "colossus": 25
+   },
+   "consequence": null,
+   "knockdown": "sweep",
+   "pass": true,
+   "on_frame": true,
+   "test": "att colossus: xg vs meaty",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "colossus",
+   "assist": "psylocke",
+   "defender": "ryu",
+   "a": "psy",
+   "d": "xg",
+   "tr": false,
+   "explorer": {
+    "side": "M",
+    "short": "hit",
+    "title": "Holding toward the assist is no guard",
+    "ev": {
+     "k": "hitR",
+     "at": 2,
+     "how": "hi",
+     "by": "psy"
+    }
+   },
+   "events": [
+    [
+     2,
+     "def_dmg"
+    ],
+    [
+     2,
+     "def_hit"
+    ],
+    [
+     2,
+     "def_stun"
+    ]
+   ],
+   "damage": {
+    "ryu": 14,
+    "colossus": 0,
+    "psylocke": 0
+   },
+   "adv": null,
+   "free": {
+    "last_contact": 9,
+    "defender": null,
+    "attacker": 10,
+    "ryu": null,
+    "colossus": 10
+   },
+   "consequence": null,
+   "knockdown": "sweep",
+   "pass": true,
+   "on_frame": true,
+   "test": "att colossus: xg vs psy",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "colossus",
+   "assist": "psylocke",
+   "defender": "ryu",
+   "a": "shk",
+   "d": "xg",
+   "tr": false,
+   "explorer": {
+    "side": "M",
+    "short": "hit",
+    "title": "Holding toward Colossus is no guard",
+    "ev": {
+     "k": "hitR",
+     "at": 1,
+     "how": "hi",
+     "by": "att"
+    }
+   },
+   "events": [
+    [
+     1,
+     "def_dmg"
+    ],
+    [
+     1,
+     "def_hit"
+    ],
+    [
+     1,
+     "def_stun"
+    ],
+    [
+     50,
+     "def_airborne"
+    ]
+   ],
+   "damage": {
+    "ryu": 16,
+    "colossus": 0,
+    "psylocke": 0
+   },
+   "adv": 12,
+   "free": {
+    "last_contact": 1,
+    "defender": 59,
+    "attacker": 47,
+    "ryu": 59,
+    "colossus": 47
+   },
+   "consequence": null,
+   "knockdown": "sweep",
+   "pass": true,
+   "on_frame": true,
+   "test": "att colossus: xg vs shk",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "colossus",
+   "assist": "psylocke",
+   "defender": "ryu",
+   "a": "slp",
+   "d": "xg",
+   "tr": false,
+   "explorer": {
+    "side": "M",
+    "short": "hit",
+    "title": "Holding toward Colossus is no guard",
+    "ev": {
+     "k": "hitR",
+     "at": 1,
+     "how": "hi",
+     "by": "att"
+    }
+   },
+   "events": [
+    [
+     1,
+     "def_dmg"
+    ],
+    [
+     1,
+     "def_hit"
+    ],
+    [
+     1,
+     "def_stun"
+    ]
+   ],
+   "damage": {
+    "ryu": 6,
+    "colossus": 0,
+    "psylocke": 0
+   },
+   "adv": 4,
+   "free": {
+    "last_contact": 1,
+    "defender": 24,
+    "attacker": 20,
+    "ryu": 24,
+    "colossus": 20
+   },
+   "consequence": null,
+   "knockdown": "sweep",
+   "pass": true,
+   "on_frame": true,
+   "test": "att colossus: xg vs slp",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "colossus",
+   "assist": "psylocke",
+   "defender": "ryu",
+   "a": "thr1",
+   "d": "xg",
+   "tr": false,
+   "explorer": {
+    "side": "M",
+    "short": "hit",
+    "title": "No throw yet: s.HP hits",
+    "ev": {
+     "k": "hitR",
+     "at": 13,
+     "how": "hi",
+     "by": "att",
+     "why": "measured: ryu is free 5 frames first after the last contact (frame 13: ryu free on 53, colossus on 58)"
+    }
+   },
+   "events": [
+    [
+     13,
+     "def_dmg"
+    ],
+    [
+     13,
+     "def_hit"
+    ],
+    [
+     13,
+     "def_stun"
+    ],
+    [
+     50,
+     "def_airborne"
+    ]
+   ],
+   "damage": {
+    "ryu": 16,
+    "colossus": 0,
+    "psylocke": 0
+   },
+   "adv": -5,
+   "free": {
+    "last_contact": 13,
+    "defender": 53,
+    "attacker": 58,
+    "ryu": 53,
+    "colossus": 58
+   },
+   "consequence": null,
+   "knockdown": "sweep",
+   "pass": true,
+   "on_frame": true,
+   "test": "att colossus: xg vs thr1",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "colossus",
+   "assist": "psylocke",
+   "defender": "ryu",
+   "a": "thr4",
+   "d": "xg",
+   "tr": false,
+   "explorer": {
+    "side": "M",
+    "short": "thrown",
+    "title": "Thrown on frame 4",
+    "ev": {
+     "k": "thrR",
+     "at": 4
+    }
+   },
+   "events": [
+    [
+     4,
+     "def_thrown"
+    ],
+    [
+     36,
+     "def_dmg"
+    ],
+    [
+     36,
+     "def_hit"
+    ]
+   ],
+   "damage": {
+    "ryu": 16,
+    "colossus": 0,
+    "psylocke": 0
+   },
+   "adv": 38,
+   "free": {
+    "last_contact": 36,
+    "defender": 105,
+    "attacker": 67,
+    "ryu": 105,
+    "colossus": 67
+   },
+   "consequence": null,
+   "knockdown": "sweep",
+   "pass": true,
+   "on_frame": true,
+   "test": "att colossus: xg vs thr4",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "colossus",
+   "assist": "psylocke",
+   "defender": "ryu",
+   "a": "bait",
+   "d": "srk",
+   "tr": true,
+   "explorer": {
+    "side": "M",
+    "short": "punished",
+    "title": "Blocked: Ryu -18",
+    "ev": {
+     "k": "punish",
+     "at": 36,
+     "blocked": 4,
+     "why": "measured: colossus is free first and punishes: s.LP hits on frame 54 for 15"
+    }
+   },
+   "events": [
+    [
+     1,
+     "def_attacks"
+    ],
+    [
+     4,
+     "att_block"
+    ],
+    [
+     19,
+     "def_airborne"
+    ],
+    [
+     54,
+     "def_dmg"
+    ],
+    [
+     54,
+     "def_hit"
+    ],
+    [
+     54,
+     "def_stun"
+    ]
+   ],
+   "damage": {
+    "ryu": 15,
+    "colossus": 2,
+    "psylocke": 0
+   },
+   "adv": 0,
+   "free": {
+    "last_contact": 71,
+    "defender": 104,
+    "attacker": 104,
+    "ryu": 104,
+    "colossus": 104
+   },
+   "adv_first": null,
+   "free_first": {
+    "last_contact": 4,
+    "defender": null,
+    "attacker": 32,
+    "hit_by_follow_up": 54,
+    "ryu": null,
+    "colossus": 32
+   },
+   "adv_first_after": "the first exchange",
+   "adv_after": "the follow-up",
+   "adv_first_why": "the follow-up hit on frame 54, before ryu was free",
+   "consequence": {
+    "gainer": "colossus",
+    "from": 8,
+    "hit": 54,
+    "damage": 15,
+    "move": "s.LP",
+    "probe": true,
+    "why_not": null,
+    "tried": [
+     "cr.LK",
+     "cr.LK (walked in)",
+     "s.LP",
+     "s.LP (walked in)",
+     "cr.LP",
+     "cr.LP (walked in)",
+     "s.HP",
+     "s.HP (walked in)",
+     "s.HK",
+     "s.HK (walked in)",
+     "cr.HP",
+     "cr.HP (walked in)"
+    ],
+    "by": 39
+   },
+   "knockdown": "sweep",
+   "pass": true,
+   "on_frame": null,
+   "test": "att colossus: srk vs bait (True Reversals)",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "colossus",
+   "assist": "psylocke",
+   "defender": "ryu",
+   "a": "late",
+   "d": "srk",
+   "tr": true,
+   "explorer": {
+    "side": "R",
+    "short": "reversal",
+    "title": "Shoryuken (L) goes through and hits",
+    "ev": {
+     "k": "hitM",
+     "at": 4,
+     "by": "rev"
+    }
+   },
+   "events": [
+    [
+     1,
+     "def_attacks"
+    ],
+    [
+     4,
+     "att_hit"
+    ],
+    [
+     19,
+     "def_airborne"
+    ]
+   ],
+   "damage": {
+    "ryu": 0,
+    "colossus": 16,
+    "psylocke": 0
+   },
+   "adv": -1,
+   "free": {
+    "last_contact": 4,
+    "defender": 66,
+    "attacker": 67,
+    "ryu": 66,
+    "colossus": 67
+   },
+   "consequence": null,
+   "knockdown": "sweep",
+   "pass": true,
+   "on_frame": true,
+   "test": "att colossus: srk vs late (True Reversals)",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "colossus",
+   "assist": "psylocke",
+   "defender": "ryu",
+   "a": "meaty",
+   "d": "srk",
+   "tr": true,
+   "explorer": {
+    "side": "R",
+    "short": "reversal",
+    "title": "Shoryuken (L) goes through and hits",
+    "ev": {
+     "k": "hitM",
+     "at": 4,
+     "by": "rev"
+    }
+   },
+   "events": [
+    [
+     1,
+     "def_attacks"
+    ],
+    [
+     4,
+     "att_hit"
+    ],
+    [
+     19,
+     "def_airborne"
+    ]
+   ],
+   "damage": {
+    "ryu": 0,
+    "colossus": 16,
+    "psylocke": 0
+   },
+   "adv": -1,
+   "free": {
+    "last_contact": 4,
+    "defender": 66,
+    "attacker": 67,
+    "ryu": 66,
+    "colossus": 67
+   },
+   "consequence": null,
+   "knockdown": "sweep",
+   "pass": true,
+   "on_frame": true,
+   "test": "att colossus: srk vs meaty (True Reversals)",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "colossus",
+   "assist": "psylocke",
+   "defender": "ryu",
+   "a": "psy",
+   "d": "srk",
+   "tr": true,
+   "explorer": {
+    "side": "R",
+    "short": "hits the assist",
+    "title": "Hits Psylocke; Colossus answers from afar",
+    "ev": {
+     "k": "hitPsy",
+     "at": 4,
+     "then": 36,
+     "why": "A trade in Ryu's favour: Psylocke loses far more than Ryu (measured with Magneto against Ryu: 23 against 4)."
+    }
+   },
+   "events": [
+    [
+     1,
+     "def_attacks"
+    ],
+    [
+     4,
+     "psy_hit"
+    ],
+    [
+     19,
+     "def_airborne"
+    ]
+   ],
+   "damage": {
+    "ryu": 0,
+    "colossus": 0,
+    "psylocke": 23
+   },
+   "adv": 61,
+   "free": {
+    "last_contact": 4,
+    "defender": 66,
+    "attacker": 5,
+    "ryu": 66,
+    "colossus": 5
+   },
+   "consequence": null,
+   "knockdown": "sweep",
+   "pass": true,
+   "on_frame": true,
+   "test": "att colossus: srk vs psy (True Reversals)",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "colossus",
+   "assist": "psylocke",
+   "defender": "ryu",
+   "a": "shk",
+   "d": "srk",
+   "tr": true,
+   "explorer": {
+    "side": "R",
+    "short": "reversal",
+    "title": "Shoryuken (L) goes through and hits",
+    "ev": {
+     "k": "hitM",
+     "at": 4,
+     "by": "rev"
+    }
+   },
+   "events": [
+    [
+     1,
+     "def_attacks"
+    ],
+    [
+     4,
+     "att_hit"
+    ],
+    [
+     19,
+     "def_airborne"
+    ]
+   ],
+   "damage": {
+    "ryu": 0,
+    "colossus": 16,
+    "psylocke": 0
+   },
+   "adv": -1,
+   "free": {
+    "last_contact": 4,
+    "defender": 66,
+    "attacker": 67,
+    "ryu": 66,
+    "colossus": 67
+   },
+   "consequence": null,
+   "knockdown": "sweep",
+   "pass": true,
+   "on_frame": true,
+   "test": "att colossus: srk vs shk (True Reversals)",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "colossus",
+   "assist": "psylocke",
+   "defender": "ryu",
+   "a": "slp",
+   "d": "srk",
+   "tr": true,
+   "explorer": {
+    "side": "R",
+    "short": "reversal",
+    "title": "Shoryuken (L) goes through and hits",
+    "ev": {
+     "k": "hitM",
+     "at": 4,
+     "by": "rev"
+    }
+   },
+   "events": [
+    [
+     1,
+     "def_attacks"
+    ],
+    [
+     4,
+     "att_hit"
+    ],
+    [
+     19,
+     "def_airborne"
+    ]
+   ],
+   "damage": {
+    "ryu": 0,
+    "colossus": 16,
+    "psylocke": 0
+   },
+   "adv": -1,
+   "free": {
+    "last_contact": 4,
+    "defender": 66,
+    "attacker": 67,
+    "ryu": 66,
+    "colossus": 67
+   },
+   "consequence": null,
+   "knockdown": "sweep",
+   "pass": true,
+   "on_frame": true,
+   "test": "att colossus: srk vs slp (True Reversals)",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "colossus",
+   "assist": "psylocke",
+   "defender": "ryu",
+   "a": "thr1",
+   "d": "srk",
+   "tr": true,
+   "explorer": {
+    "side": "R",
+    "short": "reversal",
+    "title": "Shoryuken (L) goes through and hits",
+    "ev": {
+     "k": "hitM",
+     "at": 4,
+     "by": "rev"
+    }
+   },
+   "events": [
+    [
+     1,
+     "def_attacks"
+    ],
+    [
+     4,
+     "att_hit"
+    ],
+    [
+     19,
+     "def_airborne"
+    ]
+   ],
+   "damage": {
+    "ryu": 0,
+    "colossus": 16,
+    "psylocke": 0
+   },
+   "adv": -1,
+   "free": {
+    "last_contact": 4,
+    "defender": 66,
+    "attacker": 67,
+    "ryu": 66,
+    "colossus": 67
+   },
+   "consequence": null,
+   "knockdown": "sweep",
+   "pass": true,
+   "on_frame": true,
+   "test": "att colossus: srk vs thr1 (True Reversals)",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "colossus",
+   "assist": "psylocke",
+   "defender": "ryu",
+   "a": "thr4",
+   "d": "srk",
+   "tr": true,
+   "explorer": {
+    "side": "R",
+    "short": "reversal",
+    "title": "Shoryuken (L) can't be thrown",
+    "ev": {
+     "k": "hitM",
+     "at": 4,
+     "by": "rev"
+    }
+   },
+   "events": [
+    [
+     1,
+     "def_attacks"
+    ],
+    [
+     4,
+     "att_hit"
+    ],
+    [
+     19,
+     "def_airborne"
+    ]
+   ],
+   "damage": {
+    "ryu": 0,
+    "colossus": 16,
+    "psylocke": 0
+   },
+   "adv": -1,
+   "free": {
+    "last_contact": 4,
+    "defender": 66,
+    "attacker": 67,
+    "ryu": 66,
+    "colossus": 67
+   },
+   "consequence": null,
+   "knockdown": "sweep",
+   "pass": true,
+   "on_frame": true,
+   "test": "att colossus: srk vs thr4 (True Reversals)",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  }
+ ]
+}

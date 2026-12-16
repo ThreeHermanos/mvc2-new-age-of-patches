@@ -3,7 +3,7 @@
 import { Info } from './Info';
 import { NormalsGrid } from './Normals';
 import { showcasesOf } from './showcase';
-import { animAt, effectsOf, listMove, moveList, type Aud, type CharData, type ListMove, type Pick } from './model';
+import { animAt, dupsOfAll, effectsOf, listMove, moveList, type Aud, type CharData, type ListMove, type Pick } from './model';
 
 const SECTIONS = ['Normals', 'Command normals', 'Special moves', 'Hyper combos', 'Throws', 'Team and assist', 'Movement', 'Other'];
 
@@ -12,6 +12,12 @@ export function MoveListPanel({ C, aud, pick, onPick }: { C: CharData; aud: Aud 
   // a move spawns effects when one of its animations is one an effect is made in
   const fxAnims = new Set(effectsOf(C).filter(e => !e.engine && e.anims.length).flatMap(e => (e.at?.anim ? [e.at.anim] : e.player).map(([g, i]) => animAt(C, g, i))));
   const hasFx = (m: ListMove) => [...m.anims, ...(m.variants || []).flatMap(v => v.anims)].some(([g, i]) => fxAnims.has(animAt(C, g, i)));
+  // the unplayed animations with the same pictures as one this move plays
+  const dups = (m: ListMove) => {
+    const d = dupsOfAll(C, [...m.anims, ...(m.variants || []).flatMap(v => v.anims)]);
+    return d.length ? <span className="mlvars mlused" title="Animations no code plays that show the same pictures as one this move plays">
+      <span className="note">Duplicates:</span>{d.map(([g, i]) => <button type="button" key={g + '/' + i} className="dup" onClick={() => onPick({ t: 'anim', gr: g, ix: i })}>{g}/{i}</button>)}</span> : null;
+  };
   const on = (n: number, v: number) => pick?.t === 'list' && pick.n === n && pick.v === v;
   const row = ({ m, n }: { m: ListMove; n: number }) => {
     const vs = m.variants?.length ? m.variants.map((v, k) => ({ label: v.label, k })) : [{ label: '', k: 0 }];
@@ -24,6 +30,7 @@ export function MoveListPanel({ C, aud, pick, onPick }: { C: CharData; aud: Aud 
       {m.input ? <span className="inp">{m.input}</span> : null}
       {ok.length > 1 ? <span className="mlvars">{ok.slice(1).map(v =>
         <button type="button" data-nav key={v.k} className={on(n, v.k) ? 'on' : undefined} onClick={() => onPick({ t: 'list', n, v: v.k })}>{v.label}</button>)}</span> : null}
+      {dups(m)}
     </div>;
   };
   return <>

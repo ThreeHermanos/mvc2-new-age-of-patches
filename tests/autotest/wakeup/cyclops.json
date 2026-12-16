@@ -1,0 +1,6248 @@
+{
+ "note": "Made by tests/autotest/wakeup_all.ts from web/src/design/allchars.ts and the disc data. Do not edit by hand.",
+ "character": {
+  "id": 6,
+  "name": "Cyclops",
+  "slug": "cyclops",
+  "moves": {
+   "low": {
+    "name": "cr.LK",
+    "anim": [
+     [
+      10,
+      0
+     ]
+    ],
+    "startup": 6,
+    "active": 2,
+    "total": 17,
+    "inv": 0,
+    "guard": "low",
+    "level": 1,
+    "down": 0,
+    "input": {
+     "stick": 2,
+     "btns": [
+      "LK"
+     ]
+    },
+    "reach": 102,
+    "height": [
+     -5,
+     7
+    ]
+   },
+   "sLP": {
+    "name": "s.LP",
+    "anim": [
+     [
+      7,
+      0
+     ]
+    ],
+    "startup": 6,
+    "active": 2,
+    "total": 16,
+    "inv": 0,
+    "guard": "mid",
+    "level": 1,
+    "down": 0,
+    "input": {
+     "stick": 5,
+     "btns": [
+      "LP"
+     ]
+    },
+    "reach": 85,
+    "height": [
+     69,
+     85
+    ]
+   },
+   "sHK": {
+    "name": "s.HK",
+    "anim": [
+     [
+      8,
+      2
+     ]
+    ],
+    "startup": 7,
+    "active": 10,
+    "total": 31,
+    "inv": 0,
+    "guard": "mid",
+    "level": 3,
+    "down": 0,
+    "input": {
+     "stick": 5,
+     "btns": [
+      "HK"
+     ]
+    },
+    "reach": 110,
+    "height": [
+     55,
+     106
+    ]
+   },
+   "sHP": {
+    "name": "s.HP",
+    "anim": [
+     [
+      7,
+      2
+     ]
+    ],
+    "startup": 11,
+    "active": 30,
+    "total": 40,
+    "inv": 0,
+    "guard": "mid",
+    "level": 1,
+    "down": 0,
+    "input": {
+     "stick": 5,
+     "btns": [
+      "HP"
+     ]
+    },
+    "reach": 263,
+    "height": [
+     79,
+     97
+    ]
+   },
+   "jLK": {
+    "name": "j.LK",
+    "anim": [
+     [
+      12,
+      0
+     ]
+    ],
+    "startup": 5,
+    "active": 10,
+    "total": 26,
+    "inv": 0,
+    "guard": "overhead",
+    "level": 1,
+    "down": 0,
+    "input": {
+     "stick": 5,
+     "btns": [
+      "LK"
+     ]
+    },
+    "reach": 47,
+    "height": [
+     65,
+     81
+    ]
+   },
+   "jHK": {
+    "name": "j.HK",
+    "anim": [
+     [
+      12,
+      2
+     ]
+    ],
+    "startup": 7,
+    "active": 3,
+    "total": 24,
+    "inv": 0,
+    "guard": "overhead",
+    "level": 2,
+    "down": 0,
+    "input": {
+     "stick": 5,
+     "btns": [
+      "HK"
+     ]
+    },
+    "reach": 108,
+    "height": [
+     57,
+     115
+    ]
+   },
+   "crLP": {
+    "name": "cr.LP",
+    "anim": [
+     [
+      9,
+      0
+     ]
+    ],
+    "startup": 6,
+    "active": 2,
+    "total": 14,
+    "inv": 0,
+    "guard": "mid",
+    "level": 1,
+    "down": 0,
+    "input": {
+     "stick": 2,
+     "btns": [
+      "LP"
+     ]
+    },
+    "reach": 72,
+    "height": [
+     47,
+     63
+    ]
+   },
+   "stepHP": {
+    "name": "s.HP",
+    "anim": [
+     [
+      7,
+      2
+     ]
+    ],
+    "startup": 11,
+    "active": 30,
+    "total": 40,
+    "inv": 0,
+    "guard": "mid",
+    "level": 1,
+    "down": 0,
+    "input": {
+     "stick": 5,
+     "btns": [
+      "HP"
+     ]
+    },
+    "reach": 263,
+    "height": [
+     79,
+     97
+    ]
+   },
+   "sweep": {
+    "name": "cr.HK",
+    "anim": [
+     [
+      10,
+      2
+     ]
+    ],
+    "startup": 9,
+    "active": 2,
+    "total": 39,
+    "inv": 0,
+    "guard": "low",
+    "level": 3,
+    "down": 9,
+    "input": {
+     "stick": 2,
+     "btns": [
+      "HK"
+     ]
+    },
+    "reach": 128,
+    "height": [
+     2,
+     24
+    ]
+   },
+   "ovh": null,
+   "ioh": {
+    "name": "j.MP",
+    "anim": [
+     [
+      11,
+      1
+     ]
+    ],
+    "startup": 4,
+    "active": 6,
+    "total": 21,
+    "inv": 0,
+    "guard": "overhead",
+    "level": 2,
+    "down": 0,
+    "input": {
+     "stick": 5,
+     "btns": [
+      "LP"
+     ],
+     "chain": true
+    },
+    "reach": 40,
+    "height": 35,
+    "airFrame": 4
+   }
+  },
+  "reversal": {
+   "name": "Gene Splice (L)",
+   "anim": [
+    [
+     20,
+     2
+    ]
+   ],
+   "startup": 6,
+   "active": 20,
+   "total": 34,
+   "inv": 7,
+   "guard": null,
+   "down": 0,
+   "input": "→↓↘ + P",
+   "reach": 69,
+   "height": [
+    29,
+    154
+   ],
+   "kind": "special"
+  },
+  "hurt": {
+   "stand": {
+    "lo": -5,
+    "hi": 114,
+    "front": 38
+   },
+   "crouch": {
+    "lo": -5,
+    "hi": 73,
+    "front": 38
+   },
+   "standGuard": {
+    "lo": -5,
+    "hi": 114,
+    "front": 38
+   },
+   "crouchGuard": {
+    "lo": -5,
+    "hi": 73,
+    "front": 38
+   },
+   "jumpStart": {
+    "lo": 39,
+    "hi": 103,
+    "front": 38
+   },
+   "catch": {
+    "lo": -7,
+    "hi": 93,
+    "front": 34
+   }
+  },
+  "throwReach": 44,
+  "throwBtn": "HP",
+  "walkBack": 5,
+  "preJump": 4,
+  "jumpTotal": 43,
+  "dashTotal": 46,
+  "getUp": 30,
+  "rollF": {
+   "total": 42,
+   "inv": 42
+  },
+  "airDash": null,
+  "gaps": [
+   "cr.HP: its attack is an effect's (a projectile), placed as the effect run has it",
+   "s.HP: its attack is an effect's (a projectile), placed as the effect run has it",
+   "cr.HP: its attack is an effect's (a projectile), placed as the effect run has it",
+   "s.HP: its attack is an effect's (a projectile), placed as the effect run has it"
+  ],
+  "knockdown": {
+   "free": -5,
+   "lies": true
+  }
+ },
+ "psyBlade": {
+  "name": "Psy-Blade",
+  "anim": [
+   [
+    21,
+    12
+   ]
+  ],
+  "startup": 4,
+  "active": 62,
+  "total": 65,
+  "inv": 3,
+  "guard": "mid",
+  "level": 2,
+  "down": 0,
+  "reach": 84,
+  "height": [
+   16,
+   147
+  ]
+ },
+ "asAttacker": {
+  "vs": "ryu",
+  "attacker": "cyclops",
+  "defender": "ryu",
+  "pair": {
+   "thrA": 55,
+   "thrReach": 71,
+   "touch": 55,
+   "thrD": 67,
+   "gLow": 72,
+   "gShk": 72,
+   "gSlp": 72,
+   "gOvh": null,
+   "gIoh": null,
+   "iohLow": 104.46875,
+   "cTop": 68,
+   "ioh": {
+    "s": false,
+    "c": false,
+    "j": false,
+    "cr": false
+   },
+   "ovh": {
+    "s": false,
+    "c": false,
+    "j": false,
+    "cr": false,
+    "ci": false
+   },
+   "low": {
+    "s": true,
+    "c": true,
+    "j": false,
+    "cr": true
+   },
+   "shk": {
+    "s": true,
+    "c": true,
+    "j": true,
+    "cr": true,
+    "ci": true
+   },
+   "slp": {
+    "s": true,
+    "c": false,
+    "j": true,
+    "cr": false,
+    "ci": false
+   },
+   "shp": {
+    "s": true,
+    "c": false,
+    "j": true,
+    "cr": false
+   },
+   "psy": {
+    "c": true,
+    "cr": true,
+    "j": true
+   }
+  },
+  "attacks": [
+   {
+    "id": "meaty",
+    "name": "Meaty cr.LK",
+    "short": "cr.LK"
+   },
+   {
+    "id": "shk",
+    "name": "Meaty s.HK",
+    "short": "s.HK"
+   },
+   {
+    "id": "slp",
+    "name": "Meaty s.LP",
+    "short": "s.LP"
+   },
+   {
+    "id": "thr4",
+    "name": "Throw on frame 4, the first one",
+    "short": "Throw f4"
+   },
+   {
+    "id": "bait",
+    "name": "Wait and block",
+    "short": "Bait"
+   },
+   {
+    "id": "psy",
+    "name": "Psylocke α assist alone",
+    "short": "Assist"
+   },
+   {
+    "id": "late",
+    "name": "Mistimed meaty: cr.LK pressed on frame 5",
+    "short": "Late f5",
+    "bad": true
+   },
+   {
+    "id": "thr1",
+    "name": "Throw on frame 1 (comes out as s.HP)",
+    "short": "Throw f1",
+    "bad": true
+   }
+  ],
+  "lacks": [
+   {
+    "id": "ovh",
+    "name": "Meaty overhead: none",
+    "why": "none of Cyclops's ground normals is guarded overhead"
+   },
+   {
+    "id": "ioh",
+    "name": "Instant overhead: j.MP on the way up",
+    "why": "Cyclops's overhead air normal is j.MP, a medium: only a chain gives it, after the j.LP, so it can't come out first off the jump"
+   },
+   {
+    "id": "tjf",
+    "name": "Tri-jump j.LK, in front",
+    "why": "n/a after a sweep: Cyclops is free on frame -33 after his cr.HK against Ryu (measured), and this setup's first input is on frame -39"
+   },
+   {
+    "id": "tjx",
+    "name": "Tri-jump j.HK, cross-up",
+    "why": "n/a after a sweep: Cyclops is free on frame -33 after his cr.HK against Ryu (measured), and this setup's first input is on frame -39"
+   },
+   {
+    "id": "dashpsy",
+    "name": "Dash, assist, jump over",
+    "why": "a cross-up: the explorer only draws it for the 8-way air dashers, and which plain jumps cross up isn't in the data"
+   },
+   {
+    "id": "tje",
+    "name": "Empty tri-jump, cr.LK on landing",
+    "why": "n/a after a sweep: Cyclops is free on frame -33 after his cr.HK against Ryu (measured), and this setup's first input is on frame -39"
+   }
+  ],
+  "defences": [
+   {
+    "id": "sg",
+    "name": "Hold ← (stand guard)",
+    "short": "← guard"
+   },
+   {
+    "id": "cg",
+    "name": "Hold ↙ (crouch guard)",
+    "short": "↙ guard"
+   },
+   {
+    "id": "xg",
+    "name": "Hold → (guard the cross-up)",
+    "short": "→ guard"
+   },
+   {
+    "id": "ub",
+    "name": "Hold ↖ (guard or jump back)",
+    "short": "↖ OS"
+   },
+   {
+    "id": "nj",
+    "name": "Jump straight up",
+    "short": "↑ jump"
+   },
+   {
+    "id": "fj",
+    "name": "Jump forward",
+    "short": "↗ jump"
+   },
+   {
+    "id": "tech",
+    "name": "Hold →, mash HP (tech; else →+s.HP)",
+    "short": "→+HP"
+   },
+   {
+    "id": "pb",
+    "name": "Hold ↙, press LP+HP (push block)",
+    "short": "↙ PP"
+   },
+   {
+    "id": "srk",
+    "name": "Reversal: Shoryuken (L)",
+    "short": "Reversal"
+   },
+   {
+    "id": "mash",
+    "name": "Mash cr.LP",
+    "short": "Mash"
+   },
+   {
+    "id": "roll",
+    "name": "Roll (as he lands from the sweep)",
+    "short": "Roll"
+   }
+  ],
+  "dLacks": [],
+  "cells": [
+   {
+    "a": "meaty",
+    "d": "sg",
+    "tr": false,
+    "side": "M",
+    "short": "hit",
+    "title": "The low hits a standing guard",
+    "why": [
+     "A low (guard type 4) is only blocked crouching (guard_ck)."
+    ],
+    "ev": {
+     "k": "hitR",
+     "at": 1,
+     "how": "lo",
+     "by": "att"
+    },
+    "basis": "data",
+    "uses": [
+     "cr.LK (low) reaches Ryu's standing guard: true"
+    ]
+   },
+   {
+    "a": "shk",
+    "d": "sg",
+    "tr": false,
+    "side": "N",
+    "short": "block",
+    "title": "Blocked standing: Cyclops -6, out of reach",
+    "why": [
+     "A mid is blocked standing or crouching."
+    ],
+    "ev": {
+     "k": "blk",
+     "at": 1,
+     "from": 1,
+     "crouch": false,
+     "by": "att",
+     "why": "Ryu is ahead, but Cyclops is about 217–255 units away: nothing of Ryu's reaches him before he is free, and a walk-up throw comes long after (measured with Magneto against Ryu)."
+    },
+    "basis": "inferred",
+    "uses": [
+     "s.HK (mid) reaches Ryu's standing guard: true",
+     "s.HK on block -6",
+     "a punish reaches Cyclops after the s.HK's pushback (not modelled; measured with Magneto's s.HK: out of reach)"
+    ]
+   },
+   {
+    "a": "slp",
+    "d": "sg",
+    "tr": false,
+    "side": "M",
+    "short": "blocked, then low",
+    "title": "Blocked standing: +1, then low",
+    "why": [
+     "A mid is blocked standing or crouching.",
+     "Cyclops is 1 frames ahead: his cr.LK, a low, is active on frame 25, inside Ryu's guard stun."
+    ],
+    "ev": {
+     "k": "blk",
+     "at": 1,
+     "from": 1,
+     "crouch": false,
+     "by": "att",
+     "then": 25
+    },
+    "basis": "inferred",
+    "uses": [
+     "s.LP (mid) reaches Ryu's standing guard: true",
+     "s.LP on block +1",
+     "s.LP blocked: Cyclops +1; cr.LK (low, start-up 6) reaches the standing guard",
+     "the low's frame from Magneto's (measured against Ryu): 19 + its start-up"
+    ]
+   },
+   {
+    "a": "thr4",
+    "d": "sg",
+    "tr": false,
+    "side": "M",
+    "short": "thrown",
+    "title": "Thrown on frame 4",
+    "why": [
+     "Ryu can't be thrown during the get-up nor before nml_catch_ng_timer is 0. It reaches 0 on frame 4 in Ryu's own move, and which side moves first swaps every frame (pl_list_set, game_timer0 & 1): a throw on frame 4 grabs only when Ryu's side moved first, and the setup makes it so (measured).",
+     "With nothing out Ryu isn't guarding, and can be thrown (catch_ck refuses only N_GUARD)."
+    ],
+    "ev": {
+     "k": "thrR",
+     "at": 4
+    },
+    "basis": "rule",
+    "uses": []
+   },
+   {
+    "a": "bait",
+    "d": "sg",
+    "tr": false,
+    "side": "N",
+    "short": "—",
+    "title": "Nothing happens",
+    "why": [
+     "Neither side does anything the other can punish."
+    ],
+    "ev": {
+     "k": "none"
+    },
+    "basis": "rule",
+    "uses": []
+   },
+   {
+    "a": "psy",
+    "d": "sg",
+    "tr": false,
+    "side": "M",
+    "short": "blocked, then low",
+    "title": "Blocks the assist; Cyclops dashes in low",
+    "why": [
+     "An assist's attack counts for proximity guard like the point's own.",
+     "A mid is blocked standing or crouching.",
+     "Cyclops is free while Ryu still guards standing: his cr.LK, a low, hits on frame 32."
+    ],
+    "ev": {
+     "k": "blk",
+     "at": 2,
+     "from": 2,
+     "crouch": false,
+     "by": "psy",
+     "then": 32
+    },
+    "basis": "inferred",
+    "uses": [
+     "cr.LK (low, start-up 6) reaches Ryu's standing guard: true",
+     "Cyclops is free first by Magneto's margin (a forward dash under the Psy-Blade), measured only with Magneto against Ryu"
+    ]
+   },
+   {
+    "a": "late",
+    "d": "sg",
+    "tr": false,
+    "side": "M",
+    "short": "hit",
+    "title": "The low hits a standing guard",
+    "why": [
+     "A low (guard type 4) is only blocked crouching (guard_ck)."
+    ],
+    "ev": {
+     "k": "hitR",
+     "at": 10,
+     "how": "lo",
+     "by": "att"
+    },
+    "basis": "data",
+    "uses": [
+     "cr.LK (low) reaches Ryu's standing guard: true"
+    ]
+   },
+   {
+    "a": "thr1",
+    "d": "sg",
+    "tr": false,
+    "side": "N",
+    "short": "block",
+    "title": "No throw yet: s.HP is blocked",
+    "why": [
+     "Ryu can't be thrown during the get-up nor before nml_catch_ng_timer is 0. It reaches 0 on frame 4 in Ryu's own move, and which side moves first swaps every frame (pl_list_set, game_timer0 & 1): a throw on frame 4 grabs only when Ryu's side moved first, and the setup makes it so (measured).",
+     "No throw comes out before frame 4 (nor on frame 4 when Cyclops's side moves first): the →+HP is Cyclops's s.HP (pl_nml_atck_ck)."
+    ],
+    "ev": {
+     "k": "blk",
+     "at": 11,
+     "from": 2,
+     "crouch": false,
+     "by": "att",
+     "why": "Ryu is ahead, but Cyclops is about 217–255 units away: nothing of Ryu's reaches him before he is free, and a walk-up throw comes long after (measured with Magneto against Ryu)."
+    },
+    "basis": "data",
+    "uses": [
+     "s.HP reaches the standing guard at throw range: true"
+    ]
+   },
+   {
+    "a": "meaty",
+    "d": "cg",
+    "tr": false,
+    "side": "N",
+    "short": "block",
+    "title": "Blocked crouching: Cyclops 0",
+    "why": [
+     "A low (guard type 4) is only blocked crouching (guard_ck)."
+    ],
+    "ev": {
+     "k": "blk",
+     "at": 1,
+     "from": 1,
+     "crouch": true,
+     "by": "att"
+    },
+    "basis": "data",
+    "uses": [
+     "cr.LK (low) reaches Ryu's crouching guard: true",
+     "cr.LK on block 0"
+    ]
+   },
+   {
+    "a": "shk",
+    "d": "cg",
+    "tr": false,
+    "side": "N",
+    "short": "block",
+    "title": "Blocked crouching: Cyclops -6, out of reach",
+    "why": [
+     "A mid is blocked standing or crouching."
+    ],
+    "ev": {
+     "k": "blk",
+     "at": 1,
+     "from": 1,
+     "crouch": true,
+     "by": "att",
+     "why": "Ryu is ahead, but Cyclops is about 217–255 units away: nothing of Ryu's reaches him before he is free, and a walk-up throw comes long after (measured with Magneto against Ryu)."
+    },
+    "basis": "inferred",
+    "uses": [
+     "s.HK (mid) reaches Ryu's crouching guard: true",
+     "s.HK on block -6",
+     "a punish reaches Cyclops after the s.HK's pushback (not modelled; measured with Magneto's s.HK: out of reach)"
+    ]
+   },
+   {
+    "a": "slp",
+    "d": "cg",
+    "tr": false,
+    "side": "N",
+    "short": "whiffs",
+    "title": "The s.LP misses the crouching guard",
+    "why": [
+     "Its hit box doesn't reach Ryu's crouching guard boxes at this spacing."
+    ],
+    "ev": {
+     "k": "none"
+    },
+    "basis": "data",
+    "uses": [
+     "s.LP (mid) reaches Ryu's crouching guard: false"
+    ]
+   },
+   {
+    "a": "thr4",
+    "d": "cg",
+    "tr": false,
+    "side": "M",
+    "short": "thrown",
+    "title": "Thrown on frame 4",
+    "why": [
+     "Ryu can't be thrown during the get-up nor before nml_catch_ng_timer is 0. It reaches 0 on frame 4 in Ryu's own move, and which side moves first swaps every frame (pl_list_set, game_timer0 & 1): a throw on frame 4 grabs only when Ryu's side moved first, and the setup makes it so (measured).",
+     "With nothing out Ryu isn't guarding, and can be thrown (catch_ck refuses only N_GUARD)."
+    ],
+    "ev": {
+     "k": "thrR",
+     "at": 4
+    },
+    "basis": "data",
+    "uses": [
+     "the throw-reach box meets Ryu's crouching catch boxes from 55: true"
+    ]
+   },
+   {
+    "a": "bait",
+    "d": "cg",
+    "tr": false,
+    "side": "N",
+    "short": "—",
+    "title": "Nothing happens",
+    "why": [
+     "Neither side does anything the other can punish."
+    ],
+    "ev": {
+     "k": "none"
+    },
+    "basis": "rule",
+    "uses": []
+   },
+   {
+    "a": "psy",
+    "d": "cg",
+    "tr": false,
+    "side": "N",
+    "short": "block",
+    "title": "Blocks the assist",
+    "why": [
+     "An assist's attack counts for proximity guard like the point's own.",
+     "A mid is blocked standing or crouching."
+    ],
+    "ev": {
+     "k": "blk",
+     "at": 2,
+     "from": 2,
+     "crouch": true,
+     "by": "psy",
+     "why": "Cyclops is ahead, but Ryu is crouch-guarding: his lows are blocked and no overhead of his is fast enough (measured with Magneto against Ryu)."
+    },
+    "basis": "data",
+    "uses": [
+     "the Psy-Blade reaches the height of Ryu's crouching guard: true"
+    ]
+   },
+   {
+    "a": "late",
+    "d": "cg",
+    "tr": false,
+    "side": "N",
+    "short": "block",
+    "title": "Blocked crouching: Cyclops 0",
+    "why": [
+     "A low (guard type 4) is only blocked crouching (guard_ck)."
+    ],
+    "ev": {
+     "k": "blk",
+     "at": 10,
+     "from": 5,
+     "crouch": true,
+     "by": "att"
+    },
+    "basis": "data",
+    "uses": [
+     "cr.LK (low) reaches Ryu's crouching guard: true",
+     "cr.LK on block 0"
+    ]
+   },
+   {
+    "a": "thr1",
+    "d": "cg",
+    "tr": false,
+    "side": "N",
+    "short": "whiffs",
+    "title": "No throw yet; s.HP misses",
+    "why": [
+     "Ryu can't be thrown during the get-up nor before nml_catch_ng_timer is 0. It reaches 0 on frame 4 in Ryu's own move, and which side moves first swaps every frame (pl_list_set, game_timer0 & 1): a throw on frame 4 grabs only when Ryu's side moved first, and the setup makes it so (measured).",
+     "No throw comes out before frame 4 (nor on frame 4 when Cyclops's side moves first): the →+HP is Cyclops's s.HP (pl_nml_atck_ck)."
+    ],
+    "ev": {
+     "k": "none"
+    },
+    "basis": "data",
+    "uses": [
+     "s.HP reaches the crouching guard at throw range: false"
+    ]
+   },
+   {
+    "a": "meaty",
+    "d": "xg",
+    "tr": false,
+    "side": "M",
+    "short": "hit",
+    "title": "Holding toward Cyclops is no guard",
+    "why": [
+     "Ryu only guards once an attack of Cyclops's side is out (proximity guard, pl_guard_req_ck): holding back with nothing out is a walk."
+    ],
+    "ev": {
+     "k": "hitR",
+     "at": 1,
+     "how": "lo",
+     "by": "att"
+    },
+    "basis": "data",
+    "uses": [
+     "cr.LK reaches the standing Ryu: true"
+    ]
+   },
+   {
+    "a": "shk",
+    "d": "xg",
+    "tr": false,
+    "side": "M",
+    "short": "hit",
+    "title": "Holding toward Cyclops is no guard",
+    "why": [
+     "Ryu only guards once an attack of Cyclops's side is out (proximity guard, pl_guard_req_ck): holding back with nothing out is a walk."
+    ],
+    "ev": {
+     "k": "hitR",
+     "at": 1,
+     "how": "hi",
+     "by": "att"
+    },
+    "basis": "data",
+    "uses": [
+     "s.HK reaches the standing Ryu: true"
+    ]
+   },
+   {
+    "a": "slp",
+    "d": "xg",
+    "tr": false,
+    "side": "M",
+    "short": "hit",
+    "title": "Holding toward Cyclops is no guard",
+    "why": [
+     "Ryu only guards once an attack of Cyclops's side is out (proximity guard, pl_guard_req_ck): holding back with nothing out is a walk."
+    ],
+    "ev": {
+     "k": "hitR",
+     "at": 1,
+     "how": "hi",
+     "by": "att"
+    },
+    "basis": "data",
+    "uses": [
+     "s.LP reaches the standing Ryu: true"
+    ]
+   },
+   {
+    "a": "thr4",
+    "d": "xg",
+    "tr": false,
+    "side": "M",
+    "short": "thrown",
+    "title": "Thrown on frame 4",
+    "why": [
+     "Ryu can't be thrown during the get-up nor before nml_catch_ng_timer is 0. It reaches 0 on frame 4 in Ryu's own move, and which side moves first swaps every frame (pl_list_set, game_timer0 & 1): a throw on frame 4 grabs only when Ryu's side moved first, and the setup makes it so (measured).",
+     "With nothing out Ryu isn't guarding, and can be thrown (catch_ck refuses only N_GUARD)."
+    ],
+    "ev": {
+     "k": "thrR",
+     "at": 4
+    },
+    "basis": "rule",
+    "uses": []
+   },
+   {
+    "a": "bait",
+    "d": "xg",
+    "tr": false,
+    "side": "N",
+    "short": "—",
+    "title": "Nothing happens",
+    "why": [
+     "Neither side does anything the other can punish."
+    ],
+    "ev": {
+     "k": "none"
+    },
+    "basis": "rule",
+    "uses": []
+   },
+   {
+    "a": "psy",
+    "d": "xg",
+    "tr": false,
+    "side": "M",
+    "short": "hit",
+    "title": "Holding toward the assist is no guard",
+    "why": [
+     "An assist's attack counts for proximity guard like the point's own."
+    ],
+    "ev": {
+     "k": "hitR",
+     "at": 2,
+     "how": "hi",
+     "by": "psy"
+    },
+    "basis": "rule",
+    "uses": []
+   },
+   {
+    "a": "late",
+    "d": "xg",
+    "tr": false,
+    "side": "M",
+    "short": "hit",
+    "title": "Holding toward Cyclops is no guard",
+    "why": [
+     "Ryu only guards once an attack of Cyclops's side is out (proximity guard, pl_guard_req_ck): holding back with nothing out is a walk."
+    ],
+    "ev": {
+     "k": "hitR",
+     "at": 10,
+     "how": "lo",
+     "by": "att"
+    },
+    "basis": "data",
+    "uses": [
+     "cr.LK reaches the standing Ryu: true"
+    ]
+   },
+   {
+    "a": "thr1",
+    "d": "xg",
+    "tr": false,
+    "side": "M",
+    "short": "hit",
+    "title": "No throw yet: s.HP hits",
+    "why": [
+     "Ryu can't be thrown during the get-up nor before nml_catch_ng_timer is 0. It reaches 0 on frame 4 in Ryu's own move, and which side moves first swaps every frame (pl_list_set, game_timer0 & 1): a throw on frame 4 grabs only when Ryu's side moved first, and the setup makes it so (measured).",
+     "No throw comes out before frame 4 (nor on frame 4 when Cyclops's side moves first): the →+HP is Cyclops's s.HP (pl_nml_atck_ck).",
+     "Ryu only guards once an attack of Cyclops's side is out (proximity guard, pl_guard_req_ck): holding back with nothing out is a walk."
+    ],
+    "ev": {
+     "k": "hitR",
+     "at": 11,
+     "how": "hi",
+     "by": "att"
+    },
+    "basis": "data",
+    "uses": [
+     "s.HP active on 11"
+    ]
+   },
+   {
+    "a": "meaty",
+    "d": "ub",
+    "tr": false,
+    "side": "M",
+    "short": "hit",
+    "title": "Guards standing: the low hits",
+    "why": [
+     "pl_stand_ret checks guard before jump: with an attack out, ↖ is a standing guard.",
+     "A low (guard type 4) is only blocked crouching (guard_ck)."
+    ],
+    "ev": {
+     "k": "hitR",
+     "at": 1,
+     "how": "lo",
+     "by": "att"
+    },
+    "basis": "data",
+    "uses": [
+     "Ryu's pre-jump: 4 frames"
+    ]
+   },
+   {
+    "a": "shk",
+    "d": "ub",
+    "tr": false,
+    "side": "N",
+    "short": "block",
+    "title": "Guards standing: blocks the s.HK, Cyclops -6, out of reach",
+    "why": [
+     "pl_stand_ret checks guard before jump: with an attack out, ↖ is a standing guard.",
+     "A mid is blocked standing or crouching."
+    ],
+    "ev": {
+     "k": "blk",
+     "at": 1,
+     "from": -5,
+     "crouch": false,
+     "by": "att",
+     "why": "Ryu is ahead, but Cyclops is about 217–255 units away: nothing of Ryu's reaches him before he is free, and a walk-up throw comes long after (measured with Magneto against Ryu)."
+    },
+    "basis": "inferred",
+    "uses": [
+     "Ryu's pre-jump: 4 frames",
+     "a punish reaches Cyclops after the s.HK's pushback (not modelled; measured with Magneto's s.HK: out of reach)"
+    ]
+   },
+   {
+    "a": "slp",
+    "d": "ub",
+    "tr": false,
+    "side": "N",
+    "short": "block",
+    "title": "Guards standing: blocks the s.LP, Cyclops +1",
+    "why": [
+     "pl_stand_ret checks guard before jump: with an attack out, ↖ is a standing guard.",
+     "A mid is blocked standing or crouching."
+    ],
+    "ev": {
+     "k": "blk",
+     "at": 1,
+     "from": -4,
+     "crouch": false,
+     "by": "att"
+    },
+    "basis": "data",
+    "uses": [
+     "Ryu's pre-jump: 4 frames"
+    ]
+   },
+   {
+    "a": "thr4",
+    "d": "ub",
+    "tr": false,
+    "side": "N",
+    "short": "whiffs",
+    "title": "Jumps clear of the throw; the s.HP misses",
+    "why": [
+     "Ryu can't be thrown during the get-up nor before nml_catch_ng_timer is 0. It reaches 0 on frame 4 in Ryu's own move, and which side moves first swaps every frame (pl_list_set, game_timer0 & 1): a throw on frame 4 grabs only when Ryu's side moved first, and the setup makes it so (measured).",
+     "Ryu leaves the ground on frame 5: a ground throw can't take an airborne fighter (catch_stance_ck), so →+HP comes out as Cyclops's s.HP (pl_nml_atck_ck)."
+    ],
+    "ev": {
+     "k": "none"
+    },
+    "basis": "data",
+    "uses": [
+     "Ryu's pre-jump: 4 frames",
+     "Ryu is on the ground through frame 4",
+     "s.HP active on 14: no active frame's boxes reach the rising jump"
+    ]
+   },
+   {
+    "a": "bait",
+    "d": "ub",
+    "tr": false,
+    "side": "N",
+    "short": "—",
+    "title": "Ryu jumps out; neutral",
+    "why": [
+     "Nothing is out, so the jump comes out."
+    ],
+    "ev": {
+     "k": "esc"
+    },
+    "basis": "data",
+    "uses": [
+     "Ryu's pre-jump: 4 frames"
+    ]
+   },
+   {
+    "a": "psy",
+    "d": "ub",
+    "tr": false,
+    "side": "M",
+    "short": "blocked, then low",
+    "title": "Blocks the assist; Cyclops dashes in low",
+    "why": [
+     "An assist's attack counts for proximity guard like the point's own.",
+     "pl_stand_ret checks guard before jump: with an attack out, ↖ is a standing guard.",
+     "Cyclops is free while Ryu still guards standing: his cr.LK, a low, hits on frame 32."
+    ],
+    "ev": {
+     "k": "blk",
+     "at": 2,
+     "from": 2,
+     "crouch": false,
+     "by": "psy",
+     "then": 32
+    },
+    "basis": "inferred",
+    "uses": [
+     "Ryu's pre-jump: 4 frames",
+     "cr.LK (low, start-up 6) reaches Ryu's standing guard: true",
+     "Cyclops is free first by Magneto's margin (a forward dash under the Psy-Blade), measured only with Magneto against Ryu"
+    ]
+   },
+   {
+    "a": "late",
+    "d": "ub",
+    "tr": false,
+    "side": "N",
+    "short": "escapes",
+    "title": "The cr.LK passes under the jump",
+    "why": [
+     "Up held as the get-up ends starts the jump on frame 1; its 4 pre-jump frames are on the ground but have the jump's hurt boxes.",
+     "By frame 10 the jump has risen 54 dots, clear of the cr.LK's hit box.",
+     "Cyclops has recovered by frame 22 and Ryu only lands on about 51: escaping gains nothing."
+    ],
+    "ev": {
+     "k": "esc"
+    },
+    "basis": "data",
+    "uses": [
+     "Ryu's pre-jump: 4 frames",
+     "cr.LK active on 10, 6 frames into the jump (54 dots up, 97 dots apart): it reaches the jump: false",
+     "Cyclops free on 22; Ryu lands on 51, his cr.LP active on 56"
+    ]
+   },
+   {
+    "a": "thr1",
+    "d": "ub",
+    "tr": false,
+    "side": "N",
+    "short": "whiffs",
+    "title": "Jumps out of the guard; the s.HP misses",
+    "why": [
+     "No throw comes out before frame 4 (nor on frame 4 when Cyclops's side moves first): the →+HP is Cyclops's s.HP (pl_nml_atck_ck).",
+     "Ryu's standing guard lasts only its first picture with ↖ held: then, with nothing blocked, act_guard_hold starts the jump (pl_jump_ck) as an air guard."
+    ],
+    "ev": {
+     "k": "none"
+    },
+    "basis": "data",
+    "uses": [
+     "Ryu's pre-jump: 4 frames",
+     "Ryu guards on 1 to 2, jumps from 3 and is on the ground through 6; s.HP active on 11, reaches the standing guard: true",
+     "s.HP: no active frame reaches the rising jump"
+    ]
+   },
+   {
+    "a": "meaty",
+    "d": "nj",
+    "tr": false,
+    "side": "N",
+    "short": "escapes",
+    "title": "The cr.LK passes under the jump",
+    "why": [
+     "Up held as the get-up ends starts the jump on frame 1; its 4 pre-jump frames are on the ground but have the jump's hurt boxes.",
+     "The jump's hurt box doesn't come down to the cr.LK's hit box.",
+     "Cyclops has recovered by frame 13 and Ryu only lands on about 51: escaping gains nothing."
+    ],
+    "ev": {
+     "k": "esc"
+    },
+    "basis": "data",
+    "uses": [
+     "Ryu's pre-jump: 4 frames",
+     "cr.LK reaches Ryu's jump-start hurt box: false",
+     "Cyclops free on 13; Ryu lands on 51, his cr.LP active on 56"
+    ]
+   },
+   {
+    "a": "shk",
+    "d": "nj",
+    "tr": false,
+    "side": "M",
+    "short": "hit",
+    "title": "The s.HK catches the jump start",
+    "why": [
+     "Up held as the get-up ends starts the jump on frame 1; its 4 pre-jump frames are on the ground but have the jump's hurt boxes.",
+     "Its hit box overlaps the jump's hurt box."
+    ],
+    "ev": {
+     "k": "hitR",
+     "at": 1,
+     "how": "hi",
+     "by": "att"
+    },
+    "basis": "data",
+    "uses": [
+     "Ryu's pre-jump: 4 frames",
+     "s.HK reaches Ryu's jump-start hurt box: true"
+    ]
+   },
+   {
+    "a": "slp",
+    "d": "nj",
+    "tr": false,
+    "side": "M",
+    "short": "hit",
+    "title": "The s.LP catches the jump start",
+    "why": [
+     "Up held as the get-up ends starts the jump on frame 1; its 4 pre-jump frames are on the ground but have the jump's hurt boxes.",
+     "Its hit box overlaps the jump's hurt box."
+    ],
+    "ev": {
+     "k": "hitR",
+     "at": 1,
+     "how": "hi",
+     "by": "att"
+    },
+    "basis": "data",
+    "uses": [
+     "Ryu's pre-jump: 4 frames",
+     "s.LP reaches Ryu's jump-start hurt box: true"
+    ]
+   },
+   {
+    "a": "thr4",
+    "d": "nj",
+    "tr": false,
+    "side": "N",
+    "short": "escapes",
+    "title": "Jumps clear of the throw and the s.HP",
+    "why": [
+     "Ryu can't be thrown during the get-up nor before nml_catch_ng_timer is 0. It reaches 0 on frame 4 in Ryu's own move, and which side moves first swaps every frame (pl_list_set, game_timer0 & 1): a throw on frame 4 grabs only when Ryu's side moved first, and the setup makes it so (measured).",
+     "Ryu leaves the ground on frame 5: a ground throw can't take an airborne fighter (catch_stance_ck), so →+HP comes out as Cyclops's s.HP (pl_nml_atck_ck).",
+     "Cyclops has recovered by frame 44 and Ryu only lands on about 51: escaping gains nothing."
+    ],
+    "ev": {
+     "k": "esc"
+    },
+    "basis": "data",
+    "uses": [
+     "Ryu's pre-jump: 4 frames",
+     "Ryu is on the ground through frame 4",
+     "s.HP active on 14: no active frame's boxes reach the rising jump",
+     "Cyclops free on 44; Ryu lands on 51, his cr.LP active on 56"
+    ]
+   },
+   {
+    "a": "bait",
+    "d": "nj",
+    "tr": false,
+    "side": "N",
+    "short": "—",
+    "title": "Ryu jumps out; neutral",
+    "why": [
+     "Nothing is out, so the jump comes out."
+    ],
+    "ev": {
+     "k": "esc"
+    },
+    "basis": "data",
+    "uses": [
+     "Ryu's pre-jump: 4 frames"
+    ]
+   },
+   {
+    "a": "psy",
+    "d": "nj",
+    "tr": false,
+    "side": "M",
+    "short": "hit",
+    "title": "The blade hits the jump start",
+    "why": [
+     "Up held as the get-up ends starts the jump on frame 1; its 4 pre-jump frames are on the ground but have the jump's hurt boxes.",
+     "An assist's attack counts for proximity guard like the point's own."
+    ],
+    "ev": {
+     "k": "hitR",
+     "at": 2,
+     "how": "hi",
+     "by": "psy"
+    },
+    "basis": "data",
+    "uses": [
+     "Ryu's pre-jump: 4 frames",
+     "the Psy-Blade reaches the height of the jump's box: true"
+    ]
+   },
+   {
+    "a": "late",
+    "d": "nj",
+    "tr": false,
+    "side": "N",
+    "short": "escapes",
+    "title": "The cr.LK passes under the jump",
+    "why": [
+     "Up held as the get-up ends starts the jump on frame 1; its 4 pre-jump frames are on the ground but have the jump's hurt boxes.",
+     "By frame 10 the jump has risen 51 dots, clear of the cr.LK's hit box.",
+     "Cyclops has recovered by frame 22 and Ryu only lands on about 51: escaping gains nothing."
+    ],
+    "ev": {
+     "k": "esc"
+    },
+    "basis": "data",
+    "uses": [
+     "Ryu's pre-jump: 4 frames",
+     "cr.LK active on 10, 6 frames into the jump (51 dots up, 72 dots apart): it reaches the jump: false",
+     "Cyclops free on 22; Ryu lands on 51, his cr.LP active on 56"
+    ]
+   },
+   {
+    "a": "thr1",
+    "d": "nj",
+    "tr": false,
+    "side": "M",
+    "short": "hit",
+    "title": "s.HP catches the jump",
+    "why": [
+     "Ryu can't be thrown during the get-up nor before nml_catch_ng_timer is 0. It reaches 0 on frame 4 in Ryu's own move, and which side moves first swaps every frame (pl_list_set, game_timer0 & 1): a throw on frame 4 grabs only when Ryu's side moved first, and the setup makes it so (measured).",
+     "No throw comes out before frame 4 (nor on frame 4 when Cyclops's side moves first): the →+HP is Cyclops's s.HP (pl_nml_atck_ck)."
+    ],
+    "ev": {
+     "k": "hitR",
+     "at": 11,
+     "how": "air",
+     "by": "att"
+    },
+    "basis": "data",
+    "uses": [
+     "Ryu's pre-jump: 4 frames",
+     "s.HP's boxes first reach the rising jump on 11"
+    ]
+   },
+   {
+    "a": "meaty",
+    "d": "fj",
+    "tr": false,
+    "side": "N",
+    "short": "escapes",
+    "title": "The cr.LK passes under the jump",
+    "why": [
+     "Up held as the get-up ends starts the jump on frame 1; its 4 pre-jump frames are on the ground but have the jump's hurt boxes.",
+     "The jump's hurt box doesn't come down to the cr.LK's hit box.",
+     "Cyclops has recovered by frame 13 and Ryu only lands on about 51: escaping gains nothing."
+    ],
+    "ev": {
+     "k": "esc"
+    },
+    "basis": "data",
+    "uses": [
+     "Ryu's pre-jump: 4 frames",
+     "cr.LK reaches Ryu's jump-start hurt box: false",
+     "Cyclops free on 13; Ryu lands on 51, his cr.LP active on 56"
+    ]
+   },
+   {
+    "a": "shk",
+    "d": "fj",
+    "tr": false,
+    "side": "M",
+    "short": "hit",
+    "title": "The s.HK catches the jump start",
+    "why": [
+     "Up held as the get-up ends starts the jump on frame 1; its 4 pre-jump frames are on the ground but have the jump's hurt boxes.",
+     "Its hit box overlaps the jump's hurt box."
+    ],
+    "ev": {
+     "k": "hitR",
+     "at": 1,
+     "how": "hi",
+     "by": "att"
+    },
+    "basis": "data",
+    "uses": [
+     "Ryu's pre-jump: 4 frames",
+     "s.HK reaches Ryu's jump-start hurt box: true"
+    ]
+   },
+   {
+    "a": "slp",
+    "d": "fj",
+    "tr": false,
+    "side": "M",
+    "short": "hit",
+    "title": "The s.LP catches the jump start",
+    "why": [
+     "Up held as the get-up ends starts the jump on frame 1; its 4 pre-jump frames are on the ground but have the jump's hurt boxes.",
+     "Its hit box overlaps the jump's hurt box."
+    ],
+    "ev": {
+     "k": "hitR",
+     "at": 1,
+     "how": "hi",
+     "by": "att"
+    },
+    "basis": "data",
+    "uses": [
+     "Ryu's pre-jump: 4 frames",
+     "s.LP reaches Ryu's jump-start hurt box: true"
+    ]
+   },
+   {
+    "a": "thr4",
+    "d": "fj",
+    "tr": false,
+    "side": "N",
+    "short": "escapes",
+    "title": "Jumps clear of the throw and the s.HP",
+    "why": [
+     "Ryu can't be thrown during the get-up nor before nml_catch_ng_timer is 0. It reaches 0 on frame 4 in Ryu's own move, and which side moves first swaps every frame (pl_list_set, game_timer0 & 1): a throw on frame 4 grabs only when Ryu's side moved first, and the setup makes it so (measured).",
+     "Ryu leaves the ground on frame 5: a ground throw can't take an airborne fighter (catch_stance_ck), so →+HP comes out as Cyclops's s.HP (pl_nml_atck_ck).",
+     "Cyclops has recovered by frame 44 and Ryu only lands on about 51: escaping gains nothing."
+    ],
+    "ev": {
+     "k": "esc"
+    },
+    "basis": "data",
+    "uses": [
+     "Ryu's pre-jump: 4 frames",
+     "Ryu is on the ground through frame 4",
+     "s.HP active on 14: no active frame's boxes reach the rising jump",
+     "Cyclops free on 44; Ryu lands on 51, his cr.LP active on 56"
+    ]
+   },
+   {
+    "a": "bait",
+    "d": "fj",
+    "tr": false,
+    "side": "N",
+    "short": "—",
+    "title": "Ryu jumps in on Cyclops",
+    "why": [
+     "Nothing is out, so the jump comes out."
+    ],
+    "ev": {
+     "k": "esc"
+    },
+    "basis": "data",
+    "uses": [
+     "Ryu's pre-jump: 4 frames"
+    ]
+   },
+   {
+    "a": "psy",
+    "d": "fj",
+    "tr": false,
+    "side": "M",
+    "short": "hit",
+    "title": "The blade hits the jump start",
+    "why": [
+     "Up held as the get-up ends starts the jump on frame 1; its 4 pre-jump frames are on the ground but have the jump's hurt boxes.",
+     "An assist's attack counts for proximity guard like the point's own."
+    ],
+    "ev": {
+     "k": "hitR",
+     "at": 2,
+     "how": "hi",
+     "by": "psy"
+    },
+    "basis": "data",
+    "uses": [
+     "Ryu's pre-jump: 4 frames",
+     "the Psy-Blade reaches the height of the jump's box: true"
+    ]
+   },
+   {
+    "a": "late",
+    "d": "fj",
+    "tr": false,
+    "side": "N",
+    "short": "escapes",
+    "title": "The cr.LK passes under the jump",
+    "why": [
+     "Up held as the get-up ends starts the jump on frame 1; its 4 pre-jump frames are on the ground but have the jump's hurt boxes.",
+     "By frame 10 the jump has risen 51 dots, clear of the cr.LK's hit box.",
+     "Cyclops has recovered by frame 22 and Ryu only lands on about 51: escaping gains nothing."
+    ],
+    "ev": {
+     "k": "esc"
+    },
+    "basis": "data",
+    "uses": [
+     "Ryu's pre-jump: 4 frames",
+     "cr.LK active on 10, 6 frames into the jump (51 dots up, 50 dots apart): it reaches the jump: false",
+     "Cyclops free on 22; Ryu lands on 51, his cr.LP active on 56"
+    ]
+   },
+   {
+    "a": "thr1",
+    "d": "fj",
+    "tr": false,
+    "side": "M",
+    "short": "hit",
+    "title": "s.HP catches the jump",
+    "why": [
+     "Ryu can't be thrown during the get-up nor before nml_catch_ng_timer is 0. It reaches 0 on frame 4 in Ryu's own move, and which side moves first swaps every frame (pl_list_set, game_timer0 & 1): a throw on frame 4 grabs only when Ryu's side moved first, and the setup makes it so (measured).",
+     "No throw comes out before frame 4 (nor on frame 4 when Cyclops's side moves first): the →+HP is Cyclops's s.HP (pl_nml_atck_ck)."
+    ],
+    "ev": {
+     "k": "hitR",
+     "at": 11,
+     "how": "air",
+     "by": "att"
+    },
+    "basis": "data",
+    "uses": [
+     "Ryu's pre-jump: 4 frames",
+     "s.HP's boxes first reach the rising jump on 11"
+    ]
+   },
+   {
+    "a": "meaty",
+    "d": "tech",
+    "tr": false,
+    "side": "M",
+    "short": "hit",
+    "title": "Holding → is no guard",
+    "why": [
+     "Ryu only guards once an attack of Cyclops's side is out (proximity guard, pl_guard_req_ck): holding back with nothing out is a walk."
+    ],
+    "ev": {
+     "k": "hitR",
+     "at": 1,
+     "how": "lo",
+     "by": "att"
+    },
+    "basis": "rule",
+    "uses": []
+   },
+   {
+    "a": "shk",
+    "d": "tech",
+    "tr": false,
+    "side": "M",
+    "short": "hit",
+    "title": "Holding → is no guard",
+    "why": [
+     "Ryu only guards once an attack of Cyclops's side is out (proximity guard, pl_guard_req_ck): holding back with nothing out is a walk."
+    ],
+    "ev": {
+     "k": "hitR",
+     "at": 1,
+     "how": "hi",
+     "by": "att"
+    },
+    "basis": "rule",
+    "uses": []
+   },
+   {
+    "a": "slp",
+    "d": "tech",
+    "tr": false,
+    "side": "M",
+    "short": "hit",
+    "title": "Holding → is no guard",
+    "why": [
+     "Ryu only guards once an attack of Cyclops's side is out (proximity guard, pl_guard_req_ck): holding back with nothing out is a walk."
+    ],
+    "ev": {
+     "k": "hitR",
+     "at": 1,
+     "how": "hi",
+     "by": "att"
+    },
+    "basis": "rule",
+    "uses": []
+   },
+   {
+    "a": "thr4",
+    "d": "tech",
+    "tr": false,
+    "side": "N",
+    "short": "tech",
+    "title": "Throw broken: both knocked apart",
+    "why": [
+     "Ryu can't be thrown during the get-up nor before nml_catch_ng_timer is 0. It reaches 0 on frame 4 in Ryu's own move, and which side moves first swaps every frame (pl_list_set, game_timer0 & 1): a throw on frame 4 grabs only when Ryu's side moved first, and the setup makes it so (measured).",
+     "After the 10-frame freeze, ← or → with HP or HK breaks the throw for 4 frames (pl_catch_escape).",
+     "Grabbed on frame 4, knocked apart on 27 (measured with Ryu)."
+    ],
+    "ev": {
+     "k": "tech",
+     "at": 27,
+     "grab": 4
+    },
+    "basis": "rule",
+    "uses": []
+   },
+   {
+    "a": "bait",
+    "d": "tech",
+    "tr": false,
+    "side": "M",
+    "short": "punished",
+    "title": "→+s.HP blocked: Ryu -13; the cr.LK reaches his recovery",
+    "why": [
+     "Measured with Magneto against Ryu: the attacker blocks twice (27 and about 40) and ends about 255 units (153 dots) away, free 6 frames before Ryu; the punish has to reach Ryu's recovery from there. Magneto's s.LP does: it hits Ryu on 74 from 264 units.",
+     "Cyclops's cr.LK reaches 158."
+    ],
+    "ev": {
+     "k": "punish",
+     "at": 48,
+     "blocked": 27
+    },
+    "basis": "inferred",
+    "uses": [
+     "Ryu's throw reaches 67 dots; the baiting Cyclops is about 86.5 dots away on frame 5 (walk_spd_tbl, from the Magneto vs Ryu measurement)",
+     "→+s.HP on block: -13",
+     "Cyclops's cr.LK reaches 158 dots into Ryu's stepping punch recovery; about 153 apart once both are free",
+     "the two blocks push Cyclops about as far as Magneto from Ryu"
+    ]
+   },
+   {
+    "a": "psy",
+    "d": "tech",
+    "tr": false,
+    "side": "M",
+    "short": "hit",
+    "title": "Holding → is no guard",
+    "why": [
+     "An assist's attack counts for proximity guard like the point's own."
+    ],
+    "ev": {
+     "k": "hitR",
+     "at": 2,
+     "how": "hi",
+     "by": "psy"
+    },
+    "basis": "rule",
+    "uses": []
+   },
+   {
+    "a": "late",
+    "d": "tech",
+    "tr": false,
+    "side": "R",
+    "short": "throws",
+    "title": "Cyclops stands inside Ryu's throw reach: thrown on frame 5",
+    "why": [
+     "Throws are settled before the frame's hit check (play_move), so a throw beats an attack that becomes active that frame.",
+     "Cyclops is at 72, inside Ryu's throw reach (83), in the middle of his cr.LK on frame 5: a fighter in an attack can be thrown."
+    ],
+    "ev": {
+     "k": "thrM",
+     "at": 5
+    },
+    "basis": "data",
+    "uses": [
+     "Cyclops at 72 for the low; Ryu's throw reaches 67 then, 83 with his 4 frames' walk in"
+    ]
+   },
+   {
+    "a": "thr1",
+    "d": "tech",
+    "tr": false,
+    "side": "R",
+    "short": "throws",
+    "title": "Ryu's throw beats the s.HP",
+    "why": [
+     "No throw comes out before frame 4 (nor on frame 4 when Cyclops's side moves first): the →+HP is Cyclops's s.HP (pl_nml_atck_ck).",
+     "Throws are settled before the frame's hit check (play_move), so a throw beats an attack that becomes active that frame."
+    ],
+    "ev": {
+     "k": "thrM",
+     "at": 5
+    },
+    "basis": "data",
+    "uses": [
+     "Cyclops stands at 55 (the bodies touch); Ryu's reaches 67 on frame 5, 83 with his 4 frames' walk in; s.HP active on 11",
+     "Ryu's throw box meets Cyclops's catch boxes from -25 to 83"
+    ]
+   },
+   {
+    "a": "meaty",
+    "d": "pb",
+    "tr": false,
+    "side": "N",
+    "short": "push",
+    "title": "Blocks, then push-blocks Cyclops away",
+    "why": [
+     "In guard, LP+HP within 20 frames of a blocked hit is a push block (dash_cancel_ck, act_guard_back).",
+     "The push alone is even: nothing of Ryu's lands on Cyclops after it (measured with Magneto against Ryu)."
+    ],
+    "ev": {
+     "k": "blk",
+     "at": 1,
+     "from": 1,
+     "crouch": true,
+     "by": "att",
+     "pb": true,
+     "why": "Cyclops is ahead, but nothing he has reaches Ryu in time (measured with Magneto against Ryu)."
+    },
+    "basis": "data",
+    "uses": [
+     "cr.LK reaches the crouching guard: true"
+    ]
+   },
+   {
+    "a": "shk",
+    "d": "pb",
+    "tr": false,
+    "side": "N",
+    "short": "push",
+    "title": "Blocks, then push-blocks Cyclops away",
+    "why": [
+     "In guard, LP+HP within 20 frames of a blocked hit is a push block (dash_cancel_ck, act_guard_back).",
+     "The push alone is even: nothing of Ryu's lands on Cyclops after it (measured with Magneto against Ryu)."
+    ],
+    "ev": {
+     "k": "blk",
+     "at": 1,
+     "from": 1,
+     "crouch": true,
+     "by": "att",
+     "pb": true,
+     "why": "Ryu is ahead, but Cyclops is about 217–255 units away: nothing of Ryu's reaches him before he is free, and a walk-up throw comes long after (measured with Magneto against Ryu)."
+    },
+    "basis": "data",
+    "uses": [
+     "s.HK reaches the crouching guard: true"
+    ]
+   },
+   {
+    "a": "slp",
+    "d": "pb",
+    "tr": false,
+    "side": "N",
+    "short": "block",
+    "title": "The s.LP passes over; Cyclops is free on 12 and blocks the cr.HP",
+    "why": [
+     "Nothing was blocked, so LP+HP isn't a push block: in a crouch the game checks normals before the dash (act_crouching), so it is Ryu's cr.HP, pressed on frame 3 (frame 1's press is lost in the get-up; measured with Ryu) and active on 12."
+    ],
+    "ev": {
+     "k": "none"
+    },
+    "basis": "data",
+    "uses": [
+     "s.LP reaches the crouching guard: false",
+     "cr.HP active on 12; the s.LP on 1, reaching the crouch: false",
+     "Cyclops free after the s.LP on 12"
+    ]
+   },
+   {
+    "a": "thr4",
+    "d": "pb",
+    "tr": false,
+    "side": "N",
+    "short": "tech",
+    "title": "Thrown, but the mash breaks it",
+    "why": [
+     "Nothing was blocked, so LP+HP isn't a push block: in a crouch the game checks normals before the dash (act_crouching), so it is Ryu's cr.HP, pressed on frame 3 (frame 1's press is lost in the get-up; measured with Ryu) and active on 12.",
+     "Ryu can't be thrown during the get-up nor before nml_catch_ng_timer is 0. It reaches 0 on frame 4 in Ryu's own move, and which side moves first swaps every frame (pl_list_set, game_timer0 & 1): a throw on frame 4 grabs only when Ryu's side moved first, and the setup makes it so (measured).",
+     "A fighter starting an attack can be thrown, but ↙ holds back, so an HP pressed in the 4 frames after the throw's freeze breaks it (pl_catch_escape: ← or → with HP or HK). Grabbed on 4, apart on 27 (measured with Ryu)."
+    ],
+    "ev": {
+     "k": "tech",
+     "at": 27,
+     "grab": 4
+    },
+    "basis": "data",
+    "uses": [
+     "cr.HP active on 12",
+     "the throw-reach box meets Ryu's crouching catch boxes from 55: true"
+    ]
+   },
+   {
+    "a": "bait",
+    "d": "pb",
+    "tr": false,
+    "side": "N",
+    "short": "block",
+    "title": "Cyclops blocks the cr.HP, pushed out of reach",
+    "why": [
+     "Nothing was blocked, so LP+HP isn't a push block: in a crouch the game checks normals before the dash (act_crouching), so it is Ryu's cr.HP, pressed on frame 3 (frame 1's press is lost in the get-up; measured with Ryu) and active on 12.",
+     "Blocked it leaves Ryu -7, but the block pushes Cyclops away and nothing of his reaches before Ryu recovers."
+    ],
+    "ev": {
+     "k": "none",
+     "why": "Cyclops is ahead, but the push leaves him about 285 units away: nothing of his reaches (measured with Magneto against Ryu)."
+    },
+    "basis": "inferred",
+    "uses": [
+     "cr.HP on block: -7",
+     "Cyclops's punish doesn't reach after the cr.HP's pushback (measured with Ryu's cr.HP: about 285 units)"
+    ]
+   },
+   {
+    "a": "psy",
+    "d": "pb",
+    "tr": false,
+    "side": "N",
+    "short": "push",
+    "title": "Blocks; the push block moves Psylocke",
+    "why": [
+     "A push block moves the fighter whose attack was blocked (dm_at_w)."
+    ],
+    "ev": {
+     "k": "blk",
+     "at": 2,
+     "from": 2,
+     "crouch": true,
+     "by": "psy",
+     "pb": true,
+     "why": "Cyclops is ahead, but Ryu is crouch-guarding: his lows are blocked and no overhead of his is fast enough (measured with Magneto against Ryu)."
+    },
+    "basis": "data",
+    "uses": [
+     "the Psy-Blade reaches the crouching guard's height: true"
+    ]
+   },
+   {
+    "a": "late",
+    "d": "pb",
+    "tr": false,
+    "side": "M",
+    "short": "hit",
+    "title": "The cr.LK hits the cr.HP's start-up",
+    "why": [
+     "Nothing was blocked, so LP+HP isn't a push block: in a crouch the game checks normals before the dash (act_crouching), so it is Ryu's cr.HP, pressed on frame 3 (frame 1's press is lost in the get-up; measured with Ryu) and active on 12.",
+     "An attack's start-up is no guard."
+    ],
+    "ev": {
+     "k": "hitR",
+     "at": 10,
+     "how": "cr",
+     "by": "att"
+    },
+    "basis": "data",
+    "uses": [
+     "cr.HP active on 12; the cr.LK on 10, reaching the crouch: true",
+     "the cr.LK first reaches the cr.HP's hurt boxes on frame 10 of 10-12"
+    ]
+   },
+   {
+    "a": "thr1",
+    "d": "pb",
+    "tr": false,
+    "side": "N",
+    "short": "trade",
+    "title": "The s.HP and the cr.HP trade",
+    "why": [
+     "Nothing was blocked, so LP+HP isn't a push block: in a crouch the game checks normals before the dash (act_crouching), so it is Ryu's cr.HP, pressed on frame 3 (frame 1's press is lost in the get-up; measured with Ryu) and active on 12."
+    ],
+    "ev": {
+     "k": "trade",
+     "at": 12,
+     "then": 12
+    },
+    "basis": "inferred",
+    "uses": [
+     "the s.HP's start-up makes Ryu crouch-guard first, and the press after the guard is the cr.HP (measured with Ryu)",
+     "cr.HP active on 12; the s.HP on 11, reaching the crouch: false",
+     "the s.HP first reaches the cr.HP's hurt boxes on frame 12 of 11-12",
+     "cr.HP reaches Cyclops at 55: true"
+    ]
+   },
+   {
+    "a": "meaty",
+    "d": "srk",
+    "tr": false,
+    "side": "M",
+    "short": "hit",
+    "title": "No reversal: the low hits",
+    "why": [
+     "In the original game a special pressed during the get-up is refused (sp_ok_ck, N_GET_UP) and the earliest one starts on frame 2: Ryu stands up holding the motion's last direction, not guarding."
+    ],
+    "ev": {
+     "k": "hitR",
+     "at": 1,
+     "how": "cr",
+     "by": "att"
+    },
+    "basis": "data",
+    "uses": [
+     "cr.LK reaches the crouch: true"
+    ]
+   },
+   {
+    "a": "shk",
+    "d": "srk",
+    "tr": false,
+    "side": "M",
+    "short": "hit",
+    "title": "No reversal: the s.HK hits",
+    "why": [
+     "In the original game a special pressed during the get-up is refused (sp_ok_ck, N_GET_UP) and the earliest one starts on frame 2: Ryu stands up holding the motion's last direction, not guarding."
+    ],
+    "ev": {
+     "k": "hitR",
+     "at": 1,
+     "how": "cr",
+     "by": "att"
+    },
+    "basis": "data",
+    "uses": [
+     "s.HK reaches the crouch: true; its first picture: true"
+    ]
+   },
+   {
+    "a": "slp",
+    "d": "srk",
+    "tr": false,
+    "side": "N",
+    "short": "whiffs",
+    "title": "No reversal, but the s.LP passes over",
+    "why": [
+     "In the original game a special pressed during the get-up is refused (sp_ok_ck, N_GET_UP) and the earliest one starts on frame 2: Ryu stands up holding the motion's last direction, not guarding."
+    ],
+    "ev": {
+     "k": "none"
+    },
+    "basis": "data",
+    "uses": [
+     "s.LP reaches the crouch: false; its first picture: false"
+    ]
+   },
+   {
+    "a": "thr4",
+    "d": "srk",
+    "tr": false,
+    "side": "M",
+    "short": "thrown",
+    "title": "No reversal: thrown on frame 4",
+    "why": [
+     "In the original game a special pressed during the get-up is refused (sp_ok_ck, N_GET_UP) and the earliest one starts on frame 2: Ryu stands up holding the motion's last direction, not guarding.",
+     "Ryu can't be thrown during the get-up nor before nml_catch_ng_timer is 0. It reaches 0 on frame 4 in Ryu's own move, and which side moves first swaps every frame (pl_list_set, game_timer0 & 1): a throw on frame 4 grabs only when Ryu's side moved first, and the setup makes it so (measured)."
+    ],
+    "ev": {
+     "k": "thrR",
+     "at": 4
+    },
+    "basis": "data",
+    "uses": [
+     "the throw-reach box meets Ryu's crouching catch boxes from 55: true"
+    ]
+   },
+   {
+    "a": "bait",
+    "d": "srk",
+    "tr": false,
+    "side": "N",
+    "short": "—",
+    "title": "Nothing happens",
+    "why": [
+     "In the original game a special pressed during the get-up is refused (sp_ok_ck, N_GET_UP) and the earliest one starts on frame 2: Ryu stands up holding the motion's last direction, not guarding."
+    ],
+    "ev": {
+     "k": "none"
+    },
+    "basis": "rule",
+    "uses": []
+   },
+   {
+    "a": "psy",
+    "d": "srk",
+    "tr": false,
+    "side": "M",
+    "short": "hit",
+    "title": "No reversal: the blade hits",
+    "why": [
+     "In the original game a special pressed during the get-up is refused (sp_ok_ck, N_GET_UP) and the earliest one starts on frame 2: Ryu stands up holding the motion's last direction, not guarding.",
+     "An assist's attack counts for proximity guard like the point's own."
+    ],
+    "ev": {
+     "k": "hitR",
+     "at": 2,
+     "how": "cr",
+     "by": "psy"
+    },
+    "basis": "data",
+    "uses": [
+     "the blade reaches the crouch: true"
+    ]
+   },
+   {
+    "a": "late",
+    "d": "srk",
+    "tr": false,
+    "side": "M",
+    "short": "hit",
+    "title": "No reversal: the low hits",
+    "why": [
+     "In the original game a special pressed during the get-up is refused (sp_ok_ck, N_GET_UP) and the earliest one starts on frame 2: Ryu stands up holding the motion's last direction, not guarding."
+    ],
+    "ev": {
+     "k": "hitR",
+     "at": 10,
+     "how": "cr",
+     "by": "att"
+    },
+    "basis": "data",
+    "uses": [
+     "cr.LK reaches the crouch: true"
+    ]
+   },
+   {
+    "a": "thr1",
+    "d": "srk",
+    "tr": false,
+    "side": "N",
+    "short": "whiffs",
+    "title": "No reversal; the normal misses the crouch",
+    "why": [
+     "In the original game a special pressed during the get-up is refused (sp_ok_ck, N_GET_UP) and the earliest one starts on frame 2: Ryu stands up holding the motion's last direction, not guarding."
+    ],
+    "ev": {
+     "k": "none"
+    },
+    "basis": "data",
+    "uses": [
+     "s.HP reaches the crouch: false"
+    ]
+   },
+   {
+    "a": "meaty",
+    "d": "mash",
+    "tr": false,
+    "side": "M",
+    "short": "hit",
+    "title": "The attack is active first",
+    "why": [
+     "Normals are not held over from the get-up, so the jab has to be pressed on frame 1 itself; a mash does that.",
+     "It is active on frame 5."
+    ],
+    "ev": {
+     "k": "hitR",
+     "at": 1,
+     "how": "cr",
+     "by": "att"
+    },
+    "basis": "data",
+    "uses": [
+     "cr.LP pressed on frame 2 (the mash presses on even frames), active on 5",
+     "cr.LK reaches the crouch: true"
+    ]
+   },
+   {
+    "a": "shk",
+    "d": "mash",
+    "tr": false,
+    "side": "M",
+    "short": "hit",
+    "title": "The attack is active first",
+    "why": [
+     "Normals are not held over from the get-up, so the jab has to be pressed on frame 1 itself; a mash does that.",
+     "It is active on frame 5."
+    ],
+    "ev": {
+     "k": "hitR",
+     "at": 1,
+     "how": "cr",
+     "by": "att"
+    },
+    "basis": "data",
+    "uses": [
+     "cr.LP pressed on frame 2 (the mash presses on even frames), active on 5",
+     "s.HK reaches the crouch: true"
+    ]
+   },
+   {
+    "a": "slp",
+    "d": "mash",
+    "tr": false,
+    "side": "R",
+    "short": "jab",
+    "title": "Under the s.LP, the jab hits",
+    "why": [
+     "The s.LP passes over the crouching Ryu."
+    ],
+    "ev": {
+     "k": "hitM",
+     "at": 5,
+     "by": "jab"
+    },
+    "basis": "data",
+    "uses": [
+     "cr.LP pressed on frame 2 (the mash presses on even frames), active on 5",
+     "s.LP reaches the crouch: false",
+     "cr.LP reaches Cyclops at 72: true"
+    ]
+   },
+   {
+    "a": "thr4",
+    "d": "mash",
+    "tr": false,
+    "side": "M",
+    "short": "thrown",
+    "title": "Thrown as the jab comes out",
+    "why": [
+     "Ryu can't be thrown during the get-up nor before nml_catch_ng_timer is 0. It reaches 0 on frame 4 in Ryu's own move, and which side moves first swaps every frame (pl_list_set, game_timer0 & 1): a throw on frame 4 grabs only when Ryu's side moved first, and the setup makes it so (measured).",
+     "Throws are settled before the frame's hit check (play_move), so a throw beats an attack that becomes active that frame."
+    ],
+    "ev": {
+     "k": "thrR",
+     "at": 4
+    },
+    "basis": "data",
+    "uses": [
+     "cr.LP pressed on frame 2 (the mash presses on even frames), active on 5"
+    ]
+   },
+   {
+    "a": "bait",
+    "d": "mash",
+    "tr": false,
+    "side": "M",
+    "short": "punished",
+    "title": "The jabs are blocked; Cyclops punishes the crouching jabber",
+    "why": [
+     "Cyclops blocks the jab and is free before Ryu stops jabbing. Ryu crouches as he jabs, so the follow-up is the quickest normal that reaches a crouch (Magneto against Ryu: free on 26, his cr.LP reaches the crouching Ryu from 222 units and hits on 30 with no dash; the s.LP blast passes over a crouch; measured by the runner's s.punish)."
+    ],
+    "ev": {
+     "k": "punish",
+     "at": 30,
+     "blocked": 5
+    },
+    "basis": "inferred",
+    "uses": [
+     "cr.LP pressed on frame 2 (the mash presses on even frames), active on 5",
+     "cr.LP reaches the baiting Cyclops (about 86.5 dots away on frame 5): true",
+     "Cyclops is free while Ryu still jabs, and something of his reaches the crouching jabber (measured with Magneto against Ryu)"
+    ]
+   },
+   {
+    "a": "psy",
+    "d": "mash",
+    "tr": false,
+    "side": "M",
+    "short": "hit",
+    "title": "The blade is active first",
+    "why": [
+     "An assist's attack counts for proximity guard like the point's own."
+    ],
+    "ev": {
+     "k": "hitR",
+     "at": 2,
+     "how": "cr",
+     "by": "psy"
+    },
+    "basis": "data",
+    "uses": [
+     "cr.LP pressed on frame 2 (the mash presses on even frames), active on 5",
+     "the blade reaches the crouch: true"
+    ]
+   },
+   {
+    "a": "late",
+    "d": "mash",
+    "tr": false,
+    "side": "R",
+    "short": "jab",
+    "title": "The jab hits first",
+    "why": [
+     "The jab is active on 5 and reaches Cyclops on 5, the attack on 10."
+    ],
+    "ev": {
+     "k": "hitM",
+     "at": 5,
+     "by": "jab"
+    },
+    "basis": "data",
+    "uses": [
+     "cr.LP pressed on frame 2 (the mash presses on even frames), active on 5",
+     "cr.LK reaches the crouch: true",
+     "cr.LP reaches Cyclops at 72: first on frame 5 (the attack active on 10)"
+    ]
+   },
+   {
+    "a": "thr1",
+    "d": "mash",
+    "tr": false,
+    "side": "R",
+    "short": "jab",
+    "title": "Under the s.HP, the jab hits",
+    "why": [
+     "The s.HP passes over the crouching Ryu."
+    ],
+    "ev": {
+     "k": "hitM",
+     "at": 5,
+     "by": "jab"
+    },
+    "basis": "data",
+    "uses": [
+     "cr.LP pressed on frame 2 (the mash presses on even frames), active on 5",
+     "s.HP reaches the crouch: false",
+     "cr.LP reaches Cyclops at 55: true"
+    ]
+   },
+   {
+    "a": "meaty",
+    "d": "roll",
+    "tr": false,
+    "side": "N",
+    "short": "n/a",
+    "title": "After a sweep he rolls as he lands: no setup is ready",
+    "why": [
+     "Ryu can roll after a sweep: ← ↙ ↓ + a button during the knockdown, and he rolls forward (42 frames) as he lands, with no lying state (the sweep's reaction sets ukemi_flag, as a throw does; measured after Ken's and Magneto's sweeps on Ryu). The attacker is still recovering from his sweep then, so no setup here can be ready for it.",
+     "These cells assume the all-pairs knockdown, the attacker's sweep (the launcher, held down, for Hulk, Spiral and Blackheart). The explorer's Magneto vs Ryu knocks down with the air-combo slam instead, which gives no roll."
+    ],
+    "ev": {
+     "k": "none"
+    },
+    "basis": "data",
+    "uses": [
+     "he rolls as he lands from the sweep, before the attacker has recovered from it"
+    ]
+   },
+   {
+    "a": "shk",
+    "d": "roll",
+    "tr": false,
+    "side": "N",
+    "short": "n/a",
+    "title": "After a sweep he rolls as he lands: no setup is ready",
+    "why": [
+     "Ryu can roll after a sweep: ← ↙ ↓ + a button during the knockdown, and he rolls forward (42 frames) as he lands, with no lying state (the sweep's reaction sets ukemi_flag, as a throw does; measured after Ken's and Magneto's sweeps on Ryu). The attacker is still recovering from his sweep then, so no setup here can be ready for it.",
+     "These cells assume the all-pairs knockdown, the attacker's sweep (the launcher, held down, for Hulk, Spiral and Blackheart). The explorer's Magneto vs Ryu knocks down with the air-combo slam instead, which gives no roll."
+    ],
+    "ev": {
+     "k": "none"
+    },
+    "basis": "data",
+    "uses": [
+     "he rolls as he lands from the sweep, before the attacker has recovered from it"
+    ]
+   },
+   {
+    "a": "slp",
+    "d": "roll",
+    "tr": false,
+    "side": "N",
+    "short": "n/a",
+    "title": "After a sweep he rolls as he lands: no setup is ready",
+    "why": [
+     "Ryu can roll after a sweep: ← ↙ ↓ + a button during the knockdown, and he rolls forward (42 frames) as he lands, with no lying state (the sweep's reaction sets ukemi_flag, as a throw does; measured after Ken's and Magneto's sweeps on Ryu). The attacker is still recovering from his sweep then, so no setup here can be ready for it.",
+     "These cells assume the all-pairs knockdown, the attacker's sweep (the launcher, held down, for Hulk, Spiral and Blackheart). The explorer's Magneto vs Ryu knocks down with the air-combo slam instead, which gives no roll."
+    ],
+    "ev": {
+     "k": "none"
+    },
+    "basis": "data",
+    "uses": [
+     "he rolls as he lands from the sweep, before the attacker has recovered from it"
+    ]
+   },
+   {
+    "a": "thr4",
+    "d": "roll",
+    "tr": false,
+    "side": "N",
+    "short": "n/a",
+    "title": "After a sweep he rolls as he lands: no setup is ready",
+    "why": [
+     "Ryu can roll after a sweep: ← ↙ ↓ + a button during the knockdown, and he rolls forward (42 frames) as he lands, with no lying state (the sweep's reaction sets ukemi_flag, as a throw does; measured after Ken's and Magneto's sweeps on Ryu). The attacker is still recovering from his sweep then, so no setup here can be ready for it.",
+     "These cells assume the all-pairs knockdown, the attacker's sweep (the launcher, held down, for Hulk, Spiral and Blackheart). The explorer's Magneto vs Ryu knocks down with the air-combo slam instead, which gives no roll."
+    ],
+    "ev": {
+     "k": "none"
+    },
+    "basis": "data",
+    "uses": [
+     "he rolls as he lands from the sweep, before the attacker has recovered from it"
+    ]
+   },
+   {
+    "a": "bait",
+    "d": "roll",
+    "tr": false,
+    "side": "N",
+    "short": "n/a",
+    "title": "After a sweep he rolls as he lands: no setup is ready",
+    "why": [
+     "Ryu can roll after a sweep: ← ↙ ↓ + a button during the knockdown, and he rolls forward (42 frames) as he lands, with no lying state (the sweep's reaction sets ukemi_flag, as a throw does; measured after Ken's and Magneto's sweeps on Ryu). The attacker is still recovering from his sweep then, so no setup here can be ready for it.",
+     "These cells assume the all-pairs knockdown, the attacker's sweep (the launcher, held down, for Hulk, Spiral and Blackheart). The explorer's Magneto vs Ryu knocks down with the air-combo slam instead, which gives no roll."
+    ],
+    "ev": {
+     "k": "none"
+    },
+    "basis": "data",
+    "uses": [
+     "he rolls as he lands from the sweep, before the attacker has recovered from it"
+    ]
+   },
+   {
+    "a": "psy",
+    "d": "roll",
+    "tr": false,
+    "side": "N",
+    "short": "n/a",
+    "title": "After a sweep he rolls as he lands: no setup is ready",
+    "why": [
+     "Ryu can roll after a sweep: ← ↙ ↓ + a button during the knockdown, and he rolls forward (42 frames) as he lands, with no lying state (the sweep's reaction sets ukemi_flag, as a throw does; measured after Ken's and Magneto's sweeps on Ryu). The attacker is still recovering from his sweep then, so no setup here can be ready for it.",
+     "These cells assume the all-pairs knockdown, the attacker's sweep (the launcher, held down, for Hulk, Spiral and Blackheart). The explorer's Magneto vs Ryu knocks down with the air-combo slam instead, which gives no roll."
+    ],
+    "ev": {
+     "k": "none"
+    },
+    "basis": "data",
+    "uses": [
+     "he rolls as he lands from the sweep, before the attacker has recovered from it"
+    ]
+   },
+   {
+    "a": "late",
+    "d": "roll",
+    "tr": false,
+    "side": "N",
+    "short": "n/a",
+    "title": "After a sweep he rolls as he lands: no setup is ready",
+    "why": [
+     "Ryu can roll after a sweep: ← ↙ ↓ + a button during the knockdown, and he rolls forward (42 frames) as he lands, with no lying state (the sweep's reaction sets ukemi_flag, as a throw does; measured after Ken's and Magneto's sweeps on Ryu). The attacker is still recovering from his sweep then, so no setup here can be ready for it.",
+     "These cells assume the all-pairs knockdown, the attacker's sweep (the launcher, held down, for Hulk, Spiral and Blackheart). The explorer's Magneto vs Ryu knocks down with the air-combo slam instead, which gives no roll."
+    ],
+    "ev": {
+     "k": "none"
+    },
+    "basis": "data",
+    "uses": [
+     "he rolls as he lands from the sweep, before the attacker has recovered from it"
+    ]
+   },
+   {
+    "a": "thr1",
+    "d": "roll",
+    "tr": false,
+    "side": "N",
+    "short": "n/a",
+    "title": "After a sweep he rolls as he lands: no setup is ready",
+    "why": [
+     "Ryu can roll after a sweep: ← ↙ ↓ + a button during the knockdown, and he rolls forward (42 frames) as he lands, with no lying state (the sweep's reaction sets ukemi_flag, as a throw does; measured after Ken's and Magneto's sweeps on Ryu). The attacker is still recovering from his sweep then, so no setup here can be ready for it.",
+     "These cells assume the all-pairs knockdown, the attacker's sweep (the launcher, held down, for Hulk, Spiral and Blackheart). The explorer's Magneto vs Ryu knocks down with the air-combo slam instead, which gives no roll."
+    ],
+    "ev": {
+     "k": "none"
+    },
+    "basis": "data",
+    "uses": [
+     "he rolls as he lands from the sweep, before the attacker has recovered from it"
+    ]
+   },
+   {
+    "a": "meaty",
+    "d": "srk",
+    "tr": true,
+    "side": "R",
+    "short": "reversal",
+    "title": "Shoryuken (L) goes through and hits",
+    "why": [
+     "True Reversals keeps the press from the get-up's last 10 frames and starts the special on frame 1.",
+     "No hurt box on frames 1–13; active on 4."
+    ],
+    "ev": {
+     "k": "hitM",
+     "at": 4,
+     "by": "rev"
+    },
+    "basis": "data",
+    "uses": [
+     "Shoryuken (L): starts on frame 1, active on 4, no hurt or throw box on 1–13, 40 frames",
+     "the attack first reaches Shoryuken (L)'s hurt boxes on frame none of 1-2",
+     "Shoryuken (L) reaches Cyclops at 72: true"
+    ]
+   },
+   {
+    "a": "shk",
+    "d": "srk",
+    "tr": true,
+    "side": "R",
+    "short": "reversal",
+    "title": "Shoryuken (L) goes through and hits",
+    "why": [
+     "True Reversals keeps the press from the get-up's last 10 frames and starts the special on frame 1.",
+     "No hurt box on frames 1–13; active on 4."
+    ],
+    "ev": {
+     "k": "hitM",
+     "at": 4,
+     "by": "rev"
+    },
+    "basis": "data",
+    "uses": [
+     "Shoryuken (L): starts on frame 1, active on 4, no hurt or throw box on 1–13, 40 frames",
+     "the attack first reaches Shoryuken (L)'s hurt boxes on frame none of 1-10",
+     "Shoryuken (L) reaches Cyclops at 72: true"
+    ]
+   },
+   {
+    "a": "slp",
+    "d": "srk",
+    "tr": true,
+    "side": "R",
+    "short": "reversal",
+    "title": "Shoryuken (L) goes through and hits",
+    "why": [
+     "True Reversals keeps the press from the get-up's last 10 frames and starts the special on frame 1.",
+     "No hurt box on frames 1–13; active on 4."
+    ],
+    "ev": {
+     "k": "hitM",
+     "at": 4,
+     "by": "rev"
+    },
+    "basis": "data",
+    "uses": [
+     "Shoryuken (L): starts on frame 1, active on 4, no hurt or throw box on 1–13, 40 frames",
+     "the attack first reaches Shoryuken (L)'s hurt boxes on frame none of 1-2",
+     "Shoryuken (L) reaches Cyclops at 72: true"
+    ]
+   },
+   {
+    "a": "thr4",
+    "d": "srk",
+    "tr": true,
+    "side": "R",
+    "short": "reversal",
+    "title": "Shoryuken (L) can't be thrown",
+    "why": [
+     "True Reversals keeps the press from the get-up's last 10 frames and starts the special on frame 1.",
+     "Ryu can't be thrown during the get-up nor before nml_catch_ng_timer is 0. It reaches 0 on frame 4 in Ryu's own move, and which side moves first swaps every frame (pl_list_set, game_timer0 & 1): a throw on frame 4 grabs only when Ryu's side moved first, and the setup makes it so (measured)."
+    ],
+    "ev": {
+     "k": "hitM",
+     "at": 4,
+     "by": "rev"
+    },
+    "basis": "data",
+    "uses": [
+     "Shoryuken (L): starts on frame 1, active on 4, no hurt or throw box on 1–13, 40 frames",
+     "no hurt or throw box through frame 13; a catch box on frame 4: false"
+    ]
+   },
+   {
+    "a": "bait",
+    "d": "srk",
+    "tr": true,
+    "side": "M",
+    "short": "punished",
+    "title": "Blocked: Ryu -18",
+    "why": [
+     "True Reversals keeps the press from the get-up's last 10 frames and starts the special on frame 1.",
+     "The block pushes Cyclops away (about 220 units after Ryu's Shoryuken: measured), so he walks in, then his s.LP."
+    ],
+    "ev": {
+     "k": "punish",
+     "at": 36,
+     "blocked": 4
+    },
+    "basis": "inferred",
+    "uses": [
+     "Shoryuken (L): starts on frame 1, active on 4, no hurt or throw box on 1–13, 40 frames",
+     "Shoryuken (L) reaches 99 dots; the baiting Cyclops is about 87 dots away on frame 4",
+     "Shoryuken (L) blocked: -18 (18 frames of guard stun assumed)",
+     "Cyclops's fastest normal: s.LP, 6 frames, against a lead of 18",
+     "the s.LP reaches Ryu after the pushback"
+    ]
+   },
+   {
+    "a": "psy",
+    "d": "srk",
+    "tr": true,
+    "side": "R",
+    "short": "trade",
+    "title": "Hits Psylocke; Cyclops answers from afar",
+    "why": [
+     "True Reversals keeps the press from the get-up's last 10 frames and starts the special on frame 1.",
+     "The point is free while Psylocke attacks, but far away.",
+     "Measured with Magneto against Ryu: Psylocke takes 23; Magneto's s.LP blast hits Ryu on frame 42 (4 damage). A trade the defender wins."
+    ],
+    "ev": {
+     "k": "hitPsy",
+     "at": 4,
+     "then": 36,
+     "why": "A trade in Ryu's favour: Psylocke loses far more than Ryu (measured with Magneto against Ryu: 23 against 4)."
+    },
+    "basis": "inferred",
+    "uses": [
+     "Shoryuken (L): starts on frame 1, active on 4, no hurt or throw box on 1–13, 40 frames",
+     "Shoryuken (L) reaches Psylocke",
+     "Cyclops answers from afar with something that reaches (Magneto's s.LP blast, measured against Ryu), and Shoryuken (L) on Psylocke outdamages it"
+    ]
+   },
+   {
+    "a": "late",
+    "d": "srk",
+    "tr": true,
+    "side": "R",
+    "short": "reversal",
+    "title": "Shoryuken (L) goes through and hits",
+    "why": [
+     "True Reversals keeps the press from the get-up's last 10 frames and starts the special on frame 1.",
+     "No hurt box on frames 1–13; active on 4."
+    ],
+    "ev": {
+     "k": "hitM",
+     "at": 4,
+     "by": "rev"
+    },
+    "basis": "data",
+    "uses": [
+     "Shoryuken (L): starts on frame 1, active on 4, no hurt or throw box on 1–13, 40 frames",
+     "the attack first reaches Shoryuken (L)'s hurt boxes on frame none of 10-11",
+     "Shoryuken (L) reaches Cyclops at 72: true"
+    ]
+   },
+   {
+    "a": "thr1",
+    "d": "srk",
+    "tr": true,
+    "side": "R",
+    "short": "reversal",
+    "title": "Shoryuken (L) goes through and hits",
+    "why": [
+     "True Reversals keeps the press from the get-up's last 10 frames and starts the special on frame 1.",
+     "No hurt box on frames 1–13; active on 4."
+    ],
+    "ev": {
+     "k": "hitM",
+     "at": 4,
+     "by": "rev"
+    },
+    "basis": "data",
+    "uses": [
+     "Shoryuken (L): starts on frame 1, active on 4, no hurt or throw box on 1–13, 40 frames",
+     "the attack first reaches Shoryuken (L)'s hurt boxes on frame 14 of 11-40",
+     "Shoryuken (L) reaches Cyclops at 55: true"
+    ]
+   }
+  ],
+  "basis": {
+   "data": 72,
+   "inferred": 12,
+   "rule": 12
+  }
+ },
+ "asDefender": {
+  "vs": "magneto",
+  "attacker": "magneto",
+  "defender": "cyclops",
+  "pair": {
+   "thrA": 61,
+   "thrReach": 73,
+   "touch": 61,
+   "thrD": 78,
+   "gLow": 74,
+   "gShk": 74,
+   "gSlp": 74,
+   "gOvh": null,
+   "gIoh": 74,
+   "iohLow": 83.46875,
+   "cTop": 73,
+   "ioh": {
+    "s": true,
+    "c": false,
+    "j": true,
+    "cr": false
+   },
+   "ovh": {
+    "s": false,
+    "c": false,
+    "j": false,
+    "cr": false,
+    "ci": false
+   },
+   "low": {
+    "s": true,
+    "c": true,
+    "j": false,
+    "cr": true
+   },
+   "shk": {
+    "s": true,
+    "c": true,
+    "j": true,
+    "cr": true,
+    "ci": true
+   },
+   "slp": {
+    "s": true,
+    "c": false,
+    "j": true,
+    "cr": false,
+    "ci": false
+   },
+   "shp": {
+    "s": true,
+    "c": true,
+    "j": true,
+    "cr": true
+   },
+   "psy": {
+    "c": true,
+    "cr": true,
+    "j": true
+   }
+  },
+  "attacks": [
+   {
+    "id": "meaty",
+    "name": "Meaty cr.LK",
+    "short": "cr.LK"
+   },
+   {
+    "id": "shk",
+    "name": "Meaty s.HK",
+    "short": "s.HK"
+   },
+   {
+    "id": "slp",
+    "name": "Meaty s.LP",
+    "short": "s.LP"
+   },
+   {
+    "id": "tjf",
+    "name": "Tri-jump j.LK, in front",
+    "short": "TJ front"
+   },
+   {
+    "id": "tjx",
+    "name": "Tri-jump j.HK, cross-up",
+    "short": "TJ cross",
+    "kd": "slam"
+   },
+   {
+    "id": "thr4",
+    "name": "Throw on frame 4, the first one",
+    "short": "Throw f4"
+   },
+   {
+    "id": "bait",
+    "name": "Wait and block",
+    "short": "Bait"
+   },
+   {
+    "id": "psy",
+    "name": "Psylocke α assist alone",
+    "short": "Assist",
+    "kd": "slam"
+   },
+   {
+    "id": "dashpsy",
+    "name": "Dash, assist, jump over",
+    "short": "Dash+A",
+    "kd": "slam"
+   },
+   {
+    "id": "late",
+    "name": "Mistimed meaty: cr.LK pressed on frame 5",
+    "short": "Late f5",
+    "bad": true
+   },
+   {
+    "id": "thr1",
+    "name": "Throw on frame 1 (comes out as s.HP)",
+    "short": "Throw f1",
+    "bad": true
+   }
+  ],
+  "lacks": [
+   {
+    "id": "ovh",
+    "name": "Meaty overhead: none",
+    "why": "none of Magneto's ground normals is guarded overhead"
+   },
+   {
+    "id": "ioh",
+    "name": "Instant overhead: j.HK on the way up",
+    "why": "j.HK comes out 7 frames into the jump, its hit box 83 dots up: above Cyclops's crouching guard (top 73)"
+   },
+   {
+    "id": "tje",
+    "name": "Empty tri-jump, cr.LK on landing",
+    "why": "Magneto's air dash comes out 10 frames into the super jump at the earliest and lasts 23 frames, skimming 16 dots up, then he falls for 10 more: the earliest empty tri-jump after a knockdown lands on frame 19 (measured)"
+   }
+  ],
+  "defences": [
+   {
+    "id": "sg",
+    "name": "Hold ← (stand guard)",
+    "short": "← guard"
+   },
+   {
+    "id": "cg",
+    "name": "Hold ↙ (crouch guard)",
+    "short": "↙ guard"
+   },
+   {
+    "id": "xg",
+    "name": "Hold → (guard the cross-up)",
+    "short": "→ guard"
+   },
+   {
+    "id": "ub",
+    "name": "Hold ↖ (guard or jump back)",
+    "short": "↖ OS"
+   },
+   {
+    "id": "nj",
+    "name": "Jump straight up",
+    "short": "↑ jump"
+   },
+   {
+    "id": "fj",
+    "name": "Jump forward",
+    "short": "↗ jump"
+   },
+   {
+    "id": "tech",
+    "name": "Hold →, mash HP (tech; else s.HP)",
+    "short": "→+HP"
+   },
+   {
+    "id": "pb",
+    "name": "Hold ↙, press LP+HP (push block)",
+    "short": "↙ PP"
+   },
+   {
+    "id": "srk",
+    "name": "Reversal: Gene Splice (L)",
+    "short": "Reversal"
+   },
+   {
+    "id": "mash",
+    "name": "Mash cr.LP",
+    "short": "Mash"
+   },
+   {
+    "id": "roll",
+    "name": "Roll (as he lands from the sweep)",
+    "short": "Roll"
+   }
+  ],
+  "dLacks": [],
+  "cells": [
+   {
+    "a": "meaty",
+    "d": "sg",
+    "tr": false,
+    "side": "M",
+    "short": "hit",
+    "title": "The low hits a standing guard",
+    "why": [
+     "A low (guard type 4) is only blocked crouching (guard_ck)."
+    ],
+    "ev": {
+     "k": "hitR",
+     "at": 1,
+     "how": "lo",
+     "by": "att"
+    },
+    "basis": "data",
+    "uses": [
+     "cr.LK (low) reaches Cyclops's standing guard: true"
+    ]
+   },
+   {
+    "a": "shk",
+    "d": "sg",
+    "tr": false,
+    "side": "N",
+    "short": "block",
+    "title": "Blocked standing: Magneto -9, out of reach",
+    "why": [
+     "A mid is blocked standing or crouching."
+    ],
+    "ev": {
+     "k": "blk",
+     "at": 1,
+     "from": 1,
+     "crouch": false,
+     "by": "att",
+     "why": "Cyclops is ahead, but Magneto is about 217–255 units away: nothing of Cyclops's reaches him before he is free, and a walk-up throw comes long after (measured with Magneto against Ryu)."
+    },
+    "basis": "inferred",
+    "uses": [
+     "s.HK (mid) reaches Cyclops's standing guard: true",
+     "s.HK on block -9",
+     "a punish reaches Magneto after the s.HK's pushback (not modelled; measured with Magneto's s.HK: out of reach)"
+    ]
+   },
+   {
+    "a": "slp",
+    "d": "sg",
+    "tr": false,
+    "side": "M",
+    "short": "blocked, then low",
+    "title": "Blocked standing: +2, then low",
+    "why": [
+     "A mid is blocked standing or crouching.",
+     "Magneto is 2 frames ahead: his cr.LK, a low, is active on frame 21, inside Cyclops's guard stun."
+    ],
+    "ev": {
+     "k": "blk",
+     "at": 1,
+     "from": 1,
+     "crouch": false,
+     "by": "att",
+     "then": 21
+    },
+    "basis": "inferred",
+    "uses": [
+     "s.LP (mid) reaches Cyclops's standing guard: true",
+     "s.LP on block +2",
+     "s.LP blocked: Magneto +2; cr.LK (low, start-up 2) reaches the standing guard",
+     "the low's frame from Magneto's (measured against Ryu): 19 + its start-up"
+    ]
+   },
+   {
+    "a": "tjf",
+    "d": "sg",
+    "tr": false,
+    "side": "M",
+    "short": "blocked, then low",
+    "title": "Blocked high; Magneto lands first and goes low",
+    "why": [
+     "An overhead (guard type 2) is only blocked standing (guard_ck).",
+     "Magneto is free while Cyclops still guards standing: his cr.LK, a low, hits on frame 15."
+    ],
+    "ev": {
+     "k": "blk",
+     "at": 1,
+     "from": 1,
+     "crouch": false,
+     "by": "att",
+     "then": 15
+    },
+    "basis": "inferred",
+    "uses": [
+     "j.↓+LK guard: overhead",
+     "cr.LK (low, start-up 2) reaches Cyclops's standing guard: true",
+     "Magneto is free first by Magneto's margin (the tri-jump's landing), measured only with Magneto against Ryu"
+    ]
+   },
+   {
+    "a": "tjx",
+    "d": "sg",
+    "tr": false,
+    "side": "M",
+    "short": "hit",
+    "title": "The cross-up turns the guard around",
+    "why": [
+     "Magneto lands behind Cyclops: back is now the other way."
+    ],
+    "ev": {
+     "k": "hitR",
+     "at": 1,
+     "how": "hi",
+     "by": "att"
+    },
+    "basis": "data",
+    "uses": [
+     "j.HK guard: overhead",
+     "j.HK's box starts 3 dots ahead of Magneto; Cyclops's standing front edge is 38 dots out: it touches from up to 35 dots behind, and the cross-up needs more than 14"
+    ],
+    "kd": "slam"
+   },
+   {
+    "a": "thr4",
+    "d": "sg",
+    "tr": false,
+    "side": "M",
+    "short": "thrown",
+    "title": "Thrown on frame 4",
+    "why": [
+     "Cyclops can't be thrown during the get-up nor before nml_catch_ng_timer is 0. It reaches 0 on frame 4 in Cyclops's own move, and which side moves first swaps every frame (pl_list_set, game_timer0 & 1): a throw on frame 4 grabs only when Cyclops's side moved first, and the setup makes it so (measured).",
+     "With nothing out Cyclops isn't guarding, and can be thrown (catch_ck refuses only N_GUARD)."
+    ],
+    "ev": {
+     "k": "thrR",
+     "at": 4
+    },
+    "basis": "rule",
+    "uses": []
+   },
+   {
+    "a": "bait",
+    "d": "sg",
+    "tr": false,
+    "side": "N",
+    "short": "—",
+    "title": "Nothing happens",
+    "why": [
+     "Neither side does anything the other can punish."
+    ],
+    "ev": {
+     "k": "none"
+    },
+    "basis": "rule",
+    "uses": []
+   },
+   {
+    "a": "psy",
+    "d": "sg",
+    "tr": false,
+    "side": "M",
+    "short": "blocked, then low",
+    "title": "Blocks the assist; Magneto dashes in low",
+    "why": [
+     "An assist's attack counts for proximity guard like the point's own.",
+     "A mid is blocked standing or crouching.",
+     "Magneto is free while Cyclops still guards standing: his cr.LK, a low, hits on frame 28."
+    ],
+    "ev": {
+     "k": "blk",
+     "at": 3,
+     "from": 3,
+     "crouch": false,
+     "by": "psy",
+     "then": 28
+    },
+    "basis": "inferred",
+    "uses": [
+     "cr.LK (low, start-up 2) reaches Cyclops's standing guard: true",
+     "Magneto is free first by Magneto's margin (a forward dash under the Psy-Blade), measured only with Magneto against Ryu"
+    ],
+    "kd": "slam"
+   },
+   {
+    "a": "dashpsy",
+    "d": "sg",
+    "tr": false,
+    "side": "M",
+    "short": "hit",
+    "title": "The cross-up turns the guard around: the blade hits",
+    "why": [
+     "An assist's attack counts for proximity guard like the point's own."
+    ],
+    "ev": {
+     "k": "hitR",
+     "at": 3,
+     "how": "hi",
+     "by": "psy"
+    },
+    "basis": "inferred",
+    "uses": [
+     "the dash and jump over put the attacker behind on frame 1 (drawn, not measured)"
+    ],
+    "kd": "slam"
+   },
+   {
+    "a": "late",
+    "d": "sg",
+    "tr": false,
+    "side": "M",
+    "short": "hit",
+    "title": "The low hits a standing guard",
+    "why": [
+     "A low (guard type 4) is only blocked crouching (guard_ck)."
+    ],
+    "ev": {
+     "k": "hitR",
+     "at": 6,
+     "how": "lo",
+     "by": "att"
+    },
+    "basis": "data",
+    "uses": [
+     "cr.LK (low) reaches Cyclops's standing guard: true"
+    ]
+   },
+   {
+    "a": "thr1",
+    "d": "sg",
+    "tr": false,
+    "side": "N",
+    "short": "block",
+    "title": "No throw yet: s.HP is blocked",
+    "why": [
+     "Cyclops can't be thrown during the get-up nor before nml_catch_ng_timer is 0. It reaches 0 on frame 4 in Cyclops's own move, and which side moves first swaps every frame (pl_list_set, game_timer0 & 1): a throw on frame 4 grabs only when Cyclops's side moved first, and the setup makes it so (measured).",
+     "No throw comes out before frame 4 (nor on frame 4 when Magneto's side moves first): the →+HP is Magneto's s.HP (pl_nml_atck_ck)."
+    ],
+    "ev": {
+     "k": "blk",
+     "at": 6,
+     "from": 2,
+     "crouch": false,
+     "by": "att",
+     "why": "Cyclops is ahead, but Magneto is about 217–255 units away: nothing of Cyclops's reaches him before he is free, and a walk-up throw comes long after (measured with Magneto against Ryu)."
+    },
+    "basis": "data",
+    "uses": [
+     "s.HP reaches the standing guard at throw range: true"
+    ]
+   },
+   {
+    "a": "meaty",
+    "d": "cg",
+    "tr": false,
+    "side": "N",
+    "short": "block",
+    "title": "Blocked crouching: Magneto -1",
+    "why": [
+     "A low (guard type 4) is only blocked crouching (guard_ck)."
+    ],
+    "ev": {
+     "k": "blk",
+     "at": 1,
+     "from": 1,
+     "crouch": true,
+     "by": "att"
+    },
+    "basis": "data",
+    "uses": [
+     "cr.LK (low) reaches Cyclops's crouching guard: true",
+     "cr.LK on block -1"
+    ]
+   },
+   {
+    "a": "shk",
+    "d": "cg",
+    "tr": false,
+    "side": "N",
+    "short": "block",
+    "title": "Blocked crouching: Magneto -9, out of reach",
+    "why": [
+     "A mid is blocked standing or crouching."
+    ],
+    "ev": {
+     "k": "blk",
+     "at": 1,
+     "from": 1,
+     "crouch": true,
+     "by": "att",
+     "why": "Cyclops is ahead, but Magneto is about 217–255 units away: nothing of Cyclops's reaches him before he is free, and a walk-up throw comes long after (measured with Magneto against Ryu)."
+    },
+    "basis": "inferred",
+    "uses": [
+     "s.HK (mid) reaches Cyclops's crouching guard: true",
+     "s.HK on block -9",
+     "a punish reaches Magneto after the s.HK's pushback (not modelled; measured with Magneto's s.HK: out of reach)"
+    ]
+   },
+   {
+    "a": "slp",
+    "d": "cg",
+    "tr": false,
+    "side": "N",
+    "short": "whiffs",
+    "title": "The s.LP misses the crouching guard",
+    "why": [
+     "Its hit box doesn't reach Cyclops's crouching guard boxes at this spacing."
+    ],
+    "ev": {
+     "k": "none"
+    },
+    "basis": "data",
+    "uses": [
+     "s.LP (mid) reaches Cyclops's crouching guard: false"
+    ]
+   },
+   {
+    "a": "tjf",
+    "d": "cg",
+    "tr": false,
+    "side": "M",
+    "short": "hit",
+    "title": "The overhead hits a crouching guard",
+    "why": [
+     "An overhead (guard type 2) is only blocked standing (guard_ck)."
+    ],
+    "ev": {
+     "k": "hitR",
+     "at": 1,
+     "how": "cr",
+     "by": "att"
+    },
+    "basis": "data",
+    "uses": [
+     "Cyclops's crouching guard is 73 dots high; the j.↓+LK's bottom is 44.9 on frame 1",
+     "j.↓+LK guard: overhead"
+    ]
+   },
+   {
+    "a": "tjx",
+    "d": "cg",
+    "tr": false,
+    "side": "M",
+    "short": "hit",
+    "title": "The cross-up turns the guard around",
+    "why": [
+     "Magneto lands behind Cyclops: back is now the other way."
+    ],
+    "ev": {
+     "k": "hitR",
+     "at": 1,
+     "how": "cr",
+     "by": "att"
+    },
+    "basis": "data",
+    "uses": [
+     "j.HK guard: overhead",
+     "j.HK's box starts 3 dots ahead of Magneto; Cyclops's crouching front edge is 38 dots out: it touches from up to 35 dots behind, and the cross-up needs more than 14"
+    ],
+    "kd": "slam"
+   },
+   {
+    "a": "thr4",
+    "d": "cg",
+    "tr": false,
+    "side": "M",
+    "short": "thrown",
+    "title": "Thrown on frame 4",
+    "why": [
+     "Cyclops can't be thrown during the get-up nor before nml_catch_ng_timer is 0. It reaches 0 on frame 4 in Cyclops's own move, and which side moves first swaps every frame (pl_list_set, game_timer0 & 1): a throw on frame 4 grabs only when Cyclops's side moved first, and the setup makes it so (measured).",
+     "With nothing out Cyclops isn't guarding, and can be thrown (catch_ck refuses only N_GUARD)."
+    ],
+    "ev": {
+     "k": "thrR",
+     "at": 4
+    },
+    "basis": "data",
+    "uses": [
+     "the throw-reach box meets Cyclops's crouching catch boxes from 61: true"
+    ]
+   },
+   {
+    "a": "bait",
+    "d": "cg",
+    "tr": false,
+    "side": "N",
+    "short": "—",
+    "title": "Nothing happens",
+    "why": [
+     "Neither side does anything the other can punish."
+    ],
+    "ev": {
+     "k": "none"
+    },
+    "basis": "rule",
+    "uses": []
+   },
+   {
+    "a": "psy",
+    "d": "cg",
+    "tr": false,
+    "side": "N",
+    "short": "block",
+    "title": "Blocks the assist",
+    "why": [
+     "An assist's attack counts for proximity guard like the point's own.",
+     "A mid is blocked standing or crouching."
+    ],
+    "ev": {
+     "k": "blk",
+     "at": 3,
+     "from": 3,
+     "crouch": true,
+     "by": "psy",
+     "why": "Magneto is ahead, but Cyclops is crouch-guarding: his lows are blocked and no overhead of his is fast enough (measured with Magneto against Ryu)."
+    },
+    "basis": "data",
+    "uses": [
+     "the Psy-Blade reaches the height of Cyclops's crouching guard: true"
+    ],
+    "kd": "slam"
+   },
+   {
+    "a": "dashpsy",
+    "d": "cg",
+    "tr": false,
+    "side": "M",
+    "short": "hit",
+    "title": "The cross-up turns the guard around: the blade hits",
+    "why": [
+     "An assist's attack counts for proximity guard like the point's own."
+    ],
+    "ev": {
+     "k": "hitR",
+     "at": 3,
+     "how": "cr",
+     "by": "psy"
+    },
+    "basis": "inferred",
+    "uses": [
+     "the dash and jump over put the attacker behind on frame 1 (drawn, not measured)"
+    ],
+    "kd": "slam"
+   },
+   {
+    "a": "late",
+    "d": "cg",
+    "tr": false,
+    "side": "N",
+    "short": "block",
+    "title": "Blocked crouching: Magneto -1",
+    "why": [
+     "A low (guard type 4) is only blocked crouching (guard_ck)."
+    ],
+    "ev": {
+     "k": "blk",
+     "at": 6,
+     "from": 5,
+     "crouch": true,
+     "by": "att"
+    },
+    "basis": "data",
+    "uses": [
+     "cr.LK (low) reaches Cyclops's crouching guard: true",
+     "cr.LK on block -1"
+    ]
+   },
+   {
+    "a": "thr1",
+    "d": "cg",
+    "tr": false,
+    "side": "N",
+    "short": "block",
+    "title": "No throw yet: s.HP is blocked",
+    "why": [
+     "Cyclops can't be thrown during the get-up nor before nml_catch_ng_timer is 0. It reaches 0 on frame 4 in Cyclops's own move, and which side moves first swaps every frame (pl_list_set, game_timer0 & 1): a throw on frame 4 grabs only when Cyclops's side moved first, and the setup makes it so (measured).",
+     "No throw comes out before frame 4 (nor on frame 4 when Magneto's side moves first): the →+HP is Magneto's s.HP (pl_nml_atck_ck)."
+    ],
+    "ev": {
+     "k": "blk",
+     "at": 6,
+     "from": 2,
+     "crouch": true,
+     "by": "att",
+     "why": "Cyclops is ahead, but Magneto is about 217–255 units away: nothing of Cyclops's reaches him before he is free, and a walk-up throw comes long after (measured with Magneto against Ryu)."
+    },
+    "basis": "data",
+    "uses": [
+     "s.HP reaches the crouching guard at throw range: true"
+    ]
+   },
+   {
+    "a": "meaty",
+    "d": "xg",
+    "tr": false,
+    "side": "M",
+    "short": "hit",
+    "title": "Holding toward Magneto is no guard",
+    "why": [
+     "Cyclops only guards once an attack of Magneto's side is out (proximity guard, pl_guard_req_ck): holding back with nothing out is a walk."
+    ],
+    "ev": {
+     "k": "hitR",
+     "at": 1,
+     "how": "lo",
+     "by": "att"
+    },
+    "basis": "data",
+    "uses": [
+     "cr.LK reaches the standing Cyclops: true"
+    ]
+   },
+   {
+    "a": "shk",
+    "d": "xg",
+    "tr": false,
+    "side": "M",
+    "short": "hit",
+    "title": "Holding toward Magneto is no guard",
+    "why": [
+     "Cyclops only guards once an attack of Magneto's side is out (proximity guard, pl_guard_req_ck): holding back with nothing out is a walk."
+    ],
+    "ev": {
+     "k": "hitR",
+     "at": 1,
+     "how": "hi",
+     "by": "att"
+    },
+    "basis": "data",
+    "uses": [
+     "s.HK reaches the standing Cyclops: true"
+    ]
+   },
+   {
+    "a": "slp",
+    "d": "xg",
+    "tr": false,
+    "side": "M",
+    "short": "hit",
+    "title": "Holding toward Magneto is no guard",
+    "why": [
+     "Cyclops only guards once an attack of Magneto's side is out (proximity guard, pl_guard_req_ck): holding back with nothing out is a walk."
+    ],
+    "ev": {
+     "k": "hitR",
+     "at": 1,
+     "how": "hi",
+     "by": "att"
+    },
+    "basis": "data",
+    "uses": [
+     "s.LP reaches the standing Cyclops: true"
+    ]
+   },
+   {
+    "a": "tjf",
+    "d": "xg",
+    "tr": false,
+    "side": "M",
+    "short": "hit",
+    "title": "Holding toward Magneto is no guard",
+    "why": [
+     "Cyclops only guards once an attack of Magneto's side is out (proximity guard, pl_guard_req_ck): holding back with nothing out is a walk."
+    ],
+    "ev": {
+     "k": "hitR",
+     "at": 1,
+     "how": "hi",
+     "by": "att"
+    },
+    "basis": "data",
+    "uses": [
+     "j.↓+LK guard: overhead"
+    ]
+   },
+   {
+    "a": "tjx",
+    "d": "xg",
+    "tr": false,
+    "side": "M",
+    "short": "blocked, then low",
+    "title": "Blocked the cross-up; Magneto goes low",
+    "why": [
+     "An overhead (guard type 2) is only blocked standing (guard_ck).",
+     "Magneto is free while Cyclops still guards standing: his cr.LK, a low, hits on frame 19."
+    ],
+    "ev": {
+     "k": "blk",
+     "at": 1,
+     "from": 1,
+     "crouch": false,
+     "by": "att",
+     "then": 19
+    },
+    "basis": "inferred",
+    "uses": [
+     "j.HK guard: overhead",
+     "j.HK's box starts 3 dots ahead of Magneto; Cyclops's standing front edge is 38 dots out: it touches from up to 35 dots behind, and the cross-up needs more than 14",
+     "cr.LK (low, start-up 2) reaches Cyclops's standing guard: true",
+     "Magneto is free first by Magneto's margin (the tri-jump's landing), measured only with Magneto against Ryu"
+    ],
+    "kd": "slam"
+   },
+   {
+    "a": "thr4",
+    "d": "xg",
+    "tr": false,
+    "side": "M",
+    "short": "thrown",
+    "title": "Thrown on frame 4",
+    "why": [
+     "Cyclops can't be thrown during the get-up nor before nml_catch_ng_timer is 0. It reaches 0 on frame 4 in Cyclops's own move, and which side moves first swaps every frame (pl_list_set, game_timer0 & 1): a throw on frame 4 grabs only when Cyclops's side moved first, and the setup makes it so (measured).",
+     "With nothing out Cyclops isn't guarding, and can be thrown (catch_ck refuses only N_GUARD)."
+    ],
+    "ev": {
+     "k": "thrR",
+     "at": 4
+    },
+    "basis": "rule",
+    "uses": []
+   },
+   {
+    "a": "bait",
+    "d": "xg",
+    "tr": false,
+    "side": "N",
+    "short": "—",
+    "title": "Nothing happens",
+    "why": [
+     "Neither side does anything the other can punish."
+    ],
+    "ev": {
+     "k": "none"
+    },
+    "basis": "rule",
+    "uses": []
+   },
+   {
+    "a": "psy",
+    "d": "xg",
+    "tr": false,
+    "side": "M",
+    "short": "hit",
+    "title": "Holding toward the assist is no guard",
+    "why": [
+     "An assist's attack counts for proximity guard like the point's own."
+    ],
+    "ev": {
+     "k": "hitR",
+     "at": 3,
+     "how": "hi",
+     "by": "psy"
+    },
+    "basis": "rule",
+    "uses": [],
+    "kd": "slam"
+   },
+   {
+    "a": "dashpsy",
+    "d": "xg",
+    "tr": false,
+    "side": "N",
+    "short": "block",
+    "title": "Holding toward the blade guards it",
+    "why": [
+     "An assist's attack counts for proximity guard like the point's own.",
+     "A mid is blocked standing or crouching."
+    ],
+    "ev": {
+     "k": "blk",
+     "at": 3,
+     "from": 3,
+     "crouch": false,
+     "by": "psy",
+     "why": "Magneto is ahead, but nothing he has reaches Cyclops in time (measured with Magneto against Ryu)."
+    },
+    "basis": "inferred",
+    "uses": [
+     "the dash and jump over put the attacker behind on frame 1 (drawn, not measured)"
+    ],
+    "kd": "slam"
+   },
+   {
+    "a": "late",
+    "d": "xg",
+    "tr": false,
+    "side": "M",
+    "short": "hit",
+    "title": "Holding toward Magneto is no guard",
+    "why": [
+     "Cyclops only guards once an attack of Magneto's side is out (proximity guard, pl_guard_req_ck): holding back with nothing out is a walk."
+    ],
+    "ev": {
+     "k": "hitR",
+     "at": 6,
+     "how": "lo",
+     "by": "att"
+    },
+    "basis": "data",
+    "uses": [
+     "cr.LK reaches the standing Cyclops: true"
+    ]
+   },
+   {
+    "a": "thr1",
+    "d": "xg",
+    "tr": false,
+    "side": "M",
+    "short": "hit",
+    "title": "No throw yet: s.HP hits",
+    "why": [
+     "Cyclops can't be thrown during the get-up nor before nml_catch_ng_timer is 0. It reaches 0 on frame 4 in Cyclops's own move, and which side moves first swaps every frame (pl_list_set, game_timer0 & 1): a throw on frame 4 grabs only when Cyclops's side moved first, and the setup makes it so (measured).",
+     "No throw comes out before frame 4 (nor on frame 4 when Magneto's side moves first): the →+HP is Magneto's s.HP (pl_nml_atck_ck).",
+     "Cyclops only guards once an attack of Magneto's side is out (proximity guard, pl_guard_req_ck): holding back with nothing out is a walk."
+    ],
+    "ev": {
+     "k": "hitR",
+     "at": 6,
+     "how": "hi",
+     "by": "att"
+    },
+    "basis": "data",
+    "uses": [
+     "s.HP active on 6"
+    ]
+   },
+   {
+    "a": "meaty",
+    "d": "ub",
+    "tr": false,
+    "side": "M",
+    "short": "hit",
+    "title": "Guards standing: the low hits",
+    "why": [
+     "pl_stand_ret checks guard before jump: with an attack out, ↖ is a standing guard.",
+     "A low (guard type 4) is only blocked crouching (guard_ck)."
+    ],
+    "ev": {
+     "k": "hitR",
+     "at": 1,
+     "how": "lo",
+     "by": "att"
+    },
+    "basis": "data",
+    "uses": [
+     "Cyclops's pre-jump: 4 frames"
+    ]
+   },
+   {
+    "a": "shk",
+    "d": "ub",
+    "tr": false,
+    "side": "N",
+    "short": "block",
+    "title": "Guards standing: blocks the s.HK, Magneto -9, out of reach",
+    "why": [
+     "pl_stand_ret checks guard before jump: with an attack out, ↖ is a standing guard.",
+     "A mid is blocked standing or crouching."
+    ],
+    "ev": {
+     "k": "blk",
+     "at": 1,
+     "from": -5,
+     "crouch": false,
+     "by": "att",
+     "why": "Cyclops is ahead, but Magneto is about 217–255 units away: nothing of Cyclops's reaches him before he is free, and a walk-up throw comes long after (measured with Magneto against Ryu)."
+    },
+    "basis": "inferred",
+    "uses": [
+     "Cyclops's pre-jump: 4 frames",
+     "a punish reaches Magneto after the s.HK's pushback (not modelled; measured with Magneto's s.HK: out of reach)"
+    ]
+   },
+   {
+    "a": "slp",
+    "d": "ub",
+    "tr": false,
+    "side": "M",
+    "short": "blocked, then low",
+    "title": "Guards standing; Magneto goes low before the jump",
+    "why": [
+     "pl_stand_ret checks guard before jump: with an attack out, ↖ is a standing guard.",
+     "A mid is blocked standing or crouching.",
+     "Magneto is 2 frames ahead: his cr.LK, a low, is active on frame 21, inside Cyclops's guard stun."
+    ],
+    "ev": {
+     "k": "blk",
+     "at": 1,
+     "from": -1,
+     "crouch": false,
+     "by": "att",
+     "then": 21
+    },
+    "basis": "inferred",
+    "uses": [
+     "Cyclops's pre-jump: 4 frames",
+     "s.LP blocked: Magneto +2; cr.LK (low, start-up 2) reaches the standing guard",
+     "the low's frame from Magneto's (measured against Ryu): 19 + its start-up; Cyclops's jump leaves the ground about frame 23"
+    ]
+   },
+   {
+    "a": "tjf",
+    "d": "ub",
+    "tr": false,
+    "side": "M",
+    "short": "blocked, then low",
+    "title": "Blocked high; Magneto lands first and goes low",
+    "why": [
+     "pl_stand_ret checks guard before jump: with an attack out, ↖ is a standing guard.",
+     "An overhead (guard type 2) is only blocked standing (guard_ck).",
+     "Magneto is free while Cyclops still guards standing: his cr.LK, a low, hits on frame 15."
+    ],
+    "ev": {
+     "k": "blk",
+     "at": 1,
+     "from": 1,
+     "crouch": false,
+     "by": "att",
+     "then": 15
+    },
+    "basis": "inferred",
+    "uses": [
+     "Cyclops's pre-jump: 4 frames",
+     "cr.LK (low, start-up 2) reaches Cyclops's standing guard: true",
+     "Magneto is free first by Magneto's margin (the tri-jump's landing), measured only with Magneto against Ryu"
+    ]
+   },
+   {
+    "a": "tjx",
+    "d": "ub",
+    "tr": false,
+    "side": "M",
+    "short": "hit",
+    "title": "↖ points at the attacker now: no guard",
+    "why": [
+     "Up held as the get-up ends starts the jump on frame 1; its 4 pre-jump frames are on the ground but have the jump's hurt boxes."
+    ],
+    "ev": {
+     "k": "hitR",
+     "at": 1,
+     "how": "hi",
+     "by": "att"
+    },
+    "basis": "inferred",
+    "uses": [
+     "Cyclops's pre-jump: 4 frames",
+     "an air attack falling onto the jump start reaches its hurt box (engine.ts's rule for Ryu)"
+    ],
+    "kd": "slam"
+   },
+   {
+    "a": "thr4",
+    "d": "ub",
+    "tr": false,
+    "side": "N",
+    "short": "block",
+    "title": "Jumps clear of the throw; air-guards the normal",
+    "why": [
+     "Cyclops can't be thrown during the get-up nor before nml_catch_ng_timer is 0. It reaches 0 on frame 4 in Cyclops's own move, and which side moves first swaps every frame (pl_list_set, game_timer0 & 1): a throw on frame 4 grabs only when Cyclops's side moved first, and the setup makes it so (measured).",
+     "Cyclops leaves the ground on frame 5: a ground throw can't take an airborne fighter (catch_stance_ck), so →+HP comes out as Magneto's s.HP (pl_nml_atck_ck).",
+     "Holding up-back, Cyclops guards it in the air (measured with Ryu)."
+    ],
+    "ev": {
+     "k": "blk",
+     "at": 12,
+     "from": 4,
+     "crouch": false,
+     "by": "att",
+     "why": "Cyclops is ahead, but Magneto is about 217–255 units away: nothing of Cyclops's reaches him before he is free, and a walk-up throw comes long after (measured with Magneto against Ryu)."
+    },
+    "basis": "data",
+    "uses": [
+     "Cyclops's pre-jump: 4 frames",
+     "Cyclops is on the ground through frame 4",
+     "s.HP active on 9; its boxes first reach the rising jump on 12"
+    ]
+   },
+   {
+    "a": "bait",
+    "d": "ub",
+    "tr": false,
+    "side": "N",
+    "short": "—",
+    "title": "Cyclops jumps out; neutral",
+    "why": [
+     "Nothing is out, so the jump comes out."
+    ],
+    "ev": {
+     "k": "esc"
+    },
+    "basis": "data",
+    "uses": [
+     "Cyclops's pre-jump: 4 frames"
+    ]
+   },
+   {
+    "a": "psy",
+    "d": "ub",
+    "tr": false,
+    "side": "M",
+    "short": "blocked, then low",
+    "title": "Blocks the assist; Magneto dashes in low",
+    "why": [
+     "An assist's attack counts for proximity guard like the point's own.",
+     "pl_stand_ret checks guard before jump: with an attack out, ↖ is a standing guard.",
+     "Magneto is free while Cyclops still guards standing: his cr.LK, a low, hits on frame 28."
+    ],
+    "ev": {
+     "k": "blk",
+     "at": 3,
+     "from": 3,
+     "crouch": false,
+     "by": "psy",
+     "then": 28
+    },
+    "basis": "inferred",
+    "uses": [
+     "Cyclops's pre-jump: 4 frames",
+     "cr.LK (low, start-up 2) reaches Cyclops's standing guard: true",
+     "Magneto is free first by Magneto's margin (a forward dash under the Psy-Blade), measured only with Magneto against Ryu"
+    ],
+    "kd": "slam"
+   },
+   {
+    "a": "dashpsy",
+    "d": "ub",
+    "tr": false,
+    "side": "M",
+    "short": "hit",
+    "title": "↖ points at the attacker now: the blade hits the jump",
+    "why": [
+     "Cyclops turns to face Magneto as the get-up ends, and the stick is read from the new facing (pl_guard_req_ck takes back from the opposing point, wherever it is): a held ↗ is now up-back and a held ↘ is now ↙ (measured with Ryu).",
+     "Up held as the get-up ends starts the jump on frame 1; its 4 pre-jump frames are on the ground but have the jump's hurt boxes.",
+     "An assist's attack counts for proximity guard like the point's own."
+    ],
+    "ev": {
+     "k": "hitR",
+     "at": 3,
+     "how": "hi",
+     "by": "psy"
+    },
+    "basis": "data",
+    "uses": [
+     "Cyclops's pre-jump: 4 frames",
+     "the Psy-Blade reaches the height of the jump's box: true"
+    ],
+    "kd": "slam"
+   },
+   {
+    "a": "late",
+    "d": "ub",
+    "tr": false,
+    "side": "N",
+    "short": "escapes",
+    "title": "The cr.LK passes under the jump",
+    "why": [
+     "Up held as the get-up ends starts the jump on frame 1; its 4 pre-jump frames are on the ground but have the jump's hurt boxes.",
+     "By frame 6 the jump has risen 20 dots, clear of the cr.LK's hit box.",
+     "Magneto has recovered by frame 19 and Cyclops only lands on about 51: escaping gains nothing."
+    ],
+    "ev": {
+     "k": "esc"
+    },
+    "basis": "data",
+    "uses": [
+     "Cyclops's pre-jump: 4 frames",
+     "cr.LK active on 6, 2 frames into the jump (20 dots up, 82 dots apart): it reaches the jump: false",
+     "Magneto free on 19; Cyclops lands on 51, his cr.LP active on 58"
+    ]
+   },
+   {
+    "a": "thr1",
+    "d": "ub",
+    "tr": false,
+    "side": "N",
+    "short": "block",
+    "title": "Jumps out of the guard; air-guards the normal",
+    "why": [
+     "No throw comes out before frame 4 (nor on frame 4 when Magneto's side moves first): the →+HP is Magneto's s.HP (pl_nml_atck_ck).",
+     "Cyclops's standing guard lasts only its first picture with ↖ held: then, with nothing blocked, act_guard_hold starts the jump (pl_jump_ck) as an air guard."
+    ],
+    "ev": {
+     "k": "blk",
+     "at": 6,
+     "from": 2,
+     "crouch": false,
+     "by": "att",
+     "why": "Cyclops is ahead, but Magneto is about 217–255 units away: nothing of Cyclops's reaches him before he is free, and a walk-up throw comes long after (measured with Magneto against Ryu)."
+    },
+    "basis": "inferred",
+    "uses": [
+     "Cyclops's pre-jump: 4 frames",
+     "Cyclops guards on 1 to 1, jumps from 2 and is on the ground through 5; s.HP active on 6, reaches the standing guard: true",
+     "the s.HP is active the frame Cyclops leaves the ground",
+     "s.HP reaches the rising jump on 6"
+    ]
+   },
+   {
+    "a": "meaty",
+    "d": "nj",
+    "tr": false,
+    "side": "N",
+    "short": "escapes",
+    "title": "The cr.LK passes under the jump",
+    "why": [
+     "Up held as the get-up ends starts the jump on frame 1; its 4 pre-jump frames are on the ground but have the jump's hurt boxes.",
+     "The jump's hurt box doesn't come down to the cr.LK's hit box.",
+     "Magneto has recovered by frame 14 and Cyclops only lands on about 51: escaping gains nothing."
+    ],
+    "ev": {
+     "k": "esc"
+    },
+    "basis": "data",
+    "uses": [
+     "Cyclops's pre-jump: 4 frames",
+     "cr.LK reaches Cyclops's jump-start hurt box: false",
+     "Magneto free on 14; Cyclops lands on 51, his cr.LP active on 58"
+    ]
+   },
+   {
+    "a": "shk",
+    "d": "nj",
+    "tr": false,
+    "side": "M",
+    "short": "hit",
+    "title": "The s.HK catches the jump start",
+    "why": [
+     "Up held as the get-up ends starts the jump on frame 1; its 4 pre-jump frames are on the ground but have the jump's hurt boxes.",
+     "Its hit box overlaps the jump's hurt box."
+    ],
+    "ev": {
+     "k": "hitR",
+     "at": 1,
+     "how": "hi",
+     "by": "att"
+    },
+    "basis": "data",
+    "uses": [
+     "Cyclops's pre-jump: 4 frames",
+     "s.HK reaches Cyclops's jump-start hurt box: true"
+    ]
+   },
+   {
+    "a": "slp",
+    "d": "nj",
+    "tr": false,
+    "side": "M",
+    "short": "hit",
+    "title": "The s.LP catches the jump start",
+    "why": [
+     "Up held as the get-up ends starts the jump on frame 1; its 4 pre-jump frames are on the ground but have the jump's hurt boxes.",
+     "Its hit box overlaps the jump's hurt box."
+    ],
+    "ev": {
+     "k": "hitR",
+     "at": 1,
+     "how": "hi",
+     "by": "att"
+    },
+    "basis": "data",
+    "uses": [
+     "Cyclops's pre-jump: 4 frames",
+     "s.LP reaches Cyclops's jump-start hurt box: true"
+    ]
+   },
+   {
+    "a": "tjf",
+    "d": "nj",
+    "tr": false,
+    "side": "M",
+    "short": "hit",
+    "title": "The air attack hits the jump start",
+    "why": [
+     "Up held as the get-up ends starts the jump on frame 1; its 4 pre-jump frames are on the ground but have the jump's hurt boxes."
+    ],
+    "ev": {
+     "k": "hitR",
+     "at": 1,
+     "how": "hi",
+     "by": "att"
+    },
+    "basis": "inferred",
+    "uses": [
+     "Cyclops's pre-jump: 4 frames",
+     "an air attack falling onto the jump start reaches its hurt box (engine.ts's rule for Ryu)"
+    ]
+   },
+   {
+    "a": "tjx",
+    "d": "nj",
+    "tr": false,
+    "side": "M",
+    "short": "hit",
+    "title": "The air attack hits the jump start",
+    "why": [
+     "Up held as the get-up ends starts the jump on frame 1; its 4 pre-jump frames are on the ground but have the jump's hurt boxes."
+    ],
+    "ev": {
+     "k": "hitR",
+     "at": 1,
+     "how": "hi",
+     "by": "att"
+    },
+    "basis": "inferred",
+    "uses": [
+     "Cyclops's pre-jump: 4 frames",
+     "an air attack falling onto the jump start reaches its hurt box (engine.ts's rule for Ryu)"
+    ],
+    "kd": "slam"
+   },
+   {
+    "a": "thr4",
+    "d": "nj",
+    "tr": false,
+    "side": "M",
+    "short": "hit",
+    "title": "Jumps clear of the throw; the s.HP catches the jump",
+    "why": [
+     "Cyclops can't be thrown during the get-up nor before nml_catch_ng_timer is 0. It reaches 0 on frame 4 in Cyclops's own move, and which side moves first swaps every frame (pl_list_set, game_timer0 & 1): a throw on frame 4 grabs only when Cyclops's side moved first, and the setup makes it so (measured).",
+     "Cyclops leaves the ground on frame 5: a ground throw can't take an airborne fighter (catch_stance_ck), so →+HP comes out as Magneto's s.HP (pl_nml_atck_ck)."
+    ],
+    "ev": {
+     "k": "hitR",
+     "at": 12,
+     "how": "air",
+     "by": "att"
+    },
+    "basis": "data",
+    "uses": [
+     "Cyclops's pre-jump: 4 frames",
+     "Cyclops is on the ground through frame 4",
+     "s.HP active on 9; its boxes first reach the rising jump on 12"
+    ]
+   },
+   {
+    "a": "bait",
+    "d": "nj",
+    "tr": false,
+    "side": "N",
+    "short": "—",
+    "title": "Cyclops jumps out; neutral",
+    "why": [
+     "Nothing is out, so the jump comes out."
+    ],
+    "ev": {
+     "k": "esc"
+    },
+    "basis": "data",
+    "uses": [
+     "Cyclops's pre-jump: 4 frames"
+    ]
+   },
+   {
+    "a": "psy",
+    "d": "nj",
+    "tr": false,
+    "side": "M",
+    "short": "hit",
+    "title": "The blade hits the jump start",
+    "why": [
+     "Up held as the get-up ends starts the jump on frame 1; its 4 pre-jump frames are on the ground but have the jump's hurt boxes.",
+     "An assist's attack counts for proximity guard like the point's own."
+    ],
+    "ev": {
+     "k": "hitR",
+     "at": 3,
+     "how": "hi",
+     "by": "psy"
+    },
+    "basis": "data",
+    "uses": [
+     "Cyclops's pre-jump: 4 frames",
+     "the Psy-Blade reaches the height of the jump's box: true"
+    ],
+    "kd": "slam"
+   },
+   {
+    "a": "dashpsy",
+    "d": "nj",
+    "tr": false,
+    "side": "M",
+    "short": "hit",
+    "title": "The blade hits the jump start",
+    "why": [
+     "Up held as the get-up ends starts the jump on frame 1; its 4 pre-jump frames are on the ground but have the jump's hurt boxes.",
+     "An assist's attack counts for proximity guard like the point's own."
+    ],
+    "ev": {
+     "k": "hitR",
+     "at": 3,
+     "how": "hi",
+     "by": "psy"
+    },
+    "basis": "data",
+    "uses": [
+     "Cyclops's pre-jump: 4 frames",
+     "the Psy-Blade reaches the height of the jump's box: true"
+    ],
+    "kd": "slam"
+   },
+   {
+    "a": "late",
+    "d": "nj",
+    "tr": false,
+    "side": "N",
+    "short": "escapes",
+    "title": "The cr.LK passes under the jump",
+    "why": [
+     "Up held as the get-up ends starts the jump on frame 1; its 4 pre-jump frames are on the ground but have the jump's hurt boxes.",
+     "By frame 6 the jump has risen 19 dots, clear of the cr.LK's hit box.",
+     "Magneto has recovered by frame 19 and Cyclops only lands on about 51: escaping gains nothing."
+    ],
+    "ev": {
+     "k": "esc"
+    },
+    "basis": "data",
+    "uses": [
+     "Cyclops's pre-jump: 4 frames",
+     "cr.LK active on 6, 2 frames into the jump (19 dots up, 74 dots apart): it reaches the jump: false",
+     "Magneto free on 19; Cyclops lands on 51, his cr.LP active on 58"
+    ]
+   },
+   {
+    "a": "thr1",
+    "d": "nj",
+    "tr": false,
+    "side": "M",
+    "short": "hit",
+    "title": "s.HP catches the jump",
+    "why": [
+     "Cyclops can't be thrown during the get-up nor before nml_catch_ng_timer is 0. It reaches 0 on frame 4 in Cyclops's own move, and which side moves first swaps every frame (pl_list_set, game_timer0 & 1): a throw on frame 4 grabs only when Cyclops's side moved first, and the setup makes it so (measured).",
+     "No throw comes out before frame 4 (nor on frame 4 when Magneto's side moves first): the →+HP is Magneto's s.HP (pl_nml_atck_ck)."
+    ],
+    "ev": {
+     "k": "hitR",
+     "at": 6,
+     "how": "air",
+     "by": "att"
+    },
+    "basis": "data",
+    "uses": [
+     "Cyclops's pre-jump: 4 frames",
+     "s.HP's boxes first reach the rising jump on 6"
+    ]
+   },
+   {
+    "a": "meaty",
+    "d": "fj",
+    "tr": false,
+    "side": "N",
+    "short": "escapes",
+    "title": "The cr.LK passes under the jump",
+    "why": [
+     "Up held as the get-up ends starts the jump on frame 1; its 4 pre-jump frames are on the ground but have the jump's hurt boxes.",
+     "The jump's hurt box doesn't come down to the cr.LK's hit box.",
+     "Magneto has recovered by frame 14 and Cyclops only lands on about 51: escaping gains nothing."
+    ],
+    "ev": {
+     "k": "esc"
+    },
+    "basis": "data",
+    "uses": [
+     "Cyclops's pre-jump: 4 frames",
+     "cr.LK reaches Cyclops's jump-start hurt box: false",
+     "Magneto free on 14; Cyclops lands on 51, his cr.LP active on 58"
+    ]
+   },
+   {
+    "a": "shk",
+    "d": "fj",
+    "tr": false,
+    "side": "M",
+    "short": "hit",
+    "title": "The s.HK catches the jump start",
+    "why": [
+     "Up held as the get-up ends starts the jump on frame 1; its 4 pre-jump frames are on the ground but have the jump's hurt boxes.",
+     "Its hit box overlaps the jump's hurt box."
+    ],
+    "ev": {
+     "k": "hitR",
+     "at": 1,
+     "how": "hi",
+     "by": "att"
+    },
+    "basis": "data",
+    "uses": [
+     "Cyclops's pre-jump: 4 frames",
+     "s.HK reaches Cyclops's jump-start hurt box: true"
+    ]
+   },
+   {
+    "a": "slp",
+    "d": "fj",
+    "tr": false,
+    "side": "M",
+    "short": "hit",
+    "title": "The s.LP catches the jump start",
+    "why": [
+     "Up held as the get-up ends starts the jump on frame 1; its 4 pre-jump frames are on the ground but have the jump's hurt boxes.",
+     "Its hit box overlaps the jump's hurt box."
+    ],
+    "ev": {
+     "k": "hitR",
+     "at": 1,
+     "how": "hi",
+     "by": "att"
+    },
+    "basis": "data",
+    "uses": [
+     "Cyclops's pre-jump: 4 frames",
+     "s.LP reaches Cyclops's jump-start hurt box: true"
+    ]
+   },
+   {
+    "a": "tjf",
+    "d": "fj",
+    "tr": false,
+    "side": "M",
+    "short": "hit",
+    "title": "The air attack hits the jump start",
+    "why": [
+     "Up held as the get-up ends starts the jump on frame 1; its 4 pre-jump frames are on the ground but have the jump's hurt boxes."
+    ],
+    "ev": {
+     "k": "hitR",
+     "at": 1,
+     "how": "hi",
+     "by": "att"
+    },
+    "basis": "inferred",
+    "uses": [
+     "Cyclops's pre-jump: 4 frames",
+     "an air attack falling onto the jump start reaches its hurt box (engine.ts's rule for Ryu)"
+    ]
+   },
+   {
+    "a": "tjx",
+    "d": "fj",
+    "tr": false,
+    "side": "M",
+    "short": "blocked, then low",
+    "title": "Blocked the cross-up; Magneto goes low",
+    "why": [
+     "Cyclops turns to face Magneto as the get-up ends, and the stick is read from the new facing (pl_guard_req_ck takes back from the opposing point, wherever it is): a held ↗ is now up-back and a held ↘ is now ↙ (measured with Ryu).",
+     "pl_stand_ret checks guard before jump: with an attack out, ↖ is a standing guard.",
+     "Magneto is free while Cyclops still guards standing: his cr.LK, a low, hits on frame 19."
+    ],
+    "ev": {
+     "k": "blk",
+     "at": 1,
+     "from": 1,
+     "crouch": false,
+     "by": "att",
+     "then": 19
+    },
+    "basis": "inferred",
+    "uses": [
+     "Cyclops's pre-jump: 4 frames",
+     "cr.LK (low, start-up 2) reaches Cyclops's standing guard: true",
+     "Magneto is free first by Magneto's margin (the tri-jump's landing), measured only with Magneto against Ryu"
+    ],
+    "kd": "slam"
+   },
+   {
+    "a": "thr4",
+    "d": "fj",
+    "tr": false,
+    "side": "M",
+    "short": "hit",
+    "title": "Jumps clear of the throw; the s.HP catches the jump",
+    "why": [
+     "Cyclops can't be thrown during the get-up nor before nml_catch_ng_timer is 0. It reaches 0 on frame 4 in Cyclops's own move, and which side moves first swaps every frame (pl_list_set, game_timer0 & 1): a throw on frame 4 grabs only when Cyclops's side moved first, and the setup makes it so (measured).",
+     "Cyclops leaves the ground on frame 5: a ground throw can't take an airborne fighter (catch_stance_ck), so →+HP comes out as Magneto's s.HP (pl_nml_atck_ck)."
+    ],
+    "ev": {
+     "k": "hitR",
+     "at": 12,
+     "how": "air",
+     "by": "att"
+    },
+    "basis": "data",
+    "uses": [
+     "Cyclops's pre-jump: 4 frames",
+     "Cyclops is on the ground through frame 4",
+     "s.HP active on 9; its boxes first reach the rising jump on 12"
+    ]
+   },
+   {
+    "a": "bait",
+    "d": "fj",
+    "tr": false,
+    "side": "N",
+    "short": "—",
+    "title": "Cyclops jumps in on Magneto",
+    "why": [
+     "Nothing is out, so the jump comes out."
+    ],
+    "ev": {
+     "k": "esc"
+    },
+    "basis": "data",
+    "uses": [
+     "Cyclops's pre-jump: 4 frames"
+    ]
+   },
+   {
+    "a": "psy",
+    "d": "fj",
+    "tr": false,
+    "side": "M",
+    "short": "hit",
+    "title": "The blade hits the jump start",
+    "why": [
+     "Up held as the get-up ends starts the jump on frame 1; its 4 pre-jump frames are on the ground but have the jump's hurt boxes.",
+     "An assist's attack counts for proximity guard like the point's own."
+    ],
+    "ev": {
+     "k": "hitR",
+     "at": 3,
+     "how": "hi",
+     "by": "psy"
+    },
+    "basis": "data",
+    "uses": [
+     "Cyclops's pre-jump: 4 frames",
+     "the Psy-Blade reaches the height of the jump's box: true"
+    ],
+    "kd": "slam"
+   },
+   {
+    "a": "dashpsy",
+    "d": "fj",
+    "tr": false,
+    "side": "N",
+    "short": "block",
+    "title": "↗ is up-back now: guards the blade standing",
+    "why": [
+     "Cyclops turns to face Magneto as the get-up ends, and the stick is read from the new facing (pl_guard_req_ck takes back from the opposing point, wherever it is): a held ↗ is now up-back and a held ↘ is now ↙ (measured with Ryu).",
+     "pl_stand_ret checks guard before jump: with an attack out, ↖ is a standing guard.",
+     "An assist's attack counts for proximity guard like the point's own."
+    ],
+    "ev": {
+     "k": "blk",
+     "at": 3,
+     "from": 3,
+     "crouch": false,
+     "by": "psy",
+     "why": "Magneto is ahead, but nothing he has reaches Cyclops in time (measured with Magneto against Ryu)."
+    },
+    "basis": "inferred",
+    "uses": [
+     "Cyclops's pre-jump: 4 frames",
+     "the dash and jump over put the attacker behind on frame 1"
+    ],
+    "kd": "slam"
+   },
+   {
+    "a": "late",
+    "d": "fj",
+    "tr": false,
+    "side": "N",
+    "short": "escapes",
+    "title": "The cr.LK passes under the jump",
+    "why": [
+     "Up held as the get-up ends starts the jump on frame 1; its 4 pre-jump frames are on the ground but have the jump's hurt boxes.",
+     "By frame 6 the jump has risen 19 dots, clear of the cr.LK's hit box.",
+     "Magneto has recovered by frame 19 and Cyclops only lands on about 51: escaping gains nothing."
+    ],
+    "ev": {
+     "k": "esc"
+    },
+    "basis": "data",
+    "uses": [
+     "Cyclops's pre-jump: 4 frames",
+     "cr.LK active on 6, 2 frames into the jump (19 dots up, 67 dots apart): it reaches the jump: false",
+     "Magneto free on 19; Cyclops lands on 51, his cr.LP active on 58"
+    ]
+   },
+   {
+    "a": "thr1",
+    "d": "fj",
+    "tr": false,
+    "side": "M",
+    "short": "hit",
+    "title": "s.HP catches the jump",
+    "why": [
+     "Cyclops can't be thrown during the get-up nor before nml_catch_ng_timer is 0. It reaches 0 on frame 4 in Cyclops's own move, and which side moves first swaps every frame (pl_list_set, game_timer0 & 1): a throw on frame 4 grabs only when Cyclops's side moved first, and the setup makes it so (measured).",
+     "No throw comes out before frame 4 (nor on frame 4 when Magneto's side moves first): the →+HP is Magneto's s.HP (pl_nml_atck_ck)."
+    ],
+    "ev": {
+     "k": "hitR",
+     "at": 6,
+     "how": "air",
+     "by": "att"
+    },
+    "basis": "data",
+    "uses": [
+     "Cyclops's pre-jump: 4 frames",
+     "s.HP's boxes first reach the rising jump on 6"
+    ]
+   },
+   {
+    "a": "meaty",
+    "d": "tech",
+    "tr": false,
+    "side": "M",
+    "short": "hit",
+    "title": "Holding → is no guard",
+    "why": [
+     "Cyclops only guards once an attack of Magneto's side is out (proximity guard, pl_guard_req_ck): holding back with nothing out is a walk."
+    ],
+    "ev": {
+     "k": "hitR",
+     "at": 1,
+     "how": "lo",
+     "by": "att"
+    },
+    "basis": "rule",
+    "uses": []
+   },
+   {
+    "a": "shk",
+    "d": "tech",
+    "tr": false,
+    "side": "M",
+    "short": "hit",
+    "title": "Holding → is no guard",
+    "why": [
+     "Cyclops only guards once an attack of Magneto's side is out (proximity guard, pl_guard_req_ck): holding back with nothing out is a walk."
+    ],
+    "ev": {
+     "k": "hitR",
+     "at": 1,
+     "how": "hi",
+     "by": "att"
+    },
+    "basis": "rule",
+    "uses": []
+   },
+   {
+    "a": "slp",
+    "d": "tech",
+    "tr": false,
+    "side": "M",
+    "short": "hit",
+    "title": "Holding → is no guard",
+    "why": [
+     "Cyclops only guards once an attack of Magneto's side is out (proximity guard, pl_guard_req_ck): holding back with nothing out is a walk."
+    ],
+    "ev": {
+     "k": "hitR",
+     "at": 1,
+     "how": "hi",
+     "by": "att"
+    },
+    "basis": "rule",
+    "uses": []
+   },
+   {
+    "a": "tjf",
+    "d": "tech",
+    "tr": false,
+    "side": "M",
+    "short": "hit",
+    "title": "Holding → is no guard",
+    "why": [
+     "Cyclops only guards once an attack of Magneto's side is out (proximity guard, pl_guard_req_ck): holding back with nothing out is a walk."
+    ],
+    "ev": {
+     "k": "hitR",
+     "at": 1,
+     "how": "hi",
+     "by": "att"
+    },
+    "basis": "rule",
+    "uses": []
+   },
+   {
+    "a": "tjx",
+    "d": "tech",
+    "tr": false,
+    "side": "M",
+    "short": "blocked, then low",
+    "title": "Blocked the cross-up; Magneto goes low",
+    "why": [
+     "Magneto lands behind Cyclops: back is now the other way.",
+     "Magneto is free while Cyclops still guards standing: his cr.LK, a low, hits on frame 19."
+    ],
+    "ev": {
+     "k": "blk",
+     "at": 1,
+     "from": 1,
+     "crouch": false,
+     "by": "att",
+     "then": 19
+    },
+    "basis": "inferred",
+    "uses": [
+     "cr.LK (low, start-up 2) reaches Cyclops's standing guard: true",
+     "Magneto is free first by Magneto's margin (the tri-jump's landing), measured only with Magneto against Ryu"
+    ],
+    "kd": "slam"
+   },
+   {
+    "a": "thr4",
+    "d": "tech",
+    "tr": false,
+    "side": "N",
+    "short": "tech",
+    "title": "Throw broken: both knocked apart",
+    "why": [
+     "Cyclops can't be thrown during the get-up nor before nml_catch_ng_timer is 0. It reaches 0 on frame 4 in Cyclops's own move, and which side moves first swaps every frame (pl_list_set, game_timer0 & 1): a throw on frame 4 grabs only when Cyclops's side moved first, and the setup makes it so (measured).",
+     "After the 10-frame freeze, ← or → with HP or HK breaks the throw for 4 frames (pl_catch_escape).",
+     "Grabbed on frame 4, knocked apart on 27 (measured with Ryu)."
+    ],
+    "ev": {
+     "k": "tech",
+     "at": 27,
+     "grab": 4
+    },
+    "basis": "rule",
+    "uses": []
+   },
+   {
+    "a": "bait",
+    "d": "tech",
+    "tr": false,
+    "side": "M",
+    "short": "punished",
+    "title": "s.HP blocked: Cyclops -18; the s.LP reaches his recovery",
+    "why": [
+     "Measured with Magneto against Ryu: the attacker blocks twice (27 and about 40) and ends about 255 units (153 dots) away, free 6 frames before Cyclops; the punish has to reach Cyclops's recovery from there. Magneto's s.LP does: it hits Ryu on 74 from 264 units.",
+     "Magneto's s.LP reaches 164."
+    ],
+    "ev": {
+     "k": "punish",
+     "at": 38,
+     "blocked": 15
+    },
+    "basis": "inferred",
+    "uses": [
+     "Cyclops's throw reaches 78 dots; the baiting Magneto is about 81.5 dots away on frame 5 (walk_spd_tbl, from the Magneto vs Ryu measurement)",
+     "s.HP on block: -18",
+     "Magneto's s.LP reaches 164 dots into Cyclops's stepping punch recovery; about 153 apart once both are free",
+     "the two blocks push Magneto about as far as Magneto from Ryu, and Cyclops's recovery reaches as far as his s.HP's first active frame"
+    ]
+   },
+   {
+    "a": "psy",
+    "d": "tech",
+    "tr": false,
+    "side": "M",
+    "short": "hit",
+    "title": "Holding → is no guard",
+    "why": [
+     "An assist's attack counts for proximity guard like the point's own."
+    ],
+    "ev": {
+     "k": "hitR",
+     "at": 3,
+     "how": "hi",
+     "by": "psy"
+    },
+    "basis": "rule",
+    "uses": [],
+    "kd": "slam"
+   },
+   {
+    "a": "dashpsy",
+    "d": "tech",
+    "tr": false,
+    "side": "N",
+    "short": "block",
+    "title": "→ happens to guard the cross-up",
+    "why": [
+     "An assist's attack counts for proximity guard like the point's own."
+    ],
+    "ev": {
+     "k": "blk",
+     "at": 3,
+     "from": 3,
+     "crouch": false,
+     "by": "psy",
+     "why": "Magneto is ahead, but nothing he has reaches Cyclops in time (measured with Magneto against Ryu)."
+    },
+    "basis": "inferred",
+    "uses": [
+     "the dash and jump over put the attacker behind on frame 1"
+    ],
+    "kd": "slam"
+   },
+   {
+    "a": "late",
+    "d": "tech",
+    "tr": false,
+    "side": "R",
+    "short": "throws",
+    "title": "Magneto stands inside Cyclops's throw reach: thrown on frame 5",
+    "why": [
+     "Throws are settled before the frame's hit check (play_move), so a throw beats an attack that becomes active that frame.",
+     "Magneto is at 74, inside Cyclops's throw reach (101), in the middle of his cr.LK on frame 5: a fighter in an attack can be thrown."
+    ],
+    "ev": {
+     "k": "thrM",
+     "at": 5
+    },
+    "basis": "data",
+    "uses": [
+     "Magneto at 74 for the low; Cyclops's throw reaches 85 then, 101 with his 4 frames' walk in"
+    ]
+   },
+   {
+    "a": "thr1",
+    "d": "tech",
+    "tr": false,
+    "side": "R",
+    "short": "throws",
+    "title": "Cyclops's throw beats the s.HP",
+    "why": [
+     "No throw comes out before frame 4 (nor on frame 4 when Magneto's side moves first): the →+HP is Magneto's s.HP (pl_nml_atck_ck).",
+     "Throws are settled before the frame's hit check (play_move), so a throw beats an attack that becomes active that frame."
+    ],
+    "ev": {
+     "k": "thrM",
+     "at": 5
+    },
+    "basis": "data",
+    "uses": [
+     "Magneto stands at 61 (the bodies touch); Cyclops's reaches 78 on frame 5, 94 with his 4 frames' walk in; s.HP active on 6",
+     "Cyclops's throw box meets Magneto's catch boxes from -22 to 94"
+    ]
+   },
+   {
+    "a": "meaty",
+    "d": "pb",
+    "tr": false,
+    "side": "N",
+    "short": "push",
+    "title": "Blocks, then push-blocks Magneto away",
+    "why": [
+     "In guard, LP+HP within 20 frames of a blocked hit is a push block (dash_cancel_ck, act_guard_back).",
+     "The push alone is even: nothing of Cyclops's lands on Magneto after it (measured with Magneto against Ryu)."
+    ],
+    "ev": {
+     "k": "blk",
+     "at": 1,
+     "from": 1,
+     "crouch": true,
+     "by": "att",
+     "pb": true,
+     "why": "Magneto is ahead, but nothing he has reaches Cyclops in time (measured with Magneto against Ryu)."
+    },
+    "basis": "data",
+    "uses": [
+     "cr.LK reaches the crouching guard: true"
+    ]
+   },
+   {
+    "a": "shk",
+    "d": "pb",
+    "tr": false,
+    "side": "N",
+    "short": "push",
+    "title": "Blocks, then push-blocks Magneto away",
+    "why": [
+     "In guard, LP+HP within 20 frames of a blocked hit is a push block (dash_cancel_ck, act_guard_back).",
+     "The push alone is even: nothing of Cyclops's lands on Magneto after it (measured with Magneto against Ryu)."
+    ],
+    "ev": {
+     "k": "blk",
+     "at": 1,
+     "from": 1,
+     "crouch": true,
+     "by": "att",
+     "pb": true,
+     "why": "Cyclops is ahead, but Magneto is about 217–255 units away: nothing of Cyclops's reaches him before he is free, and a walk-up throw comes long after (measured with Magneto against Ryu)."
+    },
+    "basis": "data",
+    "uses": [
+     "s.HK reaches the crouching guard: true"
+    ]
+   },
+   {
+    "a": "slp",
+    "d": "pb",
+    "tr": false,
+    "side": "N",
+    "short": "blocked",
+    "title": "Magneto blocks the cr.HP's beam",
+    "why": [
+     "The s.LP passes over Cyclops; his cr.HP's beam comes out, and Magneto, free again, blocks it on 13 (measured).",
+     "Model gap: The model has Cyclops's cr.HP beam hit Magneto on 12; Magneto, out of his s.LP, blocks it on 13. His recovery against the beam's arrival isn't checked frame by frame."
+    ],
+    "ev": {
+     "k": "none"
+    },
+    "basis": "measured",
+    "uses": [
+     "s.LP reaches the crouching guard: false",
+     "cr.HP active on 12; the s.LP on 1, reaching the crouch: false",
+     "the s.LP first reaches the cr.HP's hurt boxes on frame none of 3-12",
+     "the s.LP reaches the cr.HP's first picture on frame 3: false",
+     "Magneto free after the s.LP on 13",
+     "cr.HP reaches Magneto at 74: true",
+     "measured cell"
+    ]
+   },
+   {
+    "a": "tjf",
+    "d": "pb",
+    "tr": false,
+    "side": "M",
+    "short": "hit",
+    "title": "The overhead hits the crouch",
+    "why": [
+     "An overhead (guard type 2) is only blocked standing (guard_ck)."
+    ],
+    "ev": {
+     "k": "hitR",
+     "at": 1,
+     "how": "cr",
+     "by": "att"
+    },
+    "basis": "data",
+    "uses": [
+     "Cyclops's crouching guard is 73 dots high; the j.↓+LK's bottom is 44.9 on frame 1",
+     "j.↓+LK guard: overhead"
+    ]
+   },
+   {
+    "a": "tjx",
+    "d": "pb",
+    "tr": false,
+    "side": "M",
+    "short": "hit",
+    "title": "The cross-up: ↙ points at the attacker",
+    "why": [
+     "An overhead (guard type 2) is only blocked standing (guard_ck)."
+    ],
+    "ev": {
+     "k": "hitR",
+     "at": 1,
+     "how": "cr",
+     "by": "att"
+    },
+    "basis": "data",
+    "uses": [
+     "j.HK guard: overhead"
+    ],
+    "kd": "slam"
+   },
+   {
+    "a": "thr4",
+    "d": "pb",
+    "tr": false,
+    "side": "N",
+    "short": "tech",
+    "title": "Thrown, but the mash breaks it",
+    "why": [
+     "Nothing was blocked, so LP+HP isn't a push block: in a crouch the game checks normals before the dash (act_crouching), so it is Cyclops's cr.HP, pressed on frame 3 (frame 1's press is lost in the get-up; measured with Ryu) and active on 12.",
+     "Cyclops can't be thrown during the get-up nor before nml_catch_ng_timer is 0. It reaches 0 on frame 4 in Cyclops's own move, and which side moves first swaps every frame (pl_list_set, game_timer0 & 1): a throw on frame 4 grabs only when Cyclops's side moved first, and the setup makes it so (measured).",
+     "A fighter starting an attack can be thrown, but ↙ holds back, so an HP pressed in the 4 frames after the throw's freeze breaks it (pl_catch_escape: ← or → with HP or HK). Grabbed on 4, apart on 27 (measured with Ryu)."
+    ],
+    "ev": {
+     "k": "tech",
+     "at": 27,
+     "grab": 4
+    },
+    "basis": "data",
+    "uses": [
+     "cr.HP active on 12",
+     "the throw-reach box meets Cyclops's crouching catch boxes from 61: true"
+    ]
+   },
+   {
+    "a": "bait",
+    "d": "pb",
+    "tr": false,
+    "side": "N",
+    "short": "block",
+    "title": "Magneto blocks the cr.HP, pushed out of reach",
+    "why": [
+     "Nothing was blocked, so LP+HP isn't a push block: in a crouch the game checks normals before the dash (act_crouching), so it is Cyclops's cr.HP, pressed on frame 3 (frame 1's press is lost in the get-up; measured with Ryu) and active on 12.",
+     "Blocked it leaves Cyclops -16, but the block pushes Magneto away and nothing of his reaches before Cyclops recovers."
+    ],
+    "ev": {
+     "k": "none",
+     "why": "Magneto is ahead, but the push leaves him about 285 units away: nothing of his reaches (measured with Magneto against Ryu)."
+    },
+    "basis": "inferred",
+    "uses": [
+     "cr.HP on block: -16",
+     "Magneto's punish doesn't reach after the cr.HP's pushback (measured with Ryu's cr.HP: about 285 units)"
+    ]
+   },
+   {
+    "a": "psy",
+    "d": "pb",
+    "tr": false,
+    "side": "M",
+    "short": "hit",
+    "title": "The blade comes after the press: it hits the cr.HP's start-up",
+    "why": [
+     "An assist's attack counts for proximity guard like the point's own.",
+     "Nothing is blocked by frame 3, so LP+HP is Cyclops's cr.HP (an attack's start-up is no guard), and the blade is active on 3 after Magneto's slam (measured)."
+    ],
+    "ev": {
+     "k": "hitR",
+     "at": 3,
+     "how": "cr",
+     "by": "psy"
+    },
+    "basis": "data",
+    "uses": [
+     "the Psy-Blade reaches the crouching guard's height: true",
+     "the blade is active on 3, the press on 3"
+    ],
+    "kd": "slam"
+   },
+   {
+    "a": "dashpsy",
+    "d": "pb",
+    "tr": false,
+    "side": "M",
+    "short": "hit",
+    "title": "The cross-up: ↙ points at the attacker",
+    "why": [
+     "Cyclops turns to face Magneto as the get-up ends, and the stick is read from the new facing (pl_guard_req_ck takes back from the opposing point, wherever it is): a held ↗ is now up-back and a held ↘ is now ↙ (measured with Ryu).",
+     "An assist's attack counts for proximity guard like the point's own."
+    ],
+    "ev": {
+     "k": "hitR",
+     "at": 3,
+     "how": "cr",
+     "by": "psy"
+    },
+    "basis": "inferred",
+    "uses": [
+     "the dash and jump over put the attacker behind on frame 1"
+    ],
+    "kd": "slam"
+   },
+   {
+    "a": "late",
+    "d": "pb",
+    "tr": false,
+    "side": "M",
+    "short": "hit",
+    "title": "The cr.LK hits the cr.HP's start-up",
+    "why": [
+     "Nothing was blocked, so LP+HP isn't a push block: in a crouch the game checks normals before the dash (act_crouching), so it is Cyclops's cr.HP, pressed on frame 3 (frame 1's press is lost in the get-up; measured with Ryu) and active on 12.",
+     "An attack's start-up is no guard."
+    ],
+    "ev": {
+     "k": "hitR",
+     "at": 6,
+     "how": "cr",
+     "by": "att"
+    },
+    "basis": "data",
+    "uses": [
+     "cr.HP active on 12; the cr.LK on 6, reaching the crouch: true",
+     "the cr.LK first reaches the cr.HP's hurt boxes on frame 6 of 6-12"
+    ]
+   },
+   {
+    "a": "thr1",
+    "d": "pb",
+    "tr": false,
+    "side": "M",
+    "short": "hit",
+    "title": "The s.HP hits the cr.HP's start-up",
+    "why": [
+     "Nothing was blocked, so LP+HP isn't a push block: in a crouch the game checks normals before the dash (act_crouching), so it is Cyclops's cr.HP, pressed on frame 3 (frame 1's press is lost in the get-up; measured with Ryu) and active on 12.",
+     "An attack's start-up is no guard."
+    ],
+    "ev": {
+     "k": "hitR",
+     "at": 6,
+     "how": "cr",
+     "by": "att"
+    },
+    "basis": "inferred",
+    "uses": [
+     "the s.HP's start-up makes Cyclops crouch-guard first, and the press after the guard is the cr.HP (measured with Ryu)",
+     "cr.HP active on 12; the s.HP on 6, reaching the crouch: true",
+     "the s.HP first reaches the cr.HP's hurt boxes on frame 6 of 6-12"
+    ]
+   },
+   {
+    "a": "meaty",
+    "d": "srk",
+    "tr": false,
+    "side": "M",
+    "short": "hit",
+    "title": "No reversal: the low hits",
+    "why": [
+     "In the original game a special pressed during the get-up is refused (sp_ok_ck, N_GET_UP) and the earliest one starts on frame 2: Cyclops stands up holding the motion's last direction, not guarding."
+    ],
+    "ev": {
+     "k": "hitR",
+     "at": 1,
+     "how": "cr",
+     "by": "att"
+    },
+    "basis": "data",
+    "uses": [
+     "cr.LK reaches the crouch: true"
+    ]
+   },
+   {
+    "a": "shk",
+    "d": "srk",
+    "tr": false,
+    "side": "M",
+    "short": "hit",
+    "title": "No reversal: the s.HK hits",
+    "why": [
+     "In the original game a special pressed during the get-up is refused (sp_ok_ck, N_GET_UP) and the earliest one starts on frame 2: Cyclops stands up holding the motion's last direction, not guarding."
+    ],
+    "ev": {
+     "k": "hitR",
+     "at": 1,
+     "how": "cr",
+     "by": "att"
+    },
+    "basis": "data",
+    "uses": [
+     "s.HK reaches the crouch: true; its first picture: true"
+    ]
+   },
+   {
+    "a": "slp",
+    "d": "srk",
+    "tr": false,
+    "side": "N",
+    "short": "whiffs",
+    "title": "No reversal, but the s.LP passes over",
+    "why": [
+     "In the original game a special pressed during the get-up is refused (sp_ok_ck, N_GET_UP) and the earliest one starts on frame 2: Cyclops stands up holding the motion's last direction, not guarding."
+    ],
+    "ev": {
+     "k": "none"
+    },
+    "basis": "data",
+    "uses": [
+     "s.LP reaches the crouch: false; its first picture: false"
+    ]
+   },
+   {
+    "a": "tjf",
+    "d": "srk",
+    "tr": false,
+    "side": "M",
+    "short": "hit",
+    "title": "No reversal: the jump-in hits",
+    "why": [
+     "In the original game a special pressed during the get-up is refused (sp_ok_ck, N_GET_UP) and the earliest one starts on frame 2: Cyclops stands up holding the motion's last direction, not guarding."
+    ],
+    "ev": {
+     "k": "hitR",
+     "at": 1,
+     "how": "cr",
+     "by": "att"
+    },
+    "basis": "rule",
+    "uses": []
+   },
+   {
+    "a": "tjx",
+    "d": "srk",
+    "tr": false,
+    "side": "M",
+    "short": "hit",
+    "title": "No reversal; ↘ is now a crouching guard, and the j.HK is an overhead",
+    "why": [
+     "In the original game a special pressed during the get-up is refused (sp_ok_ck, N_GET_UP) and the earliest one starts on frame 2: Cyclops stands up holding the motion's last direction, not guarding.",
+     "Cyclops turns to face Magneto as the get-up ends, and the stick is read from the new facing (pl_guard_req_ck takes back from the opposing point, wherever it is): a held ↗ is now up-back and a held ↘ is now ↙ (measured with Ryu).",
+     "The j.HK is an overhead: a crouching guard can't stop it. Its box faces away from Cyclops and reaches the front of his turned crouch from up to 35 dots behind, so the spacing decides it (measured with Magneto's j.HK vs Ryu: hit on frame 2 from 15 dots behind, a miss by under a dot from about 30)."
+    ],
+    "ev": {
+     "k": "hitR",
+     "at": 2,
+     "how": "cr",
+     "by": "att"
+    },
+    "basis": "data",
+    "uses": [
+     "j.HK guard: overhead",
+     "j.HK touches the turned crouch from up to 35 dots behind"
+    ],
+    "kd": "slam"
+   },
+   {
+    "a": "thr4",
+    "d": "srk",
+    "tr": false,
+    "side": "M",
+    "short": "thrown",
+    "title": "No reversal: thrown on frame 4",
+    "why": [
+     "In the original game a special pressed during the get-up is refused (sp_ok_ck, N_GET_UP) and the earliest one starts on frame 2: Cyclops stands up holding the motion's last direction, not guarding.",
+     "Cyclops can't be thrown during the get-up nor before nml_catch_ng_timer is 0. It reaches 0 on frame 4 in Cyclops's own move, and which side moves first swaps every frame (pl_list_set, game_timer0 & 1): a throw on frame 4 grabs only when Cyclops's side moved first, and the setup makes it so (measured)."
+    ],
+    "ev": {
+     "k": "thrR",
+     "at": 4
+    },
+    "basis": "data",
+    "uses": [
+     "the throw-reach box meets Cyclops's crouching catch boxes from 61: true"
+    ]
+   },
+   {
+    "a": "bait",
+    "d": "srk",
+    "tr": false,
+    "side": "N",
+    "short": "—",
+    "title": "Nothing happens",
+    "why": [
+     "In the original game a special pressed during the get-up is refused (sp_ok_ck, N_GET_UP) and the earliest one starts on frame 2: Cyclops stands up holding the motion's last direction, not guarding."
+    ],
+    "ev": {
+     "k": "none"
+    },
+    "basis": "rule",
+    "uses": []
+   },
+   {
+    "a": "psy",
+    "d": "srk",
+    "tr": false,
+    "side": "M",
+    "short": "hit",
+    "title": "No reversal: the blade hits",
+    "why": [
+     "In the original game a special pressed during the get-up is refused (sp_ok_ck, N_GET_UP) and the earliest one starts on frame 2: Cyclops stands up holding the motion's last direction, not guarding.",
+     "An assist's attack counts for proximity guard like the point's own."
+    ],
+    "ev": {
+     "k": "hitR",
+     "at": 3,
+     "how": "cr",
+     "by": "psy"
+    },
+    "basis": "data",
+    "uses": [
+     "the blade reaches the crouch: true"
+    ],
+    "kd": "slam"
+   },
+   {
+    "a": "dashpsy",
+    "d": "srk",
+    "tr": false,
+    "side": "N",
+    "short": "block",
+    "title": "No reversal; ↘ is now a crouching guard",
+    "why": [
+     "In the original game a special pressed during the get-up is refused (sp_ok_ck, N_GET_UP) and the earliest one starts on frame 2: Cyclops stands up holding the motion's last direction, not guarding.",
+     "Cyclops turns to face Magneto as the get-up ends, and the stick is read from the new facing (pl_guard_req_ck takes back from the opposing point, wherever it is): a held ↗ is now up-back and a held ↘ is now ↙ (measured with Ryu).",
+     "An assist's attack counts for proximity guard like the point's own.",
+     "A mid is blocked standing or crouching."
+    ],
+    "ev": {
+     "k": "blk",
+     "at": 3,
+     "from": 3,
+     "crouch": true,
+     "by": "psy",
+     "why": "Magneto is ahead, but nothing he has reaches Cyclops in time (measured with Magneto against Ryu)."
+    },
+    "basis": "inferred",
+    "uses": [
+     "the dash and jump over put the attacker behind on frame 1"
+    ],
+    "kd": "slam"
+   },
+   {
+    "a": "late",
+    "d": "srk",
+    "tr": false,
+    "side": "M",
+    "short": "hit",
+    "title": "No reversal: the low hits",
+    "why": [
+     "In the original game a special pressed during the get-up is refused (sp_ok_ck, N_GET_UP) and the earliest one starts on frame 2: Cyclops stands up holding the motion's last direction, not guarding."
+    ],
+    "ev": {
+     "k": "hitR",
+     "at": 6,
+     "how": "cr",
+     "by": "att"
+    },
+    "basis": "data",
+    "uses": [
+     "cr.LK reaches the crouch: true"
+    ]
+   },
+   {
+    "a": "thr1",
+    "d": "srk",
+    "tr": false,
+    "side": "M",
+    "short": "hit",
+    "title": "No reversal: the s.HP hits",
+    "why": [
+     "In the original game a special pressed during the get-up is refused (sp_ok_ck, N_GET_UP) and the earliest one starts on frame 2: Cyclops stands up holding the motion's last direction, not guarding.",
+     "No throw comes out before frame 4 (nor on frame 4 when Magneto's side moves first): the →+HP is Magneto's s.HP (pl_nml_atck_ck)."
+    ],
+    "ev": {
+     "k": "hitR",
+     "at": 6,
+     "how": "cr",
+     "by": "att"
+    },
+    "basis": "data",
+    "uses": [
+     "s.HP reaches the crouch: true"
+    ]
+   },
+   {
+    "a": "meaty",
+    "d": "mash",
+    "tr": false,
+    "side": "M",
+    "short": "hit",
+    "title": "The attack is active first",
+    "why": [
+     "Normals are not held over from the get-up, so the jab has to be pressed on frame 1 itself; a mash does that.",
+     "It is active on frame 7."
+    ],
+    "ev": {
+     "k": "hitR",
+     "at": 1,
+     "how": "cr",
+     "by": "att"
+    },
+    "basis": "data",
+    "uses": [
+     "cr.LP pressed on frame 2 (the mash presses on even frames), active on 7",
+     "cr.LK reaches the crouch: true"
+    ]
+   },
+   {
+    "a": "shk",
+    "d": "mash",
+    "tr": false,
+    "side": "M",
+    "short": "hit",
+    "title": "The attack is active first",
+    "why": [
+     "Normals are not held over from the get-up, so the jab has to be pressed on frame 1 itself; a mash does that.",
+     "It is active on frame 7."
+    ],
+    "ev": {
+     "k": "hitR",
+     "at": 1,
+     "how": "cr",
+     "by": "att"
+    },
+    "basis": "data",
+    "uses": [
+     "cr.LP pressed on frame 2 (the mash presses on even frames), active on 7",
+     "s.HK reaches the crouch: true"
+    ]
+   },
+   {
+    "a": "slp",
+    "d": "mash",
+    "tr": false,
+    "side": "R",
+    "short": "jab",
+    "title": "Under the s.LP, the jab hits",
+    "why": [
+     "The s.LP passes over the crouching Cyclops."
+    ],
+    "ev": {
+     "k": "hitM",
+     "at": 7,
+     "by": "jab"
+    },
+    "basis": "data",
+    "uses": [
+     "cr.LP pressed on frame 2 (the mash presses on even frames), active on 7",
+     "s.LP reaches the crouch: false",
+     "cr.LP reaches Magneto at 74: true"
+    ]
+   },
+   {
+    "a": "tjf",
+    "d": "mash",
+    "tr": false,
+    "side": "M",
+    "short": "hit",
+    "title": "The jump-in is active first",
+    "why": [
+     "An overhead (guard type 2) is only blocked standing (guard_ck)."
+    ],
+    "ev": {
+     "k": "hitR",
+     "at": 1,
+     "how": "cr",
+     "by": "att"
+    },
+    "basis": "data",
+    "uses": [
+     "Cyclops's crouching guard is 73 dots high; the j.↓+LK's bottom is 44.9 on frame 1",
+     "cr.LP pressed on frame 2 (the mash presses on even frames), active on 7"
+    ]
+   },
+   {
+    "a": "tjx",
+    "d": "mash",
+    "tr": false,
+    "side": "M",
+    "short": "hit",
+    "title": "The jump-in is active first",
+    "why": [
+     "An overhead (guard type 2) is only blocked standing (guard_ck)."
+    ],
+    "ev": {
+     "k": "hitR",
+     "at": 1,
+     "how": "cr",
+     "by": "att"
+    },
+    "basis": "data",
+    "uses": [
+     "cr.LP pressed on frame 2 (the mash presses on even frames), active on 7"
+    ],
+    "kd": "slam"
+   },
+   {
+    "a": "thr4",
+    "d": "mash",
+    "tr": false,
+    "side": "M",
+    "short": "thrown",
+    "title": "Thrown as the jab comes out",
+    "why": [
+     "Cyclops can't be thrown during the get-up nor before nml_catch_ng_timer is 0. It reaches 0 on frame 4 in Cyclops's own move, and which side moves first swaps every frame (pl_list_set, game_timer0 & 1): a throw on frame 4 grabs only when Cyclops's side moved first, and the setup makes it so (measured).",
+     "Throws are settled before the frame's hit check (play_move), so a throw beats an attack that becomes active that frame."
+    ],
+    "ev": {
+     "k": "thrR",
+     "at": 4
+    },
+    "basis": "data",
+    "uses": [
+     "cr.LP pressed on frame 2 (the mash presses on even frames), active on 7"
+    ]
+   },
+   {
+    "a": "bait",
+    "d": "mash",
+    "tr": false,
+    "side": "M",
+    "short": "punished",
+    "title": "The jabs are blocked; Magneto punishes the crouching jabber",
+    "why": [
+     "Magneto blocks the jab and is free before Cyclops stops jabbing. Cyclops crouches as he jabs, so the follow-up is the quickest normal that reaches a crouch (Magneto against Ryu: free on 26, his cr.LP reaches the crouching Ryu from 222 units and hits on 30 with no dash; the s.LP blast passes over a crouch; measured by the runner's s.punish)."
+    ],
+    "ev": {
+     "k": "punish",
+     "at": 30,
+     "blocked": 5
+    },
+    "basis": "inferred",
+    "uses": [
+     "cr.LP pressed on frame 2 (the mash presses on even frames), active on 7",
+     "cr.LP reaches the baiting Magneto (about 81.5 dots away on frame 5): true",
+     "Magneto is free while Cyclops still jabs, and something of his reaches the crouching jabber (measured with Magneto against Ryu)"
+    ]
+   },
+   {
+    "a": "psy",
+    "d": "mash",
+    "tr": false,
+    "side": "M",
+    "short": "hit",
+    "title": "The blade is active first",
+    "why": [
+     "An assist's attack counts for proximity guard like the point's own."
+    ],
+    "ev": {
+     "k": "hitR",
+     "at": 3,
+     "how": "cr",
+     "by": "psy"
+    },
+    "basis": "data",
+    "uses": [
+     "cr.LP pressed on frame 2 (the mash presses on even frames), active on 7",
+     "the blade reaches the crouch: true"
+    ],
+    "kd": "slam"
+   },
+   {
+    "a": "dashpsy",
+    "d": "mash",
+    "tr": false,
+    "side": "M",
+    "short": "hit",
+    "title": "The blade is active first",
+    "why": [
+     "An assist's attack counts for proximity guard like the point's own."
+    ],
+    "ev": {
+     "k": "hitR",
+     "at": 3,
+     "how": "cr",
+     "by": "psy"
+    },
+    "basis": "data",
+    "uses": [
+     "cr.LP pressed on frame 2 (the mash presses on even frames), active on 7",
+     "the blade reaches the crouch: true"
+    ],
+    "kd": "slam"
+   },
+   {
+    "a": "late",
+    "d": "mash",
+    "tr": false,
+    "side": "M",
+    "short": "hit",
+    "title": "The attack is active first",
+    "why": [
+     "Normals are not held over from the get-up, so the jab has to be pressed on frame 1 itself; a mash does that.",
+     "It is active on frame 7."
+    ],
+    "ev": {
+     "k": "hitR",
+     "at": 6,
+     "how": "cr",
+     "by": "att"
+    },
+    "basis": "data",
+    "uses": [
+     "cr.LP pressed on frame 2 (the mash presses on even frames), active on 7",
+     "cr.LK reaches the crouch: true"
+    ]
+   },
+   {
+    "a": "thr1",
+    "d": "mash",
+    "tr": false,
+    "side": "M",
+    "short": "hit",
+    "title": "The attack is active first",
+    "why": [
+     "Normals are not held over from the get-up, so the jab has to be pressed on frame 1 itself; a mash does that.",
+     "It is active on frame 7."
+    ],
+    "ev": {
+     "k": "hitR",
+     "at": 6,
+     "how": "cr",
+     "by": "att"
+    },
+    "basis": "data",
+    "uses": [
+     "cr.LP pressed on frame 2 (the mash presses on even frames), active on 7",
+     "s.HP reaches the crouch: true"
+    ]
+   },
+   {
+    "a": "meaty",
+    "d": "roll",
+    "tr": false,
+    "side": "N",
+    "short": "n/a",
+    "title": "After a sweep he rolls as he lands: no setup is ready",
+    "why": [
+     "Cyclops can roll after a sweep: ← ↙ ↓ + a button during the knockdown, and he rolls forward (42 frames) as he lands, with no lying state (the sweep's reaction sets ukemi_flag, as a throw does; measured after Ken's and Magneto's sweeps on Ryu). The attacker is still recovering from his sweep then, so no setup here can be ready for it.",
+     "These cells assume the all-pairs knockdown, the attacker's sweep (the launcher, held down, for Hulk, Spiral and Blackheart). The explorer's Magneto vs Ryu knocks down with the air-combo slam instead, which gives no roll."
+    ],
+    "ev": {
+     "k": "none"
+    },
+    "basis": "data",
+    "uses": [
+     "he rolls as he lands from the sweep, before the attacker has recovered from it"
+    ]
+   },
+   {
+    "a": "shk",
+    "d": "roll",
+    "tr": false,
+    "side": "N",
+    "short": "n/a",
+    "title": "After a sweep he rolls as he lands: no setup is ready",
+    "why": [
+     "Cyclops can roll after a sweep: ← ↙ ↓ + a button during the knockdown, and he rolls forward (42 frames) as he lands, with no lying state (the sweep's reaction sets ukemi_flag, as a throw does; measured after Ken's and Magneto's sweeps on Ryu). The attacker is still recovering from his sweep then, so no setup here can be ready for it.",
+     "These cells assume the all-pairs knockdown, the attacker's sweep (the launcher, held down, for Hulk, Spiral and Blackheart). The explorer's Magneto vs Ryu knocks down with the air-combo slam instead, which gives no roll."
+    ],
+    "ev": {
+     "k": "none"
+    },
+    "basis": "data",
+    "uses": [
+     "he rolls as he lands from the sweep, before the attacker has recovered from it"
+    ]
+   },
+   {
+    "a": "slp",
+    "d": "roll",
+    "tr": false,
+    "side": "N",
+    "short": "n/a",
+    "title": "After a sweep he rolls as he lands: no setup is ready",
+    "why": [
+     "Cyclops can roll after a sweep: ← ↙ ↓ + a button during the knockdown, and he rolls forward (42 frames) as he lands, with no lying state (the sweep's reaction sets ukemi_flag, as a throw does; measured after Ken's and Magneto's sweeps on Ryu). The attacker is still recovering from his sweep then, so no setup here can be ready for it.",
+     "These cells assume the all-pairs knockdown, the attacker's sweep (the launcher, held down, for Hulk, Spiral and Blackheart). The explorer's Magneto vs Ryu knocks down with the air-combo slam instead, which gives no roll."
+    ],
+    "ev": {
+     "k": "none"
+    },
+    "basis": "data",
+    "uses": [
+     "he rolls as he lands from the sweep, before the attacker has recovered from it"
+    ]
+   },
+   {
+    "a": "tjf",
+    "d": "roll",
+    "tr": false,
+    "side": "N",
+    "short": "n/a",
+    "title": "After a sweep he rolls as he lands: no setup is ready",
+    "why": [
+     "Cyclops can roll after a sweep: ← ↙ ↓ + a button during the knockdown, and he rolls forward (42 frames) as he lands, with no lying state (the sweep's reaction sets ukemi_flag, as a throw does; measured after Ken's and Magneto's sweeps on Ryu). The attacker is still recovering from his sweep then, so no setup here can be ready for it.",
+     "These cells assume the all-pairs knockdown, the attacker's sweep (the launcher, held down, for Hulk, Spiral and Blackheart). The explorer's Magneto vs Ryu knocks down with the air-combo slam instead, which gives no roll."
+    ],
+    "ev": {
+     "k": "none"
+    },
+    "basis": "data",
+    "uses": [
+     "he rolls as he lands from the sweep, before the attacker has recovered from it"
+    ]
+   },
+   {
+    "a": "tjx",
+    "d": "roll",
+    "tr": false,
+    "side": "N",
+    "short": "n/a",
+    "title": "After a sweep he rolls as he lands: no setup is ready",
+    "why": [
+     "Cyclops can roll after a sweep: ← ↙ ↓ + a button during the knockdown, and he rolls forward (42 frames) as he lands, with no lying state (the sweep's reaction sets ukemi_flag, as a throw does; measured after Ken's and Magneto's sweeps on Ryu). The attacker is still recovering from his sweep then, so no setup here can be ready for it.",
+     "These cells assume the all-pairs knockdown, the attacker's sweep (the launcher, held down, for Hulk, Spiral and Blackheart). The explorer's Magneto vs Ryu knocks down with the air-combo slam instead, which gives no roll."
+    ],
+    "ev": {
+     "k": "none"
+    },
+    "basis": "data",
+    "uses": [
+     "he rolls as he lands from the sweep, before the attacker has recovered from it"
+    ],
+    "kd": "slam"
+   },
+   {
+    "a": "thr4",
+    "d": "roll",
+    "tr": false,
+    "side": "N",
+    "short": "n/a",
+    "title": "After a sweep he rolls as he lands: no setup is ready",
+    "why": [
+     "Cyclops can roll after a sweep: ← ↙ ↓ + a button during the knockdown, and he rolls forward (42 frames) as he lands, with no lying state (the sweep's reaction sets ukemi_flag, as a throw does; measured after Ken's and Magneto's sweeps on Ryu). The attacker is still recovering from his sweep then, so no setup here can be ready for it.",
+     "These cells assume the all-pairs knockdown, the attacker's sweep (the launcher, held down, for Hulk, Spiral and Blackheart). The explorer's Magneto vs Ryu knocks down with the air-combo slam instead, which gives no roll."
+    ],
+    "ev": {
+     "k": "none"
+    },
+    "basis": "data",
+    "uses": [
+     "he rolls as he lands from the sweep, before the attacker has recovered from it"
+    ]
+   },
+   {
+    "a": "bait",
+    "d": "roll",
+    "tr": false,
+    "side": "N",
+    "short": "n/a",
+    "title": "After a sweep he rolls as he lands: no setup is ready",
+    "why": [
+     "Cyclops can roll after a sweep: ← ↙ ↓ + a button during the knockdown, and he rolls forward (42 frames) as he lands, with no lying state (the sweep's reaction sets ukemi_flag, as a throw does; measured after Ken's and Magneto's sweeps on Ryu). The attacker is still recovering from his sweep then, so no setup here can be ready for it.",
+     "These cells assume the all-pairs knockdown, the attacker's sweep (the launcher, held down, for Hulk, Spiral and Blackheart). The explorer's Magneto vs Ryu knocks down with the air-combo slam instead, which gives no roll."
+    ],
+    "ev": {
+     "k": "none"
+    },
+    "basis": "data",
+    "uses": [
+     "he rolls as he lands from the sweep, before the attacker has recovered from it"
+    ]
+   },
+   {
+    "a": "psy",
+    "d": "roll",
+    "tr": false,
+    "side": "N",
+    "short": "n/a",
+    "title": "After a sweep he rolls as he lands: no setup is ready",
+    "why": [
+     "Cyclops can roll after a sweep: ← ↙ ↓ + a button during the knockdown, and he rolls forward (42 frames) as he lands, with no lying state (the sweep's reaction sets ukemi_flag, as a throw does; measured after Ken's and Magneto's sweeps on Ryu). The attacker is still recovering from his sweep then, so no setup here can be ready for it.",
+     "These cells assume the all-pairs knockdown, the attacker's sweep (the launcher, held down, for Hulk, Spiral and Blackheart). The explorer's Magneto vs Ryu knocks down with the air-combo slam instead, which gives no roll."
+    ],
+    "ev": {
+     "k": "none"
+    },
+    "basis": "data",
+    "uses": [
+     "he rolls as he lands from the sweep, before the attacker has recovered from it"
+    ],
+    "kd": "slam"
+   },
+   {
+    "a": "dashpsy",
+    "d": "roll",
+    "tr": false,
+    "side": "N",
+    "short": "n/a",
+    "title": "After a sweep he rolls as he lands: no setup is ready",
+    "why": [
+     "Cyclops can roll after a sweep: ← ↙ ↓ + a button during the knockdown, and he rolls forward (42 frames) as he lands, with no lying state (the sweep's reaction sets ukemi_flag, as a throw does; measured after Ken's and Magneto's sweeps on Ryu). The attacker is still recovering from his sweep then, so no setup here can be ready for it.",
+     "These cells assume the all-pairs knockdown, the attacker's sweep (the launcher, held down, for Hulk, Spiral and Blackheart). The explorer's Magneto vs Ryu knocks down with the air-combo slam instead, which gives no roll."
+    ],
+    "ev": {
+     "k": "none"
+    },
+    "basis": "data",
+    "uses": [
+     "he rolls as he lands from the sweep, before the attacker has recovered from it"
+    ],
+    "kd": "slam"
+   },
+   {
+    "a": "late",
+    "d": "roll",
+    "tr": false,
+    "side": "N",
+    "short": "n/a",
+    "title": "After a sweep he rolls as he lands: no setup is ready",
+    "why": [
+     "Cyclops can roll after a sweep: ← ↙ ↓ + a button during the knockdown, and he rolls forward (42 frames) as he lands, with no lying state (the sweep's reaction sets ukemi_flag, as a throw does; measured after Ken's and Magneto's sweeps on Ryu). The attacker is still recovering from his sweep then, so no setup here can be ready for it.",
+     "These cells assume the all-pairs knockdown, the attacker's sweep (the launcher, held down, for Hulk, Spiral and Blackheart). The explorer's Magneto vs Ryu knocks down with the air-combo slam instead, which gives no roll."
+    ],
+    "ev": {
+     "k": "none"
+    },
+    "basis": "data",
+    "uses": [
+     "he rolls as he lands from the sweep, before the attacker has recovered from it"
+    ]
+   },
+   {
+    "a": "thr1",
+    "d": "roll",
+    "tr": false,
+    "side": "N",
+    "short": "n/a",
+    "title": "After a sweep he rolls as he lands: no setup is ready",
+    "why": [
+     "Cyclops can roll after a sweep: ← ↙ ↓ + a button during the knockdown, and he rolls forward (42 frames) as he lands, with no lying state (the sweep's reaction sets ukemi_flag, as a throw does; measured after Ken's and Magneto's sweeps on Ryu). The attacker is still recovering from his sweep then, so no setup here can be ready for it.",
+     "These cells assume the all-pairs knockdown, the attacker's sweep (the launcher, held down, for Hulk, Spiral and Blackheart). The explorer's Magneto vs Ryu knocks down with the air-combo slam instead, which gives no roll."
+    ],
+    "ev": {
+     "k": "none"
+    },
+    "basis": "data",
+    "uses": [
+     "he rolls as he lands from the sweep, before the attacker has recovered from it"
+    ]
+   },
+   {
+    "a": "meaty",
+    "d": "srk",
+    "tr": true,
+    "side": "R",
+    "short": "reversal",
+    "title": "Gene Splice (L) goes through and hits",
+    "why": [
+     "True Reversals keeps the press from the get-up's last 10 frames and starts the special on frame 1.",
+     "No hurt box on frames 1–7; active on 6."
+    ],
+    "ev": {
+     "k": "hitM",
+     "at": 6,
+     "by": "rev"
+    },
+    "basis": "data",
+    "uses": [
+     "Gene Splice (L): starts on frame 1, active on 6, no hurt or throw box on 1–7, 34 frames",
+     "the attack first reaches Gene Splice (L)'s hurt boxes on frame none of 1-4",
+     "Gene Splice (L) reaches Magneto at 74: true"
+    ]
+   },
+   {
+    "a": "shk",
+    "d": "srk",
+    "tr": true,
+    "side": "R",
+    "short": "reversal",
+    "title": "Gene Splice (L) goes through and hits",
+    "why": [
+     "True Reversals keeps the press from the get-up's last 10 frames and starts the special on frame 1.",
+     "No hurt box on frames 1–7; active on 6."
+    ],
+    "ev": {
+     "k": "hitM",
+     "at": 6,
+     "by": "rev"
+    },
+    "basis": "data",
+    "uses": [
+     "Gene Splice (L): starts on frame 1, active on 6, no hurt or throw box on 1–7, 34 frames",
+     "the attack first reaches Gene Splice (L)'s hurt boxes on frame 9 of 1-20",
+     "Gene Splice (L) reaches Magneto at 74: true"
+    ]
+   },
+   {
+    "a": "slp",
+    "d": "srk",
+    "tr": true,
+    "side": "R",
+    "short": "reversal",
+    "title": "Gene Splice (L) goes through and hits",
+    "why": [
+     "True Reversals keeps the press from the get-up's last 10 frames and starts the special on frame 1.",
+     "No hurt box on frames 1–7; active on 6."
+    ],
+    "ev": {
+     "k": "hitM",
+     "at": 6,
+     "by": "rev"
+    },
+    "basis": "data",
+    "uses": [
+     "Gene Splice (L): starts on frame 1, active on 6, no hurt or throw box on 1–7, 34 frames",
+     "the attack first reaches Gene Splice (L)'s hurt boxes on frame none of 1-3",
+     "Gene Splice (L) reaches Magneto at 74: true"
+    ]
+   },
+   {
+    "a": "tjf",
+    "d": "srk",
+    "tr": true,
+    "side": "M",
+    "short": "punished",
+    "title": "Magneto lands and blocks; Cyclops -10",
+    "why": [
+     "True Reversals keeps the press from the get-up's last 10 frames and starts the special on frame 1.",
+     "The j.↓+LK never reaches Gene Splice (L)'s hurt boxes before Magneto lands on frame 4; Gene Splice (L) is active only on 6, and Magneto blocks it on the ground (measured: Magneto blocks Cammy's, Guile's and Spider-Man's)."
+    ],
+    "ev": {
+     "k": "punish",
+     "at": 30,
+     "blocked": 6
+    },
+    "basis": "inferred",
+    "uses": [
+     "Gene Splice (L): starts on frame 1, active on 6, no hurt or throw box on 1–7, 34 frames",
+     "the tri-jump is timed 0 frames early; Magneto lands on frame 4",
+     "the attack first reaches Gene Splice (L)'s hurt boxes on frame none of 1-3",
+     "Gene Splice (L) reaches Magneto in the air",
+     "Gene Splice (L) blocked: -10 (18 frames of guard stun assumed)",
+     "Magneto's fastest normal: cr.LK, 2 frames, against a lead of 10",
+     "the cr.LK reaches Cyclops after the pushback"
+    ]
+   },
+   {
+    "a": "tjx",
+    "d": "srk",
+    "tr": true,
+    "side": "R",
+    "short": "reversal",
+    "title": "Gene Splice (L) turns to Magneto goes through and hits",
+    "why": [
+     "Cyclops turns to face Magneto, who is behind, as the get-up ends, so the special comes out toward him (measured with Ryu's Shoryuken).",
+     "True Reversals keeps the press from the get-up's last 10 frames and starts the special on frame 1.",
+     "No hurt box on frames 1–7; active on 6."
+    ],
+    "ev": {
+     "k": "hitM",
+     "at": 6,
+     "by": "rev",
+     "air": true
+    },
+    "basis": "inferred",
+    "uses": [
+     "Gene Splice (L): starts on frame 1, active on 6, no hurt or throw box on 1–7, 34 frames",
+     "Gene Splice (L) reaches Magneto in the air"
+    ],
+    "kd": "slam"
+   },
+   {
+    "a": "thr4",
+    "d": "srk",
+    "tr": true,
+    "side": "R",
+    "short": "reversal",
+    "title": "Gene Splice (L) can't be thrown",
+    "why": [
+     "True Reversals keeps the press from the get-up's last 10 frames and starts the special on frame 1.",
+     "Cyclops can't be thrown during the get-up nor before nml_catch_ng_timer is 0. It reaches 0 on frame 4 in Cyclops's own move, and which side moves first swaps every frame (pl_list_set, game_timer0 & 1): a throw on frame 4 grabs only when Cyclops's side moved first, and the setup makes it so (measured)."
+    ],
+    "ev": {
+     "k": "hitM",
+     "at": 6,
+     "by": "rev"
+    },
+    "basis": "data",
+    "uses": [
+     "Gene Splice (L): starts on frame 1, active on 6, no hurt or throw box on 1–7, 34 frames",
+     "no hurt or throw box through frame 7; a catch box on frame 4: false"
+    ]
+   },
+   {
+    "a": "bait",
+    "d": "srk",
+    "tr": true,
+    "side": "M",
+    "short": "punished",
+    "title": "Blocked: Cyclops -10",
+    "why": [
+     "True Reversals keeps the press from the get-up's last 10 frames and starts the special on frame 1.",
+     "The block pushes Magneto away (about 220 units after Ryu's Shoryuken: measured), so he walks in, then his cr.LK."
+    ],
+    "ev": {
+     "k": "punish",
+     "at": 30,
+     "blocked": 6
+    },
+    "basis": "inferred",
+    "uses": [
+     "Gene Splice (L): starts on frame 1, active on 6, no hurt or throw box on 1–7, 34 frames",
+     "Gene Splice (L) reaches 106 dots; the baiting Magneto is about 84 dots away on frame 6",
+     "Gene Splice (L) blocked: -10 (18 frames of guard stun assumed)",
+     "Magneto's fastest normal: cr.LK, 2 frames, against a lead of 10",
+     "the cr.LK reaches Cyclops after the pushback"
+    ]
+   },
+   {
+    "a": "psy",
+    "d": "srk",
+    "tr": true,
+    "side": "R",
+    "short": "trade",
+    "title": "Hits Psylocke; Magneto answers from afar",
+    "why": [
+     "True Reversals keeps the press from the get-up's last 10 frames and starts the special on frame 1.",
+     "The point is free while Psylocke attacks, but far away.",
+     "Measured with Magneto against Ryu: Psylocke takes 23; Magneto's s.LP blast hits Ryu on frame 42 (4 damage). A trade the defender wins."
+    ],
+    "ev": {
+     "k": "hitPsy",
+     "at": 6,
+     "then": 30,
+     "why": "A trade in Cyclops's favour: Psylocke loses far more than Cyclops (measured with Magneto against Ryu: 23 against 4)."
+    },
+    "basis": "inferred",
+    "uses": [
+     "Gene Splice (L): starts on frame 1, active on 6, no hurt or throw box on 1–7, 34 frames",
+     "Gene Splice (L) reaches Psylocke",
+     "Magneto answers from afar with something that reaches (Magneto's s.LP blast, measured against Ryu), and Gene Splice (L) on Psylocke outdamages it"
+    ],
+    "kd": "slam"
+   },
+   {
+    "a": "dashpsy",
+    "d": "srk",
+    "tr": true,
+    "side": "M",
+    "short": "hit",
+    "title": "The blade is still out when Gene Splice (L)'s invincibility ends",
+    "why": [
+     "True Reversals keeps the press from the get-up's last 10 frames and starts the special on frame 1.",
+     "An assist's attack counts for proximity guard like the point's own."
+    ],
+    "ev": {
+     "k": "hitR",
+     "at": 8,
+     "how": "cr",
+     "by": "psy"
+    },
+    "basis": "data",
+    "uses": [
+     "Gene Splice (L): starts on frame 1, active on 6, no hurt or throw box on 1–7, 34 frames"
+    ],
+    "kd": "slam"
+   },
+   {
+    "a": "late",
+    "d": "srk",
+    "tr": true,
+    "side": "R",
+    "short": "reversal",
+    "title": "Gene Splice (L) goes through and hits",
+    "why": [
+     "True Reversals keeps the press from the get-up's last 10 frames and starts the special on frame 1.",
+     "No hurt box on frames 1–7; active on 6."
+    ],
+    "ev": {
+     "k": "hitM",
+     "at": 6,
+     "by": "rev"
+    },
+    "basis": "data",
+    "uses": [
+     "Gene Splice (L): starts on frame 1, active on 6, no hurt or throw box on 1–7, 34 frames",
+     "the attack first reaches Gene Splice (L)'s hurt boxes on frame none of 6-9",
+     "Gene Splice (L) reaches Magneto at 74: true"
+    ]
+   },
+   {
+    "a": "thr1",
+    "d": "srk",
+    "tr": true,
+    "side": "R",
+    "short": "reversal",
+    "title": "Gene Splice (L) goes through and hits",
+    "why": [
+     "True Reversals keeps the press from the get-up's last 10 frames and starts the special on frame 1.",
+     "No hurt box on frames 1–7; active on 6."
+    ],
+    "ev": {
+     "k": "hitM",
+     "at": 6,
+     "by": "rev"
+    },
+    "basis": "data",
+    "uses": [
+     "Gene Splice (L): starts on frame 1, active on 6, no hurt or throw box on 1–7, 34 frames",
+     "the attack first reaches Gene Splice (L)'s hurt boxes on frame 8 of 6-12",
+     "Gene Splice (L) reaches Magneto at 61: true"
+    ]
+   }
+  ],
+  "basis": {
+   "data": 85,
+   "inferred": 32,
+   "rule": 14,
+   "measured": 1
+  }
+ },
+ "punish": {
+  "attOnRyu": {
+   "gainer": "cyclops",
+   "loser": "ryu",
+   "walk": 6.666666666666667,
+   "normals": [
+    {
+     "name": "cr.LK",
+     "startup": 6,
+     "input": {
+      "stick": 2,
+      "btns": [
+       "LK"
+      ]
+     },
+     "guard": "low",
+     "reach": {
+      "stand": 132,
+      "crouch": 134,
+      "air": null
+     },
+     "step": 132,
+     "rev": null
+    },
+    {
+     "name": "s.LP",
+     "startup": 6,
+     "input": {
+      "stick": 5,
+      "btns": [
+       "LP"
+      ]
+     },
+     "guard": "mid",
+     "reach": {
+      "stand": 112,
+      "crouch": null,
+      "air": 116
+     },
+     "step": 152,
+     "rev": null
+    },
+    {
+     "name": "cr.LP",
+     "startup": 6,
+     "input": {
+      "stick": 2,
+      "btns": [
+       "LP"
+      ]
+     },
+     "guard": "mid",
+     "reach": {
+      "stand": 99,
+      "crouch": 104,
+      "air": 103
+     },
+     "step": 139,
+     "rev": null
+    },
+    {
+     "name": "s.HP",
+     "startup": 11,
+     "input": {
+      "stick": 5,
+      "btns": [
+       "HP"
+      ]
+     },
+     "guard": "mid",
+     "reach": {
+      "stand": 287,
+      "crouch": null,
+      "air": 294
+     },
+     "step": 330,
+     "rev": null
+    },
+    {
+     "name": "s.HK",
+     "startup": 7,
+     "input": {
+      "stick": 5,
+      "btns": [
+       "HK"
+      ]
+     },
+     "guard": "mid",
+     "reach": {
+      "stand": 134,
+      "crouch": 83,
+      "air": 141
+     },
+     "step": 177,
+     "rev": null
+    },
+    {
+     "name": "cr.HP",
+     "startup": 10,
+     "input": {
+      "stick": 2,
+      "btns": [
+       "HP"
+      ]
+     },
+     "guard": "mid",
+     "reach": {
+      "stand": 274,
+      "crouch": 269,
+      "air": 278
+     },
+     "step": 314,
+     "rev": null
+    }
+   ]
+  },
+  "ryuOnAtt": {
+   "gainer": "ryu",
+   "loser": "cyclops",
+   "walk": 6.666666666666667,
+   "normals": [
+    {
+     "name": "cr.LK",
+     "startup": 5,
+     "input": {
+      "stick": 2,
+      "btns": [
+       "LK"
+      ]
+     },
+     "guard": "low",
+     "reach": {
+      "stand": 118,
+      "crouch": 118,
+      "air": null
+     },
+     "step": 142,
+     "rev": null
+    },
+    {
+     "name": "s.LP",
+     "startup": 4,
+     "input": {
+      "stick": 5,
+      "btns": [
+       "LP"
+      ]
+     },
+     "guard": "mid",
+     "reach": {
+      "stand": 95,
+      "crouch": 92,
+      "air": 105
+     },
+     "step": 127,
+     "rev": null
+    },
+    {
+     "name": "cr.LP",
+     "startup": 4,
+     "input": {
+      "stick": 2,
+      "btns": [
+       "LP"
+      ]
+     },
+     "guard": "mid",
+     "reach": {
+      "stand": 108,
+      "crouch": 108,
+      "air": 108
+     },
+     "step": 132,
+     "rev": null
+    },
+    {
+     "name": "s.HP",
+     "startup": 9,
+     "input": {
+      "stick": 5,
+      "btns": [
+       "HP"
+      ]
+     },
+     "guard": "mid",
+     "reach": {
+      "stand": 110,
+      "crouch": 107,
+      "air": 120
+     },
+     "step": 142,
+     "rev": null
+    },
+    {
+     "name": "s.HK",
+     "startup": 9,
+     "input": {
+      "stick": 5,
+      "btns": [
+       "HK"
+      ]
+     },
+     "guard": "mid",
+     "reach": {
+      "stand": 95,
+      "crouch": 92,
+      "air": 105
+     },
+     "step": 127,
+     "rev": null
+    },
+    {
+     "name": "cr.HP",
+     "startup": 10,
+     "input": {
+      "stick": 2,
+      "btns": [
+       "HP"
+      ]
+     },
+     "guard": "mid",
+     "reach": {
+      "stand": 86,
+      "crouch": 96,
+      "air": 96
+     },
+     "step": 118,
+     "rev": null
+    }
+   ]
+  },
+  "magOnDef": {
+   "gainer": "magneto",
+   "loser": "cyclops",
+   "walk": 5,
+   "normals": [
+    {
+     "name": "cr.LK",
+     "startup": 2,
+     "input": {
+      "stick": 2,
+      "btns": [
+       "LK"
+      ]
+     },
+     "guard": "low",
+     "reach": {
+      "stand": 100,
+      "crouch": 100,
+      "air": null
+     },
+     "step": 124,
+     "rev": null
+    },
+    {
+     "name": "s.LP",
+     "startup": 3,
+     "input": {
+      "stick": 5,
+      "btns": [
+       "LP"
+      ]
+     },
+     "guard": "mid",
+     "reach": {
+      "stand": 130,
+      "crouch": null,
+      "air": 140
+     },
+     "step": 158,
+     "rev": null
+    },
+    {
+     "name": "cr.LP",
+     "startup": 4,
+     "input": {
+      "stick": 2,
+      "btns": [
+       "LP"
+      ]
+     },
+     "guard": "mid",
+     "reach": {
+      "stand": 139,
+      "crouch": 139,
+      "air": 139
+     },
+     "step": 163,
+     "rev": null
+    },
+    {
+     "name": "s.HP",
+     "startup": 6,
+     "input": {
+      "stick": 5,
+      "btns": [
+       "HP"
+      ]
+     },
+     "guard": "mid",
+     "reach": {
+      "stand": 168,
+      "crouch": 71,
+      "air": 178
+     },
+     "step": 196,
+     "rev": null
+    },
+    {
+     "name": "s.HK",
+     "startup": 7,
+     "input": {
+      "stick": 5,
+      "btns": [
+       "HK"
+      ]
+     },
+     "guard": "mid",
+     "reach": {
+      "stand": 111,
+      "crouch": 121,
+      "air": 121
+     },
+     "step": 143,
+     "rev": null
+    },
+    {
+     "name": "cr.HP",
+     "startup": 7,
+     "input": {
+      "stick": 2,
+      "btns": [
+       "HP"
+      ]
+     },
+     "guard": "mid",
+     "reach": {
+      "stand": 102,
+      "crouch": 102,
+      "air": 102
+     },
+     "step": 126,
+     "rev": null
+    }
+   ]
+  },
+  "defOnMag": {
+   "gainer": "cyclops",
+   "loser": "magneto",
+   "walk": 6.666666666666667,
+   "normals": [
+    {
+     "name": "cr.LK",
+     "startup": 6,
+     "input": {
+      "stick": 2,
+      "btns": [
+       "LK"
+      ]
+     },
+     "guard": "low",
+     "reach": {
+      "stand": 138,
+      "crouch": 145,
+      "air": null
+     },
+     "step": 144,
+     "rev": null
+    },
+    {
+     "name": "s.LP",
+     "startup": 6,
+     "input": {
+      "stick": 5,
+      "btns": [
+       "LP"
+      ]
+     },
+     "guard": "mid",
+     "reach": {
+      "stand": 122,
+      "crouch": null,
+      "air": 123
+     },
+     "step": 126,
+     "rev": null
+    },
+    {
+     "name": "cr.LP",
+     "startup": 6,
+     "input": {
+      "stick": 2,
+      "btns": [
+       "LP"
+      ]
+     },
+     "guard": "mid",
+     "reach": {
+      "stand": 109,
+      "crouch": 115,
+      "air": 110
+     },
+     "step": 114,
+     "rev": null
+    },
+    {
+     "name": "s.HP",
+     "startup": 11,
+     "input": {
+      "stick": 5,
+      "btns": [
+       "HP"
+      ]
+     },
+     "guard": "mid",
+     "reach": {
+      "stand": 300,
+      "crouch": null,
+      "air": 301
+     },
+     "step": 304,
+     "rev": null
+    },
+    {
+     "name": "s.HK",
+     "startup": 7,
+     "input": {
+      "stick": 5,
+      "btns": [
+       "HK"
+      ]
+     },
+     "guard": "mid",
+     "reach": {
+      "stand": 147,
+      "crouch": 104,
+      "air": 148
+     },
+     "step": 151,
+     "rev": null
+    },
+    {
+     "name": "cr.HP",
+     "startup": 10,
+     "input": {
+      "stick": 2,
+      "btns": [
+       "HP"
+      ]
+     },
+     "guard": "mid",
+     "reach": {
+      "stand": 284,
+      "crouch": 290,
+      "air": 285
+     },
+     "step": 289,
+     "rev": null
+    }
+   ]
+  }
+ }
+}

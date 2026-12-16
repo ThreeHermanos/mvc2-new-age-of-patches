@@ -458,26 +458,41 @@ class Unit:
     # ---- char_no.b.grp / .b.no stored by hand, along each path through the function
     def pairs(self, fn):
         """[(group values or None, number values or None, whose)] for each store to char_no.b.no,
-        with the group stored last on the way there"""
+        with the group stored last on the way there. A number stored before any group on its
+        path waits for the group stored next, before the next animation set (Captain America's
+        wins: b.no = 7 ... b.grp = Char_Win ; pl_char_set( pl_w, b.grp, b.no ))"""
         out = []
         isf = lambda l, fld: l[0] == 'mem' and l[2] == fld and l[1][0] == 'mem' and l[1][2] == 'b'
         def owner(l):
             w = root_name(l[1][1]); return 'self' if w in SELF else 'effect' if w in EFFECT else 'opp' if w in OPP else 'self'
+        # cur: (group values or None, whose, numbers waiting for a group) or None
         def expr(e, cur):
             if not isinstance(e, tuple): return cur
             if e[0] == 'assign' and e[1] == '=':
                 cur = expr(e[3], cur)
-                if isf(e[2], 'grp'): return (self.vals(e[3], fn), owner(e[2]))
-                if isf(e[2], 'no'): out.append((cur[0] if cur else None, self.vals(e[3], fn), owner(e[2])))
+                if isf(e[2], 'grp'):
+                    g = self.vals(e[3], fn)
+                    for v, w in (cur[2] if cur else ()):
+                        out.append((g, v, w))
+                    return (g, owner(e[2]), ())
+                if isf(e[2], 'no'):
+                    v = self.vals(e[3], fn)
+                    out.append((cur[0] if cur else None, v, owner(e[2])))
+                    if not cur or cur[0] is None:
+                        return (None, cur[1] if cur else None, (cur[2] if cur else ()) + ((v, owner(e[2])),))
                 return cur
             for x in e[1:]:
                 if isinstance(x, tuple): cur = expr(x, cur)
                 elif isinstance(x, list):
                     for y in x: cur = expr(y, cur)
+            if e[0] == 'call' and e[1][0] == 'id' and e[1][1] in SETTERS and cur and cur[2]:
+                cur = (cur[0], cur[1], ())       # set: the numbers waiting are used up
             return cur
         def join(a, b):
-            if a is None or b is None or a[0] is None or b[0] is None: return a or b
-            return (a[0] | b[0], a[1])
+            if a is None or b is None: return a or b
+            pend = a[2] + tuple(x for x in b[2] if x not in a[2])
+            if a[0] is None or b[0] is None: return (a[0] if b[0] is None else b[0], a[1] or b[1], pend)
+            return (a[0] | b[0], a[1], pend)
         def st(node, cur):
             if not isinstance(node, tuple) or not node: return cur
             k = node[0]

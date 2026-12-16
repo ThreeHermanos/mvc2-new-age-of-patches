@@ -1,0 +1,4520 @@
+{
+ "attacker": "iron_man",
+ "defender": "ryu",
+ "knockdowns": [
+  {
+   "name": "cr.MK",
+   "free": -38
+  }
+ ],
+ "attacks": [
+  {
+   "id": "meaty",
+   "name": "Meaty cr.LK",
+   "short": "cr.LK",
+   "kind": "low",
+   "via": "meaty",
+   "first": -4,
+   "timing": "measured",
+   "timingWhy": "First input on frame -4 (measured: test_wakeup_probe.py).",
+   "after": {
+    "name": "cr.MK",
+    "free": -38
+   }
+  },
+  {
+   "id": "shk",
+   "name": "Meaty s.HK",
+   "short": "s.HK",
+   "kind": "mid",
+   "via": "shk",
+   "first": -2,
+   "timing": "measured",
+   "timingWhy": "First input on frame -2 (measured: test_wakeup_probe.py).",
+   "after": {
+    "name": "cr.MK",
+    "free": -38
+   }
+  },
+  {
+   "id": "slp",
+   "name": "Meaty s.LP",
+   "short": "s.LP",
+   "kind": "high",
+   "via": "slp",
+   "first": -2,
+   "timing": "measured",
+   "timingWhy": "First input on frame -2 (measured: test_wakeup_probe.py).",
+   "after": {
+    "name": "cr.MK",
+    "free": -38
+   }
+  },
+  {
+   "id": "ioh",
+   "name": "Instant overhead: j.LK on the way up",
+   "short": "Inst. OH",
+   "kind": "ioh",
+   "via": "ioh",
+   "first": -5,
+   "timing": "measured",
+   "timingWhy": "First input on frame -5 (measured: test_wakeup_probe.py).",
+   "after": {
+    "name": "cr.MK",
+    "free": -38
+   }
+  },
+  {
+   "id": "tjf",
+   "name": "Tri-jump j.LK, in front",
+   "short": "TJ front",
+   "kind": "tjf",
+   "via": "tjf",
+   "first": -24,
+   "timing": "measured",
+   "timingWhy": "First input on frame -24 (measured: test_wakeup_probe.py).",
+   "after": {
+    "name": "cr.MK",
+    "free": -38
+   }
+  },
+  {
+   "id": "thr4",
+   "name": "Throw on frame 4, the first one",
+   "short": "Throw f4",
+   "kind": "thr4",
+   "via": "thr4",
+   "first": 4,
+   "timing": "measured",
+   "timingWhy": "First input on frame 4 (measured: test_wakeup_probe.py).",
+   "after": {
+    "name": "cr.MK",
+    "free": -38
+   }
+  },
+  {
+   "id": "bait",
+   "name": "Wait and block",
+   "short": "Bait",
+   "kind": "bait",
+   "via": "bait",
+   "first": null,
+   "timing": "measured",
+   "timingWhy": "Nothing to time: he only has to be free and stand there.",
+   "after": {
+    "name": "cr.MK",
+    "free": -38
+   }
+  },
+  {
+   "id": "psy",
+   "name": "Psylocke α assist alone",
+   "short": "Assist",
+   "kind": "psy",
+   "via": "psy",
+   "first": -26,
+   "timing": "measured",
+   "timingWhy": "First input on frame -26 (measured: test_wakeup_probe.py).",
+   "after": {
+    "name": "cr.MK",
+    "free": -38
+   }
+  },
+  {
+   "id": "dashpsy",
+   "name": "Dash, assist, jump over",
+   "short": "Dash+A",
+   "kind": "dashpsy",
+   "via": "dashpsy",
+   "first": -26,
+   "timing": "measured",
+   "timingWhy": "First input on frame -26 (measured: test_wakeup_probe.py).",
+   "after": {
+    "name": "cr.MK",
+    "free": -38
+   }
+  },
+  {
+   "id": "flyhi",
+   "name": "Flight, j.HK on frame 1",
+   "short": "Fly j.HK",
+   "kind": "flyhi",
+   "via": "tjf",
+   "first": -22,
+   "timing": "assumed",
+   "timingWhy": "Flight needs both kicks (com_fly checks all the kick buttons). A button on the take-off's 9th frame ends it and starts nothing; 3 frames later the j.HK (13 frames) is pressed for frame 1: the flight input is on frame -22. Measured with Sentinel only (his take-off is cut on its 9th frame); assumed the same for Iron Man, and that the j.HK reaches from his knockdown's distance without drifting.",
+   "assumed": [
+    "the take-off cut by a button on its 9th frame (measured on Sentinel only)",
+    "the air normal 3 frames after the cut (measured on Sentinel only)",
+    "no drift needed: the j.HK reaches from the knockdown's distance (measured on Sentinel only)"
+   ],
+   "after": {
+    "name": "cr.MK",
+    "free": -38
+   }
+  },
+  {
+   "id": "flylo",
+   "name": "Flight, unfly, cr.LK",
+   "short": "Unfly cr.LK",
+   "kind": "flylo",
+   "via": "meaty",
+   "first": -28,
+   "timing": "assumed",
+   "timingWhy": "Flight (11 frames), then the flight command again drops him (fly flag off) and he falls about 10 frames before the cr.LK (4): 15 frames from the take-off's end to the low's first frame, measured with Sentinel (flight on -20, his cr.LK lands about 19, a late low). The input is on frame -28; the fall from Iron Man's own flight height is assumed the same.",
+   "assumed": [
+    "15 frames from the take-off's end to the low's first frame: unfly input and about 10 frames of fall (measured on Sentinel only)"
+   ],
+   "after": {
+    "name": "cr.MK",
+    "free": -38
+   }
+  },
+  {
+   "id": "air0",
+   "name": "j.↓ + HP on frame 1",
+   "short": "j.↓+HP",
+   "kind": "dive",
+   "via": "tjf",
+   "first": null,
+   "timing": "unknown",
+   "timingWhy": "Jumping ↓ + HP (↓ + HP (in the air)), active 9 frames after the press. Along the plain jump's fall its hit box first reaches Ryu's standing top 39 frames into the air, a jump on frame -41; the knockdown doesn't give that (free on -38), so it fits only if the move falls faster than the jump. Its own travel is set by its move code, not the disc data.",
+   "assumed": [
+    "the move falls along the plain jump's arc (its own speed is in the move code)",
+    "a forward jump from the meaty spacing carries him over the defender's front"
+   ],
+   "after": {
+    "name": "cr.MK",
+    "free": -38
+   }
+  },
+  {
+   "id": "proj",
+   "name": "Unibeam meaty",
+   "short": "Unibeam",
+   "kind": "proj",
+   "first": null,
+   "timing": "unknown",
+   "timingWhy": "The projectile is an effect: when it leaves and how fast it travels aren't in the data, so the frame it must be fired on isn't known. Assumed possible from the knockdown's range; the column stays until measured.",
+   "after": {
+    "name": "cr.MK",
+    "free": -38
+   }
+  },
+  {
+   "id": "late",
+   "name": "Mistimed meaty: cr.LK pressed on frame 5",
+   "short": "Late f5",
+   "kind": "late",
+   "via": "late",
+   "first": 3,
+   "timing": "measured",
+   "timingWhy": "First input on frame 3 (measured: test_wakeup_probe.py).",
+   "after": {
+    "name": "cr.MK",
+    "free": -38
+   },
+   "bad": true
+  },
+  {
+   "id": "tje",
+   "name": "Empty tri-jump, cr.LK on landing",
+   "short": "Late low",
+   "kind": "tje",
+   "via": "tje",
+   "first": null,
+   "timing": "unknown",
+   "timingWhy": "Its first input isn't measured.",
+   "after": {
+    "name": "cr.MK",
+    "free": -38
+   },
+   "bad": true
+  },
+  {
+   "id": "thr1",
+   "name": "Throw on frame 1 (comes out as s.HP)",
+   "short": "Throw f1",
+   "kind": "thr1",
+   "via": "thr1",
+   "first": 1,
+   "timing": "measured",
+   "timingWhy": "First input on frame 1 (measured: test_wakeup_probe.py).",
+   "after": {
+    "name": "cr.MK",
+    "free": -38
+   },
+   "bad": true
+  }
+ ],
+ "lacks": [
+  {
+   "id": "ovh",
+   "name": "Meaty overhead: none",
+   "why": "none of Iron Man's ground normals is guarded overhead",
+   "kind": "ovh"
+  },
+  {
+   "id": "tjx",
+   "name": "Tri-jump j.HK, cross-up",
+   "why": "Iron Man's forward air dash barely moves him: from 50 dots he was still 43-53 units in front on frame 0, so no spacing the push boxes allow ends behind Ryu (measured)",
+   "kind": "tjx"
+  },
+  {
+   "id": "ji",
+   "name": "Jump-in j.HK",
+   "kind": "ji",
+   "why": "n/a: free on frame -38 after his cr.MK against Ryu (measured), and this setup's first input is on frame -39. After 4 pre-jump frames, Iron Man's jump (jump_spd_tbl) comes down so that the j.HK's hit box (its bottom 4 dots below his feet) first reaches Ryu's standing top (94 dots) 37 frames into the air: the jump starts on frame -39. That a forward jump from the meaty spacing carries him there is assumed."
+  }
+ ],
+ "notCovered": [],
+ "tally": {
+  "M": 73,
+  "R": 15,
+  "N": 55,
+  "na": 49,
+  "unk": 33
+ },
+ "cells": [
+  {
+   "a": "meaty",
+   "d": "sg",
+   "tr": false,
+   "side": "M",
+   "short": "hit",
+   "title": "The low hits a standing guard",
+   "basis": "data",
+   "ev": {
+    "k": "hitR",
+    "at": 1,
+    "how": "lo",
+    "by": "att",
+    "why": "measured: ryu is free 1 frames first after the last contact (frame 1: ryu free on 23, iron_man on 24)"
+   }
+  },
+  {
+   "a": "shk",
+   "d": "sg",
+   "tr": false,
+   "side": "N",
+   "short": "block",
+   "title": "Blocked standing: Iron Man -30, out of reach",
+   "basis": "inferred",
+   "ev": {
+    "k": "blk",
+    "at": 1,
+    "from": 1,
+    "crouch": false,
+    "by": "att",
+    "why": "Ryu is ahead, but Iron Man is about 217–255 units away: nothing of Ryu's reaches him before he is free, and a walk-up throw comes long after (measured with Magneto against Ryu)."
+   }
+  },
+  {
+   "a": "slp",
+   "d": "sg",
+   "tr": false,
+   "side": "M",
+   "short": "blocked, then low",
+   "title": "Blocked standing: +2, then low",
+   "basis": "inferred",
+   "ev": {
+    "k": "blk",
+    "at": 1,
+    "from": 1,
+    "crouch": false,
+    "by": "att",
+    "then": 23,
+    "why": "measured: iron_man is free 1 frames first (frame 21) and punishes: cr.LK hits on frame 26 for 11"
+   }
+  },
+  {
+   "a": "ioh",
+   "d": "sg",
+   "tr": false,
+   "side": "N",
+   "short": "block",
+   "title": "Blocked standing; Iron Man lands with the turn",
+   "basis": "inferred",
+   "ev": {
+    "k": "blk",
+    "at": 1,
+    "from": 1,
+    "crouch": false,
+    "by": "att",
+    "why": "measured: ryu is free 5 frames first after the last contact (frame 1: ryu free on 22, iron_man on 27)"
+   }
+  },
+  {
+   "a": "tjf",
+   "d": "sg",
+   "tr": false,
+   "side": "M",
+   "short": "blocked, then low",
+   "title": "Blocked high; Iron Man lands first and goes low",
+   "basis": "inferred",
+   "ev": {
+    "k": "blk",
+    "at": 1,
+    "from": 1,
+    "crouch": false,
+    "by": "att",
+    "then": 17,
+    "why": "measured: iron_man is free first and punishes: cr.LK (walked in) hits on frame 30 for 11"
+   }
+  },
+  {
+   "a": "thr4",
+   "d": "sg",
+   "tr": false,
+   "side": "M",
+   "short": "thrown",
+   "title": "Thrown on frame 4",
+   "basis": "rule",
+   "ev": {
+    "k": "thrR",
+    "at": 4
+   }
+  },
+  {
+   "a": "bait",
+   "d": "sg",
+   "tr": false,
+   "side": "N",
+   "short": "—",
+   "title": "Nothing happens",
+   "basis": "rule",
+   "ev": {
+    "k": "none"
+   }
+  },
+  {
+   "a": "psy",
+   "d": "sg",
+   "tr": false,
+   "side": "N",
+   "short": "blocked",
+   "title": "Blocks the assist; Iron Man dashes in low",
+   "basis": "measured",
+   "ev": {
+    "k": "blk",
+    "at": 2,
+    "from": 2,
+    "crouch": false,
+    "by": "psy",
+    "then": 30,
+    "why": "measured: iron_man is free 21 frames first (frame 3), but can't use it: tried cr.LK, cr.LK (walked in), s.LP, s.LP (walked in), cr.LP, cr.LP (walked in), s.HK, s.HK (walked in) from frame 3, due by frame None: cr.LK (walked in): missed"
+   }
+  },
+  {
+   "a": "dashpsy",
+   "d": "sg",
+   "tr": false,
+   "side": "M",
+   "short": "hit",
+   "title": "The cross-up turns the guard around: the blade hits",
+   "basis": "inferred",
+   "ev": {
+    "k": "hitR",
+    "at": 2,
+    "how": "hi",
+    "by": "psy"
+   }
+  },
+  {
+   "a": "flyhi",
+   "d": "sg",
+   "tr": false,
+   "side": "M",
+   "short": "blocked, then low",
+   "title": "Blocked high; Iron Man lands first and goes low",
+   "basis": "inferred",
+   "ev": {
+    "k": "blk",
+    "at": 1,
+    "from": 1,
+    "crouch": false,
+    "by": "att",
+    "then": 17
+   }
+  },
+  {
+   "a": "flylo",
+   "d": "sg",
+   "tr": false,
+   "side": "M",
+   "short": "hit",
+   "title": "The low hits a standing guard",
+   "basis": "inferred",
+   "ev": {
+    "k": "hitR",
+    "at": 1,
+    "how": "lo",
+    "by": "att",
+    "why": "measured: ryu is free 1 frames first after the last contact (frame 1: ryu free on 23, iron_man on 24)"
+   }
+  },
+  {
+   "a": "air0",
+   "d": "sg",
+   "tr": false,
+   "side": "M",
+   "short": "blocked, then low",
+   "title": "Blocked high; Iron Man lands first and goes low",
+   "basis": "inferred",
+   "ev": {
+    "k": "blk",
+    "at": 1,
+    "from": 1,
+    "crouch": false,
+    "by": "att",
+    "then": 17
+   }
+  },
+  {
+   "a": "proj",
+   "d": "sg",
+   "tr": false,
+   "side": "N",
+   "short": "block",
+   "title": "Blocked standing",
+   "basis": "inferred",
+   "ev": {
+    "k": "blk",
+    "at": 1,
+    "from": 1,
+    "crouch": false,
+    "by": "att"
+   }
+  },
+  {
+   "a": "late",
+   "d": "sg",
+   "tr": false,
+   "side": "M",
+   "short": "hit",
+   "title": "The low hits a standing guard",
+   "basis": "data",
+   "ev": {
+    "k": "hitR",
+    "at": 8,
+    "how": "lo",
+    "by": "att",
+    "why": "measured: ryu is free 1 frames first after the last contact (frame 8: ryu free on 30, iron_man on 31)"
+   }
+  },
+  {
+   "a": "tje",
+   "d": "sg",
+   "tr": false,
+   "side": "M",
+   "short": "hit",
+   "title": "The low hits a standing guard",
+   "basis": "inferred",
+   "ev": {
+    "k": "hitR",
+    "at": 7,
+    "how": "lo",
+    "by": "att"
+   }
+  },
+  {
+   "a": "thr1",
+   "d": "sg",
+   "tr": false,
+   "side": "N",
+   "short": "?",
+   "title": "s.HP not found",
+   "basis": "inferred",
+   "ev": {
+    "k": "none"
+   }
+  },
+  {
+   "a": "meaty",
+   "d": "cg",
+   "tr": false,
+   "side": "N",
+   "short": "block",
+   "title": "Blocked crouching: Iron Man -1",
+   "basis": "data",
+   "ev": {
+    "k": "blk",
+    "at": 1,
+    "from": 1,
+    "crouch": true,
+    "by": "att",
+    "why": "measured: ryu is free 2 frames first after the last contact (frame 1: ryu free on 22, iron_man on 24)"
+   }
+  },
+  {
+   "a": "shk",
+   "d": "cg",
+   "tr": false,
+   "side": "N",
+   "short": "block",
+   "title": "Blocked crouching: Iron Man -30, out of reach",
+   "basis": "inferred",
+   "ev": {
+    "k": "blk",
+    "at": 1,
+    "from": 1,
+    "crouch": true,
+    "by": "att",
+    "why": "Ryu is ahead, but Iron Man is about 217–255 units away: nothing of Ryu's reaches him before he is free, and a walk-up throw comes long after (measured with Magneto against Ryu)."
+   }
+  },
+  {
+   "a": "slp",
+   "d": "cg",
+   "tr": false,
+   "side": "N",
+   "short": "whiffs",
+   "title": "The s.LP misses the crouching guard",
+   "basis": "data",
+   "ev": {
+    "k": "none"
+   }
+  },
+  {
+   "a": "ioh",
+   "d": "cg",
+   "tr": false,
+   "side": "M",
+   "short": "hit",
+   "title": "The overhead hits a crouching guard",
+   "basis": "inferred",
+   "ev": {
+    "k": "hitR",
+    "at": 1,
+    "how": "cr",
+    "by": "att",
+    "why": "measured: ryu is free 4 frames first after the last contact (frame 1: ryu free on 23, iron_man on 27)"
+   }
+  },
+  {
+   "a": "tjf",
+   "d": "cg",
+   "tr": false,
+   "side": "M",
+   "short": "hit",
+   "title": "The overhead hits a crouching guard",
+   "basis": "data",
+   "ev": {
+    "k": "hitR",
+    "at": 1,
+    "how": "cr",
+    "by": "att"
+   }
+  },
+  {
+   "a": "thr4",
+   "d": "cg",
+   "tr": false,
+   "side": "M",
+   "short": "thrown",
+   "title": "Thrown on frame 4",
+   "basis": "rule",
+   "ev": {
+    "k": "thrR",
+    "at": 4
+   }
+  },
+  {
+   "a": "bait",
+   "d": "cg",
+   "tr": false,
+   "side": "N",
+   "short": "—",
+   "title": "Nothing happens",
+   "basis": "rule",
+   "ev": {
+    "k": "none"
+   }
+  },
+  {
+   "a": "psy",
+   "d": "cg",
+   "tr": false,
+   "side": "N",
+   "short": "block",
+   "title": "Blocks the assist",
+   "basis": "data",
+   "ev": {
+    "k": "blk",
+    "at": 2,
+    "from": 2,
+    "crouch": true,
+    "by": "psy",
+    "why": "Iron Man is ahead, but Ryu is crouch-guarding: his lows are blocked and no overhead of his is fast enough (measured with Magneto against Ryu)."
+   }
+  },
+  {
+   "a": "dashpsy",
+   "d": "cg",
+   "tr": false,
+   "side": "M",
+   "short": "hit",
+   "title": "The cross-up turns the guard around: the blade hits",
+   "basis": "inferred",
+   "ev": {
+    "k": "hitR",
+    "at": 2,
+    "how": "cr",
+    "by": "psy"
+   }
+  },
+  {
+   "a": "flyhi",
+   "d": "cg",
+   "tr": false,
+   "side": "M",
+   "short": "hit",
+   "title": "The overhead hits a crouching guard",
+   "basis": "inferred",
+   "ev": {
+    "k": "hitR",
+    "at": 1,
+    "how": "cr",
+    "by": "att"
+   }
+  },
+  {
+   "a": "flylo",
+   "d": "cg",
+   "tr": false,
+   "side": "N",
+   "short": "block",
+   "title": "Blocked crouching: Iron Man -1",
+   "basis": "inferred",
+   "ev": {
+    "k": "blk",
+    "at": 1,
+    "from": 1,
+    "crouch": true,
+    "by": "att",
+    "why": "measured: ryu is free 2 frames first after the last contact (frame 1: ryu free on 22, iron_man on 24)"
+   }
+  },
+  {
+   "a": "air0",
+   "d": "cg",
+   "tr": false,
+   "side": "N",
+   "short": "block",
+   "title": "Blocked crouching; Iron Man lands with the turn",
+   "basis": "inferred",
+   "ev": {
+    "k": "blk",
+    "at": 1,
+    "from": 1,
+    "crouch": true,
+    "by": "att"
+   }
+  },
+  {
+   "a": "proj",
+   "d": "cg",
+   "tr": false,
+   "side": "N",
+   "short": "block",
+   "title": "Blocked crouching",
+   "basis": "inferred",
+   "ev": {
+    "k": "blk",
+    "at": 1,
+    "from": 1,
+    "crouch": true,
+    "by": "att"
+   }
+  },
+  {
+   "a": "late",
+   "d": "cg",
+   "tr": false,
+   "side": "N",
+   "short": "block",
+   "title": "Blocked crouching: Iron Man -1",
+   "basis": "data",
+   "ev": {
+    "k": "blk",
+    "at": 8,
+    "from": 5,
+    "crouch": true,
+    "by": "att",
+    "why": "measured: ryu is free 2 frames first after the last contact (frame 8: ryu free on 29, iron_man on 31)"
+   }
+  },
+  {
+   "a": "tje",
+   "d": "cg",
+   "tr": false,
+   "side": "N",
+   "short": "block",
+   "title": "Blocked crouching: Iron Man -1",
+   "basis": "inferred",
+   "ev": {
+    "k": "blk",
+    "at": 7,
+    "from": 4,
+    "crouch": true,
+    "by": "att"
+   }
+  },
+  {
+   "a": "thr1",
+   "d": "cg",
+   "tr": false,
+   "side": "N",
+   "short": "?",
+   "title": "s.HP not found",
+   "basis": "inferred",
+   "ev": {
+    "k": "none"
+   }
+  },
+  {
+   "a": "meaty",
+   "d": "xg",
+   "tr": false,
+   "side": "M",
+   "short": "hit",
+   "title": "Holding toward Iron Man is no guard",
+   "basis": "data",
+   "ev": {
+    "k": "hitR",
+    "at": 1,
+    "how": "lo",
+    "by": "att",
+    "why": "measured: ryu is free 1 frames first after the last contact (frame 1: ryu free on 23, iron_man on 24)"
+   }
+  },
+  {
+   "a": "shk",
+   "d": "xg",
+   "tr": false,
+   "side": "M",
+   "short": "hit",
+   "title": "Holding toward Iron Man is no guard",
+   "basis": "data",
+   "ev": {
+    "k": "hitR",
+    "at": 1,
+    "how": "hi",
+    "by": "att",
+    "why": "measured: ryu is free 2 frames first after the last contact (frame 1: ryu free on 52, iron_man on 54)"
+   }
+  },
+  {
+   "a": "slp",
+   "d": "xg",
+   "tr": false,
+   "side": "M",
+   "short": "hit",
+   "title": "Holding toward Iron Man is no guard",
+   "basis": "data",
+   "ev": {
+    "k": "hitR",
+    "at": 1,
+    "how": "hi",
+    "by": "att"
+   }
+  },
+  {
+   "a": "ioh",
+   "d": "xg",
+   "tr": false,
+   "side": "M",
+   "short": "hit",
+   "title": "Holding toward Iron Man is no guard",
+   "basis": "inferred",
+   "ev": {
+    "k": "hitR",
+    "at": 1,
+    "how": "hi",
+    "by": "att",
+    "why": "measured: ryu is free 4 frames first after the last contact (frame 1: ryu free on 23, iron_man on 27)"
+   }
+  },
+  {
+   "a": "tjf",
+   "d": "xg",
+   "tr": false,
+   "side": "M",
+   "short": "hit",
+   "title": "Holding toward Iron Man is no guard",
+   "basis": "data",
+   "ev": {
+    "k": "hitR",
+    "at": 1,
+    "how": "hi",
+    "by": "att"
+   }
+  },
+  {
+   "a": "thr4",
+   "d": "xg",
+   "tr": false,
+   "side": "M",
+   "short": "thrown",
+   "title": "Thrown on frame 4",
+   "basis": "rule",
+   "ev": {
+    "k": "thrR",
+    "at": 4
+   }
+  },
+  {
+   "a": "bait",
+   "d": "xg",
+   "tr": false,
+   "side": "N",
+   "short": "—",
+   "title": "Nothing happens",
+   "basis": "rule",
+   "ev": {
+    "k": "none"
+   }
+  },
+  {
+   "a": "psy",
+   "d": "xg",
+   "tr": false,
+   "side": "M",
+   "short": "hit",
+   "title": "Holding toward the assist is no guard",
+   "basis": "rule",
+   "ev": {
+    "k": "hitR",
+    "at": 2,
+    "how": "hi",
+    "by": "psy"
+   }
+  },
+  {
+   "a": "dashpsy",
+   "d": "xg",
+   "tr": false,
+   "side": "N",
+   "short": "block",
+   "title": "Holding toward the blade guards it",
+   "basis": "inferred",
+   "ev": {
+    "k": "blk",
+    "at": 2,
+    "from": 2,
+    "crouch": false,
+    "by": "psy",
+    "why": "Iron Man is ahead, but nothing he has reaches Ryu in time (measured with Magneto against Ryu)."
+   }
+  },
+  {
+   "a": "flyhi",
+   "d": "xg",
+   "tr": false,
+   "side": "M",
+   "short": "hit",
+   "title": "Holding toward Iron Man is no guard",
+   "basis": "inferred",
+   "ev": {
+    "k": "hitR",
+    "at": 1,
+    "how": "hi",
+    "by": "att"
+   }
+  },
+  {
+   "a": "flylo",
+   "d": "xg",
+   "tr": false,
+   "side": "M",
+   "short": "hit",
+   "title": "Holding toward Iron Man is no guard",
+   "basis": "inferred",
+   "ev": {
+    "k": "hitR",
+    "at": 1,
+    "how": "lo",
+    "by": "att",
+    "why": "measured: ryu is free 1 frames first after the last contact (frame 1: ryu free on 23, iron_man on 24)"
+   }
+  },
+  {
+   "a": "air0",
+   "d": "xg",
+   "tr": false,
+   "side": "M",
+   "short": "hit",
+   "title": "Holding toward Iron Man is no guard",
+   "basis": "inferred",
+   "ev": {
+    "k": "hitR",
+    "at": 1,
+    "how": "hi",
+    "by": "att"
+   }
+  },
+  {
+   "a": "proj",
+   "d": "xg",
+   "tr": false,
+   "side": "M",
+   "short": "hit",
+   "title": "Holding → is no guard",
+   "basis": "inferred",
+   "ev": {
+    "k": "hitR",
+    "at": 1,
+    "how": "hi",
+    "by": "att"
+   }
+  },
+  {
+   "a": "late",
+   "d": "xg",
+   "tr": false,
+   "side": "M",
+   "short": "hit",
+   "title": "Holding toward Iron Man is no guard",
+   "basis": "data",
+   "ev": {
+    "k": "hitR",
+    "at": 8,
+    "how": "lo",
+    "by": "att",
+    "why": "measured: ryu is free 1 frames first after the last contact (frame 8: ryu free on 30, iron_man on 31)"
+   }
+  },
+  {
+   "a": "tje",
+   "d": "xg",
+   "tr": false,
+   "side": "M",
+   "short": "hit",
+   "title": "Holding toward Iron Man is no guard",
+   "basis": "inferred",
+   "ev": {
+    "k": "hitR",
+    "at": 7,
+    "how": "lo",
+    "by": "att"
+   }
+  },
+  {
+   "a": "thr1",
+   "d": "xg",
+   "tr": false,
+   "side": "N",
+   "short": "?",
+   "title": "s.HP not found",
+   "basis": "inferred",
+   "ev": {
+    "k": "none"
+   }
+  },
+  {
+   "a": "meaty",
+   "d": "ub",
+   "tr": false,
+   "side": "M",
+   "short": "hit",
+   "title": "Guards standing: the low hits",
+   "basis": "data",
+   "ev": {
+    "k": "hitR",
+    "at": 1,
+    "how": "lo",
+    "by": "att"
+   }
+  },
+  {
+   "a": "shk",
+   "d": "ub",
+   "tr": false,
+   "side": "N",
+   "short": "block",
+   "title": "Guards standing: blocks the s.HK, Iron Man -30, out of reach",
+   "basis": "inferred",
+   "ev": {
+    "k": "blk",
+    "at": 1,
+    "from": -2,
+    "crouch": false,
+    "by": "att",
+    "why": "Ryu is ahead, but Iron Man is about 217–255 units away: nothing of Ryu's reaches him before he is free, and a walk-up throw comes long after (measured with Magneto against Ryu)."
+   }
+  },
+  {
+   "a": "slp",
+   "d": "ub",
+   "tr": false,
+   "side": "N",
+   "short": "block",
+   "title": "Guards standing: blocks the s.LP, Iron Man +2",
+   "basis": "data",
+   "ev": {
+    "k": "blk",
+    "at": 1,
+    "from": -2,
+    "crouch": false,
+    "by": "att",
+    "why": "measured: iron_man is free 1 frames first after the last contact (frame 1: ryu free on 22, iron_man on 21)"
+   }
+  },
+  {
+   "a": "ioh",
+   "d": "ub",
+   "tr": false,
+   "side": "N",
+   "short": "block",
+   "title": "Guards standing: blocks the air attack",
+   "basis": "inferred",
+   "ev": {
+    "k": "blk",
+    "at": 1,
+    "from": 1,
+    "crouch": false,
+    "by": "att",
+    "why": "measured: ryu is free 5 frames first after the last contact (frame 1: ryu free on 22, iron_man on 27)"
+   }
+  },
+  {
+   "a": "tjf",
+   "d": "ub",
+   "tr": false,
+   "side": "N",
+   "short": "blocked",
+   "title": "Blocked high; Iron Man lands first and goes low",
+   "basis": "measured",
+   "ev": {
+    "k": "blk",
+    "at": 1,
+    "from": 1,
+    "crouch": false,
+    "by": "att",
+    "then": 17,
+    "why": "measured: iron_man is free first, but can't use it: tried cr.LK, cr.LK (walked in), s.LP, s.LP (walked in), cr.LP, cr.LP (walked in), s.HK, s.HK (walked in) from frame 11, due by frame None: cr.LK (walked in): missed"
+   }
+  },
+  {
+   "a": "thr4",
+   "d": "ub",
+   "tr": false,
+   "side": "N",
+   "short": "?",
+   "title": "s.HP not found",
+   "basis": "inferred",
+   "ev": {
+    "k": "none"
+   }
+  },
+  {
+   "a": "bait",
+   "d": "ub",
+   "tr": false,
+   "side": "N",
+   "short": "—",
+   "title": "Ryu jumps out; neutral",
+   "basis": "data",
+   "ev": {
+    "k": "esc"
+   }
+  },
+  {
+   "a": "psy",
+   "d": "ub",
+   "tr": false,
+   "side": "N",
+   "short": "blocked",
+   "title": "Blocks the assist; Iron Man dashes in low",
+   "basis": "measured",
+   "ev": {
+    "k": "blk",
+    "at": 2,
+    "from": 2,
+    "crouch": false,
+    "by": "psy",
+    "then": 30,
+    "why": "measured: iron_man is free 21 frames first (frame 3), but can't use it: tried cr.LK, cr.LK (walked in), s.LP, s.LP (walked in), cr.LP, cr.LP (walked in), s.HK, s.HK (walked in) from frame 3, due by frame None: cr.LK (walked in): missed"
+   }
+  },
+  {
+   "a": "dashpsy",
+   "d": "ub",
+   "tr": false,
+   "side": "M",
+   "short": "hit",
+   "title": "↖ points at the attacker now: the blade hits the jump",
+   "basis": "data",
+   "ev": {
+    "k": "hitR",
+    "at": 2,
+    "how": "hi",
+    "by": "psy"
+   }
+  },
+  {
+   "a": "flyhi",
+   "d": "ub",
+   "tr": false,
+   "side": "M",
+   "short": "blocked, then low",
+   "title": "Blocked high; Iron Man lands first and goes low",
+   "basis": "inferred",
+   "ev": {
+    "k": "blk",
+    "at": 1,
+    "from": 1,
+    "crouch": false,
+    "by": "att",
+    "then": 17
+   }
+  },
+  {
+   "a": "flylo",
+   "d": "ub",
+   "tr": false,
+   "side": "M",
+   "short": "hit",
+   "title": "Guards standing: the low hits",
+   "basis": "inferred",
+   "ev": {
+    "k": "hitR",
+    "at": 1,
+    "how": "lo",
+    "by": "att"
+   }
+  },
+  {
+   "a": "air0",
+   "d": "ub",
+   "tr": false,
+   "side": "M",
+   "short": "blocked, then low",
+   "title": "Blocked high; Iron Man lands first and goes low",
+   "basis": "inferred",
+   "ev": {
+    "k": "blk",
+    "at": 1,
+    "from": 1,
+    "crouch": false,
+    "by": "att",
+    "then": 17
+   }
+  },
+  {
+   "a": "proj",
+   "d": "ub",
+   "tr": false,
+   "side": "N",
+   "short": "block",
+   "title": "Guards standing",
+   "basis": "inferred",
+   "ev": {
+    "k": "blk",
+    "at": 1,
+    "from": 1,
+    "crouch": false,
+    "by": "att"
+   }
+  },
+  {
+   "a": "late",
+   "d": "ub",
+   "tr": false,
+   "side": "N",
+   "short": "escapes",
+   "title": "The cr.LK passes under the jump",
+   "basis": "data",
+   "ev": {
+    "k": "esc"
+   }
+  },
+  {
+   "a": "tje",
+   "d": "ub",
+   "tr": false,
+   "side": "N",
+   "short": "escapes",
+   "title": "The cr.LK passes under the jump",
+   "basis": "inferred",
+   "ev": {
+    "k": "esc"
+   }
+  },
+  {
+   "a": "thr1",
+   "d": "ub",
+   "tr": false,
+   "side": "N",
+   "short": "?",
+   "title": "s.HP not found",
+   "basis": "inferred",
+   "ev": {
+    "k": "none"
+   }
+  },
+  {
+   "a": "meaty",
+   "d": "nj",
+   "tr": false,
+   "side": "N",
+   "short": "escapes",
+   "title": "The cr.LK passes under the jump",
+   "basis": "data",
+   "ev": {
+    "k": "esc"
+   }
+  },
+  {
+   "a": "shk",
+   "d": "nj",
+   "tr": false,
+   "side": "M",
+   "short": "hit",
+   "title": "The s.HK catches the jump start",
+   "basis": "data",
+   "ev": {
+    "k": "hitR",
+    "at": 1,
+    "how": "hi",
+    "by": "att",
+    "why": "measured: ryu is free 2 frames first after the last contact (frame 1: ryu free on 52, iron_man on 54)"
+   }
+  },
+  {
+   "a": "slp",
+   "d": "nj",
+   "tr": false,
+   "side": "M",
+   "short": "hit",
+   "title": "The s.LP catches the jump start",
+   "basis": "data",
+   "ev": {
+    "k": "hitR",
+    "at": 1,
+    "how": "hi",
+    "by": "att"
+   }
+  },
+  {
+   "a": "ioh",
+   "d": "nj",
+   "tr": false,
+   "side": "M",
+   "short": "hit",
+   "title": "The air attack hits the jump start",
+   "basis": "inferred",
+   "ev": {
+    "k": "hitR",
+    "at": 1,
+    "how": "hi",
+    "by": "att",
+    "why": "measured: ryu is free 1 frames first after the last contact (frame 1: ryu free on 26, iron_man on 27)"
+   }
+  },
+  {
+   "a": "tjf",
+   "d": "nj",
+   "tr": false,
+   "side": "M",
+   "short": "hit",
+   "title": "The air attack hits the jump start",
+   "basis": "inferred",
+   "ev": {
+    "k": "hitR",
+    "at": 1,
+    "how": "hi",
+    "by": "att"
+   }
+  },
+  {
+   "a": "thr4",
+   "d": "nj",
+   "tr": false,
+   "side": "N",
+   "short": "?",
+   "title": "s.HP not found",
+   "basis": "inferred",
+   "ev": {
+    "k": "none"
+   }
+  },
+  {
+   "a": "bait",
+   "d": "nj",
+   "tr": false,
+   "side": "N",
+   "short": "—",
+   "title": "Ryu jumps out; neutral",
+   "basis": "data",
+   "ev": {
+    "k": "esc"
+   }
+  },
+  {
+   "a": "psy",
+   "d": "nj",
+   "tr": false,
+   "side": "M",
+   "short": "hit",
+   "title": "The blade hits the jump start",
+   "basis": "data",
+   "ev": {
+    "k": "hitR",
+    "at": 2,
+    "how": "hi",
+    "by": "psy"
+   }
+  },
+  {
+   "a": "dashpsy",
+   "d": "nj",
+   "tr": false,
+   "side": "M",
+   "short": "hit",
+   "title": "The blade hits the jump start",
+   "basis": "data",
+   "ev": {
+    "k": "hitR",
+    "at": 2,
+    "how": "hi",
+    "by": "psy"
+   }
+  },
+  {
+   "a": "flyhi",
+   "d": "nj",
+   "tr": false,
+   "side": "M",
+   "short": "hit",
+   "title": "The air attack hits the jump start",
+   "basis": "inferred",
+   "ev": {
+    "k": "hitR",
+    "at": 1,
+    "how": "hi",
+    "by": "att"
+   }
+  },
+  {
+   "a": "flylo",
+   "d": "nj",
+   "tr": false,
+   "side": "N",
+   "short": "escapes",
+   "title": "The cr.LK passes under the jump",
+   "basis": "inferred",
+   "ev": {
+    "k": "esc"
+   }
+  },
+  {
+   "a": "air0",
+   "d": "nj",
+   "tr": false,
+   "side": "M",
+   "short": "hit",
+   "title": "The air attack hits the jump start",
+   "basis": "inferred",
+   "ev": {
+    "k": "hitR",
+    "at": 1,
+    "how": "hi",
+    "by": "att"
+   }
+  },
+  {
+   "a": "proj",
+   "d": "nj",
+   "tr": false,
+   "side": "M",
+   "short": "hit",
+   "title": "It hits the jump start",
+   "basis": "inferred",
+   "ev": {
+    "k": "hitR",
+    "at": 1,
+    "how": "hi",
+    "by": "att"
+   }
+  },
+  {
+   "a": "late",
+   "d": "nj",
+   "tr": false,
+   "side": "N",
+   "short": "escapes",
+   "title": "The cr.LK passes under the jump",
+   "basis": "data",
+   "ev": {
+    "k": "esc"
+   }
+  },
+  {
+   "a": "tje",
+   "d": "nj",
+   "tr": false,
+   "side": "N",
+   "short": "escapes",
+   "title": "The cr.LK passes under the jump",
+   "basis": "inferred",
+   "ev": {
+    "k": "esc"
+   }
+  },
+  {
+   "a": "thr1",
+   "d": "nj",
+   "tr": false,
+   "side": "N",
+   "short": "?",
+   "title": "s.HP not found",
+   "basis": "inferred",
+   "ev": {
+    "k": "none"
+   }
+  },
+  {
+   "a": "meaty",
+   "d": "fj",
+   "tr": false,
+   "side": "N",
+   "short": "escapes",
+   "title": "The cr.LK passes under the jump",
+   "basis": "data",
+   "ev": {
+    "k": "esc"
+   }
+  },
+  {
+   "a": "shk",
+   "d": "fj",
+   "tr": false,
+   "side": "M",
+   "short": "hit",
+   "title": "The s.HK catches the jump start",
+   "basis": "data",
+   "ev": {
+    "k": "hitR",
+    "at": 1,
+    "how": "hi",
+    "by": "att",
+    "why": "measured: ryu is free 2 frames first after the last contact (frame 1: ryu free on 52, iron_man on 54)"
+   }
+  },
+  {
+   "a": "slp",
+   "d": "fj",
+   "tr": false,
+   "side": "M",
+   "short": "hit",
+   "title": "The s.LP catches the jump start",
+   "basis": "data",
+   "ev": {
+    "k": "hitR",
+    "at": 1,
+    "how": "hi",
+    "by": "att"
+   }
+  },
+  {
+   "a": "ioh",
+   "d": "fj",
+   "tr": false,
+   "side": "M",
+   "short": "hit",
+   "title": "The air attack hits the jump start",
+   "basis": "inferred",
+   "ev": {
+    "k": "hitR",
+    "at": 1,
+    "how": "hi",
+    "by": "att",
+    "why": "measured: ryu is free 1 frames first after the last contact (frame 1: ryu free on 26, iron_man on 27)"
+   }
+  },
+  {
+   "a": "tjf",
+   "d": "fj",
+   "tr": false,
+   "side": "M",
+   "short": "hit",
+   "title": "The air attack hits the jump start",
+   "basis": "inferred",
+   "ev": {
+    "k": "hitR",
+    "at": 1,
+    "how": "hi",
+    "by": "att"
+   }
+  },
+  {
+   "a": "thr4",
+   "d": "fj",
+   "tr": false,
+   "side": "N",
+   "short": "?",
+   "title": "s.HP not found",
+   "basis": "inferred",
+   "ev": {
+    "k": "none"
+   }
+  },
+  {
+   "a": "bait",
+   "d": "fj",
+   "tr": false,
+   "side": "N",
+   "short": "—",
+   "title": "Ryu jumps in on Iron Man",
+   "basis": "data",
+   "ev": {
+    "k": "esc"
+   }
+  },
+  {
+   "a": "psy",
+   "d": "fj",
+   "tr": false,
+   "side": "M",
+   "short": "hit",
+   "title": "The blade hits the jump start",
+   "basis": "data",
+   "ev": {
+    "k": "hitR",
+    "at": 2,
+    "how": "hi",
+    "by": "psy"
+   }
+  },
+  {
+   "a": "dashpsy",
+   "d": "fj",
+   "tr": false,
+   "side": "N",
+   "short": "block",
+   "title": "↗ is up-back now: guards the blade standing",
+   "basis": "inferred",
+   "ev": {
+    "k": "blk",
+    "at": 2,
+    "from": 2,
+    "crouch": false,
+    "by": "psy",
+    "why": "Iron Man is ahead, but nothing he has reaches Ryu in time (measured with Magneto against Ryu)."
+   }
+  },
+  {
+   "a": "flyhi",
+   "d": "fj",
+   "tr": false,
+   "side": "M",
+   "short": "hit",
+   "title": "The air attack hits the jump start",
+   "basis": "inferred",
+   "ev": {
+    "k": "hitR",
+    "at": 1,
+    "how": "hi",
+    "by": "att"
+   }
+  },
+  {
+   "a": "flylo",
+   "d": "fj",
+   "tr": false,
+   "side": "N",
+   "short": "escapes",
+   "title": "The cr.LK passes under the jump",
+   "basis": "inferred",
+   "ev": {
+    "k": "esc"
+   }
+  },
+  {
+   "a": "air0",
+   "d": "fj",
+   "tr": false,
+   "side": "M",
+   "short": "hit",
+   "title": "The air attack hits the jump start",
+   "basis": "inferred",
+   "ev": {
+    "k": "hitR",
+    "at": 1,
+    "how": "hi",
+    "by": "att"
+   }
+  },
+  {
+   "a": "proj",
+   "d": "fj",
+   "tr": false,
+   "side": "M",
+   "short": "hit",
+   "title": "It hits the jump start",
+   "basis": "inferred",
+   "ev": {
+    "k": "hitR",
+    "at": 1,
+    "how": "hi",
+    "by": "att"
+   }
+  },
+  {
+   "a": "late",
+   "d": "fj",
+   "tr": false,
+   "side": "N",
+   "short": "escapes",
+   "title": "The cr.LK passes under the jump",
+   "basis": "data",
+   "ev": {
+    "k": "esc"
+   }
+  },
+  {
+   "a": "tje",
+   "d": "fj",
+   "tr": false,
+   "side": "N",
+   "short": "escapes",
+   "title": "The cr.LK passes under the jump",
+   "basis": "inferred",
+   "ev": {
+    "k": "esc"
+   }
+  },
+  {
+   "a": "thr1",
+   "d": "fj",
+   "tr": false,
+   "side": "N",
+   "short": "?",
+   "title": "s.HP not found",
+   "basis": "inferred",
+   "ev": {
+    "k": "none"
+   }
+  },
+  {
+   "a": "meaty",
+   "d": "tech",
+   "tr": false,
+   "side": "M",
+   "short": "hit",
+   "title": "Holding → is no guard",
+   "basis": "rule",
+   "ev": {
+    "k": "hitR",
+    "at": 1,
+    "how": "lo",
+    "by": "att",
+    "why": "measured: ryu is free 1 frames first after the last contact (frame 1: ryu free on 23, iron_man on 24)"
+   }
+  },
+  {
+   "a": "shk",
+   "d": "tech",
+   "tr": false,
+   "side": "M",
+   "short": "hit",
+   "title": "Holding → is no guard",
+   "basis": "rule",
+   "ev": {
+    "k": "hitR",
+    "at": 1,
+    "how": "hi",
+    "by": "att",
+    "why": "measured: ryu is free 2 frames first after the last contact (frame 1: ryu free on 52, iron_man on 54)"
+   }
+  },
+  {
+   "a": "slp",
+   "d": "tech",
+   "tr": false,
+   "side": "M",
+   "short": "hit",
+   "title": "Holding → is no guard",
+   "basis": "rule",
+   "ev": {
+    "k": "hitR",
+    "at": 1,
+    "how": "hi",
+    "by": "att"
+   }
+  },
+  {
+   "a": "ioh",
+   "d": "tech",
+   "tr": false,
+   "side": "M",
+   "short": "hit",
+   "title": "Holding → is no guard",
+   "basis": "inferred",
+   "ev": {
+    "k": "hitR",
+    "at": 1,
+    "how": "hi",
+    "by": "att",
+    "why": "measured: ryu is free 4 frames first after the last contact (frame 1: ryu free on 23, iron_man on 27)"
+   }
+  },
+  {
+   "a": "tjf",
+   "d": "tech",
+   "tr": false,
+   "side": "M",
+   "short": "hit",
+   "title": "Holding → is no guard",
+   "basis": "rule",
+   "ev": {
+    "k": "hitR",
+    "at": 1,
+    "how": "hi",
+    "by": "att"
+   }
+  },
+  {
+   "a": "thr4",
+   "d": "tech",
+   "tr": false,
+   "side": "N",
+   "short": "tech",
+   "title": "Throw broken: both knocked apart",
+   "basis": "rule",
+   "ev": {
+    "k": "tech",
+    "at": 27,
+    "grab": 4,
+    "why": "measured: iron_man is free 9 frames first after the last contact (frame 4: ryu free on 36, iron_man on 27)"
+   }
+  },
+  {
+   "a": "bait",
+   "d": "tech",
+   "tr": false,
+   "side": "N",
+   "short": "block",
+   "title": "→+s.HP blocked: Ryu -13, out of reach",
+   "basis": "inferred",
+   "ev": {
+    "k": "none"
+   }
+  },
+  {
+   "a": "psy",
+   "d": "tech",
+   "tr": false,
+   "side": "M",
+   "short": "hit",
+   "title": "Holding → is no guard",
+   "basis": "rule",
+   "ev": {
+    "k": "hitR",
+    "at": 2,
+    "how": "hi",
+    "by": "psy"
+   }
+  },
+  {
+   "a": "dashpsy",
+   "d": "tech",
+   "tr": false,
+   "side": "N",
+   "short": "block",
+   "title": "→ happens to guard the cross-up",
+   "basis": "inferred",
+   "ev": {
+    "k": "blk",
+    "at": 2,
+    "from": 2,
+    "crouch": false,
+    "by": "psy",
+    "why": "Iron Man is ahead, but nothing he has reaches Ryu in time (measured with Magneto against Ryu)."
+   }
+  },
+  {
+   "a": "flyhi",
+   "d": "tech",
+   "tr": false,
+   "side": "M",
+   "short": "hit",
+   "title": "Holding → is no guard",
+   "basis": "inferred",
+   "ev": {
+    "k": "hitR",
+    "at": 1,
+    "how": "hi",
+    "by": "att"
+   }
+  },
+  {
+   "a": "flylo",
+   "d": "tech",
+   "tr": false,
+   "side": "M",
+   "short": "hit",
+   "title": "Holding → is no guard",
+   "basis": "inferred",
+   "ev": {
+    "k": "hitR",
+    "at": 1,
+    "how": "lo",
+    "by": "att",
+    "why": "measured: ryu is free 1 frames first after the last contact (frame 1: ryu free on 23, iron_man on 24)"
+   }
+  },
+  {
+   "a": "air0",
+   "d": "tech",
+   "tr": false,
+   "side": "M",
+   "short": "hit",
+   "title": "Holding → is no guard",
+   "basis": "inferred",
+   "ev": {
+    "k": "hitR",
+    "at": 1,
+    "how": "hi",
+    "by": "att"
+   }
+  },
+  {
+   "a": "proj",
+   "d": "tech",
+   "tr": false,
+   "side": "M",
+   "short": "hit",
+   "title": "Holding → is no guard",
+   "basis": "inferred",
+   "ev": {
+    "k": "hitR",
+    "at": 1,
+    "how": "hi",
+    "by": "att"
+   }
+  },
+  {
+   "a": "late",
+   "d": "tech",
+   "tr": false,
+   "side": "R",
+   "short": "throws",
+   "title": "Iron Man stands inside Ryu's throw reach: thrown on frame 5",
+   "basis": "data",
+   "ev": {
+    "k": "thrM",
+    "at": 5
+   }
+  },
+  {
+   "a": "tje",
+   "d": "tech",
+   "tr": false,
+   "side": "R",
+   "short": "throws",
+   "title": "Ryu throws Iron Man as he lands",
+   "basis": "inferred",
+   "ev": {
+    "k": "thrM",
+    "at": 5
+   }
+  },
+  {
+   "a": "thr1",
+   "d": "tech",
+   "tr": false,
+   "side": "N",
+   "short": "?",
+   "title": "s.HP not found",
+   "basis": "inferred",
+   "ev": {
+    "k": "none"
+   }
+  },
+  {
+   "a": "meaty",
+   "d": "pb",
+   "tr": false,
+   "side": "N",
+   "short": "push",
+   "title": "Blocks, then push-blocks Iron Man away",
+   "basis": "data",
+   "ev": {
+    "k": "blk",
+    "at": 1,
+    "from": 1,
+    "crouch": true,
+    "by": "att",
+    "pb": true,
+    "why": "Iron Man is ahead, but nothing he has reaches Ryu in time (measured with Magneto against Ryu)."
+   }
+  },
+  {
+   "a": "shk",
+   "d": "pb",
+   "tr": false,
+   "side": "N",
+   "short": "push",
+   "title": "Blocks, then push-blocks Iron Man away",
+   "basis": "data",
+   "ev": {
+    "k": "blk",
+    "at": 1,
+    "from": 1,
+    "crouch": true,
+    "by": "att",
+    "pb": true,
+    "why": "Ryu is ahead, but Iron Man is about 217–255 units away: nothing of Ryu's reaches him before he is free, and a walk-up throw comes long after (measured with Magneto against Ryu)."
+   }
+  },
+  {
+   "a": "slp",
+   "d": "pb",
+   "tr": false,
+   "side": "R",
+   "short": "cr.HP",
+   "title": "The s.LP passes over; the cr.HP hits",
+   "basis": "data",
+   "ev": {
+    "k": "hitM",
+    "at": 12,
+    "by": "chp"
+   }
+  },
+  {
+   "a": "ioh",
+   "d": "pb",
+   "tr": false,
+   "side": "M",
+   "short": "hit",
+   "title": "The overhead hits the crouch",
+   "basis": "inferred",
+   "ev": {
+    "k": "hitR",
+    "at": 1,
+    "how": "cr",
+    "by": "att",
+    "why": "measured: ryu is free 4 frames first after the last contact (frame 1: ryu free on 23, iron_man on 27)"
+   }
+  },
+  {
+   "a": "tjf",
+   "d": "pb",
+   "tr": false,
+   "side": "M",
+   "short": "hit",
+   "title": "The overhead hits the crouch",
+   "basis": "data",
+   "ev": {
+    "k": "hitR",
+    "at": 1,
+    "how": "cr",
+    "by": "att"
+   }
+  },
+  {
+   "a": "thr4",
+   "d": "pb",
+   "tr": false,
+   "side": "N",
+   "short": "tech",
+   "title": "Thrown, but the mash breaks it",
+   "basis": "data",
+   "ev": {
+    "k": "tech",
+    "at": 27,
+    "grab": 4,
+    "why": "measured: iron_man is free 9 frames first after the last contact (frame 4: ryu free on 36, iron_man on 27)"
+   }
+  },
+  {
+   "a": "bait",
+   "d": "pb",
+   "tr": false,
+   "side": "N",
+   "short": "block",
+   "title": "Iron Man blocks the cr.HP, pushed out of reach",
+   "basis": "inferred",
+   "ev": {
+    "k": "none",
+    "why": "Iron Man is ahead, but the push leaves him about 285 units away: nothing of his reaches (measured with Magneto against Ryu)."
+   }
+  },
+  {
+   "a": "psy",
+   "d": "pb",
+   "tr": false,
+   "side": "N",
+   "short": "push",
+   "title": "Blocks; the push block moves Psylocke",
+   "basis": "data",
+   "ev": {
+    "k": "blk",
+    "at": 2,
+    "from": 2,
+    "crouch": true,
+    "by": "psy",
+    "pb": true,
+    "why": "Iron Man is ahead, but Ryu is crouch-guarding: his lows are blocked and no overhead of his is fast enough (measured with Magneto against Ryu)."
+   }
+  },
+  {
+   "a": "dashpsy",
+   "d": "pb",
+   "tr": false,
+   "side": "M",
+   "short": "hit",
+   "title": "The cross-up: ↙ points at the attacker",
+   "basis": "inferred",
+   "ev": {
+    "k": "hitR",
+    "at": 2,
+    "how": "cr",
+    "by": "psy"
+   }
+  },
+  {
+   "a": "flyhi",
+   "d": "pb",
+   "tr": false,
+   "side": "M",
+   "short": "hit",
+   "title": "The overhead hits the crouch",
+   "basis": "inferred",
+   "ev": {
+    "k": "hitR",
+    "at": 1,
+    "how": "cr",
+    "by": "att"
+   }
+  },
+  {
+   "a": "flylo",
+   "d": "pb",
+   "tr": false,
+   "side": "N",
+   "short": "push",
+   "title": "Blocks, then push-blocks Iron Man away",
+   "basis": "inferred",
+   "ev": {
+    "k": "blk",
+    "at": 1,
+    "from": 1,
+    "crouch": true,
+    "by": "att",
+    "pb": true,
+    "why": "Iron Man is ahead, but nothing he has reaches Ryu in time (measured with Magneto against Ryu)."
+   }
+  },
+  {
+   "a": "air0",
+   "d": "pb",
+   "tr": false,
+   "side": "N",
+   "short": "push",
+   "title": "Blocks low, then push-blocks",
+   "basis": "inferred",
+   "ev": {
+    "k": "blk",
+    "at": 1,
+    "from": 1,
+    "crouch": true,
+    "by": "att",
+    "pb": true
+   }
+  },
+  {
+   "a": "proj",
+   "d": "pb",
+   "tr": false,
+   "side": "N",
+   "short": "push",
+   "title": "Blocks and push-blocks; nothing to push",
+   "basis": "inferred",
+   "ev": {
+    "k": "blk",
+    "at": 1,
+    "from": 1,
+    "crouch": true,
+    "by": "att",
+    "pb": true
+   }
+  },
+  {
+   "a": "late",
+   "d": "pb",
+   "tr": false,
+   "side": "M",
+   "short": "hit",
+   "title": "The cr.LK hits the cr.HP's start-up",
+   "basis": "data",
+   "ev": {
+    "k": "hitR",
+    "at": 8,
+    "how": "cr",
+    "by": "att",
+    "why": "measured: ryu is free 1 frames first after the last contact (frame 8: ryu free on 30, iron_man on 31)"
+   }
+  },
+  {
+   "a": "tje",
+   "d": "pb",
+   "tr": false,
+   "side": "M",
+   "short": "hit",
+   "title": "The cr.LK hits the cr.HP's start-up",
+   "basis": "inferred",
+   "ev": {
+    "k": "hitR",
+    "at": 7,
+    "how": "cr",
+    "by": "att"
+   }
+  },
+  {
+   "a": "thr1",
+   "d": "pb",
+   "tr": false,
+   "side": "N",
+   "short": "?",
+   "title": "s.HP not found",
+   "basis": "inferred",
+   "ev": {
+    "k": "none"
+   }
+  },
+  {
+   "a": "meaty",
+   "d": "srk",
+   "tr": false,
+   "side": "M",
+   "short": "hit",
+   "title": "No reversal: the low hits",
+   "basis": "data",
+   "ev": {
+    "k": "hitR",
+    "at": 1,
+    "how": "cr",
+    "by": "att",
+    "why": "measured: ryu is free 1 frames first after the last contact (frame 1: ryu free on 23, iron_man on 24)"
+   }
+  },
+  {
+   "a": "shk",
+   "d": "srk",
+   "tr": false,
+   "side": "M",
+   "short": "hit",
+   "title": "No reversal: the s.HK hits",
+   "basis": "data",
+   "ev": {
+    "k": "hitR",
+    "at": 1,
+    "how": "cr",
+    "by": "att",
+    "why": "measured: ryu is free 2 frames first after the last contact (frame 1: ryu free on 52, iron_man on 54)"
+   }
+  },
+  {
+   "a": "slp",
+   "d": "srk",
+   "tr": false,
+   "side": "N",
+   "short": "whiffs",
+   "title": "No reversal, but the s.LP passes over",
+   "basis": "data",
+   "ev": {
+    "k": "none"
+   }
+  },
+  {
+   "a": "ioh",
+   "d": "srk",
+   "tr": false,
+   "side": "M",
+   "short": "hit",
+   "title": "No reversal: the jump-in hits",
+   "basis": "inferred",
+   "ev": {
+    "k": "hitR",
+    "at": 1,
+    "how": "cr",
+    "by": "att",
+    "why": "measured: ryu is free 4 frames first after the last contact (frame 1: ryu free on 23, iron_man on 27)"
+   }
+  },
+  {
+   "a": "tjf",
+   "d": "srk",
+   "tr": false,
+   "side": "M",
+   "short": "hit",
+   "title": "No reversal: the jump-in hits",
+   "basis": "rule",
+   "ev": {
+    "k": "hitR",
+    "at": 1,
+    "how": "cr",
+    "by": "att"
+   }
+  },
+  {
+   "a": "thr4",
+   "d": "srk",
+   "tr": false,
+   "side": "M",
+   "short": "thrown",
+   "title": "No reversal: thrown on frame 4",
+   "basis": "rule",
+   "ev": {
+    "k": "thrR",
+    "at": 4
+   }
+  },
+  {
+   "a": "bait",
+   "d": "srk",
+   "tr": false,
+   "side": "N",
+   "short": "—",
+   "title": "Nothing happens",
+   "basis": "rule",
+   "ev": {
+    "k": "none"
+   }
+  },
+  {
+   "a": "psy",
+   "d": "srk",
+   "tr": false,
+   "side": "M",
+   "short": "hit",
+   "title": "No reversal: the blade hits",
+   "basis": "data",
+   "ev": {
+    "k": "hitR",
+    "at": 2,
+    "how": "cr",
+    "by": "psy"
+   }
+  },
+  {
+   "a": "dashpsy",
+   "d": "srk",
+   "tr": false,
+   "side": "N",
+   "short": "block",
+   "title": "No reversal; ↘ is now a crouching guard",
+   "basis": "inferred",
+   "ev": {
+    "k": "blk",
+    "at": 2,
+    "from": 2,
+    "crouch": true,
+    "by": "psy",
+    "why": "Iron Man is ahead, but nothing he has reaches Ryu in time (measured with Magneto against Ryu)."
+   }
+  },
+  {
+   "a": "flyhi",
+   "d": "srk",
+   "tr": false,
+   "side": "M",
+   "short": "hit",
+   "title": "No reversal: the jump-in hits",
+   "basis": "inferred",
+   "ev": {
+    "k": "hitR",
+    "at": 1,
+    "how": "cr",
+    "by": "att"
+   }
+  },
+  {
+   "a": "flylo",
+   "d": "srk",
+   "tr": false,
+   "side": "M",
+   "short": "hit",
+   "title": "No reversal: the low hits",
+   "basis": "inferred",
+   "ev": {
+    "k": "hitR",
+    "at": 1,
+    "how": "cr",
+    "by": "att",
+    "why": "measured: ryu is free 1 frames first after the last contact (frame 1: ryu free on 23, iron_man on 24)"
+   }
+  },
+  {
+   "a": "air0",
+   "d": "srk",
+   "tr": false,
+   "side": "M",
+   "short": "hit",
+   "title": "No reversal: the jump-in hits",
+   "basis": "inferred",
+   "ev": {
+    "k": "hitR",
+    "at": 1,
+    "how": "cr",
+    "by": "att"
+   }
+  },
+  {
+   "a": "proj",
+   "d": "srk",
+   "tr": false,
+   "side": "M",
+   "short": "hit",
+   "title": "No reversal: it hits",
+   "basis": "inferred",
+   "ev": {
+    "k": "hitR",
+    "at": 1,
+    "how": "cr",
+    "by": "att"
+   }
+  },
+  {
+   "a": "late",
+   "d": "srk",
+   "tr": false,
+   "side": "M",
+   "short": "hit",
+   "title": "No reversal: the low hits",
+   "basis": "data",
+   "ev": {
+    "k": "hitR",
+    "at": 8,
+    "how": "cr",
+    "by": "att",
+    "why": "measured: ryu is free 1 frames first after the last contact (frame 8: ryu free on 30, iron_man on 31)"
+   }
+  },
+  {
+   "a": "tje",
+   "d": "srk",
+   "tr": false,
+   "side": "M",
+   "short": "hit",
+   "title": "No reversal: the low hits",
+   "basis": "inferred",
+   "ev": {
+    "k": "hitR",
+    "at": 7,
+    "how": "cr",
+    "by": "att"
+   }
+  },
+  {
+   "a": "thr1",
+   "d": "srk",
+   "tr": false,
+   "side": "N",
+   "short": "?",
+   "title": "s.HP not found",
+   "basis": "inferred",
+   "ev": {
+    "k": "none"
+   }
+  },
+  {
+   "a": "meaty",
+   "d": "mash",
+   "tr": false,
+   "side": "M",
+   "short": "hit",
+   "title": "The attack is active first",
+   "basis": "data",
+   "ev": {
+    "k": "hitR",
+    "at": 1,
+    "how": "cr",
+    "by": "att",
+    "why": "measured: ryu is free 1 frames first after the last contact (frame 1: ryu free on 23, iron_man on 24)"
+   }
+  },
+  {
+   "a": "shk",
+   "d": "mash",
+   "tr": false,
+   "side": "M",
+   "short": "hit",
+   "title": "The attack is active first",
+   "basis": "data",
+   "ev": {
+    "k": "hitR",
+    "at": 1,
+    "how": "cr",
+    "by": "att",
+    "why": "measured: ryu is free 2 frames first after the last contact (frame 1: ryu free on 52, iron_man on 54)"
+   }
+  },
+  {
+   "a": "slp",
+   "d": "mash",
+   "tr": false,
+   "side": "R",
+   "short": "jab",
+   "title": "Under the s.LP, the jab hits",
+   "basis": "data",
+   "ev": {
+    "k": "hitM",
+    "at": 5,
+    "by": "jab"
+   }
+  },
+  {
+   "a": "ioh",
+   "d": "mash",
+   "tr": false,
+   "side": "M",
+   "short": "hit",
+   "title": "The jump-in is active first",
+   "basis": "inferred",
+   "ev": {
+    "k": "hitR",
+    "at": 1,
+    "how": "cr",
+    "by": "att",
+    "why": "measured: ryu is free 4 frames first after the last contact (frame 1: ryu free on 23, iron_man on 27)"
+   }
+  },
+  {
+   "a": "tjf",
+   "d": "mash",
+   "tr": false,
+   "side": "M",
+   "short": "hit",
+   "title": "The jump-in is active first",
+   "basis": "data",
+   "ev": {
+    "k": "hitR",
+    "at": 1,
+    "how": "cr",
+    "by": "att"
+   }
+  },
+  {
+   "a": "thr4",
+   "d": "mash",
+   "tr": false,
+   "side": "M",
+   "short": "thrown",
+   "title": "Thrown as the jab comes out",
+   "basis": "data",
+   "ev": {
+    "k": "thrR",
+    "at": 4
+   }
+  },
+  {
+   "a": "bait",
+   "d": "mash",
+   "tr": false,
+   "side": "M",
+   "short": "punished",
+   "title": "The jabs are blocked; Iron Man punishes the crouching jabber",
+   "basis": "inferred",
+   "ev": {
+    "k": "punish",
+    "at": 30,
+    "blocked": 5,
+    "why": "measured: iron_man is free first and punishes: cr.LK hits on frame 30 for 11"
+   }
+  },
+  {
+   "a": "psy",
+   "d": "mash",
+   "tr": false,
+   "side": "M",
+   "short": "hit",
+   "title": "The blade is active first",
+   "basis": "data",
+   "ev": {
+    "k": "hitR",
+    "at": 2,
+    "how": "cr",
+    "by": "psy"
+   }
+  },
+  {
+   "a": "dashpsy",
+   "d": "mash",
+   "tr": false,
+   "side": "M",
+   "short": "hit",
+   "title": "The blade is active first",
+   "basis": "data",
+   "ev": {
+    "k": "hitR",
+    "at": 2,
+    "how": "cr",
+    "by": "psy"
+   }
+  },
+  {
+   "a": "flyhi",
+   "d": "mash",
+   "tr": false,
+   "side": "M",
+   "short": "hit",
+   "title": "The jump-in is active first",
+   "basis": "inferred",
+   "ev": {
+    "k": "hitR",
+    "at": 1,
+    "how": "cr",
+    "by": "att"
+   }
+  },
+  {
+   "a": "flylo",
+   "d": "mash",
+   "tr": false,
+   "side": "M",
+   "short": "hit",
+   "title": "The attack is active first",
+   "basis": "inferred",
+   "ev": {
+    "k": "hitR",
+    "at": 1,
+    "how": "cr",
+    "by": "att",
+    "why": "measured: ryu is free 1 frames first after the last contact (frame 1: ryu free on 23, iron_man on 24)"
+   }
+  },
+  {
+   "a": "air0",
+   "d": "mash",
+   "tr": false,
+   "side": "M",
+   "short": "hit",
+   "title": "The jump-in is active first",
+   "basis": "inferred",
+   "ev": {
+    "k": "hitR",
+    "at": 1,
+    "how": "cr",
+    "by": "att"
+   }
+  },
+  {
+   "a": "proj",
+   "d": "mash",
+   "tr": false,
+   "side": "M",
+   "short": "hit",
+   "title": "The projectile is active first",
+   "basis": "inferred",
+   "ev": {
+    "k": "hitR",
+    "at": 1,
+    "how": "cr",
+    "by": "att"
+   }
+  },
+  {
+   "a": "late",
+   "d": "mash",
+   "tr": false,
+   "side": "R",
+   "short": "jab",
+   "title": "The jab hits first",
+   "basis": "data",
+   "ev": {
+    "k": "hitM",
+    "at": 5,
+    "by": "jab"
+   }
+  },
+  {
+   "a": "tje",
+   "d": "mash",
+   "tr": false,
+   "side": "R",
+   "short": "jab",
+   "title": "The jab hits Iron Man as he lands",
+   "basis": "inferred",
+   "ev": {
+    "k": "hitM",
+    "at": 5,
+    "by": "jab"
+   }
+  },
+  {
+   "a": "thr1",
+   "d": "mash",
+   "tr": false,
+   "side": "N",
+   "short": "?",
+   "title": "s.HP not found",
+   "basis": "inferred",
+   "ev": {
+    "k": "none"
+   }
+  },
+  {
+   "a": "meaty",
+   "d": "roll",
+   "tr": false,
+   "side": "N",
+   "short": "n/a",
+   "title": "After a sweep he rolls as he lands: no setup is ready",
+   "basis": "data",
+   "ev": {
+    "k": "none"
+   }
+  },
+  {
+   "a": "shk",
+   "d": "roll",
+   "tr": false,
+   "side": "N",
+   "short": "n/a",
+   "title": "After a sweep he rolls as he lands: no setup is ready",
+   "basis": "data",
+   "ev": {
+    "k": "none"
+   }
+  },
+  {
+   "a": "slp",
+   "d": "roll",
+   "tr": false,
+   "side": "N",
+   "short": "n/a",
+   "title": "After a sweep he rolls as he lands: no setup is ready",
+   "basis": "data",
+   "ev": {
+    "k": "none"
+   }
+  },
+  {
+   "a": "ioh",
+   "d": "roll",
+   "tr": false,
+   "side": "N",
+   "short": "n/a",
+   "title": "After a sweep he rolls as he lands: no setup is ready",
+   "basis": "inferred",
+   "ev": {
+    "k": "none"
+   }
+  },
+  {
+   "a": "tjf",
+   "d": "roll",
+   "tr": false,
+   "side": "N",
+   "short": "n/a",
+   "title": "After a sweep he rolls as he lands: no setup is ready",
+   "basis": "data",
+   "ev": {
+    "k": "none"
+   }
+  },
+  {
+   "a": "thr4",
+   "d": "roll",
+   "tr": false,
+   "side": "N",
+   "short": "n/a",
+   "title": "After a sweep he rolls as he lands: no setup is ready",
+   "basis": "data",
+   "ev": {
+    "k": "none"
+   }
+  },
+  {
+   "a": "bait",
+   "d": "roll",
+   "tr": false,
+   "side": "N",
+   "short": "n/a",
+   "title": "After a sweep he rolls as he lands: no setup is ready",
+   "basis": "data",
+   "ev": {
+    "k": "none"
+   }
+  },
+  {
+   "a": "psy",
+   "d": "roll",
+   "tr": false,
+   "side": "N",
+   "short": "n/a",
+   "title": "After a sweep he rolls as he lands: no setup is ready",
+   "basis": "data",
+   "ev": {
+    "k": "none"
+   }
+  },
+  {
+   "a": "dashpsy",
+   "d": "roll",
+   "tr": false,
+   "side": "N",
+   "short": "n/a",
+   "title": "After a sweep he rolls as he lands: no setup is ready",
+   "basis": "data",
+   "ev": {
+    "k": "none"
+   }
+  },
+  {
+   "a": "flyhi",
+   "d": "roll",
+   "tr": false,
+   "side": "N",
+   "short": "n/a",
+   "title": "After a sweep he rolls as he lands: no setup is ready",
+   "basis": "inferred",
+   "ev": {
+    "k": "none"
+   }
+  },
+  {
+   "a": "flylo",
+   "d": "roll",
+   "tr": false,
+   "side": "N",
+   "short": "n/a",
+   "title": "After a sweep he rolls as he lands: no setup is ready",
+   "basis": "inferred",
+   "ev": {
+    "k": "none"
+   }
+  },
+  {
+   "a": "air0",
+   "d": "roll",
+   "tr": false,
+   "side": "N",
+   "short": "n/a",
+   "title": "After a sweep he rolls as he lands: no setup is ready",
+   "basis": "inferred",
+   "ev": {
+    "k": "none"
+   }
+  },
+  {
+   "a": "proj",
+   "d": "roll",
+   "tr": false,
+   "side": "N",
+   "short": "n/a",
+   "title": "After a sweep he rolls as he lands: no setup is ready",
+   "basis": "data",
+   "ev": {
+    "k": "none"
+   }
+  },
+  {
+   "a": "late",
+   "d": "roll",
+   "tr": false,
+   "side": "N",
+   "short": "n/a",
+   "title": "After a sweep he rolls as he lands: no setup is ready",
+   "basis": "data",
+   "ev": {
+    "k": "none"
+   }
+  },
+  {
+   "a": "tje",
+   "d": "roll",
+   "tr": false,
+   "side": "N",
+   "short": "n/a",
+   "title": "After a sweep he rolls as he lands: no setup is ready",
+   "basis": "data",
+   "ev": {
+    "k": "none"
+   }
+  },
+  {
+   "a": "thr1",
+   "d": "roll",
+   "tr": false,
+   "side": "N",
+   "short": "n/a",
+   "title": "After a sweep he rolls as he lands: no setup is ready",
+   "basis": "data",
+   "ev": {
+    "k": "none"
+   }
+  },
+  {
+   "a": "meaty",
+   "d": "srk",
+   "tr": true,
+   "side": "R",
+   "short": "reversal",
+   "title": "Shoryuken (L) goes through and hits",
+   "basis": "data",
+   "ev": {
+    "k": "hitM",
+    "at": 4,
+    "by": "rev"
+   }
+  },
+  {
+   "a": "shk",
+   "d": "srk",
+   "tr": true,
+   "side": "R",
+   "short": "reversal",
+   "title": "Shoryuken (L) goes through and hits",
+   "basis": "data",
+   "ev": {
+    "k": "hitM",
+    "at": 4,
+    "by": "rev"
+   }
+  },
+  {
+   "a": "slp",
+   "d": "srk",
+   "tr": true,
+   "side": "R",
+   "short": "reversal",
+   "title": "Shoryuken (L) goes through and hits",
+   "basis": "data",
+   "ev": {
+    "k": "hitM",
+    "at": 4,
+    "by": "rev"
+   }
+  },
+  {
+   "a": "ioh",
+   "d": "srk",
+   "tr": true,
+   "side": "R",
+   "short": "reversal",
+   "title": "Shoryuken (L) goes through and hits",
+   "basis": "inferred",
+   "ev": {
+    "k": "hitM",
+    "at": 4,
+    "by": "rev",
+    "air": true
+   }
+  },
+  {
+   "a": "tjf",
+   "d": "srk",
+   "tr": true,
+   "side": "R",
+   "short": "reversal",
+   "title": "Shoryuken (L) goes through and hits",
+   "basis": "inferred",
+   "ev": {
+    "k": "hitM",
+    "at": 4,
+    "by": "rev",
+    "air": true
+   }
+  },
+  {
+   "a": "thr4",
+   "d": "srk",
+   "tr": true,
+   "side": "R",
+   "short": "reversal",
+   "title": "Shoryuken (L) can't be thrown",
+   "basis": "data",
+   "ev": {
+    "k": "hitM",
+    "at": 4,
+    "by": "rev"
+   }
+  },
+  {
+   "a": "bait",
+   "d": "srk",
+   "tr": true,
+   "side": "M",
+   "short": "punished",
+   "title": "Blocked: Ryu -18",
+   "basis": "inferred",
+   "ev": {
+    "k": "punish",
+    "at": 36,
+    "blocked": 4,
+    "why": "measured: iron_man is free first and punishes: cr.LK hits on frame 54 for 11"
+   }
+  },
+  {
+   "a": "psy",
+   "d": "srk",
+   "tr": true,
+   "side": "R",
+   "short": "trade",
+   "title": "Hits Psylocke; Iron Man answers from afar",
+   "basis": "inferred",
+   "ev": {
+    "k": "hitPsy",
+    "at": 4,
+    "then": 36,
+    "why": "A trade in Ryu's favour: Psylocke loses far more than Ryu (measured with Magneto against Ryu: 23 against 4)."
+   }
+  },
+  {
+   "a": "dashpsy",
+   "d": "srk",
+   "tr": true,
+   "side": "R",
+   "short": "hits the assist",
+   "title": "Shoryuken (L) turns toward Iron Man and misses",
+   "basis": "measured",
+   "ev": {
+    "k": "none",
+    "why": "measured damage in the cell (to frame 66): ryu 0, iron_man and psylocke 23"
+   }
+  },
+  {
+   "a": "flyhi",
+   "d": "srk",
+   "tr": true,
+   "side": "R",
+   "short": "reversal",
+   "title": "Shoryuken (L) goes through and hits",
+   "basis": "inferred",
+   "ev": {
+    "k": "hitM",
+    "at": 4,
+    "by": "rev",
+    "air": true
+   }
+  },
+  {
+   "a": "flylo",
+   "d": "srk",
+   "tr": true,
+   "side": "R",
+   "short": "reversal",
+   "title": "Shoryuken (L) goes through and hits",
+   "basis": "inferred",
+   "ev": {
+    "k": "hitM",
+    "at": 4,
+    "by": "rev"
+   }
+  },
+  {
+   "a": "air0",
+   "d": "srk",
+   "tr": true,
+   "side": "R",
+   "short": "reversal",
+   "title": "Shoryuken (L) goes through and hits",
+   "basis": "inferred",
+   "ev": {
+    "k": "hitM",
+    "at": 4,
+    "by": "rev",
+    "air": true
+   }
+  },
+  {
+   "a": "proj",
+   "d": "srk",
+   "tr": true,
+   "side": "N",
+   "short": "whiffs",
+   "title": "Shoryuken (L) goes through and hits nothing",
+   "basis": "inferred",
+   "ev": {
+    "k": "none"
+   }
+  },
+  {
+   "a": "late",
+   "d": "srk",
+   "tr": true,
+   "side": "R",
+   "short": "reversal",
+   "title": "Shoryuken (L) goes through and hits",
+   "basis": "data",
+   "ev": {
+    "k": "hitM",
+    "at": 4,
+    "by": "rev"
+   }
+  },
+  {
+   "a": "tje",
+   "d": "srk",
+   "tr": true,
+   "side": "R",
+   "short": "reversal",
+   "title": "Shoryuken (L) goes through and hits",
+   "basis": "inferred",
+   "ev": {
+    "k": "hitM",
+    "at": 4,
+    "by": "rev",
+    "air": true
+   }
+  },
+  {
+   "a": "thr1",
+   "d": "srk",
+   "tr": true,
+   "side": "N",
+   "short": "?",
+   "title": "s.HP not found",
+   "basis": "inferred",
+   "ev": {
+    "k": "none"
+   }
+  }
+ ],
+ "byDefender": {
+  "ryu": {
+   "M": 73,
+   "R": 15,
+   "N": 55,
+   "na": 49,
+   "unk": 33,
+   "columns": [
+    "meaty",
+    "shk",
+    "slp",
+    "ioh",
+    "tjf",
+    "thr4",
+    "bait",
+    "psy",
+    "dashpsy",
+    "flyhi",
+    "flylo",
+    "air0",
+    "proj",
+    "late",
+    "tje",
+    "thr1"
+   ]
+  },
+  "zangief": {
+   "M": 113,
+   "R": 3,
+   "N": 49,
+   "na": 39,
+   "unk": 22,
+   "columns": [
+    "meaty",
+    "shk",
+    "slp",
+    "ioh",
+    "tjf",
+    "thr4",
+    "bait",
+    "psy",
+    "dashpsy",
+    "ji",
+    "flyhi",
+    "flylo",
+    "air0",
+    "proj",
+    "late",
+    "tje",
+    "thr1"
+   ]
+  },
+  "guile": {
+   "M": 85,
+   "R": 12,
+   "N": 57,
+   "na": 39,
+   "unk": 33,
+   "columns": [
+    "meaty",
+    "shk",
+    "slp",
+    "ioh",
+    "tjf",
+    "thr4",
+    "bait",
+    "psy",
+    "dashpsy",
+    "ji",
+    "flyhi",
+    "flylo",
+    "air0",
+    "proj",
+    "late",
+    "tje",
+    "thr1"
+   ]
+  },
+  "morrigan": {
+   "M": 85,
+   "R": 4,
+   "N": 54,
+   "na": 49,
+   "unk": 33,
+   "columns": [
+    "meaty",
+    "shk",
+    "slp",
+    "ioh",
+    "tjf",
+    "thr4",
+    "bait",
+    "psy",
+    "dashpsy",
+    "flyhi",
+    "flylo",
+    "air0",
+    "proj",
+    "late",
+    "tje",
+    "thr1"
+   ]
+  },
+  "anakaris": {
+   "M": 108,
+   "R": 2,
+   "N": 55,
+   "na": 39,
+   "unk": 22,
+   "columns": [
+    "meaty",
+    "shk",
+    "slp",
+    "ioh",
+    "tjf",
+    "thr4",
+    "bait",
+    "psy",
+    "dashpsy",
+    "ji",
+    "flyhi",
+    "flylo",
+    "air0",
+    "proj",
+    "late",
+    "tje",
+    "thr1"
+   ]
+  },
+  "strider": {
+   "M": 85,
+   "R": 4,
+   "N": 54,
+   "na": 49,
+   "unk": 33,
+   "columns": [
+    "meaty",
+    "shk",
+    "slp",
+    "ioh",
+    "tjf",
+    "thr4",
+    "bait",
+    "psy",
+    "dashpsy",
+    "flyhi",
+    "flylo",
+    "air0",
+    "proj",
+    "late",
+    "tje",
+    "thr1"
+   ]
+  },
+  "cyclops": {
+   "M": 95,
+   "R": 14,
+   "N": 56,
+   "na": 39,
+   "unk": 22,
+   "columns": [
+    "meaty",
+    "shk",
+    "slp",
+    "ioh",
+    "tjf",
+    "thr4",
+    "bait",
+    "psy",
+    "dashpsy",
+    "ji",
+    "flyhi",
+    "flylo",
+    "air0",
+    "proj",
+    "late",
+    "tje",
+    "thr1"
+   ]
+  },
+  "wolverine": {
+   "M": 85,
+   "R": 4,
+   "N": 54,
+   "na": 49,
+   "unk": 33,
+   "columns": [
+    "meaty",
+    "shk",
+    "slp",
+    "ioh",
+    "tjf",
+    "thr4",
+    "bait",
+    "psy",
+    "dashpsy",
+    "flyhi",
+    "flylo",
+    "air0",
+    "proj",
+    "late",
+    "tje",
+    "thr1"
+   ]
+  },
+  "psylocke": {
+   "M": 87,
+   "R": 6,
+   "N": 61,
+   "na": 39,
+   "unk": 33,
+   "columns": [
+    "meaty",
+    "shk",
+    "slp",
+    "ioh",
+    "tjf",
+    "thr4",
+    "bait",
+    "psy",
+    "dashpsy",
+    "ji",
+    "flyhi",
+    "flylo",
+    "air0",
+    "proj",
+    "late",
+    "tje",
+    "thr1"
+   ]
+  },
+  "iceman": {
+   "M": 86,
+   "R": 2,
+   "N": 55,
+   "na": 49,
+   "unk": 33,
+   "columns": [
+    "meaty",
+    "shk",
+    "slp",
+    "ioh",
+    "tjf",
+    "thr4",
+    "bait",
+    "psy",
+    "dashpsy",
+    "flyhi",
+    "flylo",
+    "air0",
+    "proj",
+    "late",
+    "tje",
+    "thr1"
+   ]
+  },
+  "rogue": {
+   "M": 99,
+   "R": 2,
+   "N": 53,
+   "na": 39,
+   "unk": 33,
+   "columns": [
+    "meaty",
+    "shk",
+    "slp",
+    "ioh",
+    "tjf",
+    "thr4",
+    "bait",
+    "psy",
+    "dashpsy",
+    "ji",
+    "flyhi",
+    "flylo",
+    "air0",
+    "proj",
+    "late",
+    "tje",
+    "thr1"
+   ]
+  },
+  "captain_america": {
+   "M": 108,
+   "R": 2,
+   "N": 55,
+   "na": 39,
+   "unk": 22,
+   "columns": [
+    "meaty",
+    "shk",
+    "slp",
+    "ioh",
+    "tjf",
+    "thr4",
+    "bait",
+    "psy",
+    "dashpsy",
+    "ji",
+    "flyhi",
+    "flylo",
+    "air0",
+    "proj",
+    "late",
+    "tje",
+    "thr1"
+   ]
+  },
+  "spider_man": {
+   "M": 86,
+   "R": 5,
+   "N": 52,
+   "na": 49,
+   "unk": 33,
+   "columns": [
+    "meaty",
+    "shk",
+    "slp",
+    "ioh",
+    "tjf",
+    "thr4",
+    "bait",
+    "psy",
+    "dashpsy",
+    "flyhi",
+    "flylo",
+    "air0",
+    "proj",
+    "late",
+    "tje",
+    "thr1"
+   ]
+  },
+  "hulk": {
+   "M": 44,
+   "R": 27,
+   "N": 94,
+   "na": 39,
+   "unk": 22,
+   "columns": [
+    "meaty",
+    "shk",
+    "slp",
+    "ioh",
+    "tjf",
+    "thr4",
+    "bait",
+    "psy",
+    "dashpsy",
+    "ji",
+    "flyhi",
+    "flylo",
+    "air0",
+    "proj",
+    "late",
+    "tje",
+    "thr1"
+   ]
+  },
+  "venom": {
+   "M": 87,
+   "R": 3,
+   "N": 53,
+   "na": 49,
+   "unk": 33,
+   "columns": [
+    "meaty",
+    "shk",
+    "slp",
+    "ioh",
+    "tjf",
+    "thr4",
+    "bait",
+    "psy",
+    "dashpsy",
+    "flyhi",
+    "flylo",
+    "air0",
+    "proj",
+    "late",
+    "tje",
+    "thr1"
+   ]
+  },
+  "doom": {
+   "M": 108,
+   "R": 2,
+   "N": 55,
+   "na": 39,
+   "unk": 22,
+   "columns": [
+    "meaty",
+    "shk",
+    "slp",
+    "ioh",
+    "tjf",
+    "thr4",
+    "bait",
+    "psy",
+    "dashpsy",
+    "ji",
+    "flyhi",
+    "flylo",
+    "air0",
+    "proj",
+    "late",
+    "tje",
+    "thr1"
+   ]
+  },
+  "tron": {
+   "M": 99,
+   "R": 2,
+   "N": 53,
+   "na": 39,
+   "unk": 33,
+   "columns": [
+    "meaty",
+    "shk",
+    "slp",
+    "ioh",
+    "tjf",
+    "thr4",
+    "bait",
+    "psy",
+    "dashpsy",
+    "ji",
+    "flyhi",
+    "flylo",
+    "air0",
+    "proj",
+    "late",
+    "tje",
+    "thr1"
+   ]
+  },
+  "jill": {
+   "M": 83,
+   "R": 5,
+   "N": 55,
+   "na": 49,
+   "unk": 33,
+   "columns": [
+    "meaty",
+    "shk",
+    "slp",
+    "ioh",
+    "tjf",
+    "thr4",
+    "bait",
+    "psy",
+    "dashpsy",
+    "flyhi",
+    "flylo",
+    "air0",
+    "proj",
+    "late",
+    "tje",
+    "thr1"
+   ]
+  },
+  "hayato": {
+   "M": 85,
+   "R": 3,
+   "N": 55,
+   "na": 49,
+   "unk": 33,
+   "columns": [
+    "meaty",
+    "shk",
+    "slp",
+    "ioh",
+    "tjf",
+    "thr4",
+    "bait",
+    "psy",
+    "dashpsy",
+    "flyhi",
+    "flylo",
+    "air0",
+    "proj",
+    "late",
+    "tje",
+    "thr1"
+   ]
+  },
+  "ruby_heart": {
+   "M": 105,
+   "R": 4,
+   "N": 56,
+   "na": 39,
+   "unk": 22,
+   "columns": [
+    "meaty",
+    "shk",
+    "slp",
+    "ioh",
+    "tjf",
+    "thr4",
+    "bait",
+    "psy",
+    "dashpsy",
+    "ji",
+    "flyhi",
+    "flylo",
+    "air0",
+    "proj",
+    "late",
+    "tje",
+    "thr1"
+   ]
+  },
+  "sonson": {
+   "M": 85,
+   "R": 4,
+   "N": 54,
+   "na": 49,
+   "unk": 33,
+   "columns": [
+    "meaty",
+    "shk",
+    "slp",
+    "ioh",
+    "tjf",
+    "thr4",
+    "bait",
+    "psy",
+    "dashpsy",
+    "flyhi",
+    "flylo",
+    "air0",
+    "proj",
+    "late",
+    "tje",
+    "thr1"
+   ]
+  },
+  "amingo": {
+   "M": 98,
+   "R": 2,
+   "N": 54,
+   "na": 39,
+   "unk": 33,
+   "columns": [
+    "meaty",
+    "shk",
+    "slp",
+    "ioh",
+    "tjf",
+    "thr4",
+    "bait",
+    "psy",
+    "dashpsy",
+    "ji",
+    "flyhi",
+    "flylo",
+    "air0",
+    "proj",
+    "late",
+    "tje",
+    "thr1"
+   ]
+  },
+  "marrow": {
+   "M": 87,
+   "R": 2,
+   "N": 54,
+   "na": 49,
+   "unk": 33,
+   "columns": [
+    "meaty",
+    "shk",
+    "slp",
+    "ioh",
+    "tjf",
+    "thr4",
+    "bait",
+    "psy",
+    "dashpsy",
+    "flyhi",
+    "flylo",
+    "air0",
+    "proj",
+    "late",
+    "tje",
+    "thr1"
+   ]
+  },
+  "cable": {
+   "M": 96,
+   "R": 8,
+   "N": 61,
+   "na": 39,
+   "unk": 22,
+   "columns": [
+    "meaty",
+    "shk",
+    "slp",
+    "ioh",
+    "tjf",
+    "thr4",
+    "bait",
+    "psy",
+    "dashpsy",
+    "ji",
+    "flyhi",
+    "flylo",
+    "air0",
+    "proj",
+    "late",
+    "tje",
+    "thr1"
+   ]
+  },
+  "chun_li": {
+   "M": 87,
+   "R": 2,
+   "N": 54,
+   "na": 49,
+   "unk": 33,
+   "columns": [
+    "meaty",
+    "shk",
+    "slp",
+    "ioh",
+    "tjf",
+    "thr4",
+    "bait",
+    "psy",
+    "dashpsy",
+    "flyhi",
+    "flylo",
+    "air0",
+    "proj",
+    "late",
+    "tje",
+    "thr1"
+   ]
+  },
+  "mega_man": {
+   "M": 82,
+   "R": 4,
+   "N": 57,
+   "na": 49,
+   "unk": 33,
+   "columns": [
+    "meaty",
+    "shk",
+    "slp",
+    "ioh",
+    "tjf",
+    "thr4",
+    "bait",
+    "psy",
+    "dashpsy",
+    "flyhi",
+    "flylo",
+    "air0",
+    "proj",
+    "late",
+    "tje",
+    "thr1"
+   ]
+  },
+  "roll": {
+   "M": 76,
+   "R": 3,
+   "N": 42,
+   "na": 69,
+   "unk": 33,
+   "columns": [
+    "meaty",
+    "shk",
+    "tjf",
+    "thr4",
+    "bait",
+    "psy",
+    "dashpsy",
+    "flyhi",
+    "flylo",
+    "air0",
+    "proj",
+    "late",
+    "tje",
+    "thr1"
+   ]
+  },
+  "akuma": {
+   "M": 86,
+   "R": 16,
+   "N": 52,
+   "na": 39,
+   "unk": 33,
+   "columns": [
+    "meaty",
+    "shk",
+    "slp",
+    "ioh",
+    "tjf",
+    "thr4",
+    "bait",
+    "psy",
+    "dashpsy",
+    "ji",
+    "flyhi",
+    "flylo",
+    "air0",
+    "proj",
+    "late",
+    "tje",
+    "thr1"
+   ]
+  },
+  "bb_hood": {
+   "M": 85,
+   "R": 4,
+   "N": 54,
+   "na": 49,
+   "unk": 33,
+   "columns": [
+    "meaty",
+    "shk",
+    "slp",
+    "ioh",
+    "tjf",
+    "thr4",
+    "bait",
+    "psy",
+    "dashpsy",
+    "flyhi",
+    "flylo",
+    "air0",
+    "proj",
+    "late",
+    "tje",
+    "thr1"
+   ]
+  },
+  "felicia": {
+   "M": 99,
+   "R": 2,
+   "N": 53,
+   "na": 39,
+   "unk": 33,
+   "columns": [
+    "meaty",
+    "shk",
+    "slp",
+    "ioh",
+    "tjf",
+    "thr4",
+    "bait",
+    "psy",
+    "dashpsy",
+    "ji",
+    "flyhi",
+    "flylo",
+    "air0",
+    "proj",
+    "late",
+    "tje",
+    "thr1"
+   ]
+  },
+  "charlie": {
+   "M": 87,
+   "R": 12,
+   "N": 55,
+   "na": 39,
+   "unk": 33,
+   "columns": [
+    "meaty",
+    "shk",
+    "slp",
+    "ioh",
+    "tjf",
+    "thr4",
+    "bait",
+    "psy",
+    "dashpsy",
+    "ji",
+    "flyhi",
+    "flylo",
+    "air0",
+    "proj",
+    "late",
+    "tje",
+    "thr1"
+   ]
+  },
+  "sakura": {
+   "M": 85,
+   "R": 4,
+   "N": 54,
+   "na": 49,
+   "unk": 33,
+   "columns": [
+    "meaty",
+    "shk",
+    "slp",
+    "ioh",
+    "tjf",
+    "thr4",
+    "bait",
+    "psy",
+    "dashpsy",
+    "flyhi",
+    "flylo",
+    "air0",
+    "proj",
+    "late",
+    "tje",
+    "thr1"
+   ]
+  },
+  "dan": {
+   "M": 87,
+   "R": 14,
+   "N": 53,
+   "na": 39,
+   "unk": 33,
+   "columns": [
+    "meaty",
+    "shk",
+    "slp",
+    "ioh",
+    "tjf",
+    "thr4",
+    "bait",
+    "psy",
+    "dashpsy",
+    "ji",
+    "flyhi",
+    "flylo",
+    "air0",
+    "proj",
+    "late",
+    "tje",
+    "thr1"
+   ]
+  },
+  "cammy": {
+   "M": 86,
+   "R": 15,
+   "N": 53,
+   "na": 39,
+   "unk": 33,
+   "columns": [
+    "meaty",
+    "shk",
+    "slp",
+    "ioh",
+    "tjf",
+    "thr4",
+    "bait",
+    "psy",
+    "dashpsy",
+    "ji",
+    "flyhi",
+    "flylo",
+    "air0",
+    "proj",
+    "late",
+    "tje",
+    "thr1"
+   ]
+  },
+  "dhalsim": {
+   "M": 98,
+   "R": 2,
+   "N": 54,
+   "na": 39,
+   "unk": 33,
+   "columns": [
+    "meaty",
+    "shk",
+    "slp",
+    "ioh",
+    "tjf",
+    "thr4",
+    "bait",
+    "psy",
+    "dashpsy",
+    "ji",
+    "flyhi",
+    "flylo",
+    "air0",
+    "proj",
+    "late",
+    "tje",
+    "thr1"
+   ]
+  },
+  "m_bison": {
+   "M": 95,
+   "R": 4,
+   "N": 55,
+   "na": 39,
+   "unk": 33,
+   "columns": [
+    "meaty",
+    "shk",
+    "slp",
+    "ioh",
+    "tjf",
+    "thr4",
+    "bait",
+    "psy",
+    "dashpsy",
+    "ji",
+    "flyhi",
+    "flylo",
+    "air0",
+    "proj",
+    "late",
+    "tje",
+    "thr1"
+   ]
+  },
+  "ken": {
+   "M": 76,
+   "R": 14,
+   "N": 53,
+   "na": 49,
+   "unk": 33,
+   "columns": [
+    "meaty",
+    "shk",
+    "slp",
+    "ioh",
+    "tjf",
+    "thr4",
+    "bait",
+    "psy",
+    "dashpsy",
+    "flyhi",
+    "flylo",
+    "air0",
+    "proj",
+    "late",
+    "tje",
+    "thr1"
+   ]
+  },
+  "gambit": {
+   "M": 99,
+   "R": 2,
+   "N": 53,
+   "na": 39,
+   "unk": 33,
+   "columns": [
+    "meaty",
+    "shk",
+    "slp",
+    "ioh",
+    "tjf",
+    "thr4",
+    "bait",
+    "psy",
+    "dashpsy",
+    "ji",
+    "flyhi",
+    "flylo",
+    "air0",
+    "proj",
+    "late",
+    "tje",
+    "thr1"
+   ]
+  },
+  "juggernaut": {
+   "M": 43,
+   "R": 21,
+   "N": 101,
+   "na": 39,
+   "unk": 22,
+   "columns": [
+    "meaty",
+    "shk",
+    "slp",
+    "ioh",
+    "tjf",
+    "thr4",
+    "bait",
+    "psy",
+    "dashpsy",
+    "ji",
+    "flyhi",
+    "flylo",
+    "air0",
+    "proj",
+    "late",
+    "tje",
+    "thr1"
+   ]
+  },
+  "storm": {
+   "M": 105,
+   "R": 4,
+   "N": 56,
+   "na": 39,
+   "unk": 22,
+   "columns": [
+    "meaty",
+    "shk",
+    "slp",
+    "ioh",
+    "tjf",
+    "thr4",
+    "bait",
+    "psy",
+    "dashpsy",
+    "ji",
+    "flyhi",
+    "flylo",
+    "air0",
+    "proj",
+    "late",
+    "tje",
+    "thr1"
+   ]
+  },
+  "sabretooth": {
+   "M": 108,
+   "R": 2,
+   "N": 55,
+   "na": 39,
+   "unk": 22,
+   "columns": [
+    "meaty",
+    "shk",
+    "slp",
+    "ioh",
+    "tjf",
+    "thr4",
+    "bait",
+    "psy",
+    "dashpsy",
+    "ji",
+    "flyhi",
+    "flylo",
+    "air0",
+    "proj",
+    "late",
+    "tje",
+    "thr1"
+   ]
+  },
+  "magneto": {
+   "M": 104,
+   "R": 4,
+   "N": 57,
+   "na": 39,
+   "unk": 22,
+   "columns": [
+    "meaty",
+    "shk",
+    "slp",
+    "ioh",
+    "tjf",
+    "thr4",
+    "bait",
+    "psy",
+    "dashpsy",
+    "ji",
+    "flyhi",
+    "flylo",
+    "air0",
+    "proj",
+    "late",
+    "tje",
+    "thr1"
+   ]
+  },
+  "shuma_gorath": {
+   "M": 105,
+   "R": 4,
+   "N": 56,
+   "na": 39,
+   "unk": 22,
+   "columns": [
+    "meaty",
+    "shk",
+    "slp",
+    "ioh",
+    "tjf",
+    "thr4",
+    "bait",
+    "psy",
+    "dashpsy",
+    "ji",
+    "flyhi",
+    "flylo",
+    "air0",
+    "proj",
+    "late",
+    "tje",
+    "thr1"
+   ]
+  },
+  "war_machine": {
+   "M": 103,
+   "R": 3,
+   "N": 59,
+   "na": 39,
+   "unk": 22,
+   "columns": [
+    "meaty",
+    "shk",
+    "slp",
+    "ioh",
+    "tjf",
+    "thr4",
+    "bait",
+    "psy",
+    "dashpsy",
+    "ji",
+    "flyhi",
+    "flylo",
+    "air0",
+    "proj",
+    "late",
+    "tje",
+    "thr1"
+   ]
+  },
+  "silver_samurai": {
+   "M": 108,
+   "R": 2,
+   "N": 55,
+   "na": 39,
+   "unk": 22,
+   "columns": [
+    "meaty",
+    "shk",
+    "slp",
+    "ioh",
+    "tjf",
+    "thr4",
+    "bait",
+    "psy",
+    "dashpsy",
+    "ji",
+    "flyhi",
+    "flylo",
+    "air0",
+    "proj",
+    "late",
+    "tje",
+    "thr1"
+   ]
+  },
+  "omega_red": {
+   "M": 103,
+   "R": 8,
+   "N": 54,
+   "na": 39,
+   "unk": 22,
+   "columns": [
+    "meaty",
+    "shk",
+    "slp",
+    "ioh",
+    "tjf",
+    "thr4",
+    "bait",
+    "psy",
+    "dashpsy",
+    "ji",
+    "flyhi",
+    "flylo",
+    "air0",
+    "proj",
+    "late",
+    "tje",
+    "thr1"
+   ]
+  },
+  "spiral": {
+   "M": 105,
+   "R": 4,
+   "N": 56,
+   "na": 39,
+   "unk": 22,
+   "columns": [
+    "meaty",
+    "shk",
+    "slp",
+    "ioh",
+    "tjf",
+    "thr4",
+    "bait",
+    "psy",
+    "dashpsy",
+    "ji",
+    "flyhi",
+    "flylo",
+    "air0",
+    "proj",
+    "late",
+    "tje",
+    "thr1"
+   ]
+  },
+  "colossus": {
+   "M": 107,
+   "R": 3,
+   "N": 55,
+   "na": 39,
+   "unk": 22,
+   "columns": [
+    "meaty",
+    "shk",
+    "slp",
+    "ioh",
+    "tjf",
+    "thr4",
+    "bait",
+    "psy",
+    "dashpsy",
+    "ji",
+    "flyhi",
+    "flylo",
+    "air0",
+    "proj",
+    "late",
+    "tje",
+    "thr1"
+   ]
+  },
+  "iron_man": {
+   "M": 103,
+   "R": 3,
+   "N": 59,
+   "na": 39,
+   "unk": 22,
+   "columns": [
+    "meaty",
+    "shk",
+    "slp",
+    "ioh",
+    "tjf",
+    "thr4",
+    "bait",
+    "psy",
+    "dashpsy",
+    "ji",
+    "flyhi",
+    "flylo",
+    "air0",
+    "proj",
+    "late",
+    "tje",
+    "thr1"
+   ]
+  },
+  "sentinel": {
+   "M": 43,
+   "R": 17,
+   "N": 105,
+   "na": 39,
+   "unk": 22,
+   "columns": [
+    "meaty",
+    "shk",
+    "slp",
+    "ioh",
+    "tjf",
+    "thr4",
+    "bait",
+    "psy",
+    "dashpsy",
+    "ji",
+    "flyhi",
+    "flylo",
+    "air0",
+    "proj",
+    "late",
+    "tje",
+    "thr1"
+   ]
+  },
+  "blackheart": {
+   "M": 107,
+   "R": 2,
+   "N": 56,
+   "na": 39,
+   "unk": 22,
+   "columns": [
+    "meaty",
+    "shk",
+    "slp",
+    "ioh",
+    "tjf",
+    "thr4",
+    "bait",
+    "psy",
+    "dashpsy",
+    "ji",
+    "flyhi",
+    "flylo",
+    "air0",
+    "proj",
+    "late",
+    "tje",
+    "thr1"
+   ]
+  },
+  "thanos": {
+   "M": 108,
+   "R": 2,
+   "N": 55,
+   "na": 39,
+   "unk": 22,
+   "columns": [
+    "meaty",
+    "shk",
+    "slp",
+    "ioh",
+    "tjf",
+    "thr4",
+    "bait",
+    "psy",
+    "dashpsy",
+    "ji",
+    "flyhi",
+    "flylo",
+    "air0",
+    "proj",
+    "late",
+    "tje",
+    "thr1"
+   ]
+  },
+  "jin": {
+   "M": 85,
+   "R": 4,
+   "N": 54,
+   "na": 49,
+   "unk": 33,
+   "columns": [
+    "meaty",
+    "shk",
+    "slp",
+    "ioh",
+    "tjf",
+    "thr4",
+    "bait",
+    "psy",
+    "dashpsy",
+    "flyhi",
+    "flylo",
+    "air0",
+    "proj",
+    "late",
+    "tje",
+    "thr1"
+   ]
+  },
+  "captain_commando": {
+   "M": 99,
+   "R": 2,
+   "N": 53,
+   "na": 39,
+   "unk": 33,
+   "columns": [
+    "meaty",
+    "shk",
+    "slp",
+    "ioh",
+    "tjf",
+    "thr4",
+    "bait",
+    "psy",
+    "dashpsy",
+    "ji",
+    "flyhi",
+    "flylo",
+    "air0",
+    "proj",
+    "late",
+    "tje",
+    "thr1"
+   ]
+  },
+  "bone_wolverine": {
+   "M": 85,
+   "R": 4,
+   "N": 54,
+   "na": 49,
+   "unk": 33,
+   "columns": [
+    "meaty",
+    "shk",
+    "slp",
+    "ioh",
+    "tjf",
+    "thr4",
+    "bait",
+    "psy",
+    "dashpsy",
+    "flyhi",
+    "flylo",
+    "air0",
+    "proj",
+    "late",
+    "tje",
+    "thr1"
+   ]
+  },
+  "servbot": {
+   "M": 74,
+   "R": 2,
+   "N": 45,
+   "na": 69,
+   "unk": 33,
+   "columns": [
+    "meaty",
+    "shk",
+    "tjf",
+    "thr4",
+    "bait",
+    "psy",
+    "dashpsy",
+    "flyhi",
+    "flylo",
+    "air0",
+    "proj",
+    "late",
+    "tje",
+    "thr1"
+   ]
+  }
+ },
+ "total": {
+  "M": 5095,
+  "R": 326,
+  "N": 3181,
+  "na": 2424,
+  "unk": 1606
+ }
+}

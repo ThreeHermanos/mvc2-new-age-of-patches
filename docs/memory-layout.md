@@ -98,7 +98,7 @@ PL0..PL5_DATA_ADRS) and code slots (S_PL_ADRS, 0x8000 apart), and the jump table
 | 8C0F047C | "glow" | decomp: `Timer_Gauge_Set` | Compatible: an aura object with a timer. |
 | 8C053C8E | "in-air guard" | decomp: `sjump_ck` | Consistent (super jump check refuses in the air). |
 | stage | 8C26A95C (decomp `stage_no`, marvelous2) | 8C289638 (mvc2-oracle) | 8C289638 is `vs_sys_work.game_mode`, copied from `stage_no` when a fight starts (8 marks the boss); the stage itself is `stage_no`. |
-| camera | 8C26A518 (`scr_work`) | 8C1F9CD8 (mvc2-oracle) | Both are right. 8C1F9CD8 is scr.c's own `eye_now` (x, y, z), copied into `scr_work.eye[0]` (`scr_eye_x_set`). Around it: `scr_pl1w/scr_pl2w` 8C1F9CD0, `target_now` 8C1F9CE4, `target_ang`, `eye_ang`, `quake_size` 8C1F9D08. (The decomp has no symbols for file variables; they are placed by the code that uses them.) |
+| camera | 8C26A518 (`scr_work`) | 8C1F9CD8 (mvc2-oracle) | Both are right. 8C1F9CD8 is scr.c's own `eye_now` (x, y, z), copied into `scr_work.eye[0]` (`scr_eye_x_set`). Around it: `scr_pl1w/scr_pl2w` 8C1F9CD0, `target_now` 8C1F9CE4, `target_ang`, `eye_ang`, `quake_size` 8C1F9D08. (The decomp has no symbols for file variables; they are placed by the code that uses them.) The fight camera (`scr_mode_move`): across, the goal follows a point more than 200 units from it, or the midpoint with the points more than 400 apart, and the eye moves 1/8 of the way a frame; up, the goal is 95 plus how far the higher point's top (y + size_top × 2.142857) is above 350, 1/4 of the way a frame, kept within 95–900 (traced: the top is y + 205 for a launched Ryu, y + 310 for a launched Magneto; the rule matches eye_now to under a unit a frame); a FLY_SCREEN hit (damage_type 0x20) makes it follow the flown point alone (1/2 across). The stage's ends are ±1280 units (`stage_left`, `stage_right`, scr.c) and `scr_x_limit` keeps the eye 320 inside them; `pl_wall_ck` (pl_sub.c) holds each fighter within 285 units of `eye[0].x` (293.3 with `wall_wide_timer`), setting `wall_flag`, so the two points are at most 570 units (342 dots) apart. `wall_ng_timer` turns the check off: 2 each frame of a snapback's flight on to the change (`dm_snap_move`) and of a knock-away (`dm_away_move`), 18 for the partner coming in (pl_team.c). The traced eye holds still while a snapped point flies off. The traces put Ryu's knockdown place, −310.1 units, where the explorer's scenes have −40 dots; the eye there is on him (cam_x −310.1, cam_y 95) from frame 1 on. |
 | frame counter | 8C268250 (SystemWork + 0x10) | 8C3496B0 (mvc2-oracle) | 8C268250 is `system_timer` (every vertical blank) and 8C26825C `game_timer0` (every game frame). 8C3496B0 is in the library variables, after `syIntChkDump`'s regs, and no code names it: a library's own count, unconfirmed. |
 | other mvc2-oracle names | match_sub_state 8C289621, in_match 8C289624, round_counter 8C28962B, stage_anim_timer 8C1F9D80 | decomp | 8C289621 is `speed_cnt` (counts down to the next extra frame of the game speed); 8C289624 `be_cnt[0]` (side 1's players in the fight); 8C28962B `slow_step` (the slow-motion frame count; fights played is `round_cnt`, 8C289635); 8C1F9D80 is a variable of the sprite and font code (`col_send`, `font_tex_load` use it), not a stage timer as far as the code shows. |
 | 8C1F9D88 | "draw flags" | decomp: no name (`str_now`/`font_str` + 0x5E4 is just the last name before it) | A variable of the sprite code (`sprite_put`, `sprite_set_put`, `sprite_disp`, `font_tex_load`), consistent with our reading. |
@@ -196,6 +196,31 @@ each checked against the decomp:
 - **Ryu's standing LP** passes over a standing Servbot at point-blank; his crouching LP hits.
 - **Neutral jump tops** (y): Ryu about 240, Morrigan 272, Spiral 283, Iron Man 288, Gambit
   329, Zangief 173. A same-time j.HK from Ryu misses the high jumpers on the way up.
+- **The input refresh runs for the point only.** 0x8C04FC20 is called by the frame
+  routine (through 0x8C0477F4) for the point fighter and by the tag-in routine
+  (0x8C04F2DA) for the one coming in. A fighter leaving on a tag, or on screen as an
+  assist, doesn't run it. team_no (+0x411) changes as the tag starts (`pl_team.c`
+  `change_tag`). Measured with Custom Combo's timer, which counts in a hook on this
+  routine: it stops on the frame Ryu leaves point.
+- **Stun per hit** (Ryu on Ryu, the meter of 40 that infinite_rework gives): s.LK 4 to 5,
+  c.LK 2 to 5, Hadouken 0. Twelve c.LK hits empty the meter. One s.LK keeps Ryu in hit
+  reaction for 17 frames.
+- **Ruby Heart's kick specials, one at a time** (`s_pl13.c` 214-241): Fantome (↓↙← + K)
+  is refused while a Fantome or Mille Fantomes is out (`fantome_shot_flag`,
+  `mille_shot_flag`), and Sublimation (↓↘→ + K) while a Sublimation is out
+  (`sublimation_shot_flag`). Both are made by `shl13_00_set` (0x8C07A428), a creator with
+  17 call sites. Fantome's hit puts Ruby herself in hit stop; Sublimation's 3 hits don't
+  (measured).
+- **Small stun** (`pl_dmg.c` 359, `dm_data_set`): a hit's stun is its hit data +4
+  (`piyo`) plus a random 0 to 2, and none at all when +4 is 0, as for almost every
+  special. With a stun under 20, a meter (+0x1E1) at the stun or less, but not at 1, goes
+  to 1 (the next hit dizzies). Otherwise, unless dizzy-proof (+0x1DF, +0x1E0), the meter
+  loses the stun, to 0 at least. At 0 the stun pop starts and the meter refills (40 with infinite_rework) the
+  same frame (measured: +0x233 = 3), so a watch every frame never sees the 0.
+- **A command record's special number** (+4 of a record for the command reader
+  0x8C054E58, `com_nml_ck`): the reader passes the record at once when a computer player
+  has picked that number (`cpu_sp_flag`, `cpu_sp_no`, `pl_com.c` 574). 0x7E is in no
+  character's records.
 
 ### Base parity runs
 
@@ -374,6 +399,13 @@ Measured with `run.py --file base`, every fix against the original game:
   - Flight's takeoff: action 0x18 starts the moment the command is read on every
     takeoff setting; the default takeoff rises for 8 screen frames (y 36 -> 60),
     instant for 0, `_frames=36` (with `hold`) for 20.
+  - Magneto's Flight cancel of a normal (unpatched game, no direction held): the
+    take-off, animation 26/0 (act 21), lasts 24 screen frames from 11.0 dots up to
+    114.5, slowing. Flying (act 24) plays 26/2 for 6 frames from 117.5, then 26/10
+    to the flight's end. While the opponent is in the air he rises 4.8 dots a frame
+    in 26/2 and keeps his height after it; while the opponent is on the ground he
+    rises 4.8, 4.8, 4.31, 3.78, 3.30 in 26/2 and then settles towards 128 dots,
+    an eighth of the way each frame (138.5 down to 128.0 in about 40 frames).
   - Shadow projectiles (custom_combo.<char>): against a blocking opponent the
     shadows add guard stops (without and with Custom Combo): Ryu 1 and 3, Cable 2
     and 7. tools/shadow_projectiles.py find_creators() picks the routines to hook:
@@ -656,12 +688,432 @@ Measured with `run.py --file base`, every fix against the original game:
   Machine, Iron Man, Thanos and Jin (each above a height); Anakaris's (above). Doom,
   War Machine and Iron Man also scale or reset both for any air normal during their
   flight's take-off.
+### Every attacker's own wake-up setups (theory)
+
+`web/src/design/ownsets.ts`, with its data made by `tests/autotest/wakeup_own.ts`, gives each attacker the setups he really has
+after his own knockdown. Each setup is bound by his measured free frame (`tests/autotest/wakeup_free.json`). Nothing in it was
+played in the game. What it relies on:
+- **`nml_catch_ng_timer` (+0x1EB)** covers normal throws (`catch_ck`) only. A special catch (`pl_sp_catch_ck`) is blocked
+  only by invincibility (`catch_ng_timer` +0x1ED, `dm_flag`), so a command grab can take a waking fighter on frame 1
+  (inferred from the decomp notes, not tested).
+- **`ukemi_flag` (+0x236)** is set by a throw's catch and by a sweep's hit reaction only. So there is no roll after the
+  air-combo slam (measured) or after a launcher or Omega Strike (inferred).
+- **Timing against Ryu:**
+  - a forward jump-in fits for 8 of the 56;
+  - flight high fits for every flier but M. Bison (by a frame), with the take-off cut short (below);
+  - a teleport fits for Strider only.
+  The measured knockdowns leave the attacker free 18 to 68 frames before frame 1 (most of them 20 to 40). A jump to head
+  height needs 23 to 58 (`jump_spd_tbl`), and Flight 26/0 takes 11 to 37.
+- **Flight's take-off can be cut** (measured with Sentinel against Magneto). `com_fly`
+  needs both kicks (`COM_ALL_SW`). A button on the take-off's 9th frame ends it and starts nothing; the next press is
+  the air normal: kicks on -20, HK on -12, HK on -9 hit on frame 1. Unflying (the flight command again: act 3, fly flag
+  0) drops him about 10 frames from 34 units, so the cr.LK lands about frame 19, a late low. The 9th frame and the fall
+  are assumed the same for the other fliers.
+- **Body collision and pass-through** (decomp). `pl_push_ck`/`pl_push` (`src/pl_sub.c`) push
+  overlapping push boxes apart each frame, using one push box per stance (`hit_box_tbl + pl_stance + PUSH_BOX`), and
+  skip the pair while either fighter's `push_ng_timer` is set (or during a catch, or when both are in hit stop).
+  Moves that travel through the opponent set it every frame: Sabretooth's Berserker Claw (`berserk_move`, `s_pl2b.c`:
+  a 20-frame dash, 32 for the heavy one, ended early only when guarded), Wolverine's Berserker Slash (`slash_dash`),
+  Venom Fang (`fang_move`), Shuma-Gorath's Mystic Smash, Captain America's Cartwheel, Ken's Zenpou Tenshin and SonSon's
+  Hofuku Zenshin. A knockdown from a throw sets 64 (`caught_drop_fall`); `act_down` clears it before the get-up, so a
+  rising fighter has body collision again.
+- **Wake-up setups in theory:** air command normals and diving specials as setups (bounded by the plain jump's
+  fall, since their speed is in the move code), instant overheads from command normals, forward air-dash jump-ins
+  (assumed: the dash ten frames into the jump), and the pass-through moves above. Every attacker against every
+  defender is worked out (`tests/autotest/wakeup_own/`); a column whose timing rests on a value not measured for
+  that attacker is marked assumed.
+### Wake-up matrix findings (all pairs, measured)
+
+`tests/autotest/test_wakeup_all.py` plays every cell of the all-character wake-up matrix (`web/src/design/allchars.ts`).
+Trace fields: action +0x1D0 (numbers as in the map's Actions), reaction +0x005, hit stop +0x1A0, guard flag +0x1DD,
+object pool 0x8C26AA54 + i×0x1D0 (ef_no +0x26, master_w +0x18). What it showed, checked against the decomp:
+- **Mash commands** (`com_renda_ck`, `src/pl_com.c`): a button pressed com[0] times, each within com[1] frames of the
+  last (the reader's timer, COM_WORK +1, restarts on each press). Silver Samurai's Hyakuretsutou (`s_pl2f.c`
+  `com_rapid_rapid`, reader `com_w1` +0x374) and SonSon's Fuusetsu Zan (`s_pl14.c` `fuusetsu_ck`, `com_w0` +0x36C) take
+  four punch presses each within 10 frames; Chun-Li's Hyakuretsukyaku (`com_w7` +0x3A4) takes kicks. Presses during the
+  get-up count, so a jab mash on wake-up starts the special on frame 2 (act 21): Hyakuretsutou's first hit box on 11,
+  Fuusetsu Zan's on 6.
+- **Specials that run a frame ahead of their animation:** an init that sets the animation and then runs the move's
+  first step, whose `pl_char_move` counts the first frame at once. Cable's Psimitar (`psimitar_init`), Omega Red's
+  Omega Strike (`s_pl30.c` `strike_init` → `strike_throw`: as a True Reversal vulnerable again on 4, first hit box on 14)
+  and Mega Man's Mega Uppercut (`s_pl1c.c` `upper_init` → `upper_rise`: first hit box on 12; `upper_rise` adds 8 dots
+  and `upper_step` 40 units forward, 53 units by frame 7).
+- **Chun-Li's →+HP** (`s_pl1b.c` `stand_punch`, `pl1b_at_fwd_hp`): animation 21 and an effect, `shl1b_00_set(pl_w, 5, 0)`,
+  that carries the hit box (ef_no 0x1B00 in the pool); it hits Ryu on 12 in the frame-1 throw setup. Her ↙+cr.HK hops:
+  Ryu's up-back air-guards it on 8 and his Shoryuken (L) meets her on 8.
+- **Catch boxes during attacks:** Thanos's cr.LP and cr.HP have no catch box on any frame, so `catch_ck` can't take
+  him once either has started (Magneto's frame-4 throw comes out as his s.HP).
+- **Blackheart's holding fiends** (`shl35_04.c`): his s.HP's five fiends hold the opponent (`shl35_04_hp_hold`,
+  `hold_timer` 120) and each, on odd frames, calls `hold_damage(-1)` (`shl35_04_dm_ck`), which sets `vital_fill_cnt`
+  (+0x32A) to 50 and moves the combo damage. The drain goes on through a guard and the defender's own hit stop.
+- **Blackheart's air dash** (`pl_fly.c` `fly_start5`) keeps only forward or back (dir & 3) and rises 3 dots a frame:
+  no tri-jump down-forward. His throw lifts the opponent about 205 units; the 16 damage comes on 129, the landing on 148.
+- **Empty tri-jump timing:** the air dash comes out 10 frames into the super jump at the earliest. Dhalsim's, Doom's,
+  Iron Man's and War Machine's (on −14 from a super jump on their first free frame, −24) last to frame 3: Dhalsim
+  lands on 8, and the three fliers are still about 34 units up, so a low pressed on 4 comes out in the air.
+- **Magneto after a tri-jump:** the front j.LK hits on 1 and he is free in the air on 12, where a button is an air
+  normal (LK again: j.MK, the chain); he lands on 14, where a ground normal starts. After the cross-up j.HK he is free
+  on the ground on 16.
+- **Magneto's ↓+LK dive:** LK in the air with ↓ or ↘ held is the dive (animation 12/3, hit record 0x12), not the
+  j.LK: an air dash ↘ still held as LK is pressed gives the dive. LP+HP ↘ in the air below about y 150 is no air dash
+  but his j.HP (11/2): the jump out of the dash with Psylocke is too low for one.
+- **Ryu's jumping kicks:** the diagonal jump's j.HK, hit record 0x19, is animation 20/5 (start-up 8, active 6, 21
+  frames); 12/2 is the up jump's HK (hit record 0x11).
+- **Captain Commando's assist** lands on 23 and can first be hit on 33.
+- **When an assist attacks:** `act_change_assist_move` (pl_main.c, DC 0x8C04A1B0) runs while the partner flies in
+  (act 0x1C) and, on the frame it lands, reads its point's `routine_1` (+0x005, `vs_sys_w->team_w[pl_no][0]`): 2
+  (PL_CAUGHT, thrown) or 3 (PL_DAMAGE: hit stun, launch, knockdown) sets N_STAND and it leaves; 0 or 1 (free, guarding,
+  throwing) calls `pl_tbl[TBL_SP_ASSIST]`, its attack. The point is checked on no other frame. The point's work runs
+  first (slot 0 before the partner), so a point freed on the landing frame counts as free. Measured
+  (`tests/autotest/test_assist_rule.py`, Captain Commando β called in Ryu's get-up): a cr.LK hit on 1 holds Ryu at
+  routine_1 3 through 22, 0 on 23, and the Corridor starts on 23; a chain, a sweep, a launch or a throw on 4 still
+  holds him on 23, and Captain leaves on 24; Ryu hit on 35 doesn't stop the Corridor (it hits Magneto on 37);
+  Captain hit on 33 or 36 stops it (he leaves on 56 or 59). True Reversals changes nothing.
+- **A motion and the turn:** a free fighter is turned to face the opponent's point, and a motion is read by the
+  facing. Magneto's EM Disruptor (←↙↓↘→ + LP) begun while he faces the other way (Ryu's Shoryuken has passed over
+  him while he blocked it) turns under him and comes out as his s.LP, or not at all. After the Corridor and a blocked
+  Shoryuken he is free on 67 but still faces Captain Commando, away from Ryu, through frame 110.
+- **The walking-back bait guards on frame 2**, as soon as the reversal starts (act 18), and stops walking.
+- **M. Bison has no invincible reversal:** the reversal input is the Bison Warp (act 29), no hurt box from 6, back down
+  on 40.
+- **↙ + LP+HP from a walk** is a back dash (act 11): Shuma-Gorath is 285 units away by frame 3.
+- **Iceman's assist setup:** his sweep's recovery (act 20) ends on −27 and he stands from −26, the assist input's
+  frame; the input on his first free frame works, and the blade hits on 2.
+- **Normals that attack with an effect** (`docs/move_effects.js`, from `tools/move_effects.py`): Cyclops's s.HP and
+  cr.HP, Iceman's s.HP, cr.HP and s.HK, Mega Man's s.HP and cr.HP, B.B. Hood's s.HK, Iron Man's and War Machine's s.HP
+  and cr.HP, and Sentinel's s.HP and cr.HP carry no attack box on the body's frames. The effect the move's code makes
+  (spawned on the frame its animation's cg_type mark is set, or on a timer) carries it; `allchars.ts` `fxMove` places
+  the effect's animation boxes frame by frame from the effect run's spawn point and speed. A shot travels: `reachK`
+  gives the first frame its boxes reach the defender at a setup's spacing. B.B. Hood's s.HK shot, out on frame 1 at
+  her feet, reaches Ryu at the meaty spacing on 18; a hit on her before then doesn't stop it (the jab and cr.HP
+  trade with it), and a shot still far off doesn't turn ↖ into a guard (Ryu jumps). Sentinel's rocket arm
+  (`shl34_03.c`) misses a standing Ryu at the frame-1 throw spacing. Read from RAM (frame_box +0x1C0 into hit_box_tbl
+  +0x170, through the 0x0C mirror; `ALLCHARS_OBJ=3`), its boxes are where the model has them: the head 88 dots out
+  and 104 up (box 72 to 104 out, 89 to 119 up), over Ryu's head box (74 to 94). But the head calls `hit_work_set` only
+  in `shl34_03_init`, before it has a box, and the parts (32 dots apart beyond it) only on even frames while the
+  head's `b` is set (`shl34_03_wait`: the animation's cg_prm, 127 clears it). Up close only the head overlaps.
+- **Jump starts:** Ryu's pre-jump hurt box is 30 to 90 dots up (`frame_box` 0 from frame 1). Hayato's s.HK opens with a
+  box 9 to 29 up (under it); Silver Samurai's, active on frame 1 only, meets Ryu's last get-up hurt box (`frame_box` 1).
+
+### Contacts, frame by frame (`tests/autotest/test_sim_trace.py`)
+
+Every cell of the wake-up explorer's first decision (Magneto against Ryu, 308 cells, with and without
+Ryu's assist call) traced each frame (group +0x159, animation +0x158,
+sprite +0x144, disp_dir +0x130, place, hit stop +0x1A0, cg_se +0x14C); `tools/simulate.py` plays the
+explorer's scenes by these rules and scores them against the traces (docs/media-simulation.md).
+
+- **Hit stop:** a contact gives both fighters the record's `hit_stop` (+0x05; 10 for these normals,
+  for the Shoryuken's record 51 and for Magneto's throw). The attacker's animation and place hold for
+  `hit_stop` frames after the contact frame, except frames whose `cg_prm` has bit 7, which play on
+  (`pl_frame_jump`, called in the hit stop outside `PL_DAMAGE`): leaving such a frame with low bits n
+  steps back n − 1 frames. Magneto's j.HK (12/2) cycles sprites 661, 662, 663 through the hit stop
+  and goes on to 664 after it. Only the animation plays on: the place holds (Psylocke's blade, 21/12,
+  whose 539 frame has `cg_prm` 0x81, shows 539 at the same height through both of its hit stops). The fighter hit or guarding holds one frame more: its reaction's first
+  frame shows on the contact frame, through the hit stop and on the two frames after.
+- **Shake:** `dm_ko_shake` moves a fighter in `PL_DAMAGE` (hit, not guarding) 5/3 of a unit (a dot) a
+  hit stop frame: back where bit (`hit_stop` & 31) of 0xCCCCCCCC is set, else forwards, by its
+  `disp_dir`. A hit stop of 10 gives +1, +2, +1, 0, +1, +2, +1, 0, +1, +2 dots, and the last 2 dots
+  stay. A fighter hit from behind turns at the contact (the cross-up flips Ryu's `disp_dir`), and
+  shakes towards his new facing.
+- **Slide:** the defender steps `back_step_tbl[n]` dots a frame (`hit_data.BACK_STEPS`, the table
+  from `guard_back_set`) along the attacker's facing (`dm_at_dir`), so a cross-up pushes Ryu towards
+  the side Magneto lands on. A hit's steps start on the second frame after the hit stop (frame
+  `hit_stop` + 2 from the contact), a guard's on the first (`hit_stop` + 1). Measured: cr.LK hit table
+  0, j.HK hit table 1, cr.HP guarded table 2 (78 dots), the Shoryuken guarded table 2.
+- **Air guard:** a guard in the air (pl_dmg.c `guard_char_set`, its air branch) takes
+  `dm_back_set` instead of the steps: `back_spd_tbl[n]` (chrdef.c, 1280 to 5120 in 256ths of a
+  dot) with n the record's power (byte 9) moved by `weight_diff_tbl` on the two `weight_tbl`
+  entries (`dm_back_no_get`), no faster than 19 dots. Its acc.x is cut to 1/256, a rising speed
+  to none and a falling one to 1/16. `act_air_guard_hold` (pl_main.c) calls `pl_jump_move`, which
+  holds spd.x inside the jump's limits (`jump_limit_tbl`, `sjump_limit_tbl`, chrmove.c: Ryu's
+  1280, 5 dots a frame) and adds it, then, while `guard_timer` lasts, `back_move_wall`, which adds
+  it again. Ryu guarding Magneto's s.HP (record 2: power 15, guard time 0, so 18 frames) in the
+  air goes back 10 dots a frame for 18 frames after the hit stop, then 5, falling from rest at
+  his jump's gravity (0.42 dots a frame each frame): measured 9.9 to 10.0 a frame in the thr4
+  chicken-jump and up-back traces. `act_air_recover` (pl_act.c) sets `sjump_flag`, so a guard in
+  the fall out of an air recovery is held to `sjump_limit_tbl` (Ryu 1024, 4 dots): 8 dots a frame
+  in the crhp_hi:crhp:ub trace (record of Magneto's cr.HP), each frame 0.009 less (the acc.x cut
+  to 1/256, added by `back_move_wall`). That fall is 10.1 dots on the first free frame and 0.33
+  more each frame after (6/0 while ↖ or ← is held); the guard sets it to 0.375 dots, then the
+  same 0.33 a frame each frame. `act_air_guard_hold` sets the jump's fall (1/9, `Char_Jump` 9)
+  once the guard time is over and `pl_guard_dir_ck` finds no attack out: Ryu guarding the thr4
+  s.HP shows 6/2 to frame 40 (18 frames after the hit stop), 1/9 on 41 in the air, and lands on 42.
+- **Air proximity guard:** with ↖ held in a jump, an attack of the other side out (`em_atck_out_ck`)
+  turns the jump into `act_air_guard` with no contact, from his second frame in the air (Ryu: frame
+  5 of a back jump). `act_air_guard_start` plays 6/0 until `pl_char_move` reaches its last entry
+  (Ryu: 7 frames shown), then `act_air_guard_hold` shows 6/1 and, with nothing out, sets 1/9 for
+  the rest of the flight (`pl_jump_move` carries on throughout). Traced: late ub, Magneto's cr.LK
+  out on frame 5, 6/0 5 to 11, 6/1 on 12, 1/9 from 13.
+- **Guard held out of a stun:** a guard stun ending while an attack of the other side is still out
+  keeps the stun's own guard (5/3, crouching 5/7; `act_guard_hold`) until none is, then the guard's
+  end (5/2) for 6 frames before the walk. Magneto's cr.HP (9/2) carries the attack flag
+  (`cg_atck_flag` & 0xE0 >= 0x80) for its first 35 frames, held by the hit stop: blocked on frame 1
+  with no cancel, Ryu holding ← stays in 5/3 to frame 37, 5/2 from 38, walks from 44. Cancelled
+  (Flight on 2), the stun ends on its own frame (29), then 5/2 to 35 and the walk from 36.
+- **Jump:** `act_jump` (pl_act.c) takes the direction from the lever (`jump_dir`: forward, back,
+  or straight up) and `pl_jump_spd_set` its speeds from `jump_spd_tbl` (chrmove.c). Ryu leaves the
+  ground on frame 4 and his feet are up for as long as `jumpHeight` stays above the floor: 46
+  frames straight up and forwards (landing on 50), 48 back (landing on 52), measured in the bait
+  traces. With the lever still up on landing he jumps again: the landing (1/3, 1/4, 1/5) for one
+  frame, then the next pre-jump, a 52-frame cycle for the back jump; at the eye's wall
+  (`pl_wall_ck`) the back jump goes straight up.
+- **Reaction:** `dm_char_set` picks the hit's group 13 animation (cr.LK, `K_LOW`: 13/3; j.HK,
+  strength 0x20: 13/1), which runs its own length after the held frames: 13/3 11 frames, 13/1 18.
+  A guard holds 5/3 past its guard time while ← is held, and 5/2 follows on release.
+- **Marks and sounds:** the hit mark (+0x0B) shows from the frame after the contact; the fighter hit
+  doesn't flash. A guard plays common sound 37 (`guard_mark_set`; 38 for a metal fighter) with the
+  guard mark. A hit plays `hit_se_tbl[hit_se]` and the victim's voices 42 and 43 (`dm_se_req`).
+- **Hyper combo and snapback stop** (decomp `pl_sub.c` `hyper_stop_set`, `pl_hyper_stop_ck`,
+  `all_move.c`, `pl_main.c` `player_move`, `hyper_ef.c`): a hyper's flash (`pl_hyper_flash`, from
+  `pl_hyper_start`) and the snapback's (`pl_snap_flash`) set their side's bit in the caller's
+  `hyper_stop_flag` (+0x248), copy it to `vs_sys_work.game_stop` (0x8C2895F6, a bit for each side)
+  and zero `hyper_stop_timer` (+0x249). While `game_stop` is set:
+  - every fighter of the other side, point and partners, is skipped (`player_move` returns): its
+    animation, place and timers (guard stun, hit stun, hit stop, an assist's own count) stand still.
+    The caller's own side moves only where `stop_move_flag` (+0x3F0) is set, else only its
+    animation's jump frames step (`pl_frame_jump`);
+  - the effect and shell chains (`CHAIN_PLS`, `CHAIN_SHL`: projectiles, Captain's Corridor) don't
+    run, only their `_ST` chains; the hit check finds nothing; the screen is drawn at half
+    brightness (`bright_set( 0.5f )`) and the other side's fighters take colour 2.
+  - The stop lasts while the caller is in the hyper (`act_st` N_SUPER or N_CHANGE, `routine_1`
+    PL_NORM): `pl_hyper_stop_ck` clears the bit on the first frame the caller is in any other act or
+    is hit. Otherwise the flash effect (`hyper_ef_set`, its `nml` kinds 0, 4, 5 and 6, the
+    snapback's) ends it after 45 frames (`timer0` 44), and gives every fighter of the other side not
+    being thrown `hit_stop` = 10: they stay frozen 10 frames more while the caller moves on. The
+    level-up flash (kind 1) counts 20 frames once the caller's `stop_move_flag` is clear.
+  - Kind 0 and 5 also set the caller's `catch_ng_timer` and `nml_catch_ng_timer` to 12 (kind 4:
+    30) and `dm_flag` (+0x19D) to 0 as the stop ends.
+  - The traces log `game_stop` (`stop`), each side's `hyper_stop_flag`, `hyper_stop_timer` and
+    `stop_move_flag`, and `hyper_bg_req` (0x8C289666). A trace has a row for every game frame, the
+    frozen ones included, so its frame numbers count the stop.
+  - Measured under Magneto's Magnetic Shockwave and snapbacks (the wake-up traces): `game_stop` is
+    set 46 frames (his `hyper_stop_flag` 45). Every fighter (Magneto, Ryu, Captain Commando,
+    Psylocke) and the camera keep their sprite, place and counters through it; Magneto's sprite
+    changes 2 frames before it and holds. Magneto moves on the frame after it; Ryu's side 10 frames
+    later (the `hit_stop` set on its last frame), unless a hit lands first: the snapback hits Ryu
+    on the frame after the stop. `hyper_bg_req` is 17 from the Shockwave's stop's first frame for
+    76 to 81 frames; the snapback sets none. The EM Disruptor, a special, has no stop. The stop's
+    first frame after the start of act 29 varies with the hit stop the move is entered in: +23
+    (Shockwave from a hit), +27 (Shockwave cancelled from a block), +14 (snapback), +8 (snapback
+    chained from the cr.MP), so the scenes take it from each run's trace (`stop`).
+- **Captain Commando called in the get-up** (the wake-up traces): he is off the screen on frame 1,
+  jumps in (1/1) from frame 2 at 64 dots up, 78.5 at the top on 8, 7.5 on 22, moving 18.3 dots a
+  frame; he lands on 23 (0/17). With Ryu hit he starts to leave (24/4) on 24. He starts on frame 2
+  336 dots behind Ryu's place on frame 1 and, where nothing pushes him, lands 48 in front of it
+  (`pl_act.c` `pl_assist_in_set`: his `change_in_ofs`, then 640 units back over 21 frames). Every
+  assist lands by its own entry in `chrdef.c` `change_in_ofs_tbl` (by character and assist type,
+  dots, negative in front of the caller): Captain Commando β (the Corridor)
+  48 in front, Psylocke α (the blade) 80 in front, from the caller's place at the call as the
+  pushes have left it (Psylocke's landing pushes Ryu back before Captain's call). The jump-in
+  crosses at the same speed whatever
+  the assist does next, and lands on the same place whether or not it is hit later. The
+  entry never sets the air stance, so his push box is a standing one in the air: landing in front
+  of Magneto, the two move apart half the overlap each (measured: from frame 21, 4, 9 and 9 dots).
+  - Hit, he stays on the screen: a happy birthday's flight stops him 211 dots from the middle while
+    Ryu's snapback flight goes on.
+  - A snapback that hits both Ryu and Captain Commando (a happy birthday) stops each of them once
+    and launches them alike: Captain holds 13/2 to the frame Ryu leaves the ground, then rises
+    (13/17) and falls (13/22) at Ryu's height frame for frame and Ryu's speed back, until the
+    screen's edge stops him.
+  - Psylocke's assist blade, hitting Ryu and Captain together as he leaves (meaty cr.LK with the
+    call, Ryu answering ↘), launches them alike: both hold 13/0 from the hit (30) to the frame they
+    leave the ground (35), rise in 13/16 and fall in 13/21 (110 dots at the top on 56), a second blade
+    hit in the air shows 13/10 for 14 frames, and both land on 74 (13/26), lie on 86 (13/31) and get
+    up on 95 (17/0); Captain hops off (24/2) the next frame, held at the screen's edge until then.
+  - After the front tri-jump's j.LK and cr.LK combo on a crouching Ryu with the call (Psy-Blade,
+    Ryu holding ←): Ryu slides 45 dots by 36 (17 from 12 to 15, 30 from 26 to 36), walks back
+    (0/3) on 37 and 38 and guards the blade (5/0) from its first frame, 39; it is blocked on 42
+    (5/3 to 66, then 5/2 to 72, 30 dots of push) while the same blade hits Captain, 69 dots from
+    her, and launches him (13/16 on 48, 142 dots up on 68). Captain, landed on 23 at 167 and hit by
+    Magneto's cr.MK on 28 (13/4, hit stop 10), slides 48 dots to 38 and 18 more after the blade.
+    Psylocke lands 59 dots in front of Magneto on 38; her guard lets go when she starts to fall
+    (1/9 on 66).
+  - An assist called in lands change_in_ofs_tbl's value (chrdef.c, by character and assist type)
+    in front of its caller, sign reversed: Captain Commando's β −48 gives 48 dots, Psylocke's α −80
+    gives 80.
+  - Another hit on him as he leaves (a tri-jump's j.LK) keeps him on the ground in 13/0 for the hit
+    stun Ryu takes from the same hit; he stands one frame (0/17) and hops off (24/2) at once.
+  - Over a Magneto who has flown (Flight), the Corridor whiffs with Captain landing between the
+    two points.
+- **A blocked heavy's push back** runs on after the block's guard stop: Ryu, crouch-guarding
+  Magneto's cr.HP, slides 77 dots over the 19 frames after the 11-frame stop, slowing.
+- **Footage:** a Flycast clip shows each traced frame's state one frame later.
+- **Draw order, facing and see-through** (decomp `disp.c` `prio_disp`, `sprite.c` `col_send`, `pl_sub.c`
+  `pl_prio_set`; a work's `prio` +0x024, `sub_prio` +0x031, `alpha` +0x108, `disp_dir` +0x130,
+  `cg_prio` +0x148):
+  - Works are drawn by priority 0 to 15 at depths 15 to 29 by twos (0 to 7), 10 to 13 (8 to 11) and
+    30 to 33 (12 to 15); a smaller depth is nearer, and each sprite drawn adds 0.001 to its
+    priority's depth. Within a priority, `sub_prio` orders them, lowest first.
+  - The fighters take priorities 1 to 6 each frame: `team × 5 − pl_no + cg_prio − prio_ofs`, plus 16
+    for a normal, 32 for a special or hyper, 8 in the air, less 8 or 16 in `routine_1` 1 or 2, less 32
+    hit, blocking or down. The six values are sorted as unsigned bytes (a negative one counts as the
+    largest; on a tie the higher `work_no` first) and take 6 down to 1 in that order: the smallest
+    gets 6 and is drawn furthest back, the largest gets 1 and is drawn nearest. An effect copies its maker's `prio` when made, unless its code
+    sets one: 0 and 8 to 11 put it in front of every fighter, 7 and 12 to 15 behind every fighter.
+  - `disp_dir` 1 draws a sprite mirrored, facing right. An effect copies its maker's; some code turns
+    it (`disp_dir ^= 1`: Iron Man's Repulsor Blast, the Corridor's side pillars, `shl38`) or sets a
+    constant. With a constant, most code picks the pictures by the maker's facing instead (Omega
+    Red's coil negates its direction when he faces right, `shl30_01`), so the piece still mirrors
+    with him; Fatal Claw's two slashes (1 and 0, `shl07_02`) keep their facing on the screen.
+  - Every sprite goes to the translucent list with `spr.trnsl = alpha`; the palettes' alpha nibbles
+    are all 15. An effect starts at its maker's `alpha` (1.0, `CHAR_PART_COPY` copies +0x0DC to
+    +0x19C), and some code lowers or fades it (Cable's Viper Beam 0.5, `pls17_00`).
+  - Colour 2 (`pl_color_set`, the other side in a hyper's stop) sets `trans_flag` on the fighter's 8
+    palette lines; `col_send` then sends each colour with red, green and blue halved, alpha kept.
+- **Measured motion** (`tools/measure_motion.py`, `web/src/design/measured_motion.json`):
+  - Ryu's Shoryuken (21/2) stays on the floor through its first 9 frames and rises from frame 9:
+    68 dots up at its top, a 55-frame path that lands 44 dots ahead. Guarded on its first active
+    frame, it reaches the top as Magneto's s.LP hits.
+  - The Shoryuken's act (`s_pl00.c` `sp_shouryu`) steps its animation on the ground until a frame
+    without a mark (`cg_type`, the frame's byte 1: 280 and 281 carry 0x80, 282 none), leaves the
+    ground there at 8 dots a frame up, 6 across (`shouryu_init`), slowing by 0.5 up and 0.4375
+    across; across stops when its speed would turn, and from the top it falls by 0.75 a frame
+    (`shouryu_gravity`). Falling (`shouryu_fall`) it steps the animation only while the frame has
+    no mark, so 284 (marked) waits from its start (frame 24) to the landing (frame 39, 17 frames in
+    all), then 285, 103, 69, 103 and 102 play on the ground to frame 55. The same wait is in Ken's
+    and Akuma's Shoryuken and in some 30 other acts (`s_pl02.c` to `s_pl36.c`); a jump's normals
+    step every frame and go back to the jump's pose at their end (`pl_jump_ret`), and the
+    knock-downs hold by their animation's loop.
+  - A launch (`pl_dmg.c` `dm_blow_set`) first shows a hit animation by strength and stance: on the
+    ground `dm_char_set`'s (a heavy standing 13/2) for 2 frames after the hit stop, in the air stance
+    `dm_air_char_set`'s (13/10 to 13/12, a heavy 13/12) for 10. Then the flight's: 13/17 for a
+    knock-down (`dm_07_1`), 13/34 for a snapback on the point (`dm_snap_fly`), which lands in 13/13
+    and leaves in 13/34. Measured: Magneto's snapback on Ryu standing shows 13/2 for 6 frames (a
+    4-frame stop) then 13/34; chained from the cr.MP, with Ryu still in its stun, 13/12 for 14 then
+    13/34. A launch by Psylocke's blade from the ground (`dm_spark`) keeps the ground's 13/0 until
+    the fighter leaves the ground and flies in 13/16 up and 13/21 down; a hit in that flight shows
+    13/10, and the flight's animation starts over after it. The hit stop holds the launch's
+    animation: after it, it goes on from its second frame (13/12: 351 through the stop, then 352,
+    353, 354 for 4, 353, 352, 351).
+  - A hit stop that starts in one step runs on into the next with the same animation: Magneto's
+    meaty cr.LK holds Ryu's 13/3 on its first frame for 12 frames, and it goes on from there (345 on
+    frame 14, 344 on 20).
+  - A juggle hit in the frames the defender is held after a super's stop (the stop's length plus
+    10) ends the hold there: he is still where the stop found him until then, and his flight plays
+    from the hit.
+  - Magneto's tri-jump from a stand (↓, then ↑ and the air dash ↘, j.LK): 2 frames crouching (3/1),
+    the super jump's start 3 frames on the ground (1/6, its first frame a tick short), its rise 5
+    (15.4 dots a frame), the air dash 5 (26/7 from its frame 2, from 47.7 dots down 6.7 a frame, 18
+    dots across on its first frame and 8.4 a frame after, on its own 5 frames: the j.LK's first is
+    where the dash's last left him; Ryu's push box then pushes him out 8, 16 and 8 dots), the j.LK from 21 dots, down 6.3 a frame outside its hit stop, to the landing on frame
+    29; landing 21 frames (1/4), then 3/0 for 11 with ↓ held (from its frame 2).
+  - Hit in the air, a fighter takes his reaction by the attack: Magneto's s.LP gives Ryu 13/10 (held
+    through the hit stop), his s.HP a launch through 13/12, 13/18 and 13/23, the Shoryuken Magneto
+    13/12, 13/16 and 13/21; each ends with the recovery 13/30 and the landing (3/0). He goes away
+    from the attacker, facing him.
+  - Thrown by Magneto's 15/0, Ryu is held 54 dots up at once (16/0), then cycles 16/0, 16/3 and 16/4
+    against Magneto (16/3 and 16/4 swing him over to Magneto's front), and is flung away in 13/0 at
+    about 13 dots a frame.
+  - Walking after his guard stun with the arrow still held, Ryu goes back (0/3) at 3 dots a frame,
+    or forwards (0/2) at 4 when the cross-up has turned him to face that way (← in `sg`, → in
+    `xg`).
+  - Walking pace, the median of every walking frame clear of the other point (more than 56 dots
+    apart): Ryu 3 dots a frame back (0/3), 4 forwards (0/2); Magneto 2.5 back, 3 forwards. These
+    are walk_spd_tbl's (chrmove.c) values over 256: Ryu 1024 and −768, Magneto 768 and −640. Walking
+    into the other point both move half the overlap (`push_both`): Ryu's 4 becomes 2 a frame each.
+    Walking away from each other, the two points stop 345.6 dots apart.
+  - Ryu's push block with his call pressed on frame 1 and nothing to block (the bait) is a back
+    dash: 2/1 for 2 frames (act 11, 11 dots back), then the HP's cr.HP (9/2, act 20), which slides
+    on with the dash, 99 dots more, slowing to a stop 18 frames in. Without the call the same
+    inputs are a cr.HP from a crouch (3/1), in place.
+  - The tech mash's stepping punch against the bait: Ryu walks in (0/2, 4 dots a frame) on 1 to 4,
+    the punch (20/0) from 5; Magneto guards it twice, on 27 (hit stop 10) and 41 (12), and with
+    the call the Corridor between them on 37 (12).
+  - Ryu's Shoryuken blocked by the bait: Magneto's s.LP hits him at the top of the rise on 36,
+    5 dots in front of his start and 68 up, and he falls from there (13/10, 13/23, 13/30).
+  - After the throws' s.HP (thr1 over on 44, thr4 on 50) Magneto, still holding →, walks in (0/2,
+    3 dots a frame) where Ryu guarded it (`sg`, `cg`, ↖ and the chicken guards); where the s.HP
+    hit (the test holds ↙ 2 frames after Magneto's hit) or with the call (↙ from 20) he crouches
+    (3/1).
+  - Push block: the blocked attacker stays in his attack (no guard) and is pushed back about 197
+    dots, from 12 frames after the contact (16 dots a frame at first); the defender moves 6 to 8.
+  - Captain Commando (Ryu's call, A1 in the get-up) is in the air from frame 2 (1/1), on the floor
+    on 23, and starts his Corridor (22/8) on 24. With Ryu hit or thrown on 23 he goes into 24/4 on
+    24 and hops off (24/2) on 66: `act_change_assist_end` sets `timer0` 40 and leaves once it counts
+    below zero. No cell of the first decision hits him.
+  - The Corridor on Magneto (16 call cells hit him, 57 see it guarded). Hit on the floor (frame 36
+    to 37) he holds a ground reaction for 14 frames, standing 13/2 or crouching 13/8, hit stop 12,
+    then 13/17 launches him along Captain's facing at 12.76 world units a frame across and about
+    22 a frame up at first, slowing by about 0.75 a frame each frame: about 790 units up at the
+    peak on 82 (13/22), falling in 13/30 from 90. The traces show one Corridor hit, no camera
+    fields, and his x held about 570 units from Ryu's (the farthest two points get apart).
+    Guarded, he guards from 24 (5/4 crouching, 5/0 standing after the bait and the Psy-Blade) to
+    68, then 5/6, crouching from 74.
+  - The tech row with the call (cr.LK, s.LP and tri-jump front meaties): Ryu, hit on frame 1, is
+    free on 23, steps (0/2) and does the stepping punch (20/0) from 25. Magneto guards the Corridor
+    on 37 crouching (5/7, hit stop 12) and the stepping punch's two hits land on him in it: 47
+    (13/7, Ryu's hit stop 10, `r_se` 150) and 61 (13/8, hit stop 12, a slide of about 130 world
+    units from 75). Captain's hit stop counts down from the guard alone: neither hit is the
+    Corridor's. Magneto stays on the floor, crouching from 98. Without the call the same stepping
+    punch is guarded standing on the same frames.
+  - Psylocke's Psy-Blade (21/12) starts on frame −1 after 20 frames in the air (1/1, to frame −3)
+    and one landed (0/0, frame −2). Whiffed, she
+    rises to 85 dots by frame 21, falls in 1/9 on 22 to 42, lands in 21/14 on 43 to 57, stands on 58
+    and is in 24/4 from 59; guarded, all of it comes 4 frames later (its hit stop). She stays in
+    24/4 to the end of every trace (at least 68 frames). It hits twice, on frames 2 and 9 (hit stop
+    4 each): the second launches a standing Ryu out of 13/0 into 13/10, or hits his standing guard
+    again; it passes over a crouch (one guard, on 2).
+  - Magneto's opening before the throws (thr1, thr4): he comes down from the knockdown's j.HP
+    (11/2, then 1/10), lands (1/3) on −25 and walks in (0/2, 3 dots a frame). From −16 his push box
+    meets Ryu's, who is getting up (17/0): both are on the ground, so each moves half the overlap
+    (`pl_push` `push_both`), Magneto on at about 1.5 dots a frame and Ryu back 29 dots by frame 1.
+  - Magneto's opening in the other cells: the same fall and landing at 31 on −25. Before a ground
+    meaty he walks in for 2 frames (to about 22) and floats in 0/4 (155 to 168, sinking 6 dots)
+    until his attack; a crouching attack (the cr.LK, the cr.HP) has 3/0 for its 2 frames before.
+    Before the bait he plays the whole landing (1/3, 220 to 229) to −7 and walks back (0/3), 2.5
+    dots a frame, from −6.
+    Before the tri-jump in front: landed to −18, 3/0 on −17 and −16, the super jump straight up
+    (1/6) from −15 (off the floor on −11), the air dash down-forward (26/7) from −7 and the j.LK
+    (12/0) from −2; against a fighter crouching on frame 1 (the crouch guard, the Shoryuken's
+    motion, the mashed cr.LP, the push block) all of it a frame earlier. Before the cross-up: 3/0
+    on −24 and −23, the forward super jump (1/7) from −22 (off the floor on −18), the air dash
+    (26/7) from −10 and the j.HK (12/2) from −7.
+  - Ryu holding ↖ against the frame-1 throw's s.HP guards it from frame 1 (5/0, 5/3 from 6 to
+    34) and is in the air on 35: the air guard (6/0) to 41, 6/1 on 42, 1/9 from 43. He goes back
+    4.12 dots a frame and up 10.0, 19.6, 28.7 … to his top, 123.6, on 58 (24 frames after 34): a
+    parabola.
+  - After the tri-jump's j.LK in front: pushed out of Ryu to 3 by frame 0, it holds there through
+    the hit stop (1 to 11), lands (1/4) on 12 at 9 and crouches (3/0) from 14.
+  - The Psy-Blade on a crouching Ryu: 13/6 from the contact, then the same launch (13/10 on 7).
+  - `pl_frame_jump` (pl_sub.c) acts only when the animation's `cg_prm` byte changes: it compares
+    the new frame's `cg_prm` with the old one, so a run of frames sharing a jump code (Magneto's
+    j.HK, 661 to 663, all 0x80) plays straight through, and the jump back happens on leaving the
+    frame whose code differs (663, 0x83, back 2 frames). It reloads the frame it jumps back to,
+    with its timer one longer, and steps it once. Psylocke's blade (539, 0x81, back 0 frames)
+    holds 539 through both of its hit stops; the first frame after the first stop is 539 in the
+    game, and the frame after the second is 541.
+  - The True Reversals Shoryuken cells with the call: Captain comes in on frame 1 and the
+    Shoryuken starts on frame 1, as without the call. It hits Magneto on 4 against the meaties,
+    the s.LP, both tri-jumps, the throws and the late low, and the Corridor finds him down
+    (whiff); it hits Psylocke on 4 and Magneto guards the Corridor on 37; against the bait it is
+    guarded on 4, Magneto's s.LP hits Ryu on 35 and the Corridor hits Magneto on 37; against the
+    dash-in cross-up it whiffs and Magneto guards the Corridor on 37.
+    Every character's `plXX_com_ck` (Ryu's `pl00_com_ck`, 0x0CE3001C in his overlay) tries
+    `pl_v_combi_ck`, then `pl_assist_ck` (0x8C054B34), and returns as soon as a call goes
+    through, before any special is read. The A1 press on −12 starts `partner_ck`'s 16-frame count
+    (0x8C054634, `assist_timer` +0x24A: 4 on frame 0), and the call goes through in the first
+    command check that runs with Ryu standing. True Reversals runs that check (`pl_wait_com_ck`,
+    0x8C053CF4) inside the get-up's last step, with the buffered LP made to read as changed; the
+    call goes through there (count 0, `delay_change_flag` +0x29C set), so the wrapper runs the
+    check once more and the Shoryuken is read. Frame 1's second pass (`pl_act_set`'s
+    `move_again_flag`) reads LP as held, not changed, so that reread is the Shoryuken's only
+    chance. Measured (`tests/autotest/test_tr_assist.py`, against the bait): with A1 on −12 or
+    −13, or pressed with the LP, both come on frame 1; A1 on −14 runs its count out in the
+    wrapper's check (no call) and the Shoryuken starts on frame 1. In the original game the same
+    call goes through on frame 1's second pass (pressed on −13 or later; on −14 the count runs out
+    there and no partner comes), and the frame-2 Shoryuken comes out on 2.
 
 ## Unused animations and dead move routines
 
 Each character's animations sit in section 5 of `PLxx_DAT.BIN`, which the game keeps at the
-character's +0x168 (`tools/sprite_dump.py`). `docs/anim_audit.js` and `docs/anim_groups.js` list
-the 1,296 entries that no code plays, 173 of them a single frame long. The audit counts any code
+character's +0x168 (`tools/sprite_dump.py`). `docs/anim_groups.js` lists the 656 animations that
+nothing plays, 95 of them a single frame long. 230 of them are duplicates: each picture they show
+(a frame's sprite cells and zoom, with the marks an always-on overlay reads) is one another
+animation of the character shows, and the other way round; 213 copy a played animation. 3 of them are undetermined: Felicia's 27/4–27/6
+come only from her special 21/20 at attack level 2, which only the computer opponent's script
+data could give. `tools/anim_verdicts.json` holds what was read by hand from the code: where and
+how the game plays 405 animations whose number the code works out in a match (an aim, a piece, a
+random pose), or which share their frames with a played entry, and why nothing plays the rest. The audit counts any code
 that sets an animation, even code that never runs. So these move routines, whole in the code with
 their animations and hit records, are found only by their move type (`pl_sp_type`), which nothing
 assigns, or by their command table, which nothing checks:
@@ -675,6 +1127,8 @@ assigns, or by their command table, which nothing checks:
 | Bone Wolverine (39) | Berserker Charge (hyper): `speed_up_timer` 480, record 0x60 | `s_pl39.c sp_charge` | 22/14 | `com_charge` never checked; type 7 never assigned |
 | Bone Wolverine (39) | Berserker Slash, records 90–92 | `s_pl39.c sp_slash` | 21/36, 21/39, 21/40, 21/41–43 | `com_slash` never checked; type 3 never assigned |
 | Chun-Li (1b) | Shichisei Ranka (air hyper throw), records 0x5D, 0x22 | `s_pl1b.c sp_shichisei` | 22/11–22/15, all one 5-frame placeholder that runs into 15/2 | `com_shichisei` never checked; the art is not in the data |
+| Mega Man (1c) | Rockman 10th Anniversary logo in a projection bubble (sprites 263, 264) | none | 25/13 and 26/13, one animation (offset 0x6C14) | no `pl_char_set` of 25/13 or 26/13; no animation runs into it |
+| Mega Man (1c), Roll (1d) | Dr. Light talking in a projection bubble, facing the other way from 27/36 (Mega Man's sprites 292–301, Roll's 859–868) | none | 27/37 | no `char_set` of 27/37 and no `pls1c_00_data` entry for it; no animation runs into it. Rush's wins show 27/36 |
 
 Bone Wolverine's Berserker Charge (`S_PL39A.BIN` `sp_atck_jmp[7]` = 0x8CE33BF4: init 0x8CE33C06,
 wait 0x8CE33C86, end 0x8CE33D4E) is the adamantium Wolverine's (`S_PL07A.BIN` 0x8CE33D00) byte for
@@ -747,16 +1201,24 @@ is 0 and the round's frame counter runs. The Mayhem feature `chun_li_shichisei`
 (`tools/chun_li_shichisei.py`) checks the command, builds 22/11 and 22/14 from her jumping LK (a
 level side kick, its attack box 42 to 66 dots above her origin; Kaku Yoku Da's kick has it 68 to
 90 up, over a standing opponent from any dash height) and the star animations from her Kikoushou
-and Kikouken sprites in the span at +0x3DE4, fills record 0x5D from her Senretsu
+and Kikouken sprites in the span at +0x3DE4, moves the stars' places right (the shape and size
+kept: `shl1b_00_10_pos` is MvC1's Big Dipper, 480 by 412 pixels, which MvC1 shows across the whole
+screen, the bowl's top star at the top right and the handle's end at the bottom left), fills record 0x5D from her Senretsu
 Kyaku kick (0x45), holds the freeze for 224 frames, points 23/9 to 23/13 at frames of her own
 kicks in group 20 (five after-images where the kanji were), and points kind 8's three routines at
 a piece that adds, on the catch's first frame, `flash_white_set` (unless `Sys->no_flash_flag`),
 a level-3 screen quake and `Vib_req(pl_no, 5)`; in the hold, the hyper background's colour (the
 low four bits of `vs_sys_w->hyper_bg_req`, read each frame: 1 blue, 2 green, 3 red, 4 white)
 stepping every 8 frames; and in the hold's last 24 frames, every 2nd frame, a `hitmark_set` kind-4
-spark at a random point on the victim. It mirrors grip 9, the turn and the vector
-(28), so the victim is held at the tip of her kick and knocked away in front of her (36 damage
-on Ryu: 4 and 32). A white flash (flash mode 1) draws no sprites and no stage, only the far
+spark at a random point on the victim with `hit_se_req(victim, 3)`, the common bank's heavy hit
+sound. A hit's sound is `dm_se_req` (0x8C0422FE): the record's `hit_se` (+0xD) picks one of 29
+entries of `hit_se_tbl` (sound.c; 0xFF is silent), `heavy_se` may swap it on the combo's first
+hit, and `pl_se_req` (0x8C04223A) plays it panned to the fighter's place on screen;
+`hit_se_req(pl_w, no)` (0x8C0424A6) plays sound `no` the same way. Chun-Li's records use sounds
+0 to 3 (3 on her hypers' hits, `hit_se` 8 and 12). It keeps the data's hold, which is MvC1's:
+the victim behind her back, drawn behind her (`catch_pos_set`: a grip with prio > 0 puts the
+thrower in front; a smaller `prio` draws nearer, `pl_prio_set`), turned round and flung on
+backward (36 damage on Ryu: 4 and 32). A white flash (flash mode 1) draws no sprites and no stage, only the far
 layer 2 and the front layer (the HUD) on the white background. Its stars use two of her zoom records (SPR_PRM 1 and 2, all of hers 1000/1000
 and picked by no frame): with no turn, `sprite_disp` scales a sprite about its origin, its y
 offset by the zoom and its mirrored x offset by 2 − zoom (measured).
@@ -830,6 +1292,113 @@ Hadouken without its beam, SonSon's 15/1 her HK throw with a long staff, Magneto
 his throw, Cyclops's 22/4 and 22/7 his get-up roll and Cyclone Kick landing, and
 Shuma-Gorath's 20/1 his entrance run backwards.
 
+Some unplayed animations (duplicates left out) join a played animation of the same character:
+their first picture is the played one's last, or their last the played one's first (the same
+sprite cells and zoom, or the same cells a few dots away, or the next sprite number sharing most
+cells), through a picture no more than three of the character's played animations show and not
+the stand or crouch. Psylocke's 15/1 starts on her punch throw's (15/0) last picture and stands
+her up, between the punch and kick throws `pl08_catch_set` sets (15/0, 15/2). Venom's 21/10
+starts on Web Throw (H)'s 21/6, hauls back and reaches out again. SonSon's 20/1 starts on her j.MK's
+(12/1) last picture and plants the staff; her 21/21 starts on the assist's healing peach (21/20)
+and turns it into a small peach with its leaf. Cable's 22/7 (26 frames) ends on win pose 2's (19/1) first picture.
+Roll's 22/28 (Roll in her armour, a white silhouette, then Roll without it: Hyper Roll's
+22/2 backwards) ends on 22/2's first picture. Akuma's 21/23 starts on his air kick throw's (15/4) last picture and rolls him down.
+Dark Sakura's 22/13 ends on 22/14's first picture (the next sprite, 56% of its cells), between
+the played 22/12 and 22/14. Cammy's 7/1 starts on her s.LK's (8/0) last picture and turns into a
+rising punch. Dhalsim's 15/3 starts on the Yoga Strike pin (15/2, the next sprite, 64% of its cells) and
+springs him up into a flip.
+Bison's 20/0 starts on the flight take-off's (20/3) psycho shadow and ends in his cape; his 23/16
+starts on the Psycho Crusher flash 27/12. Ken's 21/19 starts lying down and ends on the rolling
+get-up's (17/3) first picture. Storm's 21/22 and 23/18 (40 dots higher) start on the after-image
+27/21 and spin out into twisters. War Machine's and Iron Man's 20/8 end on their c.LK's (10/0)
+first picture. Spiral's 6/3, 6/4 and 6/5 start on the air guard's (6/0) last picture and turn her
+upright three ways. Colossus's 15/18 starts on Power Tackle's (21/0) last picture and his 15/21
+ends on the variable counter's coming-in picture (24/1), both in the lift-and-hurl set. Thanos's
+22/6 is Gauntlet Reality's ice pillar (22/0, which rises from flat) sinking back down, and ends
+on 22/0's first picture. Jin's 7/3 and
+9/3 start on his s.LP's (7/0) and c.LP's (9/0) last pictures. Servbot's 22/8 ends on King
+Servbot's 22/14 (the next sprite, 69% of its cells, 4 dots lower). The thrown poses 16/7 of
+Zangief, Anakaris, Hulk, Chun-Li and Sakura are their crouching hit pictures (13/7 or 13/8).
+
+## Mega Man's and Roll's helpers and items
+
+Mega Man's and Roll's helpers, items and pictures are animations of their own files (`PL1C`,
+`PL1D`), played by the shared effects `pls1c_00` to `pls1c_07` with the master player's file. In
+both files groups 25 and 26 hold the same offsets (26/I is 25/I); the code plays group 25 and
+nothing plays group 26. In Mega Man's file (`tools/sprites.py mega --group 25` draws them all):
+
+| What | Animations | Played by |
+|---|---|---|
+| Rush | 25/0 stand, 25/4 walk (3.5 dots a frame), 25/5 run (4.25), 25/6 turn, 25/12 beam in, 25/14 Mega Man's win (Dr. Light at sprite 576), 25/15 beam out, 25/18 Roll's win | the helper beside a point Mega Man (`pls1c_03`, made by `pls1c_02` at the round's start); `pls1c_07` kinds 3, 4 and 8 |
+| Beat | 25/19, a flying loop of sprites 578 to 585, 4 dots a frame in from the screen's edge, 96 dots below its top | `pls1c_07` kinds 0 (Hyper Mega Man) and 1 (Beat Plane) |
+| Eddie | 25/20 stand, 25/21 run, 25/22 throw, 25/23 beam in, 25/24 beam out | `pls1c_04` (the item call, `sp_item_sel`, Mega Man on 21/12); `pls1c_07` kind 2 (Hyper Mega Man) |
+| Items | Rock Ball 27/11, Tornado Hold 27/12, Leaf Shield 27/10 (types 0, 1, 2), each with 27/9 behind and 27/8 in front | `pls1c_05`: thrown 27 dots above Eddie, 1.5 dots a frame forward, 6 up, gravity 0.25; they rest 10 dots above the floor |
+| Item names | 27/13 ROCK BALL, 27/14 TORNADO HOLD, 27/15 LEAF SHIELD | `pls1c_00` kinds 47 to 49: one pass of the picture where the item was, then sideways at 2 dots a frame, 2 more each frame, off the screen |
+| Dr. Light | 27/36 (sprites 282 to 291) | `pls1c_00` kind 7 (Roll's win, on Rush) and kind 51 (Mega Man's wins 5, 7, 8 and 9, on Rush) |
+
+A player takes an item by touching it (`pls1c_05_hit_ck`); no animation of the player's goes with
+it. Mega Man walks at 3.5 dots a frame (`walk_spd_tbl` 0x1C: 896, in 1/256 units × 5/3).
+
+27/36 alternates two kinds of sprite every 2 game frames: 282, 284, ... draw Dr. Light alone on
+palette line 7 (line 2 + the layer's 5), set to effect colour 57 + 87 × colour by
+`ef_color_set`; 283, 285, ... add cells on line 0 + 5, a lab backdrop in the colour's line 5.
+`ef_color_set(w, no, col, cnt)` copies effect palette `col` into line `no`; the file's effect
+palettes follow its 48 colour lines and 8 status sets of `col_cnt` lines, so effect palette `col`
+is file palette 56 + `col` in both files (`col_cnt` 1).
+
+The sounds that go with them (`tools/sounds.py` plays each):
+
+- Taking an item (`pls1c_05_hit`, for Mega Man or Roll touching it) plays common sound 42
+  (`pl_se_req( ew, 42 )`): playback record 36, sample 64 of `SE_COMN.BIN` at 11025 Hz, volume
+  0x50 of 0x7F, 0.66 s. The same sound is common sound 42 for any work that asks for it
+  (`shl10_04.c`, `shl13_00.c`, `shl15_00.c`, `shl3a_04.c`, `s_pl14.c`).
+- Eddie beaming in (`pls1c_04_drop_init`) plays Mega Man's voice 33 (`pl_voice_req( ew, 33 )`):
+  record 20, sample 22 of `PL1C_VOI.BIN` at 12001 Hz, 0.26 s. Nothing sounds when he throws an
+  item.
+- Beat (`pls1c_07`), the items in flight (`pls1c_05`), their names (`pls1c_00`) and Rush ask for
+  no sound in code, and none of their animations (25/0 to 25/24, 27/8 to 27/15) carries a
+  frame sound (`cg_se`).
+
+## Sound banks
+
+Sounds are asked for by bank and request number (`sound.c`):
+
+| Call | Bank | File |
+|---|---|---|
+| `pl_se_req( w, n )`, `com_se_req( n )` | common, 0x3C (`BANK_COMMON`) | `SE_COMN.BIN` |
+| `voice_req`, `pl_voice_req( w, n )` (n 0 to 63) | the character's id | `PLxx_VOI.BIN` |
+| an animation frame's `cg_se` (`cg_se_req`, when the frame starts) | 1 to 63: the character's voice; 0x80 to 0xD0: common sound `cg_se` − 0x80 | |
+
+`pl_se_req` and `voice_req` pan by where the work is on the screen: (x − 320) / 5, from −64 to
+63. With `Sys->voice_type` set, `voice_tbl` swaps a character's voice numbers (0xFE: none).
+
+The files are DTPK banks:
+
+- **Header**: words at 0x2C (request groups), 0x30 (playback records), 0x3C (samples).
+- **Request groups**: a count less one, then a word for each group, its kind (high byte: 0xA9 a
+  bank of requests), its bank number (next byte) and its offset (low half). `SE_COMN.BIN`
+  holds banks 0x3C and 0x3D, `PL1C_VOI.BIN` bank 0x1C. A group is a count less one, then each
+  request's offset, all from the chunk's start.
+- **A request** is a track: C0, then events DF *record* *volume* (volume of 0x7F), each ended by
+  8*h* (the last event; *h* adds 0x80 × *h* to the record) or by 00 and a delay in milliseconds
+  (seven bits a byte, the high bit on all but the last) to the next event; FF ends it. C0 A0 00
+  80 FF plays nothing. A delay spans the event before it: Sentinel's voice 0 is record 0
+  (0.408 s), 406 ms, then record 1.
+- **Playback records**: 0x40 bytes each from 0x50 into the chunk. Byte 2 is the sample, bytes 10
+  and 11 the rate: semitones from 44100 Hz (signed) and 64ths of a semitone (0xE800 is
+  11025 Hz, 0xF400 22050 Hz).
+- **Samples**: a count less one, then 16 bytes each: the file offset (low 23 bits; 0x01000000
+  4-bit Yamaha ADPCM, 0x00800000 8-bit PCM, neither 16-bit), loop start and end in samples, a
+  channel flag (0x80 stereo) and the size in bytes.
+
+Sounds of some moves, from their animation frames' `cg_se` and their effects' code:
+
+- **Ryu's Shinkuu Hadouken** (22/4): frame 4 his voice 20 (0.87 s), frame 27 his voice 21
+  (0.79 s), frame 28 common sound 72 (`cg_se` 0xC8, 1.09 s), the beam. The beam (`shl00_01`: a
+  head and a line of twelve parts behind it) asks for voice 43 when it ends
+  (`shl00_01_end`), an empty request in `PL00_VOI.BIN` (0.001 s, silent).
+- **Mega Man's Charged Mega Buster** (21/0): frame 9 his voice 24 (0.80 s).
+
 ## Sources
 
 - gibletto/mvc2-naomi-dc — https://github.com/gibletto/mvc2-naomi-dc :
@@ -839,6 +1408,7 @@ Shuma-Gorath's 20/1 his entrance run backwards.
   (malloc heap, vertex buffers), `src/dc/am_load.c` (voice staging).
   For Bone Wolverine's Berserker Charge: `src/s_pl39.c` (`sp_charge`, `pl39_com_ck`), `src/s_pl07.c`,
   `src/pls07_00.c`, `src/pl_sub.c` (`pl_hyper_start`, `pl_hyper_flash`), `src/pl_act.c` (`act_st_set`).
+  For the sounds of moves: `src/shl00_01.c` (Shinkuu Hadouken's beam), `src/sound.c`.
 - devin-thomas/mvc2-dc — https://github.com/devin-thomas/mvc2-dc : `docs/MEMORY_MAP.md`,
   `docs/MIDDLEWARE.md` (library versions: Shinobi 1.62, Kamui2 16.3.2.0, ADXT 5.66,
   ADXF 5.53, modem 1.0306, mdmAPI 3.04), `config/symbols.txt`.
@@ -889,3 +1459,17 @@ cd web && npm run build:tools
 
 The hand-written layout (regions, buffers, globals, disagreements) is in
 `web/src/memory/data.ts` (`REG`, `PTS`, `G`, `T`, `FN`).
+
+### Ken's Shoryuken against Magneto (`wakeup_all "def ken: srk vs meaty (True Reversals)"`, ALLCHARS_TRACE)
+
+- Ken's HP Shoryuken (21/3, act 21) hits Magneto three times (s_pl27.c shouryuu_hits: 1 hit for
+  LP, 3 for HP; Akuma's s_pl1e.c the same). The first two land on the ground, on frame 3 and
+  about 14, each with its hit stop. Ken leaves the ground on 30.
+- The act's speeds (shouryuu_init): 8 dots across for LP and 20 units (12 dots) for HP, slowing
+  0.729 units a frame (Akuma: 0.5 dots); up 8 dots (LP) or 16 (HP), 0.5 less a frame, 0.75 once
+  past the top. Ryu's: 10 units (6 dots) LP, 10 dots HP, the same slowing. Ken's HP goes 160
+  dots forward and 264 up (the trace: 159.7 and 264.0 by frame 71).
+- Magneto, hit on 3, is launched by the second hit (40 units up on 15) and carried up with Ken
+  (590 dots up on 71).
+- The cell's spacing on frame 1 is 110 units (66 dots).
+

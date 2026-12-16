@@ -1,0 +1,3282 @@
+{
+ "attacker": "thanos",
+ "defender": "ryu",
+ "knockdowns": [
+  {
+   "name": "cr.MK",
+   "free": -44
+  }
+ ],
+ "attacks": [
+  {
+   "id": "meaty",
+   "name": "Meaty cr.LK",
+   "short": "cr.LK",
+   "kind": "low",
+   "via": "meaty",
+   "first": -5,
+   "timing": "measured",
+   "timingWhy": "First input on frame -5 (measured: test_wakeup_probe.py).",
+   "after": {
+    "name": "cr.MK",
+    "free": -44
+   }
+  },
+  {
+   "id": "shk",
+   "name": "Meaty s.HK",
+   "short": "s.HK",
+   "kind": "mid",
+   "via": "shk",
+   "first": -6,
+   "timing": "measured",
+   "timingWhy": "First input on frame -6 (measured: test_wakeup_probe.py).",
+   "after": {
+    "name": "cr.MK",
+    "free": -44
+   }
+  },
+  {
+   "id": "slp",
+   "name": "Meaty s.LP",
+   "short": "s.LP",
+   "kind": "high",
+   "via": "slp",
+   "first": -5,
+   "timing": "measured",
+   "timingWhy": "First input on frame -5 (measured: test_wakeup_probe.py).",
+   "after": {
+    "name": "cr.MK",
+    "free": -44
+   }
+  },
+  {
+   "id": "ioh",
+   "name": "Instant overhead: j.LK on the way up",
+   "short": "Inst. OH",
+   "kind": "ioh",
+   "via": "ioh",
+   "first": -7,
+   "timing": "measured",
+   "timingWhy": "First input on frame -7 (measured: test_wakeup_probe.py).",
+   "after": {
+    "name": "cr.MK",
+    "free": -44
+   }
+  },
+  {
+   "id": "thr4",
+   "name": "Throw on frame 4, the first one",
+   "short": "Throw f4",
+   "kind": "thr4",
+   "via": "thr4",
+   "first": 4,
+   "timing": "measured",
+   "timingWhy": "First input on frame 4 (measured: test_wakeup_probe.py).",
+   "after": {
+    "name": "cr.MK",
+    "free": -44
+   }
+  },
+  {
+   "id": "bait",
+   "name": "Wait and block",
+   "short": "Bait",
+   "kind": "bait",
+   "via": "bait",
+   "first": null,
+   "timing": "measured",
+   "timingWhy": "Nothing to time: he only has to be free and stand there.",
+   "after": {
+    "name": "cr.MK",
+    "free": -44
+   }
+  },
+  {
+   "id": "psy",
+   "name": "Psylocke α assist alone",
+   "short": "Assist",
+   "kind": "psy",
+   "via": "psy",
+   "first": -26,
+   "timing": "measured",
+   "timingWhy": "First input on frame -26 (measured: test_wakeup_probe.py).",
+   "after": {
+    "name": "cr.MK",
+    "free": -44
+   }
+  },
+  {
+   "id": "ji",
+   "name": "Jump-in j.HK",
+   "short": "J j.HK",
+   "kind": "ji",
+   "via": "tjf",
+   "first": -37,
+   "timing": "data",
+   "timingWhy": "After 4 pre-jump frames, Thanos's jump (jump_spd_tbl) comes down so that the j.HK's hit box (its bottom 17 dots above his feet) first reaches Ryu's standing top (94 dots) 35 frames into the air: the jump starts on frame -37. That a forward jump from the meaty spacing carries him there is assumed.",
+   "assumed": [
+    "a forward jump from the meaty spacing carries him over the defender's front at that height"
+   ],
+   "after": {
+    "name": "cr.MK",
+    "free": -44
+   }
+  },
+  {
+   "id": "proj",
+   "name": "Bubble Trap meaty",
+   "short": "Bubble Trap",
+   "kind": "proj",
+   "first": null,
+   "timing": "unknown",
+   "timingWhy": "The projectile is an effect: when it leaves and how fast it travels aren't in the data, so the frame it must be fired on isn't known. Assumed possible from the knockdown's range; the column stays until measured.",
+   "after": {
+    "name": "cr.MK",
+    "free": -44
+   }
+  },
+  {
+   "id": "late",
+   "name": "Mistimed meaty: cr.LK pressed on frame 5",
+   "short": "Late f5",
+   "kind": "late",
+   "via": "late",
+   "first": 3,
+   "timing": "measured",
+   "timingWhy": "First input on frame 3 (measured: test_wakeup_probe.py).",
+   "after": {
+    "name": "cr.MK",
+    "free": -44
+   },
+   "bad": true
+  },
+  {
+   "id": "thr1",
+   "name": "Throw on frame 1 (comes out as s.HP)",
+   "short": "Throw f1",
+   "kind": "thr1",
+   "via": "thr1",
+   "first": 1,
+   "timing": "measured",
+   "timingWhy": "First input on frame 1 (measured: test_wakeup_probe.py).",
+   "after": {
+    "name": "cr.MK",
+    "free": -44
+   },
+   "bad": true
+  }
+ ],
+ "lacks": [
+  {
+   "id": "ovh",
+   "name": "Meaty overhead: none",
+   "why": "none of Thanos's ground normals is guarded overhead",
+   "kind": "ovh"
+  },
+  {
+   "id": "tjf",
+   "name": "Tri-jump j.LK, in front",
+   "why": "a tri-jump is a super jump with an air dash down-forward: Thanos has no air dash",
+   "kind": "tjf"
+  },
+  {
+   "id": "tjx",
+   "name": "Tri-jump j.HK, cross-up",
+   "why": "a tri-jump is a super jump with an air dash down-forward: Thanos has no air dash",
+   "kind": "tjx"
+  },
+  {
+   "id": "dashpsy",
+   "name": "Dash, assist, jump over",
+   "why": "a cross-up: the explorer only draws it for the 8-way air dashers, and which plain jumps cross up isn't in the data",
+   "kind": "dashpsy"
+  },
+  {
+   "id": "tje",
+   "name": "Empty tri-jump, cr.LK on landing",
+   "why": "a tri-jump is a super jump with an air dash down-forward: Thanos has no air dash",
+   "kind": "tje"
+  }
+ ],
+ "notCovered": [],
+ "tally": {
+  "M": 54,
+  "R": 19,
+  "N": 37,
+  "na": 66,
+  "unk": 11
+ },
+ "cells": [
+  {
+   "a": "meaty",
+   "d": "sg",
+   "tr": false,
+   "side": "M",
+   "short": "hit",
+   "title": "The low hits a standing guard",
+   "basis": "data",
+   "ev": {
+    "k": "hitR",
+    "at": 1,
+    "how": "lo",
+    "by": "att",
+    "why": "measured: ryu is free 2 frames first after the last contact (frame 1: ryu free on 23, thanos on 25)"
+   }
+  },
+  {
+   "a": "shk",
+   "d": "sg",
+   "tr": false,
+   "side": "N",
+   "short": "block",
+   "title": "Blocked standing: Thanos -29, out of reach",
+   "basis": "inferred",
+   "ev": {
+    "k": "blk",
+    "at": 1,
+    "from": 1,
+    "crouch": false,
+    "by": "att",
+    "why": "Ryu is ahead, but Thanos is about 217–255 units away: nothing of Ryu's reaches him before he is free, and a walk-up throw comes long after (measured with Magneto against Ryu)."
+   }
+  },
+  {
+   "a": "slp",
+   "d": "sg",
+   "tr": false,
+   "side": "N",
+   "short": "block",
+   "title": "Blocked standing: Thanos -10, out of reach",
+   "basis": "inferred",
+   "ev": {
+    "k": "blk",
+    "at": 1,
+    "from": 1,
+    "crouch": false,
+    "by": "att",
+    "why": "measured: ryu is free 2 frames first after the last contact (frame 1: ryu free on 22, thanos on 24)"
+   }
+  },
+  {
+   "a": "ioh",
+   "d": "sg",
+   "tr": false,
+   "side": "N",
+   "short": "block",
+   "title": "Blocked standing; Thanos lands with the turn",
+   "basis": "inferred",
+   "ev": {
+    "k": "blk",
+    "at": 1,
+    "from": 1,
+    "crouch": false,
+    "by": "att",
+    "why": "measured: ryu is free 6 frames first after the last contact (frame 1: ryu free on 22, thanos on 28)"
+   }
+  },
+  {
+   "a": "thr4",
+   "d": "sg",
+   "tr": false,
+   "side": "M",
+   "short": "thrown",
+   "title": "Thrown on frame 4",
+   "basis": "rule",
+   "ev": {
+    "k": "thrR",
+    "at": 4
+   }
+  },
+  {
+   "a": "bait",
+   "d": "sg",
+   "tr": false,
+   "side": "N",
+   "short": "—",
+   "title": "Nothing happens",
+   "basis": "rule",
+   "ev": {
+    "k": "none"
+   }
+  },
+  {
+   "a": "psy",
+   "d": "sg",
+   "tr": false,
+   "side": "N",
+   "short": "blocked",
+   "title": "Blocks the assist; Thanos dashes in low",
+   "basis": "measured",
+   "ev": {
+    "k": "blk",
+    "at": 2,
+    "from": 2,
+    "crouch": false,
+    "by": "psy",
+    "then": 31,
+    "why": "measured: thanos is free 21 frames first (frame 3), but can't use it: tried cr.LK, cr.LK (walked in), s.LP, s.LP (walked in), cr.LP, cr.LP (walked in), s.HP, s.HP (walked in), s.HK, s.HK (walked in), cr.HP, cr.HP (walked in) from frame 3, due by frame None: cr.LK (walked in): missed"
+   }
+  },
+  {
+   "a": "ji",
+   "d": "sg",
+   "tr": false,
+   "side": "M",
+   "short": "blocked, then low",
+   "title": "Blocked high; Thanos lands first and goes low",
+   "basis": "inferred",
+   "ev": {
+    "k": "blk",
+    "at": 1,
+    "from": 1,
+    "crouch": false,
+    "by": "att",
+    "then": 18
+   }
+  },
+  {
+   "a": "proj",
+   "d": "sg",
+   "tr": false,
+   "side": "N",
+   "short": "block",
+   "title": "Blocked standing",
+   "basis": "inferred",
+   "ev": {
+    "k": "blk",
+    "at": 1,
+    "from": 1,
+    "crouch": false,
+    "by": "att"
+   }
+  },
+  {
+   "a": "late",
+   "d": "sg",
+   "tr": false,
+   "side": "M",
+   "short": "hit",
+   "title": "The low hits a standing guard",
+   "basis": "data",
+   "ev": {
+    "k": "hitR",
+    "at": 9,
+    "how": "lo",
+    "by": "att",
+    "why": "measured: ryu is free 2 frames first after the last contact (frame 9: ryu free on 31, thanos on 33)"
+   }
+  },
+  {
+   "a": "thr1",
+   "d": "sg",
+   "tr": false,
+   "side": "N",
+   "short": "block",
+   "title": "No throw yet: s.HP is blocked",
+   "basis": "data",
+   "ev": {
+    "k": "blk",
+    "at": 18,
+    "from": 2,
+    "crouch": false,
+    "by": "att",
+    "why": "Ryu is ahead, but Thanos is about 217–255 units away: nothing of Ryu's reaches him before he is free, and a walk-up throw comes long after (measured with Magneto against Ryu)."
+   }
+  },
+  {
+   "a": "meaty",
+   "d": "cg",
+   "tr": false,
+   "side": "N",
+   "short": "block",
+   "title": "Blocked crouching: Thanos -6, out of reach",
+   "basis": "inferred",
+   "ev": {
+    "k": "blk",
+    "at": 1,
+    "from": 1,
+    "crouch": true,
+    "by": "att",
+    "why": "measured: ryu is free 3 frames first after the last contact (frame 1: ryu free on 22, thanos on 25)"
+   }
+  },
+  {
+   "a": "shk",
+   "d": "cg",
+   "tr": false,
+   "side": "N",
+   "short": "block",
+   "title": "Blocked crouching: Thanos -29, out of reach",
+   "basis": "inferred",
+   "ev": {
+    "k": "blk",
+    "at": 1,
+    "from": 1,
+    "crouch": true,
+    "by": "att",
+    "why": "Ryu is ahead, but Thanos is about 217–255 units away: nothing of Ryu's reaches him before he is free, and a walk-up throw comes long after (measured with Magneto against Ryu)."
+   }
+  },
+  {
+   "a": "slp",
+   "d": "cg",
+   "tr": false,
+   "side": "N",
+   "short": "block",
+   "title": "Blocked crouching: Thanos -10, out of reach",
+   "basis": "inferred",
+   "ev": {
+    "k": "blk",
+    "at": 1,
+    "from": 1,
+    "crouch": true,
+    "by": "att",
+    "why": "measured: ryu is free 2 frames first after the last contact (frame 1: ryu free on 22, thanos on 24)"
+   }
+  },
+  {
+   "a": "ioh",
+   "d": "cg",
+   "tr": false,
+   "side": "M",
+   "short": "hit",
+   "title": "The overhead hits a crouching guard",
+   "basis": "inferred",
+   "ev": {
+    "k": "hitR",
+    "at": 1,
+    "how": "cr",
+    "by": "att",
+    "why": "measured: ryu is free 5 frames first after the last contact (frame 1: ryu free on 23, thanos on 28)"
+   }
+  },
+  {
+   "a": "thr4",
+   "d": "cg",
+   "tr": false,
+   "side": "M",
+   "short": "thrown",
+   "title": "Thrown on frame 4",
+   "basis": "rule",
+   "ev": {
+    "k": "thrR",
+    "at": 4
+   }
+  },
+  {
+   "a": "bait",
+   "d": "cg",
+   "tr": false,
+   "side": "N",
+   "short": "—",
+   "title": "Nothing happens",
+   "basis": "rule",
+   "ev": {
+    "k": "none"
+   }
+  },
+  {
+   "a": "psy",
+   "d": "cg",
+   "tr": false,
+   "side": "N",
+   "short": "block",
+   "title": "Blocks the assist",
+   "basis": "data",
+   "ev": {
+    "k": "blk",
+    "at": 2,
+    "from": 2,
+    "crouch": true,
+    "by": "psy",
+    "why": "Thanos is ahead, but Ryu is crouch-guarding: his lows are blocked and no overhead of his is fast enough (measured with Magneto against Ryu)."
+   }
+  },
+  {
+   "a": "ji",
+   "d": "cg",
+   "tr": false,
+   "side": "M",
+   "short": "hit",
+   "title": "The overhead hits a crouching guard",
+   "basis": "inferred",
+   "ev": {
+    "k": "hitR",
+    "at": 1,
+    "how": "cr",
+    "by": "att"
+   }
+  },
+  {
+   "a": "proj",
+   "d": "cg",
+   "tr": false,
+   "side": "N",
+   "short": "block",
+   "title": "Blocked crouching",
+   "basis": "inferred",
+   "ev": {
+    "k": "blk",
+    "at": 1,
+    "from": 1,
+    "crouch": true,
+    "by": "att"
+   }
+  },
+  {
+   "a": "late",
+   "d": "cg",
+   "tr": false,
+   "side": "N",
+   "short": "block",
+   "title": "Blocked crouching: Thanos -6, out of reach",
+   "basis": "inferred",
+   "ev": {
+    "k": "blk",
+    "at": 9,
+    "from": 5,
+    "crouch": true,
+    "by": "att",
+    "why": "measured: ryu is free 3 frames first after the last contact (frame 9: ryu free on 30, thanos on 33)"
+   }
+  },
+  {
+   "a": "thr1",
+   "d": "cg",
+   "tr": false,
+   "side": "N",
+   "short": "whiffs",
+   "title": "No throw yet; s.HP misses",
+   "basis": "data",
+   "ev": {
+    "k": "none"
+   }
+  },
+  {
+   "a": "meaty",
+   "d": "xg",
+   "tr": false,
+   "side": "M",
+   "short": "hit",
+   "title": "Holding toward Thanos is no guard",
+   "basis": "data",
+   "ev": {
+    "k": "hitR",
+    "at": 1,
+    "how": "lo",
+    "by": "att",
+    "why": "measured: ryu is free 2 frames first after the last contact (frame 1: ryu free on 23, thanos on 25)"
+   }
+  },
+  {
+   "a": "shk",
+   "d": "xg",
+   "tr": false,
+   "side": "M",
+   "short": "hit",
+   "title": "Holding toward Thanos is no guard",
+   "basis": "data",
+   "ev": {
+    "k": "hitR",
+    "at": 1,
+    "how": "hi",
+    "by": "att",
+    "why": "measured: ryu is free 18 frames first after the last contact (frame 1: ryu free on 35, thanos on 53)"
+   }
+  },
+  {
+   "a": "slp",
+   "d": "xg",
+   "tr": false,
+   "side": "M",
+   "short": "hit",
+   "title": "Holding toward Thanos is no guard",
+   "basis": "data",
+   "ev": {
+    "k": "hitR",
+    "at": 1,
+    "how": "hi",
+    "by": "att",
+    "why": "measured: ryu is free 1 frames first after the last contact (frame 1: ryu free on 23, thanos on 24)"
+   }
+  },
+  {
+   "a": "ioh",
+   "d": "xg",
+   "tr": false,
+   "side": "M",
+   "short": "hit",
+   "title": "Holding toward Thanos is no guard",
+   "basis": "inferred",
+   "ev": {
+    "k": "hitR",
+    "at": 1,
+    "how": "hi",
+    "by": "att",
+    "why": "measured: ryu is free 5 frames first after the last contact (frame 1: ryu free on 23, thanos on 28)"
+   }
+  },
+  {
+   "a": "thr4",
+   "d": "xg",
+   "tr": false,
+   "side": "M",
+   "short": "thrown",
+   "title": "Thrown on frame 4",
+   "basis": "rule",
+   "ev": {
+    "k": "thrR",
+    "at": 4
+   }
+  },
+  {
+   "a": "bait",
+   "d": "xg",
+   "tr": false,
+   "side": "N",
+   "short": "—",
+   "title": "Nothing happens",
+   "basis": "rule",
+   "ev": {
+    "k": "none"
+   }
+  },
+  {
+   "a": "psy",
+   "d": "xg",
+   "tr": false,
+   "side": "M",
+   "short": "hit",
+   "title": "Holding toward the assist is no guard",
+   "basis": "rule",
+   "ev": {
+    "k": "hitR",
+    "at": 2,
+    "how": "hi",
+    "by": "psy"
+   }
+  },
+  {
+   "a": "ji",
+   "d": "xg",
+   "tr": false,
+   "side": "M",
+   "short": "hit",
+   "title": "Holding toward Thanos is no guard",
+   "basis": "inferred",
+   "ev": {
+    "k": "hitR",
+    "at": 1,
+    "how": "hi",
+    "by": "att"
+   }
+  },
+  {
+   "a": "proj",
+   "d": "xg",
+   "tr": false,
+   "side": "M",
+   "short": "hit",
+   "title": "Holding → is no guard",
+   "basis": "inferred",
+   "ev": {
+    "k": "hitR",
+    "at": 1,
+    "how": "hi",
+    "by": "att"
+   }
+  },
+  {
+   "a": "late",
+   "d": "xg",
+   "tr": false,
+   "side": "M",
+   "short": "hit",
+   "title": "Holding toward Thanos is no guard",
+   "basis": "data",
+   "ev": {
+    "k": "hitR",
+    "at": 9,
+    "how": "lo",
+    "by": "att",
+    "why": "measured: ryu is free 2 frames first after the last contact (frame 9: ryu free on 31, thanos on 33)"
+   }
+  },
+  {
+   "a": "thr1",
+   "d": "xg",
+   "tr": false,
+   "side": "M",
+   "short": "hit",
+   "title": "No throw yet: s.HP hits",
+   "basis": "data",
+   "ev": {
+    "k": "hitR",
+    "at": 18,
+    "how": "hi",
+    "by": "att"
+   }
+  },
+  {
+   "a": "meaty",
+   "d": "ub",
+   "tr": false,
+   "side": "M",
+   "short": "hit",
+   "title": "Guards standing: the low hits",
+   "basis": "data",
+   "ev": {
+    "k": "hitR",
+    "at": 1,
+    "how": "lo",
+    "by": "att"
+   }
+  },
+  {
+   "a": "shk",
+   "d": "ub",
+   "tr": false,
+   "side": "N",
+   "short": "block",
+   "title": "Guards standing: blocks the s.HK, Thanos -29, out of reach",
+   "basis": "inferred",
+   "ev": {
+    "k": "blk",
+    "at": 1,
+    "from": -6,
+    "crouch": false,
+    "by": "att",
+    "why": "Ryu is ahead, but Thanos is about 217–255 units away: nothing of Ryu's reaches him before he is free, and a walk-up throw comes long after (measured with Magneto against Ryu)."
+   }
+  },
+  {
+   "a": "slp",
+   "d": "ub",
+   "tr": false,
+   "side": "N",
+   "short": "block",
+   "title": "Guards standing: blocks the s.LP, Thanos -10, out of reach",
+   "basis": "inferred",
+   "ev": {
+    "k": "blk",
+    "at": 1,
+    "from": -5,
+    "crouch": false,
+    "by": "att",
+    "why": "measured: ryu is free 2 frames first after the last contact (frame 1: ryu free on 22, thanos on 24)"
+   }
+  },
+  {
+   "a": "ioh",
+   "d": "ub",
+   "tr": false,
+   "side": "N",
+   "short": "block",
+   "title": "Guards standing: blocks the air attack",
+   "basis": "inferred",
+   "ev": {
+    "k": "blk",
+    "at": 1,
+    "from": 1,
+    "crouch": false,
+    "by": "att",
+    "why": "measured: ryu is free 6 frames first after the last contact (frame 1: ryu free on 22, thanos on 28)"
+   }
+  },
+  {
+   "a": "thr4",
+   "d": "ub",
+   "tr": false,
+   "side": "N",
+   "short": "whiffs",
+   "title": "Jumps clear of the throw; the s.HP misses",
+   "basis": "data",
+   "ev": {
+    "k": "none"
+   }
+  },
+  {
+   "a": "bait",
+   "d": "ub",
+   "tr": false,
+   "side": "N",
+   "short": "—",
+   "title": "Ryu jumps out; neutral",
+   "basis": "data",
+   "ev": {
+    "k": "esc"
+   }
+  },
+  {
+   "a": "psy",
+   "d": "ub",
+   "tr": false,
+   "side": "N",
+   "short": "blocked",
+   "title": "Blocks the assist; Thanos dashes in low",
+   "basis": "measured",
+   "ev": {
+    "k": "blk",
+    "at": 2,
+    "from": 2,
+    "crouch": false,
+    "by": "psy",
+    "then": 31,
+    "why": "measured: thanos is free 21 frames first (frame 3), but can't use it: tried cr.LK, cr.LK (walked in), s.LP, s.LP (walked in), cr.LP, cr.LP (walked in), s.HP, s.HP (walked in), s.HK, s.HK (walked in), cr.HP, cr.HP (walked in) from frame 3, due by frame None: cr.LK (walked in): missed"
+   }
+  },
+  {
+   "a": "ji",
+   "d": "ub",
+   "tr": false,
+   "side": "M",
+   "short": "blocked, then low",
+   "title": "Blocked high; Thanos lands first and goes low",
+   "basis": "inferred",
+   "ev": {
+    "k": "blk",
+    "at": 1,
+    "from": 1,
+    "crouch": false,
+    "by": "att",
+    "then": 18
+   }
+  },
+  {
+   "a": "proj",
+   "d": "ub",
+   "tr": false,
+   "side": "N",
+   "short": "block",
+   "title": "Guards standing",
+   "basis": "inferred",
+   "ev": {
+    "k": "blk",
+    "at": 1,
+    "from": 1,
+    "crouch": false,
+    "by": "att"
+   }
+  },
+  {
+   "a": "late",
+   "d": "ub",
+   "tr": false,
+   "side": "N",
+   "short": "escapes",
+   "title": "The cr.LK passes under the jump",
+   "basis": "data",
+   "ev": {
+    "k": "esc"
+   }
+  },
+  {
+   "a": "thr1",
+   "d": "ub",
+   "tr": false,
+   "side": "N",
+   "short": "block",
+   "title": "The jump turns into a guard",
+   "basis": "data",
+   "ev": {
+    "k": "blk",
+    "at": 18,
+    "from": 2,
+    "crouch": false,
+    "by": "att",
+    "why": "Ryu is ahead, but Thanos is about 217–255 units away: nothing of Ryu's reaches him before he is free, and a walk-up throw comes long after (measured with Magneto against Ryu)."
+   }
+  },
+  {
+   "a": "meaty",
+   "d": "nj",
+   "tr": false,
+   "side": "N",
+   "short": "escapes",
+   "title": "The cr.LK passes under the jump",
+   "basis": "data",
+   "ev": {
+    "k": "esc"
+   }
+  },
+  {
+   "a": "shk",
+   "d": "nj",
+   "tr": false,
+   "side": "M",
+   "short": "hit",
+   "title": "The s.HK catches the jump start",
+   "basis": "data",
+   "ev": {
+    "k": "hitR",
+    "at": 1,
+    "how": "hi",
+    "by": "att",
+    "why": "measured: ryu is free 15 frames first after the last contact (frame 1: ryu free on 38, thanos on 53)"
+   }
+  },
+  {
+   "a": "slp",
+   "d": "nj",
+   "tr": false,
+   "side": "M",
+   "short": "hit",
+   "title": "The s.LP catches the jump start",
+   "basis": "data",
+   "ev": {
+    "k": "hitR",
+    "at": 1,
+    "how": "hi",
+    "by": "att"
+   }
+  },
+  {
+   "a": "ioh",
+   "d": "nj",
+   "tr": false,
+   "side": "M",
+   "short": "hit",
+   "title": "The air attack hits the jump start",
+   "basis": "inferred",
+   "ev": {
+    "k": "hitR",
+    "at": 1,
+    "how": "hi",
+    "by": "att",
+    "why": "measured: ryu is free 2 frames first after the last contact (frame 1: ryu free on 26, thanos on 28)"
+   }
+  },
+  {
+   "a": "thr4",
+   "d": "nj",
+   "tr": false,
+   "side": "R",
+   "short": "escapes",
+   "title": "Jumps clear of the throw and the s.HP",
+   "basis": "data",
+   "ev": {
+    "k": "esc"
+   }
+  },
+  {
+   "a": "bait",
+   "d": "nj",
+   "tr": false,
+   "side": "N",
+   "short": "—",
+   "title": "Ryu jumps out; neutral",
+   "basis": "data",
+   "ev": {
+    "k": "esc"
+   }
+  },
+  {
+   "a": "psy",
+   "d": "nj",
+   "tr": false,
+   "side": "M",
+   "short": "hit",
+   "title": "The blade hits the jump start",
+   "basis": "data",
+   "ev": {
+    "k": "hitR",
+    "at": 2,
+    "how": "hi",
+    "by": "psy"
+   }
+  },
+  {
+   "a": "ji",
+   "d": "nj",
+   "tr": false,
+   "side": "M",
+   "short": "hit",
+   "title": "The air attack hits the jump start",
+   "basis": "inferred",
+   "ev": {
+    "k": "hitR",
+    "at": 1,
+    "how": "hi",
+    "by": "att"
+   }
+  },
+  {
+   "a": "proj",
+   "d": "nj",
+   "tr": false,
+   "side": "M",
+   "short": "hit",
+   "title": "It hits the jump start",
+   "basis": "inferred",
+   "ev": {
+    "k": "hitR",
+    "at": 1,
+    "how": "hi",
+    "by": "att"
+   }
+  },
+  {
+   "a": "late",
+   "d": "nj",
+   "tr": false,
+   "side": "N",
+   "short": "escapes",
+   "title": "The cr.LK passes under the jump",
+   "basis": "data",
+   "ev": {
+    "k": "esc"
+   }
+  },
+  {
+   "a": "thr1",
+   "d": "nj",
+   "tr": false,
+   "side": "R",
+   "short": "escapes",
+   "title": "s.HP misses the jump",
+   "basis": "data",
+   "ev": {
+    "k": "esc"
+   }
+  },
+  {
+   "a": "meaty",
+   "d": "fj",
+   "tr": false,
+   "side": "N",
+   "short": "escapes",
+   "title": "The cr.LK passes under the jump",
+   "basis": "data",
+   "ev": {
+    "k": "esc"
+   }
+  },
+  {
+   "a": "shk",
+   "d": "fj",
+   "tr": false,
+   "side": "M",
+   "short": "hit",
+   "title": "The s.HK catches the jump start",
+   "basis": "data",
+   "ev": {
+    "k": "hitR",
+    "at": 1,
+    "how": "hi",
+    "by": "att",
+    "why": "measured: ryu is free 15 frames first after the last contact (frame 1: ryu free on 38, thanos on 53)"
+   }
+  },
+  {
+   "a": "slp",
+   "d": "fj",
+   "tr": false,
+   "side": "M",
+   "short": "hit",
+   "title": "The s.LP catches the jump start",
+   "basis": "data",
+   "ev": {
+    "k": "hitR",
+    "at": 1,
+    "how": "hi",
+    "by": "att"
+   }
+  },
+  {
+   "a": "ioh",
+   "d": "fj",
+   "tr": false,
+   "side": "M",
+   "short": "hit",
+   "title": "The air attack hits the jump start",
+   "basis": "inferred",
+   "ev": {
+    "k": "hitR",
+    "at": 1,
+    "how": "hi",
+    "by": "att",
+    "why": "measured: ryu is free 2 frames first after the last contact (frame 1: ryu free on 26, thanos on 28)"
+   }
+  },
+  {
+   "a": "thr4",
+   "d": "fj",
+   "tr": false,
+   "side": "R",
+   "short": "escapes",
+   "title": "Jumps clear of the throw and the s.HP",
+   "basis": "data",
+   "ev": {
+    "k": "esc"
+   }
+  },
+  {
+   "a": "bait",
+   "d": "fj",
+   "tr": false,
+   "side": "N",
+   "short": "—",
+   "title": "Ryu jumps in on Thanos",
+   "basis": "data",
+   "ev": {
+    "k": "esc"
+   }
+  },
+  {
+   "a": "psy",
+   "d": "fj",
+   "tr": false,
+   "side": "M",
+   "short": "hit",
+   "title": "The blade hits the jump start",
+   "basis": "data",
+   "ev": {
+    "k": "hitR",
+    "at": 2,
+    "how": "hi",
+    "by": "psy"
+   }
+  },
+  {
+   "a": "ji",
+   "d": "fj",
+   "tr": false,
+   "side": "M",
+   "short": "hit",
+   "title": "The air attack hits the jump start",
+   "basis": "inferred",
+   "ev": {
+    "k": "hitR",
+    "at": 1,
+    "how": "hi",
+    "by": "att"
+   }
+  },
+  {
+   "a": "proj",
+   "d": "fj",
+   "tr": false,
+   "side": "M",
+   "short": "hit",
+   "title": "It hits the jump start",
+   "basis": "inferred",
+   "ev": {
+    "k": "hitR",
+    "at": 1,
+    "how": "hi",
+    "by": "att"
+   }
+  },
+  {
+   "a": "late",
+   "d": "fj",
+   "tr": false,
+   "side": "N",
+   "short": "escapes",
+   "title": "The cr.LK passes under the jump",
+   "basis": "data",
+   "ev": {
+    "k": "esc"
+   }
+  },
+  {
+   "a": "thr1",
+   "d": "fj",
+   "tr": false,
+   "side": "R",
+   "short": "escapes",
+   "title": "s.HP misses the jump",
+   "basis": "data",
+   "ev": {
+    "k": "esc"
+   }
+  },
+  {
+   "a": "meaty",
+   "d": "tech",
+   "tr": false,
+   "side": "M",
+   "short": "hit",
+   "title": "Holding → is no guard",
+   "basis": "rule",
+   "ev": {
+    "k": "hitR",
+    "at": 1,
+    "how": "lo",
+    "by": "att",
+    "why": "measured: ryu is free 2 frames first after the last contact (frame 1: ryu free on 23, thanos on 25)"
+   }
+  },
+  {
+   "a": "shk",
+   "d": "tech",
+   "tr": false,
+   "side": "M",
+   "short": "hit",
+   "title": "Holding → is no guard",
+   "basis": "rule",
+   "ev": {
+    "k": "hitR",
+    "at": 1,
+    "how": "hi",
+    "by": "att",
+    "why": "measured: ryu is free 18 frames first after the last contact (frame 1: ryu free on 35, thanos on 53)"
+   }
+  },
+  {
+   "a": "slp",
+   "d": "tech",
+   "tr": false,
+   "side": "M",
+   "short": "hit",
+   "title": "Holding → is no guard",
+   "basis": "rule",
+   "ev": {
+    "k": "hitR",
+    "at": 1,
+    "how": "hi",
+    "by": "att",
+    "why": "measured: ryu is free 1 frames first after the last contact (frame 1: ryu free on 23, thanos on 24)"
+   }
+  },
+  {
+   "a": "ioh",
+   "d": "tech",
+   "tr": false,
+   "side": "M",
+   "short": "hit",
+   "title": "Holding → is no guard",
+   "basis": "inferred",
+   "ev": {
+    "k": "hitR",
+    "at": 1,
+    "how": "hi",
+    "by": "att",
+    "why": "measured: ryu is free 5 frames first after the last contact (frame 1: ryu free on 23, thanos on 28)"
+   }
+  },
+  {
+   "a": "thr4",
+   "d": "tech",
+   "tr": false,
+   "side": "N",
+   "short": "tech",
+   "title": "Throw broken: both knocked apart",
+   "basis": "rule",
+   "ev": {
+    "k": "tech",
+    "at": 27,
+    "grab": 4,
+    "why": "measured: thanos is free 9 frames first after the last contact (frame 4: ryu free on 36, thanos on 27)"
+   }
+  },
+  {
+   "a": "bait",
+   "d": "tech",
+   "tr": false,
+   "side": "R",
+   "short": "throws",
+   "title": "Ryu's →+HP throws Thanos as he backs off",
+   "basis": "data",
+   "ev": {
+    "k": "thrM",
+    "at": 5
+   }
+  },
+  {
+   "a": "psy",
+   "d": "tech",
+   "tr": false,
+   "side": "M",
+   "short": "hit",
+   "title": "Holding → is no guard",
+   "basis": "rule",
+   "ev": {
+    "k": "hitR",
+    "at": 2,
+    "how": "hi",
+    "by": "psy"
+   }
+  },
+  {
+   "a": "ji",
+   "d": "tech",
+   "tr": false,
+   "side": "M",
+   "short": "hit",
+   "title": "Holding → is no guard",
+   "basis": "inferred",
+   "ev": {
+    "k": "hitR",
+    "at": 1,
+    "how": "hi",
+    "by": "att"
+   }
+  },
+  {
+   "a": "proj",
+   "d": "tech",
+   "tr": false,
+   "side": "M",
+   "short": "hit",
+   "title": "Holding → is no guard",
+   "basis": "inferred",
+   "ev": {
+    "k": "hitR",
+    "at": 1,
+    "how": "hi",
+    "by": "att"
+   }
+  },
+  {
+   "a": "late",
+   "d": "tech",
+   "tr": false,
+   "side": "R",
+   "short": "throws",
+   "title": "Thanos stands inside Ryu's throw reach: thrown on frame 5",
+   "basis": "data",
+   "ev": {
+    "k": "thrM",
+    "at": 5
+   }
+  },
+  {
+   "a": "thr1",
+   "d": "tech",
+   "tr": false,
+   "side": "R",
+   "short": "throws",
+   "title": "Ryu's throw beats the s.HP",
+   "basis": "data",
+   "ev": {
+    "k": "thrM",
+    "at": 5
+   }
+  },
+  {
+   "a": "meaty",
+   "d": "pb",
+   "tr": false,
+   "side": "N",
+   "short": "push",
+   "title": "Blocks, then push-blocks Thanos away",
+   "basis": "data",
+   "ev": {
+    "k": "blk",
+    "at": 1,
+    "from": 1,
+    "crouch": true,
+    "by": "att",
+    "pb": true,
+    "why": "Thanos is ahead, but nothing he has reaches Ryu in time (measured with Magneto against Ryu)."
+   }
+  },
+  {
+   "a": "shk",
+   "d": "pb",
+   "tr": false,
+   "side": "N",
+   "short": "push",
+   "title": "Blocks, then push-blocks Thanos away",
+   "basis": "data",
+   "ev": {
+    "k": "blk",
+    "at": 1,
+    "from": 1,
+    "crouch": true,
+    "by": "att",
+    "pb": true,
+    "why": "Ryu is ahead, but Thanos is about 217–255 units away: nothing of Ryu's reaches him before he is free, and a walk-up throw comes long after (measured with Magneto against Ryu)."
+   }
+  },
+  {
+   "a": "slp",
+   "d": "pb",
+   "tr": false,
+   "side": "N",
+   "short": "push",
+   "title": "Blocks, then push-blocks Thanos away",
+   "basis": "data",
+   "ev": {
+    "k": "blk",
+    "at": 1,
+    "from": 1,
+    "crouch": true,
+    "by": "att",
+    "pb": true,
+    "why": "measured: thanos is free 16 frames first after the last contact (frame 1: ryu free on 40, thanos on 24)"
+   }
+  },
+  {
+   "a": "ioh",
+   "d": "pb",
+   "tr": false,
+   "side": "M",
+   "short": "hit",
+   "title": "The overhead hits the crouch",
+   "basis": "inferred",
+   "ev": {
+    "k": "hitR",
+    "at": 1,
+    "how": "cr",
+    "by": "att",
+    "why": "measured: ryu is free 5 frames first after the last contact (frame 1: ryu free on 23, thanos on 28)"
+   }
+  },
+  {
+   "a": "thr4",
+   "d": "pb",
+   "tr": false,
+   "side": "N",
+   "short": "tech",
+   "title": "Thrown, but the mash breaks it",
+   "basis": "data",
+   "ev": {
+    "k": "tech",
+    "at": 27,
+    "grab": 4,
+    "why": "measured: thanos is free 9 frames first after the last contact (frame 4: ryu free on 36, thanos on 27)"
+   }
+  },
+  {
+   "a": "bait",
+   "d": "pb",
+   "tr": false,
+   "side": "N",
+   "short": "block",
+   "title": "Thanos blocks the cr.HP, pushed out of reach",
+   "basis": "inferred",
+   "ev": {
+    "k": "none",
+    "why": "Thanos is ahead, but the push leaves him about 285 units away: nothing of his reaches (measured with Magneto against Ryu)."
+   }
+  },
+  {
+   "a": "psy",
+   "d": "pb",
+   "tr": false,
+   "side": "N",
+   "short": "push",
+   "title": "Blocks; the push block moves Psylocke",
+   "basis": "data",
+   "ev": {
+    "k": "blk",
+    "at": 2,
+    "from": 2,
+    "crouch": true,
+    "by": "psy",
+    "pb": true,
+    "why": "Thanos is ahead, but Ryu is crouch-guarding: his lows are blocked and no overhead of his is fast enough (measured with Magneto against Ryu)."
+   }
+  },
+  {
+   "a": "ji",
+   "d": "pb",
+   "tr": false,
+   "side": "M",
+   "short": "hit",
+   "title": "The overhead hits the crouch",
+   "basis": "inferred",
+   "ev": {
+    "k": "hitR",
+    "at": 1,
+    "how": "cr",
+    "by": "att"
+   }
+  },
+  {
+   "a": "proj",
+   "d": "pb",
+   "tr": false,
+   "side": "N",
+   "short": "push",
+   "title": "Blocks and push-blocks; nothing to push",
+   "basis": "inferred",
+   "ev": {
+    "k": "blk",
+    "at": 1,
+    "from": 1,
+    "crouch": true,
+    "by": "att",
+    "pb": true
+   }
+  },
+  {
+   "a": "late",
+   "d": "pb",
+   "tr": false,
+   "side": "M",
+   "short": "hit",
+   "title": "The cr.LK hits the cr.HP's start-up",
+   "basis": "data",
+   "ev": {
+    "k": "hitR",
+    "at": 9,
+    "how": "cr",
+    "by": "att",
+    "why": "measured: ryu is free 2 frames first after the last contact (frame 9: ryu free on 31, thanos on 33)"
+   }
+  },
+  {
+   "a": "thr1",
+   "d": "pb",
+   "tr": false,
+   "side": "R",
+   "short": "cr.HP",
+   "title": "The s.HP passes over; the cr.HP hits",
+   "basis": "inferred",
+   "ev": {
+    "k": "hitM",
+    "at": 12,
+    "by": "chp"
+   }
+  },
+  {
+   "a": "meaty",
+   "d": "srk",
+   "tr": false,
+   "side": "M",
+   "short": "hit",
+   "title": "No reversal: the low hits",
+   "basis": "data",
+   "ev": {
+    "k": "hitR",
+    "at": 1,
+    "how": "cr",
+    "by": "att",
+    "why": "measured: ryu is free 2 frames first after the last contact (frame 1: ryu free on 23, thanos on 25)"
+   }
+  },
+  {
+   "a": "shk",
+   "d": "srk",
+   "tr": false,
+   "side": "M",
+   "short": "hit",
+   "title": "No reversal: the s.HK hits",
+   "basis": "data",
+   "ev": {
+    "k": "hitR",
+    "at": 1,
+    "how": "cr",
+    "by": "att",
+    "why": "measured: ryu is free 18 frames first after the last contact (frame 1: ryu free on 35, thanos on 53)"
+   }
+  },
+  {
+   "a": "slp",
+   "d": "srk",
+   "tr": false,
+   "side": "M",
+   "short": "hit",
+   "title": "No reversal: the s.LP hits",
+   "basis": "data",
+   "ev": {
+    "k": "hitR",
+    "at": 1,
+    "how": "cr",
+    "by": "att",
+    "why": "measured: ryu is free 1 frames first after the last contact (frame 1: ryu free on 23, thanos on 24)"
+   }
+  },
+  {
+   "a": "ioh",
+   "d": "srk",
+   "tr": false,
+   "side": "M",
+   "short": "hit",
+   "title": "No reversal: the jump-in hits",
+   "basis": "inferred",
+   "ev": {
+    "k": "hitR",
+    "at": 1,
+    "how": "cr",
+    "by": "att",
+    "why": "measured: ryu is free 5 frames first after the last contact (frame 1: ryu free on 23, thanos on 28)"
+   }
+  },
+  {
+   "a": "thr4",
+   "d": "srk",
+   "tr": false,
+   "side": "M",
+   "short": "thrown",
+   "title": "No reversal: thrown on frame 4",
+   "basis": "rule",
+   "ev": {
+    "k": "thrR",
+    "at": 4
+   }
+  },
+  {
+   "a": "bait",
+   "d": "srk",
+   "tr": false,
+   "side": "N",
+   "short": "—",
+   "title": "Nothing happens",
+   "basis": "rule",
+   "ev": {
+    "k": "none"
+   }
+  },
+  {
+   "a": "psy",
+   "d": "srk",
+   "tr": false,
+   "side": "M",
+   "short": "hit",
+   "title": "No reversal: the blade hits",
+   "basis": "data",
+   "ev": {
+    "k": "hitR",
+    "at": 2,
+    "how": "cr",
+    "by": "psy"
+   }
+  },
+  {
+   "a": "ji",
+   "d": "srk",
+   "tr": false,
+   "side": "M",
+   "short": "hit",
+   "title": "No reversal: the jump-in hits",
+   "basis": "inferred",
+   "ev": {
+    "k": "hitR",
+    "at": 1,
+    "how": "cr",
+    "by": "att"
+   }
+  },
+  {
+   "a": "proj",
+   "d": "srk",
+   "tr": false,
+   "side": "M",
+   "short": "hit",
+   "title": "No reversal: it hits",
+   "basis": "inferred",
+   "ev": {
+    "k": "hitR",
+    "at": 1,
+    "how": "cr",
+    "by": "att"
+   }
+  },
+  {
+   "a": "late",
+   "d": "srk",
+   "tr": false,
+   "side": "M",
+   "short": "hit",
+   "title": "No reversal: the low hits",
+   "basis": "data",
+   "ev": {
+    "k": "hitR",
+    "at": 9,
+    "how": "cr",
+    "by": "att",
+    "why": "measured: ryu is free 2 frames first after the last contact (frame 9: ryu free on 31, thanos on 33)"
+   }
+  },
+  {
+   "a": "thr1",
+   "d": "srk",
+   "tr": false,
+   "side": "N",
+   "short": "whiffs",
+   "title": "No reversal; the normal misses the crouch",
+   "basis": "data",
+   "ev": {
+    "k": "none"
+   }
+  },
+  {
+   "a": "meaty",
+   "d": "mash",
+   "tr": false,
+   "side": "M",
+   "short": "hit",
+   "title": "The attack is active first",
+   "basis": "data",
+   "ev": {
+    "k": "hitR",
+    "at": 1,
+    "how": "cr",
+    "by": "att",
+    "why": "measured: ryu is free 2 frames first after the last contact (frame 1: ryu free on 23, thanos on 25)"
+   }
+  },
+  {
+   "a": "shk",
+   "d": "mash",
+   "tr": false,
+   "side": "M",
+   "short": "hit",
+   "title": "The attack is active first",
+   "basis": "data",
+   "ev": {
+    "k": "hitR",
+    "at": 1,
+    "how": "cr",
+    "by": "att",
+    "why": "measured: ryu is free 18 frames first after the last contact (frame 1: ryu free on 35, thanos on 53)"
+   }
+  },
+  {
+   "a": "slp",
+   "d": "mash",
+   "tr": false,
+   "side": "M",
+   "short": "hit",
+   "title": "The attack is active first",
+   "basis": "data",
+   "ev": {
+    "k": "hitR",
+    "at": 1,
+    "how": "cr",
+    "by": "att",
+    "why": "measured: ryu is free 1 frames first after the last contact (frame 1: ryu free on 23, thanos on 24)"
+   }
+  },
+  {
+   "a": "ioh",
+   "d": "mash",
+   "tr": false,
+   "side": "M",
+   "short": "hit",
+   "title": "The jump-in is active first",
+   "basis": "inferred",
+   "ev": {
+    "k": "hitR",
+    "at": 1,
+    "how": "cr",
+    "by": "att",
+    "why": "measured: ryu is free 5 frames first after the last contact (frame 1: ryu free on 23, thanos on 28)"
+   }
+  },
+  {
+   "a": "thr4",
+   "d": "mash",
+   "tr": false,
+   "side": "M",
+   "short": "thrown",
+   "title": "Thrown as the jab comes out",
+   "basis": "data",
+   "ev": {
+    "k": "thrR",
+    "at": 4
+   }
+  },
+  {
+   "a": "bait",
+   "d": "mash",
+   "tr": false,
+   "side": "M",
+   "short": "punished",
+   "title": "The jabs are blocked; Thanos punishes the crouching jabber",
+   "basis": "inferred",
+   "ev": {
+    "k": "punish",
+    "at": 30,
+    "blocked": 5,
+    "why": "measured: thanos is free first and punishes: s.LP hits on frame 54 for 4"
+   }
+  },
+  {
+   "a": "psy",
+   "d": "mash",
+   "tr": false,
+   "side": "M",
+   "short": "hit",
+   "title": "The blade is active first",
+   "basis": "data",
+   "ev": {
+    "k": "hitR",
+    "at": 2,
+    "how": "cr",
+    "by": "psy"
+   }
+  },
+  {
+   "a": "ji",
+   "d": "mash",
+   "tr": false,
+   "side": "M",
+   "short": "hit",
+   "title": "The jump-in is active first",
+   "basis": "inferred",
+   "ev": {
+    "k": "hitR",
+    "at": 1,
+    "how": "cr",
+    "by": "att"
+   }
+  },
+  {
+   "a": "proj",
+   "d": "mash",
+   "tr": false,
+   "side": "M",
+   "short": "hit",
+   "title": "The projectile is active first",
+   "basis": "inferred",
+   "ev": {
+    "k": "hitR",
+    "at": 1,
+    "how": "cr",
+    "by": "att"
+   }
+  },
+  {
+   "a": "late",
+   "d": "mash",
+   "tr": false,
+   "side": "R",
+   "short": "jab",
+   "title": "The jab hits first",
+   "basis": "data",
+   "ev": {
+    "k": "hitM",
+    "at": 5,
+    "by": "jab"
+   }
+  },
+  {
+   "a": "thr1",
+   "d": "mash",
+   "tr": false,
+   "side": "R",
+   "short": "jab",
+   "title": "Under the s.HP, the jab hits",
+   "basis": "data",
+   "ev": {
+    "k": "hitM",
+    "at": 5,
+    "by": "jab"
+   }
+  },
+  {
+   "a": "meaty",
+   "d": "roll",
+   "tr": false,
+   "side": "N",
+   "short": "n/a",
+   "title": "After a sweep he rolls as he lands: no setup is ready",
+   "basis": "data",
+   "ev": {
+    "k": "none"
+   }
+  },
+  {
+   "a": "shk",
+   "d": "roll",
+   "tr": false,
+   "side": "N",
+   "short": "n/a",
+   "title": "After a sweep he rolls as he lands: no setup is ready",
+   "basis": "data",
+   "ev": {
+    "k": "none"
+   }
+  },
+  {
+   "a": "slp",
+   "d": "roll",
+   "tr": false,
+   "side": "N",
+   "short": "n/a",
+   "title": "After a sweep he rolls as he lands: no setup is ready",
+   "basis": "data",
+   "ev": {
+    "k": "none"
+   }
+  },
+  {
+   "a": "ioh",
+   "d": "roll",
+   "tr": false,
+   "side": "N",
+   "short": "n/a",
+   "title": "After a sweep he rolls as he lands: no setup is ready",
+   "basis": "inferred",
+   "ev": {
+    "k": "none"
+   }
+  },
+  {
+   "a": "thr4",
+   "d": "roll",
+   "tr": false,
+   "side": "N",
+   "short": "n/a",
+   "title": "After a sweep he rolls as he lands: no setup is ready",
+   "basis": "data",
+   "ev": {
+    "k": "none"
+   }
+  },
+  {
+   "a": "bait",
+   "d": "roll",
+   "tr": false,
+   "side": "N",
+   "short": "n/a",
+   "title": "After a sweep he rolls as he lands: no setup is ready",
+   "basis": "data",
+   "ev": {
+    "k": "none"
+   }
+  },
+  {
+   "a": "psy",
+   "d": "roll",
+   "tr": false,
+   "side": "N",
+   "short": "n/a",
+   "title": "After a sweep he rolls as he lands: no setup is ready",
+   "basis": "data",
+   "ev": {
+    "k": "none"
+   }
+  },
+  {
+   "a": "ji",
+   "d": "roll",
+   "tr": false,
+   "side": "N",
+   "short": "n/a",
+   "title": "After a sweep he rolls as he lands: no setup is ready",
+   "basis": "inferred",
+   "ev": {
+    "k": "none"
+   }
+  },
+  {
+   "a": "proj",
+   "d": "roll",
+   "tr": false,
+   "side": "N",
+   "short": "n/a",
+   "title": "After a sweep he rolls as he lands: no setup is ready",
+   "basis": "data",
+   "ev": {
+    "k": "none"
+   }
+  },
+  {
+   "a": "late",
+   "d": "roll",
+   "tr": false,
+   "side": "N",
+   "short": "n/a",
+   "title": "After a sweep he rolls as he lands: no setup is ready",
+   "basis": "data",
+   "ev": {
+    "k": "none"
+   }
+  },
+  {
+   "a": "thr1",
+   "d": "roll",
+   "tr": false,
+   "side": "N",
+   "short": "n/a",
+   "title": "After a sweep he rolls as he lands: no setup is ready",
+   "basis": "data",
+   "ev": {
+    "k": "none"
+   }
+  },
+  {
+   "a": "meaty",
+   "d": "srk",
+   "tr": true,
+   "side": "R",
+   "short": "reversal",
+   "title": "Shoryuken (L) goes through and hits",
+   "basis": "data",
+   "ev": {
+    "k": "hitM",
+    "at": 4,
+    "by": "rev",
+    "why": "measured: thanos is free 12 frames first after the last contact (frame 4: ryu free on 66, thanos on 54)"
+   }
+  },
+  {
+   "a": "shk",
+   "d": "srk",
+   "tr": true,
+   "side": "R",
+   "short": "reversal",
+   "title": "Shoryuken (L) goes through and hits",
+   "basis": "data",
+   "ev": {
+    "k": "hitM",
+    "at": 4,
+    "by": "rev",
+    "why": "measured: thanos is free 12 frames first after the last contact (frame 4: ryu free on 66, thanos on 54)"
+   }
+  },
+  {
+   "a": "slp",
+   "d": "srk",
+   "tr": true,
+   "side": "R",
+   "short": "reversal",
+   "title": "Shoryuken (L) goes through and hits",
+   "basis": "data",
+   "ev": {
+    "k": "hitM",
+    "at": 4,
+    "by": "rev",
+    "why": "measured: thanos is free 12 frames first after the last contact (frame 4: ryu free on 66, thanos on 54)"
+   }
+  },
+  {
+   "a": "ioh",
+   "d": "srk",
+   "tr": true,
+   "side": "R",
+   "short": "reversal",
+   "title": "Shoryuken (L) goes through and hits",
+   "basis": "inferred",
+   "ev": {
+    "k": "hitM",
+    "at": 4,
+    "by": "rev",
+    "air": true,
+    "why": "measured: thanos is free 12 frames first after the last contact (frame 4: ryu free on 66, thanos on 54)"
+   }
+  },
+  {
+   "a": "thr4",
+   "d": "srk",
+   "tr": true,
+   "side": "R",
+   "short": "reversal",
+   "title": "Shoryuken (L) can't be thrown",
+   "basis": "data",
+   "ev": {
+    "k": "hitM",
+    "at": 4,
+    "by": "rev",
+    "why": "measured: thanos is free 12 frames first after the last contact (frame 4: ryu free on 66, thanos on 54)"
+   }
+  },
+  {
+   "a": "bait",
+   "d": "srk",
+   "tr": true,
+   "side": "M",
+   "short": "punished",
+   "title": "Blocked: Ryu -18",
+   "basis": "inferred",
+   "ev": {
+    "k": "punish",
+    "at": 36,
+    "blocked": 4,
+    "why": "measured: thanos is free first and punishes: cr.LP hits on frame 55 for 11"
+   }
+  },
+  {
+   "a": "psy",
+   "d": "srk",
+   "tr": true,
+   "side": "R",
+   "short": "trade",
+   "title": "Hits Psylocke; Thanos answers from afar",
+   "basis": "inferred",
+   "ev": {
+    "k": "hitPsy",
+    "at": 4,
+    "then": 36,
+    "why": "A trade in Ryu's favour: Psylocke loses far more than Ryu (measured with Magneto against Ryu: 23 against 4)."
+   }
+  },
+  {
+   "a": "ji",
+   "d": "srk",
+   "tr": true,
+   "side": "R",
+   "short": "reversal",
+   "title": "Shoryuken (L) goes through and hits",
+   "basis": "inferred",
+   "ev": {
+    "k": "hitM",
+    "at": 4,
+    "by": "rev",
+    "air": true
+   }
+  },
+  {
+   "a": "proj",
+   "d": "srk",
+   "tr": true,
+   "side": "N",
+   "short": "whiffs",
+   "title": "Shoryuken (L) goes through and hits nothing",
+   "basis": "inferred",
+   "ev": {
+    "k": "none"
+   }
+  },
+  {
+   "a": "late",
+   "d": "srk",
+   "tr": true,
+   "side": "R",
+   "short": "reversal",
+   "title": "Shoryuken (L) goes through and hits",
+   "basis": "data",
+   "ev": {
+    "k": "hitM",
+    "at": 4,
+    "by": "rev",
+    "why": "measured: thanos is free 12 frames first after the last contact (frame 4: ryu free on 66, thanos on 54)"
+   }
+  },
+  {
+   "a": "thr1",
+   "d": "srk",
+   "tr": true,
+   "side": "R",
+   "short": "reversal",
+   "title": "Shoryuken (L) goes through and hits",
+   "basis": "data",
+   "ev": {
+    "k": "hitM",
+    "at": 4,
+    "by": "rev",
+    "why": "measured: thanos is free 12 frames first after the last contact (frame 4: ryu free on 66, thanos on 54)"
+   }
+  }
+ ],
+ "byDefender": {
+  "ryu": {
+   "M": 54,
+   "R": 19,
+   "N": 37,
+   "na": 66,
+   "unk": 11,
+   "columns": [
+    "meaty",
+    "shk",
+    "slp",
+    "ioh",
+    "thr4",
+    "bait",
+    "psy",
+    "ji",
+    "proj",
+    "late",
+    "thr1"
+   ]
+  },
+  "zangief": {
+   "M": 66,
+   "R": 12,
+   "N": 32,
+   "na": 66,
+   "unk": 11,
+   "columns": [
+    "meaty",
+    "shk",
+    "slp",
+    "ioh",
+    "thr4",
+    "bait",
+    "psy",
+    "ji",
+    "proj",
+    "late",
+    "thr1"
+   ]
+  },
+  "guile": {
+   "M": 53,
+   "R": 20,
+   "N": 37,
+   "na": 66,
+   "unk": 11,
+   "columns": [
+    "meaty",
+    "shk",
+    "slp",
+    "ioh",
+    "thr4",
+    "bait",
+    "psy",
+    "ji",
+    "proj",
+    "late",
+    "thr1"
+   ]
+  },
+  "morrigan": {
+   "M": 55,
+   "R": 9,
+   "N": 35,
+   "na": 76,
+   "unk": 11,
+   "columns": [
+    "meaty",
+    "shk",
+    "slp",
+    "thr4",
+    "bait",
+    "psy",
+    "ji",
+    "proj",
+    "late",
+    "thr1"
+   ]
+  },
+  "anakaris": {
+   "M": 68,
+   "R": 5,
+   "N": 37,
+   "na": 66,
+   "unk": 11,
+   "columns": [
+    "meaty",
+    "shk",
+    "slp",
+    "ioh",
+    "thr4",
+    "bait",
+    "psy",
+    "ji",
+    "proj",
+    "late",
+    "thr1"
+   ]
+  },
+  "strider": {
+   "M": 63,
+   "R": 10,
+   "N": 37,
+   "na": 66,
+   "unk": 11,
+   "columns": [
+    "meaty",
+    "shk",
+    "slp",
+    "ioh",
+    "thr4",
+    "bait",
+    "psy",
+    "ji",
+    "proj",
+    "late",
+    "thr1"
+   ]
+  },
+  "cyclops": {
+   "M": 56,
+   "R": 18,
+   "N": 36,
+   "na": 66,
+   "unk": 11,
+   "columns": [
+    "meaty",
+    "shk",
+    "slp",
+    "ioh",
+    "thr4",
+    "bait",
+    "psy",
+    "ji",
+    "proj",
+    "late",
+    "thr1"
+   ]
+  },
+  "wolverine": {
+   "M": 63,
+   "R": 10,
+   "N": 37,
+   "na": 66,
+   "unk": 11,
+   "columns": [
+    "meaty",
+    "shk",
+    "slp",
+    "ioh",
+    "thr4",
+    "bait",
+    "psy",
+    "ji",
+    "proj",
+    "late",
+    "thr1"
+   ]
+  },
+  "psylocke": {
+   "M": 55,
+   "R": 16,
+   "N": 39,
+   "na": 66,
+   "unk": 11,
+   "columns": [
+    "meaty",
+    "shk",
+    "slp",
+    "ioh",
+    "thr4",
+    "bait",
+    "psy",
+    "ji",
+    "proj",
+    "late",
+    "thr1"
+   ]
+  },
+  "iceman": {
+   "M": 64,
+   "R": 9,
+   "N": 37,
+   "na": 66,
+   "unk": 11,
+   "columns": [
+    "meaty",
+    "shk",
+    "slp",
+    "ioh",
+    "thr4",
+    "bait",
+    "psy",
+    "ji",
+    "proj",
+    "late",
+    "thr1"
+   ]
+  },
+  "rogue": {
+   "M": 66,
+   "R": 9,
+   "N": 35,
+   "na": 66,
+   "unk": 11,
+   "columns": [
+    "meaty",
+    "shk",
+    "slp",
+    "ioh",
+    "thr4",
+    "bait",
+    "psy",
+    "ji",
+    "proj",
+    "late",
+    "thr1"
+   ]
+  },
+  "captain_america": {
+   "M": 65,
+   "R": 10,
+   "N": 35,
+   "na": 66,
+   "unk": 11,
+   "columns": [
+    "meaty",
+    "shk",
+    "slp",
+    "ioh",
+    "thr4",
+    "bait",
+    "psy",
+    "ji",
+    "proj",
+    "late",
+    "thr1"
+   ]
+  },
+  "spider_man": {
+   "M": 52,
+   "R": 14,
+   "N": 33,
+   "na": 76,
+   "unk": 11,
+   "columns": [
+    "meaty",
+    "shk",
+    "slp",
+    "thr4",
+    "bait",
+    "psy",
+    "ji",
+    "proj",
+    "late",
+    "thr1"
+   ]
+  },
+  "hulk": {
+   "M": 24,
+   "R": 24,
+   "N": 62,
+   "na": 66,
+   "unk": 11,
+   "columns": [
+    "meaty",
+    "shk",
+    "slp",
+    "ioh",
+    "thr4",
+    "bait",
+    "psy",
+    "ji",
+    "proj",
+    "late",
+    "thr1"
+   ]
+  },
+  "venom": {
+   "M": 65,
+   "R": 10,
+   "N": 35,
+   "na": 66,
+   "unk": 11,
+   "columns": [
+    "meaty",
+    "shk",
+    "slp",
+    "ioh",
+    "thr4",
+    "bait",
+    "psy",
+    "ji",
+    "proj",
+    "late",
+    "thr1"
+   ]
+  },
+  "doom": {
+   "M": 65,
+   "R": 10,
+   "N": 35,
+   "na": 66,
+   "unk": 11,
+   "columns": [
+    "meaty",
+    "shk",
+    "slp",
+    "ioh",
+    "thr4",
+    "bait",
+    "psy",
+    "ji",
+    "proj",
+    "late",
+    "thr1"
+   ]
+  },
+  "tron": {
+   "M": 65,
+   "R": 10,
+   "N": 35,
+   "na": 66,
+   "unk": 11,
+   "columns": [
+    "meaty",
+    "shk",
+    "slp",
+    "ioh",
+    "thr4",
+    "bait",
+    "psy",
+    "ji",
+    "proj",
+    "late",
+    "thr1"
+   ]
+  },
+  "jill": {
+   "M": 62,
+   "R": 11,
+   "N": 37,
+   "na": 66,
+   "unk": 11,
+   "columns": [
+    "meaty",
+    "shk",
+    "slp",
+    "ioh",
+    "thr4",
+    "bait",
+    "psy",
+    "ji",
+    "proj",
+    "late",
+    "thr1"
+   ]
+  },
+  "hayato": {
+   "M": 63,
+   "R": 9,
+   "N": 38,
+   "na": 66,
+   "unk": 11,
+   "columns": [
+    "meaty",
+    "shk",
+    "slp",
+    "ioh",
+    "thr4",
+    "bait",
+    "psy",
+    "ji",
+    "proj",
+    "late",
+    "thr1"
+   ]
+  },
+  "ruby_heart": {
+   "M": 64,
+   "R": 9,
+   "N": 37,
+   "na": 66,
+   "unk": 11,
+   "columns": [
+    "meaty",
+    "shk",
+    "slp",
+    "ioh",
+    "thr4",
+    "bait",
+    "psy",
+    "ji",
+    "proj",
+    "late",
+    "thr1"
+   ]
+  },
+  "sonson": {
+   "M": 63,
+   "R": 10,
+   "N": 37,
+   "na": 66,
+   "unk": 11,
+   "columns": [
+    "meaty",
+    "shk",
+    "slp",
+    "ioh",
+    "thr4",
+    "bait",
+    "psy",
+    "ji",
+    "proj",
+    "late",
+    "thr1"
+   ]
+  },
+  "amingo": {
+   "M": 65,
+   "R": 10,
+   "N": 35,
+   "na": 66,
+   "unk": 11,
+   "columns": [
+    "meaty",
+    "shk",
+    "slp",
+    "ioh",
+    "thr4",
+    "bait",
+    "psy",
+    "ji",
+    "proj",
+    "late",
+    "thr1"
+   ]
+  },
+  "marrow": {
+   "M": 63,
+   "R": 10,
+   "N": 37,
+   "na": 66,
+   "unk": 11,
+   "columns": [
+    "meaty",
+    "shk",
+    "slp",
+    "ioh",
+    "thr4",
+    "bait",
+    "psy",
+    "ji",
+    "proj",
+    "late",
+    "thr1"
+   ]
+  },
+  "cable": {
+   "M": 56,
+   "R": 17,
+   "N": 37,
+   "na": 66,
+   "unk": 11,
+   "columns": [
+    "meaty",
+    "shk",
+    "slp",
+    "ioh",
+    "thr4",
+    "bait",
+    "psy",
+    "ji",
+    "proj",
+    "late",
+    "thr1"
+   ]
+  },
+  "chun_li": {
+   "M": 65,
+   "R": 10,
+   "N": 35,
+   "na": 66,
+   "unk": 11,
+   "columns": [
+    "meaty",
+    "shk",
+    "slp",
+    "ioh",
+    "thr4",
+    "bait",
+    "psy",
+    "ji",
+    "proj",
+    "late",
+    "thr1"
+   ]
+  },
+  "mega_man": {
+   "M": 52,
+   "R": 10,
+   "N": 37,
+   "na": 76,
+   "unk": 11,
+   "columns": [
+    "meaty",
+    "shk",
+    "slp",
+    "thr4",
+    "bait",
+    "psy",
+    "ji",
+    "proj",
+    "late",
+    "thr1"
+   ]
+  },
+  "roll": {
+   "M": 61,
+   "R": 7,
+   "N": 31,
+   "na": 76,
+   "unk": 11,
+   "columns": [
+    "meaty",
+    "shk",
+    "slp",
+    "thr4",
+    "bait",
+    "psy",
+    "ji",
+    "proj",
+    "late",
+    "thr1"
+   ]
+  },
+  "akuma": {
+   "M": 55,
+   "R": 20,
+   "N": 35,
+   "na": 66,
+   "unk": 11,
+   "columns": [
+    "meaty",
+    "shk",
+    "slp",
+    "ioh",
+    "thr4",
+    "bait",
+    "psy",
+    "ji",
+    "proj",
+    "late",
+    "thr1"
+   ]
+  },
+  "bb_hood": {
+   "M": 64,
+   "R": 9,
+   "N": 37,
+   "na": 66,
+   "unk": 11,
+   "columns": [
+    "meaty",
+    "shk",
+    "slp",
+    "ioh",
+    "thr4",
+    "bait",
+    "psy",
+    "ji",
+    "proj",
+    "late",
+    "thr1"
+   ]
+  },
+  "felicia": {
+   "M": 63,
+   "R": 10,
+   "N": 37,
+   "na": 66,
+   "unk": 11,
+   "columns": [
+    "meaty",
+    "shk",
+    "slp",
+    "ioh",
+    "thr4",
+    "bait",
+    "psy",
+    "ji",
+    "proj",
+    "late",
+    "thr1"
+   ]
+  },
+  "charlie": {
+   "M": 53,
+   "R": 20,
+   "N": 37,
+   "na": 66,
+   "unk": 11,
+   "columns": [
+    "meaty",
+    "shk",
+    "slp",
+    "ioh",
+    "thr4",
+    "bait",
+    "psy",
+    "ji",
+    "proj",
+    "late",
+    "thr1"
+   ]
+  },
+  "sakura": {
+   "M": 64,
+   "R": 9,
+   "N": 37,
+   "na": 66,
+   "unk": 11,
+   "columns": [
+    "meaty",
+    "shk",
+    "slp",
+    "ioh",
+    "thr4",
+    "bait",
+    "psy",
+    "ji",
+    "proj",
+    "late",
+    "thr1"
+   ]
+  },
+  "dan": {
+   "M": 56,
+   "R": 19,
+   "N": 35,
+   "na": 66,
+   "unk": 11,
+   "columns": [
+    "meaty",
+    "shk",
+    "slp",
+    "ioh",
+    "thr4",
+    "bait",
+    "psy",
+    "ji",
+    "proj",
+    "late",
+    "thr1"
+   ]
+  },
+  "cammy": {
+   "M": 56,
+   "R": 18,
+   "N": 36,
+   "na": 66,
+   "unk": 11,
+   "columns": [
+    "meaty",
+    "shk",
+    "slp",
+    "ioh",
+    "thr4",
+    "bait",
+    "psy",
+    "ji",
+    "proj",
+    "late",
+    "thr1"
+   ]
+  },
+  "dhalsim": {
+   "M": 65,
+   "R": 9,
+   "N": 36,
+   "na": 66,
+   "unk": 11,
+   "columns": [
+    "meaty",
+    "shk",
+    "slp",
+    "ioh",
+    "thr4",
+    "bait",
+    "psy",
+    "ji",
+    "proj",
+    "late",
+    "thr1"
+   ]
+  },
+  "m_bison": {
+   "M": 63,
+   "R": 10,
+   "N": 37,
+   "na": 66,
+   "unk": 11,
+   "columns": [
+    "meaty",
+    "shk",
+    "slp",
+    "ioh",
+    "thr4",
+    "bait",
+    "psy",
+    "ji",
+    "proj",
+    "late",
+    "thr1"
+   ]
+  },
+  "ken": {
+   "M": 56,
+   "R": 19,
+   "N": 35,
+   "na": 66,
+   "unk": 11,
+   "columns": [
+    "meaty",
+    "shk",
+    "slp",
+    "ioh",
+    "thr4",
+    "bait",
+    "psy",
+    "ji",
+    "proj",
+    "late",
+    "thr1"
+   ]
+  },
+  "gambit": {
+   "M": 64,
+   "R": 9,
+   "N": 37,
+   "na": 66,
+   "unk": 11,
+   "columns": [
+    "meaty",
+    "shk",
+    "slp",
+    "ioh",
+    "thr4",
+    "bait",
+    "psy",
+    "ji",
+    "proj",
+    "late",
+    "thr1"
+   ]
+  },
+  "juggernaut": {
+   "M": 20,
+   "R": 24,
+   "N": 66,
+   "na": 66,
+   "unk": 11,
+   "columns": [
+    "meaty",
+    "shk",
+    "slp",
+    "ioh",
+    "thr4",
+    "bait",
+    "psy",
+    "ji",
+    "proj",
+    "late",
+    "thr1"
+   ]
+  },
+  "storm": {
+   "M": 63,
+   "R": 10,
+   "N": 37,
+   "na": 66,
+   "unk": 11,
+   "columns": [
+    "meaty",
+    "shk",
+    "slp",
+    "ioh",
+    "thr4",
+    "bait",
+    "psy",
+    "ji",
+    "proj",
+    "late",
+    "thr1"
+   ]
+  },
+  "sabretooth": {
+   "M": 65,
+   "R": 10,
+   "N": 35,
+   "na": 66,
+   "unk": 11,
+   "columns": [
+    "meaty",
+    "shk",
+    "slp",
+    "ioh",
+    "thr4",
+    "bait",
+    "psy",
+    "ji",
+    "proj",
+    "late",
+    "thr1"
+   ]
+  },
+  "magneto": {
+   "M": 63,
+   "R": 10,
+   "N": 37,
+   "na": 66,
+   "unk": 11,
+   "columns": [
+    "meaty",
+    "shk",
+    "slp",
+    "ioh",
+    "thr4",
+    "bait",
+    "psy",
+    "ji",
+    "proj",
+    "late",
+    "thr1"
+   ]
+  },
+  "shuma_gorath": {
+   "M": 63,
+   "R": 10,
+   "N": 37,
+   "na": 66,
+   "unk": 11,
+   "columns": [
+    "meaty",
+    "shk",
+    "slp",
+    "ioh",
+    "thr4",
+    "bait",
+    "psy",
+    "ji",
+    "proj",
+    "late",
+    "thr1"
+   ]
+  },
+  "war_machine": {
+   "M": 62,
+   "R": 9,
+   "N": 39,
+   "na": 66,
+   "unk": 11,
+   "columns": [
+    "meaty",
+    "shk",
+    "slp",
+    "ioh",
+    "thr4",
+    "bait",
+    "psy",
+    "ji",
+    "proj",
+    "late",
+    "thr1"
+   ]
+  },
+  "silver_samurai": {
+   "M": 65,
+   "R": 10,
+   "N": 35,
+   "na": 66,
+   "unk": 11,
+   "columns": [
+    "meaty",
+    "shk",
+    "slp",
+    "ioh",
+    "thr4",
+    "bait",
+    "psy",
+    "ji",
+    "proj",
+    "late",
+    "thr1"
+   ]
+  },
+  "omega_red": {
+   "M": 51,
+   "R": 15,
+   "N": 33,
+   "na": 76,
+   "unk": 11,
+   "columns": [
+    "meaty",
+    "shk",
+    "slp",
+    "thr4",
+    "bait",
+    "psy",
+    "ji",
+    "proj",
+    "late",
+    "thr1"
+   ]
+  },
+  "spiral": {
+   "M": 64,
+   "R": 9,
+   "N": 37,
+   "na": 66,
+   "unk": 11,
+   "columns": [
+    "meaty",
+    "shk",
+    "slp",
+    "ioh",
+    "thr4",
+    "bait",
+    "psy",
+    "ji",
+    "proj",
+    "late",
+    "thr1"
+   ]
+  },
+  "colossus": {
+   "M": 65,
+   "R": 10,
+   "N": 35,
+   "na": 66,
+   "unk": 11,
+   "columns": [
+    "meaty",
+    "shk",
+    "slp",
+    "ioh",
+    "thr4",
+    "bait",
+    "psy",
+    "ji",
+    "proj",
+    "late",
+    "thr1"
+   ]
+  },
+  "iron_man": {
+   "M": 62,
+   "R": 9,
+   "N": 39,
+   "na": 66,
+   "unk": 11,
+   "columns": [
+    "meaty",
+    "shk",
+    "slp",
+    "ioh",
+    "thr4",
+    "bait",
+    "psy",
+    "ji",
+    "proj",
+    "late",
+    "thr1"
+   ]
+  },
+  "sentinel": {
+   "M": 20,
+   "R": 21,
+   "N": 69,
+   "na": 66,
+   "unk": 11,
+   "columns": [
+    "meaty",
+    "shk",
+    "slp",
+    "ioh",
+    "thr4",
+    "bait",
+    "psy",
+    "ji",
+    "proj",
+    "late",
+    "thr1"
+   ]
+  },
+  "blackheart": {
+   "M": 65,
+   "R": 10,
+   "N": 35,
+   "na": 66,
+   "unk": 11,
+   "columns": [
+    "meaty",
+    "shk",
+    "slp",
+    "ioh",
+    "thr4",
+    "bait",
+    "psy",
+    "ji",
+    "proj",
+    "late",
+    "thr1"
+   ]
+  },
+  "thanos": {
+   "M": 65,
+   "R": 10,
+   "N": 35,
+   "na": 66,
+   "unk": 11,
+   "columns": [
+    "meaty",
+    "shk",
+    "slp",
+    "ioh",
+    "thr4",
+    "bait",
+    "psy",
+    "ji",
+    "proj",
+    "late",
+    "thr1"
+   ]
+  },
+  "jin": {
+   "M": 64,
+   "R": 9,
+   "N": 37,
+   "na": 66,
+   "unk": 11,
+   "columns": [
+    "meaty",
+    "shk",
+    "slp",
+    "ioh",
+    "thr4",
+    "bait",
+    "psy",
+    "ji",
+    "proj",
+    "late",
+    "thr1"
+   ]
+  },
+  "captain_commando": {
+   "M": 63,
+   "R": 10,
+   "N": 37,
+   "na": 66,
+   "unk": 11,
+   "columns": [
+    "meaty",
+    "shk",
+    "slp",
+    "ioh",
+    "thr4",
+    "bait",
+    "psy",
+    "ji",
+    "proj",
+    "late",
+    "thr1"
+   ]
+  },
+  "bone_wolverine": {
+   "M": 63,
+   "R": 10,
+   "N": 37,
+   "na": 66,
+   "unk": 11,
+   "columns": [
+    "meaty",
+    "shk",
+    "slp",
+    "ioh",
+    "thr4",
+    "bait",
+    "psy",
+    "ji",
+    "proj",
+    "late",
+    "thr1"
+   ]
+  },
+  "servbot": {
+   "M": 59,
+   "R": 9,
+   "N": 31,
+   "na": 76,
+   "unk": 11,
+   "columns": [
+    "meaty",
+    "shk",
+    "slp",
+    "thr4",
+    "bait",
+    "psy",
+    "ji",
+    "proj",
+    "late",
+    "thr1"
+   ]
+  }
+ },
+ "total": {
+  "M": 3314,
+  "R": 675,
+  "N": 2105,
+  "na": 3756,
+  "unk": 616
+ }
+}

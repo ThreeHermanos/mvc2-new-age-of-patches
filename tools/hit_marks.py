@@ -3,6 +3,7 @@ models, for tools/sprites.py and the pictures made with it.
 
   python tools/hit_marks.py --sheet marks.png          every frame of each mark, side by side
   python tools/hit_marks.py hit 2 --frame 3 -o h.png    one frame of hit mark 2
+  python tools/hit_marks.py --web                       every frame, for the site (docs/sprites/marks.js)
 
 The marks aren't sprites. They are small textured 3D models in the effect model file EFKYPOL.BIN,
 with their textures in EFKYTEX.BIN (python tools/mvc2.py extract puts both in game/), drawn over the
@@ -15,9 +16,22 @@ fight by the code in the NAOMI decompilation (github.com/gibletto/mvc2-naomi-dc)
       flash 83 that grows (5), a star stepping through 108-113 and another through 114-120;
       mark 1 at 0.8 of the size; the same 10 chips, faster for a stronger mark
   hit marks 3 and 8                        hit_mark_1_plain_set: marks 1 and 2's pieces, no chips
+  hit marks 4 to 6 (the spark)             hit_spark.c hit_mark_spark_set: turned by the hit record's
+      vector; a burst 124 (7 frames) and a piece 128 that flies out turning over (16), bursts 125,
+      126 and 127 from frames 3, 6 and 9, and six stars stepping through 0x81-0xA4 from frames 4
+      to 14; 19 frames
+  hit mark 7 (the burst)                   hit_flash.c hit_burst_set: rings 23 (from frame 2) and
+      24 (from 10) growing by 0.8 a frame for 10 frames
+  hit marks 9 to 16 (the ring)             hit_mark_ring.c: ring 95 turned by the mark and the
+      defender's facing, stretched across and flattened over 12 frames (its spinning second
+      piece, 94, has a scale of 0 and doesn't show)
   the guard mark                           guard_ef.c guard_mark_ef_set: flash 32 (6 frames), a
       ring 33 that swells (12) and chips 40 (12), turned 225 or 315 degrees about the upright
       axis by the side the guard faces
+  the hyper combo flash ('hyper')          hyper_spark.c hyper_flash_set: 13 sparks (models 44-56)
+      that fly in to the player from hyper_spark_ofs over 15 frames, shrinking by 1/30 a frame;
+      on frame 16 a ring 42 that grows (scale 0.5, speed 0.4 less 0.04 a frame, fade less 0.1, 11
+      frames); on frame 17 a glow 43 (scale 0.5 more 0.02, fade less 0.05, 16 frames)
 
 Each piece's fade (its colour, multiplied in) and size follow the code's MOTION curves frame by
 frame (get_motion: straight from point to point). The textured pieces are drawn as the game sets
@@ -216,6 +230,12 @@ def motion(points, t):
 
 # ---- drawing -----------------------------------------------------------------------------------
 
+@lru_cache(maxsize=4096)
+def _lut(k):
+    """the table point() makes from lambda v: round(v * k)"""
+    return [round(v * k) for v in range(256)]
+
+
 class _Canvas:
     """Where a mark is drawn: light added (RGB, black where none) and the chips over it (RGBA),
     `scale` picture pixels a dot, the hit's point at (cx, cy). The light is kept in two parts:
@@ -238,13 +258,14 @@ class _Canvas:
         for g in groups:
             col = [min(1.0, max(0.0, g['face'][1 + k] * fade[k])) for k in range(3)]
             tex = texture(g['texno']) if g['texno'] >= 0 else None
-            # a group's light, in front and behind: its triangles' edges added once
-            groups_ = {True: Image.new('RGB', self.light.size), False: Image.new('RGB', self.light.size)}
+            # a group's light, in front and behind: its triangles' edges added once. Each is made
+            # when a triangle first lands in it, with the box its triangles cover
+            groups_ = {True: None, False: None}
             for tri in g['triangles']:
                 world = [_apply(m, *v[:3]) for v in tri]
                 pts = [self.screen(p) for p in world]
                 if tex is not None:
-                    self.group = groups_[not self.split or sum(p[2] for p in world) >= 0]
+                    self.group = groups_, not self.split or sum(p[2] for p in world) >= 0
                     self._textured(pts, tri, tex, col, trnsl, g['additive'])
                 else:
                     c = col
@@ -254,12 +275,32 @@ class _Canvas:
                         lit = AMBIENCE * g['ambient'] + max(0.0, sum(n[k] / ln * LIGHT[k] for k in range(3)))
                         c = [min(1.0, a * lit) for a in col]
                     rgba = tuple(round(a * 255) for a in c) + (round(255 * trnsl),)
-                    layer = Image.new('RGBA', self.over.size)
-                    ImageDraw.Draw(layer).polygon(pts, fill=rgba)
-                    self.over.alpha_composite(layer)
+                    self._flat(pts, rgba)
             if tex is not None and g['additive']:
-                self.light = ImageChops.add(self.light, groups_[True])
-                self.back = ImageChops.add(self.back, groups_[False])
+                # added where the group drew (elsewhere it is black and adds nothing)
+                for front, im in ((True, self.light), (False, self.back)):
+                    if groups_[front] is not None:
+                        lay, box = groups_[front]
+                        im.paste(ImageChops.add(im.crop(box), lay.crop(box)), box[:2])
+
+    def _flat(self, pts, rgba):
+        """A flat triangle drawn over the chips. Solid, it replaces what is under it (what
+        alpha_composite gives for alpha 255), so it is filled in place; see-through, it is filled
+        on a layer the size of its bounding box and composited there, which gives the same pixels
+        as a full-size layer (the edge pixels fall the same: the shift is whole pixels)."""
+        if rgba[3] == 255:
+            ImageDraw.Draw(self.over).polygon(pts, fill=rgba)
+            return
+        if rgba[3] == 0:
+            return
+        x0, y0 = max(0, math.floor(min(p[0] for p in pts)) - 1), max(0, math.floor(min(p[1] for p in pts)) - 1)
+        x1 = min(self.over.width, math.ceil(max(p[0] for p in pts)) + 2)
+        y1 = min(self.over.height, math.ceil(max(p[1] for p in pts)) + 2)
+        if x1 <= x0 or y1 <= y0:
+            return
+        layer = Image.new('RGBA', (x1 - x0, y1 - y0))
+        ImageDraw.Draw(layer).polygon([(px - x0, py - y0) for px, py in pts], fill=rgba)
+        self.over.alpha_composite(layer, (x0, y0))
 
     def _textured(self, pts, tri, tex, col, trnsl, additive):
         x0, y0 = math.floor(min(p[0] for p in pts)), math.floor(min(p[1] for p in pts))
@@ -283,14 +324,19 @@ class _Canvas:
             coef += [a, b, t0 - a * ax - b * ay + a * (x0 + 0.5) + b * (y0 + 0.5) - 0.5 * a - 0.5 * b]
         part = tex.transform((x1 - x0, y1 - y0), Image.AFFINE, coef, resample=Image.BILINEAR)
         r, g, b, a = part.split()
-        a = a.point(lambda v: round(v * trnsl))
+        a = a.point(_lut(trnsl))
         mask = Image.new('L', part.size)
         ImageDraw.Draw(mask).polygon([(px - x0, py - y0) for px, py in pts], fill=255)
         a = ImageChops.multiply(a, mask)
-        r, g, b = (ch.point(lambda v, k=k: round(v * col[k])) for k, ch in enumerate((r, g, b)))
+        r, g, b = (ch.point(_lut(col[k])) for k, ch in enumerate((r, g, b)))
         if additive:                                  # SRC_ALPHA, ONE
             add = Image.merge('RGB', [ImageChops.multiply(ch, a) for ch in (r, g, b)])
-            self.group.paste(add, (x0, y0), mask)
+            groups_, front = self.group
+            if groups_[front] is None:
+                groups_[front] = [Image.new('RGB', self.light.size), (x0, y0, x1, y1)]
+            lay, box = groups_[front]
+            lay.paste(add, (x0, y0), mask)
+            groups_[front][1] = (min(box[0], x0), min(box[1], y0), max(box[2], x1), max(box[3], y1))
         else:
             self.over.alpha_composite(Image.merge('RGBA', (r, g, b, a)), (x0, y0))
 
@@ -311,15 +357,53 @@ def _chips(cv, base, e, speed, rnd, direction=0):
             cv.put(_mul(_move(*pos), base), model(obj), trnsl=max(0.0, 1 - e / 60))
 
 
-def frames(kind):
-    """How many frames a mark lasts: 11 for a hit mark, 12 for the guard mark."""
-    return 12 if kind == 'guard' else 11
+# hyper_spark.c hyper_spark_ofs: where the 13 sparks of a hyper combo's flash start, game units
+HYPER_SPARKS = ((360, 380, 1090), (600, 130, 820), (300, -80, 740), (230, -310, 1130), (-90, -530, 670),
+                (-70, 60, 1000), (-600, 0, 0), (-450, 420, 790), (-80, 600, 800), (60, 100, 780),
+                (-400, -400, 300), (-230, 340, 460), (470, -510, 900))
 
 
-def draw(kind='hit', e=0, no=0, scale=1.0, face_right=True, seed=0, chips=True, part='all'):
+# hit_spark.c: when each of the spark's stars starts (its type: the frame), and its pictures and
+# fades a frame (hit_spark_star*_tbl: model, fade)
+SPARK_STARS = {0: 4, 1: 6, 3: 7, 2: 10, 5: 12, 4: 14}
+SPARK_STAR_TBL = {
+    0: ((0x81, 0.3), (0x82, 0.5), (0x83, 1.0), (0x84, 1.0), (0x85, 1.0)),
+    1: ((0x87, 0.3), (0x88, 0.5), (0x89, 1.0), (0x8a, 1.0), (0x8b, 1.0)),
+    2: ((0x8d, 0.5), (0x8e, 1.0), (0x8f, 1.0), (0x90, 1.0)),
+    3: ((0x92, 0.3), (0x93, 0.5), (0x94, 1.0), (0x95, 1.0), (0x96, 1.0), (0x97, 1.0), (0x98, 1.0)),
+    4: ((0x99, 0.5), (0x9a, 1.0), (0x9b, 1.0), (0x9c, 1.0)),
+    5: ((0x9e, 0.3), (0x9f, 0.5), (0xa0, 1.0), (0xa1, 1.0), (0xa2, 1.0), (0xa3, 1.0), (0xa4, 1.0)),
+}
+# hit_mark_ring.c HIT_RING_ROT: the ring's turn by the mark (9 to 16), facing right and left
+RING_ROT = {9: (0x8000, 0), 10: (0xa000, 0xe000), 11: (0xc000, 0xc000), 12: (0xe000, 0xa000),
+            13: (0, 0x8000), 14: (0x2000, 0x6000), 15: (0x4000, 0x4000), 16: (0x6000, 0x2000)}
+RING_X = (1.0, 1.25, 1.5, 1.75, 2.0, 2.2, 2.4, 2.6, 2.8, 3.0, 3.0, 3.0)
+RING_Y = (1.0, 0.85, 0.7, 0.55, 0.4, 0.34, 0.28, 0.22, 0.16, 0.1, 0.1, 0.1)
+
+
+def frames(kind, no=0):
+    """How many frames a mark lasts: 11 for hit marks 0 to 3 and 8, 19 for 4 to 6 (the spark), 20
+    for 7 (the burst's rings), 12 for 9 to 16 (the ring) and for the guard mark, 33 for the hyper
+    combo flash; 0 for a record's mark below 0 (255), which the game doesn't draw (pl_dmg.c
+    dm_hitmark_set)."""
+    if kind == 'hit':
+        if not 0 <= no <= 16:
+            return 0
+        return 19 if no in (4, 5, 6) else 20 if no == 7 else 12 if 9 <= no <= 16 else 11
+    return {'guard': 12, 'hyper': 33}.get(kind, 11)
+
+
+def draw(kind='hit', e=0, no=0, scale=1.0, face_right=True, seed=0, chips=True, part='all', vector=0):
+    """Frame e of a mark, as _draw() makes it, kept for the next call alike (a clip draws the
+    same frames of the same marks again and again). The pictures are shared: don't change them."""
+    return _draw(kind, e, no, float(scale), bool(face_right), seed, bool(chips), part, int(vector))
+
+
+@lru_cache(maxsize=256)
+def _draw(kind='hit', e=0, no=0, scale=1.0, face_right=True, seed=0, chips=True, part='all', vector=0):
     """Frame e of a mark -> (light, over, (cx, cy)): `light` (RGB) is added to the picture under it,
     then `over` (RGBA, the chips) is drawn over; (cx, cy) is the hit's point in both. kind 'hit'
-    with mark `no` (the hit record's hit_mark: 0 to 3, 8), or 'guard'. scale: picture pixels a
+    with mark `no` (the hit record's hit_mark: 0 to 3, 8), 'guard', or 'hyper' (a hyper combo's flash). scale: picture pixels a
     dot, as in tools/sprites.py. face_right: the side the defender faces, which turns the guard
     mark.
 
@@ -327,8 +411,25 @@ def draw(kind='hit', e=0, no=0, scale=1.0, face_right=True, seed=0, chips=True, 
     depth test hides what is behind his sprite: the far side of the turned guard ring), to draw
     before the fighters; 'front', the rest and the chips, to draw after them."""
     rnd = random.Random(seed)
-    cv = _Canvas(scale, math.ceil(32 * DOT_X * scale), split=part != 'all')
-    if kind == 'guard':
+    cv = _Canvas(scale, math.ceil((90 if kind == 'hyper' else 32) * DOT_X * scale), split=part != 'all')
+    if kind == 'hyper':
+        if e <= 15:                                   # the sparks fly in, nearest the camera first
+            k = 1 - e / 15
+            sparks = sorted(range(13), key=lambda n: HYPER_SPARKS[n][2])
+            for n in sparks:
+                x, y, z = (a * k / UNIT for a in HYPER_SPARKS[n])
+                if z < EYE - 1:                       # still behind the camera: not on screen
+                    s = 1 - e / 30
+                    cv.put(_mul(_move(x, y, z), _size(s, s, s)), model(44 + n))
+        if 16 <= e <= 26:                             # the ring
+            k = e - 16
+            s = 0.5 + sum(0.4 - 0.04 * i for i in range(k))
+            cv.put(_size(s, s, s), model(42), [max(0.0, 1 - 0.1 * k)] * 3)
+        if 17 <= e <= 32:                             # the glow
+            k = e - 17
+            s = 0.5 + 0.02 * k
+            cv.put(_size(s, s, s), model(43), [max(0.0, 1 - 0.05 * k)] * 3)
+    elif kind == 'guard':
         turn = _turn(1, 0xa000 if face_right else 0xe001)          # guard_rot_tbl by disp_dir
         if e < 6:
             cv.put(turn, model(32), [motion([(0, 1.0), (6, 0.0)], e)] * 3)
@@ -368,8 +469,47 @@ def draw(kind='hit', e=0, no=0, scale=1.0, face_right=True, seed=0, chips=True, 
             cv.put(base, model(114 + e), [(0.5, 1.0, 1.0, 1.0, 1.0, 1.0, 0.5)[e]] * 3)
         if chips and no in (1, 2):
             _chips(cv, base, e, 20.0 if no == 1 else 30.0, rnd)
+    elif no in (4, 5, 6):
+        # hit_spark.c: turned about the screen's axis by the hit record's vector (0 to 31, mirrored
+        # when the blow comes from the other side: pl_dmg.c dm_hitmark_set), a quarter less
+        base = _turn(2, ((vector * 2048) & 0xffff) + 0xc000 & 0xffff)
+        if e <= 6:                                    # piece a
+            s = motion([(0, 1.0), (6, 1.2)], e)
+            cv.put(_mul(base, _size(s, s, s)), model(124), [motion([(0, 1.0), (6, 0.1)], e)] * 3)
+        if e <= 15:                                   # piece e: out along x, turning over
+            s = motion([(0, 1.0), (15, 1.5)], e)
+            ang = round(motion([(0, 0.0), (15, 180.0)], e) * 65536 / 360) & 0xffff
+            m = _mul(base, _mul(_move(motion([(0, 40.0), (15, 60.0)], e) / UNIT, 0, 0), _mul(_turn(0, ang), _size(s, s, s))))
+            cv.put(m, model(128), [motion([(0, 1.0), (10, 1.0), (15, 0.2)], e)] * 3)
+        for t0, obj, last, sc, fd in ((3, 125, 4, [(0, 1.07), (4, 1.2)], [(0, 1.0), (3, 1.0), (4, 0.5)]),
+                                      (6, 126, 4, [(0, 1.17), (4, 1.32)], [(0, 1.0), (3, 1.0), (4, 0.5)]),
+                                      (9, 127, 6, [(0, 1.2), (6, 1.5)], [(0, 1.0), (3, 1.0), (6, 0.2)])):
+            k = e - t0                                # pieces b, c and d
+            if 0 <= k <= last:
+                s = motion(sc, k)
+                cv.put(_mul(base, _size(s, s, s)), model(obj), [motion(fd, k)] * 3)
+        for typ, t0 in SPARK_STARS.items():           # the stars, a picture a frame
+            k = e - t0
+            if 0 <= k < len(SPARK_STAR_TBL[typ]):
+                obj, fade = SPARK_STAR_TBL[typ][k]
+                cv.put(base, model(obj), [fade] * 3)
+    elif no == 7:
+        # hit_flash.c hit_burst_set: ring 23 (turned 30 degrees) from frame 2 and ring 24 from
+        # frame 10, each growing by 0.8 a frame for 10 frames
+        for t0, obj, rot in ((2, 23, 0x1555), (10, 24, 0)):
+            k = e - t0
+            if 0 <= k <= 9:
+                s = 1.0 + 0.8 * (k + 1)
+                cv.put(_mul(_turn(2, rot), _size(s, s, s)), model(obj))
+    elif 9 <= no <= 16:
+        # hit_mark_ring.c: ring 95 turned by the mark and the defender's facing, stretched across
+        # and flattened over 12 frames. Its second piece (94, spinning) is scaled by a scale the
+        # code never sets (0: work_get clears the work), so it doesn't show
+        if e < 12:
+            rot = RING_ROT[no][0 if face_right else 1]
+            cv.put(_mul(_turn(2, rot), _size(RING_X[e], RING_Y[e], 1.0)), model(95))
     else:
-        raise ValueError(f'hit mark {no}: only marks 0 to 3 and 8 are drawn here')
+        raise ValueError(f'hit mark {no}: only marks 0 to 16 are drawn here')
     if part == 'back':
         return cv.back, Image.new('RGBA', cv.over.size), (cv.cx, cv.cy)
     if part == 'front':
@@ -377,12 +517,12 @@ def draw(kind='hit', e=0, no=0, scale=1.0, face_right=True, seed=0, chips=True, 
     return cv.light, cv.over, (cv.cx, cv.cy)
 
 
-def put(im, x, y, kind='hit', e=0, no=0, scale=1.0, face_right=True, seed=0, chips=True, part='all'):
+def put(im, x, y, kind='hit', e=0, no=0, scale=1.0, face_right=True, seed=0, chips=True, part='all', vector=0):
     """Frame e of a mark drawn on picture `im` (RGB or RGBA, changed in place) with the hit's
     point at (x, y): its light added to what is there, its chips over it. part: as in draw();
     put(..., part='back') before drawing the fighters and part='front' after hides the far side
     of the mark behind them as the game does."""
-    light, over, (cx, cy) = draw(kind, e, no, scale, face_right, seed, chips, part)
+    light, over, (cx, cy) = draw(kind, e, no, scale, face_right, seed, chips, part, vector)
     box = (round(x) - cx, round(y) - cy)
     l, t = max(0, box[0]), max(0, box[1])
     r, b = min(im.width, box[0] + light.width), min(im.height, box[1] + light.height)
@@ -397,6 +537,50 @@ def put(im, x, y, kind='hit', e=0, no=0, scale=1.0, face_right=True, seed=0, chi
     im.paste(region.convert(im.mode), (l, t))
 
 
+WEB_SCALE = 2                                        # picture pixels a dot in docs/sprites/marks.js
+WEB_MARKS = (0, 1, 2, 4)                             # marks 3 and 8 are mark 2's light without the chips;
+                                                     # 4 to 6 are one spark, drawn at vector 0 (design/marks.ts turns it)
+
+
+def _url(im):
+    """im cut to what it shows -> [x, y, data URL] (x, y: its corner), or None. A light (RGB, added
+    to what is under it, so black adds nothing) goes as a JPEG; the chips (RGBA) as a PNG."""
+    import base64
+    import io
+    box = im.getbbox()
+    if not box:
+        return None
+    buf, rgb = io.BytesIO(), im.mode == 'RGB'
+    im.crop(box).save(buf, 'JPEG', quality=88) if rgb else im.crop(box).save(buf, 'PNG', optimize=True)
+    return [box[0], box[1], f'data:image/{"jpeg" if rgb else "png"};base64,' + base64.b64encode(buf.getvalue()).decode('ascii')]
+
+
+def web(out):
+    """Every frame of hit marks 0-2 and 4 (at vector 0) and of the guard mark (facing each way), for the site's scenes
+    (design/marks.ts): window.MVC2_MARKS = {scale, hit: {no: [frame]}, guard: {r, l}}. A frame is
+    {b, l, o}, each [x, y, data URL] or null, the corner from the hit's point in picture pixels at
+    `scale` a dot: b the light behind the defender (drawn before the fighters, added), l the light
+    in front (added after them), o the chips (drawn over). The game's own art, made from your disc
+    into docs/sprites/, which is never committed."""
+    import json
+    def frame(kind, e, no=0, face_right=True):
+        if kind == 'guard':
+            back, _, (cx, cy) = draw(kind, e, no, WEB_SCALE, face_right, part='back')
+            light, over, _ = draw(kind, e, no, WEB_SCALE, face_right, part='front')
+        else:
+            back, (light, over, (cx, cy)) = None, draw(kind, e, no, WEB_SCALE)
+        def at(im):
+            p = _url(im) if im is not None else None
+            return p and [p[0] - cx, p[1] - cy, p[2]]
+        return {'b': at(back), 'l': at(light), 'o': at(over)}
+    data = {'scale': WEB_SCALE,
+            'hit': {no: [frame('hit', e, no) for e in range(frames('hit'))] for no in WEB_MARKS},
+            'guard': {side: [frame('guard', e, face_right=side == 'r') for e in range(frames('guard'))] for side in 'rl'}}
+    out.parent.mkdir(parents=True, exist_ok=True)
+    out.write_text('window.MVC2_MARKS=' + json.dumps(data, separators=(',', ':')) + ';\n', encoding='utf-8')
+    return out
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__.split('\n\n')[0])
     ap.add_argument('kind', nargs='?', default='hit', choices=('hit', 'guard'))
@@ -404,8 +588,13 @@ def main():
     ap.add_argument('--frame', type=int, default=3)
     ap.add_argument('--scale', type=float, default=1.0)
     ap.add_argument('--sheet', help='every frame of hit marks 0-2 and the guard mark, in rows')
+    ap.add_argument('--web', action='store_true', help="every frame for the site's scenes: docs/sprites/marks.js")
     ap.add_argument('-o', '--out', default='mark.png')
     a = ap.parse_args()
+    if a.web:
+        out = web(Path(__file__).resolve().parent.parent / 'docs' / 'sprites' / 'marks.js')
+        print(f'{out}: {out.stat().st_size // 1024} KiB')
+        return
     bg = (11, 8, 13, 255)
     if a.sheet:
         rows = [('hit', 0), ('hit', 1), ('hit', 2), ('guard', 0)]

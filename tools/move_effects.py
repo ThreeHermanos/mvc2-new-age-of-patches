@@ -60,6 +60,8 @@ A piece the effect run saw shown also gets a timeline, tl, which the viewer play
   z   [frame, zoom record] where the code picks the sprite's zoom record itself (a piece
       turned toward where it flies) over its frames' own, until it sets an animation
   s   [frame, scale x, scale y] where the code sizes it (a ball that swells)
+  a   [frame, alpha] where the code draws it see-through (w->alpha, sprite.c spr.trnsl: Cable's
+      Viper Beam at half, fades)
 The effect run follows the move: the player's animation changes as the move's later states set
 them (a hold's length waited out, from docs/move_sequences.js), and a hyper combo's player is
 in N_SUPER, so an effect that ends once he leaves the move or the hyper state lasts as long
@@ -76,6 +78,7 @@ stepping an animation that never matches (Gambit's shl28_00) is stopped after 30
 
   MOVE_EFFECTS_ONLY=0,6   only these characters;  MOVE_EFFECTS_JOBS=1   one process
   MOVE_EFFECTS_DEBUG=1    say why each piece the run gives up on ended
+  MOVE_EFFECTS_DIRS=1     give each piece its facing in both runs (dirs: [facing right, facing left])
 """
 import glob, json, math, os, re, sys
 
@@ -93,7 +96,24 @@ PL_COL = 0x10         # the player's first palette line (col_no_tbl[0])
 PL_PRIO = 3           # a player's draw priority (players have 1 to 6)
 FRONT = {0, 8, 9, 10, 11}         # priorities drawn nearer than every player (prio_z_tbl)
 BACK = {7, 12, 13, 14, 15}        # and further
-COPIED = ('disp_flag', 'col_flag', 'col_no', 'disp_dir', 'char_no.w', 'char_no.b.grp', 'char_no.b.no')
+# A piece's own facing (disp_dir) is worked out by running it with the player facing right and
+# again facing left (describe): facing the other way in the second run, it faces with him, or
+# against him (turned); facing the same way, the code fixes it (fixed, and turned when that is
+# left). These effects' facings rest on what the runs cannot know (an aim at the opponent, where
+# he is), so they keep the player's:
+FACING_UNSURE = {
+    'shl06_01_set',     # Cyclops's beams: disp_dir from beam_dir, the aim at the opponent (s_pl06.c super_start)
+    'shl13_00_set',     # Ruby Heart's Fantome: turned toward the opponent by where he is
+}
+# A piece whose disp_dir is a constant faces the same way in both runs. Most such code still picks
+# its pictures by the player's facing (Omega Red's coil: its direction negated when he faces right,
+# shl30_01.c; Abyss's shots, shl19_02.c), so with him facing left the game shows the mirror image
+# and the piece is drawn turned, relative to him. Only these show the same pictures whichever way
+# he faces, and keep their facing on the screen (fixed):
+FACING_FIXED = {'shl07_02_set'}     # Fatal Claw's two slashes, facing right and left (shl07_02.c)
+# effects whose facing was checked against the game in Flycast (tests/autotest/test_effect_layers.py)
+FACING_CHECKED = {'Shl38_set', 'shl2e_01_set', 'shl30_01_set'}
+COPIED = ('disp_flag', 'col_flag', 'col_no', 'disp_dir', 'char_no.w', 'char_no.b.grp', 'char_no.b.no', 'alpha')
 OVERLAY = ('obj_flag', 'obj_mtx', 'tlocal', 'work1', 'work2', 'work3', 'base_mtx', 'obj')
 CG_TRIES = (1, 2, 3, 4, 8, -1)     # -1: cg_type 0, for a state that waits for the mark to clear
 
@@ -601,10 +621,11 @@ class EffSim(Ext, M.Sim):
         if root == 'unk': return self.soft('a value read through a pointer the run does not follow (%s)' % field)
         if root == 'em' and (root, field) not in self.mem:
             if field in ('pos.x', 'pos.y', 'pos.z', 'ground_y', 'pos'):
+                ox = OPP_X if self.scen.get('face', 1) else -OPP_X     # ahead of him, either way
                 if field == 'pos':
-                    return SV(x=self.assume(OPP_X, OPP_WHY), y=self.assume(0.0, OPP_WHY), z=self.assume(0.0, OPP_WHY))
-                return self.assume(OPP_X if field == 'pos.x' else 0.0, OPP_WHY)
-            if field in ('disp_dir', 'pl_dir'): return self.assume(0, 'the opponent facing the player')
+                    return SV(x=self.assume(ox, OPP_WHY), y=self.assume(0.0, OPP_WHY), z=self.assume(0.0, OPP_WHY))
+                return self.assume(ox if field == 'pos.x' else 0.0, OPP_WHY)
+            if field in ('disp_dir', 'pl_dir'): return self.assume(1 - self.scen.get('face', 1), 'the opponent facing the player')
             if field in ('scale.x', 'scale.y'): return self.assume(1.0, OPP_WHY)
             if field in ('size_top', 'size_front', 'size_back'):     # a middling body (Ryu's: 0x50, 0x14)
                 return self.assume(80 if field == 'size_top' else 20, OPP_WHY)
@@ -650,9 +671,10 @@ class EffSim(Ext, M.Sim):
                 return M.s8(b[o]) if sg else b[o]
         if root == 'pl':
             if (root, field) in self.master: return self.master[(root, field)]
-            d = {'pos.x': 0.0, 'pos.y': 0.0, 'pos.z': 0.0, 'ground_y': 0.0, 'disp_dir': 1, 'pl_dir': 1,
+            face = self.scen.get('face', 1)
+            d = {'pos.x': 0.0, 'pos.y': 0.0, 'pos.z': 0.0, 'ground_y': 0.0, 'disp_dir': face, 'pl_dir': face,
                  'col_no': PL_COL, 'col_flag': -1, 'prio': self.scen.get('prio', PL_PRIO), 'be_flag': 1, 'disp_flag': 1,
-                 'work_no': 0, 'pl_no': 0, 'scale.x': 1.0, 'scale.y': 1.0,
+                 'work_no': 0, 'pl_no': 0, 'scale.x': 1.0, 'scale.y': 1.0, 'alpha': 1.0,
                  'routine_1': 0,     # PL_NORM: in his own move, not hit or caught
                  'team_no': 0}       # the side's point character
             if field in d: return d[field]
@@ -1079,7 +1101,9 @@ class EffSim(Ext, M.Sim):
         r = w['root']; g = lambda f: self.mem.get((r, f), 0)
         w['cap'] = {'pos': (g('pos.x'), g('pos.y')), 'spd': (g('spd.x'), g('spd.y')),
                     'col_no': g('col_no'), 'col_flag': g('col_flag'), 'prio': g('prio'), 'sub_prio': g('sub_prio'),
-                    'atck': g('atck_flag'), 'disp': g('disp_flag'), 'frame': self.frame}
+                    'atck': g('atck_flag'), 'disp': g('disp_flag'), 'frame': self.frame,
+                    # its facing, only when its own code wrote one (unwritten reads 0)
+                    'dir': self.mem[(r, 'disp_dir')] if (r, 'disp_dir') in self.mem else None}
 
     def go(self, setter, args):
         self.frame = -1
@@ -1140,6 +1164,12 @@ class EffSim(Ext, M.Sim):
                 if isnum(sx) and isnum(sy):
                     sc = w.setdefault('sc', []); v = [round(plain(sx), 3), round(plain(sy), 3)]
                     if (sc and sc[-1][1:] != v) or (not sc and v != [1.0, 1.0]): sc.append([frame] + v)
+                # how solid it is drawn (alpha, sprite.c spr.trnsl): kept when the code changed it
+                # from the player's 1.0 (Cable's Viper Beam at half)
+                al = self.mem.get((w['root'], 'alpha'))
+                if isnum(al):
+                    v = round(min(1.0, max(0.0, plain(al))), 3); aa = w.setdefault('al', [])
+                    if (aa and aa[-1][1] != v) or (not aa and v != 1.0): aa.append([frame, v])
                 if w['cap'] is None and (w['anims'] or w['frames'] >= 1):
                     self.capture(w)
                 elif w['cap'] is not None and 'cap2' not in w:
@@ -1464,6 +1494,15 @@ def run_effect(setter, args, level, air, anim, snap, skip=0, frames=FRAMES, quic
         S.post = post
         works = S.go(setter, [to_eff(a) for a in args])
         runs.append((works, S))
+    # the facing run: the player facing left, to tell a piece that faces with him from one its
+    # code turns against him or a fixed way (each piece's disp_dir in both runs: describe)
+    if not quick:
+        ml = dict(master); ml[('pl', 'disp_dir')] = 0; ml[('pl', 'pl_dir')] = 0     # the move's state, facing left
+        SL = EffSim(code, {'level': level, 'air': air, 'hit': False, 'prio': PL_PRIO, 'mframes': mf, 'frames': frames, 'seed': seed, 'face': 0}, ml)
+        SL.post = post
+        try: left = SL.go(setter, [to_eff(a) for a in args])
+        except Exception: left = []
+        runs[0][1].left_dir = {w['root']: (w['cap'] or {}).get('dir') for w in left}
     # the assuming runs: what the first ones cannot know taken as likely values, for the places
     # they leave unknown
     if quick:
@@ -1597,6 +1636,7 @@ def timeline(w):
            'p': [[sg[0], r(sg[1]), r(sg[2]), r(sg[3], 3), r(sg[4], 3)] for sg in segs][:300]}
     if w.get('zm'): out['z'] = [list(z) for z in w['zm']][:200]    # [frame, zoom record] the code set
     if w.get('sc'): out['s'] = [list(z) for z in w['sc']][:200]    # [frame, scale x, scale y] from then
+    if w.get('al'): out['a'] = [list(z) for z in w['al']][:200]    # [frame, alpha] from then
     return out
 
 def never_shown(w):
@@ -1688,8 +1728,23 @@ def describe(w, code, S):
         else:
             o['pal'] = None; o['pal_expr'] = col_exprs(code)
         o['layer'], o['layer_note'] = layer_of(cap['prio'], w.get('prio2'), cap.get('sub_prio'))
+        # a priority of its own, nearer or further than every player's (prio_z), not one that keeps
+        # with its player's: in front of or behind the other fighters too
+        if o['layer'] and not o['layer_note'] and int(cap['prio']) in FRONT | BACK: o['layer_all'] = True
         o['prio_raw'] = (plain(cap['prio']) if isnum(cap['prio']) else None, plain(cap.get('sub_prio')) if isnum(cap.get('sub_prio')) else 0)
         o['hits'] = bool(isnum(cap['atck']) and cap['atck'])
+        # a piece the code turns its own way (disp_dir), facing away from the player, who faces
+        # right in the run (Fatal Claw's slash behind him, shl07_02.c)
+        if isnum(cap.get('dir')) and int(cap['dir']) == 0: o['turned'] = True
+        # the same piece with the player facing left (the facing run): facing the other way, it
+        # faces with him, or against him; facing the same way, the code fixes it (Fatal Claw's
+        # slashes, Omega Red's coil). A facing either run cannot work out stays unknown
+        # (FACING_UNSURE: one it works out from a value it cannot know for sure)
+        dl = getattr(S, 'left_dir', {}).get(w['root'])
+        o['dirs'] = (plain(cap['dir']) if isnum(cap.get('dir')) else None, plain(dl) if isnum(dl) else None)
+        if isnum(cap.get('dir')) and isnum(dl):
+            r, l = int(cap['dir']) & 1, int(dl) & 1
+            o['facing'] = 'fixed' if r == l else ('turned' if not r else None)
     else:
         o.update(pos=None, spd=None, pal=None, layer=None, hits=False)
     if w['colors']:
@@ -1924,13 +1979,21 @@ def entries_for(eff, base):
         e['pal'] = o.get('pal')
         if o.get('pal_expr'): e['pal_expr'] = o['pal_expr']
         e['layer'] = o.get('layer')
+        if o.get('layer_all'): e['layer_all'] = True
         if o.get('spd'): e['spd'] = o['spd']
         if o.get('follows'): e['follows'] = True
+        if o.get('facing') and base['effect'] not in FACING_UNSURE:
+            if o.get('turned'): e['turned'] = True
+            if o['facing'] == 'fixed' and base['effect'] in FACING_FIXED: e['fixed'] = True
+        if os.environ.get('MOVE_EFFECTS_DIRS') and o.get('dirs') and o['dirs'][0] is not None:
+            e['dirs'] = o['dirs']
         notes = []
         if o.get('desc'): notes.append(o['desc'])
         if o.get('hits'): notes.append('hits')
         if o.get('spd'): notes.append('moves %s a frame' % o['spd'])
         if o.get('follows'): notes.append('follows the player')
+        if e.get('fixed'): notes.append('faces %s whichever way the player faces (its own disp_dir)' % ('left' if e.get('turned') else 'right'))
+        elif e.get('turned'): notes.append('turned away from the player (its own disp_dir)')
         if o.get('layer_note'): notes.append(o['layer_note'])
         if o.get('pos') is None: notes.append('position not worked out')
         if o.get('assumed'):
@@ -2463,7 +2526,14 @@ HEAD = '''/* The effect animations each character's moves play with their own. G
                     a character's colour button picks its block of 8 lines); pal_expr the C when
                     not a constant, or the palette calls (ef_color_set ...) that change its lines
      layer          front or back of the players (draw priority 0 and 8-11 nearer, 7 and 12-15
-                    further); null at the player's own priority or not known (see note)
+                    further); null at the player's own priority or not known (see note);
+                    layer_all: true when the priority is its own, nearer or further than every
+                    player's, so it is in front of or behind the other fighters too
+     turned         true: the code sets the piece's own facing (disp_dir) and it faces away from
+                    the player when he faces right (the slash behind Fatal Claw, shl07_02.c)
+     fixed          true: the code fixes the piece's facing whatever the player's (disp_dir a
+                    constant: Fatal Claw's slashes, Omega Red's coil); it faces as turned says
+                    for him facing right, and so the other way round relative to him facing left
      part_of, delay a piece another piece makes: that piece's index among the same call's, and
                     the frames after the call it appears; anim_delay: frames before its first
                     animation; count: pieces made alike, places: where each is when they differ (pos the first)

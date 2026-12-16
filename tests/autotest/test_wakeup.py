@@ -32,6 +32,14 @@ HERE = Path(__file__).resolve().parent
 MATRIX = json.loads((HERE / 'wakeup_matrix.json').read_text(encoding='utf-8'))
 
 P1 = 'ryu+ken+akuma'
+# the call cells (the explorer's call switch): Ryu does his row's option and calls Captain Commando
+# (Captain Corridor, type β) in his second slot, the same struct slot as Ken. A1 on frames -12 and
+# -11: kept 16 frames, Captain jumps in on frame 1 (measured). The call goes through in the same
+# command check as a True Reversals press and is read first; True Reversals then runs the check
+# again, so the Shoryuken still starts on frame 1 (test_tr_assist.py)
+P1_ASSIST = 'ryu+captain_commando:b+akuma'
+CAP = 2                               # side 1's first assist's struct slot
+CALL = [(-12, 1, 'seq', [(5, ['A1'], 2)])]
 P2 = 'magneto+psylocke+storm'         # Psylocke's assist type: alpha (the default), the Psy-Blade
 RYU, MAG, PSY = 0, 1, 3               # struct slots: side 1 point, side 2 point, side 2's 2nd
 
@@ -86,8 +94,9 @@ def magneto(a):
     step = [(LANDED, 2, 'hold', 6), (LANDED + 3, 2, 'release')]   # in to ~108 units (65 dots)
     if a == 'meaty':
         return 65, step + [(-2, 2, 'seq', lk)]             # LK on frame 0: startup 2, active frame 1
-    if a == 'shk':
-        return 65, step + [(-5, 2, 'seq', press('HK'))]    # startup 7
+    if a == 'crhp':
+        # crouch, then HP on frame -5: the launcher's startup 7, active frame 1
+        return 65, step + [(-7, 2, 'seq', [(2, [], 2), (2, ['HP'], 2), (5, [], 1)])]
     if a == 'slp':
         return 65, step + [(-1, 2, 'seq', press('LP'))]    # startup 3
     if a == 'late':
@@ -121,11 +130,19 @@ def magneto(a):
     raise KeyError(a)
 
 
+# Ryu's options that crouch on frame 1: the front tri-jump is timed a frame earlier for them
+TJF_CROUCH = ('cg', 'pb', 'mash', 'srk_f2')
+
+
 def ryu(d):
     """-> [events] (frames as the explorer counts them), and whether it rolls"""
     held = {'sg': 4, 'cg': 1, 'xg': 6, 'ub': 7, 'nj': 8, 'fj': 9}
     if d in held:
         return [(-10, 1, 'hold', held[d]), (WINDOW, 1, 'release')]
+    if d in ('cnj', 'cfj'):
+        # the chicken guard: ↑ or ↗ through the pre-jump (a jump from frame 1), then ← from frame
+        # 5, his first frame off the ground; tracked, so ← stays away from Magneto over a cross-up
+        return [(-10, 1, 'hold', 8 if d == 'cnj' else 9), (5, 1, 'thold', 4), (WINDOW, 1, 'release')]
     if d == 'tech':
         # →+HP from frame 5 (the latest throw in the matrix) through the throw-break window (a
         # break registers by 27), then stop and guard (←): the tech as players do it
@@ -135,6 +152,11 @@ def ryu(d):
     if d == 'srk':
         # the motion in the get-up's last 10 frames, LP on frames -4 and -3; then ↘ held
         return [(-8, 1, 'seq', [(6, [], 2), (2, [], 2), (3, ['LP'], 2)]), (-2, 1, 'hold', 3),
+                (WINDOW, 1, 'release')]
+    if d == 'srk_f2':
+        # the original game's best: the motion as the get-up ends (→ on -2, ↓ on 0, ↘ on 2) and
+        # LP on frame 2, the first frame a special can start without True Reversals; then ↘ held
+        return [(-2, 1, 'seq', [(6, [], 2), (2, [], 2), (3, ['LP'], 2)]), (4, 1, 'hold', 3),
                 (WINDOW, 1, 'release')]
     if d == 'mash':
         # LP every other frame: a press on frame 1 itself is lost (Ryu is still finishing the
@@ -189,6 +211,7 @@ CONSEQ = {
     # the blocked cross-up: Magneto free on 16, 9 ahead; cr.LK hits on 19 (and beats the tech mash)
     ('xg', 'tjx', False): ('M', 16, crmash('LK', 2, 16, 19) + [(21, 2, 'hold', 1)]),
     ('fj', 'tjx', False): ('M', 16, crmash('LK', 2, 16, 19) + [(21, 2, 'hold', 1)]),
+    ('cfj', 'tjx', False): ('M', 16, crmash('LK', 2, 16, 19) + [(21, 2, 'hold', 1)]),
     ('tech', 'tjx', False): ('M', 16, crmash('LK', 2, 16, 19) + [(21, 2, 'hold', 4)]),
     # Psylocke keeps Ryu guarding; Magneto dashes in from 3 and his cr.LK hits the standing guard on 28
     ('sg', 'psy', False): ('M', 3, dash(2, 3) + crmash('LK', 2, 11, 28) + [(30, 2, 'hold', 1)]),
@@ -201,6 +224,11 @@ CONSEQ = {
     # the trade: Ryu's Shoryuken hits Psylocke; Magneto's s.LP blast hits Ryu on 42. One press
     # (a second doesn't hit again), so the advantage afterwards is the blast's, not a mash's
     ('srk', 'psy', True): ('M', 40, lpmash(2, 40, 40) + [(44, 2, 'hold', 1)]),
+    # without True Reversals the Shoryuken is pressed on frame 2, a frame after the True Reversals
+    # one: blocked, Magneto is free on 34 and his s.LP punishes; against the assist it hits
+    # Psylocke on 9 and Magneto's s.LP blast answers it
+    ('srk', 'bait', False): ('M', 34, [(34, 2, 'release')] + lpmash(2, 34, 34) + [(38, 2, 'hold', 1)]),
+    ('srk', 'psy', False): ('M', 41, lpmash(2, 41, 41) + [(45, 2, 'hold', 1)]),
     # the blocked s.LP leaves Magneto 2 ahead: cr.LK from 19 is active on 21, inside Ryu's guard
     # stun, and the low beats the standing guard (and comes before the up-back jump on 23); then
     # he guards
@@ -237,6 +265,8 @@ def emit(s, events, window=WINDOW):
             pad.seq(rest[0], wait=False)
         elif op == 'hold':
             pad.hold(rest[0])
+        elif op == 'thold':
+            pad.hold(rest[0], track=True)    # a direction kept relative to where Magneto is
         elif op == 'release':
             pad.release()
     end = CAL + window
@@ -244,7 +274,7 @@ def emit(s, events, window=WINDOW):
         s.wait(end - cur)
 
 
-def setup(s, a, d, cy=None, cd=None, mag_ev=None, at=None, parity=None, follow=(), cell_id=None):
+def setup(s, a, d, cy=None, cd=None, mag_ev=None, at=None, parity=None, follow=(), cell_id=None, after_cp=None, cap=False):
     cy = COMBO_Y if cy is None else cy
     cd = COMBO_DASH if cd is None else cd
     if os.environ.get('WAKEUP_NOFOLLOW') == '1':
@@ -254,6 +284,10 @@ def setup(s, a, d, cy=None, cd=None, mag_ev=None, at=None, parity=None, follow=(
         follow = ()
     if mag_ev is None:
         _, mag_ev = magneto(a)
+        if a == 'tjf' and d in TJF_CROUCH:
+            # the j.LK timed for a standing Ryu reaches a crouch a frame late (measured: hit on 2);
+            # one frame earlier it meets the crouch on frame 1
+            mag_ev = [(e[0] - 1,) + tuple(e[1:]) for e in mag_ev]
     s.pin(SPEED_RATE, 8, 0)
     s.neutral()
     s.watch('w', r_act=s.c[RYU].act, r_r1=pt(s, RYU, R1), r_hp=s.c[RYU].health,
@@ -262,7 +296,8 @@ def setup(s, a, d, cy=None, cd=None, mag_ev=None, at=None, parity=None, follow=(
             m_x=s.c[MAG].x, m_y=s.c[MAG].y,
             p_be=s.c[PSY].be, p_act=s.c[PSY].act, p_r1=pt(s, PSY, R1), p_hp=s.c[PSY].health, p_x=s.c[PSY].x,
             r_dir=pt(s, RYU, 0x1D2), r_nml=pt(s, RYU, 0x1E8),
-            r_gt=s.c[RYU].guard_timer, m_gt=s.c[MAG].guard_timer)
+            r_gt=s.c[RYU].guard_timer, m_gt=s.c[MAG].guard_timer,
+            **({'c_be': s.c[CAP].be, 'c_act': s.c[CAP].act} if cap else {}))
     # 1. the hard knockdown: cr.HP launches; up-forward follows him (a super jump toward him);
     #    j.LK (holding down), an air dash straight forward, j.LP, j.HP chained: the heavy ends
     #    the air combo and slams Ryu to the floor
@@ -297,6 +332,8 @@ def setup(s, a, d, cy=None, cd=None, mag_ev=None, at=None, parity=None, follow=(
         # names the test in session.log (after the checkpoint, so a resumed test logs it too):
         # wakeup_results.py pairs it with the test's VIDEO line to place the moments in its clip
         s.mark('cell:' + cell_id)
+    if after_cp:
+        after_cp(s)                      # pokes for this test alone (a meter, say), after the shared save
     # the anchor is a game event, so it's the same frame however late the save came
     s.until(f'{s.c[RYU].y}<=0', 90, 'the slam lands')
     s.mark('anchor')
@@ -390,6 +427,12 @@ def observe(r):
         if gap0 is not None and later and max(later) - gap0 > 100:
             o['push'] = o['ryu_block']
     o['events'].sort()
+    if 'c_act' in base or any('c_act' in d for v, d in log):
+        # the call: the Corridor started (Captain's special act) or not, and how it met Magneto
+        cor = next((fr(v) for v, d in log if v >= f1 and d.get('c_act') == ACT_SPECIAL), None)
+        at37 = {k for f, k in o['events'] if f == 37}
+        o['cap'] = ('leave' if cor is None else 'hit' if 'mag_hit' in at37 else 'block' if 'mag_block' in at37
+                    else 'whiff')
     o['log'], o['fr'] = log, fr
     o['anchor'] = anchor
     # damage: every drop in health from frame 0 on, added up (Training refills health, so a
@@ -407,7 +450,31 @@ def observe(r):
     o['adv'] = None
     if hits:
         o['adv'], o['free'] = advantage(o, hits[0])
+    o['end'] = end_state(o)
     return o
+
+
+CONTACTS = ('ryu_hit', 'ryu_block', 'mag_hit', 'mag_block', 'psy_hit', 'ryu_thrown', 'mag_thrown', 'tech')
+
+
+def end_state(o):
+    """Where the exchange leaves them: from the last contact (frame 1 with none), each side's
+    first free frame, and both positions on each of those frames (x, y in game units; gap: the
+    distance between them). The explorer's neutral rule reads it."""
+    last = max([f for f, k in o['events'] if k in CONTACTS] or [1])
+    c = last + o['f1'] - 1
+    rf, mf = free_after(o['log'], 'r_', c), free_after(o['log'], 'm_', c)
+
+    def at(v):
+        cur = None
+        for w, d in o['log']:
+            if w > v:
+                break
+            cur = d
+        return None if cur is None else {'rx': cur['r_x'], 'ry': cur['r_y'], 'mx': cur['m_x'], 'my': cur['m_y'],
+                                         'gap': round(abs(cur['m_x'] - cur['r_x']), 1)}
+    return {'last': last, 'free': {'ryu': o['fr'](rf) if rf else None, 'magneto': o['fr'](mf) if mf else None},
+            'at_ryu': at(rf) if rf else None, 'at_mag': at(mf) if mf else None}
 
 
 def free_after(log, pre, c):
@@ -450,7 +517,8 @@ def expected(cell):
     if k == 'thrM':
         return ['mag_thrown'], ['ryu_hit', 'ryu_thrown'], at
     if k == 'hitM':
-        return ['mag_hit'], ['ryu_hit', 'ryu_thrown'], at
+        # the stepping punch on a Magneto held by the Corridor: Ryu was hit first (the call cells)
+        return ['mag_hit'], ([] if ev.get('by') == 'step' else ['ryu_hit', 'ryu_thrown']), at
     if k == 'hitPsy':
         return ['psy_hit'], ['mag_hit'], at
     if k == 'trade':
@@ -482,11 +550,11 @@ def moments(o):
 def record(cell, o, ok, on_frame):
     """One cell's measured result, for tests/autotest/wakeup_results.py to collect."""
     return {'attacker': 'magneto', 'assist': 'psylocke', 'defender': 'ryu',
-            'a': cell['a'], 'd': cell['d'], 'tr': cell['tr'],
+            'a': cell['a'], 'd': cell['d'], 'tr': cell['tr'], 'call': cell.get('call', False), 'cap': o.get('cap'),
             'explorer': {'side': cell['side'], 'short': cell['short'], 'title': cell['title'], 'ev': cell['ev']},
             'events': o['events'], 'damage': o.get('damage'), 'adv': o.get('adv'), 'free': o.get('free'),
             'consequence': o.get('conseq'), 'vbl': moments(o), 'setup': o.get('setup'),
-            'gap0': round(o['gap0'], 1),
+            'gap0': round(o['gap0'], 1), 'end': o.get('end'),
             'pass': bool(ok), 'on_frame': on_frame}
 
 
@@ -506,7 +574,7 @@ def hit_after(o, who, start):
 # free (not attacking, guarding or hit) on the frame before his first button press. Each setup
 # is deterministic (the move order is pinned), so a miss means the setup changed: the cell then
 # fails as "does not count", never passes.
-SPACING = {'meaty': 104, 'shk': 104, 'slp': 104, 'late': 104, 'tjf': 72, 'tjx': 26,
+SPACING = {'meaty': 104, 'crhp': 104, 'slp': 104, 'late': 104, 'tjf': 72, 'tjx': 26,
            'thr4': 90, 'thr1': 90, 'bait': 144, 'psy': 264, 'dashpsy': 86}   # units, measured
 SPACING_TOL = 3
 
@@ -538,7 +606,7 @@ def setup_ok(r, o, a):
     return not why, '; '.join(why)
 
 
-def judge(cell, conseq=None):
+def judge(cell, conseq=None, cut=None):
     want, never, at = expected(cell)
 
     def matches(r):
@@ -558,9 +626,13 @@ def judge(cell, conseq=None):
               f"spacing on frame 0: {o['gap0']:.0f} units ({o['gap0'] / U:.0f} dots)")
         seen = lambda k: f'frame {o[k]}' if k in o else 'not seen'
         ok = all([r.true(k in o, k, 'seen', seen(k)) for k in want])
-        cut = conseq[1] if conseq else None
-        before = lambda k: k in o and (cut is None or o[k] < cut)
-        ok = all([r.true(not before(k), k, 'not seen' + (f' before frame {cut}' if cut else ''), seen(k)) for k in never]) and ok
+        upto = conseq[1] if conseq else cut
+        # a punish after a block is named as the block (the explorer's first level ends before
+        # it): what happens from the punish on, the Corridor included, is the second step's
+        if cell['ev']['k'] == 'punish' and cell['ev'].get('blocked') is not None:
+            upto = cell['ev']['at'] if upto is None else min(upto, cell['ev']['at'])
+        before = lambda k: k in o and (upto is None or o[k] < upto)
+        ok = all([r.true(not before(k), k, 'not seen' + (f' before frame {upto}' if upto else ''), seen(k)) for k in never]) and ok
         victim = DAMAGE_OF.get(cell['ev']['k'])
         if victim:
             ok = r.true((o.get('damage') or {}).get(victim, 0) > 0, f'damage to {victim}', '> 0', (o.get('damage') or {}).get(victim)) and ok
@@ -591,33 +663,54 @@ def judge(cell, conseq=None):
         got = o.get(want[0])
         return r.true(got is not None and abs(got - at) <= 1, f'{want[0]} frame', f'{at} (+-1)', got)
 
-    return matches, frame, at is not None and bool(want)
+    def captain(r):
+        o = observe(r)
+        if not o or o.get('f1') is None:
+            return r.true(False, 'frame 1', 'seen', None)
+        return r.true(o.get('cap') == cell.get('cap'), "Captain Commando's Corridor", cell.get('cap'), o.get('cap'))
+
+    return matches, frame, at is not None and bool(want), captain
 
 
 DEF = {d['id']: d for d in MATRIX['defences']}
 ATK = {a['id']: a for a in MATRIX['attacks']}
 
 for cell in MATRIX['cells']:
-    a, d, tr = cell['a'], cell['d'], cell['tr']
+    a, d, tr, call = cell['a'], cell['d'], cell['tr'], cell.get('call', False)
     if tr and d != 'srk':
         continue                         # True Reversals only changes the Shoryuken row
-    title = f"{d} vs {a}" + (' (True Reversals)' if tr else '')
+    title = f"{d} vs {a}" + (' (True Reversals)' if tr else '') + (' (call)' if call else '')
 
-    def body(s, a=a, d=d, cell=cell, title=title):
+    def body(s, a=a, d=d, cell=cell, title=title, call=call):
         conseq = CONSEQ.get((d, a, cell['tr']))
         follow = conseq[2] if conseq else ()
-        if not conseq and cell['side'] == 'M' and cell['ev'].get('k') == 'hitR':
+        # the first level ends where Magneto's follow-up starts: what it does is judged by the
+        # consequence check, never as the cell's own outcome
+        cut = conseq[1] if conseq and conseq[0] == 'M' else None
+        if call:
+            # Magneto plays the cell's follow-up without the call where he has one (the check
+            # counts it while the cell is still his), else he guards once his setup is done
+            follow = list(conseq[2]) if conseq and conseq[0] == 'M' else \
+                [(max(20, max(e[0] for e in magneto(a)[1]) + 2), 2, 'hold', 1)]
+            conseq = conseq if conseq and conseq[0] == 'M' and cell['side'] == 'M' else None
+            follow += CALL
+        elif not conseq and cell['side'] == 'M' and cell['ev'].get('k') == 'hitR':
             # after his hit Magneto guards, as a player who isn't continuing would: left standing
             # there, Ryu's own mash hit him back and the clip showed a trade. Crouching against
             # jabs and cr.HP; standing against the tech mash, whose stepping punch hits a crouch
             follow = [(cell['ev']['at'] + 2, 2, 'hold', 4 if d == 'tech' else 1)]
-        setup(s, a, d, at=cell['ev'].get('at'), follow=follow, cell_id=slug(title))
-        matches, frame, timed = judge(cell, conseq)
+        # without True Reversals the Shoryuken is pressed on frame 2, the earliest it can start
+        setup(s, a, 'srk_f2' if d == 'srk' and not cell['tr'] else d, at=cell['ev'].get('at'), follow=follow,
+              cell_id=slug(title), cap=call)
+        matches, frame, timed, captain = judge(cell, conseq, cut)
         s.check(f"as the explorer says: {asc(cell['short'])}", matches)
         if timed:
             s.check('on the explorer\'s frame', frame)
+        if call:
+            s.check("Captain Commando as the explorer says", captain)
 
-    test('wakeup', title, features=['true_reversal'] if tr else [], p1=P1, p2=P2, timeout=2400)(body)
+    test('wakeup', title, features=['true_reversal'] if tr else [], p1=P1_ASSIST if call else P1, p2=P2,
+         timeout=2400)(body)
 
 
 

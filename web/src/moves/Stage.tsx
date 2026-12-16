@@ -1,6 +1,6 @@
 /* The animation, drawn on a canvas from the character's sprite parts, with its boxes. */
 import { useEffect, useLayoutEffect, useMemo, useRef } from 'react';
-import { applyZoom, fbox, flickers, frameZoom, palFor, palHex, type CharData, type Col, type Edits, type Frame, type FxKind, type FxLayer, type Move } from './model';
+import { applyZoom, fbox, flickers, frameZoom, linesOf, palFor, palHex, type CharData, type Col, type Edits, type Frame, type FxKind, type FxLayer, type Move } from './model';
 import { drawLayers, layersAt, partPainter } from './render';
 
 type View = { x0: number; y0: number; w: number; h: number; sc: number };
@@ -22,11 +22,13 @@ export function Stage({ C, pix, move, cur, col, boxes, showFx, edits, speed, pla
   const view = useRef<View>({ x0: -150, y0: -200, w: 300, h: 220, sc: 1 });
 
   /** each sprite part as a canvas in a palette, made when first drawn; a cell's palette is the
-   *  chosen colour's line it names (palFor) */
+   *  chosen colour's line it names (palFor), or for an animation nothing plays, the lines the
+   *  game's code gives its pictures (linesOf) */
+  const lines = move.gr != null && move.ix != null && !move.seq ? linesOf(C, move.gr, move.ix)?.lines ?? null : null;
   const parts = useMemo(() => {
     const pals = new Map<number, string>();
-    return partPainter(C, pix, (line, odd) => palFor(C, col, line, odd), i => { let h = pals.get(i); if (h == null) pals.set(i, h = palHex(C, edits, i)); return h; });
-  }, [C, pix, col.colour, col.status, col.force, edits]);
+    return partPainter(C, pix, (line, odd) => palFor(C, col, line, odd, lines), i => { let h = pals.get(i); if (h == null) pals.set(i, h = palHex(C, edits, i)); return h; });
+  }, [C, pix, col.colour, col.status, col.force, edits, lines]);
   // the resize handler draws too: it reads the latest of these
   const odd = useRef(false);
   const props = useRef({ C, move, cur, boxes, parts, showFx }); props.current = { C, move, cur, boxes, parts, showFx };

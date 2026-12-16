@@ -1,0 +1,2798 @@
+{
+ "attacker": "marrow",
+ "defender": "ryu",
+ "knockdowns": [
+  {
+   "name": "cr.HK",
+   "free": -39
+  }
+ ],
+ "attacks": [
+  {
+   "id": "meaty",
+   "name": "Meaty cr.LK",
+   "short": "cr.LK",
+   "kind": "low",
+   "via": "meaty",
+   "first": -4,
+   "timing": "measured",
+   "timingWhy": "First input on frame -4 (measured: test_wakeup_probe.py).",
+   "after": {
+    "name": "cr.HK",
+    "free": -39
+   }
+  },
+  {
+   "id": "shk",
+   "name": "Meaty s.HK",
+   "short": "s.HK",
+   "kind": "mid",
+   "via": "shk",
+   "first": -16,
+   "timing": "measured",
+   "timingWhy": "First input on frame -16 (measured: test_wakeup_probe.py).",
+   "after": {
+    "name": "cr.HK",
+    "free": -39
+   }
+  },
+  {
+   "id": "slp",
+   "name": "Meaty s.LP",
+   "short": "s.LP",
+   "kind": "high",
+   "via": "slp",
+   "first": -2,
+   "timing": "measured",
+   "timingWhy": "First input on frame -2 (measured: test_wakeup_probe.py).",
+   "after": {
+    "name": "cr.HK",
+    "free": -39
+   }
+  },
+  {
+   "id": "thr4",
+   "name": "Throw on frame 4, the first one",
+   "short": "Throw f4",
+   "kind": "thr4",
+   "via": "thr4",
+   "first": 4,
+   "timing": "measured",
+   "timingWhy": "First input on frame 4 (measured: test_wakeup_probe.py).",
+   "after": {
+    "name": "cr.HK",
+    "free": -39
+   }
+  },
+  {
+   "id": "bait",
+   "name": "Wait and block",
+   "short": "Bait",
+   "kind": "bait",
+   "via": "bait",
+   "first": null,
+   "timing": "measured",
+   "timingWhy": "Nothing to time: he only has to be free and stand there.",
+   "after": {
+    "name": "cr.HK",
+    "free": -39
+   }
+  },
+  {
+   "id": "psy",
+   "name": "Psylocke α assist alone",
+   "short": "Assist",
+   "kind": "psy",
+   "via": "psy",
+   "first": -26,
+   "timing": "measured",
+   "timingWhy": "First input on frame -26 (measured: test_wakeup_probe.py).",
+   "after": {
+    "name": "cr.HK",
+    "free": -39
+   }
+  },
+  {
+   "id": "proj",
+   "name": "Bone-merang meaty",
+   "short": "Bone-merang",
+   "kind": "proj",
+   "first": null,
+   "timing": "unknown",
+   "timingWhy": "The projectile is an effect: when it leaves and how fast it travels aren't in the data, so the frame it must be fired on isn't known. Assumed possible from the knockdown's range; the column stays until measured.",
+   "after": {
+    "name": "cr.HK",
+    "free": -39
+   }
+  },
+  {
+   "id": "late",
+   "name": "Mistimed meaty: cr.LK pressed on frame 5",
+   "short": "Late f5",
+   "kind": "late",
+   "via": "late",
+   "first": 3,
+   "timing": "measured",
+   "timingWhy": "First input on frame 3 (measured: test_wakeup_probe.py).",
+   "after": {
+    "name": "cr.HK",
+    "free": -39
+   },
+   "bad": true
+  },
+  {
+   "id": "thr1",
+   "name": "Throw on frame 1 (comes out as s.HP)",
+   "short": "Throw f1",
+   "kind": "thr1",
+   "via": "thr1",
+   "first": 1,
+   "timing": "measured",
+   "timingWhy": "First input on frame 1 (measured: test_wakeup_probe.py).",
+   "after": {
+    "name": "cr.HK",
+    "free": -39
+   },
+   "bad": true
+  }
+ ],
+ "lacks": [
+  {
+   "id": "ovh",
+   "name": "Meaty overhead: none",
+   "why": "none of Marrow's ground normals is guarded overhead",
+   "kind": "ovh"
+  },
+  {
+   "id": "ioh",
+   "name": "Instant overhead: j.HP on the way up",
+   "why": "j.HP comes out 9 frames into the jump, its hit box 93 dots up: above Ryu's crouching guard (top 68)",
+   "kind": "ioh"
+  },
+  {
+   "id": "tjf",
+   "name": "Tri-jump j.LK, in front",
+   "why": "n/a after a sweep: Marrow is free on frame -39 after his cr.HK against Ryu (measured), and this setup's first input is on frame -44",
+   "kind": "tjf"
+  },
+  {
+   "id": "tjx",
+   "name": "Tri-jump j.HK, cross-up",
+   "why": "n/a after a sweep: Marrow is free on frame -39 after his cr.HK against Ryu (measured), and this setup's first input is on frame -44",
+   "kind": "tjx"
+  },
+  {
+   "id": "dashpsy",
+   "name": "Dash, assist, jump over",
+   "why": "a cross-up: the explorer only draws it for the 8-way air dashers, and which plain jumps cross up isn't in the data",
+   "kind": "dashpsy"
+  },
+  {
+   "id": "tje",
+   "name": "Empty tri-jump, cr.LK on landing",
+   "why": "n/a after a sweep: Marrow is free on frame -39 after his cr.HK against Ryu (measured), and this setup's first input is on frame -44",
+   "kind": "tje"
+  },
+  {
+   "id": "ji",
+   "name": "Jump-in j.HK",
+   "kind": "ji",
+   "why": "n/a: free on frame -39 after his cr.HK against Ryu (measured), and this setup's first input is on frame -42. After 4 pre-jump frames, Marrow's jump (jump_spd_tbl) comes down so that the j.HK's hit box (its bottom 37 dots above his feet) first reaches Ryu's standing top (94 dots) 40 frames into the air: the jump starts on frame -42. That a forward jump from the meaty spacing carries him there is assumed."
+  }
+ ],
+ "notCovered": [],
+ "tally": {
+  "M": 38,
+  "R": 15,
+  "N": 35,
+  "na": 86,
+  "unk": 11
+ },
+ "cells": [
+  {
+   "a": "meaty",
+   "d": "sg",
+   "tr": false,
+   "side": "M",
+   "short": "hit",
+   "title": "The low hits a standing guard",
+   "basis": "data",
+   "ev": {
+    "k": "hitR",
+    "at": 1,
+    "how": "lo",
+    "by": "att"
+   }
+  },
+  {
+   "a": "shk",
+   "d": "sg",
+   "tr": false,
+   "side": "N",
+   "short": "block",
+   "title": "Blocked standing: Marrow -4, out of reach",
+   "basis": "inferred",
+   "ev": {
+    "k": "blk",
+    "at": 1,
+    "from": 1,
+    "crouch": false,
+    "by": "att",
+    "why": "Ryu is ahead, but Marrow is about 217–255 units away: nothing of Ryu's reaches him before he is free, and a walk-up throw comes long after (measured with Magneto against Ryu)."
+   }
+  },
+  {
+   "a": "slp",
+   "d": "sg",
+   "tr": false,
+   "side": "N",
+   "short": "block",
+   "title": "Blocked standing: Marrow -2",
+   "basis": "data",
+   "ev": {
+    "k": "blk",
+    "at": 1,
+    "from": 1,
+    "crouch": false,
+    "by": "att",
+    "why": "measured: marrow is free 1 frames first after the last contact (frame 1: ryu free on 20, marrow on 19)"
+   }
+  },
+  {
+   "a": "thr4",
+   "d": "sg",
+   "tr": false,
+   "side": "M",
+   "short": "thrown",
+   "title": "Thrown on frame 4",
+   "basis": "rule",
+   "ev": {
+    "k": "thrR",
+    "at": 4,
+    "why": "measured: ryu is free 5 frames first after the last contact (frame 64: ryu free on 93, marrow on 98)"
+   }
+  },
+  {
+   "a": "bait",
+   "d": "sg",
+   "tr": false,
+   "side": "N",
+   "short": "—",
+   "title": "Nothing happens",
+   "basis": "rule",
+   "ev": {
+    "k": "none"
+   }
+  },
+  {
+   "a": "psy",
+   "d": "sg",
+   "tr": false,
+   "side": "N",
+   "short": "blocked",
+   "title": "Blocks the assist; Marrow dashes in low",
+   "basis": "measured",
+   "ev": {
+    "k": "blk",
+    "at": 2,
+    "from": 2,
+    "crouch": false,
+    "by": "psy",
+    "then": 30,
+    "why": "measured: marrow is free 21 frames first (frame 3), but can't use it: tried cr.LK, cr.LK (walked in), s.LP, s.LP (walked in), cr.LP, cr.LP (walked in), s.HP, s.HP (walked in), s.HK, s.HK (walked in), cr.HP, cr.HP (walked in) from frame 3, due by frame None: cr.LK (walked in): missed"
+   }
+  },
+  {
+   "a": "proj",
+   "d": "sg",
+   "tr": false,
+   "side": "N",
+   "short": "block",
+   "title": "Blocked standing",
+   "basis": "inferred",
+   "ev": {
+    "k": "blk",
+    "at": 1,
+    "from": 1,
+    "crouch": false,
+    "by": "att"
+   }
+  },
+  {
+   "a": "late",
+   "d": "sg",
+   "tr": false,
+   "side": "M",
+   "short": "hit",
+   "title": "The low hits a standing guard",
+   "basis": "data",
+   "ev": {
+    "k": "hitR",
+    "at": 8,
+    "how": "lo",
+    "by": "att"
+   }
+  },
+  {
+   "a": "thr1",
+   "d": "sg",
+   "tr": false,
+   "side": "N",
+   "short": "block",
+   "title": "No throw yet: s.HP is blocked",
+   "basis": "data",
+   "ev": {
+    "k": "blk",
+    "at": 11,
+    "from": 2,
+    "crouch": false,
+    "by": "att",
+    "why": "Ryu is ahead, but Marrow is about 217–255 units away: nothing of Ryu's reaches him before he is free, and a walk-up throw comes long after (measured with Magneto against Ryu)."
+   }
+  },
+  {
+   "a": "meaty",
+   "d": "cg",
+   "tr": false,
+   "side": "N",
+   "short": "block",
+   "title": "Blocked crouching: Marrow 0",
+   "basis": "data",
+   "ev": {
+    "k": "blk",
+    "at": 1,
+    "from": 1,
+    "crouch": true,
+    "by": "att",
+    "why": "measured: marrow is free 1 frames first after the last contact (frame 1: ryu free on 20, marrow on 19)"
+   }
+  },
+  {
+   "a": "shk",
+   "d": "cg",
+   "tr": false,
+   "side": "N",
+   "short": "block",
+   "title": "Blocked crouching: Marrow -4, out of reach",
+   "basis": "inferred",
+   "ev": {
+    "k": "blk",
+    "at": 1,
+    "from": 1,
+    "crouch": true,
+    "by": "att",
+    "why": "Ryu is ahead, but Marrow is about 217–255 units away: nothing of Ryu's reaches him before he is free, and a walk-up throw comes long after (measured with Magneto against Ryu)."
+   }
+  },
+  {
+   "a": "slp",
+   "d": "cg",
+   "tr": false,
+   "side": "N",
+   "short": "block",
+   "title": "Blocked crouching: Marrow -2",
+   "basis": "data",
+   "ev": {
+    "k": "blk",
+    "at": 1,
+    "from": 1,
+    "crouch": true,
+    "by": "att",
+    "why": "measured: marrow is free 1 frames first after the last contact (frame 1: ryu free on 20, marrow on 19)"
+   }
+  },
+  {
+   "a": "thr4",
+   "d": "cg",
+   "tr": false,
+   "side": "M",
+   "short": "thrown",
+   "title": "Thrown on frame 4",
+   "basis": "rule",
+   "ev": {
+    "k": "thrR",
+    "at": 4,
+    "why": "measured: ryu is free 5 frames first after the last contact (frame 64: ryu free on 93, marrow on 98)"
+   }
+  },
+  {
+   "a": "bait",
+   "d": "cg",
+   "tr": false,
+   "side": "N",
+   "short": "—",
+   "title": "Nothing happens",
+   "basis": "rule",
+   "ev": {
+    "k": "none"
+   }
+  },
+  {
+   "a": "psy",
+   "d": "cg",
+   "tr": false,
+   "side": "N",
+   "short": "block",
+   "title": "Blocks the assist",
+   "basis": "data",
+   "ev": {
+    "k": "blk",
+    "at": 2,
+    "from": 2,
+    "crouch": true,
+    "by": "psy",
+    "why": "Marrow is ahead, but Ryu is crouch-guarding: his lows are blocked and no overhead of his is fast enough (measured with Magneto against Ryu)."
+   }
+  },
+  {
+   "a": "proj",
+   "d": "cg",
+   "tr": false,
+   "side": "N",
+   "short": "block",
+   "title": "Blocked crouching",
+   "basis": "inferred",
+   "ev": {
+    "k": "blk",
+    "at": 1,
+    "from": 1,
+    "crouch": true,
+    "by": "att"
+   }
+  },
+  {
+   "a": "late",
+   "d": "cg",
+   "tr": false,
+   "side": "N",
+   "short": "block",
+   "title": "Blocked crouching: Marrow 0",
+   "basis": "data",
+   "ev": {
+    "k": "blk",
+    "at": 8,
+    "from": 5,
+    "crouch": true,
+    "by": "att",
+    "why": "measured: marrow is free 1 frames first after the last contact (frame 8: ryu free on 27, marrow on 26)"
+   }
+  },
+  {
+   "a": "thr1",
+   "d": "cg",
+   "tr": false,
+   "side": "N",
+   "short": "block",
+   "title": "No throw yet: s.HP is blocked",
+   "basis": "data",
+   "ev": {
+    "k": "blk",
+    "at": 11,
+    "from": 2,
+    "crouch": true,
+    "by": "att",
+    "why": "Ryu is ahead, but Marrow is about 217–255 units away: nothing of Ryu's reaches him before he is free, and a walk-up throw comes long after (measured with Magneto against Ryu)."
+   }
+  },
+  {
+   "a": "meaty",
+   "d": "xg",
+   "tr": false,
+   "side": "M",
+   "short": "hit",
+   "title": "Holding toward Marrow is no guard",
+   "basis": "data",
+   "ev": {
+    "k": "hitR",
+    "at": 1,
+    "how": "lo",
+    "by": "att"
+   }
+  },
+  {
+   "a": "shk",
+   "d": "xg",
+   "tr": false,
+   "side": "M",
+   "short": "hit",
+   "title": "Holding toward Marrow is no guard",
+   "basis": "data",
+   "ev": {
+    "k": "hitR",
+    "at": 1,
+    "how": "hi",
+    "by": "att"
+   }
+  },
+  {
+   "a": "slp",
+   "d": "xg",
+   "tr": false,
+   "side": "M",
+   "short": "hit",
+   "title": "Holding toward Marrow is no guard",
+   "basis": "data",
+   "ev": {
+    "k": "hitR",
+    "at": 1,
+    "how": "hi",
+    "by": "att"
+   }
+  },
+  {
+   "a": "thr4",
+   "d": "xg",
+   "tr": false,
+   "side": "M",
+   "short": "thrown",
+   "title": "Thrown on frame 4",
+   "basis": "rule",
+   "ev": {
+    "k": "thrR",
+    "at": 4,
+    "why": "measured: ryu is free 5 frames first after the last contact (frame 64: ryu free on 93, marrow on 98)"
+   }
+  },
+  {
+   "a": "bait",
+   "d": "xg",
+   "tr": false,
+   "side": "N",
+   "short": "—",
+   "title": "Nothing happens",
+   "basis": "rule",
+   "ev": {
+    "k": "none"
+   }
+  },
+  {
+   "a": "psy",
+   "d": "xg",
+   "tr": false,
+   "side": "M",
+   "short": "hit",
+   "title": "Holding toward the assist is no guard",
+   "basis": "rule",
+   "ev": {
+    "k": "hitR",
+    "at": 2,
+    "how": "hi",
+    "by": "psy"
+   }
+  },
+  {
+   "a": "proj",
+   "d": "xg",
+   "tr": false,
+   "side": "M",
+   "short": "hit",
+   "title": "Holding → is no guard",
+   "basis": "inferred",
+   "ev": {
+    "k": "hitR",
+    "at": 1,
+    "how": "hi",
+    "by": "att"
+   }
+  },
+  {
+   "a": "late",
+   "d": "xg",
+   "tr": false,
+   "side": "M",
+   "short": "hit",
+   "title": "Holding toward Marrow is no guard",
+   "basis": "data",
+   "ev": {
+    "k": "hitR",
+    "at": 8,
+    "how": "lo",
+    "by": "att"
+   }
+  },
+  {
+   "a": "thr1",
+   "d": "xg",
+   "tr": false,
+   "side": "M",
+   "short": "hit",
+   "title": "No throw yet: s.HP hits",
+   "basis": "data",
+   "ev": {
+    "k": "hitR",
+    "at": 11,
+    "how": "hi",
+    "by": "att",
+    "why": "measured: ryu is free 7 frames first after the last contact (frame 11: ryu free on 54, marrow on 61)"
+   }
+  },
+  {
+   "a": "meaty",
+   "d": "ub",
+   "tr": false,
+   "side": "M",
+   "short": "hit",
+   "title": "Guards standing: the low hits",
+   "basis": "data",
+   "ev": {
+    "k": "hitR",
+    "at": 1,
+    "how": "lo",
+    "by": "att"
+   }
+  },
+  {
+   "a": "shk",
+   "d": "ub",
+   "tr": false,
+   "side": "N",
+   "short": "block",
+   "title": "Guards standing: blocks the s.HK, Marrow -4, out of reach",
+   "basis": "inferred",
+   "ev": {
+    "k": "blk",
+    "at": 1,
+    "from": -16,
+    "crouch": false,
+    "by": "att",
+    "why": "Ryu is ahead, but Marrow is about 217–255 units away: nothing of Ryu's reaches him before he is free, and a walk-up throw comes long after (measured with Magneto against Ryu)."
+   }
+  },
+  {
+   "a": "slp",
+   "d": "ub",
+   "tr": false,
+   "side": "N",
+   "short": "block",
+   "title": "Guards standing: blocks the s.LP, Marrow -2",
+   "basis": "data",
+   "ev": {
+    "k": "blk",
+    "at": 1,
+    "from": -2,
+    "crouch": false,
+    "by": "att",
+    "why": "measured: marrow is free 1 frames first after the last contact (frame 1: ryu free on 20, marrow on 19)"
+   }
+  },
+  {
+   "a": "thr4",
+   "d": "ub",
+   "tr": false,
+   "side": "N",
+   "short": "whiffs",
+   "title": "Jumps clear of the throw; the s.HP misses",
+   "basis": "data",
+   "ev": {
+    "k": "none"
+   }
+  },
+  {
+   "a": "bait",
+   "d": "ub",
+   "tr": false,
+   "side": "N",
+   "short": "—",
+   "title": "Ryu jumps out; neutral",
+   "basis": "data",
+   "ev": {
+    "k": "esc"
+   }
+  },
+  {
+   "a": "psy",
+   "d": "ub",
+   "tr": false,
+   "side": "N",
+   "short": "blocked",
+   "title": "Blocks the assist; Marrow dashes in low",
+   "basis": "measured",
+   "ev": {
+    "k": "blk",
+    "at": 2,
+    "from": 2,
+    "crouch": false,
+    "by": "psy",
+    "then": 30,
+    "why": "measured: marrow is free 21 frames first (frame 3), but can't use it: tried cr.LK, cr.LK (walked in), s.LP, s.LP (walked in), cr.LP, cr.LP (walked in), s.HP, s.HP (walked in), s.HK, s.HK (walked in), cr.HP, cr.HP (walked in) from frame 3, due by frame None: cr.LK (walked in): missed"
+   }
+  },
+  {
+   "a": "proj",
+   "d": "ub",
+   "tr": false,
+   "side": "N",
+   "short": "block",
+   "title": "Guards standing",
+   "basis": "inferred",
+   "ev": {
+    "k": "blk",
+    "at": 1,
+    "from": 1,
+    "crouch": false,
+    "by": "att"
+   }
+  },
+  {
+   "a": "late",
+   "d": "ub",
+   "tr": false,
+   "side": "N",
+   "short": "escapes",
+   "title": "The cr.LK passes under the jump",
+   "basis": "data",
+   "ev": {
+    "k": "esc"
+   }
+  },
+  {
+   "a": "thr1",
+   "d": "ub",
+   "tr": false,
+   "side": "N",
+   "short": "block",
+   "title": "The jump turns into a guard",
+   "basis": "data",
+   "ev": {
+    "k": "blk",
+    "at": 11,
+    "from": 2,
+    "crouch": false,
+    "by": "att",
+    "why": "Ryu is ahead, but Marrow is about 217–255 units away: nothing of Ryu's reaches him before he is free, and a walk-up throw comes long after (measured with Magneto against Ryu)."
+   }
+  },
+  {
+   "a": "meaty",
+   "d": "nj",
+   "tr": false,
+   "side": "N",
+   "short": "escapes",
+   "title": "The cr.LK passes under the jump",
+   "basis": "data",
+   "ev": {
+    "k": "esc"
+   }
+  },
+  {
+   "a": "shk",
+   "d": "nj",
+   "tr": false,
+   "side": "M",
+   "short": "hit",
+   "title": "The s.HK catches the jump start",
+   "basis": "data",
+   "ev": {
+    "k": "hitR",
+    "at": 1,
+    "how": "hi",
+    "by": "att"
+   }
+  },
+  {
+   "a": "slp",
+   "d": "nj",
+   "tr": false,
+   "side": "M",
+   "short": "hit",
+   "title": "The s.LP catches the jump start",
+   "basis": "data",
+   "ev": {
+    "k": "hitR",
+    "at": 1,
+    "how": "hi",
+    "by": "att"
+   }
+  },
+  {
+   "a": "thr4",
+   "d": "nj",
+   "tr": false,
+   "side": "R",
+   "short": "escapes",
+   "title": "Jumps clear of the throw and the s.HP",
+   "basis": "data",
+   "ev": {
+    "k": "esc"
+   }
+  },
+  {
+   "a": "bait",
+   "d": "nj",
+   "tr": false,
+   "side": "N",
+   "short": "—",
+   "title": "Ryu jumps out; neutral",
+   "basis": "data",
+   "ev": {
+    "k": "esc"
+   }
+  },
+  {
+   "a": "psy",
+   "d": "nj",
+   "tr": false,
+   "side": "M",
+   "short": "hit",
+   "title": "The blade hits the jump start",
+   "basis": "data",
+   "ev": {
+    "k": "hitR",
+    "at": 2,
+    "how": "hi",
+    "by": "psy"
+   }
+  },
+  {
+   "a": "proj",
+   "d": "nj",
+   "tr": false,
+   "side": "M",
+   "short": "hit",
+   "title": "It hits the jump start",
+   "basis": "inferred",
+   "ev": {
+    "k": "hitR",
+    "at": 1,
+    "how": "hi",
+    "by": "att"
+   }
+  },
+  {
+   "a": "late",
+   "d": "nj",
+   "tr": false,
+   "side": "N",
+   "short": "escapes",
+   "title": "The cr.LK passes under the jump",
+   "basis": "data",
+   "ev": {
+    "k": "esc"
+   }
+  },
+  {
+   "a": "thr1",
+   "d": "nj",
+   "tr": false,
+   "side": "R",
+   "short": "escapes",
+   "title": "s.HP misses the jump",
+   "basis": "data",
+   "ev": {
+    "k": "esc"
+   }
+  },
+  {
+   "a": "meaty",
+   "d": "fj",
+   "tr": false,
+   "side": "N",
+   "short": "escapes",
+   "title": "The cr.LK passes under the jump",
+   "basis": "data",
+   "ev": {
+    "k": "esc"
+   }
+  },
+  {
+   "a": "shk",
+   "d": "fj",
+   "tr": false,
+   "side": "M",
+   "short": "hit",
+   "title": "The s.HK catches the jump start",
+   "basis": "data",
+   "ev": {
+    "k": "hitR",
+    "at": 1,
+    "how": "hi",
+    "by": "att"
+   }
+  },
+  {
+   "a": "slp",
+   "d": "fj",
+   "tr": false,
+   "side": "M",
+   "short": "hit",
+   "title": "The s.LP catches the jump start",
+   "basis": "data",
+   "ev": {
+    "k": "hitR",
+    "at": 1,
+    "how": "hi",
+    "by": "att"
+   }
+  },
+  {
+   "a": "thr4",
+   "d": "fj",
+   "tr": false,
+   "side": "R",
+   "short": "escapes",
+   "title": "Jumps clear of the throw and the s.HP",
+   "basis": "data",
+   "ev": {
+    "k": "esc"
+   }
+  },
+  {
+   "a": "bait",
+   "d": "fj",
+   "tr": false,
+   "side": "N",
+   "short": "—",
+   "title": "Ryu jumps in on Marrow",
+   "basis": "data",
+   "ev": {
+    "k": "esc"
+   }
+  },
+  {
+   "a": "psy",
+   "d": "fj",
+   "tr": false,
+   "side": "M",
+   "short": "hit",
+   "title": "The blade hits the jump start",
+   "basis": "data",
+   "ev": {
+    "k": "hitR",
+    "at": 2,
+    "how": "hi",
+    "by": "psy"
+   }
+  },
+  {
+   "a": "proj",
+   "d": "fj",
+   "tr": false,
+   "side": "M",
+   "short": "hit",
+   "title": "It hits the jump start",
+   "basis": "inferred",
+   "ev": {
+    "k": "hitR",
+    "at": 1,
+    "how": "hi",
+    "by": "att"
+   }
+  },
+  {
+   "a": "late",
+   "d": "fj",
+   "tr": false,
+   "side": "N",
+   "short": "escapes",
+   "title": "The cr.LK passes under the jump",
+   "basis": "data",
+   "ev": {
+    "k": "esc"
+   }
+  },
+  {
+   "a": "thr1",
+   "d": "fj",
+   "tr": false,
+   "side": "R",
+   "short": "escapes",
+   "title": "s.HP misses the jump",
+   "basis": "data",
+   "ev": {
+    "k": "esc"
+   }
+  },
+  {
+   "a": "meaty",
+   "d": "tech",
+   "tr": false,
+   "side": "M",
+   "short": "hit",
+   "title": "Holding → is no guard",
+   "basis": "rule",
+   "ev": {
+    "k": "hitR",
+    "at": 1,
+    "how": "lo",
+    "by": "att"
+   }
+  },
+  {
+   "a": "shk",
+   "d": "tech",
+   "tr": false,
+   "side": "M",
+   "short": "hit",
+   "title": "Holding → is no guard",
+   "basis": "rule",
+   "ev": {
+    "k": "hitR",
+    "at": 1,
+    "how": "hi",
+    "by": "att"
+   }
+  },
+  {
+   "a": "slp",
+   "d": "tech",
+   "tr": false,
+   "side": "M",
+   "short": "hit",
+   "title": "Holding → is no guard",
+   "basis": "rule",
+   "ev": {
+    "k": "hitR",
+    "at": 1,
+    "how": "hi",
+    "by": "att"
+   }
+  },
+  {
+   "a": "thr4",
+   "d": "tech",
+   "tr": false,
+   "side": "N",
+   "short": "tech",
+   "title": "Throw broken: both knocked apart",
+   "basis": "rule",
+   "ev": {
+    "k": "tech",
+    "at": 27,
+    "grab": 4,
+    "why": "measured: marrow is free 9 frames first after the last contact (frame 4: ryu free on 36, marrow on 27)"
+   }
+  },
+  {
+   "a": "bait",
+   "d": "tech",
+   "tr": false,
+   "side": "N",
+   "short": "block",
+   "title": "→+s.HP blocked: Ryu -13, out of reach",
+   "basis": "inferred",
+   "ev": {
+    "k": "none"
+   }
+  },
+  {
+   "a": "psy",
+   "d": "tech",
+   "tr": false,
+   "side": "M",
+   "short": "hit",
+   "title": "Holding → is no guard",
+   "basis": "rule",
+   "ev": {
+    "k": "hitR",
+    "at": 2,
+    "how": "hi",
+    "by": "psy"
+   }
+  },
+  {
+   "a": "proj",
+   "d": "tech",
+   "tr": false,
+   "side": "M",
+   "short": "hit",
+   "title": "Holding → is no guard",
+   "basis": "inferred",
+   "ev": {
+    "k": "hitR",
+    "at": 1,
+    "how": "hi",
+    "by": "att"
+   }
+  },
+  {
+   "a": "late",
+   "d": "tech",
+   "tr": false,
+   "side": "R",
+   "short": "throws",
+   "title": "Marrow stands inside Ryu's throw reach: thrown on frame 5",
+   "basis": "data",
+   "ev": {
+    "k": "thrM",
+    "at": 5
+   }
+  },
+  {
+   "a": "thr1",
+   "d": "tech",
+   "tr": false,
+   "side": "R",
+   "short": "throws",
+   "title": "Ryu's throw beats the s.HP",
+   "basis": "data",
+   "ev": {
+    "k": "thrM",
+    "at": 5
+   }
+  },
+  {
+   "a": "meaty",
+   "d": "pb",
+   "tr": false,
+   "side": "N",
+   "short": "push",
+   "title": "Blocks, then push-blocks Marrow away",
+   "basis": "data",
+   "ev": {
+    "k": "blk",
+    "at": 1,
+    "from": 1,
+    "crouch": true,
+    "by": "att",
+    "pb": true,
+    "why": "Marrow is ahead, but nothing he has reaches Ryu in time (measured with Magneto against Ryu)."
+   }
+  },
+  {
+   "a": "shk",
+   "d": "pb",
+   "tr": false,
+   "side": "N",
+   "short": "push",
+   "title": "Blocks, then push-blocks Marrow away",
+   "basis": "data",
+   "ev": {
+    "k": "blk",
+    "at": 1,
+    "from": 1,
+    "crouch": true,
+    "by": "att",
+    "pb": true,
+    "why": "Ryu is ahead, but Marrow is about 217–255 units away: nothing of Ryu's reaches him before he is free, and a walk-up throw comes long after (measured with Magneto against Ryu)."
+   }
+  },
+  {
+   "a": "slp",
+   "d": "pb",
+   "tr": false,
+   "side": "N",
+   "short": "push",
+   "title": "Blocks, then push-blocks Marrow away",
+   "basis": "data",
+   "ev": {
+    "k": "blk",
+    "at": 1,
+    "from": 1,
+    "crouch": true,
+    "by": "att",
+    "pb": true,
+    "why": "measured: marrow is free 19 frames first after the last contact (frame 1: ryu free on 38, marrow on 19)"
+   }
+  },
+  {
+   "a": "thr4",
+   "d": "pb",
+   "tr": false,
+   "side": "N",
+   "short": "tech",
+   "title": "Thrown, but the mash breaks it",
+   "basis": "data",
+   "ev": {
+    "k": "tech",
+    "at": 27,
+    "grab": 4,
+    "why": "measured: marrow is free 9 frames first after the last contact (frame 4: ryu free on 36, marrow on 27)"
+   }
+  },
+  {
+   "a": "bait",
+   "d": "pb",
+   "tr": false,
+   "side": "N",
+   "short": "block",
+   "title": "Marrow blocks the cr.HP, pushed out of reach",
+   "basis": "inferred",
+   "ev": {
+    "k": "none",
+    "why": "Marrow is ahead, but the push leaves him about 285 units away: nothing of his reaches (measured with Magneto against Ryu)."
+   }
+  },
+  {
+   "a": "psy",
+   "d": "pb",
+   "tr": false,
+   "side": "N",
+   "short": "push",
+   "title": "Blocks; the push block moves Psylocke",
+   "basis": "data",
+   "ev": {
+    "k": "blk",
+    "at": 2,
+    "from": 2,
+    "crouch": true,
+    "by": "psy",
+    "pb": true,
+    "why": "Marrow is ahead, but Ryu is crouch-guarding: his lows are blocked and no overhead of his is fast enough (measured with Magneto against Ryu)."
+   }
+  },
+  {
+   "a": "proj",
+   "d": "pb",
+   "tr": false,
+   "side": "N",
+   "short": "push",
+   "title": "Blocks and push-blocks; nothing to push",
+   "basis": "inferred",
+   "ev": {
+    "k": "blk",
+    "at": 1,
+    "from": 1,
+    "crouch": true,
+    "by": "att",
+    "pb": true
+   }
+  },
+  {
+   "a": "late",
+   "d": "pb",
+   "tr": false,
+   "side": "M",
+   "short": "hit",
+   "title": "The cr.LK hits the cr.HP's start-up",
+   "basis": "data",
+   "ev": {
+    "k": "hitR",
+    "at": 8,
+    "how": "cr",
+    "by": "att"
+   }
+  },
+  {
+   "a": "thr1",
+   "d": "pb",
+   "tr": false,
+   "side": "M",
+   "short": "hit",
+   "title": "The s.HP hits the cr.HP's start-up",
+   "basis": "inferred",
+   "ev": {
+    "k": "hitR",
+    "at": 11,
+    "how": "cr",
+    "by": "att",
+    "why": "measured: ryu is free 7 frames first after the last contact (frame 11: ryu free on 54, marrow on 61)"
+   }
+  },
+  {
+   "a": "meaty",
+   "d": "srk",
+   "tr": false,
+   "side": "M",
+   "short": "hit",
+   "title": "No reversal: the low hits",
+   "basis": "data",
+   "ev": {
+    "k": "hitR",
+    "at": 1,
+    "how": "cr",
+    "by": "att"
+   }
+  },
+  {
+   "a": "shk",
+   "d": "srk",
+   "tr": false,
+   "side": "M",
+   "short": "hit",
+   "title": "No reversal: the s.HK hits",
+   "basis": "data",
+   "ev": {
+    "k": "hitR",
+    "at": 1,
+    "how": "cr",
+    "by": "att"
+   }
+  },
+  {
+   "a": "slp",
+   "d": "srk",
+   "tr": false,
+   "side": "M",
+   "short": "hit",
+   "title": "No reversal: the s.LP hits",
+   "basis": "data",
+   "ev": {
+    "k": "hitR",
+    "at": 1,
+    "how": "cr",
+    "by": "att"
+   }
+  },
+  {
+   "a": "thr4",
+   "d": "srk",
+   "tr": false,
+   "side": "M",
+   "short": "thrown",
+   "title": "No reversal: thrown on frame 4",
+   "basis": "rule",
+   "ev": {
+    "k": "thrR",
+    "at": 4,
+    "why": "measured: ryu is free 5 frames first after the last contact (frame 64: ryu free on 93, marrow on 98)"
+   }
+  },
+  {
+   "a": "bait",
+   "d": "srk",
+   "tr": false,
+   "side": "N",
+   "short": "—",
+   "title": "Nothing happens",
+   "basis": "rule",
+   "ev": {
+    "k": "none"
+   }
+  },
+  {
+   "a": "psy",
+   "d": "srk",
+   "tr": false,
+   "side": "M",
+   "short": "hit",
+   "title": "No reversal: the blade hits",
+   "basis": "data",
+   "ev": {
+    "k": "hitR",
+    "at": 2,
+    "how": "cr",
+    "by": "psy"
+   }
+  },
+  {
+   "a": "proj",
+   "d": "srk",
+   "tr": false,
+   "side": "M",
+   "short": "hit",
+   "title": "No reversal: it hits",
+   "basis": "inferred",
+   "ev": {
+    "k": "hitR",
+    "at": 1,
+    "how": "cr",
+    "by": "att"
+   }
+  },
+  {
+   "a": "late",
+   "d": "srk",
+   "tr": false,
+   "side": "M",
+   "short": "hit",
+   "title": "No reversal: the low hits",
+   "basis": "data",
+   "ev": {
+    "k": "hitR",
+    "at": 8,
+    "how": "cr",
+    "by": "att"
+   }
+  },
+  {
+   "a": "thr1",
+   "d": "srk",
+   "tr": false,
+   "side": "M",
+   "short": "hit",
+   "title": "No reversal: the s.HP hits",
+   "basis": "data",
+   "ev": {
+    "k": "hitR",
+    "at": 11,
+    "how": "cr",
+    "by": "att",
+    "why": "measured: ryu is free 7 frames first after the last contact (frame 11: ryu free on 54, marrow on 61)"
+   }
+  },
+  {
+   "a": "meaty",
+   "d": "mash",
+   "tr": false,
+   "side": "M",
+   "short": "hit",
+   "title": "The attack is active first",
+   "basis": "data",
+   "ev": {
+    "k": "hitR",
+    "at": 1,
+    "how": "cr",
+    "by": "att"
+   }
+  },
+  {
+   "a": "shk",
+   "d": "mash",
+   "tr": false,
+   "side": "M",
+   "short": "hit",
+   "title": "The attack is active first",
+   "basis": "data",
+   "ev": {
+    "k": "hitR",
+    "at": 1,
+    "how": "cr",
+    "by": "att"
+   }
+  },
+  {
+   "a": "slp",
+   "d": "mash",
+   "tr": false,
+   "side": "M",
+   "short": "hit",
+   "title": "The attack is active first",
+   "basis": "data",
+   "ev": {
+    "k": "hitR",
+    "at": 1,
+    "how": "cr",
+    "by": "att"
+   }
+  },
+  {
+   "a": "thr4",
+   "d": "mash",
+   "tr": false,
+   "side": "M",
+   "short": "thrown",
+   "title": "Thrown as the jab comes out",
+   "basis": "data",
+   "ev": {
+    "k": "thrR",
+    "at": 4,
+    "why": "measured: ryu is free 5 frames first after the last contact (frame 64: ryu free on 93, marrow on 98)"
+   }
+  },
+  {
+   "a": "bait",
+   "d": "mash",
+   "tr": false,
+   "side": "M",
+   "short": "punished",
+   "title": "The jabs are blocked; Marrow punishes the crouching jabber",
+   "basis": "inferred",
+   "ev": {
+    "k": "punish",
+    "at": 30,
+    "blocked": 5,
+    "why": "measured: marrow is free 10 frames first (frame 26) and punishes: cr.LK (walked in) hits on frame 39 for 3"
+   }
+  },
+  {
+   "a": "psy",
+   "d": "mash",
+   "tr": false,
+   "side": "M",
+   "short": "hit",
+   "title": "The blade is active first",
+   "basis": "data",
+   "ev": {
+    "k": "hitR",
+    "at": 2,
+    "how": "cr",
+    "by": "psy"
+   }
+  },
+  {
+   "a": "proj",
+   "d": "mash",
+   "tr": false,
+   "side": "M",
+   "short": "hit",
+   "title": "The projectile is active first",
+   "basis": "inferred",
+   "ev": {
+    "k": "hitR",
+    "at": 1,
+    "how": "cr",
+    "by": "att"
+   }
+  },
+  {
+   "a": "late",
+   "d": "mash",
+   "tr": false,
+   "side": "R",
+   "short": "jab",
+   "title": "The jab hits first",
+   "basis": "data",
+   "ev": {
+    "k": "hitM",
+    "at": 5,
+    "by": "jab"
+   }
+  },
+  {
+   "a": "thr1",
+   "d": "mash",
+   "tr": false,
+   "side": "R",
+   "short": "jab",
+   "title": "The jab hits first",
+   "basis": "data",
+   "ev": {
+    "k": "hitM",
+    "at": 5,
+    "by": "jab"
+   }
+  },
+  {
+   "a": "meaty",
+   "d": "roll",
+   "tr": false,
+   "side": "N",
+   "short": "n/a",
+   "title": "After a sweep he rolls as he lands: no setup is ready",
+   "basis": "data",
+   "ev": {
+    "k": "none"
+   }
+  },
+  {
+   "a": "shk",
+   "d": "roll",
+   "tr": false,
+   "side": "N",
+   "short": "n/a",
+   "title": "After a sweep he rolls as he lands: no setup is ready",
+   "basis": "data",
+   "ev": {
+    "k": "none"
+   }
+  },
+  {
+   "a": "slp",
+   "d": "roll",
+   "tr": false,
+   "side": "N",
+   "short": "n/a",
+   "title": "After a sweep he rolls as he lands: no setup is ready",
+   "basis": "data",
+   "ev": {
+    "k": "none"
+   }
+  },
+  {
+   "a": "thr4",
+   "d": "roll",
+   "tr": false,
+   "side": "N",
+   "short": "n/a",
+   "title": "After a sweep he rolls as he lands: no setup is ready",
+   "basis": "data",
+   "ev": {
+    "k": "none"
+   }
+  },
+  {
+   "a": "bait",
+   "d": "roll",
+   "tr": false,
+   "side": "N",
+   "short": "n/a",
+   "title": "After a sweep he rolls as he lands: no setup is ready",
+   "basis": "data",
+   "ev": {
+    "k": "none"
+   }
+  },
+  {
+   "a": "psy",
+   "d": "roll",
+   "tr": false,
+   "side": "N",
+   "short": "n/a",
+   "title": "After a sweep he rolls as he lands: no setup is ready",
+   "basis": "data",
+   "ev": {
+    "k": "none"
+   }
+  },
+  {
+   "a": "proj",
+   "d": "roll",
+   "tr": false,
+   "side": "N",
+   "short": "n/a",
+   "title": "After a sweep he rolls as he lands: no setup is ready",
+   "basis": "data",
+   "ev": {
+    "k": "none"
+   }
+  },
+  {
+   "a": "late",
+   "d": "roll",
+   "tr": false,
+   "side": "N",
+   "short": "n/a",
+   "title": "After a sweep he rolls as he lands: no setup is ready",
+   "basis": "data",
+   "ev": {
+    "k": "none"
+   }
+  },
+  {
+   "a": "thr1",
+   "d": "roll",
+   "tr": false,
+   "side": "N",
+   "short": "n/a",
+   "title": "After a sweep he rolls as he lands: no setup is ready",
+   "basis": "data",
+   "ev": {
+    "k": "none"
+   }
+  },
+  {
+   "a": "meaty",
+   "d": "srk",
+   "tr": true,
+   "side": "R",
+   "short": "reversal",
+   "title": "Shoryuken (L) goes through and hits",
+   "basis": "data",
+   "ev": {
+    "k": "hitM",
+    "at": 4,
+    "by": "rev"
+   }
+  },
+  {
+   "a": "shk",
+   "d": "srk",
+   "tr": true,
+   "side": "R",
+   "short": "reversal",
+   "title": "Shoryuken (L) goes through and hits",
+   "basis": "data",
+   "ev": {
+    "k": "hitM",
+    "at": 4,
+    "by": "rev"
+   }
+  },
+  {
+   "a": "slp",
+   "d": "srk",
+   "tr": true,
+   "side": "R",
+   "short": "reversal",
+   "title": "Shoryuken (L) goes through and hits",
+   "basis": "data",
+   "ev": {
+    "k": "hitM",
+    "at": 4,
+    "by": "rev"
+   }
+  },
+  {
+   "a": "thr4",
+   "d": "srk",
+   "tr": true,
+   "side": "R",
+   "short": "reversal",
+   "title": "Shoryuken (L) can't be thrown",
+   "basis": "data",
+   "ev": {
+    "k": "hitM",
+    "at": 4,
+    "by": "rev"
+   }
+  },
+  {
+   "a": "bait",
+   "d": "srk",
+   "tr": true,
+   "side": "M",
+   "short": "punished",
+   "title": "Blocked: Ryu -18",
+   "basis": "inferred",
+   "ev": {
+    "k": "punish",
+    "at": 36,
+    "blocked": 4,
+    "why": "measured: marrow is free first and punishes: cr.LK (walked in) hits on frame 60 for 3"
+   }
+  },
+  {
+   "a": "psy",
+   "d": "srk",
+   "tr": true,
+   "side": "R",
+   "short": "trade",
+   "title": "Hits Psylocke; Marrow answers from afar",
+   "basis": "inferred",
+   "ev": {
+    "k": "hitPsy",
+    "at": 4,
+    "then": 36,
+    "why": "A trade in Ryu's favour: Psylocke loses far more than Ryu (measured with Magneto against Ryu: 23 against 4)."
+   }
+  },
+  {
+   "a": "proj",
+   "d": "srk",
+   "tr": true,
+   "side": "N",
+   "short": "whiffs",
+   "title": "Shoryuken (L) goes through and hits nothing",
+   "basis": "inferred",
+   "ev": {
+    "k": "none"
+   }
+  },
+  {
+   "a": "late",
+   "d": "srk",
+   "tr": true,
+   "side": "R",
+   "short": "reversal",
+   "title": "Shoryuken (L) goes through and hits",
+   "basis": "data",
+   "ev": {
+    "k": "hitM",
+    "at": 4,
+    "by": "rev"
+   }
+  },
+  {
+   "a": "thr1",
+   "d": "srk",
+   "tr": true,
+   "side": "R",
+   "short": "reversal",
+   "title": "Shoryuken (L) goes through and hits",
+   "basis": "data",
+   "ev": {
+    "k": "hitM",
+    "at": 4,
+    "by": "rev"
+   }
+  }
+ ],
+ "byDefender": {
+  "ryu": {
+   "M": 38,
+   "R": 15,
+   "N": 35,
+   "na": 86,
+   "unk": 11,
+   "columns": [
+    "meaty",
+    "shk",
+    "slp",
+    "thr4",
+    "bait",
+    "psy",
+    "proj",
+    "late",
+    "thr1"
+   ]
+  },
+  "zangief": {
+   "M": 60,
+   "R": 9,
+   "N": 30,
+   "na": 76,
+   "unk": 11,
+   "columns": [
+    "meaty",
+    "shk",
+    "slp",
+    "thr4",
+    "bait",
+    "psy",
+    "ji",
+    "proj",
+    "late",
+    "thr1"
+   ]
+  },
+  "guile": {
+   "M": 38,
+   "R": 17,
+   "N": 33,
+   "na": 86,
+   "unk": 11,
+   "columns": [
+    "meaty",
+    "shk",
+    "slp",
+    "thr4",
+    "bait",
+    "psy",
+    "proj",
+    "late",
+    "thr1"
+   ]
+  },
+  "morrigan": {
+   "M": 46,
+   "R": 9,
+   "N": 33,
+   "na": 86,
+   "unk": 11,
+   "columns": [
+    "meaty",
+    "shk",
+    "slp",
+    "thr4",
+    "bait",
+    "psy",
+    "proj",
+    "late",
+    "thr1"
+   ]
+  },
+  "anakaris": {
+   "M": 59,
+   "R": 7,
+   "N": 33,
+   "na": 76,
+   "unk": 11,
+   "columns": [
+    "meaty",
+    "shk",
+    "slp",
+    "thr4",
+    "bait",
+    "psy",
+    "ji",
+    "proj",
+    "late",
+    "thr1"
+   ]
+  },
+  "strider": {
+   "M": 47,
+   "R": 8,
+   "N": 33,
+   "na": 86,
+   "unk": 11,
+   "columns": [
+    "meaty",
+    "shk",
+    "slp",
+    "thr4",
+    "bait",
+    "psy",
+    "proj",
+    "late",
+    "thr1"
+   ]
+  },
+  "cyclops": {
+   "M": 48,
+   "R": 16,
+   "N": 35,
+   "na": 76,
+   "unk": 11,
+   "columns": [
+    "meaty",
+    "shk",
+    "slp",
+    "thr4",
+    "bait",
+    "psy",
+    "ji",
+    "proj",
+    "late",
+    "thr1"
+   ]
+  },
+  "wolverine": {
+   "M": 47,
+   "R": 8,
+   "N": 33,
+   "na": 86,
+   "unk": 11,
+   "columns": [
+    "meaty",
+    "shk",
+    "slp",
+    "thr4",
+    "bait",
+    "psy",
+    "proj",
+    "late",
+    "thr1"
+   ]
+  },
+  "psylocke": {
+   "M": 38,
+   "R": 16,
+   "N": 34,
+   "na": 86,
+   "unk": 11,
+   "columns": [
+    "meaty",
+    "shk",
+    "slp",
+    "thr4",
+    "bait",
+    "psy",
+    "proj",
+    "late",
+    "thr1"
+   ]
+  },
+  "iceman": {
+   "M": 44,
+   "R": 8,
+   "N": 36,
+   "na": 86,
+   "unk": 11,
+   "columns": [
+    "meaty",
+    "shk",
+    "slp",
+    "thr4",
+    "bait",
+    "psy",
+    "proj",
+    "late",
+    "thr1"
+   ]
+  },
+  "rogue": {
+   "M": 47,
+   "R": 8,
+   "N": 33,
+   "na": 86,
+   "unk": 11,
+   "columns": [
+    "meaty",
+    "shk",
+    "slp",
+    "thr4",
+    "bait",
+    "psy",
+    "proj",
+    "late",
+    "thr1"
+   ]
+  },
+  "captain_america": {
+   "M": 58,
+   "R": 8,
+   "N": 33,
+   "na": 76,
+   "unk": 11,
+   "columns": [
+    "meaty",
+    "shk",
+    "slp",
+    "thr4",
+    "bait",
+    "psy",
+    "ji",
+    "proj",
+    "late",
+    "thr1"
+   ]
+  },
+  "spider_man": {
+   "M": 44,
+   "R": 12,
+   "N": 32,
+   "na": 86,
+   "unk": 11,
+   "columns": [
+    "meaty",
+    "shk",
+    "slp",
+    "thr4",
+    "bait",
+    "psy",
+    "proj",
+    "late",
+    "thr1"
+   ]
+  },
+  "hulk": {
+   "M": 25,
+   "R": 18,
+   "N": 56,
+   "na": 76,
+   "unk": 11,
+   "columns": [
+    "meaty",
+    "shk",
+    "slp",
+    "thr4",
+    "bait",
+    "psy",
+    "ji",
+    "proj",
+    "late",
+    "thr1"
+   ]
+  },
+  "venom": {
+   "M": 46,
+   "R": 9,
+   "N": 33,
+   "na": 86,
+   "unk": 11,
+   "columns": [
+    "meaty",
+    "shk",
+    "slp",
+    "thr4",
+    "bait",
+    "psy",
+    "proj",
+    "late",
+    "thr1"
+   ]
+  },
+  "doom": {
+   "M": 58,
+   "R": 8,
+   "N": 33,
+   "na": 76,
+   "unk": 11,
+   "columns": [
+    "meaty",
+    "shk",
+    "slp",
+    "thr4",
+    "bait",
+    "psy",
+    "ji",
+    "proj",
+    "late",
+    "thr1"
+   ]
+  },
+  "tron": {
+   "M": 46,
+   "R": 8,
+   "N": 34,
+   "na": 86,
+   "unk": 11,
+   "columns": [
+    "meaty",
+    "shk",
+    "slp",
+    "thr4",
+    "bait",
+    "psy",
+    "proj",
+    "late",
+    "thr1"
+   ]
+  },
+  "jill": {
+   "M": 44,
+   "R": 10,
+   "N": 34,
+   "na": 86,
+   "unk": 11,
+   "columns": [
+    "meaty",
+    "shk",
+    "slp",
+    "thr4",
+    "bait",
+    "psy",
+    "proj",
+    "late",
+    "thr1"
+   ]
+  },
+  "hayato": {
+   "M": 47,
+   "R": 7,
+   "N": 34,
+   "na": 86,
+   "unk": 11,
+   "columns": [
+    "meaty",
+    "shk",
+    "slp",
+    "thr4",
+    "bait",
+    "psy",
+    "proj",
+    "late",
+    "thr1"
+   ]
+  },
+  "ruby_heart": {
+   "M": 58,
+   "R": 8,
+   "N": 33,
+   "na": 76,
+   "unk": 11,
+   "columns": [
+    "meaty",
+    "shk",
+    "slp",
+    "thr4",
+    "bait",
+    "psy",
+    "ji",
+    "proj",
+    "late",
+    "thr1"
+   ]
+  },
+  "sonson": {
+   "M": 47,
+   "R": 8,
+   "N": 33,
+   "na": 86,
+   "unk": 11,
+   "columns": [
+    "meaty",
+    "shk",
+    "slp",
+    "thr4",
+    "bait",
+    "psy",
+    "proj",
+    "late",
+    "thr1"
+   ]
+  },
+  "amingo": {
+   "M": 46,
+   "R": 8,
+   "N": 34,
+   "na": 86,
+   "unk": 11,
+   "columns": [
+    "meaty",
+    "shk",
+    "slp",
+    "thr4",
+    "bait",
+    "psy",
+    "proj",
+    "late",
+    "thr1"
+   ]
+  },
+  "marrow": {
+   "M": 46,
+   "R": 8,
+   "N": 34,
+   "na": 86,
+   "unk": 11,
+   "columns": [
+    "meaty",
+    "shk",
+    "slp",
+    "thr4",
+    "bait",
+    "psy",
+    "proj",
+    "late",
+    "thr1"
+   ]
+  },
+  "cable": {
+   "M": 50,
+   "R": 16,
+   "N": 33,
+   "na": 76,
+   "unk": 11,
+   "columns": [
+    "meaty",
+    "shk",
+    "slp",
+    "thr4",
+    "bait",
+    "psy",
+    "ji",
+    "proj",
+    "late",
+    "thr1"
+   ]
+  },
+  "chun_li": {
+   "M": 45,
+   "R": 9,
+   "N": 34,
+   "na": 86,
+   "unk": 11,
+   "columns": [
+    "meaty",
+    "shk",
+    "slp",
+    "thr4",
+    "bait",
+    "psy",
+    "proj",
+    "late",
+    "thr1"
+   ]
+  },
+  "mega_man": {
+   "M": 43,
+   "R": 9,
+   "N": 36,
+   "na": 86,
+   "unk": 11,
+   "columns": [
+    "meaty",
+    "shk",
+    "slp",
+    "thr4",
+    "bait",
+    "psy",
+    "proj",
+    "late",
+    "thr1"
+   ]
+  },
+  "roll": {
+   "M": 44,
+   "R": 11,
+   "N": 33,
+   "na": 86,
+   "unk": 11,
+   "columns": [
+    "meaty",
+    "shk",
+    "slp",
+    "thr4",
+    "bait",
+    "psy",
+    "proj",
+    "late",
+    "thr1"
+   ]
+  },
+  "akuma": {
+   "M": 39,
+   "R": 17,
+   "N": 32,
+   "na": 86,
+   "unk": 11,
+   "columns": [
+    "meaty",
+    "shk",
+    "slp",
+    "thr4",
+    "bait",
+    "psy",
+    "proj",
+    "late",
+    "thr1"
+   ]
+  },
+  "bb_hood": {
+   "M": 47,
+   "R": 8,
+   "N": 33,
+   "na": 86,
+   "unk": 11,
+   "columns": [
+    "meaty",
+    "shk",
+    "slp",
+    "thr4",
+    "bait",
+    "psy",
+    "proj",
+    "late",
+    "thr1"
+   ]
+  },
+  "felicia": {
+   "M": 46,
+   "R": 9,
+   "N": 33,
+   "na": 86,
+   "unk": 11,
+   "columns": [
+    "meaty",
+    "shk",
+    "slp",
+    "thr4",
+    "bait",
+    "psy",
+    "proj",
+    "late",
+    "thr1"
+   ]
+  },
+  "charlie": {
+   "M": 41,
+   "R": 16,
+   "N": 31,
+   "na": 86,
+   "unk": 11,
+   "columns": [
+    "meaty",
+    "shk",
+    "slp",
+    "thr4",
+    "bait",
+    "psy",
+    "proj",
+    "late",
+    "thr1"
+   ]
+  },
+  "sakura": {
+   "M": 45,
+   "R": 9,
+   "N": 34,
+   "na": 86,
+   "unk": 11,
+   "columns": [
+    "meaty",
+    "shk",
+    "slp",
+    "thr4",
+    "bait",
+    "psy",
+    "proj",
+    "late",
+    "thr1"
+   ]
+  },
+  "dan": {
+   "M": 38,
+   "R": 17,
+   "N": 33,
+   "na": 86,
+   "unk": 11,
+   "columns": [
+    "meaty",
+    "shk",
+    "slp",
+    "thr4",
+    "bait",
+    "psy",
+    "proj",
+    "late",
+    "thr1"
+   ]
+  },
+  "cammy": {
+   "M": 40,
+   "R": 15,
+   "N": 33,
+   "na": 86,
+   "unk": 11,
+   "columns": [
+    "meaty",
+    "shk",
+    "slp",
+    "thr4",
+    "bait",
+    "psy",
+    "proj",
+    "late",
+    "thr1"
+   ]
+  },
+  "dhalsim": {
+   "M": 45,
+   "R": 9,
+   "N": 34,
+   "na": 86,
+   "unk": 11,
+   "columns": [
+    "meaty",
+    "shk",
+    "slp",
+    "thr4",
+    "bait",
+    "psy",
+    "proj",
+    "late",
+    "thr1"
+   ]
+  },
+  "m_bison": {
+   "M": 46,
+   "R": 8,
+   "N": 34,
+   "na": 86,
+   "unk": 11,
+   "columns": [
+    "meaty",
+    "shk",
+    "slp",
+    "thr4",
+    "bait",
+    "psy",
+    "proj",
+    "late",
+    "thr1"
+   ]
+  },
+  "ken": {
+   "M": 40,
+   "R": 15,
+   "N": 33,
+   "na": 86,
+   "unk": 11,
+   "columns": [
+    "meaty",
+    "shk",
+    "slp",
+    "thr4",
+    "bait",
+    "psy",
+    "proj",
+    "late",
+    "thr1"
+   ]
+  },
+  "gambit": {
+   "M": 47,
+   "R": 8,
+   "N": 33,
+   "na": 86,
+   "unk": 11,
+   "columns": [
+    "meaty",
+    "shk",
+    "slp",
+    "thr4",
+    "bait",
+    "psy",
+    "proj",
+    "late",
+    "thr1"
+   ]
+  },
+  "juggernaut": {
+   "M": 29,
+   "R": 17,
+   "N": 64,
+   "na": 66,
+   "unk": 11,
+   "columns": [
+    "meaty",
+    "shk",
+    "slp",
+    "ioh",
+    "thr4",
+    "bait",
+    "psy",
+    "ji",
+    "proj",
+    "late",
+    "thr1"
+   ]
+  },
+  "storm": {
+   "M": 57,
+   "R": 8,
+   "N": 34,
+   "na": 76,
+   "unk": 11,
+   "columns": [
+    "meaty",
+    "shk",
+    "slp",
+    "thr4",
+    "bait",
+    "psy",
+    "ji",
+    "proj",
+    "late",
+    "thr1"
+   ]
+  },
+  "sabretooth": {
+   "M": 58,
+   "R": 8,
+   "N": 33,
+   "na": 76,
+   "unk": 11,
+   "columns": [
+    "meaty",
+    "shk",
+    "slp",
+    "thr4",
+    "bait",
+    "psy",
+    "ji",
+    "proj",
+    "late",
+    "thr1"
+   ]
+  },
+  "magneto": {
+   "M": 56,
+   "R": 9,
+   "N": 34,
+   "na": 76,
+   "unk": 11,
+   "columns": [
+    "meaty",
+    "shk",
+    "slp",
+    "thr4",
+    "bait",
+    "psy",
+    "ji",
+    "proj",
+    "late",
+    "thr1"
+   ]
+  },
+  "shuma_gorath": {
+   "M": 47,
+   "R": 8,
+   "N": 33,
+   "na": 86,
+   "unk": 11,
+   "columns": [
+    "meaty",
+    "shk",
+    "slp",
+    "thr4",
+    "bait",
+    "psy",
+    "proj",
+    "late",
+    "thr1"
+   ]
+  },
+  "war_machine": {
+   "M": 55,
+   "R": 8,
+   "N": 36,
+   "na": 76,
+   "unk": 11,
+   "columns": [
+    "meaty",
+    "shk",
+    "slp",
+    "thr4",
+    "bait",
+    "psy",
+    "ji",
+    "proj",
+    "late",
+    "thr1"
+   ]
+  },
+  "silver_samurai": {
+   "M": 47,
+   "R": 8,
+   "N": 33,
+   "na": 86,
+   "unk": 11,
+   "columns": [
+    "meaty",
+    "shk",
+    "slp",
+    "thr4",
+    "bait",
+    "psy",
+    "proj",
+    "late",
+    "thr1"
+   ]
+  },
+  "omega_red": {
+   "M": 54,
+   "R": 13,
+   "N": 32,
+   "na": 76,
+   "unk": 11,
+   "columns": [
+    "meaty",
+    "shk",
+    "slp",
+    "thr4",
+    "bait",
+    "psy",
+    "ji",
+    "proj",
+    "late",
+    "thr1"
+   ]
+  },
+  "spiral": {
+   "M": 58,
+   "R": 8,
+   "N": 33,
+   "na": 76,
+   "unk": 11,
+   "columns": [
+    "meaty",
+    "shk",
+    "slp",
+    "thr4",
+    "bait",
+    "psy",
+    "ji",
+    "proj",
+    "late",
+    "thr1"
+   ]
+  },
+  "colossus": {
+   "M": 57,
+   "R": 9,
+   "N": 33,
+   "na": 76,
+   "unk": 11,
+   "columns": [
+    "meaty",
+    "shk",
+    "slp",
+    "thr4",
+    "bait",
+    "psy",
+    "ji",
+    "proj",
+    "late",
+    "thr1"
+   ]
+  },
+  "iron_man": {
+   "M": 55,
+   "R": 8,
+   "N": 36,
+   "na": 76,
+   "unk": 11,
+   "columns": [
+    "meaty",
+    "shk",
+    "slp",
+    "thr4",
+    "bait",
+    "psy",
+    "ji",
+    "proj",
+    "late",
+    "thr1"
+   ]
+  },
+  "sentinel": {
+   "M": 29,
+   "R": 17,
+   "N": 64,
+   "na": 66,
+   "unk": 11,
+   "columns": [
+    "meaty",
+    "shk",
+    "slp",
+    "ioh",
+    "thr4",
+    "bait",
+    "psy",
+    "ji",
+    "proj",
+    "late",
+    "thr1"
+   ]
+  },
+  "blackheart": {
+   "M": 57,
+   "R": 8,
+   "N": 34,
+   "na": 76,
+   "unk": 11,
+   "columns": [
+    "meaty",
+    "shk",
+    "slp",
+    "thr4",
+    "bait",
+    "psy",
+    "ji",
+    "proj",
+    "late",
+    "thr1"
+   ]
+  },
+  "thanos": {
+   "M": 66,
+   "R": 8,
+   "N": 36,
+   "na": 66,
+   "unk": 11,
+   "columns": [
+    "meaty",
+    "shk",
+    "slp",
+    "ioh",
+    "thr4",
+    "bait",
+    "psy",
+    "ji",
+    "proj",
+    "late",
+    "thr1"
+   ]
+  },
+  "jin": {
+   "M": 47,
+   "R": 8,
+   "N": 33,
+   "na": 86,
+   "unk": 11,
+   "columns": [
+    "meaty",
+    "shk",
+    "slp",
+    "thr4",
+    "bait",
+    "psy",
+    "proj",
+    "late",
+    "thr1"
+   ]
+  },
+  "captain_commando": {
+   "M": 47,
+   "R": 8,
+   "N": 33,
+   "na": 86,
+   "unk": 11,
+   "columns": [
+    "meaty",
+    "shk",
+    "slp",
+    "thr4",
+    "bait",
+    "psy",
+    "proj",
+    "late",
+    "thr1"
+   ]
+  },
+  "bone_wolverine": {
+   "M": 47,
+   "R": 8,
+   "N": 33,
+   "na": 86,
+   "unk": 11,
+   "columns": [
+    "meaty",
+    "shk",
+    "slp",
+    "thr4",
+    "bait",
+    "psy",
+    "proj",
+    "late",
+    "thr1"
+   ]
+  },
+  "servbot": {
+   "M": 38,
+   "R": 5,
+   "N": 23,
+   "na": 106,
+   "unk": 11,
+   "columns": [
+    "meaty",
+    "thr4",
+    "bait",
+    "psy",
+    "proj",
+    "late",
+    "thr1"
+   ]
+  }
+ },
+ "total": {
+  "M": 2637,
+  "R": 575,
+  "N": 1947,
+  "na": 4606,
+  "unk": 616
+ }
+}

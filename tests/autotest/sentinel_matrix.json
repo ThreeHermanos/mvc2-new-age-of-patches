@@ -1,0 +1,2591 @@
+{
+ "note": "Made by tests/autotest/sentinel_matrix.ts from web/src/design/sentinel.ts. Do not edit by hand.",
+ "attacker": {
+  "id": 52,
+  "name": "Sentinel"
+ },
+ "defender": {
+  "id": 44,
+  "name": "Magneto"
+ },
+ "kd": "sweep",
+ "knockdowns": [
+  {
+   "id": "sweep",
+   "name": "cr.HK (sweep)",
+   "free": -20,
+   "lies": false,
+   "roll": true,
+   "basis": "measured",
+   "note": "Three hits that push Magneto back: from 120 units apart they end 290 units (174 dots) apart. He gets up straight from the hit, no lying down, and Sentinel is free 20 frames before frame 1 (measured on Magneto). A roll starts from the hit itself."
+  },
+  {
+   "id": "throw",
+   "name": "Throw (→+HP)",
+   "free": null,
+   "lies": null,
+   "roll": true,
+   "basis": "rule",
+   "note": "A throw sets ukemi_flag, so Magneto can roll as he lands (to measure: his free frame and where each lands)."
+  },
+  {
+   "id": "air",
+   "name": "Launcher and air combo",
+   "free": null,
+   "lies": null,
+   "roll": false,
+   "basis": "inferred",
+   "note": "His s.HP and cr.HP are stretching arms the disc data has no body box for; the air combo's slam is to measure."
+  }
+ ],
+ "attacks": [
+  {
+   "id": "sweep",
+   "name": "Meaty sweep (low)",
+   "short": "Sweep",
+   "bad": false
+  },
+  {
+   "id": "slp",
+   "name": "Walk, meaty s.LP (mid)",
+   "short": "s.LP",
+   "bad": false
+  },
+  {
+   "id": "shk",
+   "name": "Meaty s.HK (launcher)",
+   "short": "s.HK",
+   "bad": false
+  },
+  {
+   "id": "flk",
+   "name": "Fly j.LK (fast overhead)",
+   "short": "Fly LK",
+   "bad": false
+  },
+  {
+   "id": "fhk",
+   "name": "Fly j.HK (fast heavy overhead)",
+   "short": "Fly HK",
+   "bad": false
+  },
+  {
+   "id": "unfly",
+   "name": "Fly in, unfly, low",
+   "short": "Unfly low",
+   "bad": false
+  },
+  {
+   "id": "bait",
+   "name": "Wait and block",
+   "short": "Bait",
+   "bad": false
+  },
+  {
+   "id": "psy",
+   "name": "Psylocke α assist",
+   "short": "Assist",
+   "bad": false
+  },
+  {
+   "id": "late",
+   "name": "Mistimed meaty: s.LP on frame 5",
+   "short": "Late f5",
+   "bad": true
+  }
+ ],
+ "defences": [
+  {
+   "id": "sg",
+   "name": "Hold ← (stand guard)",
+   "short": "← guard",
+   "tr": false
+  },
+  {
+   "id": "cg",
+   "name": "Hold ↙ (crouch guard)",
+   "short": "↙ guard",
+   "tr": false
+  },
+  {
+   "id": "xg",
+   "name": "Hold → (toward Sentinel)",
+   "short": "→ guard",
+   "tr": false
+  },
+  {
+   "id": "ub",
+   "name": "Hold ↖ (guard or jump back)",
+   "short": "↖ OS",
+   "tr": false
+  },
+  {
+   "id": "nj",
+   "name": "Jump straight up",
+   "short": "↑ jump",
+   "tr": false
+  },
+  {
+   "id": "fj",
+   "name": "Jump forward",
+   "short": "↗ jump",
+   "tr": false
+  },
+  {
+   "id": "fly",
+   "name": "Flight (↓↙← + LK+HK)",
+   "short": "Flight",
+   "tr": true
+  },
+  {
+   "id": "tech",
+   "name": "Hold →, mash HP (tech)",
+   "short": "→+HP",
+   "tr": false
+  },
+  {
+   "id": "pb",
+   "name": "Hold ↙, press LP+HP (push block)",
+   "short": "↙ PP",
+   "tr": false
+  },
+  {
+   "id": "hyp",
+   "name": "Magnetic Shockwave (↓↘→ + LP+HP)",
+   "short": "Hyper",
+   "tr": true
+  },
+  {
+   "id": "mash",
+   "name": "Mash cr.LK",
+   "short": "Mash",
+   "tr": false
+  }
+ ],
+ "lacks": [
+  {
+   "id": "throw",
+   "name": "Throws",
+   "why": "his sweep leaves Magneto 174 dots away (measured) and his throw reaches 49: his walk covers about 2 units a frame, his dash lasts 36 frames and pushes Magneto back, so no throw is ready on frame 4"
+  },
+  {
+   "id": "xup",
+   "name": "Fly or jump cross-up",
+   "why": "from his sweep Sentinel is free on frame -20; to cross over a 144-dot-tall Magneto he would fly up and over at about 2.2 dots a frame each way (800 on a diagonal, pl_fly.c), some 60 frames, so no cross-up is ready by frame 1 (theory, to be measured)"
+  },
+  {
+   "id": "ovh",
+   "name": "Ground overhead",
+   "why": "none of Sentinel's ground normals is guarded overhead (the disc's hit records): his overheads are the fly attacks"
+  }
+ ],
+ "dLacks": [
+  {
+   "id": "roll",
+   "name": "Recovery roll",
+   "why": "after Sentinel's sweep Magneto gets up straight from the hit, with no lying down, and a roll starts there, before Sentinel has recovered: no setup can be ready for it (measured on every sweep that sets the roll, wakeup_all)"
+  }
+ ],
+ "timing": {
+  "free": -20,
+  "gap": 174,
+  "kd_gap_units": 290,
+  "at": {
+   "sweep": 3,
+   "slp": 1,
+   "shk": 1,
+   "flk": 1,
+   "fhk": 1,
+   "psy": 8,
+   "late": 13,
+   "unfly": 20
+  }
+ },
+ "cells": [
+  {
+   "a": "sweep",
+   "d": "sg",
+   "tr": false,
+   "side": "M",
+   "short": "hit",
+   "title": "The low hits a standing guard",
+   "ev": {
+    "k": "hitD",
+    "at": 3,
+    "how": "lo",
+    "by": "att"
+   },
+   "basis": "measured",
+   "why": [
+    "A low is only blocked crouching with down held (guard_ck).",
+    "The sweep knocks him down again: Sentinel is free 20 frames before he is, as at the start."
+   ]
+  },
+  {
+   "a": "slp",
+   "d": "sg",
+   "tr": false,
+   "side": "N",
+   "short": "block",
+   "title": "Blocked; Sentinel 4 ahead, too slow to land",
+   "ev": {
+    "k": "blk",
+    "at": 1,
+    "crouch": false,
+    "by": "att",
+    "why": "Sentinel is free 4 frames first, 300 units away: inside his cr.HK's reach (368 units) from where he stands, but its 12 frames put it out on 39, and a dash into it on 42, the flight's j.LK on 46. Magneto is free on 30 and blocks each: played out, nothing lands before it (measured).",
+    "follow": {
+     "side": "M",
+     "start": 3,
+     "by": 30,
+     "miss": true,
+     "try": [
+      "walk",
+      "dash",
+      "fly"
+     ],
+     "apart": 300
+    }
+   },
+   "basis": "measured",
+   "why": [
+    "A mid is blocked standing or crouching.",
+    "Sentinel is free on 26, Magneto on 30 (measured).",
+    "Sentinel is free 4 frames first, 300 units away: inside his cr.HK's reach (368 units) from where he stands, but its 12 frames put it out on 39, and a dash into it on 42, the flight's j.LK on 46. Magneto is free on 30 and blocks each: played out, nothing lands before it (measured)."
+   ]
+  },
+  {
+   "a": "shk",
+   "d": "sg",
+   "tr": false,
+   "side": "N",
+   "short": "block",
+   "title": "Blocked; Magneto 14 ahead, too far away",
+   "ev": {
+    "k": "blk",
+    "at": 1,
+    "crouch": false,
+    "by": "att",
+    "why": "Magneto is free 14 frames first, 415 units away: past his longest reach (s.HP, 328 units). His quickest way in, a dash into s.LP, meets Sentinel's guard on 49 and the air dash's j.HK on 57; a walk into s.HP would be out on 55, the flight's j.HK on 84. Sentinel is free on 46: played out, no approach lands before it (measured).",
+    "follow": {
+     "side": "R",
+     "start": 3,
+     "by": 46,
+     "miss": true,
+     "try": [
+      "walk",
+      "dash",
+      "fly",
+      "airdash"
+     ],
+     "apart": 415
+    }
+   },
+   "basis": "measured",
+   "why": [
+    "A mid is blocked standing or crouching.",
+    "The block pushes Magneto back; he is free on 32 and Sentinel, in the s.HK's 56 frames, on 46 (measured).",
+    "Magneto is free 14 frames first, 415 units away: past his longest reach (s.HP, 328 units). His quickest way in, a dash into s.LP, meets Sentinel's guard on 49 and the air dash's j.HK on 57; a walk into s.HP would be out on 55, the flight's j.HK on 84. Sentinel is free on 46: played out, no approach lands before it (measured)."
+   ]
+  },
+  {
+   "a": "flk",
+   "d": "sg",
+   "tr": false,
+   "side": "N",
+   "short": "block",
+   "title": "Blocked standing; even",
+   "ev": {
+    "k": "blk",
+    "at": 1,
+    "crouch": false,
+    "by": "att"
+   },
+   "basis": "measured",
+   "why": [
+    "An overhead is only blocked standing (guard_ck).",
+    "Both are free on 30 (measured)."
+   ]
+  },
+  {
+   "a": "fhk",
+   "d": "sg",
+   "tr": false,
+   "side": "N",
+   "short": "block",
+   "title": "Blocked standing; Magneto 9 ahead, too far away",
+   "ev": {
+    "k": "blk",
+    "at": 1,
+    "crouch": false,
+    "by": "att",
+    "why": "Magneto is free 9 frames first, 415 units away: past his longest reach (s.HP, 328 units). His quickest way in, a dash into s.LP, would be out on 49, the air dash's j.HK on 55, a walk into s.HP on 68, the flight's j.HK on 84; played, the dash and the air dash miss him. Sentinel is free on 41: played out, no approach lands before it (measured).",
+    "follow": {
+     "side": "R",
+     "start": 3,
+     "by": 41,
+     "miss": true,
+     "try": [
+      "walk",
+      "dash",
+      "fly",
+      "airdash"
+     ],
+     "apart": 415
+    }
+   },
+   "basis": "measured",
+   "why": [
+    "An overhead is only blocked standing (guard_ck).",
+    "Magneto is free on 32; Sentinel, still in the air, lands on 41 (measured).",
+    "Magneto is free 9 frames first, 415 units away: past his longest reach (s.HP, 328 units). His quickest way in, a dash into s.LP, would be out on 49, the air dash's j.HK on 55, a walk into s.HP on 68, the flight's j.HK on 84; played, the dash and the air dash miss him. Sentinel is free on 41: played out, no approach lands before it (measured)."
+   ]
+  },
+  {
+   "a": "unfly",
+   "d": "sg",
+   "tr": false,
+   "side": "N",
+   "short": "—",
+   "title": "Magneto walks out of reach",
+   "ev": {
+    "k": "none"
+   },
+   "basis": "measured",
+   "why": [
+    "With nothing of Sentinel's out, holding back is a walk back (the proximity guard needs an attack out): Magneto walks out of reach before it comes (measured)."
+   ]
+  },
+  {
+   "a": "bait",
+   "d": "sg",
+   "tr": false,
+   "side": "N",
+   "short": "—",
+   "title": "Nothing happens",
+   "ev": {
+    "k": "none"
+   },
+   "basis": "measured",
+   "why": [
+    "His sweep leaves Magneto 174 dots away (290 units, measured): out of every throw and of Magneto's cr.LK (109 dots into Sentinel's standing box), but inside Magneto's s.HP (197) and, a step in, his s.LP (159).",
+    "Nothing Magneto does here reaches Sentinel, and Sentinel waits."
+   ]
+  },
+  {
+   "a": "psy",
+   "d": "sg",
+   "tr": false,
+   "side": "N",
+   "short": "block",
+   "title": "Blocks the blade; the follow-up is blocked too",
+   "ev": {
+    "k": "blk",
+    "at": 8,
+    "crouch": false,
+    "by": "psy",
+    "why": "Sentinel is free 22 frames first, 376 units away: a dash into cr.HK is out on 24 and the flight's j.LK on 28, before Magneto is free on 31, but he is still in the blade's block stun and blocks them (the low crouching, the j.LK standing). Played out, no approach lands (measured).",
+    "follow": {
+     "side": "M",
+     "start": 10,
+     "by": 31,
+     "miss": true,
+     "try": [
+      "walk",
+      "dash",
+      "fly"
+     ],
+     "apart": 376
+    }
+   },
+   "basis": "measured",
+   "why": [
+    "The blade is a mid: blocked standing (↖ blocks it in the air), and pushed back.",
+    "Sentinel, walking back, is free on 9; Magneto on 31 (measured).",
+    "Sentinel is free 22 frames first, 376 units away: a dash into cr.HK is out on 24 and the flight's j.LK on 28, before Magneto is free on 31, but he is still in the blade's block stun and blocks them (the low crouching, the j.LK standing). Played out, no approach lands (measured)."
+   ]
+  },
+  {
+   "a": "late",
+   "d": "sg",
+   "tr": false,
+   "side": "N",
+   "short": "—",
+   "title": "Magneto walks out of reach",
+   "ev": {
+    "k": "none"
+   },
+   "basis": "measured",
+   "why": [
+    "With nothing of Sentinel's out, holding back is a walk back (the proximity guard needs an attack out): Magneto walks out of reach before it comes (measured)."
+   ]
+  },
+  {
+   "a": "sweep",
+   "d": "cg",
+   "tr": false,
+   "side": "N",
+   "short": "block",
+   "title": "Blocked low; Magneto 19 ahead, too far away",
+   "ev": {
+    "k": "blk",
+    "at": 3,
+    "crouch": true,
+    "by": "att",
+    "why": "Magneto is free 19 frames first, 503 units away: past his longest reach (s.HP, 328 units). His quickest way in, a dash into s.LP, meets Sentinel's guard on 82 and the air dash's j.HK on 91; a walk into s.HP would be out on 106, the flight's j.HK on 124. Sentinel is free on 80: played out, no approach lands before it (measured).",
+    "follow": {
+     "side": "R",
+     "start": 5,
+     "by": 80,
+     "miss": true,
+     "try": [
+      "walk",
+      "dash",
+      "fly",
+      "airdash"
+     ],
+     "apart": 503
+    }
+   },
+   "basis": "measured",
+   "why": [
+    "A low is only blocked crouching with down held (guard_ck).",
+    "The sweep's three blocked hits push Magneto far back. He is free on 61, Sentinel, in the sweep's long recovery, on 80.",
+    "Magneto is free 19 frames first, 503 units away: past his longest reach (s.HP, 328 units). His quickest way in, a dash into s.LP, meets Sentinel's guard on 82 and the air dash's j.HK on 91; a walk into s.HP would be out on 106, the flight's j.HK on 124. Sentinel is free on 80: played out, no approach lands before it (measured)."
+   ]
+  },
+  {
+   "a": "slp",
+   "d": "cg",
+   "tr": false,
+   "side": "N",
+   "short": "block",
+   "title": "Blocked; Sentinel 4 ahead, nothing gets through",
+   "ev": {
+    "k": "blk",
+    "at": 1,
+    "crouch": true,
+    "by": "att",
+    "why": "Sentinel is free 4 frames first (26, Magneto 30): his s.LP (9 frames) and lows are blocked by the crouch guard, and only the flight gives an overhead."
+   },
+   "basis": "measured",
+   "why": [
+    "A mid is blocked standing or crouching.",
+    "Sentinel is free 4 frames first, but the crouch guard blocks his mids and lows and his overheads need the flight."
+   ]
+  },
+  {
+   "a": "shk",
+   "d": "cg",
+   "tr": false,
+   "side": "N",
+   "short": "—",
+   "title": "The s.HK passes over him",
+   "ev": {
+    "k": "none"
+   },
+   "basis": "measured",
+   "why": [
+    "From 174 dots the s.HK reaches a standing Magneto (178 dots into his standing box) but not a crouching one (133): it passes over him (measured)."
+   ]
+  },
+  {
+   "a": "flk",
+   "d": "cg",
+   "tr": false,
+   "side": "M",
+   "short": "hit",
+   "title": "The overhead hits a crouch",
+   "ev": {
+    "k": "hitD",
+    "at": 1,
+    "how": "air",
+    "by": "att",
+    "why": "Magneto is free on 23, before Sentinel lands on 30, but 174 dots away: the hit is the gain, and Sentinel lands before anything of Magneto's could reach him."
+   },
+   "basis": "measured",
+   "why": [
+    "An overhead is only blocked standing (guard_ck)."
+   ]
+  },
+  {
+   "a": "fhk",
+   "d": "cg",
+   "tr": false,
+   "side": "M",
+   "short": "hit",
+   "title": "The overhead hits a crouch",
+   "ev": {
+    "k": "hitD",
+    "at": 1,
+    "how": "air",
+    "by": "att",
+    "why": "Magneto is free on 38, before Sentinel lands on 41, but 174 dots away: the hit is the gain, and Sentinel lands before anything of Magneto's could reach him."
+   },
+   "basis": "measured",
+   "why": [
+    "An overhead is only blocked standing (guard_ck)."
+   ]
+  },
+  {
+   "a": "unfly",
+   "d": "cg",
+   "tr": false,
+   "side": "N",
+   "short": "block",
+   "title": "Blocked low; Magneto 4 ahead",
+   "ev": {
+    "k": "blk",
+    "at": 20,
+    "crouch": true,
+    "by": "att",
+    "why": "Magneto is free 4 frames first (49, Sentinel 53); one hit is all that fits, and the armour takes it."
+   },
+   "basis": "measured",
+   "why": [
+    "A low is only blocked crouching with down held (guard_ck).",
+    "Magneto is free on 49, Sentinel on 53 (measured): 4 frames, and Sentinel's armour takes the one hit that could land."
+   ]
+  },
+  {
+   "a": "bait",
+   "d": "cg",
+   "tr": false,
+   "side": "N",
+   "short": "—",
+   "title": "Nothing happens",
+   "ev": {
+    "k": "none"
+   },
+   "basis": "measured",
+   "why": [
+    "His sweep leaves Magneto 174 dots away (290 units, measured): out of every throw and of Magneto's cr.LK (109 dots into Sentinel's standing box), but inside Magneto's s.HP (197) and, a step in, his s.LP (159).",
+    "Nothing Magneto does here reaches Sentinel, and Sentinel waits."
+   ]
+  },
+  {
+   "a": "psy",
+   "d": "cg",
+   "tr": false,
+   "side": "N",
+   "short": "—",
+   "title": "The blade passes over him",
+   "ev": {
+    "k": "none"
+   },
+   "basis": "measured",
+   "why": [
+    "Psylocke dashes in from behind Sentinel and swings about 100 dots in front of Magneto: her blade passes over him crouching (measured), and hits him standing, jumping or flying."
+   ]
+  },
+  {
+   "a": "late",
+   "d": "cg",
+   "tr": false,
+   "side": "N",
+   "short": "block",
+   "title": "Blocked; even",
+   "ev": {
+    "k": "blk",
+    "at": 13,
+    "crouch": true,
+    "by": "att",
+    "why": "Sentinel is 3 first: his next attack is blocked by the same crouch guard."
+   },
+   "basis": "measured",
+   "why": [
+    "A mid is blocked standing or crouching.",
+    "Sentinel is free on 39, Magneto on 42 (measured)."
+   ]
+  },
+  {
+   "a": "sweep",
+   "d": "xg",
+   "tr": false,
+   "side": "M",
+   "short": "hit",
+   "title": "No guard: the sweep hits",
+   "ev": {
+    "k": "hitD",
+    "at": 3,
+    "how": "lo",
+    "by": "att"
+   },
+   "basis": "measured",
+   "why": [
+    "Magneto only guards once one of Sentinel's side's attacks is out (proximity guard, pl_guard_req_ck): holding back with nothing out is a walk.",
+    "The sweep knocks him down again: Sentinel is free 20 frames before he is, as at the start."
+   ]
+  },
+  {
+   "a": "slp",
+   "d": "xg",
+   "tr": false,
+   "side": "M",
+   "short": "hit",
+   "title": "The s.LP hits",
+   "ev": {
+    "k": "hitD",
+    "at": 1,
+    "how": "hi",
+    "by": "att",
+    "why": "Magneto is free on 23, Sentinel on 26: Magneto is 3 first, too few to reach him with more than one hit, which the armour takes."
+   },
+   "basis": "measured",
+   "why": [
+    "→ is toward Sentinel: no guard."
+   ]
+  },
+  {
+   "a": "shk",
+   "d": "xg",
+   "tr": false,
+   "side": "M",
+   "short": "hit",
+   "title": "The s.HK launches him",
+   "ev": {
+    "k": "hitD",
+    "at": 1,
+    "how": "hi",
+    "by": "att"
+   },
+   "basis": "measured",
+   "why": []
+  },
+  {
+   "a": "flk",
+   "d": "xg",
+   "tr": false,
+   "side": "M",
+   "short": "hit",
+   "title": "The j.LK hits",
+   "ev": {
+    "k": "hitD",
+    "at": 1,
+    "how": "air",
+    "by": "att",
+    "why": "Magneto is free on 23, before Sentinel lands on 30, but 174 dots away: the hit is the gain, and Sentinel lands before anything of Magneto's could reach him."
+   },
+   "basis": "measured",
+   "why": []
+  },
+  {
+   "a": "fhk",
+   "d": "xg",
+   "tr": false,
+   "side": "M",
+   "short": "hit",
+   "title": "The j.HK hits",
+   "ev": {
+    "k": "hitD",
+    "at": 1,
+    "how": "air",
+    "by": "att",
+    "why": "Magneto is free on 38, before Sentinel lands on 41, but 174 dots away: the hit is the gain, and Sentinel lands before anything of Magneto's could reach him."
+   },
+   "basis": "measured",
+   "why": []
+  },
+  {
+   "a": "unfly",
+   "d": "xg",
+   "tr": false,
+   "side": "M",
+   "short": "hit",
+   "title": "The low hits",
+   "ev": {
+    "k": "hitD",
+    "at": 20,
+    "how": "lo",
+    "by": "att",
+    "why": "Magneto is free first (42, Sentinel 53): the hit is the gain; he is 11 ahead after it but on the floor from the low, and Sentinel's armour takes his first hit."
+   },
+   "basis": "measured",
+   "why": [
+    "→ is no guard."
+   ]
+  },
+  {
+   "a": "bait",
+   "d": "xg",
+   "tr": false,
+   "side": "N",
+   "short": "—",
+   "title": "Nothing happens",
+   "ev": {
+    "k": "none"
+   },
+   "basis": "measured",
+   "why": [
+    "His sweep leaves Magneto 174 dots away (290 units, measured): out of every throw and of Magneto's cr.LK (109 dots into Sentinel's standing box), but inside Magneto's s.HP (197) and, a step in, his s.LP (159).",
+    "Nothing Magneto does here reaches Sentinel, and Sentinel waits."
+   ]
+  },
+  {
+   "a": "psy",
+   "d": "xg",
+   "tr": false,
+   "side": "M",
+   "short": "hit",
+   "title": "The blade hits",
+   "ev": {
+    "k": "hitD",
+    "at": 8,
+    "how": "hi",
+    "by": "psy"
+   },
+   "basis": "measured",
+   "why": [
+    "Psylocke dashes in from behind Sentinel and swings about 100 dots in front of Magneto: her blade passes over him crouching (measured), and hits him standing, jumping or flying."
+   ]
+  },
+  {
+   "a": "late",
+   "d": "xg",
+   "tr": false,
+   "side": "M",
+   "short": "hit",
+   "title": "The late s.LP still hits",
+   "ev": {
+    "k": "hitD",
+    "at": 13,
+    "how": "hi",
+    "by": "att",
+    "why": "Magneto is free a few frames first after it (35-38, Sentinel 39), too few against the armour."
+   },
+   "basis": "measured",
+   "why": [
+    "→ is no guard."
+   ]
+  },
+  {
+   "a": "sweep",
+   "d": "ub",
+   "tr": false,
+   "side": "M",
+   "short": "hit",
+   "title": "The low hits a standing guard",
+   "ev": {
+    "k": "hitD",
+    "at": 3,
+    "how": "lo",
+    "by": "att"
+   },
+   "basis": "measured",
+   "why": [
+    "A low is only blocked crouching with down held (guard_ck).",
+    "The sweep knocks him down again: Sentinel is free 20 frames before he is, as at the start."
+   ]
+  },
+  {
+   "a": "slp",
+   "d": "ub",
+   "tr": false,
+   "side": "N",
+   "short": "block",
+   "title": "Blocked; Sentinel 4 ahead, too slow to land",
+   "ev": {
+    "k": "blk",
+    "at": 1,
+    "crouch": false,
+    "by": "att",
+    "why": "Sentinel is free 4 frames first, 300 units away: inside his cr.HK's reach (368 units) from where he stands, but its 12 frames put it out on 39, and a dash into it on 42, the flight's j.LK on 46. Magneto is free on 30 and blocks each: played out, nothing lands before it (measured).",
+    "follow": {
+     "side": "M",
+     "start": 3,
+     "by": 30,
+     "miss": true,
+     "try": [
+      "walk",
+      "dash",
+      "fly"
+     ],
+     "apart": 300
+    }
+   },
+   "basis": "measured",
+   "why": [
+    "A mid is blocked standing or crouching.",
+    "Sentinel is free on 26, Magneto on 30 (measured).",
+    "Sentinel is free 4 frames first, 300 units away: inside his cr.HK's reach (368 units) from where he stands, but its 12 frames put it out on 39, and a dash into it on 42, the flight's j.LK on 46. Magneto is free on 30 and blocks each: played out, nothing lands before it (measured)."
+   ]
+  },
+  {
+   "a": "shk",
+   "d": "ub",
+   "tr": false,
+   "side": "N",
+   "short": "block",
+   "title": "Blocked; Magneto 14 ahead, too far away",
+   "ev": {
+    "k": "blk",
+    "at": 1,
+    "crouch": false,
+    "by": "att",
+    "why": "Magneto is free 14 frames first, 415 units away: past his longest reach (s.HP, 328 units). His quickest way in, a dash into s.LP, meets Sentinel's guard on 49 and the air dash's j.HK on 57; a walk into s.HP would be out on 55, the flight's j.HK on 84. Sentinel is free on 46: played out, no approach lands before it (measured).",
+    "follow": {
+     "side": "R",
+     "start": 3,
+     "by": 46,
+     "miss": true,
+     "try": [
+      "walk",
+      "dash",
+      "fly",
+      "airdash"
+     ],
+     "apart": 415
+    }
+   },
+   "basis": "measured",
+   "why": [
+    "A mid is blocked standing or crouching.",
+    "The block pushes Magneto back; he is free on 32 and Sentinel, in the s.HK's 56 frames, on 46 (measured).",
+    "Magneto is free 14 frames first, 415 units away: past his longest reach (s.HP, 328 units). His quickest way in, a dash into s.LP, meets Sentinel's guard on 49 and the air dash's j.HK on 57; a walk into s.HP would be out on 55, the flight's j.HK on 84. Sentinel is free on 46: played out, no approach lands before it (measured)."
+   ]
+  },
+  {
+   "a": "flk",
+   "d": "ub",
+   "tr": false,
+   "side": "N",
+   "short": "block",
+   "title": "Blocked standing; even",
+   "ev": {
+    "k": "blk",
+    "at": 1,
+    "crouch": false,
+    "by": "att"
+   },
+   "basis": "measured",
+   "why": [
+    "An overhead is only blocked standing (guard_ck).",
+    "Both are free on 30 (measured)."
+   ]
+  },
+  {
+   "a": "fhk",
+   "d": "ub",
+   "tr": false,
+   "side": "N",
+   "short": "block",
+   "title": "Blocked standing; Magneto 9 ahead, too far away",
+   "ev": {
+    "k": "blk",
+    "at": 1,
+    "crouch": false,
+    "by": "att",
+    "why": "Magneto is free 9 frames first, 415 units away: past his longest reach (s.HP, 328 units). His quickest way in, a dash into s.LP, would be out on 49, the air dash's j.HK on 55, a walk into s.HP on 68, the flight's j.HK on 84; played, the dash and the air dash miss him. Sentinel is free on 41: played out, no approach lands before it (measured).",
+    "follow": {
+     "side": "R",
+     "start": 3,
+     "by": 41,
+     "miss": true,
+     "try": [
+      "walk",
+      "dash",
+      "fly",
+      "airdash"
+     ],
+     "apart": 415
+    }
+   },
+   "basis": "measured",
+   "why": [
+    "An overhead is only blocked standing (guard_ck).",
+    "Magneto is free on 32; Sentinel, still in the air, lands on 41 (measured).",
+    "Magneto is free 9 frames first, 415 units away: past his longest reach (s.HP, 328 units). His quickest way in, a dash into s.LP, would be out on 49, the air dash's j.HK on 55, a walk into s.HP on 68, the flight's j.HK on 84; played, the dash and the air dash miss him. Sentinel is free on 41: played out, no approach lands before it (measured)."
+   ]
+  },
+  {
+   "a": "unfly",
+   "d": "ub",
+   "tr": false,
+   "side": "N",
+   "short": "escapes",
+   "title": "Magneto is in the air before the low",
+   "ev": {
+    "k": "esc"
+   },
+   "basis": "measured",
+   "why": [
+    "Nothing is out until Sentinel lands on 11; Magneto is already up."
+   ]
+  },
+  {
+   "a": "bait",
+   "d": "ub",
+   "tr": false,
+   "side": "N",
+   "short": "—",
+   "title": "Magneto jumps; nothing happens",
+   "ev": {
+    "k": "none"
+   },
+   "basis": "measured",
+   "why": [
+    "His sweep leaves Magneto 174 dots away (290 units, measured): out of every throw and of Magneto's cr.LK (109 dots into Sentinel's standing box), but inside Magneto's s.HP (197) and, a step in, his s.LP (159).",
+    "Nothing Magneto does here reaches Sentinel, and Sentinel waits."
+   ]
+  },
+  {
+   "a": "psy",
+   "d": "ub",
+   "tr": false,
+   "side": "N",
+   "short": "block",
+   "title": "Blocks the blade in the air; nothing reaches him",
+   "ev": {
+    "k": "blk",
+    "at": 8,
+    "crouch": false,
+    "by": "psy",
+    "why": "Sentinel is free 29 frames first, but Magneto blocks the blade in the air and is pushed 380 units away, still rising: a dash into cr.LP, out on 27, passes under him, and the flight's j.LK meets his air guard. He is free on 38: played out, no approach lands before it (measured).",
+    "follow": {
+     "side": "M",
+     "start": 10,
+     "by": 38,
+     "miss": true,
+     "try": [
+      "walk",
+      "dash",
+      "fly"
+     ],
+     "apart": 380
+    }
+   },
+   "basis": "measured",
+   "why": [
+    "The blade is a mid: blocked standing (↖ blocks it in the air), and pushed back.",
+    "Sentinel, walking back, is free on 9; Magneto on 38 (measured).",
+    "Sentinel is free 29 frames first, but Magneto blocks the blade in the air and is pushed 380 units away, still rising: a dash into cr.LP, out on 27, passes under him, and the flight's j.LK meets his air guard. He is free on 38: played out, no approach lands before it (measured)."
+   ]
+  },
+  {
+   "a": "late",
+   "d": "ub",
+   "tr": false,
+   "side": "N",
+   "short": "escapes",
+   "title": "Magneto jumps before it",
+   "ev": {
+    "k": "esc"
+   },
+   "basis": "measured",
+   "why": [
+    "Nothing is out on frame 1, so he jumps; by frame 13 he is well up."
+   ]
+  },
+  {
+   "a": "sweep",
+   "d": "nj",
+   "tr": false,
+   "side": "M",
+   "short": "hit",
+   "title": "The pre-jump is swept",
+   "ev": {
+    "k": "hitD",
+    "at": 3,
+    "how": "lo",
+    "by": "att"
+   },
+   "basis": "measured",
+   "why": [
+    "A jump spends its first 4 frames on the ground (the pre-jump), throwable and in reach of anything that reaches the jump's box.",
+    "The sweep's box (12–52 dots up) meets the jump's (43 up) on its 4 ground frames.",
+    "The sweep knocks him down again: Sentinel is free 20 frames before he is, as at the start."
+   ]
+  },
+  {
+   "a": "slp",
+   "d": "nj",
+   "tr": false,
+   "side": "M",
+   "short": "hit",
+   "title": "The pre-jump is hit",
+   "ev": {
+    "k": "hitD",
+    "at": 1,
+    "how": "hi",
+    "by": "att",
+    "why": "Magneto is free on 23, Sentinel on 26: Magneto is 3 first, too few to reach him with more than one hit, which the armour takes."
+   },
+   "basis": "measured",
+   "why": [
+    "A jump spends its first 4 frames on the ground (the pre-jump), throwable and in reach of anything that reaches the jump's box."
+   ]
+  },
+  {
+   "a": "shk",
+   "d": "nj",
+   "tr": false,
+   "side": "M",
+   "short": "hit",
+   "title": "The pre-jump is launched",
+   "ev": {
+    "k": "hitD",
+    "at": 1,
+    "how": "hi",
+    "by": "att"
+   },
+   "basis": "measured",
+   "why": [
+    "A jump spends its first 4 frames on the ground (the pre-jump), throwable and in reach of anything that reaches the jump's box."
+   ]
+  },
+  {
+   "a": "flk",
+   "d": "nj",
+   "tr": false,
+   "side": "M",
+   "short": "hit",
+   "title": "The pre-jump is hit",
+   "ev": {
+    "k": "hitD",
+    "at": 1,
+    "how": "air",
+    "by": "att",
+    "why": "Magneto is free on 23, before Sentinel lands on 30, but 174 dots away: the hit is the gain, and Sentinel lands before anything of Magneto's could reach him."
+   },
+   "basis": "measured",
+   "why": [
+    "The j.LK's box reaches 181 dots out at the jump box's height: it hits the pre-jump on frame 1."
+   ]
+  },
+  {
+   "a": "fhk",
+   "d": "nj",
+   "tr": false,
+   "side": "N",
+   "short": "escapes",
+   "title": "The jump rises clear of the j.HK",
+   "ev": {
+    "k": "esc"
+   },
+   "basis": "measured",
+   "why": [
+    "The j.HK's far box (157 dots out) sits -40–8 dots about Sentinel's feet, below the jump's hurt box (43 up); its high box only reaches 105: the jump rises clear of it (measured)."
+   ]
+  },
+  {
+   "a": "unfly",
+   "d": "nj",
+   "tr": false,
+   "side": "N",
+   "short": "escapes",
+   "title": "Magneto is in the air before the low",
+   "ev": {
+    "k": "esc"
+   },
+   "basis": "measured",
+   "why": [
+    "Nothing is out until Sentinel lands on 11; Magneto is already up."
+   ]
+  },
+  {
+   "a": "bait",
+   "d": "nj",
+   "tr": false,
+   "side": "N",
+   "short": "—",
+   "title": "Magneto jumps; nothing happens",
+   "ev": {
+    "k": "none"
+   },
+   "basis": "measured",
+   "why": [
+    "His sweep leaves Magneto 174 dots away (290 units, measured): out of every throw and of Magneto's cr.LK (109 dots into Sentinel's standing box), but inside Magneto's s.HP (197) and, a step in, his s.LP (159).",
+    "Nothing Magneto does here reaches Sentinel, and Sentinel waits."
+   ]
+  },
+  {
+   "a": "psy",
+   "d": "nj",
+   "tr": false,
+   "side": "M",
+   "short": "hit",
+   "title": "The blade hits him in the air",
+   "ev": {
+    "k": "hitD",
+    "at": 8,
+    "how": "air",
+    "by": "psy"
+   },
+   "basis": "measured",
+   "why": [
+    "Psylocke dashes in from behind Sentinel and swings about 100 dots in front of Magneto: her blade passes over him crouching (measured), and hits him standing, jumping or flying."
+   ]
+  },
+  {
+   "a": "late",
+   "d": "nj",
+   "tr": false,
+   "side": "N",
+   "short": "escapes",
+   "title": "Magneto jumps before it",
+   "ev": {
+    "k": "esc"
+   },
+   "basis": "measured",
+   "why": [
+    "Nothing is out on frame 1, so he jumps; by frame 13 he is well up."
+   ]
+  },
+  {
+   "a": "sweep",
+   "d": "fj",
+   "tr": false,
+   "side": "M",
+   "short": "hit",
+   "title": "The pre-jump is swept",
+   "ev": {
+    "k": "hitD",
+    "at": 3,
+    "how": "lo",
+    "by": "att"
+   },
+   "basis": "measured",
+   "why": [
+    "A jump spends its first 4 frames on the ground (the pre-jump), throwable and in reach of anything that reaches the jump's box.",
+    "The sweep's box (12–52 dots up) meets the jump's (43 up) on its 4 ground frames.",
+    "The sweep knocks him down again: Sentinel is free 20 frames before he is, as at the start."
+   ]
+  },
+  {
+   "a": "slp",
+   "d": "fj",
+   "tr": false,
+   "side": "M",
+   "short": "hit",
+   "title": "The pre-jump is hit",
+   "ev": {
+    "k": "hitD",
+    "at": 1,
+    "how": "hi",
+    "by": "att",
+    "why": "Magneto is free on 23, Sentinel on 26: Magneto is 3 first, too few to reach him with more than one hit, which the armour takes."
+   },
+   "basis": "measured",
+   "why": [
+    "A jump spends its first 4 frames on the ground (the pre-jump), throwable and in reach of anything that reaches the jump's box."
+   ]
+  },
+  {
+   "a": "shk",
+   "d": "fj",
+   "tr": false,
+   "side": "M",
+   "short": "hit",
+   "title": "The pre-jump is launched",
+   "ev": {
+    "k": "hitD",
+    "at": 1,
+    "how": "hi",
+    "by": "att"
+   },
+   "basis": "measured",
+   "why": [
+    "A jump spends its first 4 frames on the ground (the pre-jump), throwable and in reach of anything that reaches the jump's box."
+   ]
+  },
+  {
+   "a": "flk",
+   "d": "fj",
+   "tr": false,
+   "side": "M",
+   "short": "hit",
+   "title": "The pre-jump is hit",
+   "ev": {
+    "k": "hitD",
+    "at": 1,
+    "how": "air",
+    "by": "att",
+    "why": "Magneto is free on 23, before Sentinel lands on 30, but 174 dots away: the hit is the gain, and Sentinel lands before anything of Magneto's could reach him."
+   },
+   "basis": "measured",
+   "why": [
+    "The j.LK's box reaches 181 dots out at the jump box's height: it hits the pre-jump on frame 1."
+   ]
+  },
+  {
+   "a": "fhk",
+   "d": "fj",
+   "tr": false,
+   "side": "N",
+   "short": "escapes",
+   "title": "The jump rises clear of the j.HK",
+   "ev": {
+    "k": "esc"
+   },
+   "basis": "measured",
+   "why": [
+    "The j.HK's far box (157 dots out) sits -40–8 dots about Sentinel's feet, below the jump's hurt box (43 up); its high box only reaches 105: the jump rises clear of it (measured)."
+   ]
+  },
+  {
+   "a": "unfly",
+   "d": "fj",
+   "tr": false,
+   "side": "N",
+   "short": "escapes",
+   "title": "Magneto is in the air before the low",
+   "ev": {
+    "k": "esc"
+   },
+   "basis": "measured",
+   "why": [
+    "Nothing is out until Sentinel lands on 11; Magneto is already up."
+   ]
+  },
+  {
+   "a": "bait",
+   "d": "fj",
+   "tr": false,
+   "side": "N",
+   "short": "—",
+   "title": "Magneto jumps; nothing happens",
+   "ev": {
+    "k": "none"
+   },
+   "basis": "measured",
+   "why": [
+    "His sweep leaves Magneto 174 dots away (290 units, measured): out of every throw and of Magneto's cr.LK (109 dots into Sentinel's standing box), but inside Magneto's s.HP (197) and, a step in, his s.LP (159).",
+    "Nothing Magneto does here reaches Sentinel, and Sentinel waits."
+   ]
+  },
+  {
+   "a": "psy",
+   "d": "fj",
+   "tr": false,
+   "side": "M",
+   "short": "hit",
+   "title": "The blade hits him in the air",
+   "ev": {
+    "k": "hitD",
+    "at": 8,
+    "how": "air",
+    "by": "psy"
+   },
+   "basis": "measured",
+   "why": [
+    "Psylocke dashes in from behind Sentinel and swings about 100 dots in front of Magneto: her blade passes over him crouching (measured), and hits him standing, jumping or flying."
+   ]
+  },
+  {
+   "a": "late",
+   "d": "fj",
+   "tr": false,
+   "side": "N",
+   "short": "escapes",
+   "title": "Magneto jumps before it",
+   "ev": {
+    "k": "esc"
+   },
+   "basis": "measured",
+   "why": [
+    "Nothing is out on frame 1, so he jumps; by frame 13 he is well up."
+   ]
+  },
+  {
+   "a": "sweep",
+   "d": "fly",
+   "tr": false,
+   "side": "M",
+   "short": "hit",
+   "title": "The low hits a standing guard",
+   "ev": {
+    "k": "hitD",
+    "at": 3,
+    "how": "lo",
+    "by": "att"
+   },
+   "basis": "measured",
+   "why": [
+    "Specials pressed during the get-up are refused (sp_ok_ck); without True Reversals the earliest is frame 2, pressed exactly then.",
+    "The motion ends on ←, so he stands holding back: the stand guard.",
+    "A low is only blocked crouching with down held (guard_ck).",
+    "The sweep knocks him down again: Sentinel is free 20 frames before he is, as at the start."
+   ]
+  },
+  {
+   "a": "slp",
+   "d": "fly",
+   "tr": false,
+   "side": "N",
+   "short": "block",
+   "title": "Blocked; Sentinel 4 ahead, too slow to land",
+   "ev": {
+    "k": "blk",
+    "at": 1,
+    "crouch": false,
+    "by": "att",
+    "why": "Sentinel is free 4 frames first, 300 units away: inside his cr.HK's reach (368 units) from where he stands, but its 12 frames put it out on 39, and a dash into it on 42, the flight's j.LK on 46. Magneto is free on 30 and blocks each: played out, nothing lands before it (measured).",
+    "follow": {
+     "side": "M",
+     "start": 3,
+     "by": 30,
+     "miss": true,
+     "try": [
+      "walk",
+      "dash",
+      "fly"
+     ],
+     "apart": 300
+    }
+   },
+   "basis": "measured",
+   "why": [
+    "Specials pressed during the get-up are refused (sp_ok_ck); without True Reversals the earliest is frame 2, pressed exactly then.",
+    "The motion ends on ←, so he stands holding back: the stand guard.",
+    "A mid is blocked standing or crouching.",
+    "Sentinel is free on 26, Magneto on 30 (measured).",
+    "Sentinel is free 4 frames first, 300 units away: inside his cr.HK's reach (368 units) from where he stands, but its 12 frames put it out on 39, and a dash into it on 42, the flight's j.LK on 46. Magneto is free on 30 and blocks each: played out, nothing lands before it (measured)."
+   ]
+  },
+  {
+   "a": "shk",
+   "d": "fly",
+   "tr": false,
+   "side": "N",
+   "short": "block",
+   "title": "Blocked; Magneto 14 ahead, too far away",
+   "ev": {
+    "k": "blk",
+    "at": 1,
+    "crouch": false,
+    "by": "att",
+    "why": "Magneto is free 14 frames first, 415 units away: past his longest reach (s.HP, 328 units). His quickest way in, a dash into s.LP, meets Sentinel's guard on 49 and the air dash's j.HK on 57; a walk into s.HP would be out on 55, the flight's j.HK on 84. Sentinel is free on 46: played out, no approach lands before it (measured).",
+    "follow": {
+     "side": "R",
+     "start": 3,
+     "by": 46,
+     "miss": true,
+     "try": [
+      "walk",
+      "dash",
+      "fly",
+      "airdash"
+     ],
+     "apart": 415
+    }
+   },
+   "basis": "measured",
+   "why": [
+    "Specials pressed during the get-up are refused (sp_ok_ck); without True Reversals the earliest is frame 2, pressed exactly then.",
+    "The motion ends on ←, so he stands holding back: the stand guard.",
+    "A mid is blocked standing or crouching.",
+    "The block pushes Magneto back; he is free on 32 and Sentinel, in the s.HK's 56 frames, on 46 (measured).",
+    "Magneto is free 14 frames first, 415 units away: past his longest reach (s.HP, 328 units). His quickest way in, a dash into s.LP, meets Sentinel's guard on 49 and the air dash's j.HK on 57; a walk into s.HP would be out on 55, the flight's j.HK on 84. Sentinel is free on 46: played out, no approach lands before it (measured)."
+   ]
+  },
+  {
+   "a": "flk",
+   "d": "fly",
+   "tr": false,
+   "side": "N",
+   "short": "block",
+   "title": "Blocked standing; even",
+   "ev": {
+    "k": "blk",
+    "at": 1,
+    "crouch": false,
+    "by": "att"
+   },
+   "basis": "measured",
+   "why": [
+    "Specials pressed during the get-up are refused (sp_ok_ck); without True Reversals the earliest is frame 2, pressed exactly then.",
+    "The motion ends on ←, so he stands holding back: the stand guard.",
+    "An overhead is only blocked standing (guard_ck).",
+    "Both are free on 30 (measured)."
+   ]
+  },
+  {
+   "a": "fhk",
+   "d": "fly",
+   "tr": false,
+   "side": "N",
+   "short": "block",
+   "title": "Blocked standing; Magneto 9 ahead, too far away",
+   "ev": {
+    "k": "blk",
+    "at": 1,
+    "crouch": false,
+    "by": "att",
+    "why": "Magneto is free 9 frames first, 415 units away: past his longest reach (s.HP, 328 units). His quickest way in, a dash into s.LP, would be out on 49, the air dash's j.HK on 55, a walk into s.HP on 68, the flight's j.HK on 84; played, the dash and the air dash miss him. Sentinel is free on 41: played out, no approach lands before it (measured).",
+    "follow": {
+     "side": "R",
+     "start": 3,
+     "by": 41,
+     "miss": true,
+     "try": [
+      "walk",
+      "dash",
+      "fly",
+      "airdash"
+     ],
+     "apart": 415
+    }
+   },
+   "basis": "measured",
+   "why": [
+    "Specials pressed during the get-up are refused (sp_ok_ck); without True Reversals the earliest is frame 2, pressed exactly then.",
+    "The motion ends on ←, so he stands holding back: the stand guard.",
+    "An overhead is only blocked standing (guard_ck).",
+    "Magneto is free on 32; Sentinel, still in the air, lands on 41 (measured).",
+    "Magneto is free 9 frames first, 415 units away: past his longest reach (s.HP, 328 units). His quickest way in, a dash into s.LP, would be out on 49, the air dash's j.HK on 55, a walk into s.HP on 68, the flight's j.HK on 84; played, the dash and the air dash miss him. Sentinel is free on 41: played out, no approach lands before it (measured)."
+   ]
+  },
+  {
+   "a": "unfly",
+   "d": "fly",
+   "tr": false,
+   "side": "N",
+   "short": "—",
+   "title": "Magneto walks out of reach",
+   "ev": {
+    "k": "none"
+   },
+   "basis": "measured",
+   "why": [
+    "Specials pressed during the get-up are refused (sp_ok_ck); without True Reversals the earliest is frame 2, pressed exactly then.",
+    "The motion ends on ←, so he stands holding back: the stand guard.",
+    "With nothing of Sentinel's out, holding back is a walk back (the proximity guard needs an attack out): Magneto walks out of reach before it comes (measured)."
+   ]
+  },
+  {
+   "a": "bait",
+   "d": "fly",
+   "tr": false,
+   "side": "N",
+   "short": "—",
+   "title": "Nothing happens",
+   "ev": {
+    "k": "none"
+   },
+   "basis": "measured",
+   "why": [
+    "Specials pressed during the get-up are refused (sp_ok_ck); without True Reversals the earliest is frame 2, pressed exactly then.",
+    "The motion ends on ←, so he stands holding back: the stand guard.",
+    "His sweep leaves Magneto 174 dots away (290 units, measured): out of every throw and of Magneto's cr.LK (109 dots into Sentinel's standing box), but inside Magneto's s.HP (197) and, a step in, his s.LP (159).",
+    "Nothing Magneto does here reaches Sentinel, and Sentinel waits."
+   ]
+  },
+  {
+   "a": "psy",
+   "d": "fly",
+   "tr": false,
+   "side": "N",
+   "short": "block",
+   "title": "Blocks the blade; the follow-up is blocked too",
+   "ev": {
+    "k": "blk",
+    "at": 8,
+    "crouch": false,
+    "by": "psy",
+    "why": "Sentinel is free 22 frames first, 376 units away: a dash into cr.HK is out on 24 and the flight's j.LK on 28, before Magneto is free on 31, but he is still in the blade's block stun and blocks them (the low crouching, the j.LK standing). Played out, no approach lands (measured).",
+    "follow": {
+     "side": "M",
+     "start": 10,
+     "by": 31,
+     "miss": true,
+     "try": [
+      "walk",
+      "dash",
+      "fly"
+     ],
+     "apart": 376
+    }
+   },
+   "basis": "measured",
+   "why": [
+    "Specials pressed during the get-up are refused (sp_ok_ck); without True Reversals the earliest is frame 2, pressed exactly then.",
+    "The motion ends on ←, so he stands holding back: the stand guard.",
+    "The blade is a mid: blocked standing (↖ blocks it in the air), and pushed back.",
+    "Sentinel, walking back, is free on 9; Magneto on 31 (measured).",
+    "Sentinel is free 22 frames first, 376 units away: a dash into cr.HK is out on 24 and the flight's j.LK on 28, before Magneto is free on 31, but he is still in the blade's block stun and blocks them (the low crouching, the j.LK standing). Played out, no approach lands (measured)."
+   ]
+  },
+  {
+   "a": "late",
+   "d": "fly",
+   "tr": false,
+   "side": "N",
+   "short": "—",
+   "title": "Magneto walks out of reach",
+   "ev": {
+    "k": "none"
+   },
+   "basis": "measured",
+   "why": [
+    "Specials pressed during the get-up are refused (sp_ok_ck); without True Reversals the earliest is frame 2, pressed exactly then.",
+    "The motion ends on ←, so he stands holding back: the stand guard.",
+    "With nothing of Sentinel's out, holding back is a walk back (the proximity guard needs an attack out): Magneto walks out of reach before it comes (measured)."
+   ]
+  },
+  {
+   "a": "sweep",
+   "d": "tech",
+   "tr": false,
+   "side": "M",
+   "short": "hit",
+   "title": "No guard: the sweep hits",
+   "ev": {
+    "k": "hitD",
+    "at": 3,
+    "how": "lo",
+    "by": "att"
+   },
+   "basis": "measured",
+   "why": [
+    "His stepping s.HP comes on 11; the sweep hits on 3.",
+    "The sweep knocks him down again: Sentinel is free 20 frames before he is, as at the start."
+   ]
+  },
+  {
+   "a": "slp",
+   "d": "tech",
+   "tr": false,
+   "side": "M",
+   "short": "hit",
+   "title": "The s.LP hits",
+   "ev": {
+    "k": "hitD",
+    "at": 1,
+    "how": "hi",
+    "by": "att",
+    "why": "Magneto is free on 23, Sentinel on 26: his stepping s.HP comes out on 25 and reaches Sentinel on 33, and the armour absorbs it (9 damage, no hitstun): one hit, which doesn't stop him (measured)."
+   },
+   "basis": "measured",
+   "why": [
+    "→ is no guard."
+   ]
+  },
+  {
+   "a": "shk",
+   "d": "tech",
+   "tr": false,
+   "side": "M",
+   "short": "hit",
+   "title": "The s.HK launches him",
+   "ev": {
+    "k": "hitD",
+    "at": 1,
+    "how": "hi",
+    "by": "att"
+   },
+   "basis": "measured",
+   "why": [
+    "→ is no guard."
+   ]
+  },
+  {
+   "a": "flk",
+   "d": "tech",
+   "tr": false,
+   "side": "M",
+   "short": "hit",
+   "title": "The j.LK hits",
+   "ev": {
+    "k": "hitD",
+    "at": 1,
+    "how": "air",
+    "by": "att",
+    "why": "Magneto is free on 23, before Sentinel lands on 30, but 174 dots away: the hit is the gain, and Sentinel lands before anything of Magneto's could reach him."
+   },
+   "basis": "measured",
+   "why": []
+  },
+  {
+   "a": "fhk",
+   "d": "tech",
+   "tr": false,
+   "side": "M",
+   "short": "hit",
+   "title": "The j.HK hits",
+   "ev": {
+    "k": "hitD",
+    "at": 1,
+    "how": "air",
+    "by": "att",
+    "why": "Magneto is free on 38, before Sentinel lands on 41, but 174 dots away: the hit is the gain, and Sentinel lands before anything of Magneto's could reach him."
+   },
+   "basis": "measured",
+   "why": []
+  },
+  {
+   "a": "unfly",
+   "d": "tech",
+   "tr": false,
+   "side": "N",
+   "short": "armour",
+   "title": "The s.HP meets the armour; nothing else lands",
+   "ev": {
+    "k": "none",
+    "why": "Magneto's s.HP hits Sentinel on 13, just landed: the armour absorbs it (9 damage, no hitstun) and the cr.LK pressed in the freeze never comes. Magneto is then free 8 frames first (51, Sentinel 59), but the armour has taken a heavy (50): his next hit would break it, and nothing of his is out by then (measured)."
+   },
+   "basis": "measured",
+   "why": [
+    "His stepping s.HP hits Sentinel on 13, just landed: the armour takes it (9 damage, no hitstun), and the cr.LK, pressed in the freeze, never comes.",
+    "Sentinel's armour is always on (s_pl34.c pl34_main): a hit on him on the ground, not in hitstun, adds its jug (lights 20, heavies 50) and is taken while the count stays under 60. A taken hit does its damage with no hitstun; he freezes 6 frames longer than the hitter and carries on (pl_dmg.c armor_ck, armor_hit_wait)."
+   ]
+  },
+  {
+   "a": "bait",
+   "d": "tech",
+   "tr": false,
+   "side": "N",
+   "short": "block",
+   "title": "Sentinel blocks the stepping s.HP; 9 ahead, too far away",
+   "ev": {
+    "k": "blkA",
+    "at": 13,
+    "by": "s.HP",
+    "why": "Sentinel is free 9 frames first, 395 units away: past his longest reach (cr.HK, 368 units). His quickest way in, a dash into cr.HK, meets Magneto's guard on 68; the flight's j.LK reaches nothing. Magneto is free on 51: played out, no approach lands before it (measured).",
+    "follow": {
+     "side": "M",
+     "start": 15,
+     "by": 51,
+     "miss": true,
+     "try": [
+      "walk",
+      "dash",
+      "fly"
+     ],
+     "apart": 395
+    }
+   },
+   "basis": "measured",
+   "why": [
+    "At 174 dots Sentinel is out of Magneto's throw reach (83), so →+HP is his stepping s.HP (reaches 140 in front), active 6 frames after the press.",
+    "Sentinel crouch-blocks it on 13 and is free on 42; Magneto on 51 (measured).",
+    "Sentinel is free 9 frames first, 395 units away: past his longest reach (cr.HK, 368 units). His quickest way in, a dash into cr.HK, meets Magneto's guard on 68; the flight's j.LK reaches nothing. Magneto is free on 51: played out, no approach lands before it (measured)."
+   ]
+  },
+  {
+   "a": "psy",
+   "d": "tech",
+   "tr": false,
+   "side": "M",
+   "short": "hit",
+   "title": "The blade hits",
+   "ev": {
+    "k": "hitD",
+    "at": 8,
+    "how": "hi",
+    "by": "psy"
+   },
+   "basis": "measured",
+   "why": [
+    "Psylocke dashes in from behind Sentinel and swings about 100 dots in front of Magneto: her blade passes over him crouching (measured), and hits him standing, jumping or flying."
+   ]
+  },
+  {
+   "a": "late",
+   "d": "tech",
+   "tr": false,
+   "side": "M",
+   "short": "armour",
+   "title": "The armour takes his hit; the s.LP lands",
+   "ev": {
+    "k": "arm",
+    "at": 13,
+    "by": "s.HP",
+    "then": 13,
+    "why": "Magneto's s.HP hits Sentinel on 13: the armour absorbs it (9 damage, no hitstun) and the s.LP goes on and hits him the same frame. Sentinel is free 9 frames after Magneto (45, 36): the armour hit froze him longer (armor_hit_wait), and Magneto is on the floor from the s.LP (measured)."
+   },
+   "basis": "measured",
+   "why": [
+    "At 174 dots Sentinel is out of Magneto's throw reach (83), so →+HP is his stepping s.HP (reaches 140 in front), active 6 frames after the press.",
+    "His hit lands on Sentinel on 13, the s.LP's frame: the armour takes it and the s.LP goes on. Sentinel's armour is always on (s_pl34.c pl34_main): a hit on him on the ground, not in hitstun, adds its jug (lights 20, heavies 50) and is taken while the count stays under 60. A taken hit does its damage with no hitstun; he freezes 6 frames longer than the hitter and carries on (pl_dmg.c armor_ck, armor_hit_wait)."
+   ]
+  },
+  {
+   "a": "sweep",
+   "d": "pb",
+   "tr": false,
+   "side": "M",
+   "short": "hit",
+   "title": "He presses into the low",
+   "ev": {
+    "k": "hitD",
+    "at": 3,
+    "how": "lo",
+    "by": "att"
+   },
+   "basis": "measured",
+   "why": [
+    "With nothing to push block, ↙+LP+HP is his cr.HP: from frame 3 he is attacking, not guarding.",
+    "A low is only blocked crouching with down held (guard_ck).",
+    "The sweep knocks him down again: Sentinel is free 20 frames before he is, as at the start."
+   ]
+  },
+  {
+   "a": "slp",
+   "d": "pb",
+   "tr": false,
+   "side": "N",
+   "short": "push",
+   "title": "Pushed away; Sentinel 14 ahead, too far away",
+   "ev": {
+    "k": "blk",
+    "at": 1,
+    "crouch": true,
+    "by": "att",
+    "pb": true,
+    "why": "Sentinel is free 14 frames first, 520 units away: past his longest reach (cr.HK, 368 units). His quickest way in, a dash into cr.HK, is out on 55, the flight's j.LK on 58, a walk on 96. Magneto is free on 40: played out, no approach lands before it (measured).",
+    "follow": {
+     "side": "M",
+     "start": 30,
+     "by": 40,
+     "miss": true,
+     "try": [
+      "walk",
+      "dash",
+      "fly"
+     ],
+     "apart": 520
+    }
+   },
+   "basis": "measured",
+   "why": [
+    "In guard, LP+HP within 20 frames of a blocked hit is a push block: Sentinel is pushed about 212 dots away, out of anything Magneto could punish with.",
+    "The push block costs Magneto frames: Sentinel is free on 26, Magneto on 40 (measured), but it pushes Sentinel away."
+   ]
+  },
+  {
+   "a": "shk",
+   "d": "pb",
+   "tr": false,
+   "side": "N",
+   "short": "—",
+   "title": "The s.HK passes over him",
+   "ev": {
+    "k": "none"
+   },
+   "basis": "measured",
+   "why": [
+    "With nothing to push block, ↙+LP+HP is his cr.HP: from frame 3 he is attacking, not guarding.",
+    "From 174 dots the s.HK reaches a standing Magneto (178 dots into his standing box) but not a crouching one (133): it passes over him (measured)."
+   ]
+  },
+  {
+   "a": "flk",
+   "d": "pb",
+   "tr": false,
+   "side": "M",
+   "short": "hit",
+   "title": "The overhead hits a crouch",
+   "ev": {
+    "k": "hitD",
+    "at": 1,
+    "how": "air",
+    "by": "att",
+    "why": "Magneto is free on 23, before Sentinel lands on 30, but 174 dots away: the hit is the gain, and Sentinel lands before anything of Magneto's could reach him."
+   },
+   "basis": "measured",
+   "why": [
+    "With nothing to push block, ↙+LP+HP is his cr.HP: from frame 3 he is attacking, not guarding."
+   ]
+  },
+  {
+   "a": "fhk",
+   "d": "pb",
+   "tr": false,
+   "side": "M",
+   "short": "hit",
+   "title": "The overhead hits a crouch",
+   "ev": {
+    "k": "hitD",
+    "at": 1,
+    "how": "air",
+    "by": "att",
+    "why": "Magneto is free on 38, before Sentinel lands on 41, but 174 dots away: the hit is the gain, and Sentinel lands before anything of Magneto's could reach him."
+   },
+   "basis": "measured",
+   "why": [
+    "With nothing to push block, ↙+LP+HP is his cr.HP: from frame 3 he is attacking, not guarding."
+   ]
+  },
+  {
+   "a": "unfly",
+   "d": "pb",
+   "tr": false,
+   "side": "M",
+   "short": "hit",
+   "title": "The low hits",
+   "ev": {
+    "k": "hitD",
+    "at": 20,
+    "how": "lo",
+    "by": "att",
+    "why": "Magneto is free first (42, Sentinel 53): the hit is the gain; he is 11 ahead after it but on the floor from the low, and Sentinel's armour takes his first hit."
+   },
+   "basis": "measured",
+   "why": [
+    "With nothing to push block, ↙+LP+HP is his cr.HP: from frame 3 he is attacking, not guarding."
+   ]
+  },
+  {
+   "a": "bait",
+   "d": "pb",
+   "tr": false,
+   "side": "N",
+   "short": "—",
+   "title": "Nothing happens",
+   "ev": {
+    "k": "none"
+   },
+   "basis": "measured",
+   "why": [
+    "His sweep leaves Magneto 174 dots away (290 units, measured): out of every throw and of Magneto's cr.LK (109 dots into Sentinel's standing box), but inside Magneto's s.HP (197) and, a step in, his s.LP (159).",
+    "Nothing Magneto does here reaches Sentinel, and Sentinel waits."
+   ]
+  },
+  {
+   "a": "psy",
+   "d": "pb",
+   "tr": false,
+   "side": "M",
+   "short": "hit",
+   "title": "The blade hits",
+   "ev": {
+    "k": "hitD",
+    "at": 9,
+    "how": "hi",
+    "by": "psy"
+   },
+   "basis": "measured",
+   "why": [
+    "With nothing to push block, ↙+LP+HP is his cr.HP: from frame 3 he is attacking, not guarding.",
+    "His cr.HP stands him up into the blade.",
+    "Psylocke dashes in from behind Sentinel and swings about 100 dots in front of Magneto: her blade passes over him crouching (measured), and hits him standing, jumping or flying."
+   ]
+  },
+  {
+   "a": "late",
+   "d": "pb",
+   "tr": false,
+   "side": "M",
+   "short": "armour",
+   "title": "The armour takes his hit; the s.LP lands",
+   "ev": {
+    "k": "arm",
+    "at": 13,
+    "by": "cr.HP",
+    "then": 13,
+    "why": "Magneto's cr.HP hits Sentinel on 13: the armour absorbs it (9 damage, no hitstun) and the s.LP goes on and hits him the same frame. Sentinel is free 9 frames after Magneto (45, 36): the armour hit froze him longer (armor_hit_wait), and Magneto is on the floor from the s.LP (measured)."
+   },
+   "basis": "measured",
+   "why": [
+    "With nothing to push block, ↙+LP+HP is his cr.HP: from frame 3 he is attacking, not guarding.",
+    "His hit lands on Sentinel on 13, the s.LP's frame: the armour takes it and the s.LP goes on. Sentinel's armour is always on (s_pl34.c pl34_main): a hit on him on the ground, not in hitstun, adds its jug (lights 20, heavies 50) and is taken while the count stays under 60. A taken hit does its damage with no hitstun; he freezes 6 frames longer than the hitter and carries on (pl_dmg.c armor_ck, armor_hit_wait)."
+   ]
+  },
+  {
+   "a": "sweep",
+   "d": "hyp",
+   "tr": false,
+   "side": "M",
+   "short": "hit",
+   "title": "No guard: the sweep hits",
+   "ev": {
+    "k": "hitD",
+    "at": 3,
+    "how": "lo",
+    "by": "att"
+   },
+   "basis": "measured",
+   "why": [
+    "Specials pressed during the get-up are refused (sp_ok_ck); without True Reversals the earliest is frame 2, pressed exactly then.",
+    "The motion ends on →, so he walks toward Sentinel: no guard.",
+    "Magneto only guards once one of Sentinel's side's attacks is out (proximity guard, pl_guard_req_ck): holding back with nothing out is a walk.",
+    "The sweep knocks him down again: Sentinel is free 20 frames before he is, as at the start."
+   ]
+  },
+  {
+   "a": "slp",
+   "d": "hyp",
+   "tr": false,
+   "side": "M",
+   "short": "hit",
+   "title": "The s.LP hits",
+   "ev": {
+    "k": "hitD",
+    "at": 1,
+    "how": "hi",
+    "by": "att",
+    "why": "Magneto is free on 23, Sentinel on 26: Magneto is 3 first, too few to reach him with more than one hit, which the armour takes."
+   },
+   "basis": "measured",
+   "why": [
+    "Specials pressed during the get-up are refused (sp_ok_ck); without True Reversals the earliest is frame 2, pressed exactly then.",
+    "The motion ends on →, so he walks toward Sentinel: no guard."
+   ]
+  },
+  {
+   "a": "shk",
+   "d": "hyp",
+   "tr": false,
+   "side": "M",
+   "short": "hit",
+   "title": "The s.HK launches him",
+   "ev": {
+    "k": "hitD",
+    "at": 1,
+    "how": "hi",
+    "by": "att"
+   },
+   "basis": "measured",
+   "why": [
+    "Specials pressed during the get-up are refused (sp_ok_ck); without True Reversals the earliest is frame 2, pressed exactly then.",
+    "The motion ends on →, so he walks toward Sentinel: no guard."
+   ]
+  },
+  {
+   "a": "flk",
+   "d": "hyp",
+   "tr": false,
+   "side": "M",
+   "short": "hit",
+   "title": "The j.LK hits",
+   "ev": {
+    "k": "hitD",
+    "at": 1,
+    "how": "air",
+    "by": "att",
+    "why": "Magneto is free on 23, before Sentinel lands on 30, but 174 dots away: the hit is the gain, and Sentinel lands before anything of Magneto's could reach him."
+   },
+   "basis": "measured",
+   "why": [
+    "Specials pressed during the get-up are refused (sp_ok_ck); without True Reversals the earliest is frame 2, pressed exactly then.",
+    "The motion ends on →, so he walks toward Sentinel: no guard."
+   ]
+  },
+  {
+   "a": "fhk",
+   "d": "hyp",
+   "tr": false,
+   "side": "M",
+   "short": "hit",
+   "title": "The j.HK hits",
+   "ev": {
+    "k": "hitD",
+    "at": 1,
+    "how": "air",
+    "by": "att",
+    "why": "Magneto is free on 38, before Sentinel lands on 41, but 174 dots away: the hit is the gain, and Sentinel lands before anything of Magneto's could reach him."
+   },
+   "basis": "measured",
+   "why": [
+    "Specials pressed during the get-up are refused (sp_ok_ck); without True Reversals the earliest is frame 2, pressed exactly then.",
+    "The motion ends on →, so he walks toward Sentinel: no guard."
+   ]
+  },
+  {
+   "a": "unfly",
+   "d": "hyp",
+   "tr": false,
+   "side": "M",
+   "short": "hit",
+   "title": "The low hits",
+   "ev": {
+    "k": "hitD",
+    "at": 20,
+    "how": "lo",
+    "by": "att",
+    "why": "Magneto is free first (42, Sentinel 53): the hit is the gain; he is 11 ahead after it but on the floor from the low, and Sentinel's armour takes his first hit."
+   },
+   "basis": "measured",
+   "why": [
+    "Specials pressed during the get-up are refused (sp_ok_ck); without True Reversals the earliest is frame 2, pressed exactly then.",
+    "The motion ends on →, so he walks toward Sentinel: no guard.",
+    "→ is no guard."
+   ]
+  },
+  {
+   "a": "bait",
+   "d": "hyp",
+   "tr": false,
+   "side": "N",
+   "short": "—",
+   "title": "Nothing happens",
+   "ev": {
+    "k": "none"
+   },
+   "basis": "measured",
+   "why": [
+    "Specials pressed during the get-up are refused (sp_ok_ck); without True Reversals the earliest is frame 2, pressed exactly then.",
+    "The motion ends on →, so he walks toward Sentinel: no guard.",
+    "His sweep leaves Magneto 174 dots away (290 units, measured): out of every throw and of Magneto's cr.LK (109 dots into Sentinel's standing box), but inside Magneto's s.HP (197) and, a step in, his s.LP (159).",
+    "Nothing Magneto does here reaches Sentinel, and Sentinel waits."
+   ]
+  },
+  {
+   "a": "psy",
+   "d": "hyp",
+   "tr": false,
+   "side": "M",
+   "short": "hit",
+   "title": "The blade hits",
+   "ev": {
+    "k": "hitD",
+    "at": 8,
+    "how": "hi",
+    "by": "psy"
+   },
+   "basis": "measured",
+   "why": [
+    "Specials pressed during the get-up are refused (sp_ok_ck); without True Reversals the earliest is frame 2, pressed exactly then.",
+    "The motion ends on →, so he walks toward Sentinel: no guard.",
+    "Psylocke dashes in from behind Sentinel and swings about 100 dots in front of Magneto: her blade passes over him crouching (measured), and hits him standing, jumping or flying."
+   ]
+  },
+  {
+   "a": "late",
+   "d": "hyp",
+   "tr": false,
+   "side": "M",
+   "short": "hit",
+   "title": "The late s.LP still hits",
+   "ev": {
+    "k": "hitD",
+    "at": 13,
+    "how": "hi",
+    "by": "att",
+    "why": "Magneto is free a few frames first after it (35-38, Sentinel 39), too few against the armour."
+   },
+   "basis": "measured",
+   "why": [
+    "Specials pressed during the get-up are refused (sp_ok_ck); without True Reversals the earliest is frame 2, pressed exactly then.",
+    "The motion ends on →, so he walks toward Sentinel: no guard.",
+    "→ is no guard."
+   ]
+  },
+  {
+   "a": "sweep",
+   "d": "mash",
+   "tr": false,
+   "side": "M",
+   "short": "hit",
+   "title": "The mash meets the armour; the sweep hits",
+   "ev": {
+    "k": "hitD",
+    "at": 3,
+    "how": "lo",
+    "by": "att",
+    "why": "Magneto's cr.LK lands on the sweep's leg and Sentinel's armour absorbs it (3 damage, no hitstun); the sweep goes on and knocks Magneto down (18). Sentinel then has the knockdown, as at the start (measured)."
+   },
+   "basis": "measured",
+   "why": [
+    "A normal pressed on frame 1 is lost (Magneto is still finishing the get-up when it is read); the mash's first cr.LK starts on frame 2, active on 3.",
+    "Magneto's cr.LK reaches the sweep's outstretched leg; the armour takes it (3 damage, no hitstun) and the sweep goes on. Sentinel's armour is always on (s_pl34.c pl34_main): a hit on him on the ground, not in hitstun, adds its jug (lights 20, heavies 50) and is taken while the count stays under 60. A taken hit does its damage with no hitstun; he freezes 6 frames longer than the hitter and carries on (pl_dmg.c armor_ck, armor_hit_wait).",
+    "The sweep knocks him down again: Sentinel is free 20 frames before he is, as at the start."
+   ]
+  },
+  {
+   "a": "slp",
+   "d": "mash",
+   "tr": false,
+   "side": "M",
+   "short": "hit",
+   "title": "The s.LP hits",
+   "ev": {
+    "k": "hitD",
+    "at": 1,
+    "how": "cr",
+    "by": "att",
+    "why": "Magneto is free on 23, Sentinel on 26: Magneto is 3 first, too few to reach him with more than one hit, which the armour takes."
+   },
+   "basis": "measured",
+   "why": [
+    "A normal pressed on frame 1 is lost (Magneto is still finishing the get-up when it is read); the mash's first cr.LK starts on frame 2, active on 3.",
+    "His cr.LK can't reach 150 dots: he crouches unguarded."
+   ]
+  },
+  {
+   "a": "shk",
+   "d": "mash",
+   "tr": false,
+   "side": "N",
+   "short": "—",
+   "title": "The s.HK passes over him",
+   "ev": {
+    "k": "none"
+   },
+   "basis": "measured",
+   "why": [
+    "A normal pressed on frame 1 is lost (Magneto is still finishing the get-up when it is read); the mash's first cr.LK starts on frame 2, active on 3.",
+    "From 174 dots the s.HK reaches a standing Magneto (178 dots into his standing box) but not a crouching one (133): it passes over him (measured)."
+   ]
+  },
+  {
+   "a": "flk",
+   "d": "mash",
+   "tr": false,
+   "side": "M",
+   "short": "hit",
+   "title": "The overhead hits a crouch",
+   "ev": {
+    "k": "hitD",
+    "at": 1,
+    "how": "air",
+    "by": "att",
+    "why": "Magneto is free on 23, before Sentinel lands on 30, but 174 dots away: the hit is the gain, and Sentinel lands before anything of Magneto's could reach him."
+   },
+   "basis": "measured",
+   "why": [
+    "A normal pressed on frame 1 is lost (Magneto is still finishing the get-up when it is read); the mash's first cr.LK starts on frame 2, active on 3."
+   ]
+  },
+  {
+   "a": "fhk",
+   "d": "mash",
+   "tr": false,
+   "side": "M",
+   "short": "hit",
+   "title": "The overhead hits a crouch",
+   "ev": {
+    "k": "hitD",
+    "at": 1,
+    "how": "air",
+    "by": "att",
+    "why": "Magneto is free on 38, before Sentinel lands on 41, but 174 dots away: the hit is the gain, and Sentinel lands before anything of Magneto's could reach him."
+   },
+   "basis": "measured",
+   "why": [
+    "A normal pressed on frame 1 is lost (Magneto is still finishing the get-up when it is read); the mash's first cr.LK starts on frame 2, active on 3."
+   ]
+  },
+  {
+   "a": "unfly",
+   "d": "mash",
+   "tr": false,
+   "side": "M",
+   "short": "hit",
+   "title": "The low hits the mash",
+   "ev": {
+    "k": "hitD",
+    "at": 20,
+    "how": "lo",
+    "by": "att",
+    "why": "Magneto's mash cr.LK reaches Sentinel as he lands: the armour absorbs it on 20 (3 damage, no hitstun) and Sentinel's cr.LK hits on the same frame. Magneto is free first after it (42, Sentinel 53) but on the floor from the low; the hit is the gain (measured)."
+   },
+   "basis": "measured",
+   "why": [
+    "A normal pressed on frame 1 is lost (Magneto is still finishing the get-up when it is read); the mash's first cr.LK starts on frame 2, active on 3.",
+    "Once Sentinel lands, the mash's cr.LK reaches him: the armour takes it."
+   ]
+  },
+  {
+   "a": "bait",
+   "d": "mash",
+   "tr": false,
+   "side": "N",
+   "short": "—",
+   "title": "Nothing happens",
+   "ev": {
+    "k": "none"
+   },
+   "basis": "measured",
+   "why": [
+    "His sweep leaves Magneto 174 dots away (290 units, measured): out of every throw and of Magneto's cr.LK (109 dots into Sentinel's standing box), but inside Magneto's s.HP (197) and, a step in, his s.LP (159).",
+    "Nothing Magneto does here reaches Sentinel, and Sentinel waits."
+   ]
+  },
+  {
+   "a": "psy",
+   "d": "mash",
+   "tr": false,
+   "side": "N",
+   "short": "—",
+   "title": "The blade passes over him",
+   "ev": {
+    "k": "none"
+   },
+   "basis": "measured",
+   "why": [
+    "A normal pressed on frame 1 is lost (Magneto is still finishing the get-up when it is read); the mash's first cr.LK starts on frame 2, active on 3.",
+    "Psylocke dashes in from behind Sentinel and swings about 100 dots in front of Magneto: her blade passes over him crouching (measured), and hits him standing, jumping or flying."
+   ]
+  },
+  {
+   "a": "late",
+   "d": "mash",
+   "tr": false,
+   "side": "M",
+   "short": "hit",
+   "title": "The late s.LP still hits",
+   "ev": {
+    "k": "hitD",
+    "at": 16,
+    "how": "cr",
+    "by": "att",
+    "why": "Magneto is free a few frames first after it (35-38, Sentinel 39), too few against the armour."
+   },
+   "basis": "measured",
+   "why": [
+    "A normal pressed on frame 1 is lost (Magneto is still finishing the get-up when it is read); the mash's first cr.LK starts on frame 2, active on 3.",
+    "The mash keeps him crouching, unguarded."
+   ]
+  },
+  {
+   "a": "sweep",
+   "d": "fly",
+   "tr": true,
+   "side": "N",
+   "short": "escapes",
+   "title": "Magneto flies over the sweep",
+   "ev": {
+    "k": "esc"
+   },
+   "basis": "measured",
+   "why": [
+    "True Reversals keeps the press made in the get-up's last 10 frames and starts the move on frame 1.",
+    "Magneto takes off on frame 1.",
+    "He is off the floor before the sweep's far end arrives on frame 3."
+   ]
+  },
+  {
+   "a": "slp",
+   "d": "fly",
+   "tr": true,
+   "side": "M",
+   "short": "hit",
+   "title": "The s.LP hits",
+   "ev": {
+    "k": "hitD",
+    "at": 1,
+    "how": "hi",
+    "by": "att",
+    "why": "Magneto is free on 23, Sentinel on 26: Magneto is 3 first, too few to reach him with more than one hit, which the armour takes."
+   },
+   "basis": "measured",
+   "why": [
+    "True Reversals keeps the press made in the get-up's last 10 frames and starts the move on frame 1.",
+    "Magneto takes off on frame 1."
+   ]
+  },
+  {
+   "a": "shk",
+   "d": "fly",
+   "tr": true,
+   "side": "M",
+   "short": "hit",
+   "title": "The s.HK launches him",
+   "ev": {
+    "k": "hitD",
+    "at": 1,
+    "how": "hi",
+    "by": "att"
+   },
+   "basis": "measured",
+   "why": [
+    "True Reversals keeps the press made in the get-up's last 10 frames and starts the move on frame 1.",
+    "Magneto takes off on frame 1."
+   ]
+  },
+  {
+   "a": "flk",
+   "d": "fly",
+   "tr": true,
+   "side": "M",
+   "short": "hit",
+   "title": "The j.LK hits",
+   "ev": {
+    "k": "hitD",
+    "at": 1,
+    "how": "air",
+    "by": "att",
+    "why": "Magneto is free on 23, before Sentinel lands on 30, but 174 dots away: the hit is the gain, and Sentinel lands before anything of Magneto's could reach him."
+   },
+   "basis": "measured",
+   "why": [
+    "True Reversals keeps the press made in the get-up's last 10 frames and starts the move on frame 1.",
+    "Magneto takes off on frame 1."
+   ]
+  },
+  {
+   "a": "fhk",
+   "d": "fly",
+   "tr": true,
+   "side": "N",
+   "short": "escapes",
+   "title": "Magneto flies clear of the j.HK",
+   "ev": {
+    "k": "esc"
+   },
+   "basis": "measured",
+   "why": [
+    "True Reversals keeps the press made in the get-up's last 10 frames and starts the move on frame 1.",
+    "Magneto takes off on frame 1.",
+    "The j.HK's far box (157 dots out) sits -40–8 dots about Sentinel's feet, below the jump's hurt box (43 up); its high box only reaches 105: the jump rises clear of it (measured)."
+   ]
+  },
+  {
+   "a": "unfly",
+   "d": "fly",
+   "tr": true,
+   "side": "N",
+   "short": "escapes",
+   "title": "Magneto is in the air before the low",
+   "ev": {
+    "k": "esc"
+   },
+   "basis": "measured",
+   "why": [
+    "True Reversals keeps the press made in the get-up's last 10 frames and starts the move on frame 1.",
+    "Magneto takes off on frame 1.",
+    "Nothing is out until Sentinel lands on 11; Magneto is already up."
+   ]
+  },
+  {
+   "a": "bait",
+   "d": "fly",
+   "tr": true,
+   "side": "N",
+   "short": "—",
+   "title": "Nothing happens",
+   "ev": {
+    "k": "none"
+   },
+   "basis": "measured",
+   "why": [
+    "True Reversals keeps the press made in the get-up's last 10 frames and starts the move on frame 1.",
+    "Magneto takes off on frame 1.",
+    "His sweep leaves Magneto 174 dots away (290 units, measured): out of every throw and of Magneto's cr.LK (109 dots into Sentinel's standing box), but inside Magneto's s.HP (197) and, a step in, his s.LP (159).",
+    "Nothing Magneto does here reaches Sentinel, and Sentinel waits."
+   ]
+  },
+  {
+   "a": "psy",
+   "d": "fly",
+   "tr": true,
+   "side": "M",
+   "short": "hit",
+   "title": "The blade hits him in the air",
+   "ev": {
+    "k": "hitD",
+    "at": 8,
+    "how": "air",
+    "by": "psy"
+   },
+   "basis": "measured",
+   "why": [
+    "True Reversals keeps the press made in the get-up's last 10 frames and starts the move on frame 1.",
+    "Magneto takes off on frame 1.",
+    "Psylocke dashes in from behind Sentinel and swings about 100 dots in front of Magneto: her blade passes over him crouching (measured), and hits him standing, jumping or flying."
+   ]
+  },
+  {
+   "a": "late",
+   "d": "fly",
+   "tr": true,
+   "side": "N",
+   "short": "escapes",
+   "title": "Magneto jumps before it",
+   "ev": {
+    "k": "esc"
+   },
+   "basis": "measured",
+   "why": [
+    "True Reversals keeps the press made in the get-up's last 10 frames and starts the move on frame 1.",
+    "Magneto takes off on frame 1.",
+    "Nothing is out on frame 1, so he jumps; by frame 13 he is well up."
+   ]
+  },
+  {
+   "a": "sweep",
+   "d": "hyp",
+   "tr": true,
+   "side": "M",
+   "short": "hit",
+   "title": "No guard: the sweep hits",
+   "ev": {
+    "k": "hitD",
+    "at": 3,
+    "how": "lo",
+    "by": "att"
+   },
+   "basis": "measured",
+   "why": [
+    "True Reversals keeps the press made in the get-up's last 10 frames and starts the move on frame 1.",
+    "The Magnetic Shockwave starts on frame 1 (act 0x1D). Magneto has no special or hyper whose first frames are free of hurt boxes (the disc's animations): nothing he starts on frame 1 goes through an attack active on frame 1. Its freeze stops both, and the wave crosses the 174 dots slowly: it reaches Sentinel about frame 90 (measured).",
+    "Magneto only guards once one of Sentinel's side's attacks is out (proximity guard, pl_guard_req_ck): holding back with nothing out is a walk.",
+    "The sweep knocks him down again: Sentinel is free 20 frames before he is, as at the start."
+   ]
+  },
+  {
+   "a": "slp",
+   "d": "hyp",
+   "tr": true,
+   "side": "M",
+   "short": "hit",
+   "title": "The s.LP hits",
+   "ev": {
+    "k": "hitD",
+    "at": 1,
+    "how": "hi",
+    "by": "att",
+    "why": "Magneto is free on 23, Sentinel on 26: Magneto is 3 first, too few to reach him with more than one hit, which the armour takes."
+   },
+   "basis": "measured",
+   "why": [
+    "True Reversals keeps the press made in the get-up's last 10 frames and starts the move on frame 1.",
+    "The Magnetic Shockwave starts on frame 1 (act 0x1D). Magneto has no special or hyper whose first frames are free of hurt boxes (the disc's animations): nothing he starts on frame 1 goes through an attack active on frame 1. Its freeze stops both, and the wave crosses the 174 dots slowly: it reaches Sentinel about frame 90 (measured)."
+   ]
+  },
+  {
+   "a": "shk",
+   "d": "hyp",
+   "tr": true,
+   "side": "M",
+   "short": "hit",
+   "title": "The s.HK launches him",
+   "ev": {
+    "k": "hitD",
+    "at": 1,
+    "how": "hi",
+    "by": "att"
+   },
+   "basis": "measured",
+   "why": [
+    "True Reversals keeps the press made in the get-up's last 10 frames and starts the move on frame 1.",
+    "The Magnetic Shockwave starts on frame 1 (act 0x1D). Magneto has no special or hyper whose first frames are free of hurt boxes (the disc's animations): nothing he starts on frame 1 goes through an attack active on frame 1. Its freeze stops both, and the wave crosses the 174 dots slowly: it reaches Sentinel about frame 90 (measured)."
+   ]
+  },
+  {
+   "a": "flk",
+   "d": "hyp",
+   "tr": true,
+   "side": "M",
+   "short": "hit",
+   "title": "The j.LK hits",
+   "ev": {
+    "k": "hitD",
+    "at": 1,
+    "how": "air",
+    "by": "att",
+    "why": "Magneto is free on 23, before Sentinel lands on 30, but 174 dots away: the hit is the gain, and Sentinel lands before anything of Magneto's could reach him."
+   },
+   "basis": "measured",
+   "why": [
+    "True Reversals keeps the press made in the get-up's last 10 frames and starts the move on frame 1.",
+    "The Magnetic Shockwave starts on frame 1 (act 0x1D). Magneto has no special or hyper whose first frames are free of hurt boxes (the disc's animations): nothing he starts on frame 1 goes through an attack active on frame 1. Its freeze stops both, and the wave crosses the 174 dots slowly: it reaches Sentinel about frame 90 (measured)."
+   ]
+  },
+  {
+   "a": "fhk",
+   "d": "hyp",
+   "tr": true,
+   "side": "M",
+   "short": "hit",
+   "title": "The j.HK hits",
+   "ev": {
+    "k": "hitD",
+    "at": 1,
+    "how": "air",
+    "by": "att",
+    "why": "Magneto is free on 38, before Sentinel lands on 41, but 174 dots away: the hit is the gain, and Sentinel lands before anything of Magneto's could reach him."
+   },
+   "basis": "measured",
+   "why": [
+    "True Reversals keeps the press made in the get-up's last 10 frames and starts the move on frame 1.",
+    "The Magnetic Shockwave starts on frame 1 (act 0x1D). Magneto has no special or hyper whose first frames are free of hurt boxes (the disc's animations): nothing he starts on frame 1 goes through an attack active on frame 1. Its freeze stops both, and the wave crosses the 174 dots slowly: it reaches Sentinel about frame 90 (measured)."
+   ]
+  },
+  {
+   "a": "unfly",
+   "d": "hyp",
+   "tr": true,
+   "side": "R",
+   "short": "trade",
+   "title": "Both hit; the Shockwave does more",
+   "ev": {
+    "k": "trade",
+    "at": 75,
+    "by": "Shockwave",
+    "why": "The Shockwave's 24 against the cr.LK's 6."
+   },
+   "basis": "measured",
+   "why": [
+    "True Reversals keeps the press made in the get-up's last 10 frames and starts the move on frame 1.",
+    "The Magnetic Shockwave starts on frame 1 (act 0x1D). Magneto has no special or hyper whose first frames are free of hurt boxes (the disc's animations): nothing he starts on frame 1 goes through an attack active on frame 1. Its freeze stops both, and the wave crosses the 174 dots slowly: it reaches Sentinel about frame 90 (measured).",
+    "In the freeze Sentinel's cr.LK hits Magneto (6); then the wave hits Sentinel, breaking the armour (24)."
+   ]
+  },
+  {
+   "a": "bait",
+   "d": "hyp",
+   "tr": true,
+   "side": "N",
+   "short": "block",
+   "title": "Sentinel blocks the Shockwave; 16 ahead, too far away",
+   "ev": {
+    "k": "blkA",
+    "at": 93,
+    "by": "Shockwave",
+    "why": "Sentinel is free 16 frames first, 493 units away: past his longest reach (cr.HK, 368 units). His quickest way in, a dash into cr.HK, would be out on 164 and is blocked; the flight's j.LK, out on 167, reaches nothing. Magneto is free on 158: played out, no approach lands before it (measured).",
+    "follow": {
+     "side": "M",
+     "start": 95,
+     "by": 158,
+     "miss": true,
+     "try": [
+      "walk",
+      "dash",
+      "fly"
+     ],
+     "apart": 493
+    }
+   },
+   "basis": "measured",
+   "why": [
+    "True Reversals keeps the press made in the get-up's last 10 frames and starts the move on frame 1.",
+    "The Magnetic Shockwave starts on frame 1 (act 0x1D). Magneto has no special or hyper whose first frames are free of hurt boxes (the disc's animations): nothing he starts on frame 1 goes through an attack active on frame 1. Its freeze stops both, and the wave crosses the 174 dots slowly: it reaches Sentinel about frame 90 (measured).",
+    "Crouch-guarding, Sentinel blocks the wave on 93 (3 damage) and is free on 142, Magneto, in the hyper's recovery, on 158 (measured).",
+    "Sentinel is free 16 frames first, 493 units away: past his longest reach (cr.HK, 368 units). His quickest way in, a dash into cr.HK, would be out on 164 and is blocked; the flight's j.LK, out on 167, reaches nothing. Magneto is free on 158: played out, no approach lands before it (measured)."
+   ]
+  },
+  {
+   "a": "psy",
+   "d": "hyp",
+   "tr": true,
+   "side": "M",
+   "short": "hit",
+   "title": "The blade hits",
+   "ev": {
+    "k": "hitD",
+    "at": 8,
+    "how": "hi",
+    "by": "psy"
+   },
+   "basis": "measured",
+   "why": [
+    "True Reversals keeps the press made in the get-up's last 10 frames and starts the move on frame 1.",
+    "The Magnetic Shockwave starts on frame 1 (act 0x1D). Magneto has no special or hyper whose first frames are free of hurt boxes (the disc's animations): nothing he starts on frame 1 goes through an attack active on frame 1. Its freeze stops both, and the wave crosses the 174 dots slowly: it reaches Sentinel about frame 90 (measured).",
+    "Psylocke dashes in from behind Sentinel and swings about 100 dots in front of Magneto: her blade passes over him crouching (measured), and hits him standing, jumping or flying."
+   ]
+  },
+  {
+   "a": "late",
+   "d": "hyp",
+   "tr": true,
+   "side": "M",
+   "short": "hit",
+   "title": "The late s.LP still hits",
+   "ev": {
+    "k": "hitD",
+    "at": 13,
+    "how": "hi",
+    "by": "att",
+    "why": "Magneto is free a few frames first after it (35-38, Sentinel 39), too few against the armour."
+   },
+   "basis": "measured",
+   "why": [
+    "True Reversals keeps the press made in the get-up's last 10 frames and starts the move on frame 1.",
+    "The Magnetic Shockwave starts on frame 1 (act 0x1D). Magneto has no special or hyper whose first frames are free of hurt boxes (the disc's animations): nothing he starts on frame 1 goes through an attack active on frame 1. Its freeze stops both, and the wave crosses the 174 dots slowly: it reaches Sentinel about frame 90 (measured).",
+    "→ is no guard."
+   ]
+  }
+ ]
+}
