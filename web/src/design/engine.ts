@@ -185,7 +185,9 @@ export function landWait(C: CharData, g: number, i: number, w: LandWait, at: num
   const rise = Array.from({ length: Math.ceil((hold - lift) / 4) }, (_, k) => lift + 4 * k).map(a => part(a, Math.min(hold, a + 4), { e0: a, ...tint(a) }));
   const segs = [part(0, lift, { e0: 0 }), ...rise, part(hold, land, { e0: hold, still: true, ...tint(hold) }),
     { ...base, at: at + land, n: Math.max(1, e - hold), x0: X(land), x1: undefined, y0: 0, y1: 0, arc: 0, e0: hold, ...tint(land) }];
-  return segs.filter(z => z.at < at + n && z.n > 0).map(z => z.at + z.n > at + n ? { ...z, n: at + n - z.at } : z);
+  // (one the cut ends goes as far as its motion has come by then: the fall isn't hurried)
+  return segs.filter(z => z.at < at + n && z.n > 0).map(z => z.at + z.n <= at + n ? z
+    : z.at - at >= land ? { ...z, n: at + n - z.at } : { ...z, ...part(z.at - at, n, {}), e0: z.e0, still: z.still, ...tint(z.at - at) });
 }
 const fmt = (n: number) => (n > 0 ? '+' : '') + n;
 

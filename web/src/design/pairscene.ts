@@ -308,8 +308,17 @@ function build(cell: Cell, A: Profile, D: Profile, P: Pair, psy: MoveInfo | null
   const step = D.stepHP, rev = D.rev?.m ?? null, jab = D.crLP, dStep = stepOf(cast.D.C, step);
   /** the defender's walking pace forwards and back, dots a frame (profile.ts: walk_spd_tbl, or measured) */
   const wf = walkPace(D.id, 'f'), wb = walkPace(D.id, 'b');
+  /** a reversal that flies as its act carries it (profile.ts landWaitOf): its segments, where the
+   *  track has it in place */
+  let flight: Seg[] | null = null;
+  const flown = (t: number) => {
+    const z = flight?.find(q => t >= q.at && t < q.at + q.n);
+    if (!z) return null;
+    const k = z.n > 1 ? (t - z.at) / z.n : 0, y0 = z.y0 ?? 0;
+    return { x: z.x0 + ((z.x1 ?? z.x0) - z.x0) * k, y: y0 + ((z.y1 ?? y0) - y0) * k + (z.arc ? 4 * z.arc * k * (1 - k) : 0) };
+  };
   /** the defender's body at frame t, with a stepping punch's step in its sprites */
-  const body = (t: number) => { const s = R.at(t), x = R.pos(t).x; return step && s && s.an === step.anim[0] && t < s.at + s.n ? x + R.face * dStep * Math.min(1, (t - s.at) / Math.max(1, step.startup)) : x; };
+  const body = (t: number) => { const f = flown(t); if (f) return f.x; const s = R.at(t), x = R.pos(t).x; return step && s && s.an === step.anim[0] && t < s.at + s.n ? x + R.face * dStep * Math.min(1, (t - s.at) / Math.max(1, step.startup)) : x; };
   /** the defender stops where his body is */
   const cutR = (t: number) => { const bx = body(t), p = R.cut(t); return { ...p, x: bx }; };
   switch (d) {
@@ -334,6 +343,7 @@ function build(cell: Cell, A: Profile, D: Profile, P: Pair, psy: MoveInfo | null
         const lw = landWaitOf(D.id, rev.anim[0][0], rev.anim[0][1]);
         const n = lw ? landWaitLength(cast.D.C, rev.anim[0][0], rev.anim[0][1], lw) : rev.total, fx = lw ? Math.round(landWaitFlight(lw).x) : 0;
         R.move(1, rev, x, { tint: 'inv', tintN: rev.inv, n }).put(1 + n, 40, 'stand', x + fx);
+        if (lw) flight = landWait(cast.D.C, rev.anim[0][0], rev.anim[0][1], lw, 1, n, { at: 1, n, g: rev.anim[0][0], i: rev.anim[0][1], hold: true, x0: x, face: R.face });
       } else R.put(1, 70, 'crouch', x); break;
     case 'mash': {
       // the mash presses LP on the even frames: he crouches on 1 and the first jab starts on 2
@@ -359,7 +369,8 @@ function build(cell: Cell, A: Profile, D: Profile, P: Pair, psy: MoveInfo | null
     const tx = rx + (cross ? -1 : 1) * Math.max(30, Math.min(90, maxF(m.hit) - 8)), mf: 1 | -1 = tx > rx ? -1 : 1;
     M.cut(start - 10);
     M.put(start - 10, 10, 'dash', q.x, { x1: tx, face: mf }).move(start, m, tx, { face: mf }).put(start + m.total, 40, 'stand', tx, { face: mf });
-    const p = { ...R.cut(t), x: rx };
+    // (where he is: in the air if his reversal flies)
+    const p = { ...R.cut(t), x: rx, ...(flown(t) ?? {}) };
     R.knock(t, p, mf === -1 ? -1 : 1, mf === -1 ? 1 : -1, { h: 60, d: 50 });
     const sp = sparkAt(m, M, t, D.stand, 60); sparks.push({ at: t, n: 12, x: sp.x, y: sp.y, kind: 'hit' });
     labels.push({ at: t, n: 30, text: `${an} punishes with ${m.name}.` });
