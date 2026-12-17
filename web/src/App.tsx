@@ -2,10 +2,10 @@
    a search box with "Selected only" beside it, and the bar that turns the checked features
    into a build command. */
 import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
-import { DEFAULT, items, type Page } from './data';
+import { DEFAULT, GROUP, inGroup, items, type Item, type Page } from './data';
 import { AppCtx, type Ctx } from './ctx';
 import { RUNNERS, SKEY, blank, clone, command, fromSel, groundAll, groundTip, restore, snap, store, suggested, toggle, type Runner, type Sel } from './model';
-import { Card, type Where } from './components/Card';
+import { Card, GroupCard, type Where } from './components/Card';
 import { BasicsDialog, ComboTipDialog, DetailsDialog, PickerDialog } from './components/Dialogs';
 import { SiteMenu, isLocal, siteHref } from './site';
 
@@ -59,6 +59,11 @@ export function App() {
   const words = q.toLowerCase().split(/\s+/).filter(Boolean);
   const all = items.filter(i => i.page === page);
   const list = all.filter(it => (!only || s.sel.has(it.id)) && words.every(w => it.text.includes(w)));
+  /* the cards shown: every character's own ability goes on the one group card, where the first of them would be */
+  const members = list.filter(inGroup);
+  const cards: (Item | null)[] = list.filter(it => !inGroup(it));
+  if (members.length) cards.splice(list.findIndex(inGroup), 0, null);
+  const ids = members.length ? [...list.map(i => i.id), GROUP.id] : list.map(i => i.id);
 
   /* expand / collapse one card; keep it and its button where the reader is */
   const focusAfter = useRef<[string, Where] | null>(null);
@@ -184,8 +189,8 @@ export function App() {
           <span>{list.length === all.length ? `${all.length} patches` : `Showing ${list.length} of ${all.length}`}</span>
           <button type="button" className="link" onClick={() => act(d => { list.forEach(i => toggle(d, i.id, true)); })}>Check all shown</button>
           <button type="button" className="link" onClick={() => act(d => { list.forEach(i => d.sel.delete(i.id)); fromSel(d); })}>Uncheck all shown</button>
-          <button type="button" className="link" onClick={() => setXOpen(p => new Set([...p, ...list.map(i => i.id)]))}>Expand all</button>
-          <button type="button" className="link" onClick={() => setXOpen(p => { const n = new Set(p); list.forEach(i => n.delete(i.id)); return n; })}>Collapse all</button>
+          <button type="button" className="link" onClick={() => setXOpen(p => new Set([...p, ...ids]))}>Expand all</button>
+          <button type="button" className="link" onClick={() => setXOpen(p => { const n = new Set(p); ids.forEach(i => n.delete(i)); return n; })}>Collapse all</button>
         </div>
       </div>
     </section>
@@ -193,7 +198,9 @@ export function App() {
     <main className="band main" id="main">
       <div className="wrap">
         {list.length > 0
-          ? <div className="cards">{list.map(it => <Card key={it.id} it={it} open={xOpen.has(it.id)} onToggle={toggleCard} />)}</div>
+          ? <div className="cards">{cards.map(it => it
+              ? <Card key={it.id} it={it} open={xOpen.has(it.id)} onToggle={toggleCard} />
+              : <GroupCard key={GROUP.id} members={members} open={xOpen.has(GROUP.id)} onToggle={toggleCard} />)}</div>
           : <p className="empty">
               {only ? (q ? 'No checked patches match.' : 'Nothing on this page is checked.') : 'No patches match.'}{' '}
               <button type="button" className="link" onClick={() => { setQ(''); setOnly(false); }}>{only ? 'Show everything' : 'Clear the search'}</button>

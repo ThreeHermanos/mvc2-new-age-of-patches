@@ -165,6 +165,11 @@ for (const it of items) {
   ].filter(Boolean).join('\n').toLowerCase();
 }
 export const BYID: Record<string, Item> = Object.fromEntries(items.map(i => [i.id, i]));
+
+/** A card that holds several features, each still checked on its own: every Marvelous
+ *  Mayhem feature of the Character type (one character's own ability) goes on it. */
+export const GROUP = { id: 'group:abilities', name: 'Special character abilities', type: 'Character', kind: 'chr' } as const;
+export const inGroup = (it: Item) => it.page === 'mm' && it.kind === 'chr';
 /** the build order of feature ids */
 export const ORDER = items.map(i => i.id);
 /** the Default selection: New Age of Patches only */

@@ -268,3 +268,23 @@ table.mini tr:last-child td{border-bottom:0}
 #count{white-space:normal;line-height:1.3;margin-right:auto}
 .shown{margin-left:0;flex-basis:100%}
 .full.nap{grid-template-columns:1fr}}
+
+/* the group card: every character's own ability, each checked on its own; two columns wide,
+   the whole row when expanded */
+.card.grp{grid-column:span 2}
+.card.grp.wide{grid-column:1/-1}
+@media(max-width:560px){.card.grp{grid-column:auto}}
+.card.grp>label{flex:none;padding-bottom:4px}
+.grp .gn{color:var(--dim);font-size:13px;white-space:nowrap}
+.gms{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(260px,100%),1fr));gap:0 24px;padding:0 16px 4px;flex:1;align-content:start}
+.gm{display:flex;flex-direction:column;gap:6px;padding:12px 0;border-top:1px solid var(--line)}
+.gm>label{display:flex;flex-direction:column;gap:6px;cursor:pointer}
+.gmh{display:flex;gap:10px;align-items:flex-start}
+.gmh input[type=checkbox]{margin-top:1px}
+.gm h4{margin:0;font-size:15px;line-height:1.35;color:var(--gold)}
+.gm .sum{margin:0;color:var(--dim);font-size:14px;line-height:1.5;white-space:pre-line;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.gm .tx{white-space:pre-line;font-size:15px}
+.gm.off>label{opacity:.55}
+.gm .rbar,.gm .clash{padding-left:0;padding-right:0}
+.gm .roster{margin-left:0;margin-right:0}
+.card.grp.off>label{opacity:1}
