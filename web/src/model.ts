@@ -122,6 +122,42 @@ export const csv = (s: Sel, f: string, j: number, c: string): string => s.cv[f][
 /** a value a setting accepts: one of its options, or a whole number in its custom range */
 export const csOk = (cs: CharSetting, v: string) =>
   cs.options.some(o => String(o[1]) === v) || (!!cs.custom && /^\d+$/.test(v) && +v >= cs.custom[0] && +v <= cs.custom[1]);
+/* ---- start commands (tools/start_commands.py): clashes between a character's commands ---- */
+
+const STARTS: [string, number][] = Object.keys(R).flatMap(f =>
+  (R[f].csets ?? []).flatMap((cs, j) => cs.start ? [[f, j] as [string, number]] : []));
+const flightOn = (s: Sel, c: string) => !!R.flight && !!s.rc.flight?.has(c);
+/** the command row f's start menu j gives character c, or null if c isn't picked there */
+const startCmd = (s: Sel, f: string, j: number, c: string): number | null => {
+  const st = R[f].csets![j].start!;
+  if (!s.rc[f].has(c) || !(c in st.dflt)) return null;
+  const v = +csv(s, f, j, c);
+  if (v) return v;
+  return st.dfly && c in st.dfly && flightOn(s, c) ? st.dfly[c] : st.dflt[c];
+};
+const clashing = (st: { overlap: [number, number][] }, a: number, b: number) =>
+  a === b || st.overlap.some(([x, y]) => (x === a && y === b) || (x === b && y === a));
+const cmdName = (cs: CharSetting, n: number) => String(cs.options.find(o => +o[1] === n)?.[0] ?? `command ${n}`);
+const clashText = (cs: CharSetting, n: number, who: string, m: number) =>
+  n === m ? `${who} also uses ${cmdName(cs, n)}` : `${cmdName(cs, n)} clashes with ${who}'s ${cmdName(cs, m)}`;
+/** why character c's command on row f's start menu j clashes: with one of their own moves,
+ *  with Flight's command, or with another feature's start command (empty: no clash) */
+export const startClashes = (s: Sel, f: string, j: number, c: string): string[] => {
+  const cs = R[f].csets![j], st = cs.start!, n = startCmd(s, f, j, c);
+  if (n === null) return [];
+  const out: string[] = [];
+  if (st.own[c]?.includes(n)) out.push(`a move of their own on ${cmdName(cs, n)}`);
+  if (f !== 'flight' && flightOn(s, c) && clashing(st, n, st.flight))
+    out.push(clashText(cs, n, 'Flight', st.flight));
+  for (const [g, k] of STARTS) {
+    if (g === f) continue;
+    const m = startCmd(s, g, k, c);
+    if (m !== null && clashing(st, n, m))
+      out.push(clashText(cs, n, BYID[g]?.name ?? g, m));
+  }
+  return out;
+};
+
 /** still on their own ability with every setting at its default: left out of the build */
 export const isOwn = (s: Sel, f: string, c: string): boolean => {
   const r = R[f];

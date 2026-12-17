@@ -1,9 +1,10 @@
 /* A feature picked by character: its character list, each with a checkbox and any style or
    settings menus, and buttons that set everyone at once. Characters who already have it
    (fixed) or can't take it (off) are listed locked, with the reason as a tooltip. */
+import type { CSSProperties } from 'react';
 import { R, type CharSetting } from '../data';
 import { useApp } from '../ctx';
-import { csOk, csv, rSync, add, fromSel, styOf, kindOf } from '../model';
+import { csOk, csv, rSync, add, fromSel, styOf, kindOf, startClashes } from '../model';
 
 /** "Custom…" asks for a whole number in the setting's range; null: cancelled or not allowed */
 const askCustom = (cs: CharSetting, was: string): string | null => {
@@ -25,6 +26,15 @@ function Options({ cs, c, extra }: { cs: CharSetting; c?: string; extra?: string
     {cs.custom && <option value="?">Custom…</option>}
   </>;
 }
+
+/** a setting's menu width: its widest choice (arrows are wider than a letter), plus the
+ *  menu's arrow and padding, so a one-digit menu stays narrow */
+const ARROWS = /[\u2190-\u2199]/g;
+export const csWidth = (cs: CharSetting): string => {
+  const w = Math.max(cs.custom ? 7 : 0, ...cs.options.map(([t]) =>
+    t.length + (t.match(ARROWS)?.length ?? 0) * 0.5 + (cs.own ? 6 : 0)));
+  return `calc(${w}ch + 26px)`;
+};
 
 export function rosterCount(f: string, picked: Set<string>, names: boolean) {
   const r = R[f], n = `${picked.size} of ${r.chars.length} characters`;
@@ -49,6 +59,13 @@ export function Roster({ f }: { f: string }) {
   /* the locked characters, by reason, written under the list (the tooltips are hover-only) */
   const why = new Map<string, string[]>();
   for (const [, nm, w] of rows) if (w !== undefined) why.set(w, [...(why.get(w) ?? []), nm]);
+  /* start command clashes of the picked characters (tools/start_commands.py), written under the list */
+  const clash = new Map<string, string[]>();
+  for (const [c, , w] of rows) if (w === undefined && picked.has(c)) r.csets?.forEach((cs, j) => {
+    if (!cs.start) return;
+    const l = startClashes(s, f, j, c);
+    if (l.length) clash.set(c, [...(clash.get(c) ?? []), ...l]);
+  });
 
   return <div className={'roster' + (r.styles ? ' sty' : '') + (r.csets ? ' cs' : '') + (many ? ' cs1' : '')}>
     {r.kinds && <div className="rkind" role="radiogroup" aria-label="Style">
@@ -94,7 +111,7 @@ export function Roster({ f }: { f: string }) {
           act(d => { v ? d.rc[f].add(c) : d.rc[f].delete(c); rSync(d, f); });
         }} /><span>{nm}</span></label>;
         if (!r.styles && !r.csets) return box;
-        return <div className="rch" key={c}>
+        return <div className="rch" key={c} style={{ '--n': (r.styles ? 1 : 0) + (r.csets?.length ?? 0) } as CSSProperties}>
           {box}
           {r.styles && <select aria-label={`${nm}: style`} title="Style" value={String(styOf(s, f, c))} onChange={e => {
             const k = +e.target.value;
@@ -102,7 +119,10 @@ export function Roster({ f }: { f: string }) {
           }}>{r.styles.map(([, t], k) => <option key={k} value={k}>{t}{r.own && r.own[c] === k ? ' (own)' : ''}</option>)}</select>}
           {r.csets?.map((cs, j) => {
             const cur = csv(s, f, j, c);
-            return <select key={j} aria-label={`${nm}: ${cs.name}`} title={cs.name} value={cur} onChange={e => {
+            const bad = cs.start && clash.has(c);
+            return <select key={j} aria-label={`${nm}: ${cs.name}`} className={bad ? 'clash' : undefined}
+              title={bad ? `${cs.name}: ${clash.get(c)!.join('; ')}` : cs.name} value={cur}
+              style={{ width: csWidth(cs), maxWidth: '100%' }} onChange={e => {
               let v: string | null = e.target.value;
               if (v === '?') v = askCustom(cs, cur);
               if (v === null) return;
@@ -113,6 +133,8 @@ export function Roster({ f }: { f: string }) {
         </div>;
       })}
     </div>
+    {clash.size > 0 && <div className="rclash" role="note">{rows.filter(([c]) => clash.has(c)).map(([c, nm]) =>
+      <p key={c}><b>{nm}</b>: {clash.get(c)!.join('; ')}.</p>)}</div>}
     {why.size > 0 && !only && <div className="rwhy">{[...why].map(([w, names]) =>
       <p key={w}><b>{names.join(', ')}</b>: {w}.</p>)}</div>}
   </div>;

@@ -121,6 +121,9 @@ input[type=checkbox]{width:20px;height:20px;margin:0;flex:none;accent-color:var(
 #basicsdlg h3{margin:16px 0 4px;font-size:15px;color:var(--ink)}
 .link.see{font-size:inherit;padding:0}
 .rwhy{margin-top:10px;font-size:13px;color:var(--dim)}
+.rclash{margin-top:10px;font-size:13px;color:#f0b35a}
+.rclash p{margin:2px 0}
+.rgrid select.clash{border-color:#f0b35a;color:#f0b35a}
 .rwhy p{margin:2px 0}
 /* character picker (gear menu): sets every checked feature that picks characters to the same few */
 #pickdlg{width:min(860px,calc(100vw - 32px));max-height:min(88vh,960px);padding:0;background:var(--panel);color:var(--ink);border:1px solid var(--line);border-radius:12px;box-shadow:0 24px 60px rgba(0,0,0,.6)}
@@ -235,7 +238,7 @@ input[type=checkbox]{width:20px;height:20px;margin:0;flex:none;accent-color:var(
 .roster.cs .rgrid select{max-width:160px;min-width:0;flex:0 1 auto}
 /* four or more menus a character (Flight): one character a line */
 .roster.cs1 .rgrid{grid-template-columns:1fr}
-.roster.cs1 .rgrid .rch{display:grid;grid-template-columns:160px repeat(4,minmax(0,220px));gap:6px 8px}
+.roster.cs1 .rgrid .rch{display:grid;grid-template-columns:160px repeat(var(--n),max-content);gap:6px 8px}
 @media (max-width:760px){.roster.cs1 .rgrid .rch{grid-template-columns:1fr 1fr}.roster.cs1 .rgrid .rch label{grid-column:1/-1}}
 .roster.cs1 .rgrid select{max-width:none;width:100%}
 .rhd select{background:#0b080d;border:1px solid var(--line);border-radius:6px;padding:1px 4px;font-size:12px;color:var(--ink)}

@@ -318,3 +318,13 @@ def _(s):
     try_start(s, '214', ('LP', 'HP'), 'q')
     s.check('values', lambda r: say_start(r, 'q', 'quarter circle back + LP+HP') or True)
     check_start(s, 'q', 'quarter circle back + LP+HP starts it', True)
+
+
+@test('custom_combo_shadows', 'start command per character: Ryu on 7 (half circle forward + LP+HP)',
+      features=['quick_training'] + FEATS + ['custom_combo_shadows.ryu_command=7'],
+      p1=TEAM, p2=TEAM, isolate=True, timeout=3000)
+def _(s):
+    # His Shinku Hadoken (quarter circle forward + LP+HP) is inside the half circle.
+    try_start(s, '41236', ('LP', 'HP'), 'f')
+    s.check('values', lambda r: say_start(r, 'f', 'half circle forward + LP+HP') or True)
+    check_start(s, 'f', 'half circle forward + LP+HP starts it', True)

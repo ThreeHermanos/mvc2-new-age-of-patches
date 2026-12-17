@@ -12,7 +12,8 @@ cancels only, with the shadows and the glow), and whether a cancel can dash
 move), and the command that starts it (`<character>_command`: a number in the
 shared catalog, tools/start_commands.py: 1 half circle back + LP+HP, 2 back, down,
 down-back + LP+HP, 3 half circle back + LK+HK, 4 back, down, down-back + LK+HK, 5
-quarter circle back + LK+HK, 6 quarter circle back + LP+HP; 0, unless set, the
+quarter circle back + LK+HK, 6 quarter circle back + LP+HP, 7 half circle forward +
+LP+HP, 8 half circle forward + LK+HK; 0, unless set, the
 character's default: 2 for Zangief, Doom and
 M. Bison, whose own moves use or pass through the half circle, 1 for the rest).
 `shadows`, `delay`, `cancel`, `dash` and `command` set
@@ -123,4 +124,5 @@ def row_char_settings():
             {'feature': 'custom_combo_shadows', 'suffix': DASH_KEY, 'name': 'Dash out of a cancel',
              'default': cc.DASH, 'options': DASH_PRESETS},
             {'feature': 'custom_combo_shadows', 'suffix': COMMAND_KEY, 'name': 'Start command',
-             'default': 0, 'options': COMMAND_PRESETS}]
+             'default': 0, 'options': COMMAND_PRESETS,
+             'start': start_commands.page_setting(cc.IDS, slug, lambda i: cc.ALT if i in cc.ALT_IDS else cc.ON)}]

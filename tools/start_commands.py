@@ -17,7 +17,11 @@ Each feature that uses it:
     settings generator (`edits()`, `check_params()`), e.g. custom_combo_shadows
     (<character>_command) or speed_up_command (<character>).
 
-`clashes(i)` lists the commands character i has a move of their own on.
+`clashes(i)` lists the commands character i has a move of their own on;
+`page_setting()` gives a menu what the patch page needs to warn of a clash: with
+one of the character's own moves, with Flight's command, or with another feature's
+start command on the same character (two commands with the same buttons, one's
+motion inside the other's: `overlaps()`).
 
 A record: n steps, 0x8000 (the buttons all pressed together), the special number
 ID, 0, the n steps (directions of +0x34A: forward 0x0800, back 0x0400, down
@@ -36,13 +40,16 @@ import game_files  # noqa: E402
 F, DF, D, DB, B = 0x0800, 0x1800, 0x1000, 0x1400, 0x0400
 PP, KK = 0x0300, 0x0060
 HCB, BDDB, QCB = (F, DF, D, DB, B), (B, D, DB), (D, DB, B)
+HCF = (B, DB, D, DF, F)
 # (steps, buttons, name), numbered from 1. Append only.
 COMMANDS = [(HCB, PP, 'Half circle back + LP+HP'),
             (BDDB, PP, 'Back, down, down-back + LP+HP'),
             (HCB, KK, 'Half circle back + LK+HK'),
             (BDDB, KK, 'Back, down, down-back + LK+HK'),
             (QCB, KK, 'Quarter circle back + LK+HK'),
-            (QCB, PP, 'Quarter circle back + LP+HP')]
+            (QCB, PP, 'Quarter circle back + LP+HP'),
+            (HCF, PP, 'Half circle forward + LP+HP'),
+            (HCF, KK, 'Half circle forward + LK+HK')]
 REC_SIZE = 24                  # 8 + 2 a step (up to 7) + 2, padded
 ID = 0x7E                      # the records' special number (see above)
 
@@ -64,9 +71,20 @@ def number(steps, buttons):
     return next(k + 1 for k, (s, b, _) in enumerate(COMMANDS) if (s, b) == (tuple(steps), buttons))
 
 
+ARROW = {F: '\u2192', DF: '\u2198', D: '\u2193', DB: '\u2199', B: '\u2190'}   # facing right
+BUTTONS = {PP: 'PP', KK: 'KK'}             # both punches, both kicks
+
+
+def arrows(k):
+    """Command k in arrow notation, for a character facing right: '↓↙← + KK'."""
+    steps, buttons, _ = COMMANDS[k - 1]
+    return ''.join(ARROW[s] for s in steps) + ' + ' + BUTTONS[buttons]
+
+
 def presets():
-    """A per-character menu: [[label, value]], 0 the feature's own default."""
-    return [['Default', 0]] + [[n, k + 1] for k, (_, _, n) in enumerate(COMMANDS)]
+    """A per-character menu: [[label, value]], 0 the feature's own default; the
+    commands in arrow notation."""
+    return [['Default', 0]] + [[arrows(k + 1), k + 1] for k in range(len(COMMANDS))]
 
 
 def record_of(a, lit='RECORD'):
@@ -99,6 +117,39 @@ def own_records(i):
         buttons = struct.unpack_from('<H', d, at + 8 + 2 * n)[0]
         if buttons and not buttons & ~0x0360:
             out.add((steps, buttons, bool(flags & 0x8000)))
+    return out
+
+
+# Moves the finder can't see as a record of these steps, by character id: Zangief's
+# 360 + LP+HP hyper passes through half circle back + LP+HP (tools/custom_combo.py).
+OWN_EXTRA = {0x01: [1]}
+FLIGHT = 5                     # Flight's command (tools/flight.py): quarter circle back + LK+HK
+
+
+def contains(a, b):
+    """Whether steps b appear in a row inside steps a."""
+    n = len(b)
+    return any(a[j:j + n] == b for j in range(len(a) - n + 1))
+
+
+def overlaps():
+    """[a, b] for every two different catalog numbers that clash: the same buttons,
+    and one's steps contain the other's, so doing the longer one does both."""
+    return [[a + 1, b + 1] for a, (sa, ba, _) in enumerate(COMMANDS) for b, (sb, bb, _) in enumerate(COMMANDS)
+            if a < b and ba == bb and (contains(sa, sb) or contains(sb, sa))]
+
+
+def page_setting(ids, slug, default, flight_default=None):
+    """The 'start' data a start command menu carries on patch_notes.html, for its
+    clash warnings: each character's default command (`default(i)`, a catalog
+    number), their default while Flight gives them flight (`flight_default(i)`,
+    where it differs), the commands they have a move of their own on, the catalog's
+    overlapping pairs and Flight's command."""
+    out = {'dflt': {slug(i): default(i) for i in ids},
+           'own': {slug(i): sorted(set(clashes(i)) | set(OWN_EXTRA.get(i, []))) for i in ids},
+           'overlap': overlaps(), 'flight': FLIGHT}
+    if flight_default:
+        out['dfly'] = {slug(i): flight_default(i) for i in ids if flight_default(i) != default(i)}
     return out
 
 
