@@ -715,6 +715,9 @@ speed_up.core: speed_up +speed_up.freeze
 speed_up.freeze: flash_freeze
 speed_up_pause: speed_up_pause +speed_up.core
 speed_up_ground_only: speed_up_ground_only +speed_up.core
+# Settings: speed_up_command.<character>=1-6, a start command from the shared
+# list instead of the default (tools/speed_up_command.py, tools/start_commands.py).
+speed_up_command: @speed_up_command +speed_up.core
 speed_up.ryu: speed_up/ryu +speed_up.core
 speed_up.zangief: speed_up/zangief +speed_up.core
 speed_up.guile: speed_up/guile +speed_up.core

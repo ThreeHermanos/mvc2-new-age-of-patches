@@ -506,6 +506,45 @@ def _(s):
     s.check('sped up', lambda r: r.ge(r['t.timer'], 1, 'speed-up timer'))
 
 
+def try_speed(s, motion, buttons, tag):
+    """One try at Speed-Up from 3 bars: the timer and the bars around it."""
+    s.meter(0, bars=3)
+    s.until(f'{s.pt[0].speed_up_timer}==0', 600, 'no speed-up running')
+    s.neutral(300)
+    s.snap(f'{tag}0', bars=s.bars(0))
+    s.watch(tag, t=s.pt[0].speed_up_timer)
+    s.p1.motion(motion, *buttons)
+    s.wait(90)
+    s.unwatch(tag)
+    s.snap(f'{tag}1', bars=s.bars(0))
+
+
+def sped(r, tag):
+    """Started: the timer came on and a bar was spent."""
+    on = max(((x['t'] or 0) for _, _, x in r.watches.get(tag, [])), default=0) > 0
+    return on and r[tag + '1.bars'] < r[tag + '0.bars']
+
+
+@test('speed_up_command', 'start command: Ryu on 3 (half circle back + LK+HK); his default no longer starts it',
+      features=['quick_training', 'speed_up.ryu', 'speed_up_command.ryu=3'], isolate=True, timeout=3000)
+def _(s):
+    try_speed(s, '63214', ('LK', 'HK'), 'new')
+    try_speed(s, '421', ('LK', 'HK'), 'old')
+    s.check('values', lambda r: r.say(
+        f"half circle back + LK+HK: {'sped up' if sped(r, 'new') else 'not sped up'}, "
+        f"bars {r['new0.bars']} -> {r['new1.bars']}; back, down, down-back + LK+HK: "
+        f"{'sped up' if sped(r, 'old') else 'not sped up'}, bars {r['old0.bars']} -> {r['old1.bars']}") or True)
+    s.check('the chosen command starts it', lambda r: r.true(sped(r, 'new'), 'Speed-Up', 'on', sped(r, 'new')))
+    s.check('the default no longer does', lambda r: r.true(not sped(r, 'old'), 'Speed-Up', 'off', sped(r, 'old')))
+
+
+@test('speed_up_command', 'start command: Ryu on 0 keeps his default (back, down, down-back + LK+HK)',
+      features=['quick_training', 'speed_up.ryu', 'speed_up_command.ryu=0'], isolate=True, timeout=3000)
+def _(s):
+    try_speed(s, '421', ('LK', 'HK'), 'old')
+    s.check('his default starts it', lambda r: r.true(sped(r, 'old'), 'Speed-Up', 'on', sped(r, 'old')))
+
+
 # --- custom_combo_shadows -------------------------------------------------------
 @test('custom_combo_shadows', 'three shadows: one heavy punch hits four times',
       features=['custom_combo', 'custom_combo_shadows.ryu=3'], original=True)

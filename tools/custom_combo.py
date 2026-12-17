@@ -23,7 +23,11 @@ tools/custom_combo_shadows.py). A character whose own move is a half circle back
 LP+HP (Doom's and M. Bison's hypers, found in their S_PLxxA.BIN by hcb_punches()),
 or passes through one (Zangief's 360 + LP+HP hyper: ALSO_ALT), starts it with back,
 down, down-back + LP+HP instead (no character's move uses that but Dhalsim's): their
-byte in custom_combo.chars is ALT, and the start reads the second record.
+byte in custom_combo.chars is ALT, and the start reads the second record. The
+setting custom_combo_shadows.<character>_command (the piece custom_combo.command, a
+byte a character id, 0 = the default above) picks any of the shared start commands
+instead (tools/start_commands.py, whose records use the special number 0x7E, so a
+computer player never starts it by picking a special by number).
 
 State (the piece custom_combo.state, 128 bytes; slot = (char >> 10) & 7, which
 gives 0, 2, 3, 5, 6, 7 for the six character structs 0x8C268340 + k * 0x5A4):
@@ -184,6 +188,7 @@ import caves  # noqa: E402
 import speed_up  # noqa: E402
 from caves import Sym  # noqa: E402
 import char_table  # noqa: E402
+import start_commands  # noqa: E402
 
 import game_files  # noqa: E402
 ROOT = game_files.ROOT   # the repository, or the release's folder (tools/game_files.py)
@@ -221,10 +226,16 @@ ON, ALT = 1, 2                 # custom_combo.chars: half circle back / back, do
 ALSO_ALT = (0x01,)             # Zangief: his 360 + LP+HP hyper passes through the half circle
 ALLOWED = [0, 1, 2, 3, 4, 5, 6, 0x0A, 0x0D, 0x0E, 0x14, 0x18, 0x1A]
 MASK = sum(1 << x for x in ALLOWED)
-# 5 steps forward, down-forward, down, down-back, back; LP+HP (0x0300) all pressed.
-REC_BYTES = bytes.fromhex('05 00 00 80 03 00 00 00 00 08 00 18 00 10 00 14 00 04 00 03 00 00 00 00')
-# 3 steps back, down, down-back; LP+HP all pressed: ALT characters' start (at +24).
-REC_ALT = bytes.fromhex('03 00 00 80 03 00 00 00 00 04 00 10 00 14 00 03 00 00 00 00')
+# The start commands: the shared catalog (tools/start_commands.py), its records in
+# custom_combo.record. A character's command is its byte in custom_combo.command
+# (the setting custom_combo_shadows.<character>_command) when set, else its byte in
+# custom_combo.chars (ON or ALT, which are the catalog's numbers of half circle back
+# and back, down, down-back + LP+HP).
+COMMANDS = start_commands.COMMANDS
+RECORDS = start_commands.records()
+assert (start_commands.number(start_commands.HCB, start_commands.PP),
+        start_commands.number(start_commands.BDDB, start_commands.PP)) == (ON, ALT)
+COMMAND_BYTES = bytes(0x3C)    # custom_combo.command: 0 = the character's default
 SLOTS = 8                      # slot entries of 8 bytes
 PENDING = SLOTS * 8            # second block of the state (64): pending presses at +0
 BARS = PENDING + 2             # and the bars each frame, which a hyper gets back
@@ -504,15 +515,20 @@ def code_start():
     a = Asm(0x8C000000)
     a.w(0x84E1)                # mov.b @(1,r14),r0     character id
     a.w(0x600C)                # extu.b r0,r0
+    a.w(0x6303)                # mov r0,r3
     a.movl(1, 'CHARS')         # mov.l CHARS,r1
-    a.w(0x001C)                # mov.b @(r0,r1),r0     picked?
+    a.w(0x001C)                # mov.b @(r0,r1),r0     picked? (ON or ALT: its default)
     a.w(0x2008)                # tst r0,r0
     a.bt('ret')
-    a.movl(5, 'RECORD')        # mov.l RECORD,r5      half circle back + LP+HP
-    a.w(0x8800 | ALT)          # cmp/eq #ALT,r0
-    a.bf('rec')
-    a.movl(5, 'RECALT')        # mov.l RECALT,r5      back, down, down-back + LP+HP
-    a.label('rec')
+    a.w(0x6203)                # mov r0,r2
+    a.w(0x6033)                # mov r3,r0
+    a.movl(1, 'CMD')           # mov.l CMD,r1
+    a.w(0x001C)                # mov.b @(r0,r1),r0     its start command setting
+    a.w(0x2008)                # tst r0,r0
+    a.bt('dflt')               # none: the default
+    a.w(0x6203)                # mov r0,r2
+    a.label('dflt')
+    start_commands.record_of(a)  # r5 = its record
     slot(a, 6, 'READ')         # r6 = this slot's reader state (uses r0)
     a.movl(0, 'READER')        # mov.l READER,r0
     a.w(0x400B)                # jsr @r0               half circle back + LP+HP?
@@ -551,13 +567,13 @@ def code_start():
     a.word('K1D0', 0x1D0)
     a.long('READ', Sym('custom_combo.reader'))
     a.long('RECORD', Sym('custom_combo.record'))
-    a.long('RECALT', Sym('custom_combo.record', len(REC_BYTES)))
     a.long('READER', READER)
     a.long('MASK', MASK)
     a.long('LEVEL', LEVEL)
     a.long('CONSUME', CONSUME)
     a.long('GO', Sym('custom_combo.go'))
     a.long('CHARS', Sym('custom_combo.chars'))
+    a.long('CMD', Sym('custom_combo.command'))
     return a.build(), a.relocs
 
 
@@ -1050,9 +1066,11 @@ def main():
                                '', '# The code and data: pieces the build places in free space (tools/caves.py).']
     for name, (code, relocs), note in pieces:
         L += caves.piece_lines(name, code, relocs, note=note)
-    L += caves.piece_lines('custom_combo.record', REC_BYTES + REC_ALT,
-                           note='command records: half circle back, then LP+HP together; '
-                                'at +24 back, down, down-back, then LP+HP (ALT characters)')
+    L += caves.piece_lines('custom_combo.record', RECORDS,
+                           note='start command records, 24 bytes each: ' + '; '.join(
+                               f'{k + 1} {n}' for k, (_, _, n) in enumerate(COMMANDS)))
+    L += caves.piece_lines('custom_combo.command', COMMAND_BYTES,
+                           note='a byte a character id: its start command (record number), 0 = its default')
     L += caves.piece_lines('custom_combo.state', bytes(STATE_SIZE),
                            note='per character slot: time left, cancel window, last frame run; '
                                 'then pending presses (see the docstring)')

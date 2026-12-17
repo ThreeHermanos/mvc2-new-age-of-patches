@@ -60,6 +60,7 @@ import short_jump  # noqa: E402
 import flight_time  # noqa: E402
 import custom_combo  # noqa: E402
 import custom_combo_shadows  # noqa: E402
+import speed_up_command  # noqa: E402
 import quick_start  # noqa: E402
 import universal_cancel  # noqa: E402
 import char_table  # noqa: E402
@@ -130,7 +131,7 @@ ROW_OPTIONS = {'speed_up': speed_up.row_options(),
 ROSTER_SETTINGS = [flight_takeoff.row_char_settings(), [flight_speed.row_char_setting()],
                    [flight_time.row_char_setting()],
                    custom_combo_shadows.row_char_settings(), [extra_jump_count.row_char_setting()],
-                   [air_dash_speed.row_char_setting()]]
+                   [air_dash_speed.row_char_setting()], [speed_up_command.row_char_setting()]]
 
 # Rows picked by character through tools/char_table.py: row feature id -> its generator.
 CHAR_TABLE = {'infinite_air': 'infinite_air', 'parry': 'parry', 'universal_cancel': 'universal_cancel',
@@ -211,8 +212,9 @@ rom = {'magic_rom': roster(mg.CANDIDATES, mg.ORIGINAL, 'magic_rom.all', mg.ORIGI
                   'own': {mg.slug(i): 0 for i in flight.FLYERS},
                   'csets': flight_takeoff.row_char_settings() + [flight_speed.row_char_setting(),
                                                                  flight_time.row_char_setting()]},
-       'speed_up': roster(speed_up.IDS, speed_up.IDS, None,
-                          fixed=[(0x07, 'Has his own Berserker Charge'), (0x31, 'Has her own Speed Dance')]),
+       'speed_up': {**roster(speed_up.IDS, speed_up.IDS, None,
+                             fixed=[(0x07, 'Has his own Berserker Charge'), (0x31, 'Has her own Speed Dance')]),
+                    'csets': [speed_up_command.row_char_setting()]},
        'custom_combo': {**roster(custom_combo.IDS, custom_combo.IDS, None),
                         'csets': custom_combo_shadows.row_char_settings()},
        'ground_combos': roster(ground_combos.IDS, ground_combos.IDS, None),

@@ -79,11 +79,25 @@ default.
 | `custom_combo_shadows.<character>_delay=N`, `.delay=N` | Frames between shadows: 1 to 32 | 8 |
 | `custom_combo_shadows.<character>_cancel=0`, `.cancel=0` | 0: no automatic cancelling | 1 |
 | `custom_combo_shadows.<character>_dash=1`, `.dash=1` | 1: a cancel can dash | 0 |
+| `custom_combo_shadows.<character>_command=N`, `.command=N` | Custom Combo's start command: 1 to 6 from the start command list below | 0, its default |
+| `speed_up_command.<character>=N`, `speed_up_command.all=N` | Speed-Up's start command: 1 to 6 from the start command list below | 0, its default |
+
+The start command list, shared by every feature with a start command setting:
+
+| N | Command |
+|---|---|
+| 1 | Half circle back + LP+HP (Custom Combo's default) |
+| 2 | Back, down, down-back + LP+HP (Custom Combo's default for Zangief, Doom and M. Bison) |
+| 3 | Half circle back + LK+HK |
+| 4 | Back, down, down-back + LK+HK (Speed-Up's default for flyers, characters with a move on 5, and characters with Flight) |
+| 5 | Quarter circle back + LK+HK (Speed-Up's default) |
+| 6 | Quarter circle back + LP+HP |
 
 ```
 ./mvc2-nap build stamina.ryu=40 stamina.akuma=36
 ./mvc2-nap build flight flight_time.frames=900 flight_speed.ryu=800
 ./mvc2-nap build custom_combo custom_combo_shadows.shadows=3 custom_combo_shadows.ryu_delay=4
+./mvc2-nap build speed_up.ryu speed_up_command.ryu=3 custom_combo custom_combo_shadows.m_bison_command=3
 ```
 
 What the numbers mean in play (frames and seconds, each character's own values)

@@ -1,0 +1,162 @@
+"""Start commands a feature can let each character choose (Marvelous Mayhem).
+
+Features that start with a command of their own (Custom Combo, Speed-Up, ...) take
+it from one catalog, COMMANDS, so a player can move a feature to another command
+when its default clashes with a character's own move, or with another feature.
+The catalog is numbered from 1 in its order, and settings save that number, so a
+new command goes at the end and none is ever taken out or moved.
+
+Each feature that uses it:
+  - puts the catalog's records in a piece of its own (`records()`, REC_SIZE bytes
+    each, in the game's command record format), e.g. custom_combo.record;
+  - keeps a byte per character id in a piece of its own (e.g. custom_combo.command,
+    speed_up.command): 0 the feature's own default, k command k;
+  - at run time, with a byte k > 0, reads record k (`record_of`) with the game's
+    command reader 0x8C054E58 instead of its default's;
+  - offers the menu `presets()` per character on patch_notes.html, through a
+    settings generator (`edits()`, `check_params()`), e.g. custom_combo_shadows
+    (<character>_command) or speed_up_command (<character>).
+
+`clashes(i)` lists the commands character i has a move of their own on.
+
+A record: n steps, 0x8000 (the buttons all pressed together), the special number
+ID, 0, the n steps (directions of +0x34A: forward 0x0800, back 0x0400, down
+0x1000), the buttons (LP 0x0200, HP 0x0100, LK 0x0040, HK 0x0020). The reader
+(com_nml_ck) passes a record at once when a computer player has picked its special
+number (cpu_sp_flag, cpu_sp_no), so ID is 0x7E, which no character's records use
+(tools/speed_up.py): a computer player never starts one of these by number.
+"""
+import struct
+import sys
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import game_files  # noqa: E402
+
+F, DF, D, DB, B = 0x0800, 0x1800, 0x1000, 0x1400, 0x0400
+PP, KK = 0x0300, 0x0060
+HCB, BDDB, QCB = (F, DF, D, DB, B), (B, D, DB), (D, DB, B)
+# (steps, buttons, name), numbered from 1. Append only.
+COMMANDS = [(HCB, PP, 'Half circle back + LP+HP'),
+            (BDDB, PP, 'Back, down, down-back + LP+HP'),
+            (HCB, KK, 'Half circle back + LK+HK'),
+            (BDDB, KK, 'Back, down, down-back + LK+HK'),
+            (QCB, KK, 'Quarter circle back + LK+HK'),
+            (QCB, PP, 'Quarter circle back + LP+HP')]
+REC_SIZE = 24                  # 8 + 2 a step (up to 7) + 2, padded
+ID = 0x7E                      # the records' special number (see above)
+
+
+def record(steps, buttons):
+    """One command record, REC_SIZE bytes."""
+    r = struct.pack(f'<4H{len(steps)}HH', len(steps), 0x8000, ID, 0, *steps, buttons)
+    assert len(r) <= REC_SIZE
+    return r + bytes(REC_SIZE - len(r))
+
+
+def records():
+    """The catalog's records, command k at (k - 1) * REC_SIZE."""
+    return b''.join(record(s, b) for s, b, _ in COMMANDS)
+
+
+def number(steps, buttons):
+    """The catalog number of a command (1 on)."""
+    return next(k + 1 for k, (s, b, _) in enumerate(COMMANDS) if (s, b) == (tuple(steps), buttons))
+
+
+def presets():
+    """A per-character menu: [[label, value]], 0 the feature's own default."""
+    return [['Default', 0]] + [[n, k + 1] for k, (_, _, n) in enumerate(COMMANDS)]
+
+
+def record_of(a, lit='RECORD'):
+    """Asm: r2 = a command number (1 on) -> r5 = its record, from the literal `lit`
+    (the feature's copy of records()). Uses r1, r2."""
+    assert REC_SIZE == 24
+    a.w(0x72FF)                # add #-1,r2
+    a.w(0x4208)                # shll2 r2
+    a.w(0x4200)                # shll r2               * 8
+    a.w(0x6523)                # mov r2,r5
+    a.w(0x352C)                # add r2,r5
+    a.w(0x352C)                # add r2,r5             * 24
+    a.movl(1, lit)             # mov.l RECORD,r1
+    a.w(0x351C)                # add r1,r5             its record
+
+
+def own_records(i):
+    """Character i's own command records in their S_PLxxA.BIN, as (steps, buttons,
+    all pressed): every record of 1 to 7 steps the game's format allows there."""
+    d = game_files.read(f'S_PL{i:02X}A.BIN')
+    out = set()
+    dirs = {0, F, DF, D, DB, B, 0x2000, 0x2800, 0x2400}   # 0 a step of no direction; up, up-forward, up-back
+    for at in range(0, len(d) - 10, 2):
+        n, flags = struct.unpack_from('<2H', d, at)
+        if not 1 <= n <= 7 or at + 8 + 2 * n + 2 > len(d):
+            continue
+        steps = struct.unpack_from(f'<{n}H', d, at + 8)
+        if not all(s in dirs for s in steps):
+            continue
+        buttons = struct.unpack_from('<H', d, at + 8 + 2 * n)[0]
+        if buttons and not buttons & ~0x0360:
+            out.add((steps, buttons, bool(flags & 0x8000)))
+    return out
+
+
+def clashes(i):
+    """The catalog numbers character i has a move of their own on: a record with
+    the same buttons, all pressed, whose steps contain the command's in a row."""
+    own = own_records(i)
+    hit = []
+    for k, (steps, buttons, _) in enumerate(COMMANDS):
+        n = len(steps)
+        if any(all_ and b == buttons and any(s[j:j + n] == steps for j in range(len(s) - n + 1))
+               for s, b, all_ in own):
+            hit.append(k + 1)
+    return hit
+
+
+def edits(params, ids, slug, piece, feature, file='/1ST_READ.BIN'):
+    """A settings generator's edits: {<character> or 'all': number} -> a byte per
+    character id in `piece` (0 = the feature's default). A character's own wins."""
+    from caves import Sym
+    by_slug = {slug(i): i for i in ids}
+    every, each = {}, {}
+    for k, text in params.items():
+        if k == 'all':
+            into, who = every, ids
+        elif k in by_slug:
+            into, who = each, [by_slug[k]]
+        else:
+            sys.exit(f'{feature}.{k}: unknown setting ({feature}.<character>=<0-{len(COMMANDS)}>, '
+                     f'or {feature}.all)')
+        try:
+            v = int(text, 0)
+        except ValueError:
+            sys.exit(f'{feature}.{k}={text}: expected a number from 0 to {len(COMMANDS)}')
+        if not 0 <= v <= len(COMMANDS):
+            sys.exit(f'{feature}.{k}={v}: must be 0 (the default) to {len(COMMANDS)}')
+        for i in who:
+            into[i] = v
+    want = {**every, **each}
+    return [(file, Sym(piece, i), b'\x00', bytes([v]),
+             f'{feature}: {slug(i)} start command {v} ({COMMANDS[v - 1][2]})')
+            for i, v in sorted(want.items()) if v]
+
+
+def check_params(ids, slug):
+    """Settings that write every byte, for `mvc2.py check`."""
+    return {slug(i): str(len(COMMANDS)) for i in ids}
+
+
+def main():
+    sys.path.insert(0, str(Path(__file__).resolve().parent))
+    from magic_rom_gen import slug
+    import char_table
+    for i in char_table.IDS:
+        c = clashes(i)
+        if c:
+            print(f'{slug(i)}: ' + '; '.join(COMMANDS[k - 1][2] for k in c))
+
+
+if __name__ == '__main__':
+    main()
