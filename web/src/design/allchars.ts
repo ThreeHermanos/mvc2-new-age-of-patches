@@ -735,6 +735,9 @@ export const MODEL_GAPS: { cells: string; gap: string }[] = [
 const GAP_OF = new Map(MODEL_GAPS.map(g => [g.cells, g.gap]));
 /** reversals Magneto's walking-back bait blocks though the boxes put him out of reach: the frame he blocks (measured) */
 const BAIT_BLOCK: Record<string, number> = { mega_man: 12, hayato: 13 };
+/** the specials a punch mash starts: the command tables com_renda_ck reads (4 presses, 10 frames
+ *  apart): s_pl2f.c com_rapid_rapid and s_pl14.c com_fuusetsu; Chun-Li's (s_pl1b.c com_hyakuretsu)
+ *  takes kicks. Where each has its first box and the frames it hits on are measured */
 export const MASH_SP: Record<string, { name: string; box: number; hit?: Record<string, number> }> = {
   silver_samurai: { name: 'Hyakuretsutou', box: 11, hit: { late: 6, slp: 2, thr1: 6 } },
   sonson: { name: 'Fuusetsu Zan', box: 6 },
@@ -1940,8 +1943,9 @@ export const ARMOUR: Record<number, { time: number; max: number; src: string }> 
   0x29: armour(0x29, 's_pl29.c pl29_main'),
   0x34: armour(0x34, 's_pl34.c pl34_main'),
 };
-/** what one hit adds to the armour's count: its jug byte, or, from the bundled profiles that lack
- *  it, what the disc gives by strength (lights 20, heavies 50: 218 and 122 of the normals) */
+/** what one hit adds to the armour's count: its record's jug byte (0x0f; every move of the bundled
+ *  profiles carries it). A profile made before the byte was read gets the disc's usual values by
+ *  strength (lights 20, heavies 50: 218 and 122 of the normals) */
 /** frames between a two-hit move's first hit on armour and its second, beyond the frames between
  *  their boxes: the attacker's hit stop on a hit the armour takes (measured: Magneto's s.HK, second
  *  box 8 frames after the first, lands 12 frames after it on Hulk, Juggernaut and Sentinel) */

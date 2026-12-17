@@ -86,6 +86,15 @@ export function landWaitFlight(w: LandWait): { frames: number; x: number } {
  *  frame back, its top (dots) and the frames to the top. Only the characters measured have one:
  *  for the rest the rule falls back to the plan's jump */
 const BACK_JUMP_AIR: Record<number, number> = { 0x00: 2 };
+/** the frames an assist called in is in the air: pl_assist_in_set puts him 64 dots up, falling
+ *  0.75 dots a frame more each frame, with the rise that would bring him down in 20 (spd.y =
+ *  −64/20 + 0.75·10); move_pos_spd adds the speed before the fall, so he is down on the 21st */
+export function assistInFrames(): number {
+  const g = -0.75, y0 = 64;
+  let y = y0, v = -y0 / 20 - g * 20 / 2, n = 0;
+  while (y > 0 && n < 100) { y += v; v += g; n++; }
+  return n;
+}
 export function backJumpOf(id: number) {
   const air = BACK_JUMP_AIR[id]; if (air == null) return undefined;
   let half = 1; while ((jumpHeight(id, half + 1, 'ub') ?? 0) > (jumpHeight(id, half, 'ub') ?? 0)) half++;

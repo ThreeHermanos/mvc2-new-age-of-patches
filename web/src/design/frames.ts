@@ -17,6 +17,9 @@ export interface Rec { damage: number; guard: 'mid' | 'overhead' | 'low' | 'unbl
 /** a record's guard stun: its own, else (the fallback table: normals) guard_char_set's by level, 11,
  *  14 or 18 */
 export const guardStunOf = (r?: Rec | null) => r?.guardStun ?? ({ 1: 11, 2: 14 } as Record<number, number>)[r?.level ?? 3] ?? 18;
+/** frames from a guarded contact to the guard's end: the hit stop, then the guard stun counted down
+ *  (act_guard, act_air_guard_hold), free on the frame after */
+export const guardHeldOf = (r?: Rec | null) => (r?.hitstop ?? 10) + guardStunOf(r) + 1;
 export interface MoveData extends Timing { anim: [number, number]; rec?: Rec; fromDisc: boolean }
 
 /** the moves the explorer uses: character, animation, hit record (-1 none) */
@@ -28,6 +31,8 @@ export const MOVES = {
   magAirDash: [MAGNETO, 26, 2, -1], magSLK: [MAGNETO, 8, 0, 3], magSLP: [MAGNETO, 7, 0, 0], magSHK: [MAGNETO, 8, 2, 5],
   magJHK: [MAGNETO, 12, 2, 17], magCrLP: [MAGNETO, 9, 0, 6], ryuCrHP: [RYU, 9, 2, 8],
   psyBlade: [PSYLOCKE, 21, 12, 60],
+  // (the Corridor's shot is an effect: an assist's takes record 64, shl38_00_corridor_init)
+  capCorridor: [CAPTAIN_COMMANDO, 22, 8, 64],
 } as const;
 export type MoveKey = keyof typeof MOVES;
 
@@ -60,6 +65,7 @@ const FALLBACK: Record<MoveKey, Omit<MoveData, 'anim' | 'fromDisc'>> = {
   magJHK: { startup: 7, active: 6, total: 27, rec: { damage: 9, guard: 'overhead', level: 3, hitstop: 10, guardStun: 14 } },
   ryuCrHP: { startup: 10, active: 5, total: 35, rec: { damage: 13, guard: 'mid', level: 3, hitstop: 12, guardStun: null } },
   psyBlade: { startup: 4, active: 31, total: 34, rec: { damage: 14, guard: 'mid', level: 2, hitstop: 10, guardStun: 18 } },
+  capCorridor: { startup: 14, active: 8, total: 49, rec: { damage: 20, guard: 'mid', level: 0, hitstop: 12, guardStun: 18 } },
 };
 
 const GUARD: Record<number, Rec['guard']> = { 0: 'mid', 2: 'overhead', 4: 'low', 8: 'unblockable' };

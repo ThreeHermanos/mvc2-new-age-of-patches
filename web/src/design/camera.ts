@@ -30,8 +30,7 @@ const UX = 5 / 3, UY = 15 / 7;
  *  less the eye's half screen (scr_x_limit, 320), plus how far past the eye a fighter can go
  *  (pl_sub.c pl_wall_ck, 285): ±1245 units, at 3/5 of a unit a dot, about the scene's origin (the
  *  traces put Ryu's knockdown place, −310.1 units, on −40 dots: 146.1 dots). The eye's own walls
- *  (285 units either side of it) keep the two points at most 342 dots apart, which measured.ts
- *  has as the measured `apart` (345.6). */
+ *  (285 units either side of it) keep the two points at most 342 dots apart (playWalls). */
 export const STAGE = { lo: Math.round(-1245 * 0.6 + 146.1), hi: Math.round(1245 * 0.6 + 146.1) };
 /** a fighter's size_top, which scr_y_normal adds to his height: pl_size_tbl's first number (chrdef.c,
  *  read by tools/game_tables.py), DOT_Y'd (15/7 units a dot) */

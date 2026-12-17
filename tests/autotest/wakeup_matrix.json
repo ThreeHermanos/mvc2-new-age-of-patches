@@ -8605,6 +8605,19 @@
     "hitstop": 10,
     "guardStun": 18
    }
+  },
+  "capCorridor": {
+   "startup": 14,
+   "active": 8,
+   "total": 49,
+   "inv": null,
+   "rec": {
+    "damage": 20,
+    "guard": "mid",
+    "level": 0,
+    "hitstop": 12,
+    "guardStun": 18
+   }
   }
  }
 }

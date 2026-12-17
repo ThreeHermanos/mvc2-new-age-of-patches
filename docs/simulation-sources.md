@@ -44,6 +44,15 @@ This file covers the wake-up explorer (`web/src/design/`) and its simulation API
 | Push block: the attacker's slide, and the defender's own slide cut short at its start | `pl_main.c act_guard_back` (`guard_back_tbl`), `act_guard_back_init` (`guard_back_end`) |
 | Magneto's cr.HK slide (102.5 dots) | `s_pl2c.c kick_move` |
 | Roll: taken only as the knocked-down fighter lands | `pl_dm.c dm_buttobi_down`, `dm_slam_down`; `pl_dmg.c dm_blow_set`, `dm_down_set` |
+| Air guard stun, in the first level and the later steps | `guard_char_set`, `pl_main.c act_air_guard_hold` (`frames.ts guardStunOf`) |
+| Captain Commando's Corridor: hit stop 12 and guard stun 18, so Magneto blocking on 37 is free on 68 | Record 64 of his file (`shl38_00.c shl38_00_corridor_init`: an assist's shot) |
+| An assist's fall in: 21 frames, landing on 23 when called on 1 | `pl_act.c pl_assist_in_set` (`profile.ts assistInFrames`) |
+| A throw grab's 10-frame freeze | Each thrower's catch set-up (`s_pl2c.c pl2c_catch_set`, `s_pl00.c nml_p_set`) |
+| The second step's contact hit stop | The first step's move's record (all 10) |
+| Hit sounds | `sound.c hit_se_tbl` (`game_tables.json`) |
+| Throw holds' place for Magneto's throw on Ryu (65, 54 dots) | His grip 13 (section 3); the plan keeps the numbers, which equal it |
+| Which characters air dash, 8-way or forward; which punch mash starts a special | Checked against the callers of `pl_air_dash_sw_ck` / `pl_air_dash_ck` and of `com_renda_ck` |
+| Armour count per hit | The record's `jug` byte (every bundled profile has it) |
 
 ## 1. Values that disagree with the decomp
 
@@ -56,20 +65,12 @@ This file covers the wake-up explorer (`web/src/design/`) and its simulation API
 
 | Where | Value | Source |
 |---|---|---|
-| `engine.ts HELD_X/HELD_Y` | 65, 54 dots | Magneto's grip 13 for Ryu, named by his throw's first frame: the same numbers (checked). The plan has no character data to read it from at run time |
 | `engine.ts BLOCK_ADV`, `LEAD_AFTER`; `allchars.ts MEASURED_ADV` | Measured | Through `hitsim` from guard time and hit stop; at least load `magneto_ryu.json` (found) |
 | `engine.ts SRK_LAND` | 55 | `landWait()` over Ryu's animation; the plan has no character data for it (found) |
-| `engine.ts` Corridor hit stop 12, guard end 68 | Copied | The Corridor's hit record: hit stop and guard time (found) |
 | `second.ts STOP_HOLD` 10, snapback freeze 55 | Measured | `hyper_ef.c hyper_ef_nml_move` (10 after the stop); `hyper_ef_nml_init` timer 44 + 1 (found / likely) |
 | `second.ts CAP_EDGE` 211 | Measured | `pl_wall_ck` (eye ±285 units), `pl_dm.c dm_away_scr_ck` (found) |
-| `second.ts CAP_LAND` 23 | Measured | `pl_assist_in_set`: 64 dots up, 640 units over 21 frames, falling 0.75; landing in `act_change_assist_move` (found / likely) |
-| `second.ts` air guard stun 16; `stunAfter` copied from neighbouring cells | Copied | `guard_char_set` through `guardStunOf` (found) |
-| `hitsim.ts` throw hit stop 10 | Measured | `pl_main.c` throw routines take it from the record (found) |
-| `allchars.ts` armour weight fallback | 20 or 50 | The record's `jug` byte (found) |
-| `allchars.ts AIR8`/`AIRF`, `MASH_SP`, `isCharge`/`isTwoButton` (a regex over move names) | Lists | Scan `s_plXX.c` for `DASH8_CK`/`pl_air_dash_sw_ck`, `com_renda_ck`, and the command tables read by `pl_com.c` (found) |
+| `second.ts stunAfter` fallback | 24 frames when no blocked cell of the same option has one | The option's last move's record through `guardHeldOf` (found) |
 | `frames.ts MOVES` | Animation and record numbers picked by hand | `MVC2_ANIM_RECS` / `move_list.js` (found) |
-| `simulate.py` hit sounds | Copied | `sound.c hit_se_tbl`, `guard_mark_set` (found) |
-| `measured_motion.json apart` | 345.6 | 2 × 285 units = 342 dots (found) |
 
 ## 3. Routines to port (M)
 

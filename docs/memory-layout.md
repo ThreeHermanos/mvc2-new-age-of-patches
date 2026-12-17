@@ -849,6 +849,17 @@ explorer's scenes by these rules and scores them against the traces (docs/media-
   table (`guard_back_end`), so his own guard slide stops after the one step it took the frame
   before: 6 dots after Magneto's cr.LK. Measured: the attacker's path matches the table to within
   3 dots a frame (the eye's wall stops him in the corner of the frame), the defender's to 0.
+- **Air guard** (`pl_main.c act_air_guard_hold`): the guard stun counts down after the hit stop
+  in the air too; then, with ← still held, he falls on in the air guard, and without it goes back
+  to the jump (`Char_Jump` 9). Ryu's air guard animations 6/1 and 6/2 are the same frames.
+- **Captain Commando's Corridor** (`shl38_00.c shl38_00_corridor_init`): an assist's shot takes
+  record 64 of his file (78 and 49 are his own special's), hit stop 12 and, its `atck_kind` 0x20,
+  guard stun 18: Magneto blocking it on 37 is free on 68, as measured.
+- **An assist's jump in** (`pl_act.c pl_assist_in_set`): 64 dots up, 640 units behind, across in 21
+  frames; falling 0.75 dots a frame more each frame, with the rise set to come down in 20, so he
+  is down on his 21st frame: called on frame 1, Captain Commando lands on 23.
+- **A throw's grab** freezes both for 10 frames: each thrower's own catch set-up sets it
+  (`s_pl2c.c pl2c_catch_set`, `s_pl00.c nml_p_set`; 160 sites in the character code set 10).
 - **Guard stun** (`pl_dmg.c guard_char_set`): the record's byte 0x14, else 18, or 14 and 11 for
   the two lighter strengths only when the record's `atck_kind` has no bits in its top half. Some
   characters' light normals carry such bits and get 18: Sentinel's and Hulk's cr.LK and s.LP
@@ -1202,6 +1213,7 @@ By character id (`pl_type`, 59 rows) unless noted.
 | 8C150CEC | `sjump_limit_tbl` | 59 × 2 |
 | 8C150DD8 | `sjump_limit_up_tbl` (no symbol) | 59 × 2 |
 | 8C150EC4 | `sjump_fall_tbl` | 59 |
+| 8C138D40 | `hit_se_tbl` (sound.c; no symbol; its one reference is the literal at 8C0423E4) | 29 |
 
 `pl_jump_spd_set` reads only rows 0–58 of `jump_spd_tbl` (the code at 8C04FCCA indexes
 `pl_type * 12 + (jump_dir + 1) * 4`); rows 59–117 repeat them, except row 107. The forward entry's

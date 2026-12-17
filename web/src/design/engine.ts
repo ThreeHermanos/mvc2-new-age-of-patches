@@ -4,11 +4,11 @@
    scripted as a short scene for the Duel canvas. Times are game frames counted from Ryu's first
    free frame: 1 is the first frame he can act, 0 the last frame of his get-up. */
 import type { Actor, Scene, Seg, Spark } from './Duel';
-import { CAPTAIN_COMMANDO, MAGNETO, PSYLOCKE, RYU, guardStunOf, type Loaded, type MoveData, type MoveKey } from './frames';
+import { CAPTAIN_COMMANDO, MAGNETO, PSYLOCKE, RYU, guardHeldOf, guardStunOf, type Loaded, type MoveData, type MoveKey } from './frames';
 import CALL from './wakeup_call.json';
 import { playRules } from './hitsim';
 import { playMeasured } from './measured';
-import { GUARD_BACK, guardBackAt, guardBackFrom, jumpAir, jumpHeight, jumpX, landWaitFlight, landWaitOf, walkPace, type LandWait } from './profile';
+import { GUARD_BACK, assistInFrames, guardBackAt, guardBackFrom, jumpAir, jumpHeight, jumpX, landWaitFlight, landWaitOf, walkPace, type LandWait } from './profile';
 import { playPush } from './push';
 import { playWalls } from './camera';
 import { VIEW, poseAt } from './scene';
@@ -559,10 +559,8 @@ export const LAUNCH_SJ = 12, LAUNCH_UP = 16, LAUNCH_HK = 17, LAUNCH_HIT = 23, LA
 /** the plan's frames before the hit stop: the cr.HP's hit stop holds Magneto LAUNCH_STOP frames
  *  (hitsim.ts), so the super jump is planned that much earlier */
 const LAUNCH_STOP = 10;
-/** Magneto blocking the Corridor on 37 is held in guard until 68 (measured) */
-const CORRIDOR_GUARD_END = 68;
-/** the Corridor's hit stop (its record's byte 5, measured 12) */
-const CORRIDOR_HIT_STOP = 12;
+/** the frame the Corridor reaches Magneto (measured) */
+const CORRIDOR_AT = 37;
 /** the stepping punch's second hit, frames after its first (measured) */
 const STEP_SECOND = 14;
 /** the records its two hits play by: its animation (20/0) names none in move_sequences.js; Ryu's
@@ -653,7 +651,7 @@ function magneto(a: string, F: Moves, ev: Ev, did = '', call = false): { M: Trac
     // (measured: in 1/1 to frame -3, 0/0 on -2, 21/12 from -1)
     const b = F.psyBlade, at = 3 - b.startup;
     P = new Track(-1)
-      .put(at - 21, 20, 'jumpIn', x + 200, { x1: x, y0: 64, y1: 0, arc: 20 }).span(at - 21, at - 1, 'ai', 'Psylocke comes in (20 frames, pl_assist_in_set)')
+      .put(at - IN_AIR, IN_AIR - 1, 'jumpIn', x + 200, { x1: x, y0: 64, y1: 0, arc: 20 }).span(at - IN_AIR, at - 1, 'ai', `Psylocke comes in (${IN_AIR - 1} frames, pl_assist_in_set)`)
       .put(at - 1, 1, 'stand', x)
       .move(at, b, 'blade', x, 'Psy-Blade (mid)', { arc: 50 });
     P.steps[P.steps.length - 1] = { ...P.steps[P.steps.length - 1], n: PSY_FALL - at, arc: 0, y0: 0, y1: PSY_TOP };
@@ -721,7 +719,9 @@ function magneto(a: string, F: Moves, ev: Ev, did = '', call = false): { M: Trac
  *  held through the 10-frame freeze) names in its cg_rival byte; the thr4 tech trace agrees */
 const HELD_X = 65, HELD_Y = 54;
 /** the move of Magneto's that each attack has Ryu block */
-const GUARDED: Record<string, MoveKey> = { meaty: 'magCrLK', late: 'magCrLK', dashpsy: 'magCrLK', crhp: 'magLaunch', slp: 'magSLP', tjf: 'magJDLK', tjx: 'magJHK' };
+/** the frames an assist called in is in the air (pl_assist_in_set: 21) */
+const IN_AIR = assistInFrames();
+export const GUARDED: Record<string, MoveKey> = { meaty: 'magCrLK', late: 'magCrLK', dashpsy: 'magCrLK', crhp: 'magLaunch', slp: 'magSLP', tjf: 'magJDLK', tjx: 'magJHK' };
 
 function plan(aid: string, did: string, v: Verdict, F: Moves, tr: boolean, call = false): Plan {
   const ev = v.ev, { M, P, out } = magneto(aid, F, ev, did, call);
@@ -839,7 +839,9 @@ function plan(aid: string, did: string, v: Verdict, F: Moves, tr: boolean, call 
       if (ev.air) {
         // guarded in the air: the jump goes on, in the air guard, to its landing
         const land = ev.land ?? 1 + F.ryuJump.total, end = R.pos(land - 1).x, p = R.cut(ev.at), face = toM(ev.at);
-        const k = Math.min(16, land - ev.at - 1), q = { x: p.x + (end - p.x) * k / (land - ev.at), y: p.y * 0.8 };
+        // (the guard stun of the attack blocked, its record's, guard_char_set; act_air_guard_hold
+        // counts it down, then he falls guarding while ← is held)
+        const k = Math.min(guardStunOf(F[ev.by === 'psy' ? 'psyBlade' : GUARDED[aid] ?? 'magCrLK']?.rec), land - ev.at - 1), q = { x: p.x + (end - p.x) * k / (land - ev.at), y: p.y * 0.8 };
         R.put(ev.at, k, 'airGuardHit', p.x, { x1: q.x, y0: p.y, y1: q.y, tint: 'guard', face }).span(ev.at, ev.at + k, 'gu', 'air guard')
           .put(ev.at + k, land - ev.at - k, 'airGuard', q.x, { x1: end, y0: q.y, y1: 0, face }).span(ev.at + k, land, 'ai', 'falling, guarding')
           .put(land, 40, 'stand', end, { face: toM(land) });
@@ -1001,7 +1003,7 @@ function plan(aid: string, did: string, v: Verdict, F: Moves, tr: boolean, call 
     // measured: in the air from frame 2, on the floor on 23, his Corridor or his exit from 24
     // (his height measured: 64 dots up on frame 2, 78.5 at the top on 8, 7.5 on 22, landing on 23: the plan's
     // height on 22 is where measured.ts sets the measured path)
-    C = new Track(1).put(2, 21, 'jumpIn', R.pos(1).x - 140, { x1: land, y0: 64, y1: 0, arc: 24.5 }).span(2, 23, 'ai', 'Captain Commando comes in (A1 in the get-up)');
+    C = new Track(1).put(2, IN_AIR, 'jumpIn', R.pos(1).x - 140, { x1: land, y0: 64, y1: 0, arc: 24.5 }).span(2, 2 + IN_AIR, 'ai', 'Captain Commando comes in (A1 in the get-up)');
     if (v.cap === 'leave') {
       C.put(23, 1, 'stand', land).put(24, 30, 'leave', land, { x1: land - 300, y1: 120 }).span(23, 31, 'wk', 'Ryu is hit: Captain Commando leaves without attacking');
       labels.push({ at: 23, n: 20, text: 'Captain Commando lands to find Ryu hit, and leaves.' });
@@ -1020,8 +1022,10 @@ function plan(aid: string, did: string, v: Verdict, F: Moves, tr: boolean, call 
         if (g0 < 37) M.put(g0, Math.min(hold, 37) - g0, low ? 'cguard' : 'guard', q.x).put(hold, 37 - hold, low ? 'cguardHold' : 'guardHold', q.x);
         // the guard stun holds him until 68 (the hit stop's 13 frames are added by hitsim.ts), the
         // standing guard turning to a crouching one on 62; then he crouches, from 74
-        const gEnd = (step || CORRIDOR_GUARD_END) - (step ? 0 : CORRIDOR_HIT_STOP + 1);
-        M.put(37, (low || step ? gEnd : gEnd - 6) - 37, low ? 'cguardHit' : 'guardHit', q.x, { tint: 'guard' }).span(g0, step || CORRIDOR_GUARD_END, 'gu', 'guards the Corridor');
+        // (its record: 12 frames of hit stop and 18 of guard stun, so free on 68, as measured)
+        const cr = F.capCorridor.rec, guardEnd = CORRIDOR_AT + guardHeldOf(cr);
+        const gEnd = (step || guardEnd) - (step ? 0 : (cr?.hitstop ?? 12) + 1);
+        M.put(37, (low || step ? gEnd : gEnd - 6) - 37, low ? 'cguardHit' : 'guardHit', q.x, { tint: 'guard' }).span(g0, step || guardEnd, 'gu', 'guards the Corridor');
         if (step) {
           // the stepping punch's two hits, on the crouching guard the Corridor still holds (measured)
           for (const t of [step, step + STEP_SECOND]) {

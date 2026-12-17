@@ -440,7 +440,12 @@ export const SECTIONS: Section[] = [
             pressed together on frame 2 of a meaty cr.LK that hit chain the cr.MK (it hits on 14) and bring Psylocke in from
             frame 4; her blade starts on 26 and hits Ryu on 30 and 37, launching him, so Ryu is in hit stun from 1 to 85: one
             combo. After the cross-up j.HK hit, the same call on landing (16) with cr.LK → cr.MK hits on 20 and 33, and her
-            blade on 44 and 51.</li></ul>}
+            blade on 44 and 51.</li>
+          <li>The jump in (<code>pl_assist_in_set</code>) starts 64 dots up and 640 units behind, crosses in 21 frames and falls
+            0.75 dots a frame more each frame, its rise set to come down in 20: the assist is down on its 21st frame (Captain
+            Commando called on 1 lands on 23, measured). Captain's Corridor as an assist takes record 64 of his file
+            (<code>shl38_00_corridor_init</code>): hit stop 12 and guard stun 18, so a fighter blocking it on 37 is free on 68
+            (measured).</li></ul>}
         code={<><Code f="src/pl_com.c" l="325-421" fn="partner_ck" />, <Code f="src/pl_act.c" l="1080-1097" fn="pl_assist_in_set" />, <Code f="src/pl_main.c" l="1637-1655" fn="act_change_assist_move" />, <Code f="src/s_pl2c.c" l="1456-1474" fn="pl2c_sp_assist" />; measured: <code>tests/autotest/test_assist_rule.py</code>, <code>tests/autotest/test_wakeup_hit.py</code></>}
         play={<>An assist's attack counts for proximity guard and keeps attacking while the point does something else: it covers
           a reversal, extends pressure, and makes high/low mix-ups (<a href="#explorer">explorer</a>).</>}

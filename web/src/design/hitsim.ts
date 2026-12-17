@@ -26,7 +26,9 @@ import GT from './game_tables.json';
 
 /** guard_back_set's back_step_tbl: dots a frame */
 export const BACK_STEPS = (GT.back_step_tbl as number[][]).map(l => l.slice(0, l.indexOf(-1) < 0 ? l.length : l.indexOf(-1)));
-/** a contact with no record: the files' usual hit stop (a throw's, measured) */
+/** a contact with no record: a throw's grab, whose freeze each thrower's own catch set-up sets
+ *  (TBL_CATCH_SET: s_pl2c.c pl2c_catch_set, s_pl00.c nml_p_set and the rest: hit_stop = 10, the
+ *  value 160 sites in the character code set) */
 export const HIT_STOP = 10;
 /** a hit or guard mark shows from the frame after the contact (measured) */
 export const MARK_DELAY = 1;

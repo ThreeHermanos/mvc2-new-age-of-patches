@@ -60,10 +60,12 @@ TABLES = {
     'sjump_limit_tbl':    (0x8C150CEC, 'h', (N, 2), 'chrmove.c'),
     'sjump_limit_up_tbl': (0x8C150DD8, 'h', (N, 2), 'chrmove.c'),
     'sjump_fall_tbl':     (0x8C150EC4, 'h', (N,), 'chrmove.c'),
+    'hit_se_tbl':         (0x8C138D40, 'B', (29,), 'sound.c'),    # read at 8C0423E4 (dm_se_req)
 }
 ABOUT = ("The game's own tables, read by tools/game_tables.py from 1ST_READ.BIN. Names and "
          "layouts are the NAOMI decompilation's (chrdef.c, chrmove.c; guard_back_tbl from pl_main.c "
          "act_guard_back). Raw game units; per-character rows by character number (pl_type). "
+         "hit_se_tbl (sound.c): a hit record's hit_se (byte 0x0D) to the common sound. "
          "jump_spd_tbl: rows of [up, forward, back] x [spd.y, acc.y, spd.x, acc.x], rows 0-58 the "
          "ones pl_jump_spd_set reads (59-117 repeat them but for 107); back_step_tbl: each list with "
          "its -1 end.")
