@@ -2,7 +2,7 @@
    write-up and its settings. The group card holds several features (each character's own
    ability), each checked on its own, with the same settings a card of its own would show. */
 import { useEffect, useRef } from 'react';
-import { BYID, G, GROUP, O, R, T, V, X, sRow, type Item } from '../data';
+import { BYID, G, GROUP, INPUT, O, R, T, V, X, sRow, type Item } from '../data';
 import { useApp } from '../ctx';
 import { changed, toggle } from '../model';
 import { Cell, plain } from '../text';
@@ -84,6 +84,16 @@ export function Card({ it, open, onToggle }: { it: Item; open: boolean; onToggle
   </article>;
 }
 
+/** a direction of a command: one arrow drawn the same for all eight (a font's diagonal
+ *  arrows often don't match its straight ones), the diagonals longer so they look as long */
+const ARROW: Record<string, [number, string]> = {
+  '→': [0, 'forward'], '↘': [45, 'down-forward'], '↓': [90, 'down'], '↙': [135, 'down-back'],
+  '←': [180, 'back'], '↖': [225, 'up-back'], '↑': [270, 'up'], '↗': [315, 'up-forward'],
+};
+const Arrow = ({ c }: { c: string }) => <svg className="arw" viewBox="0 0 24 24" role="img" aria-label={ARROW[c][1]}>
+  <path d={ARROW[c][0] % 90 ? 'M2.5 12h19M15.5 6l6 6-6 6' : 'M4 12h15M13 6l6 6-6 6'} transform={`rotate(${ARROW[c][0]} 12 12)`} fill="none" stroke="currentColor"
+    strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round" /></svg>;
+
 /** one feature on the group card: its own checkbox and name (the character, then the ability:
  *  "Dan: Air Hisshou Buraiken"); expanded, its text, Details button and settings too */
 function Member({ it, open }: { it: Item; open: boolean }) {
@@ -95,7 +105,13 @@ function Member({ it, open }: { it: Item; open: boolean }) {
     <label>
       <span className="gmh">
         <input type="checkbox" aria-label={it.name} checked={on} onChange={e => { const v = e.target.checked; act(d => toggle(d, f, v)); }} />
-        <h4>{who && <span className="gwho">{who}</span>}<span className="gwhat">{what}</span></h4>
+        <span className="gnm">
+          <h4>{who && <span className="gwho">{who}</span>}<span className="gwhat">{what}</span></h4>
+          {(INPUT[f] ?? []).slice(0, open ? undefined : 1).map(([cmd, when]) => <span key={cmd} className="ginp">
+            <kbd>{[...cmd].map((c, i) => c in ARROW ? <Arrow key={i} c={c} /> : c)}</kbd>
+            {when && <span className="gwhen">{when}</span>}
+          </span>)}
+        </span>
       </span>
     </label>
     {open && <div className="tx"><Cell text={it.brief} /></div>}
