@@ -1269,6 +1269,72 @@ he reaches the floor 14 or 15 frames after the hit (its hit stop included), 101 
 forward, and lies down. His own j.HP is unchanged. The j.HP's swing sound is not played (the game
 plays it in `jump_punch`, not from the animation).
 
+Colossus's lift-and-hurl animations are in `PL32_DAT.BIN` (group 15, section 5): 15/11 (32 frames,
+0x3C74 into the section) crouches and reaches (frames 0 to 11), raises both arms straight up
+(frames 12 and 13; 13 has `cg_type` 1), winds up one arm (14 to 21) and throws (22, `cg_type` 1),
+then strides (23 to 31); 15/19 (9 frames, 0x3BBC) is a two-handed hurl, `cg_type` 1 on frames 4
+and 8; 15/12 (0x4274, two frames of 8, looping) leans back with both arms up behind his head and
+the legs tucked, as in a jump; 15/20 (0x3EF8) is a lunging one-hand reach (frame 0, 16 frames)
+and then six frames curled in a tumbling ball. None of them has a grip or a frame box. His
+throws are `pl32_catch` by `catch_no`: 0 and 4 the Giant Swing (15/0 to 15/2, record 0x20, 24
+damage, its toss `damage_type` 0x22, `FLY_SCREEN`), 1 the kick throw (15/3: lifted onto his
+shoulders on grips 8, 10, 11, 12, 14 and 15, a hop, a sit-out slam; 15/23 is its frames 4 to 8;
+record 0x21, 16, `catch_type` 2) and 2 the punch throw (15/6, a bridge suplex backward; record
+0x22, 16, `catch_type` 16); `pl32_hold`'s table has five entries, for `catch_no` 0 to 4. His
+special moves are types 0 to 6 (`pl32_sp_atck`), his commands use `com_w0` to `com_w3`, and his
+Super Armor is ↓↙← + both punches. His routine table `pl32_tbl` is at file 0x3380 of
+`S_PL32A.BIN` to `S_PL32F.BIN` (six copies loaded 0x8000 apart from 0x8CE30000): `pl_tbl[1]`
+`pl32_com_ck` +0x1C, `[8]` `pl32_sp_atck` +0x24DC, `[10]` `pl32_catch_set` +0x28DC, `[11]`
+`pl32_catch` +0x2FE8, `[12]` `pl32_hold` +0x3204 from the slot. His hold table (section 3, file
+0x11B9A0: a row of 128 grips for each victim, 8 bytes each: x, y, the victim's group-16 pose,
+dir, prio, turn) has grips 27 to 127 empty for every victim but Servbot (whose row has data from
+80 on); grip x is negative in front of him. Grip 14, the kick throw's victim lying flat over him,
+is pose 15 (flat) for every victim. His hit records 0x24 to 0x2F (section 8) are empty.
+
+A thrower holds his victim only while he sets `catch_flag` (+0x1EA) each frame of `PL_CATCH`
+(routine_1 1); a frame without it, `pl_caught` drops the victim. The engine calls the thrower's
+`pl_tbl[12]` on the victim each frame to place him. While a throw holds, neither fighter can be
+hit: `pl_main` clears `dm_flag` each frame for `PL_CATCH` and for `PL_CAUGHT` with no
+`catch_type`. The throw check (`pl_catch_ck`, 0x8C045790: the thrower's frame's throw box, and
+`catch_stance_ck`, `catch_ck`) refuses a lying target (`pl_stance` 3), a target in hit or block
+stun or guarding, and one in the air; `pl_catch_set` (0x8C0522E0) does not check: it links the
+two, calls the thrower's `pl_tbl[10]`, sets routine_1 1 and 2 (`PL_CAUGHT`, action 31) and copies
+`catch_no` to the victim. Cyclops's command throw is that check behind a command record (→↘↓↙← +
+punch, `com_catch`). A held victim is let go when the thrower sets his `catch_type`: 1
+`caught_blow` throws him along the record in his `atck_no` (`catch_blow_spd_fix`: angle (40 −
+vector) & 31 of 32 steps, so 24 is straight forward and 0 straight up; `FLY_SCREEN` in its
+`damage_type` sets `fly_screen_flag` +0x235, the screen following him), 2 `caught_slam` slams him.
+`jump_dir` +0x1D3 is −1 straight up, 0 forward and 1 back (`pl_jump_spd_set`).
+
+The Mayhem feature `colossus_lift` (`tools/colossus_lift.py`) is the overhead lift of Children of
+the Atom as a command throw: →↘↓↙← + one punch on the ground (both punches stay his Super Armor),
+on command work `com_w11` (+0x3C4). With the opponent lying within 200 units across and 24 of his
+floor, or in reach of `pl_catch_ck`, it sets throw number 5 (with the no-escape bits, 0xC5) and
+calls `pl_catch_set`; with neither it starts special move 7, which holds 15/20's reach (given his
+standing body boxes) for 24 frames. It points `pl32_tbl[1]`, `[8]`, `[10]`, `[11]` and `[12]` at
+code that handles those and passes the rest on to his own. The lift plays 15/11 from frame 4 and
+holds frame 13; the victim is placed from frame 12 on, on grips 27 to 32 (15/11 frames 12 to 21,
+15/19 frames 0 to 4, 15/12), each made from that victim's grip 14 moved up to his hands. Holding
+him, ↑ jumps that way (`pl_jump_spd_set`; a super jump when ↓ came in the 12 frames before) on
+15/12, back to 15/11 frame 13 on landing; → or ← alone do nothing. ↓ + punch or kick hands over
+to his kick throw (`catch_no` 1) at 15/23, or in the air at its fall 15/7, so he lands in the
+sit-out slam; ← + punch to his punch throw (`catch_no` 2) at 15/6 frame 2; → or no direction +
+punch plays 15/19 and lets go on its `cg_type` frame with `catch_type` 1 and record 0x20; kick
+with no direction, → or ← (turning round), and punch or kick in the air without ↓, play 15/11
+from frame 14 and let go on frame 22 with record 0x24 (record 0x20 with 28 damage, vector 27 and
+power 16) on the ground and from a super jump, or 0x25 (the same without `FLY_SCREEN`) from a
+normal jump. 180 game frames after the grab (`timer0`; the throws stop it), a victim still held
+is let go with `pl_act_set(victim, N_AIR_RECOVER)` (0x8C0532A8, action 15) and a hop, and
+Colossus stands (`pl_stand_ret`) or falls (`pl_jump_ret`). Measured against Ryu
+(`tests/autotest/test_colossus_lift.py`): his crouching HK leaves Ryu lying and the lift takes him
+if it comes before Ryu's wake-up; it takes him standing too; Ryu is held 236 units above
+Colossus's feet; a jump carries him 144 units forward or back, a super jump to 548; the pile
+driver and the suplex do 16 and the hurl 24; the throw across the screen does 28 and peaks at 857
+(1,275 from a super jump), reaching the stage's edge with the screen following, or about 560
+units on screen from a normal jump; out of reach the whiff lasts 19 screen frames; the air
+recovery comes 180 game frames after the grab (143 screen frames at turbo speed 4), in the air
+too, where Colossus then lands free.
+
 The other move types nothing assigns either run a used routine or set no animation: Hulk 1, 7
 and 8; Juggernaut 5, 6 and 8 (`pl_stand_ret`); Storm 7, 9 and 10 (empty routines); Silver Samurai
 12; Omega Red 13 to 15; Iron Man 9; Thanos 5 and 7; Jin 6; Sabretooth 6. Mega Man's 13 is past the
@@ -1278,7 +1344,8 @@ Among the animations nothing plays, those with art that no played animation show
 borrowed-power animations of Rogue's (21/14 to 21/17, 21/21, 21/31; Power Drain gives only
 Ken's, Zangief's, Cammy's, Wolverine's, Bone Wolverine's and Akuma's; the new art is mostly the
 effects drawn on her own body frames), Colossus's lift-and-hurl set (15/10 to 15/22 and 20/8,
-with no boxes and no hold grips), Sakura's chain of sweeps (22/11) and Spiral's six-armed kick
+with no boxes and no hold grips; the Mayhem feature `colossus_lift` plays 15/11, 15/12, 15/19
+and 15/20), Sakura's chain of sweeps (22/11) and Spiral's six-armed kick
 (20/4, frames 5 to 8).
 
 Some normals that look unused are picked by a held direction, the range, a chain or a state:

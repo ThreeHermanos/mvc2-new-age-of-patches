@@ -667,6 +667,19 @@ export const SECTIONS: Section[] = [
           <li>Measured on Ryu's wake-up, a push-block mash (↙ + LP+HP) that gets thrown: thrown on frame 4, broken apart on frame 27, the same as mashing →+HP.</li></ul>}
         code={<Code f="src/pl_act.c" l="347-473" fn="pl_catch_escape" />}
         play="The tech is the throw input, so mashing a throw both throws and techs. The 10-frame wait means a press right as the grab lands is too early. Down-back counts as back: a push-block mash that gets thrown breaks the throw too." />
+      <Spec name="Holding a thrown fighter" tags={['throws']}
+        trigger="From the grab to the let-go, the thrower runs PL_CATCH and the victim PL_CAUGHT; the thrower's catch routine runs each frame and the victim follows it."
+        numbers={<ul><li>The thrower must set <code>catch_flag</code> every frame of the throw. A frame without it and the victim drops.</li>
+          <li>Each frame the engine calls the thrower's hold routine on the victim to place him, at the grip the thrower's frame names.</li>
+          <li>While the throw holds, neither fighter can be hit, by the opponent or by an assist. Once the thrower lets go (sets the victim's <code>catch_type</code>), the victim can be hit and juggled.</li>
+          <li>The throw check refuses a lying target, but the throw start, <code>pl_catch_set</code>, does not: code can grab an opponent off the floor.</li></ul>}
+        more={<ul><li><code>pl_catch_set</code> links the two, calls the thrower's catch set-up, and copies the thrower's <code>catch_no</code> to the victim; the thrower's catch and hold routines pick the throw by it.</li>
+          <li>The Marvelous Mayhem feature <Tool f="tools/colossus_lift.py">colossus_lift</Tool> gives Colossus his overhead lift from Children of the Atom as a command throw, from his unused animations 15/11, 15/12, 15/19 and 15/20:
+            →↘↓↙← + punch next to the opponent, standing, crouching or lying; out of reach he lunges at the air (15/20) for 24 frames. Holding him overhead, Colossus jumps or super jumps (↓ then ↑, leaning back with him on 15/12) inside his catch routine, which keeps setting <code>catch_flag</code>.
+            ↓ + punch or kick hands the hold to his kick throw (a pile driver, 16 on Ryu), ← + punch to his punch throw (a bridge suplex, 16), → or no direction + punch hurls him (the Giant Swing toss's record, 24), and kick throws him high across the screen (28, peaking at 857, the screen following him; from a normal jump it doesn't follow).
+            180 game frames after the grab a victim still held goes straight into an air recovery (measured: on the ground and in a super jump).</li></ul>}
+        code={<><Code f="src/pl_act.c" l="556-600" fn="pl_catch_set" />, <Code f="src/pl_main.c" l="1778-1812" fn="pl_caught" />, <Code f="src/pl_main.c" l="308-309" fn="pl_main" />, <Code f="src/hit.c" l="287-345" fn="pl_catch_ck, catch_stance_ck, catch_ck" />, <Code f="src/s_pl32.c" l="2286-2293" fn="pl32_hold" /></>}
+        play="A throw can carry its victim anywhere its routine moves the thrower, as long as the routine keeps holding him, and both fighters are out of reach of every hit until it lets go." />
       <Spec name="Invincibility" trigger="One timer, catch_ng_timer: while it runs the fighter can't be hit or thrown."
         numbers={<table className="grid"><tbody>
           <tr><td>Get-up, rise or roll</td><td>every frame</td></tr><tr><td>Lying down</td><td>2 frames, then hittable</td></tr>

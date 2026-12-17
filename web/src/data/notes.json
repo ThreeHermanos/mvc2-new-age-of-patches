@@ -377,6 +377,14 @@
    "sakura_haru_ichiban"
   ],
   [
+   "chr",
+   "Character",
+   "Colossus: Overhead Lift",
+   "Colossus's lift from Children of the Atom as a command throw: grab the opponent, standing or lying on the floor, hold him over your head, carry him around, then slam or throw him. MvC2 has the animations for it, but no move ever plays them.",
+   "A command throw: on the ground, half circle back + punch (forward, down-forward, down, down-back, back + LP or HP) next to the opponent, standing, crouching or knocked down. Colossus picks him up and holds him overhead; the grab can't be broken. With no one in reach he lunges and grabs at the air.\n\nWhile holding him: up jumps straight up with him, up-forward and up-back jump that way, and down then up super jumps. Forward or back alone does nothing.\n\nDown + punch or kick is a pile driver (his kick throw's sit-out slam). Back + punch is a bridge suplex backward (his punch throw), and forward or no direction + punch hurls the opponent forward. Kick with no direction or forward winds up and throws him high across the screen into the corner, the screen following him; back + kick throws him the other way.\n\nIn the air: down + punch or kick is a pile driver on landing. Punch or kick otherwise is the throw across the screen, forward, or the other way with back; the screen follows him only from a super jump.\n\nThree seconds after the grab, an opponent still held breaks free into an air recovery, and Colossus can act again. LP+HP is still his Super Armor. The computer doesn't use the move.",
+   "colossus_lift"
+  ],
+  [
    "sys",
    "Testing",
    "Quick Start (testing)",
