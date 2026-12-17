@@ -80,12 +80,15 @@ export function poseAt(a: Actor, t: number) {
   // m: the animation frame the motion is at. A hit stop holds the fighter's place while the frames
   // with a jump code play on (pl_frame_jump): e moves on, m doesn't
   const m = e;
-  for (const [f, L, att] of s.fz ?? []) {
+  // (a later hit stop starts where the earlier ones' jump codes have left the animation)
+  let jumped = 0;
+  for (const [f, L, att] of [...(s.fz ?? [])].sort((u, v) => u[0] - v[0])) {
     if (!att || t <= f) continue;
     const el0 = f - s.at - (s.fz ?? []).filter(z => z[0] < f).reduce((m, z) => m + Math.min(Math.max(0, f - z[0]), z[1]), 0);
-    const e0 = (s.e0 ?? off) + Math.min(el0, Math.max(0, s.n - 1));
-    e += jumpCodes(a.C, s.g, s.i, e0, Math.min(t - f, L)) - e0;
+    const e0 = (s.e0 ?? off) + Math.min(el0, Math.max(0, s.n - 1)) + jumped;
+    jumped += jumpCodes(a.C, s.g, s.i, e0, Math.min(t - f, L)) - e0;
   }
+  e += jumped;
   const clip = clipOf(a.C, s.g, s.i, Math.max(off + Math.max(1, s.n), e + 1), s.hold);
   const layers = clip ? clipLayers(a.C, clip, e).filter(L => !L.fx || L.kind === 'body' || L.fx.at >= off) : [];
   return { s, x, y, fr: (clip?.body[e] ?? null) as Frame | null, layers, off, e, m };

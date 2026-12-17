@@ -827,8 +827,9 @@ explorer's scenes by these rules and scores them against the traces (docs/media-
 - **Hit stop:** a contact gives both fighters the record's `hit_stop` (+0x05; 10 for these normals,
   for the Shoryuken's record 51 and for Magneto's throw). The attacker's animation and place hold for
   `hit_stop` frames after the contact frame, except frames whose `cg_prm` has bit 7, which play on
-  (`pl_frame_jump`, called in the hit stop outside `PL_DAMAGE`): leaving such a frame with low bits n
-  steps back n − 1 frames. Magneto's j.HK (12/2) cycles sprites 661, 662, 663 through the hit stop
+  (`pl_frame_jump`, called in the hit stop outside `PL_DAMAGE`): each hit stop frame on such a frame
+  steps the animation once and then, with low bits n, goes back n − 1 frames from the frame it was
+  on and starts that one again. Magneto's j.HK (12/2) cycles sprites 661, 662, 663 through the hit stop
   and goes on to 664 after it. Only the animation plays on: the place holds (Psylocke's blade, 21/12,
   whose 539 frame has `cg_prm` 0x81, shows 539 at the same height through both of its hit stops). The fighter hit or guarding holds one frame more: its reaction's first
   frame shows on the contact frame, through the hit stop and on the two frames after.
@@ -1195,13 +1196,17 @@ explorer's scenes by these rules and scores them against the traces (docs/media-
   - After the tri-jump's ↓+LK in front: pushed out of Ryu to 3 by frame 0, it holds there through
     the hit stop (1 to 11), lands (1/4) on 12 at 9 and crouches (3/0) from 14.
   - The Psy-Blade on a crouching Ryu: 13/6 from the contact, then the same launch (13/10 on 7).
-  - `pl_frame_jump` (pl_sub.c) acts only when the animation's `cg_prm` byte changes: it compares
-    the new frame's `cg_prm` with the old one, so a run of frames sharing a jump code (Magneto's
-    j.HK, 661 to 663, all 0x80) plays straight through, and the jump back happens on leaving the
-    frame whose code differs (663, 0x83, back 2 frames). It reloads the frame it jumps back to,
-    with its timer one longer, and steps it once. Psylocke's blade (539, 0x81, back 0 frames)
-    holds 539 through both of its hit stops; the first frame after the first stop is 539 in the
-    game, and the frame after the second is 541.
+  - `pl_frame_jump` (pl_sub.c) steps the animation once, then with low bits n in the old frame's
+    `cg_prm` reloads the frame n − 1 before it (`cg_adrs` from before the step), its counter one
+    longer, and steps it once: that frame starts again at its full length. Its "same frame: stay"
+    test compares an unsigned copy of `cg_prm` with the signed field, so for a jump code (bit 7) it
+    never passes and the reload comes on every hit stop frame, whether or not the step left the
+    frame. The reload doesn't set `frame_box`: the boxes stay those of the frame the step reached.
+    Magneto's j.HK (661 to 663 0x80, 663 0x83: back 2) cycles 661, 662, 663. Psylocke's blade
+    (539 0x81, back 0) holds 539 with its counter at 2 through both hit stops (traces
+    `dashpsy_*`), so the frame after each stop is 539 again, then 540 and 541: its second hit
+    (539 again, `cg_type` 1) comes on frame 9, guarded or hit. On hit the first lifts Ryu (13/0
+    or 13/6, then 13/16 on 8) and the second catches him in the air (13/10).
   - The True Reversals Shoryuken cells with the call: Captain comes in on frame 1 and the
     Shoryuken starts on frame 1, as without the call. It hits Magneto on 4 against the meaties,
     the s.LP, both tri-jumps, the throws and the late low, and the Corridor finds him down

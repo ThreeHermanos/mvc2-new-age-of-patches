@@ -5,8 +5,8 @@
 
    - Hit stop: both fighters freeze for the hit record's hit_stop (byte 5). The attacker's
      animation and motion stop for hit_stop frames, except frames with a jump code (cg_prm bit 7),
-     whose animation plays on (his place still holds: scene.ts poseAt m): leaving one whose low
-     bits are n steps back n - 1 frames (pl_frame_jump). The
+     whose animation plays on (his place still holds: scene.ts poseAt m): each hit stop frame on
+     one whose low bits are n then steps back n - 1 frames and starts it again (pl_frame_jump). The
      defender stops for one frame more (a thrown fighter doesn't). Their later segments start
      that much later; before a later contact of theirs, the segments between give the frames
      back, latest first, so that contact keeps its frame.
@@ -106,8 +106,10 @@ function locate(c: NonNullable<ReturnType<typeof framesOf>>, e: number): [number
 }
 
 /** the game frame into animation g/i an attacker shows after j of its hit stop frames, from e0
- *  (pl_frame_jump: frames with cg_prm bit 7 play on, and leaving one with low bits n steps back
- *  n - 1 frames) */
+ *  (pl_frame_jump: on a frame with cg_prm bit 7 the animation steps once, then with low bits n goes back
+ *  n - 1 frames and starts that one again. Its "the same frame: stay" test compares an unsigned
+ *  copy of cg_prm with the signed field, so for these codes it never passes: the step back comes
+ *  every hit stop frame, whether or not the frame ended) */
 export function jumpCodes(C: CharData, g: number, i: number, e0: number, j: number) {
   const c = framesOf(C, g, i); if (!c) return e0;
   let e = e0;
@@ -115,7 +117,7 @@ export function jumpCodes(C: CharData, g: number, i: number, e0: number, j: numb
     const [k, start] = locate(c, e), prm = parseInt(c.frames[k][2].substr(0, 2), 16);
     if (!(prm & 0x80)) continue;
     e++;
-    if (e >= start + dur(c.frames[k]) && !(prm & 0x40) && (prm & 15)) {
+    if (!(prm & 0x40) && (prm & 15)) {
       const back = k - ((prm & 15) - 1);
       e = start - c.frames.slice(back, k).reduce((n, f) => n + dur(f), 0);
     }

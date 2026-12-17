@@ -25,7 +25,7 @@ This file covers the wake-up explorer (`web/src/design/`) and its simulation API
 | Hit records: hit stop, damage kind, power, vector, mark, sound, guard time, `FLY_SCREEN` | Section 8 (`HIT_DATA`) |
 | Throw holds: each grip's x, y, victim animation, facing, priority and turn (`grips` in each character's file) | Section 3 (`sprite_dump.py hold_table`) |
 | Ground hit reaction and its length | `pl_dmg.c dm_char_set` (`hitsim.ts`) |
-| Hit-stop shake; frames that play through a hit stop | `dm_ko_shake`; `pl_sub.c pl_frame_jump` (missing its 0x40 branch) |
+| Hit-stop shake; frames that play through a hit stop | `dm_ko_shake`; `pl_sub.c pl_frame_jump`, the step back every hit stop frame (missing its 0x40 branch) |
 | Slide on hit and guard | `pl_dmg.c guard_back_set`, `back_step_tbl` (`game_tables.json`) |
 | Guard stun, in every verdict, advantage note and drawn blockstun (`frames.ts guardStunOf`) | `pl_dmg.c guard_char_set` (`profile.ts guardTime`) |
 | Push between fighters | `pl_sub.c pl_push`, `push_both`, `push_one` (no wall branch) |
@@ -116,14 +116,13 @@ Most hand-written parts exist because outcomes are planned rather than stepped. 
 
 - Boxes meet as `hit_box_ck` has it: strictly, on both axes.
 
-`tests/autotest/box_contacts.ts` holds it against the planned contacts of all 520 first-level cells: 584 of 637 meet on the planned frame, 35 a frame or two off, 18 not at all, and the boxes find 80 the plan lacks. What is left:
+`tests/autotest/box_contacts.ts` holds it against the planned contacts of all 520 first-level cells: 634 of 671 meet on the planned frame, 19 a frame or two off, 18 not at all, and the boxes find 46 the plan lacks. What is left:
 
 | Gap | Cells | Next |
 |---|---|---|
-| The Psy-Blade's second hit: found on 8, planned on 9; on hit the plan has none, though the traced launch shows it | 50 | The frames after a hit stop (`pl_frame_jump`'s 0x40 branch); the plan's second contact on hit |
 | Ryu's attacks (cr.LP and the reversals on frame 5) meet a frame before the planned contact | 16 | The press-to-animation timing of Ryu's moves in the scenes |
 | Magneto's attacks on Captain Commando on 25, the Corridor on Magneto on 37 and 40 where the plan has no contact | About 30 | Cell by cell: the plan's verdicts there |
-| The bait and the shimmy's later hits (21, 30, 36, 74), and Ryu's on 4 (the Shoryuken through the cross-up) and 12 | About 20 | Cell by cell |
+| The bait and the shimmy's later hits (21, 30, 36, 41, 74), and Ryu's on 4 (the Shoryuken through the cross-up) and 12 | About 20 | Cell by cell |
 | A defender's boxes on a contact frame are his reaction's first frame; the game checks the pose his act set that frame | All | The pose without the hit, for the contact frame |
 
 Moves that live in each character's own code (dashes, specials, the stepping punch) need their own port, or a general reader of the frames' `cg_type`/`cg_prm` codes. That's about 59 `s_plXX.c` files.

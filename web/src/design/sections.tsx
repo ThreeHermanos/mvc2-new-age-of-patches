@@ -214,8 +214,10 @@ export const SECTIONS: Section[] = [
           <p>The defender leaves the guard action only when he does something or lets go of back.</p>
           <h5>When the formula is off</h5>
           <ul><li>The attacker's animation doesn't always stand still in the hit stop. On a frame with a jump code (cg_prm bit 7),
-            pl_frame_jump keeps running the frame's timer and loops it back, so the move can end sooner after contact than its
-            frame count says. Magneto's s.LP ends 2 frames early when blocked; his cr.LK doesn't (measured).</li>
+            pl_frame_jump steps the frame each hit stop frame and, with the code's low bits n, starts the frame n − 1 back again
+            (every frame: its "same frame" test compares an unsigned copy with the signed byte, so it never passes). The move
+            can end sooner after contact than its frame count says, or hold: Psylocke's Psy-Blade holds its 0x81 frame through
+            both hit stops and hits again on frame 9, guarded or not (measured). Magneto's s.LP ends 2 frames early when blocked; his cr.LK doesn't (measured).</li>
           <li>A move can hit more than once: Magneto's s.HK is blocked twice, on its 7th frame and again on its 19th, just after the
             first hit stop, and the second block sets guard_timer again (measured).</li>
           <li>Measured blocked on their first active frames: Magneto's cr.LK −1 (11 − 12, the formula's figure; +2 on its last active

@@ -831,11 +831,21 @@ function plan(aid: string, did: string, v: Verdict, F: Moves, tr: boolean, call 
         labels.push({ at: ev.confirm, n: 20, text: 'Hit confirm: Magneto super jumps after him, his j.HK knocks him away, and he air dashes ↘ to the floor: the infinite\'s setup.' });
       }
       else if (aid === 'crhp') R.knock(ev.at, p, dir, face, { h: 110, d: 30 });                       // the cr.HP launches
-      else if (ev.by === 'psy') R.react(ev.at, ev.how === 'cr' ? 'hitCr' : 'hitHi', p, dir, face, 24); // the heavy Psy-Blade: 24 frames (13/6 on a crouch)
+      else if (ev.by === 'psy') {
+        // the heavy Psy-Blade: 24 frames (13/6 on a crouch), hit again PSY_AGAIN on (measured.ts
+        // plays the game's lift from the first hit, the second's hit stop in it)
+        const an = ev.how === 'cr' ? 'hitCr' : 'hitHi';
+        R.react(ev.at, an, p, dir, face, 24);
+        const t2 = ev.at + PSY_AGAIN, q = R.cut(t2);
+        R.put(t2, 24 - PSY_AGAIN, an, q.x, { x1: p.x + dir * 16, face, tint: 'hit' }).put(ev.at + 24, 60, an === 'hitCr' ? 'crouch' : 'stand', p.x + dir * 16, { face });
+      }
       else R.react(ev.at, ev.how === 'lo' ? 'hitLo' : ev.how === 'cr' ? 'hitCr' : 'hitHi', p, dir, face, 11);   // a light normal: 11
       // a light normal's hit on frame 1 leaves Ryu free on 23 (measured, the hit stop and the stun)
       R.span(ev.at, ev.at + (ev.by === 'psy' || aid === 'thr1' || aid === 'crhp' || ev.how === 'air' ? 24 : LIGHT_HIT), 'wk', 'hit');
       sparks.push({ at: ev.at, n: 12, x: mid(ev.at, by), y: aid === 'slp' ? 92 : ev.how === 'lo' || ev.how === 'cr' ? 22 : 64, kind: 'hit' });
+      // the blade's first hit lifts him, crouching or not, and its second (PSY_AGAIN on) hits him in
+      // the air (measured: every cell)
+      if (ev.by === 'psy') sparks.push({ at: ev.at + PSY_AGAIN, n: 12, x: mid(ev.at + PSY_AGAIN, by), y: 70, kind: 'hit' });
       labels.push({ at: ev.at, n: 30, text: title });
       break;
     }
@@ -856,7 +866,8 @@ function plan(aid: string, did: string, v: Verdict, F: Moves, tr: boolean, call 
       }
       const p = R.cut(ev.from), face = toM(ev.at);
       guardFrom(ev.from, ev.crouch, 70, face);
-      // the blade hits a standing guard a second time PSY_AGAIN frames on (it passes over a crouch)
+      // the blade hits a standing guard a second time PSY_AGAIN frames on (it passes over a crouch);
+      // on frame 9: its 0x81 frames step back through the first hit stop (hitsim.ts jumpCodes)
       const again = ev.by === 'psy' && !ev.crouch && !ev.more ? ev.at + PSY_AGAIN : null;
       const hits: [number, Track][] = [[ev.at, by], ...(ev.more ? [[ev.more, M] as [number, Track]] : []), ...(again != null ? [[again, by] as [number, Track]] : [])];
       for (const [h, who] of hits) {
