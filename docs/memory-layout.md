@@ -873,9 +873,16 @@ explorer's scenes by these rules and scores them against the traces (docs/media-
   and the frame of every animation (`tests/autotest/blow_check.ts`).
 - **Hit check** (`hit.c hit_ck_side`, `hit_ck_work`): each frame, after the moves, an attacker
   whose `hit_flag` is clear and whose `atck_flag` is set is checked against each fighter of the
-  other side whose `hit_box_no` is clear and whose `dm_flag` is set; `act_get_up` clears `dm_flag`
-  every frame of a get-up, so a fighter getting up can't be hit. Stepping the explorer's scenes
-  by these boxes (`boxstep.ts`) meets 399 of the planned contacts on their frame.
+  other side whose `hit_box_no` is clear and whose `dm_flag` is set. `pl_main.c` sets `dm_flag`
+  each frame after the act and clears it while `catch_ng_timer` runs (counted down before the act)
+  or while the fighter throws or is thrown: `act_get_up` sets the timer to 1 every get-up frame,
+  `act_change_assist` to 2 every frame of an assist's jump in, so an assist can't be hit until the
+  second frame after he lands. A move re-arms its attack in its own code when a frame's `cg_type`
+  code comes (`s_pl00.c` stand_mk: sets `atck_no`, clears `hit_flag` and `cg_type`;
+  `s_pl08.c spin_move`, the Psy-Blade: when `cg_type` changes, so its frames, all coded 1 after the
+  first four, hit twice). A shot's pieces share one hit (`HIT_OWNER` copies `hit_flag` to the
+  owner). Stepping the explorer's scenes by these rules (`boxstep.ts`) meets 534 of the 637
+  planned contacts on their frame.
 - **Captain Commando's Corridor** (`shl38_00.c shl38_00_corridor_init`): an assist's shot takes
   record 64 of his file (78 and 49 are his own special's), hit stop 12 and, its `atck_kind` 0x20,
   guard stun 18: Magneto blocking it on 37 is free on 68, as measured.

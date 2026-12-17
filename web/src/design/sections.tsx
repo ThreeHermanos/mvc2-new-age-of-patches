@@ -720,7 +720,7 @@ export const SECTIONS: Section[] = [
           <tr><td>Get-up, rise or roll</td><td>every frame</td></tr><tr><td>Lying down</td><td>2 frames, then hittable</td></tr>
           <tr><td>After an OTG</td><td>the rest of that knockdown</td></tr><tr><td>Stun pop</td><td>all of it</td></tr>
           <tr><td>After a hyper's freeze</td><td>12</td></tr><tr><td>Crossover counter partner</td><td>coming in + 30</td></tr>
-          <tr><td>Tag, assist, DHC entries; all exits</td><td>every frame</td></tr><tr><td>Throw tech</td><td>4</td></tr>
+          <tr><td>Tag, assist, DHC entries; all exits</td><td>every frame (an assist: to his landing and the frame after)</td></tr><tr><td>Throwing, or being thrown</td><td>not a timer: all of it</td></tr><tr><td>Throw tech</td><td>4</td></tr>
           <tr><td>A move's own invincibility (Shoryuken)</td><td>not a timer: frames with no hurt box</td></tr></tbody></table>}
         code={<><Code f="src/pl_main.c" l="306-309" />, <Code f="src/pl_main.c" l="835-893" fn="act_get_up_*" /></>}
         play="There is no reversal flag or reversal invincibility in the code: a reversal is a move whose first frames have no hurt box, done on the first frame it is allowed." />

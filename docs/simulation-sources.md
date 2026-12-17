@@ -108,14 +108,21 @@ Most hand-written parts exist because outcomes are planned rather than stepped. 
 | `second.ts`: the per-option drawing for Magneto's follow-ups and Ryu's answers | About 15 options and 8 answer rows |
 | `secondsim.ts sceneFrom`, `ThirdStep.tsx spliceScene`, `wakeup3_results.py third()`: joining a later step onto shared measured bases | Every later step: each step would restart from `stateAt()` of its own cell |
 
-**Started: contacts by the boxes.** `boxstep.ts boxContacts` steps a scene frame by frame and finds each contact by the shown frames' attack and hurt boxes (`hit.c hit_ck_side`, `box_ck`; nothing hits a fighter getting up, whose `dm_flag` `act_get_up` clears; an attack hits a fighter once until its animation or attack byte changes or its boxes go out). `tests/autotest/box_contacts.ts` holds it against the planned contacts of all 520 first-level cells: 399 meet on the planned frame, 39 one or two frames off, 199 not at all, and the boxes find 120 the plan lacks. What is left:
+**Started: contacts by the boxes.** `boxstep.ts boxContacts` steps a scene frame by frame and finds each contact by the shown frames' attack and hurt boxes and the shots' (`hit.c hit_ck_side`, `box_ck`):
+
+- A fighter is hittable unless his `dm_flag` is clear (`pl_main.c`): getting up, throwing or thrown, or an assist from his jump in to the second frame after he lands (`act_get_up`, `act_change_assist` keep `catch_ng_timer` set).
+- An attack hits a fighter once until it is re-armed: a new animation, its boxes going out, or a new frame whose `cg_type` code is set and differs from the frame before (the move's own code clears `hit_flag`: `s_pl00.c` stand_mk, `s_pl08.c spin_move`).
+- Shots are the projectile layers the scene draws, with their frames' boxes; the pieces of one effect share one hit (`HIT_OWNER`).
+
+`tests/autotest/box_contacts.ts` holds it against the planned contacts of all 520 first-level cells: 534 of 637 meet on the planned frame, 55 a frame or two off, 48 not at all, and the boxes find 110 the plan lacks. What is left:
 
 | Gap | Cells | Next |
 |---|---|---|
-| Shots: the Corridor's flames (frame 37) and the Psy-Blade's later hits | About 50 | Step the effects' own boxes (each shot's frames, `shl38_00.c`, `s_pl08.c`) |
-| The cross-up tri-jump (`tjx`): the planned j.LK on frame 1, the boxes on 3 or not at all, and a later contact on 12 | 57 | Magneto's place in the cross-up: the scene's path isn't the game's there |
+| The cross-up tri-jump (`tjx`): the planned j.LK on frame 1, the boxes on 3 or not at all, and a later contact on 12 | About 90 | Magneto's place in the cross-up: the scene's path isn't the game's there |
+| The Psy-Blade's second hit: found on 8, planned on 9; on hit the plan has none, though the traced launch shows it | 50 | The frames after a hit stop (`pl_frame_jump`'s 0x40 branch); the plan's second contact on hit |
 | Ryu's attacks (cr.LP and the reversals on frame 5) meet a frame before the planned contact | 16 | The press-to-animation timing of Ryu's moves in the scenes |
-| The bait and the shimmy's later hits (30, 36, 41, 74) and Ryu's on 12, 18, 19 after a throw | About 20 | Cell by cell |
+| Magneto's attacks on Captain Commando on 25, the Corridor on Magneto on 37 where the plan has no contact | About 30 | Cell by cell: the plan's verdicts there |
+| The bait and the shimmy's later hits (21, 30, 36, 74) and Ryu's on 4 and 12 | About 20 | Cell by cell |
 
 Moves that live in each character's own code (dashes, specials, the stepping punch) need their own port, or a general reader of the frames' `cg_type`/`cg_prm` codes. That's about 59 `s_plXX.c` files.
 

@@ -23,7 +23,7 @@ const D = W2 as unknown as SecondData, T = W3 as unknown as ThirdData, F = fallb
 const verbose = process.argv.includes('-v');
 const tally: Record<string, number> = {};
 const seen: Record<string, string[]> = {};
-const note = (k: string, line: string) => { tally[k] = (tally[k] ?? 0) + 1; (seen[k] ??= []).length < (verbose ? 40 : 6) && seen[k].push(line); };
+const note = (k: string, line: string) => { tally[k] = (tally[k] ?? 0) + 1; (seen[k] ??= []).length < (verbose ? 100000 : 6) && seen[k].push(line); };
 let cells = 0;
 for (const call of [false, true]) for (const tr of [false, true]) for (const d of DEFENCES) for (const a of ATTACKS) {
   const out = resolve(a, d, { tr, F, call });
@@ -36,7 +36,7 @@ for (const call of [false, true]) for (const tr of [false, true]) for (const d o
     console.log(tag, 'planned', (S.contacts ?? []).map(c => `${name(c.att)}>${name(c.def)} ${c.kind} ${c.at - S.free + 1}`).join('; '));
     console.log(tag, 'boxes', box.map(c => `${name(c.att)}>${name(c.def)} ${c.at - S.free + 1}`).join('; '));
     const [f0, f1] = (process.env.AT ?? '-3,25').split(',').map(Number);
-    for (let f = f0; f <= f1; f++) console.log(f, S.actors.map(o => { const p = poseAt(o, f + S.free - 1); return p ? `${o.C.name} ${p.s.g}/${p.s.i}:${p.e} ${p.x.toFixed(0)},${p.y.toFixed(0)} f${p.s.face}${p.fr ? ' a' + slots(o.C, p.fr).atk.length + ' h' + slots(o.C, p.fr).hurt.length : ''}` : '-'; }).join(' | '));
+    for (let f = f0; f <= f1; f++) console.log(f, S.actors.map(o => { const p = poseAt(o, f + S.free - 1); return p ? `${o.C.name} ${p.s.g}/${p.s.i}:${p.e} ${p.x.toFixed(0)},${p.y.toFixed(0)} f${p.s.face}${p.fr ? ' a' + slots(o.C, p.fr).atk.length + ' h' + slots(o.C, p.fr).hurt.length : ''}${p.layers.filter(l => l.kind === 'projectile').map(l => ` [${l.name} ${l.x.toFixed(0)},${l.y.toFixed(0)} sx${l.sx} a${slots(o.C, l.fr).atk.length}]`).join('')}` : '-'; }).join(' | '));
   }
   for (const c of (S.contacts ?? []).filter(c => c.kind !== 'throw')) {
     const k = box.findIndex((b, j) => !used.has(j) && b.att === c.att && b.def === c.def && Math.abs(b.at - c.at) <= 2);
