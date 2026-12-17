@@ -165,6 +165,21 @@ for (const it of items) {
   ].filter(Boolean).join('\n').toLowerCase();
 }
 export const BYID: Record<string, Item> = Object.fromEntries(items.map(i => [i.id, i]));
+
+/** A card that holds several features, each still checked on its own: every Marvelous
+ *  Mayhem feature of the Character type (one character's own ability) goes on it. */
+export const GROUP = { id: 'group:abilities', name: 'Special character abilities', type: 'Character', kind: 'chr' } as const;
+export const inGroup = (it: Item) => it.page === 'mm' && it.kind === 'chr';
+/** a character ability's commands, facing right: [command in arrows, when it works]. The
+ *  group card shows them under the ability's name when expanded. */
+export const INPUT: Record<string, [string, string?][]> = {
+  blackheart_dash_cancel: [['→→ / ←← / LP+HP', 'any dash, then act once he reappears']],
+  samurai_teleport: [['→↓↘ + LK/HK', 'with Toki-Rai on']],
+  dan_air_buraiken: [['↓↙← + LK+HK', 'in the air']],
+  chun_li_shichisei: [['↓↘→ + LK+HK', 'in the air']],
+  sakura_haru_ichiban: [['↓↘→ + LK+HK'], ['↓↙←↓↙← + LK/HK', 'in her dark form']],
+  colossus_lift: [['↓↙← + LP/HP', 'next to a knocked-down opponent']],
+};
 /** the build order of feature ids */
 export const ORDER = items.map(i => i.id);
 /** the Default selection: New Age of Patches only */

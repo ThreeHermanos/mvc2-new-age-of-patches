@@ -1,6 +1,8 @@
 /* One feature's card: check it, read its summary, expand it across its row for the whole
-   write-up and its settings. */
-import { BYID, G, O, R, T, V, X, sRow, type Item } from '../data';
+   write-up and its settings. The group card holds several features (each character's own
+   ability), each checked on its own, with the same settings a card of its own would show. */
+import { useEffect, useRef } from 'react';
+import { BYID, G, GROUP, INPUT, O, R, T, V, X, sRow, type Item } from '../data';
 import { useApp } from '../ctx';
 import { changed, toggle } from '../model';
 import { Cell, plain } from '../text';
@@ -13,15 +15,21 @@ const Chevron = () => <svg viewBox="0 0 24 24" width="16" height="16" fill="none
   strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6" /></svg>;
 
 /** the expand / collapse button; an expanded card has one in its header (hx) too */
-function XBtn({ it, open, where, onToggle }: { it: Item; open: boolean; where: Where; onToggle: (w: Where) => void }) {
+function XBtn({ name, open, where, onToggle }: { name: string; open: boolean; where: Where; onToggle: (w: Where) => void }) {
   return <button type="button" className={'xbtn' + (open ? ' up' : '')} data-xw={where} aria-expanded={open}
-    title={open ? 'Collapse' : 'Expand'} aria-label={`${open ? 'Collapse' : 'Expand'} ${it.name}`}
+    title={open ? 'Collapse' : 'Expand'} aria-label={`${open ? 'Collapse' : 'Expand'} ${name}`}
     onClick={e => { e.preventDefault(); onToggle(where); }}><Chevron /></button>;
+}
+
+/** the Details button of a Marvelous Mayhem feature (its whole explanation, in a dialog) */
+function DBtn({ it }: { it: Item }) {
+  const { showDetails } = useApp();
+  return <div><button type="button" className="btn dbtn" aria-haspopup="dialog" aria-label={`Details: ${it.name}`}
+    onClick={() => showDetails(it.id)}>Details</button></div>;
 }
 
 /** the whole write-up: problem / fix / consequences, or the brief (its details open in a dialog) */
 function Full({ it }: { it: Item }) {
-  const { showDetails } = useApp();
   if (it.page === 'nap') return <div className="full nap">
     <section><h4>Problem</h4><div className="tx p"><Cell text={it.problem} /></div></section>
     <section><h4>Fix</h4><div className="tx"><Cell text={it.fix} /></div></section>
@@ -29,7 +37,7 @@ function Full({ it }: { it: Item }) {
   </div>;
   return <div className="full">
     <div className="tx"><Cell text={it.brief} /></div>
-    {it.details && <div><button type="button" className="btn dbtn" aria-haspopup="dialog" onClick={() => showDetails(it.id)}>Details</button></div>}
+    {it.details && <DBtn it={it} />}
   </div>;
 }
 
@@ -39,23 +47,11 @@ function Clash({ it }: { it: Item }) {
   return <p className="clash">Can't be combined with {c.map((x, i) => <span key={x}>{i ? ', ' : ''}<b>{BYID[x].name}</b> ({BYID[x].page === 'nap' ? 'New Age of Patches' : 'Marvelous Mayhem'})</span>)}. Checking one unchecks the other.</p>;
 }
 
-export function Card({ it, open, onToggle }: { it: Item; open: boolean; onToggle: (id: string, w: Where) => void }) {
-  const { s, act, only } = useApp();
-  const on = s.sel.has(it.id), f = it.id;
-  const tog = (w: Where) => onToggle(f, w);
-  return <article className={'card' + (open ? ' wide open' : '') + (on ? ' on' : ' off')} data-f={f}>
-    <label>
-      <span className="hd">
-        <span className={`tag ${it.kind}`}>{it.type}</span>
-        <span className="hdr">
-          {open && <XBtn it={it} open where="hx" onToggle={tog} />}
-          <input type="checkbox" aria-label={it.name} checked={on} onChange={e => { const v = e.target.checked; act(d => toggle(d, f, v)); }} />
-        </span>
-      </span>
-      <h3>{it.name}</h3>
-      {!open && <p className="sum">{plain(it.summary)}</p>}
-    </label>
-    {open && <Full it={it} />}
+/** a feature's settings: versions, numbers, options, teams, characters, generated values */
+function Bars({ it, open }: { it: Item; open: boolean }) {
+  const { s, only } = useApp();
+  const f = it.id, on = s.sel.has(f);
+  return <>
     <Clash it={it} />
     {V[f] && <VariantBar f={f} />}
     {sRow(f).map(k => <SettingBar key={k} f={k} />)}
@@ -63,6 +59,91 @@ export function Card({ it, open, onToggle }: { it: Item; open: boolean; onToggle
     {T[f] && (on || open) && <TeamBar f={f} />}
     {R[f] && (open ? <Roster f={f} /> : <div className="rbar"><span className="rcount">{rosterCount(f, s.rc[f], only)}</span></div>)}
     {G[f] && (open ? <GenEditor f={f} /> : <div className="rbar"><span className="gcount">{genCount(f, changed(s, f).length)}</span></div>)}
-    <div className="ft"><XBtn it={it} open={open} where="fx" onToggle={tog} /></div>
+  </>;
+}
+
+export function Card({ it, open, onToggle }: { it: Item; open: boolean; onToggle: (id: string, w: Where) => void }) {
+  const { s, act } = useApp();
+  const on = s.sel.has(it.id), f = it.id;
+  const tog = (w: Where) => onToggle(f, w);
+  return <article className={'card' + (open ? ' wide open' : '') + (on ? ' on' : ' off')} data-f={f}>
+    <label>
+      <span className="hd">
+        <span className={`tag ${it.kind}`}>{it.type}</span>
+        <span className="hdr">
+          {open && <XBtn name={it.name} open where="hx" onToggle={tog} />}
+          <input type="checkbox" aria-label={it.name} checked={on} onChange={e => { const v = e.target.checked; act(d => toggle(d, f, v)); }} />
+        </span>
+      </span>
+      <h3>{it.name}</h3>
+      {!open && <p className="sum">{plain(it.summary)}</p>}
+    </label>
+    {open && <Full it={it} />}
+    <Bars it={it} open={open} />
+    <div className="ft"><XBtn name={it.name} open={open} where="fx" onToggle={tog} /></div>
+  </article>;
+}
+
+/** a direction of a command: one arrow drawn the same for all eight (a font's diagonal
+ *  arrows often don't match its straight ones), the diagonals longer so they look as long */
+const ARROW: Record<string, [number, string]> = {
+  '→': [0, 'forward'], '↘': [45, 'down-forward'], '↓': [90, 'down'], '↙': [135, 'down-back'],
+  '←': [180, 'back'], '↖': [225, 'up-back'], '↑': [270, 'up'], '↗': [315, 'up-forward'],
+};
+const Arrow = ({ c }: { c: string }) => <svg className="arw" viewBox="0 0 24 24" role="img" aria-label={ARROW[c][1]}>
+  <path d={ARROW[c][0] % 90 ? 'M2.5 12h19M15.5 6l6 6-6 6' : 'M4 12h15M13 6l6 6-6 6'} transform={`rotate(${ARROW[c][0]} 12 12)`} fill="none" stroke="currentColor"
+    strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round" /></svg>;
+
+/** one feature on the group card: its own checkbox and name (the character, then the ability:
+ *  "Dan: Air Hisshou Buraiken"); expanded, its text, Details button and settings too */
+function Member({ it, open }: { it: Item; open: boolean }) {
+  const { s, act } = useApp();
+  const on = s.sel.has(it.id), f = it.id;
+  const cut = it.name.indexOf(': ');
+  const who = cut > 0 ? it.name.slice(0, cut) : '', what = cut > 0 ? it.name.slice(cut + 2) : it.name;
+  return <section className={'gm' + (on ? ' on' : ' off')} data-f={f}>
+    <label>
+      <span className="gmh">
+        <input type="checkbox" aria-label={it.name} checked={on} onChange={e => { const v = e.target.checked; act(d => toggle(d, f, v)); }} />
+        <span className="gnm">
+          <h4>{who && <span className="gwho">{who}</span>}<span className="gwhat">{what}</span></h4>
+          {open && (INPUT[f] ?? []).map(([cmd, when]) => <span key={cmd} className="ginp">
+            <kbd>{[...cmd].map((c, i) => c in ARROW ? <Arrow key={i} c={c} /> : c)}</kbd>
+            {when && <span className="gwhen">{when}</span>}
+          </span>)}
+        </span>
+      </span>
+    </label>
+    {open && <div className="tx"><Cell text={it.brief} /></div>}
+    {open && it.details && <DBtn it={it} />}
+    {open && <Bars it={it} open />}
+  </section>;
+}
+
+/** the group card (every character's own ability): collapsed, a list of the abilities to
+ *  check (the summary); expanded across its row, each one's text and settings (the details).
+ *  Its own checkbox checks or unchecks every feature shown on it. */
+export function GroupCard({ members, open, onToggle }: { members: Item[]; open: boolean; onToggle: (id: string, w: Where) => void }) {
+  const { s, act } = useApp();
+  const n = members.filter(it => s.sel.has(it.id)).length;
+  const all = n === members.length, some = n > 0 && !all;
+  const box = useRef<HTMLInputElement>(null);
+  useEffect(() => { if (box.current) box.current.indeterminate = some; }, [some]);
+  const tog = (w: Where) => onToggle(GROUP.id, w);
+  return <article className={'card grp' + (open ? ' wide open' : '') + (n ? ' on' : ' off')} data-f={GROUP.id}>
+    <label>
+      <span className="hd">
+        <span className={`tag ${GROUP.kind}`}>{GROUP.type}</span>
+        <span className="hdr">
+          <span className="gn">{n} of {members.length}</span>
+          {open && <XBtn name={GROUP.name} open where="hx" onToggle={tog} />}
+          <input type="checkbox" ref={box} aria-label={`${GROUP.name}: check all`} checked={all}
+            onChange={() => act(d => { members.forEach(it => toggle(d, it.id, !all)); })} />
+        </span>
+      </span>
+      <h3>{GROUP.name}</h3>
+    </label>
+    <div className="gms">{members.map(it => <Member key={it.id} it={it} open={open} />)}</div>
+    <div className="ft"><XBtn name={GROUP.name} open={open} where="fx" onToggle={tog} /></div>
   </article>;
 }
