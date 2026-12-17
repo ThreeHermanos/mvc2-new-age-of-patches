@@ -231,3 +231,100 @@ def _(s):
     hp_then_lp(s, on=True)
     s.check('the jab comes out as the hitstop ends', lambda r: r.between(
         jab_delay(r), 1, 15, 'frames from the hit to the jab'))
+
+
+# --- the start command (tools/start_commands.py) -----------------------------------
+# M. Bison's hyper Psycho Explosion is half circle back + LP+HP, so his default start
+# is back, down, down-back + LP+HP; custom_combo_shadows.<character>_command picks a
+# command from the shared list instead.
+BISON = 'm_bison+ken+akuma'
+
+
+def cc_off(s):
+    s.poke(s.sym('custom_combo.state') + ((slot_base(0) >> 10) & 7) * 8, 16, 0)
+    s.wait(10)
+
+
+def try_start(s, motion, buttons, tag):
+    s.meter(0, bars=3)
+    s.neutral(300)
+    s.snap(f'{tag}0', bars=s.bars(0))
+    s.watch(tag, act=s.pt[0].act, cc=cc_time(s))
+    s.p1.motion(motion, *buttons)
+    s.wait(90)
+    s.unwatch(tag)
+    s.snap(f'{tag}1', bars=s.bars(0), cc=cc_time(s))
+    s.wait(240)
+
+
+def started(r, tag):
+    return max(((x['cc'] or 0) for _, _, x in r.watches.get(tag, [])), default=0) > 0
+
+
+def hyper(r, tag):
+    return any(x['act'] == 0x1D for _, _, x in r.watches.get(tag, []))
+
+
+def say_start(r, tag, what):
+    r.say(f"{what}: Custom Combo {'started' if started(r, tag) else 'not started'}; "
+          f"{'a hyper combo' if hyper(r, tag) else 'no hyper combo'}; "
+          f"bars {r[tag + '0.bars']} -> {r[tag + '1.bars']}")
+
+
+def check_start(s, tag, what, on):
+    s.check(what, lambda r: r.true(started(r, tag) == on, 'Custom Combo', 'on' if on else 'off',
+                                   started(r, tag)))
+
+
+def check_hyper(s, tag, what):
+    s.check(what, lambda r: r.true(hyper(r, tag) and not started(r, tag), what, 'his hyper',
+                                   (hyper(r, tag), started(r, tag))))
+
+
+@test('custom_combo', 'M. Bison starts it with back, down, down-back + LP+HP; his hyper keeps the half circle',
+      features=['quick_training'] + FEATS, p1=BISON, p2=TEAM, isolate=True, timeout=2400)
+def _(s):
+    try_start(s, '421', ('LP', 'HP'), 'alt')
+    cc_off(s)
+    try_start(s, '63214', ('LP', 'HP'), 'hcb')
+    s.check('values', lambda r: [say_start(r, 'alt', 'back, down, down-back + LP+HP'),
+                                 say_start(r, 'hcb', 'half circle back + LP+HP')] and True)
+    check_start(s, 'alt', 'back, down, down-back + LP+HP starts it', True)
+    check_hyper(s, 'hcb', 'half circle back + LP+HP is Psycho Explosion')
+
+
+@test('custom_combo_shadows', 'start command per character: M. Bison on 3 (half circle back + LK+HK)',
+      features=['quick_training'] + FEATS + ['custom_combo_shadows.m_bison_command=3',
+                                             'custom_combo_shadows.ryu_command=2'],
+      p1=BISON, p2=TEAM, isolate=True, timeout=3000)
+def _(s):
+    try_start(s, '63214', ('LK', 'HK'), 'kk')
+    cc_off(s)
+    try_start(s, '421', ('LP', 'HP'), 'old')
+    cc_off(s)
+    try_start(s, '63214', ('LP', 'HP'), 'hcb')
+    s.check('values', lambda r: [say_start(r, 'kk', 'command 3, half circle back + LK+HK'),
+                                 say_start(r, 'old', 'his default, back, down, down-back + LP+HP'),
+                                 say_start(r, 'hcb', 'half circle back + LP+HP')] and True)
+    check_start(s, 'kk', 'half circle back + LK+HK starts it', True)
+    check_start(s, 'old', 'his default no longer does', False)
+    check_hyper(s, 'hcb', 'half circle back + LP+HP is still Psycho Explosion')
+
+
+@test('custom_combo_shadows', 'start command per character: Ryu on 6 (quarter circle back + LP+HP)',
+      features=['quick_training'] + FEATS + ['custom_combo_shadows.ryu_command=6'],
+      p1=TEAM, p2=TEAM, isolate=True, timeout=3000)
+def _(s):
+    try_start(s, '214', ('LP', 'HP'), 'q')
+    s.check('values', lambda r: say_start(r, 'q', 'quarter circle back + LP+HP') or True)
+    check_start(s, 'q', 'quarter circle back + LP+HP starts it', True)
+
+
+@test('custom_combo_shadows', 'start command per character: Ryu on 7 (half circle forward + LP+HP)',
+      features=['quick_training'] + FEATS + ['custom_combo_shadows.ryu_command=7'],
+      p1=TEAM, p2=TEAM, isolate=True, timeout=3000)
+def _(s):
+    # His Shinku Hadoken (quarter circle forward + LP+HP) is inside the half circle.
+    try_start(s, '41236', ('LP', 'HP'), 'f')
+    s.check('values', lambda r: say_start(r, 'f', 'half circle forward + LP+HP') or True)
+    check_start(s, 'f', 'half circle forward + LP+HP starts it', True)

@@ -42,13 +42,20 @@ pieces the build places in free space, tools/caves.py):
     and for a picked character (their byte in the speed-up table is QCB or RDP, by
     command(); the table piece starts as zeros) runs the game's command reader
     0x8C054E58 on their command record (REC_QCB or REC_RDP; QCB becomes RDP when
-    Flight's hook is at 0x8C053D00 and the character's byte in Flight's table is
+    Flight's hook is at 0x8C053D00, its flight command for the character is
+    quarter circle back + LK+HK or holds it (their byte in flight.command 0,
+    FLIGHT_QCB or FLIGHT_HCB) and
+    the character's byte in Flight's table is
     Flight's MARK: the table's address is read from Flight's gate piece; the
     reader
     compares the direction bits of +0x34A, turned for facing, for equality, so a
     diagonal doesn't count as the direction next to it). Its
     state is the character's 8 bytes in the state piece (by slot, (char >> 9) &
-    15). Otherwise, or with no match, it goes on to 0x8C053D00.
+    15). A character whose byte in speed_up.command is set (the setting
+    speed_up_command.<character>, tools/speed_up_command.py) reads that record of
+    the shared start commands instead (tools/start_commands.py, the piece
+    start_commands.records), whatever Flight does. Otherwise, or with no match, it goes
+    on to 0x8C053D00.
  3. Start. On a match, if the character is in a state a hyper could come from
     (action +0x1D0 standing, walking, crouching, jumping 0x00-0x06, forward dash
     0x0A, super jump 0x0D-0x0E, a normal 0x14, flight 0x18, air dash 0x1A), isn't
@@ -133,6 +140,7 @@ from caves import Sym  # noqa: E402
 FILE = '/1ST_READ.BIN'
 LOAD = 0x8C010000
 import game_files  # noqa: E402
+import start_commands  # noqa: E402
 ROOT = game_files.ROOT   # the repository, or the release's folder (tools/game_files.py)
 
 QCB, RDP = 0x5A, 0x5B           # table values: quarter circle back / back, down, down-back
@@ -249,6 +257,25 @@ def flight_table_at():
     return labels['TABLE'] - flight.CODE1[0]
 
 
+# A character's flight command (Flight's setting flight_command.<character>): their
+# byte in Flight's piece flight.command, whose address is a literal of flight.cmd,
+# whose address is a literal of the gate. 0 or FLIGHT_QCB: quarter circle back + LK+HK;
+# FLIGHT_HCB, half circle back + LK+HK, holds its motion. With either, Speed-Up's default
+# moves to back, down, down-back + LK+HK.
+FLIGHT_QCB = start_commands.number(start_commands.QCB, start_commands.KK)
+FLIGHT_HCB = start_commands.number(start_commands.HCB, start_commands.KK)
+assert FLIGHT_QCB == start_commands.FLIGHT
+assert sorted(k for a, b in start_commands.overlaps() for k in (a, b) if FLIGHT_QCB in (a, b)) == [FLIGHT_HCB, FLIGHT_QCB]
+
+
+def flight_cmd_at():
+    """(offset in Flight's gate of its literal holding flight.cmd's address, offset in
+    flight.cmd of its literal holding flight.command's address)."""
+    _, gl, _ = flight.code_gate()
+    _, cl, _ = flight.code_cmd()
+    return gl['CMDSUB'] - flight.CODE1[0], cl['CMDTAB'] - 0x8C000000
+
+
 def kicks_qcb(i):
     """Whether character i has a move on quarter circle back + LK+HK (a record in
     their S_PLxxA.BIN: 3 steps down, down-back, back; LK+HK, all pressed)."""
@@ -297,6 +324,10 @@ def slot_state(a):
     a.w(0x360C)                # add r0,r6
 
 
+def bra(a, l):
+    a.f(lambda pc, L: 0xA000 | (((L[l] - pc - 4) // 2) & 0xFFF))
+
+
 def code_gate():
     """From the gate (r4 = character): the gate's own start and tests, the reader."""
     a = Asm(0x8C000000)        # any 4-aligned base: the piece is placed later
@@ -318,6 +349,21 @@ def code_gate():
     a.movl(1, 'TABLE')         # mov.l TABLE,r1
     a.w(0x600C)                # extu.b r0,r0
     a.w(0x001C)                # mov.b @(r0,r1),r0     QCB, RDP or 0 (not picked)
+    a.w(0x2008)                # tst r0,r0
+    a.bt('orig')               # not picked
+    a.w(0x6303)                # mov r0,r3
+    a.w(0x84E1)                # mov.b @(1,r14),r0     character id
+    a.w(0x600C)                # extu.b r0,r0
+    a.movl(1, 'CMDTAB')        # mov.l CMDTAB,r1
+    a.w(0x001C)                # mov.b @(r0,r1),r0     its start command setting
+    a.w(0x2008)                # tst r0,r0
+    a.bt('dflt')               # none: its default
+    a.w(0x6203)                # mov r0,r2
+    start_commands.record_of(a, 'CMDREC')   # r5 = that record
+    bra(a, 'read')
+    a.w(0x0009)                #  nop
+    a.label('dflt')
+    a.w(0x6033)                # mov r3,r0
     a.movl(5, 'RECRDP')        # mov.l RECRDP,r5
     a.w(0x8800 | RDP)          # cmp/eq #RDP,r0
     a.bt('read')
@@ -328,14 +374,27 @@ def code_gate():
     a.movl(3, 'FSIG')          # mov.l FLIGHT_SIG,r3
     a.w(0x3230)                # cmp/eq r3,r2
     a.bf('qcb')                # Flight isn't built
-    a.w(0x5212)                # mov.l @(8,r1),r2      Flight's gate (0x8C053D0C)
+    a.w(0x5312)                # mov.l @(8,r1),r3      Flight's gate (0x8C053D0C)
     a.movw(0, 'KFTAB')         # mov.w FLIGHT_TABLE_AT,r0
-    a.w(0x022E)                # mov.l @(r0,r2),r2     the flight table
+    a.w(0x023E)                # mov.l @(r0,r3),r2     the flight table
     a.w(0x84E1)                # mov.b @(1,r14),r0
     a.w(0x600C)                # extu.b r0,r0
     a.w(0x002C)                # mov.b @(r0,r2),r0
     a.w(0x8800 | flight.MARK)  # cmp/eq #flight.MARK,r0
+    a.bf('qcb')                # no Flight for them
+    a.movw(0, 'KFSUB')         # mov.w FLIGHT_CMD_SUB_AT,r0
+    a.w(0x033E)                # mov.l @(r0,r3),r3     Flight's flight.cmd
+    a.movw(0, 'KFCMD')         # mov.w FLIGHT_CMD_TABLE_AT,r0
+    a.w(0x033E)                # mov.l @(r0,r3),r3     flight.command
+    a.w(0x84E1)                # mov.b @(1,r14),r0
+    a.w(0x600C)                # extu.b r0,r0
+    a.w(0x003C)                # mov.b @(r0,r3),r0     their flight command (0: Flight's own)
+    a.w(0x2008)                # tst r0,r0
     a.bt('read')               # Flight has quarter circle back + LK+HK
+    a.w(0x8800 | FLIGHT_QCB)   # cmp/eq #FLIGHT_QCB,r0
+    a.bt('read')               # so does its setting
+    a.w(0x8800 | FLIGHT_HCB)   # cmp/eq #FLIGHT_HCB,r0
+    a.bt('read')               # half circle back + LK+HK: holds quarter circle back's motion
     a.label('qcb')
     a.movl(5, 'RECQCB')        # mov.l RECQCB,r5
     a.label('read')
@@ -360,6 +419,8 @@ def code_gate():
     a.word('K254', 0x254)
     a.word('K411', 0x411)
     a.word('KFTAB', flight_table_at())
+    a.word('KFSUB', flight_cmd_at()[0])
+    a.word('KFCMD', flight_cmd_at()[1])
     a.long('FLAGS', FLAGS)
     a.long('TABLE', Sym('speed_up.data'))
     a.long('STATE', Sym('speed_up.state'))
@@ -370,6 +431,8 @@ def code_gate():
     a.long('READER', READER)
     a.long('GATE_ON', GATE_ON)
     a.long('START', Sym('speed_up.start'))
+    a.long('CMDTAB', Sym('speed_up.command'))
+    a.long('CMDREC', Sym(start_commands.PIECE))
     out = a.build()
     return out, a.relocs
 
@@ -559,9 +622,12 @@ def write_features():
          '# speed_up = every eligible character; speed_up.<character> = one character',
          '# (any mix). speed_up.core is the shared code they all need.',
          'speed_up: ' + ' '.join('+speed_up.' + slug(i) for i in IDS),
-         'speed_up.core: speed_up +speed_up.freeze',
+         'speed_up.core: speed_up +speed_up.freeze +' + start_commands.CORE,
          'speed_up.freeze: flash_freeze']
     L += [f'{name}: {name} +speed_up.core' for name in OPTIONS]
+    L += ['# Settings: speed_up_command.<character>=1-8, a start command from the shared',
+          '# list instead of the default (tools/speed_up_command.py, tools/start_commands.py).',
+          'speed_up_command: @speed_up_command +speed_up.core']
     L += [f'speed_up.{slug(i)}: speed_up/{slug(i)} +speed_up.core' for i in IDS]
     L.append(MARK_END)
     s = FEATURES.read_text()
@@ -612,6 +678,8 @@ def main():
                                 'command records (quarter circle back, back-down-down-back; + LK+HK)')
     L += caves.piece_lines('speed_up.state', bytes(128),
                            note='command reader state, 8 bytes per character slot')
+    L += caves.piece_lines('speed_up.command', bytes(0x3C),
+                           note='a byte a character id: its start command (tools/start_commands.py), 0 = its default')
     CORE.write_text('\n'.join(L) + '\n')
     FLASH_FREEZE.write_text('\n'.join([
         "# A hyper's freeze without a hyper (Speed-Up, Custom Combo). Generated by",

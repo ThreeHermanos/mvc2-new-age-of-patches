@@ -20,6 +20,25 @@ export interface CharSetting {
   own?: Record<string, string | number>;
   /** [min, max]: any whole number in this range can be typed in too ("Custom…") */
   custom?: [number, number];
+  /** a start command menu (tools/start_commands.py): what its clash warnings need */
+  start?: StartData;
+}
+
+/** A start command menu's data: the options' values are the shared list's numbers (0: the
+ *  feature's default). */
+export interface StartData {
+  /** character -> the number their default is */
+  dflt: Record<string, number>;
+  /** character -> the number their default is while Flight gives them flight, where it differs */
+  dfly?: Record<string, number>;
+  /** the feature's own default, the number "Default" (0) is */
+  base: number;
+  /** character -> the numbers they have a move of their own on */
+  moves: Record<string, number[]>;
+  /** pairs of numbers that clash: the same buttons, one's motion inside the other's */
+  overlap: [number, number][];
+  /** Flight's command */
+  flight: number;
 }
 
 /** A feature picked by character (Magic ROM, Air Dash, Flight, ...). */
