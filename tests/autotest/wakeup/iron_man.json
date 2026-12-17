@@ -2812,7 +2812,7 @@
     "uses": [
      "Shoryuken (L): starts on frame 1, active on 4, no hurt or throw box on 1–13, 40 frames",
      "Shoryuken (L) reaches 98 dots; the shimmying Iron Man is about 82 dots away on frame 4",
-     "Shoryuken (L) blocked: -18 (18 frames of guard stun assumed)",
+     "Shoryuken (L) blocked: -18 (18 frames of guard stun, its record's)",
      "Iron Man's fastest normal: s.LP, 4 frames, against a lead of 18",
      "the s.LP reaches Ryu after the pushback"
     ]

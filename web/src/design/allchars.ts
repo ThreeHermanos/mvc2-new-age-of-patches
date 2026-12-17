@@ -16,7 +16,8 @@
    Distances are box units: a box's x is scaled by 5/3 like a sprite dot (hit.c box_ck), so
    they are sprite dots, the unit the explorer's spacing uses. */
 import { animAt, chain, dur, fbox, fxFrame, moveFx, type CharData, type ListMove, type NormalPlay } from '../moves/model';
-import { readRec, type Rec } from './frames';
+import { guardStunOf, readRec, type Rec } from './frames';
+import GT from './game_tables.json';
 import { BLOCK_ADV, type Side } from './engine';
 import { WALK_SPD, jumpHeight, jumpX, type JumpDir } from './profile';
 export { jumpHeight, jumpX, type JumpDir };
@@ -445,9 +446,10 @@ export const ATTACK_IDS = ['meaty', 'shk', 'slp', 'ovh', 'ioh', 'tjf', 'tjx', 't
  *  empty tri-jump's late low, and the throw on frame 1, which can't throw yet */
 const BAD = new Set(['late', 'tje', 'thr1']);
 export const DEFENCE_IDS = ['sg', 'cg', 'xg', 'ub', 'nj', 'fj', 'tech', 'pb', 'srk', 'mash', 'roll'] as const;
-/** the recovery roll is the throw escape: ukemi_flag, which sjump_ukemi_ck needs, is set only by
- *  the throw setters (pl_catch_set, pl_sp_catch_set, pl_ef_catch_set, pl_sp_catch_no_set), so
- *  the knockdowns these setups follow (a sweep) can't be rolled out of */
+/** the recovery roll: ukemi_flag, which sjump_ukemi_ck needs, is set by the throws' catches and by
+ *  every knock-flying or slam reaction (dm_blow_set, dm_down_set; dm_buttobi_ukemi_ng clears it), and
+ *  the roll is taken as the defender lands from the knockdown (dm_buttobi_down, dm_slam_down,
+ *  dm_sweep_move). After a sweep he rolls as he lands, before the attacker recovers */
 export const ROLL_LACK: Lack = { id: 'roll', name: 'Recovery roll', why: 'he rolls as he lands from the sweep, before the attacker recovers: no setup is ready for it (measured)' };
 /** the attacker's options against this defender, and the catalogue's options it lacks */
 export function optionsOf(A: Profile, D: Profile): { has: Opt[]; lacks: Lack[] } {
@@ -568,7 +570,7 @@ export type Basis = 'data' | 'rule' | 'inferred' | 'measured';
 export interface Cell { a: string; d: string; tr: boolean; side: Side; short: string; title: string; why: string[]; ev: Ev; basis: Basis; uses: string[]; kd?: 'slam' }
 
 const fmt = (n: number) => (n > 0 ? '+' : '') + n;
-const stunOf = (m: MoveInfo) => m.rec?.guardStun ?? ({ 1: 11, 2: 14 } as Record<number, number>)[m.rec?.level ?? 3] ?? 18;
+const stunOf = (m: MoveInfo) => guardStunOf(m.rec);
 /** the frame (from the press) its last hit makes contact: a hit box after a gap in the active frames is a hit of its
  *  own, and its guard sets the stun again (Magneto's s.HK is blocked twice and is -9, not -17: measured) */
 const lastContact = (m: MoveInfo) => { const k = m.hitK ?? []; let l = 0; for (let i = 1; i < k.length; i++) if (k[i].length && !k[i - 1].length) l = i; return m.startup + l; };
@@ -1643,7 +1645,7 @@ export function judgeAll(a: string, d: string, tr: boolean, A: Profile, D: Profi
             const far = BAIT_AT5 + walk(A.id, true) * 0.6 * Math.max(0, hp.startup - 5), rr = reachOf(hp.hit, A.stand);
             data(`${hp.name} reaches ${Math.round(rr)} dots; the shimmying ${an} is about ${Math.round(far)} dots away on frame ${hp.startup}`);
             if (rr < far) return V('N', 'whiffs', `No reversal; the ${hp.name} misses the shimmying ${an}`, why, none);
-            const adv = 18 - (hp.total - hp.startup); data(`${hp.name} blocked: ${fmt(adv)} (18 frames of guard stun assumed)`);
+            const adv = stunOf(hp) - (hp.total - hp.startup); data(`${hp.name} blocked: ${fmt(adv)} (${stunOf(hp)} frames of guard stun, its record's)`);
             return punishes(adv) ? V('M', 'punished', `No reversal; the ${hp.name} is blocked: ${dn} ${fmt(adv)}`, why, { k: 'punish', at: hp.total - 4, blocked: hp.startup }) : V('N', 'block', `No reversal; the ${hp.name} is blocked: ${dn} ${fmt(adv)}`, why, none);
           }
         }
@@ -1726,7 +1728,7 @@ export function judgeAll(a: string, d: string, tr: boolean, A: Profile, D: Profi
           data(`the tri-jump is timed ${k} frame${k === 1 ? '' : 's'} early; ${an} lands on frame ${land}`);
           const c = vs(1, land - 1, [], null, true, undefined, f => !rev.hurtF?.[f - o] || top(f) > (tjfBot(jlo, f, k) ?? Infinity));
           if (c.short !== 'reversal' || s <= land) return c;
-          const adv = 18 - (end - s); data(`${rn} blocked: ${fmt(adv)} (18 frames of guard stun assumed)`);
+          const gs = D.rev!.m ? stunOf(D.rev!.m) : 18, adv = gs - (end - s); data(`${rn} blocked: ${fmt(adv)} (${gs} frames of guard stun${D.rev!.m ? ', its record\'s' : ' assumed'})`);
           const why = [WR, `The ${jlk.name} never reaches ${rn}'s hurt boxes before ${an} lands on frame ${land}; ${rn} is active only on ${s}, and ${an} blocks it on the ground (measured: Magneto blocks Cammy's, Guile's and Spider-Man's).`];
           return punishes(adv) ? V('M', 'punished', `${an} lands and blocks; ${dn} ${fmt(adv)}`, why, { k: 'punish', at: end - 4, blocked: s }) : V('N', 'block', `${an} lands and blocks: ${dn} ${fmt(adv)}`, why, none);
         }
@@ -1766,11 +1768,11 @@ export function judgeAll(a: string, d: string, tr: boolean, A: Profile, D: Profi
           // frame 7) and Magneto blocks it on 12; Hayato's Guren (L) is blocked on 13, its first active frame (measured)
           const bb = A.id === 44 ? BAIT_BLOCK[D.slug] : undefined;
           if (bb) {
-            const adv = 18 - (end - bb); data(`${an} blocks ${rn} on ${bb} (measured): ${fmt(adv)}`);
+            const gs = D.rev!.m ? stunOf(D.rev!.m) : 18, adv = gs - (end - bb); data(`${an} blocks ${rn} on ${bb} (measured): ${fmt(adv)}`);
             if (punishes(adv)) return V('M', 'punished', `Blocked: ${dn} ${fmt(adv)}`, [WR, `${an} guards from frame 2, as ${rn} starts, and blocks it on ${bb} (measured).`], { k: 'punish', at: end - 4, blocked: bb });
           }
           if (rr < far) return V('M', 'punished', `${rn} misses the shimmying ${an}: punished`, [WR, `${an} backs off out of its reach, and is free long before ${dn} lands.`], { k: 'punish', at: end - 4 });
-          const adv = 18 - (end - s); data(`${rn} blocked: ${fmt(adv)} (18 frames of guard stun assumed)`);
+          const gs = D.rev!.m ? stunOf(D.rev!.m) : 18, adv = gs - (end - s); data(`${rn} blocked: ${fmt(adv)} (${gs} frames of guard stun${D.rev!.m ? ', its record\'s' : ' assumed'})`);
           return punishes(adv) ? V('M', 'punished', `Blocked: ${dn} ${fmt(adv)}`, [WR, `The block pushes ${an} away (about 220 units after Ryu's Shoryuken: measured), so he walks in, then his ${quick!.name}.`], { k: 'punish', at: A.id === 44 && D.id === 0 ? 35 : end - 4, blocked: s }) : V('N', 'block', `Blocked: ${dn} ${fmt(adv)}`, [WR], none);
         }
         case 'psy': case 'dashpsy': {
@@ -1929,10 +1931,14 @@ export const OVH_ARC: Record<string, { up: number[]; x: number[] }> = {
   charlie: { up: [18.9, 18.2, 17.1, 15.4, 13.3, 10.8, 7.7], x: [3, 6, 9, 12, 15, 16, 16] },
   chun_li: { up: [139.5, 136.0, 132.0, 127.5, 122.5, 117.0, 111.0, 104.5, 97.5, 90.0, 82.0, 73.5], x: [2, 4, 6, 8, 10, 12, 14, 16, 18, 20, 22, 24] },
 };
+/** who has armour (armor_timer set in his own code) and its values: armor_tbl (chrdef.c, read by
+ *  tools/game_tables.py; pl_dmg.c sets armor_time and armor_max from it) */
+const ARMOR_TBL = (GT as unknown as { armor_tbl: [number, number][] }).armor_tbl;
+const armour = (id: number, src: string) => ({ time: ARMOR_TBL[id][0], max: ARMOR_TBL[id][1], src });
 export const ARMOUR: Record<number, { time: number; max: number; src: string }> = {
-  0x0D: { time: 50, max: 60, src: 's_pl0d.c pl0d_main' },
-  0x29: { time: 50, max: 60, src: 's_pl29.c pl29_main' },
-  0x34: { time: 50, max: 60, src: 's_pl34.c pl34_main' },
+  0x0D: armour(0x0D, 's_pl0d.c pl0d_main'),
+  0x29: armour(0x29, 's_pl29.c pl29_main'),
+  0x34: armour(0x34, 's_pl34.c pl34_main'),
 };
 /** what one hit adds to the armour's count: its jug byte, or, from the bundled profiles that lack
  *  it, what the disc gives by strength (lights 20, heavies 50: 218 and 122 of the normals) */

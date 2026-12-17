@@ -21,15 +21,11 @@
    - Marks: a spark carries the record's hit mark (byte 0x0B); the fighter hit doesn't flash. */
 import { animAt, chain, dur, type CharData } from '../moves/model';
 import { poseAt, type Actor, type Scene, type Seg, type Spark } from './scene';
+import { guardBackFrom } from './profile';
+import GT from './game_tables.json';
 
 /** guard_back_set's back_step_tbl: dots a frame */
-export const BACK_STEPS = [
-  [6, 5, 4, 4, 3, 2, 2, 1, 1, 1, 1],
-  [6, 6, 6, 5, 5, 5, 4, 4, 3, 3, 2, 1, 1, 1, 1, 1],
-  [8, 8, 8, 7, 7, 7, 6, 5, 5, 4, 3, 2, 1, 1, 1, 1, 1, 1, 1, 1],
-  [10, 10, 10, 9, 9, 9, 8, 7, 7, 6, 5, 4, 3, 3, 3, 3, 1, 1, 1, 1],
-  [11, 11, 9, 9, 7, 7, 5, 5, 2, 2, 0, 0],
-];
+export const BACK_STEPS = (GT.back_step_tbl as number[][]).map(l => l.slice(0, l.indexOf(-1) < 0 ? l.length : l.indexOf(-1)));
 /** a contact with no record: the files' usual hit stop (a throw's, measured) */
 export const HIT_STOP = 10;
 /** a hit or guard mark shows from the frame after the contact (measured) */
@@ -140,8 +136,9 @@ function delay(segs: Seg[], j: number, L: number, anchor: number | null) {
 
 /** the scene played by the game's rules: new segments (with their freezes), each actor's
  *  offsets a frame (the shake and the slide), the sparks with their marks, and the contacts */
-/** opts.pushBlock: the defender's first guard is a push block (measured.ts moves both), so it has
- *  no slide of its own. opts.timed: the plan's frames are the game's already (a second step's,
+/** opts.pushBlock: the defender's first guard is a push block (measured.ts slides the attacker): its
+ *  own slide stops where the push block starts (act_guard_back_init points step_adrs at an empty
+ *  table, guard_back_end), so only the steps before that frame are taken. opts.timed: the plan's frames are the game's already (a second step's,
  *  from the measured cell): the hit stops freeze the fighters inside them and the reactions keep
  *  their planned lengths, nothing after a contact moves later */
 export function playRules<S extends Scene>(S0: S, opts: { pushBlock?: boolean; timed?: boolean } = {}): S {
@@ -185,7 +182,11 @@ export function playRules<S extends Scene>(S0: S, opts: { pushBlock?: boolean; t
   }));
   contacts.sort((p, q) => p.at - q.at);
   // (Ryu's own guard: a guard of Magneto's, of Ryu's LP+HP as a cr.HP, slides as any guard does)
-  if (opts.pushBlock) { const pb = contacts.find(c => c.kind === 'guard' && actors[c.def]?.team === 0); if (pb) pb.steps = null; }
+  if (opts.pushBlock) {
+    const pb = contacts.find(c => c.kind === 'guard' && actors[c.def]?.team === 0);
+    // (a guard's slide starts the frame after its hit stop, the push block the frame after that)
+    if (pb?.steps) pb.steps = pb.steps.slice(0, Math.max(0, guardBackFrom(pb.at, pb.H) - (pb.at + pb.H + 1)));
+  }
   const next = (k: number, q: number) => contacts.slice(q + 1).find(o => o.att === k || o.def === k)?.at ?? null;
 
   contacts.forEach((ct, q) => {

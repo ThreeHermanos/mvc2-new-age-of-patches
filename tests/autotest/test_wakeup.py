@@ -161,7 +161,7 @@ def ryu(d):
         return [(-10, 1, 'hold', 2)] + mash(['LP'], -4, 30) + [(WINDOW, 1, 'release')]
     if d == 'roll':
         # ← ↙ ↓ + a button while he lies there (sjump_ukemi_ck, during the damage): three tries.
-        # In the game only a throw gives a roll (ukemi_flag, pl_act.c); after this slam there is none
+        # The roll is taken only as he lands (dm_buttobi_down, dm_slam_down), so lying here it does nothing
         return [(f, 1, 'seq', [(4, [], 2), (1, [], 2), (2, ['LK'], 3), (5, [], 1)]) for f in (-41, -33, -25)]
     raise KeyError(d)
 

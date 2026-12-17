@@ -8564,7 +8564,7 @@
     "guard": "overhead",
     "level": 3,
     "hitstop": 10,
-    "guardStun": null
+    "guardStun": 14
    }
   },
   "magCrLP": {
@@ -8603,7 +8603,7 @@
     "guard": "mid",
     "level": 2,
     "hitstop": 10,
-    "guardStun": null
+    "guardStun": 18
    }
   }
  }

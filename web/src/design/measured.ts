@@ -259,12 +259,11 @@ export function playMeasured<S extends Scene>(S: S, defence: string, also?: NonN
   }
 
   // the push block: the blocked attacker goes on with his attack (not a guard) and slides back by
-  // guard_back_tbl (profile.ts GUARD_BACK; the walls stop him, camera.ts), the defender a little by
-  // the measured distance
-  const pb = M.pushBlock as { att?: number[]; def?: number[] };
+  // guard_back_tbl (profile.ts GUARD_BACK; the walls stop him, camera.ts). The defender's own guard
+  // slide, cut short where the push block starts, is hitsim.ts's
   const ct = defence === 'pb' ? (S.contacts ?? []).find(c => c.kind === 'guard' && S.actors[c.def]?.team === 0) : undefined;
-  if (ct && pb.def) {
-    const a = actors[ct.att], d = actors[ct.def], pa = poseAt(a, ct.at);
+  if (ct) {
+    const a = actors[ct.att], pa = poseAt(a, ct.at);
     if (pa) {
       const back: 1 | -1 = pa.s.face > 0 ? -1 : 1, atk = pa.s;
       let moved = 0;
@@ -280,11 +279,7 @@ export function playMeasured<S extends Scene>(S: S, defence: string, also?: NonN
         moved += ex;
       }
       const from = guardBackFrom(ct.at, ct.H);
-      for (let t = ct.at; t < total; t++) {
-        const k = Math.min(t - ct.at, pb.def.length - 1);
-        a.dx![t] += back * guardBackAt(t - from + 1);
-        d.dx![t] -= back * pb.def[k];
-      }
+      for (let t = ct.at; t < total; t++) a.dx![t] += back * guardBackAt(t - from + 1);
     }
   }
 

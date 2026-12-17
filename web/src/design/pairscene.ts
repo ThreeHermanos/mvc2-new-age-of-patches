@@ -8,6 +8,7 @@
    0/2, guard 5/0, hit 13/x, get up 17/0 ...); the throw and the air dash differ by character and
    are looked up by name in the animation groups (docs/anim_groups.js). Positions are in sprite
    dots, y up, as Duel.tsx draws them; frame 1 is the defender's first free frame. */
+import { guardStunOf } from './frames';
 import { animAt, chain, dur, type CharData } from '../moves/model';
 import type { Actor, Scene, Seg, Spark } from './Duel';
 import { PB_PRESS, PSY_AT, THR, isCharge, framesOf, jumpHeight, slots, type Box, type Cell, type MoveInfo, type Pair, type Profile } from './allchars';
@@ -322,7 +323,7 @@ export function pairScene(cell: Cell, A: Profile, D: Profile, P: Pair, psy: Move
     meet(m?.hit ?? [], by.pos(t), faceAt(by, t), hurt, { x: body(t), y: R.pos(t).y }, faceAt(R, t), dflt);
   const hurtOf = (crouch: boolean, guarding: boolean) => guarding ? (crouch ? D.cGuard : D.sGuard) : crouch ? D.crouch : D.stand;
   const crouchingAt = (t: number) => { const s = R.at(t); return !!s && (s.an === 'crouch' || s.an === 'cguard' || (Array.isArray(s.an) && jab != null && s.an === jab.anim[0])); };
-  const stunOf = (m: MoveInfo | null) => m?.rec?.guardStun ?? ({ 1: 11, 2: 14 } as Record<number, number>)[m?.rec?.level ?? 1] ?? 14;
+  const stunOf = (m: MoveInfo | null) => guardStunOf(m?.rec);
   /** the defender's punisher, as engine.ts's: the attacker dashes in and hits him as his move recovers */
   const punish = (t: number) => {
     const m = A.sHP ?? A.low; if (!m) return;

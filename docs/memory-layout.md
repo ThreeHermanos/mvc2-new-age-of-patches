@@ -696,8 +696,12 @@ played in the game. What it relies on:
 - **`nml_catch_ng_timer` (+0x1EB)** covers normal throws (`catch_ck`) only. A special catch (`pl_sp_catch_ck`) is blocked
   only by invincibility (`catch_ng_timer` +0x1ED, `dm_flag`), so a command grab can take a waking fighter on frame 1
   (inferred from the decomp notes, not tested).
-- **`ukemi_flag` (+0x236)** is set by a throw's catch and by a sweep's hit reaction only. So there is no roll after the
-  air-combo slam (measured) or after a launcher or Omega Strike (inferred).
+- **`ukemi_flag` (+0x236)** is set to 120 by a throw's catch (`pl_catch_set` and the other catch setters) and by every
+  knock-flying or slam reaction (`pl_dmg.c dm_blow_set`, `dm_down_set`; the slam in the air is `dm_buttobi_ng`, which goes
+  through `dm_blow_set`); `dm_buttobi_ukemi_ng` sets it to 0. `pl_com.c sjump_ukemi_ck` turns it to -1 when ← ↙ ↓ + a
+  button is entered, and the roll is taken only as the fighter lands from the knockdown (`pl_dm.c dm_buttobi_down`,
+  `dm_slam_down`, `dm_sweep_move`; not with `fly_screen_flag`). Entered while lying down after the air-combo slam, the
+  input does nothing (measured).
 - **Timing against Ryu:**
   - a forward jump-in fits for 8 of the 56;
   - flight high fits for every flier but M. Bison (by a frame), with the take-off cut short (below);
@@ -838,6 +842,18 @@ explorer's scenes by these rules and scores them against the traces (docs/media-
   the side Magneto lands on. A hit's steps start on the second frame after the hit stop (frame
   `hit_stop` + 2 from the contact), a guard's on the first (`hit_stop` + 1). Measured: cr.LK hit table
   0, j.HK hit table 1, cr.HP guarded table 2 (78 dots), the Shoryuken guarded table 2.
+- **Push block** (`pl_main.c act_guard_back`, `act_guard_back_init`): the attacker slides by
+  `guard_back_tbl` (static in data at 8C14E6F0: 28 entries, 0x1000 down to 0x0100 and a 0 that ends
+  it; 256ths of a dot a frame, 212 dots over 27 frames) from the second frame after the guard's hit
+  stop, unless he is at a wall. `act_guard_back_init` sets the defender's `step_adrs` to an empty
+  table (`guard_back_end`), so his own guard slide stops after the one step it took the frame
+  before: 6 dots after Magneto's cr.LK. Measured: the attacker's path matches the table to within
+  3 dots a frame (the eye's wall stops him in the corner of the frame), the defender's to 0.
+- **Guard stun** (`pl_dmg.c guard_char_set`): the record's byte 0x14, else 18, or 14 and 11 for
+  the two lighter strengths only when the record's `atck_kind` has no bits in its top half. Some
+  characters' light normals carry such bits and get 18: Sentinel's and Hulk's cr.LK and s.LP
+  among them. Magneto's j.HK has 14 in byte 0x14 (its strength says 18); Psylocke's Psy-Blade
+  assist, a special, 18.
 - **Air guard:** a guard in the air (pl_dmg.c `guard_char_set`, its air branch) takes
   `dm_back_set` instead of the steps: `back_spd_tbl[n]` (chrdef.c, 1280 to 5120 in 256ths of a
   dot) with n the record's power (byte 9) moved by `weight_diff_tbl` on the two `weight_tbl`
@@ -1157,6 +1173,41 @@ explorer's scenes by these rules and scores them against the traces (docs/media-
     wrapper's check (no call) and the Shoryuken starts on frame 1. In the original game the same
     call goes through on frame 1's second pass (pressed on −13 or later; on −14 the count runs out
     there and no partner comes), and the frame-2 Shoryuken comes out on 2.
+
+## Shared character tables (1ST_READ.BIN)
+
+`tools/game_tables.py` reads these into `web/src/design/game_tables.json` (file offset = address −
+0x8C010000); each equals the decompilation's initialiser in `chrdef.c`, `chrmove.c` or `pl_main.c`.
+By character id (`pl_type`, 59 rows) unless noted.
+
+| Address | Table | Shape |
+|---|---|---|
+| 8C14E6F0 | `guard_back_tbl` (push block, static in `act_guard_back`; code at 8C04929C points to it) | 28 |
+| 8C14F13C | `dm_pow_tbl` | 16 |
+| 8C14F15C | `back_spd_tbl` | 16 |
+| 8C14F17C–8C14F1C6 | `back_step_0`..`4`, each ending in −1; `back_step_tbl` (8C14F1D4) points to them | 5 lists |
+| 8C14F1E8 | `weight_tbl` (no symbol; found by its bytes, just before `weight_diff_tbl`) | 59 |
+| 8C14F223 | `weight_diff_tbl` | 16 |
+| 8C14F2DE | `pl_size_tbl` (no symbol; the first number is the camera's `size_top`) | 59 × 4 |
+| 8C14F52C | `armor_tbl` (no symbol; matched by its bytes only) | 59 × 2 |
+| 8C14F618 | `prio_ofs_tbl` (no symbol) | 59 |
+| 8C14F654 | `change_in_ofs_tbl` | 59 × 3 |
+| 8C14F7B8 | `walk_spd_tbl` | 59 × 2 |
+| 8C14F8A4 | `walk_spd_up_tbl` (no symbol) | 59 × 2 |
+| 8C14F990 | `walk_spd_armor_tbl` | 59 × 2 |
+| 8C14FA7C | `jump_spd_tbl`: up, forward, back × spd.y, acc.y, spd.x, acc.x | 118 × 3 × 4 |
+| 8C15058C | `jump_limit_tbl` | 59 × 2 |
+| 8C150678 | `jump_limit_up_tbl` (no symbol) | 59 × 2 |
+| 8C150764 | `sjump_spd_tbl` | 59 × 3 × 4 |
+| 8C150CEC | `sjump_limit_tbl` | 59 × 2 |
+| 8C150DD8 | `sjump_limit_up_tbl` (no symbol) | 59 × 2 |
+| 8C150EC4 | `sjump_fall_tbl` | 59 |
+
+`pl_jump_spd_set` reads only rows 0–58 of `jump_spd_tbl` (the code at 8C04FCCA indexes
+`pl_type * 12 + (jump_dir + 1) * 4`); rows 59–117 repeat them, except row 107. The forward entry's
+spd.x is negative in the file. `chrmove.c` has no speed-up jump table: `pl_jump_spd_set` multiplies
+by 1.25, 1.5 or 1.1 in code. The stop values of `hyper_ef.c` (timer 44, 20, 64, 92; hit stop 10
+and 1) are immediates in its code, not data.
 
 ## Unused animations and dead move routines
 

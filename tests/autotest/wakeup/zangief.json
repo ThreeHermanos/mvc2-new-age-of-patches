@@ -2302,7 +2302,7 @@
     "uses": [
      "Shoryuken (L): starts on frame 1, active on 4, no hurt or throw box on 1–13, 40 frames",
      "Shoryuken (L) reaches 119 dots; the shimmying Zangief is about 74 dots away on frame 4",
-     "Shoryuken (L) blocked: -18 (18 frames of guard stun assumed)",
+     "Shoryuken (L) blocked: -18 (18 frames of guard stun, its record's)",
      "Zangief's fastest normal: s.LP, 5 frames, against a lead of 18",
      "the s.LP reaches Ryu after the pushback"
     ]
@@ -4282,7 +4282,7 @@
     "uses": [
      "s.HP pressed on frame 1, active on 17",
      "s.HP reaches 174 dots; the shimmying Magneto is about 120 dots away on frame 17",
-     "s.HP blocked: -5 (18 frames of guard stun assumed)",
+     "s.HP blocked: -5 (18 frames of guard stun, its record's)",
      "Magneto's fastest normal: cr.LK, 2 frames, against a lead of 5",
      "the cr.LK reaches Zangief after the pushback"
     ]
@@ -4809,7 +4809,7 @@
      "the tri-jump is timed 0 frames early; Magneto lands on frame 4",
      "the attack first reaches Double Lariat's hurt boxes on frame none of 2-3",
      "Double Lariat reaches Magneto in the air",
-     "Double Lariat blocked: -47 (18 frames of guard stun assumed)",
+     "Double Lariat blocked: -47 (18 frames of guard stun, its record's)",
      "Magneto's fastest normal: cr.LK, 2 frames, against a lead of 47",
      "the cr.LK reaches Zangief after the pushback"
     ]
@@ -4856,7 +4856,7 @@
     "uses": [
      "Double Lariat: starts on frame 2, active on 6, no hurt or throw box on 2–4, 70 frames",
      "Double Lariat reaches 134 dots; the shimmying Magneto is about 92 dots away on frame 6",
-     "Double Lariat blocked: -47 (18 frames of guard stun assumed)",
+     "Double Lariat blocked: -47 (18 frames of guard stun, its record's)",
      "Magneto's fastest normal: cr.LK, 2 frames, against a lead of 47",
      "the cr.LK reaches Zangief after the pushback"
     ]

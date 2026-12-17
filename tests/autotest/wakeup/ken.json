@@ -5160,7 +5160,7 @@
     "uses": [
      "Shouryuuken (H): starts on frame 1, active on 3, no hurt or throw box on 1–34, 61 frames",
      "Shouryuuken (H) reaches 98 dots; the shimmying Magneto is about 82 dots away on frame 3",
-     "Shouryuuken (H) blocked: -40 (18 frames of guard stun assumed)",
+     "Shouryuuken (H) blocked: -40 (18 frames of guard stun, its record's)",
      "Magneto's fastest normal: cr.LK, 2 frames, against a lead of 40",
      "the cr.LK reaches Ken after the pushback"
     ]

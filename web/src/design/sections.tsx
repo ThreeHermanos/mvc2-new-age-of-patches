@@ -652,11 +652,12 @@ export const SECTIONS: Section[] = [
         note={<>This project's <Tool f="patches/unfly_refill.patch">unfly_refill</Tool> gives the same allowance on any flight start, and on Dhalsim's dive kicks from a super jump.</>} />
       <h3 id="move-def">Defence</h3>
       <Spec name="Push block" trigger="LP+HP on the same frame while guarding, after a blocked hit, still in blockstun (it can be entered during the hit stop)."
-        numbers={<ul><li>Moves the <b>attacker</b> (the fighter whose hit was blocked) back about 212 dots (353 u) over 27 frames; nobody at a wall is moved.</li>
+        numbers={<ul><li>Moves the <b>attacker</b> (the fighter whose hit was blocked) back about 212 dots (353 u) over 27 frames, 16 dots a frame slowing to 1 (<code>guard_back_tbl</code>), from the second frame after the guard's hit stop; nobody at a wall is moved.</li>
+          <li>It ends the defender's own guard slide: its start (<code>act_guard_back_init</code>) points his slide at an empty table, so he keeps only the one step he took the frame before (6 dots after Magneto's cr.LK, measured).</li>
           <li>The defender's remaining blockstun becomes a fixed 27 frames, guarding anything that comes; then he is free.</li>
           <li>Out of guard, the same LP+HP is a dash, or a back dash with back held, but only standing: with ↙ or ↓ held it is a crouching normal.</li></ul>}
         more={<p>A crouch checks normals first (<code>act_crouching</code>), so with ↙ or ↓ held LP+HP is a crouching normal (Ryu's cr.HP, measured).</p>}
-        code={<><Code f="src/pl_com.c" l="188-200" fn="dash_cancel_ck" />, <Code f="src/pl_main.c" l="990-1012" fn="act_guard_back" /></>}
+        code={<><Code f="src/pl_com.c" l="188-200" fn="dash_cancel_ck" />, <Code f="src/pl_main.c" l="990-1029" fn="act_guard_back, act_guard_back_init" /></>}
         play="It ends block pressure by distance. Against an assist it pushes the assist."
         note={<>SuperCombo gives push block 23 frames <Cite id="scSystem" />; the code's push table has 27 steps. This page goes with 27.</>} />
       <Spec name="Throws" trigger="Forward or back + HP or HK: tried before the normal each time the button is pressed."
@@ -693,7 +694,9 @@ export const SECTIONS: Section[] = [
             throw record's vector (+8, 32 steps a turn), its x negated by the thrower's <code>pl_dir</code>, whichever way the victim
             faces (<Code f="src/pl_dmg.c" l="1838-1849" fn="catch_blow_spd_fix" />). Chun-Li's unused air hyper shows both: grip 9
             (82 dots for Ryu) holds him on the side away from her kick, and record 0x22's vector 4 flings him on that way (measured;
-            the Mayhem feature <Tool f="tools/chun_li_shichisei.py">chun_li_shichisei</Tool> mirrors both).</li></ul>}
+            the Mayhem feature <Tool f="tools/chun_li_shichisei.py">chun_li_shichisei</Tool> mirrors both). Magneto's throw (15/0)
+            names grip 13 on its first frame, held through the grab's 10-frame freeze: 65 dots in front of him and 54 up for Ryu,
+            where the throw-break trace has Ryu.</li></ul>}
         code={<><Code f="src/pl_act.c" l="195-200" fn="pl_nml_atck_ck" />, <Code f="src/hit.c" l="287-343" fn="pl_catch_ck, catch_ck" />, <Code f="src/s_pl06.c" l="2183-2244" fn="pl06_catch_ck, jump_catch_ck" /></>}
         play={<>Throws beat a defender who blocks, because a guarding fighter only guards while something is out <Cite id="sirlin" />. "Throws on frame 1" <Cite id="scSystem" /> agrees with the code.</>} />
       <Spec name="Throw tech" trigger="Forward or back held + HP or HK pressed while being thrown."
@@ -749,7 +752,7 @@ export const SECTIONS: Section[] = [
       <Spec name="Getting up" trigger="A knockdown: the 12-frame landing, lying down, then the get-up."
         numbers={<ul><li>Lying ends when its timer (the record's byte 7, usually 0) runs out, or mashing empties a count of 10.</li>
           <li>Rise 30 frames for everyone (measured).</li>
-          <li>Forward roll 42 (back, down-back or down + a button during the knockdown, after the throws and the hit reactions that set <code>ukemi_flag</code>, the sweep's among them); back roll 30, only after an OTG.</li>
+          <li>Forward roll 42 (back, down-back or down + a button during the knockdown, taken as he lands: the throws' catches and every knock-flying or slam reaction set <code>ukemi_flag</code>, <code>dm_buttobi_ukemi_ng</code> clears it); back roll 30, only after an OTG.</li>
           <li>An air hit that knocks down sets <code>down_hit_flag</code>, so lying down ends at once: after an air-combo slam the get-up starts 12 frames after landing.</li>
           <li>Every get-up frame: can't be hit or thrown.</li></ul>}
         more={<ul><li>The rise ends on the frame marked END, where <Code f="src/pl_char.c" l="97" fn="pl_char_move" /> returns below 0 and <Code f="src/pl_main.c" l="867" fn="act_get_up_rise" /> stands him up. What the animation goes on to after it never plays, so the frame lengths added past END overcount (Guile's 36, Thanos's 32).</li>
@@ -916,9 +919,10 @@ export const SECTIONS: Section[] = [
             frames, so the catch is on its 7th). After their own knockdown Zangief's SPD, Morrigan's Vector Drain, Venom's Web Throw,
             Amingo's grab, Felicia's Hell Cat and Colossus's Giant Swing make it; the Flying Power Bomb (68 frames), Spider-Man's Web
             Throw and Spiral Catch don't.</li>
-          <li><b>No roll after the slam or a launcher:</b> the roll needs <code>ukemi_flag</code>, which only a throw's catch and a
-            sweep's hit reaction set. After Magneto's slam the roll input does nothing (measured); after the launchers and Omega Strike
-            the same follows from the code (inferred). So the wake-up explorer has no roll row: Ryu can't roll there.</li>
+          <li><b>No roll once lying down:</b> the roll is taken only as he lands from the knockdown (<code>dm_buttobi_down</code>,
+            <code>dm_slam_down</code>), with the input already read by <code>sjump_ukemi_ck</code>; the slam's reaction sets
+            <code>ukemi_flag</code> as every knock-flying one does (<code>dm_blow_set</code>, <code>dm_down_set</code>). Entered while Ryu
+            lies there after Magneto's slam, the input does nothing (measured). So the wake-up explorer has no roll row.</li>
           <li><b>Projectiles</b> are effects, with no frames of their own in the bundled data: their columns are judged by rule (guarded
             high or low unless the hit data says low, a jump's start is at their height, an invincible reversal passes through and finds
             the attacker far away), and their timing is unknown.</li></ul>}

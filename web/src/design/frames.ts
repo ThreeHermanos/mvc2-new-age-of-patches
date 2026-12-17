@@ -2,6 +2,7 @@
    the move viewer's data is beside the page (docs/sprites/, made on your computer by
    tools/sprite_dump.py), else the same numbers as this project read them (FALLBACK). */
 import { animAt, chain, dur, fbox, inflate, loadChar, loadShared, type CharData } from '../moves/model';
+import { guardTime } from './profile';
 
 export const RYU = 0x00, MAGNETO = 0x2C, PSYLOCKE = 0x08, CAPTAIN_COMMANDO = 0x38;
 
@@ -10,7 +11,12 @@ export const RYU = 0x00, MAGNETO = 0x2C, PSYLOCKE = 0x08, CAPTAIN_COMMANDO = 0x3
  *  have neither a hurt box nor a throw box (inv: can't be hit or thrown) */
 export interface Timing { startup: number; active: number; total: number; inv?: number }
 /** what a hit record says that the explorer uses */
+/** guardStun: the guard stun it sets (pl_dmg.c guard_char_set, profile.ts guardTime); null only in
+ *  the fallback table, where guardStunOf works it out from the level */
 export interface Rec { damage: number; guard: 'mid' | 'overhead' | 'low' | 'unblockable'; level: number; hitstop: number; guardStun: number | null }
+/** a record's guard stun: its own, else (the fallback table: normals) guard_char_set's by level, 11,
+ *  14 or 18 */
+export const guardStunOf = (r?: Rec | null) => r?.guardStun ?? ({ 1: 11, 2: 14 } as Record<number, number>)[r?.level ?? 3] ?? 18;
 export interface MoveData extends Timing { anim: [number, number]; rec?: Rec; fromDisc: boolean }
 
 /** the moves the explorer uses: character, animation, hit record (-1 none) */
@@ -51,16 +57,16 @@ const FALLBACK: Record<MoveKey, Omit<MoveData, 'anim' | 'fromDisc'>> = {
   magSLP: { startup: 3, active: 3, total: 14, rec: { damage: 4, guard: 'mid', level: 1, hitstop: 10, guardStun: null } },
   magCrLP: { startup: 3, active: 2, total: 13, rec: { damage: 4, guard: 'mid', level: 1, hitstop: 10, guardStun: null } },
   magSHK: { startup: 7, active: 20, total: 42, rec: { damage: 9, guard: 'mid', level: 3, hitstop: 10, guardStun: null } },
-  magJHK: { startup: 7, active: 6, total: 27, rec: { damage: 9, guard: 'overhead', level: 3, hitstop: 10, guardStun: null } },
+  magJHK: { startup: 7, active: 6, total: 27, rec: { damage: 9, guard: 'overhead', level: 3, hitstop: 10, guardStun: 14 } },
   ryuCrHP: { startup: 10, active: 5, total: 35, rec: { damage: 13, guard: 'mid', level: 3, hitstop: 12, guardStun: null } },
-  psyBlade: { startup: 4, active: 31, total: 34, rec: { damage: 14, guard: 'mid', level: 2, hitstop: 10, guardStun: null } },
+  psyBlade: { startup: 4, active: 31, total: 34, rec: { damage: 14, guard: 'mid', level: 2, hitstop: 10, guardStun: 18 } },
 };
 
 const GUARD: Record<number, Rec['guard']> = { 0: 'mid', 2: 'overhead', 4: 'low', 8: 'unblockable' };
 export function readRec(hex: string | undefined): Rec | undefined {
   if (!hex) return undefined;
   const b = hex.match(/../g)!.map(x => parseInt(x, 16));
-  return { damage: b[0], guard: GUARD[b[2] & 15] ?? 'mid', level: (b[3] >> 4) & 7, hitstop: b[5], guardStun: b[20] || null };
+  return { damage: b[0], guard: GUARD[b[2] & 15] ?? 'mid', level: (b[3] >> 4) & 7, hitstop: b[5], guardStun: guardTime(hex) };
 }
 /** an animation's timing: the first and last frame with an attack box (the frame's box set,
  *  entries 0 and 1) */

@@ -4,7 +4,7 @@
    scripted as a short scene for the Duel canvas. Times are game frames counted from Ryu's first
    free frame: 1 is the first frame he can act, 0 the last frame of his get-up. */
 import type { Actor, Scene, Seg, Spark } from './Duel';
-import { CAPTAIN_COMMANDO, MAGNETO, PSYLOCKE, RYU, type Loaded, type MoveData, type MoveKey } from './frames';
+import { CAPTAIN_COMMANDO, MAGNETO, PSYLOCKE, RYU, guardStunOf, type Loaded, type MoveData, type MoveKey } from './frames';
 import CALL from './wakeup_call.json';
 import { playRules } from './hitsim';
 import { playMeasured } from './measured';
@@ -52,7 +52,7 @@ export const DEFENCES: Option[] = [
   { id: 'pb', name: 'Hold ↙, press LP+HP (push block)', short: '↙ PP', desc: 'With an attack out on frame 1 Ryu crouch-guards, and LP+HP during the blockstun is a push block. With none he only crouches, and in a crouch LP+HP is his cr.HP (normals are checked before the dash there), not a back dash (measured).' },
   { id: 'srk', name: 'Shoryuken', short: 'DP', desc: 'Ryu enters →↓↘ + LP while getting up. With True Reversals it comes out on frame 1. In the original game the press during the get-up is refused; the earliest a special can come out is frame 2, pressed on exactly that frame.' },
   { id: 'mash', name: 'Mash cr.LP', short: 'Mash', desc: 'Hold ↓ and press LP again and again from before frame 1. Normals are never held over from the get-up, and a press on frame 1 itself is lost, so the first jab starts on frame 2 (measured).' },
-  { id: 'roll', off: true, name: 'Roll attempt (no roll after a slam)', short: 'Roll?', desc: 'Enter ← ↙ ↓ + a button while knocked down, the forward roll\'s input. The roll check (sjump_ukemi_ck) needs ukemi_flag, set by a throw or a sweep\'s hit reaction (after a sweep Ryu rolls about 500 units forward straight from the hit: measured). This air-combo slam doesn\'t set it, so the input does nothing: Ryu stands on frame 1 holding nothing, and every setup lands as on a Ryu who does nothing (measured).' },
+  { id: 'roll', off: true, name: 'Roll attempt (no roll after a slam)', short: 'Roll?', desc: 'Enter ← ↙ ↓ + a button while knocked down, the forward roll\'s input. The game reads it only as he lands (dm_buttobi_down, dm_slam_down: the roll needs ukemi_flag, which every knock-flying and slam reaction sets, dm_blow_set and dm_down_set, and the input made before that frame). Entered while he lies there it does nothing: Ryu stands on frame 1 holding nothing, and every setup lands as on a Ryu who does nothing (measured).' },
 ];
 /** Ryu's rows in the matrix (the jumps with no air guard are second-step choices of the jumps that
  *  guard; the roll isn't one: after this knockdown there is none) */
@@ -115,7 +115,7 @@ const W = {
   van2win: 'A press on exactly frame 2 would beat this, as the True Reversals Shoryuken does.',
   facing: 'Ryu still faces the way he fell, and the motion was read that way (pl_sw_new is turned by the facing), so the Shoryuken goes up in front of him, away from Magneto.',
   jabNot: 'Normals are not held over from the get-up (the command buffer is for specials), and a press on frame 1 is read while Ryu is still getting up, so it is lost too: the earliest jab starts on frame 2 (measured: a single press on any frame from -4 to 1 starts nothing; on 2 it starts).',
-  rollNone: 'No roll here: the roll check (sjump_ukemi_ck) needs ukemi_flag, which a throw or a sweep sets but this air-combo slam doesn\'t, so the input does nothing. Ryu rises as usual and stands on frame 1 with nothing held (measured).',
+  rollNone: 'No roll here: the roll is taken only as he lands from the knockdown (dm_buttobi_down, dm_slam_down, once sjump_ukemi_ck has read the input), and this one is entered while he lies there, so it does nothing. Ryu rises as usual and stands on frame 1 with nothing held (measured).',
   crhpUp: 'The cr.HP is the launcher: its hit box swings up from the floor, so it reaches a jump\'s first frames, before Ryu leaves the ground.',
   slpHigh: 'The s.LP\'s hit box (box 17) sits 88 to 102 dots up. Crouching, Ryu\'s boxes stop at 68 (box sets 4 and 5), so it passes over him; standing, his top box reaches 94, so it hits.',
   slpJump: 'The jump\'s box reaches 90 dots up and the s.LP\'s starts at 88: they overlap on the pre-jump frames, so it hits, and once Ryu rises more of him is in reach. A jump only escapes what stays under 30 dots.',
@@ -716,8 +716,13 @@ function magneto(a: string, F: Moves, ev: Ev, did = '', call = false): { M: Trac
 }
 
 /** the whole plan of a cell */
-/** where Magneto's throw holds Ryu, in dots from him (forward) and up (measured: thr4 tech) */
+/** where Magneto's throw holds Ryu, in dots from him (forward) and up: his hold table (PL2C section 3,
+ *  catch_pos_tbl, pl_dm.c catch_pos_set) for Ryu, at grip 13, the one his throw's first frame (15/0,
+ *  held through the 10-frame freeze) names in its cg_rival byte; the thr4 tech trace agrees */
 const HELD_X = 65, HELD_Y = 54;
+/** the move of Magneto's that each attack has Ryu block */
+const GUARDED: Record<string, MoveKey> = { meaty: 'magCrLK', late: 'magCrLK', dashpsy: 'magCrLK', crhp: 'magLaunch', slp: 'magSLP', tjf: 'magJDLK', tjx: 'magJHK' };
+
 function plan(aid: string, did: string, v: Verdict, F: Moves, tr: boolean, call = false): Plan {
   const ev = v.ev, { M, P, out } = magneto(aid, F, ev, did, call);
   const R = new Track(1), sparks: Spark[] = [], labels: Plan['labels'] = [];
@@ -848,7 +853,9 @@ function plan(aid: string, did: string, v: Verdict, F: Moves, tr: boolean, call 
       const again = ev.by === 'psy' && !ev.crouch && !ev.more ? ev.at + PSY_AGAIN : null;
       const hits: [number, Track][] = [[ev.at, by], ...(ev.more ? [[ev.more, M] as [number, Track]] : []), ...(again != null ? [[again, by] as [number, Track]] : [])];
       for (const [h, who] of hits) {
-        R.cut(h); R.put(h, 16, ev.crouch ? 'cguardHit' : 'guardHit', p.x, { tint: 'guard', face }).put(h + 16, 50, ev.crouch ? 'cguard' : 'guard', p.x, { face }).span(h, h + 16, 'gu', 'blockstun');
+        // the guard stun of the attack blocked (its record, guard_char_set), after its hit stop
+        const n = guardStunOf(F[who === M ? GUARDED[aid] ?? 'magCrLK' : 'psyBlade']?.rec);
+        R.cut(h); R.put(h, n, ev.crouch ? 'cguardHit' : 'guardHit', p.x, { tint: 'guard', face }).put(h + n, 50, ev.crouch ? 'cguard' : 'guard', p.x, { face }).span(h, h + n, 'gu', 'blockstun');
         sparks.push({ at: h, n: 10, x: mid(h, who), y: ev.crouch ? 30 : 60, kind: 'guard' });
       }
       if (ev.pb) {

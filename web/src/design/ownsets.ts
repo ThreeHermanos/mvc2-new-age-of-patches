@@ -461,7 +461,7 @@ function judgeOwn(o: OwnOpt, d: string, tr: boolean, A: Profile, D: Profile, psy
 /** the roll row after a knockdown with no roll: he rises as usual and stands on frame 1 holding
  *  nothing, so every setup lands as on a fighter who does nothing (engine.ts, measured after the slam) */
 function noRoll(o: OwnOpt, A: Profile, D: Profile, xg: Cell | undefined, basis: Basis, kd: string): Cell {
-  const why = [`No roll after the ${kd}: the roll check (sjump_ukemi_ck) needs ukemi_flag, which only a throw's catch or a sweep's hit reaction sets, so the input does nothing. ${D.name} rises as usual and stands on frame 1 holding nothing${basis === 'measured' ? ' (measured with Ryu after Magneto\'s slam)' : ' (inferred from the code; measured only after Magneto\'s slam)'}.`];
+  const why = [`No roll after the ${kd}: the roll is taken only as he lands from the knockdown (dm_buttobi_down, dm_slam_down), so entered while he lies there the input does nothing. ${D.name} rises as usual and stands on frame 1 holding nothing${basis === 'measured' ? ' (measured with Ryu after Magneto\'s slam)' : ' (inferred from the code; measured only after Magneto\'s slam)'}.`];
   const base = { a: o.id, d: 'roll', tr: false, why, basis, uses: [] as string[] };
   if (o.kind === 'bait') return { ...base, side: 'N', short: '—', title: 'Nothing happens', ev: { k: 'none' } };
   if (o.kind === 'thr4') return { ...base, side: 'M', short: 'thrown', title: 'No roll: thrown on frame 4', ev: { k: 'thrR', at: 4 } };

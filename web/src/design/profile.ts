@@ -6,20 +6,22 @@
    plays by the same rules as Ryu and Magneto. docs/media-simulation.md ("Adding a character")
    lists which values are read, which are measured and which rules are still the current cast's. */
 import MM from './measured_motion.json';
+import GT from './game_tables.json';
+
+/** the shared tables, read from 1ST_READ.BIN by tools/game_tables.py (game units, by character id) */
+const T = GT as unknown as Record<string, any>;
 
 const M = MM as unknown as { pace?: Record<string, Record<string, number>> };
 
 /** walk_spd_tbl (chrmove.c): forward and back walking speed, 256ths of a dot a frame
  *  (pl_walk_spd_set; 1/256 game unit × 5/3 is the same speed in game units) */
-export const WALK_SPD: [number, number][] = [[1024,-768],[512,-448],[1024,-768],[832,-704],[576,-512],[896,-768],[1024,-768],[768,-640],[896,-768],[1024,-768],[768,-640],[640,-512],[1024,-768],[512,-384],[1024,-768],[576,-512],[1024,-768],[1024,-768],[640,-512],[768,-512],[1024,-768],[576,-432],[1024,-768],[768,-640],[1024,-768],[1024,-768],[3072,-3072],[1280,-1024],[896,-768],[768,-640],[1024,-768],[768,-704],[960,-800],[896,-768],[896,-768],[896,-768],[896,-768],[384,-384],[896,-768],[1024,-768],[768,-640],[512,-384],[1056,-896],[1024,-768],[768,-640],[1024,-768],[768,-640],[512,-576],[1024,-768],[688,-768],[512,-448],[768,-640],[768,-768],[416,-384],[512,-384],[640,-512],[1024,-768],[768,-640],[1024,-768]];
+export const WALK_SPD = T.walk_spd_tbl as [number, number][];
 
 /** guard_back_tbl (pl_main.c act_guard_back): a push block's slide, dots a frame (the table's
  *  256ths of a dot), one entry a frame from the second frame after the guard's hit stop until the
  *  0 that ends it: 27 frames, 212 dots in all. It moves only the attacker (dm_at_w), and not while
  *  he is at a wall (wall_flag) */
-export const GUARD_BACK = [0x1000, 0x1000, 0x1000, 0x1000, 0x1000, 0x1000, 0x0c00, 0x0c00, 0x0c00, 0x0c00,
-  0x0800, 0x0800, 0x0800, 0x0800, 0x0800, 0x0400, 0x0400, 0x0400, 0x0400, 0x0200, 0x0200, 0x0200, 0x0200,
-  0x0100, 0x0100, 0x0100, 0x0100].map(v => v / 256);
+export const GUARD_BACK = (T.guard_back_tbl as number[]).filter(v => v > 0).map(v => v / 256);
 /** how far a push block has slid the attacker after k frames of it */
 export const guardBackAt = (k: number) => GUARD_BACK.slice(0, Math.max(0, k)).reduce((a, v) => a + v, 0);
 /** the frame of the push block's first step, from the guard's contact: its hit stop, then one frame
@@ -37,7 +39,7 @@ export function walkPace(id: number, way: 'f' | 'b'): number {
 /** change_in_ofs_tbl (chrdef.c): where an assist called in lands, dots behind (+) or in front (-)
  *  of its caller's place at the call, by character and assist type (pl_personal: α 0, β 1, γ 2;
  *  pl_assist_in_set). 384 is off the screen's way: the assist starts at the edge. */
-const CHANGE_IN_OFS: [number, number, number][] = [[-48,80,16],[-48,16,-48],[-48,80,80],[-48,80,80],[80,48,-64],[64,80,80],[96,-48,-48],[16,-48,-48],[-80,80,80],[96,80,96],[-48,384,48],[384,-48,384],[80,16,-48],[-48,16,-48],[-48,-48,-48],[-48,16,96],[-48,-48,-48],[112,384,16],[384,64,384],[-48,-48,144],[112,80,-48],[160,160,128],[80,-48,16],[96,-48,96],[16,16,16],[16,16,16],[16,16,16],[80,-64,48],[80,-48,80],[80,384,384],[80,-48,16],[80,-16,-32],[-48,80,-48],[80,-48,80],[384,80,-16],[-48,-48,80],[-48,384,48],[80,-32,-16],[80,80,-48],[-48,-16,-48],[384,-48,-48],[-32,384,-48],[80,384,80],[384,80,-48],[96,-16,-48],[80,48,80],[96,-48,-16],[-48,80,-48],[384,-48,-16],[80,-48,-48],[384,-48,-48],[96,-48,-48],[-16,-48,384],[384,80,-48],[80,384,-48],[-48,-48,-48],[96,-48,80],[-48,-48,-48],[384,-16,-16]];
+const CHANGE_IN_OFS = T.change_in_ofs_tbl as [number, number, number][];
 /** the assist type each assist of the current scenes is called as (Captain Commando's β, the
  *  Corridor; Psylocke's α, the Psy-Blade) */
 export const ASSIST_TYPE: Record<number, number> = { 0x38: 1, 0x08: 0 };
@@ -79,20 +81,23 @@ export function landWaitFlight(w: LandWait): { frames: number; x: number } {
   return { frames: n, x };
 }
 
-/** the back jump held through a guard (measured, Ryu): the frames from the stun's last frame to
- *  the air, dots a frame back, its top (dots) and the frames from the stun's last frame to the
- *  top. A character with no measurement has none: the rule falls back to the plan's jump */
-const BACK_JUMPS: Record<number, { air: number; x: number; top: number; half: number }> = {
-  0x00: { air: 2, x: 4.12, top: 123.6, half: 24 },
-};
-export function backJumpOf(id: number) { return BACK_JUMPS[id]; }
+/** the back jump held through a guard: the frames from the stun's last frame to the air (measured,
+ *  Ryu: 2), then jump_spd_tbl's back jump (pl_sjump_set, act_guard's jump to N_AIR_GUARD): dots a
+ *  frame back, its top (dots) and the frames to the top. Only the characters measured have one:
+ *  for the rest the rule falls back to the plan's jump */
+const BACK_JUMP_AIR: Record<number, number> = { 0x00: 2 };
+export function backJumpOf(id: number) {
+  const air = BACK_JUMP_AIR[id]; if (air == null) return undefined;
+  let half = 1; while ((jumpHeight(id, half + 1, 'ub') ?? 0) > (jumpHeight(id, half, 'ub') ?? 0)) half++;
+  return { air, x: -jumpX(id, 'ub'), top: jumpHeight(id, half, 'ub') ?? 0, half };
+}
 
 /** weight_tbl (chrdef.c) and weight_diff_tbl: the knock-back level's change by the two weights
  *  (dm_back_no_get: the defender's weight less the attacker's) */
-const WEIGHT = [3,4,3,3,3,3,3,3,3,3,3,3,3,6,3,3,3,3,3,3,3,3,3,3,7,7,7,2,3,3,3,3,3,3,3,3,2,3,3,3,3,7,3,3,3,3,3,3,3,3,3,3,7,7,3,3,3,3,0];
-const WEIGHT_DIFF = [3, 3, 2, 2, 1, 1, 0, 0, 0, -1, -1, -2, -2, -3, -3, -3];
+const WEIGHT = T.weight_tbl as number[];
+const WEIGHT_DIFF = T.weight_diff_tbl as number[];
 /** back_spd_tbl (chrdef.c): the knock-back's speed by level, 256ths of a dot a frame */
-const BACK_SPD = [-1280, -1536, -1792, -2048, -2304, -2560, -2816, -3072, -3328, -3584, -3840, -4096, -4352, -4608, -4864, -5120];
+const BACK_SPD = T.back_spd_tbl as number[];
 /** a guard in the air sends the defender back at this many dots a frame (pl_dmg.c: dm_back_set,
  *  back_set_nml; the level is the record's power, byte 9, moved by the weights unless the record
  *  says NO_WEIGHT; no faster than 19 dots) */
@@ -104,15 +109,15 @@ export function airGuardBack(def: number, att: number, power: number): number {
 /** jump_spd_tbl's fall (the straight-up entry's second number) by character, 256ths of a dot a
  *  frame each frame: a jump's gravity, which an air guard keeps (act_air_guard sets 0.375 dots only
  *  where there is none) */
-const JUMP_FALL = [-108,-136,-108,-116,-15,-128,-108,-112,-104,-108,-120,-114,-108,-96,-108,-120,-108,-108,-108,-108,-108,-108,-108,-108,-108,-108,-108,-104,-96,-88,-108,-80,-120,-108,-108,-108,-128,-72,-128,-108,-112,-96,-112,-108,-120,-108,-120,-120,-108,-64,-116,-120,-56,-98,-104,-112,-128,-112,-108,-108];
+const JUMP_FALL = (T.jump_spd_tbl as number[][][]).slice(0, 59).map(r => r[0][1]);
 export function jumpGravity(id: number): number {
   const g = Math.abs(JUMP_FALL[id] ?? 0) / 256;
   return g > 0.067 * 7 / 15 ? g : 0.375;
 }
 /** jump_limit_tbl and sjump_limit_tbl (chrmove.c), the backward half: the fastest a fighter goes back
  *  in a jump or a super jump, 256ths of a dot a frame (pl_jump_move holds spd.x inside them) */
-const JUMP_BACK_LIMIT = [1280,1152,1280,1280,1280,1152,1280,1408,1536,1280,1056,1024,1280,1536,1280,1056,1280,1280,1280,1280,1280,1280,1280,1280,1280,1280,1280,1536,1024,896,1280,1280,1280,1280,1280,1280,1152,1280,1152,1280,1152,768,1280,1280,1056,1280,1056,1280,1280,1280,1280,1056,1280,1024,1536,1152,1280,1408,1280];
-const SJUMP_BACK_LIMIT = [1024,1024,1024,1024,1024,1024,1024,1280,1024,1024,1024,1024,1024,1024,1024,1024,1024,1024,1024,1024,1024,1024,1024,1024,1024,1024,1024,1024,1280,1280,1024,1024,1024,1280,1280,1024,1024,1024,1024,1024,1024,1024,1024,1024,1024,1024,1024,1024,1024,1024,1024,1024,1024,1248,1024,1024,1024,1280,1024];
+const JUMP_BACK_LIMIT = (T.jump_limit_tbl as number[][]).map(r => -r[0]);
+const SJUMP_BACK_LIMIT = (T.sjump_limit_tbl as number[][]).map(r => -r[0]);
 /** the fall out of an air recovery (act_air_recover keeps the launch's speeds; measured, Ryu's
  *  crhp_hi traces): v dots on the first frame Ryu is free, g more each frame after. Holding back
  *  he falls in the air guard (6/0), and an air guard in that fall keeps g */
@@ -132,38 +137,13 @@ export function guardTime(rec: string): number {
    acc.y = DOT_Y(g / 256), and move_pos_spd adds the speed to the position before the fall to the
    speed, so after n frames in the air the feet are n·v + g·n(n−1)/2 (over 256) sprite dots up:
    the boxes' units. */
-const JUMP_SPD = [
-  2432, -108, 2304, -136, 2432, -108, 2688, -116, 688, -15, 2816, -128, 2432, -108, 2688, -112,
-  2432, -104, 2432, -108, 2816, -120, 2560, -114, 2432, -108, 2048, -96, 2432, -108, 2352, -120,
-  2432, -108, 2432, -108, 2432, -108, 2432, -108, 2432, -108, 2432, -108, 2432, -108, 2432, -108,
-  2432, -108, 2432, -108, 2432, -108, 2560, -104, 2304, -96, 2048, -88, 2432, -108, 2048, -80,
-  2688, -120, 2432, -108, 2432, -108, 2432, -108, 2816, -128, 2000, -72, 2816, -128, 2432, -108,
-  2912, -112, 1792, -96, 2592, -112, 2432, -108, 2352, -120, 2432, -108, 2816, -120, 2496, -120,
-  2432, -108, 2048, -64, 2432, -116, 2816, -120, 1536, -56, 2048, -98, 2304, -104, 2496, -112,
-  2688, -128, 2688, -112, 2432, -108, 2432, -108,
-];
+const JUMP_SPD = (T.jump_spd_tbl as number[][][]).slice(0, 59).flatMap(r => [r[0][0], r[0][1]]);
 /* The forward and back jumps by character: jump_spd_tbl's other two entries (pl_jump_spd_set: jump_dir 0
    forward, 1 back; animations 1/1 and 1/2). Each is rise, fall and sideways speed; the sideways speed is
    x/256 sprite dots a frame (x5/3 game units), given here toward the opponent, so a back jump's is
    negative (measured: Akuma 3.75 dots forward and 4.125 back, Ryu 3.75 forward, Zangief 3 forward, Spider-Man
    4.125 back; the table's x drag shows no effect over 12 frames). */
-const JUMP_DIR = [
-  2464, -108, 960, 2560, -108, -1056, 2304, -136, 768, 2304, -136, -768, 2464, -108, 960, 2560, -108, -1056, 2624, -116, 880, 2656, -116, -896,
-  896, -20, 640, 896, -20, -640, 2816, -128, 896, 2816, -128, -1024, 2464, -108, 960, 2560, -108, -1056, 2688, -112, 896, 2688, -112, -896,
-  2304, -104, 1024, 2304, -104, -896, 2464, -108, 960, 2560, -108, -1056, 2816, -120, 768, 2816, -120, -768, 2560, -114, 896, 2560, -114, -768,
-  2464, -108, 960, 2560, -108, -1056, 2048, -96, 640, 2048, -96, -640, 2464, -108, 960, 2560, -108, -1056, 2352, -120, 768, 2352, -120, -768,
-  2464, -108, 960, 2560, -108, -1056, 2464, -108, 960, 2560, -108, -1056, 2464, -108, 960, 2560, -108, -1056, 2464, -108, 960, 2560, -108, -1056,
-  2464, -108, 960, 2560, -108, -1056, 2464, -108, 768, 2560, -108, -544, 2464, -108, 960, 2560, -108, -1056, 2464, -108, 960, 2560, -108, -1056,
-  2464, -108, 960, 2560, -108, -1056, 2464, -108, 960, 2560, -108, -1056, 2464, -108, 960, 2560, -108, -1056, 2560, -104, 704, 2560, -104, -640,
-  2304, -96, 640, 2304, -96, -640, 2048, -88, 640, 2048, -88, -640, 2464, -108, 960, 2560, -108, -1056, 2048, -80, 1024, 2048, -80, -896,
-  2688, -120, 1024, 2688, -120, -1056, 2464, -108, 960, 2560, -108, -1056, 2464, -108, 960, 2560, -108, -1056, 2464, -108, 960, 2560, -108, -1056,
-  2816, -128, 896, 2816, -128, -1024, 2000, -72, 832, 2000, -72, -864, 2816, -128, 896, 2816, -128, -1024, 2464, -108, 960, 2560, -108, -1056,
-  2816, -112, 768, 2816, -112, -640, 1792, -96, 768, 1792, -96, -768, 2560, -112, 768, 2624, -112, -800, 2464, -108, 960, 2560, -108, -1056,
-  2352, -120, 768, 2352, -120, -768, 2464, -108, 960, 2560, -108, -1056, 2816, -120, 768, 2816, -120, -768, 2560, -120, 640, 2560, -120, -768,
-  2464, -108, 960, 2560, -108, -1056, 1920, -64, 768, 2048, -64, -768, 2432, -116, 640, 2432, -116, -640, 2816, -120, 768, 2816, -120, -768,
-  1536, -56, 896, 1536, -56, -512, 2048, -108, 960, 2048, -98, -672, 2304, -104, 704, 2304, -104, -640, 2464, -112, 768, 2464, -112, -736,
-  2688, -128, 896, 2688, -128, -768, 2688, -112, 896, 2688, -112, -896, 2464, -108, 960, 2560, -108, -1056, 2464, -108, 960, 2560, -108, -1056,
-];
+const JUMP_DIR = (T.jump_spd_tbl as number[][][]).slice(0, 59).flatMap(r => [r[1][0], r[1][1], -r[1][2], r[2][0], r[2][1], -r[2][2]]);
 export type JumpDir = 'nj' | 'fj' | 'ub';
 /** the height of the feet, in sprite dots, after n frames of a jump (straight up unless dir says) */
 export const jumpHeight = (id: number, n: number, dir: JumpDir = 'nj') => {

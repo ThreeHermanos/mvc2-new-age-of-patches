@@ -5,20 +5,22 @@
      larger overshoot, toward that point; with the points more than 400 apart it is their midpoint.
      The eye moves an eighth of the way to the goal a frame (scr_eye_x_set, 8).
    - Up and down (scr_y_normal): the goal is 95 units, raised by how far the higher point's top
-     (his height plus his size_top, TOP) is above 350. The eye moves a quarter of the way a frame
+     (his height plus his size_top: pl_size_tbl, topOf) is above 350. scr_normal_move sets
+     the rise to 0 at the start of every frame, so it comes back down with him. The eye moves a quarter of the way a frame
      (scr_eye_yz_set, 4), and stays between 95 and 900.
    - A hit whose record has FLY_SCREEN (damage_type 0x20) sets the flown point's fly_screen_flag:
      while it is set and the two hit stops differ, or both are over, the camera follows that point
      alone, across at a half a frame and up and down at a quarter (scr_x_pl1 2, scr_y_pl1 4). No
      traced cell has such a hit: this part is the code's, not checked against the game.
    The traced eye (8C1F9CD8, x and y) fits the rest to under a unit a frame in the cr.HP cells
-   (tests/autotest/test_sim_trace.py): TOP is that fit, Ryu's while launched and Magneto's while
-   the Corridor or a Shoryuken launches him. The eye starts on the knocked-down point (from): the
+   (tests/autotest/test_sim_trace.py), with Ryu launched and with Magneto launched by the Corridor
+   or a Shoryuken. The eye starts on the knocked-down point (from): the
    knockdown before a scene's first frame flew him, and the eye with him.
    The screen is 640 units across from the eye (scr_edge_set). Each point is held within 285 units
    of the eye (pl_wall_ck: playWalls), and the stage's ends (scr_x_limit) keep both inside STAGE.
 
    Units: the scene's dots are 3/5 of the game's units across and 7/15 up (docs/sprite-rendering.md). */
+import GT from './game_tables.json';
 import type { Scene } from './Duel';
 import { poseAt } from './scene';
 
@@ -31,8 +33,10 @@ const UX = 5 / 3, UY = 15 / 7;
  *  (285 units either side of it) keep the two points at most 342 dots apart, which measured.ts
  *  has as the measured `apart` (345.6). */
 export const STAGE = { lo: Math.round(-1245 * 0.6 + 146.1), hi: Math.round(1245 * 0.6 + 146.1) };
-const TOPS: Record<number, number> = { 0: 205, 44: 310 }, TOP = 205;
-const topOf = (S: Scene, k: number) => TOPS[S.actors[k]?.C.id ?? -1] ?? TOP;
+/** a fighter's size_top, which scr_y_normal adds to his height: pl_size_tbl's first number (chrdef.c,
+ *  read by tools/game_tables.py), DOT_Y'd (15/7 units a dot) */
+const SIZES = (GT as unknown as { pl_size_tbl: number[][] }).pl_size_tbl;
+const topOf = (S: Scene, k: number) => (SIZES[S.actors[k]?.C.id ?? 0]?.[0] ?? SIZES[0][0]) * 15 / 7;
 
 /** the frame a fighter starts a snapback's flight (13/34), Infinity if he doesn't */
 export function snappedFrom(S: Scene, k: number): number {

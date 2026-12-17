@@ -180,6 +180,9 @@ type Out = { plan: Plan; last: number };
 
 /** a blocked light's hit stop: Magneto's normals 10, the same on hit and on guard (pl_dmg.c) */
 const HIT_STOP = 10;
+/** Magneto's cr.HK slide in dots (s_pl2c.c kick_move: spd.x DOT_X(5), acc.x −DOT_X(0.125), the
+ *  position moved before the speed, until the speed reaches 0) */
+const CR_HK_SLIDE = (() => { let v = 5, x = 0; while (v > 0) { x += v; v -= 0.125; } return x; })();
 /** how many frames from its start animation g/i has its attack flag on (cg_atck_flag, frame byte 10) */
 function flaggedFor(C: CharData, g: number, i: number) {
   const p = animAt(C, g, i); if (!p) return 0;
@@ -429,8 +432,9 @@ export function secondPlan(S: SecondState, m: string, r: string, c: SecondCell, 
       else if (last && c.free?.magneto && c.free.magneto > k.at + mv.total && c.free.magneto < k.at + mv.total + 20) n = c.free.magneto - k.at;
       if (!last) n = atks[j + 1].at - k.at;
       if (k.a === 'crHK') {
-        // the cr.HK slides in from its first active frame (kick_move: 5 dots a frame, slowing)
-        const x1 = near(xm + toward * 94, 56);
+        // the cr.HK slides in from its first active frame (s_pl2c.c kick_move: 5 dots a frame, 0.125
+        // slower each frame until it stops, 40 frames: CR_HK_SLIDE dots), up to Ryu's body
+        const x1 = near(xm + toward * CR_HK_SLIDE, 56);
         M.put(k.at, n, k.a, xm, { x1, face: toward }).put(k.at + n, 23, 'crHKEnd', x1, { face: toward });
         xm = x1; n += 23;
       } else M.put(k.at, n, k.a, xm, { face: toward });

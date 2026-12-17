@@ -1012,8 +1012,8 @@
     "s.HP: its attack is an effect's (a projectile), placed as the effect run has it"
    ],
    "asAttacker": {
-    "data": 55,
-    "inferred": 24,
+    "data": 57,
+    "inferred": 22,
     "rule": 10,
     "measured": 7
    },
@@ -1153,8 +1153,8 @@
  ],
  "totals": {
   "asAttacker": {
-   "data": 3679,
-   "inferred": 847,
+   "data": 3681,
+   "inferred": 845,
    "rule": 565,
    "measured": 45
   },
