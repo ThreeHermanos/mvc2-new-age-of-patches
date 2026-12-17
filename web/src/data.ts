@@ -171,7 +171,7 @@ export const BYID: Record<string, Item> = Object.fromEntries(items.map(i => [i.i
 export const GROUP = { id: 'group:abilities', name: 'Special character abilities', type: 'Character', kind: 'chr' } as const;
 export const inGroup = (it: Item) => it.page === 'mm' && it.kind === 'chr';
 /** a character ability's commands, facing right: [command in arrows, when it works]. The
- *  group card shows the first under the ability's name, and the rest when expanded. */
+ *  group card shows them under the ability's name when expanded. */
 export const INPUT: Record<string, [string, string?][]> = {
   blackheart_dash_cancel: [['→→ / ←← / LP+HP', 'any dash, then act once he reappears']],
   samurai_teleport: [['→↓↘ + LK/HK', 'with Toki-Rai on']],

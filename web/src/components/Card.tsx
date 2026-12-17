@@ -107,7 +107,7 @@ function Member({ it, open }: { it: Item; open: boolean }) {
         <input type="checkbox" aria-label={it.name} checked={on} onChange={e => { const v = e.target.checked; act(d => toggle(d, f, v)); }} />
         <span className="gnm">
           <h4>{who && <span className="gwho">{who}</span>}<span className="gwhat">{what}</span></h4>
-          {(INPUT[f] ?? []).slice(0, open ? undefined : 1).map(([cmd, when]) => <span key={cmd} className="ginp">
+          {open && (INPUT[f] ?? []).map(([cmd, when]) => <span key={cmd} className="ginp">
             <kbd>{[...cmd].map((c, i) => c in ARROW ? <Arrow key={i} c={c} /> : c)}</kbd>
             {when && <span className="gwhen">{when}</span>}
           </span>)}
