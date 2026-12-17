@@ -73,7 +73,7 @@ export function Explorer() {
   // does; the attacker's own setups or Magneto's (any other pair); the attacker's bad options shown
   const [tr, setTr] = useStored('mvc2.design.tr', false);
   const [call, setCall] = useStored('mvc2.design.call', false);
-  const [own, setOwn] = useStored('mvc2.design.own', true);
+  const [own, setOwn] = useStored('mvc2.design.own', false);
   const [bad, setBad] = useStored('mvc2.design.bad', false);
   const [best, setBest] = useStored('mvc2.design.best', false);
   const [pick, setPick] = useState<[number, number]>([0, 0]);
