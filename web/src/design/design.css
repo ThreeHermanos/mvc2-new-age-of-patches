@@ -243,3 +243,6 @@ dialog.info-dlg::backdrop{background:#0008}
 .gear-item input{margin-top:4px;width:16px;height:16px;accent-color:var(--gold)}
 .gear-item .sub{display:block;font-size:12.5px;margin-top:2px}
 table.mx td.two .cell-btn{padding:0 15px 0 1px}
+.tt{display:inline-block;padding:1px 7px;border-radius:999px;font:700 10.5px/1.5 system-ui,sans-serif;letter-spacing:.04em;text-transform:uppercase;vertical-align:2px}
+.tt.tested{color:#9ece6a;border:1px solid #9ece6a}.tt.theory{color:#e0af68;border:1px solid #e0af68}
+.gear-item.off{opacity:.5;cursor:not-allowed}

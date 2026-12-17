@@ -15,6 +15,8 @@ import { Player } from './Player';
 
 /** the character pickers (Alpha): off, the explorer shows Magneto against Ryu only */
 export const PICK_PAIRS = true;
+/** the attacker's own setups (OwnExplorer.tsx): off, and their switch greyed, until more of their moves are drawn */
+const OWN_SETUPS = false;
 import { SettingsGear, shownOption, type Setting } from './Settings';
 import { abbr, hitState, mag2Name, SecondOverlay, secondSceneOf, secondState, stepAxes, subVerdict, useSecondData } from './SecondStep';
 import { mainNext, magName, ryuName, startOf, StepOverlay, stepScene, stepVerdict, twoNext, useThirdData, type T3Cell } from './ThirdStep';
@@ -73,7 +75,8 @@ export function Explorer() {
   // does; the attacker's own setups or Magneto's (any other pair); the attacker's bad options shown
   const [tr, setTr] = useStored('mvc2.design.tr', false);
   const [call, setCall] = useStored('mvc2.design.call', false);
-  const [own, setOwn] = useStored('mvc2.design.own', false);
+  // the attacker's own setups stay off until more of their moves are drawn
+  const [ownOn, setOwn] = useStored('mvc2.design.own', false), own = OWN_SETUPS && ownOn;
   const [bad, setBad] = useStored('mvc2.design.bad', false);
   const [best, setBest] = useStored('mvc2.design.best', false);
   const [pick, setPick] = useState<[number, number]>([0, 0]);
@@ -277,7 +280,7 @@ export function Explorer() {
         attacking; otherwise the Corridor starts and plays out whatever happens to Ryu after, reaching Magneto on frame 37.
         A single light hit on frame 1 leaves Ryu free again on 23, so the Corridor still comes. Every cell is measured
         in the game.</> }] : [{ id: 'own', label: 'The attacker\'s own setups', on: own, set: setOwn, hint: 'own setups',
-      desc: own ? 'Each attacker\'s own setups, in theory; ≈ marks assumed timing.' : 'Off: Magneto\'s setups for every attacker, checked in the game against Ryu.' }]),
+      disabled: !OWN_SETUPS, desc: !OWN_SETUPS ? 'Off for now.' : own ? 'Each attacker\'s own setups, in theory; ≈ marks assumed timing.' : 'Off: Magneto\'s setups for every attacker.' }]),
     ...(classic ? [{ id: 'best', label: 'Guaranteed outcome', on: best, set: setBest, hint: 'guaranteed outcome',
       desc: <>Off, each cell shows its first step only; its ② button opens the next. On, each cell shows where its later
         steps end. Where Magneto's setup hit Ryu: his best guaranteed outcome, taking at
@@ -348,7 +351,7 @@ export function Explorer() {
         onClose={third.via === 'two' ? close : closeN} onBack={close3} pick={pick3} setPick={setPick3} />}
       </div>
       <div className="panel">
-        <h3>{ROWS[di].name} <span className="sub">against</span> {ATTACKS[ai].name}{' '}
+        <h3>{ROWS[di].name} <span className="sub">against</span> {ATTACKS[ai].name} <span className="tt tested" title="Played in the game">tested</span>{' '}
           {/* why the cell comes out as it does: the rules and measurements behind it */}
           <Info title={`${ROWS[di].name} against ${ATTACKS[ai].name}`}>
             <ul className="why">{out.why.map((w, k) => <li key={k}>{w}</li>)}</ul>
