@@ -123,6 +123,5 @@ def row_char_settings():
              'default': cc.AUTO, 'options': CANCEL_PRESETS},
             {'feature': 'custom_combo_shadows', 'suffix': DASH_KEY, 'name': 'Dash out of a cancel',
              'default': cc.DASH, 'options': DASH_PRESETS},
-            {'feature': 'custom_combo_shadows', 'suffix': COMMAND_KEY, 'name': 'Start command',
-             'default': 0, 'options': COMMAND_PRESETS,
-             'start': start_commands.page_setting(cc.IDS, slug, lambda i: cc.ALT if i in cc.ALT_IDS else cc.ON)}]
+            start_commands.menu('custom_combo_shadows', COMMAND_KEY, cc.IDS, slug, cc.ON,
+                                lambda i: cc.ALT if i in cc.ALT_IDS else cc.ON)]

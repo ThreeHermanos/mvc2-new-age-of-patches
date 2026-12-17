@@ -35,8 +35,6 @@ def row_char_setting():
     """Speed-Up's per-character menu on patch_notes.html (tools/patch_notes.py)."""
     rdp = start_commands.number(start_commands.BDDB, start_commands.KK)
     qcb = start_commands.number(start_commands.QCB, start_commands.KK)
-    return {'feature': 'speed_up_command', 'suffix': '', 'name': 'Start command',
-            'default': 0, 'options': start_commands.presets(),
-            'start': start_commands.page_setting(
-                speed_up.IDS, slug, lambda i: rdp if speed_up.command(i) == speed_up.RDP else qcb,
-                lambda i: rdp)}   # Flight's characters: back, down, down-back (tools/speed_up.py)
+    return start_commands.menu('speed_up_command', '', speed_up.IDS, slug, qcb,
+                               lambda i: rdp if speed_up.command(i) == speed_up.RDP else qcb,
+                               lambda i: rdp)   # with Flight: back, down, down-back (tools/speed_up.py)

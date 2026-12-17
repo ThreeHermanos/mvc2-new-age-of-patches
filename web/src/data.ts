@@ -31,8 +31,10 @@ export interface StartData {
   dflt: Record<string, number>;
   /** character -> the number their default is while Flight gives them flight, where it differs */
   dfly?: Record<string, number>;
+  /** the feature's own default, the number "Default" (0) is */
+  base: number;
   /** character -> the numbers they have a move of their own on */
-  own: Record<string, number[]>;
+  moves: Record<string, number[]>;
   /** pairs of numbers that clash: the same buttons, one's motion inside the other's */
   overlap: [number, number][];
   /** Flight's command */

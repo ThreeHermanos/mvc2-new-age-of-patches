@@ -139,18 +139,22 @@ def overlaps():
             if a < b and ba == bb and (contains(sa, sb) or contains(sb, sa))]
 
 
-def page_setting(ids, slug, default, flight_default=None):
-    """The 'start' data a start command menu carries on patch_notes.html, for its
-    clash warnings: each character's default command (`default(i)`, a catalog
-    number), their default while Flight gives them flight (`flight_default(i)`,
-    where it differs), the commands they have a move of their own on, the catalog's
-    overlapping pairs and Flight's command."""
-    out = {'dflt': {slug(i): default(i) for i in ids},
-           'own': {slug(i): sorted(set(clashes(i)) | set(OWN_EXTRA.get(i, []))) for i in ids},
-           'overlap': overlaps(), 'flight': FLIGHT}
+def menu(feature, suffix, ids, slug, base, default, flight_default=None):
+    """A feature's start command menu on patch_notes.html (tools/patch_notes.py).
+    "Default" (0) is the feature's own default, catalog number `base`; a character
+    whose default is another command (`default(i)`) is shown on that command, marked
+    "(own)" ('own': the menu's value 0 builds it for them). 'start' carries what the
+    clash warnings need: each character's default, their default while Flight gives
+    them flight (`flight_default(i)`, where it differs), the commands they have a
+    move of their own on, the catalog's overlapping pairs and Flight's command."""
+    start = {'dflt': {slug(i): default(i) for i in ids},
+             'moves': {slug(i): sorted(set(clashes(i)) | set(OWN_EXTRA.get(i, []))) for i in ids},
+             'overlap': overlaps(), 'flight': FLIGHT, 'base': base}
     if flight_default:
-        out['dfly'] = {slug(i): flight_default(i) for i in ids if flight_default(i) != default(i)}
-    return out
+        start['dfly'] = {slug(i): flight_default(i) for i in ids if flight_default(i) != default(i)}
+    return {'feature': feature, 'suffix': suffix, 'name': 'Start command', 'default': 0,
+            'options': presets(), 'own': {slug(i): default(i) for i in ids if default(i) != base},
+            'start': start}
 
 
 def clashes(i):

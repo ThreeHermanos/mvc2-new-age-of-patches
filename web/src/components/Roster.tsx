@@ -4,7 +4,7 @@
 import type { CSSProperties } from 'react';
 import { R, type CharSetting } from '../data';
 import { useApp } from '../ctx';
-import { csOk, csv, rSync, add, fromSel, styOf, kindOf, startClashes } from '../model';
+import { csOk, csv, rSync, add, fromSel, styOf, kindOf, startClashes, flightOn, cmdName, type Sel } from '../model';
 
 /** "Custom…" asks for a whole number in the setting's range; null: cancelled or not allowed */
 const askCustom = (cs: CharSetting, was: string): string | null => {
@@ -17,11 +17,18 @@ const askCustom = (cs: CharSetting, was: string): string | null => {
 };
 
 /** a setting's options; c: the character (their own value is marked "(own)"), extra: a typed
- *  number that isn't an option, shown before "Custom…" */
-function Options({ cs, c, extra }: { cs: CharSetting; c?: string; extra?: string }) {
+ *  number that isn't an option, shown before "Custom…". A start command menu (cs.start) offers
+ *  "Default", the feature's own default, only to a character whose default it is (the others
+ *  start on their own, marked), names the command Default gives while Flight changes it, and
+ *  marks with ⚠ each choice that would collide (warn). */
+function Options({ cs, c, extra, s, warn }: { cs: CharSetting; c?: string; extra?: string; s?: Sel;
+                                            warn?: (v: number) => boolean }) {
+  const st = cs.start, owned = !!(c && cs.own && c in cs.own);
   return <>
-    {cs.options.map(([t, v]) => <option key={String(v)} value={String(v)}>
-      {t}{c && cs.own && c in cs.own && String(cs.own[c]) === String(v) ? ' (own)' : ''}</option>)}
+    {cs.options.filter(([, v]) => !(st && owned && String(v) === '0')).map(([t, v]) => <option key={String(v)} value={String(v)}>
+      {st && c && s && String(v) === '0' && st.dfly && c in st.dfly && flightOn(s, c) ? `${cmdName(cs, st.dfly[c])} (Flight)` : t}
+      {c && cs.own && c in cs.own && String(cs.own[c]) === String(v) ? ' (own)' : ''}
+      {warn?.(+v) ? ' \u26A0' : ''}</option>)}
     {extra && !cs.options.some(o => String(o[1]) === extra) && <option value={extra}>{extra}</option>}
     {cs.custom && <option value="?">Custom…</option>}
   </>;
@@ -32,7 +39,8 @@ function Options({ cs, c, extra }: { cs: CharSetting; c?: string; extra?: string
 const ARROWS = /[\u2190-\u2199]/g;
 export const csWidth = (cs: CharSetting): string => {
   const w = Math.max(cs.custom ? 7 : 0, ...cs.options.map(([t]) =>
-    t.length + (t.match(ARROWS)?.length ?? 0) * 0.5 + (cs.own ? 6 : 0)));
+    t.length + (t.match(ARROWS)?.length ?? 0) * 0.5 + (cs.own ? 6 : 0) + (cs.start ? 2 : 0)),
+    ...(cs.start?.dfly ? [Object.values(cs.start.dfly).reduce((a, n) => Math.max(a, cmdName(cs, n).length + 11), 0)] : []));
   return `calc(${w}ch + 26px)`;
 };
 
@@ -59,7 +67,7 @@ export function Roster({ f }: { f: string }) {
   /* the locked characters, by reason, written under the list (the tooltips are hover-only) */
   const why = new Map<string, string[]>();
   for (const [, nm, w] of rows) if (w !== undefined) why.set(w, [...(why.get(w) ?? []), nm]);
-  /* start command clashes of the picked characters (tools/start_commands.py), written under the list */
+  /* start command clashes of the picked characters (tools/start_commands.py), shown in their row */
   const clash = new Map<string, string[]>();
   for (const [c, , w] of rows) if (w === undefined && picked.has(c)) r.csets?.forEach((cs, j) => {
     if (!cs.start) return;
@@ -93,7 +101,9 @@ export function Roster({ f }: { f: string }) {
           if (v === '?') v = askCustom(cs, String(cs.default));
           if (v === '' || v === null) return;
           const val = v;
-          act(d => { r.chars.forEach(([c]) => { d.cv[f][j][c] = val; }); add(d, f); fromSel(d); });
+          /* a start command's Default puts everyone back on their own default */
+          act(d => { r.chars.forEach(([c]) => { if (cs.start && val === '0') delete d.cv[f][j][c]; else d.cv[f][j][c] = val; });
+            add(d, f); fromSel(d); });
         }}><option value="">{cs.name}…</option><Options cs={cs} /></select>)}
       </span>}
     </div>
@@ -118,7 +128,9 @@ export function Roster({ f }: { f: string }) {
             act(d => { d.rsty[f][c] = k; d.rc[f].add(c); rSync(d, f); });
           }}>{r.styles.map(([, t], k) => <option key={k} value={k}>{t}{r.own && r.own[c] === k ? ' (own)' : ''}</option>)}</select>}
           {r.csets?.map((cs, j) => {
-            const cur = csv(s, f, j, c);
+            const raw = csv(s, f, j, c);
+            /* a character who starts on their own command: 0 (a saved Default) is that command */
+            const cur = cs.start && raw === '0' && cs.own && c in cs.own ? String(cs.own[c]) : raw;
             const bad = cs.start && clash.has(c);
             return <select key={j} aria-label={`${nm}: ${cs.name}`} className={bad ? 'clash' : undefined}
               title={bad ? `${cs.name}: ${clash.get(c)!.join('; ')}` : cs.name} value={cur}
@@ -128,13 +140,13 @@ export function Roster({ f }: { f: string }) {
               if (v === null) return;
               const val = v;
               act(d => { d.cv[f][j][c] = val; d.rc[f].add(c); rSync(d, f); });
-            }}><Options cs={cs} c={c} extra={cur} /></select>;
+            }}><Options cs={cs} c={c} extra={cur} s={s}
+                warn={cs.start ? v => startClashes(s, f, j, c, v).length > 0 : undefined} /></select>;
           })}
+          {clash.has(c) && <p className="rcl" role="note">{'\u26A0'} {clash.get(c)!.join('; ')}</p>}
         </div>;
       })}
     </div>
-    {clash.size > 0 && <div className="rclash" role="note">{rows.filter(([c]) => clash.has(c)).map(([c, nm]) =>
-      <p key={c}><b>{nm}</b>: {clash.get(c)!.join('; ')}.</p>)}</div>}
     {why.size > 0 && !only && <div className="rwhy">{[...why].map(([w, names]) =>
       <p key={w}><b>{names.join(', ')}</b>: {w}.</p>)}</div>}
   </div>;
