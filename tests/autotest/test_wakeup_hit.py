@@ -86,8 +86,6 @@ HIT = {
     'tjf_hi':     ('tjf',     'hi',  1, ('xg', False),       ('xg', False)),
     'tjx_cr':     ('tjx',     'cr',  1, ('cg', False),       ('cg', False)),
     'tjx_hi':     ('tjx',     'hi',  1, ('sg', False),       ('sg', False)),
-    'psy_cr':     ('psy',     'cr',  2, ('mash', False),     ('mash', False)),
-    'psy_hi':     ('psy',     'hi',  2, ('xg', False),       ('xg', False)),
     'dashpsy_cr': ('dashpsy', 'cr',  2, ('cg', False),       ('cg', False)),
     'dashpsy_hi': ('dashpsy', 'hi',  2, ('sg', False),       ('sg', False)),
     'late_lo':    ('late',    'lo',  6, ('sg', False),       ('sg', False)),
@@ -103,7 +101,7 @@ HIT = {
 KEY = {(a, at, how): k for k, (a, how, at, *_r) in HIT.items()}
 # the first step's last hit, where it hits more than once: Psylocke's blade hits on 2 and 9 (measured),
 # so the follow-up is judged from after the second
-LAST_HIT = {'psy': 9, 'dashpsy': 9}
+LAST_HIT = {'dashpsy': 9}
 # Ryu's and Magneto's free frames after the hit alone (the probes: Magneto crouch-guards, Ryu
 # stand-guards); mland: Magneto's first frame free on the ground. Measured
 FREE = {}
@@ -137,26 +135,84 @@ HMAG = {
     'psy': 'Psylocke (A1), cr.LK → cr.MK',
     'crhp': 'cr.HP',
     'crhk': 'cr.HK',
+    'pfu': 'dash cr.LK as Ryu lands',
 }
-HRYU = ['cg', 'sg', 'ub', 'mash', 'thr', 'srk']
+HRYU = ['cg', 'sg', 'ub', 'mash', 'thr', 'fb']
+# where Ryu is still in the air on his free frame, with time there (measured: the cr.HP's launch,
+# Magneto shimmying, Ryu free on 52 and down on 60), any back held is the same air guard and high
+# or low counts only from the landing: his answers are the jump-out's (test_wakeup2 JRYU2). (After
+# the s.HP hits the jump he is free on 62 and down on 63 or 64: the ground answers, held on landing)
+AIR_RYU = ['jhk', 'chicken', 'landsrk', 'landcg', 'jnone']
+AIR_ROWS = {(st, 'shimmy'): (52, 60) for st in ('crhp_cr', 'crhp_hi', 'crhp_cr+call', 'crhp_hi+call')}
+
+
+def row_ryus(st, m):
+    """Ryu's answers to Magneto's follow-up m in state st"""
+    return AIR_RYU if (st, m) in AIR_ROWS else HRYU
+
+
+def state_ryus(st):
+    """every answer of Ryu's in state st"""
+    return HRYU + (AIR_RYU if any(k[0] == st for k in AIR_ROWS) else [])
+
+
+# the j.HK pressed on 54 hits Magneto's shimmy on 61; on 50 he blocks it, on 52 or from 56 it misses
+# (measured, the 'air probe' tests)
+AIR_JHK = {k: 54 for k in AIR_ROWS}
+
+
+def air_ryu(r, st, m, k=None):
+    """Ryu's answer in the air (AIR_ROWS): j.HK from his free frame, the air guard (← from it, as
+    any back) then the Shoryuken on landing, the Shoryuken on landing, nothing then a crouch guard
+    from the landing, or nothing at all (the bad one)"""
+    rf, land = AIR_ROWS[(st, m)]
+    r0 = T2.STATES[st][2] + 1
+    srk = T2.srk_when(land - 4, 44, ground=True)
+    srk[0] = srk[0] + (True,)
+    if r == 'jhk':
+        f0 = k if k is not None else AIR_JHK.get((st, m), rf)
+        return [(r0, 1, 'hold', 5), (f0, 1, 'seq', T2.tap(5, 'HK', n=2)), (land, 1, 'thold', 1)]
+    if r == 'chicken':
+        return [(r0, 1, 'thold', 4)] + srk + [(land + 40, 1, 'thold', 1)]
+    if r == 'landsrk':
+        return [(r0, 1, 'hold', 5)] + srk + [(land + 40, 1, 'thold', 1)]
+    if r == 'landcg':
+        return [(r0, 1, 'hold', 5), (land - 1, 1, 'thold', 1)]
+    if r == 'jnone':
+        return [(r0, 1, 'hold', 5)]
+    raise KeyError(r)
 # with the call, Captain Commando is on screen through the follow-up (he lands on 23; where Ryu is
 # hit then he walks off, and can still be hit): the follow-ups that can reach Ryu and Captain
 # both, for a happy birthday (one bar for the hypers and the snapback)
 HB_MAG = {
     'snap': 'snapback (↓↘→ + A1)',
-    'shock': 'Magnetic Shockwave',
-    'em': 'EM Disruptor',
+    # (the EM Disruptor, 'em', is left out of the explorer for now: hmag() still plays it)
     'crmpsnap': 'cr.MP chained, cancelled into the snapback',
 }
 HB_DK = (0, 8, 16)      # the timing probes: frames after his first chance
-# after a tri-jump's light (its j.LK or j.HK hit) no raw heavy: only a heavy chained from a light
-NO_RAW_HEAVY = ('tjf', 'tjx')
+# Magneto's follow-up once Psylocke's blade has launched Ryu (measured, the 'pfu probe' tests): close,
+# a super jump after him and j.LK; far, a dash and cr.LK as he comes down (an OTG). The super jump
+# needs the lever let go first: the A1 chain's ↓ is still held, and ↓ ↗ from it is a plain jump.
+# PSY_FREE: Magneto's first free frame after his A1 + light chain, by the first step's attack (the
+# psy cells' free frames); after a state whose own hit was Psylocke's (PSY_HIT), his first frame
+# on the ground. PSY_FU: by attack, (kind, the button this many frames after he is free, frames he
+# waits first). The front tri-jump with the call has none: the blade doesn't launch Ryu there
+PSY_FREE = {'meaty': 45, 'slp': 45, 'late': 50, 'tjf': 59, 'tjx': 62}
+PSY_HIT = ('psy', 'dashpsy')
+PSY_FU = {'meaty': ('sj', 8, 0), 'slp': ('sj', 8, 0), 'late': ('sj', 8, 0), 'tjf': ('sj', 8, 0), 'tjx': ('sj', 8, 0),
+          'dashpsy': ('dash', 12, 0), 'psy': ('dash', 16, 20)}
+NO_PSY_FU = ('tjf_cr+call', 'tjf_hi+call')
+# after a tri-jump's light (its j.LK or j.HK hit) no raw heavy: only a heavy chained from a light.
+# After Psylocke's own hit (his Psylocke setups) none either: her blade launches Ryu, and the
+# follow-up is the dash cr.LK as he comes down ('pfu')
+NO_RAW_HEAVY = ('tjf', 'tjx') + PSY_HIT
 
 
 def hmags(st):
     """Magneto's follow-ups in a state (every state has the tri-jump again, a read)"""
     a = HIT_STATES[st][0]
-    return [m for m in HMAG if not (a in NO_RAW_HEAVY and m in ('crhp', 'crhk'))] + (list(HB_MAG) if T2.CALLED(st) else [])
+    return ([m for m in HMAG if m != 'pfu' and not (a in NO_RAW_HEAVY and m in ('crhp', 'crhk'))] + (['pfu'] if a in PSY_HIT else [])
+            + (list(HB_MAG) if T2.CALLED(st) else []))
 # his own light hit Ryu and he is still in it: LK chains the cr.MK (the call with it; after the
 # s.LP too, measured: the chain gives the medium of the button pressed), and a heavy chains to any
 # light (Magneto's chain table, +0x1E8)
@@ -171,7 +227,9 @@ def names(st):
     """the rows as state st plays them"""
     a = T2.STATES[st][0]
     return {**HB_MAG, 'crmpsnap': 'cr.MP chained, cancelled into the snapback' if a in CHAIN_LK else 'cr.LP → cr.MP, cancelled into the snapback','tj': 'cross-up tri-jump again' if a in BEHIND else 'front tri-jump again',
-            'psy': 'Psylocke (A1), cr.MK chained' if a in CHAIN_LK else 'Psylocke (A1), cr.LK → cr.MK',
+            'psy': ('Psylocke (A1), cr.MK chained' if a in CHAIN_LK else 'Psylocke (A1), cr.LK → cr.MK')
+                   + ((', snapback' if psy_snap(st) else ', super jump j.LK') if a in PSY_FU and a not in PSY_HIT and st not in NO_PSY_FU else ''),
+            'pfu': 'wait, dash cr.LK as Ryu lands' if a == 'psy' else 'dash cr.LK as Ryu lands',
             'crhp': 'cr.HP launcher, chained' if a in CHAIN_H else 'cr.HP launcher',
             'crhk': 'cr.HK, chained' if a in CHAIN_H else 'cr.HK'}
 
@@ -184,18 +242,16 @@ def ground(st):
     return max(FREE.get(st, {}).get('mland') or mf, T2.TJ_GROUND.get(a, 0) if a == 'tjf' else 0)
 
 
-def hryu(r, st):
+def hryu(r, st, m=None):
     """Ryu's second choice (test_wakeup2.ryu2) after a hit. Inputs lead the game by W.LAG frames,
     so a condition set from c + 1 is read on c - 1: the Shoryuken's tries start once that read is
     after the contact (a try read while he is still free before the hit is spent by the hit), with
     a fresh count apart from the first step's own Shoryuken. The mash goes on through the hit stun
     (mash_cond's hit), so a long stun doesn't outlast it."""
+    if (st, m) in AIR_ROWS:
+        return air_ryu(r, st, m)
     ev, c = T2.ryu2(r, st), T2.STATES[st][2]
-    if r == 'srk':
-        ev = [e for e in ev if e[2] != 'srk' or e[0] > c + W.LAG]
-        i = next(i for i, e in enumerate(ev) if e[2] == 'srk')
-        ev[i] = ev[i] + (True,)
-    elif r == 'mash':
+    if r == 'mash':
         ev = [e + ('hit',) if e[2] == 'mash' else e for e in ev]
     return ev
 
@@ -216,9 +272,21 @@ if HB_AT_FILE.exists():
     HB_AT = {tuple(k.split(' ')): v for k, v in json.loads(HB_AT_FILE.read_text(encoding='utf-8')).items()}
 
 
-def hmag(opt, st, k=None, dk=0):
-    """Magneto's inputs for his follow-up (frames as the explorer counts them); dk delays it."""
+# the snapback after the cr.LP → cr.MP, by attack: pressed this many frames after Magneto's first
+# frame on the ground, once. After the front tri-jump's hit the cr.MP hits Ryu and Captain together
+# on 37 and pops them up; the snapback pressed on 24 or 25 cancels it and hits both on 99-100
+# (pressed from 28, after its recovery, too). On 23 it reaches only Captain against a crouching
+# Ryu, and on 26-27 the motion is lost (measured, 'cms probe'; against a standing Ryu 18-28 all work)
+CRMP_SNAP = {'tjf': 24}
+
+
+def hmag(opt, st, k=None, dk=0, plain=False):
+    """Magneto's inputs for his follow-up (frames as the explorer counts them); dk delays it.
+    The A1 chain goes on into his follow-up after Psylocke's launch (psy_fu) unless plain; 'pfu' is
+    that follow-up alone, after a state whose own hit was Psylocke's"""
     a, _, c, rf, mf, _hit = T2.STATES[st]
+    if opt == 'pfu':
+        return psy_follow(st, *psy_fu(st))
     if opt == 'wait':
         return [(c + 1, 2, 'thold', 1)]
     if opt == 'shimmy':
@@ -239,7 +307,7 @@ def hmag(opt, st, k=None, dk=0):
         # medium, the cr.MP; otherwise cr.LP, then LP again. Then the snapback, cancelling it
         ev = [(f0, 2, 'hold', 2)] + [(f, 2, 'seq', [(2, ['LP'], 1), (2, [], 1)]) for f in range(f0, f0 + (6 if chained else 12), 2)]
         s0 = f0 + (8 if chained else 14)
-        ev += [(f, 2, 'seq', SNAP) for f in (s0, s0 + 4, s0 + 8)]
+        ev += [(f, 2, 'seq', SNAP) for f in ([f0 + CRMP_SNAP[a]] if a in CRMP_SNAP else (s0, s0 + 4, s0 + 8))]
         return ev + [(f0 + 60, 2, 'thold', 1)]
     if opt in ('crhp', 'crhk'):
         b = 'HP' if opt == 'crhp' else 'HK'
@@ -256,6 +324,8 @@ def hmag(opt, st, k=None, dk=0):
         # cr.MK; otherwise the cr.LK, then the cr.MK chained to it
         ev = [(f0, 2, 'hold', 2), (f0, 2, 'seq', [(2, ['A1', 'LK'], 2), (2, [], 1)])]
         ev += [(f, 2, 'seq', [(2, ['LK'], 1), (2, [], 1)]) for f in range(f0 + 3, f0 + (15 if a in CHAIN_LK else 19), 2)]
+        if not plain and a not in PSY_HIT and psy_fu(st):
+            return ev + psy_follow(st, *psy_fu(st))
     elif opt == 'tj':
         # test_wakeup2's tri-jump: a super jump, the air dash, j.LK
         j0 = f0 + (12 if a in BEHIND else 0)
@@ -285,7 +355,7 @@ def watch_who(s):
     s.watch('q', r_face=W.pt(s, W.RYU, 0x1D2), r_srk='((Gsrkn or 0) + (Gsrkd and 10 or 0))')
 
 
-def trace(st):
+def trace(st, upto=None):
     """The per-frame log the explorer's scene and the results need: each side's state, attack
     and position, and Psylocke's and Captain's (an assist's hits are told apart by who is out)"""
     def chk(rr):
@@ -294,9 +364,9 @@ def trace(st):
             return rr.true(False, 'frame 1', 'seen', None)
         keys = ['r_r1', 'r_act', 'r_hp', 'r_x', 'r_y', 'm_act', 'm_atk', 'm_r1', 'm_x', 'm_y', 'p_be', 'p_act', 'p_x',
                 'c_be', 'c_act', 'c_x', 'c_hp', 'c_r1', 'stop', 'bg']
-        fa = T2.frames(o['log'], o['f1'])
+        fa = T2.frames(o['log'], o['f1'], upto or T2.WINDOW)
         rows = [[f] + [round(fa[f][k], 1) if isinstance(fa[f].get(k), float) else fa[f].get(k) for k in keys]
-                for f in sorted(fa) if -2 <= f <= T2.WINDOW]
+                for f in sorted(fa) if -2 <= f <= (upto or T2.WINDOW)]
         # who hit whom: the slot in each side's 'hit with' pointer, on each frame it changes
         for w, ks in (('h', ['r_by', 'm_by', 'c_by']), ('q', ['r_face', 'r_srk'])):
             by = [[v - o['f1'] + 1] + [x.get(n) for n in ks] for v, _, x in rr.watches.get(w, [])]
@@ -318,19 +388,21 @@ def players(st):
 
 for st in HIT_STATES:
     for m in hmags(st):
-        for r in HRYU:
+        for r in row_ryus(st, m):
             title = f'hit2: {st} {m} vs {r}'
 
             def body(s, st=st, m=m, r=r, title=title):
                 watch_who(s)
                 if SIM:
                     s.watch('sim', **ST.fields(s))
-                T2.play(s, st, hmag(m, st, dk=HB_AT.get((st, m), 0)), hryu(r, st), W.slug(title),
-                        after_cp=bar1 if m in HB_MAG else None)
+                # (the snapback's happy birthday: played and traced on through its flight)
+                win = SNAP_WINDOW if m == 'psy' and psy_snap(st) else None
+                T2.play(s, st, hmag(m, st, dk=HB_AT.get((st, m), 0)), hryu(r, st, m), W.slug(title),
+                        after_cp=bar1 if m in HB_MAG or (m == 'psy' and psy_snap(st)) else None, window=win or T2.WINDOW)
                 if SIM:
                     s.unwatch('sim')
                 s.check('the second step, measured', T2.judge(st, m, r))
-                s.check('trace', trace(st))
+                s.check('trace', trace(st, win))
                 if SIM:
                     s.check('sim trace', sim_trace(st, m, r, title))
 
@@ -352,6 +424,97 @@ for st in HIT_STATES:
 
             test('wakeup_hit', title, features=['true_reversal'] if TR[st] else [], timeout=2400, **players(st))(hbody)
 
+# the follow-up probes (PSY_FU's measurements)
+SJ_AT = (5, 6, 7, 8, 9, 10, 11, 12)                # the probes: LK this many frames after he is free
+DASH_AT = (4, 8, 12, 16, 20, 24, 28, 32, 36, 40)   # cr.LK this many frames after the dash's start
+DASH_WAIT = (16, 20, 24, 28, 32, 36)                # after his own A1 setup: the dash waits for Ryu
+
+
+# where her blade hits Ryu and Captain Commando both (the happy birthday: the close setups with his
+# call), Magneto snaps out instead of the super jump: the snapback cancels the cr.MK and hits the
+# two together after its hyper freeze. It starts the frame after her last blade hit, k frames before
+# his free frame (measured, 'snp probe': on 38 after the meaty and the slp, her last hit on 37, on 43
+# after the late, 42, on 53 after the cross-up tri-jump, 52). Started a frame later it hits Ryu alone
+# after the late, two later after the meaty and the slp; a frame later after the tri-jump it misses
+SNAP_K = {'meaty': -19, 'slp': -19, 'late': -19, 'tjx': -21}
+SNAP_WINDOW = 130   # its cells are played and traced to here: the launch after the cross-up's hit on 110
+
+
+def psy_snap(st):
+    """the psy row's follow-up is the snapback: a happy birthday from her blade"""
+    fu = None if st in NO_PSY_FU else PSY_FU.get(HIT_STATES[st][0])
+    return bool(fu) and fu[0] == 'sj' and T2.CALLED(st)
+
+
+def psy_fu(st):
+    """the state's follow-up after Psylocke's launch, (kind, k, wait), or None"""
+    if psy_snap(st):
+        return ('snap', SNAP_K[HIT_STATES[st][0]], 0)
+    return None if st in NO_PSY_FU else PSY_FU.get(HIT_STATES[st][0])
+
+
+def psy_free(st):
+    """Magneto's first free frame on the ground with Ryu in the air from Psylocke's blade"""
+    a = HIT_STATES[st][0]
+    return ground(st) if a in PSY_HIT else PSY_FREE[a]
+
+
+def psy_follow(st, kind, k, wait=0):
+    """the follow-up's inputs from Magneto's free frame (after waiting): kind 'sj' (let go, ↓ ↗,
+    LK on k), 'dash' (→ →, ↓+LK on k) or 'snap' (the snapback from k); then a crouch guard"""
+    mf = psy_free(st) + wait
+    if kind == 'snap':
+        # the snapback (↓↘→ + A1, a bar), tried three times from k frames after he is free (k < 0: a
+        # hyper cancel of the cr.MK)
+        return [(f, 2, 'seq', SNAP) for f in (mf + k, mf + k + 4, mf + k + 8)] + [(mf + k + 70, 2, 'thold', 1)]
+    if kind == 'sj':
+        ev = [(mf - 6, 2, 'release'), (mf, 2, 'seq', [(2, [], 2), (9, [], 3), (5, [], 1)]), (mf + k, 2, 'seq', T2.tap(5, 'LK'))]
+    else:
+        ev = [(mf - 1, 2, 'seq', [(6, [], 1), (5, [], 1), (6, [], 2), (5, [], 1)]), (mf + k, 2, 'seq', [(2, ['LK'], 2), (5, [], 1)])]
+    return ev + [(mf + max(k, 30) + 30, 2, 'thold', 1)]
+
+
+PSY_PROBE = ('meaty_lo', 'slp_hi', 'late_lo', 'tjf_cr', 'tjx_cr', 'dashpsy_cr', 'dashpsy_hi',
+             'meaty_lo+call', 'tjf_cr+call', 'tjx_cr+call')
+PROBES = [(st, kind, k, 0) for st in PSY_PROBE for kind, ks in (('sj', SJ_AT), ('dash', DASH_AT)) for k in ks]
+# the snapback after the A1 chain where the blade hits Ryu and Captain both (the happy birthday)
+for st in ('meaty_lo+call', 'slp_hi+call', 'late_lo+call', 'tjx_cr+call'):
+    for k in (-30, -26, -22, -21, -20, -19, -18, -17, -14, -10, -6, -2, 2):
+        title = f'snp probe: {st} @{k} vs cg'
+
+        def sbody(s, st=st, k=k, title=title):
+            watch_who(s)
+            ev = hmag('psy', st, plain=True)[:-1] + psy_follow(st, 'snap', k)
+            T2.play(s, st, ev, hryu('cg', st), W.slug(title), after_cp=bar1)
+            s.check('trace', trace(st))
+
+        test('wakeup_hit', title, features=[], timeout=2400, **players(st))(sbody)
+# the launcher's confirm as the infinite's setup: ↑ held through the cr.HP's hit stop, j.HK on k,
+# the air dash ↘ (LP+HP) d frames later
+for k in (17, 18, 19, 20, 22):
+    for d in (4, 6, 8, 10, 12, 14):
+        title = f'hk probe: crhp_hi +{k} ad{d} vs cg'
+
+        def kbody(s, k=k, d=d, title=title):
+            watch_who(s)
+            ev = [(2, 2, 'hold', 8), (k, 2, 'seq', [(8, ['HK'], 2), (8, [], 1)]),
+                  (k + d, 2, 'seq', [(3, ['LP', 'HP'], 2), (3, [], 2), (5, [], 1)]), (k + d + 8, 2, 'release')]
+            T2.play(s, 'crhp_hi', ev, hryu('cg', 'crhp_hi'), W.slug(title))
+            s.check('trace', trace('crhp_hi'))
+
+        test('wakeup_hit', title, features=[], timeout=2400, **players('crhp_hi'))(kbody)
+for st, kind, k, wait in PROBES:
+    title = f'pfu probe: {st} {kind}{f"@{wait}" if wait else ""} +{k} vs cg'
+
+    def fbody(s, st=st, kind=kind, k=k, wait=wait, title=title):
+        watch_who(s)
+        a = HIT_STATES[st][0]
+        chain = [] if a in PSY_HIT else hmag('psy', st, plain=True)[:-1]
+        T2.play(s, st, chain + psy_follow(st, kind, k, wait), hryu('cg', st), W.slug(title))
+        s.check('trace', trace(st))
+
+    test('wakeup_hit', title, features=['true_reversal'] if TR[st] else [], timeout=2400, **players(st))(fbody)
+
 # the free frames: Magneto waits (crouch guard) after the hit, Ryu stand-guards
 for st in HIT_STATES:
     title = f'hit2 probe: {st} wait vs sg'
@@ -362,3 +525,17 @@ for st in HIT_STATES:
         s.check('trace', trace(st))
 
     test('wakeup_hit', title, features=['true_reversal'] if TR[st] else [], timeout=2400, **players(st))(pbody)
+
+
+# --- probe: when the j.HK in the air (AIR_ROWS) reaches Magneto
+for k in (50, 52, 54, 56, 58):
+    title = f'air probe: crhp_hi shimmy jhk @{k}'
+
+    def body(s, k=k, title=title):
+        watch_who(s)
+        T2.play(s, 'crhp_hi', hmag('shimmy', 'crhp_hi'), air_ryu('jhk', 'crhp_hi', 'shimmy', k), W.slug(title))
+        s.check('the second step, measured', T2.judge('crhp_hi', 'shimmy', 'jhk'))
+
+    test('hit2probe', title, features=[], **dict(p1=W.P1, p2=W.P2), timeout=2400)(body)
+
+

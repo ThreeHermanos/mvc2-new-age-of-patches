@@ -12,7 +12,7 @@ import { animAt, chain, dur, type CharData } from '../moves/model';
 import type { Actor, Scene, Seg, Spark } from './Duel';
 import { PB_PRESS, PSY_AT, THR, isCharge, framesOf, jumpHeight, slots, type Box, type Cell, type MoveInfo, type Pair, type Profile } from './allchars';
 import { landWait } from './engine';
-import { landWaitFlight, landWaitOf, walkPace } from './profile';
+import { GUARD_BACK, guardBackAt, guardBackFrom, landWaitFlight, landWaitOf, walkPace } from './profile';
 
 type Anim = string | [number, number];
 /** the engine's animations every character has, by group and index */
@@ -358,11 +358,12 @@ export function pairScene(cell: Cell, A: Profile, D: Profile, P: Pair, psy: Move
       const sp = sparkAt(m, by, ev.at, hurtOf(ev.crouch, true), ev.crouch ? 30 : 60);
       sparks.push({ at: ev.at, n: 10, x: sp.x, y: sp.y, kind: 'guard' });
       if (ev.pb) {
-        const t = ev.at + 10, who = by, q = who.pos(t);
+        // (from the second frame after the guard's hit stop, guard_back_tbl's 27 frames, 212 dots)
+        const t = guardBackFrom(ev.at, 10), who = by, q = who.pos(t), n = GUARD_BACK.length;
         who.cut(t);
         if (who === Ps) who.put(t, 30, 'leave', q.x, { x1: q.x + 300, y1: 120 });
-        else { const xe = Math.min(205, q.x + (q.x >= p.x ? 1 : -1) * 140); who.put(t, 27, 'guardHit', q.x, { x1: xe }).put(t + 27, 50, 'stand', xe); }
-        labels.push({ at: t, n: 27, text: 'Push block: the attacker slides away (act_guard_back).' });
+        else { const xe = Math.min(205, q.x + (q.x >= p.x ? 1 : -1) * guardBackAt(n)); who.put(t, n, 'guardHit', q.x, { x1: xe }).put(t + n, 50, 'stand', xe); }
+        labels.push({ at: t, n, text: 'Push block: the attacker slides away (act_guard_back).' });
       } else labels.push({ at: ev.at, n: 30, text: cell.title });
       break;
     }

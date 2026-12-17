@@ -13,6 +13,19 @@ const M = MM as unknown as { pace?: Record<string, Record<string, number>> };
  *  (pl_walk_spd_set; 1/256 game unit × 5/3 is the same speed in game units) */
 export const WALK_SPD: [number, number][] = [[1024,-768],[512,-448],[1024,-768],[832,-704],[576,-512],[896,-768],[1024,-768],[768,-640],[896,-768],[1024,-768],[768,-640],[640,-512],[1024,-768],[512,-384],[1024,-768],[576,-512],[1024,-768],[1024,-768],[640,-512],[768,-512],[1024,-768],[576,-432],[1024,-768],[768,-640],[1024,-768],[1024,-768],[3072,-3072],[1280,-1024],[896,-768],[768,-640],[1024,-768],[768,-704],[960,-800],[896,-768],[896,-768],[896,-768],[896,-768],[384,-384],[896,-768],[1024,-768],[768,-640],[512,-384],[1056,-896],[1024,-768],[768,-640],[1024,-768],[768,-640],[512,-576],[1024,-768],[688,-768],[512,-448],[768,-640],[768,-768],[416,-384],[512,-384],[640,-512],[1024,-768],[768,-640],[1024,-768]];
 
+/** guard_back_tbl (pl_main.c act_guard_back): a push block's slide, dots a frame (the table's
+ *  256ths of a dot), one entry a frame from the second frame after the guard's hit stop until the
+ *  0 that ends it: 27 frames, 212 dots in all. It moves only the attacker (dm_at_w), and not while
+ *  he is at a wall (wall_flag) */
+export const GUARD_BACK = [0x1000, 0x1000, 0x1000, 0x1000, 0x1000, 0x1000, 0x0c00, 0x0c00, 0x0c00, 0x0c00,
+  0x0800, 0x0800, 0x0800, 0x0800, 0x0800, 0x0400, 0x0400, 0x0400, 0x0400, 0x0200, 0x0200, 0x0200, 0x0200,
+  0x0100, 0x0100, 0x0100, 0x0100].map(v => v / 256);
+/** how far a push block has slid the attacker after k frames of it */
+export const guardBackAt = (k: number) => GUARD_BACK.slice(0, Math.max(0, k)).reduce((a, v) => a + v, 0);
+/** the frame of the push block's first step, from the guard's contact: its hit stop, then one frame
+ *  of act_guard_hold that sees guard_back_flag and starts act_guard_back (act_guard_back_init) */
+export const guardBackFrom = (contact: number, hitStop: number) => contact + hitStop + 2;
+
 /** a walk's pace, dots a frame: forwards (0/2) or back (0/3). The measured pace (only the frames
  *  clear of the other point) where there is one, else walk_spd_tbl's (they agree: Ryu 4 and 3,
  *  Magneto 3 and 2.5) */

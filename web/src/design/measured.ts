@@ -24,7 +24,7 @@ import { stanceOf, CROUCH, playPush } from './push';
 import { STAGE } from './camera';
 import { attackOut, untilLast } from './holdback';
 import MM from './measured_motion.json';
-import { airGuardBack, backJumpOf, calledIn, guardTime, jumpAir, jumpBackLimit, jumpGravity, jumpHeight, jumpX, REC_FALL, walkPace } from './profile';
+import { airGuardBack, backJumpOf, calledIn, guardTime, jumpAir, jumpBackLimit, jumpGravity, jumpHeight, jumpX, REC_FALL, walkPace, guardBackAt, guardBackFrom } from './profile';
 
 type Row = number[];
 interface Measured {
@@ -49,6 +49,10 @@ const planned = (a: Actor, t: number) => {
   const p = poseAt({ ...a, dx: undefined, dy: undefined }, t);
   return p ? { x: p.x, y: p.y } : null;
 };
+
+/** the cell's own run, traced frame by frame through a hit (second.ts drawRuns, where its places were
+ *  kept): the game's places for this very hit, which a move's measured rows only stand in for */
+const ownRun = (d: Actor, at: number) => [6, 12].every(k => !!poseAt(d, at + k)?.s.traced);
 
 /** replaces actor a's frames t0 .. t0+rows-1 with measured ones ([g, i, e, x, y, face] each, in
  *  place), then goes on with the plan, moved to where they end */
@@ -189,7 +193,7 @@ export function playMeasured<S extends Scene>(S: S, defence: string, also?: NonN
     const away: 1 | -1 = pd.x >= pa.x ? 1 : -1, faces = (-away) as 1 | -1;
     // crouching when it lands (or in the frames just before: a crouching move's last frames)
     const low = [1, 2, 3].some(k => { const q = poseAt(d, ct.at - k); return !!q && stanceOf(q.s.g, q.s.i, 0) === CROUCH; }), launch = M.airHit[`${key}/launch${low ? '/c' : ''}`] ?? M.airHit[`${key}/launch`];
-    if (ct.kind === 'hit' && launch && !lift && !air && pd.y <= 2) {
+    if (ct.kind === 'hit' && launch && !lift && !air && pd.y <= 2 && !ownRun(d, ct.at)) {
       // launched off the floor by an assist's hit (the Corridor): the game's frames from the contact,
       // hit stop and all, no nearer than that to the stage's end (the eye's walls are playWalls')
       // along the way the attacker faces (the push boxes keep him in front of it only later)
@@ -199,8 +203,8 @@ export function playMeasured<S extends Scene>(S: S, defence: string, also?: NonN
         return [g, i, e, X, y, (-along) as 1 | -1];
       }), total);
     } else if (ct.kind === 'hit' && air && (pd.y > 2 || launched)) {
-      splice(d, ct.at, air.rows.map(([g, i, e, x, y]) => [g, i, e, pd.x + away * x, Math.max(0, pd.y + y), faces]), total);
-    } else if (ct.kind === 'hit' && lift?.from && lift.after != null) {
+      if (!ownRun(d, ct.at)) splice(d, ct.at, air.rows.map(([g, i, e, x, y]) => [g, i, e, pd.x + away * x, Math.max(0, pd.y + y), faces]), total);
+    } else if (ct.kind === 'hit' && lift?.from && lift.after != null && !ownRun(d, ct.at)) {
       // launched by a later hit of the same move, out of the ground reaction, if he takes that one
       // (measured standing, 13/0; a crouching fighter's is his own, 13/6)
       const ground = (q: ReturnType<typeof poseAt>) => !!q && q.s.g === lift.from![0] && (q.s.i === lift.from![1] || q.s.i === 6);
@@ -223,10 +227,26 @@ export function playMeasured<S extends Scene>(S: S, defence: string, also?: NonN
         // the plan launches him at once (a launcher's knock): the game's ground reaction first, held
         // where he was hit for as long as it measured, then the launch out of it
         const f = pd.s.face, [g0, i0] = lift.from;
-        splice(d, ct.at, [
+        const all: [number, number, number, number, number, 1 | -1][] = [
           ...Array.from({ length: lift.after }, (): [number, number, number, number, number, 1 | -1] => [g0, i0, 0, pd.x, 0, f]),
           ...lift.rows.map(([g, i, e, x, y]): [number, number, number, number, number, 1 | -1] => [g, i, e, pd.x - f * x, Math.max(0, y), f]),
-        ], total);
+        ];
+        // hit again in the air (an air combo after the launcher): the launch up to that hit, and the
+        // plan's hit from where the launch has him
+        const again = (S.contacts ?? []).find(o => o.def === ct.def && o.at > ct.at && o.kind === 'hit' && o.at < ct.at + all.length);
+        const rows = again ? all.slice(0, again.at - ct.at) : all;
+        splice(d, ct.at, rows, total);
+        if (again) {
+          // (where the launch has him on the hit's own frame: the plan from that hit on moves there
+          // as one, each later segment as far from the first as planned)
+          const end = all[again.at - ct.at], first = d.segs.find(s => s.at >= again.at);
+          const dxx = first ? end[3] - first.x0 : 0;
+          for (const s of d.segs) if (s.at >= again.at) {
+            s.x0 += dxx; if (s.x1 != null) s.x1 += dxx;
+            if (s === first) { const dy = end[4] - (s.y0 ?? 0); s.y0 = end[4]; if (s.y1 != null) s.y1 += dy; }
+          }
+          continue;
+        }
         // he lands on his feet (the measured rows end standing): the plan's knockdown after it is
         // standing where he lands
         const t1 = ct.at + lift.after + lift.rows.length, last = lift.rows[lift.rows.length - 1], x1 = pd.x - f * last[3];
@@ -238,11 +258,12 @@ export function playMeasured<S extends Scene>(S: S, defence: string, also?: NonN
     }
   }
 
-  // the push block: the blocked attacker goes on with his attack (not a guard) and is pushed back,
-  // the defender a little, by the measured distances from the guard's contact
+  // the push block: the blocked attacker goes on with his attack (not a guard) and slides back by
+  // guard_back_tbl (profile.ts GUARD_BACK; the walls stop him, camera.ts), the defender a little by
+  // the measured distance
   const pb = M.pushBlock as { att?: number[]; def?: number[] };
-  const ct = defence === 'pb' && pb.att ? (S.contacts ?? []).find(c => c.kind === 'guard') : undefined;
-  if (ct && pb.att && pb.def) {
+  const ct = defence === 'pb' ? (S.contacts ?? []).find(c => c.kind === 'guard' && S.actors[c.def]?.team === 0) : undefined;
+  if (ct && pb.def) {
     const a = actors[ct.att], d = actors[ct.def], pa = poseAt(a, ct.at);
     if (pa) {
       const back: 1 | -1 = pa.s.face > 0 ? -1 : 1, atk = pa.s;
@@ -258,9 +279,10 @@ export function playMeasured<S extends Scene>(S: S, defence: string, also?: NonN
         if (s.x1 != null) s.x1 = s.x0;
         moved += ex;
       }
+      const from = guardBackFrom(ct.at, ct.H);
       for (let t = ct.at; t < total; t++) {
-        const j = Math.min(t - ct.at, pb.att.length - 1), k = Math.min(t - ct.at, pb.def.length - 1);
-        a.dx![t] += back * pb.att[j];
+        const k = Math.min(t - ct.at, pb.def.length - 1);
+        a.dx![t] += back * guardBackAt(t - from + 1);
         d.dx![t] -= back * pb.def[k];
       }
     }

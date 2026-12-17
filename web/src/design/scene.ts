@@ -23,6 +23,9 @@ export interface Seg { at: number; n: number; g: number; i: number; from?: numbe
   /** its place is a measured run's, the game's pushes in it (second.ts, Magneto's replayed runs):
    *  push.ts doesn't push it again */
   pushed?: boolean;
+  /** an assist launched with Ryu (second.ts captain, a happy birthday's snapback): where Ryu is
+   *  as the scene plays, this many dots across from him (secondsim.ts follows) */
+  follow?: number;
   /** shows its frame e0 the whole segment while it moves (an act waiting on a frame for the ground, profile.ts landWaitOf) */
   still?: boolean }
 /** dx, dy: dots added to the actor's place each frame (hitsim.ts: a hit's shake and the slide,

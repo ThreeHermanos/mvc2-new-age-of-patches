@@ -17,7 +17,7 @@ export interface MoveData extends Timing { anim: [number, number]; rec?: Rec; fr
 export const MOVES = {
   ryuSrkL: [RYU, 21, 2, 51], ryuSrkH: [RYU, 21, 3, 55], ryuCrLP: [RYU, 9, 0, 6], ryuStepHP: [RYU, 20, 0, -1], ryuSHP: [RYU, 7, 2, 2],
   ryuGetUp: [RYU, 17, 0, -1], ryuRollB: [RYU, 17, 3, -1], ryuRollF: [RYU, 17, 2, -1], ryuJump: [RYU, 1, 0, -1], ryuShinku: [RYU, 22, 4, 85],
-  magCrLK: [MAGNETO, 10, 0, 9], magJLK: [MAGNETO, 12, 0, 15], magSHP: [MAGNETO, 7, 2, 2], magLaunch: [MAGNETO, 20, 7, 65],
+  magCrLK: [MAGNETO, 10, 0, 9], magJLK: [MAGNETO, 12, 0, 15], magJDLK: [MAGNETO, 12, 3, 18], magSHP: [MAGNETO, 7, 2, 2], magLaunch: [MAGNETO, 20, 7, 65],
   magCrMK: [MAGNETO, 10, 1, 10], magThrow: [MAGNETO, 15, 0, -1], magDash: [MAGNETO, 2, 0, -1], magJump: [MAGNETO, 1, 1, -1],
   magAirDash: [MAGNETO, 26, 2, -1], magSLK: [MAGNETO, 8, 0, 3], magSLP: [MAGNETO, 7, 0, 0], magSHK: [MAGNETO, 8, 2, 5],
   magJHK: [MAGNETO, 12, 2, 17], magCrLP: [MAGNETO, 9, 0, 6], ryuCrHP: [RYU, 9, 2, 8],
@@ -39,6 +39,7 @@ const FALLBACK: Record<MoveKey, Omit<MoveData, 'anim' | 'fromDisc'>> = {
   ryuShinku: { startup: 0, active: 0, total: 45, rec: { damage: 4, guard: 'mid', level: 3, hitstop: 6, guardStun: null } },
   magCrLK: { startup: 2, active: 4, total: 14, rec: { damage: 4, guard: 'low', level: 1, hitstop: 10, guardStun: null } },
   magJLK: { startup: 3, active: 10, total: 23, rec: { damage: 4, guard: 'overhead', level: 1, hitstop: 10, guardStun: null } },
+  magJDLK: { startup: 3, active: 11, total: 22, rec: { damage: 4, guard: 'overhead', level: 1, hitstop: 10, guardStun: null } },
   magSHP: { startup: 6, active: 7, total: 36, rec: { damage: 13, guard: 'mid', level: 3, hitstop: 10, guardStun: null } },
   magLaunch: { startup: 7, active: 8, total: 39, rec: { damage: 14, guard: 'mid', level: 3, hitstop: 10, guardStun: null } },
   magCrMK: { startup: 3, active: 8, total: 31, rec: { damage: 7, guard: 'low', level: 2, hitstop: 10, guardStun: null } },

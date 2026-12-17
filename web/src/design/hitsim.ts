@@ -184,7 +184,8 @@ export function playRules<S extends Scene>(S0: S, opts: { pushBlock?: boolean; t
     if (s.tint === 'hit' && s.g === CAUGHT && !sparked.has(s.at) && j > 0 && a.segs[j - 1].g !== CAUGHT) add(s.at, d, j, 'throw', poseAt(orig[d], s.at)?.x ?? 0);
   }));
   contacts.sort((p, q) => p.at - q.at);
-  if (opts.pushBlock) { const pb = contacts.find(c => c.kind === 'guard'); if (pb) pb.steps = null; }
+  // (Ryu's own guard: a guard of Magneto's, of Ryu's LP+HP as a cr.HP, slides as any guard does)
+  if (opts.pushBlock) { const pb = contacts.find(c => c.kind === 'guard' && actors[c.def]?.team === 0); if (pb) pb.steps = null; }
   const next = (k: number, q: number) => contacts.slice(q + 1).find(o => o.att === k || o.def === k)?.at ?? null;
 
   contacts.forEach((ct, q) => {

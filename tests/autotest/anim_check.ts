@@ -11,7 +11,7 @@
    The animations are the game's (docs/anim_groups.js): Magneto's and Ryu's normals are groups 7
    to 12 (standing punches, standing kicks, crouching punches, crouching kicks, jumping punches,
    jumping kicks; light, medium, heavy), except where the game files them elsewhere (Ryu's j.HK,
-   hit record 0x19, is 20/5; Magneto's ↓+LK dive is 12/3). A side still busy with the step
+   hit record 0x19, is 20/5; Magneto's ↓+LK, j.LK with ↓ held, is 12/3). A side still busy with the step
    before's move as a step starts goes on with it: the same animation, carried over, is not the
    new option's.
    MvC2 has no medium button (LP, HP, LK, HK): a medium is only ever a light pressed again in a
@@ -37,7 +37,7 @@ type Who = 'mag' | 'ryu';
 const MOVE: Record<Who, Record<string, string[]>> = {
   mag: { 's.LP': ['7/0'], 's.MP': ['7/1'], 's.HP': ['7/2'], 's.LK': ['8/0'], 's.MK': ['8/1'], 's.HK': ['8/2'],
     'cr.LP': ['9/0'], 'cr.MP': ['9/1'], 'cr.HP': ['9/2'], 'cr.LK': ['10/0'], 'cr.MK': ['10/1'], 'cr.HK': ['10/2', '10/3'],
-    'j.LP': ['11/0'], 'j.MP': ['11/1'], 'j.HP': ['11/2'], 'j.LK': ['12/0'], 'j.MK': ['12/1'], 'j.HK': ['12/2'], '↓+LK dive': ['12/3'],
+    'j.LP': ['11/0'], 'j.MP': ['11/1'], 'j.HP': ['11/2'], 'j.LK': ['12/0'], 'j.MK': ['12/1'], 'j.HK': ['12/2'], '↓+LK': ['12/3'],
     launcher: ['20/7'], throw: ['15/0', '15/2', '15/4', '15/5', '15/7'], 'EM Disruptor': ['21/16'], snapback: ['21/22'],
     'Magnetic Shockwave': ['22/0', '22/1', '22/2'], Flight: ['26/0', '26/1'] },
   ryu: { 's.LP': ['7/0'], 's.MP': ['7/1'], 's.HP': ['7/2'], 's.LK': ['8/0'], 's.MK': ['8/1'], 's.HK': ['8/2'],
@@ -52,16 +52,18 @@ const HURT = (g: number, i: number) => (g === 13 && i !== 32 && i !== 33) || g =
 
 /** an option: the moves it may start with, what may follow (its chain, a punish it waits for),
  *  and whether it attacks at all (an option that attacks must show its move) */
-type Spec = { first: string[]; then?: string[]; walk?: boolean };
+/** maybe: the move may not come out at all (the fireball: Ryu still in a stun through its window) */
+type Spec = { first: string[]; then?: string[]; walk?: boolean; maybe?: boolean };
 const S = (first: string[], then: string[] = [], walk = false): Spec => ({ first, then, walk });
 const NONE = S([]);
 
-/* the main matrix: Magneto's setups (after a block he goes low; a whiffed answer he punishes with
+/* the main matrix: Magneto's setups (after a block he goes low; after the launcher's hit, the hit
+   confirm, his super jump's j.HK and the air dash ↘; a whiffed answer he punishes with
    his launcher, or with the measured s.LP blast or cr.LP from where he blocked it, engine.ts) and
    Ryu's wake-ups */
 const MAIN_MAG: Record<string, Spec> = {
-  meaty: S(['cr.LK']), late: S(['cr.LK']), crhp: S(['cr.HP']), slp: S(['s.LP'], ['cr.LK']),
-  tjf: S(['j.LK'], ['cr.LK']), tjx: S(['j.HK'], ['cr.LK']), thr4: S(['throw', 's.HP']), thr1: S(['s.HP']),
+  meaty: S(['cr.LK']), late: S(['cr.LK']), crhp: S(['cr.HP'], ['j.HK']), slp: S(['s.LP'], ['cr.LK']),
+  tjf: S(['↓+LK'], ['cr.LK']), tjx: S(['j.HK'], ['cr.LK']), thr4: S(['throw', 's.HP']), thr1: S(['s.HP']),
   bait: S([], ['launcher', 'cr.LK', 's.LP', 'cr.LP']), psy: S([], ['launcher', 'cr.LK']), dashpsy: S([], ['launcher', 'cr.LK']),
 };
 const MAIN_RYU: Record<string, Spec> = {
@@ -76,16 +78,18 @@ function secondMag(st: string, m: string): Spec | null {
     case 'crmk': return chainedOr('cr.LK', 'cr.MK', ground);
     case 'smk': return chainedOr('s.LK', 's.MK', ground);
     case 'crhk': return S(['cr.HK']); case 'shk': return S(['s.HK']); case 'shp': return S(['s.HP']); case 'crhp': return S(['cr.HP']);
-    case 'throw': return S(['throw', 's.HP']); case 'shimmy': return S([], ['cr.HK']); case 'tj': return S(['j.LK']);
+    case 'throw': return S(['throw', 's.HP']); case 'shimmy': return NONE; case 'tj': return S(['j.LK']);
     case 'capmk': return a === 'meaty' ? S(['cr.MK']) : S(['cr.LK'], ['cr.MK']);
     case 'caphp': return S(['cr.HP']); case 'shock': return S(['Magnetic Shockwave']); case 'snap': return S(['snapback']);
-    case 'guardem': case 'em': return S(['EM Disruptor']);
+    case 'em': return S(['EM Disruptor']);
     // the happy birthday's chain: cr.LK or cr.LP (or straight on from his own light: after the s.LP, ↓+LP is the cr.MP), LP again for the cr.MP, the snapback
     case 'crmpsnap': return a === 'meaty' || a === 'late' || a === 'slp' ? S(['cr.MP'], ['snapback']) : S(['cr.LK', 'cr.LP'], ['cr.MP', 'snapback']);
     // the cancel step (test_wakeup_cancel.py)
     case 'flight': return S(['Flight']); case 'none': return NONE;
-    // after a hit (test_wakeup_hit.py): A1 with the chain (straight to cr.MK while his light's stun lasts); Psylocke is not Magneto's own move
-    case 'psy': return a === 'meaty' || a === 'late' || a === 'slp' ? S(['cr.MK']) : S(['cr.LK'], ['cr.MK']);
+    // after a hit (test_wakeup_hit.py): A1 with the chain (straight to cr.MK while his light's stun lasts); Psylocke is not Magneto's own move;
+    // once her blade launches Ryu, his super jump's j.LK, or the snapback where it hit Captain too. After her own call's hit, the dash's cr.LK as Ryu lands
+    case 'psy': return a === 'meaty' || a === 'late' || a === 'slp' ? S(['cr.MK'], ['j.LK', 'snapback']) : S(['cr.LK'], ['cr.MK', 'j.LK', 'snapback']);
+    case 'pfu': return S(['cr.LK']);
     case 'guard': return NONE; case 'aashp': return S(['s.HP']); case 'aacrhp': return S(['cr.HP']);
     case 'landlk': return S(['cr.LK']); case 'landthr': return S(['throw', 's.HP']);
   }
@@ -93,8 +97,8 @@ function secondMag(st: string, m: string): Spec | null {
 }
 function secondRyu(r: string): Spec | null {
   switch (r) {
-    case 'cg': case 'sg': case 'ub': case 'pb': case 'landcg': return NONE;
-    case 'mash': return S(['cr.LP'], ['cr.MP']); case 'thr': return S(['throw', 's.HP']); case 'srk': return S(['Shoryuken']);
+    case 'cg': case 'sg': case 'ub': case 'pb': case 'landcg': case 'jnone': return NONE;
+    case 'mash': return S(['cr.LP'], ['cr.MP']); case 'thr': return S(['throw', 's.HP']); case 'srk': return S(['Shoryuken']); case 'fb': return { ...S(['Hadouken']), maybe: true };
     case 'jhk': return S(['j.HK']); case 'chicken': case 'landsrk': return S(['Shoryuken']);
   }
   return null;
@@ -115,7 +119,7 @@ function laterSpec0(who: Who, label: string): Spec | null {
   if (/throw/.test(l)) return S(['throw', 's.HP', 'stepping punch']);
   if (/shoryuken/.test(l)) return S(['Shoryuken']);
   if (/shockwave/.test(l)) return S(['Magnetic Shockwave']);
-  if (/↓\+lk/.test(l)) return S(['↓+LK dive'], ['j.MK', 'cr.LK']);
+  if (/↓\+lk/.test(l)) return S(['↓+LK'], ['j.MK', 'cr.LK']);
   if (/j\.hp/.test(l)) return S(['j.HP']);
   if (/j\.lk/.test(l)) return S(['j.LK'], ['j.MK']);
   return null;
@@ -169,7 +173,7 @@ function judge(kind: string, where: string, who: Who, label: string, spec: Spec 
   else if (atk.length && spec.first.length && !spec.first.includes(atk[0].name) && (hurt == null || hurt > atk[0].f))
     fail(`shows ${atk[0].name} before its ${spec.first.join(' or ')}`);
   for (const x of atk.slice(1)) if (!ok.has(x.name)) fail(`plays ${x.name}, not part of it`);
-  if (spec.first.length && !atk.length && hurt == null && !(spec.walk && walked)) fail(`never shows its ${spec.first.join(' or ')}`);
+  if (spec.first.length && !atk.length && hurt == null && !(spec.walk && walked) && !spec.maybe) fail(`never shows its ${spec.first.join(' or ')}`);
 }
 
 /* ---------- every scene ---------- */

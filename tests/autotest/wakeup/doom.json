@@ -439,13 +439,8 @@
    },
    {
     "id": "bait",
-    "name": "Wait and block",
-    "short": "Bait"
-   },
-   {
-    "id": "psy",
-    "name": "Psylocke α assist alone",
-    "short": "Assist"
+    "name": "Shimmy (back off and block)",
+    "short": "Shimmy"
    },
    {
     "id": "late",
@@ -469,17 +464,17 @@
    {
     "id": "ioh",
     "name": "Instant overhead: j.MP on the way up",
-    "why": "Doom's overhead air normal is j.MP, a medium: only a chain gives it, after the j.LP, so it can't come out first off the jump"
+    "why": "Doom's overhead air normal is j.MP, a medium: it comes only from a chain after the j.LP, never first off the jump"
    },
    {
     "id": "tjx",
     "name": "Tri-jump j.HK, cross-up",
-    "why": "Doom's forward air dash barely moves him: from 50 dots he was still 43-53 units in front on frame 0, so no spacing the push boxes allow ends behind Ryu (measured)"
+    "why": "Doom's forward air dash barely moves him: from 50 dots he is still 43-53 units in front on frame 0, so no spacing the push boxes allow ends behind Ryu (measured)"
    },
    {
     "id": "dashpsy",
     "name": "Dash, assist, jump over",
-    "why": "Doom's forward air dash barely moves him: called and dashed as Magneto does, he was still 36 units in front on frame 0 and 5 on frame 2 (measured), so the dash never crosses over before the blade"
+    "why": "Doom's forward air dash barely moves him: called and dashed as Magneto does, he is still 36 units in front on frame 0 and 5 on frame 2 (measured): he never crosses over before the blade"
    },
    {
     "id": "tje",
@@ -520,8 +515,8 @@
    },
    {
     "id": "tech",
-    "name": "Hold →, mash HP (tech; else →+s.HP)",
-    "short": "→+HP"
+    "name": "Throw attempt (→+HP mashed; out of reach, →+s.HP)",
+    "short": "Throw"
    },
    {
     "id": "pb",
@@ -649,7 +644,7 @@
     "short": "thrown",
     "title": "Thrown on frame 4",
     "why": [
-     "Ryu can't be thrown during the get-up nor before nml_catch_ng_timer is 0. It reaches 0 on frame 4 in Ryu's own move, and which side moves first swaps every frame (pl_list_set, game_timer0 & 1): a throw on frame 4 grabs only when Ryu's side moved first, and the setup makes it so (measured).",
+     "Ryu can't be thrown during the get-up or before nml_catch_ng_timer reaches 0, on frame 4 of his own move. Which side moves first swaps every frame (pl_list_set, game_timer0 & 1): a throw on frame 4 grabs only when Ryu's side moves first, and the setup arranges that (measured).",
      "With nothing out Ryu isn't guarding, and can be thrown (catch_ck refuses only N_GUARD)."
     ],
     "ev": {
@@ -674,32 +669,6 @@
     },
     "basis": "rule",
     "uses": []
-   },
-   {
-    "a": "psy",
-    "d": "sg",
-    "tr": false,
-    "side": "M",
-    "short": "blocked, then low",
-    "title": "Blocks the assist; Doom dashes in low",
-    "why": [
-     "An assist's attack counts for proximity guard like the point's own.",
-     "A mid is blocked standing or crouching.",
-     "Doom is free while Ryu still guards standing: his cr.LK, a low, hits on frame 31."
-    ],
-    "ev": {
-     "k": "blk",
-     "at": 2,
-     "from": 2,
-     "crouch": false,
-     "by": "psy",
-     "then": 31
-    },
-    "basis": "inferred",
-    "uses": [
-     "cr.LK (low, start-up 5) reaches Ryu's standing guard: true",
-     "Doom is free first by Magneto's margin (a forward dash under the Psy-Blade), measured only with Magneto against Ryu"
-    ]
    },
    {
     "a": "late",
@@ -730,7 +699,7 @@
     "short": "block",
     "title": "No throw yet: s.HP is blocked",
     "why": [
-     "Ryu can't be thrown during the get-up nor before nml_catch_ng_timer is 0. It reaches 0 on frame 4 in Ryu's own move, and which side moves first swaps every frame (pl_list_set, game_timer0 & 1): a throw on frame 4 grabs only when Ryu's side moved first, and the setup makes it so (measured).",
+     "Ryu can't be thrown during the get-up or before nml_catch_ng_timer reaches 0, on frame 4 of his own move. Which side moves first swaps every frame (pl_list_set, game_timer0 & 1): a throw on frame 4 grabs only when Ryu's side moves first, and the setup arranges that (measured).",
      "No throw comes out before frame 4 (nor on frame 4 when Doom's side moves first): the →+HP is Doom's s.HP (pl_nml_atck_ck)."
     ],
     "ev": {
@@ -842,7 +811,7 @@
     "short": "thrown",
     "title": "Thrown on frame 4",
     "why": [
-     "Ryu can't be thrown during the get-up nor before nml_catch_ng_timer is 0. It reaches 0 on frame 4 in Ryu's own move, and which side moves first swaps every frame (pl_list_set, game_timer0 & 1): a throw on frame 4 grabs only when Ryu's side moved first, and the setup makes it so (measured).",
+     "Ryu can't be thrown during the get-up or before nml_catch_ng_timer reaches 0, on frame 4 of his own move. Which side moves first swaps every frame (pl_list_set, game_timer0 & 1): a throw on frame 4 grabs only when Ryu's side moves first, and the setup arranges that (measured).",
      "With nothing out Ryu isn't guarding, and can be thrown (catch_ck refuses only N_GUARD)."
     ],
     "ev": {
@@ -869,30 +838,6 @@
     },
     "basis": "rule",
     "uses": []
-   },
-   {
-    "a": "psy",
-    "d": "cg",
-    "tr": false,
-    "side": "N",
-    "short": "block",
-    "title": "Blocks the assist",
-    "why": [
-     "An assist's attack counts for proximity guard like the point's own.",
-     "A mid is blocked standing or crouching."
-    ],
-    "ev": {
-     "k": "blk",
-     "at": 2,
-     "from": 2,
-     "crouch": true,
-     "by": "psy",
-     "why": "Doom is ahead, but Ryu is crouch-guarding: his lows are blocked and no overhead of his is fast enough (measured with Magneto against Ryu)."
-    },
-    "basis": "data",
-    "uses": [
-     "the Psy-Blade reaches the height of Ryu's crouching guard: true"
-    ]
    },
    {
     "a": "late",
@@ -926,7 +871,7 @@
     "short": "block",
     "title": "No throw yet: s.HP is blocked",
     "why": [
-     "Ryu can't be thrown during the get-up nor before nml_catch_ng_timer is 0. It reaches 0 on frame 4 in Ryu's own move, and which side moves first swaps every frame (pl_list_set, game_timer0 & 1): a throw on frame 4 grabs only when Ryu's side moved first, and the setup makes it so (measured).",
+     "Ryu can't be thrown during the get-up or before nml_catch_ng_timer reaches 0, on frame 4 of his own move. Which side moves first swaps every frame (pl_list_set, game_timer0 & 1): a throw on frame 4 grabs only when Ryu's side moves first, and the setup arranges that (measured).",
      "No throw comes out before frame 4 (nor on frame 4 when Doom's side moves first): the →+HP is Doom's s.HP (pl_nml_atck_ck)."
     ],
     "ev": {
@@ -1034,7 +979,7 @@
     "short": "thrown",
     "title": "Thrown on frame 4",
     "why": [
-     "Ryu can't be thrown during the get-up nor before nml_catch_ng_timer is 0. It reaches 0 on frame 4 in Ryu's own move, and which side moves first swaps every frame (pl_list_set, game_timer0 & 1): a throw on frame 4 grabs only when Ryu's side moved first, and the setup makes it so (measured).",
+     "Ryu can't be thrown during the get-up or before nml_catch_ng_timer reaches 0, on frame 4 of his own move. Which side moves first swaps every frame (pl_list_set, game_timer0 & 1): a throw on frame 4 grabs only when Ryu's side moves first, and the setup arranges that (measured).",
      "With nothing out Ryu isn't guarding, and can be thrown (catch_ck refuses only N_GUARD)."
     ],
     "ev": {
@@ -1056,25 +1001,6 @@
     ],
     "ev": {
      "k": "none"
-    },
-    "basis": "rule",
-    "uses": []
-   },
-   {
-    "a": "psy",
-    "d": "xg",
-    "tr": false,
-    "side": "M",
-    "short": "hit",
-    "title": "Holding toward the assist is no guard",
-    "why": [
-     "An assist's attack counts for proximity guard like the point's own."
-    ],
-    "ev": {
-     "k": "hitR",
-     "at": 2,
-     "how": "hi",
-     "by": "psy"
     },
     "basis": "rule",
     "uses": []
@@ -1108,7 +1034,7 @@
     "short": "hit",
     "title": "No throw yet: s.HP hits",
     "why": [
-     "Ryu can't be thrown during the get-up nor before nml_catch_ng_timer is 0. It reaches 0 on frame 4 in Ryu's own move, and which side moves first swaps every frame (pl_list_set, game_timer0 & 1): a throw on frame 4 grabs only when Ryu's side moved first, and the setup makes it so (measured).",
+     "Ryu can't be thrown during the get-up or before nml_catch_ng_timer reaches 0, on frame 4 of his own move. Which side moves first swaps every frame (pl_list_set, game_timer0 & 1): a throw on frame 4 grabs only when Ryu's side moves first, and the setup arranges that (measured).",
      "No throw comes out before frame 4 (nor on frame 4 when Doom's side moves first): the →+HP is Doom's s.HP (pl_nml_atck_ck).",
      "Ryu only guards once an attack of Doom's side is out (proximity guard, pl_guard_req_ck): holding back with nothing out is a walk."
     ],
@@ -1228,7 +1154,7 @@
     "short": "whiffs",
     "title": "Jumps clear of the throw; the s.HP misses",
     "why": [
-     "Ryu can't be thrown during the get-up nor before nml_catch_ng_timer is 0. It reaches 0 on frame 4 in Ryu's own move, and which side moves first swaps every frame (pl_list_set, game_timer0 & 1): a throw on frame 4 grabs only when Ryu's side moved first, and the setup makes it so (measured).",
+     "Ryu can't be thrown during the get-up or before nml_catch_ng_timer reaches 0, on frame 4 of his own move. Which side moves first swaps every frame (pl_list_set, game_timer0 & 1): a throw on frame 4 grabs only when Ryu's side moves first, and the setup arranges that (measured).",
      "Ryu leaves the ground on frame 5: a ground throw can't take an airborne fighter (catch_stance_ck), so →+HP comes out as Doom's s.HP (pl_nml_atck_ck)."
     ],
     "ev": {
@@ -1260,33 +1186,6 @@
     ]
    },
    {
-    "a": "psy",
-    "d": "ub",
-    "tr": false,
-    "side": "M",
-    "short": "blocked, then low",
-    "title": "Blocks the assist; Doom dashes in low",
-    "why": [
-     "An assist's attack counts for proximity guard like the point's own.",
-     "pl_stand_ret checks guard before jump: with an attack out, ↖ is a standing guard.",
-     "Doom is free while Ryu still guards standing: his cr.LK, a low, hits on frame 31."
-    ],
-    "ev": {
-     "k": "blk",
-     "at": 2,
-     "from": 2,
-     "crouch": false,
-     "by": "psy",
-     "then": 31
-    },
-    "basis": "inferred",
-    "uses": [
-     "Ryu's pre-jump: 4 frames",
-     "cr.LK (low, start-up 5) reaches Ryu's standing guard: true",
-     "Doom is free first by Magneto's margin (a forward dash under the Psy-Blade), measured only with Magneto against Ryu"
-    ]
-   },
-   {
     "a": "late",
     "d": "ub",
     "tr": false,
@@ -1296,7 +1195,7 @@
     "why": [
      "Up held as the get-up ends starts the jump on frame 1; its 4 pre-jump frames are on the ground but have the jump's hurt boxes.",
      "By frame 9 the jump has risen 46 dots, clear of the cr.LK's hit box.",
-     "Doom has recovered by frame 26 and Ryu only lands on about 51: escaping gains nothing."
+     "Doom is free on 26 and Ryu lands only on about 51: escaping gains nothing."
     ],
     "ev": {
      "k": "esc"
@@ -1344,7 +1243,7 @@
     "why": [
      "Up held as the get-up ends starts the jump on frame 1; its 4 pre-jump frames are on the ground but have the jump's hurt boxes.",
      "The jump's hurt box doesn't come down to the cr.LK's hit box.",
-     "Doom has recovered by frame 18 and Ryu only lands on about 51: escaping gains nothing."
+     "Doom is free on 18 and Ryu lands only on about 51: escaping gains nothing."
     ],
     "ev": {
      "k": "esc"
@@ -1432,9 +1331,9 @@
     "short": "escapes",
     "title": "Jumps clear of the throw and the s.HP",
     "why": [
-     "Ryu can't be thrown during the get-up nor before nml_catch_ng_timer is 0. It reaches 0 on frame 4 in Ryu's own move, and which side moves first swaps every frame (pl_list_set, game_timer0 & 1): a throw on frame 4 grabs only when Ryu's side moved first, and the setup makes it so (measured).",
+     "Ryu can't be thrown during the get-up or before nml_catch_ng_timer reaches 0, on frame 4 of his own move. Which side moves first swaps every frame (pl_list_set, game_timer0 & 1): a throw on frame 4 grabs only when Ryu's side moves first, and the setup arranges that (measured).",
      "Ryu leaves the ground on frame 5: a ground throw can't take an airborne fighter (catch_stance_ck), so →+HP comes out as Doom's s.HP (pl_nml_atck_ck).",
-     "Doom has recovered by frame 44 and Ryu only lands on about 51: escaping gains nothing."
+     "Doom is free on 44 and Ryu lands only on about 51: escaping gains nothing."
     ],
     "ev": {
      "k": "esc"
@@ -1466,29 +1365,6 @@
     ]
    },
    {
-    "a": "psy",
-    "d": "nj",
-    "tr": false,
-    "side": "M",
-    "short": "hit",
-    "title": "The blade hits the jump start",
-    "why": [
-     "Up held as the get-up ends starts the jump on frame 1; its 4 pre-jump frames are on the ground but have the jump's hurt boxes.",
-     "An assist's attack counts for proximity guard like the point's own."
-    ],
-    "ev": {
-     "k": "hitR",
-     "at": 2,
-     "how": "hi",
-     "by": "psy"
-    },
-    "basis": "data",
-    "uses": [
-     "Ryu's pre-jump: 4 frames",
-     "the Psy-Blade reaches the height of the jump's box: true"
-    ]
-   },
-   {
     "a": "late",
     "d": "nj",
     "tr": false,
@@ -1498,7 +1374,7 @@
     "why": [
      "Up held as the get-up ends starts the jump on frame 1; its 4 pre-jump frames are on the ground but have the jump's hurt boxes.",
      "By frame 9 the jump has risen 43 dots, clear of the cr.LK's hit box.",
-     "Doom has recovered by frame 26 and Ryu only lands on about 51: escaping gains nothing."
+     "Doom is free on 26 and Ryu lands only on about 51: escaping gains nothing."
     ],
     "ev": {
      "k": "esc"
@@ -1518,7 +1394,7 @@
     "short": "hit",
     "title": "s.HP catches the jump",
     "why": [
-     "Ryu can't be thrown during the get-up nor before nml_catch_ng_timer is 0. It reaches 0 on frame 4 in Ryu's own move, and which side moves first swaps every frame (pl_list_set, game_timer0 & 1): a throw on frame 4 grabs only when Ryu's side moved first, and the setup makes it so (measured).",
+     "Ryu can't be thrown during the get-up or before nml_catch_ng_timer reaches 0, on frame 4 of his own move. Which side moves first swaps every frame (pl_list_set, game_timer0 & 1): a throw on frame 4 grabs only when Ryu's side moves first, and the setup arranges that (measured).",
      "No throw comes out before frame 4 (nor on frame 4 when Doom's side moves first): the →+HP is Doom's s.HP (pl_nml_atck_ck)."
     ],
     "ev": {
@@ -1543,7 +1419,7 @@
     "why": [
      "Up held as the get-up ends starts the jump on frame 1; its 4 pre-jump frames are on the ground but have the jump's hurt boxes.",
      "The jump's hurt box doesn't come down to the cr.LK's hit box.",
-     "Doom has recovered by frame 18 and Ryu only lands on about 51: escaping gains nothing."
+     "Doom is free on 18 and Ryu lands only on about 51: escaping gains nothing."
     ],
     "ev": {
      "k": "esc"
@@ -1631,9 +1507,9 @@
     "short": "escapes",
     "title": "Jumps clear of the throw and the s.HP",
     "why": [
-     "Ryu can't be thrown during the get-up nor before nml_catch_ng_timer is 0. It reaches 0 on frame 4 in Ryu's own move, and which side moves first swaps every frame (pl_list_set, game_timer0 & 1): a throw on frame 4 grabs only when Ryu's side moved first, and the setup makes it so (measured).",
+     "Ryu can't be thrown during the get-up or before nml_catch_ng_timer reaches 0, on frame 4 of his own move. Which side moves first swaps every frame (pl_list_set, game_timer0 & 1): a throw on frame 4 grabs only when Ryu's side moves first, and the setup arranges that (measured).",
      "Ryu leaves the ground on frame 5: a ground throw can't take an airborne fighter (catch_stance_ck), so →+HP comes out as Doom's s.HP (pl_nml_atck_ck).",
-     "Doom has recovered by frame 44 and Ryu only lands on about 51: escaping gains nothing."
+     "Doom is free on 44 and Ryu lands only on about 51: escaping gains nothing."
     ],
     "ev": {
      "k": "esc"
@@ -1665,29 +1541,6 @@
     ]
    },
    {
-    "a": "psy",
-    "d": "fj",
-    "tr": false,
-    "side": "M",
-    "short": "hit",
-    "title": "The blade hits the jump start",
-    "why": [
-     "Up held as the get-up ends starts the jump on frame 1; its 4 pre-jump frames are on the ground but have the jump's hurt boxes.",
-     "An assist's attack counts for proximity guard like the point's own."
-    ],
-    "ev": {
-     "k": "hitR",
-     "at": 2,
-     "how": "hi",
-     "by": "psy"
-    },
-    "basis": "data",
-    "uses": [
-     "Ryu's pre-jump: 4 frames",
-     "the Psy-Blade reaches the height of the jump's box: true"
-    ]
-   },
-   {
     "a": "late",
     "d": "fj",
     "tr": false,
@@ -1697,7 +1550,7 @@
     "why": [
      "Up held as the get-up ends starts the jump on frame 1; its 4 pre-jump frames are on the ground but have the jump's hurt boxes.",
      "By frame 9 the jump has risen 44 dots, clear of the cr.LK's hit box.",
-     "Doom has recovered by frame 26 and Ryu only lands on about 51: escaping gains nothing."
+     "Doom is free on 26 and Ryu lands only on about 51: escaping gains nothing."
     ],
     "ev": {
      "k": "esc"
@@ -1717,7 +1570,7 @@
     "short": "hit",
     "title": "s.HP catches the jump",
     "why": [
-     "Ryu can't be thrown during the get-up nor before nml_catch_ng_timer is 0. It reaches 0 on frame 4 in Ryu's own move, and which side moves first swaps every frame (pl_list_set, game_timer0 & 1): a throw on frame 4 grabs only when Ryu's side moved first, and the setup makes it so (measured).",
+     "Ryu can't be thrown during the get-up or before nml_catch_ng_timer reaches 0, on frame 4 of his own move. Which side moves first swaps every frame (pl_list_set, game_timer0 & 1): a throw on frame 4 grabs only when Ryu's side moves first, and the setup arranges that (measured).",
      "No throw comes out before frame 4 (nor on frame 4 when Doom's side moves first): the →+HP is Doom's s.HP (pl_nml_atck_ck)."
     ],
     "ev": {
@@ -1816,7 +1669,7 @@
     "short": "tech",
     "title": "Throw broken: both knocked apart",
     "why": [
-     "Ryu can't be thrown during the get-up nor before nml_catch_ng_timer is 0. It reaches 0 on frame 4 in Ryu's own move, and which side moves first swaps every frame (pl_list_set, game_timer0 & 1): a throw on frame 4 grabs only when Ryu's side moved first, and the setup makes it so (measured).",
+     "Ryu can't be thrown during the get-up or before nml_catch_ng_timer reaches 0, on frame 4 of his own move. Which side moves first swaps every frame (pl_list_set, game_timer0 & 1): a throw on frame 4 grabs only when Ryu's side moves first, and the setup arranges that (measured).",
      "After the 10-frame freeze, ← or → with HP or HK breaks the throw for 4 frames (pl_catch_escape).",
      "Grabbed on frame 4, knocked apart on 27 (measured with Ryu)."
     ],
@@ -1836,7 +1689,7 @@
     "short": "punished",
     "title": "→+s.HP blocked: Ryu -13; the s.LP reaches his recovery",
     "why": [
-     "Measured with Magneto against Ryu: the attacker blocks twice (27 and about 40) and ends about 255 units (153 dots) away, free 6 frames before Ryu; the punish has to reach Ryu's recovery from there. Magneto's s.LP does: it hits Ryu on 74 from 264 units.",
+     "Measured with Magneto against Ryu: the attacker blocks twice (27 and about 40) and ends about 255 units (153 dots) away, free 6 frames before Ryu; the punish must reach Ryu's recovery from there. Magneto's s.LP does: it hits Ryu on 74 from 264 units.",
      "Doom's s.LP reaches 184."
     ],
     "ev": {
@@ -1846,30 +1699,11 @@
     },
     "basis": "inferred",
     "uses": [
-     "Ryu's throw reaches 72 dots; the baiting Doom is about 76.5 dots away on frame 5 (walk_spd_tbl, from the Magneto vs Ryu measurement)",
+     "Ryu's throw reaches 72 dots; the shimmying Doom is about 76.5 dots away on frame 5 (walk_spd_tbl, from the Magneto vs Ryu measurement)",
      "→+s.HP on block: -13",
      "Doom's s.LP reaches 184 dots into Ryu's stepping punch recovery; about 153 apart once both are free",
      "the two blocks push Doom about as far as Magneto from Ryu"
     ]
-   },
-   {
-    "a": "psy",
-    "d": "tech",
-    "tr": false,
-    "side": "M",
-    "short": "hit",
-    "title": "Holding → is no guard",
-    "why": [
-     "An assist's attack counts for proximity guard like the point's own."
-    ],
-    "ev": {
-     "k": "hitR",
-     "at": 2,
-     "how": "hi",
-     "by": "psy"
-    },
-    "basis": "rule",
-    "uses": []
    },
    {
     "a": "late",
@@ -1970,7 +1804,7 @@
     "short": "cr.HP",
     "title": "The s.LP passes over; the cr.HP hits",
     "why": [
-     "Nothing was blocked, so LP+HP isn't a push block: in a crouch the game checks normals before the dash (act_crouching), so it is Ryu's cr.HP, pressed on frame 3 (frame 1's press is lost in the get-up; measured with Ryu) and active on 12."
+     "Nothing was blocked, so LP+HP isn't a push block: in a crouch normals are checked before the dash (act_crouching), so it is Ryu's cr.HP, pressed on frame 3 (frame 1's press is lost in the get-up; measured with Ryu) and active on 12."
     ],
     "ev": {
      "k": "hitM",
@@ -2016,8 +1850,8 @@
     "short": "tech",
     "title": "Thrown, but the mash breaks it",
     "why": [
-     "Nothing was blocked, so LP+HP isn't a push block: in a crouch the game checks normals before the dash (act_crouching), so it is Ryu's cr.HP, pressed on frame 3 (frame 1's press is lost in the get-up; measured with Ryu) and active on 12.",
-     "Ryu can't be thrown during the get-up nor before nml_catch_ng_timer is 0. It reaches 0 on frame 4 in Ryu's own move, and which side moves first swaps every frame (pl_list_set, game_timer0 & 1): a throw on frame 4 grabs only when Ryu's side moved first, and the setup makes it so (measured).",
+     "Nothing was blocked, so LP+HP isn't a push block: in a crouch normals are checked before the dash (act_crouching), so it is Ryu's cr.HP, pressed on frame 3 (frame 1's press is lost in the get-up; measured with Ryu) and active on 12.",
+     "Ryu can't be thrown during the get-up or before nml_catch_ng_timer reaches 0, on frame 4 of his own move. Which side moves first swaps every frame (pl_list_set, game_timer0 & 1): a throw on frame 4 grabs only when Ryu's side moves first, and the setup arranges that (measured).",
      "A fighter starting an attack can be thrown, but ↙ holds back, so an HP pressed in the 4 frames after the throw's freeze breaks it (pl_catch_escape: ← or → with HP or HK). Grabbed on 4, apart on 27 (measured with Ryu)."
     ],
     "ev": {
@@ -2039,8 +1873,8 @@
     "short": "block",
     "title": "Doom blocks the cr.HP, pushed out of reach",
     "why": [
-     "Nothing was blocked, so LP+HP isn't a push block: in a crouch the game checks normals before the dash (act_crouching), so it is Ryu's cr.HP, pressed on frame 3 (frame 1's press is lost in the get-up; measured with Ryu) and active on 12.",
-     "Blocked it leaves Ryu -7, but the block pushes Doom away and nothing of his reaches before Ryu recovers."
+     "Nothing was blocked, so LP+HP isn't a push block: in a crouch normals are checked before the dash (act_crouching), so it is Ryu's cr.HP, pressed on frame 3 (frame 1's press is lost in the get-up; measured with Ryu) and active on 12.",
+     "Blocked, it leaves Ryu -7, but the block pushes Doom away: nothing of his reaches before Ryu recovers."
     ],
     "ev": {
      "k": "none",
@@ -2053,30 +1887,6 @@
     ]
    },
    {
-    "a": "psy",
-    "d": "pb",
-    "tr": false,
-    "side": "N",
-    "short": "push",
-    "title": "Blocks; the push block moves Psylocke",
-    "why": [
-     "A push block moves the fighter whose attack was blocked (dm_at_w)."
-    ],
-    "ev": {
-     "k": "blk",
-     "at": 2,
-     "from": 2,
-     "crouch": true,
-     "by": "psy",
-     "pb": true,
-     "why": "Doom is ahead, but Ryu is crouch-guarding: his lows are blocked and no overhead of his is fast enough (measured with Magneto against Ryu)."
-    },
-    "basis": "data",
-    "uses": [
-     "the Psy-Blade reaches the crouching guard's height: true"
-    ]
-   },
-   {
     "a": "late",
     "d": "pb",
     "tr": false,
@@ -2084,7 +1894,7 @@
     "short": "hit",
     "title": "The cr.LK hits the cr.HP's start-up",
     "why": [
-     "Nothing was blocked, so LP+HP isn't a push block: in a crouch the game checks normals before the dash (act_crouching), so it is Ryu's cr.HP, pressed on frame 3 (frame 1's press is lost in the get-up; measured with Ryu) and active on 12.",
+     "Nothing was blocked, so LP+HP isn't a push block: in a crouch normals are checked before the dash (act_crouching), so it is Ryu's cr.HP, pressed on frame 3 (frame 1's press is lost in the get-up; measured with Ryu) and active on 12.",
      "An attack's start-up is no guard."
     ],
     "ev": {
@@ -2107,7 +1917,7 @@
     "short": "cr.HP",
     "title": "The cr.HP is out first",
     "why": [
-     "Nothing was blocked, so LP+HP isn't a push block: in a crouch the game checks normals before the dash (act_crouching), so it is Ryu's cr.HP, pressed on frame 3 (frame 1's press is lost in the get-up; measured with Ryu) and active on 12."
+     "Nothing was blocked, so LP+HP isn't a push block: in a crouch normals are checked before the dash (act_crouching), so it is Ryu's cr.HP, pressed on frame 3 (frame 1's press is lost in the get-up; measured with Ryu) and active on 12."
     ],
     "ev": {
      "k": "hitM",
@@ -2211,7 +2021,7 @@
     "title": "No reversal: thrown on frame 4",
     "why": [
      "In the original game a special pressed during the get-up is refused (sp_ok_ck, N_GET_UP) and the earliest one starts on frame 2: Ryu stands up holding the motion's last direction, not guarding.",
-     "Ryu can't be thrown during the get-up nor before nml_catch_ng_timer is 0. It reaches 0 on frame 4 in Ryu's own move, and which side moves first swaps every frame (pl_list_set, game_timer0 & 1): a throw on frame 4 grabs only when Ryu's side moved first, and the setup makes it so (measured)."
+     "Ryu can't be thrown during the get-up or before nml_catch_ng_timer reaches 0, on frame 4 of his own move. Which side moves first swaps every frame (pl_list_set, game_timer0 & 1): a throw on frame 4 grabs only when Ryu's side moves first, and the setup arranges that (measured)."
     ],
     "ev": {
      "k": "thrR",
@@ -2237,28 +2047,6 @@
     },
     "basis": "rule",
     "uses": []
-   },
-   {
-    "a": "psy",
-    "d": "srk",
-    "tr": false,
-    "side": "M",
-    "short": "hit",
-    "title": "No reversal: the blade hits",
-    "why": [
-     "In the original game a special pressed during the get-up is refused (sp_ok_ck, N_GET_UP) and the earliest one starts on frame 2: Ryu stands up holding the motion's last direction, not guarding.",
-     "An assist's attack counts for proximity guard like the point's own."
-    ],
-    "ev": {
-     "k": "hitR",
-     "at": 2,
-     "how": "cr",
-     "by": "psy"
-    },
-    "basis": "data",
-    "uses": [
-     "the blade reaches the crouch: true"
-    ]
    },
    {
     "a": "late",
@@ -2311,7 +2099,7 @@
     "short": "hit",
     "title": "The attack is active first",
     "why": [
-     "Normals are not held over from the get-up, so the jab has to be pressed on frame 1 itself; a mash does that.",
+     "Normals aren't held over from the get-up: the jab must be pressed on frame 1 itself, as a mash does.",
      "It is active on frame 5."
     ],
     "ev": {
@@ -2334,7 +2122,7 @@
     "short": "hit",
     "title": "The attack is active first",
     "why": [
-     "Normals are not held over from the get-up, so the jab has to be pressed on frame 1 itself; a mash does that.",
+     "Normals aren't held over from the get-up: the jab must be pressed on frame 1 itself, as a mash does.",
      "It is active on frame 5."
     ],
     "ev": {
@@ -2400,7 +2188,7 @@
     "short": "thrown",
     "title": "Thrown as the jab comes out",
     "why": [
-     "Ryu can't be thrown during the get-up nor before nml_catch_ng_timer is 0. It reaches 0 on frame 4 in Ryu's own move, and which side moves first swaps every frame (pl_list_set, game_timer0 & 1): a throw on frame 4 grabs only when Ryu's side moved first, and the setup makes it so (measured).",
+     "Ryu can't be thrown during the get-up or before nml_catch_ng_timer reaches 0, on frame 4 of his own move. Which side moves first swaps every frame (pl_list_set, game_timer0 & 1): a throw on frame 4 grabs only when Ryu's side moves first, and the setup arranges that (measured).",
      "Throws are settled before the frame's hit check (play_move), so a throw beats an attack that becomes active that frame."
     ],
     "ev": {
@@ -2420,7 +2208,7 @@
     "short": "punished",
     "title": "The jabs are blocked; Doom punishes the crouching jabber",
     "why": [
-     "Doom blocks the jab and is free before Ryu stops jabbing. Ryu crouches as he jabs, so the follow-up is the quickest normal that reaches a crouch (Magneto against Ryu: free on 26, his cr.LP reaches the crouching Ryu from 222 units and hits on 30 with no dash; the s.LP blast passes over a crouch; measured by the runner's s.punish)."
+     "Doom blocks the jab and is free before Ryu stops jabbing. Ryu crouches as he jabs, so the follow-up is the quickest normal that reaches a crouch (measured with Magneto against Ryu: free on 26, his cr.LP reaches the crouching Ryu from 222 units and hits on 30 with no dash; the s.LP blast passes over a crouch)."
     ],
     "ev": {
      "k": "punish",
@@ -2430,30 +2218,8 @@
     "basis": "inferred",
     "uses": [
      "cr.LP pressed on frame 2 (the mash presses on even frames), active on 5",
-     "cr.LP reaches the baiting Doom (about 76.5 dots away on frame 5): true",
+     "cr.LP reaches the shimmying Doom (about 76.5 dots away on frame 5): true",
      "Doom is free while Ryu still jabs, and something of his reaches the crouching jabber (measured with Magneto against Ryu)"
-    ]
-   },
-   {
-    "a": "psy",
-    "d": "mash",
-    "tr": false,
-    "side": "M",
-    "short": "hit",
-    "title": "The blade is active first",
-    "why": [
-     "An assist's attack counts for proximity guard like the point's own."
-    ],
-    "ev": {
-     "k": "hitR",
-     "at": 2,
-     "how": "cr",
-     "by": "psy"
-    },
-    "basis": "data",
-    "uses": [
-     "cr.LP pressed on frame 2 (the mash presses on even frames), active on 5",
-     "the blade reaches the crouch: true"
     ]
    },
    {
@@ -2508,15 +2274,15 @@
     "short": "n/a",
     "title": "After a sweep he rolls as he lands: no setup is ready",
     "why": [
-     "Ryu can roll after a sweep: ← ↙ ↓ + a button during the knockdown, and he rolls forward (42 frames) as he lands, with no lying state (the sweep's reaction sets ukemi_flag, as a throw does; measured after Ken's and Magneto's sweeps on Ryu). The attacker is still recovering from his sweep then, so no setup here can be ready for it.",
-     "These cells assume the all-pairs knockdown, the attacker's sweep (the launcher, held down, for Hulk, Spiral and Blackheart). The explorer's Magneto vs Ryu knocks down with the air-combo slam instead, which gives no roll."
+     "Ryu can roll after a sweep: ← ↙ ↓ + a button during the knockdown rolls him forward (42 frames) as he lands, with no lying state (the sweep's reaction sets ukemi_flag, as a throw does; measured after Ken's and Magneto's sweeps on Ryu). The attacker is still recovering from his sweep, so no setup is ready for it.",
+     "These cells follow the all-pairs knockdown: the attacker's sweep (for Hulk, Spiral and Blackheart, the launcher, held down). The explorer's Magneto vs Ryu knocks down with the air-combo slam, which gives no roll."
     ],
     "ev": {
      "k": "none"
     },
     "basis": "data",
     "uses": [
-     "he rolls as he lands from the sweep, before the attacker has recovered from it"
+     "he rolls as he lands from the sweep, before the attacker recovers"
     ]
    },
    {
@@ -2527,15 +2293,15 @@
     "short": "n/a",
     "title": "After a sweep he rolls as he lands: no setup is ready",
     "why": [
-     "Ryu can roll after a sweep: ← ↙ ↓ + a button during the knockdown, and he rolls forward (42 frames) as he lands, with no lying state (the sweep's reaction sets ukemi_flag, as a throw does; measured after Ken's and Magneto's sweeps on Ryu). The attacker is still recovering from his sweep then, so no setup here can be ready for it.",
-     "These cells assume the all-pairs knockdown, the attacker's sweep (the launcher, held down, for Hulk, Spiral and Blackheart). The explorer's Magneto vs Ryu knocks down with the air-combo slam instead, which gives no roll."
+     "Ryu can roll after a sweep: ← ↙ ↓ + a button during the knockdown rolls him forward (42 frames) as he lands, with no lying state (the sweep's reaction sets ukemi_flag, as a throw does; measured after Ken's and Magneto's sweeps on Ryu). The attacker is still recovering from his sweep, so no setup is ready for it.",
+     "These cells follow the all-pairs knockdown: the attacker's sweep (for Hulk, Spiral and Blackheart, the launcher, held down). The explorer's Magneto vs Ryu knocks down with the air-combo slam, which gives no roll."
     ],
     "ev": {
      "k": "none"
     },
     "basis": "data",
     "uses": [
-     "he rolls as he lands from the sweep, before the attacker has recovered from it"
+     "he rolls as he lands from the sweep, before the attacker recovers"
     ]
    },
    {
@@ -2546,15 +2312,15 @@
     "short": "n/a",
     "title": "After a sweep he rolls as he lands: no setup is ready",
     "why": [
-     "Ryu can roll after a sweep: ← ↙ ↓ + a button during the knockdown, and he rolls forward (42 frames) as he lands, with no lying state (the sweep's reaction sets ukemi_flag, as a throw does; measured after Ken's and Magneto's sweeps on Ryu). The attacker is still recovering from his sweep then, so no setup here can be ready for it.",
-     "These cells assume the all-pairs knockdown, the attacker's sweep (the launcher, held down, for Hulk, Spiral and Blackheart). The explorer's Magneto vs Ryu knocks down with the air-combo slam instead, which gives no roll."
+     "Ryu can roll after a sweep: ← ↙ ↓ + a button during the knockdown rolls him forward (42 frames) as he lands, with no lying state (the sweep's reaction sets ukemi_flag, as a throw does; measured after Ken's and Magneto's sweeps on Ryu). The attacker is still recovering from his sweep, so no setup is ready for it.",
+     "These cells follow the all-pairs knockdown: the attacker's sweep (for Hulk, Spiral and Blackheart, the launcher, held down). The explorer's Magneto vs Ryu knocks down with the air-combo slam, which gives no roll."
     ],
     "ev": {
      "k": "none"
     },
     "basis": "data",
     "uses": [
-     "he rolls as he lands from the sweep, before the attacker has recovered from it"
+     "he rolls as he lands from the sweep, before the attacker recovers"
     ]
    },
    {
@@ -2565,15 +2331,15 @@
     "short": "n/a",
     "title": "After a sweep he rolls as he lands: no setup is ready",
     "why": [
-     "Ryu can roll after a sweep: ← ↙ ↓ + a button during the knockdown, and he rolls forward (42 frames) as he lands, with no lying state (the sweep's reaction sets ukemi_flag, as a throw does; measured after Ken's and Magneto's sweeps on Ryu). The attacker is still recovering from his sweep then, so no setup here can be ready for it.",
-     "These cells assume the all-pairs knockdown, the attacker's sweep (the launcher, held down, for Hulk, Spiral and Blackheart). The explorer's Magneto vs Ryu knocks down with the air-combo slam instead, which gives no roll."
+     "Ryu can roll after a sweep: ← ↙ ↓ + a button during the knockdown rolls him forward (42 frames) as he lands, with no lying state (the sweep's reaction sets ukemi_flag, as a throw does; measured after Ken's and Magneto's sweeps on Ryu). The attacker is still recovering from his sweep, so no setup is ready for it.",
+     "These cells follow the all-pairs knockdown: the attacker's sweep (for Hulk, Spiral and Blackheart, the launcher, held down). The explorer's Magneto vs Ryu knocks down with the air-combo slam, which gives no roll."
     ],
     "ev": {
      "k": "none"
     },
     "basis": "data",
     "uses": [
-     "he rolls as he lands from the sweep, before the attacker has recovered from it"
+     "he rolls as he lands from the sweep, before the attacker recovers"
     ]
    },
    {
@@ -2584,15 +2350,15 @@
     "short": "n/a",
     "title": "After a sweep he rolls as he lands: no setup is ready",
     "why": [
-     "Ryu can roll after a sweep: ← ↙ ↓ + a button during the knockdown, and he rolls forward (42 frames) as he lands, with no lying state (the sweep's reaction sets ukemi_flag, as a throw does; measured after Ken's and Magneto's sweeps on Ryu). The attacker is still recovering from his sweep then, so no setup here can be ready for it.",
-     "These cells assume the all-pairs knockdown, the attacker's sweep (the launcher, held down, for Hulk, Spiral and Blackheart). The explorer's Magneto vs Ryu knocks down with the air-combo slam instead, which gives no roll."
+     "Ryu can roll after a sweep: ← ↙ ↓ + a button during the knockdown rolls him forward (42 frames) as he lands, with no lying state (the sweep's reaction sets ukemi_flag, as a throw does; measured after Ken's and Magneto's sweeps on Ryu). The attacker is still recovering from his sweep, so no setup is ready for it.",
+     "These cells follow the all-pairs knockdown: the attacker's sweep (for Hulk, Spiral and Blackheart, the launcher, held down). The explorer's Magneto vs Ryu knocks down with the air-combo slam, which gives no roll."
     ],
     "ev": {
      "k": "none"
     },
     "basis": "data",
     "uses": [
-     "he rolls as he lands from the sweep, before the attacker has recovered from it"
+     "he rolls as he lands from the sweep, before the attacker recovers"
     ]
    },
    {
@@ -2603,34 +2369,15 @@
     "short": "n/a",
     "title": "After a sweep he rolls as he lands: no setup is ready",
     "why": [
-     "Ryu can roll after a sweep: ← ↙ ↓ + a button during the knockdown, and he rolls forward (42 frames) as he lands, with no lying state (the sweep's reaction sets ukemi_flag, as a throw does; measured after Ken's and Magneto's sweeps on Ryu). The attacker is still recovering from his sweep then, so no setup here can be ready for it.",
-     "These cells assume the all-pairs knockdown, the attacker's sweep (the launcher, held down, for Hulk, Spiral and Blackheart). The explorer's Magneto vs Ryu knocks down with the air-combo slam instead, which gives no roll."
+     "Ryu can roll after a sweep: ← ↙ ↓ + a button during the knockdown rolls him forward (42 frames) as he lands, with no lying state (the sweep's reaction sets ukemi_flag, as a throw does; measured after Ken's and Magneto's sweeps on Ryu). The attacker is still recovering from his sweep, so no setup is ready for it.",
+     "These cells follow the all-pairs knockdown: the attacker's sweep (for Hulk, Spiral and Blackheart, the launcher, held down). The explorer's Magneto vs Ryu knocks down with the air-combo slam, which gives no roll."
     ],
     "ev": {
      "k": "none"
     },
     "basis": "data",
     "uses": [
-     "he rolls as he lands from the sweep, before the attacker has recovered from it"
-    ]
-   },
-   {
-    "a": "psy",
-    "d": "roll",
-    "tr": false,
-    "side": "N",
-    "short": "n/a",
-    "title": "After a sweep he rolls as he lands: no setup is ready",
-    "why": [
-     "Ryu can roll after a sweep: ← ↙ ↓ + a button during the knockdown, and he rolls forward (42 frames) as he lands, with no lying state (the sweep's reaction sets ukemi_flag, as a throw does; measured after Ken's and Magneto's sweeps on Ryu). The attacker is still recovering from his sweep then, so no setup here can be ready for it.",
-     "These cells assume the all-pairs knockdown, the attacker's sweep (the launcher, held down, for Hulk, Spiral and Blackheart). The explorer's Magneto vs Ryu knocks down with the air-combo slam instead, which gives no roll."
-    ],
-    "ev": {
-     "k": "none"
-    },
-    "basis": "data",
-    "uses": [
-     "he rolls as he lands from the sweep, before the attacker has recovered from it"
+     "he rolls as he lands from the sweep, before the attacker recovers"
     ]
    },
    {
@@ -2641,15 +2388,15 @@
     "short": "n/a",
     "title": "After a sweep he rolls as he lands: no setup is ready",
     "why": [
-     "Ryu can roll after a sweep: ← ↙ ↓ + a button during the knockdown, and he rolls forward (42 frames) as he lands, with no lying state (the sweep's reaction sets ukemi_flag, as a throw does; measured after Ken's and Magneto's sweeps on Ryu). The attacker is still recovering from his sweep then, so no setup here can be ready for it.",
-     "These cells assume the all-pairs knockdown, the attacker's sweep (the launcher, held down, for Hulk, Spiral and Blackheart). The explorer's Magneto vs Ryu knocks down with the air-combo slam instead, which gives no roll."
+     "Ryu can roll after a sweep: ← ↙ ↓ + a button during the knockdown rolls him forward (42 frames) as he lands, with no lying state (the sweep's reaction sets ukemi_flag, as a throw does; measured after Ken's and Magneto's sweeps on Ryu). The attacker is still recovering from his sweep, so no setup is ready for it.",
+     "These cells follow the all-pairs knockdown: the attacker's sweep (for Hulk, Spiral and Blackheart, the launcher, held down). The explorer's Magneto vs Ryu knocks down with the air-combo slam, which gives no roll."
     ],
     "ev": {
      "k": "none"
     },
     "basis": "data",
     "uses": [
-     "he rolls as he lands from the sweep, before the attacker has recovered from it"
+     "he rolls as he lands from the sweep, before the attacker recovers"
     ]
    },
    {
@@ -2660,15 +2407,15 @@
     "short": "n/a",
     "title": "After a sweep he rolls as he lands: no setup is ready",
     "why": [
-     "Ryu can roll after a sweep: ← ↙ ↓ + a button during the knockdown, and he rolls forward (42 frames) as he lands, with no lying state (the sweep's reaction sets ukemi_flag, as a throw does; measured after Ken's and Magneto's sweeps on Ryu). The attacker is still recovering from his sweep then, so no setup here can be ready for it.",
-     "These cells assume the all-pairs knockdown, the attacker's sweep (the launcher, held down, for Hulk, Spiral and Blackheart). The explorer's Magneto vs Ryu knocks down with the air-combo slam instead, which gives no roll."
+     "Ryu can roll after a sweep: ← ↙ ↓ + a button during the knockdown rolls him forward (42 frames) as he lands, with no lying state (the sweep's reaction sets ukemi_flag, as a throw does; measured after Ken's and Magneto's sweeps on Ryu). The attacker is still recovering from his sweep, so no setup is ready for it.",
+     "These cells follow the all-pairs knockdown: the attacker's sweep (for Hulk, Spiral and Blackheart, the launcher, held down). The explorer's Magneto vs Ryu knocks down with the air-combo slam, which gives no roll."
     ],
     "ev": {
      "k": "none"
     },
     "basis": "data",
     "uses": [
-     "he rolls as he lands from the sweep, before the attacker has recovered from it"
+     "he rolls as he lands from the sweep, before the attacker recovers"
     ]
    },
    {
@@ -2772,7 +2519,7 @@
     "title": "Shoryuken (L) can't be thrown",
     "why": [
      "True Reversals keeps the press from the get-up's last 10 frames and starts the special on frame 1.",
-     "Ryu can't be thrown during the get-up nor before nml_catch_ng_timer is 0. It reaches 0 on frame 4 in Ryu's own move, and which side moves first swaps every frame (pl_list_set, game_timer0 & 1): a throw on frame 4 grabs only when Ryu's side moved first, and the setup makes it so (measured)."
+     "Ryu can't be thrown during the get-up or before nml_catch_ng_timer reaches 0, on frame 4 of his own move. Which side moves first swaps every frame (pl_list_set, game_timer0 & 1): a throw on frame 4 grabs only when Ryu's side moves first, and the setup arranges that (measured)."
     ],
     "ev": {
      "k": "hitM",
@@ -2804,35 +2551,10 @@
     "basis": "inferred",
     "uses": [
      "Shoryuken (L): starts on frame 1, active on 4, no hurt or throw box on 1–13, 40 frames",
-     "Shoryuken (L) reaches 101 dots; the baiting Doom is about 77 dots away on frame 4",
+     "Shoryuken (L) reaches 101 dots; the shimmying Doom is about 77 dots away on frame 4",
      "Shoryuken (L) blocked: -18 (18 frames of guard stun assumed)",
      "Doom's fastest normal: s.LP, 5 frames, against a lead of 18",
      "the s.LP reaches Ryu after the pushback"
-    ]
-   },
-   {
-    "a": "psy",
-    "d": "srk",
-    "tr": true,
-    "side": "R",
-    "short": "trade",
-    "title": "Hits Psylocke; Doom answers from afar",
-    "why": [
-     "True Reversals keeps the press from the get-up's last 10 frames and starts the special on frame 1.",
-     "The point is free while Psylocke attacks, but far away.",
-     "Measured with Magneto against Ryu: Psylocke takes 23; Magneto's s.LP blast hits Ryu on frame 42 (4 damage). A trade the defender wins."
-    ],
-    "ev": {
-     "k": "hitPsy",
-     "at": 4,
-     "then": 36,
-     "why": "A trade in Ryu's favour: Psylocke loses far more than Ryu (measured with Magneto against Ryu: 23 against 4)."
-    },
-    "basis": "inferred",
-    "uses": [
-     "Shoryuken (L): starts on frame 1, active on 4, no hurt or throw box on 1–13, 40 frames",
-     "Shoryuken (L) reaches Psylocke",
-     "Doom answers from afar with something that reaches (Magneto's s.LP blast, measured against Ryu), and Shoryuken (L) on Psylocke outdamages it"
     ]
    },
    {
@@ -2883,9 +2605,9 @@
    }
   ],
   "basis": {
-   "data": 76,
-   "inferred": 18,
-   "rule": 14
+   "data": 69,
+   "inferred": 15,
+   "rule": 12
   }
  },
  "asDefender": {
@@ -2977,14 +2699,8 @@
    },
    {
     "id": "bait",
-    "name": "Wait and block",
-    "short": "Bait"
-   },
-   {
-    "id": "psy",
-    "name": "Psylocke α assist alone",
-    "short": "Assist",
-    "kd": "slam"
+    "name": "Shimmy (back off and block)",
+    "short": "Shimmy"
    },
    {
     "id": "dashpsy",
@@ -3019,12 +2735,12 @@
    {
     "id": "tjx",
     "name": "Tri-jump j.HK, cross-up",
-    "why": "n/a after a sweep: Magneto is free on frame -21 after his cr.HK against Doom (measured), and this setup's first input is on frame -24; after the air-combo slam he lands on frame -23 (measured), still too late"
+    "why": "n/a after a sweep: Magneto is free on frame -21 after his cr.HK against Doom (measured); this setup starts on frame -24; after the air-combo slam he lands on frame -23 (measured), still too late"
    },
    {
     "id": "tje",
     "name": "Empty tri-jump, cr.LK on landing",
-    "why": "Magneto's air dash comes out 10 frames into the super jump at the earliest and lasts 23 frames, skimming 16 dots up, then he falls for 10 more: the earliest empty tri-jump after a knockdown lands on frame 19 (measured)"
+    "why": "Magneto's air dash comes out 10 frames into the super jump at the earliest and lasts 23 frames, 16 dots up; he falls for 10 more: the earliest empty tri-jump after a knockdown lands on frame 19 (measured)"
    }
   ],
   "defences": [
@@ -3060,8 +2776,8 @@
    },
    {
     "id": "tech",
-    "name": "Hold →, mash HP (tech; else s.HP)",
-    "short": "→+HP"
+    "name": "Throw attempt (→+HP mashed; out of reach, s.HP)",
+    "short": "Throw"
    },
    {
     "id": "pb",
@@ -3193,7 +2909,7 @@
     "short": "thrown",
     "title": "Thrown on frame 4",
     "why": [
-     "Doom can't be thrown during the get-up nor before nml_catch_ng_timer is 0. It reaches 0 on frame 4 in Doom's own move, and which side moves first swaps every frame (pl_list_set, game_timer0 & 1): a throw on frame 4 grabs only when Doom's side moved first, and the setup makes it so (measured).",
+     "Doom can't be thrown during the get-up or before nml_catch_ng_timer reaches 0, on frame 4 of his own move. Which side moves first swaps every frame (pl_list_set, game_timer0 & 1): a throw on frame 4 grabs only when Doom's side moves first, and the setup arranges that (measured).",
      "With nothing out Doom isn't guarding, and can be thrown (catch_ck refuses only N_GUARD)."
     ],
     "ev": {
@@ -3218,33 +2934,6 @@
     },
     "basis": "rule",
     "uses": []
-   },
-   {
-    "a": "psy",
-    "d": "sg",
-    "tr": false,
-    "side": "M",
-    "short": "blocked, then low",
-    "title": "Blocks the assist; Magneto dashes in low",
-    "why": [
-     "An assist's attack counts for proximity guard like the point's own.",
-     "A mid is blocked standing or crouching.",
-     "Magneto is free while Doom still guards standing: his cr.LK, a low, hits on frame 28."
-    ],
-    "ev": {
-     "k": "blk",
-     "at": 4,
-     "from": 4,
-     "crouch": false,
-     "by": "psy",
-     "then": 28
-    },
-    "basis": "inferred",
-    "uses": [
-     "cr.LK (low, start-up 2) reaches Doom's standing guard: true",
-     "Magneto is free first by Magneto's margin (a forward dash under the Psy-Blade), measured only with Magneto against Ryu"
-    ],
-    "kd": "slam"
    },
    {
     "a": "dashpsy",
@@ -3297,7 +2986,7 @@
     "short": "block",
     "title": "No throw yet: s.HP is blocked",
     "why": [
-     "Doom can't be thrown during the get-up nor before nml_catch_ng_timer is 0. It reaches 0 on frame 4 in Doom's own move, and which side moves first swaps every frame (pl_list_set, game_timer0 & 1): a throw on frame 4 grabs only when Doom's side moved first, and the setup makes it so (measured).",
+     "Doom can't be thrown during the get-up or before nml_catch_ng_timer reaches 0, on frame 4 of his own move. Which side moves first swaps every frame (pl_list_set, game_timer0 & 1): a throw on frame 4 grabs only when Doom's side moves first, and the setup arranges that (measured).",
      "No throw comes out before frame 4 (nor on frame 4 when Magneto's side moves first): the →+HP is Magneto's s.HP (pl_nml_atck_ck)."
     ],
     "ev": {
@@ -3409,7 +3098,7 @@
     "short": "thrown",
     "title": "Thrown on frame 4",
     "why": [
-     "Doom can't be thrown during the get-up nor before nml_catch_ng_timer is 0. It reaches 0 on frame 4 in Doom's own move, and which side moves first swaps every frame (pl_list_set, game_timer0 & 1): a throw on frame 4 grabs only when Doom's side moved first, and the setup makes it so (measured).",
+     "Doom can't be thrown during the get-up or before nml_catch_ng_timer reaches 0, on frame 4 of his own move. Which side moves first swaps every frame (pl_list_set, game_timer0 & 1): a throw on frame 4 grabs only when Doom's side moves first, and the setup arranges that (measured).",
      "With nothing out Doom isn't guarding, and can be thrown (catch_ck refuses only N_GUARD)."
     ],
     "ev": {
@@ -3436,31 +3125,6 @@
     },
     "basis": "rule",
     "uses": []
-   },
-   {
-    "a": "psy",
-    "d": "cg",
-    "tr": false,
-    "side": "N",
-    "short": "block",
-    "title": "Blocks the assist",
-    "why": [
-     "An assist's attack counts for proximity guard like the point's own.",
-     "A mid is blocked standing or crouching."
-    ],
-    "ev": {
-     "k": "blk",
-     "at": 4,
-     "from": 4,
-     "crouch": true,
-     "by": "psy",
-     "why": "Magneto is ahead, but Doom is crouch-guarding: his lows are blocked and no overhead of his is fast enough (measured with Magneto against Ryu)."
-    },
-    "basis": "data",
-    "uses": [
-     "the Psy-Blade reaches the height of Doom's crouching guard: true"
-    ],
-    "kd": "slam"
    },
    {
     "a": "dashpsy",
@@ -3515,7 +3179,7 @@
     "short": "block",
     "title": "No throw yet: s.HP is blocked",
     "why": [
-     "Doom can't be thrown during the get-up nor before nml_catch_ng_timer is 0. It reaches 0 on frame 4 in Doom's own move, and which side moves first swaps every frame (pl_list_set, game_timer0 & 1): a throw on frame 4 grabs only when Doom's side moved first, and the setup makes it so (measured).",
+     "Doom can't be thrown during the get-up or before nml_catch_ng_timer reaches 0, on frame 4 of his own move. Which side moves first swaps every frame (pl_list_set, game_timer0 & 1): a throw on frame 4 grabs only when Doom's side moves first, and the setup arranges that (measured).",
      "No throw comes out before frame 4 (nor on frame 4 when Magneto's side moves first): the →+HP is Magneto's s.HP (pl_nml_atck_ck)."
     ],
     "ev": {
@@ -3623,7 +3287,7 @@
     "short": "thrown",
     "title": "Thrown on frame 4",
     "why": [
-     "Doom can't be thrown during the get-up nor before nml_catch_ng_timer is 0. It reaches 0 on frame 4 in Doom's own move, and which side moves first swaps every frame (pl_list_set, game_timer0 & 1): a throw on frame 4 grabs only when Doom's side moved first, and the setup makes it so (measured).",
+     "Doom can't be thrown during the get-up or before nml_catch_ng_timer reaches 0, on frame 4 of his own move. Which side moves first swaps every frame (pl_list_set, game_timer0 & 1): a throw on frame 4 grabs only when Doom's side moves first, and the setup arranges that (measured).",
      "With nothing out Doom isn't guarding, and can be thrown (catch_ck refuses only N_GUARD)."
     ],
     "ev": {
@@ -3648,26 +3312,6 @@
     },
     "basis": "rule",
     "uses": []
-   },
-   {
-    "a": "psy",
-    "d": "xg",
-    "tr": false,
-    "side": "M",
-    "short": "hit",
-    "title": "Holding toward the assist is no guard",
-    "why": [
-     "An assist's attack counts for proximity guard like the point's own."
-    ],
-    "ev": {
-     "k": "hitR",
-     "at": 4,
-     "how": "hi",
-     "by": "psy"
-    },
-    "basis": "rule",
-    "uses": [],
-    "kd": "slam"
    },
    {
     "a": "dashpsy",
@@ -3723,7 +3367,7 @@
     "short": "hit",
     "title": "No throw yet: s.HP hits",
     "why": [
-     "Doom can't be thrown during the get-up nor before nml_catch_ng_timer is 0. It reaches 0 on frame 4 in Doom's own move, and which side moves first swaps every frame (pl_list_set, game_timer0 & 1): a throw on frame 4 grabs only when Doom's side moved first, and the setup makes it so (measured).",
+     "Doom can't be thrown during the get-up or before nml_catch_ng_timer reaches 0, on frame 4 of his own move. Which side moves first swaps every frame (pl_list_set, game_timer0 & 1): a throw on frame 4 grabs only when Doom's side moves first, and the setup arranges that (measured).",
      "No throw comes out before frame 4 (nor on frame 4 when Magneto's side moves first): the →+HP is Magneto's s.HP (pl_nml_atck_ck).",
      "Doom only guards once an attack of Magneto's side is out (proximity guard, pl_guard_req_ck): holding back with nothing out is a walk."
     ],
@@ -3847,7 +3491,7 @@
     "short": "block",
     "title": "Jumps clear of the throw; air-guards the normal",
     "why": [
-     "Doom can't be thrown during the get-up nor before nml_catch_ng_timer is 0. It reaches 0 on frame 4 in Doom's own move, and which side moves first swaps every frame (pl_list_set, game_timer0 & 1): a throw on frame 4 grabs only when Doom's side moved first, and the setup makes it so (measured).",
+     "Doom can't be thrown during the get-up or before nml_catch_ng_timer reaches 0, on frame 4 of his own move. Which side moves first swaps every frame (pl_list_set, game_timer0 & 1): a throw on frame 4 grabs only when Doom's side moves first, and the setup arranges that (measured).",
      "Doom leaves the ground on frame 5: a ground throw can't take an airborne fighter (catch_stance_ck), so →+HP comes out as Magneto's s.HP (pl_nml_atck_ck).",
      "Holding up-back, Doom guards it in the air (measured with Ryu)."
     ],
@@ -3885,42 +3529,14 @@
     ]
    },
    {
-    "a": "psy",
-    "d": "ub",
-    "tr": false,
-    "side": "M",
-    "short": "blocked, then low",
-    "title": "Blocks the assist; Magneto dashes in low",
-    "why": [
-     "An assist's attack counts for proximity guard like the point's own.",
-     "pl_stand_ret checks guard before jump: with an attack out, ↖ is a standing guard.",
-     "Magneto is free while Doom still guards standing: his cr.LK, a low, hits on frame 28."
-    ],
-    "ev": {
-     "k": "blk",
-     "at": 4,
-     "from": 4,
-     "crouch": false,
-     "by": "psy",
-     "then": 28
-    },
-    "basis": "inferred",
-    "uses": [
-     "Doom's pre-jump: 4 frames",
-     "cr.LK (low, start-up 2) reaches Doom's standing guard: true",
-     "Magneto is free first by Magneto's margin (a forward dash under the Psy-Blade), measured only with Magneto against Ryu"
-    ],
-    "kd": "slam"
-   },
-   {
     "a": "dashpsy",
     "d": "ub",
     "tr": false,
     "side": "M",
     "short": "hit",
-    "title": "↖ points at the attacker now: the blade hits the jump",
+    "title": "↖ points at the attacker: the blade hits the jump",
     "why": [
-     "Doom turns to face Magneto as the get-up ends, and the stick is read from the new facing (pl_guard_req_ck takes back from the opposing point, wherever it is): a held ↗ is now up-back and a held ↘ is now ↙ (measured with Ryu).",
+     "Doom turns to face Magneto as the get-up ends, and the stick is read from the new facing (pl_guard_req_ck takes back from the opposing point): a held ↗ becomes up-back and a held ↘ becomes ↙ (measured with Ryu).",
      "Up held as the get-up ends starts the jump on frame 1; its 4 pre-jump frames are on the ground but have the jump's hurt boxes.",
      "An assist's attack counts for proximity guard like the point's own."
     ],
@@ -3947,7 +3563,7 @@
     "why": [
      "Up held as the get-up ends starts the jump on frame 1; its 4 pre-jump frames are on the ground but have the jump's hurt boxes.",
      "By frame 6 the jump has risen 18 dots, clear of the cr.LK's hit box.",
-     "Magneto has recovered by frame 19 and Doom only lands on about 45: escaping gains nothing."
+     "Magneto is free on 19 and Doom lands only on about 45: escaping gains nothing."
     ],
     "ev": {
      "k": "esc"
@@ -3995,7 +3611,7 @@
     "why": [
      "Up held as the get-up ends starts the jump on frame 1; its 4 pre-jump frames are on the ground but have the jump's hurt boxes.",
      "The jump's hurt box doesn't come down to the cr.LK's hit box.",
-     "Magneto has recovered by frame 14 and Doom only lands on about 45: escaping gains nothing."
+     "Magneto is free on 14 and Doom lands only on about 45: escaping gains nothing."
     ],
     "ev": {
      "k": "esc"
@@ -4083,7 +3699,7 @@
     "short": "hit",
     "title": "Jumps clear of the throw; the s.HP catches the jump",
     "why": [
-     "Doom can't be thrown during the get-up nor before nml_catch_ng_timer is 0. It reaches 0 on frame 4 in Doom's own move, and which side moves first swaps every frame (pl_list_set, game_timer0 & 1): a throw on frame 4 grabs only when Doom's side moved first, and the setup makes it so (measured).",
+     "Doom can't be thrown during the get-up or before nml_catch_ng_timer reaches 0, on frame 4 of his own move. Which side moves first swaps every frame (pl_list_set, game_timer0 & 1): a throw on frame 4 grabs only when Doom's side moves first, and the setup arranges that (measured).",
      "Doom leaves the ground on frame 5: a ground throw can't take an airborne fighter (catch_stance_ck), so →+HP comes out as Magneto's s.HP (pl_nml_atck_ck)."
     ],
     "ev": {
@@ -4118,30 +3734,6 @@
     ]
    },
    {
-    "a": "psy",
-    "d": "nj",
-    "tr": false,
-    "side": "M",
-    "short": "hit",
-    "title": "The blade hits the jump start",
-    "why": [
-     "Up held as the get-up ends starts the jump on frame 1; its 4 pre-jump frames are on the ground but have the jump's hurt boxes.",
-     "An assist's attack counts for proximity guard like the point's own."
-    ],
-    "ev": {
-     "k": "hitR",
-     "at": 4,
-     "how": "hi",
-     "by": "psy"
-    },
-    "basis": "data",
-    "uses": [
-     "Doom's pre-jump: 4 frames",
-     "the Psy-Blade reaches the height of the jump's box: true"
-    ],
-    "kd": "slam"
-   },
-   {
     "a": "dashpsy",
     "d": "nj",
     "tr": false,
@@ -4175,7 +3767,7 @@
     "why": [
      "Up held as the get-up ends starts the jump on frame 1; its 4 pre-jump frames are on the ground but have the jump's hurt boxes.",
      "By frame 6 the jump has risen 18 dots, clear of the cr.LK's hit box.",
-     "Magneto has recovered by frame 19 and Doom only lands on about 45: escaping gains nothing."
+     "Magneto is free on 19 and Doom lands only on about 45: escaping gains nothing."
     ],
     "ev": {
      "k": "esc"
@@ -4195,7 +3787,7 @@
     "short": "hit",
     "title": "s.HP catches the jump",
     "why": [
-     "Doom can't be thrown during the get-up nor before nml_catch_ng_timer is 0. It reaches 0 on frame 4 in Doom's own move, and which side moves first swaps every frame (pl_list_set, game_timer0 & 1): a throw on frame 4 grabs only when Doom's side moved first, and the setup makes it so (measured).",
+     "Doom can't be thrown during the get-up or before nml_catch_ng_timer reaches 0, on frame 4 of his own move. Which side moves first swaps every frame (pl_list_set, game_timer0 & 1): a throw on frame 4 grabs only when Doom's side moves first, and the setup arranges that (measured).",
      "No throw comes out before frame 4 (nor on frame 4 when Magneto's side moves first): the →+HP is Magneto's s.HP (pl_nml_atck_ck)."
     ],
     "ev": {
@@ -4220,7 +3812,7 @@
     "why": [
      "Up held as the get-up ends starts the jump on frame 1; its 4 pre-jump frames are on the ground but have the jump's hurt boxes.",
      "The jump's hurt box doesn't come down to the cr.LK's hit box.",
-     "Magneto has recovered by frame 14 and Doom only lands on about 45: escaping gains nothing."
+     "Magneto is free on 14 and Doom lands only on about 45: escaping gains nothing."
     ],
     "ev": {
      "k": "esc"
@@ -4308,7 +3900,7 @@
     "short": "hit",
     "title": "Jumps clear of the throw; the s.HP catches the jump",
     "why": [
-     "Doom can't be thrown during the get-up nor before nml_catch_ng_timer is 0. It reaches 0 on frame 4 in Doom's own move, and which side moves first swaps every frame (pl_list_set, game_timer0 & 1): a throw on frame 4 grabs only when Doom's side moved first, and the setup makes it so (measured).",
+     "Doom can't be thrown during the get-up or before nml_catch_ng_timer reaches 0, on frame 4 of his own move. Which side moves first swaps every frame (pl_list_set, game_timer0 & 1): a throw on frame 4 grabs only when Doom's side moves first, and the setup arranges that (measured).",
      "Doom leaves the ground on frame 5: a ground throw can't take an airborne fighter (catch_stance_ck), so →+HP comes out as Magneto's s.HP (pl_nml_atck_ck)."
     ],
     "ev": {
@@ -4343,38 +3935,14 @@
     ]
    },
    {
-    "a": "psy",
-    "d": "fj",
-    "tr": false,
-    "side": "M",
-    "short": "hit",
-    "title": "The blade hits the jump start",
-    "why": [
-     "Up held as the get-up ends starts the jump on frame 1; its 4 pre-jump frames are on the ground but have the jump's hurt boxes.",
-     "An assist's attack counts for proximity guard like the point's own."
-    ],
-    "ev": {
-     "k": "hitR",
-     "at": 4,
-     "how": "hi",
-     "by": "psy"
-    },
-    "basis": "data",
-    "uses": [
-     "Doom's pre-jump: 4 frames",
-     "the Psy-Blade reaches the height of the jump's box: true"
-    ],
-    "kd": "slam"
-   },
-   {
     "a": "dashpsy",
     "d": "fj",
     "tr": false,
     "side": "N",
     "short": "block",
-    "title": "↗ is up-back now: guards the blade standing",
+    "title": "↗ reads as up-back: guards the blade standing",
     "why": [
-     "Doom turns to face Magneto as the get-up ends, and the stick is read from the new facing (pl_guard_req_ck takes back from the opposing point, wherever it is): a held ↗ is now up-back and a held ↘ is now ↙ (measured with Ryu).",
+     "Doom turns to face Magneto as the get-up ends, and the stick is read from the new facing (pl_guard_req_ck takes back from the opposing point): a held ↗ becomes up-back and a held ↘ becomes ↙ (measured with Ryu).",
      "pl_stand_ret checks guard before jump: with an attack out, ↖ is a standing guard.",
      "An assist's attack counts for proximity guard like the point's own."
     ],
@@ -4403,7 +3971,7 @@
     "why": [
      "Up held as the get-up ends starts the jump on frame 1; its 4 pre-jump frames are on the ground but have the jump's hurt boxes.",
      "By frame 6 the jump has risen 18 dots, clear of the cr.LK's hit box.",
-     "Magneto has recovered by frame 19 and Doom only lands on about 45: escaping gains nothing."
+     "Magneto is free on 19 and Doom lands only on about 45: escaping gains nothing."
     ],
     "ev": {
      "k": "esc"
@@ -4423,7 +3991,7 @@
     "short": "hit",
     "title": "s.HP catches the jump",
     "why": [
-     "Doom can't be thrown during the get-up nor before nml_catch_ng_timer is 0. It reaches 0 on frame 4 in Doom's own move, and which side moves first swaps every frame (pl_list_set, game_timer0 & 1): a throw on frame 4 grabs only when Doom's side moved first, and the setup makes it so (measured).",
+     "Doom can't be thrown during the get-up or before nml_catch_ng_timer reaches 0, on frame 4 of his own move. Which side moves first swaps every frame (pl_list_set, game_timer0 & 1): a throw on frame 4 grabs only when Doom's side moves first, and the setup arranges that (measured).",
      "No throw comes out before frame 4 (nor on frame 4 when Magneto's side moves first): the →+HP is Magneto's s.HP (pl_nml_atck_ck)."
     ],
     "ev": {
@@ -4522,7 +4090,7 @@
     "short": "tech",
     "title": "Throw broken: both knocked apart",
     "why": [
-     "Doom can't be thrown during the get-up nor before nml_catch_ng_timer is 0. It reaches 0 on frame 4 in Doom's own move, and which side moves first swaps every frame (pl_list_set, game_timer0 & 1): a throw on frame 4 grabs only when Doom's side moved first, and the setup makes it so (measured).",
+     "Doom can't be thrown during the get-up or before nml_catch_ng_timer reaches 0, on frame 4 of his own move. Which side moves first swaps every frame (pl_list_set, game_timer0 & 1): a throw on frame 4 grabs only when Doom's side moves first, and the setup arranges that (measured).",
      "After the 10-frame freeze, ← or → with HP or HK breaks the throw for 4 frames (pl_catch_escape).",
      "Grabbed on frame 4, knocked apart on 27 (measured with Ryu)."
     ],
@@ -4542,7 +4110,7 @@
     "short": "punished",
     "title": "s.HP blocked: Doom -9; the s.LP reaches his recovery",
     "why": [
-     "Measured with Magneto against Ryu: the attacker blocks twice (27 and about 40) and ends about 255 units (153 dots) away, free 6 frames before Doom; the punish has to reach Doom's recovery from there. Magneto's s.LP does: it hits Ryu on 74 from 264 units.",
+     "Measured with Magneto against Ryu: the attacker blocks twice (27 and about 40) and ends about 255 units (153 dots) away, free 6 frames before Doom; the punish must reach Doom's recovery from there. Magneto's s.LP does: it hits Ryu on 74 from 264 units.",
      "Magneto's s.LP reaches 198."
     ],
     "ev": {
@@ -4552,31 +4120,11 @@
     },
     "basis": "inferred",
     "uses": [
-     "Doom's throw reaches 78 dots; the baiting Magneto is about 88.5 dots away on frame 5 (walk_spd_tbl, from the Magneto vs Ryu measurement)",
+     "Doom's throw reaches 78 dots; the shimmying Magneto is about 88.5 dots away on frame 5 (walk_spd_tbl, from the Magneto vs Ryu measurement)",
      "s.HP on block: -9",
      "Magneto's s.LP reaches 198 dots into Doom's stepping punch recovery; about 153 apart once both are free",
      "the two blocks push Magneto about as far as Magneto from Ryu, and Doom's recovery reaches as far as his s.HP's first active frame"
     ]
-   },
-   {
-    "a": "psy",
-    "d": "tech",
-    "tr": false,
-    "side": "M",
-    "short": "hit",
-    "title": "Holding → is no guard",
-    "why": [
-     "An assist's attack counts for proximity guard like the point's own."
-    ],
-    "ev": {
-     "k": "hitR",
-     "at": 4,
-     "how": "hi",
-     "by": "psy"
-    },
-    "basis": "rule",
-    "uses": [],
-    "kd": "slam"
    },
    {
     "a": "dashpsy",
@@ -4701,7 +4249,7 @@
     "short": "block",
     "title": "The s.LP passes over; Magneto is free on 13 and blocks the cr.HP",
     "why": [
-     "Nothing was blocked, so LP+HP isn't a push block: in a crouch the game checks normals before the dash (act_crouching), so it is Doom's cr.HP, pressed on frame 3 (frame 1's press is lost in the get-up; measured with Ryu) and active on 16."
+     "Nothing was blocked, so LP+HP isn't a push block: in a crouch normals are checked before the dash (act_crouching), so it is Doom's cr.HP, pressed on frame 3 (frame 1's press is lost in the get-up; measured with Ryu) and active on 16."
     ],
     "ev": {
      "k": "none"
@@ -4745,8 +4293,8 @@
     "short": "tech",
     "title": "Thrown, but the mash breaks it",
     "why": [
-     "Nothing was blocked, so LP+HP isn't a push block: in a crouch the game checks normals before the dash (act_crouching), so it is Doom's cr.HP, pressed on frame 3 (frame 1's press is lost in the get-up; measured with Ryu) and active on 16.",
-     "Doom can't be thrown during the get-up nor before nml_catch_ng_timer is 0. It reaches 0 on frame 4 in Doom's own move, and which side moves first swaps every frame (pl_list_set, game_timer0 & 1): a throw on frame 4 grabs only when Doom's side moved first, and the setup makes it so (measured).",
+     "Nothing was blocked, so LP+HP isn't a push block: in a crouch normals are checked before the dash (act_crouching), so it is Doom's cr.HP, pressed on frame 3 (frame 1's press is lost in the get-up; measured with Ryu) and active on 16.",
+     "Doom can't be thrown during the get-up or before nml_catch_ng_timer reaches 0, on frame 4 of his own move. Which side moves first swaps every frame (pl_list_set, game_timer0 & 1): a throw on frame 4 grabs only when Doom's side moves first, and the setup arranges that (measured).",
      "A fighter starting an attack can be thrown, but ↙ holds back, so an HP pressed in the 4 frames after the throw's freeze breaks it (pl_catch_escape: ← or → with HP or HK). Grabbed on 4, apart on 27 (measured with Ryu)."
     ],
     "ev": {
@@ -4768,8 +4316,8 @@
     "short": "block",
     "title": "Magneto blocks the cr.HP, pushed out of reach",
     "why": [
-     "Nothing was blocked, so LP+HP isn't a push block: in a crouch the game checks normals before the dash (act_crouching), so it is Doom's cr.HP, pressed on frame 3 (frame 1's press is lost in the get-up; measured with Ryu) and active on 16.",
-     "Blocked it leaves Doom -17, but the block pushes Magneto away and nothing of his reaches before Doom recovers."
+     "Nothing was blocked, so LP+HP isn't a push block: in a crouch normals are checked before the dash (act_crouching), so it is Doom's cr.HP, pressed on frame 3 (frame 1's press is lost in the get-up; measured with Ryu) and active on 16.",
+     "Blocked, it leaves Doom -17, but the block pushes Magneto away: nothing of his reaches before Doom recovers."
     ],
     "ev": {
      "k": "none",
@@ -4782,30 +4330,6 @@
     ]
    },
    {
-    "a": "psy",
-    "d": "pb",
-    "tr": false,
-    "side": "M",
-    "short": "hit",
-    "title": "The blade comes after the press: it hits the cr.HP's start-up",
-    "why": [
-     "An assist's attack counts for proximity guard like the point's own.",
-     "Nothing is blocked by frame 3, so LP+HP is Doom's cr.HP (an attack's start-up is no guard), and the blade is active on 4 after Magneto's slam (measured)."
-    ],
-    "ev": {
-     "k": "hitR",
-     "at": 4,
-     "how": "cr",
-     "by": "psy"
-    },
-    "basis": "data",
-    "uses": [
-     "the Psy-Blade reaches the crouching guard's height: true",
-     "the blade is active on 4, the press on 3"
-    ],
-    "kd": "slam"
-   },
-   {
     "a": "dashpsy",
     "d": "pb",
     "tr": false,
@@ -4813,7 +4337,7 @@
     "short": "hit",
     "title": "The cross-up: ↙ points at the attacker",
     "why": [
-     "Doom turns to face Magneto as the get-up ends, and the stick is read from the new facing (pl_guard_req_ck takes back from the opposing point, wherever it is): a held ↗ is now up-back and a held ↘ is now ↙ (measured with Ryu).",
+     "Doom turns to face Magneto as the get-up ends, and the stick is read from the new facing (pl_guard_req_ck takes back from the opposing point): a held ↗ becomes up-back and a held ↘ becomes ↙ (measured with Ryu).",
      "An assist's attack counts for proximity guard like the point's own."
     ],
     "ev": {
@@ -4836,7 +4360,7 @@
     "short": "hit",
     "title": "The cr.LK hits the cr.HP's start-up",
     "why": [
-     "Nothing was blocked, so LP+HP isn't a push block: in a crouch the game checks normals before the dash (act_crouching), so it is Doom's cr.HP, pressed on frame 3 (frame 1's press is lost in the get-up; measured with Ryu) and active on 16.",
+     "Nothing was blocked, so LP+HP isn't a push block: in a crouch normals are checked before the dash (act_crouching), so it is Doom's cr.HP, pressed on frame 3 (frame 1's press is lost in the get-up; measured with Ryu) and active on 16.",
      "An attack's start-up is no guard."
     ],
     "ev": {
@@ -4859,7 +4383,7 @@
     "short": "hit",
     "title": "The s.HP hits the cr.HP's start-up",
     "why": [
-     "Nothing was blocked, so LP+HP isn't a push block: in a crouch the game checks normals before the dash (act_crouching), so it is Doom's cr.HP, pressed on frame 3 (frame 1's press is lost in the get-up; measured with Ryu) and active on 16.",
+     "Nothing was blocked, so LP+HP isn't a push block: in a crouch normals are checked before the dash (act_crouching), so it is Doom's cr.HP, pressed on frame 3 (frame 1's press is lost in the get-up; measured with Ryu) and active on 16.",
      "An attack's start-up is no guard."
     ],
     "ev": {
@@ -4963,7 +4487,7 @@
     "title": "No reversal: thrown on frame 4",
     "why": [
      "In the original game a special pressed during the get-up is refused (sp_ok_ck, N_GET_UP) and the earliest one starts on frame 2: Doom stands up holding the motion's last direction, not guarding.",
-     "Doom can't be thrown during the get-up nor before nml_catch_ng_timer is 0. It reaches 0 on frame 4 in Doom's own move, and which side moves first swaps every frame (pl_list_set, game_timer0 & 1): a throw on frame 4 grabs only when Doom's side moved first, and the setup makes it so (measured)."
+     "Doom can't be thrown during the get-up or before nml_catch_ng_timer reaches 0, on frame 4 of his own move. Which side moves first swaps every frame (pl_list_set, game_timer0 & 1): a throw on frame 4 grabs only when Doom's side moves first, and the setup arranges that (measured)."
     ],
     "ev": {
      "k": "thrR",
@@ -4991,38 +4515,15 @@
     "uses": []
    },
    {
-    "a": "psy",
-    "d": "srk",
-    "tr": false,
-    "side": "M",
-    "short": "hit",
-    "title": "No reversal: the blade hits",
-    "why": [
-     "In the original game a special pressed during the get-up is refused (sp_ok_ck, N_GET_UP) and the earliest one starts on frame 2: Doom stands up holding the motion's last direction, not guarding.",
-     "An assist's attack counts for proximity guard like the point's own."
-    ],
-    "ev": {
-     "k": "hitR",
-     "at": 4,
-     "how": "cr",
-     "by": "psy"
-    },
-    "basis": "data",
-    "uses": [
-     "the blade reaches the crouch: true"
-    ],
-    "kd": "slam"
-   },
-   {
     "a": "dashpsy",
     "d": "srk",
     "tr": false,
     "side": "N",
     "short": "block",
-    "title": "No reversal; ↘ is now a crouching guard",
+    "title": "No reversal; ↘ reads as a crouching guard",
     "why": [
      "In the original game a special pressed during the get-up is refused (sp_ok_ck, N_GET_UP) and the earliest one starts on frame 2: Doom stands up holding the motion's last direction, not guarding.",
-     "Doom turns to face Magneto as the get-up ends, and the stick is read from the new facing (pl_guard_req_ck takes back from the opposing point, wherever it is): a held ↗ is now up-back and a held ↘ is now ↙ (measured with Ryu).",
+     "Doom turns to face Magneto as the get-up ends, and the stick is read from the new facing (pl_guard_req_ck takes back from the opposing point): a held ↗ becomes up-back and a held ↘ becomes ↙ (measured with Ryu).",
      "An assist's attack counts for proximity guard like the point's own.",
      "A mid is blocked standing or crouching."
     ],
@@ -5091,7 +4592,7 @@
     "short": "hit",
     "title": "The attack is active first",
     "why": [
-     "Normals are not held over from the get-up, so the jab has to be pressed on frame 1 itself; a mash does that.",
+     "Normals aren't held over from the get-up: the jab must be pressed on frame 1 itself, as a mash does.",
      "It is active on frame 6."
     ],
     "ev": {
@@ -5114,7 +4615,7 @@
     "short": "hit",
     "title": "The attack is active first",
     "why": [
-     "Normals are not held over from the get-up, so the jab has to be pressed on frame 1 itself; a mash does that.",
+     "Normals aren't held over from the get-up: the jab must be pressed on frame 1 itself, as a mash does.",
      "It is active on frame 6."
     ],
     "ev": {
@@ -5181,7 +4682,7 @@
     "short": "thrown",
     "title": "Thrown as the jab comes out",
     "why": [
-     "Doom can't be thrown during the get-up nor before nml_catch_ng_timer is 0. It reaches 0 on frame 4 in Doom's own move, and which side moves first swaps every frame (pl_list_set, game_timer0 & 1): a throw on frame 4 grabs only when Doom's side moved first, and the setup makes it so (measured).",
+     "Doom can't be thrown during the get-up or before nml_catch_ng_timer reaches 0, on frame 4 of his own move. Which side moves first swaps every frame (pl_list_set, game_timer0 & 1): a throw on frame 4 grabs only when Doom's side moves first, and the setup arranges that (measured).",
      "Throws are settled before the frame's hit check (play_move), so a throw beats an attack that becomes active that frame."
     ],
     "ev": {
@@ -5201,7 +4702,7 @@
     "short": "punished",
     "title": "The jabs are blocked; Magneto punishes the crouching jabber",
     "why": [
-     "Magneto blocks the jab and is free before Doom stops jabbing. Doom crouches as he jabs, so the follow-up is the quickest normal that reaches a crouch (Magneto against Ryu: free on 26, his cr.LP reaches the crouching Ryu from 222 units and hits on 30 with no dash; the s.LP blast passes over a crouch; measured by the runner's s.punish)."
+     "Magneto blocks the jab and is free before Doom stops jabbing. Doom crouches as he jabs, so the follow-up is the quickest normal that reaches a crouch (measured with Magneto against Ryu: free on 26, his cr.LP reaches the crouching Ryu from 222 units and hits on 30 with no dash; the s.LP blast passes over a crouch)."
     ],
     "ev": {
      "k": "punish",
@@ -5211,32 +4712,9 @@
     "basis": "inferred",
     "uses": [
      "cr.LP pressed on frame 2 (the mash presses on even frames), active on 6",
-     "cr.LP reaches the baiting Magneto (about 88.5 dots away on frame 5): true",
+     "cr.LP reaches the shimmying Magneto (about 88.5 dots away on frame 5): true",
      "Magneto is free while Doom still jabs, and something of his reaches the crouching jabber (measured with Magneto against Ryu)"
     ]
-   },
-   {
-    "a": "psy",
-    "d": "mash",
-    "tr": false,
-    "side": "M",
-    "short": "hit",
-    "title": "The blade is active first",
-    "why": [
-     "An assist's attack counts for proximity guard like the point's own."
-    ],
-    "ev": {
-     "k": "hitR",
-     "at": 4,
-     "how": "cr",
-     "by": "psy"
-    },
-    "basis": "data",
-    "uses": [
-     "cr.LP pressed on frame 2 (the mash presses on even frames), active on 6",
-     "the blade reaches the crouch: true"
-    ],
-    "kd": "slam"
    },
    {
     "a": "dashpsy",
@@ -5307,15 +4785,15 @@
     "short": "n/a",
     "title": "After a sweep he rolls as he lands: no setup is ready",
     "why": [
-     "Doom can roll after a sweep: ← ↙ ↓ + a button during the knockdown, and he rolls forward (42 frames) as he lands, with no lying state (the sweep's reaction sets ukemi_flag, as a throw does; measured after Ken's and Magneto's sweeps on Ryu). The attacker is still recovering from his sweep then, so no setup here can be ready for it.",
-     "These cells assume the all-pairs knockdown, the attacker's sweep (the launcher, held down, for Hulk, Spiral and Blackheart). The explorer's Magneto vs Ryu knocks down with the air-combo slam instead, which gives no roll."
+     "Doom can roll after a sweep: ← ↙ ↓ + a button during the knockdown rolls him forward (42 frames) as he lands, with no lying state (the sweep's reaction sets ukemi_flag, as a throw does; measured after Ken's and Magneto's sweeps on Ryu). The attacker is still recovering from his sweep, so no setup is ready for it.",
+     "These cells follow the all-pairs knockdown: the attacker's sweep (for Hulk, Spiral and Blackheart, the launcher, held down). The explorer's Magneto vs Ryu knocks down with the air-combo slam, which gives no roll."
     ],
     "ev": {
      "k": "none"
     },
     "basis": "data",
     "uses": [
-     "he rolls as he lands from the sweep, before the attacker has recovered from it"
+     "he rolls as he lands from the sweep, before the attacker recovers"
     ]
    },
    {
@@ -5326,15 +4804,15 @@
     "short": "n/a",
     "title": "After a sweep he rolls as he lands: no setup is ready",
     "why": [
-     "Doom can roll after a sweep: ← ↙ ↓ + a button during the knockdown, and he rolls forward (42 frames) as he lands, with no lying state (the sweep's reaction sets ukemi_flag, as a throw does; measured after Ken's and Magneto's sweeps on Ryu). The attacker is still recovering from his sweep then, so no setup here can be ready for it.",
-     "These cells assume the all-pairs knockdown, the attacker's sweep (the launcher, held down, for Hulk, Spiral and Blackheart). The explorer's Magneto vs Ryu knocks down with the air-combo slam instead, which gives no roll."
+     "Doom can roll after a sweep: ← ↙ ↓ + a button during the knockdown rolls him forward (42 frames) as he lands, with no lying state (the sweep's reaction sets ukemi_flag, as a throw does; measured after Ken's and Magneto's sweeps on Ryu). The attacker is still recovering from his sweep, so no setup is ready for it.",
+     "These cells follow the all-pairs knockdown: the attacker's sweep (for Hulk, Spiral and Blackheart, the launcher, held down). The explorer's Magneto vs Ryu knocks down with the air-combo slam, which gives no roll."
     ],
     "ev": {
      "k": "none"
     },
     "basis": "data",
     "uses": [
-     "he rolls as he lands from the sweep, before the attacker has recovered from it"
+     "he rolls as he lands from the sweep, before the attacker recovers"
     ]
    },
    {
@@ -5345,15 +4823,15 @@
     "short": "n/a",
     "title": "After a sweep he rolls as he lands: no setup is ready",
     "why": [
-     "Doom can roll after a sweep: ← ↙ ↓ + a button during the knockdown, and he rolls forward (42 frames) as he lands, with no lying state (the sweep's reaction sets ukemi_flag, as a throw does; measured after Ken's and Magneto's sweeps on Ryu). The attacker is still recovering from his sweep then, so no setup here can be ready for it.",
-     "These cells assume the all-pairs knockdown, the attacker's sweep (the launcher, held down, for Hulk, Spiral and Blackheart). The explorer's Magneto vs Ryu knocks down with the air-combo slam instead, which gives no roll."
+     "Doom can roll after a sweep: ← ↙ ↓ + a button during the knockdown rolls him forward (42 frames) as he lands, with no lying state (the sweep's reaction sets ukemi_flag, as a throw does; measured after Ken's and Magneto's sweeps on Ryu). The attacker is still recovering from his sweep, so no setup is ready for it.",
+     "These cells follow the all-pairs knockdown: the attacker's sweep (for Hulk, Spiral and Blackheart, the launcher, held down). The explorer's Magneto vs Ryu knocks down with the air-combo slam, which gives no roll."
     ],
     "ev": {
      "k": "none"
     },
     "basis": "data",
     "uses": [
-     "he rolls as he lands from the sweep, before the attacker has recovered from it"
+     "he rolls as he lands from the sweep, before the attacker recovers"
     ]
    },
    {
@@ -5364,15 +4842,15 @@
     "short": "n/a",
     "title": "After a sweep he rolls as he lands: no setup is ready",
     "why": [
-     "Doom can roll after a sweep: ← ↙ ↓ + a button during the knockdown, and he rolls forward (42 frames) as he lands, with no lying state (the sweep's reaction sets ukemi_flag, as a throw does; measured after Ken's and Magneto's sweeps on Ryu). The attacker is still recovering from his sweep then, so no setup here can be ready for it.",
-     "These cells assume the all-pairs knockdown, the attacker's sweep (the launcher, held down, for Hulk, Spiral and Blackheart). The explorer's Magneto vs Ryu knocks down with the air-combo slam instead, which gives no roll."
+     "Doom can roll after a sweep: ← ↙ ↓ + a button during the knockdown rolls him forward (42 frames) as he lands, with no lying state (the sweep's reaction sets ukemi_flag, as a throw does; measured after Ken's and Magneto's sweeps on Ryu). The attacker is still recovering from his sweep, so no setup is ready for it.",
+     "These cells follow the all-pairs knockdown: the attacker's sweep (for Hulk, Spiral and Blackheart, the launcher, held down). The explorer's Magneto vs Ryu knocks down with the air-combo slam, which gives no roll."
     ],
     "ev": {
      "k": "none"
     },
     "basis": "data",
     "uses": [
-     "he rolls as he lands from the sweep, before the attacker has recovered from it"
+     "he rolls as he lands from the sweep, before the attacker recovers"
     ]
    },
    {
@@ -5383,15 +4861,15 @@
     "short": "n/a",
     "title": "After a sweep he rolls as he lands: no setup is ready",
     "why": [
-     "Doom can roll after a sweep: ← ↙ ↓ + a button during the knockdown, and he rolls forward (42 frames) as he lands, with no lying state (the sweep's reaction sets ukemi_flag, as a throw does; measured after Ken's and Magneto's sweeps on Ryu). The attacker is still recovering from his sweep then, so no setup here can be ready for it.",
-     "These cells assume the all-pairs knockdown, the attacker's sweep (the launcher, held down, for Hulk, Spiral and Blackheart). The explorer's Magneto vs Ryu knocks down with the air-combo slam instead, which gives no roll."
+     "Doom can roll after a sweep: ← ↙ ↓ + a button during the knockdown rolls him forward (42 frames) as he lands, with no lying state (the sweep's reaction sets ukemi_flag, as a throw does; measured after Ken's and Magneto's sweeps on Ryu). The attacker is still recovering from his sweep, so no setup is ready for it.",
+     "These cells follow the all-pairs knockdown: the attacker's sweep (for Hulk, Spiral and Blackheart, the launcher, held down). The explorer's Magneto vs Ryu knocks down with the air-combo slam, which gives no roll."
     ],
     "ev": {
      "k": "none"
     },
     "basis": "data",
     "uses": [
-     "he rolls as he lands from the sweep, before the attacker has recovered from it"
+     "he rolls as he lands from the sweep, before the attacker recovers"
     ]
    },
    {
@@ -5402,36 +4880,16 @@
     "short": "n/a",
     "title": "After a sweep he rolls as he lands: no setup is ready",
     "why": [
-     "Doom can roll after a sweep: ← ↙ ↓ + a button during the knockdown, and he rolls forward (42 frames) as he lands, with no lying state (the sweep's reaction sets ukemi_flag, as a throw does; measured after Ken's and Magneto's sweeps on Ryu). The attacker is still recovering from his sweep then, so no setup here can be ready for it.",
-     "These cells assume the all-pairs knockdown, the attacker's sweep (the launcher, held down, for Hulk, Spiral and Blackheart). The explorer's Magneto vs Ryu knocks down with the air-combo slam instead, which gives no roll."
+     "Doom can roll after a sweep: ← ↙ ↓ + a button during the knockdown rolls him forward (42 frames) as he lands, with no lying state (the sweep's reaction sets ukemi_flag, as a throw does; measured after Ken's and Magneto's sweeps on Ryu). The attacker is still recovering from his sweep, so no setup is ready for it.",
+     "These cells follow the all-pairs knockdown: the attacker's sweep (for Hulk, Spiral and Blackheart, the launcher, held down). The explorer's Magneto vs Ryu knocks down with the air-combo slam, which gives no roll."
     ],
     "ev": {
      "k": "none"
     },
     "basis": "data",
     "uses": [
-     "he rolls as he lands from the sweep, before the attacker has recovered from it"
+     "he rolls as he lands from the sweep, before the attacker recovers"
     ]
-   },
-   {
-    "a": "psy",
-    "d": "roll",
-    "tr": false,
-    "side": "N",
-    "short": "n/a",
-    "title": "After a sweep he rolls as he lands: no setup is ready",
-    "why": [
-     "Doom can roll after a sweep: ← ↙ ↓ + a button during the knockdown, and he rolls forward (42 frames) as he lands, with no lying state (the sweep's reaction sets ukemi_flag, as a throw does; measured after Ken's and Magneto's sweeps on Ryu). The attacker is still recovering from his sweep then, so no setup here can be ready for it.",
-     "These cells assume the all-pairs knockdown, the attacker's sweep (the launcher, held down, for Hulk, Spiral and Blackheart). The explorer's Magneto vs Ryu knocks down with the air-combo slam instead, which gives no roll."
-    ],
-    "ev": {
-     "k": "none"
-    },
-    "basis": "data",
-    "uses": [
-     "he rolls as he lands from the sweep, before the attacker has recovered from it"
-    ],
-    "kd": "slam"
    },
    {
     "a": "dashpsy",
@@ -5441,15 +4899,15 @@
     "short": "n/a",
     "title": "After a sweep he rolls as he lands: no setup is ready",
     "why": [
-     "Doom can roll after a sweep: ← ↙ ↓ + a button during the knockdown, and he rolls forward (42 frames) as he lands, with no lying state (the sweep's reaction sets ukemi_flag, as a throw does; measured after Ken's and Magneto's sweeps on Ryu). The attacker is still recovering from his sweep then, so no setup here can be ready for it.",
-     "These cells assume the all-pairs knockdown, the attacker's sweep (the launcher, held down, for Hulk, Spiral and Blackheart). The explorer's Magneto vs Ryu knocks down with the air-combo slam instead, which gives no roll."
+     "Doom can roll after a sweep: ← ↙ ↓ + a button during the knockdown rolls him forward (42 frames) as he lands, with no lying state (the sweep's reaction sets ukemi_flag, as a throw does; measured after Ken's and Magneto's sweeps on Ryu). The attacker is still recovering from his sweep, so no setup is ready for it.",
+     "These cells follow the all-pairs knockdown: the attacker's sweep (for Hulk, Spiral and Blackheart, the launcher, held down). The explorer's Magneto vs Ryu knocks down with the air-combo slam, which gives no roll."
     ],
     "ev": {
      "k": "none"
     },
     "basis": "data",
     "uses": [
-     "he rolls as he lands from the sweep, before the attacker has recovered from it"
+     "he rolls as he lands from the sweep, before the attacker recovers"
     ],
     "kd": "slam"
    },
@@ -5461,15 +4919,15 @@
     "short": "n/a",
     "title": "After a sweep he rolls as he lands: no setup is ready",
     "why": [
-     "Doom can roll after a sweep: ← ↙ ↓ + a button during the knockdown, and he rolls forward (42 frames) as he lands, with no lying state (the sweep's reaction sets ukemi_flag, as a throw does; measured after Ken's and Magneto's sweeps on Ryu). The attacker is still recovering from his sweep then, so no setup here can be ready for it.",
-     "These cells assume the all-pairs knockdown, the attacker's sweep (the launcher, held down, for Hulk, Spiral and Blackheart). The explorer's Magneto vs Ryu knocks down with the air-combo slam instead, which gives no roll."
+     "Doom can roll after a sweep: ← ↙ ↓ + a button during the knockdown rolls him forward (42 frames) as he lands, with no lying state (the sweep's reaction sets ukemi_flag, as a throw does; measured after Ken's and Magneto's sweeps on Ryu). The attacker is still recovering from his sweep, so no setup is ready for it.",
+     "These cells follow the all-pairs knockdown: the attacker's sweep (for Hulk, Spiral and Blackheart, the launcher, held down). The explorer's Magneto vs Ryu knocks down with the air-combo slam, which gives no roll."
     ],
     "ev": {
      "k": "none"
     },
     "basis": "data",
     "uses": [
-     "he rolls as he lands from the sweep, before the attacker has recovered from it"
+     "he rolls as he lands from the sweep, before the attacker recovers"
     ]
    },
    {
@@ -5480,15 +4938,15 @@
     "short": "n/a",
     "title": "After a sweep he rolls as he lands: no setup is ready",
     "why": [
-     "Doom can roll after a sweep: ← ↙ ↓ + a button during the knockdown, and he rolls forward (42 frames) as he lands, with no lying state (the sweep's reaction sets ukemi_flag, as a throw does; measured after Ken's and Magneto's sweeps on Ryu). The attacker is still recovering from his sweep then, so no setup here can be ready for it.",
-     "These cells assume the all-pairs knockdown, the attacker's sweep (the launcher, held down, for Hulk, Spiral and Blackheart). The explorer's Magneto vs Ryu knocks down with the air-combo slam instead, which gives no roll."
+     "Doom can roll after a sweep: ← ↙ ↓ + a button during the knockdown rolls him forward (42 frames) as he lands, with no lying state (the sweep's reaction sets ukemi_flag, as a throw does; measured after Ken's and Magneto's sweeps on Ryu). The attacker is still recovering from his sweep, so no setup is ready for it.",
+     "These cells follow the all-pairs knockdown: the attacker's sweep (for Hulk, Spiral and Blackheart, the launcher, held down). The explorer's Magneto vs Ryu knocks down with the air-combo slam, which gives no roll."
     ],
     "ev": {
      "k": "none"
     },
     "basis": "data",
     "uses": [
-     "he rolls as he lands from the sweep, before the attacker has recovered from it"
+     "he rolls as he lands from the sweep, before the attacker recovers"
     ]
    },
    {
@@ -5614,35 +5072,12 @@
     ]
    },
    {
-    "a": "psy",
-    "d": "srk",
-    "tr": true,
-    "side": "M",
-    "short": "hit",
-    "title": "No invincible reversal: the blade hits",
-    "why": [
-     "No ground special or hyper of Doom's starts without hurt boxes."
-    ],
-    "ev": {
-     "k": "hitR",
-     "at": 4,
-     "how": "cr",
-     "by": "psy"
-    },
-    "basis": "inferred",
-    "uses": [
-     "Doom has no special starting with frames free of hurt boxes (invincibility set in code is not read)",
-     "the blade reaches the crouch: true"
-    ],
-    "kd": "slam"
-   },
-   {
     "a": "dashpsy",
     "d": "srk",
     "tr": true,
     "side": "N",
     "short": "block",
-    "title": "No invincible reversal; ↘ is now a crouching guard",
+    "title": "No invincible reversal; ↘ reads as a crouching guard",
     "why": [
      "No ground special or hyper of Doom's starts without hurt boxes."
     ],
@@ -5707,9 +5142,9 @@
    }
   ],
   "basis": {
-   "data": 74,
-   "inferred": 32,
-   "rule": 14
+   "data": 67,
+   "inferred": 29,
+   "rule": 12
   }
  },
  "punish": {

@@ -8,7 +8,7 @@ import { CAPTAIN_COMMANDO, MAGNETO, PSYLOCKE, RYU, type Loaded, type MoveData, t
 import CALL from './wakeup_call.json';
 import { playRules } from './hitsim';
 import { playMeasured } from './measured';
-import { jumpAir, jumpHeight, jumpX, landWaitFlight, landWaitOf, walkPace, type LandWait } from './profile';
+import { GUARD_BACK, guardBackAt, guardBackFrom, jumpAir, jumpHeight, jumpX, landWaitFlight, landWaitOf, walkPace, type LandWait } from './profile';
 import { playPush } from './push';
 import { playWalls } from './camera';
 import { VIEW, poseAt } from './scene';
@@ -16,7 +16,10 @@ import { animAt, chain, dur, type CharData, type Frame } from '../moves/model';
 import { playHold, type Hold } from './holdback';
 
 /** bad: a mistake (a late or mistimed option), grouped apart at the matrix's right */
-export interface Option { id: string; name: string; short: string; desc: string; bad?: boolean }
+/** stepOnly: a choice the matrix doesn't show as a row of its own, only inside another's second
+ *  step (the jumps with no air guard, inside the jumps that guard: Explorer.tsx); off: measured but
+ *  not a row (the roll: the wake-up assumes Ryu can't roll) */
+export interface Option { id: string; name: string; short: string; desc: string; bad?: boolean; stepOnly?: boolean; off?: boolean }
 export type Side = 'R' | 'M' | 'N';
 export type SpanKind = 'su' | 'ac' | 're' | 'iv' | 'gu' | 'ai' | 'wk';
 export interface Span { a: number; b: number; k: SpanKind; t: string }
@@ -27,11 +30,10 @@ export const ATTACKS: Option[] = [
   { id: 'meaty', name: 'Meaty cr.LK', short: 'cr.LK', desc: 'Magneto stands just outside throw reach and times his crouching LK (a low) to be active on Ryu\'s frame 1.' },
   { id: 'crhp', name: 'Meaty cr.HP (a mid, the launcher)', short: 'cr.HP', desc: 'At the cr.LK spacing, Magneto times his crouching HP, the launcher, to be active on frame 1. A mid: guarded standing or crouching. On hit it launches Ryu for an air combo.' },
   { id: 'slp', name: 'Meaty s.LP (hits high)', short: 's.LP', desc: 'The same with his standing LP. Also guarded standing or crouching, but its hit box sits 88 to 102 dots up, above a crouching Ryu (his boxes stop at 68): it hits him standing or jumping only.' },
-  { id: 'tjf', name: 'Tri-jump j.LK, in front', short: 'TJ front', desc: 'Super jump, air dash down-forward, j.LK (an overhead) that hits on frame 1 and lands in front of Ryu.' },
+  { id: 'tjf', name: 'Tri-jump ↓+LK, in front', short: 'TJ front', desc: 'Super jump, air dash down-forward, ↓+LK (j.LK with ↓ held: its own kick, an overhead lower than the j.LK) that hits on frame 1 and lands in front of Ryu.' },
   { id: 'tjx', name: 'Tri-jump j.HK, cross-up', short: 'TJ cross', desc: 'A super jump forward and an air dash down-forward carry Magneto more than 14 dots behind Ryu before Ryu\'s frame 1 runs; his j.HK reaches a little behind him and hits on frame 1. Any less far and Ryu, who moves first that frame, still sees him in front: an ordinary jump-in.' },
   { id: 'thr4', name: 'Throw on frame 4', short: 'Throw f4', desc: 'Magneto walks up and presses →+HP on frame 4, the first frame Ryu can be thrown.' },
-  { id: 'bait', name: 'Wait and block', short: 'Bait', desc: 'Magneto stands just outside throw reach and does nothing: he blocks whatever Ryu does and punishes it. A shimmy (walk in as if to throw, then back out) is the same here: Ryu commits blind during the get-up, so the walk-in changes nothing, and a throw-break press that finds no throw is the stepping punch this blocks.' },
-  { id: 'psy', name: 'Psylocke α assist alone', short: 'Assist', desc: 'Magneto calls Psylocke\'s Psy-Blade (a mid) on his first frame back on the ground after the slam, and walks back. The blade is active on frame 2, the earliest from this knockdown (measured).' },
+  { id: 'bait', name: 'Shimmy (back off and block)', short: 'Shimmy', desc: 'Magneto lands just outside throw reach and backs off (← held), the shimmy\'s walk out: he blocks whatever Ryu does and punishes it. Walking in first, as if to throw, changes nothing here: Ryu commits blind during the get-up, and his throw attempt, finding no one in reach, is the stepping punch this blocks.' },
   { id: 'dashpsy', name: 'Dash, assist, jump over', short: 'Dash+A', desc: 'Magneto lands calling Psylocke, jumps forward and air dashes across, over Ryu, without attacking. On frame 1 he is in the air behind Ryu as the Psy-Blade (a mid) comes from the front; "back" is away from Magneto, so the guard that blocks the blade is toward the assist.' },
   { id: 'late', bad: true, name: 'Mistimed meaty: nothing until frame 5', short: 'Late f5', desc: 'At the meaty spacing, Magneto does nothing on frames 1 to 4 and presses cr.LK on frame 5, active on frame 6. Those 4 frames are Ryu\'s: a jab, a reversal or a jump gets in first; a guard still has to be low.' },
   { id: 'thr1', bad: true, name: 'Throw on frame 1 (option select)', short: 'Throw f1', desc: 'Magneto presses →+HP on frame 1. Ryu can\'t be thrown until frame 4, and a throw input with nothing to throw is the button\'s normal: Magneto does his standing HP. Against a throwable Ryu it is a throw: one input, two outcomes.' },
@@ -42,21 +44,24 @@ export const DEFENCES: Option[] = [
   { id: 'cg', name: 'Hold ↙ (crouch guard)', short: '↙ guard', desc: 'Hold down-back: a crouching guard once an attack is out, a crouch until then.' },
   { id: 'xg', name: 'Hold → (guard the cross-up)', short: '→ guard', desc: 'Hold toward the side Magneto started on: the guard for a Magneto who lands behind, a walk toward him otherwise.' },
   { id: 'ub', name: 'Hold ↖ (guard or jump back)', short: '↖ OS', desc: 'An option select: with an attack out the guard check comes first, so Ryu blocks standing and a meaty low hits him; with none he jumps back, and an attack during his 4 pre-jump frames still turns the jump into a guard.' },
-  { id: 'nj', name: 'Jump straight up', short: '↑ jump', desc: 'Hold up. The jump starts on frame 1 and leaves the ground after 4 frames, but from its first frame Ryu has the jump\'s hurt box, clear of the floor: lows pass under him. Highs, mids and throws still get him on the ground frames.' },
-  { id: 'fj', name: 'Jump forward', short: '↗ jump', desc: 'Hold up-forward: the same low-proof jump start as ↑, carrying Ryu toward and over Magneto. Up-back is not the same: with an attack out it is a standing guard first (the ↖ row).' },
-  { id: 'cnj', name: 'Jump up, then guard in the air (chicken guard)', short: '↑ then ←', desc: 'The ↑ jump, low-proof from frame 1, then ← held from frame 5, Ryu\'s first frame off the ground: an attack that reaches him in the air is air-guarded, and he lands ready to act, a Shoryuken on landing if Magneto is still recovering. ← any earlier, in the pre-jump, is the ↖ row: with an attack out it turns into a standing guard.' },
-  { id: 'cfj', name: 'Jump forward, then guard in the air', short: '↗ then ←', desc: 'The same chicken guard from the ↗ jump: up-forward through the pre-jump, then ← (away from Magneto, wherever he is) from frame 5.' },
-  { id: 'tech', name: 'Hold →, mash HP (tech)', short: '→+HP', desc: 'Hold forward and mash HP from frame 5 to 29, covering the latest throw (frame 5) and its break window (a break registers by 27), then hold back to guard. If Ryu is thrown, a press in the 4 frames after the throw\'s 10-frame freeze breaks it; if not, the press is his own throw with Magneto in reach, else his stepping punch.' },
+  { id: 'cnj', name: 'Jump straight up', short: '↑ jump', desc: 'Hold up, then guard in the air (the chicken guard). The jump starts on frame 1 and leaves the ground after 4 frames, but from its first frame Ryu has the jump\'s hurt box, clear of the floor: lows pass under him. Highs, mids and throws still get him on the ground frames. ← is held from frame 5, his first frame off the ground: an attack that reaches him in the air is air-guarded, and he lands ready to act, a Shoryuken on landing if Magneto is still recovering. ← any earlier, in the pre-jump, is the ↖ row: with an attack out it turns into a standing guard. The same jump with no air guard is a second-step choice.' },
+  { id: 'cfj', name: 'Jump forward', short: '↗ jump', desc: 'Hold up-forward, then guard in the air: the same low-proof jump start as ↑, carrying Ryu toward and over Magneto, and ← (away from Magneto, wherever he is) from frame 5. Up-back is not the same: with an attack out it is a standing guard first (the ↖ row). The same jump with no air guard is a second-step choice.' },
+  { id: 'nj', name: 'Jump straight up, no air guard', short: '↑ no guard', stepOnly: true, desc: 'Hold up. The jump starts on frame 1 and leaves the ground after 4 frames, but from its first frame Ryu has the jump\'s hurt box, clear of the floor: lows pass under him. Highs, mids and throws still get him on the ground frames.' },
+  { id: 'fj', name: 'Jump forward, no air guard', short: '↗ no guard', stepOnly: true, desc: 'Hold up-forward: the same low-proof jump start as ↑, carrying Ryu toward and over Magneto. Up-back is not the same: with an attack out it is a standing guard first (the ↖ row).' },
+  { id: 'tech', name: 'Throw attempt (→ held, HP mashed)', short: 'Throw', desc: 'Ryu goes for a throw: hold forward and mash HP from frame 5 to 29, then hold back to guard. With Magneto in reach it throws him. If Magneto throws first, a press in the 4 frames after the throw\'s 10-frame freeze breaks it (the presses cover the latest throw, frame 5, and its break window: a break registers by 27). With no one in reach, the →+HP comes out as his stepping punch.' },
   { id: 'pb', name: 'Hold ↙, press LP+HP (push block)', short: '↙ PP', desc: 'With an attack out on frame 1 Ryu crouch-guards, and LP+HP during the blockstun is a push block. With none he only crouches, and in a crouch LP+HP is his cr.HP (normals are checked before the dash there), not a back dash (measured).' },
   { id: 'srk', name: 'Shoryuken', short: 'DP', desc: 'Ryu enters →↓↘ + LP while getting up. With True Reversals it comes out on frame 1. In the original game the press during the get-up is refused; the earliest a special can come out is frame 2, pressed on exactly that frame.' },
   { id: 'mash', name: 'Mash cr.LP', short: 'Mash', desc: 'Hold ↓ and press LP again and again from before frame 1. Normals are never held over from the get-up, and a press on frame 1 itself is lost, so the first jab starts on frame 2 (measured).' },
-  { id: 'roll', name: 'Roll attempt (no roll after a slam)', short: 'Roll?', desc: 'Enter ← ↙ ↓ + a button while knocked down, the forward roll\'s input. The roll check (sjump_ukemi_ck) needs ukemi_flag, set by a throw or a sweep\'s hit reaction (after a sweep Ryu rolls about 500 units forward straight from the hit: measured). This air-combo slam doesn\'t set it, so the input does nothing: Ryu stands on frame 1 holding nothing, and every setup lands as on a Ryu who does nothing (measured).' },
+  { id: 'roll', off: true, name: 'Roll attempt (no roll after a slam)', short: 'Roll?', desc: 'Enter ← ↙ ↓ + a button while knocked down, the forward roll\'s input. The roll check (sjump_ukemi_ck) needs ukemi_flag, set by a throw or a sweep\'s hit reaction (after a sweep Ryu rolls about 500 units forward straight from the hit: measured). This air-combo slam doesn\'t set it, so the input does nothing: Ryu stands on frame 1 holding nothing, and every setup lands as on a Ryu who does nothing (measured).' },
 ];
+/** Ryu's rows in the matrix (the jumps with no air guard are second-step choices of the jumps that
+ *  guard; the roll isn't one: after this knockdown there is none) */
+export const ROWS = DEFENCES.filter(d => !d.stepOnly && !d.off);
 
 /** what happens between them, from Ryu's side; `why`: the measured reason a cell's verdict
  *  stands although the frame advantage afterwards points the other way (or anywhere, when even) */
 type Ev = { why?: string } & (
-  | { k: 'hitR'; at: number; how: 'hi' | 'lo' | 'cr' | 'air'; by: 'mag' | 'psy'; pre?: number }
+  | { k: 'hitR'; at: number; how: 'hi' | 'lo' | 'cr' | 'air'; by: 'mag' | 'psy'; pre?: number; confirm?: number }
   | { k: 'blk'; at: number; from: number; crouch: boolean; by: 'mag' | 'psy'; more?: number; pb?: boolean; then?: number; miss?: number; air?: boolean; land?: number }
   | { k: 'thrR'; at: number }
   | { k: 'tech'; at: number }
@@ -67,7 +72,7 @@ type Ev = { why?: string } & (
   | { k: 'punish'; at: number; blocked?: number; by?: 'slp' | 'crlp' }
   | { k: 'esc' }
   | { k: 'race'; at: number }
-  | { k: 'none' });
+  | { k: 'none'; blocked?: number });
 
 /** cap: with Ryu's assist call, what Captain Commando's Corridor did (measured, wakeup_call.json) */
 export type CapFate = 'leave' | 'hit' | 'block' | 'whiff';
@@ -93,7 +98,7 @@ const W = {
   jumpGround: 'A jump spends its first 4 frames on the ground (the pre-jump: act_jump keeps STANCE_STAND while the frame\'s cg_type is set), so Ryu can still be thrown, and hit by anything that reaches his jump\'s hurt box, until frame 5.',
   jumpLow: 'From the jump\'s first frame Ryu\'s hurt box is one box 30 to 90 dots above the floor (box set 6); standing, his lowest box reaches the floor. Magneto\'s cr.LK hit box spans 0 to 16 dots up and passes under him.',
   jumpF1: 'Up held as the get-up ends starts the jump on frame 1 itself (pl_stand_ret, then the second pass that frame), so the jump\'s box is in place before frame 1\'s hit check.',
-  jumpHigh: 'The j.LK comes down from above and reaches the jump\'s box: only lows are crushed.',
+  jumpHigh: 'The ↓+LK comes down from above and reaches the jump\'s box: only lows are crushed.',
   ubNoCrush: 'With ↖ and an attack out, pl_stand_ret\'s guard check (back held) comes before the jump: Ryu guards standing, which loses to a low. ↑ and ↗ hold no back, so they jump.',
   chickenLand: 'A chicken guard: the air guard cuts the jump short. Ryu drops and is free on frame 41 after a guard on 12, and on 28 after one on 6, while the blocked s.HP keeps Magneto busy until 50 and 44. A Shoryuken on landing starts on 45 and 32 (its motion entered on the ground: one entered in the air is gone on landing), still inside Magneto\'s recovery, but the guard has pushed them apart and it misses (measured).',
   jumpGuard: 'During the pre-jump the guard check still runs, so an attack that comes out then turns ↖ into a standing guard.',
@@ -106,7 +111,7 @@ const W = {
   van2: 'Even a press on frame 1 is late: the command is read while Ryu is still getting up (pl_wait_com_ck runs before the act, and the second pass that frame sees no new press), so the earliest a special can start is frame 2.',
   van2lose: 'So even a perfect press loses here: the attack is active on frame 1, before the Shoryuken can start.',
   f2: 'Without True Reversals Ryu\'s best is the motion as the get-up ends and LP on exactly frame 2 (a one-frame window): the Shoryuken starts on frame 2, a frame after the True Reversals one, with the same invincibility (measured).',
-  tjfCrouch: 'Against a fighter crouching on frame 1 the tri-jump is timed a frame earlier, so the j.LK meets the crouch on frame 1 (timed for a standing one it reaches a crouch on frame 2, inside the Shoryuken\'s invincibility).',
+  tjfCrouch: 'Against a fighter crouching on frame 1 the tri-jump is timed a frame earlier, so the ↓+LK meets the crouch on frame 1 (timed for a standing one it reaches a crouch on frame 2, inside the Shoryuken\'s invincibility).',
   van2win: 'A press on exactly frame 2 would beat this, as the True Reversals Shoryuken does.',
   facing: 'Ryu still faces the way he fell, and the motion was read that way (pl_sw_new is turned by the facing), so the Shoryuken goes up in front of him, away from Magneto.',
   jabNot: 'Normals are not held over from the get-up (the command buffer is for specials), and a press on frame 1 is read while Ryu is still getting up, so it is lost too: the earliest jab starts on frame 2 (measured: a single press on any frame from -4 to 1 starts nothing; on 2 it starts).',
@@ -122,6 +127,7 @@ const W = {
   capFree: 'Ryu is hit before Captain Commando lands, but a single light hit\'s stun ends on frame 22, so Ryu is free on 23, the frame Captain Commando lands (measured): an assist looks at its point only on that frame, so he attacks.',
   capHeld: 'Blocking the Corridor holds Magneto in guard until frame 68 (measured), long after Ryu is free: nobody is hit, and Ryu is ahead on block.',
   next: 'The first decision ends at the first block or hit: what either side does after it is the second step\'s.',
+  launch: 'A hit confirm: the launcher\'s hit is seen in time to act on. Magneto, holding ↑ through the hit stop, super jumps after him (on the ground 12 to 15, in the air from 16): his j.HK, pressed on 17, hits Ryu on 23 and knocks him away, and Magneto air dashes ↘ (LP+HP) out of its hit stop, landing on 67 while Ryu is still in the air: the infinite\'s setup (measured). The cell is Magneto\'s, with no second step.',
   capLeave: 'Captain Commando lands on frame 23 to find Ryu still hit or thrown, and leaves without attacking. An assist looks at its point once, on the frame it lands (act_change_assist_move): a point being thrown or hit (in hit stun, launched or knocked down) sends it away; anything else, guarding included, starts its attack, which then plays out whatever happens to the point.',
   capBlock: 'Magneto is free and guards: he blocks the Corridor on frame 37 (measured). Captain Commando is in reach from his landing on 23 and, as an assist, can\'t guard (guard_ng_ck): Magneto could hit him instead (the assist kill).',
 };
@@ -183,7 +189,7 @@ export function landWait(C: CharData, g: number, i: number, w: LandWait, at: num
 const fmt = (n: number) => (n > 0 ? '+' : '') + n;
 
 /** a cr.LK leaves the one it touches 1 frame ahead (2 against a jab mash): too few to use */
-const ONE_FRAME = (who: 'hit' | 'block') => `After the ${who === 'hit' ? 'hit' : 'block'} Ryu is 1–2 frames ahead, too few to use: his fastest attack, the cr.LP, is active on its 4th frame, by when Magneto is guarding (measured: an immediate jab is blocked on frame 27, and so is the tech mash\'s stepping punch).${who === 'hit' ? ' The hit itself is the gain.' : ''}`;
+const ONE_FRAME = (who: 'hit' | 'block') => `After the ${who === 'hit' ? 'hit' : 'block'} Ryu is 1–2 frames ahead, too few to use: his fastest attack, the cr.LP, is active on its 4th frame, by when Magneto is guarding (measured: an immediate jab is blocked on frame 27, and so is the stepping punch a throw attempt turns into).${who === 'hit' ? ' The hit itself is the gain.' : ''}`;
 
 /** who is free first after a cell where nothing else lands: Magneto's frames ahead (negative:
  *  Ryu's), measured by the wake-up tests (tests/autotest/wakeup_results/magneto_ryu.json, adv).
@@ -212,9 +218,8 @@ function judge(a: string, d: string, tr: boolean, F: Moves): Verdict {
   return firstLevel(v);
 }
 
-/** with the call, Magneto's dash after the blocked Psy-Blade starts on 6 and its cr.LK on its
- *  sixth frame (measured: test_wakeup.py presses the dash on 3, cr.LK from 11) */
-const PSY_DASH = 6, DASH_LOW = 6;
+/** with the call, Magneto's cr.LK after a dash starts on its sixth frame (measured) */
+const DASH_LOW = 6;
 
 /** the first decision ends at its first block or hit: a follow-up after it (Magneto's low after a
  *  block, his punish after Ryu's blocked attack, his answer after Ryu hits Psylocke) is the
@@ -292,7 +297,7 @@ function judgeCall(a: string, d: string, tr: boolean, F: Moves): Verdict {
       return V('R', 'Corridor', `${g.ev.k === 'blk' ? 'Blocks' : g.title}; the Corridor hits Magneto`, [W.capLand, BUSY[a] ?? 'Magneto is busy when it arrives.', `Measured: ${dmg} damage to Magneto.`], { k: 'hitM', at: 37, by: 'cap' }, 'hit');
     case 'block':
       if (c.mag_hit_after !== undefined)
-        return V('R', 'Corridor', 'Magneto blocks the Corridor; the stepping punch hits him in its guard stun', [W.capLand, W.capBlock, `Ryu's tech mash ends in a stepping punch, which hits Magneto on frame ${c.mag_hit_after} while the Corridor holds him in guard (measured).`], { k: 'hitM', at: c.mag_hit_after, by: 'step' }, 'block');
+        return V('R', 'Corridor', 'Magneto blocks the Corridor; the stepping punch hits him in its guard stun', [W.capLand, W.capBlock, `Ryu's throw attempt finds no one and ends in a stepping punch, which hits Magneto on frame ${c.mag_hit_after} while the Corridor holds him in guard (measured).`], { k: 'hitM', at: c.mag_hit_after, by: 'step' }, 'block');
       // held in guard until 68, Magneto falls behind; a cell stays his or Ryu's only where one of them was hit or thrown
       return g.side !== 'N' ? V(g.side, g.short, `${g.title}; Magneto blocks the Corridor`, [W.capLand, ...(g.ev.k === 'hitR' && g.ev.at < 23 ? [W.capFree] : []), W.capBlock], g.ev, 'block')
         : V('N', 'block, Ryu ahead', `${g.title}; Magneto blocks the Corridor, held in guard until 68`, [W.capLand, W.capBlock, W.capHeld], g.ev, 'block');
@@ -317,10 +322,8 @@ function judgeCell(a: string, d: string, tr: boolean, F: Moves): Verdict {
   // why an even cell stays even although one side is ahead: the follow-ups tried, measured
   const R_FAR = 'Ryu is ahead, but Magneto is about 217–255 units away: Ryu\'s jab, s.HP and a walk-in cr.LK don\'t reach before Magneto can guard, a Hadouken is blocked, and a walk-up throw comes long after Magneto is free (measured, Magneto guarding).';
   const M_MISS = 'Magneto is ahead, but nothing he has reaches Ryu in time: cr.LK, the s.LP blast and a dash cr.LK all miss (measured).';
-  const M_CG = 'Magneto is ahead, but Ryu is crouch-guarding: cr.LK, the s.LP blast and a dash cr.LK are blocked or miss, and no overhead of his is fast enough (measured).';
   const LO15 = 'Magneto lands on frame 12, 11 frames ahead after the block (measured): his cr.LK, a low, hits the standing guard on frame 15, inside Ryu\'s guard stun (measured: 4 damage).';
   const LO19 = 'Magneto is free on frame 16, 10 frames ahead after the block (measured): his cr.LK hits on frame 19 (measured: 4 damage).';
-  const DASH28 = 'Psylocke keeps Ryu guarding while Magneto, free from frame 3 and 29 frames ahead after the block (measured), dashes in: his cr.LK, a low, hits the standing guard on frame 28 (measured: 6 damage with the chip).';
   const V = (side: Side, short: string, title: string, why: string[], ev: Ev): Verdict => ({ side, short, title, why, ev });
 
   // Ryu's options that only hold a direction
@@ -348,8 +351,6 @@ function judgeCell(a: string, d: string, tr: boolean, F: Moves): Verdict {
       case 'thr1': return guardsFront ? V('N', 'block', 'No throw yet, so Magneto does s.HP: blocked', [W.thrProt, W.thrToHP, 'The s.HP\'s start-up is an attack, so Ryu guards and blocks the mid.'], blk(hp1At, !stand, 'mag', { from: 2, why: R_FAR }))
         : V('M', 'hit', 'No throw yet, so Magneto does s.HP: it hits', [W.thrProt, W.thrToHP, 'Holding → is no guard.'], hit(hp1At, stand ? 'hi' : 'cr'));
       case 'bait': return V('N', '—', 'Nothing happens', ['Ryu does nothing for Magneto to punish, and Magneto nothing to block. Back to neutral, Magneto still close.'], { k: 'none' });
-      case 'psy': return guardsFront ? (stand ? V('M', 'blocked, then low', 'Blocks the assist; Magneto dashes in low', [W.asst, W.mid, DASH28], blk(PSY_AT, false, 'psy', { then: 28 })) : V('N', 'block', 'Blocks the assist', [W.asst, W.mid, M_CG], blk(PSY_AT, true, 'psy', { why: M_CG })))
-        : V('M', 'hit', 'Holding toward the assist is no guard', [W.asst], hit(PSY_AT, stand ? 'hi' : 'cr', 'psy'));
       case 'dashpsy': return guardsBack ? V('N', 'block', 'Holding toward the blade guards it', [W.crossAsst, W.asst, W.mid, 'Magneto lands behind Ryu with the turn.', M_MISS], blk(PSY_AT, false, 'psy', { why: M_MISS }))
         : V('M', 'hit', 'The cross-up turns his guard around: the blade hits', [W.crossAsst, stand ? 'Ryu\'s ← now points at Magneto: not a guard.' : '↙ now points at Magneto: not a guard.', W.asst], hit(PSY_AT, stand ? 'hi' : 'cr', 'psy'));
     }
@@ -380,7 +381,6 @@ function judgeCell(a: string, d: string, tr: boolean, F: Moves): Verdict {
           : ck ? V('N', 'air guard', 'The s.HP meets the jump; Ryu air-guards it', [W.thrProt, W.thrToHP, `Ryu leaves the ground on frame 5 and holds ← from then: the s.HP, active from frame ${hp1At}, is guarded in the air.`, W.chickenLand], blk(hp1At, false, 'mag', { air: true, land: 28 }))
           : V('M', 'hit', 's.HP catches the jump', [W.thrProt, W.thrToHP, `Ryu leaves the ground on frame 5; the s.HP, a mid, is active from frame ${hp1At} and reaches him rising.`], hit(hp1At, 'air'));
         case 'bait': return V('N', '—', fj ? 'Ryu jumps in on a waiting Magneto' : 'Ryu jumps out; neutral', [fj ? 'Nothing is out, so Ryu jumps at Magneto, who is ready to block or anti-air it.' : 'Nothing is out, so Ryu jumps. Neither side gets anything.'], { k: 'esc' });
-        case 'psy': return ub ? V('M', 'blocked, then low', 'Blocks the assist standing; Magneto dashes in low', [W.asst, W.guardFirst, W.mid, DASH28], blk(PSY_AT, false, 'psy', { then: 28 })) : V('M', 'hit', 'The rising blade hits the jump start', [W.jumpF1, 'The Psy-Blade is a mid that slashes upward: it reaches the jump\'s box.', W.asst], hit(PSY_AT, 'hi', 'psy'));
         case 'dashpsy': return fj ? V('N', 'block', '↗ is up-back now: Ryu guards the blade', [W.crossAsst, 'Ryu has turned to face Magneto behind him, so ↗ points away from him: with the blade out, the guard check comes before the jump and he blocks standing (measured).', M_MISS], blk(PSY_AT, false, 'psy', { why: M_MISS }))
           : V('M', 'hit', ub ? '↖ points at Magneto now: no guard' : 'The blade hits the jump start', [...(ub ? [W.crossAsst, 'With no guard Ryu starts his jump.'] : [W.jumpF1]), 'The Psy-Blade is a mid that slashes upward: it reaches the jump\'s box.', W.asst], hit(PSY_AT, 'hi', 'psy'));
       }
@@ -390,12 +390,11 @@ function judgeCell(a: string, d: string, tr: boolean, F: Moves): Verdict {
       switch (a) {
         case 'meaty': return V('M', 'hit', 'Holding → is no guard', [W.prox, 'The cr.LK hits before the HP.'], hit(1, 'lo'));
         case 'tjf': case 'crhp': case 'slp': return V('M', 'hit', 'Holding → is no guard', [W.prox], hit(1, 'hi'));
-        case 'tjx': return V('M', 'blocked, then low', '→ happens to guard; Magneto goes low', [W.cross, 'An HP pressed in blockstun does nothing.', LO19 + ' Standing still instead, Magneto is thrown by the tech mash on frame 29.'], blk(1, false, 'mag', { then: 19 }));
+        case 'tjx': return V('M', 'blocked, then low', '→ happens to guard; Magneto goes low', [W.cross, 'An HP pressed in blockstun does nothing.', LO19 + ' Standing still instead, Magneto is thrown by Ryu\'s throw attempt on frame 29.'], blk(1, false, 'mag', { then: 19 }));
         case 'late': return V('R', 'throws', 'Ryu throws Magneto as his cr.LK starts', ['Magneto is still in reach on frame 5, and a fighter starting an attack can be thrown: Ryu\'s →+HP is a throw, before the cr.LK is active (measured).', W.thrFirst], { k: 'thrM', at: 5 });
         case 'thr4': return V('N', 'tech', 'Throw broken: both knocked apart', [W.thrProt, W.tech, 'Mashing HP puts a press in the window; the first press, during the freeze, does nothing. Measured: thrown on frame 4, broken apart on frame 27.'], { k: 'tech', at: 27 });
         case 'thr1': return V('R', 'throws', 'Ryu\'s throw beats the s.HP', [W.thrProt, W.thrToHP, `Ryu's →+HP on frame 5 throws Magneto, still in reach, before the s.HP is active on frame ${hp1At}.`, W.thrFirst], { k: 'thrM', at: 5 });
-        case 'bait': return V('M', 'punished', 'Stepping punch blocked; the s.LP blast reaches', ['Magneto is out of throw reach, so →+HP is the stepping punch, and its start-up makes him guard.', 'Measured: it is blocked twice (frame 27 on), and the pushback leaves Magneto about 264 units away. Stretched by the two blocks\' hitstop, the stepping punch keeps Ryu busy until frame 72; he is free on 77, Magneto on 71.', 'Magneto\'s s.LP is a magnetic blast (3 frames, as fast as his jab) whose hit box runs 102 dots ahead of him: part of the move, not a projectile. Ryu\'s arm stays out through the stepping punch\'s recovery (his hurt box reaches 97 dots in front of him from its frame 27 to its end, against 30 standing), so the blast hits him on frame 74 for 4 damage, before he can guard (measured). Nothing else of Magneto\'s reaches that far in time; walking in first is too slow.', 'Mashing longer changes nothing: the stepping punch\'s recovery is what gets hit.'], { k: 'punish', at: 74, blocked: 27, by: 'slp' });
-        case 'psy': return V('M', 'hit', 'Holding → is no guard', [W.asst], hit(PSY_AT, 'hi', 'psy'));
+        case 'bait': return V('M', 'punished', 'The throw attempt finds no one: its stepping punch is blocked, the s.LP blast reaches', ['Magneto is out of throw reach, so Ryu\'s throw attempt comes out as the stepping punch, and its start-up makes him guard.', 'Measured: it is blocked twice (frame 27 on), and the pushback leaves Magneto about 264 units away. Stretched by the two blocks\' hitstop, the stepping punch keeps Ryu busy until frame 72; he is free on 77, Magneto on 71.', 'Magneto\'s s.LP is a magnetic blast (3 frames, as fast as his jab) whose hit box runs 102 dots ahead of him: part of the move, not a projectile. Ryu\'s arm stays out through the stepping punch\'s recovery (his hurt box reaches 97 dots in front of him from its frame 27 to its end, against 30 standing), so the blast hits him on frame 74 for 4 damage, before he can guard (measured). Nothing else of Magneto\'s reaches that far in time; walking in first is too slow.', 'Mashing longer changes nothing: the stepping punch\'s recovery is what gets hit.'], { k: 'punish', at: 74, blocked: 27, by: 'slp' });
         case 'dashpsy': return V('N', 'block', '→ happens to guard the cross-up', [W.crossAsst, 'So holding → blocks the blade; an HP pressed in blockstun does nothing.', M_MISS], blk(PSY_AT, false, 'psy', { why: M_MISS }));
       }
       break;
@@ -409,8 +408,7 @@ function judgeCell(a: string, d: string, tr: boolean, F: Moves): Verdict {
         case 'late': return V('M', 'hit', 'The late low hits the cr.HP\'s start-up', [W.pbDash, `Nothing is out on frame 1, so LP+HP is a cr.HP from frame 3; the cr.LK on frame ${lateAt} hits its start-up (measured).`, W.low], hit(lateAt, 'cr'));
         case 'thr4': return V('N', 'tech', 'Thrown, but the mash breaks it', [W.pbDash, W.thrProt, W.tech, 'A fighter starting an attack can be thrown: Magneto takes him on frame 4, during the cr.HP\'s start-up. But ↙ is a back direction, and HP with back held breaks the throw: they are knocked apart on frame 27 (measured), as in the tech row.'], { k: 'tech', at: 27 });
         case 'thr1': return V('M', 'hit', 'The s.HP hits the cr.HP\'s start-up', [W.pbDash, W.thrProt, W.thrToHP, 'The s.HP\'s start-up is out on frame 1, so Ryu crouch-guards first; the press on frame 3, after the guard ends, is a cr.HP, and the s.HP hits it (measured).'], hit(hp1At, 'cr'));
-        case 'bait': return V('N', 'block', 'Magneto blocks the cr.HP, pushed out of reach', [W.pbDash, 'Nothing is out, so LP+HP is a cr.HP. Magneto blocks it (measured: frame 12), pushed about 285 units (170 dots) away; he is free first, but nothing of his reaches Ryu before Ryu recovers (measured).'], { k: 'none', why: 'Magneto is ahead, but 285 units away: the s.LP blast doesn\'t reach, and a dash cr.LK arrives as Ryu guards (blocked, measured).' });
-        case 'psy': return V('N', 'push', 'Blocks; push block moves Psylocke', [W.pbDash, W.pbIn, W.pbWho, M_CG], blk(PSY_AT, true, 'psy', { why: M_CG }));
+        case 'bait': return V('N', 'block', 'Magneto blocks the cr.HP, pushed out of reach', [W.pbDash, 'Nothing is out, so LP+HP is a cr.HP. Magneto blocks it (measured: frame 12), pushed about 285 units (170 dots) away; he is free first, but nothing of his reaches Ryu before Ryu recovers (measured).'], { k: 'none', blocked: 12, why: 'Magneto is ahead, but 285 units away: the s.LP blast doesn\'t reach, and a dash cr.LK arrives as Ryu guards (blocked, measured).' });
         case 'dashpsy': return V('M', 'hit', 'The cross-up: ↙ points at Magneto', [W.crossAsst, '↙ is not a guard now, and the blade is active on frame 2, before anything LP+HP starts.'], hit(PSY_AT, 'cr', 'psy'));
       }
       break;
@@ -419,14 +417,13 @@ function judgeCell(a: string, d: string, tr: boolean, F: Moves): Verdict {
         // the original game's best: the motion as the get-up ends and LP on frame 2, the first frame a special can start
         case 'meaty': return V('M', 'hit', 'Too late: the meaty hits on frame 1', [W.van, W.van2, W.f2, W.van2lose], hit(1, 'cr'));
         case 'crhp': return V('M', 'hit', 'Too late: the cr.HP hits on frame 1', [W.van, W.van2, W.f2, W.van2lose], hit(1, 'cr'));
-        case 'tjf': return V('M', 'hit', 'Too late: the j.LK hits on frame 1', [W.van, W.van2, W.f2, W.van2lose, W.tjfCrouch], hit(1, 'cr'));
+        case 'tjf': return V('M', 'hit', 'Too late: the ↓+LK hits on frame 1', [W.van, W.van2, W.f2, W.van2lose, W.tjfCrouch], hit(1, 'cr'));
         case 'tjx': return V('M', 'hit', 'Too late: the j.HK hits on frame 1', [W.van, W.van2, W.f2, W.van2lose], hit(1, 'cr'));
         case 'slp': return V('R', 'DP f2', 'The s.LP passes over; the Shoryuken on frame 2 hits', [W.van2, W.f2, W.slpHigh, `The Shoryuken starts on frame 2 with no hurt box and hits Magneto on frame ${srkAt + 1} (measured).`], { k: 'hitM', at: srkAt + 1, by: 'srk' });
         case 'thr4': return V('R', 'DP f2', 'The Shoryuken on frame 2 can\'t be thrown', [W.van2, W.f2, W.thrProt, `From frame 2 the Shoryuken has no throw box, so the throw on frame 4 fails, and it hits Magneto on frame ${srkAt + 1} (measured).`], { k: 'hitM', at: srkAt + 1, by: 'srk' });
         case 'late': return V('R', 'DP f2', 'The Shoryuken on frame 2 hits before Magneto moves', [W.van2, W.f2, `Magneto does nothing until frame 5; the Shoryuken hits him on frame ${srkAt + 1} (measured).`], { k: 'hitM', at: srkAt + 1, by: 'srk' });
         case 'thr1': return V('R', 'DP f2', 'The Shoryuken on frame 2 beats the s.HP', [W.van2, W.f2, W.thrToHP, `The Shoryuken goes through the s.HP and hits Magneto on frame ${srkAt + 1} (measured).`], { k: 'hitM', at: srkAt + 1, by: 'srk' });
         case 'bait': return V('M', 'punished', `Blocked: Ryu ${fmt(srkAdv)}`, [W.van2, W.f2, 'Its start-up is an attack, so Magneto guards (measured: blocked on frame 5).', `Blocked on its first active frame Ryu is ${fmt(srkAdv)}; Magneto punishes: free on frame 34, his s.LP hits Ryu at the top of his rise on 36 (measured), and he falls from there.`], { k: 'punish', at: 36, blocked: srkAt + 1, by: 'slp' });
-        case 'psy': return V('R', 'trade', 'The Shoryuken on frame 2 hits Psylocke; Magneto answers from afar', [W.van2, W.f2, 'The blade is active from frame 2, the Shoryuken\'s first frame, which has no hurt box: it goes through and hits Psylocke on frame 9 (measured: 21 damage).', W.asstFree, 'Magneto, free from frame 11 and far away, hits the falling Shoryuken with the s.LP blast (measured): a trade Ryu wins.'], { k: 'hitPsy', at: 9, then: 43 });
         case 'dashpsy': return V('M', 'hit', 'The turn reverses the motion: the blade hits', [W.van, W.crossAsst, 'Ryu turns to face Magneto as the get-up ends, so the →↓↘ he entered reads the other way: no Shoryuken. With LP pressed on frame 2 he does not guard, and the blade hits on frame 2 (measured).'], hit(PSY_AT, 'cr', 'psy'));
       }
       switch (a) {
@@ -437,7 +434,6 @@ function judgeCell(a: string, d: string, tr: boolean, F: Moves): Verdict {
         case 'thr4': return V('R', 'DP', 'The Shoryuken can\'t be thrown', [W.tr, W_srk, 'With no throw box the throw fails and the Shoryuken is already active.'], { k: 'hitM', at: srkAt, by: 'srk' });
         case 'thr1': return V('R', 'DP', 'The Shoryuken beats the s.HP', [W.tr, W.thrToHP, W_srk], { k: 'hitM', at: srkAt, by: 'srk' });
         case 'bait': return V('M', 'punished', `Blocked: Ryu ${fmt(srkAdv)}`, [W.tr, 'Its start-up is an attack, so Magneto guards.', `Blocked on its first active frame Ryu is ${fmt(srkAdv)} (18 frames of blockstun); Magneto punishes.`, 'Measured: the block pushes Magneto about 220 units away; he is free on frame 33 while Ryu is still rising, and an s.LP pressed then hits him in the air on frame 35 (2 damage), the earliest punish. Ryu lands on frame 49 and is free on 59; walking in for a cr.LK on the landing hits on 51 instead, for 11.'], { k: 'punish', at: 35, blocked: srkAt, by: 'slp' });
-        case 'psy': return V('R', 'trade', 'Hits Psylocke; Magneto answers from afar', [W.tr, W_srk, 'It goes through the blade and hits Psylocke.', W.asstFree, 'Measured: Psylocke takes 23; Magneto, free from frame 3 and far away, hits Ryu\'s Shoryuken with the s.LP blast on frame 42 (4 damage): a trade Ryu wins.'], { k: 'hitPsy', at: srkAt, then: 42, why: 'A trade in Ryu\'s favour: Psylocke loses 23, Ryu 4. Magneto is 2 frames ahead after his blast, but from that far only the blast reaches, and a second one misses (measured).' });
         case 'dashpsy': return V('N', 'whiffs', 'The Shoryuken turns toward Magneto and misses', [W.tr, 'Ryu turns to face Magneto, who is behind him in the air, and the Shoryuken goes up toward him: it hits neither Magneto nor Psylocke (measured). Magneto lands on frame 36, about 258 units (155 dots) behind Ryu; Ryu lands on 39 and recovers until 56, and Magneto\'s s.HP from where he lands reaches him and hits on 45 (measured: the second step).'], { k: 'none' });
       }
       break;
@@ -451,7 +447,7 @@ function judgeCell(a: string, d: string, tr: boolean, F: Moves): Verdict {
         case 'thr4': return V('M', 'thrown', 'Thrown as the jab comes out', [W.thrProt, W.thrFirst], { k: 'thrR', at: 4 });
         case 'thr1': return V('R', 'jab', 'The jab beats the s.HP', [W.thrToHP, W.jabNot, `The jab is active on frame ${jabAt}, the s.HP on ${hp1At}.`], { k: 'hitM', at: jabAt, by: 'jab' });
         case 'bait': return V('M', 'punished', 'The jabs are blocked; Magneto\'s cr.LP reaches', ['The jab is short and Magneto is just outside throw reach; he blocks it (frame 5).', 'Measured: Magneto is free on frame 27, 9 before Ryu stops jabbing, with Ryu crouching about 195 units away. His cr.LP reaches a crouching Ryu from 133 dots (222 units): pressed on 27 it hits on frame 30 without a dash, and Ryu\'s jab (70 dots) can\'t trade. The s.LP blast would pass over the crouch.'], { k: 'punish', at: 30, blocked: 5, by: 'crlp' });
-        case 'psy': case 'dashpsy': return V('M', 'hit', 'The blade is active first', [W.jabNot, W.asst], hit(PSY_AT, 'cr', 'psy'));
+        case 'dashpsy': return V('M', 'hit', 'The blade is active first', [W.jabNot, W.asst], hit(PSY_AT, 'cr', 'psy'));
       }
       break;
     case 'roll':
@@ -462,7 +458,7 @@ function judgeCell(a: string, d: string, tr: boolean, F: Moves): Verdict {
         case 'meaty': return V('M', 'hit', 'No roll: the meaty hits', [W.rollNone], hit(lkAt, 'lo'));
         case 'late': return V('M', 'hit', 'No roll: the late low hits', [W.rollNone], hit(lateAt, 'lo'));
         case 'thr1': return V('M', 'hit', 'No roll: the s.HP hits', [W.rollNone, W.thrToHP], hit(hp1At, 'hi'));
-        case 'psy': case 'dashpsy': return V('M', 'hit', 'No roll: the blade hits', [W.rollNone], hit(PSY_AT, 'hi', 'psy'));
+        case 'dashpsy': return V('M', 'hit', 'No roll: the blade hits', [W.rollNone], hit(PSY_AT, 'hi', 'psy'));
         default: return V('M', 'hit', 'No roll: the meaty hits', [W.rollNone], hit(1, 'hi'));
       }
   }
@@ -475,10 +471,10 @@ type Who = 'ryu' | 'mag' | 'psy' | 'cap';
 /** the animations used: group and index (the move viewer's names, docs/anim_groups.js). 13/27 is
  *  not used: its data is the air recovery's */
 export const ANIM: Record<Who, Record<string, [number, number]>> = {
-  ryu: { launchS: [13, 2], launchA: [13, 12], launchL: [13, 10], snapFly: [13, 34], knockS: [13, 16], fallS: [13, 21], floor: [13, 26], lying: [13, 31], getup: [17, 0], rollF: [17, 2], stand: [0, 0], walkF: [0, 2], walkB: [0, 3], crouch: [3, 1], guard: [5, 0], guardHit: [5, 3], guardEnd: [5, 2], cguard: [5, 4], cguardHit: [5, 7], jumpN: [1, 0], jumpF: [1, 1], jumpB: [1, 2], hitHi: [13, 0], hitLo: [13, 3], hitCr: [13, 6], knock: [13, 17], fallK: [13, 22], airRec: [13, 30], held: [16, 0], tech: [13, 33], srk: [21, 2], jab: [9, 0], stepHP: [20, 0], throw: [15, 1], backdash: [2, 1],
+  ryu: { launchS: [13, 2], launchA: [13, 12], launchL: [13, 10], snapFly: [13, 34], snapDown: [13, 13], techAir: [13, 32], knockS: [13, 16], fallS: [13, 21], floor: [13, 26], lying: [13, 31], getup: [17, 0], rollF: [17, 2], stand: [0, 0], walkF: [0, 2], walkB: [0, 3], crouch: [3, 1], guard: [5, 0], guardHit: [5, 3], guardEnd: [5, 2], cguard: [5, 4], cguardHit: [5, 7], jumpN: [1, 0], jumpF: [1, 1], jumpB: [1, 2], hitHi: [13, 0], hitLo: [13, 3], hitCr: [13, 6], knock: [13, 17], fallK: [13, 22], airRec: [13, 30], held: [16, 0], tech: [13, 33], srk: [21, 2], jab: [9, 0], stepHP: [20, 0], throw: [15, 1], backdash: [2, 1],
     // the second step's (second.ts)
-    sHP: [7, 2], crMP: [9, 1], crHP: [9, 2], swept: [13, 9], airGuard: [6, 0], airGuardHit: [6, 2], landB: [1, 5], jHK: [20, 5] },
-  mag: { stand: [0, 0], walkF: [0, 2], walkB: [0, 3], crLK: [10, 0], jLK: [12, 0], jHK: [12, 2], sHP: [7, 2], sLP: [7, 0], crLP: [9, 0], sHK: [8, 2], jumpF: [1, 1], launch: [20, 7], throw: [15, 0], dash: [2, 0], sjump: [1, 7], airdash: [26, 2], fall: [1, 9], guard: [5, 0], guardHit: [5, 3], hitHi: [13, 0], hitLo: [13, 3], hitCr: [13, 6], knock: [13, 17], fallK: [13, 22], floor: [13, 26], lying: [13, 31], held: [16, 0], tech: [13, 33],
+    sHP: [7, 2], crMP: [9, 1], crHP: [9, 2], fireH: [21, 1], swept: [13, 9], airGuard: [6, 0], airGuardHit: [6, 2], landB: [1, 5], jHK: [20, 5] },
+  mag: { stand: [0, 0], walkF: [0, 2], walkB: [0, 3], crLK: [10, 0], jLK: [12, 0], jDLK: [12, 3], jHK: [12, 2], sHP: [7, 2], sLP: [7, 0], crLP: [9, 0], sHK: [8, 2], jumpF: [1, 1], launch: [20, 7], throw: [15, 0], dash: [2, 0], sjump: [1, 7], airdash: [26, 2], fall: [1, 9], guard: [5, 0], guardHit: [5, 3], hitHi: [13, 0], hitLo: [13, 3], hitCr: [13, 6], knock: [13, 17], fallK: [13, 22], floor: [13, 26], lying: [13, 31], held: [16, 0], tech: [13, 33],
     // the second step's (second.ts)
     sLK: [8, 0], sMK: [8, 1], crMK: [10, 1], crHK: [10, 2], crHKEnd: [10, 3], crHP: [9, 2], crouch: [3, 1], cguard: [5, 4], cguardHit: [5, 7], fallJ: [1, 10], airdashF: [26, 8], guardHold: [5, 1], cguardHold: [5, 5], guardEnd: [5, 6], sjumpUp: [1, 6], land: [1, 3], airdashDF: [26, 7], landJ: [1, 4], crouchIn: [3, 0], idle: [0, 4],
     // his answers to Ryu's assist call: EM Disruptor (L), Magnetic Shockwave (its three parts), snapback
@@ -493,7 +489,7 @@ export const ANIM: Record<Who, Record<string, [number, number]>> = {
  *  every other one plays once and holds its last frame */
 export const LOOPING = new Set(['stand', 'walkF', 'walkB', 'crouch', 'guard', 'cguard', 'guardHit', 'cguardHit', 'held', 'knock', 'fall', 'lying', 'sjump', 'airdash', 'jumpIn', 'leave', 'sjumpUp', 'airGuard', 'airGuardHit']);
 
-export interface Step { at: number; n: number; a: string; x0: number; x1?: number; y0?: number; y1?: number; arc?: number; face: 1 | -1; tint?: Seg['tint']; tintN?: number; from?: number; fz?: Seg['fz']; e0?: number; traced?: boolean; pushed?: boolean }
+export interface Step { at: number; n: number; a: string; x0: number; x1?: number; y0?: number; y1?: number; arc?: number; face: 1 | -1; tint?: Seg['tint']; tintN?: number; from?: number; fz?: Seg['fz']; e0?: number; traced?: boolean; pushed?: boolean; follow?: number }
 type Pos = { x: number; y: number };
 
 export class Track {
@@ -555,6 +551,14 @@ const THR_PUSH = 29;
 const PSY_AGAIN = 7;
 /** a light normal's hit: Ryu is free 22 frames after it lands (measured: hit on frame 1, free on 23) */
 const LIGHT_HIT = 22;
+/** the launcher's hit confirm, the infinite's setup (measured, test_wakeup.py LAUNCH): Magneto's
+ *  super jump starts on 12 (on the ground to 15, in the air from 16), his j.HK is pressed on 17 and
+ *  hits Ryu on 23, 112 dots up; the air dash ↘ (LP+HP on 25, in the j.HK's hit stop) moves from 32,
+ *  down to 17 dots on 47 and along at that height to 57; he falls to the floor on 67 */
+export const LAUNCH_SJ = 12, LAUNCH_UP = 16, LAUNCH_HK = 17, LAUNCH_HIT = 23, LAUNCH_LAND = 67;
+/** the plan's frames before the hit stop: the cr.HP's hit stop holds Magneto LAUNCH_STOP frames
+ *  (hitsim.ts), so the super jump is planned that much earlier */
+const LAUNCH_STOP = 10;
 /** Magneto blocking the Corridor on 37 is held in guard until 68 (measured) */
 const CORRIDOR_GUARD_END = 68;
 /** the Corridor's hit stop (its record's byte 5, measured 12) */
@@ -583,12 +587,12 @@ function magneto(a: string, F: Moves, ev: Ev, did = '', call = false): { M: Trac
   };
   /** the tri-jumps, as the traces play them: landed, a crouch (3/0) for 2 frames, the super jump
    *  (its first 4 frames on the floor; 1/6 straight up in front, 1/7 forward for the cross-up),
-   *  the air dash down-forward (26/7) and the j.LK (in front) or j.HK (the cross-up), meeting Ryu
+   *  the air dash down-forward (26/7) and the ↓+LK (in front, 12/3) or j.HK (the cross-up), meeting Ryu
    *  on frame 1; in front it is timed a frame earlier against a fighter crouching on frame 1
    *  (W.tjfCrouch). measured.ts gives the jump and the dash their paths */
   const tri = (land: number, attack: boolean, cross: boolean, early = 0) => {
     // (land: where he stands after it)
-    const jm = cross ? F.magJHK : F.magJLK, e = cross ? 0 : early;
+    const jm = cross ? F.magJHK : F.magJDLK, e = cross ? 0 : early;
     let t0: number, jx: number, jy: number, x1: number, y1: number;
     if (cross) {
       comeDown(1).put(-24, 2, 'crouchIn', 31).put(-22, 4, 'sjump', 31).span(-22, -18, 'su', 'super jump: its first frames on the floor')
@@ -600,17 +604,17 @@ function magneto(a: string, F: Moves, ev: Ev, did = '', call = false): { M: Trac
         .put(-11 - e, 4, 'sjumpUp', 31, { e0: 4, y0: 16, y1: 76 }).span(-11 - e, -7 - e, 'ai', 'super jump, straight up')
         .put(-7 - e, 5, 'airdashDF', 14, { x1: -20, y0: 48, y1: 21 }).span(-7 - e, -2 - e, 'ai', 'air dash down-forward');
       // (measured.ts eases the dash's path onto its end, -20, on its last frame and moves what
-      // follows by that frame's difference from the plan, (-20 - 14) / 5: the j.LK starts where
+      // follows by that frame's difference from the plan, (-20 - 14) / 5: the ↓+LK starts where
       // the dash ends, as in the game, so its plan is set back by it)
       const carry = (-20 - 14) / 5;
       t0 = -2 - e; jx = -20 - carry; jy = 21; x1 = 3 - carry; y1 = 2; land -= carry;
     }
     if (attack && !cross) {
-      // the j.LK lands on him on frame 1 (pushed out of him: the scene keeps the traced place),
+      // the ↓+LK lands on him on frame 1 (pushed out of him: the scene keeps the traced place),
       // holds through the hit stop, and lands (1/4) at once after it, crouching (3/0)
-      M.move(t0, jm, 'jLK', jx, 'j.LK (overhead)', { x1, y0: jy, y1, pushed: true });
+      M.move(t0, jm, 'jDLK', jx, '↓+LK (overhead)', { x1, y0: jy, y1, pushed: true });
       M.steps[M.steps.length - 1].n = 1 - t0;
-      M.put(1, 1, 'jLK', x1, { e0: 1 - t0, x1: land, y0: y1, y1: 0, pushed: true });
+      M.put(1, 1, 'jDLK', x1, { e0: 1 - t0, x1: land, y0: y1, y1: 0, pushed: true });
       M.spans = M.spans.map(s => s.a >= -1 && s.b > 6 ? { ...s, b: Math.max(s.a + 1, 6) } : s);
       M.put(2, 2, 'landJ', land).put(4, 50, 'crouchIn', land);
     } else if (attack) {
@@ -660,7 +664,28 @@ function magneto(a: string, F: Moves, ev: Ev, did = '', call = false): { M: Trac
     case 'meaty': ground(25, 2 - lk.startup, true); M.move(2 - lk.startup, lk, 'crLK', 25, 'cr.LK (low)').put(2 - lk.startup + lk.total, 50, 'stand', 25); out = 1; break;
     case 'crhp': case 'slp': {
       const m = a === 'crhp' ? F.magLaunch : F.magSLP, at = 2 - m.startup;
-      ground(25, at, a === 'crhp'); M.move(at, m, a === 'crhp' ? 'crHP' : 'sLP', 25, a === 'crhp' ? 'cr.HP (mid, the launcher)' : 's.LP (hits high)').put(at + m.total, 80, 'stand', 25); out = 1; break;
+      ground(25, at, a === 'crhp');
+      if (ev.k === 'hitR' && ev.confirm) {
+        // the hit confirm: the cr.HP up to its hit (its hit stop holds it there), then the super
+        // jump straight up, the j.HK and the air dash ↘ out of its hit stop (planned before the hit
+        // stops: hitsim.ts adds them). Measured, in dots: the j.HK rises 17 to 112 from 17 to its hit
+        // (23); the dash goes 118 forward and down to 17 dots in 15 frames, then 61 along at that
+        // height in 10; the fall to the floor takes 10
+        const sj = LAUNCH_SJ - LAUNCH_STOP, up = LAUNCH_UP - LAUNCH_STOP, j = F.magJHK, hit = LAUNCH_HIT, fw = -1;
+        const ad = hit + 1, x1 = 25 + fw * 118, x2 = x1 + fw * 61;
+        M.move(at, m, 'crHP', 25, 'cr.HP (mid, the launcher)').long(sj - at)
+          .put(sj, up - sj, 'sjumpUp', 25).span(sj, up, 'su', 'super jump: its first frames on the floor')
+          .put(up, LAUNCH_HK - up, 'sjumpUp', 25, { e0: up - sj, y0: 8, y1: 17 }).span(up, LAUNCH_HK, 'ai', 'super jump, straight up')
+          // (the segment's last frame, 23, is 6/7 of the way: 112 there)
+          .put(LAUNCH_HK, hit + 1 - LAUNCH_HK, 'jHK', 25, { y0: 17, y1: 128 })
+          .span(LAUNCH_HK, LAUNCH_HK + j.startup - 1, 'su', 'j.HK: start-up').span(hit, hit + 1, 'ac', 'j.HK: active')
+          // (after the j.HK's hit stop: the dash on 34, two frames after the game's 32, down by 47;
+          // the fall and the landing traced: the plan's path, not the jump animation's measured one)
+          .put(ad, 13, 'airdashDF', 25, { x1, y0: 104, y1: 17 }).span(ad, ad + 23, 'ai', 'air dash ↘ (LP+HP)')
+          .put(ad + 13, 10, 'airdashDF', x1, { e0: 13, x1: x2, y0: 17, y1: 17 })
+          .put(ad + 23, 10, 'fall', x2, { y0: 17, y1: 0, traced: true }).put(ad + 33, 30, 'landJ', x2, { traced: true });
+      } else M.move(at, m, a === 'crhp' ? 'crHP' : 'sLP', 25, a === 'crhp' ? 'cr.HP (mid, the launcher)' : 's.LP (hits high)').put(at + m.total, 80, 'stand', 25);
+      out = 1; break;
     }
     case 'late': ground(25, 5, true); M.span(1, 5, 'wk', 'mistimed: nothing until frame 5').move(5, lk, 'crLK', 25, 'cr.LK (low), late').put(5 + lk.total, 60, 'stand', 25); out = 5; break;
     case 'tjf': tri(9, true, false, ['cg', 'srk', 'mash', 'pb'].includes(did) ? 1 : 0); out = 1; break;
@@ -673,13 +698,6 @@ function magneto(a: string, F: Moves, ev: Ev, did = '', call = false): { M: Trac
     }
     case 'thr1': walkIn(1, -15); M.span(1, 2, 'ac', 'no throw yet: →+HP comes out as s.HP').move(1, F.magSHP, 'sHP', -15, 's.HP'); holdOn(1 + F.magSHP.total, -15); out = 2; break;
     case 'bait': comeDown(19).put(-6, 106, 'stand', 31); break;
-    case 'psy':
-      // as the trace plays it: coming down (the knockdown's j.HP, drawn as the fall: an option shows no
-      // attack but its own), landing on -25 calling Psylocke, then walking
-      // back (0/3) to frame 0 (test_wakeup.py: hold ← from -24)
-      M.put(-40, 15, 'fallJ', 91, { x1: 31, y0: 131, y1: 0 })
-        .put(-25, 26, 'walkB', 31, { x1: 96 }).span(-26, -24, 'wk', 'lands, calling Psylocke').put(1, 110, 'stand', 96);
-      psylocke(22); out = 1; break;
     case 'dashpsy': {
       // as the trace plays it (test_wakeup.py: A1 as he lands, ↗ on -22, the air dash → on -8):
       // coming down (the knockdown's j.HP, 11/2, drawn as the fall), landing (1/3) on -25, a forward jump (1/1, its 3 pre-jump frames
@@ -698,6 +716,8 @@ function magneto(a: string, F: Moves, ev: Ev, did = '', call = false): { M: Trac
 }
 
 /** the whole plan of a cell */
+/** where Magneto's throw holds Ryu, in dots from him (forward) and up (measured: thr4 tech) */
+const HELD_X = 65, HELD_Y = 54;
 function plan(aid: string, did: string, v: Verdict, F: Moves, tr: boolean, call = false): Plan {
   const ev = v.ev, { M, P, out } = magneto(aid, F, ev, did, call);
   const R = new Track(1), sparks: Spark[] = [], labels: Plan['labels'] = [];
@@ -741,7 +761,7 @@ function plan(aid: string, did: string, v: Verdict, F: Moves, tr: boolean, call 
     case 'tech': {
       // (→ held from frame 1: he walks at his pace until the press comes out)
       const w = 4 * walkPace(RYU, 'f');
-      R.put(1, 4, 'walkF', x, { x1: x + w }).move(5, F.ryuStepHP, 'stepHP', x + w, 'stepping punch (→+HP)').put(5 + F.ryuStepHP.total, 40, 'stand', x + w + STEP);
+      R.put(1, 4, 'walkF', x, { x1: x + w }).move(5, F.ryuStepHP, 'stepHP', x + w, 'throw attempt (→+HP): no one in reach, the stepping punch').put(5 + F.ryuStepHP.total, 40, 'stand', x + w + STEP);
       break;
     }
     // (nothing to block: LP+HP in a crouch is a cr.HP; with the call pressed on frame 1 too it is
@@ -764,14 +784,14 @@ function plan(aid: string, did: string, v: Verdict, F: Moves, tr: boolean, call 
     const after = capHit && !(ev.k === 'hitM' && ev.by === 'cap') && ev.k !== 'trade';
     // (the Psy-Blade blocked: Magneto still dashes in mashing cr.LK, which Captain Commando's
     // landing pushes out of reach: dashLows)
-    if (g.ev.k === 'blk' && !after) draw({ ...g.ev, then: undefined, ...(aid === 'psy' && g.ev.then !== undefined ? { miss: PSY_DASH } : {}) }, g.title);
+    if (g.ev.k === 'blk' && !after) draw({ ...g.ev, then: undefined }, g.title);
     else if (g.ev.k !== 'hitM' || g.ev.by !== 'cap') draw(g.ev, g.title);
     if (ev.k === 'trade' || after) draw({ k: 'hitM', at: 37, by: 'cap' }, v.title);
     else if (capHit) draw(ev, v.title);   // the stepping punch's hit is drawn with the guard below
     if (ev.k === 'hitM' && ev.by === 'step' && did === 'tech') {
       // hit on 1, Ryu is free on 23 while still mashing: a step forward, and the stepping punch from 25 (measured)
       const s0 = ev.at - F.ryuStepHP.startup + 1, p = R.cut(s0 - 2), f = toM(s0 - 2);
-      R.put(s0 - 2, 2, 'walkF', p.x, { x1: p.x + 4 * f, face: f }).move(s0, F.ryuStepHP, 'stepHP', p.x + 4 * f, 'stepping punch (→+HP)', { face: f })
+      R.put(s0 - 2, 2, 'walkF', p.x, { x1: p.x + 4 * f, face: f }).move(s0, F.ryuStepHP, 'stepHP', p.x + 4 * f, 'throw attempt (→+HP): no one in reach, the stepping punch', { face: f })
         .put(s0 + F.ryuStepHP.total, 40, 'stand', p.x + 4 * f + STEP * f, { face: f });
     }
   } else draw(ev, v.title);
@@ -786,6 +806,20 @@ function plan(aid: string, did: string, v: Verdict, F: Moves, tr: boolean, call 
       }
       const dir = away(ev.at, by), face = toM(ev.at), p = R.cut(ev.at);
       if (aid === 'thr1' || ev.how === 'air') R.knock(ev.at, p, dir, face, { h: ev.how === 'air' ? 30 : 45 });   // s.HP: reaction 1, knocked away
+      else if (aid === 'crhp' && ev.confirm) {
+        // launched (measured.ts plays the game's launch up to the j.HK), then the j.HK knocks him
+        // away out of the air; the scene ends once Magneto has landed (endOf). Measured, in dots: 157
+        // up when the j.HK hits; out of its hit stop down to the floor in 16 frames, 126 back; he
+        // rights himself (act 15, 13/30) on 50 and lands on 81, 172 further back, 52 up at the top
+        const hy = 157, lx = p.x + dir * 2, l2 = lx + dir * 126;
+        R.put(ev.at, ev.confirm - ev.at, 'knock', p.x, { x1: lx, y0: p.y, y1: hy, face, tint: 'hit' })
+          .put(ev.confirm, 16, 'fallK', lx, { x1: l2, y0: hy, y1: 0, face, tint: 'hit', traced: true })
+          .put(ev.confirm + 16, 31, 'airRec', l2, { x1: l2 + dir * 172, y0: 0, y1: 0, arc: 52, face, traced: true })
+          .put(ev.confirm + 47, 40, 'stand', l2 + dir * 172, { face, traced: true });
+        R.span(ev.confirm, ev.confirm + 16, 'wk', 'hit: knocked away');
+        sparks.push({ at: ev.confirm, n: 12, x: mid(ev.confirm), y: hy, kind: 'hit' });
+        labels.push({ at: ev.confirm, n: 20, text: 'Hit confirm: Magneto super jumps after him, his j.HK knocks him away, and he air dashes ↘ to the floor: the infinite\'s setup.' });
+      }
       else if (aid === 'crhp') R.knock(ev.at, p, dir, face, { h: 110, d: 30 });                       // the cr.HP launches
       else if (ev.by === 'psy') R.react(ev.at, ev.how === 'cr' ? 'hitCr' : 'hitHi', p, dir, face, 24); // the heavy Psy-Blade: 24 frames (13/6 on a crouch)
       else R.react(ev.at, ev.how === 'lo' ? 'hitLo' : ev.how === 'cr' ? 'hitCr' : 'hitHi', p, dir, face, 11);   // a light normal: 11
@@ -818,31 +852,44 @@ function plan(aid: string, did: string, v: Verdict, F: Moves, tr: boolean, call 
         sparks.push({ at: h, n: 10, x: mid(h, who), y: ev.crouch ? 30 : 60, kind: 'guard' });
       }
       if (ev.pb) {
-        const t = hits[hits.length - 1][0] + 10, who = ev.more ? M : by, q = who.pos(t);
+        // (from the second frame after the guard's hit stop, guard_back_tbl's 27 frames, 212 dots)
+        const t = guardBackFrom(hits[hits.length - 1][0], 10), who = ev.more ? M : by, q = who.pos(t);
+        const xe = Math.min(205, q.x + guardBackAt(GUARD_BACK.length));
         who.cut(t);
         if (who === P) who.put(t, 30, 'leave', q.x, { x1: q.x + 300, y1: 120 });
-        else who.put(t, 27, 'guardHit', q.x, { x1: Math.min(205, q.x + 140) }).put(t + 27, 50, 'stand', Math.min(205, q.x + 140));
+        else who.put(t, GUARD_BACK.length, 'guardHit', q.x, { x1: xe }).put(t + GUARD_BACK.length, 50, 'stand', xe);
         if (who === M && P) { const pq = P.pos(ev.at + 10); P.cut(ev.at + 10); P.put(ev.at + 10, 30, 'leave', pq.x, { x1: pq.x + 300, y1: 120 }); }
-        R.span(t, t + 27, 'gu', 'push block');
-        labels.push({ at: t, n: 27, text: 'Push block: the attacker slides away (act_guard_back).' });
+        R.span(t, t + GUARD_BACK.length, 'gu', 'push block');
+        labels.push({ at: t, n: GUARD_BACK.length, text: 'Push block: the attacker slides away (act_guard_back).' });
       } else labels.push({ at: ev.at, n: 30, text: title });
       if (ev.then !== undefined) low(ev.then);
       if (ev.miss !== undefined) dashLows(ev.miss);
       break;
     }
     case 'thrR': case 'tech': {
-      const p = R.cut(ev.at), mx = M.pos(ev.at).x;
-      R.put(ev.at, 10, 'held', p.x, { tint: 'hit' }).span(ev.at, ev.at + 10, 'wk', 'grabbed: the thrower freezes 10 frames');
       if (ev.k === 'thrR') {
+        const p = R.cut(ev.at);
+        R.put(ev.at, 10, 'held', p.x, { tint: 'hit' }).span(ev.at, ev.at + 10, 'wk', 'grabbed: the thrower freezes 10 frames');
         // →+HP throws the victim the way Magneto holds: on, past where Ryu stood, knocked down
         R.put(ev.at + 10, 14, 'held', p.x, { x1: p.x - 10, y1: 20 }).knock(ev.at + 24, { x: p.x - 10, y: 20 }, -1, 1, { h: 40, d: 80 }).span(ev.at + 10, 70, 'wk', 'thrown: knocked down');
         labels.push({ at: ev.at, n: 40, text: title });
       } else {
-        const t = ev.at + 12; M.cut(t);
-        R.put(ev.at + 10, t - ev.at - 10, 'held', p.x).put(t, 24, 'tech', p.x, { x1: p.x - 50 }).put(t + 24, 40, 'stand', p.x - 50).span(ev.at + 10, ev.at + 14, 'ac', 'tech window: 4 frames');
-        M.put(t, 26, 'tech', mx, { x1: mx + 50 }).put(t + 26, 40, 'stand', mx + 50);
-        sparks.push({ at: t, n: 12, x: (p.x + mx) / 2, y: 60, kind: 'tech' });
-        labels.push({ at: t, n: 30, text: 'Teched: both knocked apart (pl_catch_escape).' });
+        // the tech: Ryu is grabbed on Magneto's throw's first frame g and held up in his grip (16/0,
+        // measured: HELD_X in front of him, HELD_Y up) through the 10-frame freeze, his break and its
+        // 10-frame wait (pl_catch_escape: escape_first_ck, escape_delay); on ev.at both are let go
+        // (escape_first): Magneto drops where he stands (pl_jump_ret: 1/10, landing 1/3), and Ryu,
+        // held off the ground, hops back (act_escape type 0: 13/32, 7 dots a frame away, 5.5 up,
+        // 0.25 a frame less) to the ground
+        const g = [...M.steps].reverse().find(s => s.a === 'throw' && s.at <= ev.at)?.at ?? ev.at - 23;
+        const q = M.cut(g), dir = R.pos(g).x < q.x ? -1 : 1, hx = q.x + dir * HELD_X;
+        R.steps = R.steps.filter(s => s.at < g).map(s => s.at + s.n > g ? { ...s, n: g - s.at } : s);
+        R.put(g, ev.at - g, 'held', hx, { y0: HELD_Y, y1: HELD_Y, tint: 'hit' }).span(g, g + 10, 'wk', 'grabbed: the thrower freezes 10 frames').span(g + 10, g + 14, 'ac', 'tech window: 4 frames');
+        M.put(g, ev.at - g, 'throw', q.x).put(ev.at, 1, 'fallJ', q.x).put(ev.at + 1, 6, 'land', q.x).put(ev.at + 7, 40, 'stand', q.x);
+        let x = hx, y = HELD_Y, vy = 5.5, t = ev.at;
+        for (; y > 0 && t < ev.at + 80; t++, x += dir * 7, y += vy, vy -= 0.25) R.put(t, 1, 'techAir', x, { y0: y, y1: y, face: (-dir) as 1 | -1, e0: t - ev.at, traced: true });
+        R.put(t, 6, 'landB', x, { face: (-dir) as 1 | -1 }).put(t + 6, 40, 'stand', x, { face: (-dir) as 1 | -1 });
+        sparks.push({ at: ev.at, n: 12, x: (hx + q.x) / 2, y: 60, kind: 'tech' });
+        labels.push({ at: ev.at, n: 30, text: 'Teched: both knocked apart (pl_catch_escape).' });
       }
       break;
     }
@@ -902,7 +949,16 @@ function plan(aid: string, did: string, v: Verdict, F: Moves, tr: boolean, call 
       break;
     }
     case 'race': labels.push({ at: 4, n: 30, text: 'Frame 4: the throw and the jump\'s take-off meet.' }); break;
-    case 'esc': case 'none': labels.push({ at: 6, n: 30, text: title }); break;
+    case 'esc': case 'none':
+      if (ev.k === 'none' && ev.blocked != null && !call) {
+        // Magneto blocks Ryu's attack (the shimmy's guard: a cr.HP); the block's push is the contact's
+        // (hitsim.ts: Magneto against the edge, Ryu slides back)
+        const b = ev.blocked, q = M.cut(b - 2);
+        M.put(b - 2, 2, 'guard', q.x).put(b, 18, 'guardHit', q.x, { tint: 'guard' }).put(b + 18, 40, 'stand', q.x).span(b - 2, b + 18, 'gu', 'guard');
+        sparks.push({ at: b, n: 10, x: mid(b), y: 40, kind: 'guard', by: 'point' });
+        labels.push({ at: b, n: 20, text: title });
+      } else labels.push({ at: 6, n: 30, text: title });
+      break;
   }
   }
   /** Magneto, ahead after the block, goes low: a cr.LK (dashing in first if he is far) that hits on frame t */
@@ -950,7 +1006,7 @@ function plan(aid: string, did: string, v: Verdict, F: Moves, tr: boolean, call 
       if (v.cap === 'block') {
         // measured: he guards from the Corridor's first frame (24), or as soon as he is free on the
         // floor; crouching unless he was walking back or standing (the bait and the Psy-Blade)
-        const step = ev.k === 'hitM' && ev.by === 'step' ? ev.at : 0, low = aid !== 'bait' && aid !== 'psy';
+        const step = ev.k === 'hitM' && ev.by === 'step' ? ev.at : 0, low = aid !== 'bait';
         const free = (t: number) => { const s = [...M.steps].reverse().find(q => q.at <= t); return !s || (['stand', 'crouch', 'walkB', 'walkF', 'guard'].includes(s.a) && M.pos(t).y < 1); };
         let g0 = 24; while (g0 < 37 && !free(g0)) g0++;
         const q = M.cut(g0), hold = g0 + (low ? 9 : 7);
@@ -1008,7 +1064,8 @@ function plan(aid: string, did: string, v: Verdict, F: Moves, tr: boolean, call 
 
 /** a cell's outcome: the verdict, its timeline rows, and its scene plan */
 export function resolve(a: Option, d: Option, o: { tr: boolean; F: Moves; call?: boolean }): Outcome {
-  const v = o.call ? judgeCall(a.id, d.id, o.tr, o.F) : judge(a.id, d.id, o.tr, o.F);
+  const v0 = o.call ? judgeCall(a.id, d.id, o.tr, o.F) : judge(a.id, d.id, o.tr, o.F);
+  const v = confirmed(a.id, v0);
   const p = plan(a.id, d.id, v, o.F, o.tr, !!o.call);
   // the rows cover the scene's frames (sceneOf): from LEAD - 1 frames before frame 1 to frame LAST
   const clip = (s: Span[]) => s.map(x => ({ ...x, a: Math.max(1 - LEAD, x.a), b: Math.min(LAST + 1, x.b) })).filter(x => x.b > x.a);
@@ -1018,22 +1075,42 @@ export function resolve(a: Option, d: Option, o: { tr: boolean; F: Moves; call?:
   return { ...v, rows, plan: p };
 }
 
+/** the attacks whose hit Magneto confirms: the scenario ends on it (no second step after the hit) */
+export const CONFIRMS = new Set(['crhp']);
+/** the launcher's hit on Ryu ends the scenario: Magneto's (W.launch) */
+function confirmed(a: string, v: Verdict): Verdict {
+  if (!CONFIRMS.has(a) || v.side !== 'M' || v.ev.k !== 'hitR' || v.ev.by !== 'mag') return v;
+  return { ...v, short: 'hit confirm', why: [...v.why, W.launch], ev: { ...v.ev, confirm: LAUNCH_HIT } };
+}
+
 /** a cell's scene: plan frame 1 is scene frame LEAD, and it runs to plan frame LAST */
 export const LEAD = 42, LAST = 70;
 /** the outcome as a scene for the Duel canvas; `free` is the scene frame of Ryu's frame 1 */
 /** atDecision: end on the decision itself, never on the verdict's later hit (the second step's join) */
 export function sceneOf(_a: Option, d: Option, out: Outcome, L: Loaded, whole = false, decide: number | null = null, atDecision = false): Scene & { free: number } {
-  const P = planScene(out.plan, L, LEAD, LAST);
+  // (a hit confirm runs on to Magneto's landing: confirmEnd)
+  const P = planScene(out.plan, L, LEAD, out.ev.k === 'hitR' && out.ev.confirm ? Math.max(LAST, LAUNCH_LAND + HIT_SHOWN + 1) : LAST);
   const S = playWalls(playPush(playMeasured(playRules(playHold(P, holdsOf(_a.id, d.id, P)), { pushBlock: d.id === 'pb' }), d.id)));
   if (whole) return S;   // the cell played to LAST, past its first decision (the scorer's and the camera's checks)
   const E = endOf(S, out, decide);
   return atDecision ? E : showsVerdict(S, out, E);
 }
 function endOf(S: Scene & { free: number }, out: Outcome, decide: number | null) {
+  const cf = confirmEnd(S, out);
+  if (cf) return cf;
   if (decide != null) { const f = followOf(S); return endAt(S, Math.min(decide, f ? f.start - S.free : Infinity)); }
   const h = endAtFollow(S) ?? (hitFirst(out) ? endAtHit(S) : S);
   return h !== S ? h : endAtFree(S) ?? S;
 }
+/** a hit confirm's scene: through the follow-up (the launcher's j.HK and the air dash ↘) to
+ *  Magneto's landing and HIT_SHOWN frames after; the scenario ends there */
+function confirmEnd(S: Scene & { free: number }, out: Outcome) {
+  const f = out.ev.k === 'hitR' ? out.ev.confirm : undefined;
+  if (f == null) return undefined;
+  const c = (S.contacts ?? []).find(c => c.kind === 'hit' && Math.abs(c.at - (S.free - 1 + f)) <= 1);
+  return c ? endAt(S, LAUNCH_LAND + HIT_SHOWN) : undefined;
+}
+
 /** a first-level scene always shows the hit its verdict names (Ryu's or Magneto's, a trade, a
  *  punish, the Corridor hitting Magneto): it runs at least to that contact, its hit stop and
  *  HIT_SHOWN frames of the reaction, whatever its decision frame. A punish after a block is named
@@ -1049,8 +1126,35 @@ function showsVerdict(S: Scene & { free: number }, out: Outcome, E: Scene & { fr
     if (c) named.push(c);
   }
   if (out.cap === 'hit') { const c = cs.find(c => S.actors[c.att]?.assist && S.actors[c.def]?.point); if (c) named.push(c); }
-  const need = Math.max(-1, ...named.map(c => c.at + c.H + 1 + HIT_SHOWN));
+  const need = Math.max(-1, ...named.map(c => c.at + c.H + 1 + HIT_SHOWN), assistOut(S, E.total - 1), ...movesOut(S, E.total - 1));
   return need > E.total - 1 && need < S.total ? endAt(S, need - S.free + 1) : E;
+}
+/** a point's attack already started by the scene's end that connects after it (Ryu's cr.HP from
+ *  ↙ LP+HP, blocked on 12 with the decision on 9): the first level shows its contact, the hit stop
+ *  and HIT_SHOWN frames after */
+function movesOut(S: Scene, end: number) {
+  return (S.contacts ?? []).filter(c => c.at > end && (c.kind === 'hit' || c.kind === 'guard') && S.actors[c.att]?.point).flatMap(c => {
+    const A = S.actors[c.att], p = poseAt(A, end), q = poseAt(A, c.at);
+    if (!p || !q || p.s.g !== q.s.g || p.s.i !== q.s.i || p.s.g < 7) return [];
+    for (let t = end + 1; t < c.at; t++) { const r = poseAt(A, t); if (!r || r.s.g !== p.s.g || r.s.i !== p.s.i) return []; }
+    return [c.at + c.H + 1 + HIT_SHOWN];
+  });
+}
+/** the last frame of an assist's attack that hit or was guarded by the scene's end (Psylocke's
+ *  Psy-Blade, 21/12): a first-level scene shows it to its end. Nothing else decides in it (the
+ *  points are in its hit or guard stun, or in the air) */
+function assistOut(S: Scene, end: number) {
+  let out = -1;
+  for (const c of S.contacts ?? []) {
+    const A = S.actors[c.att];
+    if (c.at > end || !A || A.point || (c.kind !== 'hit' && c.kind !== 'guard')) continue;
+    const p = poseAt(A, end);
+    if (!p || p.s.g !== 21) continue;
+    let t = end;
+    for (let q = poseAt(A, t + 1); t < S.total - 1 && q && q.s.g === p.s.g && q.s.i === p.s.i; q = poseAt(A, ++t + 1));
+    out = Math.max(out, t);
+  }
+  return out;
 }
 
 /** a point on the floor with nothing to finish: standing, crouching or walking (groups 0 and 3),
@@ -1174,7 +1278,7 @@ export function planScene(p: Plan, L: Loaded, lead: number, last: number): Scene
       const w = landWaitOf(c.C.id, g, i);
       if (w) return landWait(c.C, g, i, w, at, s.n, { at, n: s.n, g, i, hold: true, x0: s.x0, face: s.face, tint: s.tint, tintN: s.tintN, traced: true });
       return [{ at, n: s.n, g, i, from: s.from, hold: !LOOPING.has(s.a), x0: s.x0, x1: s.x1, y0: s.y0, y1: s.y1, arc: s.arc, face: s.face, tint: s.tint, tintN: s.tintN,
-        ...(s.e0 != null ? { e0: s.e0 } : {}), ...(s.traced ? { traced: true } : {}), ...(s.pushed ? { pushed: true } : {}), ...(s.fz ? { fz: s.fz.map(([f, L, k]): [number, number, boolean] => [f + lead - 1, L, k]) } : {}) }];
+        ...(s.e0 != null ? { e0: s.e0 } : {}), ...(s.traced ? { traced: true } : {}), ...(s.pushed ? { pushed: true } : {}), ...(s.follow != null ? { follow: s.follow } : {}), ...(s.fz ? { fz: s.fz.map(([f, L, k]): [number, number, boolean] => [f + lead - 1, L, k]) } : {}) }];
     }).sort((x, y) => x.at - y.at);
     const team = who === 'ryu' || who === 'cap' ? 0 : 1;
     actors.push({ C: c.C, pix: c.pix, segs, colour, front, team, point: who === 'ryu' || who === 'mag', assist: who === 'psy' || who === 'cap' });

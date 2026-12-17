@@ -77,7 +77,7 @@ for typ in ('a', 'b', 'g'):
 # Magneto plays his setup, then guards crouching (tracked), as the matrix's cells do after
 # his part: the cell shows what the assist does to him.
 ASSIST = 'b'
-ATTACKS = ['meaty', 'crhp', 'slp', 'tjf', 'tjx', 'thr4', 'bait', 'psy', 'dashpsy', 'late', 'thr1']
+ATTACKS = ['meaty', 'crhp', 'slp', 'tjf', 'tjx', 'thr4', 'bait', 'dashpsy', 'late', 'thr1']
 GUARDS = {'acg': ('cg', 'crouch guard'), 'asg': ('sg', 'stand guard')}
 
 

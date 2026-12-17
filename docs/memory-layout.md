@@ -751,9 +751,13 @@ object pool 0x8C26AA54 + i×0x1D0 (ef_no +0x26, master_w +0x18). What it showed,
 - **Empty tri-jump timing:** the air dash comes out 10 frames into the super jump at the earliest. Dhalsim's, Doom's,
   Iron Man's and War Machine's (on −14 from a super jump on their first free frame, −24) last to frame 3: Dhalsim
   lands on 8, and the three fliers are still about 34 units up, so a low pressed on 4 comes out in the air.
-- **Magneto after a tri-jump:** the front j.LK hits on 1 and he is free in the air on 12, where a button is an air
-  normal (LK again: j.MK, the chain); he lands on 14, where a ground normal starts. After the cross-up j.HK he is free
-  on the ground on 16.
+- **Magneto after a tri-jump:** the front tri-jump's ↓+LK dive (below) hits on 1 and he is free in the air on 12, where a
+  button is an air normal (LK again: j.MK, the chain); he lands on 14, where a ground normal starts. After the dive is
+  blocked, a super jump (↓ then ↑) for a second tri-jump comes out only from 15: ↓ on 12 to 14 gives a plain jump (1/0,
+  measured). After the cross-up j.HK he is free on the ground on 16.
+- **Proximity guard and a special's motion:** Magneto guarding with the guard timer at 0 (act 0x12 near an attack, none
+  blocked) loses an EM Disruptor motion entered then; entered once he is free, it comes out (measured after the
+  push-blocked front tri-jump, where Captain Commando's Corridor passes him by).
 - **Magneto's ↓+LK dive:** LK in the air with ↓ or ↘ held is the dive (animation 12/3, hit record 0x12), not the
   j.LK: an air dash ↘ still held as LK is pressed gives the dive. LP+HP ↘ in the air below about y 150 is no air dash
   but his j.HP (11/2): the jump out of the dash with Psylocke is too low for one.
@@ -792,6 +796,20 @@ object pool 0x8C26AA54 + i×0x1D0 (ef_no +0x26, master_w +0x18). What it showed,
   and 104 up (box 72 to 104 out, 89 to 119 up), over Ryu's head box (74 to 94). But the head calls `hit_work_set` only
   in `shl34_03_init`, before it has a box, and the parts (32 dots apart beyond it) only on even frames while the
   head's `b` is set (`shl34_03_wait`: the animation's cg_prm, 127 clears it). Up close only the head overlaps.
+- **Super jump command** (`sjump_w`, COM_WORK at +0x35C; `pl_sjump_ck`, `pl_sjump_set`, `src/pl_com.c` 203-286): ↓ seen
+  with no window open opens a 15-frame window (step +0x35C, timer), and ↑ inside it sets ok_flag 2 (+0x361), which the
+  ground handlers (`pl_main.c`, through `pl_sjump_set`) turn into action 13 (N_SJUMP, take-off) then 14 (the rise). A ↓ held on
+  opens the next window only once that one runs out. Measured in the post-hit Psylocke follow-ups
+  (`test_wakeup_hit.py` PSY_FU, the `pfu probe` tests): with ↓ held from the A1 + cr.MK chain, ↓ ↗ on Magneto's free
+  frame gave a plain jump (actions 2, 3); letting go of the lever 6 frames before, the same ↓ ↗ gave actions 13 then
+  14 (2 and 3 frames later). His j.LK in the super jump logs attack number 15, his j.HK 17; his ground dash is action
+  10, his air dash 26. After the cr.HP launcher (↑ held through its hit stop), j.HK on 17 hits on 23 and an air dash ↘
+  (LP+HP) on 25 waits out its hit stop (moving from 32); the dash pressed 4 or 6 frames after the j.HK is pressed cancels it
+  before it hits (`test_wakeup_hit.py` 'hk probe'). The j.HK knocks Ryu away (r1 3): he reaches the floor on 49 and
+  rights himself (action 15, `N_AIR_RECOVER`).
+  Against Magneto's shimmy after the cr.HP launch Ryu recovers in the air (action 14, free on 52, landing, action 4, on
+  60): his j.HK (action 20) pressed on 54 hits Magneto on 61; on 50 it is blocked, on 52 or from 56 it misses. An LP
+  or HP pressed there comes out as his j.LP or j.HP and hits the same way (`test_wakeup_hit.py` 'air probe').
 - **Jump starts:** Ryu's pre-jump hurt box is 30 to 90 dots up (`frame_box` 0 from frame 1). Hayato's s.HK opens with a
   box 9 to 29 up (under it); Silver Samurai's, active on frame 1 only, meets Ryu's last get-up hurt box (`frame_box` 1).
 
@@ -915,12 +933,49 @@ explorer's scenes by these rules and scores them against the traces (docs/media-
     and launches them alike: Captain holds 13/2 to the frame Ryu leaves the ground, then rises
     (13/17) and falls (13/22) at Ryu's height frame for frame and Ryu's speed back, until the
     screen's edge stops him.
+  - After Psylocke's blade has launched both (Magneto's A1 + cr.MK chain with Ryu's call), the
+    snapback (action 29, attack 63) cancelling the cr.MK hits both in the air after its 46-frame
+    stop. Started the frame after her last blade hit (38 after the meaty cr.LK and the slp, her
+    last hit on 37; 43 after the late, 42; 53 after the cross-up tri-jump, 52) it lands on 95, 100
+    and 110; two frames later (meaty, slp) or one (late) it hits Ryu alone, one later after the
+    tri-jump it misses (`test_wakeup_hit.py` 'snp probe'). Captain holds beside Ryu from the blade
+    to the snapback's hit (c_x − r_x about 22 dots toward Magneto; 24 after the late; 1.4 away
+    from him after the tri-jump), then flies with him at his height and speed to the screen's edge.
+  - Ryu's heavy Hadoken (↓↘→ + HP, action 21, attack 49, animation 21/1): the fireball (21/12) is
+    made 6 frames into the animation, 96 dots ahead and 113 up of him, and flies 9 dots a frame
+    (`move_effects.js`). After a blocked meaty cr.LK or s.LP, the motion started so HP lands on his
+    free frame (23) starts it on 24 (27 after the cross-up tri-jump, once he has turned); Magneto's
+    shimmy blocks it on 31 (1 chip damage), his s.HP or walk-in throw after the meaty cr.LK, and
+    another tri-jump, are hit by it on 31 (14 damage). Pressed while still in block stun (a chained
+    cr.MK, cr.HK or launcher) the motion is lost (`test_wakeup2.py` 'fb').
+  - After a blocked tri-jump, Magneto's cr.LK → cr.MK with A1 pressed from 28 (front) or 33 (cross-up):
+    Psylocke (her `be` flag set) appears on 29 / 34 and her Psy-Blade (`act` special) starts on
+    51 / 56, hitting 4 frames later. It catches Ryu's jab mash, throw mash, stand guard and jump back
+    (`test_wakeup2.py` 'crmk', res 'psy').
+  - After the front tri-jump's ↓+LK hit with Ryu's call (Magneto on the ground from 14): cr.LP
+    (attack 6) on 14, cr.MP (attack 7) on 28, which hits Ryu and Captain together on 37 (7 each)
+    and pops them up. The snapback pressed on 38 or 39 starts on 42 or 43, cancelling the cr.MP,
+    and hits both on 99 or 100 (9 to Ryu, 10 to Captain), Ryu crouching or standing. Pressed on
+    37 it starts on 41 and hits only Captain against the crouch (both against a standing Ryu);
+    pressed on 40 or 41 against the crouch nothing starts; from 42 (starting on 46, after the
+    cr.MP's recovery) it hits both again.
+  - After the dash over (A1 on -26, ↗ on -22, the air dash → on -8) with Ryu's call, the blade hits
+    Ryu alone on 2 and 9 and launches him: airborne 7 to 45, top 236 units on 28, down on 46.
+    Captain lands on 23 about 60 units from Ryu on Magneto's side and holds there to about 65. The
+    snapback's action 29 starts 4 frames after the A1 press, `game_stop` 8 frames after that, and
+    the fist reaches more than 233 units and less than 296. Magneto lands on 36 296 units behind
+    Ryu: started on 37, the earliest, it hits only Captain. With the air dash ↘ (LP+HP on 3) on -10
+    (on -12 the jump is too low for it) he lands on 23 about 180 units behind Ryu (44 behind on frame
+    0), and a snapback pressed on 24 to 33 hits both on 85 to 94; the dash ↘ on -8 or -6 does too.
+    Low behind Ryu on frame 1 (y 34), he is hit on 4 by the True Reversals Shoryuken (21 damage),
+    which whiffs the air dash →. Without True Reversals the ↘ version's blade hits the Shoryuken's
+    start, blocks leave Magneto 19 ahead (17 with the dash →) and hits 2 more.
   - Psylocke's assist blade, hitting Ryu and Captain together as he leaves (meaty cr.LK with the
     call, Ryu answering ↘), launches them alike: both hold 13/0 from the hit (30) to the frame they
     leave the ground (35), rise in 13/16 and fall in 13/21 (110 dots at the top on 56), a second blade
     hit in the air shows 13/10 for 14 frames, and both land on 74 (13/26), lie on 86 (13/31) and get
     up on 95 (17/0); Captain hops off (24/2) the next frame, held at the screen's edge until then.
-  - After the front tri-jump's j.LK and cr.LK combo on a crouching Ryu with the call (Psy-Blade,
+  - After the front tri-jump's ↓+LK and cr.LK combo on a crouching Ryu with the call (Psy-Blade,
     Ryu holding ←): Ryu slides 45 dots by 36 (17 from 12 to 15, 30 from 26 to 36), walks back
     (0/3) on 37 and 38 and guards the blade (5/0) from its first frame, 39; it is blocked on 42
     (5/3 to 66, then 5/2 to 72, 30 dots of push) while the same blade hits Captain, 69 dots from
@@ -931,7 +986,7 @@ explorer's scenes by these rules and scores them against the traces (docs/media-
   - An assist called in lands change_in_ofs_tbl's value (chrdef.c, by character and assist type)
     in front of its caller, sign reversed: Captain Commando's β −48 gives 48 dots, Psylocke's α −80
     gives 80.
-  - Another hit on him as he leaves (a tri-jump's j.LK) keeps him on the ground in 13/0 for the hit
+  - Another hit on him as he leaves (the front tri-jump's ↓+LK) keeps him on the ground in 13/0 for the hit
     stun Ryu takes from the same hit; he stands one frame (0/17) and hops off (24/2) at once.
   - Over a Magneto who has flown (Flight), the Corridor whiffs with Captain landing between the
     two points.
@@ -1072,7 +1127,7 @@ explorer's scenes by these rules and scores them against the traces (docs/media-
     34) and is in the air on 35: the air guard (6/0) to 41, 6/1 on 42, 1/9 from 43. He goes back
     4.12 dots a frame and up 10.0, 19.6, 28.7 … to his top, 123.6, on 58 (24 frames after 34): a
     parabola.
-  - After the tri-jump's j.LK in front: pushed out of Ryu to 3 by frame 0, it holds there through
+  - After the tri-jump's ↓+LK in front: pushed out of Ryu to 3 by frame 0, it holds there through
     the hit stop (1 to 11), lands (1/4) on 12 at 9 and crouches (3/0) from 14.
   - The Psy-Blade on a crouching Ryu: 13/6 from the contact, then the same launch (13/10 on 7).
   - `pl_frame_jump` (pl_sub.c) acts only when the animation's `cg_prm` byte changes: it compares

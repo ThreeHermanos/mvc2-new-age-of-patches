@@ -42,7 +42,7 @@ function bake(a: Actor, from: number, to: number, dx: number | ((t: number) => n
   const out: Seg[] = [], at = typeof dx === 'number' ? () => dx : dx;
   for (let t = from; t < to; t++) {
     const p = poseAt(a, t); if (!p) continue;
-    out.push({ at: t, n: 1, g: p.s.g, i: p.s.i, e0: p.e, hold: true, x0: p.x + at(t), y0: p.y, face: p.s.face, ...(p.s.tint ? { tint: p.s.tint } : {}) });
+    out.push({ at: t, n: 1, g: p.s.g, i: p.s.i, e0: p.e, hold: true, x0: p.x + at(t), y0: p.y, face: p.s.face, ...(p.s.tint ? { tint: p.s.tint } : {}), ...(p.s.follow != null ? { follow: p.s.follow } : {}) });
   }
   return out;
 }
@@ -183,5 +183,18 @@ export function secondSim(D2: SecondData, st: string, m: string, r: string, L: L
   const next = holdStops(playPush(playMeasured(playRules(planned, { pushBlock: d.id === 'pb', timed: true }), d.id, airs)), c, planned0.free - 1);
   // part: one of the pieces alone (for checking them)
   if (part) return { ...(part === 'first' ? first : part === 'next' ? next : part === 'rules' ? playRules(planned, { pushBlock: d.id === 'pb', timed: true }) : planned), joined: first.total - 1, decide };
-  return { ...playWalls(sceneFrom(first, next)), decide };
+  return { ...follows(playWalls(sceneFrom(first, next))), decide };
+}
+
+/** an assist's segments that follow Ryu (Seg.follow): where Ryu is as the scene plays, that far
+ *  across, no further than the screen's edge (CAP_EDGE) */
+function follows<S extends Scene>(S: S): S {
+  const ryu = S.actors.find(a => a.point && a.team === 0);
+  if (!ryu || !S.actors.some(a => a.segs.some(s => s.follow != null))) return S;
+  const at = (t: number, k: number) => Math.max(-CAP_EDGE, Math.min(CAP_EDGE, (poseAt(ryu, t)?.x ?? 0) + k));
+  return { ...S, actors: S.actors.map(a => !a.segs.some(s => s.follow != null) ? a : { ...a, segs: a.segs.map(s => {
+    if (s.follow == null) return s;
+    const x0 = at(s.at, s.follow), y = poseAt(ryu, s.at)?.y;
+    return { ...s, x0, x1: s.x1 != null ? x0 : undefined, ...(y != null ? { y0: y, y1: s.y1 != null ? y : undefined, arc: undefined } : {}) };
+  }) }) };
 }

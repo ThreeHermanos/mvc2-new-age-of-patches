@@ -11,6 +11,16 @@ import { sceneCamera, viewShift } from './camera';
 export type { Actor, Scene, Seg, Spark } from './scene';
 export { poseAt, segAt } from './scene';
 
+/** the backdrop: faint lines fixed to the stage every BACK_GRID dots, across and up, so the view's
+ *  moves (the camera following a jump or a knock-away) show against it */
+const BACK_GRID = 40;
+function backdrop(ctx: CanvasRenderingContext2D, v: { x: number; y: number }, stop: boolean) {
+  const x0 = VIEW.x0 + v.x, x1 = VIEW.x1 + v.x, top = VIEW.y0 - v.y;
+  ctx.fillStyle = stop ? '#100c14' : '#17121d';
+  for (let x = Math.ceil(x0 / BACK_GRID) * BACK_GRID; x < x1; x += BACK_GRID) ctx.fillRect(x, Math.min(0, top), 1, -Math.min(0, top));
+  for (let y = -BACK_GRID; y > top; y -= BACK_GRID) ctx.fillRect(x0, y, x1 - x0, 1);
+}
+
 export function Duel({ scene, t }: { scene: Scene; t: number }) {
   const cv = useRef<HTMLCanvasElement>(null), box = useRef<HTMLDivElement>(null);
   /** each actor's sprite parts as canvases, made on first use */
@@ -33,6 +43,7 @@ export function Duel({ scene, t }: { scene: Scene; t: number }) {
     ctx.setTransform(sc, 0, 0, sc, -(VIEW.x0 + v.x) * sc, (v.y - VIEW.y0) * sc);
     ctx.fillStyle = stop ? '#151119' : '#2a2133'; ctx.fillRect(VIEW.x0 + v.x, 0, VIEW.x1 - VIEW.x0, 2);
     ctx.fillStyle = stop ? '#0d0a10' : '#1a1420'; ctx.fillRect(VIEW.x0 + v.x, 2, VIEW.x1 - VIEW.x0, VIEW.y1 + Math.max(0, -v.y));
+    backdrop(ctx, v, stop);
     drawMarks(ctx, scene, t, 'back');
     for (const D of sceneLayers(scene, t)) {
       ctx.save(); ctx.translate(D.x, -D.y);

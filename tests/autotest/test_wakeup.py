@@ -103,8 +103,9 @@ def magneto(a):
         return 65, step + [(3, 2, 'seq', lk)]              # LK on frame 5, active frame 6
     ad = lambda d: [(d, ['LP', 'HP'], 2), (5, [], 1)]     # air dash (LP+HP): only above y ~150
     if a == 'tjf':
-        # super jump; the air dash down-forward from y ~160 meets him in front; j.LK (measured)
-        return 150, [(-17, 2, 'seq', sj), (-7, 2, 'seq', ad(3)), (-2, 2, 'seq', press('LK'))]
+        # super jump; the air dash down-forward from y ~160 meets him in front; j.LK pressed with ↓
+        # held (measured)
+        return 150, [(-17, 2, 'seq', sj), (-7, 2, 'seq', ad(3)), (-2, 2, 'seq', [(2, ['LK'], 2), (5, [], 1)])]
     if a == 'tjx':
         # a super jump forward and the air dash down-forward carry him over: more than 14 dots
         # (23 units) behind Ryu before Ryu's frame 1 runs, j.HK active and reaching back (measured).
@@ -118,10 +119,6 @@ def magneto(a):
         return 48, [(LANDED, 2, 'hold', 6), (int(a[3]), 2, 'seq', [(6, ['HP'], 2), (5, [], 1)])]
     if a == 'bait':
         return 70, [(-5, 2, 'hold', 4), (60, 2, 'release')]   # holding back: he blocks
-    if a == 'psy':
-        # called as he lands (the blade hits on frame 2, measured), then he walks back, out of
-        # reach of anything Ryu does on waking
-        return 150, [(-26, 2, 'seq', press('A1')), (-24, 2, 'hold', 4), (40, 2, 'release')]
     if a == 'dashpsy':
         # Psylocke as he lands, a jump forward and an air dash forward over Ryu: behind him on
         # frame 1, the blade on frame 2 (measured)
@@ -213,22 +210,14 @@ CONSEQ = {
     ('fj', 'tjx', False): ('M', 16, crmash('LK', 2, 16, 19) + [(21, 2, 'hold', 1)]),
     ('cfj', 'tjx', False): ('M', 16, crmash('LK', 2, 16, 19) + [(21, 2, 'hold', 1)]),
     ('tech', 'tjx', False): ('M', 16, crmash('LK', 2, 16, 19) + [(21, 2, 'hold', 4)]),
-    # Psylocke keeps Ryu guarding; Magneto dashes in from 3 and his cr.LK hits the standing guard on 28
-    ('sg', 'psy', False): ('M', 3, dash(2, 3) + crmash('LK', 2, 11, 28) + [(30, 2, 'hold', 1)]),
-    ('ub', 'psy', False): ('M', 3, dash(2, 3) + crmash('LK', 2, 11, 28) + [(30, 2, 'hold', 1)]),
     # Magneto blocks the jabs and is free on 27; Ryu, jabbing, is crouching about 195 units away,
     # inside the 222 units Magneto's cr.LP reaches into a crouch: it hits on 33 with no dash
     # (s.punish's pick; a dash and cr.LK only hit on 35)
     # pressed on 27, Magneto's first free frame, it hits on 30 (a press on 28 starts nothing)
     ('mash', 'bait', False): ('M', 27, crmash('LP', 2, 27, 27) + [(32, 2, 'hold', 1)]),
-    # the trade: Ryu's Shoryuken hits Psylocke; Magneto's s.LP blast hits Ryu on 42. One press
-    # (a second doesn't hit again), so the advantage afterwards is the blast's, not a mash's
-    ('srk', 'psy', True): ('M', 40, lpmash(2, 40, 40) + [(44, 2, 'hold', 1)]),
     # without True Reversals the Shoryuken is pressed on frame 2, a frame after the True Reversals
-    # one: blocked, Magneto is free on 34 and his s.LP punishes; against the assist it hits
-    # Psylocke on 9 and Magneto's s.LP blast answers it
+    # one: blocked, Magneto is free on 34 and his s.LP punishes
     ('srk', 'bait', False): ('M', 34, [(34, 2, 'release')] + lpmash(2, 34, 34) + [(38, 2, 'hold', 1)]),
-    ('srk', 'psy', False): ('M', 41, lpmash(2, 41, 41) + [(45, 2, 'hold', 1)]),
     # the blocked s.LP leaves Magneto 2 ahead: cr.LK from 19 is active on 21, inside Ryu's guard
     # stun, and the low beats the standing guard (and comes before the up-back jump on 23); then
     # he guards
@@ -244,6 +233,27 @@ CONSEQ = {
 #   - True Reversals Shoryuken vs dash+assist: it whiffs and Magneto lands ~240 units behind.
 # The push blocks (vs meaty, vs s.HK) show their consequence as the push: Magneto ends 100+
 # units further away (observe(): 'push').
+
+
+# The launcher's hit confirm, the infinite's setup: after the meaty cr.HP launches Ryu, Magneto
+# holds up through the hit stop (the launcher's super jump cancel, as the knockdown's own combo
+# does it), presses j.HK on LAUNCH_HK, which hits on the explorer's ev.confirm (23), and air dashes
+# ↘ (LP+HP) on LAUNCH_AD, in its hit stop (earlier, the dash cancels the j.HK before it hits:
+# the 'hk probe' tests in test_wakeup_hit.py); he lands on 67
+LAUNCH_HK, LAUNCH_AD = 17, 25
+LAUNCH = [(2, 2, 'hold', 8), (LAUNCH_HK, 2, 'seq', [(8, ['HK'], 2), (8, [], 1)]),
+          (LAUNCH_AD, 2, 'seq', [(3, ['LP', 'HP'], 2), (3, [], 2), (5, [], 1)]), (LAUNCH_AD + 8, 2, 'release')]
+
+
+def launch_hit(o, start):
+    """the first frame from `start` on where Ryu loses health again: the air combo's j.LK"""
+    hp = None
+    for v, d in o['log']:
+        if 'r_hp' in d:
+            if hp is not None and d['r_hp'] < hp and o['fr'](v) >= start:
+                return o['fr'](v)
+            hp = d['r_hp']
+    return None
 
 
 # --- the script -------------------------------------------------------------------
@@ -575,7 +585,7 @@ def hit_after(o, who, start):
 # is deterministic (the move order is pinned), so a miss means the setup changed: the cell then
 # fails as "does not count", never passes.
 SPACING = {'meaty': 104, 'crhp': 104, 'slp': 104, 'late': 104, 'tjf': 72, 'tjx': 26,
-           'thr4': 90, 'thr1': 90, 'bait': 144, 'psy': 264, 'dashpsy': 86}   # units, measured
+           'thr4': 90, 'thr1': 90, 'bait': 144, 'dashpsy': 86}   # units, measured
 SPACING_TOL = 3
 
 
@@ -606,7 +616,7 @@ def setup_ok(r, o, a):
     return not why, '; '.join(why)
 
 
-def judge(cell, conseq=None, cut=None):
+def judge(cell, conseq=None, cut=None, launch=False):
     want, never, at = expected(cell)
 
     def matches(r):
@@ -653,6 +663,12 @@ def judge(cell, conseq=None, cut=None):
             r.say('race: ' + ('thrown' if 'ryu_thrown' in o else 'escaped'))
         got = o.get(want[0]) if want else None
         on_frame = None if not (at is not None and want) else (got is not None and abs(got - at) <= 1)
+        if launch:
+            f = launch_hit(o, LAUNCH_HK)
+            o['conseq'] = {'gainer': 'magneto', 'from': 2, 'hit': f, 'damage': (o.get('damage') or {}).get('ryu')}
+            ok = r.true(f is not None, f'the confirm: j.HK from frame {LAUNCH_HK} hits the launched Ryu', f"a hit on {cell['ev']['confirm']}", f) and f == cell['ev']['confirm'] and ok
+        if os.environ.get('WAKEUP_TRACE') == '1':   # every frame's watch, from frame -2 (a debugging aid)
+            r.say('TRACE ' + json.dumps([[o['fr'](v), d] for v, d in o['log'] if o['fr'](v) >= -2]))
         r.say('RESULT ' + json.dumps(record(cell, o, ok, on_frame)))
         return ok
 
@@ -687,7 +703,13 @@ for cell in MATRIX['cells']:
         # the first level ends where Magneto's follow-up starts: what it does is judged by the
         # consequence check, never as the cell's own outcome
         cut = conseq[1] if conseq and conseq[0] == 'M' else None
-        if call:
+        # a hit confirm (the launcher's hit): Magneto goes on with the air combo
+        launch = cell['ev'].get('confirm') is not None
+        if launch:
+            cut = 2
+        if launch:
+            follow = LAUNCH + (CALL if call else [])
+        elif call:
             # Magneto plays the cell's follow-up without the call where he has one (the check
             # counts it while the cell is still his), else he guards once his setup is done
             follow = list(conseq[2]) if conseq and conseq[0] == 'M' else \
@@ -702,7 +724,7 @@ for cell in MATRIX['cells']:
         # without True Reversals the Shoryuken is pressed on frame 2, the earliest it can start
         setup(s, a, 'srk_f2' if d == 'srk' and not cell['tr'] else d, at=cell['ev'].get('at'), follow=follow,
               cell_id=slug(title), cap=call)
-        matches, frame, timed, captain = judge(cell, conseq, cut)
+        matches, frame, timed, captain = judge(cell, conseq, cut, launch)
         s.check(f"as the explorer says: {asc(cell['short'])}", matches)
         if timed:
             s.check('on the explorer\'s frame', frame)

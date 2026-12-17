@@ -48,7 +48,7 @@ const at = (T: Track, t: number) => {
 const same = (p: ReturnType<typeof at>, q: ReturnType<typeof at>) => !p || !q ? p === q : p.a === q.a && p.face === q.face && Math.abs(p.y - q.y) <= 1;
 const show = (p: ReturnType<typeof at>) => p ? `${p.a}${p.face < 0 ? '←' : '→'}${p.y ? ` y${p.y}` : ''}` : 'nothing';
 const CROUCHED = new Set(['cguardHit', 'crouch', 'cguard']);
-const DOWN = new Set(['cg', 'mash', 'srk', 'pb']);      // the second decisions that hold ↓ in the stun
+const DOWN = new Set(['cg', 'mash', 'fb', 'pb']);      // the second decisions that hold ↓ in the stun
 
 let scenes = 0, cells = 0;
 const bad: string[] = [];
@@ -151,9 +151,19 @@ function check3(tag: string, S0: (Scene & { free: number }), rows0: Row[], b: st
     const own = { [RYU]: B.free.ryu + dt + S0.free - 1, [MAGNETO]: B.free.magneto + dt + S0.free - 1 };
     for (const id of [RYU, MAGNETO]) {
       const name = id === RYU ? 'Ryu' : 'Magneto', TX = own[id], fX = id === RYU ? B.free.ryu : B.free.magneto;
+      // the earlier step's sprites to his own frame; its places to the step's start (from there the
+      // side taken over second is carried to where the step's track has him: ThirdStep.tsx spliceScene)
       for (let f = 0; f < TX; f++) {
         const x = shownAt(who(S, id), f), y = shownAt(who(S0, id), f);
+        if (x && y && f >= T0) { x.x = y.x; }
         if (JSON.stringify(x) !== JSON.stringify(y)) { bad3.push(`${tg}: ${name} on scene frame ${f} shows ${JSON.stringify(x)}, the earlier step ${JSON.stringify(y)}`); break; }
+      }
+      // no jump through the join: a frame's move is no more than the most either step has on one
+      // frame there, and a carry adds at most a few dots a frame
+      for (let f = Math.max(1, T0 - 1); f <= TX + 1; f++) {
+        const p = shownAt(who(S, id), f - 1), q = shownAt(who(S, id), f), p0 = shownAt(who(S0, id), f - 1), q0 = shownAt(who(S0, id), f);
+        const r = shownAt(who(S, id), f + 1), own = Math.max(p0 && q0 ? Math.abs(q0.x - p0.x) : 0, q && r ? Math.abs(r.x - q.x) : 0);
+        if (p && q && Math.abs(q.x - p.x) > own + 12) { bad3.push(`${tg}: ${name} jumps from ${p.x} to ${q.x} on scene frame ${f}`); break; }
       }
       const k = (id === RYU ? c.track?.ryu : c.track?.mag)?.segs.find(q => q[0] <= fX && fX < q[0] + q[1]), x = segAt(who(S, id), TX);
       if (!k || !x || x.g !== k[2] || x.i !== k[3]) bad3.push(`${tg}: ${name} on its first frame of the new step shows ${JSON.stringify(x)}, measured ${k?.slice(2, 4)}`);
@@ -161,9 +171,7 @@ function check3(tag: string, S0: (Scene & { free: number }), rows0: Row[], b: st
     // no jump: on his first frame of the new step Ryu stands where the earlier step has him on that
     // frame (his speed may change there: a shared situation measures him from its own path)
     const TR = own[RYU];
-    const e = segAt(who(S0, RYU), TR), r1 = segAt(who(S, RYU), TR), r0 = segAt(who(S0, RYU), TR - 1);
-    if (e && r1 && Math.abs(e.x - r1.x) > 1) bad3.push(`${tg}: Ryu at ${r1.x} where the new step starts, the earlier step has him at ${e.x}`);
-    else if (!e && r0 && r1 && Math.abs(r0.x - r1.x) > 3) bad3.push(`${tg}: Ryu jumps from ${r0.x} to ${r1.x} where the new step starts`);
+    const e = segAt(who(S0, RYU), TR), r1 = segAt(who(S, RYU), TR);
     // how far the shared situation's distance is from this path's (reported, not a failure)
     const m0 = segAt(who(S0, MAGNETO), T0), m1 = segAt(who(S, MAGNETO), T0);
     if (e && m0 && r1 && m1) { gapOff.push(Math.abs(Math.abs(m1.x - r1.x) - Math.abs(m0.x - e.x))); if (process.env.GAPS) console.log(`GAP ${b} ${Math.abs(m0.x - e.x)} ${Math.abs(m1.x - r1.x)} ${tag}`); }

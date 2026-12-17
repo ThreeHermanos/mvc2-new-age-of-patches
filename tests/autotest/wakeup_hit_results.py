@@ -37,6 +37,21 @@ ACT_DOWN, ACT_GET_UP, AIR_REC = 23, 17, (14, 15)
 DOT_X, DOT_Y = 3 / 5, 7 / 15      # game units to the explorer's dots, across and up (tools/simulate.py)
 
 
+def keep_ys(runs):
+    """a run's heights frame by frame (ys, dots) where a straight line from y0 to y1 is more than a
+    dot off one of them (a jump's or a launch's curve, a hit stop's hold in the air); else none. Its
+    places across (xs) likewise, where the line is more than 4 dots off (a hold, then a flight: a
+    snapback's launch of Ryu already in the air)"""
+    for r in runs:
+        ys, n = r.pop('ys'), r['n']
+        if n > 2 and any(abs(y - (r['y0'] + (r['y1'] - r['y0']) * i / (n - 1))) > 1 for i, y in enumerate(ys)):
+            r['ys'] = ys
+        xs = r.pop('xs', None)
+        if xs and r['k'] == 'air' and n > 2 and any(abs(x - (r['x0'] + (r['x1'] - r['x0']) * i / (n - 1))) > 4 for i, x in enumerate(xs)):
+            r['xs'] = [round(x) for x in xs]
+    return runs
+
+
 def ryu_runs(rows, c0):
     """Ryu's runs of one state from the first contact (see the module's doc)"""
     def kind(d):
@@ -58,11 +73,13 @@ def ryu_runs(rows, c0):
             r = out[-1]
             r['n'] += 1
             r['y1'], r['x1'] = y, x
+            r['ys'].append(y)
+            r['xs'].append(x)
             if y > r['py']:
                 r['py'], r['pf'] = y, d['f']
         else:
-            out.append({'f': d['f'], 'n': 1, 'k': k, 'y0': y, 'y1': y, 'py': y, 'pf': d['f'], 'x0': x, 'x1': x})
-    return out
+            out.append({'f': d['f'], 'n': 1, 'k': k, 'y0': y, 'y1': y, 'py': y, 'pf': d['f'], 'x0': x, 'x1': x, 'ys': [y], 'xs': [x]})
+    return keep_ys(out)
 
 
 def tests_of(report, prefix='hit2:'):
@@ -117,9 +134,10 @@ def mag_runs(rows, c0):
         if r and r['act'] == act and r['atk'] == atk and r['f'] + r['n'] == d['f']:
             r['n'] += 1
             r['x1'], r['y1'] = x, y
+            r['ys'].append(y)
         else:
-            out.append({'f': d['f'], 'n': 1, 'act': act, 'atk': atk, 'x0': x, 'x1': x, 'y0': y, 'y1': y})
-    return out
+            out.append({'f': d['f'], 'n': 1, 'act': act, 'atk': atk, 'x0': x, 'x1': x, 'y0': y, 'y1': y, 'ys': [y]})
+    return keep_ys(out)
 
 
 def extra(tr, c0):
@@ -179,7 +197,13 @@ def extra(tr, c0):
         run = next((s for s in stun if s[0] <= f <= s[1]), None)
         mine = [t for t in snapR if run and run[0] <= t <= run[1]]
         if snap and held and mine:
-            out['hb'] = {'at': f, 'ryu_hit': mine[0], 'cap_damage': sum(x[2] for x in caph if x[4] and run[0] <= x[0] <= run[1])}
+            out['hb'] = {'at': f, 'ryu_hit': mine[0], 'cap_damage': sum(x[2] for x in caph if x[4] and run[0] <= x[0] <= run[1]), 'by': 'snap'}
+            # Captain hit before it (Psylocke's blade): where he is beside Ryu on the snapback's hit,
+            # dots toward Magneto (the snapback launches them together, that far apart)
+            d = next((d for d in rows if d['f'] == f), None)
+            if d and caph[0][0] < f and d.get('c_x') is not None:
+                toward = 1 if d['m_x'] >= d['r_x'] else -1
+                out['hb']['cap_dx'] = round((d['c_x'] - d['r_x']) * DOT_X * toward, 1)
             break
     if caph:
         out['cap_damage'] = sum(x[2] for x in caph)
@@ -257,7 +281,7 @@ def main(reports):
             continue
         a, d, c0, rf, mf, _ = T.STATES[st]
         S = out['states'].setdefault(st, {})
-        S.update({'kind': 'hit', 'a': a, 'd': d, 'call': T.CALLED(st), 'mags': H.hmags(st), 'ryus': H.HRYU,
+        S.update({'kind': 'hit', 'a': a, 'd': d, 'call': T.CALLED(st), 'mags': H.hmags(st), 'ryus': H.state_ryus(st),
                   'contact': c0, 'names': H.names(st), 'free': {'ryu': rf, 'magneto': mf}, 'covers': H.covers(st),
                   'tr': H.TR[st], 'mland': H.ground(st)})
         if m not in H.hmags(st):
@@ -266,6 +290,15 @@ def main(reports):
         cell.update(extra(tr, c0))
         S.setdefault('cells', {}).setdefault(m, {})[r] = cell
         n += 1
+    # a state's rows are its options now (hmags): a row it no longer has goes
+    for st, S in out['states'].items():
+        if S.get('kind') == 'hit' and st in H.HIT_STATES:
+            for m in [m for m in S.get('cells', {}) if m not in S['mags']]:
+                del S['cells'][m]
+            # and a row's answers are its own (row_ryus: in the air, the jump-out's)
+            for m, row in S.get('cells', {}).items():
+                for r in [r for r in row if r not in H.row_ryus(st, m)]:
+                    del row[r]
     WR.OUT.write_text(json.dumps(out, indent=1, ensure_ascii=False) + '\n', encoding='utf-8')
     print(f'{WR.OUT}: {n} hit pairs; {len(bad)} did not count')
     for b in bad:
