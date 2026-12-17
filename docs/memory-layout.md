@@ -890,7 +890,11 @@ explorer's scenes by these rules and scores them against the traces (docs/media-
   (`DOT_X(14)` on the facing side) turns first, in N_TURN standing or N_CROUCH_TURN crouching, and
   the act returns before it reads the stick. A get-up ends standing: Magneto's cross-up tri-jump
   j.HK, 19.3 dots behind Ryu and 31 up on frame 1, hits him in the standing reaction (13/1) in every
-  cell, a crouch held or not (traces `tjx_*`).
+  cell, a crouch held or not (traces `tjx_*`). The True Reversals Shoryuken against both cross-ups
+  (the j.HK and the Psy-Blade) comes out turned, toward Magneto, on frame 1 (`dd` 0), and lands
+  about 44 dots that way (traces `tjx_srk_tr`, `dashpsy_srk_tr`). With the call pressed, the Psy-Blade
+  cell's two recordings disagree: the call run has the Shoryuken on 1 (airborne on 9), the trace
+  has Ryu in the crouching guard (5/4, 5/7) taking the blade once on 2 (`dashpsy_srk_tr_call`).
 - **Captain Commando's Corridor** (`shl38_00.c shl38_00_corridor_init`): an assist's shot takes
   record 64 of his file (78 and 49 are his own special's), hit stop 12 and, its `atck_kind` 0x20,
   guard stun 18: Magneto blocking it on 37 is free on 68, as measured.
@@ -1136,7 +1140,11 @@ explorer's scenes by these rules and scores them against the traces (docs/media-
   - Ryu's push block with his call pressed on frame 1 and nothing to block (the bait) is a back
     dash: 2/1 for 2 frames (act 11, 11 dots back), then the HP's cr.HP (9/2, act 20), which slides
     on with the dash, 99 dots more, slowing to a stop 18 frames in. Without the call the same
-    inputs are a cr.HP from a crouch (3/1), in place.
+    inputs are a cr.HP from a crouch (3/1), in place. Against the s.LP, which passes over him,
+    holding ↙ gives the crouching guard (5/4) on 1 and 2, then the cr.HP (9/2) from 3, active on 12
+    (traces `slp_pb`).
+  - The mashed cr.LP: the press on frame 1 is lost (3/0 on 1) and the first jab (9/0) starts on 2,
+    active on 5 (traces `*_mash`).
   - The tech mash's stepping punch against the bait: Ryu walks in (0/2, 4 dots a frame) on 1 to 4,
     the punch (20/0) from 5; Magneto guards it twice, on 27 (hit stop 10) and 41 (12), and with
     the call the Corridor between them on 37 (12).

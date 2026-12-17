@@ -190,8 +190,9 @@ for (const call of [false, true]) for (const tr of [false, true]) for (const d o
   const tag = `${d.id} vs ${a.id}${tr ? ' (TR)' : ''}${call ? ' (call)' : ''}`;
   judge('main', tag, 'mag', a.name, MAIN_MAG[a.id] ?? NONE, read(actor(S1, MAGNETO), 'mag', LEAD, -99, LAST, null));
   // Ryu's push block is a guard with an attack out on frame 1; with none, LP+HP in a crouch is his
-  // cr.HP. Holding → guards a cross-up, and HP pressed in its stun does nothing
-  const rSpec = (d.id === 'pb' || d.id === 'tech') && actor(S1, RYU)?.segs.some(s => (s.g === 5 || s.g === 6) && s.at - LEAD + 1 <= 3) ? NONE : MAIN_RYU[d.id] ?? NONE;
+  // cr.HP (after the crouching guard of frames 1 and 2, measured). Holding → guards a cross-up, and HP
+  // pressed in its stun does nothing
+  const rSpec = (d.id === 'pb' || d.id === 'tech') && actor(S1, RYU)?.segs.some(s => (s.g === 5 || s.g === 6) && s.at - LEAD + 1 <= 3 && s.at - LEAD + s.n >= 3) ? NONE : MAIN_RYU[d.id] ?? NONE;
   judge('main', tag, 'ryu', d.name, rSpec, read(actor(S1, RYU), 'ryu', LEAD, 1, LAST, null));
   const st = secondState(a.id, d.id, call) ?? hitState(D, a.id, d.id, call, tr), S2s = st ? D.states[st] : null;
   if (S2s) {

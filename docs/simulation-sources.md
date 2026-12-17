@@ -116,13 +116,13 @@ Most hand-written parts exist because outcomes are planned rather than stepped. 
 
 - Boxes meet as `hit_box_ck` has it: strictly, on both axes.
 
-`tests/autotest/box_contacts.ts` holds it against the planned contacts of all 520 first-level cells: 634 of 671 meet on the planned frame, 19 a frame or two off, 18 not at all, and the boxes find 46 the plan lacks. What is left:
+`tests/autotest/box_contacts.ts` holds it against the planned contacts of all 520 first-level cells: 654 of 671 meet on the planned frame, 3 two frames later, 14 not at all, and the boxes find 43 the plan lacks. What is left:
 
 | Gap | Cells | Next |
 |---|---|---|
-| Ryu's attacks (cr.LP and the reversals on frame 5) meet a frame before the planned contact | 16 | The press-to-animation timing of Ryu's moves in the scenes |
 | Magneto's attacks on Captain Commando on 25, the Corridor on Magneto on 37 and 40 where the plan has no contact | About 30 | Cell by cell: the plan's verdicts there |
-| The bait and the shimmy's later hits (21, 30, 36, 41, 74), and Ryu's on 4 (the Shoryuken through the cross-up) and 12 | About 20 | Cell by cell |
+| The bait and the shimmy's later hits (21, 30, 36, 41, 74) | About 20 | Cell by cell |
+| The True Reversals Shoryuken with the call against the Psy-Blade: the call run has the Shoryuken, the trace a crouching guard | 1 | Record the cell again |
 | A defender's boxes on a contact frame are his reaction's first frame; the game checks the pose his act set that frame | All | The pose without the hit, for the contact frame |
 
 Moves that live in each character's own code (dashes, specials, the stepping punch) need their own port, or a general reader of the frames' `cg_type`/`cg_prm` codes. That's about 59 `s_plXX.c` files.

@@ -473,7 +473,7 @@ type Who = 'ryu' | 'mag' | 'psy' | 'cap';
 /** the animations used: group and index (the move viewer's names, docs/anim_groups.js). 13/27 is
  *  not used: its data is the air recovery's */
 export const ANIM: Record<Who, Record<string, [number, number]>> = {
-  ryu: { launchS: [13, 2], launchA: [13, 12], launchL: [13, 10], snapFly: [13, 34], snapDown: [13, 13], techAir: [13, 32], knockS: [13, 16], fallS: [13, 21], floor: [13, 26], lying: [13, 31], getup: [17, 0], rollF: [17, 2], stand: [0, 0], walkF: [0, 2], walkB: [0, 3], crouch: [3, 1], guard: [5, 0], guardHit: [5, 3], guardEnd: [5, 2], cguard: [5, 4], cguardHit: [5, 7], jumpN: [1, 0], jumpF: [1, 1], jumpB: [1, 2], hitHi: [13, 0], hitLo: [13, 3], hitCr: [13, 6], knock: [13, 17], fallK: [13, 22], airRec: [13, 30], held: [16, 0], tech: [13, 33], srk: [21, 2], jab: [9, 0], stepHP: [20, 0], throw: [15, 1], backdash: [2, 1],
+  ryu: { launchS: [13, 2], launchA: [13, 12], launchL: [13, 10], snapFly: [13, 34], snapDown: [13, 13], techAir: [13, 32], knockS: [13, 16], fallS: [13, 21], floor: [13, 26], lying: [13, 31], getup: [17, 0], rollF: [17, 2], stand: [0, 0], walkF: [0, 2], walkB: [0, 3], crouch: [3, 1], crouchIn: [3, 0], guard: [5, 0], guardHit: [5, 3], guardEnd: [5, 2], cguard: [5, 4], cguardHit: [5, 7], jumpN: [1, 0], jumpF: [1, 1], jumpB: [1, 2], hitHi: [13, 0], hitLo: [13, 3], hitCr: [13, 6], knock: [13, 17], fallK: [13, 22], airRec: [13, 30], held: [16, 0], tech: [13, 33], srk: [21, 2], jab: [9, 0], stepHP: [20, 0], throw: [15, 1], backdash: [2, 1],
     // the second step's (second.ts)
     sHP: [7, 2], crMP: [9, 1], crHP: [9, 2], fireH: [21, 1], swept: [13, 9], airGuard: [6, 0], airGuardHit: [6, 2], landB: [1, 5], jHK: [20, 5] },
   mag: { stand: [0, 0], walkF: [0, 2], walkB: [0, 3], crLK: [10, 0], jLK: [12, 0], jDLK: [12, 3], jHK: [12, 2], sHP: [7, 2], sLP: [7, 0], crLP: [9, 0], sHK: [8, 2], jumpF: [1, 1], launch: [20, 7], throw: [15, 0], dash: [2, 0], sjump: [1, 7], airdash: [26, 2], fall: [1, 9], guard: [5, 0], guardHit: [5, 3], hitHi: [13, 0], hitLo: [13, 3], hitCr: [13, 6], knock: [13, 17], fallK: [13, 22], floor: [13, 26], lying: [13, 31], held: [16, 0], tech: [13, 33],
@@ -778,10 +778,12 @@ function plan(aid: string, did: string, v: Verdict, F: Moves, tr: boolean, call 
     // the back dash first, and the cr.HP goes on with the dash's slide, measured.ts)
     case 'pb': out === 1 ? guardFrom(1, true) : R.put(1, 2, call ? 'backdash' : 'crouch', x).move(3, F.ryuCrHP, 'crHP', x, call ? 'LP+HP with the call: a back dash, its HP a cr.HP' : 'LP+HP in a crouch: cr.HP').put(3 + F.ryuCrHP.total, 40, 'crouch', x); break;
     // (the animation and its wait for the ground: SRK_LAND, profile.ts landWaitOf; SRK_X forward)
-    case 'srk': tr ? R.move(1, F.ryuSrkL, 'srk', x, 'Shoryuken (LP)', { tint: 'inv', tintN: F.ryuSrkL.inv ?? 13 }).long(SRK_LAND).put(1 + SRK_LAND, 40, 'stand', x + SRK_X)
+    // (against the cross-ups the get-up turns him first, pl_turn_ck: the Shoryuken goes toward Magneto, measured)
+    case 'srk': tr ? (sf => R.move(1, F.ryuSrkL, 'srk', x, 'Shoryuken (LP)', { tint: 'inv', tintN: F.ryuSrkL.inv ?? 13, face: sf as 1 | -1 }).long(SRK_LAND).put(1 + SRK_LAND, 40, 'stand', x + sf * SRK_X, { face: sf as 1 | -1 }))(cross ? -1 : 1)
       : aid === 'dashpsy' ? R.put(1, 70, 'crouch', x).span(1, 70, 'wk', 'turned: the motion reads the other way, no Shoryuken')
         : R.put(1, 1, 'crouch', x).span(1, 2, 'wk', 'frame 1: holding ↓, the motion\'s middle').move(2, F.ryuSrkL, 'srk', x, 'Shoryuken (LP on frame 2)', { tint: 'inv', tintN: F.ryuSrkL.inv ?? 13 }).long(SRK_LAND).put(2 + SRK_LAND, 40, 'stand', x + SRK_X); break;
-    case 'mash': { let t = 1; for (; t + F.ryuCrLP.total < 70; t += F.ryuCrLP.total) R.move(t, F.ryuCrLP, 'jab', x, 'cr.LP'); R.put(t, 40, 'crouch', x); break; }
+    // (the press on frame 1 is lost, W.jabNot: he crouches (3/0) on frame 1 and the first jab starts on 2, measured)
+    case 'mash': { R.put(1, 1, 'crouchIn', x); let t = 2; for (; t + F.ryuCrLP.total < 70; t += F.ryuCrLP.total) R.move(t, F.ryuCrLP, 'jab', x, 'cr.LP'); R.put(t, 40, 'crouch', x); break; }
     case 'roll': R.put(1, 70, 'stand', x); break;
   }
   const mid = (t: number, by: Track = M) => (R.pos(t).x + by.pos(t).x) / 2;
@@ -931,6 +933,11 @@ function plan(aid: string, did: string, v: Verdict, F: Moves, tr: boolean, call 
     case 'hitM': case 'trade': {
       const q = M.cut(ev.at), by = ev.k === 'hitM' ? ev.by : 'srk';
       if (by === 'jab') { const e = ev.at - F.ryuCrLP.startup + 1 + F.ryuCrLP.total; R.cut(e); R.put(e, 60, 'crouch', R.pos(e).x); }   // one jab hit: Ryu stops mashing
+      if (by === 'chp') {
+        // LP+HP with nothing blocked: the crouching guard, then the cr.HP from frame 3 (measured)
+        const s0 = ev.at - F.ryuCrHP.startup + 1, rx = R.cut(s0).x;
+        R.move(s0, F.ryuCrHP, 'crHP', rx, 'LP+HP: cr.HP').put(s0 + F.ryuCrHP.total, 40, 'crouch', rx);
+      }
       if (by === 'jab' && q.y < 8) M.react(ev.at, 'hitHi', q, 1, -1, 11);        // cr.LP: reaction 0, 11 frames
       else M.knock(ev.at, q, 1, -1, { h: by === 'srk' ? 70 : 25, d: 60 });        // the Shoryuken: reaction 1
       M.span(ev.at, 70, 'wk', 'hit');
