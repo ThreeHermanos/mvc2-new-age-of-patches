@@ -16,19 +16,33 @@ const askCustom = (cs: CharSetting, was: string): string | null => {
   return null;
 };
 
+/** a start command menu's "Default" for character c: the value that puts them on the feature's
+ *  own default. 0, unless their 0 is another command (their own, or the one Flight moves it to):
+ *  then the default's number (st.base), which the menu shows as "Default" instead */
+export const dfltValue = (cs: CharSetting, c?: string, s?: Sel): string => {
+  const st = cs.start;
+  return st && c && ((cs.own && c in cs.own) || (s && dflyOn(s, cs, c))) ? String(st.base) : '0';
+};
+
 /** a setting's options; c: the character (their own value is marked "(own)"), extra: a typed
- *  number that isn't an option, shown before "Custom…". A start command menu (cs.start) offers
- *  "Default", the feature's own default, only to a character whose default it is (the others
- *  start on their own, marked), names the command Default gives while Flight changes it, and
- *  marks with ⚠ each choice that would collide (warn). */
+ *  number that isn't an option, shown before "Custom…". On a start command menu (cs.start)
+ *  "Default" is always the feature's own default, marked ⚠ like every choice that would collide
+ *  (warn). A character who starts on another command (their own, or Flight's move) has that
+ *  as a choice of its own, marked "(own)" or "(Flight)". */
 function Options({ cs, c, extra, s, warn }: { cs: CharSetting; c?: string; extra?: string; s?: Sel;
                                             warn?: (v: number) => boolean }) {
-  const st = cs.start, owned = !!(c && cs.own && c in cs.own);
+  const st = cs.start, owned = !!(c && cs.own && c in cs.own), dv = dfltValue(cs, c, s);
+  const fly = !!(st && c && s && dflyOn(s, cs, c));
+  const opts: [string, string][] = cs.options.flatMap(([t, v]): [string, string][] => {
+    const k = String(v);
+    if (!st || dv === '0') return [[String(t), k]];
+    if (k === '0') return [['Default', dv], ...(fly ? [[`${cmdName(cs, st.dfly![c!])} (Flight)`, '0'] as [string, string]] : [])];
+    return k === dv ? [] : [[String(t), k]];
+  });
   return <>
-    {cs.options.filter(([, v]) => !(st && owned && String(v) === '0')).map(([t, v]) => <option key={String(v)} value={String(v)}>
-      {st && c && s && String(v) === '0' && dflyOn(s, cs, c) ? `${cmdName(cs, st.dfly![c])} (Flight)` : t}
-      {c && cs.own && c in cs.own && String(cs.own[c]) === String(v) ? ' (own)' : ''}
-      {warn?.(+v) ? ' \u26A0' : ''}</option>)}
+    {opts.map(([t, v]) => <option key={v} value={v}>
+      {t}{owned && String(cs.own![c!]) === v ? ' (own)' : ''}
+      {warn?.(v === dv ? st!.base : +v) ? ' \u26A0' : ''}</option>)}
     {extra && !cs.options.some(o => String(o[1]) === extra) && <option value={extra}>{extra}</option>}
     {cs.custom && <option value="?">Custom…</option>}
   </>;
@@ -101,8 +115,11 @@ export function Roster({ f }: { f: string }) {
           if (v === '?') v = askCustom(cs, String(cs.default));
           if (v === '' || v === null) return;
           const val = v;
-          /* a start command's Default puts everyone back on their own default */
-          act(d => { r.chars.forEach(([c]) => { if (cs.start && val === '0') delete d.cv[f][j][c]; else d.cv[f][j][c] = val; });
+          /* a start command's Default puts everyone on the feature's default (dfltValue) */
+          act(d => { r.chars.forEach(([c]) => {
+            const dv = cs.start && val === '0' ? dfltValue(cs, c, s) : val;
+            if (cs.start && dv === '0') delete d.cv[f][j][c]; else d.cv[f][j][c] = dv;
+          });
             add(d, f); fromSel(d); });
         }}><option value="">{cs.name}…</option><Options cs={cs} /></select>)}
       </span>}
