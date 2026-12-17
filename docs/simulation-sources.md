@@ -108,6 +108,15 @@ Most hand-written parts exist because outcomes are planned rather than stepped. 
 | `second.ts`: the per-option drawing for Magneto's follow-ups and Ryu's answers | About 15 options and 8 answer rows |
 | `secondsim.ts sceneFrom`, `ThirdStep.tsx spliceScene`, `wakeup3_results.py third()`: joining a later step onto shared measured bases | Every later step: each step would restart from `stateAt()` of its own cell |
 
+**Started: contacts by the boxes.** `boxstep.ts boxContacts` steps a scene frame by frame and finds each contact by the shown frames' attack and hurt boxes (`hit.c hit_ck_side`, `box_ck`; nothing hits a fighter getting up, whose `dm_flag` `act_get_up` clears; an attack hits a fighter once until its animation or attack byte changes or its boxes go out). `tests/autotest/box_contacts.ts` holds it against the planned contacts of all 520 first-level cells: 399 meet on the planned frame, 39 one or two frames off, 199 not at all, and the boxes find 120 the plan lacks. What is left:
+
+| Gap | Cells | Next |
+|---|---|---|
+| Shots: the Corridor's flames (frame 37) and the Psy-Blade's later hits | About 50 | Step the effects' own boxes (each shot's frames, `shl38_00.c`, `s_pl08.c`) |
+| The cross-up tri-jump (`tjx`): the planned j.LK on frame 1, the boxes on 3 or not at all, and a later contact on 12 | 57 | Magneto's place in the cross-up: the scene's path isn't the game's there |
+| Ryu's attacks (cr.LP and the reversals on frame 5) meet a frame before the planned contact | 16 | The press-to-animation timing of Ryu's moves in the scenes |
+| The bait and the shimmy's later hits (30, 36, 41, 74) and Ryu's on 12, 18, 19 after a throw | About 20 | Cell by cell |
+
 Moves that live in each character's own code (dashes, specials, the stepping punch) need their own port, or a general reader of the frames' `cg_type`/`cg_prm` codes. That's about 59 `s_plXX.c` files.
 
 ## What stays measured

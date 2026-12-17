@@ -871,6 +871,11 @@ explorer's scenes by these rules and scores them against the traces (docs/media-
   (`pl_land_set`). Without the recovery he lands lying (13/26). Measured: Magneto's s.HP and s.LP
   and Ryu's Shoryuken on each other, Psylocke's Psy-Blade and the Corridor's launch, to 0.4 dots
   and the frame of every animation (`tests/autotest/blow_check.ts`).
+- **Hit check** (`hit.c hit_ck_side`, `hit_ck_work`): each frame, after the moves, an attacker
+  whose `hit_flag` is clear and whose `atck_flag` is set is checked against each fighter of the
+  other side whose `hit_box_no` is clear and whose `dm_flag` is set; `act_get_up` clears `dm_flag`
+  every frame of a get-up, so a fighter getting up can't be hit. Stepping the explorer's scenes
+  by these boxes (`boxstep.ts`) meets 399 of the planned contacts on their frame.
 - **Captain Commando's Corridor** (`shl38_00.c shl38_00_corridor_init`): an assist's shot takes
   record 64 of his file (78 and 49 are his own special's), hit stop 12 and, its `atck_kind` 0x20,
   guard stun 18: Magneto blocking it on 37 is free on 68, as measured.
