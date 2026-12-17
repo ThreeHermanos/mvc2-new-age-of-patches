@@ -8,29 +8,37 @@ import { Info } from './parts';
 import { Player } from './Player';
 import { shownOption } from './Settings';
 import { pairScene, type Cast } from './pairscene';
-import { PLAYABLE, PSYLOCKE, matrixOf, moveOf, nameOf, profileOf, withMeasured, type Cell, type Measured, type MoveInfo, type Profile } from './allchars';
+import { PLAYABLE, PSYLOCKE, matrixOf, moveOf, nameOf, profileOf, slugOf, withMeasured, type Cell, type Measured, type MoveInfo, type Profile } from './allchars';
 
 export const MAGNETO_ID = 0x2C, RYU_ID = 0x00;
 /** the attackers whose scenes are drawn: Magneto and Sentinel, every scene of theirs checked
  *  against every defender (box contacts, places, frames). pairScene takes any attacker; the
  *  others are added here once their scenes have been checked */
 const SCENE_ATTACKERS = new Set([MAGNETO_ID, 0x34]);
+/** the attackers the picker offers: those whose scenes are drawn */
+export const PICK_ATTACKERS = [...SCENE_ATTACKERS];
 const BY_NAME = [...PLAYABLE].sort((a, b) => nameOf(a).localeCompare(nameOf(b)));
 
-/** the two pickers */
+/** the two pickers: the attacker from PICK_ATTACKERS, the defender anyone, each marked tested (some
+ *  of the pair's cells played in Flycast: profiles.json measured; Magneto against Ryu, the traced
+ *  explorer) or theory (worked out from the two characters' data only) */
 export function CharPick({ att, def, set }: { att: number; def: number; set: (a: number, d: number) => void }) {
-  const sel = (v: number, on: (x: number) => void, label: string) =>
+  const [measured, setMeasured] = useState<Measured | null>(null);
+  useEffect(() => { fromBundle().then(b => setMeasured(b.measured ?? null)).catch(() => null); }, []);
+  const tested = (a: number, d: number) => a === MAGNETO_ID && d === RYU_ID || !!measured?.[`${slugOf(a)}|${slugOf(d)}`];
+  const sel = (v: number, ids: number[], on: (x: number) => void, label: string, mark?: (i: number) => string) =>
     <label className="pick">{label}
       <select value={v} onChange={e => on(+e.target.value)}>
-        {BY_NAME.map(i => <option key={i} value={i}>{nameOf(i)}</option>)}
+        {ids.map(i => <option key={i} value={i}>{nameOf(i)}{mark ? ` · ${mark(i)}` : ''}</option>)}
       </select></label>;
-  const reset = att !== MAGNETO_ID || def !== RYU_ID;
+  const reset = att !== MAGNETO_ID || def !== RYU_ID, swaps = PICK_ATTACKERS.includes(def);
   return <div className="ex-pairs">
-    {sel(att, a => set(a, def), 'Sets up')}
-    <button type="button" className="swap" onClick={() => set(def, att)} title="Swap the two characters" aria-label="Swap the two characters">⇄</button>
-    {sel(def, d => set(att, d), 'Wakes up')}
+    {sel(att, PICK_ATTACKERS.slice().sort((a, b) => nameOf(a).localeCompare(nameOf(b))), a => set(a, def), 'Sets up')}
+    <button type="button" className="swap" disabled={!swaps} onClick={() => set(def, att)}
+      title={swaps ? 'Swap the two characters' : 'Only Magneto and Sentinel can set up so far'} aria-label="Swap the two characters">⇄</button>
+    {sel(def, BY_NAME, d => set(att, d), 'Wakes up', d => measured ? tested(att, d) ? 'tested' : 'theory' : '…')}
     {reset && <button type="button" className="swap" onClick={() => set(MAGNETO_ID, RYU_ID)}>Magneto against Ryu</button>}
-    <span className="exptag" title="Other pairs are early: their verdicts are worked out from each character's data, with few measured in the game, and scenes are drawn only for Magneto and Sentinel setting up">Alpha</span>
+    <span className="exptag" title="Other pairs are early. Magneto and Sentinel can set up so far. Tested: some of the pair's cells were played in the game; theory: worked out from the two characters' data only">Alpha</span>
   </div>;
 }
 

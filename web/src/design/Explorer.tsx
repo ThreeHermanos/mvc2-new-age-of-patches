@@ -8,7 +8,7 @@ import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
 import { ATTACKS, DEFENCES, ROWS, HIT_SHOWN, LAST, LEAD, resolve, sceneOf, type Outcome, type Plan } from './engine';
 import { fallbackMoves, loadAll, type Loaded } from './frames';
-import { CharPick, MAGNETO_ID, PairExplorer, RYU_ID } from './Pairs';
+import { CharPick, MAGNETO_ID, PICK_ATTACKERS, PairExplorer, RYU_ID } from './Pairs';
 import { PairTabs } from './OwnExplorer';
 import { Info } from './parts';
 import { Player } from './Player';
@@ -95,7 +95,8 @@ export function Explorer() {
   useEffect(() => { setHeaderSlot(document.getElementById('header-tools')); }, []);
   const [pair, setPair] = useState<[number, number]>(() => {
     const m = PICK_PAIRS ? /^(\d+),(\d+)$/.exec(localStorage.getItem('mvc2.design.pair') ?? '') : null;
-    return m ? [+m[1], +m[2]] : [MAGNETO_ID, RYU_ID];
+    // (a stored attacker the picker no longer offers sets up as Magneto)
+    return m ? [PICK_ATTACKERS.includes(+m[1]) ? +m[1] : MAGNETO_ID, +m[2]] : [MAGNETO_ID, RYU_ID];
   });
   useEffect(() => { if (PICK_PAIRS) localStorage.setItem('mvc2.design.pair', pair.join(',')); }, [pair]);
   const classic = pair[0] === MAGNETO_ID && pair[1] === RYU_ID;
