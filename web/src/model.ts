@@ -126,19 +126,31 @@ export const csOk = (cs: CharSetting, v: string) =>
 
 const STARTS: [string, number][] = Object.keys(R).flatMap(f =>
   (R[f].csets ?? []).flatMap((cs, j) => cs.start ? [[f, j] as [string, number]] : []));
-export const flightOn = (s: Sel, c: string) => !!R.flight && !!s.rc.flight?.has(c);
+/** Flight's start command for character c, or null without Flight for them */
+const flightCmd = (s: Sel, c: string): number | null => {
+  const j = R.flight?.csets?.findIndex(cs => cs.start) ?? -1;
+  return j < 0 ? null : startCmd(s, 'flight', j, c);
+};
+/** whether start menu cs's default for c is its Flight default (dfly): Flight is on for them,
+ *  on a command that collides with the menu's own default */
+export const dflyOn = (s: Sel, cs: CharSetting, c: string): boolean => {
+  const st = cs.start;
+  if (!st?.dfly || !(c in st.dfly)) return false;   // first: Flight's own menu has no dfly
+  const n = flightCmd(s, c);
+  return n !== null && clashing(st, n, st.dflt[c] ?? st.base);
+};
 /** the command value v (a menu value; 0 the feature's default) gives character c on start menu cs */
 const startOf = (s: Sel, cs: CharSetting, c: string, v: number): number => {
   const st = cs.start!;
   if (v) return v;
-  return st.dfly && c in st.dfly && flightOn(s, c) ? st.dfly[c] : st.dflt[c] ?? st.base;
+  return dflyOn(s, cs, c) ? st.dfly![c] : st.dflt[c] ?? st.base;
 };
 /** the command row f's start menu j gives character c, or null if c isn't picked there */
-const startCmd = (s: Sel, f: string, j: number, c: string): number | null => {
+function startCmd(s: Sel, f: string, j: number, c: string): number | null {
   const cs = R[f].csets![j];
   if (!s.rc[f].has(c) || !(c in cs.start!.dflt)) return null;
   return startOf(s, cs, c, +csv(s, f, j, c));
-};
+}
 const clashing = (st: { overlap: [number, number][] }, a: number, b: number) =>
   a === b || st.overlap.some(([x, y]) => (x === a && y === b) || (x === b && y === a));
 export const cmdName = (cs: CharSetting, n: number) => String(cs.options.find(o => +o[1] === n)?.[0] ?? `command ${n}`);
@@ -146,14 +158,13 @@ const clashText = (cs: CharSetting, n: number, who: string, m: number) => n === 
   ? `collides with ${who} on ${cmdName(cs, n)}`
   : `collides with ${who}'s ${cmdName(cs, m)} (one motion is inside the other)`;
 /** what menu value v (0: the feature's default) on row f's start menu j would collide with for
- *  character c: a move of their own, Flight's command, or another feature's start command */
+ *  character c: a move of their own, or another feature's start command (Flight's too) */
 export const startClashes = (s: Sel, f: string, j: number, c: string, v?: number): string[] => {
   const cs = R[f].csets![j], st = cs.start!;
   const n = v === undefined ? startCmd(s, f, j, c) : startOf(s, cs, c, v);
   if (n === null) return [];
   const out: string[] = [];
   if (st.moves[c]?.includes(n)) out.push(`collides with a move of their own on ${cmdName(cs, n)}`);
-  if (flightOn(s, c) && clashing(st, n, st.flight)) out.push(clashText(cs, n, 'Flight', st.flight));
   for (const [g, k] of STARTS) {
     if (g === f) continue;
     const m = startCmd(s, g, k, c);

@@ -8,7 +8,7 @@
 | `patcher.py` | The patcher window (tkinter): locate the disc's `.cue`, paste a build command from the site, PATCH!; it reads the command with `mvc2.py`'s own `build_selection` and builds with `cmd_build`, into `build/` | Python with tkinter |
 | `gdrom.py` | Reads and writes the GD-ROM image (used by `mvc2.py`) | — |
 | `game_files.py` | Where the toolkit's folders are, in the repository and in the release, and the game's files for the generators (from `game/`, or the disc in `rom/` or wherever `use_disc` points) | — |
-| `stamina.py`, `flight_time.py`, `flight_speed.py`, `flight_takeoff.py`, `extra_jump_count.py`, `custom_combo_shadows.py`, `air_dash_speed.py`, `speed_up_command.py` | The settings tools: each makes the edits for its feature's `FEATURE.KEY=VALUE` settings (`stamina.ryu=40`, `flight_time.ryu=900`, `custom_combo_shadows.ryu_delay=6` …), run through `mvc2.py build`. The settings and their values are in [docs/command-line.md](../docs/command-line.md#settings) | — |
+| `stamina.py`, `flight_time.py`, `flight_speed.py`, `flight_takeoff.py`, `extra_jump_count.py`, `custom_combo_shadows.py`, `air_dash_speed.py`, `speed_up_command.py`, `flight_command.py` | The settings tools: each makes the edits for its feature's `FEATURE.KEY=VALUE` settings (`stamina.ryu=40`, `flight_time.ryu=900`, `custom_combo_shadows.ryu_delay=6` …), run through `mvc2.py build`. The settings and their values are in [docs/command-line.md](../docs/command-line.md#settings) | — |
 | `caves.py` | The free space in `1ST_READ.BIN` for new code, and the linker the build uses to place the features' code there (see [patches/README.md](../patches/README.md#new-code-pieces)); `python tools/caves.py` shows the space | — |
 
 You only ever run `mvc2.py`, or the release's program made from it. See the main [README](../README.md).
@@ -26,7 +26,7 @@ You only ever run `mvc2.py`, or the release's program made from it. See the main
 | `wall_jump.py` | Wall Jump: `patches/wall_jump.patch` (`wall_jump.core`), `patches/wall_jump/` | `game/` |
 | `armor.py` | Armor: `patches/armor.patch`, `patches/super_armor/`, `patches/hyper_armor/` | `game/` |
 | `char_table.py` | Shared by `infinite_air.py`, `parry.py`, `universal_cancel.py`, `extra_jump.py`, `wall_jump.py` and `armor.py`: the per-character patches (a byte per character id in the feature's table) and their `features.txt` block | — |
-| `start_commands.py` | The start command list that Custom Combo and Speed-Up (and any later feature with a start command) let each character choose from: the command records, the per-character menu, and `python tools/start_commands.py`, which lists the commands each character already has a move on | `game/` |
+| `start_commands.py` | The start command list that Custom Combo, Speed-Up and Flight (and any later feature with a start command) let each character choose from: the shared command records (`patches/start_commands.patch`, feature `start_commands.core`), the per-character menu, and `python tools/start_commands.py`, which lists the commands each character already has a move on | `game/` |
 | `short_jump.py` | Short Jump: `patches/short_jump.patch`, `patches/short_jump/` | `game/` |
 | `speed_up.py` | Speed-Up: `patches/speed_up.patch`, `patches/speed_up/` and its two options | `game/` |
 | `ground_combos.py` | Extended ground combos for any character: `patches/ground_combos/` | `game/` |

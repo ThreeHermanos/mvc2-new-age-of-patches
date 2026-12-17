@@ -301,6 +301,66 @@ def _(s):
     s.check('ended by the command', lambda r: r.eq(r.values('w', 'fly')[-1], 0, '+0x201 at the end'))
 
 
+def fly_try(s, motion, tag):
+    """One try at the flight command; the action and the flying flag 60 frames on."""
+    s.neutral(60)
+    s.watch(tag, fly=s.pt[0].fly, act=s.pt[0].act)
+    s.p1.motion(motion, 'LK', 'HK')
+    s.wait(60)
+    s.unwatch(tag)
+
+
+def flew(r, tag):
+    return any(r.values(tag, 'fly')) and 0x18 in r.values(tag, 'act')
+
+
+@test('flight_command', 'start command: Ryu on 3 (half circle back + LK+HK) starts and ends flight; '
+      'quarter circle back + LK+HK no longer flies', features=['quick_training', 'flight.ryu',
+                                                               'flight_command.ryu=3'], timeout=3000)
+def _(s):
+    fly_try(s, '214', 'old')
+    s.until(f'{s.pt[0].y}<=0.01 and {s.pt[0].act}<=1', 300, 'back on the ground, standing')
+    fly_try(s, '63214', 'new')
+    s.watch('end', fly=s.pt[0].fly)
+    s.p1.motion('63214', 'LK', 'HK')
+    s.wait(40)
+    s.unwatch('end')
+    s.check('values', lambda r: r.say(
+        f"quarter circle back + LK+HK: {'flew' if flew(r, 'old') else 'no flight'}; half circle back + LK+HK: "
+        f"{'flew' if flew(r, 'new') else 'no flight'}, then again: +0x201 {r.values('end', 'fly')[-1]}") or True)
+    s.check('the old command no longer flies', lambda r: r.true(not flew(r, 'old'), 'flight', 'none', flew(r, 'old')))
+    s.check('the chosen command starts flight', lambda r: r.true(flew(r, 'new'), 'flight', 'on', flew(r, 'new')))
+    s.check('the chosen command ends it', lambda r: r.eq(r.values('end', 'fly')[-1], 0, '+0x201 at the end'))
+
+
+@test('flight_command', 'start command: Ryu on 0 keeps quarter circle back + LK+HK',
+      features=['quick_training', 'flight.ryu', 'flight_command.ryu=0'], timeout=3000)
+def _(s):
+    fly_try(s, '214', 'old')
+    s.check('quarter circle back + LK+HK flies', lambda r: r.true(flew(r, 'old'), 'flight', 'on', flew(r, 'old')))
+
+
+@test('flight_command', "Speed-Up keeps quarter circle back + LK+HK when Flight is on another command (Cable on 8)",
+      features=['quick_training', 'speed_up.cable', 'flight.cable', 'flight_command.cable=8'],
+      p1='cable+ken+akuma', isolate=True, timeout=3000)
+def _(s):
+    try_speed(s, '214', ('LK', 'HK'), 'q')
+    s.check('values', lambda r: r.say(f"quarter circle back + LK+HK: {'sped up' if sped(r, 'q') else 'not sped up'}, "
+                                      f"bars {r['q0.bars']} -> {r['q1.bars']}") or True)
+    s.check('Speed-Up starts', lambda r: r.true(sped(r, 'q'), 'Speed-Up', 'on', sped(r, 'q')))
+
+
+@test('flight_command', "Speed-Up moves to back, down, down-back + LK+HK when Flight is on half circle back "
+      "+ LK+HK, which holds its quarter circle back (Cable on 3)",
+      features=['quick_training', 'speed_up.cable', 'flight.cable', 'flight_command.cable=3'],
+      p1='cable+ken+akuma', isolate=True, timeout=3000)
+def _(s):
+    try_speed(s, '421', ('LK', 'HK'), 'r')
+    s.check('values', lambda r: r.say(f"back, down, down-back + LK+HK: {'sped up' if sped(r, 'r') else 'not sped up'}, "
+                                      f"bars {r['r0.bars']} -> {r['r1.bars']}") or True)
+    s.check('Speed-Up starts', lambda r: r.true(sped(r, 'r'), 'Speed-Up', 'on', sped(r, 'r')))
+
+
 @test('flight_time', 'flight_time.ryu=120 ends the flight after about 95 screen frames',
       features=['flight.ryu', 'flight_time.ryu=120'], original=True, timeout=2400)
 def _(s):

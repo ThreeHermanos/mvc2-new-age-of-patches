@@ -55,7 +55,7 @@ MODS = ROOT / 'mods'
 # The tools that write patches, in the order they run. Their patches are not
 # committed: build, check and tools/patch_notes.py write them first, from the
 # game's own files (generate()). A generated patch says so in its header.
-GENERATED = ('magic_rom_gen', 'flight', 'universal_cancel', 'parry', 'short_jump',
+GENERATED = ('start_commands', 'magic_rom_gen', 'flight', 'universal_cancel', 'parry', 'short_jump',
              'extra_jump', 'infinite_air', 'wall_jump', 'ground_combos', 'speed_up',
              'quick_training', 'quick_start', 'tac', 'custom_combo', 'custom_combo_hits',
              'custom_combo_draw', 'shadow_projectiles', 'armor', 'true_reversal', 'samurai_teleport', 'variable_cross',

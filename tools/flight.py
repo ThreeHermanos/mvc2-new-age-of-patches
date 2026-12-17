@@ -45,7 +45,10 @@ they were play-tested):
     `gate` after it; `gate` does the gate's own +0x411 test, then, for a picked
     character (their byte in the flight table is MARK; the table piece starts as
     zeros), runs the game's command reader 0x8C054E58 on a copy of Storm's
-    flight command record (qcb, then LK+HK together) with its state in +0x560
+    flight command record (qcb, then LK+HK together), or on the start command the
+    character's byte in flight.command picks (the setting flight_command.<character>,
+    tools/flight_command.py; the record from the shared start commands,
+    tools/start_commands.py; the piece flight.cmd picks it), with its state in +0x560
     (8 bytes no code refers to). It is skipped while +0x201 holds another flight's
     value. On a match it consumes the input (0x8C055C3A), clears the character's
     other command inputs in progress (memset +0x364, 104 bytes: the game's own
@@ -211,6 +214,7 @@ from caves import Sym  # noqa: E402
 FILE = '/1ST_READ.BIN'
 LOAD = 0x8C010000
 import game_files  # noqa: E402
+import start_commands  # noqa: E402
 ROOT = game_files.ROOT   # the repository, or the release's folder (tools/game_files.py)
 
 MARK = 0x5A
@@ -387,7 +391,9 @@ def code_gate():
     a.bf('chain')             # another flight's flag: leave it alone
     a.label('read')
     a.w(0x4F22)               # sts.l pr,@-r15
-    a.movl(5, 'RECORD')       # mov.l RECORD,r5
+    a.movl(0, 'CMDSUB')       # mov.l CMDSUB,r0
+    a.w(0x400B)               # jsr @r0               r5 = its command record
+    a.w(0x0009)               #  nop
     a.movw(6, 'KBUF')         # mov.w BUF,r6
     a.w(0x36EC)               # add r14,r6
     a.movl(0, 'READER')       # mov.l READER,r0
@@ -412,10 +418,36 @@ def code_gate():
     a.word('K201', 0x0201)
     a.word('KBUF', BUF)
     a.long('TABLE', Sym('flight.data'))
-    a.long('RECORD', Sym('flight.data:record'))
+    a.long('CMDSUB', Sym('flight.cmd'))
     a.long('READER', READER)
     a.long('PART2', Sym('flight.gate2'))
     a.long('GATE_ON', GATE_ON)
+    out = a.build()
+    return out, a.labels, a.relocs
+
+
+def code_cmd():
+    """r14 = character -> r5 = their flight command record: the start command their
+    byte in flight.command picks (tools/start_commands.py), or Flight's own (0).
+    Uses r0, r1, r2. Speed-Up reads CMDTAB to know a character's flight command."""
+    a = Asm(0x8C000000)       # placed by the build
+    a.w(0x84E1)               # mov.b @(1,r14),r0     character id
+    a.w(0x600C)               # extu.b r0,r0
+    a.movl(1, 'CMDTAB')       # mov.l CMDTAB,r1
+    a.w(0x001C)               # mov.b @(r0,r1),r0     their start command setting
+    a.w(0x2008)               # tst r0,r0
+    a.bt('own')
+    a.w(0x6203)               # mov r0,r2
+    start_commands.record_of(a, 'RECS')
+    a.w(0x000B)               # rts
+    a.w(0x0009)               #  nop
+    a.label('own')
+    a.movl(5, 'RECORD')       # mov.l RECORD,r5      quarter circle back + LK+HK
+    a.w(0x000B)               # rts
+    a.w(0x0009)               #  nop
+    a.long('CMDTAB', Sym('flight.command'))
+    a.long('RECS', Sym(start_commands.PIECE))
+    a.long('RECORD', Sym('flight.data:record'))
     out = a.build()
     return out, a.labels, a.relocs
 
@@ -1140,7 +1172,10 @@ def write_features():
          '# flight_time.<character>=N or flight_time.frames=N (everyone) sets how long',
          '# flight lasts (tools/flight_time.py; Magneto\'s 600, the flyers their own).',
          'flight: ' + ' '.join('+flight.' + slug(i) for i in NEW_IDS),
-         'flight.core: flight',
+         'flight.core: flight +' + start_commands.CORE,
+         '# Settings: flight_command.<character>=1-8, a start command from the shared',
+         '# list instead of quarter circle back + LK+HK (tools/flight_command.py).',
+         'flight_command: @flight_command +flight.core',
          'flight_time: @flight_time +flight.core',
          '# flight_speed.<character>=N (600; Sentinel flies at 800) and',
          '# flight_takeoff.<character>=cancel|hold|instant, .<character>_frames=N',
@@ -1164,6 +1199,7 @@ def pieces():
     gate, _, r1 = code_gate()
     init, il, r2 = code_init()
     gate2, _, r3 = code_gate2()
+    cmd, _, r9 = code_cmd()
     start, _, r4 = code_start()
     tick, _, r5 = code_tick()
     land, _, r6 = code_land()
@@ -1173,6 +1209,10 @@ def pieces():
     return [
         ('flight.gate', gate, r1, CODE1[0], {}, 'flight command check'),
         ('flight.gate2', gate2, r3, CODE3[0], {}, 'flight start/end'),
+        ('flight.cmd', cmd, r9, None, {}, "a character's flight command record (flight.command)"),
+        ('flight.command', bytes(0x3C), [], None, {},
+         'a byte per character id: their flight command (tools/start_commands.py), 0 = '
+         'quarter circle back + LK+HK'),
         ('flight.init', init, r2, CODE2[0], {'flight.init:anim': il['anim'] - CODE2[0]},
          'flight start and animation wrappers'),
         ('flight.start', start, r4, None, {}, 'flight start with takeoff'),

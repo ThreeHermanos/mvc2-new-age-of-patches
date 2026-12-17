@@ -220,8 +220,8 @@
    "sys",
    "Gameplay",
    "Flight",
-   "Give flight to characters who can't already fly, and let the six who can trade theirs for it. Quarter circle back + LK+HK starts flight, and the same command ends it.\n\nSet each character's takeoff, speed and flight time.",
-   "Set each character's takeoff, speed and flight time in the expanded row:\n- Takeoff: the character rises in their jump animation before they can steer. Cancellable (the default, Sentinel's): from about halfway, a button or a new direction ends it early, so an attack can come out. No cancel: the whole takeoff plays. Instant: flying at once.\n- Takeoff length: the game's own flyers' takeoffs, in frames after the first: Iron Man 10, War Machine 13, Doom 14, Sentinel 16 (the default), Dhalsim and M. Bison 19, Magneto 24, Storm 36. It rises to the same height either way, just faster or slower.\n- Speed: 400, 500, 600 (every flyer in the game but Sentinel, and the default), 700, 800 (Sentinel) or 1000.\n- Flight time: 480 frames (Doom, Iron Man, War Machine), 600 (Magneto, Dhalsim, M. Bison; the default) or 900 (Storm, Sentinel), or Custom for any number from 1 to 32767 (see Basics for frames and seconds). It counts from takeoff; air attacks don't pause it, throws do. When it runs out, the character drops straight into a fall, cutting off an air normal; a special, throw or hyper finishes first.\n\nIn flight the character flies in any direction, using their falling animation (the steady loop at the end of a jump), and air attacks are unlimited. Flight ends when the command is done again, the character is hit, time runs out, or they do a special, throw or hyper that moves them up or down (Guile's flash kick, Zangief's spinning piledriver), which then plays out as it would from a jump. Specials that don't (Ryu's fireball and hurricane kick) keep the character flying. Anakaris flies with the leg-pumping loop from his jump instead of a still fall, and in flight his air specials, hyper combos and plain jumping normals keep him at his height; his diving kicks (down or forward + a kick) end flight. His jumping normals there are his super jump's, whose kicks reach farther, except against an opponent on the ground close by (as close as Dhalsim's close normals), where they are his normal jump's. Starting or ending flight interrupts an attack in progress; ending it drops the character straight into a fall. The command doesn't also do a special that shares its motion (Ryu's hurricane kick) or a jumping HK, and Speed-Up moves to its other command for characters with Flight.\n\nDoom, Iron Man, Magneto, Sentinel, Storm and War Machine already fly. Their menus start on their own flight, marked \"(own)\": takeoff (Sentinel's cancellable, the rest No cancel, at their own lengths), speed and time. Left that way, they keep their own flight. Change any of their settings and they fly with Flight instead, on the same command, keeping their own takeoff and flight animations and their flight specials. Unlike the others, their moves that rise or dive don't end flight, just as in their own. Mega Man and Roll can't start it during Beat Plane.",
+   "Give flight to characters who can't already fly, and let the six who can trade theirs for it. Quarter circle back + LK+HK starts flight, and the same command ends it.\n\nSet each character's takeoff, speed, flight time and command.",
+   "Set each character's takeoff, speed, flight time and command in the expanded row:\n- Takeoff: the character rises in their jump animation before they can steer. Cancellable (the default, Sentinel's): from about halfway, a button or a new direction ends it early, so an attack can come out. No cancel: the whole takeoff plays. Instant: flying at once.\n- Takeoff length: the game's own flyers' takeoffs, in frames after the first: Iron Man 10, War Machine 13, Doom 14, Sentinel 16 (the default), Dhalsim and M. Bison 19, Magneto 24, Storm 36. It rises to the same height either way, just faster or slower.\n- Speed: 400, 500, 600 (every flyer in the game but Sentinel, and the default), 700, 800 (Sentinel) or 1000.\n- Flight time: 480 frames (Doom, Iron Man, War Machine), 600 (Magneto, Dhalsim, M. Bison; the default) or 900 (Storm, Sentinel), or Custom for any number from 1 to 32767 (see Basics for frames and seconds). It counts from takeoff; air attacks don't pause it, throws do. When it runs out, the character drops straight into a fall, cutting off an air normal; a special, throw or hyper finish\n- Start command: the command that starts and ends flight, picked from the list Custom Combo and Speed-Up share (see Custom Combo). \"Default\" is quarter circle back + LK+HK, which many characters have a move on: their own move doesn't come out while Flight has that command. The page warns in the character's row, and marks the menu's choices with ⚠, when the command collides with one of their moves or with their Custom Combo or Speed-Up command. Speed-Up moves to back, down, down-back + LK+HK only while Flight is on quarter circle back + LK+HK or half circle back + LK+HK, which holds it.es first.\n\nIn flight the character flies in any direction, using their falling animation (the steady loop at the end of a jump), and air attacks are unlimited. Flight ends when the command is done again, the character is hit, time runs out, or they do a special, throw or hyper that moves them up or down (Guile's flash kick, Zangief's spinning piledriver), which then plays out as it would from a jump. Specials that don't (Ryu's fireball and hurricane kick) keep the character flying. Anakaris flies with the leg-pumping loop from his jump instead of a still fall, and in flight his air specials, hyper combos and plain jumping normals keep him at his height; his diving kicks (down or forward + a kick) end flight. His jumping normals there are his super jump's, whose kicks reach farther, except against an opponent on the ground close by (as close as Dhalsim's close normals), where they are his normal jump's. Starting or ending flight interrupts an attack in progress; ending it drops the character straight into a fall. The command doesn't also do a special that shares its motion (Ryu's hurricane kick) or a jumping HK, and Speed-Up moves to its other command for characters with Flight.\n\nDoom, Iron Man, Magneto, Sentinel, Storm and War Machine already fly. Their menus start on their own flight, marked \"(own)\": takeoff (Sentinel's cancellable, the rest No cancel, at their own lengths), speed and time. Left that way, they keep their own flight. Change any of their settings and they fly with Flight instead, on the same command, keeping their own takeoff and flight animations and their flight specials. Unlike the others, their moves that rise or dive don't end flight, just as in their own. Mega Man and Roll can't start it during Beat Plane.",
    "flight"
   ],
   [
@@ -277,7 +277,7 @@
    "Gameplay",
    "Speed-Up",
    "Give any character Adamantium Wolverine's speed-up (his Berserker Charge): for one bar, they walk, dash, jump and attack faster for 480 frames.",
-   "Quarter circle back + LK+HK. Characters who fly, who already have a move on that command, or who have Flight use back, down, down-back + LK+HK instead: Cammy, Charlie, Dan, Dhalsim, Doom, Felicia, Gambit, Guile, Hayato, Iron Man, Jill, Juggernaut, Ken, M. Bison, Magneto, Mega Man, Psylocke, Roll, Ruby Heart, Ryu, Sakura, Sentinel, Silver Samurai, Storm, Thanos, War Machine.\n\nIt starts with a hyper combo flash (see Basics). Then, for as long as Wolverine's lasts, they walk, dash, jump and attack faster, and glow as Wolverine does. Like Wolverine, their own attacks build no meter while it lasts (being hit still does), and the opponent gains only half the usual meter from their normals. It can't be used again until it runs out.\n\nIt can start on the ground or in the air: from standing, walking, crouching, jumping, a forward dash, a super jump, flight, an air dash or a normal attack. It can't start during a special, throw or hyper, or while being hit or blocking. The command doesn't also do a special that shares its motion, or a kick normal. With no bar, or while already sped up, the command does whatever it would without Speed-Up.\n\nWolverine and Spiral have their own (his Berserker Charge, her Speed Dance, which uses the same timer). Rogue can be picked, and the speed-up she steals with a kiss works as before.\n\nBone Wolverine's starts, on the ground, as his own Berserker Charge, a hyper combo the game has but never lets him use: Wolverine's charge pose and claw thrust, then the same speed-up. Unlike Wolverine's, a partner can come in out of it with a delayed hyper combo. The pause option doesn't apply to it. In the air his starts as everyone else's.\n\nOptions (in the expanded row): a pause after the flash, and ground only. Each character also has a \"Start command\" menu, with the same list of commands as Custom Combo's. A command picked there is used whether or not the character has Flight. The page warns, in the character's row and with ⚠ on the menu's choices, when a character's command clashes with one of their own moves, with Flight's quarter circle back + LK+HK, or with their Custom Combo command.",
+   "Quarter circle back + LK+HK. Characters who fly, who already have a move on that command, or whose Flight is on that command or on half circle back + LK+HK (which holds it) use back, down, down-back + LK+HK instead: Cammy, Charlie, Dan, Dhalsim, Doom, Felicia, Gambit, Guile, Hayato, Iron Man, Jill, Juggernaut, Ken, M. Bison, Magneto, Mega Man, Psylocke, Roll, Ruby Heart, Ryu, Sakura, Sentinel, Silver Samurai, Storm, Thanos, War Machine.\n\nIt starts with a hyper combo flash (see Basics). Then, for as long as Wolverine's lasts, they walk, dash, jump and attack faster, and glow as Wolverine does. Like Wolverine, their own attacks build no meter while it lasts (being hit still does), and the opponent gains only half the usual meter from their normals. It can't be used again until it runs out.\n\nIt can start on the ground or in the air: from standing, walking, crouching, jumping, a forward dash, a super jump, flight, an air dash or a normal attack. It can't start during a special, throw or hyper, or while being hit or blocking. The command doesn't also do a special that shares its motion, or a kick normal. With no bar, or while already sped up, the command does whatever it would without Speed-Up.\n\nWolverine and Spiral have their own (his Berserker Charge, her Speed Dance, which uses the same timer). Rogue can be picked, and the speed-up she steals with a kiss works as before.\n\nBone Wolverine's starts, on the ground, as his own Berserker Charge, a hyper combo the game has but never lets him use: Wolverine's charge pose and claw thrust, then the same speed-up. Unlike Wolverine's, a partner can come in out of it with a delayed hyper combo. The pause option doesn't apply to it. In the air his starts as everyone else's.\n\nOptions (in the expanded row): a pause after the flash, and ground only. Each character also has a \"Start command\" menu, with the same list of commands as Custom Combo's. A command picked there is used whether or not the character has Flight. The page warns, in the character's row and with ⚠ on the menu's choices, when a character's command clashes with one of their own moves, or with their Flight or Custom Combo command.",
    "speed_up"
   ],
   [
@@ -285,7 +285,7 @@
    "Gameplay",
    "Custom Combo",
    "Street Fighter Alpha 3's Custom Combo. Half circle back + LP+HP spends one bar: for 600 frames (about 8 seconds at turbo speed), shadows follow the character and repeat their hits and projectiles, and any normal or special that connects can be cancelled into another. A hyper combo ends it, for free.",
-   "It starts with a hyper combo flash (see Basics). Then the character glows, and blue shadows follow them, repeating their moves: two shadows, 8 and 16 frames behind, unless you change them. Zangief, Doom and M. Bison start it with back, down, down-back + LP+HP instead: Doom's and Bison's hyper combos are half circle back + LP+HP, and Zangief's 360 hyper passes through it.\n\nEvery hit or block the character lands with their own attacks lands again as each shadow catches up, so with two shadows one hit becomes three. Shadow hits do less damage: the first shadow's do half the character's, the second's a quarter, and a third shadow's 1 point each (rounded down, but always at least 1; blocked hits' chip damage too). Otherwise they push back, build meter and count toward the combo and the infinite limit like any hit.\n\nProjectiles too: when the character throws one (a Hadouken, an optic blast), each shadow throws its own as it goes through the motion, from where that shadow is, and it hits like the character's, with that shadow's lower damage (anything it spawns later in its flight hits for full damage). Captain America's and Ruby Heart's are the exception, along with beams that stay attached to the character, like Iron Man's and War Machine's Unibeam: their shadows don't throw them. Assists still hit once, as usual.\n\nAny normal or special that hits or is blocked can be cancelled into another normal or special within 30 frames, just by attacking or doing a special's command. The usual chain rules come first: a button the current normal can chain into chains as usual (jab, then jab again gives the medium), and only other buttons cancel. Starting a hyper combo ends Custom Combo at once, shadows and all, and the hyper combo is free: the bars it took come back once its flash ends (the bars must still be there to start it). Unless \"Dash out\" is picked for the character, a cancel never becomes a dash: pressing both punches together gives the heavy punch instead, and a double tap made during the move is forgotten. With \"Dash out\", both punches or a double tap dash out of the move.\n\nLooping the same thing costs dizzy. A string is the normals the character does without leaving them: a cancel, a special, going back to neutral or being hit ends it (chains stay in one string; specials don't count). When a string that hits is the same as the one before it, ended at most 120 frames earlier, like jab, medium punch, cancel, jab, medium punch, what it took from the opponent's dizzy meter (shadows' hits included) counts double when it ends, and doubles again with each repeat in a row: 2 times, then 4, 8, 16 and so on, up to 256 times. A different string, a string that misses or a longer gap starts the count again. This never dizzies by itself; it leaves the opponent one hit from dizzy at most. Varied strings cost nothing extra. Only the character's own normals make a string.\n\nIt can start from standing, walking, crouching, landing, a jump, a forward dash, a super jump, flight, an air dash or a normal attack, but not during a special, throw, hyper or back dash, or while being hit or blocking. Being tagged out for more than 180 frames ends it.\n\nIn the expanded row each character has five menus: how many shadows (none to 3), how many frames apart they are (4 to 32; any number from 1 to 32 with the build command), whether their hits cancel automatically, whether a cancel can dash (\"Dash out\"), and the start command. \"Start command\" shows the command the character starts with (\"Default\" is half circle back + LP+HP; Zangief, Doom and M. Bison show their own, marked \"(own)\") and picks another command from a list Speed-Up shares: half circle back, back, down, down-back, quarter circle back or half circle forward, each with LP+HP or LK+HK. A longer motion that contains the command starts Custom Combo too (with quarter circle back + LP+HP, so does half circle back + LP+HP). The page warns, in the character's row and with ⚠ on the menu's choices, when a character's command clashes with one of their own moves, with Flight's command or with their Speed-Up command. \"No auto cancel\" keeps the shadows, the glow, the shadows' lower damage and the dizzy cost of repeats for that character, with the game's own chains and cancels.",
+   "It starts with a hyper combo flash (see Basics). Then the character glows, and blue shadows follow them, repeating their moves: two shadows, 8 and 16 frames behind, unless you change them. Zangief, Doom and M. Bison start it with back, down, down-back + LP+HP instead: Doom's and Bison's hyper combos are half circle back + LP+HP, and Zangief's 360 hyper passes through it.\n\nEvery hit or block the character lands with their own attacks lands again as each shadow catches up, so with two shadows one hit becomes three. Shadow hits do less damage: the first shadow's do half the character's, the second's a quarter, and a third shadow's 1 point each (rounded down, but always at least 1; blocked hits' chip damage too). Otherwise they push back, build meter and count toward the combo and the infinite limit like any hit.\n\nProjectiles too: when the character throws one (a Hadouken, an optic blast), each shadow throws its own as it goes through the motion, from where that shadow is, and it hits like the character's, with that shadow's lower damage (anything it spawns later in its flight hits for full damage). Captain America's and Ruby Heart's are the exception, along with beams that stay attached to the character, like Iron Man's and War Machine's Unibeam: their shadows don't throw them. Assists still hit once, as usual.\n\nAny normal or special that hits or is blocked can be cancelled into another normal or special within 30 frames, just by attacking or doing a special's command. The usual chain rules come first: a button the current normal can chain into chains as usual (jab, then jab again gives the medium), and only other buttons cancel. Starting a hyper combo ends Custom Combo at once, shadows and all, and the hyper combo is free: the bars it took come back once its flash ends (the bars must still be there to start it). Unless \"Dash out\" is picked for the character, a cancel never becomes a dash: pressing both punches together gives the heavy punch instead, and a double tap made during the move is forgotten. With \"Dash out\", both punches or a double tap dash out of the move.\n\nLooping the same thing costs dizzy. A string is the normals the character does without leaving them: a cancel, a special, going back to neutral or being hit ends it (chains stay in one string; specials don't count). When a string that hits is the same as the one before it, ended at most 120 frames earlier, like jab, medium punch, cancel, jab, medium punch, what it took from the opponent's dizzy meter (shadows' hits included) counts double when it ends, and doubles again with each repeat in a row: 2 times, then 4, 8, 16 and so on, up to 256 times. A different string, a string that misses or a longer gap starts the count again. This never dizzies by itself; it leaves the opponent one hit from dizzy at most. Varied strings cost nothing extra. Only the character's own normals make a string.\n\nIt can start from standing, walking, crouching, landing, a jump, a forward dash, a super jump, flight, an air dash or a normal attack, but not during a special, throw, hyper or back dash, or while being hit or blocking. Being tagged out for more than 180 frames ends it.\n\nIn the expanded row each character has five menus: how many shadows (none to 3), how many frames apart they are (4 to 32; any number from 1 to 32 with the build command), whether their hits cancel automatically, whether a cancel can dash (\"Dash out\"), and the start command. \"Start command\" shows the command the character starts with (\"Default\" is half circle back + LP+HP; Zangief, Doom and M. Bison show their own, marked \"(own)\") and picks another command from a list Speed-Up shares: half circle back, back, down, down-back, quarter circle back or half circle forward, each with LP+HP or LK+HK. A longer motion that contains the command starts Custom Combo too (with quarter circle back + LP+HP, so does half circle back + LP+HP). The page warns, in the character's row and with ⚠ on the menu's choices, when a character's command clashes with one of their own moves, or with their Flight or Speed-Up command. Flight's command can be moved in the same way. \"No auto cancel\" keeps the shadows, the glow, the shadows' lower damage and the dizzy cost of repeats for that character, with the game's own chains and cancels.",
    "custom_combo"
   ],
   [
@@ -1701,6 +1701,256 @@
       1,
       32767
      ]
+    },
+    {
+     "feature": "flight_command",
+     "suffix": "",
+     "name": "Start command",
+     "default": 0,
+     "options": [
+      [
+       "Default",
+       0
+      ],
+      [
+       "→↘↓↙← + PP",
+       1
+      ],
+      [
+       "←↓↙ + PP",
+       2
+      ],
+      [
+       "→↘↓↙← + KK",
+       3
+      ],
+      [
+       "←↓↙ + KK",
+       4
+      ],
+      [
+       "↓↙← + KK",
+       5
+      ],
+      [
+       "↓↙← + PP",
+       6
+      ],
+      [
+       "←↙↓↘→ + PP",
+       7
+      ],
+      [
+       "←↙↓↘→ + KK",
+       8
+      ]
+     ],
+     "own": {},
+     "start": {
+      "dflt": {
+       "ryu": 5,
+       "zangief": 5,
+       "guile": 5,
+       "morrigan": 5,
+       "anakaris": 5,
+       "strider": 5,
+       "cyclops": 5,
+       "wolverine": 5,
+       "psylocke": 5,
+       "iceman": 5,
+       "rogue": 5,
+       "captain_america": 5,
+       "spider_man": 5,
+       "hulk": 5,
+       "venom": 5,
+       "doom": 5,
+       "tron": 5,
+       "jill": 5,
+       "hayato": 5,
+       "ruby_heart": 5,
+       "sonson": 5,
+       "amingo": 5,
+       "marrow": 5,
+       "cable": 5,
+       "chun_li": 5,
+       "mega_man": 5,
+       "roll": 5,
+       "akuma": 5,
+       "bb_hood": 5,
+       "felicia": 5,
+       "charlie": 5,
+       "sakura": 5,
+       "dan": 5,
+       "cammy": 5,
+       "ken": 5,
+       "gambit": 5,
+       "juggernaut": 5,
+       "storm": 5,
+       "sabretooth": 5,
+       "magneto": 5,
+       "shuma_gorath": 5,
+       "war_machine": 5,
+       "silver_samurai": 5,
+       "omega_red": 5,
+       "spiral": 5,
+       "colossus": 5,
+       "iron_man": 5,
+       "sentinel": 5,
+       "blackheart": 5,
+       "thanos": 5,
+       "jin": 5,
+       "captain_commando": 5,
+       "bone_wolverine": 5,
+       "servbot": 5
+      },
+      "moves": {
+       "ryu": [
+        5
+       ],
+       "zangief": [
+        1
+       ],
+       "guile": [
+        5
+       ],
+       "morrigan": [],
+       "anakaris": [],
+       "strider": [],
+       "cyclops": [],
+       "wolverine": [],
+       "psylocke": [
+        5
+       ],
+       "iceman": [],
+       "rogue": [],
+       "captain_america": [],
+       "spider_man": [
+        6
+       ],
+       "hulk": [
+        6
+       ],
+       "venom": [],
+       "doom": [
+        1,
+        6
+       ],
+       "tron": [
+        6
+       ],
+       "jill": [
+        5
+       ],
+       "hayato": [
+        5
+       ],
+       "ruby_heart": [
+        5
+       ],
+       "sonson": [
+        6
+       ],
+       "amingo": [
+        6
+       ],
+       "marrow": [
+        6
+       ],
+       "cable": [],
+       "chun_li": [],
+       "mega_man": [
+        5
+       ],
+       "roll": [
+        5
+       ],
+       "akuma": [
+        6
+       ],
+       "bb_hood": [
+        3,
+        5,
+        8
+       ],
+       "felicia": [
+        5
+       ],
+       "charlie": [
+        5
+       ],
+       "sakura": [
+        5,
+        6
+       ],
+       "dan": [
+        5
+       ],
+       "cammy": [
+        5,
+        6
+       ],
+       "ken": [
+        5
+       ],
+       "gambit": [
+        5
+       ],
+       "juggernaut": [
+        5
+       ],
+       "storm": [
+        6,
+        7
+       ],
+       "sabretooth": [
+        3,
+        5
+       ],
+       "magneto": [],
+       "shuma_gorath": [],
+       "war_machine": [],
+       "silver_samurai": [
+        5
+       ],
+       "omega_red": [
+        6
+       ],
+       "spiral": [
+        5,
+        6
+       ],
+       "colossus": [
+        6
+       ],
+       "iron_man": [],
+       "sentinel": [],
+       "blackheart": [
+        6
+       ],
+       "thanos": [
+        5,
+        6
+       ],
+       "jin": [
+        6
+       ],
+       "captain_commando": [],
+       "bone_wolverine": [],
+       "servbot": []
+      },
+      "overlap": [
+       [
+        1,
+        6
+       ],
+       [
+        3,
+        5
+       ]
+      ],
+      "flight": 5,
+      "base": 5
+     }
     }
    ]
   },

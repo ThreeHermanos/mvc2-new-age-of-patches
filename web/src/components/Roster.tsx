@@ -4,7 +4,7 @@
 import type { CSSProperties } from 'react';
 import { R, type CharSetting } from '../data';
 import { useApp } from '../ctx';
-import { csOk, csv, rSync, add, fromSel, styOf, kindOf, startClashes, flightOn, cmdName, type Sel } from '../model';
+import { csOk, csv, rSync, add, fromSel, styOf, kindOf, startClashes, dflyOn, cmdName, type Sel } from '../model';
 
 /** "Custom…" asks for a whole number in the setting's range; null: cancelled or not allowed */
 const askCustom = (cs: CharSetting, was: string): string | null => {
@@ -26,7 +26,7 @@ function Options({ cs, c, extra, s, warn }: { cs: CharSetting; c?: string; extra
   const st = cs.start, owned = !!(c && cs.own && c in cs.own);
   return <>
     {cs.options.filter(([, v]) => !(st && owned && String(v) === '0')).map(([t, v]) => <option key={String(v)} value={String(v)}>
-      {st && c && s && String(v) === '0' && st.dfly && c in st.dfly && flightOn(s, c) ? `${cmdName(cs, st.dfly[c])} (Flight)` : t}
+      {st && c && s && String(v) === '0' && dflyOn(s, cs, c) ? `${cmdName(cs, st.dfly![c])} (Flight)` : t}
       {c && cs.own && c in cs.own && String(cs.own[c]) === String(v) ? ' (own)' : ''}
       {warn?.(+v) ? ' \u26A0' : ''}</option>)}
     {extra && !cs.options.some(o => String(o[1]) === extra) && <option value={extra}>{extra}</option>}

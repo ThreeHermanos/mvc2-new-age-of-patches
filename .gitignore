@@ -45,6 +45,7 @@ patches/custom_combo_draw.patch
 patches/custom_combo_hits.patch
 patches/extra_jump.patch
 patches/flash_freeze.patch
+patches/start_commands.patch
 patches/flight.patch
 patches/infinite_air.patch
 patches/magic_rom.patch

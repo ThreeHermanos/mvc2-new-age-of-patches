@@ -61,6 +61,7 @@ import flight_time  # noqa: E402
 import custom_combo  # noqa: E402
 import custom_combo_shadows  # noqa: E402
 import speed_up_command  # noqa: E402
+import flight_command  # noqa: E402
 import quick_start  # noqa: E402
 import universal_cancel  # noqa: E402
 import char_table  # noqa: E402
@@ -131,7 +132,8 @@ ROW_OPTIONS = {'speed_up': speed_up.row_options(),
 ROSTER_SETTINGS = [flight_takeoff.row_char_settings(), [flight_speed.row_char_setting()],
                    [flight_time.row_char_setting()],
                    custom_combo_shadows.row_char_settings(), [extra_jump_count.row_char_setting()],
-                   [air_dash_speed.row_char_setting()], [speed_up_command.row_char_setting()]]
+                   [air_dash_speed.row_char_setting()], [speed_up_command.row_char_setting()],
+                   [flight_command.row_char_setting()]]
 
 # Rows picked by character through tools/char_table.py: row feature id -> its generator.
 CHAR_TABLE = {'infinite_air': 'infinite_air', 'parry': 'parry', 'universal_cancel': 'universal_cancel',
@@ -155,7 +157,7 @@ problems += [f'"{r[2]}" has no feature id' for r in mayhem if not r[-1]]
 problems += [f'unknown feature id {i} (not in patches/features.txt)' for i in ids if i and i not in feats]
 problems += [f'feature id {i} is on more than one row' for i in sorted(set(ids)) if i and ids.count(i) > 1]
 problems += [f'{i} has no row on either page' for i in order
-             if i not in ids and i not in vids and i not in kids and i not in sids and i not in oids and not i.startswith(('magic_rom.', 'air_dash.', 'flight.', 'speed_up.', 'ground_combos.', 'short_jump.', 'custom_combo.',
+             if i not in ids and i not in vids and i not in kids and i not in sids and i not in oids and not i.startswith(('magic_rom.', 'air_dash.', 'flight.', 'speed_up.', 'ground_combos.', 'short_jump.', 'custom_combo.', 'start_commands.',
                                     *(f + '.' for f in CHAR_TABLE), *(k + '.' for k in kids), *(s for s, _ in mg.row_styles()[1:])))
              and i not in {s['feature'] for r in ROSTER_SETTINGS for s in r}]
 problems += [f'variant {v} of {f}: not in patches/features.txt' for f, (_, opts) in VARIANTS.items()
@@ -211,7 +213,8 @@ rom = {'magic_rom': roster(mg.CANDIDATES, mg.ORIGINAL, 'magic_rom.all', mg.ORIGI
                            off="Their own moves use the game's flying flag"),
                   'own': {mg.slug(i): 0 for i in flight.FLYERS},
                   'csets': flight_takeoff.row_char_settings() + [flight_speed.row_char_setting(),
-                                                                 flight_time.row_char_setting()]},
+                                                                 flight_time.row_char_setting(),
+                                                                 flight_command.row_char_setting()]},
        'speed_up': {**roster(speed_up.IDS, speed_up.IDS, None,
                              fixed=[(0x07, 'Has his own Berserker Charge'), (0x31, 'Has her own Speed Dance')]),
                     'csets': [speed_up_command.row_char_setting()]},

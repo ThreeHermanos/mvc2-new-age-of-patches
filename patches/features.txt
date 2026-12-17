@@ -644,7 +644,7 @@ extra_jump.servbot: extra_jump/servbot +extra_jump.core
 # custom_combo = every character; custom_combo.<character> = one character (any mix).
 # custom_combo.core is the shared code they all need.
 custom_combo: +custom_combo.ryu +custom_combo.zangief +custom_combo.guile +custom_combo.morrigan +custom_combo.anakaris +custom_combo.strider +custom_combo.cyclops +custom_combo.wolverine +custom_combo.psylocke +custom_combo.iceman +custom_combo.rogue +custom_combo.captain_america +custom_combo.spider_man +custom_combo.hulk +custom_combo.venom +custom_combo.doom +custom_combo.tron +custom_combo.jill +custom_combo.hayato +custom_combo.ruby_heart +custom_combo.sonson +custom_combo.amingo +custom_combo.marrow +custom_combo.cable +custom_combo.chun_li +custom_combo.mega_man +custom_combo.roll +custom_combo.akuma +custom_combo.bb_hood +custom_combo.felicia +custom_combo.charlie +custom_combo.sakura +custom_combo.dan +custom_combo.cammy +custom_combo.dhalsim +custom_combo.m_bison +custom_combo.ken +custom_combo.gambit +custom_combo.juggernaut +custom_combo.storm +custom_combo.sabretooth +custom_combo.magneto +custom_combo.shuma_gorath +custom_combo.war_machine +custom_combo.silver_samurai +custom_combo.omega_red +custom_combo.spiral +custom_combo.colossus +custom_combo.iron_man +custom_combo.sentinel +custom_combo.blackheart +custom_combo.thanos +custom_combo.jin +custom_combo.captain_commando +custom_combo.bone_wolverine +custom_combo.servbot
-custom_combo.core: custom_combo custom_combo_hits custom_combo_draw shadow_projectiles +speed_up.freeze
+custom_combo.core: custom_combo custom_combo_hits custom_combo_draw shadow_projectiles +speed_up.freeze +start_commands.core
 # Settings: custom_combo_shadows.<character>=0-3 shadows,
 # .<character>_delay=1-32 frames between them, .<character>_cancel=0
 # no automatic cancelling and .<character>_dash=1 a cancel can dash
@@ -707,15 +707,20 @@ custom_combo.captain_commando: custom_combo/captain_commando shadow_projectiles/
 custom_combo.bone_wolverine: custom_combo/bone_wolverine shadow_projectiles/bone_wolverine +custom_combo.core
 custom_combo.servbot: custom_combo/servbot shadow_projectiles/servbot +custom_combo.core
 # <<< custom_combo
+# >>> start_commands: written by tools/start_commands.py
+# The start command records Custom Combo, Speed-Up and Flight share
+# (tools/start_commands.py); their cores need it.
+start_commands.core: start_commands
+# <<< start_commands
 # >>> speed_up: written by tools/speed_up.py
 # speed_up = every eligible character; speed_up.<character> = one character
 # (any mix). speed_up.core is the shared code they all need.
 speed_up: +speed_up.ryu +speed_up.zangief +speed_up.guile +speed_up.morrigan +speed_up.anakaris +speed_up.strider +speed_up.cyclops +speed_up.psylocke +speed_up.iceman +speed_up.rogue +speed_up.captain_america +speed_up.spider_man +speed_up.hulk +speed_up.venom +speed_up.doom +speed_up.tron +speed_up.jill +speed_up.hayato +speed_up.ruby_heart +speed_up.sonson +speed_up.amingo +speed_up.marrow +speed_up.cable +speed_up.chun_li +speed_up.mega_man +speed_up.roll +speed_up.akuma +speed_up.bb_hood +speed_up.felicia +speed_up.charlie +speed_up.sakura +speed_up.dan +speed_up.cammy +speed_up.dhalsim +speed_up.m_bison +speed_up.ken +speed_up.gambit +speed_up.juggernaut +speed_up.storm +speed_up.sabretooth +speed_up.magneto +speed_up.shuma_gorath +speed_up.war_machine +speed_up.silver_samurai +speed_up.omega_red +speed_up.colossus +speed_up.iron_man +speed_up.sentinel +speed_up.blackheart +speed_up.thanos +speed_up.jin +speed_up.captain_commando +speed_up.bone_wolverine +speed_up.servbot
-speed_up.core: speed_up +speed_up.freeze
+speed_up.core: speed_up +speed_up.freeze +start_commands.core
 speed_up.freeze: flash_freeze
 speed_up_pause: speed_up_pause +speed_up.core
 speed_up_ground_only: speed_up_ground_only +speed_up.core
-# Settings: speed_up_command.<character>=1-6, a start command from the shared
+# Settings: speed_up_command.<character>=1-8, a start command from the shared
 # list instead of the default (tools/speed_up_command.py, tools/start_commands.py).
 speed_up_command: @speed_up_command +speed_up.core
 speed_up.ryu: speed_up/ryu +speed_up.core
@@ -842,7 +847,10 @@ ground_combos.servbot: ground_combos/servbot !ground_normal_weights
 # flight_time.<character>=N or flight_time.frames=N (everyone) sets how long
 # flight lasts (tools/flight_time.py; Magneto's 600, the flyers their own).
 flight: +flight.ryu +flight.zangief +flight.guile +flight.morrigan +flight.anakaris +flight.strider +flight.cyclops +flight.wolverine +flight.psylocke +flight.iceman +flight.rogue +flight.captain_america +flight.spider_man +flight.hulk +flight.venom +flight.tron +flight.jill +flight.hayato +flight.ruby_heart +flight.sonson +flight.amingo +flight.marrow +flight.cable +flight.chun_li +flight.mega_man +flight.roll +flight.akuma +flight.bb_hood +flight.felicia +flight.charlie +flight.sakura +flight.dan +flight.cammy +flight.ken +flight.gambit +flight.juggernaut +flight.sabretooth +flight.shuma_gorath +flight.silver_samurai +flight.omega_red +flight.spiral +flight.colossus +flight.blackheart +flight.thanos +flight.jin +flight.captain_commando +flight.bone_wolverine +flight.servbot
-flight.core: flight
+flight.core: flight +start_commands.core
+# Settings: flight_command.<character>=1-8, a start command from the shared
+# list instead of quarter circle back + LK+HK (tools/flight_command.py).
+flight_command: @flight_command +flight.core
 flight_time: @flight_time +flight.core
 # flight_speed.<character>=N (600; Sentinel flies at 800) and
 # flight_takeoff.<character>=cancel|hold|instant, .<character>_frames=N

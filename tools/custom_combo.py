@@ -227,12 +227,11 @@ ALSO_ALT = (0x01,)             # Zangief: his 360 + LP+HP hyper passes through t
 ALLOWED = [0, 1, 2, 3, 4, 5, 6, 0x0A, 0x0D, 0x0E, 0x14, 0x18, 0x1A]
 MASK = sum(1 << x for x in ALLOWED)
 # The start commands: the shared catalog (tools/start_commands.py), its records in
-# custom_combo.record. A character's command is its byte in custom_combo.command
+# the shared piece start_commands.records. A character's command is its byte in custom_combo.command
 # (the setting custom_combo_shadows.<character>_command) when set, else its byte in
 # custom_combo.chars (ON or ALT, which are the catalog's numbers of half circle back
 # and back, down, down-back + LP+HP).
 COMMANDS = start_commands.COMMANDS
-RECORDS = start_commands.records()
 assert (start_commands.number(start_commands.HCB, start_commands.PP),
         start_commands.number(start_commands.BDDB, start_commands.PP)) == (ON, ALT)
 COMMAND_BYTES = bytes(0x3C)    # custom_combo.command: 0 = the character's default
@@ -566,7 +565,7 @@ def code_start():
     pop_return(a)
     a.word('K1D0', 0x1D0)
     a.long('READ', Sym('custom_combo.reader'))
-    a.long('RECORD', Sym('custom_combo.record'))
+    a.long('RECORD', Sym(start_commands.PIECE))
     a.long('READER', READER)
     a.long('MASK', MASK)
     a.long('LEVEL', LEVEL)
@@ -1026,7 +1025,7 @@ def write_features():
             if (proj / f'{char_table.slug(i)}.patch').exists()}
     core = ('custom_combo custom_combo_hits custom_combo_draw'
             + (' shadow_projectiles' if (OUT / 'shadow_projectiles.patch').exists() else '')
-            + ' +speed_up.freeze')
+            + ' +speed_up.freeze +' + start_commands.CORE)
     char_table.write_features(
         'custom_combo', core, 'custom_combo',
         extra=['# Settings: custom_combo_shadows.<character>=0-3 shadows,',
@@ -1066,9 +1065,6 @@ def main():
                                '', '# The code and data: pieces the build places in free space (tools/caves.py).']
     for name, (code, relocs), note in pieces:
         L += caves.piece_lines(name, code, relocs, note=note)
-    L += caves.piece_lines('custom_combo.record', RECORDS,
-                           note='start command records, 24 bytes each: ' + '; '.join(
-                               f'{k + 1} {n}' for k, (_, _, n) in enumerate(COMMANDS)))
     L += caves.piece_lines('custom_combo.command', COMMAND_BYTES,
                            note='a byte a character id: its start command (record number), 0 = its default')
     L += caves.piece_lines('custom_combo.state', bytes(STATE_SIZE),
