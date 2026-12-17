@@ -420,6 +420,29 @@ second step (Magneto's cancel of his blocked move) starts earlier: the one first
 past its second decision. The second step still starts on its own decision frame, so its clips
 play the first level to that frame and then the step.
 
+## Joining a shared step
+
+A step from wakeup3.json is measured once, from one path, and shared by every cell that ends close
+to it. ThirdStep.tsx `spliceScene` plays it after the earlier scene:
+- Each side takes the step over on his own frame (the step's free frame for him, shifted to this
+  path); until then he plays on with the earlier scene's move.
+- The side that takes over first stays where the earlier scene shows him (its hit stops and pushes,
+  the actor's per-frame `dx`, included); Ryu when both do at once. The step's tracks are shifted by
+  that one amount.
+- The step's measured distance between them can differ from this path's: the two Corridor steps,
+  cor_close (measured after the shimmy) and cor_mid (after the dash-in Psylocke), each stand for
+  every cell the Corridor holds Magneto in. The other side is carried from where the earlier scene shows him to where the shifted
+  track takes him over, evenly over the frames he is still busy (a guard stun, a move's end), as a
+  push would, through his per-frame `dx`. No one jumps on the join.
+- A step measured with the two on the other sides of each other is played mirrored: each x turned
+  about the middle and each facing turned. The game plays the same either way round.
+- The earlier scene's per-frame offsets end on each side's takeover frame: from there his track is
+  the measured one.
+
+`tests/autotest/second_scene_check.ts` checks every join: the earlier scene's sprites up to each
+side's own frame and its places up to the step's start, and no frame across the join moving a side
+more than 12 dots beyond the faster of the two scenes' own motion there.
+
 ## Holding back
 
 holdback.ts plays a held ← or ↙ frame by frame (pl_guard_req_ck):

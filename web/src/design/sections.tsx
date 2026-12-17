@@ -153,10 +153,15 @@ export const SECTIONS: Section[] = [
           <li>Contact needs overlap on both sides in each direction; each active frame's boxes count on their own.</li>
           <li>One contact per attack until the move re-arms it.</li><li>A player's attacks pass through shots; shots hit shots.</li></ul>}
         more={<ul><li>A box that starts beyond the target misses it: Silver Samurai's s.LP's last active box, 92 to 152 dots out, passes Ryu 69 dots away.</li>
-          <li>Heights that only touch don't make contact in practice: <code>box_ck</code> accepts an equal distance, but the ×2.142857
-            float scale decides it, and Akuma's s.LP, its bottom 68 dots up, misses Ryu's crouch, its top at 68 (measured).</li>
-          <li>Omega Red's s.HP opens with a box 101 to 169 dots out that passes Ryu 54 away, and hits with the next one, 52 to 222, on 15.</li></ul>}
-        code={<><Code f="src/hit.c" l="51-67" fn="hit_ck_side" />, <Code f="src/hit.c" l="135-168" fn="hit_set" />, <Code f="src/hit.c" l="363-385" fn="box_ck" /></>}
+          <li>Boxes that only touch don't make contact: a hit (<code>hit_box_ck</code>) needs the centres' distance under the
+            half-sizes' sum on both axes, so Akuma's s.LP, its bottom 68 dots up, misses Ryu's crouch, its top at 68 (measured).
+            A throw's test (<code>catch_box_ck</code>, through <code>box_ck</code>) accepts an equal distance.</li>
+          <li>Omega Red's s.HP opens with a box 101 to 169 dots out that passes Ryu 54 away, and hits with the next one, 52 to 222, on 15.</li>
+          <li>An attack strikes one fighter a frame: its first contact spends it, and a fighter struck that frame is out of the
+            other attackers' checks. A thrown fighter can't be hit through his fall and the floor, until he gets up.</li>
+          <li>The check runs on the boxes of the frame's acts, before any reaction: on a contact frame both fighters are checked in
+            the pose of the act the hit cuts, so a jab cut as it comes out still strikes and both hits of a trade land.</li></ul>}
+        code={<><Code f="src/hit.c" l="51-67" fn="hit_ck_side" />, <Code f="src/hit.c" l="135-168" fn="hit_set" />, <Code f="src/hit.c" l="226-260" fn="hit_box_ck" />, <Code f="src/hit.c" l="354-380" fn="box_ck" /></>}
         play={<>Invincibility on a move is simply frames with no hurt box: Ryu's Shoryuken has none on its first 13 frames. The move
           viewer draws them.</>} />
       <h3 id="hits-guard">Guarding</h3>
@@ -165,6 +170,9 @@ export const SECTIONS: Section[] = [
         numbers={<ul><li>No distance check: an attack anywhere on screen, a fireball in flight, an assist's attack, all count.</li>
           <li>The attack flag (byte 10 of the frame, <code>cg_atck_flag</code> 0x80) is set from the attack's first start-up frame, so the guard is up before it is active.</li>
           <li>"Away" has a 14-dot dead zone on the facing side: the opponent must be more than 14 dots past for back to flip.</li>
+          <li>A free fighter with the opponent that far past turns before anything else (<code>pl_turn_ck</code>): standing he turns in
+            N_TURN, crouching in N_CROUCH_TURN, and the act ends there, before it reads the stick. A get-up ends standing, so a
+            cross-up on frame 1 hits him standing whatever he holds (measured: Magneto's tri-jump j.HK).</li>
           <li>With nothing out, back is a walk back and down-back a crouch.</li></ul>}
         more={<p>Anotak's data lists a per-animation ProximityBlock field <Cite id="anotak" />: this flag.</p>}
         code={<><Code f="src/pl_act.c" l="723-741" fn="pl_guard_req_ck" />, <Code f="src/pl_act.c" l="823-835" fn="em_atck_out_ck" /></>}
@@ -175,7 +183,9 @@ export const SECTIONS: Section[] = [
         numbers={<ul><li>Guard type is byte 2 of the hit record: 0 mid (any guard), 2 overhead (fails crouching with down held), 4 low (fails standing without down), 8 unblockable.</li>
           <li>Ryu's crouching kicks are lows; his jumping normals and →+HP are overheads; the rest mids.{' '}
             <Info title="The stepping punch">Measured for the →+HP (stepping punch): it hits Magneto crouch-guarding and is
-              blocked standing (wake-up tests, tech row).</Info></li>
+              blocked standing (wake-up tests, tech row). Its step is partly code: 2 dots a frame on its 19th to 30th frames, 24 in
+              all, counted outside the hit stops, and the rest of the 64 dots in the sprites; both of its hit stops lengthen it
+              (traced).</Info></li>
           <li><b>The direction the attack comes from is never checked.</b></li></ul>}
         code={<><Code f="src/pl_dmg.c" l="428-453" fn="guard_ck" />, <Code f="src/pl_dmg.c" l="160-219" fn="pl_damage" /></>}
         play="There are no left/right unblockables from an assist: a true unblockable needs a high and a low at once. A cross-up works only by turning the defender's back around (the 14-dot rule above)." />
@@ -210,8 +220,10 @@ export const SECTIONS: Section[] = [
           <p>The defender leaves the guard action only when he does something or lets go of back.</p>
           <h5>When the formula is off</h5>
           <ul><li>The attacker's animation doesn't always stand still in the hit stop. On a frame with a jump code (cg_prm bit 7),
-            pl_frame_jump keeps running the frame's timer and loops it back, so the move can end sooner after contact than its
-            frame count says. Magneto's s.LP ends 2 frames early when blocked; his cr.LK doesn't (measured).</li>
+            pl_frame_jump steps the frame each hit stop frame and, with the code's low bits n, starts the frame n − 1 back again
+            (every frame: its "same frame" test compares an unsigned copy with the signed byte, so it never passes). The move
+            can end sooner after contact than its frame count says, or hold: Psylocke's Psy-Blade holds its 0x81 frame through
+            both hit stops and hits again on frame 9, guarded or not (measured). Magneto's s.LP ends 2 frames early when blocked; his cr.LK doesn't (measured).</li>
           <li>A move can hit more than once: Magneto's s.HK is blocked twice, on its 7th frame and again on its 19th, just after the
             first hit stop, and the second block sets guard_timer again (measured).</li>
           <li>Measured blocked on their first active frames: Magneto's cr.LK −1 (11 − 12, the formula's figure; +2 on its last active
@@ -327,9 +339,13 @@ export const SECTIONS: Section[] = [
         code={<><Code f="src/pl_dmg.c" l="357-368" fn="dm_data_set" />, <Code f="src/pl_dmg.c" l="1331-1350" fn="dm_piyo" /></>}
         play="Infinite combos end themselves once enough stun has been dealt; light normals carry the most stun (4) and heavies the least (1)."
         note={<>This project's <Tool f="patches/infinite_rework.patch">infinite_rework</Tool> resets the meter to 40, so it empties in about half the hits.</>} />
+      <Spec name="Launch" trigger="A hit whose reaction knocks the fighter flying (reactions 1, 2 and 21; in the air, most hits)."
+        numbers="The record's angle and strength (bytes 8 and 9), moved by the two weights, give the speed: across strength × cos / 150 dots a frame, up strength × sin / 125, the strength from 400 to 4000. The attacker's own speed is added (up, all of it; half in a super jump). Then the speed falls 0.6875 dots a frame, from the frame after the hit stop."
+        code={<><Code f="src/pl_dmg.c" fn="blow_spd_nml" />, <Code f="src/pl_dm.c" fn="dm_buttobi_fly" /></>}
+        play="A Shoryuken's launch carries the Shoryuken's own rise: Ryu's adds 8 dots a frame up and 6 across to what the record gives." />
       <Spec name="Air recovery" tags={['automatic']}
         trigger="A launched fighter recovers on its own once its byte-6 timer (16 by default) has run out and it is falling fast enough."
-        numbers="No input is read. The recovered fighter is in a super-jump state: unlimited air normals, guard allowed, specials not."
+        numbers="No input is read. The recovered fighter is in a super-jump state: unlimited air normals, guard allowed, specials not. He keeps the launch's speed until the recovery animation ends, then falls no faster than 10 dots a frame."
         code={<><Code f="src/pl_dm.c" l="298-344" fn="dm_buttobi_fly" /></>}
         play="Air combos end in an air-combo ender (an AERIAL_FINISH hit from a super jump), which sends the victim down unrecoverable." />
       <Spec name="OTG" trigger="A lying fighter can be hit in its 12-frame knockdown landing and after the 2 invincible frames of lying down."
@@ -416,14 +432,36 @@ export const SECTIONS: Section[] = [
             screen frames into the leave, about 30 of his own. A happy birthday is a snapback (↓↘→ + A1, one level) that hits both the
             point and the assist, on its own or at the end of a chain; another move that hits both isn't one. After the meaty
             cr.LK hit (standing or low), LP again (the cr.MP chained to it) cancelled into the snapback does it against every
-            answer of Ryu's, 10 damage to Captain; against a crouching Ryu the snapback reaches only Captain.</li>
+            answer of Ryu's, 10 damage to Captain; against a crouching Ryu the snapback reaches only Captain. After the front
+            tri-jump's ↓+LK hit, cr.LP → cr.MP hits Ryu and Captain together on 37 and pops them up; the snapback pressed 24
+            or 25 frames after Magneto lands (on 14) cancels it and hits both on 99 or 100, against a crouching Ryu as well.
+            Pressed a frame sooner it reaches only Captain against the crouch; 26 or 27 frames after, the motion is lost; from
+            28, after the cr.MP's recovery, it hits both again (measured). Where Psylocke's
+            blade (A1 in the chain) has launched both, the snapback cancelling the cr.MK catches them together in the air. The
+            explorer's starts the frame after her last blade hit: on 38 after the meaty and the slp (her last hit on 37), 43 after
+            the late (42), 53 after the cross-up tri-jump (52); it hits both after its flash, on 95, 100 and 110. Started two
+            frames later after the meaty and the slp, or one after the late, it hits Ryu alone; one later after the tri-jump it
+            misses both; started earlier it is under way while her blade still hits (measured, <code>test_wakeup_hit.py</code>
+            'snp probe'). Captain, in hit stun beside Ryu from the blade (about 22 dots on Magneto's side, 24 after the late,
+            level with him after the tri-jump), is launched with him. After the dash over (Dash+A) with the call, the blade
+            launches Ryu alone: he lands on 46, and from 23 Captain stands about 38 dots from him on Magneto's side. The
+            snapback freezes both sides 8 frames after it starts, so it has to start by 37 to hold Ryu in the air. Magneto, down
+            from the air dash → on 36, is 178 dots from Ryu: started on 37, the earliest, it reaches Captain (140 dots) but
+            not Ryu. An air dash ↘ on −10 instead lands him on 23 about 110 dots behind Ryu, and a snapback pressed from 24 to
+            33 hits both; but then he is low behind Ryu on frame 1, and the True Reversals Shoryuken turns and hits him on 4
+            (measured).</li>
           <li>A light that touches only the assist sets <code>hit_flag</code> too, so it chains: Magneto's cr.LP that whiffs Ryu
             and hits Captain chains into the cr.MP (measured).</li>
           <li>The point can call during his own normal. Measured with Psylocke (α, Psy-Blade) called by Magneto: A1 and LK
             pressed together on frame 2 of a meaty cr.LK that hit chain the cr.MK (it hits on 14) and bring Psylocke in from
             frame 4; her blade starts on 26 and hits Ryu on 30 and 37, launching him, so Ryu is in hit stun from 1 to 85: one
             combo. After the cross-up j.HK hit, the same call on landing (16) with cr.LK → cr.MK hits on 20 and 33, and her
-            blade on 44 and 51.</li></ul>}
+            blade on 44 and 51.</li>
+          <li>The jump in (<code>pl_assist_in_set</code>) starts 64 dots up and 640 units behind, crosses in 21 frames and falls
+            0.75 dots a frame more each frame, its rise set to come down in 20: the assist is down on its 21st frame (Captain
+            Commando called on 1 lands on 23, measured). Captain's Corridor as an assist takes record 64 of his file
+            (<code>shl38_00_corridor_init</code>): hit stop 12 and guard stun 18, so a fighter blocking it on 37 is free on 68
+            (measured).</li></ul>}
         code={<><Code f="src/pl_com.c" l="325-421" fn="partner_ck" />, <Code f="src/pl_act.c" l="1080-1097" fn="pl_assist_in_set" />, <Code f="src/pl_main.c" l="1637-1655" fn="act_change_assist_move" />, <Code f="src/s_pl2c.c" l="1456-1474" fn="pl2c_sp_assist" />; measured: <code>tests/autotest/test_assist_rule.py</code>, <code>tests/autotest/test_wakeup_hit.py</code></>}
         play={<>An assist's attack counts for proximity guard and keeps attacking while the point does something else: it covers
           a reversal, extends pressure, and makes high/low mix-ups (<a href="#explorer">explorer</a>).</>}
@@ -494,7 +532,26 @@ export const SECTIONS: Section[] = [
         note={<>Mazroth's FAQ calls the air-guard limit the normal-jump guard break <Cite id="faqMaz" />. This project's <Tool f="patches/throw_tech_super_jump.patch">throw_tech_super_jump</Tool> and incoming_super_jump put those falls in a super jump.</>} />
       <Spec name="Super jump" trigger="Down, then up within 15 frames; or up held as a launcher hits."
         numbers="Up 16 dots a frame; no steering for 7 frames; unlimited air normals and air guards; the first hit taken slows the rise. Some air normals clear the super jump: Dhalsim's ↓ + HP and ↓ + K drills, Morrigan's, Wolverine's and Bone Wolverine's ↓ + HK, Doom's j.HK, Jin's j.HK and the dives of Zangief, Anakaris, Rogue, Hayato, Shuma-Gorath, War Machine, Iron Man and Thanos. Most end on the ground. One that leaves the fighter in the air (a bounce off a hit or block, a drill whose time runs out, Jin's j.HK every time) leaves a normal jump's fall with the air normals and air guard it had left, usually none (Dhalsim's ↓ + HP from a super jump: none, measured). Chun-Li's stomp gives a fresh normal jump on contact."
-        code={<><Code f="src/pl_com.c" l="203-286" fn="pl_sjump_ck, pl_sjump_set" /></>}
+        code={<><Code f="src/pl_com.c" l="203-286" fn="pl_sjump_ck, pl_sjump_set" />; measured: <code>tests/autotest/test_wakeup_hit.py</code> (PSY_FU, the 'hk probe' tests), <code>test_wakeup.py</code> (LAUNCH)</>}
+        more={<><p>Measured: Magneto's cr.HP launcher hitting Ryu on frame 1 (hit stop to frame 11), with ↑ held through the hit
+          stop: his super jump's pre-jump is frames 12 to 15 and he is in the air from 16, whatever Ryu was doing as he got up
+          (a hit confirm). His j.LK pressed on 20 hits Ryu on 22. The infinite's setup, the explorer's confirm: j.HK pressed on
+          17 hits Ryu on 23 (Magneto 112 dots up, Ryu 157) and knocks him away; the air dash ↘ (LP+HP) pressed on 25, in the
+          j.HK's hit stop, moves from 32, down to 17 dots up by 47 and on at that height to 57, and Magneto lands on 67, about
+          180 dots further forward. Pressed before the j.HK hits (4 or 6 frames after it is pressed), the dash cancels the j.HK and nothing
+          lands. Ryu hits the floor on 49 about 125 dots back, rights himself in the air (action 15) and lands on 81, about 175
+          dots beyond Magneto. Heights in the explorer's traces are about 2 game units a dot up, 5/3 across.</p>
+          <p>The 15 frames count from the first frame <code>pl_sjump_ck</code> sees ↓ with no window open; a ↓ held longer opens
+          the next window only once that one runs out. Measured: with ↓ still held from his A1 + cr.MK chain, ↓ ↗ on Magneto's
+          first free frame gives a plain jump; with the lever let go 6 frames before, the same ↓ ↗ gives the super jump
+          (take-off 3 frames, in the air 3 frames after that).</p>
+          <p>Measured follow-ups once Psylocke's Psy-Blade (A1, called with the chained cr.MK) has launched Ryu, Ryu crouch
+          guarding: close, the super jump with j.LK pressed 6 to 12 frames after Magneto is free hits Ryu in the air (8 frames:
+          the hit 10 frames after he is free, 3 damage), after his meaty or late cr.LK, s.LP, and both tri-jumps. After the
+          front tri-jump with the call the blade doesn't launch Ryu and nothing follows. Far, after a dash, assist, jump over:
+          a dash as Magneto lands and cr.LK 12 frames later hits Ryu as he comes down (frame 50, 4 damage). After his own
+          Psylocke setup the dash waits 20 frames and the cr.LK comes 16 after it (frame 47): earlier, Ryu is still in the
+          air and it misses.</p></>}
         play="Air combos happen in super jumps; a super jump is also the safe way to block in the air." />
       <Spec name="Instant overhead" tags={['per character']}
         trigger="A jump, and an air normal pressed on its first frame in the air, against a crouching guard."
@@ -580,7 +637,7 @@ export const SECTIONS: Section[] = [
               motion is hit on 4 for Iron Man and War Machine and not touched for Captain Commando, and their pre-jump gets away
               untouched.</li>
             <li>A cross-up that can't touch misses whatever the defender does (measured: Dhalsim's and Storm's j.HK against Ryu): his
-              jumps, his push block and his guards meet nothing. Holding → and mashing HP (the tech) brings out his →+HP on 5, active
+              jumps, his push block and his guards meet nothing. A throw attempt (→ held, HP mashed) brings out his →+HP on 5, active
               on 27, which hits the attacker after the landing.</li>
             <li>Measured: a jump attack is an overhead (its hit data's guard), so the crouching guard that a reversal motion's ↘ turns
               into doesn't stop it. Magneto's j.HK hit Ryu on frame 3 that way, clipping the front of his turned crouch by under a dot.
@@ -616,11 +673,12 @@ export const SECTIONS: Section[] = [
         note={<>This project's <Tool f="patches/unfly_refill.patch">unfly_refill</Tool> gives the same allowance on any flight start, and on Dhalsim's dive kicks from a super jump.</>} />
       <h3 id="move-def">Defence</h3>
       <Spec name="Push block" trigger="LP+HP on the same frame while guarding, after a blocked hit, still in blockstun (it can be entered during the hit stop)."
-        numbers={<ul><li>Moves the <b>attacker</b> (the fighter whose hit was blocked) back about 212 dots (353 u) over 27 frames; nobody at a wall is moved.</li>
+        numbers={<ul><li>Moves the <b>attacker</b> (the fighter whose hit was blocked) back about 212 dots (353 u) over 27 frames, 16 dots a frame slowing to 1 (<code>guard_back_tbl</code>), from the second frame after the guard's hit stop; nobody at a wall is moved.</li>
+          <li>It ends the defender's own guard slide: its start (<code>act_guard_back_init</code>) points his slide at an empty table, so he keeps only the one step he took the frame before (6 dots after Magneto's cr.LK, measured).</li>
           <li>The defender's remaining blockstun becomes a fixed 27 frames, guarding anything that comes; then he is free.</li>
           <li>Out of guard, the same LP+HP is a dash, or a back dash with back held, but only standing: with ↙ or ↓ held it is a crouching normal.</li></ul>}
         more={<p>A crouch checks normals first (<code>act_crouching</code>), so with ↙ or ↓ held LP+HP is a crouching normal (Ryu's cr.HP, measured).</p>}
-        code={<><Code f="src/pl_com.c" l="188-200" fn="dash_cancel_ck" />, <Code f="src/pl_main.c" l="990-1012" fn="act_guard_back" /></>}
+        code={<><Code f="src/pl_com.c" l="188-200" fn="dash_cancel_ck" />, <Code f="src/pl_main.c" l="990-1029" fn="act_guard_back, act_guard_back_init" /></>}
         play="It ends block pressure by distance. Against an assist it pushes the assist."
         note={<>SuperCombo gives push block 23 frames <Cite id="scSystem" />; the code's push table has 27 steps. This page goes with 27.</>} />
       <Spec name="Throws" trigger="Forward or back + HP or HK: tried before the normal each time the button is pressed."
@@ -638,7 +696,7 @@ export const SECTIONS: Section[] = [
             Marrow's s.HP 43, Jin's 39, Chun-Li's →+HP 38, Akuma's 37, Cammy's s.HP 36, Psylocke's 26, Colossus's 24.
             Anakaris's long s.HP adds an arm box and moves nothing else.</li>
           <li>Measured (all-pairs tests): a fighter walking back can still be thrown. Against an attacker who backs off from 5 frames
-            before the get-up ends (the bait), →+HP on frame 5 throws him if the defender's throw reaches him then. The distance
+            before the get-up ends (the shimmy), →+HP on frame 5 throws him if the defender's throw reaches him then. The distance
             follows each side's walking speed (<code>walk_spd_tbl</code>, chrmove.c, set by <code>pl_walk_spd_set</code>): 135.8
             units with Magneto backing off Ryu, plus the attacker's back speed for about 10 frames, less the defender's forward speed
             for about 4. That predicted all 11 pairs played. Zangief, Juggernaut, Amingo and Colossus are thrown by Ryu. Zangief,
@@ -657,7 +715,9 @@ export const SECTIONS: Section[] = [
             throw record's vector (+8, 32 steps a turn), its x negated by the thrower's <code>pl_dir</code>, whichever way the victim
             faces (<Code f="src/pl_dmg.c" l="1838-1849" fn="catch_blow_spd_fix" />). Chun-Li's unused air hyper shows both: grip 9
             (82 dots for Ryu) holds him on the side away from her kick, and record 0x22's vector 4 flings him on that way (measured;
-            the Mayhem feature <Tool f="tools/chun_li_shichisei.py">chun_li_shichisei</Tool> mirrors both).</li></ul>}
+            the Mayhem feature <Tool f="tools/chun_li_shichisei.py">chun_li_shichisei</Tool> mirrors both). Magneto's throw (15/0)
+            names grip 13 on its first frame, held through the grab's 10-frame freeze: 65 dots in front of him and 54 up for Ryu,
+            where the throw-break trace has Ryu.</li></ul>}
         code={<><Code f="src/pl_act.c" l="195-200" fn="pl_nml_atck_ck" />, <Code f="src/hit.c" l="287-343" fn="pl_catch_ck, catch_ck" />, <Code f="src/s_pl06.c" l="2183-2244" fn="pl06_catch_ck, jump_catch_ck" /></>}
         play={<>Throws beat a defender who blocks, because a guarding fighter only guards while something is out <Cite id="sirlin" />. "Throws on frame 1" <Cite id="scSystem" /> agrees with the code.</>} />
       <Spec name="Throw tech" trigger="Forward or back held + HP or HK pressed while being thrown."
@@ -672,7 +732,7 @@ export const SECTIONS: Section[] = [
           <tr><td>Get-up, rise or roll</td><td>every frame</td></tr><tr><td>Lying down</td><td>2 frames, then hittable</td></tr>
           <tr><td>After an OTG</td><td>the rest of that knockdown</td></tr><tr><td>Stun pop</td><td>all of it</td></tr>
           <tr><td>After a hyper's freeze</td><td>12</td></tr><tr><td>Crossover counter partner</td><td>coming in + 30</td></tr>
-          <tr><td>Tag, assist, DHC entries; all exits</td><td>every frame</td></tr><tr><td>Throw tech</td><td>4</td></tr>
+          <tr><td>Tag, assist, DHC entries; all exits</td><td>every frame (an assist: to his landing and the frame after)</td></tr><tr><td>Throwing, or being thrown</td><td>not a timer: all of it</td></tr><tr><td>Throw tech</td><td>4</td></tr>
           <tr><td>A move's own invincibility (Shoryuken)</td><td>not a timer: frames with no hurt box</td></tr></tbody></table>}
         code={<><Code f="src/pl_main.c" l="306-309" />, <Code f="src/pl_main.c" l="835-893" fn="act_get_up_*" /></>}
         play="There is no reversal flag or reversal invincibility in the code: a reversal is a move whose first frames have no hurt box, done on the first frame it is allowed." />
@@ -713,7 +773,7 @@ export const SECTIONS: Section[] = [
       <Spec name="Getting up" trigger="A knockdown: the 12-frame landing, lying down, then the get-up."
         numbers={<ul><li>Lying ends when its timer (the record's byte 7, usually 0) runs out, or mashing empties a count of 10.</li>
           <li>Rise 30 frames for everyone (measured).</li>
-          <li>Forward roll 42 (back, down-back or down + a button during the knockdown, after the throws and the hit reactions that set <code>ukemi_flag</code>, the sweep's among them); back roll 30, only after an OTG.</li>
+          <li>Forward roll 42 (back, down-back or down + a button during the knockdown, taken as he lands: the throws' catches and every knock-flying or slam reaction set <code>ukemi_flag</code>, <code>dm_buttobi_ukemi_ng</code> clears it); back roll 30, only after an OTG.</li>
           <li>An air hit that knocks down sets <code>down_hit_flag</code>, so lying down ends at once: after an air-combo slam the get-up starts 12 frames after landing.</li>
           <li>Every get-up frame: can't be hit or thrown.</li></ul>}
         more={<ul><li>The rise ends on the frame marked END, where <Code f="src/pl_char.c" l="97" fn="pl_char_move" /> returns below 0 and <Code f="src/pl_main.c" l="867" fn="act_get_up_rise" /> stands him up. What the animation goes on to after it never plays, so the frame lengths added past END overcount (Guile's 36, Thanos's 32).</li>
@@ -735,7 +795,9 @@ export const SECTIONS: Section[] = [
             <Info title="Buttons on frame 1">The buttons are read while he is still getting up, and normals are not held over
               (measured: a single cr.LP press on each frame from −4 to 1 starts nothing, one on 2 starts and is active on 5). A jab
               mash that presses every other frame from frame -4 lands its presses on the even frames: the first jab starts on frame 2,
-              a frame behind a press made on frame 1 itself (measured in all 567 all-pairs mash cells that jabbed).</Info></li>
+              a frame behind a press made on frame 1 itself (measured in all 567 all-pairs mash cells that jabbed). A jab that hits or
+              is blocked chains: the next press after its hit stop is Ryu's cr.MP, from 16, active on 22, and it hits again in the
+              jab's stun; one that whiffs is followed by the next jab a frame later, every 16 frames (traced).</Info></li>
           <li><b>Jump:</b> up held starts the jump on frame 1, and its hurt box (no legs) is in place for frame 1's hit check.</li>
           <li><b>Specials:</b> not on frame 1 in the original game: the command check runs while he is still getting up, and the second pass sees no new press. The earliest is frame 2, a one-frame window.{' '}
             <Info title="The frame-2 Shoryuken">The explorer's Shoryuken row without True Reversals is that best case: the motion as
@@ -781,11 +843,12 @@ export const SECTIONS: Section[] = [
             it (measured). Sentinel's rocket arm (<Code f="src/shl34_03.c" fn="shl34_03_init" />) misses a standing Ryu at the frame-1 throw
             spacing and reaches the walking-back Magneto only on 27 (measured). Its boxes are where the model has them (read
             from RAM), but the head enters the hit check only in its init, before it has a box, and the parts, 32 dots apart
-            beyond it, only on even frames while the head's <code>b</code> is set: up close only the head overlaps (listed under
-            the known model gaps).</li>
+            beyond it, only on odd game frames while the head's <code>b</code> is set: up close only the head overlaps, and the
+            head never strikes (listed under the known model gaps).</li>
           <li><b>A meaty s.HK against a jump from frame 1</b> (measured): Ryu's pre-jump hurt box is 30 to 90 dots up. Hayato's s.HK opens with a box 9 to 29 up, under it, and its high box comes out on 22, after Ryu has left, so the jump clears it. Silver Samurai's, active on frame 1 only, meets Ryu's last get-up hurt box and hits.</li>
           <li><b>Iceman's assist setup</b> (psy) has its first input on frame −26, the frame his sweep's recovery ends (act 20 through −27, standing up from −26): the input lands on his first free frame, as a player's would, and the assist hits on 2 as modelled (measured).</li>
-          <li><b>The front tri-jump against a crouch</b> is timed a frame earlier: timed for a standing Ryu, the j.LK reaches a crouching one on frame 2 (measured), inside a frame-2 Shoryuken's invincibility; a frame earlier it meets the crouch on frame 1.</li></ul>
+          <li><b>The front tri-jump against a crouch</b> is timed a frame earlier: timed for a standing Ryu, the ↓+LK reaches a crouching one on frame 2 (measured), inside a frame-2 Shoryuken's invincibility; a frame earlier it meets the crouch on frame 1.</li>
+          <li><b>A second tri-jump after the blocked front one</b> starts 3 frames after Magneto is free: a super jump's ↓ on his first frames back on the ground gives a plain jump (measured).</li></ul>
           <h5>Movement and spacing</h5><ul>
           <li><b>A forward or back jump out of the setup</b> carries Ryu far: against Jin he lands 380 to 440 units away and his attack from the landing misses. Venom and Spiral are free in time to block it (57 and 62, measured).</li>
           <li><b>Holding back, or LP+HP from a walk, can move the defender out of reach</b> (measured): Spiral walks 20 units back by frame 4, and the late cr.LK falls short. Shuma-Gorath's ↙ + LP+HP against the dash-in cross-up is a back dash (act 11), 285 units away by frame 3.</li>
@@ -809,7 +872,9 @@ export const SECTIONS: Section[] = [
           <li>The pre-jump is still on the ground for throws: a throw on frame 4 meets the last pre-jump frame.</li>
           <li>Escaping is all it does: the attacker has recovered long before the jumper lands.</li>
           <li>The chicken guard: ↑ or ↗, then back held in the air. Against a throw on frame 4 or 1 (its s.HP comes out and is
-            air-guarded on 12 or 6), the air guard cuts the jump short: Ryu is down and free on 41 or 28, Magneto on 50 or 44.</li></ul>}
+            air-guarded on 12 or 6), the air guard cuts the jump short: Ryu is down and free on 41 or 28, Magneto on 50 or 44. With no
+            air guard the s.HP hits him. The wake-up explorer's ↑ and ↗ rows are the chicken guard; the jump with no air guard is a
+            second-step choice in those cells, the bad one.</li></ul>}
         more={<ul><li>The throw-reach box must still meet the pre-jump's catch box: Magneto's reaches up to 49 dots, Zangief's pre-jump
             catch box starts at 63, so Zangief's 5-frame pre-jump isn't thrown on 4 and the →+HP comes out as the s.HP, which hits his
             rising jump on 12; holding ↖, the s.HP starting inside the pre-jump makes it a standing guard, which blocks on 9 (measured).</li>
@@ -877,9 +942,10 @@ export const SECTIONS: Section[] = [
             frames, so the catch is on its 7th). After their own knockdown Zangief's SPD, Morrigan's Vector Drain, Venom's Web Throw,
             Amingo's grab, Felicia's Hell Cat and Colossus's Giant Swing make it; the Flying Power Bomb (68 frames), Spider-Man's Web
             Throw and Spiral Catch don't.</li>
-          <li><b>No roll after the slam or a launcher:</b> the roll needs <code>ukemi_flag</code>, which only a throw's catch and a
-            sweep's hit reaction set. After Magneto's slam the roll input does nothing (measured); after the launchers and Omega Strike
-            the same follows from the code (inferred). So the roll row is every setup landing, not "no setup is ready".</li>
+          <li><b>No roll once lying down:</b> the roll is taken only as he lands from the knockdown (<code>dm_buttobi_down</code>,
+            <code>dm_slam_down</code>), with the input already read by <code>sjump_ukemi_ck</code>; the slam's reaction sets
+            <code>ukemi_flag</code> as every knock-flying one does (<code>dm_blow_set</code>, <code>dm_down_set</code>). Entered while Ryu
+            lies there after Magneto's slam, the input does nothing (measured). So the wake-up explorer has no roll row.</li>
           <li><b>Projectiles</b> are effects, with no frames of their own in the bundled data: their columns are judged by rule (guarded
             high or low unless the hit data says low, a jump's start is at their height, an invincible reversal passes through and finds
             the attacker far away), and their timing is unknown.</li></ul>}
@@ -900,10 +966,15 @@ export const SECTIONS: Section[] = [
       <h3 id="wake-second">The second step</h3>
       <p>When Ryu blocks one of Magneto's light setups (the meaty cr.LK, the s.LP and both tri-jumps), both sides choose again as the
         block stun starts; when he jumps up or forward out of the meaty cr.LK, they choose again while he is in the air. Picking
-        such a cell in the <a href="#explorer">explorer</a> opens a second matrix, every pair played in Flycast (292 pairs,{' '}
+        such a cell in the <a href="#explorer">explorer</a> opens a second matrix, every pair played in Flycast (456 pairs,{' '}
         <code>tests/autotest/test_wakeup2.py</code>), scored by who is hit or thrown first.{' '}
-        <Info title="The second step's options">Magneto's medium and heavy follow-ups at each height, a tick throw, a shimmy and
-          another tri-jump, against Ryu's crouch guard, stand guard, jump back, jab mash, throw mash, Shoryuken and push block.</Info></p>
+        <Info title="The second step's options">Magneto's cr.MK (chained; after a tri-jump, from his landing, the cr.LK →
+          cr.MK with Psylocke's call, A1, the bread and butter), cr.HK and cr.HP launcher (not after the front tri-jump), a
+          tick throw, a shimmy and another tri-jump; with Ryu's call, his cr.MK or cr.HP on Captain Commando and the
+          snapback too. Against Ryu's crouch guard, stand guard, jump back, jab mash, throw mash, push block and heavy fireball
+          (↓↘→+HP), which he starts once, on the first frame he is free and facing Magneto: still in a stun then, he goes on
+          crouch-guarding. A reversal pressed later than that is a later decision, so the second step has none. The standing
+          chain and heavies (s.MK, s.HK, s.HP) are left out: nothing they do the low ones don't do better.</Info></p>
       <ul>
         <li><b>A light that hits</b> decides its cell: it chains into a medium (the same button again) or a heavy (<Code f="src/s_pl2c.c" fn="nml_tbl" />), and everything combos.{' '}
           <Info title="Chains after a hit">Chains work on hit or block. After a meaty cr.LK the chain starts on frame 12, inside the hit
@@ -911,12 +982,18 @@ export const SECTIONS: Section[] = [
             crouching Ryu, the s.HP passes over him; everything else lands.</Info></li>
         <li><b>Scoring</b>: a hit or throw counts 1 for the side that lands it. With nothing landing the cell is neutral: after
           blocks it notes who is free first, by how many frames (even: the same frame); with no contact at all it is plain neutral.</li>
-        <li><b>Blocked</b>, the second step is neutral: Ryu has an answer that nothing lands on, the push block, and after the
-          cross-up the jab mash and the Shoryuken too. Holding the first guard loses: a stand guard to cr.MK and cr.HK, a crouch
+        <li><b>Blocked</b>, the second step is neutral: Ryu has an answer that nothing lands on, the push block, and the jab
+          mash and the heavy fireball too after the meaty cr.LK. After a tri-jump Psylocke's blade (in on 29, or 34 after the
+          cross-up; her Psy-Blade starting on 51 or 56) catches the jab mash, the throw mash, the stand guard and the jump back. With Ryu's call the
+          push block stays safe only after the cross-up, where Ryu comes out ahead (33 in 100); after the meaty cr.LK, the s.LP
+          and the front tri-jump no single answer is safe and the two sides' mixes come out even. The heavy fireball, started
+          on Ryu's free frame (24, or 27 after the cross-up), hits another tri-jump every time and the walk-in tick throw after
+          the meaty cr.LK; after the s.LP and both tri-jumps the tick throw takes him first. Against the chained cr.MK, cr.HK or
+          launcher he is still in block stun on its frames, so it never comes out and he keeps guarding. Holding the first guard loses: a stand guard to cr.MK and cr.HK, a crouch
           guard to the tick throw and another tri-jump.{' '}
           <Info title="Ryu's answer after a block">The push block (LP+HP mashed in the block stun) pushes Magneto out of reach after the cr.LK, the s.LP and the front tri-jump.
-            Nothing lands, but who is ahead varies: after a ground light, a chained s.MK, s.HK, s.HP or cr.HK pushed away leaves Ryu
-            free first (the cr.MK and the cr.HP launcher leave Magneto 5 ahead); against the tick throw, the shimmy and another
+            Nothing lands, but who is ahead varies: after a ground light, a cr.HK pushed away leaves Ryu 5 frames ahead (the cr.MK
+            and the cr.HP launcher leave Magneto 5 ahead); against the tick throw, the shimmy and another
             tri-jump, with nothing to push, Ryu is still mashing and Magneto is free 16 to 44 frames first. After the cross-up,
             Magneto lands so close that the jab mash and the Shoryuken are safe too.</Info></li>
         <li><b>Jumped out of the meaty cr.LK</b>: Magneto is free on 14 and Ryu lands on 50 or 51. Magneto stands guard,
@@ -932,8 +1009,14 @@ export const SECTIONS: Section[] = [
         <li><b>Throws after a block</b> (measured, a crouching Ryu): after the blocked cr.LK and s.LP, Magneto walks in for 10
           frames and throws on Ryu's 11th free frame; after a blocked tri-jump, 7 frames after his block stun ends. A standing guard
           that holds back walks Ryu out of reach.</li>
-        <li><b>The shimmy</b>: Magneto walks back, crouch-guards and sweeps what he sees recovering. Ryu's throw attempt out of
-          reach is his s.HP, which reaches the shimmy and is blocked; a jab mash or a Shoryuken is swept.</li>
+        <li><b>The shimmy</b>: Magneto walks back (← held) while Ryu can't act yet, then holds ↙ from Ryu's free frame, a
+          crouching guard at that range. He never attacks in it: Ryu's throw attempt out of reach is his s.HP, which reaches the
+          shimmy and is blocked, and a jab mash or a Shoryuken is blocked or whiffs, leaving Magneto ahead for the next decision.
+          After a cross-up tri-jump, ← walks toward Ryu, so he is still in throw range when Ryu is free and Ryu's throw lands.
+          After the cr.HP launch Ryu is free in the air (52, down on 60): any back held is the same air guard and high or low
+          counts only from the landing, so his answers are the jump-out's. His j.HK pressed on 54 hits the shimmy on 61 (on 50
+          it is blocked, on 52 or from 56 it misses); the air guard, the Shoryuken on landing and the landing guard are all
+          neutral (measured, <code>test_wakeup_hit.py</code> AIR_ROWS and the 'air probe' tests).</li>
       </ul>
 
       <h3 id="wake-later">Later steps</h3>
@@ -993,7 +1076,7 @@ export const SECTIONS: Section[] = [
             <p>Measured against the meaties: Zangief's Double Lariat (LP+HP) comes out on frame 1 only with True Reversals: frame 1 is
               still the get-up's last (dm_flag 0), so it runs a frame behind its frame data, its hurt boxes back on 5 and its hit on 6.
               Without True Reversals the press on frame 1 is his s.HP: he stands, and the meaty cr.LK, s.LP, s.HK and the tri-jump hit
-              him on frame 2; the baiting Magneto blocks the s.HP on 17.</p></Info></li>
+              him on frame 2; the shimmying Magneto blocks the s.HP on 17.</p></Info></li>
         <li><b>→ + HP:</b> a throw if the target is in reach and throwable, else the normal. Against a waking Ryu on frames 1–3, or a guarding one, Magneto gets s.HP: a meaty and a throw in one input (<Code f="src/pl_act.c" l="195-200" fn="pl_nml_atck_ck" />).</li>
         <li><b>↙ + LP+HP:</b> a push block after a blocked hit (<Code f="src/pl_com.c" l="188-200" fn="dash_cancel_ck" />), plain guarding while an attack is out, and with nothing out a crouching normal (Ryu's cr.HP), not a back dash.{' '}
           <Info title="The push-block mash on wake-up">↙ is a crouch, and a crouch checks normals before the dash (measured: Ryu's

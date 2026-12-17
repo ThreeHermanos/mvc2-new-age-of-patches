@@ -5,8 +5,8 @@
 
    - Hit stop: both fighters freeze for the hit record's hit_stop (byte 5). The attacker's
      animation and motion stop for hit_stop frames, except frames with a jump code (cg_prm bit 7),
-     whose animation plays on (his place still holds: scene.ts poseAt m): leaving one whose low
-     bits are n steps back n - 1 frames (pl_frame_jump). The
+     whose animation plays on (his place still holds: scene.ts poseAt m): each hit stop frame on
+     one whose low bits are n then steps back n - 1 frames and starts it again (pl_frame_jump). The
      defender stops for one frame more (a thrown fighter doesn't). Their later segments start
      that much later; before a later contact of theirs, the segments between give the frames
      back, latest first, so that contact keeps its frame.
@@ -21,16 +21,14 @@
    - Marks: a spark carries the record's hit mark (byte 0x0B); the fighter hit doesn't flash. */
 import { animAt, chain, dur, type CharData } from '../moves/model';
 import { poseAt, type Actor, type Scene, type Seg, type Spark } from './scene';
+import { guardBackFrom } from './profile';
+import GT from './game_tables.json';
 
 /** guard_back_set's back_step_tbl: dots a frame */
-export const BACK_STEPS = [
-  [6, 5, 4, 4, 3, 2, 2, 1, 1, 1, 1],
-  [6, 6, 6, 5, 5, 5, 4, 4, 3, 3, 2, 1, 1, 1, 1, 1],
-  [8, 8, 8, 7, 7, 7, 6, 5, 5, 4, 3, 2, 1, 1, 1, 1, 1, 1, 1, 1],
-  [10, 10, 10, 9, 9, 9, 8, 7, 7, 6, 5, 4, 3, 3, 3, 3, 1, 1, 1, 1],
-  [11, 11, 9, 9, 7, 7, 5, 5, 2, 2, 0, 0],
-];
-/** a contact with no record: the files' usual hit stop (a throw's, measured) */
+export const BACK_STEPS = (GT.back_step_tbl as number[][]).map(l => l.slice(0, l.indexOf(-1) < 0 ? l.length : l.indexOf(-1)));
+/** a contact with no record: a throw's grab, whose freeze each thrower's own catch set-up sets
+ *  (TBL_CATCH_SET: s_pl2c.c pl2c_catch_set, s_pl00.c nml_p_set and the rest: hit_stop = 10, the
+ *  value 160 sites in the character code set) */
 export const HIT_STOP = 10;
 /** a hit or guard mark shows from the frame after the contact (measured) */
 export const MARK_DELAY = 1;
@@ -108,8 +106,10 @@ function locate(c: NonNullable<ReturnType<typeof framesOf>>, e: number): [number
 }
 
 /** the game frame into animation g/i an attacker shows after j of its hit stop frames, from e0
- *  (pl_frame_jump: frames with cg_prm bit 7 play on, and leaving one with low bits n steps back
- *  n - 1 frames) */
+ *  (pl_frame_jump: on a frame with cg_prm bit 7 the animation steps once, then with low bits n goes back
+ *  n - 1 frames and starts that one again. Its "the same frame: stay" test compares an unsigned
+ *  copy of cg_prm with the signed field, so for these codes it never passes: the step back comes
+ *  every hit stop frame, whether or not the frame ended) */
 export function jumpCodes(C: CharData, g: number, i: number, e0: number, j: number) {
   const c = framesOf(C, g, i); if (!c) return e0;
   let e = e0;
@@ -117,13 +117,16 @@ export function jumpCodes(C: CharData, g: number, i: number, e0: number, j: numb
     const [k, start] = locate(c, e), prm = parseInt(c.frames[k][2].substr(0, 2), 16);
     if (!(prm & 0x80)) continue;
     e++;
-    if (e >= start + dur(c.frames[k]) && !(prm & 0x40) && (prm & 15)) {
+    if (!(prm & 0x40) && (prm & 15)) {
       const back = k - ((prm & 15) - 1);
       e = start - c.frames.slice(back, k).reduce((n, f) => n + dur(f), 0);
     }
   }
   return e;
 }
+
+/** an animation with a jump code (cg_prm bit 7) on some frame: a move timed by its program */
+const loops = (C: CharData, g: number, i: number) => !!framesOf(C, g, i)?.frames.some(f => parseInt(f[2].substr(0, 2), 16) & 0x80);
 
 /** the segment index of actor segs holding frame t */
 const segIndex = (segs: Seg[], t: number) => { let j = -1; segs.forEach((s, n) => { if (s.at <= t) j = n; }); return j; };
@@ -135,13 +138,23 @@ function delay(segs: Seg[], j: number, L: number, anchor: number | null) {
   const z = segIndex(segs, anchor);
   if (z <= j) return;
   for (const s of segs.slice(j + 1, z)) s.at += L;
+  // what the hit stop pushes to the next contact or past it never comes: a held direction's frames
+  // (holdback.ts playHold: the guard's end, the walk; the stun, its hit stop first, lasts until
+  // then, trace slp_sg: 5/3 from the contact to the low's hit on 21), or the stand after a move
+  // (trace bait_tech: the stepping punch runs on, its hit stops added, until the launcher hits)
+  const cut = segs.slice(j + 1, z).filter(s => s.at >= segs[z].at);
+  if (cut.length) { for (const s of cut) segs.splice(segs.indexOf(s), 1); return delay2(segs, j, segIndex(segs, anchor)); }
+  delay2(segs, j, z);
+}
+function delay2(segs: Seg[], j: number, z: number) {
   for (let n = z - 1; n > j; n--) segs[n].at = Math.max(segs[j].at + 1, Math.min(segs[n].at, segs[n + 1].at - 1));
 }
 
 /** the scene played by the game's rules: new segments (with their freezes), each actor's
  *  offsets a frame (the shake and the slide), the sparks with their marks, and the contacts */
-/** opts.pushBlock: the defender's first guard is a push block (measured.ts moves both), so it has
- *  no slide of its own. opts.timed: the plan's frames are the game's already (a second step's,
+/** opts.pushBlock: the defender's first guard is a push block (measured.ts slides the attacker): its
+ *  own slide stops where the push block starts (act_guard_back_init points step_adrs at an empty
+ *  table, guard_back_end), so only the steps before that frame are taken. opts.timed: the plan's frames are the game's already (a second step's,
  *  from the measured cell): the hit stops freeze the fighters inside them and the reactions keep
  *  their planned lengths, nothing after a contact moves later */
 export function playRules<S extends Scene>(S0: S, opts: { pushBlock?: boolean; timed?: boolean } = {}): S {
@@ -184,8 +197,21 @@ export function playRules<S extends Scene>(S0: S, opts: { pushBlock?: boolean; t
     if (s.tint === 'hit' && s.g === CAUGHT && !sparked.has(s.at) && j > 0 && a.segs[j - 1].g !== CAUGHT) add(s.at, d, j, 'throw', poseAt(orig[d], s.at)?.x ?? 0);
   }));
   contacts.sort((p, q) => p.at - q.at);
-  if (opts.pushBlock) { const pb = contacts.find(c => c.kind === 'guard'); if (pb) pb.steps = null; }
-  const next = (k: number, q: number) => contacts.slice(q + 1).find(o => o.att === k || o.def === k)?.at ?? null;
+  // (Ryu's own guard: a guard of Magneto's, of Ryu's LP+HP as a cr.HP, slides as any guard does)
+  if (opts.pushBlock) {
+    const pb = contacts.find(c => c.kind === 'guard' && actors[c.def]?.team === 0);
+    // (a guard's slide starts the frame after its hit stop, the push block the frame after that)
+    if (pb?.steps) pb.steps = pb.steps.slice(0, Math.max(0, guardBackFrom(pb.at, pb.H) - (pb.at + pb.H + 1)));
+  }
+  // (a later contact inside the same segment, a move's own second hit, is no anchor where the move
+  // is timed by its animation: each hit stop moves what follows it, up to the next contact after
+  // the move; trace bait_tech: the stepping punch blocked twice ends 22 frames later. One timed by
+  // its program, its animation looping on jump codes, keeps it: trace dashpsy_sg, the Psy-Blade
+  // hitting twice, 4 frames each, falls 4 frames after a whiffed one would)
+  const next = (k: number, q: number, segs?: Seg[], j?: number) => {
+    const own = segs != null && !loops(actors[k].C, segs[j!].g, segs[j!].i);
+    return contacts.slice(q + 1).find(o => (o.att === k || o.def === k) && (!own || segIndex(segs!, o.at) > j!))?.at ?? null;
+  };
 
   contacts.forEach((ct, q) => {
     const segs = actors[ct.def].segs, rs: Seg = (ct as any)._seg, rec: string | null = (ct as any)._rec;
@@ -217,7 +243,7 @@ export function playRules<S extends Scene>(S0: S, opts: { pushBlock?: boolean; t
         const same = (sk[jj].fz ?? []).find(z => z[0] === ct.at);
         if (same) { same[1] = Math.max(same[1], L); same[2] ||= att; continue; }
         sk[jj].fz = [...(sk[jj].fz ?? []), [ct.at, L, att]];
-        if (!opts.timed) delay(sk, jj, L, next(k, q));
+        if (!opts.timed) delay(sk, jj, L, next(k, q, sk, jj));
       }
     }
   });

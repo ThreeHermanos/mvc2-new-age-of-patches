@@ -23,8 +23,14 @@ export interface Seg { at: number; n: number; g: number; i: number; from?: numbe
   /** its place is a measured run's, the game's pushes in it (second.ts, Magneto's replayed runs):
    *  push.ts doesn't push it again */
   pushed?: boolean;
+  /** an assist launched with Ryu (second.ts captain, a happy birthday's snapback): where Ryu is
+   *  as the scene plays, this many dots across from him (secondsim.ts follows) */
+  follow?: number;
   /** shows its frame e0 the whole segment while it moves (an act waiting on a frame for the ground, profile.ts landWaitOf) */
-  still?: boolean }
+  still?: boolean;
+  /** a step the move's own code takes: from its frame `from` (counted as its motion is, without the
+   *  hit stops) for n frames, px dots a frame along the facing (engine.ts stepPunch) */
+  walk?: [number, number, number] }
 /** dx, dy: dots added to the actor's place each frame (hitsim.ts: a hit's shake and the slide,
  *  measured.ts: a move's measured path) */
 export interface Actor { C: CharData; pix: Uint8Array; segs: Seg[]; colour: number; front?: boolean; dx?: number[]; dy?: number[];
@@ -67,7 +73,8 @@ export function poseAt(a: Actor, t: number) {
   let el = t - s.at;
   for (const [f, L] of s.fz ?? []) el -= Math.min(Math.max(0, t - f), L);
   const k = Math.min(1, Math.max(0, el / Math.max(1, s.n)));
-  const x = s.x0 + ((s.x1 ?? s.x0) - s.x0) * k + (a.dx?.[Math.min(t, a.dx.length - 1)] ?? 0);
+  const x = s.x0 + ((s.x1 ?? s.x0) - s.x0) * k + (a.dx?.[Math.min(t, a.dx.length - 1)] ?? 0)
+    + (s.walk ? s.face * s.walk[2] * Math.min(s.walk[1], Math.max(0, el - s.walk[0] + 1)) : 0);
   const y = (s.y0 ?? 0) + ((s.y1 ?? s.y0 ?? 0) - (s.y0 ?? 0)) * k + (s.arc ? 4 * s.arc * k * (1 - k) : 0) + (a.dy?.[Math.min(t, a.dy.length - 1)] ?? 0);
   // the segment's animation from its start, so overlays and effects keep their timing; shown from
   // its frame `from`
@@ -77,12 +84,15 @@ export function poseAt(a: Actor, t: number) {
   // m: the animation frame the motion is at. A hit stop holds the fighter's place while the frames
   // with a jump code play on (pl_frame_jump): e moves on, m doesn't
   const m = e;
-  for (const [f, L, att] of s.fz ?? []) {
+  // (a later hit stop starts where the earlier ones' jump codes have left the animation)
+  let jumped = 0;
+  for (const [f, L, att] of [...(s.fz ?? [])].sort((u, v) => u[0] - v[0])) {
     if (!att || t <= f) continue;
     const el0 = f - s.at - (s.fz ?? []).filter(z => z[0] < f).reduce((m, z) => m + Math.min(Math.max(0, f - z[0]), z[1]), 0);
-    const e0 = (s.e0 ?? off) + Math.min(el0, Math.max(0, s.n - 1));
-    e += jumpCodes(a.C, s.g, s.i, e0, Math.min(t - f, L)) - e0;
+    const e0 = (s.e0 ?? off) + Math.min(el0, Math.max(0, s.n - 1)) + jumped;
+    jumped += jumpCodes(a.C, s.g, s.i, e0, Math.min(t - f, L)) - e0;
   }
+  e += jumped;
   const clip = clipOf(a.C, s.g, s.i, Math.max(off + Math.max(1, s.n), e + 1), s.hold);
   const layers = clip ? clipLayers(a.C, clip, e).filter(L => !L.fx || L.kind === 'body' || L.fx.at >= off) : [];
   return { s, x, y, fr: (clip?.body[e] ?? null) as Frame | null, layers, off, e, m };

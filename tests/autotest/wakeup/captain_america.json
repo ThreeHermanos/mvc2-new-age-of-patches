@@ -457,13 +457,8 @@
    },
    {
     "id": "bait",
-    "name": "Wait and block",
-    "short": "Bait"
-   },
-   {
-    "id": "psy",
-    "name": "Psylocke α assist alone",
-    "short": "Assist"
+    "name": "Shimmy (back off and block)",
+    "short": "Shimmy"
    },
    {
     "id": "late",
@@ -487,22 +482,22 @@
    {
     "id": "tjf",
     "name": "Tri-jump j.LK, in front",
-    "why": "n/a after a sweep: Captain America is free on frame -27 after his cr.HK against Ryu (measured), and this setup's first input is on frame -47"
+    "why": "n/a after a sweep: Captain America is free on frame -27 after his cr.HK against Ryu (measured); this setup starts on frame -47"
    },
    {
     "id": "tjx",
     "name": "Tri-jump j.HK, cross-up",
-    "why": "n/a after a sweep: Captain America is free on frame -27 after his cr.HK against Ryu (measured), and this setup's first input is on frame -47"
+    "why": "n/a after a sweep: Captain America is free on frame -27 after his cr.HK against Ryu (measured); this setup starts on frame -47"
    },
    {
     "id": "dashpsy",
     "name": "Dash, assist, jump over",
-    "why": "a cross-up: the explorer only draws it for the 8-way air dashers, and which plain jumps cross up isn't in the data"
+    "why": "a cross-up: drawn only for 8-way air dashers; which plain jumps cross up isn't in the data"
    },
    {
     "id": "tje",
     "name": "Empty tri-jump, cr.LK on landing",
-    "why": "n/a after a sweep: Captain America is free on frame -27 after his cr.HK against Ryu (measured), and this setup's first input is on frame -47"
+    "why": "n/a after a sweep: Captain America is free on frame -27 after his cr.HK against Ryu (measured); this setup starts on frame -47"
    }
   ],
   "defences": [
@@ -538,8 +533,8 @@
    },
    {
     "id": "tech",
-    "name": "Hold →, mash HP (tech; else →+s.HP)",
-    "short": "→+HP"
+    "name": "Throw attempt (→+HP mashed; out of reach, →+s.HP)",
+    "short": "Throw"
    },
    {
     "id": "pb",
@@ -665,7 +660,7 @@
     "short": "thrown",
     "title": "Thrown on frame 4",
     "why": [
-     "Ryu can't be thrown during the get-up nor before nml_catch_ng_timer is 0. It reaches 0 on frame 4 in Ryu's own move, and which side moves first swaps every frame (pl_list_set, game_timer0 & 1): a throw on frame 4 grabs only when Ryu's side moved first, and the setup makes it so (measured).",
+     "Ryu can't be thrown during the get-up or before nml_catch_ng_timer reaches 0, on frame 4 of his own move. Which side moves first swaps every frame (pl_list_set, game_timer0 & 1): a throw on frame 4 grabs only when Ryu's side moves first, and the setup arranges that (measured).",
      "With nothing out Ryu isn't guarding, and can be thrown (catch_ck refuses only N_GUARD)."
     ],
     "ev": {
@@ -690,32 +685,6 @@
     },
     "basis": "rule",
     "uses": []
-   },
-   {
-    "a": "psy",
-    "d": "sg",
-    "tr": false,
-    "side": "M",
-    "short": "blocked, then low",
-    "title": "Blocks the assist; Captain America dashes in low",
-    "why": [
-     "An assist's attack counts for proximity guard like the point's own.",
-     "A mid is blocked standing or crouching.",
-     "Captain America is free while Ryu still guards standing: his cr.LK, a low, hits on frame 32."
-    ],
-    "ev": {
-     "k": "blk",
-     "at": 2,
-     "from": 2,
-     "crouch": false,
-     "by": "psy",
-     "then": 32
-    },
-    "basis": "inferred",
-    "uses": [
-     "cr.LK (low, start-up 6) reaches Ryu's standing guard: true",
-     "Captain America is free first by Magneto's margin (a forward dash under the Psy-Blade), measured only with Magneto against Ryu"
-    ]
    },
    {
     "a": "late",
@@ -746,7 +715,7 @@
     "short": "block",
     "title": "No throw yet: s.HP is blocked",
     "why": [
-     "Ryu can't be thrown during the get-up nor before nml_catch_ng_timer is 0. It reaches 0 on frame 4 in Ryu's own move, and which side moves first swaps every frame (pl_list_set, game_timer0 & 1): a throw on frame 4 grabs only when Ryu's side moved first, and the setup makes it so (measured).",
+     "Ryu can't be thrown during the get-up or before nml_catch_ng_timer reaches 0, on frame 4 of his own move. Which side moves first swaps every frame (pl_list_set, game_timer0 & 1): a throw on frame 4 grabs only when Ryu's side moves first, and the setup arranges that (measured).",
      "No throw comes out before frame 4 (nor on frame 4 when Captain America's side moves first): the →+HP is Captain America's s.HP (pl_nml_atck_ck)."
     ],
     "ev": {
@@ -859,7 +828,7 @@
     "short": "thrown",
     "title": "Thrown on frame 4",
     "why": [
-     "Ryu can't be thrown during the get-up nor before nml_catch_ng_timer is 0. It reaches 0 on frame 4 in Ryu's own move, and which side moves first swaps every frame (pl_list_set, game_timer0 & 1): a throw on frame 4 grabs only when Ryu's side moved first, and the setup makes it so (measured).",
+     "Ryu can't be thrown during the get-up or before nml_catch_ng_timer reaches 0, on frame 4 of his own move. Which side moves first swaps every frame (pl_list_set, game_timer0 & 1): a throw on frame 4 grabs only when Ryu's side moves first, and the setup arranges that (measured).",
      "With nothing out Ryu isn't guarding, and can be thrown (catch_ck refuses only N_GUARD)."
     ],
     "ev": {
@@ -886,30 +855,6 @@
     },
     "basis": "rule",
     "uses": []
-   },
-   {
-    "a": "psy",
-    "d": "cg",
-    "tr": false,
-    "side": "N",
-    "short": "block",
-    "title": "Blocks the assist",
-    "why": [
-     "An assist's attack counts for proximity guard like the point's own.",
-     "A mid is blocked standing or crouching."
-    ],
-    "ev": {
-     "k": "blk",
-     "at": 2,
-     "from": 2,
-     "crouch": true,
-     "by": "psy",
-     "why": "Captain America is ahead, but Ryu is crouch-guarding: his lows are blocked and no overhead of his is fast enough (measured with Magneto against Ryu)."
-    },
-    "basis": "data",
-    "uses": [
-     "the Psy-Blade reaches the height of Ryu's crouching guard: true"
-    ]
    },
    {
     "a": "late",
@@ -942,7 +887,7 @@
     "short": "block",
     "title": "No throw yet: s.HP is blocked",
     "why": [
-     "Ryu can't be thrown during the get-up nor before nml_catch_ng_timer is 0. It reaches 0 on frame 4 in Ryu's own move, and which side moves first swaps every frame (pl_list_set, game_timer0 & 1): a throw on frame 4 grabs only when Ryu's side moved first, and the setup makes it so (measured).",
+     "Ryu can't be thrown during the get-up or before nml_catch_ng_timer reaches 0, on frame 4 of his own move. Which side moves first swaps every frame (pl_list_set, game_timer0 & 1): a throw on frame 4 grabs only when Ryu's side moves first, and the setup arranges that (measured).",
      "No throw comes out before frame 4 (nor on frame 4 when Captain America's side moves first): the →+HP is Captain America's s.HP (pl_nml_atck_ck)."
     ],
     "ev": {
@@ -1052,7 +997,7 @@
     "short": "thrown",
     "title": "Thrown on frame 4",
     "why": [
-     "Ryu can't be thrown during the get-up nor before nml_catch_ng_timer is 0. It reaches 0 on frame 4 in Ryu's own move, and which side moves first swaps every frame (pl_list_set, game_timer0 & 1): a throw on frame 4 grabs only when Ryu's side moved first, and the setup makes it so (measured).",
+     "Ryu can't be thrown during the get-up or before nml_catch_ng_timer reaches 0, on frame 4 of his own move. Which side moves first swaps every frame (pl_list_set, game_timer0 & 1): a throw on frame 4 grabs only when Ryu's side moves first, and the setup arranges that (measured).",
      "With nothing out Ryu isn't guarding, and can be thrown (catch_ck refuses only N_GUARD)."
     ],
     "ev": {
@@ -1074,25 +1019,6 @@
     ],
     "ev": {
      "k": "none"
-    },
-    "basis": "rule",
-    "uses": []
-   },
-   {
-    "a": "psy",
-    "d": "xg",
-    "tr": false,
-    "side": "M",
-    "short": "hit",
-    "title": "Holding toward the assist is no guard",
-    "why": [
-     "An assist's attack counts for proximity guard like the point's own."
-    ],
-    "ev": {
-     "k": "hitR",
-     "at": 2,
-     "how": "hi",
-     "by": "psy"
     },
     "basis": "rule",
     "uses": []
@@ -1126,7 +1052,7 @@
     "short": "hit",
     "title": "No throw yet: s.HP hits",
     "why": [
-     "Ryu can't be thrown during the get-up nor before nml_catch_ng_timer is 0. It reaches 0 on frame 4 in Ryu's own move, and which side moves first swaps every frame (pl_list_set, game_timer0 & 1): a throw on frame 4 grabs only when Ryu's side moved first, and the setup makes it so (measured).",
+     "Ryu can't be thrown during the get-up or before nml_catch_ng_timer reaches 0, on frame 4 of his own move. Which side moves first swaps every frame (pl_list_set, game_timer0 & 1): a throw on frame 4 grabs only when Ryu's side moves first, and the setup arranges that (measured).",
      "No throw comes out before frame 4 (nor on frame 4 when Captain America's side moves first): the →+HP is Captain America's s.HP (pl_nml_atck_ck).",
      "Ryu only guards once an attack of Captain America's side is out (proximity guard, pl_guard_req_ck): holding back with nothing out is a walk."
     ],
@@ -1243,7 +1169,7 @@
     "short": "whiffs",
     "title": "Jumps clear of the throw; the s.HP misses",
     "why": [
-     "Ryu can't be thrown during the get-up nor before nml_catch_ng_timer is 0. It reaches 0 on frame 4 in Ryu's own move, and which side moves first swaps every frame (pl_list_set, game_timer0 & 1): a throw on frame 4 grabs only when Ryu's side moved first, and the setup makes it so (measured).",
+     "Ryu can't be thrown during the get-up or before nml_catch_ng_timer reaches 0, on frame 4 of his own move. Which side moves first swaps every frame (pl_list_set, game_timer0 & 1): a throw on frame 4 grabs only when Ryu's side moves first, and the setup arranges that (measured).",
      "Ryu leaves the ground on frame 5: a ground throw can't take an airborne fighter (catch_stance_ck), so →+HP comes out as Captain America's s.HP (pl_nml_atck_ck)."
     ],
     "ev": {
@@ -1275,33 +1201,6 @@
     ]
    },
    {
-    "a": "psy",
-    "d": "ub",
-    "tr": false,
-    "side": "M",
-    "short": "blocked, then low",
-    "title": "Blocks the assist; Captain America dashes in low",
-    "why": [
-     "An assist's attack counts for proximity guard like the point's own.",
-     "pl_stand_ret checks guard before jump: with an attack out, ↖ is a standing guard.",
-     "Captain America is free while Ryu still guards standing: his cr.LK, a low, hits on frame 32."
-    ],
-    "ev": {
-     "k": "blk",
-     "at": 2,
-     "from": 2,
-     "crouch": false,
-     "by": "psy",
-     "then": 32
-    },
-    "basis": "inferred",
-    "uses": [
-     "Ryu's pre-jump: 4 frames",
-     "cr.LK (low, start-up 6) reaches Ryu's standing guard: true",
-     "Captain America is free first by Magneto's margin (a forward dash under the Psy-Blade), measured only with Magneto against Ryu"
-    ]
-   },
-   {
     "a": "late",
     "d": "ub",
     "tr": false,
@@ -1311,7 +1210,7 @@
     "why": [
      "Up held as the get-up ends starts the jump on frame 1; its 4 pre-jump frames are on the ground but have the jump's hurt boxes.",
      "By frame 10 the jump has risen 54 dots, clear of the cr.LK's hit box.",
-     "Captain America has recovered by frame 23 and Ryu only lands on about 51: escaping gains nothing."
+     "Captain America is free on 23 and Ryu lands only on about 51: escaping gains nothing."
     ],
     "ev": {
      "k": "esc"
@@ -1354,7 +1253,7 @@
     "why": [
      "Up held as the get-up ends starts the jump on frame 1; its 4 pre-jump frames are on the ground but have the jump's hurt boxes.",
      "The jump's hurt box doesn't come down to the cr.LK's hit box.",
-     "Captain America has recovered by frame 14 and Ryu only lands on about 51: escaping gains nothing."
+     "Captain America is free on 14 and Ryu lands only on about 51: escaping gains nothing."
     ],
     "ev": {
      "k": "esc"
@@ -1443,7 +1342,7 @@
     "short": "escapes",
     "title": "Jumps clear of the throw and the s.HP",
     "why": [
-     "Ryu can't be thrown during the get-up nor before nml_catch_ng_timer is 0. It reaches 0 on frame 4 in Ryu's own move, and which side moves first swaps every frame (pl_list_set, game_timer0 & 1): a throw on frame 4 grabs only when Ryu's side moved first, and the setup makes it so (measured).",
+     "Ryu can't be thrown during the get-up or before nml_catch_ng_timer reaches 0, on frame 4 of his own move. Which side moves first swaps every frame (pl_list_set, game_timer0 & 1): a throw on frame 4 grabs only when Ryu's side moves first, and the setup arranges that (measured).",
      "Ryu leaves the ground on frame 5: a ground throw can't take an airborne fighter (catch_stance_ck), so →+HP comes out as Captain America's s.HP (pl_nml_atck_ck).",
      "Ryu lands on 51, but his quickest hit (cr.LP) is active on 56, and Captain America is free on 55 to guard it: escaping gains nothing."
     ],
@@ -1477,29 +1376,6 @@
     ]
    },
    {
-    "a": "psy",
-    "d": "nj",
-    "tr": false,
-    "side": "M",
-    "short": "hit",
-    "title": "The blade hits the jump start",
-    "why": [
-     "Up held as the get-up ends starts the jump on frame 1; its 4 pre-jump frames are on the ground but have the jump's hurt boxes.",
-     "An assist's attack counts for proximity guard like the point's own."
-    ],
-    "ev": {
-     "k": "hitR",
-     "at": 2,
-     "how": "hi",
-     "by": "psy"
-    },
-    "basis": "data",
-    "uses": [
-     "Ryu's pre-jump: 4 frames",
-     "the Psy-Blade reaches the height of the jump's box: true"
-    ]
-   },
-   {
     "a": "late",
     "d": "nj",
     "tr": false,
@@ -1509,7 +1385,7 @@
     "why": [
      "Up held as the get-up ends starts the jump on frame 1; its 4 pre-jump frames are on the ground but have the jump's hurt boxes.",
      "By frame 10 the jump has risen 51 dots, clear of the cr.LK's hit box.",
-     "Captain America has recovered by frame 23 and Ryu only lands on about 51: escaping gains nothing."
+     "Captain America is free on 23 and Ryu lands only on about 51: escaping gains nothing."
     ],
     "ev": {
      "k": "esc"
@@ -1552,7 +1428,7 @@
     "why": [
      "Up held as the get-up ends starts the jump on frame 1; its 4 pre-jump frames are on the ground but have the jump's hurt boxes.",
      "The jump's hurt box doesn't come down to the cr.LK's hit box.",
-     "Captain America has recovered by frame 14 and Ryu only lands on about 51: escaping gains nothing."
+     "Captain America is free on 14 and Ryu lands only on about 51: escaping gains nothing."
     ],
     "ev": {
      "k": "esc"
@@ -1641,7 +1517,7 @@
     "short": "escapes",
     "title": "Jumps clear of the throw and the s.HP",
     "why": [
-     "Ryu can't be thrown during the get-up nor before nml_catch_ng_timer is 0. It reaches 0 on frame 4 in Ryu's own move, and which side moves first swaps every frame (pl_list_set, game_timer0 & 1): a throw on frame 4 grabs only when Ryu's side moved first, and the setup makes it so (measured).",
+     "Ryu can't be thrown during the get-up or before nml_catch_ng_timer reaches 0, on frame 4 of his own move. Which side moves first swaps every frame (pl_list_set, game_timer0 & 1): a throw on frame 4 grabs only when Ryu's side moves first, and the setup arranges that (measured).",
      "Ryu leaves the ground on frame 5: a ground throw can't take an airborne fighter (catch_stance_ck), so →+HP comes out as Captain America's s.HP (pl_nml_atck_ck).",
      "Ryu lands on 51, but his quickest hit (cr.LP) is active on 56, and Captain America is free on 55 to guard it: escaping gains nothing."
     ],
@@ -1675,29 +1551,6 @@
     ]
    },
    {
-    "a": "psy",
-    "d": "fj",
-    "tr": false,
-    "side": "M",
-    "short": "hit",
-    "title": "The blade hits the jump start",
-    "why": [
-     "Up held as the get-up ends starts the jump on frame 1; its 4 pre-jump frames are on the ground but have the jump's hurt boxes.",
-     "An assist's attack counts for proximity guard like the point's own."
-    ],
-    "ev": {
-     "k": "hitR",
-     "at": 2,
-     "how": "hi",
-     "by": "psy"
-    },
-    "basis": "data",
-    "uses": [
-     "Ryu's pre-jump: 4 frames",
-     "the Psy-Blade reaches the height of the jump's box: true"
-    ]
-   },
-   {
     "a": "late",
     "d": "fj",
     "tr": false,
@@ -1707,7 +1560,7 @@
     "why": [
      "Up held as the get-up ends starts the jump on frame 1; its 4 pre-jump frames are on the ground but have the jump's hurt boxes.",
      "By frame 10 the jump has risen 51 dots, clear of the cr.LK's hit box.",
-     "Captain America has recovered by frame 23 and Ryu only lands on about 51: escaping gains nothing."
+     "Captain America is free on 23 and Ryu lands only on about 51: escaping gains nothing."
     ],
     "ev": {
      "k": "esc"
@@ -1826,7 +1679,7 @@
     "short": "tech",
     "title": "Throw broken: both knocked apart",
     "why": [
-     "Ryu can't be thrown during the get-up nor before nml_catch_ng_timer is 0. It reaches 0 on frame 4 in Ryu's own move, and which side moves first swaps every frame (pl_list_set, game_timer0 & 1): a throw on frame 4 grabs only when Ryu's side moved first, and the setup makes it so (measured).",
+     "Ryu can't be thrown during the get-up or before nml_catch_ng_timer reaches 0, on frame 4 of his own move. Which side moves first swaps every frame (pl_list_set, game_timer0 & 1): a throw on frame 4 grabs only when Ryu's side moves first, and the setup arranges that (measured).",
      "After the 10-frame freeze, ← or → with HP or HK breaks the throw for 4 frames (pl_catch_escape).",
      "Grabbed on frame 4, knocked apart on 27 (measured with Ryu)."
     ],
@@ -1846,7 +1699,7 @@
     "short": "punished",
     "title": "→+s.HP blocked: Ryu -13; the cr.LP reaches his recovery",
     "why": [
-     "Measured with Magneto against Ryu: the attacker blocks twice (27 and about 40) and ends about 255 units (153 dots) away, free 6 frames before Ryu; the punish has to reach Ryu's recovery from there. Magneto's s.LP does: it hits Ryu on 74 from 264 units.",
+     "Measured with Magneto against Ryu: the attacker blocks twice (27 and about 40) and ends about 255 units (153 dots) away, free 6 frames before Ryu; the punish must reach Ryu's recovery from there. Magneto's s.LP does: it hits Ryu on 74 from 264 units.",
      "Captain America's cr.LP reaches 165."
     ],
     "ev": {
@@ -1856,30 +1709,11 @@
     },
     "basis": "inferred",
     "uses": [
-     "Ryu's throw reaches 64 dots; the baiting Captain America is about 76.5 dots away on frame 5 (walk_spd_tbl, from the Magneto vs Ryu measurement)",
+     "Ryu's throw reaches 64 dots; the shimmying Captain America is about 76.5 dots away on frame 5 (walk_spd_tbl, from the Magneto vs Ryu measurement)",
      "→+s.HP on block: -13",
      "Captain America's cr.LP reaches 165 dots into Ryu's stepping punch recovery; about 153 apart once both are free",
      "the two blocks push Captain America about as far as Magneto from Ryu"
     ]
-   },
-   {
-    "a": "psy",
-    "d": "tech",
-    "tr": false,
-    "side": "M",
-    "short": "hit",
-    "title": "Holding → is no guard",
-    "why": [
-     "An assist's attack counts for proximity guard like the point's own."
-    ],
-    "ev": {
-     "k": "hitR",
-     "at": 2,
-     "how": "hi",
-     "by": "psy"
-    },
-    "basis": "rule",
-    "uses": []
    },
    {
     "a": "late",
@@ -1980,7 +1814,7 @@
     "short": "cr.HP",
     "title": "The s.LP passes over; the cr.HP hits",
     "why": [
-     "Nothing was blocked, so LP+HP isn't a push block: in a crouch the game checks normals before the dash (act_crouching), so it is Ryu's cr.HP, pressed on frame 3 (frame 1's press is lost in the get-up; measured with Ryu) and active on 12."
+     "Nothing was blocked, so LP+HP isn't a push block: in a crouch normals are checked before the dash (act_crouching), so it is Ryu's cr.HP, pressed on frame 3 (frame 1's press is lost in the get-up; measured with Ryu) and active on 12."
     ],
     "ev": {
      "k": "hitM",
@@ -2025,8 +1859,8 @@
     "short": "tech",
     "title": "Thrown, but the mash breaks it",
     "why": [
-     "Nothing was blocked, so LP+HP isn't a push block: in a crouch the game checks normals before the dash (act_crouching), so it is Ryu's cr.HP, pressed on frame 3 (frame 1's press is lost in the get-up; measured with Ryu) and active on 12.",
-     "Ryu can't be thrown during the get-up nor before nml_catch_ng_timer is 0. It reaches 0 on frame 4 in Ryu's own move, and which side moves first swaps every frame (pl_list_set, game_timer0 & 1): a throw on frame 4 grabs only when Ryu's side moved first, and the setup makes it so (measured).",
+     "Nothing was blocked, so LP+HP isn't a push block: in a crouch normals are checked before the dash (act_crouching), so it is Ryu's cr.HP, pressed on frame 3 (frame 1's press is lost in the get-up; measured with Ryu) and active on 12.",
+     "Ryu can't be thrown during the get-up or before nml_catch_ng_timer reaches 0, on frame 4 of his own move. Which side moves first swaps every frame (pl_list_set, game_timer0 & 1): a throw on frame 4 grabs only when Ryu's side moves first, and the setup arranges that (measured).",
      "A fighter starting an attack can be thrown, but ↙ holds back, so an HP pressed in the 4 frames after the throw's freeze breaks it (pl_catch_escape: ← or → with HP or HK). Grabbed on 4, apart on 27 (measured with Ryu)."
     ],
     "ev": {
@@ -2048,8 +1882,8 @@
     "short": "block",
     "title": "Captain America blocks the cr.HP, pushed out of reach",
     "why": [
-     "Nothing was blocked, so LP+HP isn't a push block: in a crouch the game checks normals before the dash (act_crouching), so it is Ryu's cr.HP, pressed on frame 3 (frame 1's press is lost in the get-up; measured with Ryu) and active on 12.",
-     "Blocked it leaves Ryu -7, but the block pushes Captain America away and nothing of his reaches before Ryu recovers."
+     "Nothing was blocked, so LP+HP isn't a push block: in a crouch normals are checked before the dash (act_crouching), so it is Ryu's cr.HP, pressed on frame 3 (frame 1's press is lost in the get-up; measured with Ryu) and active on 12.",
+     "Blocked, it leaves Ryu -7, but the block pushes Captain America away: nothing of his reaches before Ryu recovers."
     ],
     "ev": {
      "k": "none",
@@ -2062,30 +1896,6 @@
     ]
    },
    {
-    "a": "psy",
-    "d": "pb",
-    "tr": false,
-    "side": "N",
-    "short": "push",
-    "title": "Blocks; the push block moves Psylocke",
-    "why": [
-     "A push block moves the fighter whose attack was blocked (dm_at_w)."
-    ],
-    "ev": {
-     "k": "blk",
-     "at": 2,
-     "from": 2,
-     "crouch": true,
-     "by": "psy",
-     "pb": true,
-     "why": "Captain America is ahead, but Ryu is crouch-guarding: his lows are blocked and no overhead of his is fast enough (measured with Magneto against Ryu)."
-    },
-    "basis": "data",
-    "uses": [
-     "the Psy-Blade reaches the crouching guard's height: true"
-    ]
-   },
-   {
     "a": "late",
     "d": "pb",
     "tr": false,
@@ -2093,7 +1903,7 @@
     "short": "hit",
     "title": "The cr.LK hits the cr.HP's start-up",
     "why": [
-     "Nothing was blocked, so LP+HP isn't a push block: in a crouch the game checks normals before the dash (act_crouching), so it is Ryu's cr.HP, pressed on frame 3 (frame 1's press is lost in the get-up; measured with Ryu) and active on 12.",
+     "Nothing was blocked, so LP+HP isn't a push block: in a crouch normals are checked before the dash (act_crouching), so it is Ryu's cr.HP, pressed on frame 3 (frame 1's press is lost in the get-up; measured with Ryu) and active on 12.",
      "An attack's start-up is no guard."
     ],
     "ev": {
@@ -2116,7 +1926,7 @@
     "short": "cr.HP",
     "title": "The cr.HP is out first",
     "why": [
-     "Nothing was blocked, so LP+HP isn't a push block: in a crouch the game checks normals before the dash (act_crouching), so it is Ryu's cr.HP, pressed on frame 3 (frame 1's press is lost in the get-up; measured with Ryu) and active on 12."
+     "Nothing was blocked, so LP+HP isn't a push block: in a crouch normals are checked before the dash (act_crouching), so it is Ryu's cr.HP, pressed on frame 3 (frame 1's press is lost in the get-up; measured with Ryu) and active on 12."
     ],
     "ev": {
      "k": "hitM",
@@ -2222,7 +2032,7 @@
     "title": "No reversal: thrown on frame 4",
     "why": [
      "In the original game a special pressed during the get-up is refused (sp_ok_ck, N_GET_UP) and the earliest one starts on frame 2: Ryu stands up holding the motion's last direction, not guarding.",
-     "Ryu can't be thrown during the get-up nor before nml_catch_ng_timer is 0. It reaches 0 on frame 4 in Ryu's own move, and which side moves first swaps every frame (pl_list_set, game_timer0 & 1): a throw on frame 4 grabs only when Ryu's side moved first, and the setup makes it so (measured)."
+     "Ryu can't be thrown during the get-up or before nml_catch_ng_timer reaches 0, on frame 4 of his own move. Which side moves first swaps every frame (pl_list_set, game_timer0 & 1): a throw on frame 4 grabs only when Ryu's side moves first, and the setup arranges that (measured)."
     ],
     "ev": {
      "k": "thrR",
@@ -2248,28 +2058,6 @@
     },
     "basis": "rule",
     "uses": []
-   },
-   {
-    "a": "psy",
-    "d": "srk",
-    "tr": false,
-    "side": "M",
-    "short": "hit",
-    "title": "No reversal: the blade hits",
-    "why": [
-     "In the original game a special pressed during the get-up is refused (sp_ok_ck, N_GET_UP) and the earliest one starts on frame 2: Ryu stands up holding the motion's last direction, not guarding.",
-     "An assist's attack counts for proximity guard like the point's own."
-    ],
-    "ev": {
-     "k": "hitR",
-     "at": 2,
-     "how": "cr",
-     "by": "psy"
-    },
-    "basis": "data",
-    "uses": [
-     "the blade reaches the crouch: true"
-    ]
    },
    {
     "a": "late",
@@ -2322,7 +2110,7 @@
     "short": "hit",
     "title": "The attack is active first",
     "why": [
-     "Normals are not held over from the get-up, so the jab has to be pressed on frame 1 itself; a mash does that.",
+     "Normals aren't held over from the get-up: the jab must be pressed on frame 1 itself, as a mash does.",
      "It is active on frame 5."
     ],
     "ev": {
@@ -2345,7 +2133,7 @@
     "short": "hit",
     "title": "The attack is active first",
     "why": [
-     "Normals are not held over from the get-up, so the jab has to be pressed on frame 1 itself; a mash does that.",
+     "Normals aren't held over from the get-up: the jab must be pressed on frame 1 itself, as a mash does.",
      "It is active on frame 5."
     ],
     "ev": {
@@ -2412,7 +2200,7 @@
     "short": "thrown",
     "title": "Thrown as the jab comes out",
     "why": [
-     "Ryu can't be thrown during the get-up nor before nml_catch_ng_timer is 0. It reaches 0 on frame 4 in Ryu's own move, and which side moves first swaps every frame (pl_list_set, game_timer0 & 1): a throw on frame 4 grabs only when Ryu's side moved first, and the setup makes it so (measured).",
+     "Ryu can't be thrown during the get-up or before nml_catch_ng_timer reaches 0, on frame 4 of his own move. Which side moves first swaps every frame (pl_list_set, game_timer0 & 1): a throw on frame 4 grabs only when Ryu's side moves first, and the setup arranges that (measured).",
      "Throws are settled before the frame's hit check (play_move), so a throw beats an attack that becomes active that frame."
     ],
     "ev": {
@@ -2432,7 +2220,7 @@
     "short": "punished",
     "title": "The jabs are blocked; Captain America punishes the crouching jabber",
     "why": [
-     "Captain America blocks the jab and is free before Ryu stops jabbing. Ryu crouches as he jabs, so the follow-up is the quickest normal that reaches a crouch (Magneto against Ryu: free on 26, his cr.LP reaches the crouching Ryu from 222 units and hits on 30 with no dash; the s.LP blast passes over a crouch; measured by the runner's s.punish)."
+     "Captain America blocks the jab and is free before Ryu stops jabbing. Ryu crouches as he jabs, so the follow-up is the quickest normal that reaches a crouch (measured with Magneto against Ryu: free on 26, his cr.LP reaches the crouching Ryu from 222 units and hits on 30 with no dash; the s.LP blast passes over a crouch)."
     ],
     "ev": {
      "k": "punish",
@@ -2442,30 +2230,8 @@
     "basis": "inferred",
     "uses": [
      "cr.LP pressed on frame 2 (the mash presses on even frames), active on 5",
-     "cr.LP reaches the baiting Captain America (about 76.5 dots away on frame 5): true",
+     "cr.LP reaches the shimmying Captain America (about 76.5 dots away on frame 5): true",
      "Captain America is free while Ryu still jabs, and something of his reaches the crouching jabber (measured with Magneto against Ryu)"
-    ]
-   },
-   {
-    "a": "psy",
-    "d": "mash",
-    "tr": false,
-    "side": "M",
-    "short": "hit",
-    "title": "The blade is active first",
-    "why": [
-     "An assist's attack counts for proximity guard like the point's own."
-    ],
-    "ev": {
-     "k": "hitR",
-     "at": 2,
-     "how": "cr",
-     "by": "psy"
-    },
-    "basis": "data",
-    "uses": [
-     "cr.LP pressed on frame 2 (the mash presses on even frames), active on 5",
-     "the blade reaches the crouch: true"
     ]
    },
    {
@@ -2520,15 +2286,15 @@
     "short": "n/a",
     "title": "After a sweep he rolls as he lands: no setup is ready",
     "why": [
-     "Ryu can roll after a sweep: ← ↙ ↓ + a button during the knockdown, and he rolls forward (42 frames) as he lands, with no lying state (the sweep's reaction sets ukemi_flag, as a throw does; measured after Ken's and Magneto's sweeps on Ryu). The attacker is still recovering from his sweep then, so no setup here can be ready for it.",
-     "These cells assume the all-pairs knockdown, the attacker's sweep (the launcher, held down, for Hulk, Spiral and Blackheart). The explorer's Magneto vs Ryu knocks down with the air-combo slam instead, which gives no roll."
+     "Ryu can roll after a sweep: ← ↙ ↓ + a button during the knockdown rolls him forward (42 frames) as he lands, with no lying state (the sweep's reaction sets ukemi_flag, as a throw does; measured after Ken's and Magneto's sweeps on Ryu). The attacker is still recovering from his sweep, so no setup is ready for it.",
+     "These cells follow the all-pairs knockdown: the attacker's sweep (for Hulk, Spiral and Blackheart, the launcher, held down). The explorer's Magneto vs Ryu knocks down with the air-combo slam, which gives no roll."
     ],
     "ev": {
      "k": "none"
     },
     "basis": "data",
     "uses": [
-     "he rolls as he lands from the sweep, before the attacker has recovered from it"
+     "he rolls as he lands from the sweep, before the attacker recovers"
     ]
    },
    {
@@ -2539,15 +2305,15 @@
     "short": "n/a",
     "title": "After a sweep he rolls as he lands: no setup is ready",
     "why": [
-     "Ryu can roll after a sweep: ← ↙ ↓ + a button during the knockdown, and he rolls forward (42 frames) as he lands, with no lying state (the sweep's reaction sets ukemi_flag, as a throw does; measured after Ken's and Magneto's sweeps on Ryu). The attacker is still recovering from his sweep then, so no setup here can be ready for it.",
-     "These cells assume the all-pairs knockdown, the attacker's sweep (the launcher, held down, for Hulk, Spiral and Blackheart). The explorer's Magneto vs Ryu knocks down with the air-combo slam instead, which gives no roll."
+     "Ryu can roll after a sweep: ← ↙ ↓ + a button during the knockdown rolls him forward (42 frames) as he lands, with no lying state (the sweep's reaction sets ukemi_flag, as a throw does; measured after Ken's and Magneto's sweeps on Ryu). The attacker is still recovering from his sweep, so no setup is ready for it.",
+     "These cells follow the all-pairs knockdown: the attacker's sweep (for Hulk, Spiral and Blackheart, the launcher, held down). The explorer's Magneto vs Ryu knocks down with the air-combo slam, which gives no roll."
     ],
     "ev": {
      "k": "none"
     },
     "basis": "data",
     "uses": [
-     "he rolls as he lands from the sweep, before the attacker has recovered from it"
+     "he rolls as he lands from the sweep, before the attacker recovers"
     ]
    },
    {
@@ -2558,15 +2324,15 @@
     "short": "n/a",
     "title": "After a sweep he rolls as he lands: no setup is ready",
     "why": [
-     "Ryu can roll after a sweep: ← ↙ ↓ + a button during the knockdown, and he rolls forward (42 frames) as he lands, with no lying state (the sweep's reaction sets ukemi_flag, as a throw does; measured after Ken's and Magneto's sweeps on Ryu). The attacker is still recovering from his sweep then, so no setup here can be ready for it.",
-     "These cells assume the all-pairs knockdown, the attacker's sweep (the launcher, held down, for Hulk, Spiral and Blackheart). The explorer's Magneto vs Ryu knocks down with the air-combo slam instead, which gives no roll."
+     "Ryu can roll after a sweep: ← ↙ ↓ + a button during the knockdown rolls him forward (42 frames) as he lands, with no lying state (the sweep's reaction sets ukemi_flag, as a throw does; measured after Ken's and Magneto's sweeps on Ryu). The attacker is still recovering from his sweep, so no setup is ready for it.",
+     "These cells follow the all-pairs knockdown: the attacker's sweep (for Hulk, Spiral and Blackheart, the launcher, held down). The explorer's Magneto vs Ryu knocks down with the air-combo slam, which gives no roll."
     ],
     "ev": {
      "k": "none"
     },
     "basis": "data",
     "uses": [
-     "he rolls as he lands from the sweep, before the attacker has recovered from it"
+     "he rolls as he lands from the sweep, before the attacker recovers"
     ]
    },
    {
@@ -2577,8 +2343,8 @@
     "short": "n/a",
     "title": "After a sweep he rolls as he lands: no setup is ready",
     "why": [
-     "Ryu can roll after a sweep: ← ↙ ↓ + a button during the knockdown, and he rolls forward (42 frames) as he lands, with no lying state (the sweep's reaction sets ukemi_flag, as a throw does; measured after Ken's and Magneto's sweeps on Ryu). The attacker is still recovering from his sweep then, so no setup here can be ready for it.",
-     "These cells assume the all-pairs knockdown, the attacker's sweep (the launcher, held down, for Hulk, Spiral and Blackheart). The explorer's Magneto vs Ryu knocks down with the air-combo slam instead, which gives no roll."
+     "Ryu can roll after a sweep: ← ↙ ↓ + a button during the knockdown rolls him forward (42 frames) as he lands, with no lying state (the sweep's reaction sets ukemi_flag, as a throw does; measured after Ken's and Magneto's sweeps on Ryu). The attacker is still recovering from his sweep, so no setup is ready for it.",
+     "These cells follow the all-pairs knockdown: the attacker's sweep (for Hulk, Spiral and Blackheart, the launcher, held down). The explorer's Magneto vs Ryu knocks down with the air-combo slam, which gives no roll."
     ],
     "ev": {
      "k": "none"
@@ -2586,7 +2352,7 @@
     "basis": "inferred",
     "uses": [
      "the instant overhead is judged as a jump-in active on frame 1, though the attacker is rising, not falling",
-     "he rolls as he lands from the sweep, before the attacker has recovered from it"
+     "he rolls as he lands from the sweep, before the attacker recovers"
     ]
    },
    {
@@ -2597,15 +2363,15 @@
     "short": "n/a",
     "title": "After a sweep he rolls as he lands: no setup is ready",
     "why": [
-     "Ryu can roll after a sweep: ← ↙ ↓ + a button during the knockdown, and he rolls forward (42 frames) as he lands, with no lying state (the sweep's reaction sets ukemi_flag, as a throw does; measured after Ken's and Magneto's sweeps on Ryu). The attacker is still recovering from his sweep then, so no setup here can be ready for it.",
-     "These cells assume the all-pairs knockdown, the attacker's sweep (the launcher, held down, for Hulk, Spiral and Blackheart). The explorer's Magneto vs Ryu knocks down with the air-combo slam instead, which gives no roll."
+     "Ryu can roll after a sweep: ← ↙ ↓ + a button during the knockdown rolls him forward (42 frames) as he lands, with no lying state (the sweep's reaction sets ukemi_flag, as a throw does; measured after Ken's and Magneto's sweeps on Ryu). The attacker is still recovering from his sweep, so no setup is ready for it.",
+     "These cells follow the all-pairs knockdown: the attacker's sweep (for Hulk, Spiral and Blackheart, the launcher, held down). The explorer's Magneto vs Ryu knocks down with the air-combo slam, which gives no roll."
     ],
     "ev": {
      "k": "none"
     },
     "basis": "data",
     "uses": [
-     "he rolls as he lands from the sweep, before the attacker has recovered from it"
+     "he rolls as he lands from the sweep, before the attacker recovers"
     ]
    },
    {
@@ -2616,34 +2382,15 @@
     "short": "n/a",
     "title": "After a sweep he rolls as he lands: no setup is ready",
     "why": [
-     "Ryu can roll after a sweep: ← ↙ ↓ + a button during the knockdown, and he rolls forward (42 frames) as he lands, with no lying state (the sweep's reaction sets ukemi_flag, as a throw does; measured after Ken's and Magneto's sweeps on Ryu). The attacker is still recovering from his sweep then, so no setup here can be ready for it.",
-     "These cells assume the all-pairs knockdown, the attacker's sweep (the launcher, held down, for Hulk, Spiral and Blackheart). The explorer's Magneto vs Ryu knocks down with the air-combo slam instead, which gives no roll."
+     "Ryu can roll after a sweep: ← ↙ ↓ + a button during the knockdown rolls him forward (42 frames) as he lands, with no lying state (the sweep's reaction sets ukemi_flag, as a throw does; measured after Ken's and Magneto's sweeps on Ryu). The attacker is still recovering from his sweep, so no setup is ready for it.",
+     "These cells follow the all-pairs knockdown: the attacker's sweep (for Hulk, Spiral and Blackheart, the launcher, held down). The explorer's Magneto vs Ryu knocks down with the air-combo slam, which gives no roll."
     ],
     "ev": {
      "k": "none"
     },
     "basis": "data",
     "uses": [
-     "he rolls as he lands from the sweep, before the attacker has recovered from it"
-    ]
-   },
-   {
-    "a": "psy",
-    "d": "roll",
-    "tr": false,
-    "side": "N",
-    "short": "n/a",
-    "title": "After a sweep he rolls as he lands: no setup is ready",
-    "why": [
-     "Ryu can roll after a sweep: ← ↙ ↓ + a button during the knockdown, and he rolls forward (42 frames) as he lands, with no lying state (the sweep's reaction sets ukemi_flag, as a throw does; measured after Ken's and Magneto's sweeps on Ryu). The attacker is still recovering from his sweep then, so no setup here can be ready for it.",
-     "These cells assume the all-pairs knockdown, the attacker's sweep (the launcher, held down, for Hulk, Spiral and Blackheart). The explorer's Magneto vs Ryu knocks down with the air-combo slam instead, which gives no roll."
-    ],
-    "ev": {
-     "k": "none"
-    },
-    "basis": "data",
-    "uses": [
-     "he rolls as he lands from the sweep, before the attacker has recovered from it"
+     "he rolls as he lands from the sweep, before the attacker recovers"
     ]
    },
    {
@@ -2654,15 +2401,15 @@
     "short": "n/a",
     "title": "After a sweep he rolls as he lands: no setup is ready",
     "why": [
-     "Ryu can roll after a sweep: ← ↙ ↓ + a button during the knockdown, and he rolls forward (42 frames) as he lands, with no lying state (the sweep's reaction sets ukemi_flag, as a throw does; measured after Ken's and Magneto's sweeps on Ryu). The attacker is still recovering from his sweep then, so no setup here can be ready for it.",
-     "These cells assume the all-pairs knockdown, the attacker's sweep (the launcher, held down, for Hulk, Spiral and Blackheart). The explorer's Magneto vs Ryu knocks down with the air-combo slam instead, which gives no roll."
+     "Ryu can roll after a sweep: ← ↙ ↓ + a button during the knockdown rolls him forward (42 frames) as he lands, with no lying state (the sweep's reaction sets ukemi_flag, as a throw does; measured after Ken's and Magneto's sweeps on Ryu). The attacker is still recovering from his sweep, so no setup is ready for it.",
+     "These cells follow the all-pairs knockdown: the attacker's sweep (for Hulk, Spiral and Blackheart, the launcher, held down). The explorer's Magneto vs Ryu knocks down with the air-combo slam, which gives no roll."
     ],
     "ev": {
      "k": "none"
     },
     "basis": "data",
     "uses": [
-     "he rolls as he lands from the sweep, before the attacker has recovered from it"
+     "he rolls as he lands from the sweep, before the attacker recovers"
     ]
    },
    {
@@ -2673,15 +2420,15 @@
     "short": "n/a",
     "title": "After a sweep he rolls as he lands: no setup is ready",
     "why": [
-     "Ryu can roll after a sweep: ← ↙ ↓ + a button during the knockdown, and he rolls forward (42 frames) as he lands, with no lying state (the sweep's reaction sets ukemi_flag, as a throw does; measured after Ken's and Magneto's sweeps on Ryu). The attacker is still recovering from his sweep then, so no setup here can be ready for it.",
-     "These cells assume the all-pairs knockdown, the attacker's sweep (the launcher, held down, for Hulk, Spiral and Blackheart). The explorer's Magneto vs Ryu knocks down with the air-combo slam instead, which gives no roll."
+     "Ryu can roll after a sweep: ← ↙ ↓ + a button during the knockdown rolls him forward (42 frames) as he lands, with no lying state (the sweep's reaction sets ukemi_flag, as a throw does; measured after Ken's and Magneto's sweeps on Ryu). The attacker is still recovering from his sweep, so no setup is ready for it.",
+     "These cells follow the all-pairs knockdown: the attacker's sweep (for Hulk, Spiral and Blackheart, the launcher, held down). The explorer's Magneto vs Ryu knocks down with the air-combo slam, which gives no roll."
     ],
     "ev": {
      "k": "none"
     },
     "basis": "data",
     "uses": [
-     "he rolls as he lands from the sweep, before the attacker has recovered from it"
+     "he rolls as he lands from the sweep, before the attacker recovers"
     ]
    },
    {
@@ -2788,7 +2535,7 @@
     "title": "Shoryuken (L) can't be thrown",
     "why": [
      "True Reversals keeps the press from the get-up's last 10 frames and starts the special on frame 1.",
-     "Ryu can't be thrown during the get-up nor before nml_catch_ng_timer is 0. It reaches 0 on frame 4 in Ryu's own move, and which side moves first swaps every frame (pl_list_set, game_timer0 & 1): a throw on frame 4 grabs only when Ryu's side moved first, and the setup makes it so (measured)."
+     "Ryu can't be thrown during the get-up or before nml_catch_ng_timer reaches 0, on frame 4 of his own move. Which side moves first swaps every frame (pl_list_set, game_timer0 & 1): a throw on frame 4 grabs only when Ryu's side moves first, and the setup arranges that (measured)."
     ],
     "ev": {
      "k": "hitM",
@@ -2820,35 +2567,10 @@
     "basis": "inferred",
     "uses": [
      "Shoryuken (L): starts on frame 1, active on 4, no hurt or throw box on 1–13, 40 frames",
-     "Shoryuken (L) reaches 93 dots; the baiting Captain America is about 77 dots away on frame 4",
-     "Shoryuken (L) blocked: -18 (18 frames of guard stun assumed)",
+     "Shoryuken (L) reaches 93 dots; the shimmying Captain America is about 77 dots away on frame 4",
+     "Shoryuken (L) blocked: -18 (18 frames of guard stun, its record's)",
      "Captain America's fastest normal: s.LP, 4 frames, against a lead of 18",
      "the s.LP reaches Ryu after the pushback"
-    ]
-   },
-   {
-    "a": "psy",
-    "d": "srk",
-    "tr": true,
-    "side": "R",
-    "short": "trade",
-    "title": "Hits Psylocke; Captain America answers from afar",
-    "why": [
-     "True Reversals keeps the press from the get-up's last 10 frames and starts the special on frame 1.",
-     "The point is free while Psylocke attacks, but far away.",
-     "Measured with Magneto against Ryu: Psylocke takes 23; Magneto's s.LP blast hits Ryu on frame 42 (4 damage). A trade the defender wins."
-    ],
-    "ev": {
-     "k": "hitPsy",
-     "at": 4,
-     "then": 36,
-     "why": "A trade in Ryu's favour: Psylocke loses far more than Ryu (measured with Magneto against Ryu: 23 against 4)."
-    },
-    "basis": "inferred",
-    "uses": [
-     "Shoryuken (L): starts on frame 1, active on 4, no hurt or throw box on 1–13, 40 frames",
-     "Shoryuken (L) reaches Psylocke",
-     "Captain America answers from afar with something that reaches (Magneto's s.LP blast, measured against Ryu), and Shoryuken (L) on Psylocke outdamages it"
     ]
    },
    {
@@ -2899,9 +2621,9 @@
    }
   ],
   "basis": {
-   "data": 73,
-   "inferred": 23,
-   "rule": 12
+   "data": 66,
+   "inferred": 20,
+   "rule": 10
   }
  },
  "asDefender": {
@@ -2999,14 +2721,8 @@
    },
    {
     "id": "bait",
-    "name": "Wait and block",
-    "short": "Bait"
-   },
-   {
-    "id": "psy",
-    "name": "Psylocke α assist alone",
-    "short": "Assist",
-    "kd": "slam"
+    "name": "Shimmy (back off and block)",
+    "short": "Shimmy"
    },
    {
     "id": "dashpsy",
@@ -3041,7 +2757,7 @@
    {
     "id": "tje",
     "name": "Empty tri-jump, cr.LK on landing",
-    "why": "Magneto's air dash comes out 10 frames into the super jump at the earliest and lasts 23 frames, skimming 16 dots up, then he falls for 10 more: the earliest empty tri-jump after a knockdown lands on frame 19 (measured)"
+    "why": "Magneto's air dash comes out 10 frames into the super jump at the earliest and lasts 23 frames, 16 dots up; he falls for 10 more: the earliest empty tri-jump after a knockdown lands on frame 19 (measured)"
    }
   ],
   "defences": [
@@ -3077,8 +2793,8 @@
    },
    {
     "id": "tech",
-    "name": "Hold →, mash HP (tech; else s.HP)",
-    "short": "→+HP"
+    "name": "Throw attempt (→+HP mashed; out of reach, s.HP)",
+    "short": "Throw"
    },
    {
     "id": "pb",
@@ -3210,7 +2926,7 @@
     "short": "hit",
     "title": "The cross-up turns the guard around",
     "why": [
-     "Magneto lands behind Captain America: back is now the other way."
+     "Magneto lands behind Captain America: back is the other way."
     ],
     "ev": {
      "k": "hitR",
@@ -3233,7 +2949,7 @@
     "short": "thrown",
     "title": "Thrown on frame 4",
     "why": [
-     "Captain America can't be thrown during the get-up nor before nml_catch_ng_timer is 0. It reaches 0 on frame 4 in Captain America's own move, and which side moves first swaps every frame (pl_list_set, game_timer0 & 1): a throw on frame 4 grabs only when Captain America's side moved first, and the setup makes it so (measured).",
+     "Captain America can't be thrown during the get-up or before nml_catch_ng_timer reaches 0, on frame 4 of his own move. Which side moves first swaps every frame (pl_list_set, game_timer0 & 1): a throw on frame 4 grabs only when Captain America's side moves first, and the setup arranges that (measured).",
      "With nothing out Captain America isn't guarding, and can be thrown (catch_ck refuses only N_GUARD)."
     ],
     "ev": {
@@ -3258,33 +2974,6 @@
     },
     "basis": "rule",
     "uses": []
-   },
-   {
-    "a": "psy",
-    "d": "sg",
-    "tr": false,
-    "side": "M",
-    "short": "blocked, then low",
-    "title": "Blocks the assist; Magneto dashes in low",
-    "why": [
-     "An assist's attack counts for proximity guard like the point's own.",
-     "A mid is blocked standing or crouching.",
-     "Magneto is free while Captain America still guards standing: his cr.LK, a low, hits on frame 28."
-    ],
-    "ev": {
-     "k": "blk",
-     "at": 3,
-     "from": 3,
-     "crouch": false,
-     "by": "psy",
-     "then": 28
-    },
-    "basis": "inferred",
-    "uses": [
-     "cr.LK (low, start-up 2) reaches Captain America's standing guard: true",
-     "Magneto is free first by Magneto's margin (a forward dash under the Psy-Blade), measured only with Magneto against Ryu"
-    ],
-    "kd": "slam"
    },
    {
     "a": "dashpsy",
@@ -3337,7 +3026,7 @@
     "short": "block",
     "title": "No throw yet: s.HP is blocked",
     "why": [
-     "Captain America can't be thrown during the get-up nor before nml_catch_ng_timer is 0. It reaches 0 on frame 4 in Captain America's own move, and which side moves first swaps every frame (pl_list_set, game_timer0 & 1): a throw on frame 4 grabs only when Captain America's side moved first, and the setup makes it so (measured).",
+     "Captain America can't be thrown during the get-up or before nml_catch_ng_timer reaches 0, on frame 4 of his own move. Which side moves first swaps every frame (pl_list_set, game_timer0 & 1): a throw on frame 4 grabs only when Captain America's side moves first, and the setup arranges that (measured).",
      "No throw comes out before frame 4 (nor on frame 4 when Magneto's side moves first): the →+HP is Magneto's s.HP (pl_nml_atck_ck)."
     ],
     "ev": {
@@ -3449,7 +3138,7 @@
     "short": "hit",
     "title": "The cross-up turns the guard around",
     "why": [
-     "Magneto lands behind Captain America: back is now the other way."
+     "Magneto lands behind Captain America: back is the other way."
     ],
     "ev": {
      "k": "hitR",
@@ -3472,7 +3161,7 @@
     "short": "thrown",
     "title": "Thrown on frame 4",
     "why": [
-     "Captain America can't be thrown during the get-up nor before nml_catch_ng_timer is 0. It reaches 0 on frame 4 in Captain America's own move, and which side moves first swaps every frame (pl_list_set, game_timer0 & 1): a throw on frame 4 grabs only when Captain America's side moved first, and the setup makes it so (measured).",
+     "Captain America can't be thrown during the get-up or before nml_catch_ng_timer reaches 0, on frame 4 of his own move. Which side moves first swaps every frame (pl_list_set, game_timer0 & 1): a throw on frame 4 grabs only when Captain America's side moves first, and the setup arranges that (measured).",
      "With nothing out Captain America isn't guarding, and can be thrown (catch_ck refuses only N_GUARD)."
     ],
     "ev": {
@@ -3499,31 +3188,6 @@
     },
     "basis": "rule",
     "uses": []
-   },
-   {
-    "a": "psy",
-    "d": "cg",
-    "tr": false,
-    "side": "N",
-    "short": "block",
-    "title": "Blocks the assist",
-    "why": [
-     "An assist's attack counts for proximity guard like the point's own.",
-     "A mid is blocked standing or crouching."
-    ],
-    "ev": {
-     "k": "blk",
-     "at": 3,
-     "from": 3,
-     "crouch": true,
-     "by": "psy",
-     "why": "Magneto is ahead, but Captain America is crouch-guarding: his lows are blocked and no overhead of his is fast enough (measured with Magneto against Ryu)."
-    },
-    "basis": "data",
-    "uses": [
-     "the Psy-Blade reaches the height of Captain America's crouching guard: true"
-    ],
-    "kd": "slam"
    },
    {
     "a": "dashpsy",
@@ -3578,7 +3242,7 @@
     "short": "block",
     "title": "No throw yet: s.HP is blocked",
     "why": [
-     "Captain America can't be thrown during the get-up nor before nml_catch_ng_timer is 0. It reaches 0 on frame 4 in Captain America's own move, and which side moves first swaps every frame (pl_list_set, game_timer0 & 1): a throw on frame 4 grabs only when Captain America's side moved first, and the setup makes it so (measured).",
+     "Captain America can't be thrown during the get-up or before nml_catch_ng_timer reaches 0, on frame 4 of his own move. Which side moves first swaps every frame (pl_list_set, game_timer0 & 1): a throw on frame 4 grabs only when Captain America's side moves first, and the setup arranges that (measured).",
      "No throw comes out before frame 4 (nor on frame 4 when Magneto's side moves first): the →+HP is Magneto's s.HP (pl_nml_atck_ck)."
     ],
     "ev": {
@@ -3714,7 +3378,7 @@
     "short": "thrown",
     "title": "Thrown on frame 4",
     "why": [
-     "Captain America can't be thrown during the get-up nor before nml_catch_ng_timer is 0. It reaches 0 on frame 4 in Captain America's own move, and which side moves first swaps every frame (pl_list_set, game_timer0 & 1): a throw on frame 4 grabs only when Captain America's side moved first, and the setup makes it so (measured).",
+     "Captain America can't be thrown during the get-up or before nml_catch_ng_timer reaches 0, on frame 4 of his own move. Which side moves first swaps every frame (pl_list_set, game_timer0 & 1): a throw on frame 4 grabs only when Captain America's side moves first, and the setup arranges that (measured).",
      "With nothing out Captain America isn't guarding, and can be thrown (catch_ck refuses only N_GUARD)."
     ],
     "ev": {
@@ -3739,26 +3403,6 @@
     },
     "basis": "rule",
     "uses": []
-   },
-   {
-    "a": "psy",
-    "d": "xg",
-    "tr": false,
-    "side": "M",
-    "short": "hit",
-    "title": "Holding toward the assist is no guard",
-    "why": [
-     "An assist's attack counts for proximity guard like the point's own."
-    ],
-    "ev": {
-     "k": "hitR",
-     "at": 3,
-     "how": "hi",
-     "by": "psy"
-    },
-    "basis": "rule",
-    "uses": [],
-    "kd": "slam"
    },
    {
     "a": "dashpsy",
@@ -3814,7 +3458,7 @@
     "short": "hit",
     "title": "No throw yet: s.HP hits",
     "why": [
-     "Captain America can't be thrown during the get-up nor before nml_catch_ng_timer is 0. It reaches 0 on frame 4 in Captain America's own move, and which side moves first swaps every frame (pl_list_set, game_timer0 & 1): a throw on frame 4 grabs only when Captain America's side moved first, and the setup makes it so (measured).",
+     "Captain America can't be thrown during the get-up or before nml_catch_ng_timer reaches 0, on frame 4 of his own move. Which side moves first swaps every frame (pl_list_set, game_timer0 & 1): a throw on frame 4 grabs only when Captain America's side moves first, and the setup arranges that (measured).",
      "No throw comes out before frame 4 (nor on frame 4 when Magneto's side moves first): the →+HP is Magneto's s.HP (pl_nml_atck_ck).",
      "Captain America only guards once an attack of Magneto's side is out (proximity guard, pl_guard_req_ck): holding back with nothing out is a walk."
     ],
@@ -3936,7 +3580,7 @@
     "tr": false,
     "side": "M",
     "short": "hit",
-    "title": "↖ points at the attacker now: no guard",
+    "title": "↖ points at the attacker: no guard",
     "why": [
      "Up held as the get-up ends starts the jump on frame 1; its 4 pre-jump frames are on the ground but have the jump's hurt boxes."
     ],
@@ -3961,7 +3605,7 @@
     "short": "block",
     "title": "Jumps clear of the throw; air-guards the normal",
     "why": [
-     "Captain America can't be thrown during the get-up nor before nml_catch_ng_timer is 0. It reaches 0 on frame 4 in Captain America's own move, and which side moves first swaps every frame (pl_list_set, game_timer0 & 1): a throw on frame 4 grabs only when Captain America's side moved first, and the setup makes it so (measured).",
+     "Captain America can't be thrown during the get-up or before nml_catch_ng_timer reaches 0, on frame 4 of his own move. Which side moves first swaps every frame (pl_list_set, game_timer0 & 1): a throw on frame 4 grabs only when Captain America's side moves first, and the setup arranges that (measured).",
      "Captain America leaves the ground on frame 5: a ground throw can't take an airborne fighter (catch_stance_ck), so →+HP comes out as Magneto's s.HP (pl_nml_atck_ck).",
      "Holding up-back, Captain America guards it in the air (measured with Ryu)."
     ],
@@ -3999,42 +3643,14 @@
     ]
    },
    {
-    "a": "psy",
-    "d": "ub",
-    "tr": false,
-    "side": "M",
-    "short": "blocked, then low",
-    "title": "Blocks the assist; Magneto dashes in low",
-    "why": [
-     "An assist's attack counts for proximity guard like the point's own.",
-     "pl_stand_ret checks guard before jump: with an attack out, ↖ is a standing guard.",
-     "Magneto is free while Captain America still guards standing: his cr.LK, a low, hits on frame 28."
-    ],
-    "ev": {
-     "k": "blk",
-     "at": 3,
-     "from": 3,
-     "crouch": false,
-     "by": "psy",
-     "then": 28
-    },
-    "basis": "inferred",
-    "uses": [
-     "Captain America's pre-jump: 4 frames",
-     "cr.LK (low, start-up 2) reaches Captain America's standing guard: true",
-     "Magneto is free first by Magneto's margin (a forward dash under the Psy-Blade), measured only with Magneto against Ryu"
-    ],
-    "kd": "slam"
-   },
-   {
     "a": "dashpsy",
     "d": "ub",
     "tr": false,
     "side": "M",
     "short": "hit",
-    "title": "↖ points at the attacker now: the blade hits the jump",
+    "title": "↖ points at the attacker: the blade hits the jump",
     "why": [
-     "Captain America turns to face Magneto as the get-up ends, and the stick is read from the new facing (pl_guard_req_ck takes back from the opposing point, wherever it is): a held ↗ is now up-back and a held ↘ is now ↙ (measured with Ryu).",
+     "Captain America turns to face Magneto as the get-up ends, and the stick is read from the new facing (pl_guard_req_ck takes back from the opposing point): a held ↗ becomes up-back and a held ↘ becomes ↙ (measured with Ryu).",
      "Up held as the get-up ends starts the jump on frame 1; its 4 pre-jump frames are on the ground but have the jump's hurt boxes.",
      "An assist's attack counts for proximity guard like the point's own."
     ],
@@ -4061,7 +3677,7 @@
     "why": [
      "Up held as the get-up ends starts the jump on frame 1; its 4 pre-jump frames are on the ground but have the jump's hurt boxes.",
      "By frame 6 the jump has risen 20 dots, clear of the cr.LK's hit box.",
-     "Magneto has recovered by frame 19 and Captain America only lands on about 50: escaping gains nothing."
+     "Magneto is free on 19 and Captain America lands only on about 50: escaping gains nothing."
     ],
     "ev": {
      "k": "esc"
@@ -4109,7 +3725,7 @@
     "why": [
      "Up held as the get-up ends starts the jump on frame 1; its 4 pre-jump frames are on the ground but have the jump's hurt boxes.",
      "The jump's hurt box doesn't come down to the cr.LK's hit box.",
-     "Magneto has recovered by frame 14 and Captain America only lands on about 50: escaping gains nothing."
+     "Magneto is free on 14 and Captain America lands only on about 50: escaping gains nothing."
     ],
     "ev": {
      "k": "esc"
@@ -4220,7 +3836,7 @@
     "short": "hit",
     "title": "Jumps clear of the throw; the s.HP catches the jump",
     "why": [
-     "Captain America can't be thrown during the get-up nor before nml_catch_ng_timer is 0. It reaches 0 on frame 4 in Captain America's own move, and which side moves first swaps every frame (pl_list_set, game_timer0 & 1): a throw on frame 4 grabs only when Captain America's side moved first, and the setup makes it so (measured).",
+     "Captain America can't be thrown during the get-up or before nml_catch_ng_timer reaches 0, on frame 4 of his own move. Which side moves first swaps every frame (pl_list_set, game_timer0 & 1): a throw on frame 4 grabs only when Captain America's side moves first, and the setup arranges that (measured).",
      "Captain America leaves the ground on frame 5: a ground throw can't take an airborne fighter (catch_stance_ck), so →+HP comes out as Magneto's s.HP (pl_nml_atck_ck)."
     ],
     "ev": {
@@ -4253,30 +3869,6 @@
     "uses": [
      "Captain America's pre-jump: 4 frames"
     ]
-   },
-   {
-    "a": "psy",
-    "d": "nj",
-    "tr": false,
-    "side": "M",
-    "short": "hit",
-    "title": "The blade hits the jump start",
-    "why": [
-     "Up held as the get-up ends starts the jump on frame 1; its 4 pre-jump frames are on the ground but have the jump's hurt boxes.",
-     "An assist's attack counts for proximity guard like the point's own."
-    ],
-    "ev": {
-     "k": "hitR",
-     "at": 3,
-     "how": "hi",
-     "by": "psy"
-    },
-    "basis": "data",
-    "uses": [
-     "Captain America's pre-jump: 4 frames",
-     "the Psy-Blade reaches the height of the jump's box: true"
-    ],
-    "kd": "slam"
    },
    {
     "a": "dashpsy",
@@ -4312,7 +3904,7 @@
     "why": [
      "Up held as the get-up ends starts the jump on frame 1; its 4 pre-jump frames are on the ground but have the jump's hurt boxes.",
      "By frame 6 the jump has risen 20 dots, clear of the cr.LK's hit box.",
-     "Magneto has recovered by frame 19 and Captain America only lands on about 50: escaping gains nothing."
+     "Magneto is free on 19 and Captain America lands only on about 50: escaping gains nothing."
     ],
     "ev": {
      "k": "esc"
@@ -4332,7 +3924,7 @@
     "short": "hit",
     "title": "s.HP catches the jump",
     "why": [
-     "Captain America can't be thrown during the get-up nor before nml_catch_ng_timer is 0. It reaches 0 on frame 4 in Captain America's own move, and which side moves first swaps every frame (pl_list_set, game_timer0 & 1): a throw on frame 4 grabs only when Captain America's side moved first, and the setup makes it so (measured).",
+     "Captain America can't be thrown during the get-up or before nml_catch_ng_timer reaches 0, on frame 4 of his own move. Which side moves first swaps every frame (pl_list_set, game_timer0 & 1): a throw on frame 4 grabs only when Captain America's side moves first, and the setup arranges that (measured).",
      "No throw comes out before frame 4 (nor on frame 4 when Magneto's side moves first): the →+HP is Magneto's s.HP (pl_nml_atck_ck)."
     ],
     "ev": {
@@ -4357,7 +3949,7 @@
     "why": [
      "Up held as the get-up ends starts the jump on frame 1; its 4 pre-jump frames are on the ground but have the jump's hurt boxes.",
      "The jump's hurt box doesn't come down to the cr.LK's hit box.",
-     "Magneto has recovered by frame 14 and Captain America only lands on about 50: escaping gains nothing."
+     "Magneto is free on 14 and Captain America lands only on about 50: escaping gains nothing."
     ],
     "ev": {
      "k": "esc"
@@ -4445,7 +4037,7 @@
     "short": "blocked, then low",
     "title": "Blocked the cross-up; Magneto goes low",
     "why": [
-     "Captain America turns to face Magneto as the get-up ends, and the stick is read from the new facing (pl_guard_req_ck takes back from the opposing point, wherever it is): a held ↗ is now up-back and a held ↘ is now ↙ (measured with Ryu).",
+     "Captain America turns to face Magneto as the get-up ends, and the stick is read from the new facing (pl_guard_req_ck takes back from the opposing point): a held ↗ becomes up-back and a held ↘ becomes ↙ (measured with Ryu).",
      "pl_stand_ret checks guard before jump: with an attack out, ↖ is a standing guard.",
      "Magneto is free while Captain America still guards standing: his cr.LK, a low, hits on frame 19."
     ],
@@ -4473,7 +4065,7 @@
     "short": "hit",
     "title": "Jumps clear of the throw; the s.HP catches the jump",
     "why": [
-     "Captain America can't be thrown during the get-up nor before nml_catch_ng_timer is 0. It reaches 0 on frame 4 in Captain America's own move, and which side moves first swaps every frame (pl_list_set, game_timer0 & 1): a throw on frame 4 grabs only when Captain America's side moved first, and the setup makes it so (measured).",
+     "Captain America can't be thrown during the get-up or before nml_catch_ng_timer reaches 0, on frame 4 of his own move. Which side moves first swaps every frame (pl_list_set, game_timer0 & 1): a throw on frame 4 grabs only when Captain America's side moves first, and the setup arranges that (measured).",
      "Captain America leaves the ground on frame 5: a ground throw can't take an airborne fighter (catch_stance_ck), so →+HP comes out as Magneto's s.HP (pl_nml_atck_ck)."
     ],
     "ev": {
@@ -4508,38 +4100,14 @@
     ]
    },
    {
-    "a": "psy",
-    "d": "fj",
-    "tr": false,
-    "side": "M",
-    "short": "hit",
-    "title": "The blade hits the jump start",
-    "why": [
-     "Up held as the get-up ends starts the jump on frame 1; its 4 pre-jump frames are on the ground but have the jump's hurt boxes.",
-     "An assist's attack counts for proximity guard like the point's own."
-    ],
-    "ev": {
-     "k": "hitR",
-     "at": 3,
-     "how": "hi",
-     "by": "psy"
-    },
-    "basis": "data",
-    "uses": [
-     "Captain America's pre-jump: 4 frames",
-     "the Psy-Blade reaches the height of the jump's box: true"
-    ],
-    "kd": "slam"
-   },
-   {
     "a": "dashpsy",
     "d": "fj",
     "tr": false,
     "side": "N",
     "short": "block",
-    "title": "↗ is up-back now: guards the blade standing",
+    "title": "↗ reads as up-back: guards the blade standing",
     "why": [
-     "Captain America turns to face Magneto as the get-up ends, and the stick is read from the new facing (pl_guard_req_ck takes back from the opposing point, wherever it is): a held ↗ is now up-back and a held ↘ is now ↙ (measured with Ryu).",
+     "Captain America turns to face Magneto as the get-up ends, and the stick is read from the new facing (pl_guard_req_ck takes back from the opposing point): a held ↗ becomes up-back and a held ↘ becomes ↙ (measured with Ryu).",
      "pl_stand_ret checks guard before jump: with an attack out, ↖ is a standing guard.",
      "An assist's attack counts for proximity guard like the point's own."
     ],
@@ -4568,7 +4136,7 @@
     "why": [
      "Up held as the get-up ends starts the jump on frame 1; its 4 pre-jump frames are on the ground but have the jump's hurt boxes.",
      "By frame 6 the jump has risen 20 dots, clear of the cr.LK's hit box.",
-     "Magneto has recovered by frame 19 and Captain America only lands on about 50: escaping gains nothing."
+     "Magneto is free on 19 and Captain America lands only on about 50: escaping gains nothing."
     ],
     "ev": {
      "k": "esc"
@@ -4588,7 +4156,7 @@
     "short": "hit",
     "title": "s.HP catches the jump",
     "why": [
-     "Captain America can't be thrown during the get-up nor before nml_catch_ng_timer is 0. It reaches 0 on frame 4 in Captain America's own move, and which side moves first swaps every frame (pl_list_set, game_timer0 & 1): a throw on frame 4 grabs only when Captain America's side moved first, and the setup makes it so (measured).",
+     "Captain America can't be thrown during the get-up or before nml_catch_ng_timer reaches 0, on frame 4 of his own move. Which side moves first swaps every frame (pl_list_set, game_timer0 & 1): a throw on frame 4 grabs only when Captain America's side moves first, and the setup arranges that (measured).",
      "No throw comes out before frame 4 (nor on frame 4 when Magneto's side moves first): the →+HP is Magneto's s.HP (pl_nml_atck_ck)."
     ],
     "ev": {
@@ -4687,7 +4255,7 @@
     "short": "blocked, then low",
     "title": "Blocked the cross-up; Magneto goes low",
     "why": [
-     "Magneto lands behind Captain America: back is now the other way.",
+     "Magneto lands behind Captain America: back is the other way.",
      "Magneto is free while Captain America still guards standing: his cr.LK, a low, hits on frame 19."
     ],
     "ev": {
@@ -4713,7 +4281,7 @@
     "short": "tech",
     "title": "Throw broken: both knocked apart",
     "why": [
-     "Captain America can't be thrown during the get-up nor before nml_catch_ng_timer is 0. It reaches 0 on frame 4 in Captain America's own move, and which side moves first swaps every frame (pl_list_set, game_timer0 & 1): a throw on frame 4 grabs only when Captain America's side moved first, and the setup makes it so (measured).",
+     "Captain America can't be thrown during the get-up or before nml_catch_ng_timer reaches 0, on frame 4 of his own move. Which side moves first swaps every frame (pl_list_set, game_timer0 & 1): a throw on frame 4 grabs only when Captain America's side moves first, and the setup arranges that (measured).",
      "After the 10-frame freeze, ← or → with HP or HK breaks the throw for 4 frames (pl_catch_escape).",
      "Grabbed on frame 4, knocked apart on 27 (measured with Ryu)."
     ],
@@ -4733,7 +4301,7 @@
     "short": "punished",
     "title": "s.HP blocked: Captain America -19; the s.LP reaches his recovery",
     "why": [
-     "Measured with Magneto against Ryu: the attacker blocks twice (27 and about 40) and ends about 255 units (153 dots) away, free 6 frames before Captain America; the punish has to reach Captain America's recovery from there. Magneto's s.LP does: it hits Ryu on 74 from 264 units.",
+     "Measured with Magneto against Ryu: the attacker blocks twice (27 and about 40) and ends about 255 units (153 dots) away, free 6 frames before Captain America; the punish must reach Captain America's recovery from there. Magneto's s.LP does: it hits Ryu on 74 from 264 units.",
      "Magneto's s.LP reaches 252."
     ],
     "ev": {
@@ -4743,31 +4311,11 @@
     },
     "basis": "inferred",
     "uses": [
-     "Captain America's throw reaches 71 dots; the baiting Magneto is about 87.5 dots away on frame 5 (walk_spd_tbl, from the Magneto vs Ryu measurement)",
+     "Captain America's throw reaches 71 dots; the shimmying Magneto is about 87.5 dots away on frame 5 (walk_spd_tbl, from the Magneto vs Ryu measurement)",
      "s.HP on block: -19",
      "Magneto's s.LP reaches 252 dots into Captain America's stepping punch recovery; about 153 apart once both are free",
      "the two blocks push Magneto about as far as Magneto from Ryu, and Captain America's recovery reaches as far as his s.HP's first active frame"
     ]
-   },
-   {
-    "a": "psy",
-    "d": "tech",
-    "tr": false,
-    "side": "M",
-    "short": "hit",
-    "title": "Holding → is no guard",
-    "why": [
-     "An assist's attack counts for proximity guard like the point's own."
-    ],
-    "ev": {
-     "k": "hitR",
-     "at": 3,
-     "how": "hi",
-     "by": "psy"
-    },
-    "basis": "rule",
-    "uses": [],
-    "kd": "slam"
    },
    {
     "a": "dashpsy",
@@ -4892,7 +4440,7 @@
     "short": "cr.HP",
     "title": "The s.LP passes over; the cr.HP hits",
     "why": [
-     "Nothing was blocked, so LP+HP isn't a push block: in a crouch the game checks normals before the dash (act_crouching), so it is Captain America's cr.HP, pressed on frame 3 (frame 1's press is lost in the get-up; measured with Ryu) and active on 12."
+     "Nothing was blocked, so LP+HP isn't a push block: in a crouch normals are checked before the dash (act_crouching), so it is Captain America's cr.HP, pressed on frame 3 (frame 1's press is lost in the get-up; measured with Ryu) and active on 12."
     ],
     "ev": {
      "k": "hitM",
@@ -4961,8 +4509,8 @@
     "short": "tech",
     "title": "Thrown, but the mash breaks it",
     "why": [
-     "Nothing was blocked, so LP+HP isn't a push block: in a crouch the game checks normals before the dash (act_crouching), so it is Captain America's cr.HP, pressed on frame 3 (frame 1's press is lost in the get-up; measured with Ryu) and active on 12.",
-     "Captain America can't be thrown during the get-up nor before nml_catch_ng_timer is 0. It reaches 0 on frame 4 in Captain America's own move, and which side moves first swaps every frame (pl_list_set, game_timer0 & 1): a throw on frame 4 grabs only when Captain America's side moved first, and the setup makes it so (measured).",
+     "Nothing was blocked, so LP+HP isn't a push block: in a crouch normals are checked before the dash (act_crouching), so it is Captain America's cr.HP, pressed on frame 3 (frame 1's press is lost in the get-up; measured with Ryu) and active on 12.",
+     "Captain America can't be thrown during the get-up or before nml_catch_ng_timer reaches 0, on frame 4 of his own move. Which side moves first swaps every frame (pl_list_set, game_timer0 & 1): a throw on frame 4 grabs only when Captain America's side moves first, and the setup arranges that (measured).",
      "A fighter starting an attack can be thrown, but ↙ holds back, so an HP pressed in the 4 frames after the throw's freeze breaks it (pl_catch_escape: ← or → with HP or HK). Grabbed on 4, apart on 27 (measured with Ryu)."
     ],
     "ev": {
@@ -4984,8 +4532,8 @@
     "short": "block",
     "title": "Magneto blocks the cr.HP, pushed out of reach",
     "why": [
-     "Nothing was blocked, so LP+HP isn't a push block: in a crouch the game checks normals before the dash (act_crouching), so it is Captain America's cr.HP, pressed on frame 3 (frame 1's press is lost in the get-up; measured with Ryu) and active on 12.",
-     "Blocked it leaves Captain America -16, but the block pushes Magneto away and nothing of his reaches before Captain America recovers."
+     "Nothing was blocked, so LP+HP isn't a push block: in a crouch normals are checked before the dash (act_crouching), so it is Captain America's cr.HP, pressed on frame 3 (frame 1's press is lost in the get-up; measured with Ryu) and active on 12.",
+     "Blocked, it leaves Captain America -16, but the block pushes Magneto away: nothing of his reaches before Captain America recovers."
     ],
     "ev": {
      "k": "none",
@@ -4998,30 +4546,6 @@
     ]
    },
    {
-    "a": "psy",
-    "d": "pb",
-    "tr": false,
-    "side": "M",
-    "short": "hit",
-    "title": "The blade comes after the press: it hits the cr.HP's start-up",
-    "why": [
-     "An assist's attack counts for proximity guard like the point's own.",
-     "Nothing is blocked by frame 3, so LP+HP is Captain America's cr.HP (an attack's start-up is no guard), and the blade is active on 3 after Magneto's slam (measured)."
-    ],
-    "ev": {
-     "k": "hitR",
-     "at": 3,
-     "how": "cr",
-     "by": "psy"
-    },
-    "basis": "data",
-    "uses": [
-     "the Psy-Blade reaches the crouching guard's height: true",
-     "the blade is active on 3, the press on 3"
-    ],
-    "kd": "slam"
-   },
-   {
     "a": "dashpsy",
     "d": "pb",
     "tr": false,
@@ -5029,7 +4553,7 @@
     "short": "hit",
     "title": "The cross-up: ↙ points at the attacker",
     "why": [
-     "Captain America turns to face Magneto as the get-up ends, and the stick is read from the new facing (pl_guard_req_ck takes back from the opposing point, wherever it is): a held ↗ is now up-back and a held ↘ is now ↙ (measured with Ryu).",
+     "Captain America turns to face Magneto as the get-up ends, and the stick is read from the new facing (pl_guard_req_ck takes back from the opposing point): a held ↗ becomes up-back and a held ↘ becomes ↙ (measured with Ryu).",
      "An assist's attack counts for proximity guard like the point's own."
     ],
     "ev": {
@@ -5052,7 +4576,7 @@
     "short": "hit",
     "title": "The cr.LK hits the cr.HP's start-up",
     "why": [
-     "Nothing was blocked, so LP+HP isn't a push block: in a crouch the game checks normals before the dash (act_crouching), so it is Captain America's cr.HP, pressed on frame 3 (frame 1's press is lost in the get-up; measured with Ryu) and active on 12.",
+     "Nothing was blocked, so LP+HP isn't a push block: in a crouch normals are checked before the dash (act_crouching), so it is Captain America's cr.HP, pressed on frame 3 (frame 1's press is lost in the get-up; measured with Ryu) and active on 12.",
      "An attack's start-up is no guard."
     ],
     "ev": {
@@ -5075,7 +4599,7 @@
     "short": "hit",
     "title": "The s.HP hits the cr.HP's start-up",
     "why": [
-     "Nothing was blocked, so LP+HP isn't a push block: in a crouch the game checks normals before the dash (act_crouching), so it is Captain America's cr.HP, pressed on frame 3 (frame 1's press is lost in the get-up; measured with Ryu) and active on 12.",
+     "Nothing was blocked, so LP+HP isn't a push block: in a crouch normals are checked before the dash (act_crouching), so it is Captain America's cr.HP, pressed on frame 3 (frame 1's press is lost in the get-up; measured with Ryu) and active on 12.",
      "An attack's start-up is no guard."
     ],
     "ev": {
@@ -5176,10 +4700,10 @@
     "tr": false,
     "side": "M",
     "short": "hit",
-    "title": "No reversal; ↘ is now a crouching guard, and the j.HK is an overhead",
+    "title": "No reversal; ↘ reads as a crouching guard, and the j.HK is an overhead",
     "why": [
      "In the original game a special pressed during the get-up is refused (sp_ok_ck, N_GET_UP) and the earliest one starts on frame 2: Captain America stands up holding the motion's last direction, not guarding.",
-     "Captain America turns to face Magneto as the get-up ends, and the stick is read from the new facing (pl_guard_req_ck takes back from the opposing point, wherever it is): a held ↗ is now up-back and a held ↘ is now ↙ (measured with Ryu).",
+     "Captain America turns to face Magneto as the get-up ends, and the stick is read from the new facing (pl_guard_req_ck takes back from the opposing point): a held ↗ becomes up-back and a held ↘ becomes ↙ (measured with Ryu).",
      "The j.HK is an overhead: a crouching guard can't stop it. Its box faces away from Captain America and reaches the front of his turned crouch from up to 34 dots behind, so the spacing decides it (measured with Magneto's j.HK vs Ryu: hit on frame 2 from 15 dots behind, a miss by under a dot from about 30)."
     ],
     "ev": {
@@ -5204,7 +4728,7 @@
     "title": "No reversal: thrown on frame 4",
     "why": [
      "In the original game a special pressed during the get-up is refused (sp_ok_ck, N_GET_UP) and the earliest one starts on frame 2: Captain America stands up holding the motion's last direction, not guarding.",
-     "Captain America can't be thrown during the get-up nor before nml_catch_ng_timer is 0. It reaches 0 on frame 4 in Captain America's own move, and which side moves first swaps every frame (pl_list_set, game_timer0 & 1): a throw on frame 4 grabs only when Captain America's side moved first, and the setup makes it so (measured)."
+     "Captain America can't be thrown during the get-up or before nml_catch_ng_timer reaches 0, on frame 4 of his own move. Which side moves first swaps every frame (pl_list_set, game_timer0 & 1): a throw on frame 4 grabs only when Captain America's side moves first, and the setup arranges that (measured)."
     ],
     "ev": {
      "k": "thrR",
@@ -5232,38 +4756,15 @@
     "uses": []
    },
    {
-    "a": "psy",
-    "d": "srk",
-    "tr": false,
-    "side": "M",
-    "short": "hit",
-    "title": "No reversal: the blade hits",
-    "why": [
-     "In the original game a special pressed during the get-up is refused (sp_ok_ck, N_GET_UP) and the earliest one starts on frame 2: Captain America stands up holding the motion's last direction, not guarding.",
-     "An assist's attack counts for proximity guard like the point's own."
-    ],
-    "ev": {
-     "k": "hitR",
-     "at": 3,
-     "how": "cr",
-     "by": "psy"
-    },
-    "basis": "data",
-    "uses": [
-     "the blade reaches the crouch: true"
-    ],
-    "kd": "slam"
-   },
-   {
     "a": "dashpsy",
     "d": "srk",
     "tr": false,
     "side": "N",
     "short": "block",
-    "title": "No reversal; ↘ is now a crouching guard",
+    "title": "No reversal; ↘ reads as a crouching guard",
     "why": [
      "In the original game a special pressed during the get-up is refused (sp_ok_ck, N_GET_UP) and the earliest one starts on frame 2: Captain America stands up holding the motion's last direction, not guarding.",
-     "Captain America turns to face Magneto as the get-up ends, and the stick is read from the new facing (pl_guard_req_ck takes back from the opposing point, wherever it is): a held ↗ is now up-back and a held ↘ is now ↙ (measured with Ryu).",
+     "Captain America turns to face Magneto as the get-up ends, and the stick is read from the new facing (pl_guard_req_ck takes back from the opposing point): a held ↗ becomes up-back and a held ↘ becomes ↙ (measured with Ryu).",
      "An assist's attack counts for proximity guard like the point's own.",
      "A mid is blocked standing or crouching."
     ],
@@ -5332,7 +4833,7 @@
     "short": "hit",
     "title": "The attack is active first",
     "why": [
-     "Normals are not held over from the get-up, so the jab has to be pressed on frame 1 itself; a mash does that.",
+     "Normals aren't held over from the get-up: the jab must be pressed on frame 1 itself, as a mash does.",
      "It is active on frame 5."
     ],
     "ev": {
@@ -5355,7 +4856,7 @@
     "short": "hit",
     "title": "The attack is active first",
     "why": [
-     "Normals are not held over from the get-up, so the jab has to be pressed on frame 1 itself; a mash does that.",
+     "Normals aren't held over from the get-up: the jab must be pressed on frame 1 itself, as a mash does.",
      "It is active on frame 5."
     ],
     "ev": {
@@ -5444,7 +4945,7 @@
     "short": "thrown",
     "title": "Thrown as the jab comes out",
     "why": [
-     "Captain America can't be thrown during the get-up nor before nml_catch_ng_timer is 0. It reaches 0 on frame 4 in Captain America's own move, and which side moves first swaps every frame (pl_list_set, game_timer0 & 1): a throw on frame 4 grabs only when Captain America's side moved first, and the setup makes it so (measured).",
+     "Captain America can't be thrown during the get-up or before nml_catch_ng_timer reaches 0, on frame 4 of his own move. Which side moves first swaps every frame (pl_list_set, game_timer0 & 1): a throw on frame 4 grabs only when Captain America's side moves first, and the setup arranges that (measured).",
      "Throws are settled before the frame's hit check (play_move), so a throw beats an attack that becomes active that frame."
     ],
     "ev": {
@@ -5464,7 +4965,7 @@
     "short": "punished",
     "title": "The jabs are blocked; Magneto punishes the crouching jabber",
     "why": [
-     "Magneto blocks the jab and is free before Captain America stops jabbing. Captain America crouches as he jabs, so the follow-up is the quickest normal that reaches a crouch (Magneto against Ryu: free on 26, his cr.LP reaches the crouching Ryu from 222 units and hits on 30 with no dash; the s.LP blast passes over a crouch; measured by the runner's s.punish)."
+     "Magneto blocks the jab and is free before Captain America stops jabbing. Captain America crouches as he jabs, so the follow-up is the quickest normal that reaches a crouch (measured with Magneto against Ryu: free on 26, his cr.LP reaches the crouching Ryu from 222 units and hits on 30 with no dash; the s.LP blast passes over a crouch)."
     ],
     "ev": {
      "k": "punish",
@@ -5474,32 +4975,9 @@
     "basis": "inferred",
     "uses": [
      "cr.LP pressed on frame 2 (the mash presses on even frames), active on 5",
-     "cr.LP reaches the baiting Magneto (about 87.5 dots away on frame 5): true",
+     "cr.LP reaches the shimmying Magneto (about 87.5 dots away on frame 5): true",
      "Magneto is free while Captain America still jabs, and something of his reaches the crouching jabber (measured with Magneto against Ryu)"
     ]
-   },
-   {
-    "a": "psy",
-    "d": "mash",
-    "tr": false,
-    "side": "M",
-    "short": "hit",
-    "title": "The blade is active first",
-    "why": [
-     "An assist's attack counts for proximity guard like the point's own."
-    ],
-    "ev": {
-     "k": "hitR",
-     "at": 3,
-     "how": "cr",
-     "by": "psy"
-    },
-    "basis": "data",
-    "uses": [
-     "cr.LP pressed on frame 2 (the mash presses on even frames), active on 5",
-     "the blade reaches the crouch: true"
-    ],
-    "kd": "slam"
    },
    {
     "a": "dashpsy",
@@ -5576,15 +5054,15 @@
     "short": "n/a",
     "title": "After a sweep he rolls as he lands: no setup is ready",
     "why": [
-     "Captain America can roll after a sweep: ← ↙ ↓ + a button during the knockdown, and he rolls forward (42 frames) as he lands, with no lying state (the sweep's reaction sets ukemi_flag, as a throw does; measured after Ken's and Magneto's sweeps on Ryu). The attacker is still recovering from his sweep then, so no setup here can be ready for it.",
-     "These cells assume the all-pairs knockdown, the attacker's sweep (the launcher, held down, for Hulk, Spiral and Blackheart). The explorer's Magneto vs Ryu knocks down with the air-combo slam instead, which gives no roll."
+     "Captain America can roll after a sweep: ← ↙ ↓ + a button during the knockdown rolls him forward (42 frames) as he lands, with no lying state (the sweep's reaction sets ukemi_flag, as a throw does; measured after Ken's and Magneto's sweeps on Ryu). The attacker is still recovering from his sweep, so no setup is ready for it.",
+     "These cells follow the all-pairs knockdown: the attacker's sweep (for Hulk, Spiral and Blackheart, the launcher, held down). The explorer's Magneto vs Ryu knocks down with the air-combo slam, which gives no roll."
     ],
     "ev": {
      "k": "none"
     },
     "basis": "data",
     "uses": [
-     "he rolls as he lands from the sweep, before the attacker has recovered from it"
+     "he rolls as he lands from the sweep, before the attacker recovers"
     ]
    },
    {
@@ -5595,15 +5073,15 @@
     "short": "n/a",
     "title": "After a sweep he rolls as he lands: no setup is ready",
     "why": [
-     "Captain America can roll after a sweep: ← ↙ ↓ + a button during the knockdown, and he rolls forward (42 frames) as he lands, with no lying state (the sweep's reaction sets ukemi_flag, as a throw does; measured after Ken's and Magneto's sweeps on Ryu). The attacker is still recovering from his sweep then, so no setup here can be ready for it.",
-     "These cells assume the all-pairs knockdown, the attacker's sweep (the launcher, held down, for Hulk, Spiral and Blackheart). The explorer's Magneto vs Ryu knocks down with the air-combo slam instead, which gives no roll."
+     "Captain America can roll after a sweep: ← ↙ ↓ + a button during the knockdown rolls him forward (42 frames) as he lands, with no lying state (the sweep's reaction sets ukemi_flag, as a throw does; measured after Ken's and Magneto's sweeps on Ryu). The attacker is still recovering from his sweep, so no setup is ready for it.",
+     "These cells follow the all-pairs knockdown: the attacker's sweep (for Hulk, Spiral and Blackheart, the launcher, held down). The explorer's Magneto vs Ryu knocks down with the air-combo slam, which gives no roll."
     ],
     "ev": {
      "k": "none"
     },
     "basis": "data",
     "uses": [
-     "he rolls as he lands from the sweep, before the attacker has recovered from it"
+     "he rolls as he lands from the sweep, before the attacker recovers"
     ]
    },
    {
@@ -5614,15 +5092,15 @@
     "short": "n/a",
     "title": "After a sweep he rolls as he lands: no setup is ready",
     "why": [
-     "Captain America can roll after a sweep: ← ↙ ↓ + a button during the knockdown, and he rolls forward (42 frames) as he lands, with no lying state (the sweep's reaction sets ukemi_flag, as a throw does; measured after Ken's and Magneto's sweeps on Ryu). The attacker is still recovering from his sweep then, so no setup here can be ready for it.",
-     "These cells assume the all-pairs knockdown, the attacker's sweep (the launcher, held down, for Hulk, Spiral and Blackheart). The explorer's Magneto vs Ryu knocks down with the air-combo slam instead, which gives no roll."
+     "Captain America can roll after a sweep: ← ↙ ↓ + a button during the knockdown rolls him forward (42 frames) as he lands, with no lying state (the sweep's reaction sets ukemi_flag, as a throw does; measured after Ken's and Magneto's sweeps on Ryu). The attacker is still recovering from his sweep, so no setup is ready for it.",
+     "These cells follow the all-pairs knockdown: the attacker's sweep (for Hulk, Spiral and Blackheart, the launcher, held down). The explorer's Magneto vs Ryu knocks down with the air-combo slam, which gives no roll."
     ],
     "ev": {
      "k": "none"
     },
     "basis": "data",
     "uses": [
-     "he rolls as he lands from the sweep, before the attacker has recovered from it"
+     "he rolls as he lands from the sweep, before the attacker recovers"
     ]
    },
    {
@@ -5633,15 +5111,15 @@
     "short": "n/a",
     "title": "After a sweep he rolls as he lands: no setup is ready",
     "why": [
-     "Captain America can roll after a sweep: ← ↙ ↓ + a button during the knockdown, and he rolls forward (42 frames) as he lands, with no lying state (the sweep's reaction sets ukemi_flag, as a throw does; measured after Ken's and Magneto's sweeps on Ryu). The attacker is still recovering from his sweep then, so no setup here can be ready for it.",
-     "These cells assume the all-pairs knockdown, the attacker's sweep (the launcher, held down, for Hulk, Spiral and Blackheart). The explorer's Magneto vs Ryu knocks down with the air-combo slam instead, which gives no roll."
+     "Captain America can roll after a sweep: ← ↙ ↓ + a button during the knockdown rolls him forward (42 frames) as he lands, with no lying state (the sweep's reaction sets ukemi_flag, as a throw does; measured after Ken's and Magneto's sweeps on Ryu). The attacker is still recovering from his sweep, so no setup is ready for it.",
+     "These cells follow the all-pairs knockdown: the attacker's sweep (for Hulk, Spiral and Blackheart, the launcher, held down). The explorer's Magneto vs Ryu knocks down with the air-combo slam, which gives no roll."
     ],
     "ev": {
      "k": "none"
     },
     "basis": "data",
     "uses": [
-     "he rolls as he lands from the sweep, before the attacker has recovered from it"
+     "he rolls as he lands from the sweep, before the attacker recovers"
     ]
    },
    {
@@ -5652,15 +5130,15 @@
     "short": "n/a",
     "title": "After a sweep he rolls as he lands: no setup is ready",
     "why": [
-     "Captain America can roll after a sweep: ← ↙ ↓ + a button during the knockdown, and he rolls forward (42 frames) as he lands, with no lying state (the sweep's reaction sets ukemi_flag, as a throw does; measured after Ken's and Magneto's sweeps on Ryu). The attacker is still recovering from his sweep then, so no setup here can be ready for it.",
-     "These cells assume the all-pairs knockdown, the attacker's sweep (the launcher, held down, for Hulk, Spiral and Blackheart). The explorer's Magneto vs Ryu knocks down with the air-combo slam instead, which gives no roll."
+     "Captain America can roll after a sweep: ← ↙ ↓ + a button during the knockdown rolls him forward (42 frames) as he lands, with no lying state (the sweep's reaction sets ukemi_flag, as a throw does; measured after Ken's and Magneto's sweeps on Ryu). The attacker is still recovering from his sweep, so no setup is ready for it.",
+     "These cells follow the all-pairs knockdown: the attacker's sweep (for Hulk, Spiral and Blackheart, the launcher, held down). The explorer's Magneto vs Ryu knocks down with the air-combo slam, which gives no roll."
     ],
     "ev": {
      "k": "none"
     },
     "basis": "data",
     "uses": [
-     "he rolls as he lands from the sweep, before the attacker has recovered from it"
+     "he rolls as he lands from the sweep, before the attacker recovers"
     ],
     "kd": "slam"
    },
@@ -5672,15 +5150,15 @@
     "short": "n/a",
     "title": "After a sweep he rolls as he lands: no setup is ready",
     "why": [
-     "Captain America can roll after a sweep: ← ↙ ↓ + a button during the knockdown, and he rolls forward (42 frames) as he lands, with no lying state (the sweep's reaction sets ukemi_flag, as a throw does; measured after Ken's and Magneto's sweeps on Ryu). The attacker is still recovering from his sweep then, so no setup here can be ready for it.",
-     "These cells assume the all-pairs knockdown, the attacker's sweep (the launcher, held down, for Hulk, Spiral and Blackheart). The explorer's Magneto vs Ryu knocks down with the air-combo slam instead, which gives no roll."
+     "Captain America can roll after a sweep: ← ↙ ↓ + a button during the knockdown rolls him forward (42 frames) as he lands, with no lying state (the sweep's reaction sets ukemi_flag, as a throw does; measured after Ken's and Magneto's sweeps on Ryu). The attacker is still recovering from his sweep, so no setup is ready for it.",
+     "These cells follow the all-pairs knockdown: the attacker's sweep (for Hulk, Spiral and Blackheart, the launcher, held down). The explorer's Magneto vs Ryu knocks down with the air-combo slam, which gives no roll."
     ],
     "ev": {
      "k": "none"
     },
     "basis": "data",
     "uses": [
-     "he rolls as he lands from the sweep, before the attacker has recovered from it"
+     "he rolls as he lands from the sweep, before the attacker recovers"
     ]
    },
    {
@@ -5691,36 +5169,16 @@
     "short": "n/a",
     "title": "After a sweep he rolls as he lands: no setup is ready",
     "why": [
-     "Captain America can roll after a sweep: ← ↙ ↓ + a button during the knockdown, and he rolls forward (42 frames) as he lands, with no lying state (the sweep's reaction sets ukemi_flag, as a throw does; measured after Ken's and Magneto's sweeps on Ryu). The attacker is still recovering from his sweep then, so no setup here can be ready for it.",
-     "These cells assume the all-pairs knockdown, the attacker's sweep (the launcher, held down, for Hulk, Spiral and Blackheart). The explorer's Magneto vs Ryu knocks down with the air-combo slam instead, which gives no roll."
+     "Captain America can roll after a sweep: ← ↙ ↓ + a button during the knockdown rolls him forward (42 frames) as he lands, with no lying state (the sweep's reaction sets ukemi_flag, as a throw does; measured after Ken's and Magneto's sweeps on Ryu). The attacker is still recovering from his sweep, so no setup is ready for it.",
+     "These cells follow the all-pairs knockdown: the attacker's sweep (for Hulk, Spiral and Blackheart, the launcher, held down). The explorer's Magneto vs Ryu knocks down with the air-combo slam, which gives no roll."
     ],
     "ev": {
      "k": "none"
     },
     "basis": "data",
     "uses": [
-     "he rolls as he lands from the sweep, before the attacker has recovered from it"
+     "he rolls as he lands from the sweep, before the attacker recovers"
     ]
-   },
-   {
-    "a": "psy",
-    "d": "roll",
-    "tr": false,
-    "side": "N",
-    "short": "n/a",
-    "title": "After a sweep he rolls as he lands: no setup is ready",
-    "why": [
-     "Captain America can roll after a sweep: ← ↙ ↓ + a button during the knockdown, and he rolls forward (42 frames) as he lands, with no lying state (the sweep's reaction sets ukemi_flag, as a throw does; measured after Ken's and Magneto's sweeps on Ryu). The attacker is still recovering from his sweep then, so no setup here can be ready for it.",
-     "These cells assume the all-pairs knockdown, the attacker's sweep (the launcher, held down, for Hulk, Spiral and Blackheart). The explorer's Magneto vs Ryu knocks down with the air-combo slam instead, which gives no roll."
-    ],
-    "ev": {
-     "k": "none"
-    },
-    "basis": "data",
-    "uses": [
-     "he rolls as he lands from the sweep, before the attacker has recovered from it"
-    ],
-    "kd": "slam"
    },
    {
     "a": "dashpsy",
@@ -5730,15 +5188,15 @@
     "short": "n/a",
     "title": "After a sweep he rolls as he lands: no setup is ready",
     "why": [
-     "Captain America can roll after a sweep: ← ↙ ↓ + a button during the knockdown, and he rolls forward (42 frames) as he lands, with no lying state (the sweep's reaction sets ukemi_flag, as a throw does; measured after Ken's and Magneto's sweeps on Ryu). The attacker is still recovering from his sweep then, so no setup here can be ready for it.",
-     "These cells assume the all-pairs knockdown, the attacker's sweep (the launcher, held down, for Hulk, Spiral and Blackheart). The explorer's Magneto vs Ryu knocks down with the air-combo slam instead, which gives no roll."
+     "Captain America can roll after a sweep: ← ↙ ↓ + a button during the knockdown rolls him forward (42 frames) as he lands, with no lying state (the sweep's reaction sets ukemi_flag, as a throw does; measured after Ken's and Magneto's sweeps on Ryu). The attacker is still recovering from his sweep, so no setup is ready for it.",
+     "These cells follow the all-pairs knockdown: the attacker's sweep (for Hulk, Spiral and Blackheart, the launcher, held down). The explorer's Magneto vs Ryu knocks down with the air-combo slam, which gives no roll."
     ],
     "ev": {
      "k": "none"
     },
     "basis": "data",
     "uses": [
-     "he rolls as he lands from the sweep, before the attacker has recovered from it"
+     "he rolls as he lands from the sweep, before the attacker recovers"
     ],
     "kd": "slam"
    },
@@ -5750,15 +5208,15 @@
     "short": "n/a",
     "title": "After a sweep he rolls as he lands: no setup is ready",
     "why": [
-     "Captain America can roll after a sweep: ← ↙ ↓ + a button during the knockdown, and he rolls forward (42 frames) as he lands, with no lying state (the sweep's reaction sets ukemi_flag, as a throw does; measured after Ken's and Magneto's sweeps on Ryu). The attacker is still recovering from his sweep then, so no setup here can be ready for it.",
-     "These cells assume the all-pairs knockdown, the attacker's sweep (the launcher, held down, for Hulk, Spiral and Blackheart). The explorer's Magneto vs Ryu knocks down with the air-combo slam instead, which gives no roll."
+     "Captain America can roll after a sweep: ← ↙ ↓ + a button during the knockdown rolls him forward (42 frames) as he lands, with no lying state (the sweep's reaction sets ukemi_flag, as a throw does; measured after Ken's and Magneto's sweeps on Ryu). The attacker is still recovering from his sweep, so no setup is ready for it.",
+     "These cells follow the all-pairs knockdown: the attacker's sweep (for Hulk, Spiral and Blackheart, the launcher, held down). The explorer's Magneto vs Ryu knocks down with the air-combo slam, which gives no roll."
     ],
     "ev": {
      "k": "none"
     },
     "basis": "data",
     "uses": [
-     "he rolls as he lands from the sweep, before the attacker has recovered from it"
+     "he rolls as he lands from the sweep, before the attacker recovers"
     ]
    },
    {
@@ -5769,15 +5227,15 @@
     "short": "n/a",
     "title": "After a sweep he rolls as he lands: no setup is ready",
     "why": [
-     "Captain America can roll after a sweep: ← ↙ ↓ + a button during the knockdown, and he rolls forward (42 frames) as he lands, with no lying state (the sweep's reaction sets ukemi_flag, as a throw does; measured after Ken's and Magneto's sweeps on Ryu). The attacker is still recovering from his sweep then, so no setup here can be ready for it.",
-     "These cells assume the all-pairs knockdown, the attacker's sweep (the launcher, held down, for Hulk, Spiral and Blackheart). The explorer's Magneto vs Ryu knocks down with the air-combo slam instead, which gives no roll."
+     "Captain America can roll after a sweep: ← ↙ ↓ + a button during the knockdown rolls him forward (42 frames) as he lands, with no lying state (the sweep's reaction sets ukemi_flag, as a throw does; measured after Ken's and Magneto's sweeps on Ryu). The attacker is still recovering from his sweep, so no setup is ready for it.",
+     "These cells follow the all-pairs knockdown: the attacker's sweep (for Hulk, Spiral and Blackheart, the launcher, held down). The explorer's Magneto vs Ryu knocks down with the air-combo slam, which gives no roll."
     ],
     "ev": {
      "k": "none"
     },
     "basis": "data",
     "uses": [
-     "he rolls as he lands from the sweep, before the attacker has recovered from it"
+     "he rolls as he lands from the sweep, before the attacker recovers"
     ]
    },
    {
@@ -5881,7 +5339,7 @@
     "short": "hit",
     "title": "Stars & Stripes (L) turns to Magneto and is hit before it is active",
     "why": [
-     "Captain America turns to face Magneto, who is behind, as the get-up ends, so the special comes out toward him (measured with Ryu's Shoryuken).",
+     "Captain America turns to face Magneto, behind him, as the get-up ends: the special comes out toward him (measured with Ryu's Shoryuken).",
      "True Reversals keeps the press from the get-up's last 10 frames and starts the special on frame 1.",
      "Its hurt boxes come back on frame 1, while the attack is still active; it is active only on 3."
     ],
@@ -5906,7 +5364,7 @@
     "title": "Stars & Stripes (L) can't be thrown",
     "why": [
      "True Reversals keeps the press from the get-up's last 10 frames and starts the special on frame 1.",
-     "Captain America can't be thrown during the get-up nor before nml_catch_ng_timer is 0. It reaches 0 on frame 4 in Captain America's own move, and which side moves first swaps every frame (pl_list_set, game_timer0 & 1): a throw on frame 4 grabs only when Captain America's side moved first, and the setup makes it so (measured)."
+     "Captain America can't be thrown during the get-up or before nml_catch_ng_timer reaches 0, on frame 4 of his own move. Which side moves first swaps every frame (pl_list_set, game_timer0 & 1): a throw on frame 4 grabs only when Captain America's side moves first, and the setup arranges that (measured)."
     ],
     "ev": {
      "k": "hitM",
@@ -5938,37 +5396,11 @@
     "basis": "inferred",
     "uses": [
      "Stars & Stripes (L): starts on frame 1, active on 3, no hurt or throw box on 1–0, 37 frames",
-     "Stars & Stripes (L) reaches 122 dots; the baiting Magneto is about 88 dots away on frame 3",
-     "Stars & Stripes (L) blocked: -16 (18 frames of guard stun assumed)",
+     "Stars & Stripes (L) reaches 122 dots; the shimmying Magneto is about 88 dots away on frame 3",
+     "Stars & Stripes (L) blocked: -16 (18 frames of guard stun, its record's)",
      "Magneto's fastest normal: cr.LK, 2 frames, against a lead of 16",
      "the cr.LK reaches Captain America after the pushback"
     ]
-   },
-   {
-    "a": "psy",
-    "d": "srk",
-    "tr": true,
-    "side": "R",
-    "short": "trade",
-    "title": "Hits Psylocke; Magneto answers from afar",
-    "why": [
-     "True Reversals keeps the press from the get-up's last 10 frames and starts the special on frame 1.",
-     "The point is free while Psylocke attacks, but far away.",
-     "Measured with Magneto against Ryu: Psylocke takes 23; Magneto's s.LP blast hits Ryu on frame 42 (4 damage). A trade the defender wins."
-    ],
-    "ev": {
-     "k": "hitPsy",
-     "at": 3,
-     "then": 33,
-     "why": "A trade in Captain America's favour: Psylocke loses far more than Captain America (measured with Magneto against Ryu: 23 against 4)."
-    },
-    "basis": "inferred",
-    "uses": [
-     "Stars & Stripes (L): starts on frame 1, active on 3, no hurt or throw box on 1–0, 37 frames",
-     "Stars & Stripes (L) reaches Psylocke",
-     "Magneto answers from afar with something that reaches (Magneto's s.LP blast, measured against Ryu), and Stars & Stripes (L) on Psylocke outdamages it"
-    ],
-    "kd": "slam"
    },
    {
     "a": "dashpsy",
@@ -6041,9 +5473,9 @@
    }
   ],
   "basis": {
-   "data": 89,
-   "inferred": 29,
-   "rule": 14
+   "data": 82,
+   "inferred": 26,
+   "rule": 12
   }
  },
  "punish": {

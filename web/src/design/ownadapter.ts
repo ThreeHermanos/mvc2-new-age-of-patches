@@ -12,7 +12,7 @@ const DEF_DESC: Record<string, string> = {
   ub: 'An option select: with an attack out the guard check comes first (a standing guard); with none, a back jump.',
   nj: 'Hold up: the jump starts on frame 1, with the jump\'s hurt box (lows pass under) on its pre-jump frames.',
   fj: 'Hold up-forward: the same low-proof jump start, toward the attacker.',
-  tech: 'Hold forward and mash HP from frame 5: breaks a throw, else his own throw or stepping punch.',
+  tech: 'A throw attempt: hold forward and mash HP from frame 5. It throws a fighter in reach, breaks a throw, and with no one in reach is the stepping punch.',
   pb: 'Hold down-back and press LP+HP: a push block in blockstun, else a crouching normal.',
   srk: 'His invincible reversal, pressed during the get-up (True Reversals: on frame 1; else frame 2 at the earliest).',
   mash: 'Mash his crouching jab from frame 1.',

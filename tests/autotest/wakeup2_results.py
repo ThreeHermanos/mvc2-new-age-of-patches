@@ -72,6 +72,19 @@ def results(report):
 
 
 
+def psy_birthday(cell):
+    """A happy birthday after Psylocke's call: her blade and Magneto's chain hit both Ryu and Captain
+    Commando, and Magneto is free while Ryu is still in hit stun from it: close, and free to go on
+    into the combo that hits both (the snapback's own happy birthday is test_wakeup_hit's hb)"""
+    mf = (cell.get('free') or {}).get('magneto')
+    if cell.get('k') != 'hitR' or not cell.get('cap_damage') or mf is None:
+        return None
+    run = next((s for s in cell.get('stun') or [] if s[0] <= mf <= s[1]), None)
+    if not run or not run[0] <= (cell.get('cap_at') or 0) <= run[1]:
+        return None
+    return {'at': cell['cap_at'], 'ryu_hit': cell.get('at'), 'cap_damage': cell['cap_damage'], 'by': 'psy', 'free': mf}
+
+
 def score(cell):
     """(side, score) of a cell: a hit or a throw counts whole for the side that lands it; with
     nothing landing (blocks only, or nothing at all) the cell is neutral, whoever is free first
@@ -86,11 +99,18 @@ def score(cell):
     return 'N', 0
 
 
-def game_of(cells, MS, RS):
-    """the sub-game of a complete state's cells, or None"""
-    if not all(m in cells and all(r in cells[m] for r in RS) for m in MS):
+def game_of(cells, MS, RS, rows=False):
+    """the sub-game of a complete state's cells, or None. rows: each row has its own answers (a hit
+    state's, where Ryu is in the air for some): an answer a row hasn't is scored as that row's worst
+    for Magneto, so it changes nothing"""
+    if rows:
+        if not all(cells.get(m) for m in MS):
+            return None
+        A = [[cells[m][r]['score'] if r in cells[m] else min(c['score'] for c in cells[m].values()) for r in RS] for m in MS]
+    elif not all(m in cells and all(r in cells[m] for r in RS) for m in MS):
         return None
-    A = [[cells[m][r]['score'] for r in RS] for m in MS]
+    else:
+        A = [[cells[m][r]['score'] for r in RS] for m in MS]
     v, pm, pr = solve(A)
     return {'value': v,
             'mag': {m: p for m, p in zip(MS, pm) if p > 0.01},
@@ -104,12 +124,18 @@ def rescore():
     """the sides, scores and sub-games of wakeup2.json again, from its measured cells"""
     out = json.loads(OUT.read_text(encoding='utf-8'))
     for st, S in out['states'].items():
-        for row in S['cells'].values():
+        for m, row in S['cells'].items():
             for c in row.values():
+                if m == 'psy' and st.endswith('+call') and not (c.get('hb') or {}).get('by') == 'snap':
+                    hb = psy_birthday(c)
+                    if hb:
+                        c['hb'] = hb
+                    else:
+                        c.pop('hb', None)
                 c['side'], c['score'] = score(c)
         MS = S.get('mags') or [m for m in out['mag'] if m in S['cells']]
         RS = S.get('ryus') or [r for r in out['ryu'] if any(r in row for row in S['cells'].values())]
-        S['game'] = game_of(S['cells'], MS, RS)
+        S['game'] = game_of(S['cells'], MS, RS, rows=S.get('kind') == 'hit')
         S['complete'] = S['game'] is not None
     OUT.write_text(json.dumps(out, indent=1, ensure_ascii=False) + '\n', encoding='utf-8')
     print(f'{OUT}: rescored {len(out["states"])} states')
@@ -193,7 +219,10 @@ def cell_of(T, st, m, rec):
          'dmg': {'ryu': dmg.get('ryu', 0), 'magneto': dmg.get('magneto', 0)}}
     if T.JUMPED(st):
         c['land'] = res.get('land')
+    if T.JUMPED(st) or res.get('mag_blocks'):
         c['mblocks'] = res.get('mag_blocks')
+    if res.get('psy'):
+        c['psy'] = res['psy']
     c['side'], c['score'] = score(c)
     if T.CALLED(st):
         c['corridor'] = res.get('corridor')
@@ -229,10 +258,13 @@ def merge(reports):
     import test_wakeup2 as T
     recs, bad = records(T, reports)
     out = json.loads(OUT.read_text(encoding='utf-8'))
-    out['mag'] = {k: {'name': v[0], 'height': v[1], 'strength': v[2]} for k, v in {**T.MAG2, **T.MAG2_CALL, **T.JMAG2}.items()}
+    # the blocked states' names updated; the hit and cancel steps' own (wakeup_hit_results) kept
+    out['mag'].update({k: {'name': v[0], 'height': v[1], 'strength': v[2]} for k, v in {**T.MAG2, **T.MAG2_CALL, **T.JMAG2}.items()})
     for (st, m, r), rec in recs.items():
         out['states'][st]['cells'].setdefault(m, {})[r] = cell_of(T, st, m, rec)
     for st, S in out['states'].items():
+        if st not in T.STATES or S.get('kind') in ('hit', 'cancel'):
+            continue
         S['contact'] = T.STATES[st][2]
         S['names'] = names_of(T, st)
     OUT.write_text(json.dumps(out, indent=1, ensure_ascii=False) + '\n', encoding='utf-8')

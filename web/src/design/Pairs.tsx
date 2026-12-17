@@ -8,27 +8,37 @@ import { Info } from './parts';
 import { Player } from './Player';
 import { shownOption } from './Settings';
 import { pairScene, type Cast } from './pairscene';
-import { PLAYABLE, PSYLOCKE, matrixOf, moveOf, nameOf, profileOf, withMeasured, type Cell, type Measured, type MoveInfo, type Profile } from './allchars';
+import { PLAYABLE, PSYLOCKE, matrixOf, moveOf, nameOf, profileOf, slugOf, withMeasured, type Cell, type Measured, type MoveInfo, type Profile } from './allchars';
 
 export const MAGNETO_ID = 0x2C, RYU_ID = 0x00;
-/** the attackers whose scenes are drawn. pairScene takes any attacker; the others are added here
- *  once their scenes have been checked */
-const SCENE_ATTACKERS = new Set([MAGNETO_ID]);
+/** the attackers whose scenes are drawn: Magneto and Sentinel, every scene of theirs checked
+ *  against every defender (box contacts, places, frames). pairScene takes any attacker; the
+ *  others are added here once their scenes have been checked */
+const SCENE_ATTACKERS = new Set([MAGNETO_ID, 0x34]);
+/** the attackers the picker offers: those whose scenes are drawn */
+export const PICK_ATTACKERS = [...SCENE_ATTACKERS];
 const BY_NAME = [...PLAYABLE].sort((a, b) => nameOf(a).localeCompare(nameOf(b)));
 
-/** the two pickers */
+/** the two pickers: the attacker from PICK_ATTACKERS, the defender anyone, each marked tested (some
+ *  of the pair's cells played in Flycast: profiles.json measured; Magneto against Ryu, the traced
+ *  explorer) or theory (worked out from the two characters' data only) */
 export function CharPick({ att, def, set }: { att: number; def: number; set: (a: number, d: number) => void }) {
-  const sel = (v: number, on: (x: number) => void, label: string) =>
+  const [measured, setMeasured] = useState<Measured | null>(null);
+  useEffect(() => { fromBundle().then(b => setMeasured(b.measured ?? null)).catch(() => null); }, []);
+  const tested = (a: number, d: number) => a === MAGNETO_ID && d === RYU_ID || !!measured?.[`${slugOf(a)}|${slugOf(d)}`];
+  const sel = (v: number, ids: number[], on: (x: number) => void, label: string, mark?: (i: number) => string) =>
     <label className="pick">{label}
       <select value={v} onChange={e => on(+e.target.value)}>
-        {BY_NAME.map(i => <option key={i} value={i}>{nameOf(i)}</option>)}
+        {ids.map(i => <option key={i} value={i}>{nameOf(i)}{mark ? ` · ${mark(i)}` : ''}</option>)}
       </select></label>;
-  const reset = att !== MAGNETO_ID || def !== RYU_ID;
+  const reset = att !== MAGNETO_ID || def !== RYU_ID, swaps = PICK_ATTACKERS.includes(def);
   return <div className="ex-pairs">
-    {sel(att, a => set(a, def), 'Sets up')}
-    <button type="button" className="swap" onClick={() => set(def, att)} title="Swap the two characters" aria-label="Swap the two characters">⇄</button>
-    {sel(def, d => set(att, d), 'Wakes up')}
+    {sel(att, PICK_ATTACKERS.slice().sort((a, b) => nameOf(a).localeCompare(nameOf(b))), a => set(a, def), 'Sets up')}
+    <button type="button" className="swap" disabled={!swaps} onClick={() => set(def, att)}
+      title={swaps ? 'Swap the two characters' : 'Only Magneto and Sentinel can set up so far'} aria-label="Swap the two characters">⇄</button>
+    {sel(def, BY_NAME, d => set(att, d), 'Wakes up', d => measured ? tested(att, d) ? 'tested' : 'theory' : '…')}
     {reset && <button type="button" className="swap" onClick={() => set(MAGNETO_ID, RYU_ID)}>Magneto against Ryu</button>}
+    <span className="exptag" title="Other pairs are early. Magneto and Sentinel can set up so far. Tested: some of the pair's cells were played in the game; theory: worked out from the two characters' data only">Alpha</span>
   </div>;
 }
 
@@ -120,21 +130,23 @@ export function PairExplorer({ att, def, tr, bad }: { att: number; def: number; 
   const groups: [boolean, number][] = [[false, nGood], ...(nGood < A.length ? [[true, A.length - nGood] as [boolean, number]] : [])];
   const gap = (k: number) => (k === firstBad ? ' gap' : '');
   return <>
-    <p className="lead">{dn} is knocked down; {an} times each option to land on <b>{dn}'s first free frame</b>, or waits. Green: {dn}
-      hits or throws; red: {an} does; amber: neutral, nobody hit (a blocked cell names who is ahead on block). Hatched: a guess.
+    <div className="legend"><span className="R">{dn} hits: {counts.R}</span><span className="M">{an} hits: {counts.M}</span><span className="N">Neutral: {counts.N}</span>
       <Info title="Reading the matrix">
+        <p>{dn} is knocked down; {an} times each option to land on <b>{dn}'s first free frame</b>, or waits. Green: {dn}
+          hits or throws; red: {an} does; amber: neutral, nobody hit (a blocked cell names who is ahead on block). Hatched: a guess.
+          Each cell's details say whether it was <b>tested</b> in the game or is <b>theory</b>.</p>
         <p>{an}'s partner is Psylocke (her α assist) for every pair. The columns are {an}'s own options: not every character has
           Magneto's, and some have ones he lacks.</p>
         <p>Each cell says how it is settled: <b>data</b> ({BASIS.data.toLowerCase()}), a <b>rule</b> ({BASIS.rule.toLowerCase()}),
           <b> measured</b> ({BASIS.measured.toLowerCase()}), or a hatched <b>guess</b> ({BASIS.inferred.slice(9)}).</p>
         <p>{P.disc ? 'Read from the disc data beside this page.' : 'From the profiles bundled with the page (tests/autotest/wakeup_all.ts).'} Each
-          cell lists the moves and numbers it was settled from.</p>
-      </Info></p>
-    {M.lacks.length > 0 && <details className="lacks"><summary>{M.lacks.length} option{M.lacks.length > 1 ? 's' : ''} {an} doesn't have here: {M.lacks.map(l => l.name.replace(/:.*/, '')).join(', ')}</summary>
-      <ul>{M.lacks.map(l => <li key={l.id}><b>{l.name.replace(/: none.*/, '')}</b>: {l.why}.</li>)}</ul></details>}
-    {M.dLacks.map(l => <p key={l.id} className="lacks">No row for {dn}'s <b>{l.name.toLowerCase()}</b>: {l.why}.</p>)}
-    <div className="legend"><span className="R">{dn} hits: {counts.R}</span><span className="M">{an} hits: {counts.M}</span><span className="N">Neutral: {counts.N}</span>
-      <span className="sub">from data {basis.data}, a rule {basis.rule}, guessed {basis.inferred}{basis.measured ? `, measured ${basis.measured}` : ''}</span></div>
+          cell lists the moves and numbers it was settled from: {basis.data} from data, {basis.rule} by a rule, {basis.inferred} guessed{basis.measured ? `, ${basis.measured} measured` : ''}.</p>
+        {drawn && <p>The scene is staged from the verdict and both characters' moves, boxes and jump arcs (pairscene.ts): where
+          they meet is placed from their boxes; walks and knock-backs are approximate.</p>}
+        {M.lacks.length > 0 && <><p>Options {an} doesn't have here:</p>
+          <ul>{M.lacks.map(l => <li key={l.id}><b>{l.name.replace(/: none.*/, '')}</b>: {l.why}.</li>)}</ul></>}
+        {M.dLacks.map(l => <p key={l.id}>No row for {dn}'s <b>{l.name.toLowerCase()}</b>: {l.why}.</p>)}
+      </Info></div>
     <div className="ex-main">
       <div className="matrix">
         <table className="mx">
@@ -159,20 +171,22 @@ export function PairExplorer({ att, def, tr, bad }: { att: number; def: number; 
         </div>
       </div>
       <div className="panel">
-        <h3>{D[di].name} <span className="sub">against</span> {A[ai].name}</h3>
+        <h3>{D[di].name} <span className="sub">against</span> {A[ai].name}{' '}
+          {out.basis === 'measured' ? <span className="tt tested" title="Played in the game">tested</span>
+            : <span className="tt theory" title="Worked out from the two characters' data">theory</span>}{' '}
+          <Info title={`${D[di].name} against ${A[ai].name}`}>
+            <div className={'basis ' + out.basis}><b>{out.basis}</b> {BASIS[out.basis]}</div>
+            <ul className="why">{out.why.map((w, k) => <li key={k}>{w}</li>)}</ul>
+            {out.uses.length > 0 && <div className="frames">Settled from:
+              <ul className="why">{out.uses.map((u, k) => <li key={k}>{u}</li>)}</ul></div>}
+          </Info></h3>
         <div className={'verdict ' + out.side}>{out.side === 'N' ? out.title : `${side(out.side)}: ${out.title}`}</div>
         {scene ? <Player scene={scene} who={dn} /> : <div className="nodata">{!drawn
-          ? <>Scenes are drawn with Magneto as the attacker. The verdict comes from both characters' numbers.</>
+          ? <>Scenes are drawn with Magneto or Sentinel as the attacker. The verdict comes from both characters' numbers.</>
           : cast === 'none'
           ? <>No sprites beside this page, so no scene: they are the game's art, made from your own disc. Run <code>python
             tools/sprite_dump.py</code> and open <code>docs/design.html</code> from the repo.</>
           : cast ? 'This cell has no scene.' : 'Loading the sprites…'}</div>}
-        <div className={'basis ' + out.basis}><b>{out.basis}</b> {BASIS[out.basis]}</div>
-        <ul className="why">{out.why.map((w, k) => <li key={k}>{w}</li>)}</ul>
-        {out.uses.length > 0 && <div className="frames">Settled from:
-          <ul className="why">{out.uses.map((u, k) => <li key={k}>{u}</li>)}</ul></div>}
-        {drawn && <p className="sub">The scene is staged from the verdict and both characters' moves, boxes and jump arcs (pairscene.ts): where
-          they meet is placed from their boxes; walks and knock-backs are approximate.</p>}
       </div>
     </div>
   </>;

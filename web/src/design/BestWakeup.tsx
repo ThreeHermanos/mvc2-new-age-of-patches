@@ -3,7 +3,7 @@
    defender, and each attacker's own setups against Ryu. Hidden while ALL_PAIRS is false: the
    section then reads Magneto against Ryu from the explorer's own matrix (engine.ts). */
 import { useEffect, useMemo, useState } from 'react';
-import { ATTACKS, DEFENCES, resolve, type Option } from './engine';
+import { ATTACKS, ROWS, resolve, type Option } from './engine';
 import { fallbackMoves, loadAll, type Loaded } from './frames';
 import { Info } from './parts';
 
@@ -29,7 +29,7 @@ const opt = (D: Def, id: string | null) => D.options.find(o => o.d === id);
 
 /** the options by their common names (each character's own carry its move) */
 const GEN: Record<string, string> = { sg: 'holding ← (stand guard)', cg: 'holding ↙ (crouch guard)', xg: 'holding → (cross-up guard)', ub: 'holding ↖ (guard or jump back)',
-  nj: 'jumping ↑', fj: 'jumping ↗', tech: 'holding → and mashing HP (tech)', pb: 'the push block', srk: 'the reversal', 'srk TR': 'the reversal with True Reversals',
+  nj: 'jumping ↑', fj: 'jumping ↗', tech: 'a throw attempt (→+HP mashed)', pb: 'the push block', srk: 'the reversal', 'srk TR': 'the reversal with True Reversals',
   mash: 'mashing a fast normal', roll: 'Ryu\'s roll' };
 const gen = (d: string, nm: string) => GEN[d] ?? nm;
 const cap = (t: string) => t[0].toUpperCase() + t.slice(1);
@@ -64,7 +64,7 @@ function RyuBest() {
   useEffect(() => { loadAll().then(setL, () => undefined); }, []);
   const F = L?.moves ?? fallbackMoves();
   const setups = ATTACKS.filter(a => !a.bad);
-  const T = useMemo(() => [false, true].map(tr => DEFENCES.map(d => {
+  const T = useMemo(() => [false, true].map(tr => ROWS.map(d => {
     const v = setups.map(a => ({ a, s: resolve(a, d, { tr, F }).side }));
     return { d, lose: v.filter(x => x.s === 'M').map(x => x.a), win: v.filter(x => x.s === 'R').map(x => x.a), even: v.filter(x => x.s === 'N').length };
   })), [F]);

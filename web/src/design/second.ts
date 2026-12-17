@@ -13,14 +13,15 @@
    and starts the Captain Corridor; what it did in each cell is the cell's measured fate (cap,
    wakeup2_results.py corridor_fate): it hits Magneto, he blocks it, it touches no one, Captain is
    hit before it is active, or he leaves without attacking. */
-import { ANIM, ATTACKS, DEFENCES, LEAVE_END, PSY_DROP, PSY_RISE, PSY_TOP, SRK_LAND, SRK_X, Track, type Step, resolve, type Plan, type Row } from './engine';
-import { MAGNETO, RYU, fallbackMoves, timing, type Loaded, type MoveData, type Timing } from './frames';
+import { ANIM, ATTACKS, DEFENCES, GUARDED, HIT_SHOWN, LEAVE_END, PSY_DROP, PSY_RISE, PSY_TOP, SRK_LAND, SRK_X, Track, type Step, resolve, type Plan, type Row } from './engine';
+import { MAGNETO, RYU, fallbackMoves, guardHeldOf, guardStunOf, timing, type Loaded, type MoveData, type Timing } from './frames';
 import type { Scene, Spark } from './Duel';
 import { poseAt, type Actor, type Seg } from './scene';
-import { REC_FALL } from './profile';
+import { GUARD_BACK, REC_FALL, assistInFrames, guardBackAt, guardBackFrom, walkPace } from './profile';
 import { animAt, chain, dur, type CharData } from '../moves/model';
 import type { SecondCell, SecondData, SecondState } from './SecondStep';
 import { secondSim } from './secondsim';
+import { HIT_STOP as GRAB_STOP } from './hitsim';
 
 /* ---------- the moves the second step adds, timed from the disc when it is there ---------- */
 type Def = { id: number; g: number; i: number; t: Timing };
@@ -32,9 +33,11 @@ const DEFS = {
   magCrMK: d(MAGNETO, 10, 1, 3, 8, 31), magSMK: d(MAGNETO, 8, 1, 7, 7, 32),
   magCrHK: d(MAGNETO, 10, 2, 7, 24, 30), magCrHKEnd: d(MAGNETO, 10, 3, 1, 15, 23),
   magSHK: d(MAGNETO, 8, 2, 7, 20, 42), magSHP: d(MAGNETO, 7, 2, 6, 7, 36), magCrHP: d(MAGNETO, 9, 2, 7, 8, 39),
-  magJLK: d(MAGNETO, 12, 0, 3, 10, 23), ryuJHK: d(RYU, 20, 5, 8, 6, 21),   // the jump-out's j.HK: hit record 0x19, filed under 20/5
+  magJLK: d(MAGNETO, 12, 0, 3, 10, 23), magJDLK: d(MAGNETO, 12, 3, 3, 11, 22), ryuJHK: d(RYU, 20, 5, 8, 6, 21),   // the jump-out's j.HK: hit record 0x19, filed under 20/5
   ryuCrLP: d(RYU, 9, 0, 4, 3, 15), ryuCrMP: d(RYU, 9, 1, 7, 4, 20), ryuSHP: d(RYU, 7, 2, 9, 3, 27),
   ryuSrk: d(RYU, 21, 2, 4, 14, 40, 13), ryuJump: d(RYU, 1, 0, 0, 0, 46),
+  // the heavy Hadoken: the fireball (21/12) leaves his hand and flies 9 dots a frame (move_effects)
+  ryuFireH: d(RYU, 21, 1, 0, 0, 46),
   // Magneto's answers to the assist call
   magEM: d(MAGNETO, 21, 16, 0, 0, 60), magShock0: d(MAGNETO, 22, 0, 0, 0, 24), magShock1: d(MAGNETO, 22, 1, 0, 0, 12),
   magShock2: d(MAGNETO, 22, 2, 0, 0, 64), magSnap: d(MAGNETO, 21, 22, 13, 3, 39),
@@ -54,7 +57,7 @@ function movesOf(L: Loaded | null): Record<K, MoveData> {
 /* ---------- how each choice was played (test_wakeup2.py) ---------- */
 const GROUND = new Set(['meaty', 'slp']);
 /** the light Ryu blocked on frame 1 */
-export const LIGHT: Record<string, string> = { meaty: 'cr.LK', slp: 's.LP', tjf: 'j.LK', tjx: 'j.HK', late: 'late cr.LK', crhp: 'cr.HP',
+export const LIGHT: Record<string, string> = { meaty: 'cr.LK', slp: 's.LP', tjf: '↓+LK', tjx: 'j.HK', late: 'late cr.LK', crhp: 'cr.HP',
   thr1: 's.HP', thr4: 's.HP', psy: 'Psy-Blade (Psylocke)', dashpsy: 'Psy-Blade (Psylocke)' };
 /** after a hit (test_wakeup_hit.py): his own light still out, so the heavies chain to it (CHAIN_H),
  *  and LK again is the cr.MK (CHAIN_LK); Magneto behind Ryu, so his tri-jump comes down on him (BEHIND) */
@@ -63,15 +66,16 @@ export const CHAIN_H = new Set(['meaty', 'late', 'slp']), CHAIN_LK = new Set(['m
  *  (after a tri-jump) */
 const THROW_AT: Record<string, number> = { meaty: 10, slp: 10, tjf: 7, tjx: 7 };
 /** mag2(): the second tri-jump's super jump, after his free frame; then the air dash and the j.LK */
-const TJ_START: Record<string, number> = { meaty: 0, slp: 0, tjf: 0, tjx: 12 };
+const TJ_START: Record<string, number> = { meaty: 0, slp: 0, tjf: 3, tjx: 12 };
 const TJ_DASH = 10, TJ_KICK = 15;
 /** a launch's first animation after the hit stop (pl_dmg.c dm_blow_set: timer0 2 standing, 10 from
  *  dm_air_char_set; the snapback's stop 4, measured: test_wakeup_hit.py meaty_lo+call snap and crmpsnap) */
 const LAUNCH_STOP = 4, LAUNCH_STAND = 2, LAUNCH_AIR = 10;
+/** a snapback's flight, how much faster it falls each frame (pl_dm.c dm_snap_init: acc.y
+ *  −1.4732143 units, 15/7 units a dot) */
+const SNAP_FALL = -1.4732143 * 7 / 15;
 /** the options whose snapback hits Ryu on the point: the snapback's flight (dm_snap) */
 const SNAPPED = new Set(['snap', 'crmpsnap']);
-/** the frames an air guard's stun pose shows before the guard on down (the jumps' air guard) */
-const AIR_GUARD_STUN = 16;
 /** the most frames from a hit to the launch it starts (the air run after it) */
 const LAUNCH_NEAR = 12;
 /** Captain's hurt steps (a launch relabels them) */
@@ -84,8 +88,9 @@ const CAP_HURT = new Set(['hitHi', 'hitUp', 'knock', 'fallK', 'launchS', 'launch
  *  crouch's start TJ_CROUCH (3/0, held down). The super jump, the air dash and the crouch show their
  *  first frame a tick short (set and stepped on the same frame) */
 const TJ_SQUAT = 2, TJ_RISE = 5, TJ_LAND = 29, TJ_LANDING = 21, TJ_CROUCH = 11, TJ_DASH_IN = 18, TJ_DASH_X = 8.4;
-/** mag2(): the shimmy walks until this many frames after Ryu is free, then crouches and waits */
-const SHIMMY_PAST = 4;
+/** mag2(): the shimmy walks back until this many frames after Ryu is free, then holds ↙ (a
+ *  crouching guard); it never attacks */
+const SHIMMY_PAST = 0;
 /** ryu2(): the Shoryuken's motion again every 8 frames from his free frame, LP on it and 2 later */
 const SRK_TRIES = [0, 2, 8, 10, 16, 18, 24, 26];
 /** the frames the runs logged (the attack number changing in each run's log), where the inputs
@@ -96,8 +101,9 @@ const SRK_TRIES = [0, 2, 8, 10, 16, 18, 24, 26];
 const START = { chain: 12, heavy: 2, light: 3, medium: 12, jab: 26 };
 
 /* ---------- the assist call (test_wakeup2.py MAG2_CALL, mag2()) ---------- */
-/** Captain Commando lands on 23; his Corridor is active 14 frames after it starts */
-export const CAP_LAND = 23, CORRIDOR_ACTIVE = 14;
+/** Captain Commando, called on frame 1, jumps in from frame 2 and lands on 23 (assistInFrames:
+ *  pl_assist_in_set's fall, 21 frames; measured 23); his Corridor is active 14 frames after it starts */
+export const CAP_LAND = 2 + assistInFrames(), CORRIDOR_ACTIVE = 14;
 /** the Corridor's shot is placed this far ahead of him (its effect's data, move_effects.js) */
 const CORRIDOR_REACH = 88;
 /** the drawing's stage edge, dots from the middle (scene.ts VIEW shows ±230) */
@@ -105,11 +111,8 @@ const EDGE = 215;
 /** the farthest from the middle a hit assist goes, dots: the screen's edge stops him (measured:
  *  Captain Commando in a happy birthday, where Ryu's snapback flight goes on) */
 export const CAP_EDGE = 211;
-/** Magneto guards the Corridor from its first active frame until 31 frames later (blocked on 37,
- *  free on 68: test_wakeup2.py EM_AT) */
-const CORRIDOR_GUARD = 31;
-/** mag2(): the normal at Captain, pressed as he lands; the Shockwave's motion; the EM Disruptor's
- *  motion, once the Corridor's guard stun is over (each ends 4 frames later, on the button) */
+/** mag2(): the normal at Captain, pressed as he lands; the Shockwave's motion (each ends 4 frames
+ *  later, on the button) */
 /** a cancel pressed in the hit stop of a blocked heavy starts this many frames after the contact
  *  (test_wakeup_cancel.py's probes) */
 const CANCEL_START = 11;
@@ -117,10 +120,10 @@ const CANCEL_START = 11;
  *  the 25 frames of 26/0 */
 /** Flight (measured): the take-off's frames (26/0, act 21) and the height it settles at, in dots */
 const FLY_TAKEOFF = 24, FLY_REST = 128, FLY_RISE = [4.8, 4.8, 4.31, 3.78, 3.30];
-const CAP_HIT_AT = 24, CAP_LK_AT = 31, SHOCK_AT = 15, EM_AT = 64, MOTION = 4;
+const CAP_HIT_AT = 24, CAP_LK_AT = 31, SHOCK_AT = 15, MOTION = 4;
 /** the Shockwave's flash (test_wakeup2.py: it flashes on 36) */
 const SHOCK_FLASH = 36;
-const CALL_ANSWERS = new Set(['capmk', 'caphp', 'shock', 'snap', 'guardem']);
+const CALL_ANSWERS = new Set(['capmk', 'caphp', 'shock', 'snap']);
 
 /** Magneto's attacks of each choice: animation, move, name, how high it hits (spark height) */
 const ATK: Record<string, { k: K; a: string; name: string; y: number }> = {
@@ -128,26 +131,41 @@ const ATK: Record<string, { k: K; a: string; name: string; y: number }> = {
   smk: { k: 'magSMK', a: 'sMK', name: 's.MK', y: 55 }, shk: { k: 'magSHK', a: 'sHK', name: 's.HK', y: 60 },
   shp: { k: 'magSHP', a: 'sHP', name: 's.HP', y: 74 }, crhp: { k: 'magCrHP', a: 'crHP', name: 'cr.HP', y: 70 },
   crlk: { k: 'magCrLK', a: 'crLK', name: 'cr.LK', y: 20 }, slk: { k: 'magSLK', a: 'sLK', name: 's.LK', y: 50 },
-  jlk: { k: 'magJLK', a: 'jLK', name: 'j.LK', y: 70 }, shpThrow: { k: 'magSHP', a: 'sHP', name: 's.HP', y: 74 },
+  jlk: { k: 'magJLK', a: 'jLK', name: 'j.LK', y: 70 }, jdlk: { k: 'magJDLK', a: 'jDLK', name: '↓+LK', y: 58 }, shpThrow: { k: 'magSHP', a: 'sHP', name: 's.HP', y: 74 },
   shockwave: { k: 'magShock0', a: 'shock0', name: 'Magnetic Shockwave', y: 60 }, snapback: { k: 'magSnap', a: 'snap', name: 'snapback', y: 60 },
   disruptor: { k: 'magEM', a: 'em', name: 'EM Disruptor', y: 60 },
   crlp: { k: 'magCrLP', a: 'crLP', name: 'cr.LP', y: 30 }, crmp: { k: 'magCrMP', a: 'crMP', name: 'cr.MP', y: 30 },
 };
 /** the first step's attacks (engine.ts ANIM names): one starting after the light's contact is a
  *  follow-up of the first step's own scene */
-const FOLLOW_UPS = new Set(['crLK', 'sLP', 'sHP', 'launch', 'throw', 'jLK', 'jHK']);
+const FOLLOW_UPS = new Set(['crLK', 'crMK', 'sLP', 'sHP', 'launch', 'throw', 'jLK', 'jHK']);
 /** a logged normal's ATK entry, by its attack number (ATCK_NO: 0 s.LP ... 17 j.HK) */
-const NORMAL: Record<number, keyof typeof ATK> = { 2: 'shp', 3: 'slk', 4: 'smk', 5: 'shk', 6: 'crlp', 7: 'crmp', 8: 'crhp', 9: 'crlk', 10: 'crmk', 11: 'crhk', 15: 'jlk' };
+const NORMAL: Record<number, keyof typeof ATK> = { 2: 'shp', 3: 'slk', 4: 'smk', 5: 'shk', 6: 'crlp', 7: 'crmp', 8: 'crhp', 9: 'crlk', 10: 'crmk', 11: 'crhk', 15: 'jlk', 18: 'jdlk' };
 /** his specials and hypers by attack number (ATCK_NO, act 21 or 29): the EM Disruptor, the
  *  Magnetic Shockwave, the snapback */
 const SPECIAL: Record<number, keyof typeof ATK> = { 48: 'disruptor', 52: 'shockwave', 63: 'snapback' };
 /** the rows Magneto plays as his runs measured them (mag_runs), not by the scene's rules: the
  *  happy-birthday follow-ups after a hit with the call, and every row of a cancel state */
 const TRACED_MAG = new Set(['snap', 'shock', 'em', 'crmpsnap']);
-export const tracedMag = (S: SecondState, m: string, c: SecondCell) => !!c.mag?.length && (S.kind === 'cancel' || (S.kind === 'hit' && TRACED_MAG.has(m)));
+export const tracedMag = (S: SecondState, m: string, c: SecondCell) => !!c.mag?.length && (S.kind === 'cancel' || (S.kind === 'hit' && (TRACED_MAG.has(m) || psyFollows(m, c))));
+/** Magneto's follow-up once Psylocke's blade has launched Ryu (test_wakeup_hit.py PSY_FU): the A1
+ *  chain going on into a super jump and j.LK (close), the snapback where the blade hit Captain
+ *  Commando too (the happy birthday), or the dash and cr.LK as Ryu lands (far, the 'pfu' row after
+ *  her own call's hit); played as his runs measured it */
+const psyFollows = (m: string, c: SecondCell) => m === 'pfu' || (m === 'psy' && (c.mag ?? []).some(q => q.act === 13 || q.act === 10 || (q.act === 29 && q.atk === 63)));
 /** Ryu's logged moves of a kind: his normals by attack number, his Shoryuken (act 21, 51 and 52) */
 const ryuAt = (c: SecondCell, test: (act: number, n: number) => boolean) => (c.moves?.ryu ?? []).filter(([, a, n]) => test(a, n)).map(([f]) => f);
 const isSrk = (a: number, n: number) => a === 21 && (n === 51 || n === 52);
+/** the Hadoken's attack numbers (the heavy one: 49) */
+const isFire = (a: number, n: number) => a === 21 && n >= 47 && n <= 49;
+/** the frame of animation g/i that `el` game frames into it show (each frame's duration) */
+function frameAt(C: CharData | undefined, g: number, i: number, el: number) {
+  const p = C ? animAt(C, g, i) : null; if (!C || !p) return 0;
+  const fs = chain(C, p).frames;
+  let n = 0;
+  for (let k = 0; k < fs.length; k++) { if (n >= el) return k; n += dur(fs[k]); }
+  return fs.length;
+}
 /** the ATK entries that are parts of other choices, not choices of their own */
 const PARTS = ['crlk', 'slk', 'jlk', 'shpThrow', 'shockwave', 'snapback', 'disruptor'];
 
@@ -157,8 +175,9 @@ export const corridorHits = (c: SecondCell) => c.k === 'hitM' && c.cap?.fate ===
 type Atk = { at: number; k: K; a: string; name: string; y: number; chained?: boolean };
 type Out = { plan: Plan; last: number };
 
-/** a blocked light's hit stop: Magneto's normals 10, the same on hit and on guard (pl_dmg.c) */
-const HIT_STOP = 10;
+/** Magneto's cr.HK slide in dots (s_pl2c.c kick_move: spd.x DOT_X(5), acc.x −DOT_X(0.125), the
+ *  position moved before the speed, until the speed reaches 0) */
+const CR_HK_SLIDE = (() => { let v = 5, x = 0; while (v > 0) { x += v; v -= 0.125; } return x; })();
 /** how many frames from its start animation g/i has its attack flag on (cg_atck_flag, frame byte 10) */
 function flaggedFor(C: CharData, g: number, i: number) {
   const p = animAt(C, g, i); if (!p) return 0;
@@ -347,6 +366,9 @@ export function secondPlan(S: SecondState, m: string, r: string, c: SecondCell, 
   if (!a || !dd) return null;
   if (JUMPS.has(S.d) && S.kind !== 'hit') return jumpPlan(S, m, r, c, L);
   const F = L?.moves ?? fallbackMoves(), MV = movesOf(L);
+  // the first step's contact's hit stop: its record's (the same on hit and on guard, pl_dmg.c), or a
+  // throw's grab freeze (the thrower's catch set-up, hitsim.ts)
+  const HIT_STOP = S.a.startsWith('thr') ? GRAB_STOP : F[GUARDED[S.a] ?? 'magCrLK']?.rec?.hitstop ?? GRAB_STOP;
   // the first step: the explorer's own cell (after a block no special is in it, so True Reversals
   // changes nothing; after a hit it can: the buffered Shoryuken is what was hit)
   const first = resolve(a, dd, S.kind === 'hit' ? { tr, F, call: !!S.call } : { tr: false, F }).plan;
@@ -365,7 +387,7 @@ export function secondPlan(S: SecondState, m: string, r: string, c: SecondCell, 
   const A = (at: number, x: keyof typeof ATK, chained?: boolean): Atk => ({ at, ...ATK[x], chained });
   // the normals the run logged (attack numbers, ATCK_NO): the scene plays them on those frames
   const logged = (c.moves?.mag ?? []).filter(([, act]) => act === 20).map(([f, , n]) => NORMAL[n] ? A(f, NORMAL[n]) : null);
-  if ((m === 'capmk' || m === 'caphp' || m === 'psy' || (m in ATK && !PARTS.includes(m))) && logged.length && logged.every(Boolean))
+  if ((m === 'capmk' || m === 'caphp' || m === 'psy' || m === 'pfu' || (m in ATK && !PARTS.includes(m))) && logged.length && logged.every(Boolean))
     logged.forEach((k, j) => atks.push({ ...k!, chained: j > 0 || ground }));
   else if (m === 'capmk' || m === 'caphp') {
     // pressed as Captain lands: a cr.HP; the cr.MK chained to the light if Magneto is still in it
@@ -384,7 +406,7 @@ export function secondPlan(S: SecondState, m: string, r: string, c: SecondCell, 
   }
   const optAt = atks[0]?.at ?? mf;
   // the first step's light ends here: a follow-up the first step's own scene gives him after it
-  // (after the s.LP, a cr.LK) is not this step's
+  // (after the s.LP, the chained cr.MK) is not this step's
   const follow = M.steps.find(q => q.at > S.contact && FOLLOW_UPS.has(q.a))?.at ?? Infinity;
   const cut = Math.max(S.contact + 1, Math.min(optAt, mf, follow));
   const mp = M.cut(cut);
@@ -408,8 +430,9 @@ export function secondPlan(S: SecondState, m: string, r: string, c: SecondCell, 
       else if (last && c.free?.magneto && c.free.magneto > k.at + mv.total && c.free.magneto < k.at + mv.total + 20) n = c.free.magneto - k.at;
       if (!last) n = atks[j + 1].at - k.at;
       if (k.a === 'crHK') {
-        // the cr.HK slides in from its first active frame (kick_move: 5 dots a frame, slowing)
-        const x1 = near(xm + toward * 94, 56);
+        // the cr.HK slides in from its first active frame (s_pl2c.c kick_move: 5 dots a frame, 0.125
+        // slower each frame until it stops, 40 frames: CR_HK_SLIDE dots), up to Ryu's body
+        const x1 = near(xm + toward * CR_HK_SLIDE, 56);
         M.put(k.at, n, k.a, xm, { x1, face: toward }).put(k.at + n, 23, 'crHKEnd', x1, { face: toward });
         xm = x1; n += 23;
       } else M.put(k.at, n, k.a, xm, { face: toward });
@@ -442,19 +465,9 @@ export function secondPlan(S: SecondState, m: string, r: string, c: SecondCell, 
     outs.push([f0, f0 + mv.startup - 1 + mv.active]);
     atks.push({ at: f0, ...ATK.snapback });
     say(f0, 14, `Frame ${f0}: Magneto's snapback (↓↘→ + A1), cancelling the ${LIGHT[S.a]}.`);
-  } else if (m === 'guardem') {
-    // walks back from his free frame (← held), guards the Corridor, then the EM Disruptor at Captain
-    const f1 = EM_AT + MOTION, x1 = xm + side * 2 * (f1 - mf), mv = MV.magEM;
-    M.put(mf, f1 - mf, 'walkB', xm, { x1, face: toward }).span(mf, f1, 'wk', 'backs off, ← held');
-    xm = x1;
-    M.put(f1, mv.total, 'em', xm, { face: toward }).put(f1 + mv.total, 60, 'stand', xm, { face: toward }).span(f1, f1 + mv.total, 'ac', 'EM Disruptor');
-    outs.push([f1, f1 + mv.total]);
-    atks.push({ at: f1, ...ATK.disruptor });
-    say(mf, 14, `Frame ${mf}: Magneto backs off holding ←, to guard the Corridor.`);
-    say(f1, 14, `Frame ${f1}: his EM Disruptor (←↙↓↘→ + LP), at Captain Commando.`);
   } else if (m === 'throw') {
-    // walks in (→ tracked toward Ryu) from his free frame, →+HP on THROW_AT
-    const tp = (ground ? mf : rf) + THROW_AT[S.a], x1 = near(xm + toward * 3.7 * (tp - mf));
+    // walks in (→ tracked toward Ryu) from his free frame at walk_spd_tbl's pace, →+HP on THROW_AT
+    const tp = (ground ? mf : rf) + THROW_AT[S.a], x1 = near(xm + toward * walkPace(MAGNETO, 'f') * (tp - mf));
     M.put(mf, tp - mf, 'walkF', xm, { x1, face: toward }).span(mf, tp, 'wk', 'walks in');
     xm = x1;
     if (c.k === 'thrR') M.put(c.at!, 72, 'throw', xm, { face: toward });
@@ -467,24 +480,19 @@ export function secondPlan(S: SecondState, m: string, r: string, c: SecondCell, 
     }
     say(mf, 14, `Frame ${mf}: ${opt}`);
   } else if (m === 'shimmy') {
-    // walks with ← held (not tracked: after the cross-up that is toward Ryu), then crouches
-    const stop = rf + SHIMMY_PAST, dir = ((hit ? BEHIND.has(S.a) : S.a === 'tjx') ? toward : side) as 1 | -1;
-    const x1 = dir === toward ? near(xm + dir * 3 * (stop - mf)) : xm + dir * 3 * (stop - mf);
+    // walks with ← held (not tracked: after the cross-up that is toward Ryu) while Ryu can't act,
+    // then holds ↙ from Ryu's free frame: a crouching guard (no attack: his answer is the next step's)
+    const stop = Math.max(mf, rf + SHIMMY_PAST), dir = ((hit ? BEHIND.has(S.a) : S.a === 'tjx') ? toward : side) as 1 | -1;
+    // (walk_spd_tbl: forward or back by which way he faces)
+    const v = walkPace(MAGNETO, dir === toward ? 'f' : 'b');
+    const x1 = dir === toward ? near(xm + dir * v * (stop - mf)) : xm + dir * v * (stop - mf);
     M.put(mf, stop - mf, dir === toward ? 'walkF' : 'walkB', xm, { x1, face: toward }).span(mf, stop, 'wk', dir === toward ? 'walks (← held, toward Ryu now)' : 'walks back');
     xm = x1;
     M.put(stop, 120, 'crouch', xm, { face: toward });
-    if (c.k === 'hitR') {
-      const mv = MV.magCrHK, at0 = c.at! - mv.startup + 1;
-      atks.push({ at: at0, ...ATK.crhk });
-      const xe = near(xm + toward * 40, 56);
-      M.put(at0, mv.startup + 20, 'crHK', xm, { x1: xe, face: toward }).put(at0 + mv.startup + 20, 23, 'crHKEnd', xe, { face: toward })
-        .put(at0 + mv.startup + 43, 60, 'crouch', xe, { face: toward });
-      outs.push([at0, at0 + mv.startup - 1 + mv.active]);
-    }
     say(mf, Math.max(12, stop - mf), `Frame ${mf}: ${opt}`);
   } else if (m === 'tj') {
-    // super jump (↓ ↑), the air dash on TJ_DASH, j.LK on TJ_KICK (the first level's tri-jump, from
-    // where he stands: TJ_SQUAT and on)
+    // super jump (↓ ↑), the air dash on TJ_DASH, j.LK on TJ_KICK (the first level's tri-jump with a
+    // plain j.LK, from where he stands: TJ_SQUAT and on)
     // after a hit: from his first frame on the ground (test_wakeup_hit.py hmag)
     const j0 = hit ? (S.mland ?? mf) + (BEHIND.has(S.a) ? 12 : 0) : mf + TJ_START[S.a], mv = MV.magJLK, kAt = j0 + TJ_KICK;
     const land = j0 + TJ_LAND, rise = j0 + TJ_SQUAT + 3, top = 15.4 * TJ_RISE;
@@ -524,16 +532,17 @@ export function secondPlan(S: SecondState, m: string, r: string, c: SecondCell, 
     P.steps[P.steps.length - 1] = { ...P.steps[P.steps.length - 1], n: rise, y0: 0, y1: PSY_TOP };
     P.put(at + rise, PSY_DROP, 'fall', x, { y0: PSY_TOP, y1: 0 }).put(at + rise + PSY_DROP, 15, 'land', x)
       .put(at + rise + PSY_DROP + 15, 1, 'stand', x).put(at + rise + PSY_DROP + 16, 30, 'leave', x, { x1: x + side * 300, y1: 120 });
-    say(c.psy.in, 12, `Frame ${c.psy.in}: Psylocke comes in (A1, pressed with the ${atks[0]?.name ?? 'light'}).`);
+    say(c.psy.in, 12, `Frame ${c.psy.in}: Psylocke comes in (A1, ${hit ? `pressed with the ${atks[0]?.name ?? 'light'}` : `called in the ${atks[atks.length - 1]?.name ?? 'chain'}`}).`);
   }
 
-  /* ---------- the push block: pressed in the light's block stun, it slides Magneto away once
-     the light's hitstop (10 frames) is over, for 27 frames (act_guard_back) ---------- */
-  const PB = S.contact + 10;
-  if (r === 'pb') slide(M, PB, PB + 27, side > 0 ? Math.min(120, 190 - xm) : Math.max(-120, -190 - xm));
+  /* ---------- the push block: pressed in the light's block stun, it slides Magneto away from the
+     second frame after the light's hit stop, by guard_back_tbl (act_guard_back: 27 frames, 212
+     dots, slowing), stopped at the wall ---------- */
+  const PB = guardBackFrom(S.contact, HIT_STOP);
+  if (r === 'pb') slide(M, PB, side > 0 ? 190 - xm : -190 - xm);
 
   /* ---------- Ryu ---------- */
-  const crouching = ['cg', 'mash', 'srk', 'pb'].includes(r);
+  const crouching = ['cg', 'mash', 'fb', 'pb'].includes(r);
   const faceR = (t: number): 1 | -1 => M.pos(t).x >= R.pos(t).x ? 1 : -1;
   const stun = crouching ? 'cguardHit' : 'guardHit';
   // the first step plays as the cell has it through the light's hit stop (10 frames, both frozen):
@@ -547,7 +556,7 @@ export function secondPlan(S: SecondState, m: string, r: string, c: SecondCell, 
   if (!hit && crouch0 !== crouching)
     say(hs, 12, `Frame ${hs}: the hit stop over, Ryu ${crouching ? 'holds ↓: he crouches' : 'lets go of ↓: he stands'} in the guard stun.`);
   if (r === 'pb') {
-    R.span(S.contact + 1, PB + 27, 'gu', 'push block');
+    R.span(S.contact + 1, PB + GUARD_BACK.length, 'gu', 'push block');
     say(S.contact + 1, PB + 16, `Ryu presses LP+HP in the block stun: a push block, and Magneto slides away.`);
   }
   // the light is out as long as its frames carry the attack flag (cg_atck_flag & 0xE0 >= 0x80,
@@ -591,12 +600,24 @@ export function secondPlan(S: SecondState, m: string, r: string, c: SecondCell, 
           R.put(t, cuts[j + 1] - t, prev === 'air' && j === 0 ? 'floor' : hitAnim(t), x, { x1: x + dir * 4, face, tint: 'hit' });
           x += dir * 4;
         });
+      } else if (q.k === 'air' && q.ys) {
+        // the measured heights frame by frame: rising (knock) to the top, then falling (fallK); across,
+        // the measured places where they were kept (a hold, then a flight: xs), else a short drift
+        const pf = Math.max(f0, q.pf), xs = x, X = q.xs;
+        const xAt = (t: number) => X ? xs + X[Math.min(t - q.f, X.length - 1)] - X[Math.max(0, f0 - q.f)] : xs + dir * 20 * (t - f0) / Math.max(1, f1 - f0);
+        for (let t = f0; t < f1; t++) {
+          const xt = xAt(t), yt = q.ys[t - q.f];
+          R.put(t, 1, t < pf ? 'knock' : 'fallK', xt, { x1: xt, y0: yt, y1: yt, face, from: t < pf ? t - f0 : t - pf, ...(t < pf ? { tint: 'hit' as const } : {}), ...(X ? { traced: true } : {}) });
+        }
+        x = X ? xAt(f1 - 1) : x + dir * 20;
       } else if (q.k === 'air') {
         const pf = Math.max(f0, q.pf);
         if (pf > f0) R.put(f0, pf - f0, 'knock', x, { x1: x + dir * 10, y0: y(f0), y1: q.py, face, tint: 'hit' });
         x += dir * 10;
         R.put(pf, f1 - pf, 'fallK', x, { x1: x + dir * 10, y0: q.py, y1: q.y1, face });
         x += dir * 10;
+      } else if (q.k === 'rec' && q.ys) {
+        for (let t = f0; t < f1; t++) R.put(t, 1, 'airRec', x, { y0: q.ys[t - q.f], y1: q.ys[t - q.f], face, from: t - f0 });
       } else if (q.k === 'rec') R.put(f0, f1 - f0, 'airRec', x, { y0: y(f0), y1: q.y1, face });
       else R.put(f0, f1 - f0, q.k === 'down' ? 'lying' : 'getup', x, { face });
       prev = q.k;
@@ -628,6 +649,17 @@ export function secondPlan(S: SecondState, m: string, r: string, c: SecondCell, 
     outs.length = 0;
     let prev: { a: string; at: number } | null = held && Object.values(ATK).some(k => k.a === held.a) ? { a: held.a, at: held.at - (held.from ?? 0) } : null;
     const air = (q: { y0: number; y1: number }) => Math.max(q.y0, q.y1) > 4;
+    /** a run's animation over its frames: where its heights were kept (ys), frame by frame at
+     *  them, the animation going on (from: frames into it at the run's start) */
+    const putRun = (q: (typeof runs)[number], a: string, o: Partial<Step>, from?: number) => {
+      const ys = q.ys && q.was == null ? q.ys : undefined;
+      if (!ys || ys.length !== q.n) return M.put(q.f, q.n, a, dx + q.x0, from == null ? o : { ...o, from });
+      for (let i = 0; i < q.n; i++) {
+        const x = dx + q.x0 + (q.x1 - q.x0) * (q.n > 1 ? i / (q.n - 1) : 0);
+        M.put(q.f + i, 1, a, x, { ...o, x1: x, y0: ys[i], y1: ys[i], from: (from ?? 0) + i });
+      }
+      return M;
+    };
     let flown = false;
     for (const q of runs) {
       const f1 = q.f + q.n, face = R.pos(q.f).x >= dx + q.x0 ? 1 : -1;
@@ -655,7 +687,7 @@ export function secondPlan(S: SecondState, m: string, r: string, c: SecondCell, 
           M.put(q.f, Math.min(f1q, e0) - q.f, 'shock0', xa(q.f), part(Math.min(f1q, e0)))
             .put(e0, Math.min(f1q, e1) - e0, 'shock1', xa(e0), part(Math.min(f1q, e1)))
             .put(e1, f1q - e1, 'shock2', xa(e1), part(f1q));
-        } else M.put(q.f, q.n, k.a, dx + q.x0, o);
+        } else putRun(q, k.a, o);
         M.span(q.f, Math.min(f1, q.f + Math.max(1, mv.startup - 1)), 'su', `${k.name}: start-up`);
         if (mv.startup) M.span(q.f + mv.startup - 1, Math.min(f1, q.f + mv.startup - 1 + mv.active), 'ac', `${k.name}: active`);
         atks.push({ at: q.f, ...k, chained: q.act === 20 && atks.length > 0 });
@@ -704,17 +736,17 @@ export function secondPlan(S: SecondState, m: string, r: string, c: SecondCell, 
       if (flown && q.act === 24) continue;
       if (prev && (q.act === 20 || q.act === 21 || q.act === 29)) {
         // the same move's frames on (its act changed in the hit stop, or a special's part not named)
-        M.put(q.f, q.n, prev.a, dx + q.x0, { ...o, from: q.f - prev.at });
+        putRun(q, prev.a, o, q.f - prev.at);
         continue;
       }
       prev = null;
       // acts (pl_def.h): 32 hit, 18 guarding, 23 down, 24 flying, 13 and 14 a super jump's start
       // and rise (1/6), 26 an air dash (down and forward 26/7, measured; else 26/2), 4 landing (1/4),
-      // 5 crouching down (3/0), 6 crouching
+      // 5 crouching down (3/0), 6 crouching, 10 a ground dash (2/0)
       const a = q.act === 32 ? 'hitHi' : q.act === 18 ? (air(q) ? 'fall' : 'guardHit') : q.act === 23 ? 'lying' : q.act === 24 ? 'flyUp'
         : q.act === 13 || q.act === 14 ? 'sjumpUp' : q.act === 26 ? (q.y1 < q.y0 ? 'airdashDF' : 'airdash') : q.act === 4 ? 'landJ'
-        : air(q) ? 'fall' : q.act === 5 ? 'crouchIn' : q.act === 6 ? 'crouch' : 'stand';
-      M.put(q.f, q.n, a, dx + q.x0, { ...o, ...(a === 'hitHi' ? { tint: 'hit' as const } : a === 'guardHit' ? { tint: 'guard' as const } : {}) });
+        : air(q) ? 'fall' : q.act === 5 ? 'crouchIn' : q.act === 6 ? 'crouch' : q.act === 10 ? 'dash' : 'stand';
+      putRun(q, a, { ...o, ...(a === 'hitHi' ? { tint: 'hit' as const } : a === 'guardHit' ? { tint: 'guard' as const } : {}) });
     }
     const z = runs[runs.length - 1];
     M.put(z.f + z.n, 120, 'stand', dx + z.x1, { face: toward });
@@ -771,6 +803,15 @@ export function secondPlan(S: SecondState, m: string, r: string, c: SecondCell, 
         // (the run's way, the game's pushes in it: a walk into him doesn't push him again, push.ts)
         cuts.slice(0, -1).forEach((t, j) => R.put(t, cuts[j + 1] - t, prev === 'air' && j === 0 ? 'floor' : hitAnim(t), xs(t),
           { x1: xs(cuts[j + 1]), face, tint: 'hit', pushed: true }));
+      } else if (q.k === 'air' && (q.ys || q.xs) && (!q.ys || q.ys.length === q.n) && (!q.xs || q.xs.length === q.n)) {
+        // where the run kept its heights or its places frame by frame (a hold in the air, then a
+        // flight: a snapback's launch of Ryu already in the air), each frame at them: rising (knock)
+        // to the top, then falling (fallK)
+        const pf = Math.min(Math.max(q.f, q.pf), f1 - 1);
+        for (let t = q.f; t < f1; t++) {
+          const i = t - q.f, x = q.xs ? dx + q.x0 + q.xs[i] - q.xs[0] : xs(t), y = q.ys ? q.ys[i] : ys(t);
+          R.put(t, 1, t < pf ? 'knock' : 'fallK', x, { x1: x, y0: y, y1: y, face, from: t < pf ? i : t - pf, traced: true, ...(t < pf ? { tint: 'hit' as const } : {}) });
+        }
       } else if (q.k === 'air') {
         const pf = Math.min(Math.max(q.f, q.pf), f1 - 1);
         // up slowing to the top, down speeding (measured: a quarter of the height above the line at
@@ -833,21 +874,40 @@ export function secondPlan(S: SecondState, m: string, r: string, c: SecondCell, 
             // (its block or hit flash where it starts: the contact finds him there)
             ...((a === s.a || a === 'guardHit' || a === 'airGuardHit') && a0 === s.at && s.tint ? { tint: s.tint, tintN: s.tintN } : {}) });
           if (a === 'srk') placed.set(s, R.steps[R.steps.length - 1]);
-          // (the air guard's stun, then the guard on down to the landing, as the jumps draw it)
-          if (a === 'airGuardHit' && s.a !== a && b0 - a0 > AIR_GUARD_STUN) {
-            R.steps[R.steps.length - 1].n = AIR_GUARD_STUN;
-            const u = a0 + AIR_GUARD_STUN;
-            R.put(u, b0 - u, 'airGuard', xs(u), { x1: xs(b0), y0: ys(u), y1: ys(b0), face: s.face ?? face, ...jarc(u, b0) });
-          }
           t = b0;
         }
         if (t < f1) R.put(t, f1 - t, fall ? 'airGuard' : air ? 'jumpB' : still(t, f1), xs(t), { x1: xs(f1), y0: air ? ys(t) : 0, y1: air ? ys(f1) : 0, face, ...(fall ? fallen(t, f1) : jarc(t, f1)) });
       }
       prev = q.k;
     }
-    for (const q of runs.filter(q => q.k === 'air')) launches(R, q, c, HURT, SNAPPED.has(m));
+    // (the psy row's snapback, where her blade hit Captain too, sends Ryu off the same way)
+    const snapped = SNAPPED.has(m) || (m === 'psy' && (c.mag ?? []).some(q => q.act === 29 && q.atk === 63));
+    for (const q of runs.filter(q => q.k === 'air')) launches(R, q, c, HURT, snapped);
     const z = runs[runs.length - 1];
-    R.put(z.f + z.n, 120, z.k === 'down' ? 'lying' : 'stand', chain ?? dx + z.x1, { face: faceR(z.f + z.n) });
+    if (snapped && z.k === 'air' && z.y1 > 0) snapOn(z, dx);
+    else R.put(z.f + z.n, 120, z.k === 'down' ? 'lying' : 'stand', chain ?? dx + z.x1, { face: faceR(z.f + z.n) });
+  }
+  /** a snapback's flight past the trace's end (pl_dm.c dm_snap_move): on at the trace's last speed,
+   *  falling SNAP_FALL a frame more, to the ground (dm_snap_fly, which sets spd.x to 10 units, 6
+   *  dots, away); there 13/13 where he lands (dm_snap_down moves nothing), then 13/34 at 6 dots a
+   *  frame (dm_snap_out), off the screen */
+  function snapOn(z: NonNullable<SecondCell['ryu']>[number], dx: number) {
+    const n = z.n, ys = (z as { ys?: number[] }).ys, xs = (z as { xs?: number[] }).xs, f1 = z.f + n;
+    const vx = xs && n > 1 ? xs[n - 1] - xs[n - 2] : (z.x1 - z.x0) / Math.max(1, n - 1);
+    let vy = ys && n > 2 ? (ys[n - 1] - ys[n - 3]) / 2 : (z.y1 - z.py) / Math.max(1, f1 - 1 - z.pf);
+    // (its animation on from the flight's own frames: e0 counts from where 13/34 starts)
+    const face = faceR(f1 - 1), fly = [...R.steps].reverse().find(s => s.a === 'snapFly' && s.at < f1);
+    const e0 = (t: number) => fly ? (fly.e0 ?? 0) + t - fly.at : t - f1;
+    let x = dx + z.x1, y = ys ? ys[n - 1] : z.y1, t = f1;
+    for (; t < f1 + 240; t++) {
+      x += vx; vy += SNAP_FALL; y += vy;
+      if (y <= 0) break;
+      R.put(t, 1, 'snapFly', x, { x1: x, y0: y, y1: y, face, traced: true, e0: e0(t) });
+    }
+    const C = L?.chars[RYU]?.C, p = C ? animAt(C, ANIM.ryu.snapDown[0], ANIM.ryu.snapDown[1]) : null;
+    const down = C && p ? chain(C, p).frames.reduce((k, f) => k + dur(f), 0) : 20, v = Math.sign(vx || -1) * 10 * 3 / 5;
+    R.put(t, down, 'snapDown', x, { face, traced: true });
+    R.put(t + down, 120, 'snapFly', x, { x1: x + v * 120, face, traced: true });
   }
   if (hit) {
     // hit: his reaction to the light, as the run measured it, to his free frame
@@ -880,8 +940,9 @@ export function secondPlan(S: SecondState, m: string, r: string, c: SecondCell, 
       const next = [...outs, ...helpOuts].map(([s]) => s).filter(s => s > t).sort((p, q) => p - q)[0];
       const u = Math.min(next ?? Infinity, f + 60);
       if (u <= t) { R.put(t, 120, 'stand', xb, { face }); break; }
-      R.put(t, u - t, 'walkB', xb, { x1: xb - face * 1.5 * (u - t), face });
-      xb -= face * 1.5 * (u - t);
+      const v = walkPace(RYU, 'b');
+      R.put(t, u - t, 'walkB', xb, { x1: xb - face * v * (u - t), face });
+      xb -= face * v * (u - t);
       t = u;
     }
   };
@@ -928,7 +989,28 @@ export function secondPlan(S: SecondState, m: string, r: string, c: SecondCell, 
         if (t !== undefined) srk(t, x, face, c.k === 'hitR' && c.at! > t ? Math.min(SRK_LAND, c.at! - t - 2) : SRK_LAND);
         break;
       }
+      case 'fb': {
+        // the fireball the run logged; none: Ryu was still in a stun on its frames
+        const t = ryuAt(c, isFire).find(k => k >= f);
+        R.put(f, 120, 'crouch', x, { face });
+        if (t !== undefined) fire(t, x, face, contact(t));
+        break;
+      }
     }
+  };
+  /** where the fireball made at t meets Magneto: his block, or its hit */
+  const contact = (t: number) => (c.mblocks ?? []).find(b => b > t) ?? (c.k === 'hitM' && c.at! > t ? c.at! : undefined);
+  /** the heavy Hadoken from t; the fireball gone at `stop` (the rest of his animation without it) */
+  const fire = (t: number, x: number, face: 1 | -1, stop?: number) => {
+    R.cut(t);
+    // to his free frame, where the run has it before the animation's end
+    const n = c.free?.ryu && c.free.ryu > t && c.free.ryu < t + MV.ryuFireH.total ? c.free.ryu - t : MV.ryuFireH.total;
+    if (stop !== undefined && stop < t + n) {
+      R.put(t, stop - t, 'fireH', x, { face }).span(t, stop, 're', 'heavy Hadoken: the fireball flies')
+        .put(stop, t + n - stop, 'fireH', x, { face, from: frameAt(L?.chars[RYU]?.C, ANIM.ryu.fireH[0], ANIM.ryu.fireH[1], stop - t) }).span(stop, t + n, 're', 'heavy Hadoken: recovery');
+    } else R.move(t, MV.ryuFireH, 'fireH', x, 'heavy Hadoken', { face });
+    R.put(t + n, 120, 'stand', x, { face });
+    say(t, 14, `Frame ${t}: Ryu throws a heavy Hadoken.`);
   };
   const srk = (t: number, x: number, face: 1 | -1, n = SRK_LAND) => {
     R.cut(t);
@@ -972,6 +1054,7 @@ export function secondPlan(S: SecondState, m: string, r: string, c: SecondCell, 
     const x = R.pos(ryuAct.at).x, face = faceR(ryuAct.at);
     R.cut(ryuAct.at);
     if (ryuAct.a === 'srk') srk(ryuAct.at, x, face, c.k === 'hitR' ? Math.min(SRK_LAND, c.at! - ryuAct.at - 2) : SRK_LAND);
+    else if (ryuAct.a === 'fireH') fire(ryuAct.at, x, face, contact(ryuAct.at));
     else if (ryuAct.a === 'throw') R.put(ryuAct.at, 52, 'throw', x, { face }).span(ryuAct.at, ryuAct.at + 1, 'ac', 'throw').put(ryuAct.at + 52, 120, 'stand', x, { face });
     else {
       const mv = ryuAct.a === 'jab' ? MV.ryuCrLP : MV.ryuSHP, n = c.free?.ryu && c.free.ryu > ryuAct.at + mv.total ? c.free.ryu - ryuAct.at : mv.total;
@@ -999,7 +1082,7 @@ export function secondPlan(S: SecondState, m: string, r: string, c: SecondCell, 
         }
         R.span(c.at!, f ?? last, 'wk', c.combo ? 'combo' : 'hit');
         for (const [t, by, n] of c.hits ?? []) {
-          const who = by === 3 ? 'Psylocke\'s Psy-Blade' : by === 2 ? 'Captain Commando\'s Corridor' : `Magneto's ${m === 'shimmy' ? 'cr.HK' : atkAt(t)?.name ?? 'attack'}`;
+          const who = by === 3 ? 'Psylocke\'s Psy-Blade' : by === 2 ? 'Captain Commando\'s Corridor' : `Magneto's ${atkAt(t)?.name ?? 'attack'}`;
           sparks.push({ at: t, n: 12, x: (R.pos(t).x + (by === 3 && P ? P.pos(t).x : M.pos(t).x)) / 2, y: by === 3 ? 60 : atkAt(t)?.y ?? 50, kind: 'hit' });
           say(t, 14, `Frame ${t}: ${who} hits${c.combo && c.combo_all ? ', in the combo' : ''} (${n} damage).`);
         }
@@ -1027,10 +1110,10 @@ export function secondPlan(S: SecondState, m: string, r: string, c: SecondCell, 
       }
       R.span(at, fr ?? at + 24, 'wk', 'hit');
       sparks.push({ at, n: 12, x: (p.x + M.pos(at).x) / 2, y: k?.y ?? 50, kind: 'hit' });
-      const name = m === 'shimmy' ? 'cr.HK' : k?.name ?? 'attack';
+      const name = k?.name ?? 'attack';
       say(at, 30, chainHit
         ? `Frame ${at}: the ${name} hits; the s.MK chained to it hits on frame ${chainHit}${dmg(c.dmg.ryu, true)}.`
-        : m === 'shimmy' ? `Frame ${at}: Magneto's cr.HK punishes Ryu's attack${dmg(c.dmg.ryu)}.` : `Frame ${at}: Magneto's ${name} hits${dmg(c.dmg.ryu)}.`);
+        : `Frame ${at}: Magneto's ${name} hits${dmg(c.dmg.ryu)}.`);
       break;
     }
     case 'thrR': {
@@ -1068,12 +1151,16 @@ export function secondPlan(S: SecondState, m: string, r: string, c: SecondCell, 
         }
         M.put(Math.max(at + 11, (chain ?? 0) + 20), 120, 'stand', q.x + dirM * (chain ? 30 : 16), { face: toward });
         say(at, 30, `Frame ${at}: Ryu's jab hits Magneto${chain ? '; the cr.MP chained to it hits too' : ''}${dmg(c.dmg.magneto, !!chain)}.`);
+      } else if (by === 'fireH') {
+        if (q.y > 8) M.knock(at, q, dirM, toward, { h: 30, d: 50 });
+        else M.put(at, 20, 'hitHi', q.x, { x1: q.x + dirM * 20, face: toward, tint: 'hit' }).put(at + 20, 120, 'stand', q.x + dirM * 20, { face: toward });
+        say(at, 30, `Frame ${at}: Ryu's fireball hits Magneto${dmg(c.dmg.magneto)}.`);
       } else {
         M.knock(at, q, dirM, toward, { h: by === 'srk' ? 70 : 30, d: 60 });
         say(at, 30, `Frame ${at}: Ryu's ${by === 'srk' ? 'Shoryuken' : 's.HP (his ←+HP finds no one to throw)'} hits Magneto${dmg(c.dmg.magneto)}.`);
       }
       M.span(at, at + 30, 'wk', 'hit');
-      sparks.push({ at, n: 12, x: (R.pos(at).x + q.x) / 2, y: by === 'srk' ? Math.max(60, q.y + 40) : by === 'sHP' ? 70 : 34, kind: 'hit' });
+      sparks.push({ at, n: 12, x: by === 'fireH' ? q.x - side * 20 : (R.pos(at).x + q.x) / 2, y: by === 'srk' ? Math.max(60, q.y + 40) : by === 'sHP' || by === 'fireH' ? 70 : 34, kind: 'hit' });
       end = Math.max(end, at + 36);
       break;
     }
@@ -1086,6 +1173,17 @@ export function secondPlan(S: SecondState, m: string, r: string, c: SecondCell, 
       break;
     }
     case 'mblocked': {
+      if (r === 'fb') {
+        // Magneto blocks the fireball, standing (crouching where he was)
+        const h = c.mblocks?.[0]; if (h === undefined) break;
+        const q = M.cut(h), low = M.steps[M.steps.length - 1]?.a.startsWith('c') || M.steps[M.steps.length - 1]?.a === 'crouch';
+        M.put(h, Math.max(8, (c.free?.magneto ?? h + 20) - h), low ? 'cguardHit' : 'guardHit', q.x, { face: toward, tint: 'guard', y0: q.y, y1: 0 })
+          .put(Math.max(h + 8, c.free?.magneto ?? h + 20), 120, low ? 'crouch' : 'stand', q.x, { face: toward });
+        sparks.push({ at: h, n: 10, x: q.x - side * 20, y: 70, kind: 'guard' });
+        say(h, 24, `Frame ${h}: Magneto blocks the fireball.`);
+        end = Math.max(end, h + 30);
+        break;
+      }
       if (S.call && c.cap?.fate === 'block' && r !== 'thr') break;   // the Corridor, drawn below
       // Ryu's ←+HP finds Magneto out of reach: the s.HP, which Magneto blocks crouching
       const h = rf + MV.ryuSHP.startup - 1, q = M.cut(h);
@@ -1110,7 +1208,10 @@ export function secondPlan(S: SecondState, m: string, r: string, c: SecondCell, 
       if (!blocks.length && !S.call) say(Math.max(rf, optAt) + 2, 24, r === 'pb' && atks.length ? `Magneto's ${atks[atks.length - 1].name} doesn't reach: nothing lands.` : 'Nothing lands.');
   }
   if (tracedMag(S, m, c)) replayMag();
-  const C = S.call ? captain(m, c, M, rx0, side, toward, sparks, say, atks.length ? (f: number) => atkAt(f)?.name : () => undefined) : null;
+  // (Ryu replayed before Captain Commando: launched with him, Captain goes where Ryu is)
+  if (hit) replayRyu();
+  else if (S.kind === 'cancel') replayRyu(rf);
+  const C = S.call ? captain(m, c, M, rx0, side, toward, F.capCorridor, sparks, say, atks.length ? (f: number) => atkAt(f)?.name : () => undefined, (t: number) => R.pos(t)) : null;
   if (C) end = Math.max(end, C.end);
   // Captain Commando hit first: the hits on Ryu after (Psylocke's, Magneto's), each a spark of its own
   if (c.k === 'hitC') for (const [t, by, n] of c.hits ?? []) {
@@ -1125,8 +1226,10 @@ export function secondPlan(S: SecondState, m: string, r: string, c: SecondCell, 
     say(Math.min(fr, fm), at - Math.min(fr, fm) + 24, fr === fm ? `Both are free on frame ${fr}.` : `${fm < fr ? 'Magneto' : 'Ryu'} is free first: frame ${Math.min(fr, fm)}, ${fm < fr ? 'Ryu' : 'Magneto'} on ${at}.`);
     end = Math.max(end, at + 16);
   }
-  if (hit) replayRyu();
-  else if (S.kind === 'cancel') replayRyu(rf);
+  // the follow-up after Psylocke's launch that combos ends the scenario: its hit, the hit stop and
+  // HIT_SHOWN frames of Ryu's reaction
+  const fu = psyFollows(m, c) && c.combo ? Math.max(-1, ...(c.hits ?? []).filter(([, by]) => by === 1).map(([t]) => t)) : -1;
+  if (fu > 0) return { plan: { ryu: R, mag: M, psy: P, cap: C?.T ?? null, sparks, labels }, last: fu + HIT_STOP + HIT_SHOWN };
   return { plan: { ryu: R, mag: M, psy: P, cap: C?.T ?? null, sparks, labels }, last: Math.min(C || P ? 130 : 110, Math.max(end, rf + 20)) };
 }
 
@@ -1224,6 +1327,10 @@ function jumpPlan(S: SecondState, m: string, r: string, c: SecondCell, L: Loaded
   } else if (r === 'landcg') {
     R.cut(land); R.put(land, 80, 'cguard', xl, { face: (-faceM(land)) as 1 | -1 }).span(land, land + 40, 'gu', 'crouch guard');
     say(land, 14, `Frame ${land}: Ryu lands and crouch-guards.`);
+  } else if (r === 'jnone') {
+    // the bad choice: nothing held in the air or on landing
+    R.cut(land); R.put(land, 80, 'stand', xl, { face: (-faceM(land)) as 1 | -1 });
+    say(land, 14, `Frame ${land}: Ryu lands holding nothing, no guard.`);
   }
 
   /* ---------- what the cell measured ---------- */
@@ -1253,7 +1360,9 @@ function jumpPlan(S: SecondState, m: string, r: string, c: SecondCell, L: Loaded
       // the guard stun runs on in the air: he is down (and free) on the cell's free frame
       const lb = Math.max(land, c.free?.ryu ?? land), sa = srk ? Math.max(srkAt, lb + (r === 'chicken' ? CHICKEN_LP : SRK_LP)) : lb;
       R.cut(b);
-      const k = Math.min(AIR_GUARD_STUN, lb - b - 1);
+      // (the guard stun of the attack blocked, its record's: guard_char_set, act_air_guard_hold)
+      const bm = [...shown].reverse().find(s => s.at <= b) ?? shown[0];
+      const k = Math.min(guardStunOf((MV as Record<string, MoveData | undefined>)[bm?.k ?? 'magCrLK']?.rec), lb - b - 1);
       R.put(b, k, 'airGuardHit', p.x, { x1: p.x + (xl - p.x) * 0.4, y0: p.y, y1: p.y * 0.7, tint: 'guard' })
         .put(b + k, lb - b - k, 'airGuard', p.x + (xl - p.x) * 0.4, { x1: xl, y0: p.y * 0.7, y1: 0 }).span(b, lb, 'gu', 'air guard');
       if (srk && c.k !== 'none') R.put(lb, sa - lb, 'crouch', xl).move(sa, MV.ryuSrk, 'srk', xl, 'Shoryuken on landing', { face: (-faceM(sa)) as 1 | -1, tint: 'inv', tintN: MV.ryuSrk.inv ?? 13 }).long(SRK_LAND)
@@ -1283,7 +1392,7 @@ function jumpPlan(S: SecondState, m: string, r: string, c: SecondCell, L: Loaded
 function labelsOf(m: string) {
   switch (m) {
     case 'throw': return 'Magneto walks in to throw.';
-    case 'shimmy': return 'Magneto walks with ← held (the shimmy), then crouches and waits.';
+    case 'shimmy': return 'The shimmy: Magneto walks back with ← held while Ryu can\'t act yet, then holds ↙ from Ryu\'s free frame, a crouching guard at that range. He never attacks in it: what he does about Ryu\'s answer is the next decision.';
     case 'tj': return 'Magneto super-jumps again: air dash, j.LK.';
   }
   return '';
@@ -1296,6 +1405,8 @@ function rAction(c: SecondCell, r: string): { a: string; at: number } | null {
   if (c.k === 'hitM') {
     // the move the run logged last before the hit, else back from the hit by its start-up
     const last = (fs: number[]) => fs.filter(f => f <= at).pop();
+    const fb = r === 'fb' ? last(ryuAt(c, isFire)) : undefined;
+    if (fb !== undefined) return { a: 'fireH', at: fb };
     const srk = r === 'srk' ? last(ryuAt(c, isSrk)) : undefined, shp = r === 'thr' ? last(ryuAt(c, (a, n) => a === 20 && n === 2)) : undefined;
     const jab = last(ryuAt(c, (a, n) => a === 20 && n === 6));
     if (srk !== undefined) return { a: 'srk', at: srk };
@@ -1311,7 +1422,7 @@ function rAction(c: SecondCell, r: string): { a: string; at: number } | null {
 
 /** the frames of the same choice's blocked cell in this state: its n-th block */
 function sibling(S: SecondState, m: string, n: number) {
-  for (const r of ['cg', 'sg', 'ub', 'mash', 'thr', 'srk', 'pb']) {
+  for (const r of ['cg', 'sg', 'ub', 'mash', 'thr', 'fb', 'pb']) {
     const b = S.cells[m]?.[r];
     if (b?.k === 'blocked' && b.blocks && b.blocks.length > n) return b.blocks[n];
   }
@@ -1328,9 +1439,10 @@ function stunAfter(S: SecondState, m: string) {
   return 24;
 }
 
-/** the push block: everything of Magneto's from frame a moves dx further, reached by frame b */
-function slide(T: Track, a: number, b: number, dx: number) {
-  const off = (t: number) => dx * Math.min(1, Math.max(0, (t - a) / (b - a)));
+/** the push block: everything of Magneto's from frame a on moves away by guard_back_tbl's slide,
+ *  up to room (the dots to the wall, signed the way he slides) */
+function slide(T: Track, a: number, room: number) {
+  const off = (t: number) => Math.sign(room) * Math.min(Math.abs(room), guardBackAt(t - a + 1));
   T.steps = T.steps.map(s => s.at + s.n <= a ? s : { ...s, x0: s.x0 + off(s.at), x1: (s.x1 ?? s.x0) + off(s.at + s.n) });
 }
 
@@ -1355,8 +1467,8 @@ function planAt(c: SecondCell, t: number, hit = false) {
   return tp;
 }
 
-function captain(m: string, c: SecondCell, M: Track, rx0: number, side: 1 | -1, toward: 1 | -1,
-  sparks: Spark[], say: (at: number, n: number, text: string) => void, nameAt: (f: number) => string | undefined) {
+function captain(m: string, c: SecondCell, M: Track, rx0: number, side: 1 | -1, toward: 1 | -1, corridor: MoveData,
+  sparks: Spark[], say: (at: number, n: number, text: string) => void, nameAt: (f: number) => string | undefined, ryuAt: (t: number) => { x: number; y: number }) {
   const face = side;                                  // facing Magneto
   const f = c.cap;
   const on = f && (f.fate === 'hit' || f.fate === 'block') ? M.pos(f.at!).x : null;
@@ -1380,7 +1492,13 @@ function captain(m: string, c: SecondCell, M: Track, rx0: number, side: 1 | -1, 
     return { T, end };
   }
   // Magneto's side hits him: a happy birthday's snapback, the cell's own hit on him, or another move's
-  const mine = c.hb ? c.hb.at : c.k === 'hitC' ? c.at! : c.cap_at ?? null;
+  // (Psylocke's happy birthday is her own hit on him: the snapback's launches him with Ryu)
+  const snapHb = c.hb && c.hb.by !== 'psy' ? c.hb : undefined;
+  // (hit before the snapback, Ryu hit too: he is in hit stun beside Ryu, as far from him as the
+  // snapback's hit finds him, launched and held with him, and the snapback launches them together,
+  // measured: the Psylocke row's happy birthdays)
+  const psySnap = !!snapHb && c.cap_at != null && c.cap_at < snapHb.at && (c.hits ?? []).some(([t]) => t === c.cap_at);
+  const mine = psySnap ? c.cap_at! : snapHb ? snapHb.at : c.k === 'hitC' ? c.at! : c.cap_at ?? null;
   if (f.fate === 'leave') {
     // (measured: he lands on 23 and starts to leave on 24)
     T.put(CAP_LAND, 1, 'stand', land);
@@ -1397,14 +1515,42 @@ function captain(m: string, c: SecondCell, M: Track, rx0: number, side: 1 | -1, 
       // frame for frame, and the same speed back), so he goes as Ryu's run after the hit goes
       // Another hit on both that launches Ryu (Psylocke's blade) launches him alike, and he lands, lies
       // and gets up with Ryu, then hops off on the next frame (measured: meaty_lo+call psy)
-      const both = !c.hb && (c.hits ?? []).some(([t]) => t === mine);
-      const run = c.hb || both ? (c.ryu ?? []).find(q => q.k === 'air' && q.f > mine && q.f - mine <= LAUNCH_NEAR) : undefined;
+      if (psySnap) {
+        // frame by frame where Ryu is, cap_dx toward Magneto: on the ground in hit stun, then up
+        // (knock) and down (fallK) as Ryu's air run goes, its launches (launches) as his
+        const sa = snapHb!.at, run = (c.ryu ?? []).find(q => q.k === 'air' && q.f <= sa && sa < q.f + q.n);
+        const f1 = run ? run.f + run.n : sa + 20, pf = run ? Math.min(Math.max(run.f, run.pf), f1 - 1) : f1;
+        const dir = M.pos(mine).x >= ryuAt(mine).x ? 1 : -1, gap = snapHb!.cap_dx ?? 0, at = (t: number) => ({ x: ryuAt(t).x + dir * gap, y: ryuAt(t).y });
+        for (let t = mine; t < f1; t++) {
+          const q = at(t), a = !run || t < run.f ? 'hitHi' : t < pf ? 'knock' : 'fallK';
+          T.put(t, 1, a, q.x, { x1: q.x, y0: q.y, y1: q.y, face, traced: true, follow: dir * gap, from: a === 'hitHi' ? t - mine : a === 'knock' ? t - run!.f : t - pf, ...(t === mine ? { tint: 'hit' as const } : {}) });
+        }
+        T.span(mine, f1, 'wk', 'hit');
+        if (run) launches(T, run, c, CAP_HURT, false);
+        const p1 = at(mine), ps = at(sa), by3 = (c.hits ?? []).some(([t, by]) => t === mine && by === 3);
+        sparks.push({ at: mine, n: 14, x: p1.x + side * 14, y: Math.max(44, p1.y + 44), kind: 'hit' }, { at: sa, n: 14, x: ps.x + side * 14, y: ps.y + 44, kind: 'hit' });
+        say(mine, 30, `Frame ${mine}: ${by3 ? 'Psylocke\'s blade' : who ? `Magneto's ${who}` : 'Magneto'} hits Captain Commando as he leaves, with Ryu.`);
+        const sn = c.hb?.cap_damage ?? 0, all = c.dmg.captain ?? 0;
+        say(sa, 30, `Frame ${sa}: the snapback hits Captain Commando and Ryu${sn ? ` (${sn} damage to Captain${all > sn ? `, ${all} in all` : ''})` : ''}: a happy birthday, both flying back.`);
+        return { T, end: Math.max(end, f1, sa + 40) };
+      }
+      const both = !snapHb && (c.hits ?? []).some(([t]) => t === mine);
+      const run = snapHb || both ? (c.ryu ?? []).find(q => q.k === 'air' && q.f > mine && q.f - mine <= LAUNCH_NEAR) : undefined;
       if (run) {
         // (the screen's edge stops him: secondsim.ts sceneFrom, CAP_EDGE)
-        const f1 = run.f + run.n, pf = Math.min(Math.max(run.f, run.pf), f1 - 1), back = (t: number) => p.x + (run.x1 - run.x0) * (t - run.f) / Math.max(1, run.n - 1);
-        T.put(mine, run.f - mine, c.hb ? 'hitUp' : 'hitHi', p.x, { face, tint: 'hit', traced: true });
-        if (pf > run.f) T.put(run.f, pf - run.f, 'knock', back(run.f), { x1: back(pf), y0: run.y0, y1: run.py, arc: (run.py - run.y0) / 4, face, traced: true });
-        T.put(pf, f1 - pf, 'fallK', back(pf), { x1: back(f1), y0: run.py, y1: run.y1, arc: (run.py - run.y1) / 4, face, traced: true }).span(mine, f1, 'wk', 'hit');
+        const f1 = run.f + run.n, pf = Math.min(Math.max(run.f, run.pf), f1 - 1), xs = run.xs?.length === run.n ? run.xs : undefined;
+        const back = (t: number) => xs ? p.x + xs[Math.min(run.n - 1, Math.max(0, t - run.f))] - xs[0] : p.x + (run.x1 - run.x0) * (t - run.f) / Math.max(1, run.n - 1);
+        T.put(mine, run.f - mine, snapHb ? 'hitUp' : 'hitHi', p.x, { face, tint: 'hit', traced: true });
+        if (xs || run.ys?.length === run.n) {
+          // where Ryu's run kept its places or heights frame by frame (a hold, then the snapback's
+          // flight), Captain's are his, frame for frame
+          const y = (i: number) => run.ys?.length === run.n ? run.ys[i] : Math.round(run.y0 + (run.y1 - run.y0) * i / Math.max(1, run.n - 1));
+          for (let t = run.f; t < f1; t++) T.put(t, 1, t < pf ? 'knock' : 'fallK', back(t), { x1: back(t), y0: y(t - run.f), y1: y(t - run.f), face, traced: true, from: t < pf ? t - run.f : t - pf });
+        } else {
+          if (pf > run.f) T.put(run.f, pf - run.f, 'knock', back(run.f), { x1: back(pf), y0: run.y0, y1: run.py, arc: (run.py - run.y0) / 4, face, traced: true });
+          T.put(pf, f1 - pf, 'fallK', back(pf), { x1: back(f1), y0: run.py, y1: run.y1, arc: (run.py - run.y1) / 4, face, traced: true });
+        }
+        T.span(mine, f1, 'wk', 'hit');
         if (both) {
           launches(T, run, c, CAP_HURT, false);
           let t = f1;
@@ -1424,7 +1570,7 @@ function captain(m: string, c: SecondCell, M: Track, rx0: number, side: 1 | -1, 
         end = Math.max(end, mine + n + 30);
       }
       sparks.push({ at: mine, n: 14, x: p.x + side * 14, y: Math.max(44, p.y + 44), kind: 'hit' });
-      say(mine, 30, `Frame ${mine}: ${who ? `Magneto's ${who}` : 'Magneto'} hits Captain Commando as he leaves${dmg(c.hb?.cap_damage ?? c.dmg.captain ?? 0)}${c.hb ? ': a happy birthday, the snapback hitting Ryu too' : ''}.`);
+      say(mine, 30, `Frame ${mine}: ${who ? `Magneto's ${who}` : 'Magneto'} hits Captain Commando as he leaves${dmg(c.hb?.cap_damage ?? c.dmg.captain ?? 0)}${snapHb ? ': a happy birthday, the snapback hitting Ryu too' : c.hb ? ': a happy birthday, Ryu hit too and Magneto free to go on' : ''}.`);
       end = Math.max(end, mine + 40);
     }
     return { T, end };
@@ -1449,7 +1595,9 @@ function captain(m: string, c: SecondCell, M: Track, rx0: number, side: 1 | -1, 
     }
     case 'block': {
       const at = f.at!, crouch = ['crouch', 'cguard', 'cguardHit'].includes(M.steps.filter(s => s.at <= at - 2).pop()?.a ?? '');
-      guardOver(M, at - 2, at + CORRIDOR_GUARD, crouch, toward);
+      // (Magneto guards from its first active frame until its record's hit stop and guard stun are
+      // over: blocked on 37, free on 68, as measured)
+      guardOver(M, at - 2, at + guardHeldOf(corridor.rec), crouch, toward);
       sparks.push({ at, n: 10, x: M.pos(at).x - side * 12, y: crouch ? 30 : 50, kind: 'guard' });
       say(at, 24, `Frame ${at}: Magneto blocks the Captain Corridor.`);
       end = Math.max(end, at + 30);
@@ -1469,7 +1617,7 @@ function captain(m: string, c: SecondCell, M: Track, rx0: number, side: 1 | -1, 
     T.spans = T.spans.filter(q => q.a < capHit).map(q => q.b > capHit ? { ...q, b: capHit } : q);
     T.knock(capHit, p, (-side) as 1 | -1, face, { h: 50, d: 60 }).span(capHit, capHit + 40, 'wk', 'hit');
     sparks.push({ at: capHit, n: 14, x: p.x + side * 14, y: Math.max(44, p.y + 44), kind: 'hit' });
-    say(capHit, 30, `Frame ${capHit}: ${who ? `Magneto's ${who}` : 'Magneto'} hits Captain Commando${dmg(c.hb?.cap_damage ?? c.dmg.captain ?? 0)}${f.fate === 'stopped' ? ', before his Corridor is active' : ''}${c.hb ? ': a happy birthday, the snapback hitting Ryu too' : ''}.`);
+    say(capHit, 30, `Frame ${capHit}: ${who ? `Magneto's ${who}` : 'Magneto'} hits Captain Commando${dmg(c.hb?.cap_damage ?? c.dmg.captain ?? 0)}${f.fate === 'stopped' ? ', before his Corridor is active' : ''}${snapHb ? ': a happy birthday, the snapback hitting Ryu too' : c.hb ? ': a happy birthday, Ryu hit too and Magneto free to go on' : ''}.`);
     end = Math.max(end, capHit + 40);
   } else leaveAt(start + n, land);
   return { T, end };

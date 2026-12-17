@@ -442,8 +442,8 @@
    },
    {
     "id": "bait",
-    "name": "Wait and block",
-    "short": "Bait"
+    "name": "Shimmy (back off and block)",
+    "short": "Shimmy"
    },
    {
     "id": "late",
@@ -475,14 +475,9 @@
     "why": "a tri-jump is a super jump with an air dash down-forward: Sentinel has no air dash"
    },
    {
-    "id": "psy",
-    "name": "Psylocke α assist alone",
-    "why": "n/a after a sweep: Sentinel is free on frame -20 after his cr.HK against Ryu (measured), and this setup's first input is on frame -26"
-   },
-   {
     "id": "dashpsy",
     "name": "Dash, assist, jump over",
-    "why": "n/a after a sweep: Sentinel is free on frame -20 after his cr.HK against Ryu (measured), and this setup's first input is on frame -26"
+    "why": "n/a after a sweep: Sentinel is free on frame -20 after his cr.HK against Ryu (measured); this setup starts on frame -26"
    },
    {
     "id": "tje",
@@ -523,8 +518,8 @@
    },
    {
     "id": "tech",
-    "name": "Hold →, mash HP (tech; else →+s.HP)",
-    "short": "→+HP"
+    "name": "Throw attempt (→+HP mashed; out of reach, →+s.HP)",
+    "short": "Throw"
    },
    {
     "id": "pb",
@@ -599,24 +594,27 @@
     "a": "slp",
     "d": "sg",
     "tr": false,
-    "side": "N",
-    "short": "block",
-    "title": "Blocked standing: Sentinel -4, out of reach",
+    "side": "M",
+    "short": "blocked, then low",
+    "title": "Blocked standing: +3, then low",
     "why": [
-     "A mid is blocked standing or crouching."
+     "A mid is blocked standing or crouching.",
+     "Sentinel is 3 frames ahead: his cr.LK, a low, is active on frame 28, inside Ryu's guard stun."
     ],
     "ev": {
      "k": "blk",
      "at": 1,
      "from": 1,
      "crouch": false,
-     "by": "att"
+     "by": "att",
+     "then": 28
     },
     "basis": "inferred",
     "uses": [
      "s.LP (mid) reaches Ryu's standing guard: true",
-     "s.LP on block -4",
-     "a punish reaches Sentinel after the s.LP's pushback (not modelled; measured with Magneto's s.HK: out of reach)"
+     "s.LP on block +3",
+     "s.LP blocked: Sentinel +3; cr.LK (low, start-up 9) reaches the standing guard",
+     "the low's frame from Magneto's (measured against Ryu): 19 + its start-up"
     ]
    },
    {
@@ -651,7 +649,7 @@
     "short": "thrown",
     "title": "Thrown on frame 4",
     "why": [
-     "Ryu can't be thrown during the get-up nor before nml_catch_ng_timer is 0. It reaches 0 on frame 4 in Ryu's own move, and which side moves first swaps every frame (pl_list_set, game_timer0 & 1): a throw on frame 4 grabs only when Ryu's side moved first, and the setup makes it so (measured).",
+     "Ryu can't be thrown during the get-up or before nml_catch_ng_timer reaches 0, on frame 4 of his own move. Which side moves first swaps every frame (pl_list_set, game_timer0 & 1): a throw on frame 4 grabs only when Ryu's side moves first, and the setup arranges that (measured).",
      "With nothing out Ryu isn't guarding, and can be thrown (catch_ck refuses only N_GUARD)."
     ],
     "ev": {
@@ -707,7 +705,7 @@
     "title": "The s.HP's arm misses",
     "why": [
      "The throw input on frame 1 comes out as the s.HP; its arm connects with nothing (measured).",
-     "Model gap: Sentinel's s.HP is the rocket arm (shl34_03.c): a head 88 dots out and 104 up, and parts 32 dots further each. The boxes are as modelled (RAM: the head's box 72 to 104 dots out, 89 to 119 up, over Ryu's head box, 74 to 94), but the head enters the hit check (hit_work_set) only in its init, before it has a box, and the parts only while the head's b is set, on even frames. At the throw spacing only the head overlaps Ryu, so nothing connects; the parts reach the walking-back Magneto. The model doesn't know which pieces are checked."
+     "Model gap: Sentinel's s.HP is the rocket arm (shl34_03.c): a head 88 dots out and 104 up, then parts 32 dots further each. The modelled boxes are right (RAM: the head's box 72 to 104 dots out, 89 to 119 up, over Ryu's head box, 74 to 94). The head enters the hit check (hit_work_set) only in its init, before it has a box; the parts only while the head's b is set, on even frames. At throw spacing only the head overlaps Ryu, so nothing connects; the parts reach the walking-back Magneto. The model doesn't know which pieces are checked."
     ],
     "ev": {
      "k": "none"
@@ -724,7 +722,7 @@
     "tr": false,
     "side": "N",
     "short": "block",
-    "title": "Blocked crouching: Sentinel -11, out of reach",
+    "title": "Blocked crouching: Sentinel -4, out of reach",
     "why": [
      "A low (guard type 4) is only blocked crouching (guard_ck)."
     ],
@@ -738,7 +736,7 @@
     "basis": "inferred",
     "uses": [
      "cr.LK (low) reaches Ryu's crouching guard: true",
-     "cr.LK on block -11",
+     "cr.LK on block -4",
      "a punish reaches Sentinel after the cr.LK's pushback (not modelled; measured with Magneto's s.HK: out of reach)"
     ]
    },
@@ -773,7 +771,7 @@
     "tr": false,
     "side": "N",
     "short": "block",
-    "title": "Blocked crouching: Sentinel -4, out of reach",
+    "title": "Blocked crouching: Sentinel +3",
     "why": [
      "A mid is blocked standing or crouching."
     ],
@@ -784,11 +782,10 @@
      "crouch": true,
      "by": "att"
     },
-    "basis": "inferred",
+    "basis": "data",
     "uses": [
      "s.LP (mid) reaches Ryu's crouching guard: true",
-     "s.LP on block -4",
-     "a punish reaches Sentinel after the s.LP's pushback (not modelled; measured with Magneto's s.HK: out of reach)"
+     "s.LP on block +3"
     ]
    },
    {
@@ -822,7 +819,7 @@
     "short": "thrown",
     "title": "Thrown on frame 4",
     "why": [
-     "Ryu can't be thrown during the get-up nor before nml_catch_ng_timer is 0. It reaches 0 on frame 4 in Ryu's own move, and which side moves first swaps every frame (pl_list_set, game_timer0 & 1): a throw on frame 4 grabs only when Ryu's side moved first, and the setup makes it so (measured).",
+     "Ryu can't be thrown during the get-up or before nml_catch_ng_timer reaches 0, on frame 4 of his own move. Which side moves first swaps every frame (pl_list_set, game_timer0 & 1): a throw on frame 4 grabs only when Ryu's side moves first, and the setup arranges that (measured).",
      "With nothing out Ryu isn't guarding, and can be thrown (catch_ck refuses only N_GUARD)."
     ],
     "ev": {
@@ -856,7 +853,7 @@
     "tr": false,
     "side": "N",
     "short": "block",
-    "title": "Blocked crouching: Sentinel -11, out of reach",
+    "title": "Blocked crouching: Sentinel -4, out of reach",
     "why": [
      "A low (guard type 4) is only blocked crouching (guard_ck)."
     ],
@@ -870,7 +867,7 @@
     "basis": "inferred",
     "uses": [
      "cr.LK (low) reaches Ryu's crouching guard: true",
-     "cr.LK on block -11",
+     "cr.LK on block -4",
      "a punish reaches Sentinel after the cr.LK's pushback (not modelled; measured with Magneto's s.HK: out of reach)"
     ]
    },
@@ -882,7 +879,7 @@
     "short": "whiffs",
     "title": "No throw yet; s.HP misses",
     "why": [
-     "Ryu can't be thrown during the get-up nor before nml_catch_ng_timer is 0. It reaches 0 on frame 4 in Ryu's own move, and which side moves first swaps every frame (pl_list_set, game_timer0 & 1): a throw on frame 4 grabs only when Ryu's side moved first, and the setup makes it so (measured).",
+     "Ryu can't be thrown during the get-up or before nml_catch_ng_timer reaches 0, on frame 4 of his own move. Which side moves first swaps every frame (pl_list_set, game_timer0 & 1): a throw on frame 4 grabs only when Ryu's side moves first, and the setup arranges that (measured).",
      "No throw comes out before frame 4 (nor on frame 4 when Sentinel's side moves first): the →+HP is Sentinel's s.HP (pl_nml_atck_ck)."
     ],
     "ev": {
@@ -987,7 +984,7 @@
     "short": "thrown",
     "title": "Thrown on frame 4",
     "why": [
-     "Ryu can't be thrown during the get-up nor before nml_catch_ng_timer is 0. It reaches 0 on frame 4 in Ryu's own move, and which side moves first swaps every frame (pl_list_set, game_timer0 & 1): a throw on frame 4 grabs only when Ryu's side moved first, and the setup makes it so (measured).",
+     "Ryu can't be thrown during the get-up or before nml_catch_ng_timer reaches 0, on frame 4 of his own move. Which side moves first swaps every frame (pl_list_set, game_timer0 & 1): a throw on frame 4 grabs only when Ryu's side moves first, and the setup arranges that (measured).",
      "With nothing out Ryu isn't guarding, and can be thrown (catch_ck refuses only N_GUARD)."
     ],
     "ev": {
@@ -1043,7 +1040,7 @@
     "title": "The s.HP's arm misses",
     "why": [
      "The throw input on frame 1 comes out as the s.HP; its arm connects with nothing (measured).",
-     "Model gap: Sentinel's s.HP is the rocket arm (shl34_03.c): a head 88 dots out and 104 up, and parts 32 dots further each. The boxes are as modelled (RAM: the head's box 72 to 104 dots out, 89 to 119 up, over Ryu's head box, 74 to 94), but the head enters the hit check (hit_work_set) only in its init, before it has a box, and the parts only while the head's b is set, on even frames. At the throw spacing only the head overlaps Ryu, so nothing connects; the parts reach the walking-back Magneto. The model doesn't know which pieces are checked."
+     "Model gap: Sentinel's s.HP is the rocket arm (shl34_03.c): a head 88 dots out and 104 up, then parts 32 dots further each. The modelled boxes are right (RAM: the head's box 72 to 104 dots out, 89 to 119 up, over Ryu's head box, 74 to 94). The head enters the hit check (hit_work_set) only in its init, before it has a box; the parts only while the head's b is set, on even frames. At throw spacing only the head overlaps Ryu, so nothing connects; the parts reach the walking-back Magneto. The model doesn't know which pieces are checked."
     ],
     "ev": {
      "k": "none"
@@ -1107,7 +1104,7 @@
     "tr": false,
     "side": "N",
     "short": "block",
-    "title": "Guards standing: blocks the s.LP, Sentinel -4, out of reach",
+    "title": "Guards standing: blocks the s.LP, Sentinel +3",
     "why": [
      "pl_stand_ret checks guard before jump: with an attack out, ↖ is a standing guard.",
      "A mid is blocked standing or crouching."
@@ -1119,10 +1116,9 @@
      "crouch": false,
      "by": "att"
     },
-    "basis": "inferred",
+    "basis": "data",
     "uses": [
-     "Ryu's pre-jump: 4 frames",
-     "a punish reaches Sentinel after the s.LP's pushback (not modelled; measured with Magneto's s.HK: out of reach)"
+     "Ryu's pre-jump: 4 frames"
     ]
    },
    {
@@ -1158,7 +1154,7 @@
     "title": "Jumps clear; the arm misses",
     "why": [
      "Ryu is in the air from 4; the s.HP's arm connects with nothing (measured).",
-     "Model gap: Sentinel's s.HP is the rocket arm (shl34_03.c): a head 88 dots out and 104 up, and parts 32 dots further each. The boxes are as modelled (RAM: the head's box 72 to 104 dots out, 89 to 119 up, over Ryu's head box, 74 to 94), but the head enters the hit check (hit_work_set) only in its init, before it has a box, and the parts only while the head's b is set, on even frames. At the throw spacing only the head overlaps Ryu, so nothing connects; the parts reach the walking-back Magneto. The model doesn't know which pieces are checked."
+     "Model gap: Sentinel's s.HP is the rocket arm (shl34_03.c): a head 88 dots out and 104 up, then parts 32 dots further each. The modelled boxes are right (RAM: the head's box 72 to 104 dots out, 89 to 119 up, over Ryu's head box, 74 to 94). The head enters the hit check (hit_work_set) only in its init, before it has a box; the parts only while the head's b is set, on even frames. At throw spacing only the head overlaps Ryu, so nothing connects; the parts reach the walking-back Magneto. The model doesn't know which pieces are checked."
     ],
     "ev": {
      "k": "esc"
@@ -1199,7 +1195,7 @@
     "why": [
      "Up held as the get-up ends starts the jump on frame 1; its 4 pre-jump frames are on the ground but have the jump's hurt boxes.",
      "By frame 13 the jump has risen 75 dots, clear of the cr.LK's hit box.",
-     "Sentinel has recovered by frame 36 and Ryu only lands on about 51: escaping gains nothing."
+     "Sentinel is free on 36 and Ryu lands only on about 51: escaping gains nothing."
     ],
     "ev": {
      "k": "esc"
@@ -1220,7 +1216,7 @@
     "title": "Jumps clear; the arm misses",
     "why": [
      "Ryu is in the air from 7; the s.HP's arm connects with nothing (measured).",
-     "Model gap: Sentinel's s.HP is the rocket arm (shl34_03.c): a head 88 dots out and 104 up, and parts 32 dots further each. The boxes are as modelled (RAM: the head's box 72 to 104 dots out, 89 to 119 up, over Ryu's head box, 74 to 94), but the head enters the hit check (hit_work_set) only in its init, before it has a box, and the parts only while the head's b is set, on even frames. At the throw spacing only the head overlaps Ryu, so nothing connects; the parts reach the walking-back Magneto. The model doesn't know which pieces are checked."
+     "Model gap: Sentinel's s.HP is the rocket arm (shl34_03.c): a head 88 dots out and 104 up, then parts 32 dots further each. The modelled boxes are right (RAM: the head's box 72 to 104 dots out, 89 to 119 up, over Ryu's head box, 74 to 94). The head enters the hit check (hit_work_set) only in its init, before it has a box; the parts only while the head's b is set, on even frames. At throw spacing only the head overlaps Ryu, so nothing connects; the parts reach the walking-back Magneto. The model doesn't know which pieces are checked."
     ],
     "ev": {
      "k": "esc"
@@ -1334,7 +1330,7 @@
     "title": "Jumps clear; the arm misses",
     "why": [
      "Ryu is in the air from 4; the s.HP's arm connects with nothing (measured).",
-     "Model gap: Sentinel's s.HP is the rocket arm (shl34_03.c): a head 88 dots out and 104 up, and parts 32 dots further each. The boxes are as modelled (RAM: the head's box 72 to 104 dots out, 89 to 119 up, over Ryu's head box, 74 to 94), but the head enters the hit check (hit_work_set) only in its init, before it has a box, and the parts only while the head's b is set, on even frames. At the throw spacing only the head overlaps Ryu, so nothing connects; the parts reach the walking-back Magneto. The model doesn't know which pieces are checked."
+     "Model gap: Sentinel's s.HP is the rocket arm (shl34_03.c): a head 88 dots out and 104 up, then parts 32 dots further each. The modelled boxes are right (RAM: the head's box 72 to 104 dots out, 89 to 119 up, over Ryu's head box, 74 to 94). The head enters the hit check (hit_work_set) only in its init, before it has a box; the parts only while the head's b is set, on even frames. At throw spacing only the head overlaps Ryu, so nothing connects; the parts reach the walking-back Magneto. The model doesn't know which pieces are checked."
     ],
     "ev": {
      "k": "esc"
@@ -1375,7 +1371,7 @@
     "why": [
      "Up held as the get-up ends starts the jump on frame 1; its 4 pre-jump frames are on the ground but have the jump's hurt boxes.",
      "By frame 13 the jump has risen 70 dots, clear of the cr.LK's hit box.",
-     "Sentinel has recovered by frame 36 and Ryu only lands on about 51: escaping gains nothing."
+     "Sentinel is free on 36 and Ryu lands only on about 51: escaping gains nothing."
     ],
     "ev": {
      "k": "esc"
@@ -1396,7 +1392,7 @@
     "title": "Jumps clear; the arm misses",
     "why": [
      "Ryu is in the air from 4; the s.HP's arm connects with nothing (measured).",
-     "Model gap: Sentinel's s.HP is the rocket arm (shl34_03.c): a head 88 dots out and 104 up, and parts 32 dots further each. The boxes are as modelled (RAM: the head's box 72 to 104 dots out, 89 to 119 up, over Ryu's head box, 74 to 94), but the head enters the hit check (hit_work_set) only in its init, before it has a box, and the parts only while the head's b is set, on even frames. At the throw spacing only the head overlaps Ryu, so nothing connects; the parts reach the walking-back Magneto. The model doesn't know which pieces are checked."
+     "Model gap: Sentinel's s.HP is the rocket arm (shl34_03.c): a head 88 dots out and 104 up, then parts 32 dots further each. The modelled boxes are right (RAM: the head's box 72 to 104 dots out, 89 to 119 up, over Ryu's head box, 74 to 94). The head enters the hit check (hit_work_set) only in its init, before it has a box; the parts only while the head's b is set, on even frames. At throw spacing only the head overlaps Ryu, so nothing connects; the parts reach the walking-back Magneto. The model doesn't know which pieces are checked."
     ],
     "ev": {
      "k": "esc"
@@ -1508,7 +1504,7 @@
     "short": "escapes",
     "title": "Jumps clear of the throw and the s.HP",
     "why": [
-     "Ryu can't be thrown during the get-up nor before nml_catch_ng_timer is 0. It reaches 0 on frame 4 in Ryu's own move, and which side moves first swaps every frame (pl_list_set, game_timer0 & 1): a throw on frame 4 grabs only when Ryu's side moved first, and the setup makes it so (measured).",
+     "Ryu can't be thrown during the get-up or before nml_catch_ng_timer reaches 0, on frame 4 of his own move. Which side moves first swaps every frame (pl_list_set, game_timer0 & 1): a throw on frame 4 grabs only when Ryu's side moves first, and the setup arranges that (measured).",
      "Ryu leaves the ground on frame 5: a ground throw can't take an airborne fighter (catch_stance_ck), so →+HP comes out as Sentinel's s.HP (pl_nml_atck_ck)."
     ],
     "ev": {
@@ -1550,7 +1546,7 @@
     "why": [
      "Up held as the get-up ends starts the jump on frame 1; its 4 pre-jump frames are on the ground but have the jump's hurt boxes.",
      "By frame 13 the jump has risen 71 dots, clear of the cr.LK's hit box.",
-     "Sentinel has recovered by frame 36 and Ryu only lands on about 51: escaping gains nothing."
+     "Sentinel is free on 36 and Ryu lands only on about 51: escaping gains nothing."
     ],
     "ev": {
      "k": "esc"
@@ -1668,7 +1664,7 @@
     "short": "tech",
     "title": "Throw broken: both knocked apart",
     "why": [
-     "Ryu can't be thrown during the get-up nor before nml_catch_ng_timer is 0. It reaches 0 on frame 4 in Ryu's own move, and which side moves first swaps every frame (pl_list_set, game_timer0 & 1): a throw on frame 4 grabs only when Ryu's side moved first, and the setup makes it so (measured).",
+     "Ryu can't be thrown during the get-up or before nml_catch_ng_timer reaches 0, on frame 4 of his own move. Which side moves first swaps every frame (pl_list_set, game_timer0 & 1): a throw on frame 4 grabs only when Ryu's side moves first, and the setup arranges that (measured).",
      "After the 10-frame freeze, ← or → with HP or HK breaks the throw for 4 frames (pl_catch_escape).",
      "Grabbed on frame 4, knocked apart on 27 (measured with Ryu)."
     ],
@@ -1686,10 +1682,10 @@
     "tr": false,
     "side": "R",
     "short": "throws",
-    "title": "Ryu's throw grabs the baiting Sentinel",
+    "title": "Ryu's throw grabs the shimmying Sentinel",
     "why": [
      "Sentinel is still in Ryu's throw reach as he walks back: thrown on 5 (measured).",
-     "Model gap: The bait's distance comes from an even walk; Sentinel's walk creeps in steps with still frames, so he is still in Ryu's throw reach on 5."
+     "Model gap: The bait's distance assumes an even walk; Sentinel's walks in steps with still frames, so he is still in Ryu's throw reach on 5."
     ],
     "ev": {
      "k": "thrM",
@@ -1697,7 +1693,7 @@
     },
     "basis": "measured",
     "uses": [
-     "Ryu's throw reaches 82 dots; the baiting Sentinel is about 86.5 dots away on frame 5 (walk_spd_tbl, from the Magneto vs Ryu measurement)",
+     "Ryu's throw reaches 82 dots; the shimmying Sentinel is about 86.5 dots away on frame 5 (walk_spd_tbl, from the Magneto vs Ryu measurement)",
      "→+s.HP on block: -13",
      "Sentinel's cr.LP reaches 181 dots into Ryu's stepping punch recovery; about 153 apart once both are free",
      "the two blocks push Sentinel about as far as Magneto from Ryu",
@@ -1849,8 +1845,8 @@
     "short": "tech",
     "title": "Thrown, but the mash breaks it",
     "why": [
-     "Nothing was blocked, so LP+HP isn't a push block: in a crouch the game checks normals before the dash (act_crouching), so it is Ryu's cr.HP, pressed on frame 3 (frame 1's press is lost in the get-up; measured with Ryu) and active on 12.",
-     "Ryu can't be thrown during the get-up nor before nml_catch_ng_timer is 0. It reaches 0 on frame 4 in Ryu's own move, and which side moves first swaps every frame (pl_list_set, game_timer0 & 1): a throw on frame 4 grabs only when Ryu's side moved first, and the setup makes it so (measured).",
+     "Nothing was blocked, so LP+HP isn't a push block: in a crouch normals are checked before the dash (act_crouching), so it is Ryu's cr.HP, pressed on frame 3 (frame 1's press is lost in the get-up; measured with Ryu) and active on 12.",
+     "Ryu can't be thrown during the get-up or before nml_catch_ng_timer reaches 0, on frame 4 of his own move. Which side moves first swaps every frame (pl_list_set, game_timer0 & 1): a throw on frame 4 grabs only when Ryu's side moves first, and the setup arranges that (measured).",
      "A fighter starting an attack can be thrown, but ↙ holds back, so an HP pressed in the 4 frames after the throw's freeze breaks it (pl_catch_escape: ← or → with HP or HK). Grabbed on 4, apart on 27 (measured with Ryu)."
     ],
     "ev": {
@@ -1872,8 +1868,8 @@
     "short": "block",
     "title": "Sentinel blocks the cr.HP, pushed out of reach",
     "why": [
-     "Nothing was blocked, so LP+HP isn't a push block: in a crouch the game checks normals before the dash (act_crouching), so it is Ryu's cr.HP, pressed on frame 3 (frame 1's press is lost in the get-up; measured with Ryu) and active on 12.",
-     "Blocked it leaves Ryu -7, but the block pushes Sentinel away and nothing of his reaches before Ryu recovers."
+     "Nothing was blocked, so LP+HP isn't a push block: in a crouch normals are checked before the dash (act_crouching), so it is Ryu's cr.HP, pressed on frame 3 (frame 1's press is lost in the get-up; measured with Ryu) and active on 12.",
+     "Blocked, it leaves Ryu -7, but the block pushes Sentinel away: nothing of his reaches before Ryu recovers."
     ],
     "ev": {
      "k": "none",
@@ -1893,7 +1889,7 @@
     "short": "trade",
     "title": "Armour takes the cr.HP; the cr.LK lands on 29",
     "why": [
-     "Nothing was blocked, so LP+HP isn't a push block: in a crouch the game checks normals before the dash (act_crouching), so it is Ryu's cr.HP, pressed on frame 3 (frame 1's press is lost in the get-up; measured with Ryu) and active on 12.",
+     "Nothing was blocked, so LP+HP isn't a push block: in a crouch normals are checked before the dash (act_crouching), so it is Ryu's cr.HP, pressed on frame 3 (frame 1's press is lost in the get-up; measured with Ryu) and active on 12.",
      "Sentinel has armour all the time: the cr.HP does its damage with no flinch, and his cr.LK goes on, frozen for the hit stop and 6 more frames (armor_hit_wait), then hits Ryu."
     ],
     "ev": {
@@ -1918,7 +1914,7 @@
     "short": "cr.HP",
     "title": "The s.HP passes over; the cr.HP hits",
     "why": [
-     "Nothing was blocked, so LP+HP isn't a push block: in a crouch the game checks normals before the dash (act_crouching), so it is Ryu's cr.HP, pressed on frame 3 (frame 1's press is lost in the get-up; measured with Ryu) and active on 12."
+     "Nothing was blocked, so LP+HP isn't a push block: in a crouch normals are checked before the dash (act_crouching), so it is Ryu's cr.HP, pressed on frame 3 (frame 1's press is lost in the get-up; measured with Ryu) and active on 12."
     ],
     "ev": {
      "k": "hitM",
@@ -2027,7 +2023,7 @@
     "title": "No reversal: thrown on frame 4",
     "why": [
      "In the original game a special pressed during the get-up is refused (sp_ok_ck, N_GET_UP) and the earliest one starts on frame 2: Ryu stands up holding the motion's last direction, not guarding.",
-     "Ryu can't be thrown during the get-up nor before nml_catch_ng_timer is 0. It reaches 0 on frame 4 in Ryu's own move, and which side moves first swaps every frame (pl_list_set, game_timer0 & 1): a throw on frame 4 grabs only when Ryu's side moved first, and the setup makes it so (measured)."
+     "Ryu can't be thrown during the get-up or before nml_catch_ng_timer reaches 0, on frame 4 of his own move. Which side moves first swaps every frame (pl_list_set, game_timer0 & 1): a throw on frame 4 grabs only when Ryu's side moves first, and the setup arranges that (measured)."
     ],
     "ev": {
      "k": "thrR",
@@ -2101,7 +2097,7 @@
     "short": "hit",
     "title": "The attack is active first",
     "why": [
-     "Normals are not held over from the get-up, so the jab has to be pressed on frame 1 itself; a mash does that.",
+     "Normals aren't held over from the get-up: the jab must be pressed on frame 1 itself, as a mash does.",
      "It is active on frame 5."
     ],
     "ev": {
@@ -2124,7 +2120,7 @@
     "short": "hit",
     "title": "The attack is active first",
     "why": [
-     "Normals are not held over from the get-up, so the jab has to be pressed on frame 1 itself; a mash does that.",
+     "Normals aren't held over from the get-up: the jab must be pressed on frame 1 itself, as a mash does.",
      "It is active on frame 5."
     ],
     "ev": {
@@ -2147,7 +2143,7 @@
     "short": "hit",
     "title": "The attack is active first",
     "why": [
-     "Normals are not held over from the get-up, so the jab has to be pressed on frame 1 itself; a mash does that.",
+     "Normals aren't held over from the get-up: the jab must be pressed on frame 1 itself, as a mash does.",
      "It is active on frame 5."
     ],
     "ev": {
@@ -2192,7 +2188,7 @@
     "short": "thrown",
     "title": "Thrown as the jab comes out",
     "why": [
-     "Ryu can't be thrown during the get-up nor before nml_catch_ng_timer is 0. It reaches 0 on frame 4 in Ryu's own move, and which side moves first swaps every frame (pl_list_set, game_timer0 & 1): a throw on frame 4 grabs only when Ryu's side moved first, and the setup makes it so (measured).",
+     "Ryu can't be thrown during the get-up or before nml_catch_ng_timer reaches 0, on frame 4 of his own move. Which side moves first swaps every frame (pl_list_set, game_timer0 & 1): a throw on frame 4 grabs only when Ryu's side moves first, and the setup arranges that (measured).",
      "Throws are settled before the frame's hit check (play_move), so a throw beats an attack that becomes active that frame."
     ],
     "ev": {
@@ -2212,7 +2208,7 @@
     "short": "punished",
     "title": "The jabs are blocked; Sentinel punishes the crouching jabber",
     "why": [
-     "Sentinel blocks the jab and is free before Ryu stops jabbing. Ryu crouches as he jabs, so the follow-up is the quickest normal that reaches a crouch (Magneto against Ryu: free on 26, his cr.LP reaches the crouching Ryu from 222 units and hits on 30 with no dash; the s.LP blast passes over a crouch; measured by the runner's s.punish)."
+     "Sentinel blocks the jab and is free before Ryu stops jabbing. Ryu crouches as he jabs, so the follow-up is the quickest normal that reaches a crouch (measured with Magneto against Ryu: free on 26, his cr.LP reaches the crouching Ryu from 222 units and hits on 30 with no dash; the s.LP blast passes over a crouch)."
     ],
     "ev": {
      "k": "punish",
@@ -2222,7 +2218,7 @@
     "basis": "inferred",
     "uses": [
      "cr.LP pressed on frame 2 (the mash presses on even frames), active on 5",
-     "cr.LP reaches the baiting Sentinel (about 86.5 dots away on frame 5): true",
+     "cr.LP reaches the shimmying Sentinel (about 86.5 dots away on frame 5): true",
      "Sentinel is free while Ryu still jabs, and something of his reaches the crouching jabber (measured with Magneto against Ryu)"
     ]
    },
@@ -2278,15 +2274,15 @@
     "short": "n/a",
     "title": "After a sweep he rolls as he lands: no setup is ready",
     "why": [
-     "Ryu can roll after a sweep: ← ↙ ↓ + a button during the knockdown, and he rolls forward (42 frames) as he lands, with no lying state (the sweep's reaction sets ukemi_flag, as a throw does; measured after Ken's and Magneto's sweeps on Ryu). The attacker is still recovering from his sweep then, so no setup here can be ready for it.",
-     "These cells assume the all-pairs knockdown, the attacker's sweep (the launcher, held down, for Hulk, Spiral and Blackheart). The explorer's Magneto vs Ryu knocks down with the air-combo slam instead, which gives no roll."
+     "Ryu can roll after a sweep: ← ↙ ↓ + a button during the knockdown rolls him forward (42 frames) as he lands, with no lying state (the sweep's reaction sets ukemi_flag, as a throw does; measured after Ken's and Magneto's sweeps on Ryu). The attacker is still recovering from his sweep, so no setup is ready for it.",
+     "These cells follow the all-pairs knockdown: the attacker's sweep (for Hulk, Spiral and Blackheart, the launcher, held down). The explorer's Magneto vs Ryu knocks down with the air-combo slam, which gives no roll."
     ],
     "ev": {
      "k": "none"
     },
     "basis": "data",
     "uses": [
-     "he rolls as he lands from the sweep, before the attacker has recovered from it"
+     "he rolls as he lands from the sweep, before the attacker recovers"
     ]
    },
    {
@@ -2297,15 +2293,15 @@
     "short": "n/a",
     "title": "After a sweep he rolls as he lands: no setup is ready",
     "why": [
-     "Ryu can roll after a sweep: ← ↙ ↓ + a button during the knockdown, and he rolls forward (42 frames) as he lands, with no lying state (the sweep's reaction sets ukemi_flag, as a throw does; measured after Ken's and Magneto's sweeps on Ryu). The attacker is still recovering from his sweep then, so no setup here can be ready for it.",
-     "These cells assume the all-pairs knockdown, the attacker's sweep (the launcher, held down, for Hulk, Spiral and Blackheart). The explorer's Magneto vs Ryu knocks down with the air-combo slam instead, which gives no roll."
+     "Ryu can roll after a sweep: ← ↙ ↓ + a button during the knockdown rolls him forward (42 frames) as he lands, with no lying state (the sweep's reaction sets ukemi_flag, as a throw does; measured after Ken's and Magneto's sweeps on Ryu). The attacker is still recovering from his sweep, so no setup is ready for it.",
+     "These cells follow the all-pairs knockdown: the attacker's sweep (for Hulk, Spiral and Blackheart, the launcher, held down). The explorer's Magneto vs Ryu knocks down with the air-combo slam, which gives no roll."
     ],
     "ev": {
      "k": "none"
     },
     "basis": "data",
     "uses": [
-     "he rolls as he lands from the sweep, before the attacker has recovered from it"
+     "he rolls as he lands from the sweep, before the attacker recovers"
     ]
    },
    {
@@ -2316,15 +2312,15 @@
     "short": "n/a",
     "title": "After a sweep he rolls as he lands: no setup is ready",
     "why": [
-     "Ryu can roll after a sweep: ← ↙ ↓ + a button during the knockdown, and he rolls forward (42 frames) as he lands, with no lying state (the sweep's reaction sets ukemi_flag, as a throw does; measured after Ken's and Magneto's sweeps on Ryu). The attacker is still recovering from his sweep then, so no setup here can be ready for it.",
-     "These cells assume the all-pairs knockdown, the attacker's sweep (the launcher, held down, for Hulk, Spiral and Blackheart). The explorer's Magneto vs Ryu knocks down with the air-combo slam instead, which gives no roll."
+     "Ryu can roll after a sweep: ← ↙ ↓ + a button during the knockdown rolls him forward (42 frames) as he lands, with no lying state (the sweep's reaction sets ukemi_flag, as a throw does; measured after Ken's and Magneto's sweeps on Ryu). The attacker is still recovering from his sweep, so no setup is ready for it.",
+     "These cells follow the all-pairs knockdown: the attacker's sweep (for Hulk, Spiral and Blackheart, the launcher, held down). The explorer's Magneto vs Ryu knocks down with the air-combo slam, which gives no roll."
     ],
     "ev": {
      "k": "none"
     },
     "basis": "data",
     "uses": [
-     "he rolls as he lands from the sweep, before the attacker has recovered from it"
+     "he rolls as he lands from the sweep, before the attacker recovers"
     ]
    },
    {
@@ -2335,8 +2331,8 @@
     "short": "n/a",
     "title": "After a sweep he rolls as he lands: no setup is ready",
     "why": [
-     "Ryu can roll after a sweep: ← ↙ ↓ + a button during the knockdown, and he rolls forward (42 frames) as he lands, with no lying state (the sweep's reaction sets ukemi_flag, as a throw does; measured after Ken's and Magneto's sweeps on Ryu). The attacker is still recovering from his sweep then, so no setup here can be ready for it.",
-     "These cells assume the all-pairs knockdown, the attacker's sweep (the launcher, held down, for Hulk, Spiral and Blackheart). The explorer's Magneto vs Ryu knocks down with the air-combo slam instead, which gives no roll."
+     "Ryu can roll after a sweep: ← ↙ ↓ + a button during the knockdown rolls him forward (42 frames) as he lands, with no lying state (the sweep's reaction sets ukemi_flag, as a throw does; measured after Ken's and Magneto's sweeps on Ryu). The attacker is still recovering from his sweep, so no setup is ready for it.",
+     "These cells follow the all-pairs knockdown: the attacker's sweep (for Hulk, Spiral and Blackheart, the launcher, held down). The explorer's Magneto vs Ryu knocks down with the air-combo slam, which gives no roll."
     ],
     "ev": {
      "k": "none"
@@ -2344,7 +2340,7 @@
     "basis": "inferred",
     "uses": [
      "the instant overhead is judged as a jump-in active on frame 1, though the attacker is rising, not falling",
-     "he rolls as he lands from the sweep, before the attacker has recovered from it"
+     "he rolls as he lands from the sweep, before the attacker recovers"
     ]
    },
    {
@@ -2355,15 +2351,15 @@
     "short": "n/a",
     "title": "After a sweep he rolls as he lands: no setup is ready",
     "why": [
-     "Ryu can roll after a sweep: ← ↙ ↓ + a button during the knockdown, and he rolls forward (42 frames) as he lands, with no lying state (the sweep's reaction sets ukemi_flag, as a throw does; measured after Ken's and Magneto's sweeps on Ryu). The attacker is still recovering from his sweep then, so no setup here can be ready for it.",
-     "These cells assume the all-pairs knockdown, the attacker's sweep (the launcher, held down, for Hulk, Spiral and Blackheart). The explorer's Magneto vs Ryu knocks down with the air-combo slam instead, which gives no roll."
+     "Ryu can roll after a sweep: ← ↙ ↓ + a button during the knockdown rolls him forward (42 frames) as he lands, with no lying state (the sweep's reaction sets ukemi_flag, as a throw does; measured after Ken's and Magneto's sweeps on Ryu). The attacker is still recovering from his sweep, so no setup is ready for it.",
+     "These cells follow the all-pairs knockdown: the attacker's sweep (for Hulk, Spiral and Blackheart, the launcher, held down). The explorer's Magneto vs Ryu knocks down with the air-combo slam, which gives no roll."
     ],
     "ev": {
      "k": "none"
     },
     "basis": "data",
     "uses": [
-     "he rolls as he lands from the sweep, before the attacker has recovered from it"
+     "he rolls as he lands from the sweep, before the attacker recovers"
     ]
    },
    {
@@ -2374,15 +2370,15 @@
     "short": "n/a",
     "title": "After a sweep he rolls as he lands: no setup is ready",
     "why": [
-     "Ryu can roll after a sweep: ← ↙ ↓ + a button during the knockdown, and he rolls forward (42 frames) as he lands, with no lying state (the sweep's reaction sets ukemi_flag, as a throw does; measured after Ken's and Magneto's sweeps on Ryu). The attacker is still recovering from his sweep then, so no setup here can be ready for it.",
-     "These cells assume the all-pairs knockdown, the attacker's sweep (the launcher, held down, for Hulk, Spiral and Blackheart). The explorer's Magneto vs Ryu knocks down with the air-combo slam instead, which gives no roll."
+     "Ryu can roll after a sweep: ← ↙ ↓ + a button during the knockdown rolls him forward (42 frames) as he lands, with no lying state (the sweep's reaction sets ukemi_flag, as a throw does; measured after Ken's and Magneto's sweeps on Ryu). The attacker is still recovering from his sweep, so no setup is ready for it.",
+     "These cells follow the all-pairs knockdown: the attacker's sweep (for Hulk, Spiral and Blackheart, the launcher, held down). The explorer's Magneto vs Ryu knocks down with the air-combo slam, which gives no roll."
     ],
     "ev": {
      "k": "none"
     },
     "basis": "data",
     "uses": [
-     "he rolls as he lands from the sweep, before the attacker has recovered from it"
+     "he rolls as he lands from the sweep, before the attacker recovers"
     ]
    },
    {
@@ -2393,15 +2389,15 @@
     "short": "n/a",
     "title": "After a sweep he rolls as he lands: no setup is ready",
     "why": [
-     "Ryu can roll after a sweep: ← ↙ ↓ + a button during the knockdown, and he rolls forward (42 frames) as he lands, with no lying state (the sweep's reaction sets ukemi_flag, as a throw does; measured after Ken's and Magneto's sweeps on Ryu). The attacker is still recovering from his sweep then, so no setup here can be ready for it.",
-     "These cells assume the all-pairs knockdown, the attacker's sweep (the launcher, held down, for Hulk, Spiral and Blackheart). The explorer's Magneto vs Ryu knocks down with the air-combo slam instead, which gives no roll."
+     "Ryu can roll after a sweep: ← ↙ ↓ + a button during the knockdown rolls him forward (42 frames) as he lands, with no lying state (the sweep's reaction sets ukemi_flag, as a throw does; measured after Ken's and Magneto's sweeps on Ryu). The attacker is still recovering from his sweep, so no setup is ready for it.",
+     "These cells follow the all-pairs knockdown: the attacker's sweep (for Hulk, Spiral and Blackheart, the launcher, held down). The explorer's Magneto vs Ryu knocks down with the air-combo slam, which gives no roll."
     ],
     "ev": {
      "k": "none"
     },
     "basis": "data",
     "uses": [
-     "he rolls as he lands from the sweep, before the attacker has recovered from it"
+     "he rolls as he lands from the sweep, before the attacker recovers"
     ]
    },
    {
@@ -2412,15 +2408,15 @@
     "short": "n/a",
     "title": "After a sweep he rolls as he lands: no setup is ready",
     "why": [
-     "Ryu can roll after a sweep: ← ↙ ↓ + a button during the knockdown, and he rolls forward (42 frames) as he lands, with no lying state (the sweep's reaction sets ukemi_flag, as a throw does; measured after Ken's and Magneto's sweeps on Ryu). The attacker is still recovering from his sweep then, so no setup here can be ready for it.",
-     "These cells assume the all-pairs knockdown, the attacker's sweep (the launcher, held down, for Hulk, Spiral and Blackheart). The explorer's Magneto vs Ryu knocks down with the air-combo slam instead, which gives no roll."
+     "Ryu can roll after a sweep: ← ↙ ↓ + a button during the knockdown rolls him forward (42 frames) as he lands, with no lying state (the sweep's reaction sets ukemi_flag, as a throw does; measured after Ken's and Magneto's sweeps on Ryu). The attacker is still recovering from his sweep, so no setup is ready for it.",
+     "These cells follow the all-pairs knockdown: the attacker's sweep (for Hulk, Spiral and Blackheart, the launcher, held down). The explorer's Magneto vs Ryu knocks down with the air-combo slam, which gives no roll."
     ],
     "ev": {
      "k": "none"
     },
     "basis": "data",
     "uses": [
-     "he rolls as he lands from the sweep, before the attacker has recovered from it"
+     "he rolls as he lands from the sweep, before the attacker recovers"
     ]
    },
    {
@@ -2526,7 +2522,7 @@
     "title": "Shoryuken (L) can't be thrown",
     "why": [
      "True Reversals keeps the press from the get-up's last 10 frames and starts the special on frame 1.",
-     "Ryu can't be thrown during the get-up nor before nml_catch_ng_timer is 0. It reaches 0 on frame 4 in Ryu's own move, and which side moves first swaps every frame (pl_list_set, game_timer0 & 1): a throw on frame 4 grabs only when Ryu's side moved first, and the setup makes it so (measured)."
+     "Ryu can't be thrown during the get-up or before nml_catch_ng_timer reaches 0, on frame 4 of his own move. Which side moves first swaps every frame (pl_list_set, game_timer0 & 1): a throw on frame 4 grabs only when Ryu's side moves first, and the setup arranges that (measured)."
     ],
     "ev": {
      "k": "hitM",
@@ -2558,8 +2554,8 @@
     "basis": "inferred",
     "uses": [
      "Shoryuken (L): starts on frame 1, active on 4, no hurt or throw box on 1–13, 40 frames",
-     "Shoryuken (L) reaches 118 dots; the baiting Sentinel is about 87 dots away on frame 4",
-     "Shoryuken (L) blocked: -18 (18 frames of guard stun assumed)",
+     "Shoryuken (L) reaches 118 dots; the shimmying Sentinel is about 87 dots away on frame 4",
+     "Shoryuken (L) blocked: -18 (18 frames of guard stun, its record's)",
      "Sentinel's fastest normal: cr.LP, 8 frames, against a lead of 18",
      "the cr.LP reaches Ryu after the pushback"
     ]
@@ -2612,8 +2608,8 @@
    }
   ],
   "basis": {
-   "data": 55,
-   "inferred": 24,
+   "data": 57,
+   "inferred": 22,
    "rule": 10,
    "measured": 7
   }
@@ -2712,8 +2708,8 @@
    },
    {
     "id": "bait",
-    "name": "Wait and block",
-    "short": "Bait"
+    "name": "Shimmy (back off and block)",
+    "short": "Shimmy"
    },
    {
     "id": "late",
@@ -2737,22 +2733,17 @@
    {
     "id": "tjx",
     "name": "Tri-jump j.HK, cross-up",
-    "why": "n/a after a sweep: Magneto is free on frame -21 after his cr.HK against Sentinel (measured), and this setup's first input is on frame -24; the air-combo slam (test_wakeup.py's knockdown) doesn't knock Sentinel down (measured: the combo drops)"
-   },
-   {
-    "id": "psy",
-    "name": "Psylocke α assist alone",
-    "why": "n/a after a sweep: Magneto is free on frame -21 after his cr.HK against Sentinel (measured), and this setup's first input is on frame -26; the air-combo slam (test_wakeup.py's knockdown) doesn't knock Sentinel down (measured: the combo drops)"
+    "why": "n/a after a sweep: Magneto is free on frame -21 after his cr.HK against Sentinel (measured); this setup starts on frame -24; the air-combo slam (test_wakeup.py's knockdown) doesn't knock Sentinel down (measured: the combo drops)"
    },
    {
     "id": "dashpsy",
     "name": "Dash, assist, jump over",
-    "why": "n/a after a sweep: Magneto is free on frame -21 after his cr.HK against Sentinel (measured), and this setup's first input is on frame -26; the air-combo slam (test_wakeup.py's knockdown) doesn't knock Sentinel down (measured: the combo drops)"
+    "why": "n/a after a sweep: Magneto is free on frame -21 after his cr.HK against Sentinel (measured); this setup starts on frame -26; the air-combo slam (test_wakeup.py's knockdown) doesn't knock Sentinel down (measured: the combo drops)"
    },
    {
     "id": "tje",
     "name": "Empty tri-jump, cr.LK on landing",
-    "why": "Magneto's air dash comes out 10 frames into the super jump at the earliest and lasts 23 frames, skimming 16 dots up, then he falls for 10 more: the earliest empty tri-jump after a knockdown lands on frame 19 (measured)"
+    "why": "Magneto's air dash comes out 10 frames into the super jump at the earliest and lasts 23 frames, 16 dots up; he falls for 10 more: the earliest empty tri-jump after a knockdown lands on frame 19 (measured)"
    }
   ],
   "defences": [
@@ -2788,8 +2779,8 @@
    },
    {
     "id": "tech",
-    "name": "Hold →, mash HP (tech; else s.HP)",
-    "short": "→+HP"
+    "name": "Throw attempt (→+HP mashed; out of reach, s.HP)",
+    "short": "Throw"
    },
    {
     "id": "pb",
@@ -2947,7 +2938,7 @@
     "short": "thrown",
     "title": "Thrown on frame 4",
     "why": [
-     "Sentinel can't be thrown during the get-up nor before nml_catch_ng_timer is 0. It reaches 0 on frame 4 in Sentinel's own move, and which side moves first swaps every frame (pl_list_set, game_timer0 & 1): a throw on frame 4 grabs only when Sentinel's side moved first, and the setup makes it so (measured).",
+     "Sentinel can't be thrown during the get-up or before nml_catch_ng_timer reaches 0, on frame 4 of his own move. Which side moves first swaps every frame (pl_list_set, game_timer0 & 1): a throw on frame 4 grabs only when Sentinel's side moves first, and the setup arranges that (measured).",
      "With nothing out Sentinel isn't guarding, and can be thrown (catch_ck refuses only N_GUARD)."
     ],
     "ev": {
@@ -3004,7 +2995,7 @@
     "short": "block",
     "title": "No throw yet: s.HP is blocked",
     "why": [
-     "Sentinel can't be thrown during the get-up nor before nml_catch_ng_timer is 0. It reaches 0 on frame 4 in Sentinel's own move, and which side moves first swaps every frame (pl_list_set, game_timer0 & 1): a throw on frame 4 grabs only when Sentinel's side moved first, and the setup makes it so (measured).",
+     "Sentinel can't be thrown during the get-up or before nml_catch_ng_timer reaches 0, on frame 4 of his own move. Which side moves first swaps every frame (pl_list_set, game_timer0 & 1): a throw on frame 4 grabs only when Sentinel's side moves first, and the setup arranges that (measured).",
      "No throw comes out before frame 4 (nor on frame 4 when Magneto's side moves first): the →+HP is Magneto's s.HP (pl_nml_atck_ck)."
     ],
     "ev": {
@@ -3148,7 +3139,7 @@
     "short": "thrown",
     "title": "Thrown on frame 4",
     "why": [
-     "Sentinel can't be thrown during the get-up nor before nml_catch_ng_timer is 0. It reaches 0 on frame 4 in Sentinel's own move, and which side moves first swaps every frame (pl_list_set, game_timer0 & 1): a throw on frame 4 grabs only when Sentinel's side moved first, and the setup makes it so (measured).",
+     "Sentinel can't be thrown during the get-up or before nml_catch_ng_timer reaches 0, on frame 4 of his own move. Which side moves first swaps every frame (pl_list_set, game_timer0 & 1): a throw on frame 4 grabs only when Sentinel's side moves first, and the setup arranges that (measured).",
      "With nothing out Sentinel isn't guarding, and can be thrown (catch_ck refuses only N_GUARD)."
     ],
     "ev": {
@@ -3207,7 +3198,7 @@
     "short": "block",
     "title": "No throw yet: s.HP is blocked",
     "why": [
-     "Sentinel can't be thrown during the get-up nor before nml_catch_ng_timer is 0. It reaches 0 on frame 4 in Sentinel's own move, and which side moves first swaps every frame (pl_list_set, game_timer0 & 1): a throw on frame 4 grabs only when Sentinel's side moved first, and the setup makes it so (measured).",
+     "Sentinel can't be thrown during the get-up or before nml_catch_ng_timer reaches 0, on frame 4 of his own move. Which side moves first swaps every frame (pl_list_set, game_timer0 & 1): a throw on frame 4 grabs only when Sentinel's side moves first, and the setup arranges that (measured).",
      "No throw comes out before frame 4 (nor on frame 4 when Magneto's side moves first): the →+HP is Magneto's s.HP (pl_nml_atck_ck)."
     ],
     "ev": {
@@ -3351,7 +3342,7 @@
     "short": "thrown",
     "title": "Thrown on frame 4",
     "why": [
-     "Sentinel can't be thrown during the get-up nor before nml_catch_ng_timer is 0. It reaches 0 on frame 4 in Sentinel's own move, and which side moves first swaps every frame (pl_list_set, game_timer0 & 1): a throw on frame 4 grabs only when Sentinel's side moved first, and the setup makes it so (measured).",
+     "Sentinel can't be thrown during the get-up or before nml_catch_ng_timer reaches 0, on frame 4 of his own move. Which side moves first swaps every frame (pl_list_set, game_timer0 & 1): a throw on frame 4 grabs only when Sentinel's side moves first, and the setup arranges that (measured).",
      "With nothing out Sentinel isn't guarding, and can be thrown (catch_ck refuses only N_GUARD)."
     ],
     "ev": {
@@ -3559,7 +3550,7 @@
     "short": "block",
     "title": "Jumps clear of the throw; air-guards the normal",
     "why": [
-     "Sentinel can't be thrown during the get-up nor before nml_catch_ng_timer is 0. It reaches 0 on frame 4 in Sentinel's own move, and which side moves first swaps every frame (pl_list_set, game_timer0 & 1): a throw on frame 4 grabs only when Sentinel's side moved first, and the setup makes it so (measured).",
+     "Sentinel can't be thrown during the get-up or before nml_catch_ng_timer reaches 0, on frame 4 of his own move. Which side moves first swaps every frame (pl_list_set, game_timer0 & 1): a throw on frame 4 grabs only when Sentinel's side moves first, and the setup arranges that (measured).",
      "Sentinel leaves the ground on frame 5: a ground throw can't take an airborne fighter (catch_stance_ck), so →+HP comes out as Magneto's s.HP (pl_nml_atck_ck).",
      "Holding up-back, Sentinel guards it in the air (measured with Ryu)."
     ],
@@ -3606,7 +3597,7 @@
     "why": [
      "Up held as the get-up ends starts the jump on frame 1; its 4 pre-jump frames are on the ground but have the jump's hurt boxes.",
      "By frame 6 the jump has risen 12 dots, clear of the cr.LK's hit box.",
-     "Magneto has recovered by frame 19 and Sentinel only lands on about 60: escaping gains nothing."
+     "Magneto is free on 19 and Sentinel lands only on about 60: escaping gains nothing."
     ],
     "ev": {
      "k": "esc"
@@ -3654,7 +3645,7 @@
     "why": [
      "Up held as the get-up ends starts the jump on frame 1; its 4 pre-jump frames are on the ground but have the jump's hurt boxes.",
      "The jump's hurt box doesn't come down to the cr.LK's hit box.",
-     "Magneto has recovered by frame 14 and Sentinel only lands on about 60: escaping gains nothing."
+     "Magneto is free on 14 and Sentinel lands only on about 60: escaping gains nothing."
     ],
     "ev": {
      "k": "esc"
@@ -3778,7 +3769,7 @@
     "short": "hit",
     "title": "Jumps clear of the throw; the s.HP catches the jump",
     "why": [
-     "Sentinel can't be thrown during the get-up nor before nml_catch_ng_timer is 0. It reaches 0 on frame 4 in Sentinel's own move, and which side moves first swaps every frame (pl_list_set, game_timer0 & 1): a throw on frame 4 grabs only when Sentinel's side moved first, and the setup makes it so (measured).",
+     "Sentinel can't be thrown during the get-up or before nml_catch_ng_timer reaches 0, on frame 4 of his own move. Which side moves first swaps every frame (pl_list_set, game_timer0 & 1): a throw on frame 4 grabs only when Sentinel's side moves first, and the setup arranges that (measured).",
      "Sentinel leaves the ground on frame 5: a ground throw can't take an airborne fighter (catch_stance_ck), so →+HP comes out as Magneto's s.HP (pl_nml_atck_ck)."
     ],
     "ev": {
@@ -3822,7 +3813,7 @@
     "why": [
      "Up held as the get-up ends starts the jump on frame 1; its 4 pre-jump frames are on the ground but have the jump's hurt boxes.",
      "By frame 6 the jump has risen 12 dots, clear of the cr.LK's hit box.",
-     "Magneto has recovered by frame 19 and Sentinel only lands on about 60: escaping gains nothing."
+     "Magneto is free on 19 and Sentinel lands only on about 60: escaping gains nothing."
     ],
     "ev": {
      "k": "esc"
@@ -3842,7 +3833,7 @@
     "short": "hit",
     "title": "s.HP catches the jump",
     "why": [
-     "Sentinel can't be thrown during the get-up nor before nml_catch_ng_timer is 0. It reaches 0 on frame 4 in Sentinel's own move, and which side moves first swaps every frame (pl_list_set, game_timer0 & 1): a throw on frame 4 grabs only when Sentinel's side moved first, and the setup makes it so (measured).",
+     "Sentinel can't be thrown during the get-up or before nml_catch_ng_timer reaches 0, on frame 4 of his own move. Which side moves first swaps every frame (pl_list_set, game_timer0 & 1): a throw on frame 4 grabs only when Sentinel's side moves first, and the setup arranges that (measured).",
      "No throw comes out before frame 4 (nor on frame 4 when Magneto's side moves first): the →+HP is Magneto's s.HP (pl_nml_atck_ck)."
     ],
     "ev": {
@@ -3867,7 +3858,7 @@
     "why": [
      "Up held as the get-up ends starts the jump on frame 1; its 4 pre-jump frames are on the ground but have the jump's hurt boxes.",
      "The jump's hurt box doesn't come down to the cr.LK's hit box.",
-     "Magneto has recovered by frame 14 and Sentinel only lands on about 60: escaping gains nothing."
+     "Magneto is free on 14 and Sentinel lands only on about 60: escaping gains nothing."
     ],
     "ev": {
      "k": "esc"
@@ -3991,7 +3982,7 @@
     "short": "hit",
     "title": "Jumps clear of the throw; the s.HP catches the jump",
     "why": [
-     "Sentinel can't be thrown during the get-up nor before nml_catch_ng_timer is 0. It reaches 0 on frame 4 in Sentinel's own move, and which side moves first swaps every frame (pl_list_set, game_timer0 & 1): a throw on frame 4 grabs only when Sentinel's side moved first, and the setup makes it so (measured).",
+     "Sentinel can't be thrown during the get-up or before nml_catch_ng_timer reaches 0, on frame 4 of his own move. Which side moves first swaps every frame (pl_list_set, game_timer0 & 1): a throw on frame 4 grabs only when Sentinel's side moves first, and the setup arranges that (measured).",
      "Sentinel leaves the ground on frame 5: a ground throw can't take an airborne fighter (catch_stance_ck), so →+HP comes out as Magneto's s.HP (pl_nml_atck_ck)."
     ],
     "ev": {
@@ -4035,7 +4026,7 @@
     "why": [
      "Up held as the get-up ends starts the jump on frame 1; its 4 pre-jump frames are on the ground but have the jump's hurt boxes.",
      "By frame 6 the jump has risen 12 dots, clear of the cr.LK's hit box.",
-     "Magneto has recovered by frame 19 and Sentinel only lands on about 60: escaping gains nothing."
+     "Magneto is free on 19 and Sentinel lands only on about 60: escaping gains nothing."
     ],
     "ev": {
      "k": "esc"
@@ -4055,7 +4046,7 @@
     "short": "hit",
     "title": "s.HP catches the jump",
     "why": [
-     "Sentinel can't be thrown during the get-up nor before nml_catch_ng_timer is 0. It reaches 0 on frame 4 in Sentinel's own move, and which side moves first swaps every frame (pl_list_set, game_timer0 & 1): a throw on frame 4 grabs only when Sentinel's side moved first, and the setup makes it so (measured).",
+     "Sentinel can't be thrown during the get-up or before nml_catch_ng_timer reaches 0, on frame 4 of his own move. Which side moves first swaps every frame (pl_list_set, game_timer0 & 1): a throw on frame 4 grabs only when Sentinel's side moves first, and the setup arranges that (measured).",
      "No throw comes out before frame 4 (nor on frame 4 when Magneto's side moves first): the →+HP is Magneto's s.HP (pl_nml_atck_ck)."
     ],
     "ev": {
@@ -4195,7 +4186,7 @@
     "short": "tech",
     "title": "Throw broken: both knocked apart",
     "why": [
-     "Sentinel can't be thrown during the get-up nor before nml_catch_ng_timer is 0. It reaches 0 on frame 4 in Sentinel's own move, and which side moves first swaps every frame (pl_list_set, game_timer0 & 1): a throw on frame 4 grabs only when Sentinel's side moved first, and the setup makes it so (measured).",
+     "Sentinel can't be thrown during the get-up or before nml_catch_ng_timer reaches 0, on frame 4 of his own move. Which side moves first swaps every frame (pl_list_set, game_timer0 & 1): a throw on frame 4 grabs only when Sentinel's side moves first, and the setup arranges that (measured).",
      "After the 10-frame freeze, ← or → with HP or HK breaks the throw for 4 frames (pl_catch_escape).",
      "Grabbed on frame 4, knocked apart on 27 (measured with Ryu)."
     ],
@@ -4215,7 +4206,7 @@
     "short": "blocked",
     "title": "The arm is blocked late, on 27: Magneto +22, out of reach",
     "why": [
-     "→+HP is Sentinel's s.HP: its arm reaches the walking-back Magneto only on 27, where he blocks it. He is free on 57 and Sentinel on 79, but too far away to punish (measured). Attacking before he blocks, from 23, he is hit by the arm on 39.",
+     "→+HP is Sentinel's s.HP: its arm reaches the walking-back Magneto only on 27, and he blocks it. He is free on 57 and Sentinel on 79, but too far away to punish (measured). Attacking from 23, before the block, he is hit by the arm on 39.",
      "Model gap: The model has the walking-back Magneto block Sentinel's s.HP on 19; only the arm's parts, checked on even frames while the head's b is set (shl34_03.c), reach him, on 27."
     ],
     "ev": {
@@ -4223,7 +4214,7 @@
     },
     "basis": "measured",
     "uses": [
-     "Sentinel's throw reaches 85 dots; the baiting Magneto is about 85.5 dots away on frame 5 (walk_spd_tbl, from the Magneto vs Ryu measurement)",
+     "Sentinel's throw reaches 85 dots; the shimmying Magneto is about 85.5 dots away on frame 5 (walk_spd_tbl, from the Magneto vs Ryu measurement)",
      "s.HP on block: -38",
      "Magneto's s.LP reaches 214 dots into Sentinel's stepping punch recovery; about 153 apart once both are free",
      "the two blocks push Magneto about as far as Magneto from Ryu, and Sentinel's recovery reaches as far as his s.HP's first active frame",
@@ -4401,8 +4392,8 @@
     "short": "tech",
     "title": "Thrown, but the mash breaks it",
     "why": [
-     "Nothing was blocked, so LP+HP isn't a push block: in a crouch the game checks normals before the dash (act_crouching), so it is Sentinel's cr.HP, pressed on frame 3 (frame 1's press is lost in the get-up; measured with Ryu) and active on 13.",
-     "Sentinel can't be thrown during the get-up nor before nml_catch_ng_timer is 0. It reaches 0 on frame 4 in Sentinel's own move, and which side moves first swaps every frame (pl_list_set, game_timer0 & 1): a throw on frame 4 grabs only when Sentinel's side moved first, and the setup makes it so (measured).",
+     "Nothing was blocked, so LP+HP isn't a push block: in a crouch normals are checked before the dash (act_crouching), so it is Sentinel's cr.HP, pressed on frame 3 (frame 1's press is lost in the get-up; measured with Ryu) and active on 13.",
+     "Sentinel can't be thrown during the get-up or before nml_catch_ng_timer reaches 0, on frame 4 of his own move. Which side moves first swaps every frame (pl_list_set, game_timer0 & 1): a throw on frame 4 grabs only when Sentinel's side moves first, and the setup arranges that (measured).",
      "A fighter starting an attack can be thrown, but ↙ holds back, so an HP pressed in the 4 frames after the throw's freeze breaks it (pl_catch_escape: ← or → with HP or HK). Grabbed on 4, apart on 27 (measured with Ryu)."
     ],
     "ev": {
@@ -4424,8 +4415,8 @@
     "short": "block",
     "title": "Magneto blocks the cr.HP, pushed out of reach",
     "why": [
-     "Nothing was blocked, so LP+HP isn't a push block: in a crouch the game checks normals before the dash (act_crouching), so it is Sentinel's cr.HP, pressed on frame 3 (frame 1's press is lost in the get-up; measured with Ryu) and active on 13.",
-     "Blocked it leaves Sentinel -34, but the block pushes Magneto away and nothing of his reaches before Sentinel recovers."
+     "Nothing was blocked, so LP+HP isn't a push block: in a crouch normals are checked before the dash (act_crouching), so it is Sentinel's cr.HP, pressed on frame 3 (frame 1's press is lost in the get-up; measured with Ryu) and active on 13.",
+     "Blocked, it leaves Sentinel -34, but the block pushes Magneto away: nothing of his reaches before Sentinel recovers."
     ],
     "ev": {
      "k": "none",
@@ -4612,7 +4603,7 @@
     "title": "No reversal: thrown on frame 4",
     "why": [
      "In the original game a special pressed during the get-up is refused (sp_ok_ck, N_GET_UP) and the earliest one starts on frame 2: Sentinel stands up holding the motion's last direction, not guarding.",
-     "Sentinel can't be thrown during the get-up nor before nml_catch_ng_timer is 0. It reaches 0 on frame 4 in Sentinel's own move, and which side moves first swaps every frame (pl_list_set, game_timer0 & 1): a throw on frame 4 grabs only when Sentinel's side moved first, and the setup makes it so (measured)."
+     "Sentinel can't be thrown during the get-up or before nml_catch_ng_timer reaches 0, on frame 4 of his own move. Which side moves first swaps every frame (pl_list_set, game_timer0 & 1): a throw on frame 4 grabs only when Sentinel's side moves first, and the setup arranges that (measured)."
     ],
     "ev": {
      "k": "thrR",
@@ -4819,7 +4810,7 @@
     "short": "thrown",
     "title": "Thrown as the jab comes out",
     "why": [
-     "Sentinel can't be thrown during the get-up nor before nml_catch_ng_timer is 0. It reaches 0 on frame 4 in Sentinel's own move, and which side moves first swaps every frame (pl_list_set, game_timer0 & 1): a throw on frame 4 grabs only when Sentinel's side moved first, and the setup makes it so (measured).",
+     "Sentinel can't be thrown during the get-up or before nml_catch_ng_timer reaches 0, on frame 4 of his own move. Which side moves first swaps every frame (pl_list_set, game_timer0 & 1): a throw on frame 4 grabs only when Sentinel's side moves first, and the setup arranges that (measured).",
      "Throws are settled before the frame's hit check (play_move), so a throw beats an attack that becomes active that frame."
     ],
     "ev": {
@@ -4839,7 +4830,7 @@
     "short": "punished",
     "title": "The jabs are blocked; Magneto punishes the crouching jabber",
     "why": [
-     "Magneto blocks the jab and is free before Sentinel stops jabbing. Sentinel crouches as he jabs, so the follow-up is the quickest normal that reaches a crouch (Magneto against Ryu: free on 26, his cr.LP reaches the crouching Ryu from 222 units and hits on 30 with no dash; the s.LP blast passes over a crouch; measured by the runner's s.punish)."
+     "Magneto blocks the jab and is free before Sentinel stops jabbing. Sentinel crouches as he jabs, so the follow-up is the quickest normal that reaches a crouch (measured with Magneto against Ryu: free on 26, his cr.LP reaches the crouching Ryu from 222 units and hits on 30 with no dash; the s.LP blast passes over a crouch)."
     ],
     "ev": {
      "k": "punish",
@@ -4849,7 +4840,7 @@
     "basis": "inferred",
     "uses": [
      "cr.LP pressed on frame 2 (the mash presses on even frames), active on 9",
-     "cr.LP reaches the baiting Magneto (about 85.5 dots away on frame 5): true",
+     "cr.LP reaches the shimmying Magneto (about 85.5 dots away on frame 5): true",
      "Magneto is free while Sentinel still jabs, and something of his reaches the crouching jabber (measured with Magneto against Ryu)"
     ]
    },
@@ -4919,15 +4910,15 @@
     "short": "n/a",
     "title": "After a sweep he rolls as he lands: no setup is ready",
     "why": [
-     "Sentinel can roll after a sweep: ← ↙ ↓ + a button during the knockdown, and he rolls forward (42 frames) as he lands, with no lying state (the sweep's reaction sets ukemi_flag, as a throw does; measured after Ken's and Magneto's sweeps on Ryu). The attacker is still recovering from his sweep then, so no setup here can be ready for it.",
-     "These cells assume the all-pairs knockdown, the attacker's sweep (the launcher, held down, for Hulk, Spiral and Blackheart). The explorer's Magneto vs Ryu knocks down with the air-combo slam instead, which gives no roll."
+     "Sentinel can roll after a sweep: ← ↙ ↓ + a button during the knockdown rolls him forward (42 frames) as he lands, with no lying state (the sweep's reaction sets ukemi_flag, as a throw does; measured after Ken's and Magneto's sweeps on Ryu). The attacker is still recovering from his sweep, so no setup is ready for it.",
+     "These cells follow the all-pairs knockdown: the attacker's sweep (for Hulk, Spiral and Blackheart, the launcher, held down). The explorer's Magneto vs Ryu knocks down with the air-combo slam, which gives no roll."
     ],
     "ev": {
      "k": "none"
     },
     "basis": "data",
     "uses": [
-     "he rolls as he lands from the sweep, before the attacker has recovered from it"
+     "he rolls as he lands from the sweep, before the attacker recovers"
     ]
    },
    {
@@ -4938,15 +4929,15 @@
     "short": "n/a",
     "title": "After a sweep he rolls as he lands: no setup is ready",
     "why": [
-     "Sentinel can roll after a sweep: ← ↙ ↓ + a button during the knockdown, and he rolls forward (42 frames) as he lands, with no lying state (the sweep's reaction sets ukemi_flag, as a throw does; measured after Ken's and Magneto's sweeps on Ryu). The attacker is still recovering from his sweep then, so no setup here can be ready for it.",
-     "These cells assume the all-pairs knockdown, the attacker's sweep (the launcher, held down, for Hulk, Spiral and Blackheart). The explorer's Magneto vs Ryu knocks down with the air-combo slam instead, which gives no roll."
+     "Sentinel can roll after a sweep: ← ↙ ↓ + a button during the knockdown rolls him forward (42 frames) as he lands, with no lying state (the sweep's reaction sets ukemi_flag, as a throw does; measured after Ken's and Magneto's sweeps on Ryu). The attacker is still recovering from his sweep, so no setup is ready for it.",
+     "These cells follow the all-pairs knockdown: the attacker's sweep (for Hulk, Spiral and Blackheart, the launcher, held down). The explorer's Magneto vs Ryu knocks down with the air-combo slam, which gives no roll."
     ],
     "ev": {
      "k": "none"
     },
     "basis": "data",
     "uses": [
-     "he rolls as he lands from the sweep, before the attacker has recovered from it"
+     "he rolls as he lands from the sweep, before the attacker recovers"
     ]
    },
    {
@@ -4957,15 +4948,15 @@
     "short": "n/a",
     "title": "After a sweep he rolls as he lands: no setup is ready",
     "why": [
-     "Sentinel can roll after a sweep: ← ↙ ↓ + a button during the knockdown, and he rolls forward (42 frames) as he lands, with no lying state (the sweep's reaction sets ukemi_flag, as a throw does; measured after Ken's and Magneto's sweeps on Ryu). The attacker is still recovering from his sweep then, so no setup here can be ready for it.",
-     "These cells assume the all-pairs knockdown, the attacker's sweep (the launcher, held down, for Hulk, Spiral and Blackheart). The explorer's Magneto vs Ryu knocks down with the air-combo slam instead, which gives no roll."
+     "Sentinel can roll after a sweep: ← ↙ ↓ + a button during the knockdown rolls him forward (42 frames) as he lands, with no lying state (the sweep's reaction sets ukemi_flag, as a throw does; measured after Ken's and Magneto's sweeps on Ryu). The attacker is still recovering from his sweep, so no setup is ready for it.",
+     "These cells follow the all-pairs knockdown: the attacker's sweep (for Hulk, Spiral and Blackheart, the launcher, held down). The explorer's Magneto vs Ryu knocks down with the air-combo slam, which gives no roll."
     ],
     "ev": {
      "k": "none"
     },
     "basis": "data",
     "uses": [
-     "he rolls as he lands from the sweep, before the attacker has recovered from it"
+     "he rolls as he lands from the sweep, before the attacker recovers"
     ]
    },
    {
@@ -4976,8 +4967,8 @@
     "short": "n/a",
     "title": "After a sweep he rolls as he lands: no setup is ready",
     "why": [
-     "Sentinel can roll after a sweep: ← ↙ ↓ + a button during the knockdown, and he rolls forward (42 frames) as he lands, with no lying state (the sweep's reaction sets ukemi_flag, as a throw does; measured after Ken's and Magneto's sweeps on Ryu). The attacker is still recovering from his sweep then, so no setup here can be ready for it.",
-     "These cells assume the all-pairs knockdown, the attacker's sweep (the launcher, held down, for Hulk, Spiral and Blackheart). The explorer's Magneto vs Ryu knocks down with the air-combo slam instead, which gives no roll."
+     "Sentinel can roll after a sweep: ← ↙ ↓ + a button during the knockdown rolls him forward (42 frames) as he lands, with no lying state (the sweep's reaction sets ukemi_flag, as a throw does; measured after Ken's and Magneto's sweeps on Ryu). The attacker is still recovering from his sweep, so no setup is ready for it.",
+     "These cells follow the all-pairs knockdown: the attacker's sweep (for Hulk, Spiral and Blackheart, the launcher, held down). The explorer's Magneto vs Ryu knocks down with the air-combo slam, which gives no roll."
     ],
     "ev": {
      "k": "none"
@@ -4985,7 +4976,7 @@
     "basis": "inferred",
     "uses": [
      "the instant overhead is judged as a jump-in active on frame 1, though the attacker is rising, not falling",
-     "he rolls as he lands from the sweep, before the attacker has recovered from it"
+     "he rolls as he lands from the sweep, before the attacker recovers"
     ]
    },
    {
@@ -4996,15 +4987,15 @@
     "short": "n/a",
     "title": "After a sweep he rolls as he lands: no setup is ready",
     "why": [
-     "Sentinel can roll after a sweep: ← ↙ ↓ + a button during the knockdown, and he rolls forward (42 frames) as he lands, with no lying state (the sweep's reaction sets ukemi_flag, as a throw does; measured after Ken's and Magneto's sweeps on Ryu). The attacker is still recovering from his sweep then, so no setup here can be ready for it.",
-     "These cells assume the all-pairs knockdown, the attacker's sweep (the launcher, held down, for Hulk, Spiral and Blackheart). The explorer's Magneto vs Ryu knocks down with the air-combo slam instead, which gives no roll."
+     "Sentinel can roll after a sweep: ← ↙ ↓ + a button during the knockdown rolls him forward (42 frames) as he lands, with no lying state (the sweep's reaction sets ukemi_flag, as a throw does; measured after Ken's and Magneto's sweeps on Ryu). The attacker is still recovering from his sweep, so no setup is ready for it.",
+     "These cells follow the all-pairs knockdown: the attacker's sweep (for Hulk, Spiral and Blackheart, the launcher, held down). The explorer's Magneto vs Ryu knocks down with the air-combo slam, which gives no roll."
     ],
     "ev": {
      "k": "none"
     },
     "basis": "data",
     "uses": [
-     "he rolls as he lands from the sweep, before the attacker has recovered from it"
+     "he rolls as he lands from the sweep, before the attacker recovers"
     ]
    },
    {
@@ -5015,15 +5006,15 @@
     "short": "n/a",
     "title": "After a sweep he rolls as he lands: no setup is ready",
     "why": [
-     "Sentinel can roll after a sweep: ← ↙ ↓ + a button during the knockdown, and he rolls forward (42 frames) as he lands, with no lying state (the sweep's reaction sets ukemi_flag, as a throw does; measured after Ken's and Magneto's sweeps on Ryu). The attacker is still recovering from his sweep then, so no setup here can be ready for it.",
-     "These cells assume the all-pairs knockdown, the attacker's sweep (the launcher, held down, for Hulk, Spiral and Blackheart). The explorer's Magneto vs Ryu knocks down with the air-combo slam instead, which gives no roll."
+     "Sentinel can roll after a sweep: ← ↙ ↓ + a button during the knockdown rolls him forward (42 frames) as he lands, with no lying state (the sweep's reaction sets ukemi_flag, as a throw does; measured after Ken's and Magneto's sweeps on Ryu). The attacker is still recovering from his sweep, so no setup is ready for it.",
+     "These cells follow the all-pairs knockdown: the attacker's sweep (for Hulk, Spiral and Blackheart, the launcher, held down). The explorer's Magneto vs Ryu knocks down with the air-combo slam, which gives no roll."
     ],
     "ev": {
      "k": "none"
     },
     "basis": "data",
     "uses": [
-     "he rolls as he lands from the sweep, before the attacker has recovered from it"
+     "he rolls as he lands from the sweep, before the attacker recovers"
     ]
    },
    {
@@ -5034,15 +5025,15 @@
     "short": "n/a",
     "title": "After a sweep he rolls as he lands: no setup is ready",
     "why": [
-     "Sentinel can roll after a sweep: ← ↙ ↓ + a button during the knockdown, and he rolls forward (42 frames) as he lands, with no lying state (the sweep's reaction sets ukemi_flag, as a throw does; measured after Ken's and Magneto's sweeps on Ryu). The attacker is still recovering from his sweep then, so no setup here can be ready for it.",
-     "These cells assume the all-pairs knockdown, the attacker's sweep (the launcher, held down, for Hulk, Spiral and Blackheart). The explorer's Magneto vs Ryu knocks down with the air-combo slam instead, which gives no roll."
+     "Sentinel can roll after a sweep: ← ↙ ↓ + a button during the knockdown rolls him forward (42 frames) as he lands, with no lying state (the sweep's reaction sets ukemi_flag, as a throw does; measured after Ken's and Magneto's sweeps on Ryu). The attacker is still recovering from his sweep, so no setup is ready for it.",
+     "These cells follow the all-pairs knockdown: the attacker's sweep (for Hulk, Spiral and Blackheart, the launcher, held down). The explorer's Magneto vs Ryu knocks down with the air-combo slam, which gives no roll."
     ],
     "ev": {
      "k": "none"
     },
     "basis": "data",
     "uses": [
-     "he rolls as he lands from the sweep, before the attacker has recovered from it"
+     "he rolls as he lands from the sweep, before the attacker recovers"
     ]
    },
    {
@@ -5053,15 +5044,15 @@
     "short": "n/a",
     "title": "After a sweep he rolls as he lands: no setup is ready",
     "why": [
-     "Sentinel can roll after a sweep: ← ↙ ↓ + a button during the knockdown, and he rolls forward (42 frames) as he lands, with no lying state (the sweep's reaction sets ukemi_flag, as a throw does; measured after Ken's and Magneto's sweeps on Ryu). The attacker is still recovering from his sweep then, so no setup here can be ready for it.",
-     "These cells assume the all-pairs knockdown, the attacker's sweep (the launcher, held down, for Hulk, Spiral and Blackheart). The explorer's Magneto vs Ryu knocks down with the air-combo slam instead, which gives no roll."
+     "Sentinel can roll after a sweep: ← ↙ ↓ + a button during the knockdown rolls him forward (42 frames) as he lands, with no lying state (the sweep's reaction sets ukemi_flag, as a throw does; measured after Ken's and Magneto's sweeps on Ryu). The attacker is still recovering from his sweep, so no setup is ready for it.",
+     "These cells follow the all-pairs knockdown: the attacker's sweep (for Hulk, Spiral and Blackheart, the launcher, held down). The explorer's Magneto vs Ryu knocks down with the air-combo slam, which gives no roll."
     ],
     "ev": {
      "k": "none"
     },
     "basis": "data",
     "uses": [
-     "he rolls as he lands from the sweep, before the attacker has recovered from it"
+     "he rolls as he lands from the sweep, before the attacker recovers"
     ]
    },
    {
@@ -5072,15 +5063,15 @@
     "short": "n/a",
     "title": "After a sweep he rolls as he lands: no setup is ready",
     "why": [
-     "Sentinel can roll after a sweep: ← ↙ ↓ + a button during the knockdown, and he rolls forward (42 frames) as he lands, with no lying state (the sweep's reaction sets ukemi_flag, as a throw does; measured after Ken's and Magneto's sweeps on Ryu). The attacker is still recovering from his sweep then, so no setup here can be ready for it.",
-     "These cells assume the all-pairs knockdown, the attacker's sweep (the launcher, held down, for Hulk, Spiral and Blackheart). The explorer's Magneto vs Ryu knocks down with the air-combo slam instead, which gives no roll."
+     "Sentinel can roll after a sweep: ← ↙ ↓ + a button during the knockdown rolls him forward (42 frames) as he lands, with no lying state (the sweep's reaction sets ukemi_flag, as a throw does; measured after Ken's and Magneto's sweeps on Ryu). The attacker is still recovering from his sweep, so no setup is ready for it.",
+     "These cells follow the all-pairs knockdown: the attacker's sweep (for Hulk, Spiral and Blackheart, the launcher, held down). The explorer's Magneto vs Ryu knocks down with the air-combo slam, which gives no roll."
     ],
     "ev": {
      "k": "none"
     },
     "basis": "data",
     "uses": [
-     "he rolls as he lands from the sweep, before the attacker has recovered from it"
+     "he rolls as he lands from the sweep, before the attacker recovers"
     ]
    },
    {

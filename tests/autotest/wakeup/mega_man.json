@@ -462,8 +462,8 @@
    },
    {
     "id": "bait",
-    "name": "Wait and block",
-    "short": "Bait"
+    "name": "Shimmy (back off and block)",
+    "short": "Shimmy"
    },
    {
     "id": "late",
@@ -487,27 +487,22 @@
    {
     "id": "tjf",
     "name": "Tri-jump j.LK, in front",
-    "why": "n/a after a sweep: Mega Man is free on frame -21 after his cr.HK against Ryu (measured), and this setup's first input is on frame -48"
+    "why": "n/a after a sweep: Mega Man is free on frame -21 after his cr.HK against Ryu (measured); this setup starts on frame -48"
    },
    {
     "id": "tjx",
     "name": "Tri-jump j.HK, cross-up",
-    "why": "n/a after a sweep: Mega Man is free on frame -21 after his cr.HK against Ryu (measured), and this setup's first input is on frame -48"
-   },
-   {
-    "id": "psy",
-    "name": "Psylocke α assist alone",
-    "why": "n/a after a sweep: Mega Man is free on frame -21 after his cr.HK against Ryu (measured), and this setup's first input is on frame -26"
+    "why": "n/a after a sweep: Mega Man is free on frame -21 after his cr.HK against Ryu (measured); this setup starts on frame -48"
    },
    {
     "id": "dashpsy",
     "name": "Dash, assist, jump over",
-    "why": "n/a after a sweep: Mega Man is free on frame -21 after his cr.HK against Ryu (measured), and this setup's first input is on frame -26"
+    "why": "n/a after a sweep: Mega Man is free on frame -21 after his cr.HK against Ryu (measured); this setup starts on frame -26"
    },
    {
     "id": "tje",
     "name": "Empty tri-jump, cr.LK on landing",
-    "why": "n/a after a sweep: Mega Man is free on frame -21 after his cr.HK against Ryu (measured), and this setup's first input is on frame -48"
+    "why": "n/a after a sweep: Mega Man is free on frame -21 after his cr.HK against Ryu (measured); this setup starts on frame -48"
    }
   ],
   "defences": [
@@ -543,8 +538,8 @@
    },
    {
     "id": "tech",
-    "name": "Hold →, mash HP (tech; else →+s.HP)",
-    "short": "→+HP"
+    "name": "Throw attempt (→+HP mashed; out of reach, →+s.HP)",
+    "short": "Throw"
    },
    {
     "id": "pb",
@@ -674,7 +669,7 @@
     "short": "thrown",
     "title": "Thrown on frame 4",
     "why": [
-     "Ryu can't be thrown during the get-up nor before nml_catch_ng_timer is 0. It reaches 0 on frame 4 in Ryu's own move, and which side moves first swaps every frame (pl_list_set, game_timer0 & 1): a throw on frame 4 grabs only when Ryu's side moved first, and the setup makes it so (measured).",
+     "Ryu can't be thrown during the get-up or before nml_catch_ng_timer reaches 0, on frame 4 of his own move. Which side moves first swaps every frame (pl_list_set, game_timer0 & 1): a throw on frame 4 grabs only when Ryu's side moves first, and the setup arranges that (measured).",
      "With nothing out Ryu isn't guarding, and can be thrown (catch_ck refuses only N_GUARD)."
     ],
     "ev": {
@@ -729,7 +724,7 @@
     "short": "block",
     "title": "No throw yet: s.HP is blocked",
     "why": [
-     "Ryu can't be thrown during the get-up nor before nml_catch_ng_timer is 0. It reaches 0 on frame 4 in Ryu's own move, and which side moves first swaps every frame (pl_list_set, game_timer0 & 1): a throw on frame 4 grabs only when Ryu's side moved first, and the setup makes it so (measured).",
+     "Ryu can't be thrown during the get-up or before nml_catch_ng_timer reaches 0, on frame 4 of his own move. Which side moves first swaps every frame (pl_list_set, game_timer0 & 1): a throw on frame 4 grabs only when Ryu's side moves first, and the setup arranges that (measured).",
      "No throw comes out before frame 4 (nor on frame 4 when Mega Man's side moves first): the →+HP is Mega Man's s.HP (pl_nml_atck_ck)."
     ],
     "ev": {
@@ -848,7 +843,7 @@
     "short": "thrown",
     "title": "Thrown on frame 4",
     "why": [
-     "Ryu can't be thrown during the get-up nor before nml_catch_ng_timer is 0. It reaches 0 on frame 4 in Ryu's own move, and which side moves first swaps every frame (pl_list_set, game_timer0 & 1): a throw on frame 4 grabs only when Ryu's side moved first, and the setup makes it so (measured).",
+     "Ryu can't be thrown during the get-up or before nml_catch_ng_timer reaches 0, on frame 4 of his own move. Which side moves first swaps every frame (pl_list_set, game_timer0 & 1): a throw on frame 4 grabs only when Ryu's side moves first, and the setup arranges that (measured).",
      "With nothing out Ryu isn't guarding, and can be thrown (catch_ck refuses only N_GUARD)."
     ],
     "ev": {
@@ -908,7 +903,7 @@
     "short": "block",
     "title": "No throw yet: s.HP is blocked",
     "why": [
-     "Ryu can't be thrown during the get-up nor before nml_catch_ng_timer is 0. It reaches 0 on frame 4 in Ryu's own move, and which side moves first swaps every frame (pl_list_set, game_timer0 & 1): a throw on frame 4 grabs only when Ryu's side moved first, and the setup makes it so (measured).",
+     "Ryu can't be thrown during the get-up or before nml_catch_ng_timer reaches 0, on frame 4 of his own move. Which side moves first swaps every frame (pl_list_set, game_timer0 & 1): a throw on frame 4 grabs only when Ryu's side moves first, and the setup arranges that (measured).",
      "No throw comes out before frame 4 (nor on frame 4 when Mega Man's side moves first): the →+HP is Mega Man's s.HP (pl_nml_atck_ck)."
     ],
     "ev": {
@@ -1018,7 +1013,7 @@
     "short": "thrown",
     "title": "Thrown on frame 4",
     "why": [
-     "Ryu can't be thrown during the get-up nor before nml_catch_ng_timer is 0. It reaches 0 on frame 4 in Ryu's own move, and which side moves first swaps every frame (pl_list_set, game_timer0 & 1): a throw on frame 4 grabs only when Ryu's side moved first, and the setup makes it so (measured).",
+     "Ryu can't be thrown during the get-up or before nml_catch_ng_timer reaches 0, on frame 4 of his own move. Which side moves first swaps every frame (pl_list_set, game_timer0 & 1): a throw on frame 4 grabs only when Ryu's side moves first, and the setup arranges that (measured).",
      "With nothing out Ryu isn't guarding, and can be thrown (catch_ck refuses only N_GUARD)."
     ],
     "ev": {
@@ -1073,7 +1068,7 @@
     "short": "hit",
     "title": "No throw yet: s.HP hits",
     "why": [
-     "Ryu can't be thrown during the get-up nor before nml_catch_ng_timer is 0. It reaches 0 on frame 4 in Ryu's own move, and which side moves first swaps every frame (pl_list_set, game_timer0 & 1): a throw on frame 4 grabs only when Ryu's side moved first, and the setup makes it so (measured).",
+     "Ryu can't be thrown during the get-up or before nml_catch_ng_timer reaches 0, on frame 4 of his own move. Which side moves first swaps every frame (pl_list_set, game_timer0 & 1): a throw on frame 4 grabs only when Ryu's side moves first, and the setup arranges that (measured).",
      "No throw comes out before frame 4 (nor on frame 4 when Mega Man's side moves first): the →+HP is Mega Man's s.HP (pl_nml_atck_ck).",
      "Ryu only guards once an attack of Mega Man's side is out (proximity guard, pl_guard_req_ck): holding back with nothing out is a walk."
     ],
@@ -1190,7 +1185,7 @@
     "short": "block",
     "title": "Jumps clear of the throw; air-guards the normal",
     "why": [
-     "Ryu can't be thrown during the get-up nor before nml_catch_ng_timer is 0. It reaches 0 on frame 4 in Ryu's own move, and which side moves first swaps every frame (pl_list_set, game_timer0 & 1): a throw on frame 4 grabs only when Ryu's side moved first, and the setup makes it so (measured).",
+     "Ryu can't be thrown during the get-up or before nml_catch_ng_timer reaches 0, on frame 4 of his own move. Which side moves first swaps every frame (pl_list_set, game_timer0 & 1): a throw on frame 4 grabs only when Ryu's side moves first, and the setup arranges that (measured).",
      "Ryu leaves the ground on frame 5: a ground throw can't take an airborne fighter (catch_stance_ck), so →+HP comes out as Mega Man's s.HP (pl_nml_atck_ck).",
      "Holding up-back, Ryu guards it in the air (measured with Ryu)."
     ],
@@ -1237,7 +1232,7 @@
     "why": [
      "Up held as the get-up ends starts the jump on frame 1; its 4 pre-jump frames are on the ground but have the jump's hurt boxes.",
      "By frame 9 the jump has risen 46 dots, clear of the cr.LK's hit box.",
-     "Mega Man has recovered by frame 25 and Ryu only lands on about 51: escaping gains nothing."
+     "Mega Man is free on 25 and Ryu lands only on about 51: escaping gains nothing."
     ],
     "ev": {
      "k": "esc"
@@ -1280,7 +1275,7 @@
     "why": [
      "Up held as the get-up ends starts the jump on frame 1; its 4 pre-jump frames are on the ground but have the jump's hurt boxes.",
      "The jump's hurt box doesn't come down to the cr.LK's hit box.",
-     "Mega Man has recovered by frame 17 and Ryu only lands on about 51: escaping gains nothing."
+     "Mega Man is free on 17 and Ryu lands only on about 51: escaping gains nothing."
     ],
     "ev": {
      "k": "esc"
@@ -1369,7 +1364,7 @@
     "short": "escapes",
     "title": "Jumps clear of the throw and the s.HP",
     "why": [
-     "Ryu can't be thrown during the get-up nor before nml_catch_ng_timer is 0. It reaches 0 on frame 4 in Ryu's own move, and which side moves first swaps every frame (pl_list_set, game_timer0 & 1): a throw on frame 4 grabs only when Ryu's side moved first, and the setup makes it so (measured).",
+     "Ryu can't be thrown during the get-up or before nml_catch_ng_timer reaches 0, on frame 4 of his own move. Which side moves first swaps every frame (pl_list_set, game_timer0 & 1): a throw on frame 4 grabs only when Ryu's side moves first, and the setup arranges that (measured).",
      "Ryu leaves the ground on frame 5: a ground throw can't take an airborne fighter (catch_stance_ck), so →+HP comes out as Mega Man's s.HP (pl_nml_atck_ck).",
      "Ryu lands on 51, but his quickest hit (cr.LP) is active on 56, and Mega Man is free on 51 to guard it: escaping gains nothing."
     ],
@@ -1412,7 +1407,7 @@
     "why": [
      "Up held as the get-up ends starts the jump on frame 1; its 4 pre-jump frames are on the ground but have the jump's hurt boxes.",
      "By frame 9 the jump has risen 43 dots, clear of the cr.LK's hit box.",
-     "Mega Man has recovered by frame 25 and Ryu only lands on about 51: escaping gains nothing."
+     "Mega Man is free on 25 and Ryu lands only on about 51: escaping gains nothing."
     ],
     "ev": {
      "k": "esc"
@@ -1433,7 +1428,7 @@
     "title": "s.HP misses the jump",
     "why": [
      "No throw comes out before frame 4 (nor on frame 4 when Mega Man's side moves first): the →+HP is Mega Man's s.HP (pl_nml_atck_ck).",
-     "Mega Man has recovered by frame 48 and Ryu only lands on about 51: escaping gains nothing."
+     "Mega Man is free on 48 and Ryu lands only on about 51: escaping gains nothing."
     ],
     "ev": {
      "k": "esc"
@@ -1455,7 +1450,7 @@
     "why": [
      "Up held as the get-up ends starts the jump on frame 1; its 4 pre-jump frames are on the ground but have the jump's hurt boxes.",
      "The jump's hurt box doesn't come down to the cr.LK's hit box.",
-     "Mega Man has recovered by frame 17 and Ryu only lands on about 51: escaping gains nothing."
+     "Mega Man is free on 17 and Ryu lands only on about 51: escaping gains nothing."
     ],
     "ev": {
      "k": "esc"
@@ -1544,7 +1539,7 @@
     "short": "escapes",
     "title": "Jumps clear of the throw and the s.HP",
     "why": [
-     "Ryu can't be thrown during the get-up nor before nml_catch_ng_timer is 0. It reaches 0 on frame 4 in Ryu's own move, and which side moves first swaps every frame (pl_list_set, game_timer0 & 1): a throw on frame 4 grabs only when Ryu's side moved first, and the setup makes it so (measured).",
+     "Ryu can't be thrown during the get-up or before nml_catch_ng_timer reaches 0, on frame 4 of his own move. Which side moves first swaps every frame (pl_list_set, game_timer0 & 1): a throw on frame 4 grabs only when Ryu's side moves first, and the setup arranges that (measured).",
      "Ryu leaves the ground on frame 5: a ground throw can't take an airborne fighter (catch_stance_ck), so →+HP comes out as Mega Man's s.HP (pl_nml_atck_ck).",
      "Ryu lands on 51, but his quickest hit (cr.LP) is active on 56, and Mega Man is free on 51 to guard it: escaping gains nothing."
     ],
@@ -1587,7 +1582,7 @@
     "why": [
      "Up held as the get-up ends starts the jump on frame 1; its 4 pre-jump frames are on the ground but have the jump's hurt boxes.",
      "By frame 9 the jump has risen 44 dots, clear of the cr.LK's hit box.",
-     "Mega Man has recovered by frame 25 and Ryu only lands on about 51: escaping gains nothing."
+     "Mega Man is free on 25 and Ryu lands only on about 51: escaping gains nothing."
     ],
     "ev": {
      "k": "esc"
@@ -1608,7 +1603,7 @@
     "title": "s.HP misses the jump",
     "why": [
      "No throw comes out before frame 4 (nor on frame 4 when Mega Man's side moves first): the →+HP is Mega Man's s.HP (pl_nml_atck_ck).",
-     "Mega Man has recovered by frame 48 and Ryu only lands on about 51: escaping gains nothing."
+     "Mega Man is free on 48 and Ryu lands only on about 51: escaping gains nothing."
     ],
     "ev": {
      "k": "esc"
@@ -1706,7 +1701,7 @@
     "short": "tech",
     "title": "Throw broken: both knocked apart",
     "why": [
-     "Ryu can't be thrown during the get-up nor before nml_catch_ng_timer is 0. It reaches 0 on frame 4 in Ryu's own move, and which side moves first swaps every frame (pl_list_set, game_timer0 & 1): a throw on frame 4 grabs only when Ryu's side moved first, and the setup makes it so (measured).",
+     "Ryu can't be thrown during the get-up or before nml_catch_ng_timer reaches 0, on frame 4 of his own move. Which side moves first swaps every frame (pl_list_set, game_timer0 & 1): a throw on frame 4 grabs only when Ryu's side moves first, and the setup arranges that (measured).",
      "After the 10-frame freeze, ← or → with HP or HK breaks the throw for 4 frames (pl_catch_escape).",
      "Grabbed on frame 4, knocked apart on 27 (measured with Ryu)."
     ],
@@ -1726,7 +1721,7 @@
     "short": "block",
     "title": "→+s.HP blocked: Ryu -13, out of reach",
     "why": [
-     "Measured with Magneto against Ryu: the attacker blocks twice (27 and about 40) and ends about 255 units (153 dots) away, free 6 frames before Ryu; the punish has to reach Ryu's recovery from there. Magneto's s.LP does: it hits Ryu on 74 from 264 units.",
+     "Measured with Magneto against Ryu: the attacker blocks twice (27 and about 40) and ends about 255 units (153 dots) away, free 6 frames before Ryu; the punish must reach Ryu's recovery from there. Magneto's s.LP does: it hits Ryu on 74 from 264 units.",
      "Mega Man's cr.LK reaches 143."
     ],
     "ev": {
@@ -1734,7 +1729,7 @@
     },
     "basis": "inferred",
     "uses": [
-     "Ryu's throw reaches 63 dots; the baiting Mega Man is about 86.5 dots away on frame 5 (walk_spd_tbl, from the Magneto vs Ryu measurement)",
+     "Ryu's throw reaches 63 dots; the shimmying Mega Man is about 86.5 dots away on frame 5 (walk_spd_tbl, from the Magneto vs Ryu measurement)",
      "→+s.HP on block: -13",
      "Mega Man's cr.LK reaches 143 dots into Ryu's stepping punch recovery; about 153 apart once both are free",
      "the two blocks push Mega Man about as far as Magneto from Ryu"
@@ -1885,8 +1880,8 @@
     "short": "tech",
     "title": "Thrown, but the mash breaks it",
     "why": [
-     "Nothing was blocked, so LP+HP isn't a push block: in a crouch the game checks normals before the dash (act_crouching), so it is Ryu's cr.HP, pressed on frame 3 (frame 1's press is lost in the get-up; measured with Ryu) and active on 12.",
-     "Ryu can't be thrown during the get-up nor before nml_catch_ng_timer is 0. It reaches 0 on frame 4 in Ryu's own move, and which side moves first swaps every frame (pl_list_set, game_timer0 & 1): a throw on frame 4 grabs only when Ryu's side moved first, and the setup makes it so (measured).",
+     "Nothing was blocked, so LP+HP isn't a push block: in a crouch normals are checked before the dash (act_crouching), so it is Ryu's cr.HP, pressed on frame 3 (frame 1's press is lost in the get-up; measured with Ryu) and active on 12.",
+     "Ryu can't be thrown during the get-up or before nml_catch_ng_timer reaches 0, on frame 4 of his own move. Which side moves first swaps every frame (pl_list_set, game_timer0 & 1): a throw on frame 4 grabs only when Ryu's side moves first, and the setup arranges that (measured).",
      "A fighter starting an attack can be thrown, but ↙ holds back, so an HP pressed in the 4 frames after the throw's freeze breaks it (pl_catch_escape: ← or → with HP or HK). Grabbed on 4, apart on 27 (measured with Ryu)."
     ],
     "ev": {
@@ -1908,8 +1903,8 @@
     "short": "block",
     "title": "Mega Man blocks the cr.HP, pushed out of reach",
     "why": [
-     "Nothing was blocked, so LP+HP isn't a push block: in a crouch the game checks normals before the dash (act_crouching), so it is Ryu's cr.HP, pressed on frame 3 (frame 1's press is lost in the get-up; measured with Ryu) and active on 12.",
-     "Blocked it leaves Ryu -7, but the block pushes Mega Man away and nothing of his reaches before Ryu recovers."
+     "Nothing was blocked, so LP+HP isn't a push block: in a crouch normals are checked before the dash (act_crouching), so it is Ryu's cr.HP, pressed on frame 3 (frame 1's press is lost in the get-up; measured with Ryu) and active on 12.",
+     "Blocked, it leaves Ryu -7, but the block pushes Mega Man away: nothing of his reaches before Ryu recovers."
     ],
     "ev": {
      "k": "none",
@@ -1929,7 +1924,7 @@
     "short": "hit",
     "title": "The cr.LK hits the cr.HP's start-up",
     "why": [
-     "Nothing was blocked, so LP+HP isn't a push block: in a crouch the game checks normals before the dash (act_crouching), so it is Ryu's cr.HP, pressed on frame 3 (frame 1's press is lost in the get-up; measured with Ryu) and active on 12.",
+     "Nothing was blocked, so LP+HP isn't a push block: in a crouch normals are checked before the dash (act_crouching), so it is Ryu's cr.HP, pressed on frame 3 (frame 1's press is lost in the get-up; measured with Ryu) and active on 12.",
      "An attack's start-up is no guard."
     ],
     "ev": {
@@ -1952,7 +1947,7 @@
     "short": "hit",
     "title": "The s.HP hits the cr.HP's start-up",
     "why": [
-     "Nothing was blocked, so LP+HP isn't a push block: in a crouch the game checks normals before the dash (act_crouching), so it is Ryu's cr.HP, pressed on frame 3 (frame 1's press is lost in the get-up; measured with Ryu) and active on 12.",
+     "Nothing was blocked, so LP+HP isn't a push block: in a crouch normals are checked before the dash (act_crouching), so it is Ryu's cr.HP, pressed on frame 3 (frame 1's press is lost in the get-up; measured with Ryu) and active on 12.",
      "An attack's start-up is no guard."
     ],
     "ev": {
@@ -2061,7 +2056,7 @@
     "title": "No reversal: thrown on frame 4",
     "why": [
      "In the original game a special pressed during the get-up is refused (sp_ok_ck, N_GET_UP) and the earliest one starts on frame 2: Ryu stands up holding the motion's last direction, not guarding.",
-     "Ryu can't be thrown during the get-up nor before nml_catch_ng_timer is 0. It reaches 0 on frame 4 in Ryu's own move, and which side moves first swaps every frame (pl_list_set, game_timer0 & 1): a throw on frame 4 grabs only when Ryu's side moved first, and the setup makes it so (measured)."
+     "Ryu can't be thrown during the get-up or before nml_catch_ng_timer reaches 0, on frame 4 of his own move. Which side moves first swaps every frame (pl_list_set, game_timer0 & 1): a throw on frame 4 grabs only when Ryu's side moves first, and the setup arranges that (measured)."
     ],
     "ev": {
      "k": "thrR",
@@ -2139,7 +2134,7 @@
     "short": "hit",
     "title": "The attack is active first",
     "why": [
-     "Normals are not held over from the get-up, so the jab has to be pressed on frame 1 itself; a mash does that.",
+     "Normals aren't held over from the get-up: the jab must be pressed on frame 1 itself, as a mash does.",
      "It is active on frame 5."
     ],
     "ev": {
@@ -2162,7 +2157,7 @@
     "short": "hit",
     "title": "The attack is active first",
     "why": [
-     "Normals are not held over from the get-up, so the jab has to be pressed on frame 1 itself; a mash does that.",
+     "Normals aren't held over from the get-up: the jab must be pressed on frame 1 itself, as a mash does.",
      "It is active on frame 5."
     ],
     "ev": {
@@ -2185,7 +2180,7 @@
     "short": "hit",
     "title": "The attack is active first",
     "why": [
-     "Normals are not held over from the get-up, so the jab has to be pressed on frame 1 itself; a mash does that.",
+     "Normals aren't held over from the get-up: the jab must be pressed on frame 1 itself, as a mash does.",
      "It is active on frame 5."
     ],
     "ev": {
@@ -2230,7 +2225,7 @@
     "short": "thrown",
     "title": "Thrown as the jab comes out",
     "why": [
-     "Ryu can't be thrown during the get-up nor before nml_catch_ng_timer is 0. It reaches 0 on frame 4 in Ryu's own move, and which side moves first swaps every frame (pl_list_set, game_timer0 & 1): a throw on frame 4 grabs only when Ryu's side moved first, and the setup makes it so (measured).",
+     "Ryu can't be thrown during the get-up or before nml_catch_ng_timer reaches 0, on frame 4 of his own move. Which side moves first swaps every frame (pl_list_set, game_timer0 & 1): a throw on frame 4 grabs only when Ryu's side moves first, and the setup arranges that (measured).",
      "Throws are settled before the frame's hit check (play_move), so a throw beats an attack that becomes active that frame."
     ],
     "ev": {
@@ -2250,7 +2245,7 @@
     "short": "punished",
     "title": "The jabs are blocked; Mega Man punishes the crouching jabber",
     "why": [
-     "Mega Man blocks the jab and is free before Ryu stops jabbing. Ryu crouches as he jabs, so the follow-up is the quickest normal that reaches a crouch (Magneto against Ryu: free on 26, his cr.LP reaches the crouching Ryu from 222 units and hits on 30 with no dash; the s.LP blast passes over a crouch; measured by the runner's s.punish)."
+     "Mega Man blocks the jab and is free before Ryu stops jabbing. Ryu crouches as he jabs, so the follow-up is the quickest normal that reaches a crouch (measured with Magneto against Ryu: free on 26, his cr.LP reaches the crouching Ryu from 222 units and hits on 30 with no dash; the s.LP blast passes over a crouch)."
     ],
     "ev": {
      "k": "punish",
@@ -2260,7 +2255,7 @@
     "basis": "inferred",
     "uses": [
      "cr.LP pressed on frame 2 (the mash presses on even frames), active on 5",
-     "cr.LP reaches the baiting Mega Man (about 86.5 dots away on frame 5): true",
+     "cr.LP reaches the shimmying Mega Man (about 86.5 dots away on frame 5): true",
      "Mega Man is free while Ryu still jabs, and something of his reaches the crouching jabber (measured with Magneto against Ryu)"
     ]
    },
@@ -2316,15 +2311,15 @@
     "short": "n/a",
     "title": "After a sweep he rolls as he lands: no setup is ready",
     "why": [
-     "Ryu can roll after a sweep: ← ↙ ↓ + a button during the knockdown, and he rolls forward (42 frames) as he lands, with no lying state (the sweep's reaction sets ukemi_flag, as a throw does; measured after Ken's and Magneto's sweeps on Ryu). The attacker is still recovering from his sweep then, so no setup here can be ready for it.",
-     "These cells assume the all-pairs knockdown, the attacker's sweep (the launcher, held down, for Hulk, Spiral and Blackheart). The explorer's Magneto vs Ryu knocks down with the air-combo slam instead, which gives no roll."
+     "Ryu can roll after a sweep: ← ↙ ↓ + a button during the knockdown rolls him forward (42 frames) as he lands, with no lying state (the sweep's reaction sets ukemi_flag, as a throw does; measured after Ken's and Magneto's sweeps on Ryu). The attacker is still recovering from his sweep, so no setup is ready for it.",
+     "These cells follow the all-pairs knockdown: the attacker's sweep (for Hulk, Spiral and Blackheart, the launcher, held down). The explorer's Magneto vs Ryu knocks down with the air-combo slam, which gives no roll."
     ],
     "ev": {
      "k": "none"
     },
     "basis": "data",
     "uses": [
-     "he rolls as he lands from the sweep, before the attacker has recovered from it"
+     "he rolls as he lands from the sweep, before the attacker recovers"
     ]
    },
    {
@@ -2335,15 +2330,15 @@
     "short": "n/a",
     "title": "After a sweep he rolls as he lands: no setup is ready",
     "why": [
-     "Ryu can roll after a sweep: ← ↙ ↓ + a button during the knockdown, and he rolls forward (42 frames) as he lands, with no lying state (the sweep's reaction sets ukemi_flag, as a throw does; measured after Ken's and Magneto's sweeps on Ryu). The attacker is still recovering from his sweep then, so no setup here can be ready for it.",
-     "These cells assume the all-pairs knockdown, the attacker's sweep (the launcher, held down, for Hulk, Spiral and Blackheart). The explorer's Magneto vs Ryu knocks down with the air-combo slam instead, which gives no roll."
+     "Ryu can roll after a sweep: ← ↙ ↓ + a button during the knockdown rolls him forward (42 frames) as he lands, with no lying state (the sweep's reaction sets ukemi_flag, as a throw does; measured after Ken's and Magneto's sweeps on Ryu). The attacker is still recovering from his sweep, so no setup is ready for it.",
+     "These cells follow the all-pairs knockdown: the attacker's sweep (for Hulk, Spiral and Blackheart, the launcher, held down). The explorer's Magneto vs Ryu knocks down with the air-combo slam, which gives no roll."
     ],
     "ev": {
      "k": "none"
     },
     "basis": "data",
     "uses": [
-     "he rolls as he lands from the sweep, before the attacker has recovered from it"
+     "he rolls as he lands from the sweep, before the attacker recovers"
     ]
    },
    {
@@ -2354,15 +2349,15 @@
     "short": "n/a",
     "title": "After a sweep he rolls as he lands: no setup is ready",
     "why": [
-     "Ryu can roll after a sweep: ← ↙ ↓ + a button during the knockdown, and he rolls forward (42 frames) as he lands, with no lying state (the sweep's reaction sets ukemi_flag, as a throw does; measured after Ken's and Magneto's sweeps on Ryu). The attacker is still recovering from his sweep then, so no setup here can be ready for it.",
-     "These cells assume the all-pairs knockdown, the attacker's sweep (the launcher, held down, for Hulk, Spiral and Blackheart). The explorer's Magneto vs Ryu knocks down with the air-combo slam instead, which gives no roll."
+     "Ryu can roll after a sweep: ← ↙ ↓ + a button during the knockdown rolls him forward (42 frames) as he lands, with no lying state (the sweep's reaction sets ukemi_flag, as a throw does; measured after Ken's and Magneto's sweeps on Ryu). The attacker is still recovering from his sweep, so no setup is ready for it.",
+     "These cells follow the all-pairs knockdown: the attacker's sweep (for Hulk, Spiral and Blackheart, the launcher, held down). The explorer's Magneto vs Ryu knocks down with the air-combo slam, which gives no roll."
     ],
     "ev": {
      "k": "none"
     },
     "basis": "data",
     "uses": [
-     "he rolls as he lands from the sweep, before the attacker has recovered from it"
+     "he rolls as he lands from the sweep, before the attacker recovers"
     ]
    },
    {
@@ -2373,8 +2368,8 @@
     "short": "n/a",
     "title": "After a sweep he rolls as he lands: no setup is ready",
     "why": [
-     "Ryu can roll after a sweep: ← ↙ ↓ + a button during the knockdown, and he rolls forward (42 frames) as he lands, with no lying state (the sweep's reaction sets ukemi_flag, as a throw does; measured after Ken's and Magneto's sweeps on Ryu). The attacker is still recovering from his sweep then, so no setup here can be ready for it.",
-     "These cells assume the all-pairs knockdown, the attacker's sweep (the launcher, held down, for Hulk, Spiral and Blackheart). The explorer's Magneto vs Ryu knocks down with the air-combo slam instead, which gives no roll."
+     "Ryu can roll after a sweep: ← ↙ ↓ + a button during the knockdown rolls him forward (42 frames) as he lands, with no lying state (the sweep's reaction sets ukemi_flag, as a throw does; measured after Ken's and Magneto's sweeps on Ryu). The attacker is still recovering from his sweep, so no setup is ready for it.",
+     "These cells follow the all-pairs knockdown: the attacker's sweep (for Hulk, Spiral and Blackheart, the launcher, held down). The explorer's Magneto vs Ryu knocks down with the air-combo slam, which gives no roll."
     ],
     "ev": {
      "k": "none"
@@ -2382,7 +2377,7 @@
     "basis": "inferred",
     "uses": [
      "the instant overhead is judged as a jump-in active on frame 1, though the attacker is rising, not falling",
-     "he rolls as he lands from the sweep, before the attacker has recovered from it"
+     "he rolls as he lands from the sweep, before the attacker recovers"
     ]
    },
    {
@@ -2393,15 +2388,15 @@
     "short": "n/a",
     "title": "After a sweep he rolls as he lands: no setup is ready",
     "why": [
-     "Ryu can roll after a sweep: ← ↙ ↓ + a button during the knockdown, and he rolls forward (42 frames) as he lands, with no lying state (the sweep's reaction sets ukemi_flag, as a throw does; measured after Ken's and Magneto's sweeps on Ryu). The attacker is still recovering from his sweep then, so no setup here can be ready for it.",
-     "These cells assume the all-pairs knockdown, the attacker's sweep (the launcher, held down, for Hulk, Spiral and Blackheart). The explorer's Magneto vs Ryu knocks down with the air-combo slam instead, which gives no roll."
+     "Ryu can roll after a sweep: ← ↙ ↓ + a button during the knockdown rolls him forward (42 frames) as he lands, with no lying state (the sweep's reaction sets ukemi_flag, as a throw does; measured after Ken's and Magneto's sweeps on Ryu). The attacker is still recovering from his sweep, so no setup is ready for it.",
+     "These cells follow the all-pairs knockdown: the attacker's sweep (for Hulk, Spiral and Blackheart, the launcher, held down). The explorer's Magneto vs Ryu knocks down with the air-combo slam, which gives no roll."
     ],
     "ev": {
      "k": "none"
     },
     "basis": "data",
     "uses": [
-     "he rolls as he lands from the sweep, before the attacker has recovered from it"
+     "he rolls as he lands from the sweep, before the attacker recovers"
     ]
    },
    {
@@ -2412,15 +2407,15 @@
     "short": "n/a",
     "title": "After a sweep he rolls as he lands: no setup is ready",
     "why": [
-     "Ryu can roll after a sweep: ← ↙ ↓ + a button during the knockdown, and he rolls forward (42 frames) as he lands, with no lying state (the sweep's reaction sets ukemi_flag, as a throw does; measured after Ken's and Magneto's sweeps on Ryu). The attacker is still recovering from his sweep then, so no setup here can be ready for it.",
-     "These cells assume the all-pairs knockdown, the attacker's sweep (the launcher, held down, for Hulk, Spiral and Blackheart). The explorer's Magneto vs Ryu knocks down with the air-combo slam instead, which gives no roll."
+     "Ryu can roll after a sweep: ← ↙ ↓ + a button during the knockdown rolls him forward (42 frames) as he lands, with no lying state (the sweep's reaction sets ukemi_flag, as a throw does; measured after Ken's and Magneto's sweeps on Ryu). The attacker is still recovering from his sweep, so no setup is ready for it.",
+     "These cells follow the all-pairs knockdown: the attacker's sweep (for Hulk, Spiral and Blackheart, the launcher, held down). The explorer's Magneto vs Ryu knocks down with the air-combo slam, which gives no roll."
     ],
     "ev": {
      "k": "none"
     },
     "basis": "data",
     "uses": [
-     "he rolls as he lands from the sweep, before the attacker has recovered from it"
+     "he rolls as he lands from the sweep, before the attacker recovers"
     ]
    },
    {
@@ -2431,15 +2426,15 @@
     "short": "n/a",
     "title": "After a sweep he rolls as he lands: no setup is ready",
     "why": [
-     "Ryu can roll after a sweep: ← ↙ ↓ + a button during the knockdown, and he rolls forward (42 frames) as he lands, with no lying state (the sweep's reaction sets ukemi_flag, as a throw does; measured after Ken's and Magneto's sweeps on Ryu). The attacker is still recovering from his sweep then, so no setup here can be ready for it.",
-     "These cells assume the all-pairs knockdown, the attacker's sweep (the launcher, held down, for Hulk, Spiral and Blackheart). The explorer's Magneto vs Ryu knocks down with the air-combo slam instead, which gives no roll."
+     "Ryu can roll after a sweep: ← ↙ ↓ + a button during the knockdown rolls him forward (42 frames) as he lands, with no lying state (the sweep's reaction sets ukemi_flag, as a throw does; measured after Ken's and Magneto's sweeps on Ryu). The attacker is still recovering from his sweep, so no setup is ready for it.",
+     "These cells follow the all-pairs knockdown: the attacker's sweep (for Hulk, Spiral and Blackheart, the launcher, held down). The explorer's Magneto vs Ryu knocks down with the air-combo slam, which gives no roll."
     ],
     "ev": {
      "k": "none"
     },
     "basis": "data",
     "uses": [
-     "he rolls as he lands from the sweep, before the attacker has recovered from it"
+     "he rolls as he lands from the sweep, before the attacker recovers"
     ]
    },
    {
@@ -2450,15 +2445,15 @@
     "short": "n/a",
     "title": "After a sweep he rolls as he lands: no setup is ready",
     "why": [
-     "Ryu can roll after a sweep: ← ↙ ↓ + a button during the knockdown, and he rolls forward (42 frames) as he lands, with no lying state (the sweep's reaction sets ukemi_flag, as a throw does; measured after Ken's and Magneto's sweeps on Ryu). The attacker is still recovering from his sweep then, so no setup here can be ready for it.",
-     "These cells assume the all-pairs knockdown, the attacker's sweep (the launcher, held down, for Hulk, Spiral and Blackheart). The explorer's Magneto vs Ryu knocks down with the air-combo slam instead, which gives no roll."
+     "Ryu can roll after a sweep: ← ↙ ↓ + a button during the knockdown rolls him forward (42 frames) as he lands, with no lying state (the sweep's reaction sets ukemi_flag, as a throw does; measured after Ken's and Magneto's sweeps on Ryu). The attacker is still recovering from his sweep, so no setup is ready for it.",
+     "These cells follow the all-pairs knockdown: the attacker's sweep (for Hulk, Spiral and Blackheart, the launcher, held down). The explorer's Magneto vs Ryu knocks down with the air-combo slam, which gives no roll."
     ],
     "ev": {
      "k": "none"
     },
     "basis": "data",
     "uses": [
-     "he rolls as he lands from the sweep, before the attacker has recovered from it"
+     "he rolls as he lands from the sweep, before the attacker recovers"
     ]
    },
    {
@@ -2564,7 +2559,7 @@
     "title": "Shoryuken (L) can't be thrown",
     "why": [
      "True Reversals keeps the press from the get-up's last 10 frames and starts the special on frame 1.",
-     "Ryu can't be thrown during the get-up nor before nml_catch_ng_timer is 0. It reaches 0 on frame 4 in Ryu's own move, and which side moves first swaps every frame (pl_list_set, game_timer0 & 1): a throw on frame 4 grabs only when Ryu's side moved first, and the setup makes it so (measured)."
+     "Ryu can't be thrown during the get-up or before nml_catch_ng_timer reaches 0, on frame 4 of his own move. Which side moves first swaps every frame (pl_list_set, game_timer0 & 1): a throw on frame 4 grabs only when Ryu's side moves first, and the setup arranges that (measured)."
     ],
     "ev": {
      "k": "hitM",
@@ -2596,8 +2591,8 @@
     "basis": "inferred",
     "uses": [
      "Shoryuken (L): starts on frame 1, active on 4, no hurt or throw box on 1–13, 40 frames",
-     "Shoryuken (L) reaches 98 dots; the baiting Mega Man is about 87 dots away on frame 4",
-     "Shoryuken (L) blocked: -18 (18 frames of guard stun assumed)",
+     "Shoryuken (L) reaches 98 dots; the shimmying Mega Man is about 87 dots away on frame 4",
+     "Shoryuken (L) blocked: -18 (18 frames of guard stun, its record's)",
      "Mega Man's fastest normal: s.LP, 2 frames, against a lead of 18",
      "the s.LP reaches Ryu after the pushback"
     ]
@@ -2739,8 +2734,8 @@
    },
    {
     "id": "bait",
-    "name": "Wait and block",
-    "short": "Bait"
+    "name": "Shimmy (back off and block)",
+    "short": "Shimmy"
    },
    {
     "id": "late",
@@ -2774,22 +2769,17 @@
    {
     "id": "tjx",
     "name": "Tri-jump j.HK, cross-up",
-    "why": "n/a after a sweep: Magneto is free on frame -21 after his cr.HK against Mega Man (measured), and this setup's first input is on frame -24; the air-combo slam (test_wakeup.py's knockdown) doesn't knock Mega Man down (measured: the combo drops)"
-   },
-   {
-    "id": "psy",
-    "name": "Psylocke α assist alone",
-    "why": "n/a after a sweep: Magneto is free on frame -21 after his cr.HK against Mega Man (measured), and this setup's first input is on frame -26; the air-combo slam (test_wakeup.py's knockdown) doesn't knock Mega Man down (measured: the combo drops)"
+    "why": "n/a after a sweep: Magneto is free on frame -21 after his cr.HK against Mega Man (measured); this setup starts on frame -24; the air-combo slam (test_wakeup.py's knockdown) doesn't knock Mega Man down (measured: the combo drops)"
    },
    {
     "id": "dashpsy",
     "name": "Dash, assist, jump over",
-    "why": "n/a after a sweep: Magneto is free on frame -21 after his cr.HK against Mega Man (measured), and this setup's first input is on frame -26; the air-combo slam (test_wakeup.py's knockdown) doesn't knock Mega Man down (measured: the combo drops)"
+    "why": "n/a after a sweep: Magneto is free on frame -21 after his cr.HK against Mega Man (measured); this setup starts on frame -26; the air-combo slam (test_wakeup.py's knockdown) doesn't knock Mega Man down (measured: the combo drops)"
    },
    {
     "id": "tje",
     "name": "Empty tri-jump, cr.LK on landing",
-    "why": "Magneto's air dash comes out 10 frames into the super jump at the earliest and lasts 23 frames, skimming 16 dots up, then he falls for 10 more: the earliest empty tri-jump after a knockdown lands on frame 19 (measured)"
+    "why": "Magneto's air dash comes out 10 frames into the super jump at the earliest and lasts 23 frames, 16 dots up; he falls for 10 more: the earliest empty tri-jump after a knockdown lands on frame 19 (measured)"
    }
   ],
   "defences": [
@@ -2825,8 +2815,8 @@
    },
    {
     "id": "tech",
-    "name": "Hold →, mash HP (tech; else s.HP)",
-    "short": "→+HP"
+    "name": "Throw attempt (→+HP mashed; out of reach, s.HP)",
+    "short": "Throw"
    },
    {
     "id": "pb",
@@ -2931,7 +2921,7 @@
     "short": "thrown",
     "title": "Thrown on frame 4",
     "why": [
-     "Mega Man can't be thrown during the get-up nor before nml_catch_ng_timer is 0. It reaches 0 on frame 4 in Mega Man's own move, and which side moves first swaps every frame (pl_list_set, game_timer0 & 1): a throw on frame 4 grabs only when Mega Man's side moved first, and the setup makes it so (measured).",
+     "Mega Man can't be thrown during the get-up or before nml_catch_ng_timer reaches 0, on frame 4 of his own move. Which side moves first swaps every frame (pl_list_set, game_timer0 & 1): a throw on frame 4 grabs only when Mega Man's side moves first, and the setup arranges that (measured).",
      "With nothing out Mega Man isn't guarding, and can be thrown (catch_ck refuses only N_GUARD)."
     ],
     "ev": {
@@ -2986,7 +2976,7 @@
     "short": "block",
     "title": "No throw yet: s.HP is blocked",
     "why": [
-     "Mega Man can't be thrown during the get-up nor before nml_catch_ng_timer is 0. It reaches 0 on frame 4 in Mega Man's own move, and which side moves first swaps every frame (pl_list_set, game_timer0 & 1): a throw on frame 4 grabs only when Mega Man's side moved first, and the setup makes it so (measured).",
+     "Mega Man can't be thrown during the get-up or before nml_catch_ng_timer reaches 0, on frame 4 of his own move. Which side moves first swaps every frame (pl_list_set, game_timer0 & 1): a throw on frame 4 grabs only when Mega Man's side moves first, and the setup arranges that (measured).",
      "No throw comes out before frame 4 (nor on frame 4 when Magneto's side moves first): the →+HP is Magneto's s.HP (pl_nml_atck_ck)."
     ],
     "ev": {
@@ -3080,7 +3070,7 @@
     "short": "thrown",
     "title": "Thrown on frame 4",
     "why": [
-     "Mega Man can't be thrown during the get-up nor before nml_catch_ng_timer is 0. It reaches 0 on frame 4 in Mega Man's own move, and which side moves first swaps every frame (pl_list_set, game_timer0 & 1): a throw on frame 4 grabs only when Mega Man's side moved first, and the setup makes it so (measured).",
+     "Mega Man can't be thrown during the get-up or before nml_catch_ng_timer reaches 0, on frame 4 of his own move. Which side moves first swaps every frame (pl_list_set, game_timer0 & 1): a throw on frame 4 grabs only when Mega Man's side moves first, and the setup arranges that (measured).",
      "With nothing out Mega Man isn't guarding, and can be thrown (catch_ck refuses only N_GUARD)."
     ],
     "ev": {
@@ -3139,7 +3129,7 @@
     "short": "whiffs",
     "title": "No throw yet; s.HP misses",
     "why": [
-     "Mega Man can't be thrown during the get-up nor before nml_catch_ng_timer is 0. It reaches 0 on frame 4 in Mega Man's own move, and which side moves first swaps every frame (pl_list_set, game_timer0 & 1): a throw on frame 4 grabs only when Mega Man's side moved first, and the setup makes it so (measured).",
+     "Mega Man can't be thrown during the get-up or before nml_catch_ng_timer reaches 0, on frame 4 of his own move. Which side moves first swaps every frame (pl_list_set, game_timer0 & 1): a throw on frame 4 grabs only when Mega Man's side moves first, and the setup arranges that (measured).",
      "No throw comes out before frame 4 (nor on frame 4 when Magneto's side moves first): the →+HP is Magneto's s.HP (pl_nml_atck_ck)."
     ],
     "ev": {
@@ -3221,7 +3211,7 @@
     "short": "thrown",
     "title": "Thrown on frame 4",
     "why": [
-     "Mega Man can't be thrown during the get-up nor before nml_catch_ng_timer is 0. It reaches 0 on frame 4 in Mega Man's own move, and which side moves first swaps every frame (pl_list_set, game_timer0 & 1): a throw on frame 4 grabs only when Mega Man's side moved first, and the setup makes it so (measured).",
+     "Mega Man can't be thrown during the get-up or before nml_catch_ng_timer reaches 0, on frame 4 of his own move. Which side moves first swaps every frame (pl_list_set, game_timer0 & 1): a throw on frame 4 grabs only when Mega Man's side moves first, and the setup arranges that (measured).",
      "With nothing out Mega Man isn't guarding, and can be thrown (catch_ck refuses only N_GUARD)."
     ],
     "ev": {
@@ -3276,7 +3266,7 @@
     "short": "hit",
     "title": "No throw yet: s.HP hits",
     "why": [
-     "Mega Man can't be thrown during the get-up nor before nml_catch_ng_timer is 0. It reaches 0 on frame 4 in Mega Man's own move, and which side moves first swaps every frame (pl_list_set, game_timer0 & 1): a throw on frame 4 grabs only when Mega Man's side moved first, and the setup makes it so (measured).",
+     "Mega Man can't be thrown during the get-up or before nml_catch_ng_timer reaches 0, on frame 4 of his own move. Which side moves first swaps every frame (pl_list_set, game_timer0 & 1): a throw on frame 4 grabs only when Mega Man's side moves first, and the setup arranges that (measured).",
      "No throw comes out before frame 4 (nor on frame 4 when Magneto's side moves first): the →+HP is Magneto's s.HP (pl_nml_atck_ck).",
      "Mega Man only guards once an attack of Magneto's side is out (proximity guard, pl_guard_req_ck): holding back with nothing out is a walk."
     ],
@@ -3373,7 +3363,7 @@
     "short": "block",
     "title": "Jumps clear of the throw; air-guards the normal",
     "why": [
-     "Mega Man can't be thrown during the get-up nor before nml_catch_ng_timer is 0. It reaches 0 on frame 4 in Mega Man's own move, and which side moves first swaps every frame (pl_list_set, game_timer0 & 1): a throw on frame 4 grabs only when Mega Man's side moved first, and the setup makes it so (measured).",
+     "Mega Man can't be thrown during the get-up or before nml_catch_ng_timer reaches 0, on frame 4 of his own move. Which side moves first swaps every frame (pl_list_set, game_timer0 & 1): a throw on frame 4 grabs only when Mega Man's side moves first, and the setup arranges that (measured).",
      "Mega Man leaves the ground on frame 5: a ground throw can't take an airborne fighter (catch_stance_ck), so →+HP comes out as Magneto's s.HP (pl_nml_atck_ck).",
      "Holding up-back, Mega Man guards it in the air (measured with Ryu)."
     ],
@@ -3420,7 +3410,7 @@
     "why": [
      "Up held as the get-up ends starts the jump on frame 1; its 4 pre-jump frames are on the ground but have the jump's hurt boxes.",
      "By frame 6 the jump has risen 18 dots, clear of the cr.LK's hit box.",
-     "Magneto has recovered by frame 19 and Mega Man only lands on about 53: escaping gains nothing."
+     "Magneto is free on 19 and Mega Man lands only on about 53: escaping gains nothing."
     ],
     "ev": {
      "k": "esc"
@@ -3468,7 +3458,7 @@
     "why": [
      "Up held as the get-up ends starts the jump on frame 1; its 4 pre-jump frames are on the ground but have the jump's hurt boxes.",
      "The jump's hurt box doesn't come down to the cr.LK's hit box.",
-     "Magneto has recovered by frame 14 and Mega Man only lands on about 53: escaping gains nothing."
+     "Magneto is free on 14 and Mega Man lands only on about 53: escaping gains nothing."
     ],
     "ev": {
      "k": "esc"
@@ -3533,7 +3523,7 @@
     "short": "hit",
     "title": "Jumps clear of the throw; the s.HP catches the jump",
     "why": [
-     "Mega Man can't be thrown during the get-up nor before nml_catch_ng_timer is 0. It reaches 0 on frame 4 in Mega Man's own move, and which side moves first swaps every frame (pl_list_set, game_timer0 & 1): a throw on frame 4 grabs only when Mega Man's side moved first, and the setup makes it so (measured).",
+     "Mega Man can't be thrown during the get-up or before nml_catch_ng_timer reaches 0, on frame 4 of his own move. Which side moves first swaps every frame (pl_list_set, game_timer0 & 1): a throw on frame 4 grabs only when Mega Man's side moves first, and the setup arranges that (measured).",
      "Mega Man leaves the ground on frame 5: a ground throw can't take an airborne fighter (catch_stance_ck), so →+HP comes out as Magneto's s.HP (pl_nml_atck_ck)."
     ],
     "ev": {
@@ -3577,7 +3567,7 @@
     "why": [
      "Up held as the get-up ends starts the jump on frame 1; its 4 pre-jump frames are on the ground but have the jump's hurt boxes.",
      "By frame 6 the jump has risen 18 dots, clear of the cr.LK's hit box.",
-     "Magneto has recovered by frame 19 and Mega Man only lands on about 53: escaping gains nothing."
+     "Magneto is free on 19 and Mega Man lands only on about 53: escaping gains nothing."
     ],
     "ev": {
      "k": "esc"
@@ -3597,7 +3587,7 @@
     "short": "hit",
     "title": "s.HP catches the jump",
     "why": [
-     "Mega Man can't be thrown during the get-up nor before nml_catch_ng_timer is 0. It reaches 0 on frame 4 in Mega Man's own move, and which side moves first swaps every frame (pl_list_set, game_timer0 & 1): a throw on frame 4 grabs only when Mega Man's side moved first, and the setup makes it so (measured).",
+     "Mega Man can't be thrown during the get-up or before nml_catch_ng_timer reaches 0, on frame 4 of his own move. Which side moves first swaps every frame (pl_list_set, game_timer0 & 1): a throw on frame 4 grabs only when Mega Man's side moves first, and the setup arranges that (measured).",
      "No throw comes out before frame 4 (nor on frame 4 when Magneto's side moves first): the →+HP is Magneto's s.HP (pl_nml_atck_ck)."
     ],
     "ev": {
@@ -3622,7 +3612,7 @@
     "why": [
      "Up held as the get-up ends starts the jump on frame 1; its 4 pre-jump frames are on the ground but have the jump's hurt boxes.",
      "The jump's hurt box doesn't come down to the cr.LK's hit box.",
-     "Magneto has recovered by frame 14 and Mega Man only lands on about 53: escaping gains nothing."
+     "Magneto is free on 14 and Mega Man lands only on about 53: escaping gains nothing."
     ],
     "ev": {
      "k": "esc"
@@ -3687,7 +3677,7 @@
     "short": "hit",
     "title": "Jumps clear of the throw; the s.HP catches the jump",
     "why": [
-     "Mega Man can't be thrown during the get-up nor before nml_catch_ng_timer is 0. It reaches 0 on frame 4 in Mega Man's own move, and which side moves first swaps every frame (pl_list_set, game_timer0 & 1): a throw on frame 4 grabs only when Mega Man's side moved first, and the setup makes it so (measured).",
+     "Mega Man can't be thrown during the get-up or before nml_catch_ng_timer reaches 0, on frame 4 of his own move. Which side moves first swaps every frame (pl_list_set, game_timer0 & 1): a throw on frame 4 grabs only when Mega Man's side moves first, and the setup arranges that (measured).",
      "Mega Man leaves the ground on frame 5: a ground throw can't take an airborne fighter (catch_stance_ck), so →+HP comes out as Magneto's s.HP (pl_nml_atck_ck)."
     ],
     "ev": {
@@ -3731,7 +3721,7 @@
     "why": [
      "Up held as the get-up ends starts the jump on frame 1; its 4 pre-jump frames are on the ground but have the jump's hurt boxes.",
      "By frame 6 the jump has risen 18 dots, clear of the cr.LK's hit box.",
-     "Magneto has recovered by frame 19 and Mega Man only lands on about 53: escaping gains nothing."
+     "Magneto is free on 19 and Mega Man lands only on about 53: escaping gains nothing."
     ],
     "ev": {
      "k": "esc"
@@ -3751,7 +3741,7 @@
     "short": "hit",
     "title": "s.HP catches the jump",
     "why": [
-     "Mega Man can't be thrown during the get-up nor before nml_catch_ng_timer is 0. It reaches 0 on frame 4 in Mega Man's own move, and which side moves first swaps every frame (pl_list_set, game_timer0 & 1): a throw on frame 4 grabs only when Mega Man's side moved first, and the setup makes it so (measured).",
+     "Mega Man can't be thrown during the get-up or before nml_catch_ng_timer reaches 0, on frame 4 of his own move. Which side moves first swaps every frame (pl_list_set, game_timer0 & 1): a throw on frame 4 grabs only when Mega Man's side moves first, and the setup arranges that (measured).",
      "No throw comes out before frame 4 (nor on frame 4 when Magneto's side moves first): the →+HP is Magneto's s.HP (pl_nml_atck_ck)."
     ],
     "ev": {
@@ -3831,7 +3821,7 @@
     "short": "tech",
     "title": "Throw broken: both knocked apart",
     "why": [
-     "Mega Man can't be thrown during the get-up nor before nml_catch_ng_timer is 0. It reaches 0 on frame 4 in Mega Man's own move, and which side moves first swaps every frame (pl_list_set, game_timer0 & 1): a throw on frame 4 grabs only when Mega Man's side moved first, and the setup makes it so (measured).",
+     "Mega Man can't be thrown during the get-up or before nml_catch_ng_timer reaches 0, on frame 4 of his own move. Which side moves first swaps every frame (pl_list_set, game_timer0 & 1): a throw on frame 4 grabs only when Mega Man's side moves first, and the setup arranges that (measured).",
      "After the 10-frame freeze, ← or → with HP or HK breaks the throw for 4 frames (pl_catch_escape).",
      "Grabbed on frame 4, knocked apart on 27 (measured with Ryu)."
     ],
@@ -3851,7 +3841,7 @@
     "short": "block",
     "title": "s.HP blocked: Mega Man -19, out of reach",
     "why": [
-     "Measured with Magneto against Ryu: the attacker blocks twice (27 and about 40) and ends about 255 units (153 dots) away, free 6 frames before Mega Man; the punish has to reach Mega Man's recovery from there. Magneto's s.LP does: it hits Ryu on 74 from 264 units.",
+     "Measured with Magneto against Ryu: the attacker blocks twice (27 and about 40) and ends about 255 units (153 dots) away, free 6 frames before Mega Man; the punish must reach Mega Man's recovery from there. Magneto's s.LP does: it hits Ryu on 74 from 264 units.",
      "Magneto's s.LP reaches 139."
     ],
     "ev": {
@@ -3859,7 +3849,7 @@
     },
     "basis": "inferred",
     "uses": [
-     "Mega Man's throw reaches 68 dots; the baiting Magneto is about 83.5 dots away on frame 5 (walk_spd_tbl, from the Magneto vs Ryu measurement)",
+     "Mega Man's throw reaches 68 dots; the shimmying Magneto is about 83.5 dots away on frame 5 (walk_spd_tbl, from the Magneto vs Ryu measurement)",
      "s.HP on block: -19",
      "Magneto's s.LP reaches 139 dots into Mega Man's stepping punch recovery; about 153 apart once both are free",
      "the two blocks push Magneto about as far as Magneto from Ryu, and Mega Man's recovery reaches as far as his s.HP's first active frame"
@@ -3986,8 +3976,8 @@
     "short": "tech",
     "title": "Thrown, but the mash breaks it",
     "why": [
-     "Nothing was blocked, so LP+HP isn't a push block: in a crouch the game checks normals before the dash (act_crouching), so it is Mega Man's cr.HP, pressed on frame 3 (frame 1's press is lost in the get-up; measured with Ryu) and active on 12.",
-     "Mega Man can't be thrown during the get-up nor before nml_catch_ng_timer is 0. It reaches 0 on frame 4 in Mega Man's own move, and which side moves first swaps every frame (pl_list_set, game_timer0 & 1): a throw on frame 4 grabs only when Mega Man's side moved first, and the setup makes it so (measured).",
+     "Nothing was blocked, so LP+HP isn't a push block: in a crouch normals are checked before the dash (act_crouching), so it is Mega Man's cr.HP, pressed on frame 3 (frame 1's press is lost in the get-up; measured with Ryu) and active on 12.",
+     "Mega Man can't be thrown during the get-up or before nml_catch_ng_timer reaches 0, on frame 4 of his own move. Which side moves first swaps every frame (pl_list_set, game_timer0 & 1): a throw on frame 4 grabs only when Mega Man's side moves first, and the setup arranges that (measured).",
      "A fighter starting an attack can be thrown, but ↙ holds back, so an HP pressed in the 4 frames after the throw's freeze breaks it (pl_catch_escape: ← or → with HP or HK). Grabbed on 4, apart on 27 (measured with Ryu)."
     ],
     "ev": {
@@ -4009,8 +3999,8 @@
     "short": "block",
     "title": "Magneto blocks the cr.HP, pushed out of reach",
     "why": [
-     "Nothing was blocked, so LP+HP isn't a push block: in a crouch the game checks normals before the dash (act_crouching), so it is Mega Man's cr.HP, pressed on frame 3 (frame 1's press is lost in the get-up; measured with Ryu) and active on 12.",
-     "Blocked it leaves Mega Man -23, but the block pushes Magneto away and nothing of his reaches before Mega Man recovers."
+     "Nothing was blocked, so LP+HP isn't a push block: in a crouch normals are checked before the dash (act_crouching), so it is Mega Man's cr.HP, pressed on frame 3 (frame 1's press is lost in the get-up; measured with Ryu) and active on 12.",
+     "Blocked, it leaves Mega Man -23, but the block pushes Magneto away: nothing of his reaches before Mega Man recovers."
     ],
     "ev": {
      "k": "none",
@@ -4030,7 +4020,7 @@
     "short": "hit",
     "title": "The cr.LK hits the cr.HP's start-up",
     "why": [
-     "Nothing was blocked, so LP+HP isn't a push block: in a crouch the game checks normals before the dash (act_crouching), so it is Mega Man's cr.HP, pressed on frame 3 (frame 1's press is lost in the get-up; measured with Ryu) and active on 12.",
+     "Nothing was blocked, so LP+HP isn't a push block: in a crouch normals are checked before the dash (act_crouching), so it is Mega Man's cr.HP, pressed on frame 3 (frame 1's press is lost in the get-up; measured with Ryu) and active on 12.",
      "An attack's start-up is no guard."
     ],
     "ev": {
@@ -4142,7 +4132,7 @@
     "title": "No reversal: thrown on frame 4",
     "why": [
      "In the original game a special pressed during the get-up is refused (sp_ok_ck, N_GET_UP) and the earliest one starts on frame 2: Mega Man stands up holding the motion's last direction, not guarding.",
-     "Mega Man can't be thrown during the get-up nor before nml_catch_ng_timer is 0. It reaches 0 on frame 4 in Mega Man's own move, and which side moves first swaps every frame (pl_list_set, game_timer0 & 1): a throw on frame 4 grabs only when Mega Man's side moved first, and the setup makes it so (measured)."
+     "Mega Man can't be thrown during the get-up or before nml_catch_ng_timer reaches 0, on frame 4 of his own move. Which side moves first swaps every frame (pl_list_set, game_timer0 & 1): a throw on frame 4 grabs only when Mega Man's side moves first, and the setup arranges that (measured)."
     ],
     "ev": {
      "k": "thrR",
@@ -4216,7 +4206,7 @@
     "short": "hit",
     "title": "The attack is active first",
     "why": [
-     "Normals are not held over from the get-up, so the jab has to be pressed on frame 1 itself; a mash does that.",
+     "Normals aren't held over from the get-up: the jab must be pressed on frame 1 itself, as a mash does.",
      "It is active on frame 3."
     ],
     "ev": {
@@ -4239,7 +4229,7 @@
     "short": "hit",
     "title": "The attack is active first",
     "why": [
-     "Normals are not held over from the get-up, so the jab has to be pressed on frame 1 itself; a mash does that.",
+     "Normals aren't held over from the get-up: the jab must be pressed on frame 1 itself, as a mash does.",
      "It is active on frame 3."
     ],
     "ev": {
@@ -4303,7 +4293,7 @@
     "short": "punished",
     "title": "The jabs are blocked; Magneto punishes the crouching jabber",
     "why": [
-     "Magneto blocks the jab and is free before Mega Man stops jabbing. Mega Man crouches as he jabs, so the follow-up is the quickest normal that reaches a crouch (Magneto against Ryu: free on 26, his cr.LP reaches the crouching Ryu from 222 units and hits on 30 with no dash; the s.LP blast passes over a crouch; measured by the runner's s.punish)."
+     "Magneto blocks the jab and is free before Mega Man stops jabbing. Mega Man crouches as he jabs, so the follow-up is the quickest normal that reaches a crouch (measured with Magneto against Ryu: free on 26, his cr.LP reaches the crouching Ryu from 222 units and hits on 30 with no dash; the s.LP blast passes over a crouch)."
     ],
     "ev": {
      "k": "punish",
@@ -4313,7 +4303,7 @@
     "basis": "inferred",
     "uses": [
      "cr.LP pressed on frame 2 (the mash presses on even frames), active on 3",
-     "cr.LP reaches the baiting Magneto (about 83.5 dots away on frame 5): true",
+     "cr.LP reaches the shimmying Magneto (about 83.5 dots away on frame 5): true",
      "Magneto is free while Mega Man still jabs, and something of his reaches the crouching jabber (measured with Magneto against Ryu)"
     ]
    },
@@ -4369,15 +4359,15 @@
     "short": "n/a",
     "title": "After a sweep he rolls as he lands: no setup is ready",
     "why": [
-     "Mega Man can roll after a sweep: ← ↙ ↓ + a button during the knockdown, and he rolls forward (42 frames) as he lands, with no lying state (the sweep's reaction sets ukemi_flag, as a throw does; measured after Ken's and Magneto's sweeps on Ryu). The attacker is still recovering from his sweep then, so no setup here can be ready for it.",
-     "These cells assume the all-pairs knockdown, the attacker's sweep (the launcher, held down, for Hulk, Spiral and Blackheart). The explorer's Magneto vs Ryu knocks down with the air-combo slam instead, which gives no roll."
+     "Mega Man can roll after a sweep: ← ↙ ↓ + a button during the knockdown rolls him forward (42 frames) as he lands, with no lying state (the sweep's reaction sets ukemi_flag, as a throw does; measured after Ken's and Magneto's sweeps on Ryu). The attacker is still recovering from his sweep, so no setup is ready for it.",
+     "These cells follow the all-pairs knockdown: the attacker's sweep (for Hulk, Spiral and Blackheart, the launcher, held down). The explorer's Magneto vs Ryu knocks down with the air-combo slam, which gives no roll."
     ],
     "ev": {
      "k": "none"
     },
     "basis": "data",
     "uses": [
-     "he rolls as he lands from the sweep, before the attacker has recovered from it"
+     "he rolls as he lands from the sweep, before the attacker recovers"
     ]
    },
    {
@@ -4388,15 +4378,15 @@
     "short": "n/a",
     "title": "After a sweep he rolls as he lands: no setup is ready",
     "why": [
-     "Mega Man can roll after a sweep: ← ↙ ↓ + a button during the knockdown, and he rolls forward (42 frames) as he lands, with no lying state (the sweep's reaction sets ukemi_flag, as a throw does; measured after Ken's and Magneto's sweeps on Ryu). The attacker is still recovering from his sweep then, so no setup here can be ready for it.",
-     "These cells assume the all-pairs knockdown, the attacker's sweep (the launcher, held down, for Hulk, Spiral and Blackheart). The explorer's Magneto vs Ryu knocks down with the air-combo slam instead, which gives no roll."
+     "Mega Man can roll after a sweep: ← ↙ ↓ + a button during the knockdown rolls him forward (42 frames) as he lands, with no lying state (the sweep's reaction sets ukemi_flag, as a throw does; measured after Ken's and Magneto's sweeps on Ryu). The attacker is still recovering from his sweep, so no setup is ready for it.",
+     "These cells follow the all-pairs knockdown: the attacker's sweep (for Hulk, Spiral and Blackheart, the launcher, held down). The explorer's Magneto vs Ryu knocks down with the air-combo slam, which gives no roll."
     ],
     "ev": {
      "k": "none"
     },
     "basis": "data",
     "uses": [
-     "he rolls as he lands from the sweep, before the attacker has recovered from it"
+     "he rolls as he lands from the sweep, before the attacker recovers"
     ]
    },
    {
@@ -4407,15 +4397,15 @@
     "short": "n/a",
     "title": "After a sweep he rolls as he lands: no setup is ready",
     "why": [
-     "Mega Man can roll after a sweep: ← ↙ ↓ + a button during the knockdown, and he rolls forward (42 frames) as he lands, with no lying state (the sweep's reaction sets ukemi_flag, as a throw does; measured after Ken's and Magneto's sweeps on Ryu). The attacker is still recovering from his sweep then, so no setup here can be ready for it.",
-     "These cells assume the all-pairs knockdown, the attacker's sweep (the launcher, held down, for Hulk, Spiral and Blackheart). The explorer's Magneto vs Ryu knocks down with the air-combo slam instead, which gives no roll."
+     "Mega Man can roll after a sweep: ← ↙ ↓ + a button during the knockdown rolls him forward (42 frames) as he lands, with no lying state (the sweep's reaction sets ukemi_flag, as a throw does; measured after Ken's and Magneto's sweeps on Ryu). The attacker is still recovering from his sweep, so no setup is ready for it.",
+     "These cells follow the all-pairs knockdown: the attacker's sweep (for Hulk, Spiral and Blackheart, the launcher, held down). The explorer's Magneto vs Ryu knocks down with the air-combo slam, which gives no roll."
     ],
     "ev": {
      "k": "none"
     },
     "basis": "data",
     "uses": [
-     "he rolls as he lands from the sweep, before the attacker has recovered from it"
+     "he rolls as he lands from the sweep, before the attacker recovers"
     ]
    },
    {
@@ -4426,15 +4416,15 @@
     "short": "n/a",
     "title": "After a sweep he rolls as he lands: no setup is ready",
     "why": [
-     "Mega Man can roll after a sweep: ← ↙ ↓ + a button during the knockdown, and he rolls forward (42 frames) as he lands, with no lying state (the sweep's reaction sets ukemi_flag, as a throw does; measured after Ken's and Magneto's sweeps on Ryu). The attacker is still recovering from his sweep then, so no setup here can be ready for it.",
-     "These cells assume the all-pairs knockdown, the attacker's sweep (the launcher, held down, for Hulk, Spiral and Blackheart). The explorer's Magneto vs Ryu knocks down with the air-combo slam instead, which gives no roll."
+     "Mega Man can roll after a sweep: ← ↙ ↓ + a button during the knockdown rolls him forward (42 frames) as he lands, with no lying state (the sweep's reaction sets ukemi_flag, as a throw does; measured after Ken's and Magneto's sweeps on Ryu). The attacker is still recovering from his sweep, so no setup is ready for it.",
+     "These cells follow the all-pairs knockdown: the attacker's sweep (for Hulk, Spiral and Blackheart, the launcher, held down). The explorer's Magneto vs Ryu knocks down with the air-combo slam, which gives no roll."
     ],
     "ev": {
      "k": "none"
     },
     "basis": "data",
     "uses": [
-     "he rolls as he lands from the sweep, before the attacker has recovered from it"
+     "he rolls as he lands from the sweep, before the attacker recovers"
     ]
    },
    {
@@ -4445,15 +4435,15 @@
     "short": "n/a",
     "title": "After a sweep he rolls as he lands: no setup is ready",
     "why": [
-     "Mega Man can roll after a sweep: ← ↙ ↓ + a button during the knockdown, and he rolls forward (42 frames) as he lands, with no lying state (the sweep's reaction sets ukemi_flag, as a throw does; measured after Ken's and Magneto's sweeps on Ryu). The attacker is still recovering from his sweep then, so no setup here can be ready for it.",
-     "These cells assume the all-pairs knockdown, the attacker's sweep (the launcher, held down, for Hulk, Spiral and Blackheart). The explorer's Magneto vs Ryu knocks down with the air-combo slam instead, which gives no roll."
+     "Mega Man can roll after a sweep: ← ↙ ↓ + a button during the knockdown rolls him forward (42 frames) as he lands, with no lying state (the sweep's reaction sets ukemi_flag, as a throw does; measured after Ken's and Magneto's sweeps on Ryu). The attacker is still recovering from his sweep, so no setup is ready for it.",
+     "These cells follow the all-pairs knockdown: the attacker's sweep (for Hulk, Spiral and Blackheart, the launcher, held down). The explorer's Magneto vs Ryu knocks down with the air-combo slam, which gives no roll."
     ],
     "ev": {
      "k": "none"
     },
     "basis": "data",
     "uses": [
-     "he rolls as he lands from the sweep, before the attacker has recovered from it"
+     "he rolls as he lands from the sweep, before the attacker recovers"
     ]
    },
    {
@@ -4464,15 +4454,15 @@
     "short": "n/a",
     "title": "After a sweep he rolls as he lands: no setup is ready",
     "why": [
-     "Mega Man can roll after a sweep: ← ↙ ↓ + a button during the knockdown, and he rolls forward (42 frames) as he lands, with no lying state (the sweep's reaction sets ukemi_flag, as a throw does; measured after Ken's and Magneto's sweeps on Ryu). The attacker is still recovering from his sweep then, so no setup here can be ready for it.",
-     "These cells assume the all-pairs knockdown, the attacker's sweep (the launcher, held down, for Hulk, Spiral and Blackheart). The explorer's Magneto vs Ryu knocks down with the air-combo slam instead, which gives no roll."
+     "Mega Man can roll after a sweep: ← ↙ ↓ + a button during the knockdown rolls him forward (42 frames) as he lands, with no lying state (the sweep's reaction sets ukemi_flag, as a throw does; measured after Ken's and Magneto's sweeps on Ryu). The attacker is still recovering from his sweep, so no setup is ready for it.",
+     "These cells follow the all-pairs knockdown: the attacker's sweep (for Hulk, Spiral and Blackheart, the launcher, held down). The explorer's Magneto vs Ryu knocks down with the air-combo slam, which gives no roll."
     ],
     "ev": {
      "k": "none"
     },
     "basis": "data",
     "uses": [
-     "he rolls as he lands from the sweep, before the attacker has recovered from it"
+     "he rolls as he lands from the sweep, before the attacker recovers"
     ]
    },
    {
@@ -4483,15 +4473,15 @@
     "short": "n/a",
     "title": "After a sweep he rolls as he lands: no setup is ready",
     "why": [
-     "Mega Man can roll after a sweep: ← ↙ ↓ + a button during the knockdown, and he rolls forward (42 frames) as he lands, with no lying state (the sweep's reaction sets ukemi_flag, as a throw does; measured after Ken's and Magneto's sweeps on Ryu). The attacker is still recovering from his sweep then, so no setup here can be ready for it.",
-     "These cells assume the all-pairs knockdown, the attacker's sweep (the launcher, held down, for Hulk, Spiral and Blackheart). The explorer's Magneto vs Ryu knocks down with the air-combo slam instead, which gives no roll."
+     "Mega Man can roll after a sweep: ← ↙ ↓ + a button during the knockdown rolls him forward (42 frames) as he lands, with no lying state (the sweep's reaction sets ukemi_flag, as a throw does; measured after Ken's and Magneto's sweeps on Ryu). The attacker is still recovering from his sweep, so no setup is ready for it.",
+     "These cells follow the all-pairs knockdown: the attacker's sweep (for Hulk, Spiral and Blackheart, the launcher, held down). The explorer's Magneto vs Ryu knocks down with the air-combo slam, which gives no roll."
     ],
     "ev": {
      "k": "none"
     },
     "basis": "data",
     "uses": [
-     "he rolls as he lands from the sweep, before the attacker has recovered from it"
+     "he rolls as he lands from the sweep, before the attacker recovers"
     ]
    },
    {
@@ -4573,7 +4563,7 @@
     "title": "Mega Uppercut (L, ground) can be thrown on frame 4",
     "why": [
      "True Reversals keeps the press from the get-up's last 10 frames and starts the special on frame 1.",
-     "Mega Man can't be thrown during the get-up nor before nml_catch_ng_timer is 0. It reaches 0 on frame 4 in Mega Man's own move, and which side moves first swaps every frame (pl_list_set, game_timer0 & 1): a throw on frame 4 grabs only when Mega Man's side moved first, and the setup makes it so (measured).",
+     "Mega Man can't be thrown during the get-up or before nml_catch_ng_timer reaches 0, on frame 4 of his own move. Which side moves first swaps every frame (pl_list_set, game_timer0 & 1): a throw on frame 4 grabs only when Mega Man's side moves first, and the setup arranges that (measured).",
      "Throws are settled before the frame's hit check (play_move), so a throw beats an attack that becomes active that frame."
     ],
     "ev": {
@@ -4605,7 +4595,7 @@
     "basis": "inferred",
     "uses": [
      "Mega Uppercut (L, ground): starts on frame 1, active on 12, no hurt or throw box on 1–0, 41 frames",
-     "Mega Uppercut (L, ground) reaches 82 dots; the baiting Magneto is about 101 dots away on frame 12",
+     "Mega Uppercut (L, ground) reaches 82 dots; the shimmying Magneto is about 101 dots away on frame 12",
      "Magneto blocks Mega Uppercut (L, ground) on 12 (measured): -11",
      "Magneto's fastest normal: cr.LK, 2 frames, against a lead of 11",
      "the cr.LK reaches Mega Man after the pushback"

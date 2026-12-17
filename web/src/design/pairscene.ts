@@ -8,11 +8,13 @@
    0/2, guard 5/0, hit 13/x, get up 17/0 ...); the throw and the air dash differ by character and
    are looked up by name in the animation groups (docs/anim_groups.js). Positions are in sprite
    dots, y up, as Duel.tsx draws them; frame 1 is the defender's first free frame. */
+import { guardStunOf } from './frames';
 import { animAt, chain, dur, type CharData } from '../moves/model';
 import type { Actor, Scene, Seg, Spark } from './Duel';
-import { PB_PRESS, PSY_AT, THR, isCharge, framesOf, jumpHeight, slots, type Box, type Cell, type MoveInfo, type Pair, type Profile } from './allchars';
+import { PB_PRESS, PSY_AT, PSY_LATE, THR, isCharge, framesOf, jumpHeight, slots, type Box, type Cell, type MoveInfo, type Pair, type Profile } from './allchars';
 import { landWait } from './engine';
-import { landWaitFlight, landWaitOf, walkPace } from './profile';
+import { boxContacts } from './boxstep';
+import { GUARD_BACK, guardBackAt, guardBackFrom, landWaitFlight, landWaitOf, walkPace } from './profile';
 
 type Anim = string | [number, number];
 /** the engine's animations every character has, by group and index */
@@ -170,7 +172,26 @@ const RX = -40;
 
 /** a cell of A (setting up) against D (waking up) as a scene; Psylocke is A's partner */
 export function pairScene(cell: Cell, A: Profile, D: Profile, P: Pair, psy: MoveInfo | null, cast: { A: Cast; D: Cast; psy: Cast | null }): PairScene {
-  const a = cell.a, d = cell.d, ev = cell.ev, tr = cell.tr;
+  const S = build(cell, A, D, P, psy, cast, 0), ev = cell.ev;
+  if (ev.k !== 'punish') return S;
+  // a punish is drawn hitting where the boxes meet (boxstep.ts): a move whose hit is a shot (Magneto's
+  // s.HP blast) reaches the defender frames after its start-up says, so it starts sooner, by the
+  // fewest frames that have its boxes meet him on the frame (where none do, as it was)
+  const meetsAt = (X: PairScene) => {
+    const at = ev.at + X.free - 1, a = X.actors.findIndex(x => x.team === 1 && x.point);
+    return boxContacts(X).find(c => c.att === a && c.at >= at - 8)?.at === at;
+  };
+  if (meetsAt(S)) return S;
+  for (let early = 1; early <= 8; early++) { const T = build(cell, A, D, P, psy, cast, early); if (meetsAt(T)) return T; }
+  return S;
+}
+
+/** pairScene's scene, the punish started `early` frames sooner */
+function build(cell: Cell, A: Profile, D: Profile, P: Pair, psy: MoveInfo | null, cast: { A: Cast; D: Cast; psy: Cast | null }, early: number): PairScene {
+  // (a measured hit whose cell's damage went both ways is labelled a trade (test_wakeup_all.py): it
+  // keeps the hit's own fields, and is drawn as that hit)
+  const e0 = cell.ev as Cell['ev'] & { by?: string; how?: string };
+  const a = cell.a, d = cell.d, ev = (e0.k === 'trade' && e0.how ? { ...e0, k: 'hitR' } : e0) as Cell['ev'], tr = cell.tr;
   /** a reversal ending in up comes out on frame 2 from the jump start without True Reversals */
   const chg = d === 'srk' && !tr && !!D.rev && isCharge(D.rev.input);
   const M = new Track(-1), R = new Track(1), sparks: Spark[] = [], labels: { at: number; n: number; text: string }[] = [];
@@ -186,12 +207,13 @@ export function pairScene(cell: Cell, A: Profile, D: Profile, P: Pair, psy: Move
   const gap = gap0 ?? 60, ax = Math.min(205, RX + Math.max(gap, 24));
   /** the frame the attacker's attack is first out (what a guard waits for) */
   let out: number | null = null;
-  const lateAt = L ? 5 + L.startup - 1 : 5, LAND = 4, tjeAt = L ? LAND + L.startup - 1 : 4;
+  const LAND = 4, tjeAt = L ? LAND + L.startup - 1 : 4;
 
   // ---- the attacker, up to the event ----
   const psylocke = (x: number) => {
     if (!psy) return;
-    const at = PSY_AT + 1 - psy.startup;   // active on PSY_AT
+    // active on PSY_AT, later after Magneto's slam for some defenders (PSY_LATE, measured)
+    const at = PSY_AT + (A.id === 0x2C ? PSY_LATE[D.slug] ?? 0 : 0) + 1 - psy.startup;
     Ps = new Track(-1)
       .put(at - 20, 20, 'jumpIn', x + 200, { x1: x, y0: 64, y1: 0, arc: 20 })
       .move(at, psy, x, { arc: 50 })
@@ -205,9 +227,12 @@ export function pairScene(cell: Cell, A: Profile, D: Profile, P: Pair, psy: Move
     const low = d === 'cg' || d === 'pb' || d === 'mash' || (d === 'srk' && !tr && !chg), hb = low ? D.cGuard : D.stand;
     const lo = jm?.hit.length ? Math.min(...jm.hit.map(b => b.lo)) : 40, dTop = hb.length ? Math.max(...hb.map(b => b.hi)) : 90;
     const yHit = Math.max(0, Math.min(44, dTop - lo - 10)), y0 = Math.round(yHit * 7 / 5);
+    // (the kick pressed so that it is active on frame 1: a slower one (Magneto's j.HK, active from its
+    // 7th frame) cuts the air dash sooner; it is drawn falling to the landing on 6)
+    const k0 = attack && jm ? Math.min(-1, 2 - jm.startup) : -1;
     M.put(-40, 6, 'stand', 150).put(-34, 20, 'sjump', 150, { x1: top, y1: 150 })
-      .put(-14, attack ? 13 : 16, dash, top, { x1: land + (cross ? 35 : -8), y0: 150, y1: attack ? y0 : 30 });
-    if (attack && jm) M.move(-1, jm, land + (cross ? 35 : -8), { x1: land, y0, y1: 0, n: 7 } as Partial<Step>).put(6, 60, 'stand', land, cross ? { face: 1 } : {});
+      .put(-14, attack ? k0 + 14 : 16, dash, top, { x1: land + (cross ? 35 : -8), y0: 150, y1: attack ? y0 : 30 });
+    if (attack && jm) M.move(k0, jm, land + (cross ? 35 : -8), { x1: land, y0, y1: 0, n: 6 - k0 } as Partial<Step>).put(6, 60, 'stand', land, cross ? { face: 1 } : {});
     else {
       M.put(2, 2, 'fall', land + (cross ? 35 : -8), { x1: land, y0: 30, y1: 0 });
       if (L) M.move(LAND, L, land).put(LAND + L.total, 50, 'stand', land); else M.put(LAND, 60, 'stand', land);
@@ -219,7 +244,9 @@ export function pairScene(cell: Cell, A: Profile, D: Profile, P: Pair, psy: Move
       const at = 2 - mv.startup;
       M.put(Math.min(-40, at - 2), at - Math.min(-40, at - 2), 'stand', ax).move(at, mv, ax).put(at + mv.total, 80, 'stand', ax); out = 1; break;
     }
-    case 'late': if (L) { M.put(-40, 44, 'stand', ax).move(5, L, ax).put(5 + L.total, 60, 'stand', ax); out = lateAt; } break;
+    // (held back, the guard starts with the low's first frame, flagged as an attack from it: trace
+    // late_sg, Ryu in 5/0 from the cr.LK's start on 5)
+    case 'late': if (L) { M.put(-40, 44, 'stand', ax).move(5, L, ax).put(5 + L.total, 60, 'stand', ax); out = 5; } break;
     case 'ioh': {
       const io = A.ioh; if (!io) break;
       // pressed on the jump's first frame in the air, so that it is active on frame 1
@@ -281,8 +308,17 @@ export function pairScene(cell: Cell, A: Profile, D: Profile, P: Pair, psy: Move
   const step = D.stepHP, rev = D.rev?.m ?? null, jab = D.crLP, dStep = stepOf(cast.D.C, step);
   /** the defender's walking pace forwards and back, dots a frame (profile.ts: walk_spd_tbl, or measured) */
   const wf = walkPace(D.id, 'f'), wb = walkPace(D.id, 'b');
+  /** a reversal that flies as its act carries it (profile.ts landWaitOf): its segments, where the
+   *  track has it in place */
+  let flight: Seg[] | null = null;
+  const flown = (t: number) => {
+    const z = flight?.find(q => t >= q.at && t < q.at + q.n);
+    if (!z) return null;
+    const k = z.n > 1 ? (t - z.at) / z.n : 0, y0 = z.y0 ?? 0;
+    return { x: z.x0 + ((z.x1 ?? z.x0) - z.x0) * k, y: y0 + ((z.y1 ?? y0) - y0) * k + (z.arc ? 4 * z.arc * k * (1 - k) : 0) };
+  };
   /** the defender's body at frame t, with a stepping punch's step in its sprites */
-  const body = (t: number) => { const s = R.at(t), x = R.pos(t).x; return step && s && s.an === step.anim[0] && t < s.at + s.n ? x + R.face * dStep * Math.min(1, (t - s.at) / Math.max(1, step.startup)) : x; };
+  const body = (t: number) => { const f = flown(t); if (f) return f.x; const s = R.at(t), x = R.pos(t).x; return step && s && s.an === step.anim[0] && t < s.at + s.n ? x + R.face * dStep * Math.min(1, (t - s.at) / Math.max(1, step.startup)) : x; };
   /** the defender stops where his body is */
   const cutR = (t: number) => { const bx = body(t), p = R.cut(t); return { ...p, x: bx }; };
   switch (d) {
@@ -307,11 +343,14 @@ export function pairScene(cell: Cell, A: Profile, D: Profile, P: Pair, psy: Move
         const lw = landWaitOf(D.id, rev.anim[0][0], rev.anim[0][1]);
         const n = lw ? landWaitLength(cast.D.C, rev.anim[0][0], rev.anim[0][1], lw) : rev.total, fx = lw ? Math.round(landWaitFlight(lw).x) : 0;
         R.move(1, rev, x, { tint: 'inv', tintN: rev.inv, n }).put(1 + n, 40, 'stand', x + fx);
+        if (lw) flight = landWait(cast.D.C, rev.anim[0][0], rev.anim[0][1], lw, 1, n, { at: 1, n, g: rev.anim[0][0], i: rev.anim[0][1], hold: true, x0: x, face: R.face });
       } else R.put(1, 70, 'crouch', x); break;
     case 'mash': {
-      // a mash presses on frame 1, and that press lands
+      // the mash presses LP on the even frames: he crouches on 1 and the first jab starts on 2
+      // (allchars.ts, measured in every all-pairs mash cell that jabbed)
       if (!jab) { R.put(1, 70, 'crouch', x); break; }
-      let t = 1;
+      R.put(1, 1, 'crouch', x);
+      let t = 2;
       for (; t + jab.total < 70; t += jab.total) R.move(t, jab, x);
       R.put(t, 40, 'crouch', x); break;
     }
@@ -322,15 +361,16 @@ export function pairScene(cell: Cell, A: Profile, D: Profile, P: Pair, psy: Move
     meet(m?.hit ?? [], by.pos(t), faceAt(by, t), hurt, { x: body(t), y: R.pos(t).y }, faceAt(R, t), dflt);
   const hurtOf = (crouch: boolean, guarding: boolean) => guarding ? (crouch ? D.cGuard : D.sGuard) : crouch ? D.crouch : D.stand;
   const crouchingAt = (t: number) => { const s = R.at(t); return !!s && (s.an === 'crouch' || s.an === 'cguard' || (Array.isArray(s.an) && jab != null && s.an === jab.anim[0])); };
-  const stunOf = (m: MoveInfo | null) => m?.rec?.guardStun ?? ({ 1: 11, 2: 14 } as Record<number, number>)[m?.rec?.level ?? 1] ?? 14;
+  const stunOf = (m: MoveInfo | null) => guardStunOf(m?.rec);
   /** the defender's punisher, as engine.ts's: the attacker dashes in and hits him as his move recovers */
   const punish = (t: number) => {
     const m = A.sHP ?? A.low; if (!m) return;
-    const start = t - m.startup + 1, q = M.pos(start - 10), rx = body(t);
+    const start = t - m.startup + 1 - early, q = M.pos(start - 10), rx = body(t);
     const tx = rx + (cross ? -1 : 1) * Math.max(30, Math.min(90, maxF(m.hit) - 8)), mf: 1 | -1 = tx > rx ? -1 : 1;
     M.cut(start - 10);
     M.put(start - 10, 10, 'dash', q.x, { x1: tx, face: mf }).move(start, m, tx, { face: mf }).put(start + m.total, 40, 'stand', tx, { face: mf });
-    const p = { ...R.cut(t), x: rx };
+    // (where he is: in the air if his reversal flies)
+    const p = { ...R.cut(t), x: rx, ...(flown(t) ?? {}) };
     R.knock(t, p, mf === -1 ? -1 : 1, mf === -1 ? 1 : -1, { h: 60, d: 50 });
     const sp = sparkAt(m, M, t, D.stand, 60); sparks.push({ at: t, n: 12, x: sp.x, y: sp.y, kind: 'hit' });
     labels.push({ at: t, n: 30, text: `${an} punishes with ${m.name}.` });
@@ -358,11 +398,12 @@ export function pairScene(cell: Cell, A: Profile, D: Profile, P: Pair, psy: Move
       const sp = sparkAt(m, by, ev.at, hurtOf(ev.crouch, true), ev.crouch ? 30 : 60);
       sparks.push({ at: ev.at, n: 10, x: sp.x, y: sp.y, kind: 'guard' });
       if (ev.pb) {
-        const t = ev.at + 10, who = by, q = who.pos(t);
+        // (from the second frame after the guard's hit stop, guard_back_tbl's 27 frames, 212 dots)
+        const t = guardBackFrom(ev.at, 10), who = by, q = who.pos(t), n = GUARD_BACK.length;
         who.cut(t);
         if (who === Ps) who.put(t, 30, 'leave', q.x, { x1: q.x + 300, y1: 120 });
-        else { const xe = Math.min(205, q.x + (q.x >= p.x ? 1 : -1) * 140); who.put(t, 27, 'guardHit', q.x, { x1: xe }).put(t + 27, 50, 'stand', xe); }
-        labels.push({ at: t, n: 27, text: 'Push block: the attacker slides away (act_guard_back).' });
+        else { const xe = Math.min(205, q.x + (q.x >= p.x ? 1 : -1) * guardBackAt(n)); who.put(t, n, 'guardHit', q.x, { x1: xe }).put(t + n, 50, 'stand', xe); }
+        labels.push({ at: t, n, text: 'Push block: the attacker slides away (act_guard_back).' });
       } else labels.push({ at: ev.at, n: 30, text: cell.title });
       break;
     }
@@ -396,16 +437,18 @@ export function pairScene(cell: Cell, A: Profile, D: Profile, P: Pair, psy: Move
       break;
     }
     case 'hitM': case 'trade': {
-      const q = M.cut(ev.at), by = ev.k === 'hitM' ? ev.by : 'rev', m = by === 'jab' ? jab : by === 'chp' ? D.crHP : rev;
+      // (a trade with no second frame: both on its frame)
+      const then = ev.k === 'trade' ? ev.then ?? ev.at : ev.at;
+      const q = M.cut(ev.at), by = ev.k === 'hitM' ? ev.by : d === 'mash' ? 'jab' : 'rev', m = by === 'jab' ? jab : by === 'chp' ? D.crHP : rev;
       if (by === 'jab' && jab) { const e = ev.at - jab.startup + 1 + jab.total; R.cut(e); R.put(e, 60, 'crouch', R.pos(e).x); }
       const sp = meet(m?.hit ?? [], { x: body(ev.at), y: R.pos(ev.at).y }, faceAt(R, ev.at), q.y > 8 ? A.jump : A.stand, q, faceAt(M, ev.at), 50);
       if (by === 'jab' && q.y < 8) M.react(ev.at, 'hitHi', q, q.x >= R.pos(ev.at).x ? 1 : -1, q.x >= R.pos(ev.at).x ? -1 : 1, 11);
       else M.knock(ev.at, q, q.x >= R.pos(ev.at).x ? 1 : -1, q.x >= R.pos(ev.at).x ? -1 : 1, { h: by === 'rev' ? 70 : 25, d: 60 });
       sparks.push({ at: ev.at, n: 12, x: sp.x, y: sp.y, kind: 'hit' });
       if (ev.k === 'trade') {
-        const p = cutR(ev.then), hitter = Ps ?? M;
-        R.knock(ev.then, p, away(ev.then, hitter), toM(ev.then), { h: 20, d: 50 });
-        sparks.push({ at: ev.then, n: 12, x: (p.x + hitter.pos(ev.then).x) / 2, y: Math.max(40, p.y + 30), kind: 'hit' });
+        const p = cutR(then), hitter = Ps ?? M;
+        R.knock(then, p, away(then, hitter), toM(then), { h: 20, d: 50 });
+        sparks.push({ at: then, n: 12, x: (p.x + hitter.pos(then).x) / 2, y: Math.max(40, p.y + 30), kind: 'hit' });
       }
       labels.push({ at: ev.at, n: 30, text: cell.title });
       break;
@@ -477,7 +520,9 @@ export function pairScene(cell: Cell, A: Profile, D: Profile, P: Pair, psy: Move
       const w = landWaitOf(c.C.id, z.g, z.i);
       return w ? landWait(c.C, z.g, z.i, w, z.at, z.n, { ...z, hold: true, traced: true }) : [z];
     }).sort((p, q) => p.at - q.at);
-    actors.push({ C: c.C, pix: c.pix, segs, colour: 0, front });
+    // (the sides: the defender's team 0, the attacker's and Psylocke's 1, as engine.ts's scenes)
+    const psyOf = c === cast.psy && t === Ps;
+    actors.push({ C: c.C, pix: c.pix, segs, colour: 0, front, team: front ? 0 : 1, point: !psyOf, assist: psyOf });
   }
   return {
     actors, total: lead + 70, free: lead,

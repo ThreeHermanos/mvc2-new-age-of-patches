@@ -6,6 +6,8 @@
    The explorer's cell shows the sub-game's verdict (subVerdict); picking it opens the
    sub-matrix over the main matrix (SecondOverlay). */
 import { useEffect, useRef, useState } from 'react';
+import { lines } from './best';
+import { CONFIRMS } from './engine';
 import type { Loaded } from './frames';
 import { Info } from './parts';
 import { CAP_LAND, CHAIN_H, CHAIN_LK, corridorHits, LIGHT, secondScene } from './second';
@@ -31,17 +33,19 @@ type Cell ={ k: string; side: 'M' | 'R' | 'N' | 'H'; at: number | null; combo?: 
   combo_all?: boolean;
   /** after a hit: Ryu's measured states from the first contact, as runs (wakeup_hit_results.py ryu_runs):
    *  k hit, air (launched), rec (recovering in the air), down, getup or free; heights in dots */
-  ryu?: { f: number; n: number; k: 'hit' | 'air' | 'rec' | 'down' | 'getup' | 'jump' | 'free'; y0: number; y1: number; py: number; pf: number; x0: number; x1: number }[];
+  ryu?: { f: number; n: number; k: 'hit' | 'air' | 'rec' | 'down' | 'getup' | 'jump' | 'free'; y0: number; y1: number; py: number; pf: number; x0: number; x1: number; ys?: number[]; xs?: number[] }[];
   /** a happy birthday (side H): Magneto's snapback, on its own or ending a chain, hits both Ryu and
-   *  Captain Commando, Ryu still in hit stun (wakeup_hit_results.py extra); any other move hitting
-   *  both is not one. at: the snapback's hit on Captain, ryu_hit: its hit on Ryu, cap_damage: Captain's
-   *  damage from it */
-  hb?: { at: number; ryu_hit: number; cap_damage: number };
+   *  Captain Commando, Ryu still in hit stun (wakeup_hit_results.py extra); or (by 'psy') Psylocke's
+   *  call and Magneto's chain hit both, and Magneto is free while Ryu is still in its hit stun, close
+   *  enough to go on into a combo on both (wakeup2_results.py psy_birthday). at: the hit on Captain,
+   *  ryu_hit: the hit on Ryu, cap_damage: Captain's damage, free: Magneto's free frame */
+  hb?: { at: number; ryu_hit: number; cap_damage: number; by?: 'psy' | 'snap'; free?: number; cap_dx?: number };
   /** Captain Commando hit by Magneto's side in the cell: his damage in all, and the first hit's frame */
   cap_damage?: number; cap_at?: number;
   /** Magneto's measured states from the first contact, as runs (wakeup_hit_results.py mag_runs):
    *  act (20 normal, 21 special, 29 hyper or snapback), atk (ATCK_NO), places in dots */
-  mag?: { f: number; n: number; act: number; atk: number | null; x0: number; x1: number; y0: number; y1: number }[];
+  mag?: { f: number; n: number; act: number; atk: number | null; x0: number; x1: number; y0: number; y1: number; ys?: number[] }[];
+  /* (ys: a run's heights frame by frame, in dots, where a straight line from y0 to y1 is off them: wakeup_hit_results.py keep_ys) */
   /** the hyper combo and snapback stops (game_stop set) and the hyper combo's background
    *  (hyper_bg_req), measured, as runs [first frame, frames] (wakeup_hit_results.py) */
   stop?: [number, number][]; bg?: [number, number][] };
@@ -63,6 +67,21 @@ export type SecondData = { mag: Record<string, { name: string; height: string; s
 export type SecondCell = Cell;
 /** Magneto's option m as state st plays it */
 export const mag2Name = (D: SecondData, st: string, m: string) => D.states[st]?.names?.[m] ?? D.mag[m].name;
+/** a follow-up's name as short as a matrix cell takes it: BnB (bread and butter) for a light → medium
+ *  chain with Psylocke's assist (A1) and what follows it, BnB snap for a light → medium chain into the
+ *  snapback, with or without her (the buttons are the second step's); TJ for the tri-jump, → for what
+ *  it goes on into */
+export const abbr = (name: string) => /^(Psylocke \(A1\), )?(cr\.LK → cr\.MK|cr\.MK chained|cr\.LP → cr\.MP|cr\.MP chained).*snapback/.test(name) ? 'BnB snap'
+  : /^Psylocke \(A1\), |^cr\.LK → cr\.MK → assist/.test(name) ? 'BnB' : name
+  .replace(/, super jump j\.(\w+)/, ' → sj.$1').replace(/, (cancelled into the )?snapback/, ' → snap')
+  .replace(/^(wait, )?dash cr\.LK as Ryu lands$/, 'dash cr.LK')
+  .replace(/^(cr\.LK|cr\.LP|s\.LP|s\.LK), (LK|LP) again: chains to (\S+?),?( .*)?$/, '$1 → $3')
+  .replace(/^(front |cross-up )?tri-jump.*?( again)?$/, (_m, k: string | undefined) => k === 'cross-up ' ? 'TJ cross' : 'TJ')
+  .replace(/^cancel into (the )?/, '→ ').replace(/Magnetic Shockwave/, 'Shockwave').replace(/ launcher/, '')
+  .replace(/ as soon as free$/, '').replace(/^walk-in throw$/, 'throw').replace(/, long reach \(walks in\)$/, '')
+  .replace(/^dash in, cr\.LK, LK again$/, 'dash cr.LK → cr.MK').replace(/^dash in, /, 'dash ')
+  .replace(/^from the air: .*j\.HP.*$/, 'j.HP').replace(/ from where he lands.*$/, '')
+  .replace(/ chained/, '').replace(/,$/, '').replace(/ \(A1\)| \(↓↘→ \+ A1\)/g, '');
 export type SecondState = State;
 
 let bundled: Promise<SecondData> | undefined;
@@ -82,7 +101,8 @@ const STATE_OF: Record<string, Record<string, string>> = {
   meaty: { cg: 'meaty_blk', nj: 'meaty_nj', fj: 'meaty_fj', cnj: 'meaty_nj', cfj: 'meaty_fj' },
   slp: { sg: 'slp_blk', ub: 'slp_blk' },
   tjf: { sg: 'tjf_blk', ub: 'tjf_blk' },
-  tjx: { xg: 'tjx_blk', fj: 'tjx_blk' },
+  // the throw attempt's → guards the cross-up as well: the same block, its HP mash then one of Ryu's second choices
+  tjx: { xg: 'tjx_blk', fj: 'tjx_blk', cfj: 'tjx_blk', tech: 'tjx_blk' },
 };
 /** the jump-outs: Ryu jumped out of the meaty, nothing touched, and both choose again while he is in the air */
 const JUMPED = (st: string) => st === 'meaty_nj' || st === 'meaty_fj';
@@ -103,34 +123,51 @@ export const stepStart = (S: SecondState) => {
 
 export const hitState = (D: SecondData, a: string, d: string, call = false, tr = false) => {
   const key = d + (tr ? 'T' : '');
-  // after a hit; or a block that the Corridor punishes, where the step is Magneto's cancel (test_wakeup_cancel.py)
-  return Object.keys(D.states).find(st => st.endsWith('+call') === call && (D.states[st].kind === 'hit' || D.states[st].kind === 'cancel') && D.states[st].a === a
+  // after a hit (not a hit confirm's: it ends the scenario, engine.ts CONFIRMS); or a block that the Corridor punishes, where the step is Magneto's cancel (test_wakeup_cancel.py)
+  return Object.keys(D.states).find(st => st.endsWith('+call') === call && ((D.states[st].kind === 'hit' && !CONFIRMS.has(a)) || D.states[st].kind === 'cancel') && D.states[st].a === a
     && Array.isArray(D.states[st].covers) && D.states[st].covers!.includes(key)) ?? null;
 };
-
-/** Ryu's answers, short enough for a cell */
-const RYU_SHORT: Record<string, string> = { cg: 'crouch guard', sg: 'stand guard', ub: 'jump back', mash: 'jab', thr: 'throw', srk: 'SRK', pb: 'push block',
-  jhk: 'j.HK', chicken: 'chicken guard', landsrk: 'SRK on landing', landcg: 'guard on landing' };
 
 const fmt = (n: number) => (n > 0 ? '+' : '') + n;
 const pct = (p: number) => `${Math.round(p * 100)}%`;
 const list = (xs: string[]) => xs.length < 2 ? xs.join('') : `${xs.slice(0, -1).join(', ')} and ${xs[xs.length - 1]}`;
 
-export type SubVerdict = { side: 'M' | 'R' | 'N'; head: string; tail: string; text: string };
+export type SubVerdict = { side: 'M' | 'R' | 'N' | 'H'; head: string; tail: string; text: string };
+
+/** after a hit: Magneto's follow-ups, each at its worst over Ryu's answers, the best first (best.ts) */
+export const hitLines = (D: SecondData, st: string) => { const { mags, ryus } = stepAxes(D, st); return lines(D.states[st].cells, mags, ryus); };
+
+/** a state's follow-ups and answers, in the matrix's order */
+export function stepAxes(D: SecondData, st: string) {
+  const S = D.states[st];
+  const mags = S.mags ?? Object.keys(D.mag).filter(m => S.cells[m]);
+  return { mags, ryus: S.ryus ?? Object.keys(D.ryu).filter(r => mags.some(m => S.cells[m]?.[r])) };
+}
 
 /** the sub-game's result, for the parent cell (head, tail) and in words (text) */
 export function subVerdict(D: SecondData, st: string): SubVerdict | null {
   const G = D.states[st]?.game;
   if (!G) return null;
+  if (D.states[st].kind === 'hit') {
+    // after a hit Ryu's answer matters only where Magneto drops the combo: the step is its best
+    // follow-up at its worst
+    const L = hitLines(D, st)[0];
+    if (!L) return null;
+    const name = mag2Name(D, st, L.m), dmg = L.c.dmg.ryu;
+    const head = L.c.side === 'H' ? 'happy birthday' : L.c.side === 'M' ? 'Magneto' : L.c.side === 'R' ? 'Ryu' : 'neutral';
+    // (the cell names no options: the Guaranteed outcome setting's cells do, Explorer.tsx bestOf)
+    return { side: L.c.side, head, tail: L.combos ? `combo, ${dmg}` : L.c.side === 'M' || L.c.side === 'H' ? `hits, ${dmg}` : L.c.side === 'R' ? 'Ryu punishes' : 'dropped',
+      text: L.combos ? `Best: ${name}, ${L.c.side === 'H' ? 'a happy birthday' : 'a combo'}.` : `Best: ${name}, ${short(L.c)}: no combo.` };
+  }
   if (G.mag_dominant.length) return { side: 'M', head: 'Magneto', tail: G.mag_dominant.length === 1 ? '1 follow-up beats all' : `${G.mag_dominant.length} follow-ups beat all`,
     text: `Magneto wins outright: ${list(G.mag_dominant.map(m => mag2Name(D, st, m)))} each beat every answer.` };
-  if (G.ryu_dominant.length) return { side: 'R', head: 'Ryu', tail: `${G.ryu_dominant.map(r => RYU_SHORT[r] ?? r).join(', ')} beats all`,
+  if (G.ryu_dominant.length) return { side: 'R', head: 'Ryu', tail: G.ryu_dominant.length === 1 ? '1 answer beats all' : `${G.ryu_dominant.length} answers beat all`,
     text: `Ryu wins outright: ${list(G.ryu_dominant.map(r => D.ryu[r]))} beats every follow-up.` };
   // a cancel step whose best is to get away: the cancel lands nothing, and nothing lands on him
   const away = D.states[st].kind === 'cancel' && Math.abs(G.value) < 0.05 ? Object.keys(G.mag).filter(m => G.mag[m] > 0.5)[0] : undefined;
-  if (away) return { side: 'N', head: 'neutral', tail: `${mag2Name(D, st, away).replace(/^cancel into /, '')} escapes`,
+  if (away) return { side: 'N', head: 'neutral', tail: 'Magneto escapes',
     text: `Neutral: ${mag2Name(D, st, away)} gets Magneto away from the Corridor whatever Ryu does, and nothing lands on either side; without it the Corridor hits him.` };
-  if (G.ryu_safe.length) return { side: 'N', head: 'neutral', tail: `${G.ryu_safe.map(r => RYU_SHORT[r] ?? r).join(', ')} safe`,
+  if (G.ryu_safe.length) return { side: 'N', head: 'neutral', tail: `${G.ryu_safe.length} safe for Ryu`,
     text: `Neutral: against ${list(G.ryu_safe.map(r => D.ryu[r]))} nothing of Magneto's lands.` };
   const side = G.value > 0.05 ? 'M' : G.value < -0.05 ? 'R' : 'N';
   return { side, head: 'a guess', tail: `Magneto ${fmt(Math.round(G.value * 100))} in 100`,
@@ -181,7 +218,7 @@ function capFate(c: Cell, f: NonNullable<Cell['cap']>) {
 
 function sentence(c: Cell, mag: string, ryu: string, call = false) {
   // Captain hit too by a move that isn't the snapback: the cell keeps its own verdict
-  const capToo = !c.hb && c.k !== 'hitC' && c.cap_damage ? ` Captain Commando is hit too (${c.cap_damage} damage), not by the snapback: no happy birthday.` : '';
+  const capToo = !c.hb && c.k !== 'hitC' && c.cap_damage ? ` Captain Commando is hit too (${c.cap_damage} damage), but not as a happy birthday: not by the snapback, and Magneto isn't free while Ryu is still hit.` : '';
   return cellSentence(c, mag, ryu, call) + capToo + capNote(c, call);
 }
 
@@ -189,7 +226,8 @@ function cellSentence(c: Cell, mag: string, ryu: string, call: boolean) {
   const at = c.at != null ? ` on frame ${c.at}` : '';
   const after = c.adv == null ? '' : c.adv === 0 ? ' Afterwards both are free on the same frame.'
     : ` Afterwards ${c.adv > 0 ? 'Magneto' : 'Ryu'} is free first, by ${Math.abs(c.adv)}.`;
-  if (c.hb) return `Happy birthday: ${/snapback/.test(mag) && !/^snapback/.test(mag) ? `Magneto's ${mag}: the snapback` : 'Magneto\'s snapback'} hits both Ryu (frame ${c.hb.ryu_hit}) and Captain Commando (frame ${c.hb.at}), Ryu still in hit stun (${c.dmg.ryu} damage to Ryu in all, ${c.hb.cap_damage} to Captain).${after}`;
+  if (c.hb?.by === 'psy') return `Happy birthday: Psylocke's blade and the chain hit both Ryu (frame ${c.hb.ryu_hit}) and Captain Commando (frame ${c.hb.at}), and Magneto is free on ${c.hb.free} with Ryu still in hit stun: close to both, free to go on into a combo on both (${c.dmg.ryu} damage to Ryu, ${c.hb.cap_damage} to Captain).${after}`;
+  if (c.hb) return `Happy birthday: ${/snapback/.test(mag) && !/^snapback/.test(mag) ? `Magneto's ${mag}: the snapback` : 'Magneto\'s snapback'} hits both Ryu (frame ${c.hb.ryu_hit}) and Captain Commando (frame ${c.hb.at}), Ryu still in hit stun (${c.dmg.ryu} damage to Ryu in all, ${Math.max(c.hb.cap_damage, c.dmg.captain ?? 0)} to Captain).${after}`;
   if (byCorridor(c)) return `Captain Commando's Corridor hits Magneto${at} (${c.dmg.magneto} damage).${after}`;
   if (call && c.k === 'mblocked' && c.cap?.fate === 'block') return `Nothing lands on either side: Magneto blocks Captain Commando's Corridor on frame ${c.cap.at}.${after}`;
   switch (c.k) {
@@ -235,33 +273,37 @@ export function SecondOverlay({ D, st, title, onClose, pick, setPick, third, onT
     {!S || !Object.keys(S.cells).length ? <p className="sub">Not measured.</p> : <>
     <p className="sub">{cancel
       ? <>Ryu blocked the {LIGHT[S.a]} on frame {S.contact}, and Captain Commando's Corridor reaches Magneto in its
-        recovery: without a cancel he is hit. So at the block he chooses: cancel the {LIGHT[S.a]} into the EM Disruptor
-        (a special){mags.includes('shock') ? ', the Magnetic Shockwave (a hyper, one bar)' : ''} or Flight (a special), or no cancel. The game lets a
+        recovery: without a cancel he is hit. So at the block he chooses: cancel the {LIGHT[S.a]} into{mags.includes('em') ? ' the EM Disruptor (a special),' : ''}{mags.includes('shock') ? ' the Magnetic Shockwave (a hyper, one bar),' : ''} Flight (a special), or no cancel. The game lets a
         special or a hyper cancel any frame of his normals, blocked, hit or whiffed (none of them sets the no-cancel
         flag, 0x20). Ryu answers from his free frame. Every cell is measured in Flycast.</>
       : hit
-      ? <>The {S.a === 'tjx' ? 'cross-up j.HK' : LIGHT[S.a]} hit Ryu on frame {S.contact}: he is hit until frame {S.free.ryu - 1} and
-        Magneto is free on {S.free.magneto}{S.mland && S.mland > S.free.magneto ? `, on the ground on ${S.mland}` : ''}. Magneto's follow-up, against what Ryu does once he is free; a follow-up that hits
-        inside the hit stun is a combo, whatever Ryu chose. {S.a === 'psy' || S.a === 'dashpsy' ? 'Psylocke is still out from the setup, so A1 calls nothing until she has gone.' : 'Psylocke is always there to call (A1).'} Every cell is measured in Flycast.</>
+      ? <>Magneto's follow-ups, best first.</>
       : jumped
       ? <>The low passed under the jump, so nothing touched: Magneto is free on frame {S.free.magneto} and Ryu lands on {S.free.ryu}.
         Both choose again while Ryu is in the air. Every cell is measured in Flycast.</>
       : <>Both choose again once the light is blocked. Without a second attack Ryu is free on frame {S.free.ryu} and
         Magneto on {S.free.magneto}. Every cell is measured in Flycast.</>}
-      {S.call && <> Captain Commando lands on frame 23 and looks at Ryu only then: if Ryu is hit or thrown on that frame he
+      {S.call && !hit && <> Captain Commando lands on frame 23 and looks at Ryu only then: if Ryu is hit or thrown on that frame he
         leaves without attacking; otherwise his Corridor starts, reaches Magneto on 37, and plays out whatever happens to Ryu after.</>}
       <Info title="How the second step is played">
         {cancel ? <p>The cancel's motion is entered during the {LIGHT[S.a]} and its button pressed in the block's hit stop,
-          when the game reads it; the special or hyper starts as the hit stop ends. The EM Disruptor is ←↙↓↘→ + LP,{mags.includes('shock') ? ' the Magnetic Shockwave ↓↘→ + LP+HP (one bar),' : ''} Flight ↓↙← + LK+HK, then up, away from the Corridor's line. A Variable
+          when the game reads it; the special or hyper starts as the hit stop ends.{mags.includes('em') ? ' The EM Disruptor is ←↙↓↘→ + LP.' : ''}{mags.includes('shock') ? ' The Magnetic Shockwave is ↓↘→ + LP+HP (one bar).' : ''} Flight is ↓↙← + LK+HK, then up, away from the Corridor's line. A Variable
           Counter (←↙↓ + assist) needs Magneto in guard stun, which his own move's recovery is not, so it has no column
-          here. Ryu answers from his free frame: a guard, a jump back, the jab mash, the throw mash or a Shoryuken.</p>
-        : hit ? <p>Magneto's follow-ups: the same tri-jump again, the shimmy, Psylocke's call (A1) with the light → medium
+          here. Ryu answers from his free frame: a guard, a jump back, the jab mash, the throw mash or a heavy fireball.</p>
+        : hit ? <><p>The {S.a === 'tjx' ? 'cross-up j.HK' : LIGHT[S.a]} hit Ryu on frame {S.contact}: he is hit until frame {S.free.ryu - 1} and
+          Magneto is free on {S.free.magneto}{S.mland && S.mland > S.free.magneto ? `, on the ground on ${S.mland}` : ''}. A follow-up that hits
+          inside the hit stun is a combo, whatever Ryu chose. {S.a === 'psy' || S.a === 'dashpsy' ? 'Psylocke is still out from the setup, so A1 calls nothing until she has gone.' : 'Psylocke is always there to call (A1).'} Every cell is measured in Flycast.</p>
+          {S.call && <p>Captain Commando lands on frame 23 and looks at Ryu only then: if Ryu is hit or thrown on that frame he
+          leaves without attacking; otherwise his Corridor starts, reaches Magneto on 37, and plays out whatever happens to Ryu after.</p>}
+          <p>Magneto's follow-ups: the same tri-jump again, the shimmy, Psylocke's call (A1) with the light → medium
           chain, the cr.HP launcher and the cr.HK. MvC2 has no medium button: a medium is the light pressed again in a chain.
           {CHAIN_LK.has(S.a) ? ' After his own cr.LK, LK again is the cr.MK, and the heavies chain into the cr.LK too.'
             : CHAIN_H.has(S.a) ? ' The heavies chain into his s.LP; LK starts no chain from it, so the call comes with a cr.LK from his free frame, then LK again for the cr.MK.'
             : ` He starts on his first frame on the ground (${S.mland ?? S.free.magneto}): the cr.LK, then LK again for the cr.MK; the heavies from that frame too.`}
-          {' '}Ryu answers from his free frame: a guard, a jump back, the jab mash, the throw mash or a Shoryuken. Push block
-          needs a block to start from, so it isn't one of his answers here.</p>
+          {' '}The shimmy walks back while Ryu can't act, then crouch-guards from his free frame: it never attacks. Ryu answers
+          from his free frame: a guard, a jump back, the jab mash, the throw mash or a heavy fireball; push block needs a block to
+          start from, so it isn't one of his answers here. Each follow-up is listed at its worst over Ryu's answers: a
+          combo lands whatever he does.{na.length ? ` Not possible here: ${list(na.map(([, u]) => `${u.name} (${u.why})`))}.` : ''}</p></>
         : jumped ? <p>Magneto answers the jump from his free frame: a standing guard (a jump-in attack is an overhead), an
           s.HP or a cr.HP at Ryu coming down, a cr.LK active as he lands, or →+HP as he lands. Ryu's j.HK comes on the way
           down; the chicken guard holds ← from his first frame off the ground, guarding whatever reaches him in the air,
@@ -271,19 +313,26 @@ export function SecondOverlay({ D, st, title, onClose, pick, setPick, third, onT
           : `start on his first frame on the ground, ${S.a === 'tjx' ? 16 : 14} (after the front tri-jump he is free in the air on 12, where a button is an air normal); a medium only comes from a chain, so those are a light and the medium chained to it`}.</p>}
         {S.call && <p>Ryu called Captain Commando as he got up: he lands between them on frame 23. An assist can't guard, so
           Magneto's last options go after him instead.</p>}
-        <p>A cell is Magneto's (red) or Ryu's (green) when he hits or throws first. With nothing landing it is neutral
-          (amber): after blocks it names who is free first, by how many frames (even: the same frame); with no contact at
-          all it is plain neutral.{S.call && (hit || cancel) && <> A happy birthday (black) is Magneto's too: his snapback, on its own or
-          at the end of a chain, hits both Ryu and Captain Commando, who can't guard as an assist and takes the damage for
-          free. Another move that hits both (a cr.HP, the Shockwave) keeps the cell's own colour, and its text says
-          Captain was hit too.</>}</p>
+        <p><a href="#about-steps">How a step is read: the cell colours and the neutral rule</a> (About).</p>
       </Info></p>
     {V && <div className={'verdict ' + V.side}>{V.text}</div>}
-    {S.call && (hit || cancel) && <div className="legend"><span className="M">Magneto hits</span>{mags.some(m => ryus.some(r => S.cells[m]?.[r]?.hb)) && <span className="H">happy birthday: the snapback hits Ryu and Captain Commando</span>}
+    {S.call && (hit || cancel) && <div className="legend"><span className="M">Magneto hits</span>{mags.some(m => ryus.some(r => S.cells[m]?.[r]?.hb)) && <span className="H">happy birthday: Ryu and Captain Commando both hit, Magneto free to combo them</span>}
       <span className="R">Ryu hits</span><span className="N">neutral</span></div>}
     <div className="ov-body">
       <div className="ov-table">
-        <table className="mx sub2">
+        {hit ? <table className="mx sub2 hitlist">
+          <thead><tr><th>Magneto's follow-up</th><th>Result</th></tr></thead>
+          <tbody>{hitLines(D, st).map(L => {
+            const on = pick && pick[0] === L.m && pick[1] === L.r, nx = third?.(L.m, L.r), name = mag2Name(D, st, L.m);
+            const say = sentence(L.c, name, D.ryu[L.r], !!S.call) + (nx ? ' Not neutral yet: a third step follows (3).' : '');
+            return <tr key={L.m}><th>{name}</th>
+              <td className={L.c.side + (on ? ' sel' : '') + (nx ? ' two' : '')} role="button" tabIndex={0} onClick={() => setPick([L.m, L.r])}
+                onKeyDown={e => { if (e.target === e.currentTarget && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); setPick([L.m, L.r]); } }}
+                title={say}>{L.combos ? (L.c.side === 'H' ? 'happy birthday combo' : 'combo') : short(L.c)}
+                {nx && onThird && <button type="button" className="two-btn" aria-haspopup="dialog" aria-label={`Open the third step: ${D.ryu[L.r]} against ${name}`}
+                  title="Open the third step" onClick={e => { e.stopPropagation(); setPick([L.m, L.r]); onThird(L.m, L.r); }}>3</button>}</td></tr>;
+          })}</tbody>
+        </table> : <table className="mx sub2">
           <thead><tr><th>Ryu ↓ / Magneto →</th>{mags.map(m => <th key={m} title={`${D.mag[m].height}${D.mag[m].strength ? ', ' + D.mag[m].strength : ''}`}>{mag2Name(D, st, m)}</th>)}
             {na.map(([k, u]) => <th key={k} className="bad" title={`Not possible here: ${u.why}.`}>{u.name}</th>)}</tr></thead>
           <tbody>{ryus.map(r => <tr key={r}><th>{D.ryu[r]}</th>{mags.map(m => {
@@ -296,17 +345,17 @@ export function SecondOverlay({ D, st, title, onClose, pick, setPick, third, onT
               {nx && onThird && <button type="button" className="two-btn" aria-haspopup="dialog" aria-label={`Open the third step: ${D.ryu[r]} against ${mag2Name(D, st, m)}`}
                 title="Open the third step" onClick={e => { e.stopPropagation(); setPick([m, r]); onThird(m, r); }}>3</button>}</td>;
           })}{na.map(([k, u]) => <td key={k} className="na" title={`${u.name}: not possible here. ${u.why}.`}>n/a</td>)}</tr>)}</tbody>
-        </table>
+        </table>}
         <p className="pick2">{sel && pick
           ? <><b>{D.ryu[pick[1]]}</b> against <b>{mag2Name(D, st, pick[0])}</b>: {sentence(sel, mag2Name(D, st, pick[0]), D.ryu[pick[1]], !!S.call)}</>
           : <span className="sub">Pick a cell to read it and play it beside.</span>}</p>
       </div>
       <div className="ov-text">
-        {G && !G.mag_dominant.length && <ul className="why">{ryus.map(r => {
+        {G && !hit && !G.mag_dominant.length && <ul className="why">{ryus.map(r => {
           const beats = mags.filter(m => S.cells[m]?.[r]?.score > 0), loses = mags.filter(m => S.cells[m]?.[r]?.score < 0);
           return <li key={r}><b>{D.ryu[r]}</b>: {beats.length ? <>loses to {list(beats.map(m => mag2Name(D, st, m)))}</> : 'loses to nothing'}{loses.length ? <>; beats {list(loses.map(m => mag2Name(D, st, m)))}</> : ''}.</li>;
         })}</ul>}
-        {G && !G.mag_dominant.length && !G.ryu_dominant.length && !G.ryu_safe.length && <p className="sub">Best mixes (each side's mix that the other can't exploit): Magneto {names(G.mag, k => mag2Name(D, st, k))}; Ryu {names(G.ryu, k => D.ryu[k])}.</p>}
+        {G && !hit && !G.mag_dominant.length && !G.ryu_dominant.length && !G.ryu_safe.length && <p className="sub">Best mixes (each side's mix that the other can't exploit): Magneto {names(G.mag, k => mag2Name(D, st, k))}; Ryu {names(G.ryu, k => D.ryu[k])}.</p>}
       </div>
     </div>
     </>}

@@ -18,14 +18,13 @@
    holds: which fighter (his place in the scene's actor list), from and to which plan frames, and
    whether he holds ↙. */
 import type { Actor, Scene, Seg } from './Duel';
-import MOTION from './measured_motion.json';
 import { animAt, chain, dur } from '../moves/model';
 import { poseAt, segAt } from './scene';
 import { STAGE } from './camera';
+import { walkPace } from './profile';
 
 export interface Hold { k: number; from: number; to: number; low?: boolean }
 
-const M = MOTION as unknown as { pace?: Record<string, Record<string, number>> };
 
 /** is fighter a's frame t an attack's (cg_atck_flag) */
 export function attackOut(a: Actor, t: number) {
@@ -93,7 +92,7 @@ export function playHold<S extends Scene & { free: number }>(S: S, holds: Hold[]
         h.guard = -1; h.end = -1;
         if (h.low) { g = 3; i = 1; e = h.walk++; }
         else {
-          const v = M.pace?.[h.a.C.id]?.['0/3'] ?? 0;
+          const v = walkPace(h.a.C.id, 'b');
           g = 0; i = 3; e = h.walk++;
           nx = Math.max(STAGE.lo, Math.min(STAGE.hi, x - face * v));
         }

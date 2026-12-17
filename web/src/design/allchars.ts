@@ -16,7 +16,8 @@
    Distances are box units: a box's x is scaled by 5/3 like a sprite dot (hit.c box_ck), so
    they are sprite dots, the unit the explorer's spacing uses. */
 import { animAt, chain, dur, fbox, fxFrame, moveFx, type CharData, type ListMove, type NormalPlay } from '../moves/model';
-import { readRec, type Rec } from './frames';
+import { guardStunOf, readRec, type Rec } from './frames';
+import GT from './game_tables.json';
 import { BLOCK_ADV, type Side } from './engine';
 import { WALK_SPD, jumpHeight, jumpX, type JumpDir } from './profile';
 export { jumpHeight, jumpX, type JumpDir };
@@ -440,14 +441,15 @@ export interface Opt { id: string; name: string; short: string; bad?: boolean; /
 /** an option of the catalogue this attacker doesn't have, and why */
 export interface Lack { id: string; name: string; why: string }
 /** every setup any attacker might have; attacksOf picks the ones a character's data gives it */
-export const ATTACK_IDS = ['meaty', 'shk', 'slp', 'ovh', 'ioh', 'tjf', 'tjx', 'thr4', 'bait', 'psy', 'dashpsy', 'late', 'tje', 'thr1'] as const;
+export const ATTACK_IDS = ['meaty', 'shk', 'slp', 'ovh', 'ioh', 'tjf', 'tjx', 'thr4', 'bait', 'dashpsy', 'late', 'tje', 'thr1'] as const;
 /** the bad options, late or mistimed, at the end as in engine.ts's ATTACKS: the mistimed low, the
  *  empty tri-jump's late low, and the throw on frame 1, which can't throw yet */
 const BAD = new Set(['late', 'tje', 'thr1']);
 export const DEFENCE_IDS = ['sg', 'cg', 'xg', 'ub', 'nj', 'fj', 'tech', 'pb', 'srk', 'mash', 'roll'] as const;
-/** the recovery roll is the throw escape: ukemi_flag, which sjump_ukemi_ck needs, is set only by
- *  the throw setters (pl_catch_set, pl_sp_catch_set, pl_ef_catch_set, pl_sp_catch_no_set), so
- *  the knockdowns these setups follow (a sweep) can't be rolled out of */
+/** the recovery roll: ukemi_flag, which sjump_ukemi_ck needs, is set by the throws' catches and by
+ *  every knock-flying or slam reaction (dm_blow_set, dm_down_set; dm_buttobi_ukemi_ng clears it), and
+ *  the roll is taken as the defender lands from the knockdown (dm_buttobi_down, dm_slam_down,
+ *  dm_sweep_move). After a sweep he rolls as he lands, before the attacker recovers */
 export const ROLL_LACK: Lack = { id: 'roll', name: 'Recovery roll', why: 'he rolls as he lands from the sweep, before the attacker recovers: no setup is ready for it (measured)' };
 /** the attacker's options against this defender, and the catalogue's options it lacks */
 export function optionsOf(A: Profile, D: Profile): { has: Opt[]; lacks: Lack[] } {
@@ -529,8 +531,7 @@ export function attacksOf(A: Profile): Opt[] {
     { id: 'tje', name: `Empty tri-jump, ${lo} on landing`, short: 'Late low' },
     { id: 'thr4', name: `Throw on frame ${THR}, the first one`, short: `Throw f${THR}` },
     { id: 'thr1', name: `Throw on frame 1 (comes out as ${A.sHP?.name ?? 's.HP'})`, short: 'Throw f1' },
-    { id: 'bait', name: 'Wait and block', short: 'Bait' },
-    { id: 'psy', name: 'Psylocke α assist alone', short: 'Assist' },
+    { id: 'bait', name: 'Shimmy (back off and block)', short: 'Shimmy' },
     { id: 'dashpsy', name: 'Dash, assist, jump over', short: 'Dash+A' },
   ];
   const at = (id: string) => (ATTACK_IDS as readonly string[]).indexOf(id);
@@ -544,7 +545,7 @@ export function defencesOf(D: Profile): Opt[] {
     { id: 'ub', name: 'Hold ↖ (guard or jump back)', short: '↖ OS' },
     { id: 'nj', name: 'Jump straight up', short: '↑ jump' },
     { id: 'fj', name: 'Jump forward', short: '↗ jump' },
-    { id: 'tech', name: `Hold →, mash HP (tech; else ${D.stepHP?.name ?? 's.HP'})`, short: '→+HP' },
+    { id: 'tech', name: `Throw attempt (→+HP mashed; out of reach, ${D.stepHP?.name ?? 's.HP'})`, short: 'Throw' },
     { id: 'pb', name: 'Hold ↙, press LP+HP (push block)', short: '↙ PP' },
     { id: 'srk', name: D.rev ? `Reversal: ${D.rev.name}` : 'Reversal (none found)', short: D.rev ? 'Reversal' : 'No rev.' },
     { id: 'mash', name: MASH_SP[D.slug] ? `Mash LP: ${MASH_SP[D.slug].name}` : `Mash ${D.crLP?.name ?? 'cr.LP'}`, short: 'Mash' },
@@ -558,7 +559,7 @@ export type Ev =
   | { k: 'blk'; at: number; from: number; crouch: boolean; by: 'att' | 'psy'; pb?: boolean; then?: number; why?: string }
   | { k: 'thrR'; at: number } | { k: 'tech'; at: number; grab: number; hit?: number } | { k: 'thrM'; at: number }
   | { k: 'hitM'; at: number; air?: boolean; by: 'rev' | 'jab' | 'chp' }
-  | { k: 'hitPsy'; at: number; then: number; why?: string } | { k: 'trade'; at: number; then: number }
+  | { k: 'hitPsy'; at: number; then: number; why?: string } | { k: 'trade'; at: number; /** the defender's hit (a measured trade names none: on `at`) */ then?: number }
   | { k: 'punish'; at: number; blocked?: number; /** the punisher's first frame, past a whiffed move */ from?: number } | { k: 'esc' } | { k: 'race'; at: number } | { k: 'none'; why?: string }
   /** the defender's armour takes the hit at `at`: no flinch, and what he was doing goes on, 6 frames
    *  late; `back` is his attack hitting the attacker after it, `jump` his jump going on */
@@ -569,7 +570,7 @@ export type Basis = 'data' | 'rule' | 'inferred' | 'measured';
 export interface Cell { a: string; d: string; tr: boolean; side: Side; short: string; title: string; why: string[]; ev: Ev; basis: Basis; uses: string[]; kd?: 'slam' }
 
 const fmt = (n: number) => (n > 0 ? '+' : '') + n;
-const stunOf = (m: MoveInfo) => m.rec?.guardStun ?? ({ 1: 11, 2: 14 } as Record<number, number>)[m.rec?.level ?? 3] ?? 18;
+const stunOf = (m: MoveInfo) => guardStunOf(m.rec);
 /** the frame (from the press) its last hit makes contact: a hit box after a gap in the active frames is a hit of its
  *  own, and its guard sets the stun again (Magneto's s.HK is blocked twice and is -9, not -17: measured) */
 const lastContact = (m: MoveInfo) => { const k = m.hitK ?? []; let l = 0; for (let i = 1; i < k.length; i++) if (k[i].length && !k[i - 1].length) l = i; return m.startup + l; };
@@ -734,6 +735,9 @@ export const MODEL_GAPS: { cells: string; gap: string }[] = [
 const GAP_OF = new Map(MODEL_GAPS.map(g => [g.cells, g.gap]));
 /** reversals Magneto's walking-back bait blocks though the boxes put him out of reach: the frame he blocks (measured) */
 const BAIT_BLOCK: Record<string, number> = { mega_man: 12, hayato: 13 };
+/** the specials a punch mash starts: the command tables com_renda_ck reads (4 presses, 10 frames
+ *  apart): s_pl2f.c com_rapid_rapid and s_pl14.c com_fuusetsu; Chun-Li's (s_pl1b.c com_hyakuretsu)
+ *  takes kicks. Where each has its first box and the frames it hits on are measured */
 export const MASH_SP: Record<string, { name: string; box: number; hit?: Record<string, number> }> = {
   silver_samurai: { name: 'Hyakuretsutou', box: 11, hit: { late: 6, slp: 2, thr1: 6 } },
   sonson: { name: 'Fuusetsu Zan', box: 6 },
@@ -1166,15 +1170,15 @@ export function judgeAll(a: string, d: string, tr: boolean, A: Profile, D: Profi
     'magneto spiral sg late': () => V('N', 'whiffs', 'Holding back walks her out of reach', [`${dn} walks back from frame 1 (20 units by 4) and guards on 5; the late cr.LK, on 6, falls short (measured).`], none),
     'magneto shuma_gorath pb dashpsy': () => V('N', 'whiffs', 'LP+HP is a back dash, out of reach', [`With nothing to block, ↙ + LP+HP from a walk is a back dash (act 11): ${dn} is 285 units away by frame 3, and nothing reaches him (measured).`], none),
     'magneto magneto ub thr4': () => V('N', 'whiffs', 'Jumps clear; the s.HP misses', [`${dn}'s up-back jump carries him away (155 units by frame 14), and the s.HP, out from 9, doesn't reach him (measured).`], none),
-    'magneto servbot pb bait': () => V('R', 'cr.HP', 'The cr.HP hits the baiting Magneto', [`Nothing was blocked, so LP+HP is ${dn}'s cr.HP: it reaches the walking-back ${an} on 15 (measured).`], { k: 'hitM', at: 15, by: 'chp' }),
-    'magneto silver_samurai tech bait': () => V('M', 'punished', 'The s.HP misses the baiting Magneto: punished', [`→+HP is ${dn}'s s.HP: it misses the walking-back ${an}, who punishes with his cr.LK on 26 (measured: the s.HP, pressed on 5, is active on 20 only).`], { k: 'punish', at: 26, from: 21 }),
-    'sentinel ryu tech bait': () => V('R', 'throws', `${dn}'s throw grabs the baiting ${an}`, [`${an} is still in ${dn}'s throw reach as he walks back: thrown on 5 (measured).`], { k: 'thrM', at: 5 }),
+    'magneto servbot pb bait': () => V('R', 'cr.HP', 'The cr.HP hits the shimmying Magneto', [`Nothing was blocked, so LP+HP is ${dn}'s cr.HP: it reaches the walking-back ${an} on 15 (measured).`], { k: 'hitM', at: 15, by: 'chp' }),
+    'magneto silver_samurai tech bait': () => V('M', 'punished', 'The s.HP misses the shimmying Magneto: punished', [`→+HP is ${dn}'s s.HP: it misses the walking-back ${an}, who punishes with his cr.LK on 26 (measured: the s.HP, pressed on 5, is active on 20 only).`], { k: 'punish', at: 26, from: 21 }),
+    'sentinel ryu tech bait': () => V('R', 'throws', `${dn}'s throw grabs the shimmying ${an}`, [`${an} is still in ${dn}'s throw reach as he walks back: thrown on 5 (measured).`], { k: 'thrM', at: 5 }),
     'magneto juggernaut mash late': () => { const c = c0(); return { ...c, why: [...c.why, `The late cr.LK reaches him on 9 (measured).`], ev: { ...c.ev, at: 9 } as Ev }; },
     'servbot ryu mash bait': () => V('R', 'jab', `${an}'s punish walks into the jabs`, [`The jabs miss the walking-back ${an}; free first, he walks in to punish and the jab hits him on 21 (measured).`], { k: 'punish', at: 21 }),
-    'bb_hood ryu srk bait TR': () => V('M', 'punished', `${D.rev?.name ?? 'The reversal'} misses the baiting ${an}: punished`, [`At the edge of its reach: the walking-back ${an} is out of it, and punishes the landing on 44 (measured).`], { k: 'punish', at: 36 }),
-    'cammy ryu srk bait TR': () => V('M', 'punished', `${D.rev?.name ?? 'The reversal'} misses the baiting ${an}: punished`, [`At the edge of its reach: the walking-back ${an} is out of it, and punishes the landing on 44 (measured).`], { k: 'punish', at: 36 }),
-    'roll ryu srk bait TR': () => V('M', 'punished', `${D.rev?.name ?? 'The reversal'} misses the baiting ${an}: punished`, [`At the edge of its reach: the walking-back ${an} is out of it, and punishes the landing on 42 (measured).`], { k: 'punish', at: 36 }),
-    'ryu ryu srk bait TR': () => V('M', 'punished', `${D.rev?.name ?? 'The reversal'} misses the baiting ${an}: punished`, [`At the edge of its reach: the walking-back ${an} is out of it, and punishes the landing on 44 (measured).`], { k: 'punish', at: 36 }),
+    'bb_hood ryu srk bait TR': () => V('M', 'punished', `${D.rev?.name ?? 'The reversal'} misses the shimmying ${an}: punished`, [`At the edge of its reach: the walking-back ${an} is out of it, and punishes the landing on 44 (measured).`], { k: 'punish', at: 36 }),
+    'cammy ryu srk bait TR': () => V('M', 'punished', `${D.rev?.name ?? 'The reversal'} misses the shimmying ${an}: punished`, [`At the edge of its reach: the walking-back ${an} is out of it, and punishes the landing on 44 (measured).`], { k: 'punish', at: 36 }),
+    'roll ryu srk bait TR': () => V('M', 'punished', `${D.rev?.name ?? 'The reversal'} misses the shimmying ${an}: punished`, [`At the edge of its reach: the walking-back ${an} is out of it, and punishes the landing on 42 (measured).`], { k: 'punish', at: 36 }),
+    'ryu ryu srk bait TR': () => V('M', 'punished', `${D.rev?.name ?? 'The reversal'} misses the shimmying ${an}: punished`, [`At the edge of its reach: the walking-back ${an} is out of it, and punishes the landing on 44 (measured).`], { k: 'punish', at: 36 }),
     'dan ryu srk bait TR': () => V('M', 'punished', `Blocked late: ${dn} punished`, [`The Shoryuken reaches the walking-back ${an} only as it comes down: he blocks it on 13, and punishes the landing with a walked-in cr.LK on 60 (measured).`], { k: 'punish', at: 56, blocked: 13 }),
     'sentinel ryu sg thr1': () => V('N', 'whiffs', `The s.HP's arm misses`, [`The throw input on frame 1 comes out as the s.HP; its arm connects with nothing (measured).`], { k: 'none' }),
     'sentinel ryu xg thr1': () => V('N', 'whiffs', `The s.HP's arm misses`, [`The throw input on frame 1 comes out as the s.HP; its arm connects with nothing (measured).`], { k: 'none' }),
@@ -1186,7 +1190,7 @@ export function judgeAll(a: string, d: string, tr: boolean, A: Profile, D: Profi
     'magneto cyclops pb slp': () => V('N', 'blocked', `Magneto blocks the cr.HP's beam`, [`The s.LP passes over ${dn}; his cr.HP's beam comes out, and ${an}, free again, blocks it on 13 (measured).`], { k: 'none' }),
     'magneto war_machine pb slp': () => V('N', 'blocked', `Magneto blocks the cr.HP`, [`The s.LP passes over ${dn}; ${an}, free again, blocks his cr.HP on 26 (measured).`], { k: 'none' }),
     'magneto mega_man pb thr1': () => V('M', 'hit', `The s.HP hits him first`, [`The s.HP hits ${dn} on 6, before his cr.HP's shot comes out (measured).`], { k: 'hitR', at: 6, how: 'cr', by: 'att' }),
-    'magneto iceman pb bait': () => V('R', 'cr.HP', `The cr.HP hits the baiting Magneto`, [`Nothing was blocked, so LP+HP is ${dn}'s cr.HP: its ice hits the walking-back ${an} on 11 (measured).`], { k: 'hitM', at: 11, by: 'chp' }),
+    'magneto iceman pb bait': () => V('R', 'cr.HP', `The cr.HP hits the shimmying Magneto`, [`Nothing was blocked, so LP+HP is ${dn}'s cr.HP: its ice hits the walking-back ${an} on 11 (measured).`], { k: 'hitM', at: 11, by: 'chp' }),
     'bb_hood ryu xg shk': () => V('M', 'hit', `Walking in, he meets the shot on 9`, [`Holding toward is no guard: ${dn} walks into the travelling shot, which hits him on 9 (measured).`], { k: 'hitR', at: 9, how: 'hi', by: 'att' }),
     'bb_hood ryu nj shk': () => V('M', 'hit', `The shot catches him landing`, [`${dn} jumps on 4; the travelling shot is still out when he lands, and hits him on 50 (measured).`], { k: 'hitR', at: 50, how: 'hi', by: 'att' }),
     'magneto zangief ub late': () => V('M', 'hit', 'The cr.LK catches the jump start', [`${dn}'s jump is still low when the late cr.LK comes out: it hits him on 6 (measured).`], hit(6, 'lo')),
@@ -1424,7 +1428,7 @@ export function judgeAll(a: string, d: string, tr: boolean, A: Profile, D: Profi
           const tD = P.thrD;                // he is walking back, not attacking: his standing catch box
           if (!techThrow) data(`${dn}'s ground throw isn't on HP: →+HP is his ${sName}`);
           if (tD != null && techThrow) {
-            data(`${dn}'s throw reaches ${tD} dots; the baiting ${an} is about ${BAIT_AT5} dots away on frame 5 (walk_spd_tbl, from the Magneto vs Ryu measurement)`);
+            data(`${dn}'s throw reaches ${tD} dots; the shimmying ${an} is about ${BAIT_AT5} dots away on frame 5 (walk_spd_tbl, from the Magneto vs Ryu measurement)`);
             if (tD >= BAIT_AT5) { return V('R', 'throws', `${dn}'s →+HP throws ${an} as he backs off`, [W.thrFirst, `${dn}'s throw reaches ${tD} dots, past the ${BAIT_AT5} the bait leaves on frame 5 (measured: Zangief throws Magneto on 5).`], { k: 'thrM', at: 5 }); }
           }
           if (!step) return missing('→+HP'); const adv = blockAdv(step); data(`${sName} on block: ${fmt(adv)}`);
@@ -1623,7 +1627,7 @@ export function judgeAll(a: string, d: string, tr: boolean, A: Profile, D: Profi
       };
       const two = !!rev && isTwoButton(D.rev!.input);
       // without True Reversals the press on frame 1 is read as a normal: Zangief's LP+HP is his s.HP (measured:
-      // act 20 on frame 1, blocked by the baiting Magneto on 17; frame 1 is the get-up's last, dm_flag 0, and he
+      // act 20 on frame 1, blocked by the shimmying Magneto on 17; frame 1 is the get-up's last, dm_flag 0, and he
       // is hit from frame 2 standing by the meaty cr.LK, s.LP, s.HK and the tri-jump)
       if (!tr && two && D.sHP && ['meaty', 'shk', 'slp', 'late', 'tjf', 'thr4', 'thr1', 'bait'].includes(aa)) {
         const hp = D.sHP, why = [`Without True Reversals, ${D.rev!.input} on frame 1 is read as ${dn}'s ${hp.name}, not the ${D.rev!.name}: he stands, and frame 1 is still the get-up's last, so he can be hit from frame 2 (measured with Zangief).`];
@@ -1642,9 +1646,9 @@ export function judgeAll(a: string, d: string, tr: boolean, A: Profile, D: Profi
           case 'thr4': return shp ? V('M', 'hit', `No reversal; still throw-protected on ${THR}, so the throw comes out as ${an}'s ${shp.name} and hits the ${hp.name}'s start-up`, [...why, W.thrProt, W.thrToHP], hit(THR + shp.startup - 1, 'hi')) : missing('s.HP');
           case 'bait': {
             const far = BAIT_AT5 + walk(A.id, true) * 0.6 * Math.max(0, hp.startup - 5), rr = reachOf(hp.hit, A.stand);
-            data(`${hp.name} reaches ${Math.round(rr)} dots; the baiting ${an} is about ${Math.round(far)} dots away on frame ${hp.startup}`);
-            if (rr < far) return V('N', 'whiffs', `No reversal; the ${hp.name} misses the baiting ${an}`, why, none);
-            const adv = 18 - (hp.total - hp.startup); data(`${hp.name} blocked: ${fmt(adv)} (18 frames of guard stun assumed)`);
+            data(`${hp.name} reaches ${Math.round(rr)} dots; the shimmying ${an} is about ${Math.round(far)} dots away on frame ${hp.startup}`);
+            if (rr < far) return V('N', 'whiffs', `No reversal; the ${hp.name} misses the shimmying ${an}`, why, none);
+            const adv = stunOf(hp) - (hp.total - hp.startup); data(`${hp.name} blocked: ${fmt(adv)} (${stunOf(hp)} frames of guard stun, its record's)`);
             return punishes(adv) ? V('M', 'punished', `No reversal; the ${hp.name} is blocked: ${dn} ${fmt(adv)}`, why, { k: 'punish', at: hp.total - 4, blocked: hp.startup }) : V('N', 'block', `No reversal; the ${hp.name} is blocked: ${dn} ${fmt(adv)}`, why, none);
           }
         }
@@ -1727,7 +1731,7 @@ export function judgeAll(a: string, d: string, tr: boolean, A: Profile, D: Profi
           data(`the tri-jump is timed ${k} frame${k === 1 ? '' : 's'} early; ${an} lands on frame ${land}`);
           const c = vs(1, land - 1, [], null, true, undefined, f => !rev.hurtF?.[f - o] || top(f) > (tjfBot(jlo, f, k) ?? Infinity));
           if (c.short !== 'reversal' || s <= land) return c;
-          const adv = 18 - (end - s); data(`${rn} blocked: ${fmt(adv)} (18 frames of guard stun assumed)`);
+          const gs = D.rev!.m ? stunOf(D.rev!.m) : 18, adv = gs - (end - s); data(`${rn} blocked: ${fmt(adv)} (${gs} frames of guard stun${D.rev!.m ? ', its record\'s' : ' assumed'})`);
           const why = [WR, `The ${jlk.name} never reaches ${rn}'s hurt boxes before ${an} lands on frame ${land}; ${rn} is active only on ${s}, and ${an} blocks it on the ground (measured: Magneto blocks Cammy's, Guile's and Spider-Man's).`];
           return punishes(adv) ? V('M', 'punished', `${an} lands and blocks; ${dn} ${fmt(adv)}`, why, { k: 'punish', at: end - 4, blocked: s }) : V('N', 'block', `${an} lands and blocks: ${dn} ${fmt(adv)}`, why, none);
         }
@@ -1753,25 +1757,25 @@ export function judgeAll(a: string, d: string, tr: boolean, A: Profile, D: Profi
         case 'bait': {
           // the bait walks back from frame -5: on the reversal's first active frame he is BAIT_AT5 plus
           // his back walk since frame 5 away. Out of its reach it whiffs, and he punishes the recovery
-          // (measured: Ryu's Shoryuken missed the baiting Ken, Sakura and Chun-Li, who hit him on 15-33;
+          // (measured: Ryu's Shoryuken missed the shimmying Ken, Sakura and Chun-Li, who hit him on 15-33;
           // Magneto, slower, blocks it)
           const far = BAIT_AT5 + walk(A.id, true) * 0.6 * Math.max(0, s - 5), rr = reachOf(rev.hit, A.stand);
-          data(`${rn} reaches ${Math.round(rr)} dots; the baiting ${an} is about ${Math.round(far)} dots away on frame ${s}`);
+          data(`${rn} reaches ${Math.round(rr)} dots; the shimmying ${an} is about ${Math.round(far)} dots away on frame ${s}`);
           if (Math.abs(rr - far) < 4) guess(`within a few dots: measured, Ryu's Shoryuken (L) misses Ken and is blocked by Akuma at the same 86 against 87`);
           // reaching by 3 dots or less can't be told from the boxes: measured, Ryu's Shoryuken (L) missed the baiting
           // B.B. Hood, Cammy, Roll and Ryu that its box reaches by 0-3 dots and Dan blocked it 2 dots in, while Akuma,
           // 1 dot out, blocked it
-          if (rr >= far && rr - far <= 3) return V('N', '?', `Too close to call: ${rn} reaches ${Math.round(rr)} dots, ${an} about ${Math.round(far)} away`, [WR, `At the edge of its reach the boxes can't settle whether ${rn} meets the baiting ${an}. Measured: Ryu's Shoryuken (L) misses B.B. Hood, Cammy, Roll and Ryu, whom its box reaches by 0-3 dots; Dan blocks it 2 dots in, Akuma 1 dot out.`], none);
+          if (rr >= far && rr - far <= 3) return V('N', '?', `Too close to call: ${rn} reaches ${Math.round(rr)} dots, ${an} about ${Math.round(far)} away`, [WR, `At the edge of its reach the boxes can't settle whether ${rn} meets the shimmying ${an}. Measured: Ryu's Shoryuken (L) misses B.B. Hood, Cammy, Roll and Ryu, whom its box reaches by 0-3 dots; Dan blocks it 2 dots in, Akuma 1 dot out.`], none);
           // Magneto guards from frame 2, as the reversal starts, and stops walking back (measured: act 18 from 2); Mega
           // Man's Mega Uppercut (L, ground) steps him forward (upper_rise 8 dots, upper_step 40 units: 53 units by
           // frame 7) and Magneto blocks it on 12; Hayato's Guren (L) is blocked on 13, its first active frame (measured)
           const bb = A.id === 44 ? BAIT_BLOCK[D.slug] : undefined;
           if (bb) {
-            const adv = 18 - (end - bb); data(`${an} blocks ${rn} on ${bb} (measured): ${fmt(adv)}`);
+            const gs = D.rev!.m ? stunOf(D.rev!.m) : 18, adv = gs - (end - bb); data(`${an} blocks ${rn} on ${bb} (measured): ${fmt(adv)}`);
             if (punishes(adv)) return V('M', 'punished', `Blocked: ${dn} ${fmt(adv)}`, [WR, `${an} guards from frame 2, as ${rn} starts, and blocks it on ${bb} (measured).`], { k: 'punish', at: end - 4, blocked: bb });
           }
-          if (rr < far) return V('M', 'punished', `${rn} misses the baiting ${an}: punished`, [WR, `${an} backs off out of its reach, and is free long before ${dn} lands.`], { k: 'punish', at: end - 4 });
-          const adv = 18 - (end - s); data(`${rn} blocked: ${fmt(adv)} (18 frames of guard stun assumed)`);
+          if (rr < far) return V('M', 'punished', `${rn} misses the shimmying ${an}: punished`, [WR, `${an} backs off out of its reach, and is free long before ${dn} lands.`], { k: 'punish', at: end - 4 });
+          const gs = D.rev!.m ? stunOf(D.rev!.m) : 18, adv = gs - (end - s); data(`${rn} blocked: ${fmt(adv)} (${gs} frames of guard stun${D.rev!.m ? ', its record\'s' : ' assumed'})`);
           return punishes(adv) ? V('M', 'punished', `Blocked: ${dn} ${fmt(adv)}`, [WR, `The block pushes ${an} away (about 220 units after Ryu's Shoryuken: measured), so he walks in, then his ${quick!.name}.`], { k: 'punish', at: A.id === 44 && D.id === 0 ? 35 : end - 4, blocked: s }) : V('N', 'block', `Blocked: ${dn} ${fmt(adv)}`, [WR], none);
         }
         case 'psy': case 'dashpsy': {
@@ -1870,7 +1874,7 @@ export function judgeAll(a: string, d: string, tr: boolean, A: Profile, D: Profi
           // test_wakeup.py: Magneto blocks Ryu's jabs (frame 5), is free on 26, 10 frames before Ryu stops
           // jabbing, and a dash and his cr.LK hit Ryu on 35 (9 damage)
           const r = jabReach(A.stand, BAIT_AT5);
-          data(`${jab.name} reaches the baiting ${an} (about ${BAIT_AT5} dots away on frame 5): ${r}`);
+          data(`${jab.name} reaches the shimmying ${an} (about ${BAIT_AT5} dots away on frame 5): ${r}`);
           if (!r) return V('N', 'whiffs', 'The jabs miss', [`${an} backs off out of the jab's reach.`], none);
           if (!L) return V('N', 'block', 'The jabs are blocked', [], none);
           if (!(A.id === 44 && D.id === 0)) guess(`${an} is free while ${dn} still jabs, and something of his reaches the crouching jabber (measured with Magneto against Ryu)`);
@@ -1930,13 +1934,18 @@ export const OVH_ARC: Record<string, { up: number[]; x: number[] }> = {
   charlie: { up: [18.9, 18.2, 17.1, 15.4, 13.3, 10.8, 7.7], x: [3, 6, 9, 12, 15, 16, 16] },
   chun_li: { up: [139.5, 136.0, 132.0, 127.5, 122.5, 117.0, 111.0, 104.5, 97.5, 90.0, 82.0, 73.5], x: [2, 4, 6, 8, 10, 12, 14, 16, 18, 20, 22, 24] },
 };
+/** who has armour (armor_timer set in his own code) and its values: armor_tbl (chrdef.c, read by
+ *  tools/game_tables.py; pl_dmg.c sets armor_time and armor_max from it) */
+const ARMOR_TBL = (GT as unknown as { armor_tbl: [number, number][] }).armor_tbl;
+const armour = (id: number, src: string) => ({ time: ARMOR_TBL[id][0], max: ARMOR_TBL[id][1], src });
 export const ARMOUR: Record<number, { time: number; max: number; src: string }> = {
-  0x0D: { time: 50, max: 60, src: 's_pl0d.c pl0d_main' },
-  0x29: { time: 50, max: 60, src: 's_pl29.c pl29_main' },
-  0x34: { time: 50, max: 60, src: 's_pl34.c pl34_main' },
+  0x0D: armour(0x0D, 's_pl0d.c pl0d_main'),
+  0x29: armour(0x29, 's_pl29.c pl29_main'),
+  0x34: armour(0x34, 's_pl34.c pl34_main'),
 };
-/** what one hit adds to the armour's count: its jug byte, or, from the bundled profiles that lack
- *  it, what the disc gives by strength (lights 20, heavies 50: 218 and 122 of the normals) */
+/** what one hit adds to the armour's count: its record's jug byte (0x0f; every move of the bundled
+ *  profiles carries it). A profile made before the byte was read gets the disc's usual values by
+ *  strength (lights 20, heavies 50: 218 and 122 of the normals) */
 /** frames between a two-hit move's first hit on armour and its second, beyond the frames between
  *  their boxes: the attacker's hit stop on a hit the armour takes (measured: Magneto's s.HK, second
  *  box 8 frames after the first, lands 12 frames after it on Hulk, Juggernaut and Sentinel) */
