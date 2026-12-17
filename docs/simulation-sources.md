@@ -53,6 +53,7 @@ This file covers the wake-up explorer (`web/src/design/`) and its simulation API
 | Throw holds' place for Magneto's throw on Ryu (65, 54 dots) | His grip 13 (section 3); the plan keeps the numbers, which equal it |
 | Which characters air dash, 8-way or forward; which punch mash starts a special | Checked against the callers of `pl_air_dash_sw_ck` / `pl_air_dash_ck` and of `com_renda_ck` |
 | Armour count per hit | The record's `jug` byte (every bundled profile has it) |
+| Launches and air hits in the main scenes (the air hits and the Corridor's launch of `measured.ts`): the speed, the fall, the air recovery and its end, the fall limit, the landing (1/3) or lying (13/26) | `pl_dmg.c dm_blow_set`, `dm_back_no_get`, `blow_spd_nml`, `dm_spd_get` (`dm_pow_tbl`, the weights); `pl_dm.c dm_buttobi_fly`, `dm_blow_move`; `pl_main.c act_air_recover`; `pl_act.c pl_sjump_ret`, `pl_fall_limit`, `pl_land_set` (`blow.ts`; `blow_check.ts` holds it to every traced flight) |
 
 ## 1. Values that disagree with the decomp
 
@@ -76,7 +77,7 @@ This file covers the wake-up explorer (`web/src/design/`) and its simulation API
 
 | Part | In the code | Port |
 |---|---|---|
-| Launches and air hits (`measured.ts airHit`, `second.ts launches`, the replayed rows `snap`, `shock`, `crmpsnap`, the psy follow-ups, `REC_FALL`) | Replayed from traces | `pl_dmg.c dm_blow_set`, `dm_blow_spd_set`, `blow_spd_nml`, `dm_spd_get` (`dm_pow_tbl`, `back_spd_tbl`, the record's vector); `pl_dm.c dm_buttobi_init`, `dm_blow_move`; `pl_main.c act_air_recover` (found). Retires most of `measured_motion.json` and lets new pairs work without new traces |
+| The rest of the launches (`measured.ts` launches by a later hit out of the ground reaction, the `/g` rows; `second.ts launches`; the replayed rows `snap`, `shock`, `crmpsnap`, the psy follow-ups; `REC_FALL`; the rows after a landing) | Replayed from traces | `blow.ts` has the flight. Left: the later hit's place in the ground reaction (`from`, `after`); the down and the get-up after 13/26 (`pl_dm.c dm_buttobi_down`, `pl_main.c act_down`: the record's byte 7 to `down_timer`); `REC_FALL`'s fall is the 10-dot limit and `sjump_fall_tbl` (Ryu 0.3125 dots against the measured 0.33), still to check in the air guard. Then new pairs work without new traces |
 | Throws and the thrown fighter's path | 10 + 14 frames held, a drawn knock-down | Section 3 grips by the thrower's frame; `pl_dm.c catch_pos_set`, `catch_blow_spd_set` (found) |
 | Assists: fly-in, landing place, leave-or-attack, the Corridor, the Psy-Blade's first active frame (`PSY_AT`, `PSY_LATE`) | Measured fates and frames | `pl_com.c partner_ck`, `pl_assist_in_set` + `change_in_ofs_tbl`, `act_change_assist_move` (leaves if the point is caught or hit), `s_pl38.c corridor_init`/`corridor_move`, `s_pl08.c` assist and `sp_spin` (found) |
 | Magneto's tri-jump and Flight (`second.ts TJ_*`, Flight rise) | Copied speeds | `pl_fly.c fly_start4` → `fly_spd_set(1250, 20)`; `s_pl2c.c fly_init`, `fly_pos_move(600)`, `pl_wall_ck` (128 dots up, pulled back by d/8) (found) |
@@ -120,6 +121,6 @@ Moves that live in each character's own code (dashes, specials, the stepping pun
 ## Suggested order
 
 1. **Section 2's copied numbers.** Each has its source; the assist ones (`CAP_LAND`, `CAP_EDGE`, the Corridor) lead into step 3.
-2. **Launches, air hits and the snapback.** These retire most measured motions and replayed rows.
+2. **The rest of the launches and the snapback.** The flight is ported (`blow.ts`); the later-hit launches, the down and get-up, and the replayed rows remain.
 3. **Assists.** This gives the Corridor and the Psy-Blade without measured fates.
 4. **The frame stepper.** Start with the first-level matrix and score every cell against the traces. Then restart the later steps from `stateAt()`. The corner slide (section 1) goes in with it.

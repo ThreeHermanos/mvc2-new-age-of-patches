@@ -24,6 +24,9 @@ import { stanceOf, CROUCH, playPush } from './push';
 import { STAGE } from './camera';
 import { attackOut, untilLast } from './holdback';
 import MM from './measured_motion.json';
+import { blowPath } from './blow';
+import { recordOf, type Contact } from './hitsim';
+import { animAt, chain, dur } from '../moves/model';
 import { airGuardBack, backJumpOf, calledIn, guardTime, jumpAir, jumpBackLimit, jumpGravity, jumpHeight, jumpX, REC_FALL, walkPace, guardBackAt, guardBackFrom } from './profile';
 
 type Row = number[];
@@ -53,6 +56,31 @@ const planned = (a: Actor, t: number) => {
 /** the cell's own run, traced frame by frame through a hit (second.ts drawRuns, where its places were
  *  kept): the game's places for this very hit, which a move's measured rows only stand in for */
 const ownRun = (d: Actor, at: number) => [6, 12].every(k => !!poseAt(d, at + k)?.s.traced);
+
+/** a launch's or an air hit's rows from the game's code (blow.ts) where the attack's record gives
+ *  one: the hit stop and the flight to the landing (1/3) or to lying (13/26), then the measured
+ *  rows' own after their landing (the landing's frames, the down and the get-up), moved on from
+ *  where the code lands him. The attacker's speed is its step in the scene on the contact frame
+ *  (blow_spd_nml adds it), along the way he is knocked; y0 his height. Otherwise the measured rows */
+function coded(rows: Row[], ct: Contact, att: Actor, d: Actor, away: 1 | -1, y0: number, air: boolean, crouch: boolean): Row[] {
+  const pa = poseAt(att, ct.at), pb = poseAt(att, ct.at - 1);
+  const r = pa && recordOf(att.C, pa.s.g, pa.s.i);
+  if (!r || !pa) return rows;
+  const c30 = animAt(d.C, 13, 30) ? chain(d.C, animAt(d.C, 13, 30)) : null;
+  const b = blowPath({
+    rec: r[1], att: att.C.id, def: d.C.id, air, crouch, y0,
+    attVx: pb ? away * (pa.x - pb.x) : 0, attVy: pb ? pa.y - pb.y : 0,
+    recoverLen: c30 ? c30.frames.reduce((n, f) => n + dur(f), 0) : undefined,
+  }, rows.length + 60);
+  if (!b) return rows;
+  const out: Row[] = b.rows.map(q => [...q]);
+  if (b.kind === 'open') return out.slice(0, rows.length);
+  // the measured landing: its first row off the flight (the landing's 1/3, or lying, 13/26)
+  const land = rows.findIndex(q => (q[0] !== 13 && !(q[0] === 1 && q[1] === 11)) || (q[0] === 13 && q[1] === 26));
+  if (land < 0) return out;
+  const end = out[out.length - 1], dx = end[3] - rows[land][3];
+  return [...out, ...rows.slice(land + 1).map(([g, i, e, x, y]) => [g, i, e, x + dx, y])];
+}
 
 /** replaces actor a's frames t0 .. t0+rows-1 with measured ones ([g, i, e, x, y, face] each, in
  *  place), then goes on with the plan, moved to where they end */
@@ -198,12 +226,12 @@ export function playMeasured<S extends Scene>(S: S, defence: string, also?: NonN
       // hit stop and all, no nearer than that to the stage's end (the eye's walls are playWalls')
       // along the way the attacker faces (the push boxes keep him in front of it only later)
       const along: 1 | -1 = pa.s.face > 0 ? 1 : -1;
-      splice(d, ct.at, launch.rows.map(([g, i, e, x, y]) => {
+      splice(d, ct.at, coded(launch.rows, ct, att, d, along, 0, false, low).map(([g, i, e, x, y]) => {
         const X = Math.max(STAGE.lo, Math.min(STAGE.hi, pd.x + along * x));
         return [g, i, e, X, y, (-along) as 1 | -1];
       }), total);
     } else if (ct.kind === 'hit' && air && (pd.y > 2 || launched)) {
-      if (!ownRun(d, ct.at)) splice(d, ct.at, air.rows.map(([g, i, e, x, y]) => [g, i, e, pd.x + away * x, Math.max(0, pd.y + y), faces]), total);
+      if (!ownRun(d, ct.at)) splice(d, ct.at, coded(air.rows, ct, att, d, away, pd.y, pd.y > 2, false).map(([g, i, e, x, y]) => [g, i, e, pd.x + away * x, Math.max(0, pd.y + y), faces]), total);
     } else if (ct.kind === 'hit' && lift?.from && lift.after != null && !ownRun(d, ct.at)) {
       // launched by a later hit of the same move, out of the ground reaction, if he takes that one
       // (measured standing, 13/0; a crouching fighter's is his own, 13/6)

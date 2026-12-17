@@ -852,6 +852,25 @@ explorer's scenes by these rules and scores them against the traces (docs/media-
 - **Air guard** (`pl_main.c act_air_guard_hold`): the guard stun counts down after the hit stop
   in the air too; then, with ← still held, he falls on in the air guard, and without it goes back
   to the jump (`Char_Jump` 9). Ryu's air guard animations 6/1 and 6/2 are the same frames.
+- **Launch and air hit** (`pl_dmg.c dm_blow_set`, `blow_spd_nml`; `pl_dm.c dm_buttobi_fly`): the
+  speed is `dm_spd_get`'s for the record's vector (byte 8: the 16-bit angle ((40 − vector) & 31)
+  << 11) at `dm_pow_tbl[n]` (chrdef.c, 400 to 4000), n the record's power moved by the weights
+  (`dm_back_no_get`): across pow·cos/150 dots, up pow·sin/125. The attacker's own speed is added:
+  across unless it goes the other way faster than a dot, then no faster than 19 dots; up all of it
+  (half in a super jump). From the frame after the hit stop the place moves by the speed, then the
+  speed falls 0.6875 dots a frame (1.4732143 units), no faster than 32 dots either way. The
+  animations: 2 frames of the ground reaction (`dm_char_set`) or 10 of the air one (13/10 to 12 by
+  strength), 13/16 + (vector + 2)/4 (a vector past 16 counts from 32), then 13/21 + the same once
+  falling. Unless the reaction is 2 (`dm_buttobi_ng`) or the hit ends an air combo, the record's
+  byte 6 (else 16) counts down each frame; once it has run out and he falls faster than 6 dots a
+  frame he recovers (13/30), and landing first he bounces into it at half his fall's speed. Both
+  frames that start the recovery move him twice (`pl_act_set` runs the act again that frame). He
+  keeps his speeds and the 0.6875 fall until 13/30 has played (its first frame counts two), then
+  falls in 1/11 (`pl_sjump_ret`, `jump_ret_set`) 0.375 dots a frame faster, no faster than 10
+  (`pl_fall_limit`), from a top at `sjump_fall_tbl` (Ryu −80: 0.3125), and lands in 1/3
+  (`pl_land_set`). Without the recovery he lands lying (13/26). Measured: Magneto's s.HP and s.LP
+  and Ryu's Shoryuken on each other, Psylocke's Psy-Blade and the Corridor's launch, to 0.4 dots
+  and the frame of every animation (`tests/autotest/blow_check.ts`).
 - **Captain Commando's Corridor** (`shl38_00.c shl38_00_corridor_init`): an assist's shot takes
   record 64 of his file (78 and 49 are his own special's), hit stop 12 and, its `atck_kind` 0x20,
   guard stun 18: Magneto blocking it on 37 is free on 68, as measured.

@@ -327,9 +327,13 @@ export const SECTIONS: Section[] = [
         code={<><Code f="src/pl_dmg.c" l="357-368" fn="dm_data_set" />, <Code f="src/pl_dmg.c" l="1331-1350" fn="dm_piyo" /></>}
         play="Infinite combos end themselves once enough stun has been dealt; light normals carry the most stun (4) and heavies the least (1)."
         note={<>This project's <Tool f="patches/infinite_rework.patch">infinite_rework</Tool> resets the meter to 40, so it empties in about half the hits.</>} />
+      <Spec name="Launch" trigger="A hit whose reaction knocks the fighter flying (reactions 1, 2 and 21; in the air, most hits)."
+        numbers="The record's angle and strength (bytes 8 and 9), moved by the two weights, give the speed: across strength × cos / 150 dots a frame, up strength × sin / 125, the strength from 400 to 4000. The attacker's own speed is added (up, all of it; half in a super jump). Then the speed falls 0.6875 dots a frame, from the frame after the hit stop."
+        code={<><Code f="src/pl_dmg.c" fn="blow_spd_nml" />, <Code f="src/pl_dm.c" fn="dm_buttobi_fly" /></>}
+        play="A Shoryuken's launch carries the Shoryuken's own rise: Ryu's adds 8 dots a frame up and 6 across to what the record gives." />
       <Spec name="Air recovery" tags={['automatic']}
         trigger="A launched fighter recovers on its own once its byte-6 timer (16 by default) has run out and it is falling fast enough."
-        numbers="No input is read. The recovered fighter is in a super-jump state: unlimited air normals, guard allowed, specials not."
+        numbers="No input is read. The recovered fighter is in a super-jump state: unlimited air normals, guard allowed, specials not. He keeps the launch's speed until the recovery animation ends, then falls no faster than 10 dots a frame."
         code={<><Code f="src/pl_dm.c" l="298-344" fn="dm_buttobi_fly" /></>}
         play="Air combos end in an air-combo ender (an AERIAL_FINISH hit from a super jump), which sends the victim down unrecoverable." />
       <Spec name="OTG" trigger="A lying fighter can be hit in its 12-frame knockdown landing and after the 2 invincible frames of lying down."
