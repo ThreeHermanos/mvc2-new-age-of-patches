@@ -82,7 +82,7 @@ export function boxContacts(S: Scene, from = 0, to = S.total): BoxContact[] {
           const r = poses[j]; if (!r || !r.sl.hurt.length || !hittable(S, j, t, r.p.s.g)) return;
           const df = r.p.s.face > 0 ? 1 : -1;
           const hurt = r.sl.hurt.map(bx => place(bx, r.p.x, r.p.y, df));
-          if (src.atk.some(u => hurt.some(h => u.l <= h.r && h.l <= u.r && u.lo < h.hi && h.lo < u.hi))) {
+          if (src.atk.some(u => hurt.some(h => u.l < h.r && h.l < u.r && u.lo < h.hi && h.lo < u.hi))) {
             st!.hit.add(j);
             out.push({ at: t, att: k, def: j });
           }

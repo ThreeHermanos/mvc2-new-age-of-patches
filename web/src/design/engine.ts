@@ -111,6 +111,7 @@ const W = {
   van2: 'Even a press on frame 1 is late: the command is read while Ryu is still getting up (pl_wait_com_ck runs before the act, and the second pass that frame sees no new press), so the earliest a special can start is frame 2.',
   van2lose: 'So even a perfect press loses here: the attack is active on frame 1, before the Shoryuken can start.',
   f2: 'Without True Reversals Ryu\'s best is the motion as the get-up ends and LP on exactly frame 2 (a one-frame window): the Shoryuken starts on frame 2, a frame after the True Reversals one, with the same invincibility (measured).',
+  turnStand: 'The get-up ends standing, so the turn on frame 1 is the standing one (pl_turn_ck: N_TURN), and the act ends there, before it reads the stick: whatever he holds, the j.HK hits him standing (measured: the standing reaction in every cell).',
   tjfCrouch: 'Against a fighter crouching on frame 1 the tri-jump is timed a frame earlier, so the ↓+LK meets the crouch on frame 1 (timed for a standing one it reaches a crouch on frame 2, inside the Shoryuken\'s invincibility).',
   van2win: 'A press on exactly frame 2 would beat this, as the True Reversals Shoryuken does.',
   facing: 'Ryu still faces the way he fell, and the motion was read that way (pl_sw_new is turned by the facing), so the Shoryuken goes up in front of him, away from Magneto.',
@@ -344,7 +345,7 @@ function judgeCell(a: string, d: string, tr: boolean, F: Moves): Verdict {
       case 'tjf': return guardsFront && stand ? V('M', 'blocked, then low', 'Blocked high; Magneto lands first and goes low', [W.proxOn, W.ovh, LO15], blk(1, false, 'mag', { then: 15 }))
         : V('M', 'hit', guardsFront ? 'The overhead hits a crouching guard' : 'Holding toward Magneto is no guard', [guardsFront ? W.ovh : W.prox], hit(1, stand ? 'hi' : 'cr'));
       case 'tjx': return guardsBack ? V('M', 'blocked, then low', 'Blocked the cross-up; Magneto goes low', [W.cross, W.ovh, W.noDir, LO19], blk(1, false, 'mag', { then: 19 }))
-        : V('M', 'hit', 'The cross-up turns his guard around', [W.cross, stand ? 'Ryu\'s ← now points at Magneto: not a guard.' : '↙ now points at Magneto, and an overhead beats a crouch anyway.'], hit(1, stand ? 'hi' : 'cr'));
+        : V('M', 'hit', 'The cross-up turns his guard around', [W.cross, stand ? 'Ryu\'s ← now points at Magneto: not a guard.' : '↙ now points at Magneto: not a guard.', W.turnStand], hit(1, 'hi'));
       case 'late': return guardsFront && !stand ? V('N', 'block', 'Blocked the late low', ['Nothing is out on frames 1 to 4, so Ryu just crouches; the cr.LK\'s start-up on frame 5 puts him in guard.', W.low], blk(lateAt, true, 'mag', { from: 5 }))
         : V('M', 'hit', guardsFront ? 'The late low still hits a standing guard' : 'Holding toward Magneto is no guard', [guardsFront ? 'Nothing is out on frames 1 to 4, so ← is a walk back; from frame 5 it is a standing guard, and the cr.LK is a low.' : W.prox, W.low], hit(lateAt, stand ? 'lo' : 'cr'));
       case 'thr4': return V('M', 'thrown', 'Thrown on frame 4', [W.thrProt, W.thrGuard], { k: 'thrR', at: 4 });
@@ -404,7 +405,7 @@ function judgeCell(a: string, d: string, tr: boolean, F: Moves): Verdict {
         case 'crhp': return V('N', 'push', 'Blocks, then push-blocks Magneto away', [W.pbDash, W.mid, W.pbIn], blk(1, true, 'mag', { pb: true }));
         case 'slp': return V('R', 'cr.HP', 'The s.LP passes over; his cr.HP hits', [W.pbDash, W.slpHigh, 'Nothing was blocked, so there is nothing to push: the press is a cr.HP, and it hits Magneto at the end of his s.LP (measured).'], { k: 'hitM', at: 12, by: 'chp' });
         case 'tjf': return V('M', 'hit', 'The overhead hits the crouch', [W.ovh], hit(1, 'cr'));
-        case 'tjx': return V('M', 'hit', 'The cross-up: ↙ points at Magneto', [W.cross, W.ovh], hit(1, 'cr'));
+        case 'tjx': return V('M', 'hit', 'The cross-up: ↙ points at Magneto', [W.cross, W.turnStand], hit(1, 'hi'));
         case 'late': return V('M', 'hit', 'The late low hits the cr.HP\'s start-up', [W.pbDash, `Nothing is out on frame 1, so LP+HP is a cr.HP from frame 3; the cr.LK on frame ${lateAt} hits its start-up (measured).`, W.low], hit(lateAt, 'cr'));
         case 'thr4': return V('N', 'tech', 'Thrown, but the mash breaks it', [W.pbDash, W.thrProt, W.tech, 'A fighter starting an attack can be thrown: Magneto takes him on frame 4, during the cr.HP\'s start-up. But ↙ is a back direction, and HP with back held breaks the throw: they are knocked apart on frame 27 (measured), as in the tech row.'], { k: 'tech', at: 27 });
         case 'thr1': return V('M', 'hit', 'The s.HP hits the cr.HP\'s start-up', [W.pbDash, W.thrProt, W.thrToHP, 'The s.HP\'s start-up is out on frame 1, so Ryu crouch-guards first; the press on frame 3, after the guard ends, is a cr.HP, and the s.HP hits it (measured).'], hit(hp1At, 'cr'));
@@ -418,7 +419,7 @@ function judgeCell(a: string, d: string, tr: boolean, F: Moves): Verdict {
         case 'meaty': return V('M', 'hit', 'Too late: the meaty hits on frame 1', [W.van, W.van2, W.f2, W.van2lose], hit(1, 'cr'));
         case 'crhp': return V('M', 'hit', 'Too late: the cr.HP hits on frame 1', [W.van, W.van2, W.f2, W.van2lose], hit(1, 'cr'));
         case 'tjf': return V('M', 'hit', 'Too late: the ↓+LK hits on frame 1', [W.van, W.van2, W.f2, W.van2lose, W.tjfCrouch], hit(1, 'cr'));
-        case 'tjx': return V('M', 'hit', 'Too late: the j.HK hits on frame 1', [W.van, W.van2, W.f2, W.van2lose], hit(1, 'cr'));
+        case 'tjx': return V('M', 'hit', 'Too late: the j.HK hits on frame 1', [W.van, W.van2, W.f2, W.van2lose, W.turnStand], hit(1, 'hi'));
         case 'slp': return V('R', 'DP f2', 'The s.LP passes over; the Shoryuken on frame 2 hits', [W.van2, W.f2, W.slpHigh, `The Shoryuken starts on frame 2 with no hurt box and hits Magneto on frame ${srkAt + 1} (measured).`], { k: 'hitM', at: srkAt + 1, by: 'srk' });
         case 'thr4': return V('R', 'DP f2', 'The Shoryuken on frame 2 can\'t be thrown', [W.van2, W.f2, W.thrProt, `From frame 2 the Shoryuken has no throw box, so the throw on frame 4 fails, and it hits Magneto on frame ${srkAt + 1} (measured).`], { k: 'hitM', at: srkAt + 1, by: 'srk' });
         case 'late': return V('R', 'DP f2', 'The Shoryuken on frame 2 hits before Magneto moves', [W.van2, W.f2, `Magneto does nothing until frame 5; the Shoryuken hits him on frame ${srkAt + 1} (measured).`], { k: 'hitM', at: srkAt + 1, by: 'srk' });
@@ -442,7 +443,8 @@ function judgeCell(a: string, d: string, tr: boolean, F: Moves): Verdict {
         case 'meaty': return V('M', 'hit', 'The meaty is active first', [W.jabNot, `The jab is active from frame ${jabAt} at the earliest; the cr.LK is active on frame 1.`], hit(1, 'cr'));
         case 'crhp': return V('M', 'hit', 'The meaty is active first', [W.jabNot, `The jab is active from frame ${jabAt} at the earliest; the cr.HP is active on frame 1, and a mid hits the crouch.`], hit(1, 'cr'));
         case 'slp': return V('R', 'jab', 'Under the s.LP, the jab hits', [W.slpHigh, W.jabNot, `So the crouching jab, active from frame ${jabAt}, hits Magneto during his s.LP.`], { k: 'hitM', at: jabAt, by: 'jab' });
-        case 'tjf': case 'tjx': return V('M', 'hit', 'The jump-in is active first', [W.jabNot, `The jab is active from frame ${jabAt} at the earliest.`, W.ovh], hit(1, 'cr'));
+        case 'tjf': return V('M', 'hit', 'The jump-in is active first', [W.jabNot, `The jab is active from frame ${jabAt} at the earliest.`, W.ovh], hit(1, 'cr'));
+        case 'tjx': return V('M', 'hit', 'The jump-in is active first', [W.jabNot, `The jab is active from frame ${jabAt} at the earliest.`, W.turnStand], hit(1, 'hi'));
         case 'late': return V('R', 'jab', 'The jab hits first', [W.jabNot, `The jab is active on frame ${jabAt}; Magneto's late cr.LK only on ${lateAt}.`], { k: 'hitM', at: jabAt, by: 'jab' });
         case 'thr4': return V('M', 'thrown', 'Thrown as the jab comes out', [W.thrProt, W.thrFirst], { k: 'thrR', at: 4 });
         case 'thr1': return V('R', 'jab', 'The jab beats the s.HP', [W.thrToHP, W.jabNot, `The jab is active on frame ${jabAt}, the s.HP on ${hp1At}.`], { k: 'hitM', at: jabAt, by: 'jab' });
@@ -595,8 +597,11 @@ function magneto(a: string, F: Moves, ev: Ev, did = '', call = false): { M: Trac
     if (cross) {
       comeDown(1).put(-24, 2, 'crouchIn', 31).put(-22, 4, 'sjump', 31).span(-22, -18, 'su', 'super jump: its first frames on the floor')
         .put(-18, 8, 'sjump', 28, { e0: 4, x1: 4, y0: 16, y1: 125 }).span(-18, -10, 'ai', 'super jump')
-        .put(-10, 3, 'airdashDF', -10, { x1: -30, y0: 104, y1: 86 }).span(-10, -7, 'ai', 'air dash down-forward');
-      t0 = -7; jx = -27; jy = 90; x1 = -59; y1 = 31;
+        .put(-10, 3, 'airdashDF', -10, { x1: -27.3, y0: 104, y1: 90 }).span(-10, -7, 'ai', 'air dash down-forward');
+      // (as traced: the dash ends 12.7 dots in front of Ryu, the j.HK holds that a frame and is 19.3
+      // behind him on frame 1; measured.ts moves what follows the dash by its last step, as below)
+      const carry = (-27.3 - -10) / 3;
+      t0 = -7; jx = -27.3 - carry; jy = 90; x1 = -59.3 - carry; y1 = 31; land -= carry;
     } else {
       comeDown(8 - e).put(-17 - e, 2, 'crouchIn', 31).put(-15 - e, 4, 'sjumpUp', 31).span(-15 - e, -11 - e, 'su', 'super jump: its first frames on the floor')
         .put(-11 - e, 4, 'sjumpUp', 31, { e0: 4, y0: 16, y1: 76 }).span(-11 - e, -7 - e, 'ai', 'super jump, straight up')

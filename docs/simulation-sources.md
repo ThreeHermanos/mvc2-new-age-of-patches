@@ -32,7 +32,7 @@ This file covers the wake-up explorer (`web/src/design/`) and its simulation API
 | Camera and walls; each fighter's top from `pl_size_tbl`; the rise set to 0 each frame | `scr.c scr_x_normal`, `scr_y_normal`, `scr_x_limit`, `scr_normal_move`; `pl_sub.c pl_wall_ck` |
 | Jump arc formula; assist jump-in; air-guard knock-back | `pl_jump_spd_set`, `pl_jump_move`; `pl_act.c pl_assist_in_set`; `dm_back_no_get` |
 | Auto guard while an attack is out | `pl_act.c em_atck_out_ck`, `pl_guard_req_ck` (`holdback.ts`) |
-| Per-frame box overlap with 5/3 scaling; cross-up dead zone | `hit.c box_ck`; `pl_turn_ck` `DOT_X(14)` (`allchars.ts`) |
+| Per-frame box overlap with 5/3 scaling; cross-up dead zone | `hit.c hit_box_ck`; `pl_turn_ck` `DOT_X(14)` (`allchars.ts`) |
 | Armour rule and values | `pl_dmg.c armor_ck`; `armor_tbl` |
 | Throw-break hop | `pl_act.c act_escape` |
 | Snapback flight past the trace: gravity, landing, slide off | `pl_dm.c dm_snap_init`, `dm_snap_fly`, `dm_snap_down`, `dm_snap_out` |
@@ -114,15 +114,17 @@ Most hand-written parts exist because outcomes are planned rather than stepped. 
 - An attack hits a fighter once until it is re-armed: a new animation, its boxes going out, or a new frame whose `cg_type` code is set and differs from the frame before (the move's own code clears `hit_flag`: `s_pl00.c` stand_mk, `s_pl08.c spin_move`).
 - Shots are the projectile layers the scene draws, with their frames' boxes; the pieces of one effect share one hit (`HIT_OWNER`).
 
-`tests/autotest/box_contacts.ts` holds it against the planned contacts of all 520 first-level cells: 534 of 637 meet on the planned frame, 55 a frame or two off, 48 not at all, and the boxes find 110 the plan lacks. What is left:
+- Boxes meet as `hit_box_ck` has it: strictly, on both axes.
+
+`tests/autotest/box_contacts.ts` holds it against the planned contacts of all 520 first-level cells: 584 of 637 meet on the planned frame, 35 a frame or two off, 18 not at all, and the boxes find 80 the plan lacks. What is left:
 
 | Gap | Cells | Next |
 |---|---|---|
-| The cross-up tri-jump (`tjx`): the planned j.LK on frame 1, the boxes on 3 or not at all, and a later contact on 12 | About 90 | Magneto's place in the cross-up: the scene's path isn't the game's there |
 | The Psy-Blade's second hit: found on 8, planned on 9; on hit the plan has none, though the traced launch shows it | 50 | The frames after a hit stop (`pl_frame_jump`'s 0x40 branch); the plan's second contact on hit |
 | Ryu's attacks (cr.LP and the reversals on frame 5) meet a frame before the planned contact | 16 | The press-to-animation timing of Ryu's moves in the scenes |
-| Magneto's attacks on Captain Commando on 25, the Corridor on Magneto on 37 where the plan has no contact | About 30 | Cell by cell: the plan's verdicts there |
-| The bait and the shimmy's later hits (21, 30, 36, 74) and Ryu's on 4 and 12 | About 20 | Cell by cell |
+| Magneto's attacks on Captain Commando on 25, the Corridor on Magneto on 37 and 40 where the plan has no contact | About 30 | Cell by cell: the plan's verdicts there |
+| The bait and the shimmy's later hits (21, 30, 36, 74), and Ryu's on 4 (the Shoryuken through the cross-up) and 12 | About 20 | Cell by cell |
+| A defender's boxes on a contact frame are his reaction's first frame; the game checks the pose his act set that frame | All | The pose without the hit, for the contact frame |
 
 Moves that live in each character's own code (dashes, specials, the stepping punch) need their own port, or a general reader of the frames' `cg_type`/`cg_prm` codes. That's about 59 `s_plXX.c` files.
 

@@ -881,8 +881,15 @@ explorer's scenes by these rules and scores them against the traces (docs/media-
   code comes (`s_pl00.c` stand_mk: sets `atck_no`, clears `hit_flag` and `cg_type`;
   `s_pl08.c spin_move`, the Psy-Blade: when `cg_type` changes, so its frames, all coded 1 after the
   first four, hit twice). A shot's pieces share one hit (`HIT_OWNER` copies `hit_flag` to the
-  owner). Stepping the explorer's scenes by these rules (`boxstep.ts`) meets 534 of the 637
-  planned contacts on their frame.
+  owner). The boxes (`hit_box_ck`): a centre and half-sizes in dots (×5/3 across, ×2.142857 up,
+  the x turned by `disp_dir`), and a hit needs the centres' distance strictly under the half-sizes'
+  sum on both axes (`box_ck`, the throws' test through `catch_box_ck`, accepts equal). Stepping the explorer's scenes by
+  these rules (`boxstep.ts`) meets 584 of the 637 planned contacts on their frame.
+- **Turning** (`pl_act.c pl_turn_ck`): a free fighter whose opponent is more than 14 dots past him
+  (`DOT_X(14)` on the facing side) turns first, in N_TURN standing or N_CROUCH_TURN crouching, and
+  the act returns before it reads the stick. A get-up ends standing: Magneto's cross-up tri-jump
+  j.HK, 19.3 dots behind Ryu and 31 up on frame 1, hits him in the standing reaction (13/1) in every
+  cell, a crouch held or not (traces `tjx_*`).
 - **Captain Commando's Corridor** (`shl38_00.c shl38_00_corridor_init`): an assist's shot takes
   record 64 of his file (78 and 49 are his own special's), hit stop 12 and, its `atck_kind` 0x20,
   guard stun 18: Magneto blocking it on 37 is free on 68, as measured.

@@ -153,10 +153,11 @@ export const SECTIONS: Section[] = [
           <li>Contact needs overlap on both sides in each direction; each active frame's boxes count on their own.</li>
           <li>One contact per attack until the move re-arms it.</li><li>A player's attacks pass through shots; shots hit shots.</li></ul>}
         more={<ul><li>A box that starts beyond the target misses it: Silver Samurai's s.LP's last active box, 92 to 152 dots out, passes Ryu 69 dots away.</li>
-          <li>Heights that only touch don't make contact in practice: <code>box_ck</code> accepts an equal distance, but the ×2.142857
-            float scale decides it, and Akuma's s.LP, its bottom 68 dots up, misses Ryu's crouch, its top at 68 (measured).</li>
+          <li>Boxes that only touch don't make contact: a hit (<code>hit_box_ck</code>) needs the centres' distance under the
+            half-sizes' sum on both axes, so Akuma's s.LP, its bottom 68 dots up, misses Ryu's crouch, its top at 68 (measured).
+            A throw's test (<code>catch_box_ck</code>, through <code>box_ck</code>) accepts an equal distance.</li>
           <li>Omega Red's s.HP opens with a box 101 to 169 dots out that passes Ryu 54 away, and hits with the next one, 52 to 222, on 15.</li></ul>}
-        code={<><Code f="src/hit.c" l="51-67" fn="hit_ck_side" />, <Code f="src/hit.c" l="135-168" fn="hit_set" />, <Code f="src/hit.c" l="363-385" fn="box_ck" /></>}
+        code={<><Code f="src/hit.c" l="51-67" fn="hit_ck_side" />, <Code f="src/hit.c" l="135-168" fn="hit_set" />, <Code f="src/hit.c" l="226-260" fn="hit_box_ck" />, <Code f="src/hit.c" l="354-380" fn="box_ck" /></>}
         play={<>Invincibility on a move is simply frames with no hurt box: Ryu's Shoryuken has none on its first 13 frames. The move
           viewer draws them.</>} />
       <h3 id="hits-guard">Guarding</h3>
@@ -165,6 +166,9 @@ export const SECTIONS: Section[] = [
         numbers={<ul><li>No distance check: an attack anywhere on screen, a fireball in flight, an assist's attack, all count.</li>
           <li>The attack flag (byte 10 of the frame, <code>cg_atck_flag</code> 0x80) is set from the attack's first start-up frame, so the guard is up before it is active.</li>
           <li>"Away" has a 14-dot dead zone on the facing side: the opponent must be more than 14 dots past for back to flip.</li>
+          <li>A free fighter with the opponent that far past turns before anything else (<code>pl_turn_ck</code>): standing he turns in
+            N_TURN, crouching in N_CROUCH_TURN, and the act ends there, before it reads the stick. A get-up ends standing, so a
+            cross-up on frame 1 hits him standing whatever he holds (measured: Magneto's tri-jump j.HK).</li>
           <li>With nothing out, back is a walk back and down-back a crouch.</li></ul>}
         more={<p>Anotak's data lists a per-animation ProximityBlock field <Cite id="anotak" />: this flag.</p>}
         code={<><Code f="src/pl_act.c" l="723-741" fn="pl_guard_req_ck" />, <Code f="src/pl_act.c" l="823-835" fn="em_atck_out_ck" /></>}

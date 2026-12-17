@@ -361,7 +361,7 @@
    "ev": {
     "k": "hitR",
     "at": 1,
-    "how": "cr",
+    "how": "hi",
     "by": "mag"
    },
    "cap": null
@@ -1640,7 +1640,7 @@
    "ev": {
     "k": "hitR",
     "at": 1,
-    "how": "cr",
+    "how": "hi",
     "by": "mag"
    },
    "cap": null
@@ -1799,7 +1799,7 @@
    "ev": {
     "k": "hitR",
     "at": 1,
-    "how": "cr",
+    "how": "hi",
     "by": "mag"
    },
    "cap": null
@@ -1957,7 +1957,7 @@
    "ev": {
     "k": "hitR",
     "at": 1,
-    "how": "cr",
+    "how": "hi",
     "by": "mag"
    },
    "cap": null
@@ -2432,7 +2432,7 @@
    "ev": {
     "k": "hitR",
     "at": 1,
-    "how": "cr",
+    "how": "hi",
     "by": "mag"
    },
    "cap": null
@@ -3705,7 +3705,7 @@
    "ev": {
     "k": "hitR",
     "at": 1,
-    "how": "cr",
+    "how": "hi",
     "by": "mag"
    },
    "cap": null
@@ -4013,7 +4013,7 @@
    "ev": {
     "k": "hitR",
     "at": 1,
-    "how": "cr",
+    "how": "hi",
     "by": "mag"
    },
    "cap": null
@@ -4484,7 +4484,7 @@
    "ev": {
     "k": "hitR",
     "at": 1,
-    "how": "cr",
+    "how": "hi",
     "by": "mag"
    },
    "cap": "leave"
@@ -5732,7 +5732,7 @@
    "ev": {
     "k": "hitR",
     "at": 1,
-    "how": "cr",
+    "how": "hi",
     "by": "mag"
    },
    "cap": "leave"
@@ -5886,7 +5886,7 @@
    "ev": {
     "k": "hitR",
     "at": 1,
-    "how": "cr",
+    "how": "hi",
     "by": "mag"
    },
    "cap": "leave"
@@ -6044,7 +6044,7 @@
    "ev": {
     "k": "hitR",
     "at": 1,
-    "how": "cr",
+    "how": "hi",
     "by": "mag"
    },
    "cap": "leave"
@@ -6512,7 +6512,7 @@
    "ev": {
     "k": "hitR",
     "at": 1,
-    "how": "cr",
+    "how": "hi",
     "by": "mag"
    },
    "cap": "leave"
@@ -7754,7 +7754,7 @@
    "ev": {
     "k": "hitR",
     "at": 1,
-    "how": "cr",
+    "how": "hi",
     "by": "mag"
    },
    "cap": "leave"
@@ -8058,7 +8058,7 @@
    "ev": {
     "k": "hitR",
     "at": 1,
-    "how": "cr",
+    "how": "hi",
     "by": "mag"
    },
    "cap": "leave"
