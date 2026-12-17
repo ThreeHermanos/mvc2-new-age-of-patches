@@ -84,26 +84,29 @@ export function Card({ it, open, onToggle }: { it: Item; open: boolean; onToggle
   </article>;
 }
 
-/** one feature on the group card: its own checkbox, name and text, and its settings */
+/** one feature on the group card: its own checkbox and name (the character, then the ability:
+ *  "Dan: Air Hisshou Buraiken"); expanded, its text, Details button and settings too */
 function Member({ it, open }: { it: Item; open: boolean }) {
   const { s, act } = useApp();
   const on = s.sel.has(it.id), f = it.id;
+  const cut = it.name.indexOf(': ');
+  const who = cut > 0 ? it.name.slice(0, cut) : '', what = cut > 0 ? it.name.slice(cut + 2) : it.name;
   return <section className={'gm' + (on ? ' on' : ' off')} data-f={f}>
     <label>
       <span className="gmh">
         <input type="checkbox" aria-label={it.name} checked={on} onChange={e => { const v = e.target.checked; act(d => toggle(d, f, v)); }} />
-        <h4>{it.name}</h4>
+        <h4>{who && <span className="gwho">{who}</span>}<span className="gwhat">{what}</span></h4>
       </span>
-      {!open && <p className="sum">{plain(it.summary)}</p>}
     </label>
     {open && <div className="tx"><Cell text={it.brief} /></div>}
     {open && it.details && <DBtn it={it} />}
-    <Bars it={it} open={open} />
+    {open && <Bars it={it} open />}
   </section>;
 }
 
-/** the group card (every character's own ability): its checkbox checks or unchecks every
- *  feature shown on it; each feature keeps its own checkbox and settings */
+/** the group card (every character's own ability): collapsed, a list of the abilities to
+ *  check (the summary); expanded across its row, each one's text and settings (the details).
+ *  Its own checkbox checks or unchecks every feature shown on it. */
 export function GroupCard({ members, open, onToggle }: { members: Item[]; open: boolean; onToggle: (id: string, w: Where) => void }) {
   const { s, act } = useApp();
   const n = members.filter(it => s.sel.has(it.id)).length;
