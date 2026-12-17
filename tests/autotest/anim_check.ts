@@ -62,12 +62,12 @@ const NONE = S([]);
    his launcher, or with the measured s.LP blast or cr.LP from where he blocked it, engine.ts) and
    Ryu's wake-ups */
 const MAIN_MAG: Record<string, Spec> = {
-  meaty: S(['cr.LK']), late: S(['cr.LK']), crhp: S(['cr.HP'], ['j.HK']), slp: S(['s.LP'], ['cr.LK']),
+  meaty: S(['cr.LK']), late: S(['cr.LK']), crhp: S(['cr.HP'], ['j.HK']), slp: S(['s.LP'], ['cr.LK', 'cr.MK']),
   tjf: S(['↓+LK'], ['cr.LK']), tjx: S(['j.HK'], ['cr.LK']), thr4: S(['throw', 's.HP']), thr1: S(['s.HP']),
   bait: S([], ['launcher', 'cr.LK', 's.LP', 'cr.LP']), psy: S([], ['launcher', 'cr.LK']), dashpsy: S([], ['launcher', 'cr.LK']),
 };
 const MAIN_RYU: Record<string, Spec> = {
-  srk: S(['Shoryuken']), mash: S(['cr.LP']), tech: S(['stepping punch', 'throw']), pb: S(['cr.HP']),
+  srk: S(['Shoryuken']), mash: S(['cr.LP'], ['cr.MP']), tech: S(['stepping punch', 'throw']), pb: S(['cr.HP']),
 };
 /* the second step (test_wakeup2.py): after a ground light the medium or heavy is chained to it;
    after a tri-jump he lands and starts with a light, the medium chained to it */

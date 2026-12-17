@@ -138,7 +138,7 @@ const ATK: Record<string, { k: K; a: string; name: string; y: number }> = {
 };
 /** the first step's attacks (engine.ts ANIM names): one starting after the light's contact is a
  *  follow-up of the first step's own scene */
-const FOLLOW_UPS = new Set(['crLK', 'sLP', 'sHP', 'launch', 'throw', 'jLK', 'jHK']);
+const FOLLOW_UPS = new Set(['crLK', 'crMK', 'sLP', 'sHP', 'launch', 'throw', 'jLK', 'jHK']);
 /** a logged normal's ATK entry, by its attack number (ATCK_NO: 0 s.LP ... 17 j.HK) */
 const NORMAL: Record<number, keyof typeof ATK> = { 2: 'shp', 3: 'slk', 4: 'smk', 5: 'shk', 6: 'crlp', 7: 'crmp', 8: 'crhp', 9: 'crlk', 10: 'crmk', 11: 'crhk', 15: 'jlk', 18: 'jdlk' };
 /** his specials and hypers by attack number (ATCK_NO, act 21 or 29): the EM Disruptor, the
@@ -406,7 +406,7 @@ export function secondPlan(S: SecondState, m: string, r: string, c: SecondCell, 
   }
   const optAt = atks[0]?.at ?? mf;
   // the first step's light ends here: a follow-up the first step's own scene gives him after it
-  // (after the s.LP, a cr.LK) is not this step's
+  // (after the s.LP, the chained cr.MK) is not this step's
   const follow = M.steps.find(q => q.at > S.contact && FOLLOW_UPS.has(q.a))?.at ?? Infinity;
   const cut = Math.max(S.contact + 1, Math.min(optAt, mf, follow));
   const mp = M.cut(cut);

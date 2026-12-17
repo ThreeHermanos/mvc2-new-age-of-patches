@@ -339,7 +339,7 @@ function judgeCell(a: string, d: string, tr: boolean, F: Moves): Verdict {
       case 'crhp': return guardsFront ? V('N', 'block', `Blocked ${stand ? 'standing' : 'crouching'}: Magneto ${fmt(crhpAdv)}`, [W.proxOn, W.mid, crhpBlk], blk(1, !stand))
         : V('M', 'hit', 'Holding toward Magneto is no guard: launched', [W.prox, 'Holding → walks Ryu into the cr.HP, which launches him.'], hit(1, 'hi'));
       case 'slp': return guardsFront
-        ? (stand ? V('M', 'blocked, then low', `Blocked standing: ${fmt(slpAdv)}, then low`, [W.proxOn, W.mid, `A light blocked on its first active frame: 11 frames of guard stun against ${slp.total - slp.startup} still to run, and the move ends 2 frames early after contact (its contact frame loops during the hitstop, pl_frame_jump), so Magneto is ${fmt(slpAdv)} (measured).`, 'Magneto, 2 frames ahead, presses cr.LK at once: it hits on frame 21, inside Ryu\'s guard stun, as a low beats the standing guard (measured: 5 damage).'], blk(1, false, 'mag', { then: 21 }))
+        ? (stand ? V('M', 'blocked, then low', `Blocked standing: ${fmt(slpAdv)}, then low`, [W.proxOn, W.mid, `A light blocked on its first active frame: 11 frames of guard stun against ${slp.total - slp.startup} still to run, and the move ends 2 frames early after contact (its contact frame loops during the hitstop, pl_frame_jump), so Magneto is ${fmt(slpAdv)} (measured).`, 'Magneto, 2 frames ahead, presses ↓+LK at once: with the s.LP still able to chain, it comes out as the chain\'s cr.MK, which hits on frame 21, inside Ryu\'s guard stun, as a low beats the standing guard (measured: 5 damage).'], blk(1, false, 'mag', { then: 21 }))
           : V('N', 'whiffs', 'The s.LP passes over the crouch', [W.proxOn, W.slpHigh, 'Ryu crouch-guards through it; nobody gains.'], { k: 'none' }))
         : V('M', 'hit', 'Holding toward Magneto is no guard', [W.prox], hit(1, 'hi'));
       case 'tjf': return guardsFront && stand ? V('M', 'blocked, then low', 'Blocked high; Magneto lands first and goes low', [W.proxOn, W.ovh, LO15], blk(1, false, 'mag', { then: 15 }))
@@ -369,7 +369,7 @@ function judgeCell(a: string, d: string, tr: boolean, F: Moves): Verdict {
           : V('N', 'escapes', 'The low passes under the jump', [W.jumpF1, W.jumpLow, 'Measured: Magneto\'s cr.LK has recovered by about frame 14 and Ryu lands on about frame 52, so Magneto is ready to guard or anti-air the jump-in.', fj ? 'Ryu goes over Magneto and lands behind him while the cr.LK recovers.' : 'Ryu lands next to a recovered Magneto.'], { k: 'esc' });
         case 'crhp': return ub ? V('N', 'block', `Guards standing: blocks the mid, Magneto ${fmt(crhpAdv)}`, [W.guardFirst, W.mid, crhpBlk], blk(1, false))
           : V('M', 'hit', 'The launcher catches the jump start', [W.jumpF1, W.crhpUp], hit(1, 'hi'));
-        case 'slp': return ub ? V('M', 'blocked, then low', 'Guards standing; Magneto goes low before the jump', [W.guardFirst, W.mid, 'Magneto, 2 frames ahead, presses cr.LK at once: it hits on frame 21, inside Ryu\'s guard stun, as a low beats the standing guard (measured: 5 damage). Ryu\'s jump would leave the ground on frame 23: pressed 2 frames later, the cr.LK misses (measured).'], blk(1, false, 'mag', { then: 21 }))
+        case 'slp': return ub ? V('M', 'blocked, then low', 'Guards standing; Magneto goes low before the jump', [W.guardFirst, W.mid, 'Magneto, 2 frames ahead, presses ↓+LK at once: with the s.LP still able to chain, it comes out as the chain\'s cr.MK, which hits on frame 21, inside Ryu\'s guard stun, as a low beats the standing guard (measured: 5 damage). Ryu\'s jump would leave the ground on frame 23: pressed 2 frames later, the cr.MK misses (measured).'], blk(1, false, 'mag', { then: 21 }))
           : V('M', 'hit', 'The high s.LP catches the jump', [W.jumpF1, W.slpJump], hit(1, 'hi'));
         case 'tjf': return ub ? V('M', 'blocked, then low', 'Guards standing; Magneto lands first and goes low', [W.guardFirst, W.ovh, LO15], blk(1, false, 'mag', { then: 15 })) : V('M', 'hit', 'The overhead hits the jump start', [W.jumpF1, W.jumpHigh, W.jumpGround], hit(1, 'hi'));
         case 'tjx': return fj ? V('M', 'blocked, then low', '↗ is up-back now: Ryu guards, then Magneto goes low', [W.cross, 'Ryu has turned to face Magneto, so ↗ (toward where Magneto started) points away from him: with the j.HK out, the guard check comes before the jump and he blocks standing (measured).', LO19], blk(1, false, 'mag', { then: 19 }))
@@ -491,7 +491,7 @@ export const ANIM: Record<Who, Record<string, [number, number]>> = {
  *  every other one plays once and holds its last frame */
 export const LOOPING = new Set(['stand', 'walkF', 'walkB', 'crouch', 'guard', 'cguard', 'guardHit', 'cguardHit', 'held', 'knock', 'fall', 'lying', 'sjump', 'airdash', 'jumpIn', 'leave', 'sjumpUp', 'airGuard', 'airGuardHit']);
 
-export interface Step { at: number; n: number; a: string; x0: number; x1?: number; y0?: number; y1?: number; arc?: number; face: 1 | -1; tint?: Seg['tint']; tintN?: number; from?: number; fz?: Seg['fz']; e0?: number; traced?: boolean; pushed?: boolean; follow?: number }
+export interface Step { at: number; n: number; a: string; x0: number; walk?: [number, number, number]; x1?: number; y0?: number; y1?: number; arc?: number; face: 1 | -1; tint?: Seg['tint']; tintN?: number; from?: number; fz?: Seg['fz']; e0?: number; traced?: boolean; pushed?: boolean; follow?: number }
 type Pos = { x: number; y: number };
 
 export class Track {
@@ -517,7 +517,8 @@ export class Track {
     for (const q of this.steps) if (q.at <= t) s = q;
     if (!s) return { x: 0, y: 0 };
     const k = Math.min(1, Math.max(0, (t - s.at) / Math.max(1, s.n)));
-    return { x: s.x0 + ((s.x1 ?? s.x0) - s.x0) * k, y: (s.y0 ?? 0) + ((s.y1 ?? s.y0 ?? 0) - (s.y0 ?? 0)) * k + (s.arc ? 4 * s.arc * k * (1 - k) : 0) };
+    const w = s.walk ? s.face * s.walk[2] * Math.min(s.walk[1], Math.max(0, t - s.at - s.walk[0] + 1)) : 0;
+    return { x: s.x0 + ((s.x1 ?? s.x0) - s.x0) * k + w, y: (s.y0 ?? 0) + ((s.y1 ?? s.y0 ?? 0) - (s.y0 ?? 0)) * k + (s.arc ? 4 * s.arc * k * (1 - k) : 0) };
   }
   /** everything from frame t on is dropped (what was moving stops where it is) */
   cut(t: number) {
@@ -568,8 +569,16 @@ const STEP_SECOND = 14;
 /** the records its two hits play by: its animation (20/0) names none in move_sequences.js; Ryu's
  *  records 1 and 2 have the measured hit stops (10, then 12), reactions (13/7, 13/8) and slides */
 const STEP_RECS = [1, 2];
-/** the stepping punch's step is in its sprites (the body moves about 64 dots forward), not its position */
+/** the stepping punch's step is mostly in its sprites (the body moves about 64 dots forward) */
 const STEP = 64;
+/** and partly in his place: its frames whose cg_type is 1 (sprites 270 to 272, its 19th to 30th
+ *  frames) move him 2 dots a frame, not in a hit stop, 24 in all (traces *_tech: s_pl00.c's code) */
+const STEP_FROM = 18, STEP_N = 12, STEP_X = 24;
+/** the stepping punch from frame at, from x, facing f: its step in his place, then standing there */
+function stepPunch(R: Track, m: MoveData, at: number, x: number, f: 1 | -1) {
+  R.move(at, m, 'stepHP', x, 'throw attempt (→+HP): no one in reach, the stepping punch', { face: f, walk: [STEP_FROM, STEP_N, STEP_X / STEP_N] })
+    .put(at + m.total, 40, 'stand', x + STEP_X * f, { face: f });
+}
 /** Magneto's own plan, before anything Ryu does: where he is, and the frame an attack is first out */
 function magneto(a: string, F: Moves, ev: Ev, did = '', call = false): { M: Track; P: Track | null; out: number | null } {
   const M = new Track(-1), lk = F.magCrLK;
@@ -771,7 +780,8 @@ function plan(aid: string, did: string, v: Verdict, F: Moves, tr: boolean, call 
     case 'tech': {
       // (→ held from frame 1: he walks at his pace until the press comes out)
       const w = 4 * walkPace(RYU, 'f');
-      R.put(1, 4, 'walkF', x, { x1: x + w }).move(5, F.ryuStepHP, 'stepHP', x + w, 'throw attempt (→+HP): no one in reach, the stepping punch').put(5 + F.ryuStepHP.total, 40, 'stand', x + w + STEP);
+      R.put(1, 4, 'walkF', x, { x1: x + w });
+      stepPunch(R, F.ryuStepHP, 5, x + w, 1);
       break;
     }
     // (nothing to block: LP+HP in a crouch is a cr.HP; with the call pressed on frame 1 too it is
@@ -783,7 +793,20 @@ function plan(aid: string, did: string, v: Verdict, F: Moves, tr: boolean, call 
       : aid === 'dashpsy' ? R.put(1, 70, 'crouch', x).span(1, 70, 'wk', 'turned: the motion reads the other way, no Shoryuken')
         : R.put(1, 1, 'crouch', x).span(1, 2, 'wk', 'frame 1: holding ↓, the motion\'s middle').move(2, F.ryuSrkL, 'srk', x, 'Shoryuken (LP on frame 2)', { tint: 'inv', tintN: F.ryuSrkL.inv ?? 13 }).long(SRK_LAND).put(2 + SRK_LAND, 40, 'stand', x + SRK_X); break;
     // (the press on frame 1 is lost, W.jabNot: he crouches (3/0) on frame 1 and the first jab starts on 2, measured)
-    case 'mash': { R.put(1, 1, 'crouchIn', x); let t = 2; for (; t + F.ryuCrLP.total < 70; t += F.ryuCrLP.total) R.move(t, F.ryuCrLP, 'jab', x, 'cr.LP'); R.put(t, 40, 'crouch', x); break; }
+    case 'mash': {
+      // the mash presses LP on the even frames: he crouches on 1 and the first jab starts on 2. One
+      // that whiffs is followed by the next after a frame crouched (3/1), every 16 frames (trace
+      // hit2_meaty_lo+call_shimmy_mash: 24, 40, 56). One blocked is followed by the chain's cr.MP
+      // (LP pressed again while the jab can chain), the first press after its hit stop: planned the
+      // frame after the block, the hit stop puts it on 16 (trace bait_mash). A jab that hits: hitM
+      R.put(1, 1, 'crouchIn', x);
+      let t = 2;
+      if (ev.k === 'punish' && ev.blocked != null) {
+        R.move(t, F.ryuCrLP, 'jab', x, 'cr.LP').move(ev.blocked + 1, F.ryuCrMP, 'crMP', x, 'cr.MP: the chain, LP pressed again');
+        t = ev.blocked + 1 + F.ryuCrMP.total;
+      } else for (; t + F.ryuCrLP.total < 70; t += F.ryuCrLP.total + 1) R.move(t, F.ryuCrLP, 'jab', x, 'cr.LP').put(t + F.ryuCrLP.total, 1, 'crouch', x);
+      R.put(t, 40, 'crouch', x); break;
+    }
     case 'roll': R.put(1, 70, 'stand', x); break;
   }
   const mid = (t: number, by: Track = M) => (R.pos(t).x + by.pos(t).x) / 2;
@@ -803,8 +826,8 @@ function plan(aid: string, did: string, v: Verdict, F: Moves, tr: boolean, call 
     if (ev.k === 'hitM' && ev.by === 'step' && did === 'tech') {
       // hit on 1, Ryu is free on 23 while still mashing: a step forward, and the stepping punch from 25 (measured)
       const s0 = ev.at - F.ryuStepHP.startup + 1, p = R.cut(s0 - 2), f = toM(s0 - 2);
-      R.put(s0 - 2, 2, 'walkF', p.x, { x1: p.x + 4 * f, face: f }).move(s0, F.ryuStepHP, 'stepHP', p.x + 4 * f, 'throw attempt (→+HP): no one in reach, the stepping punch', { face: f })
-        .put(s0 + F.ryuStepHP.total, 40, 'stand', p.x + 4 * f + STEP * f, { face: f });
+      R.put(s0 - 2, 2, 'walkF', p.x, { x1: p.x + 4 * f, face: f });
+      stepPunch(R, F.ryuStepHP, s0, p.x + 4 * f, f);
     }
   } else draw(ev, v.title);
   function draw(ev: Ev, title: string) {
@@ -931,14 +954,27 @@ function plan(aid: string, did: string, v: Verdict, F: Moves, tr: boolean, call 
       break;
     }
     case 'hitM': case 'trade': {
-      const q = M.cut(ev.at), by = ev.k === 'hitM' ? ev.by : 'srk';
-      if (by === 'jab') { const e = ev.at - F.ryuCrLP.startup + 1 + F.ryuCrLP.total; R.cut(e); R.put(e, 60, 'crouch', R.pos(e).x); }   // one jab hit: Ryu stops mashing
+      // (crouching as it hits, the crouching reactions: 13/6, then 13/7, trace late_mash)
+    const crouched = ['crouchIn', 'crouch', 'crLK', 'crMK', 'crLP', 'crHP'].includes([...M.steps].reverse().find(q => q.at <= ev.at - 1)?.a ?? '');
+    const q = M.cut(ev.at), by = ev.k === 'hitM' ? ev.by : 'srk';
+      if (by === 'jab') {
+        // the jab hits: the next press after its hit stop chains the cr.MP, which hits him again
+        // (traces late_mash, slp_mash, thr1_mash: cr.MP from 16, hitting on 22), then he crouches
+        const m0 = ev.at + (F.ryuCrLP.rec?.hitstop ?? 10) + 1, h2 = m0 + F.ryuCrMP.startup - 1, rx = R.cut(m0).x;
+        R.move(m0, F.ryuCrMP, 'crMP', rx, 'cr.MP: the chain, LP pressed again').put(m0 + F.ryuCrMP.total, 60, 'crouch', rx);
+        sparks.push({ at: h2, n: 12, x: mid(h2), y: 40, kind: 'hit' });
+      }
       if (by === 'chp') {
         // LP+HP with nothing blocked: the crouching guard, then the cr.HP from frame 3 (measured)
         const s0 = ev.at - F.ryuCrHP.startup + 1, rx = R.cut(s0).x;
         R.move(s0, F.ryuCrHP, 'crHP', rx, 'LP+HP: cr.HP').put(s0 + F.ryuCrHP.total, 40, 'crouch', rx);
       }
-      if (by === 'jab' && q.y < 8) M.react(ev.at, 'hitHi', q, 1, -1, 11);        // cr.LP: reaction 0, 11 frames
+      if (by === 'jab' && q.y < 8) {
+        M.react(ev.at, crouched ? 'hitCr' : 'hitHi', q, 1, -1, 11);        // cr.LP: reaction 0, 11 frames
+        // and the chained cr.MP's, still in that stun (hit stops and lengths: hitsim.ts)
+        const h2 = ev.at + (F.ryuCrLP.rec?.hitstop ?? 10) + F.ryuCrMP.startup;
+        M.react(h2, crouched ? 'hitCr' : 'hitHi', M.cut(h2), 1, -1, 18);
+      }
       else M.knock(ev.at, q, 1, -1, { h: by === 'srk' ? 70 : 25, d: 60 });        // the Shoryuken: reaction 1
       M.span(ev.at, 70, 'wk', 'hit');
       sparks.push({ at: ev.at, n: 12, x: by === 'cap' ? q.x - 8 : mid(ev.at), y: Math.max(40, q.y + 40), kind: 'hit' });
@@ -995,17 +1031,19 @@ function plan(aid: string, did: string, v: Verdict, F: Moves, tr: boolean, call 
   }
   /** Magneto, ahead after the block, goes low: a cr.LK (dashing in first if he is far) that hits on frame t */
   function low(t: number) {
-    const L = F.magCrLK, s0 = t - L.startup + 1, rx = R.pos(t).x, q = M.pos(s0);
+    // (LK pressed while the blocked s.LP can still chain comes out as the chain's medium, cr.MK
+    // (10/1), on 19; after a landing it is cr.LK (traces slp_sg, tjf_sg, tjx_xg))
+    const chained = aid === 'slp', L = chained ? F.magCrMK : F.magCrLK, s0 = t - L.startup + 1, rx = R.pos(t).x, q = M.pos(s0);
     // the cr.LK reaches about 70 dots: from further he dashes in first
     const side = q.x >= rx ? 1 : -1, far = Math.abs(q.x - rx) > 70, tx = far ? rx + side * 55 : q.x, mf: 1 | -1 = side > 0 ? -1 : 1;
     const n = far ? Math.min(20, Math.max(4, Math.round(Math.abs(q.x - tx) / 6))) : 0;
     M.cut(s0 - n);
     if (far) M.put(s0 - n, n, 'dash', q.x, { x1: tx, face: mf }).span(s0 - n, s0, 'wk', 'dash in');
-    M.move(s0, L, 'crLK', far ? tx : q.x, 'cr.LK (low)', { face: mf }).put(s0 + L.total, 40, 'stand', far ? tx : q.x, { face: mf });
+    M.move(s0, L, chained ? 'crMK' : 'crLK', far ? tx : q.x, chained ? 'cr.MK (low, chained)' : 'cr.LK (low)', { face: mf }).put(s0 + L.total, 40, 'stand', far ? tx : q.x, { face: mf });
     const p = R.cut(t);
     R.react(t, 'hitLo', p, side > 0 ? -1 : 1, side > 0 ? 1 : -1, 11).span(t, t + 24, 'wk', 'hit');
     sparks.push({ at: t, n: 12, x: (rx + (far ? tx : q.x)) / 2, y: 22, kind: 'hit' });
-    labels.push({ at: t, n: 30, text: 'Magneto, ahead, goes low: the cr.LK hits the standing guard.' });
+    labels.push({ at: t, n: 30, text: `Magneto, ahead, goes low: the ${chained ? 'cr.MK' : 'cr.LK'} hits the standing guard.` });
   }
   /** with the call, after the blocked Psy-Blade: Magneto dashes in from frame t mashing cr.LK, the
    *  first out of the dash on its sixth frame (its slide, measured.ts '10/0/dash'), the next two
@@ -1312,7 +1350,7 @@ export function planScene(p: Plan, L: Loaded, lead: number, last: number): Scene
       const w = landWaitOf(c.C.id, g, i);
       if (w) return landWait(c.C, g, i, w, at, s.n, { at, n: s.n, g, i, hold: true, x0: s.x0, face: s.face, tint: s.tint, tintN: s.tintN, traced: true });
       return [{ at, n: s.n, g, i, from: s.from, hold: !LOOPING.has(s.a), x0: s.x0, x1: s.x1, y0: s.y0, y1: s.y1, arc: s.arc, face: s.face, tint: s.tint, tintN: s.tintN,
-        ...(s.e0 != null ? { e0: s.e0 } : {}), ...(s.traced ? { traced: true } : {}), ...(s.pushed ? { pushed: true } : {}), ...(s.follow != null ? { follow: s.follow } : {}), ...(s.fz ? { fz: s.fz.map(([f, L, k]): [number, number, boolean] => [f + lead - 1, L, k]) } : {}) }];
+        ...(s.e0 != null ? { e0: s.e0 } : {}), ...(s.traced ? { traced: true } : {}), ...(s.pushed ? { pushed: true } : {}), ...(s.follow != null ? { follow: s.follow } : {}), ...(s.walk ? { walk: s.walk } : {}), ...(s.fz ? { fz: s.fz.map(([f, L, k]): [number, number, boolean] => [f + lead - 1, L, k]) } : {}) }];
     }).sort((x, y) => x.at - y.at);
     const team = who === 'ryu' || who === 'cap' ? 0 : 1;
     actors.push({ C: c.C, pix: c.pix, segs, colour, front, team, point: who === 'ryu' || who === 'mag', assist: who === 'psy' || who === 'cap' });

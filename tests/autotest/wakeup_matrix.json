@@ -8568,9 +8568,9 @@
    }
   },
   "magCrLP": {
-   "startup": 3,
-   "active": 2,
-   "total": 13,
+   "startup": 4,
+   "active": 3,
+   "total": 17,
    "inv": null,
    "rec": {
     "damage": 4,
@@ -8590,6 +8590,19 @@
     "guard": "mid",
     "level": 3,
     "hitstop": 12,
+    "guardStun": null
+   }
+  },
+  "ryuCrMP": {
+   "startup": 7,
+   "active": 4,
+   "total": 20,
+   "inv": null,
+   "rec": {
+    "damage": 8,
+    "guard": "mid",
+    "level": 2,
+    "hitstop": 11,
     "guardStun": null
    }
   },

@@ -559,7 +559,7 @@ export type Ev =
   | { k: 'blk'; at: number; from: number; crouch: boolean; by: 'att' | 'psy'; pb?: boolean; then?: number; why?: string }
   | { k: 'thrR'; at: number } | { k: 'tech'; at: number; grab: number; hit?: number } | { k: 'thrM'; at: number }
   | { k: 'hitM'; at: number; air?: boolean; by: 'rev' | 'jab' | 'chp' }
-  | { k: 'hitPsy'; at: number; then: number; why?: string } | { k: 'trade'; at: number; then: number }
+  | { k: 'hitPsy'; at: number; then: number; why?: string } | { k: 'trade'; at: number; /** the defender's hit (a measured trade names none: on `at`) */ then?: number }
   | { k: 'punish'; at: number; blocked?: number; /** the punisher's first frame, past a whiffed move */ from?: number } | { k: 'esc' } | { k: 'race'; at: number } | { k: 'none'; why?: string }
   /** the defender's armour takes the hit at `at`: no flinch, and what he was doing goes on, 6 frames
    *  late; `back` is his attack hitting the attacker after it, `jump` his jump going on */

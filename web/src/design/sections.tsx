@@ -156,7 +156,11 @@ export const SECTIONS: Section[] = [
           <li>Boxes that only touch don't make contact: a hit (<code>hit_box_ck</code>) needs the centres' distance under the
             half-sizes' sum on both axes, so Akuma's s.LP, its bottom 68 dots up, misses Ryu's crouch, its top at 68 (measured).
             A throw's test (<code>catch_box_ck</code>, through <code>box_ck</code>) accepts an equal distance.</li>
-          <li>Omega Red's s.HP opens with a box 101 to 169 dots out that passes Ryu 54 away, and hits with the next one, 52 to 222, on 15.</li></ul>}
+          <li>Omega Red's s.HP opens with a box 101 to 169 dots out that passes Ryu 54 away, and hits with the next one, 52 to 222, on 15.</li>
+          <li>An attack strikes one fighter a frame: its first contact spends it, and a fighter struck that frame is out of the
+            other attackers' checks. A thrown fighter can't be hit through his fall and the floor, until he gets up.</li>
+          <li>The check runs on the boxes of the frame's acts, before any reaction: on a contact frame both fighters are checked in
+            the pose of the act the hit cuts, so a jab cut as it comes out still strikes and both hits of a trade land.</li></ul>}
         code={<><Code f="src/hit.c" l="51-67" fn="hit_ck_side" />, <Code f="src/hit.c" l="135-168" fn="hit_set" />, <Code f="src/hit.c" l="226-260" fn="hit_box_ck" />, <Code f="src/hit.c" l="354-380" fn="box_ck" /></>}
         play={<>Invincibility on a move is simply frames with no hurt box: Ryu's Shoryuken has none on its first 13 frames. The move
           viewer draws them.</>} />
@@ -179,7 +183,9 @@ export const SECTIONS: Section[] = [
         numbers={<ul><li>Guard type is byte 2 of the hit record: 0 mid (any guard), 2 overhead (fails crouching with down held), 4 low (fails standing without down), 8 unblockable.</li>
           <li>Ryu's crouching kicks are lows; his jumping normals and →+HP are overheads; the rest mids.{' '}
             <Info title="The stepping punch">Measured for the →+HP (stepping punch): it hits Magneto crouch-guarding and is
-              blocked standing (wake-up tests, tech row).</Info></li>
+              blocked standing (wake-up tests, tech row). Its step is partly code: 2 dots a frame on its 19th to 30th frames, 24 in
+              all, counted outside the hit stops, and the rest of the 64 dots in the sprites; both of its hit stops lengthen it
+              (traced).</Info></li>
           <li><b>The direction the attack comes from is never checked.</b></li></ul>}
         code={<><Code f="src/pl_dmg.c" l="428-453" fn="guard_ck" />, <Code f="src/pl_dmg.c" l="160-219" fn="pl_damage" /></>}
         play="There are no left/right unblockables from an assist: a true unblockable needs a high and a low at once. A cross-up works only by turning the defender's back around (the 14-dot rule above)." />
@@ -789,7 +795,9 @@ export const SECTIONS: Section[] = [
             <Info title="Buttons on frame 1">The buttons are read while he is still getting up, and normals are not held over
               (measured: a single cr.LP press on each frame from −4 to 1 starts nothing, one on 2 starts and is active on 5). A jab
               mash that presses every other frame from frame -4 lands its presses on the even frames: the first jab starts on frame 2,
-              a frame behind a press made on frame 1 itself (measured in all 567 all-pairs mash cells that jabbed).</Info></li>
+              a frame behind a press made on frame 1 itself (measured in all 567 all-pairs mash cells that jabbed). A jab that hits or
+              is blocked chains: the next press after its hit stop is Ryu's cr.MP, from 16, active on 22, and it hits again in the
+              jab's stun; one that whiffs is followed by the next jab a frame later, every 16 frames (traced).</Info></li>
           <li><b>Jump:</b> up held starts the jump on frame 1, and its hurt box (no legs) is in place for frame 1's hit check.</li>
           <li><b>Specials:</b> not on frame 1 in the original game: the command check runs while he is still getting up, and the second pass sees no new press. The earliest is frame 2, a one-frame window.{' '}
             <Info title="The frame-2 Shoryuken">The explorer's Shoryuken row without True Reversals is that best case: the motion as
@@ -835,8 +843,8 @@ export const SECTIONS: Section[] = [
             it (measured). Sentinel's rocket arm (<Code f="src/shl34_03.c" fn="shl34_03_init" />) misses a standing Ryu at the frame-1 throw
             spacing and reaches the walking-back Magneto only on 27 (measured). Its boxes are where the model has them (read
             from RAM), but the head enters the hit check only in its init, before it has a box, and the parts, 32 dots apart
-            beyond it, only on even frames while the head's <code>b</code> is set: up close only the head overlaps (listed under
-            the known model gaps).</li>
+            beyond it, only on odd game frames while the head's <code>b</code> is set: up close only the head overlaps, and the
+            head never strikes (listed under the known model gaps).</li>
           <li><b>A meaty s.HK against a jump from frame 1</b> (measured): Ryu's pre-jump hurt box is 30 to 90 dots up. Hayato's s.HK opens with a box 9 to 29 up, under it, and its high box comes out on 22, after Ryu has left, so the jump clears it. Silver Samurai's, active on frame 1 only, meets Ryu's last get-up hurt box and hits.</li>
           <li><b>Iceman's assist setup</b> (psy) has its first input on frame −26, the frame his sweep's recovery ends (act 20 through −27, standing up from −26): the input lands on his first free frame, as a player's would, and the assist hits on 2 as modelled (measured).</li>
           <li><b>The front tri-jump against a crouch</b> is timed a frame earlier: timed for a standing Ryu, the ↓+LK reaches a crouching one on frame 2 (measured), inside a frame-2 Shoryuken's invincibility; a frame earlier it meets the crouch on frame 1.</li>

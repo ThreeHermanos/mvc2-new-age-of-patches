@@ -31,13 +31,15 @@ for (const call of [false, true]) for (const tr of [false, true]) for (const d o
   cells++;
   const tag = `${d.id} vs ${a.id}${tr ? ' (TR)' : ''}${call ? ' (call)' : ''}`;
   const name = (k: number) => S.actors[k]?.C.name ?? k;
-  const box = boxContacts(S), used = new Set<number>();
+  // (stepped as far as the planned contacts go: a scene played whole can end before its last one)
+  const box = boxContacts(S, 0, Math.max(S.total, ...(S.contacts ?? []).map(c => c.at + 1))), used = new Set<number>();
   if (process.env.CELL === `${d.id}_${a.id}${tr ? '_tr' : ''}${call ? '_call' : ''}`) {
-    console.log(tag, 'planned', (S.contacts ?? []).map(c => `${name(c.att)}>${name(c.def)} ${c.kind} ${c.at - S.free + 1}`).join('; '));
+    console.log(tag, "planned", (S.contacts ?? []).map(c => `${name(c.att)}>${name(c.def)} ${c.kind} ${c.at - S.free + 1}`).join('; '));
     console.log(tag, 'boxes', box.map(c => `${name(c.att)}>${name(c.def)} ${c.at - S.free + 1}`).join('; '));
+    if (process.env.SEGS) for (const o of S.actors) console.log(o.C.name, o.segs.map(s => `${s.at - S.free + 1}+${s.n} ${s.g}/${s.i}${s.traced ? ' tr' : ''}${s.fz ? ' fz' + JSON.stringify(s.fz.map(z => [z[0] - S.free + 1, z[1]])) : ''}${s.e0 != null ? ' e0=' + s.e0 : ''}`).join(' | '));
     const [f0, f1] = (process.env.AT ?? '-3,25').split(',').map(Number);
     const span = (bx: { f: number; b: number; lo: number; hi: number }, p: { x: number; y: number; s: { face: number } }) => { const u = p.x + p.s.face * bx.b, v = p.x + p.s.face * bx.f; return `${Math.min(u, v).toFixed(0)}..${Math.max(u, v).toFixed(0)}/${(p.y + bx.lo).toFixed(0)}..${(p.y + bx.hi).toFixed(0)}`; };
-    if (process.env.BOXES) for (let f = f0; f <= f1; f++) console.log(f, S.actors.map(o => { const p = poseAt(o, f + S.free - 1); if (!p?.fr) return '-'; const sl = slots(o.C, p.fr); return `${o.C.name} atk ${sl.atk.map(b => span(b, p)).join(' ')} hurt ${sl.hurt.map(b => span(b, p)).join(' ')}`; }).join(' | '));
+    if (process.env.BOXES) for (let f = f0; f <= f1; f++) console.log(f, S.actors.map(o => { const p = poseAt(o, f + S.free - 1); if (!p?.fr) return '-'; const sl = slots(o.C, p.fr); return `${o.C.name} atk ${sl.atk.map(b => span(b, p)).join(' ')} hurt ${sl.hurt.map(b => span(b, p)).join(' ')}${p.layers.filter(l => l.kind === 'projectile' && l.fx).map(l => ` shot ${slots(o.C, l.fr).atk.map(b => span(b, { ...p, x: p.x + (p.s.face > 0 ? 1 : -1) * l.x, y: p.y + l.y, s: { ...p.s, face: (p.s.face > 0 ? 1 : -1) * (l.sx < 0 ? -1 : 1) } })).join(' ')}`).join('')}`; }).join(' | '));
     else for (let f = f0; f <= f1; f++) console.log(f, S.actors.map(o => { const p = poseAt(o, f + S.free - 1); return p ? `${o.C.name} ${p.s.g}/${p.s.i}:${p.e} ${p.x.toFixed(0)},${p.y.toFixed(0)} f${p.s.face}${p.fr ? ' a' + slots(o.C, p.fr).atk.length + ' h' + slots(o.C, p.fr).hurt.length : ''}${p.layers.filter(l => l.kind === 'projectile').map(l => ` [${l.name} ${l.x.toFixed(0)},${l.y.toFixed(0)} sx${l.sx} a${slots(o.C, l.fr).atk.length}]`).join('')}` : '-'; }).join(' | '));
   }
   for (const c of (S.contacts ?? []).filter(c => c.kind !== 'throw')) {

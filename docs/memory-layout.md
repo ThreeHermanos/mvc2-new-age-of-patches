@@ -798,8 +798,9 @@ object pool 0x8C26AA54 + i×0x1D0 (ef_no +0x26, master_w +0x18). What it showed,
   (`shl34_03.c`) misses a standing Ryu at the frame-1 throw spacing. Read from RAM (frame_box +0x1C0 into hit_box_tbl
   +0x170, through the 0x0C mirror; `ALLCHARS_OBJ=3`), its boxes are where the model has them: the head 88 dots out
   and 104 up (box 72 to 104 out, 89 to 119 up), over Ryu's head box (74 to 94). But the head calls `hit_work_set` only
-  in `shl34_03_init`, before it has a box, and the parts (32 dots apart beyond it) only on even frames while the
-  head's `b` is set (`shl34_03_wait`: the animation's cg_prm, 127 clears it). Up close only the head overlaps.
+  in `shl34_03_init`, before it has a box, so it never strikes, and the parts (32 dots apart beyond it) only on odd
+  game frames (`game_timer0 & 1`) while the head's `b` is set (`shl34_03_wait`: the animation's cg_prm, 127 clears
+  it). Up close only the head overlaps.
 - **Super jump command** (`sjump_w`, COM_WORK at +0x35C; `pl_sjump_ck`, `pl_sjump_set`, `src/pl_com.c` 203-286): ↓ seen
   with no window open opens a 15-frame window (step +0x35C, timer), and ↑ inside it sets ok_flag 2 (+0x361), which the
   ground handlers (`pl_main.c`, through `pl_sjump_set`) turn into action 13 (N_SJUMP, take-off) then 14 (the rise). A ↓ held on
@@ -882,10 +883,16 @@ explorer's scenes by these rules and scores them against the traces (docs/media-
   code comes (`s_pl00.c` stand_mk: sets `atck_no`, clears `hit_flag` and `cg_type`;
   `s_pl08.c spin_move`, the Psy-Blade: when `cg_type` changes, so its frames, all coded 1 after the
   first four, hit twice). A shot's pieces share one hit (`HIT_OWNER` copies `hit_flag` to the
-  owner). The boxes (`hit_box_ck`): a centre and half-sizes in dots (×5/3 across, ×2.142857 up,
-  the x turned by `disp_dir`), and a hit needs the centres' distance strictly under the half-sizes'
-  sum on both axes (`box_ck`, the throws' test through `catch_box_ck`, accepts equal). Stepping the explorer's scenes by
-  these rules (`boxstep.ts`) meets 584 of the 637 planned contacts on their frame.
+  owner). An attacker's first contact sets its `hit_flag`, so it strikes one fighter a frame, and
+  a fighter struck that frame has `hit_box_no` set, out of the other attackers' checks. A thrown
+  fighter (act 0x1F) has `dm_flag` clear through his fall and the floor, until he gets up. The
+  check runs on the boxes the frame's acts set, before any reaction: on a contact frame both
+  fighters are checked in the pose of the act the hit cuts, and an act on its last frame shows it,
+  so a jab cut as it comes out still strikes and both hits of a trade land. The boxes
+  (`hit_box_ck`): a centre and half-sizes in dots (×5/3 across, ×2.142857 up, the x turned by
+  `disp_dir`), and a hit needs the centres' distance strictly under the half-sizes' sum on both
+  axes (`box_ck`, the throws' test through `catch_box_ck`, accepts equal). Stepping the explorer's
+  scenes by these rules (`boxstep.ts`) meets all 683 planned contacts on their frame.
 - **Turning** (`pl_act.c pl_turn_ck`): a free fighter whose opponent is more than 14 dots past him
   (`DOT_X(14)` on the facing side) turns first, in N_TURN standing or N_CROUCH_TURN crouching, and
   the act returns before it reads the stick. A get-up ends standing: Magneto's cross-up tri-jump
@@ -1144,7 +1151,19 @@ explorer's scenes by these rules and scores them against the traces (docs/media-
     holding ↙ gives the crouching guard (5/4) on 1 and 2, then the cr.HP (9/2) from 3, active on 12
     (traces `slp_pb`).
   - The mashed cr.LP: the press on frame 1 is lost (3/0 on 1) and the first jab (9/0) starts on 2,
-    active on 5 (traces `*_mash`).
+    active on 5 (traces `*_mash`). A jab that hits or is blocked chains the cr.MP (9/1, record 7):
+    the next LP press after its hit stop starts it on 16, active from 22 (hit stop 11). It hits
+    Magneto again in the jab's stun, crouching reactions (13/6, then 13/7) where he crouched
+    (traces `late_mash`, `slp_mash`, `thr1_mash`); against the bait Magneto blocks the jab and the
+    cr.MP whiffs before his s.LP (traces `bait_mash`). A jab that whiffs is followed by the next
+    after a frame crouched (3/1), every 16 frames (24, 40, 56: `hit2_meaty_lo+call_shimmy_mash`).
+  - Against the late cr.LK the mashing defender guards from the low's first frame (5), as the
+    proximity guard has it (`em_atck_out_ck`, trace `late_sg`).
+  - Magneto's s.LP → LK pressed while chainable comes out as the chained cr.MK (10/1) from 19,
+    active 21 (trace `slp_sg`). His cr.LP: start-up 4, active 3, 17 in all.
+  - Ryu's stepping punch (20/0): its position moves 2 dots a frame on its 19th to 30th frames
+    (sprites 270 to 272, `cg_type` 1), 24 dots in all, counted outside the hit stops; the rest of
+    the 64-dot step is in the sprites. Both hit stops (10 and 12) lengthen it (traces `*_tech`).
   - The tech mash's stepping punch against the bait: Ryu walks in (0/2, 4 dots a frame) on 1 to 4,
     the punch (20/0) from 5; Magneto guards it twice, on 27 (hit stop 10) and 41 (12), and with
     the call the Corridor between them on 37 (12).

@@ -125,6 +125,9 @@ export function jumpCodes(C: CharData, g: number, i: number, e0: number, j: numb
   return e;
 }
 
+/** an animation with a jump code (cg_prm bit 7) on some frame: a move timed by its program */
+const loops = (C: CharData, g: number, i: number) => !!framesOf(C, g, i)?.frames.some(f => parseInt(f[2].substr(0, 2), 16) & 0x80);
+
 /** the segment index of actor segs holding frame t */
 const segIndex = (segs: Seg[], t: number) => { let j = -1; segs.forEach((s, n) => { if (s.at <= t) j = n; }); return j; };
 
@@ -135,6 +138,15 @@ function delay(segs: Seg[], j: number, L: number, anchor: number | null) {
   const z = segIndex(segs, anchor);
   if (z <= j) return;
   for (const s of segs.slice(j + 1, z)) s.at += L;
+  // what the hit stop pushes to the next contact or past it never comes: a held direction's frames
+  // (holdback.ts playHold: the guard's end, the walk; the stun, its hit stop first, lasts until
+  // then, trace slp_sg: 5/3 from the contact to the low's hit on 21), or the stand after a move
+  // (trace bait_tech: the stepping punch runs on, its hit stops added, until the launcher hits)
+  const cut = segs.slice(j + 1, z).filter(s => s.at >= segs[z].at);
+  if (cut.length) { for (const s of cut) segs.splice(segs.indexOf(s), 1); return delay2(segs, j, segIndex(segs, anchor)); }
+  delay2(segs, j, z);
+}
+function delay2(segs: Seg[], j: number, z: number) {
   for (let n = z - 1; n > j; n--) segs[n].at = Math.max(segs[j].at + 1, Math.min(segs[n].at, segs[n + 1].at - 1));
 }
 
@@ -191,7 +203,15 @@ export function playRules<S extends Scene>(S0: S, opts: { pushBlock?: boolean; t
     // (a guard's slide starts the frame after its hit stop, the push block the frame after that)
     if (pb?.steps) pb.steps = pb.steps.slice(0, Math.max(0, guardBackFrom(pb.at, pb.H) - (pb.at + pb.H + 1)));
   }
-  const next = (k: number, q: number) => contacts.slice(q + 1).find(o => o.att === k || o.def === k)?.at ?? null;
+  // (a later contact inside the same segment, a move's own second hit, is no anchor where the move
+  // is timed by its animation: each hit stop moves what follows it, up to the next contact after
+  // the move; trace bait_tech: the stepping punch blocked twice ends 22 frames later. One timed by
+  // its program, its animation looping on jump codes, keeps it: trace dashpsy_sg, the Psy-Blade
+  // hitting twice, 4 frames each, falls 4 frames after a whiffed one would)
+  const next = (k: number, q: number, segs?: Seg[], j?: number) => {
+    const own = segs != null && !loops(actors[k].C, segs[j!].g, segs[j!].i);
+    return contacts.slice(q + 1).find(o => (o.att === k || o.def === k) && (!own || segIndex(segs!, o.at) > j!))?.at ?? null;
+  };
 
   contacts.forEach((ct, q) => {
     const segs = actors[ct.def].segs, rs: Seg = (ct as any)._seg, rec: string | null = (ct as any)._rec;
@@ -223,7 +243,7 @@ export function playRules<S extends Scene>(S0: S, opts: { pushBlock?: boolean; t
         const same = (sk[jj].fz ?? []).find(z => z[0] === ct.at);
         if (same) { same[1] = Math.max(same[1], L); same[2] ||= att; continue; }
         sk[jj].fz = [...(sk[jj].fz ?? []), [ct.at, L, att]];
-        if (!opts.timed) delay(sk, jj, L, next(k, q));
+        if (!opts.timed) delay(sk, jj, L, next(k, q, sk, jj));
       }
     }
   });

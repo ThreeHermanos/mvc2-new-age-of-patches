@@ -112,18 +112,27 @@ Most hand-written parts exist because outcomes are planned rather than stepped. 
 
 - A fighter is hittable unless his `dm_flag` is clear (`pl_main.c`): getting up, throwing or thrown, or an assist from his jump in to the second frame after he lands (`act_get_up`, `act_change_assist` keep `catch_ng_timer` set).
 - An attack hits a fighter once until it is re-armed: a new animation, its boxes going out, or a new frame whose `cg_type` code is set and differs from the frame before (the move's own code clears `hit_flag`: `s_pl00.c` stand_mk, `s_pl08.c spin_move`).
-- Shots are the projectile layers the scene draws, with their frames' boxes; the pieces of one effect share one hit (`HIT_OWNER`).
-
+- Shots are the projectile layers the scene draws, with their frames' boxes; the pieces of one effect share one hit (`HIT_OWNER`). Sentinel's rocket arm's head (`shl34_03.c`, the piece its parts are `part_of`) enters the hit list only in its init, before it has a box, so it never strikes; its parts do.
+- Each attacker strikes once a frame: after its first contact it is spent, and a fighter struck that frame is out of the other attackers' checks (`hit_ck_side`).
+- A thrown fighter (act 0x1F) can't be hit through his fall and the floor, until he gets up.
+- On a contact frame both fighters are checked in the pose of the act the hit cut, not their reactions' first frames. An act ending that frame goes on one more: a jab cut as it comes out still strikes, and both hits of a trade land.
 - Boxes meet as `hit_box_ck` has it: strictly, on both axes.
 
-`tests/autotest/box_contacts.ts` holds it against the planned contacts of all 520 first-level cells: 654 of 671 meet on the planned frame, 3 two frames later, 14 not at all, and the boxes find 43 the plan lacks. What is left:
+`tests/autotest/box_contacts.ts` holds it against the planned contacts of all 520 first-level cells: all 683 meet on the planned frame, and the boxes find 15 the plan lacks. What is left:
 
 | Gap | Cells | Next |
 |---|---|---|
-| Magneto's attacks on Captain Commando on 25, the Corridor on Magneto on 37 and 40 where the plan has no contact | About 30 | Cell by cell: the plan's verdicts there |
-| The bait and the shimmy's later hits (21, 30, 36, 41, 74) | About 20 | Cell by cell |
+| The Corridor on Magneto on 37 in the call cells, where the plan has no contact: the call runs logged the hit as part of a combo | 14 | Run the call cells again |
 | The True Reversals Shoryuken with the call against the Psy-Blade: the call run has the Shoryuken, the trace a crouching guard | 1 | Record the cell again |
-| A defender's boxes on a contact frame are his reaction's first frame; the game checks the pose his act set that frame | All | The pose without the hit, for the contact frame |
+
+`tests/autotest/pair_contacts.ts` does the same for any pair's scenes (`pairscene.ts`), each cell's named contact against the boxes. Over the 110 measured pairs, 2,687 of the measured cells' contacts meet on their frame, 34 a frame or more before it, 90 after it and 46 not at all; in 50 measured cells the boxes meet where the cell names no contact. What is left:
+
+| Gap | Cells | Next |
+|---|---|---|
+| The bait's punishes (mash, Shoryuken, tech) a few frames off: the cell's frame is the judge's, not a measured one | About 110 | Measure the punish's frame |
+| The push block against the s.LP: the boxes meet where the cell names no contact | 23 | Trace a pair |
+| The throws (thr1, thr4) against the jumps and the guards: a back jump or a walked-back guard against the proximity guard, and ↖ escaping some attackers' s.HP on frame 1 | About 30 | Trace Sentinel's cells: the guard's reach by `chain_no` |
+| Sentinel's rocket arm: its parts are checked only on odd `game_timer0` frames, a parity the cells don't record | A few | Trace Sentinel's cells |
 
 Moves that live in each character's own code (dashes, specials, the stepping punch) need their own port, or a general reader of the frames' `cg_type`/`cg_prm` codes. That's about 59 `s_plXX.c` files.
 

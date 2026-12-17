@@ -8,14 +8,18 @@
      strictly up and down (allchars.ts reachOf: the ×2.142857 float scale decides an equal edge).
    - Nothing hits a fighter getting up, throwing or thrown, or an assist jumping in until the second
      frame after he lands (hittable: dm_flag, pl_main.c).
-   - An attack hits once (hit_ck_side skips an attacker whose hit_flag is set) until it is
+   - An attack hits once (hit_ck_side skips an attacker whose hit_flag is set: after its first
+     contact it meets no one on later frames, though on that frame it may meet more than one
+     fighter) until it is
      re-armed: a new animation, the boxes going out for a frame, or a new frame whose cg_type code
      is set and differs from the frame before (the move's own code clears hit_flag as the code
      comes: s_pl00.c stand_mk, s_pl08.c spin_move).
    - Shots: the projectile layers the scene draws (an effect's own frames, moveFx), with their
-     frames' boxes, placed from their fighter along his facing. The pieces of one shot share its
+     frames' boxes, placed from their fighter along his facing; not Sentinel's rocket arm's head,
+     which the hit check never sees with a box (shl34_03.c: hit_work_set only in its init). The pieces of one shot share its
      hit flag (hit.c: HIT_OWNER copies a piece's hit_flag to its owner), so all the layers of one
-     effect of a fighter are one attacker, hitting each fighter once while any is out. */
+     effect of a fighter are one attacker, hitting each fighter once while any is out.
+   - A fighter met this frame is out of the other attackers' checks (hit_ck_side: hit_box_no). */
 import type { Scene } from './scene';
 import { poseAt } from './scene';
 import { slots } from './allchars';
@@ -39,19 +43,49 @@ const place = (bx: Box, x: number, y: number, face: number) => {
 function hittable(S: Scene, j: number, t: number, g: number) {
   if (g === 17 || g === 15 || g === 16) return false;
   const a = S.actors[j];
+  // thrown: he stays PL_CAUGHT (act 0x1F) through the fall and on the floor (13/x) until the get-up
+  // (traces late_tech_call, thr1_tech_call: the Corridor passes him there)
+  if (g === 13) for (let u = t - 1; u >= 0; u--) { const q = poseAt(a, u)?.s.g; if (q === 13) continue; if (q === 16) return false; break; }
   if (a.assist && [0, 1, 2].some(k => poseAt(a, t - k)?.s.g === 1)) return false;
   return true;
+}
+
+/** an effect piece the hit check sees: Sentinel's rocket arm's head (shl34_03.c, the piece its
+ *  parts are part_of) enters it only in its init, before it has a box, so never strikes; its
+ *  parts do */
+const checked = (e: { effect: string; part_of?: number }) => !(e.effect === 'shl34_03_set' && e.part_of == null);
+
+/** the pose at t of the act a segment starting at t cut, if it was still running then (its last
+ *  frame where it ends on t) */
+function cutPose(a: Scene['actors'][number], t: number) {
+  const k = a.segs.findIndex(s => s.at === t), prev = a.segs[k - 1];
+  if (k < 1 || !prev) return null;
+  const run = prev.n + (prev.fz ?? []).reduce((n, [f, L]) => n + (f < t ? L : 0), 0);
+  // (one the reaction cut ends on its frame; a get-up ending there is not his: he is free on it;
+  // and a reaction going on is no cut)
+  if (prev.at + run < t || prev.g === 17 || prev.g === 13) return null;
+  // (one ending on t goes on to its next frame: a jab cut on the frame it comes out still strikes,
+  // a trade)
+  const ext = prev.at + run === t ? { ...prev, n: prev.n + 1 } : prev;
+  const p = poseAt({ ...a, segs: a.segs.map((s, i) => i === k - 1 ? ext : s).filter((_, i) => i !== k) }, t);
+  return p && p.fr && p.s === ext ? { p, sl: slots(a.C, p.fr) } : null;
+}
+/** a fighter's pose at t for the hit check: where a hit reaction starts on t, the act it cut (both
+ *  of a trade are checked as they were before it) */
+function checkedPose(a: Scene['actors'][number], t: number) {
+  const p = poseAt(a, t), q = p && p.fr ? { p, sl: slots(a.C, p.fr) } : null;
+  return q && q.p.s.g === 13 && q.p.s.at === t ? cutPose(a, t) ?? q : q;
 }
 
 export function boxContacts(S: Scene, from = 0, to = S.total): BoxContact[] {
   const out: BoxContact[] = [];
   // per attack (a fighter's body, or one of his shots): the attack it is on (animation or shot
   // frame, and attack byte) and whom it has hit
-  const on = new Map<unknown, { key: string; hit: Set<number> }>();
+  const on = new Map<unknown, { key: string; spent?: number }>();
   const lastFr = new Map<number, unknown>();
   for (let t = from; t < to; t++) {
-    const poses = S.actors.map(a => { const p = poseAt(a, t); return p && p.fr ? { p, sl: slots(a.C, p.fr) } : null; });
-    const live = new Set<unknown>();
+    const poses = S.actors.map(a => checkedPose(a, t));
+    const live = new Set<unknown>(), struck = new Set<number>();
     S.actors.forEach((a, k) => {
       const q = poses[k];
       if (!q) return;
@@ -67,7 +101,7 @@ export function boxContacts(S: Scene, from = 0, to = S.total): BoxContact[] {
       lastFr.set(k, q.p.fr);
       if (q.sl.atk.length) srcs.push({ id: k, key: `${q.p.s.g}/${q.p.s.i}`, fresh, atk: q.sl.atk.map(bx => place(bx, q.p.x, q.p.y, face)) });
       for (const l of q.p.layers) {
-        if (l.kind !== 'projectile' || !l.fx) continue;
+        if (l.kind !== 'projectile' || !l.fx || !checked(l.fx.e)) continue;
         const sl = slots(a.C, l.fr);
         if (!sl.atk.length) continue;
         const x = q.p.x + face * l.x, y = q.p.y + l.y, f = face * (l.sx < 0 ? -1 : 1);
@@ -76,14 +110,16 @@ export function boxContacts(S: Scene, from = 0, to = S.total): BoxContact[] {
       for (const src of srcs) {
         live.add(src.id);
         let st = on.get(src.id);
-        if (!st || st.key !== src.key || src.fresh) { st = { key: src.key, hit: new Set() }; on.set(src.id, st); }
+        if (!st || st.key !== src.key || src.fresh) { st = { key: src.key }; on.set(src.id, st); }
+        if (st.spent != null && st.spent < t) continue;
         S.actors.forEach((d, j) => {
-          if (j === k || st!.hit.has(j) || (a.team != null && a.team === d.team)) return;
-          const r = poses[j]; if (!r || !r.sl.hurt.length || !hittable(S, j, t, r.p.s.g)) return;
+          if (j === k || struck.has(j) || (a.team != null && a.team === d.team)) return;
+          const r = poses[j];
+          if (!r || !r.sl.hurt.length || !hittable(S, j, t, r.p.s.g)) return;
           const df = r.p.s.face > 0 ? 1 : -1;
           const hurt = r.sl.hurt.map(bx => place(bx, r.p.x, r.p.y, df));
           if (src.atk.some(u => hurt.some(h => u.l < h.r && h.l < u.r && u.lo < h.hi && h.lo < u.hi))) {
-            st!.hit.add(j);
+            st!.spent = t; struck.add(j);
             out.push({ at: t, att: k, def: j });
           }
         });

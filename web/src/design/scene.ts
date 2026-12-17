@@ -27,7 +27,10 @@ export interface Seg { at: number; n: number; g: number; i: number; from?: numbe
    *  as the scene plays, this many dots across from him (secondsim.ts follows) */
   follow?: number;
   /** shows its frame e0 the whole segment while it moves (an act waiting on a frame for the ground, profile.ts landWaitOf) */
-  still?: boolean }
+  still?: boolean;
+  /** a step the move's own code takes: from its frame `from` (counted as its motion is, without the
+   *  hit stops) for n frames, px dots a frame along the facing (engine.ts stepPunch) */
+  walk?: [number, number, number] }
 /** dx, dy: dots added to the actor's place each frame (hitsim.ts: a hit's shake and the slide,
  *  measured.ts: a move's measured path) */
 export interface Actor { C: CharData; pix: Uint8Array; segs: Seg[]; colour: number; front?: boolean; dx?: number[]; dy?: number[];
@@ -70,7 +73,8 @@ export function poseAt(a: Actor, t: number) {
   let el = t - s.at;
   for (const [f, L] of s.fz ?? []) el -= Math.min(Math.max(0, t - f), L);
   const k = Math.min(1, Math.max(0, el / Math.max(1, s.n)));
-  const x = s.x0 + ((s.x1 ?? s.x0) - s.x0) * k + (a.dx?.[Math.min(t, a.dx.length - 1)] ?? 0);
+  const x = s.x0 + ((s.x1 ?? s.x0) - s.x0) * k + (a.dx?.[Math.min(t, a.dx.length - 1)] ?? 0)
+    + (s.walk ? s.face * s.walk[2] * Math.min(s.walk[1], Math.max(0, el - s.walk[0] + 1)) : 0);
   const y = (s.y0 ?? 0) + ((s.y1 ?? s.y0 ?? 0) - (s.y0 ?? 0)) * k + (s.arc ? 4 * s.arc * k * (1 - k) : 0) + (a.dy?.[Math.min(t, a.dy.length - 1)] ?? 0);
   // the segment's animation from its start, so overlays and effects keep their timing; shown from
   // its frame `from`
