@@ -11,9 +11,10 @@ import { pairScene, type Cast } from './pairscene';
 import { PLAYABLE, PSYLOCKE, matrixOf, moveOf, nameOf, profileOf, withMeasured, type Cell, type Measured, type MoveInfo, type Profile } from './allchars';
 
 export const MAGNETO_ID = 0x2C, RYU_ID = 0x00;
-/** the attackers whose scenes are drawn. pairScene takes any attacker; the others are added here
- *  once their scenes have been checked */
-const SCENE_ATTACKERS = new Set([MAGNETO_ID]);
+/** the attackers whose scenes are drawn: Magneto and Sentinel, every scene of theirs checked
+ *  against every defender (box contacts, places, frames). pairScene takes any attacker; the
+ *  others are added here once their scenes have been checked */
+const SCENE_ATTACKERS = new Set([MAGNETO_ID, 0x34]);
 const BY_NAME = [...PLAYABLE].sort((a, b) => nameOf(a).localeCompare(nameOf(b)));
 
 /** the two pickers */
@@ -29,6 +30,7 @@ export function CharPick({ att, def, set }: { att: number; def: number; set: (a:
     <button type="button" className="swap" onClick={() => set(def, att)} title="Swap the two characters" aria-label="Swap the two characters">⇄</button>
     {sel(def, d => set(att, d), 'Wakes up')}
     {reset && <button type="button" className="swap" onClick={() => set(MAGNETO_ID, RYU_ID)}>Magneto against Ryu</button>}
+    <span className="exptag" title="Other pairs are early: their verdicts are worked out from each character's data, with few measured in the game, and scenes are drawn only for Magneto and Sentinel setting up">Alpha</span>
   </div>;
 }
 
@@ -162,7 +164,7 @@ export function PairExplorer({ att, def, tr, bad }: { att: number; def: number; 
         <h3>{D[di].name} <span className="sub">against</span> {A[ai].name}</h3>
         <div className={'verdict ' + out.side}>{out.side === 'N' ? out.title : `${side(out.side)}: ${out.title}`}</div>
         {scene ? <Player scene={scene} who={dn} /> : <div className="nodata">{!drawn
-          ? <>Scenes are drawn with Magneto as the attacker. The verdict comes from both characters' numbers.</>
+          ? <>Scenes are drawn with Magneto or Sentinel as the attacker. The verdict comes from both characters' numbers.</>
           : cast === 'none'
           ? <>No sprites beside this page, so no scene: they are the game's art, made from your own disc. Run <code>python
             tools/sprite_dump.py</code> and open <code>docs/design.html</code> from the repo.</>

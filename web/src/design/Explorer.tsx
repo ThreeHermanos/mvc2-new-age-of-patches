@@ -2,8 +2,8 @@
    frame. Every pair of options is worked out by engine.ts from the game's rules and the frame
    data (frames.ts), and played by Player.tsx: the Duel canvas with the disc's sprites when they
    are there, the scene's captions and the frame timeline as its track.
-   The pickers at the top choose any other two characters (Pairs.tsx works those out); hidden
-   while PICK_PAIRS is false, which keeps the explorer to Magneto against Ryu. */
+   The pickers at the top choose any other two characters (Pairs.tsx works those out), tagged
+   Alpha; PICK_PAIRS false hides them and keeps the explorer to Magneto against Ryu. */
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
 import { ATTACKS, DEFENCES, ROWS, HIT_SHOWN, LAST, LEAD, resolve, sceneOf, type Outcome, type Plan } from './engine';
@@ -13,9 +13,8 @@ import { PairTabs } from './OwnExplorer';
 import { Info } from './parts';
 import { Player } from './Player';
 
-/** the character pickers: off, the explorer shows Magneto against Ryu only (the other pairs'
- *  code stays, for when they come back) */
-export const PICK_PAIRS = false;
+/** the character pickers (Alpha): off, the explorer shows Magneto against Ryu only */
+export const PICK_PAIRS = true;
 import { SettingsGear, shownOption, type Setting } from './Settings';
 import { abbr, hitState, mag2Name, SecondOverlay, secondSceneOf, secondState, stepAxes, subVerdict, useSecondData } from './SecondStep';
 import { mainNext, magName, ryuName, startOf, StepOverlay, stepScene, stepVerdict, twoNext, useThirdData, type T3Cell } from './ThirdStep';
