@@ -178,7 +178,8 @@ export const INPUT: Record<string, [string, string?][]> = {
   dan_air_buraiken: [['↓↙← + LK+HK', 'in the air']],
   chun_li_shichisei: [['↓↘→ + LK+HK', 'in the air']],
   sakura_haru_ichiban: [['↓↘→ + LK+HK'], ['↓↙←↓↙← + LK/HK', 'in her dark form']],
-  colossus_lift: [['→↘↓↙← + LP/HP', 'next to the opponent, standing or knocked down']],
+  colossus_lift: [['↓↙← + LP/HP', 'next to the opponent, standing or knocked down'],
+    ['←↓↙ + LP/HP', 'anti-air: the opponent in the air']],
 };
 /** the build order of feature ids */
 export const ORDER = items.map(i => i.id);

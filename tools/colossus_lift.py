@@ -2,16 +2,24 @@
 
   python tools/colossus_lift.py [OUT]       (OUT defaults to the patch above)
 
-A command throw from Colossus's unused lift animations. On the ground, half circle back
-(forward, down-forward, down, down-back, back) + a punch, with the opponent standing or
-crouching in his throw's reach, or lying within reach: he crouches, picks him up and holds
-him over his head. With no one to grab he whiffs (15/20's lunging reach, unused). While he
-holds him:
+A command throw from Colossus's unused lift animations. On the ground, quarter circle back
+(down, down-back, back) + a punch, with the opponent standing or
+crouching in his throw's reach and a little past it, or lying within reach: he crouches, picks him up and holds
+him over his head. With no one to grab he whiffs (15/20's lunging reach, unused). Its anti-air
+twin, back, down, down-back + a punch on the ground: he rises from a
+crouch reaching up and forward (his hurl, 15/19, backward) and grabs an opponent in the air
+in his reach, pulls him over behind his head and holds him overhead the same way; only in
+the air. With no one to grab he reaches and brings his arms back down to the crouch. While
+he holds him, before he throws, the opponent can mash free, and each carry jump's landing hits him:
 
   up (up-forward, up-back)   jump that way; down then up: super jump, carrying him (15/12,
-                       unused: arms up behind his head); forward or back alone does nothing
+                       unused: arms up behind his head), each landing hitting him for 8 (a
+                       hit mark, the combo count, his hit pose); forward or back alone
+                       does nothing
   down + punch or kick   pile driver: his kick throw from its overhead frame (hop, sit-out slam)
-  forward / no direction + punch   hurl him forward (the unused hurl, 15/19)
+  forward / no direction + punch   hurl him forward (the unused hurl, 15/19); the screen stays.
+                       Each throw has his yell (pl_voice_req: VOICE_THROW, the pile drivers
+                       VOICE_PILE; the suplex's own animation yells)
   back + punch         suplex: his punch throw's bridge suplex, backward
   kick, forward / back + kick   wind up and throw him across the screen that way (15/11 from
                        frame 14, unused: a one-arm wind-up and throw), high, the screen
@@ -20,8 +28,10 @@ holds him:
   in the air: punch or kick, forward / back + punch or kick   the throw across the screen;
                        the screen follows him only from a super jump
 
-Three seconds (HOLD_TIME frames) after the grab, if he is still held, the opponent
-breaks free into an air recovery and Colossus is back to normal.
+Five seconds (HOLD_TIME frames) after the grab, if he is still held, or once he has mashed
+MASH_NEED frames (a new button or lever, the engine's lever_sw_renda_ck; about two seconds
+of mashing at 12 a second), the opponent breaks free into an air recovery and Colossus is back to
+normal.
 
 How it works (names are the NAOMI decompilation's, s_pl32.c and pl_act.c; the code is
 pieces the build places in free space in 1ST_READ.BIN, tools/caves.py):
@@ -36,25 +46,45 @@ pieces the build places in free space in 1ST_READ.BIN, tools/caves.py):
      [10] catch_set (0x33A8)      colossus_lift.set
      [11] catch     (0x33AC)      colossus_lift.catch  (each frame of a throw)
      [12] hold      (0x33B0)      colossus_lift.hold   (called on the victim)
- - colossus_lift.com: com_nml_ck on the command record colossus_lift.rec (down,
-   half circle back + punch, ground only, the record Cyclops's command throw has, with
-   command work com_w11 +0x3C4, which his code never uses). Both punches together stay his
-   Super Armor (quarter circle back + both punches). Then the opponent (target_w): if
+ - colossus_lift.com: com_nml_ck on the command record colossus_lift.rec (quarter
+   circle back + punch, ground only, with command work com_w11 +0x3C4, which his code
+   never uses). Both punches together go on to his own commands: his Super Armor, quarter
+   circle back + both punches. Then the opponent (target_w): if
    lying (pl_stance 3), not held, on point, alive, hittable (dm_flag), no catch_ng_timer,
    not Abyss, within HEIGHT of the floor and RANGE across; otherwise pl_catch_ck, the
    engine's throw check (his frame's throw box, the throw rules: not in hit or block stun,
-   not guarding, on the ground). Then catch_no = 5 | CATCH_ESC_NG | CATCH_ESC2_NG (no
+   not guarding, on the ground), with his x moved REACH units forward for the check alone. Then catch_no = 5 | CATCH_ESC_NG | CATCH_ESC2_NG (no
    breaking free) and pl_catch_set, the engine's throw start, which calls catch_set. With
    neither, the whiff: routine_1 PL_NORM, pl_sp_type SP_NO, act_st_set(N_SPECIAL), as his
    own specials start.
+ - colossus_lift.com, the anti-air: when the lift's record doesn't complete, com_nml_ck on
+   colossus_lift.rec_air (back, down, down-back + punch, ground only, the motion of
+   Zangief's Iron Body) with com_w12 (+0x3CC), which his code never uses; both punches
+   together stay his Super Armor. It starts special move SP_AIR (8, none of his).
  - colossus_lift.sp: for special move SP_NO, 15/20 frame 0 (a lunging one-hand reach)
-   held WHIFF_TIME frames, then pl_stand_ret; any other goes to pl32_sp_atck.
+   held WHIFF_TIME frames, then pl_stand_ret. For SP_AIR, 15/10 (unused, made from 15/19:
+   see Data) to its frame 10, then pl_stand_ret; in its game frames AIR_WINDOW (its
+   frames 2 to 5, rising and reaching), the opponent (target_w) is grabbed if he is in the
+   air (pl_stance 2), not held, on point, alive, hittable, with no catch_ng_timer, not Abyss,
+   inside his sprite's reach (AHEAD across by his facing, UP above the floor): catch_no 0xC5 and
+   pl_catch_set, as the lift. Any other goes to pl32_sp_atck.
  - colossus_lift.set: his speeds to 0, the hold's clock (timer0) to HOLD_TIME,
    atck_pow 32, the victim's pl_stance to the air (he is no longer lying), and 15/11
-   from frame START: the pickup.
- - colossus_lift.catch, by routine_2: 0 the pickup (15/11 runs to its frame 13, cg_type
-   1, arms straight up); 1 holding him on the ground; 2 carrying him in a jump; 3 a throw
-   played to its end (the hurl, the throw across the screen). The
+   from frame START: the pickup. From the anti-air (pl_sp_type SP_AIR; the lift's command
+   sets SP_NO before its grab), 15/10 from frame PULL_FROM (PULL_FROM + 1 when caught from
+   game frame AIR_LATE on) instead: the pull over, him in his hands. Both clear his mashing
+   count (MASH) and hit pose (HIT_TIME), two unused bytes of his own work (tlocal).
+ - colossus_lift.catch, by routine_2: 0 the pickup (15/11 to its frame 13, or 15/10 to
+   its last, each with cg_type 1; then 15/11 frame 13, arms straight up); 1 holding him on the ground; 2 carrying him in a jump; 3 a throw
+   played to its end (the hurl, the throw across the screen). Before the routine, while
+   it is 0 to 2, lever_sw_renda_ck(victim) counts his mashing, and MASH_NEED of it lets him
+   go as the clock does. Each carry jump's landing hits him: his atck_no REC_JUMP_HIT, dm_hit_w
+   Colossus (REC_SJUMP_HIT after a super jump: our fall leaves timer1 -1 when it clears
+   sjump_flag), catch_damage (Colossus), combo_hit, hit_mark_set (the hit mark on him, HIT_OFS_Y
+   above his position) and down_se_req (the slam of a body against a wall),
+   then HIT_POSE_TIME frames at grip HIT_GRIP (his cg_rival written each frame, then the
+   jump's or the hold's grip again); a hit that knocks him out lets him go, knocked away
+   by it, and Colossus falls on (routine_2 3). The
    thrower must set catch_flag each frame or the victim drops (pl_caught), so jumping
    happens here, in the throw: pl_jump_spd_set (jump_dir: -1 straight up, 0 forward, 1
    back; sjump_flag) and our own fall and pl_wall_ck. The pile
@@ -63,13 +93,19 @@ pieces the build places in free space in 1ST_READ.BIN, tools/caves.py):
    frame 2); his routines throw with their own records 0x21 and 0x22. The hurl plays
    15/19, the throw across the screen 15/11 from frame 14; on the
    animation's cg_type frame the victim gets catch_type 1 (caught_blow: knocked away by
-   the record in his atck_no) with record 0x20 (the Giant Swing toss's, FLY_SCREEN), 0x24
+   the record in his atck_no) with record 0x26 (the Giant Swing toss's without FLY_SCREEN), 0x24
    (FLY_SCREEN: on the ground and from a super jump, sjump_flag) or 0x25 (from a normal
    jump). When the clock runs out (the throws stop it): pl_act_set(victim, N_AIR_RECOVER),
    which keeps his speed, with a small hop, and pl_stand_ret (pl_jump_ret in the air).
  - colossus_lift.hold: for throw 5, catch_pos_set at his frame's grip (cg_rival), or
    nothing while the grip is 0 (the victim lies where he is until the lift).
- - Data (PL32_DAT.BIN): grips on the unused frames (15/11 frames 12 and 13, 15/19
+ - Data (PL32_DAT.BIN): 15/10 (32 frames, unused; a pickup much like 15/11) holds two
+   pieces of 15/19, each frame a copy of one of 15/19's with its own game frames, the
+   hurl's grips and his standing body boxes (frame boxes 1: he can be hit all through it):
+   frames 0-10 (AIR_FRAMES) his reach up and forward and his arms back down, the end on 10;
+   frames 11-15 (PULL_FRAMES) the pull over, cg_type and the end on 15; the rest unreached.
+   Grip 33 for every victim: the hold's grip 28 with pose 14 (thrown, legs out), the landing hit's pose.
+   Grips on the unused frames (15/11 frames 12 and 13, 15/19
    frames 0-4, 15/12 frames 0 and 1, 15/11 frames 14-21) and those grips
    in his hold table (section 3: a
    row of 128 grips for each victim, 8 bytes: x, y, the victim's group-16 pose, dir,
@@ -79,7 +115,7 @@ pieces the build places in free space in 1ST_READ.BIN, tools/caves.py):
    can be punished; the hold frame (15/11 frame 13) gets them too and 15/12 his jump's,
    though while he holds him the engine makes both fighters unhittable (pl_main: dm_flag
    0 for PL_CATCH, and for PL_CAUGHT with no catch_type), as in every throw; once a throw
-   lets go the victim can be hit and juggled. Two hit records in empty slots of
+   lets go the victim can be hit and juggled. Hit records in empty slots of
    section 8 (0x24 to 0x2F are empty), each a copy of one of his throw records with the
    damage, reaction, vector or power changed: 0x24 the throw across the screen (higher
    and harder than the hurl: vector 27, the angle being (40 - vector) & 31 of 32 steps, so
@@ -122,29 +158,64 @@ GRIP_MOVE = {27: (-10, 60, 0x00), 28: (-10, 80, 0x00), 29: (60, 50, 0x10), 30: (
              31: (57, 49, 0x00), 32: (55, 20, 0x20)}
 VICTIMS = range(0x3B)
 
-HOLD_TIME = 180                                # frames from the grab: 3 seconds
-RANGE = 200.0                                  # units across (120 dots)
+HOLD_TIME = 300                                # frames from the grab: 5 seconds
+RANGE = 270.0                                  # units across, lying (162 dots)
+REACH = 70.0                                   # units past his throw box, standing or crouching
 HEIGHT = 24.0                                  # units above the floor
 RISE, GRAV = 10.0, -1.2053571                  # the victim's hop into the air recovery
 # Hit records (section 8, 28 bytes; slots 0x24 to 0x2F are empty): each new one is a copy of
 # one of his throw records with some bytes changed (0 damage, 1 damage_type, 8 vector: 32 steps
 # a turn, 16 straight down; 9 power).
-REC_HURL = 0x20                                # the Giant Swing toss: 24, FLY_SCREEN
+REC_HURL = 0x26                                # the Giant Swing toss's (0x20, 24) without FLY_SCREEN
 REC_FLING, REC_FLING_LOW = 0x24, 0x25
+REC_JUMP_HIT, REC_SJUMP_HIT = 0x27, 0x29       # each carry jump's landing hit on him: 6, a super jump's 12
+REC_KICK, REC_PILE = 0x21, 0x28               # his kick throw's (pl32_at_throw_k, 16); the lift's pile driver's (30)
 FLING_VEC = 0x1B                               # 34 degrees up and forward: higher than a super jump
 NEW_RECORDS = {REC_FLING: (0x20, {0: 28, 8: FLING_VEC, 9: 0x10}),      # higher and harder, FLY_SCREEN
-               REC_FLING_LOW: (0x20, {0: 28, 1: 0x02, 8: FLING_VEC, 9: 0x10})}  # the same, no FLY_SCREEN
+               REC_FLING_LOW: (0x20, {0: 28, 1: 0x02, 8: FLING_VEC, 9: 0x10}),  # the same, no FLY_SCREEN
+               REC_HURL: (0x20, {1: 0x02}),                                  # the toss, no FLY_SCREEN
+               REC_JUMP_HIT: (0x20, {0: 6, 1: 0x02}),                        # 6, and knocked away if it KOs
+               REC_PILE: (0x21, {0: 30}),                                    # his kick throw's, 30
+               REC_SJUMP_HIT: (0x20, {0: 12, 1: 0x02})}                      # a super jump's landing: 12                                    # his kick throw's, 30
 AFTER = 48                                     # frames a throw plays on after letting go, at most
 SP_NO = 7                                      # the command's move number: none of his
-REC = (5, 0x1000, SP_NO, 0, 0x0800, 0x1800, 0x1000, 0x1400, 0x0400, 0x0300)   # COM_GROUND; half circle back, punch
-WHIFF_FRAME, WHIFF_TIME = 0, 24                # a whiff: 15/20's reach (frame 0), held this long
+REC = (3, 0x1000, SP_NO, 0, 0x1000, 0x1400, 0x0400, 0x0300)   # COM_GROUND; down, down-back, back, punch
+WHIFF_FRAME, WHIFF_TIME = 0, 41                # a whiff: 15/20's reach (frame 0), held this long (as the anti-air's)
+# The anti-air lift: back, down, down-back + punch. 15/10 (unused) gets pieces of 15/19 (the
+# hurl): reaching up and forward and back down (the whiff), or pulling him over (a catch).
+SP_AIR = 8                                     # its move number: none of his, nor the lift's
+REC_AIR = (3, 0x1000, SP_AIR, 0, 0x0400, 0x1000, 0x1400, 0x0300)   # COM_GROUND; back, down, down-back, punch
+AIR_ANIM = 10                                  # 15/10 (32 frames, unused): rewritten as 15/19's pieces
+HURL_FRAMES = 9                                # 15/19's frames
+# (15/19 frame, game frames): reaching up and forward, then the arms back down to the crouch
+AIR_FRAMES = ((8, 3), (7, 3), (6, 3), (5, 3), (4, 4), (3, 4), (4, 3), (5, 3), (6, 4), (7, 4), (8, 5))
+PULL_FRAMES = ((4, 4), (3, 4), (2, 4), (1, 5), (0, 6))   # a catch: up and over behind his head
+PULL_FROM = len(AIR_FRAMES)                    # 15/10's frame the pull over starts on
+AIR_WINDOW = (6, 20)                           # game frames of the move that can grab (its frames 2-5)
+AIR_SW_ADD = 8                                 # frames added to the engine's punch window after the motion
+AIR_LATE = 18                                  # a catch goes on from 15/10 frame PULL_FROM (+1 if caught from game frame 18)
+MASH_NEED = 24                                 # the victim's mashing frames (a new press or lever) to break free
+MASH = 0x2B5                                   # his own work (tlocal +0x11, unused): the victim's mashing
+HIT_TIME = 0x2B6                               # (tlocal +0x12): frames left of the victim's hit pose
+PILE = 0x2B7                                   # (tlocal +0x13): 1 while his kick throw is the lift's pile driver
+HIT_POSE_TIME = 10                             # frames the victim shows the hit pose after a jump's hit
+HIT_GRIP, HIT_POSE = 33, 14                    # the hit pose: the hold's grip (28) with pose 14
+# The grab: the opponent's position in a box well past (50 units each way, 140 ahead) the
+# move's sprite on its window frames (15/19 frames 6 to 3: 70 units behind him, 220 ahead,
+# 345 up; dots x 5/3 across, x 15/7 up).
+AHEAD = (-120.0, 360.0)                        # units ahead of him (by his facing)
+UP = (0.0, 395.0)                              # units above the floor
 
-ENGINE = dict(COM_NML_CK=0x8C054E58, PL_CATCH_SET=0x8C0522E0, CHAR_SET=0x8C034E8C,
+ENGINE = dict(LEVER_SW_RENDA_CK=0x8C055D7A, CATCH_DAMAGE=0x8C05933C, COMBO_HIT=0x8C059F64,
+              CATCH_HITMARK=0x8C057B6E, COM_NML_CK=0x8C054E58, PL_CATCH_SET=0x8C0522E0, CHAR_SET=0x8C034E8C,
               CHAR_SET2=0x8C034F54, CHAR_MOVE=0x8C034DEE, CATCH_POS_SET=0x8C04CC1C,
               STAND_RET=0x8C051648, JUMP_RET=0x8C05176E, WALL_CK=0x8C0500AC,
               LAND_EF_SET=0x8C0511B4, WALK_SPD_SET=0x8C04FD92, JUMP_SPD_SET=0x8C04FC9E,
               ACT_SET=0x8C0532A8, CATCH_SE_REQ=0x8C0423FC, PL_CATCH_CK=0x8C045790,
-              ACT_ST_SET=0x8C0530D8)
+              ACT_ST_SET=0x8C0530D8, HIT_MARK_SET=0x8C0FDAB6, DOWN_SE_REQ=0x8C0423AC,
+              PL_VOICE_REQ=0x8C042008)
+VOICE_THROW, VOICE_PILE = 6, 5                 # his yells: his punch throw's (15/6) and kick throw's (15/3)
+HIT_OFS_Y = 130.0                              # the landing hit's spark, units above the held victim's position (his body)
 
 
 def f32(v):
@@ -188,22 +259,39 @@ def code_com():
     mov     r14,r4
     extu.b  r0,r0
     tst     r0,r0
-    bt      orig
-    mov.w   =K34E,r0
-    mov.w   @(r0,r14),r1        ! the buttons pressed
-    mov.w   =K300,r2
-    and     r2,r1
-    cmp/eq  r2,r1
-    bt      orig                ! both punches: his Super Armor
+    bt      try_air
+    bsr     both
+    nop
+    bt      orig_far            ! both punches: his Super Armor
     mov.w   =K20C,r0
     mov.l   @(r0,r14),r13       ! target_w, the opponent's point
     mov.w   =K1F9,r0
     mov.b   @(r0,r13),r0
     cmp/eq  #3,r0
     bt      lying
+    mov     r14,r2
+    add     #0x34,r2
+    mov.l   @r2,r1
+    mov.l   r1,@-r15            ! his x, kept
+    fmov.s  @r2,fr0
+    mov.l   =REACH,r1
+    lds     r1,fpul
+    fsts    fpul,fr1
+    mov.w   =K1D2,r0
+    mov.b   @(r0,r14),r0
+    tst     r0,r0
+    bf      r_fwd
+    fneg    fr1
+r_fwd:
+    fadd    fr1,fr0
+    fmov.s  fr0,@r2             ! REACH units forward, for the check only
     mov.l   =PL_CATCH_CK,r1
-    jsr     @r1                 ! standing or crouching: his throw's reach and the throw rules
+    jsr     @r1                 ! standing or crouching: his throw's reach (+REACH) and the throw rules
     mov     r14,r4
+    mov     r14,r2
+    add     #0x34,r2
+    mov.l   @r15+,r1
+    mov.l   r1,@r2              ! his x back
     tst     r0,r0
     bt      whiff
     bra     grab
@@ -259,6 +347,9 @@ lying:
     fcmp/gt fr2,fr0
     bt      whiff                ! out of reach
 grab:
+    mov.w   =K1E9,r0
+    mov     #{SP_NO},r1
+    mov.b   r1,@(r0,r14)        ! pl_sp_type: the lift (catch_set tells it from the anti-air)
     mov.w   =K1F7,r0
     mov     #-59,r1             ! catch_no 5 | CATCH_ESC_NG | CATCH_ESC2_NG (0xC5)
     mov.b   r1,@(r0,r14)
@@ -272,12 +363,13 @@ grab:
     rts
     mov.l   @r15+,r14
 whiff:                          ! no one to grab: the special move SP_NO, 15/20's reach
+    mov     #{SP_NO},r1
+start_sp:                       ! r1: the special move
     mov     #0,r0
     mov.b   r0,@(5,r14)         ! routine_1 PL_NORM
     mov.b   r0,@(6,r14)
     mov.b   r0,@(7,r14)
     mov.w   =K1E9,r0
-    mov     #{SP_NO},r1
     mov.b   r1,@(r0,r14)        ! pl_sp_type
     mov.l   =ACT_ST_SET,r1
     mov     r14,r4
@@ -288,6 +380,47 @@ whiff:                          ! no one to grab: the special move SP_NO, 15/20'
     mov.l   @r15+,r13
     rts
     mov.l   @r15+,r14
+orig_far:
+    bra     orig
+    nop
+try_air:                        ! the anti-air lift: back, down, down-back + punch
+    mov.w   =K3CC,r0
+    mov.b   @(r0,r14),r0        ! com_w12's step before
+    mov.l   r0,@-r15
+    mov.l   =REC_AIR,r5
+    mov.w   =K3CC,r6
+    add     r14,r6              ! com_w12
+    mov.l   =COM_NML_CK,r1
+    jsr     @r1
+    mov     r14,r4
+    mov.l   @r15+,r2
+    extu.b  r0,r0
+    tst     r0,r0
+    bf      aa_ok
+    mov.w   =K3CC,r3
+    add     r14,r3              ! com_w12
+    mov.b   @r3,r0              ! its step now
+    cmp/eq  #2,r0
+    bf      orig                ! not waiting for the punch
+    cmp/eq  r2,r0
+    bt      orig                ! waiting already
+    mov.b   @(1,r3),r0
+    add     #{AIR_SW_ADD},r0
+    bra     orig
+    mov.b   r0,@(1,r3)          ! the motion just done: AIR_SW_ADD more frames for the punch
+aa_ok:
+    bsr     both
+    nop
+    bt      orig                ! both punches: his Super Armor
+    bra     start_sp
+    mov     #{SP_AIR},r1
+both:                           ! T: both punches pressed this frame
+    mov.w   =K34E,r0
+    mov.w   @(r0,r14),r1
+    mov.w   =K300,r2
+    and     r2,r1
+    rts
+    cmp/eq  r2,r1
 orig:
     mov.w   =KORIG,r1
     add     r12,r1              ! pl32_com_ck in his copy
@@ -297,10 +430,10 @@ orig:
     mov.l   @r15+,r13
     jmp     @r1
     mov.l   @r15+,r14
-{pool({'REC': '{colossus_lift.rec}', 'COM_NML_CK': 0, 'PL_CATCH_SET': 0, 'PL_CATCH_CK': 0,
+{pool({'REC': '{colossus_lift.rec}', 'REC_AIR': '{colossus_lift.rec_air}', 'COM_NML_CK': 0, 'PL_CATCH_SET': 0, 'PL_CATCH_CK': 0,
        'ACT_ST_SET': 0, 'S_PL': SLOT0,
-       'HEIGHT': f32(HEIGHT), 'RANGE': f32(RANGE)},
-      dict(K1A4=0x1A4, K3C4=0x3C4, K34E=0x34E, K300=0x300, K20C=0x20C, K1F9=0x1F9, K411=0x411,
+       'HEIGHT': f32(HEIGHT), 'RANGE': f32(RANGE), 'REACH': f32(REACH)},
+      dict(K1D2=0x1D2, K1A4=0x1A4, K3C4=0x3C4, K3CC=0x3CC, K34E=0x34E, K300=0x300, K20C=0x20C, K1F9=0x1F9, K411=0x411,
            K420=0x420, K19D=0x19D, K1ED=0x1ED, K41C=0x41C, K1F7=0x1F7, K1E9=0x1E9,
            KORIG=HOOKS[1][1]))}
 '''
@@ -318,6 +451,9 @@ def is_lift(reg):
 
 def code_set():
     src = f'''
+    mov.w   =KPILE,r0
+    mov     #0,r1
+    mov.b   r1,@(r0,r4)         ! any throw starts: not the lift's pile driver
     {is_lift('r4')}
     bf      orig
     mov.l   r14,@-r15
@@ -338,14 +474,31 @@ def code_set():
     mov.l   r1,@(16,r2)
     mov.w   =KTIME,r0
     mov.w   r0,@(28,r14)        ! timer0: the hold's clock
+    mov     #{LIFT},r6          ! the lift: 15/11 from frame START, the pickup
+    mov     #{START},r7
+    mov.w   =K1E9,r0
+    mov.b   @(r0,r14),r0
+    cmp/eq  #{SP_AIR},r0
+    bf      s_go
+    mov     #{AIR_ANIM},r6      ! the anti-air: 15/10 from PULL_FROM, the pull over, him in his hands
+    mov.w   @(30,r14),r0        ! the move's game frames so far
+    mov     #{AIR_LATE},r1
+    cmp/ge  r1,r0
+    mov     #{PULL_FROM},r7
+    bf      s_go
+    mov     #{PULL_FROM + 1},r7
+s_go:
+    mov     #0,r1
+    mov.w   =KMASH,r0
+    mov.b   r1,@(r0,r14)        ! the victim's mashing
+    mov.w   =KHIT,r0
+    mov.b   r1,@(r0,r14)        ! no hit pose
     mov     #0,r0
     mov.w   r0,@(30,r14)        ! timer1: down held (super jump)
     mov.l   =CHAR_SET2,r1
     mov     r14,r4
+    jsr     @r1
     mov     #{CATCH},r5
-    mov     #{LIFT},r6
-    jsr     @r1                 ! 15/11 from frame START: the pickup
-    mov     #{START},r7
     lds.l   @r15+,pr
     rts
     mov.l   @r15+,r14
@@ -356,7 +509,8 @@ orig:
     jmp     @r1                 ! pl32_catch_set
     nop
 {pool({'CHAR_SET2': 0, 'S_PL': SLOT0},
-      dict(K1F7=0x1F7, K1F9=0x1F9, K205=0x205, KTIME=HOLD_TIME, K1A4=0x1A4, KORIG=HOOKS[10][1]))}
+      dict(K1F7=0x1F7, K1F9=0x1F9, K205=0x205, KTIME=HOLD_TIME, K1A4=0x1A4, K1E9=0x1E9,
+           KMASH=MASH, KHIT=HIT_TIME, KPILE=PILE, KORIG=HOOKS[10][1]))}
 '''
     return assemble(src)
 
@@ -369,10 +523,15 @@ def code_sp():
     mov.b   @(r0,r4),r0
     cmp/eq  #{SP_NO},r0
     bt      mine
+    cmp/eq  #{SP_AIR},r0
+    bt      air_far
     {slot('r4', 'r1')}
     mov.w   =KORIG,r2
     add     r2,r1
     jmp     @r1                 ! pl32_sp_atck
+    nop
+air_far:
+    bra     air
     nop
 mine:
     mov.l   r14,@-r15
@@ -413,8 +572,143 @@ done:
     lds.l   @r15+,pr
     rts
     mov.l   @r15+,r14
-{pool({'CHAR_SET2': 0, 'STAND_RET': 0, 'S_PL': SLOT0},
-      dict(K1E9=0x1E9, KTIME=WHIFF_TIME, K1A4=0x1A4, KORIG=HOOKS[8][1]))}
+.pool
+
+air:                            ! the anti-air lift: 15/10, grabbing in its window
+    mov.l   r14,@-r15
+    mov.l   r13,@-r15
+    sts.l   pr,@-r15
+    mov     r4,r14
+    mov.b   @(6,r14),r0
+    tst     r0,r0
+    bf      a_move
+    mov     #1,r0
+    mov.b   r0,@(6,r14)         ! routine_2 1
+    mov     r14,r2
+    add     #0x5C,r2
+    mov     #0,r1
+    mov.l   r1,@r2              ! spd.x, spd.y, acc.x, acc.y = 0
+    mov.l   r1,@(4,r2)
+    mov.l   r1,@(12,r2)
+    mov.l   r1,@(16,r2)
+    mov     #0,r0
+    mov.w   r0,@(30,r14)        ! timer1: the move's game frames
+    mov.l   =CHAR_SET2,r1
+    mov     r14,r4
+    mov     #{CATCH},r5
+    mov     #{AIR_ANIM},r6
+    jsr     @r1
+    mov     #0,r7
+    bra     a_done
+    nop
+a_move:
+    mov.l   =CHAR_MOVE,r1
+    jsr     @r1
+    mov     r14,r4
+    exts.b  r0,r0
+    cmp/pz  r0
+    bf      a_end               ! the animation's end: a whiff
+    mov.w   @(30,r14),r0
+    add     #1,r0
+    mov.w   r0,@(30,r14)
+    mov     #{AIR_WINDOW[0]},r1
+    cmp/ge  r1,r0
+    bf      a_done
+    mov     #{AIR_WINDOW[1]},r1
+    cmp/ge  r1,r0
+    bt      a_done
+    mov.w   =K20C,r0
+    mov.l   @(r0,r14),r13       ! target_w, the opponent's point
+    mov.w   =K1F9,r0
+    mov.b   @(r0,r13),r0
+    cmp/eq  #2,r0
+    bf      a_done              ! not in the air
+    mov.b   @(5,r13),r0
+    cmp/eq  #2,r0
+    bt      a_done              ! held already (PL_CAUGHT)
+    mov.w   =K411,r0
+    mov.b   @(r0,r13),r0
+    tst     r0,r0
+    bf      a_done              ! not on point
+    mov.w   =K420,r0
+    mov.w   @(r0,r13),r0
+    cmp/pl  r0
+    bf      a_done              ! knocked out
+    mov.w   =K19D,r0
+    mov.b   @(r0,r13),r0
+    tst     r0,r0
+    bt      a_done              ! can't be hit
+    mov.w   =K1ED,r0
+    mov.b   @(r0,r13),r0
+    tst     r0,r0
+    bf      a_done              ! can't be grabbed yet
+    mov.b   @(1,r13),r0
+    extu.b  r0,r0
+    add     #-24,r0
+    mov     #3,r1
+    cmp/hs  r1,r0
+    bf      a_done              ! Abyss
+    mov     r13,r1
+    add     #0x38,r1
+    fmov.s  @r1,fr0             ! his y
+    mov.w   =K41C,r0
+    fmov.s  @(r0,r14),fr1       ! the floor under Colossus
+    fsub    fr1,fr0             ! how high he is
+    mov.l   =UP0,r1
+    lds     r1,fpul
+    fsts    fpul,fr2
+    fcmp/gt fr0,fr2
+    bt      a_done              ! too low
+    mov.l   =UP1,r1
+    lds     r1,fpul
+    fsts    fpul,fr2
+    fcmp/gt fr2,fr0
+    bt      a_done              ! too high
+    mov     r13,r1
+    add     #0x34,r1
+    fmov.s  @r1,fr0
+    mov     r14,r1
+    add     #0x34,r1
+    fmov.s  @r1,fr1
+    fsub    fr1,fr0             ! how far right of Colossus
+    mov.w   =K1D2,r0
+    mov.b   @(r0,r14),r0
+    tst     r0,r0
+    bf      a_ahead             ! facing right
+    fneg    fr0
+a_ahead:
+    mov.l   =AHEAD0,r1
+    lds     r1,fpul
+    fsts    fpul,fr2
+    fcmp/gt fr0,fr2
+    bt      a_done              ! too far behind
+    mov.l   =AHEAD1,r1
+    lds     r1,fpul
+    fsts    fpul,fr2
+    fcmp/gt fr2,fr0
+    bt      a_done              ! out of reach
+    mov.w   =K1F7,r0
+    mov     #-59,r1             ! catch_no 5 | CATCH_ESC_NG | CATCH_ESC2_NG (0xC5)
+    mov.b   r1,@(r0,r14)
+    mov.l   =PL_CATCH_SET,r1
+    mov     r13,r5
+    jsr     @r1                 ! pl_catch_set(him, opponent): catch_set goes on with 15/10
+    mov     r14,r4
+    bra     a_done
+    nop
+a_end:
+    mov.l   =STAND_RET,r1
+    jsr     @r1
+    mov     r14,r4
+a_done:
+    lds.l   @r15+,pr
+    mov.l   @r15+,r13
+    rts
+    mov.l   @r15+,r14
+{pool({'CHAR_SET2': 0, 'CHAR_MOVE': 0, 'STAND_RET': 0, 'PL_CATCH_SET': 0, 'S_PL': SLOT0,
+       'UP0': f32(UP[0]), 'UP1': f32(UP[1]), 'AHEAD0': f32(AHEAD[0]), 'AHEAD1': f32(AHEAD[1])},
+      dict(K1E9=0x1E9, KTIME=WHIFF_TIME, K1A4=0x1A4, KORIG=HOOKS[8][1], K20C=0x20C, K1F9=0x1F9,
+           K411=0x411, K420=0x420, K19D=0x19D, K1ED=0x1ED, K41C=0x41C, K1D2=0x1D2, K1F7=0x1F7))}
 '''
     return assemble(src)
 
@@ -452,6 +746,7 @@ orig:
 
 
 CATCH_CONSTS = dict(ENGINE, S_PL=SLOT0, RISE=f32(RISE), GRAV=f32(GRAV), K1F7=0x1F7, K1A4=0x1A4,
+                    KMASH=MASH, KHIT=HIT_TIME, KPILE=PILE, K150=0x150, K1B4=0x1B4, K420=0x420, HIT_OFS=f32(HIT_OFS_Y),
                     KORIG=HOOKS[11][1], K1C8=0x1C8, K1EA=0x1EA, K141=0x141, K34E=0x34E,
                     K34A=0x34A, KPUNCH=0x0300, KKICK=0x0060, KATCK=0x0360, KDOWN=0x1000,
                     KBACK=0x0400, KFWD=0x0800, KUP=0x2000, KLR=0x0C00, K1D3=0x1D3, K1FC=0x1FC,
@@ -513,8 +808,34 @@ def code_catch():
     {slot('r4', 'r1')}
     mov.w   =KORIG,r2
     add     r2,r1
+    mov.w   =KPILE,r0
+    mov.b   @(r0,r4),r0
+    tst     r0,r0
+    bf      his_pile
     jmp     @r1                 ! pl32_catch: his own throws
     nop
+his_pile:                       ! his kick throw as the lift's pile driver: its record made REC_PILE
+    mov.l   r14,@-r15
+    sts.l   pr,@-r15
+    mov     r4,r14
+    jsr     @r1                 ! pl32_catch
+    nop
+    mov.w   =K1A1,r0
+    mov.b   @(r0,r14),r1
+    extu.b  r1,r1
+    mov     #{REC_KICK},r2
+    cmp/eq  r2,r1
+    bf      hp_out              ! not let go yet
+    mov     #{REC_PILE},r1
+    mov.b   r1,@(r0,r14)        ! his atck_no
+    mov.w   =K1C8,r0
+    mov.l   @(r0,r14),r2
+    mov.w   =K1A1,r0
+    mov.b   r1,@(r0,r2)         ! and the victim's, which his hit is read from
+hp_out:
+    lds.l   @r15+,pr
+    rts
+    mov.l   @r15+,r14
 mine:
     mov.l   r14,@-r15
     mov.l   r13,@-r15
@@ -533,6 +854,20 @@ mine:
     mov.w   r0,@(28,r14)        ! the hold's clock
     cmp/pl  r0
     bf      release_far
+    mov.l   =LEVER_SW_RENDA_CK,r1
+    jsr     @r1                 ! the victim mashing: a new press or lever this frame
+    mov     r13,r4
+    tst     r0,r0
+    bt      no_mash
+    mov.w   =KMASH,r0
+    mov.b   @(r0,r14),r1
+    add     #1,r1
+    mov.b   r1,@(r0,r14)
+    extu.b  r1,r1
+    mov     #{MASH_NEED},r2
+    cmp/hs  r2,r1
+    bt      release_far         ! mashed free
+no_mash:
     mov.b   @(6,r14),r0
     cmp/eq  #1,r0
     bt      ground_far
@@ -546,11 +881,36 @@ mine:
     mov.b   @(r0,r14),r1
     tst     r1,r1
     bt      out
+    mov.l   =CHAR_SET2,r1
+    mov     r14,r4
+    mov     #{CATCH},r5
+    mov     #{LIFT},r6
+    jsr     @r1                 ! the hold, 15/11 frame 13 (the anti-air's pickup ends elsewhere)
+    mov     #{HOLD_FRAME},r7
+    mov.w   =K141,r0
     mov     #0,r1
     mov.b   r1,@(r0,r14)        ! cg_type 0
     mov     #1,r0
     mov.b   r0,@(6,r14)         ! routine_2 1: holding him (the frame is held: no pl_char_move)
 out:
+    mov.w   =KHIT,r0
+    mov.b   @(r0,r14),r1
+    tst     r1,r1
+    bt      out_ret             ! no hit pose
+    add     #-1,r1
+    mov.b   r1,@(r0,r14)
+    mov     #{HIT_GRIP},r2      ! the hit pose's grip
+    tst     r1,r1
+    bf      out_grip
+    mov     #{JUMP_GRIPS[0]},r2 ! over, in the air: the carry jump's grip
+    mov.b   @(6,r14),r0
+    cmp/eq  #2,r0
+    bt      out_grip
+    mov     #{LIFT_GRIPS[HOLD_FRAME]},r2   ! on the ground: the hold's
+out_grip:
+    mov.w   =K150,r0
+    mov.b   r2,@(r0,r14)        ! cg_rival: the grip the victim is held at
+out_ret:
     lds.l   @r15+,pr
     mov.l   @r15+,r13
     rts
@@ -583,6 +943,22 @@ throw_set:                      ! r6 animation, r7 frame, r2 record: 3, a throw 
     mov     r14,r4
     jsr     @r1
     mov     #{CATCH},r5
+    mov.w   =K1F9,r0
+    mov.b   @(r0,r14),r0
+    cmp/eq  #2,r0
+    bf      ts_v                ! on the ground
+    mov.w   =K1FC,r0
+    mov.b   @(r0,r14),r0
+    tst     r0,r0
+    bt      ts_v                ! from a normal jump
+    bra     yell
+    mov     #{VOICE_PILE},r5    ! from a super jump: the pile driver's yell
+ts_v:
+    mov     #{VOICE_THROW},r5
+yell:                           ! r5: his voice, then out
+    mov.l   =PL_VOICE_REQ,r1
+    jsr     @r1
+    mov     r14,r4
     bra     out
     nop
 
@@ -649,8 +1025,11 @@ pile:                           ! down + punch: his kick throw from its overhead
     mov     #{CATCH},r5
     jsr     @r1                 ! 15/23: nml_k_jump hops on its cg_type
     mov     #23,r6
-    bra     out
-    nop
+    mov.w   =KPILE,r0
+    mov     #1,r1
+    mov.b   r1,@(r0,r14)        ! his kick throw is the pile driver: REC_PILE
+    bra     yell
+    mov     #{VOICE_PILE},r5
 
 suplex:                         ! back + punch: his punch throw's bridge suplex
     mov     #-62,r1             ! catch_no 2 | 0xC0
@@ -731,6 +1110,7 @@ j_set:
     nop
 .pool
 
+
 air:                            ! 2: carrying him in a jump
     mov.w   =K34E,r0
     mov.w   @(r0,r14),r2
@@ -775,8 +1155,11 @@ a_pile:                         ! down + punch or kick: the pile driver on landi
     mov     #{CATCH},r5
     jsr     @r1                 ! 15/7: the kick throw's fall
     mov     #7,r6
-    bra     out_a
-    nop
+    mov.w   =KPILE,r0
+    mov     #1,r1
+    mov.b   r1,@(r0,r14)        ! his kick throw is the pile driver: REC_PILE
+    bra     yell
+    mov     #{VOICE_PILE},r5
 a_move:
     bsr     fall
     nop
@@ -798,6 +1181,8 @@ a_land:                         ! landed: back to the overhead hold
     mov.w   =K141,r0
     mov     #0,r1
     mov.b   r1,@(r0,r14)        ! cg_type 0
+    bra     jump_hit            ! each landing hits him
+    nop
 out_a:
     bra     out
     nop
@@ -849,6 +1234,70 @@ t_go:
     mov.b   r0,@(7,r14)         ! routine_3 1: let go
     mov     #{AFTER},r0
     mov.w   r0,@(30,r14)        ! timer1: the most frames he plays on after
+    {to_victim(1)}
+    bra     out
+    nop
+.pool
+
+jump_hit:                       ! each landing hits him: a hit mark, the combo count, the hit pose
+    mov.w   =K1B4,r0
+    mov.l   r14,@(r0,r13)       ! dm_hit_w: Colossus
+    mov.w   @(30,r14),r0        ! timer1: -1 after a super jump (fall)
+    cmp/pz  r0
+    mov     #{REC_JUMP_HIT},r1
+    bt      jh_rec
+    mov     #{REC_SJUMP_HIT},r1
+jh_rec:
+    mov     #0,r0
+    mov.w   r0,@(30,r14)
+    mov.w   =K1A1,r0
+    mov.b   r1,@(r0,r13)        ! his atck_no: the record his hit is read from
+    mov.b   r1,@(r0,r14)        ! and Colossus's, for a let-go
+    mov.l   =CATCH_DAMAGE,r1
+    jsr     @r1                 ! catch_damage(Colossus): the hit on the held victim
+    mov     r14,r4
+    mov.l   =COMBO_HIT,r1
+    mov     r14,r5
+    jsr     @r1                 ! combo_hit(victim, Colossus)
+    mov     r13,r4
+    mov.w   =K150,r0
+    mov     #{HIT_GRIP},r1
+    mov.b   r1,@(r0,r14)        ! cg_rival: the hit pose's grip
+    mov     r14,r4
+    mov.l   =CATCH_POS_SET,r1
+    jsr     @r1                 ! catch_pos_set(Colossus, victim): him where he is drawn this frame
+    mov     r13,r5
+    add     #-12,r15
+    mov.l   =HIT_OFS,r1
+    mov     #0,r2
+    mov.l   r2,@r15             ! the spark's offset from him: x
+    mov.l   r1,@(4,r15)         ! y
+    mov.l   r2,@(8,r15)         ! z
+    mov     r13,r4
+    mov     r15,r5
+    mov.l   =HIT_MARK_SET,r1
+    jsr     @r1                 ! hit_mark_set(victim, &ofs, 0): the spark on him
+    mov     #0,r6
+    add     #12,r15
+    mov.l   =DOWN_SE_REQ,r1
+    jsr     @r1                 ! his slam, as on a wall
+    mov     r13,r4
+    mov.w   =K420,r0
+    mov.w   @(r0,r13),r0
+    cmp/pl  r0
+    bf      jh_ko
+    mov.w   =KHIT,r0
+    mov     #{HIT_POSE_TIME},r1
+    mov.b   r1,@(r0,r14)        ! the hit pose for a while
+    bra     out
+    nop
+jh_ko:                          ! knocked out: let go, knocked away by the hit
+    mov     #3,r0
+    mov.b   r0,@(6,r14)         ! routine_2 3: he lets go, landed
+    mov     #1,r0
+    mov.b   r0,@(7,r14)         ! let go
+    mov     #{AFTER},r0
+    mov.w   r0,@(30,r14)
     {to_victim(1)}
     bra     out
     nop
@@ -914,15 +1363,20 @@ fall:                           ! his jump's move, the wall, and the landing (r1
     mov.w   =K1F9,r0
     mov.b   r1,@(r0,r14)        ! standing
     mov.w   =K1FC,r0
+    mov.b   @(r0,r14),r2        ! the jump's sjump_flag
     mov.b   r1,@(r0,r14)        ! sjump_flag 0
+    mov.l   r2,@-r15
     mov.l   =LAND_EF_SET,r1
     jsr     @r1
     mov     r14,r4
+    mov.l   @r15+,r2
     mov.b   @(6,r14),r0
     cmp/eq  #2,r0
     bf      f_out
     mov     #1,r0
     mov.b   r0,@(6,r14)         ! landed with him: holding him on the ground
+    neg     r2,r0
+    mov.w   r0,@(30,r14)        ! timer1 -1: it was a super jump (the landing hit reads it)
 f_out:
     lds.l   @r15+,pr
     rts
@@ -949,6 +1403,24 @@ def dat_lines():
             o = frame(anim, k) + 0x10
             assert d[o:o + 2] == b'\0\0', (anim, k, d[o:o + 2])
             L.append(f'{o:08X}  00 -> {g:02x}   # {CATCH}/{anim} frame {k}: grip {g}')
+    n = 0
+    while not d[frame(AIR_ANIM, n) + 3] & 0x80:
+        n += 1
+    assert n + 1 >= len(AIR_FRAMES) + len(PULL_FRAMES), n
+    for start, frames in ((0, AIR_FRAMES), (PULL_FROM, PULL_FRAMES)):
+        anim = AIR_ANIM
+        for k, (src, t) in enumerate(frames, start):
+            new = bytearray(d[frame(HURL, src):frame(HURL, src) + 20])
+            last = k == start + len(frames) - 1
+            new[1] = 1 if last else 0              # cg_type on the last: a catch goes on to the hold
+            new[2] = t
+            new[3] = 0x80 if last else 0           # the end
+            new[0x10] = HURL_GRIPS.get(src, 0)     # the hurl's grips, which the lines above add to it
+            new[0x12] = STAND_BOX                  # his standing body boxes: he can be hit
+            o = frame(anim, k)
+            L.append(caves.edit_line(f'{o:08X}', d[o:o + 20], bytes(new).hex(' '),
+                                     f'{CATCH}/{anim} frame {k} (unused): {CATCH}/{HURL} frame {src}, '
+                                     f'{t} frames' + (', the end' if last else '')))
     o = frame(LIFT, HOLD_FRAME) + 0x12
     assert d[o:o + 2] == b'\0\0', d[o:o + 2]
     L.append(f'{o:08X}  00 -> {STAND_BOX:02x}   # {CATCH}/{LIFT} frame {HOLD_FRAME} (the hold): '
@@ -981,17 +1453,26 @@ def dat_lines():
             assert old == bytes(8), (v, g, old)
             new = struct.pack('<hhBBbB', x + dx, y + dy, no, dr, pr, (rot + turn) & 0xFF)
             L.append(caves.edit_line(f'{o:08X}', old, new.hex(' '), f'victim {v:#04x}, grip {g}'))
+        # the hit pose: the hold's grip with pose HIT_POSE
+        dx, dy, turn = GRIP_MOVE[LIFT_GRIPS[HOLD_FRAME]]
+        o = s3 + v * 1024 + HIT_GRIP * 8
+        old = d[o:o + 8]
+        assert old == bytes(8), (v, HIT_GRIP, old)
+        new = struct.pack('<hhBBbB', x + dx, y + dy, HIT_POSE, dr, pr, (rot + turn) & 0xFF)
+        L.append(caves.edit_line(f'{o:08X}', old, new.hex(' '), f'victim {v:#04x}, grip {HIT_GRIP} (hit pose)'))
     return L
 
 
 HEADER = '''# Colossus's overhead lift (Marvelous Mayhem). Generated by tools/colossus_lift.py; edit that, not this file.
 #
-# Half circle back + punch next to an opponent standing, crouching or knocked down: he picks
-# him up and holds him overhead (his unused lift animation); out of reach, a whiff. Up or down-up jump
+# Quarter circle back + punch next to an opponent standing, crouching or knocked down: he picks
+# him up and holds him overhead (his unused lift animation); out of reach, a whiff. Back, down,
+# down-back + punch: the anti-air version, grabbing an opponent in the air in his reach (his
+# hurl played backward), then the same hold. Mashing frees the held opponent; each carry jump's landing hits him. Up or down-up jump
 # carrying him; down + punch or kick pile driver, forward + punch hurl, back + punch suplex,
 # kick a throw across the screen; in the air down + punch or kick a pile driver on landing,
 # punch or kick the throw across the screen (the screen following only from a super jump).
-# Three seconds after the grab a held opponent breaks free into an air recovery.
+# Five seconds after the grab, or once he mashes free, a held opponent breaks free into an air recovery.
 # See tools/colossus_lift.py for how it works.'''
 
 
@@ -1020,7 +1501,9 @@ def main():
         L += caves.piece_lines(f'colossus_lift.{name}', c, rc, note=note)
         size += len(c)
     L += caves.piece_lines('colossus_lift.rec', struct.pack(f'<{len(REC)}H', *REC),
-                           note='the command: half circle back + punch, on the ground')
+                           note='the command: quarter circle back + punch, on the ground')
+    L += caves.piece_lines('colossus_lift.rec_air', struct.pack(f'<{len(REC_AIR)}H', *REC_AIR),
+                           note='the anti-air command: back, down, down-back + punch, on the ground')
     out.write_text('\n'.join(L) + '\n')
     print(f'wrote {out.name} ({size} bytes of code)')
 
