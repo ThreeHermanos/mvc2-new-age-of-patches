@@ -42,7 +42,8 @@ gives 0, 2, 3, 5, 6, 7 for the six character structs 0x8C268340 + k * 0x5A4):
     +0  attack presses of a cancel made in hitstop (u16), given to the first
         frame after it (step 6)
     +2  the side's bars this frame (u8), before the move checks (step 4)
-    +3..+7 unused
+    +3  unused
+    +4  the frame (u32) a Variable Cross partner of the side last ran (step 2)
 The command reader keeps its own 8 bytes per slot in another piece
 (custom_combo.reader).
 
@@ -58,8 +59,29 @@ pieces the build places in free space, tools/caves.py):
     (0x8C053CF4) and the action handler, later in the frame routine, haven't run
     yet. It runs in hitstop too (the frame routine skips only the action handler
     then). Universal Cancel's hook calls 0x8C04FC20 too, so both work together.
- 2. Off. When more than GAP frames have passed since the slot last ran (the
-    character was tagged out, or a new match), Custom Combo is off.
+ 2. Off. When more than GAP frames have passed since the slot last ran (a new
+    match), Custom Combo is off. Only the point character runs the refresh (a
+    partner, tagged out or called as an assist, doesn't, so its time left would
+    stay as it was and its glow and shadows go on), so each frame the point ends
+    Custom Combo (time left 0, window closed) for each of the other two structs of
+    its side (side 0 at k = 0, 2, 4, side 1 at 1, 3, 5) whose team_no (+0x411) isn't
+    0. The game sets team_no to the partner's place the moment the point stops being
+    the point: a tag, a snapback, a variable counter (pl_team.c change_tag,
+    change_snap, change_vcounter), a knock-out, the end of Variable Cross (its
+    called partner stays in, the others hop out). The one leaving loses it as soon
+    as the next point's refresh runs (the tag-in routine calls it), an assist never
+    has it, and nobody comes back with it. A Variable Cross partner runs the refresh
+    too, with team_no 0 for its own frame (tools/variable_cross.py), so it sees the
+    point's team_no 0 as well: a character that finds another of its side at
+    team_no 0 (`vc_partner`) ends Custom Combo for every character of its side,
+    itself included, and stamps the frame into each one's slot (second block,
+    VC_SEEN). Variable Cross ends the
+    point's Custom Combo, as a hyper does, and it can't be started during it (no
+    bar, no flash): each frame the point's refresh ends it and skips the start when
+    its hyper_bg (+0x327) is TEAM_BG (pl_hyper_start sets it for Variable Cross's
+    team hyper start, and Variable Cross keeps hyper_bg_tm +0x328 from running out
+    while it lasts), or a partner stamped its slot this frame or the last. Variable
+    Cross keeps its own cost (its bars don't come back, unlike a hyper's).
  3. Start. While off, the game's command reader 0x8C054E58 reads a record for
     half circle back (forward, down-forward, down, down-back, back: the steps of
     the characters' own half-circle records, e.g. Doom's hyper, S_PL0FA.BIN
@@ -220,7 +242,11 @@ AIR_ALLOT = 17
 
 DURATION = 600                 # frames of Custom Combo (after the start's freeze)
 WINDOW = 30                    # frames from the start of a hit's hitstop that a cancel is allowed
-GAP = 180                      # frames away (tagged out, new match) that end it
+GAP = 180                      # frames away (a new match) that end it
+STRUCT_BASE = 0x8C268340       # the six character structs: side 0 at k = 0, 2, 4, side 1 at 1, 3, 5
+STRUCT_STEP = 0x5A4
+TEAM_NO = 0x411                # char +0x411: 0 on point, 1 or 2 a partner
+TEAM_BG = 4                    # hyper_bg (+0x327) a team hyper combo's start sets (pl_hyper_start, team_type 4)
 GLOW_COLOR = 0                 # entry of the colour table 0x8C160390 (live check: blue?)
 ON, ALT = 1, 2                 # custom_combo.chars: half circle back / back, down, down-back
 ALSO_ALT = (0x01,)             # Zangief: his 360 + LP+HP hyper passes through the half circle
@@ -238,6 +264,7 @@ COMMAND_BYTES = bytes(0x3C)    # custom_combo.command: 0 = the character's defau
 SLOTS = 8                      # slot entries of 8 bytes
 PENDING = SLOTS * 8            # second block of the state (64): pending presses at +0
 BARS = PENDING + 2             # and the bars each frame, which a hyper gets back
+VC_SEEN = PENDING + 4          # and the frame a Variable Cross partner of the side last ran (u32)
 STATE_SIZE = PENDING + SLOTS * 8
 # Settings, a character's own, read while the game runs (the generated feature
 # custom_combo_shadows, tools/custom_combo_shadows.py, rewrites them):
@@ -364,6 +391,59 @@ def code_refresh():
     a.w(0x2D01)                # mov.w r0,@r13         time left 0
     a.w(0x80D2)                # mov.b r0,@(2,r13)     window closed
     a.label('kept')
+    # Only the point runs this (a partner, tagged out or called as an assist, has
+    # no refresh), so the point ends its partners' Custom Combo: the two character
+    # structs of its side, STRUCT_STEP * 2 and * 4 bytes on (wrapping round the six),
+    # each one whose team_no isn't 0. Another of the side with team_no 0 means
+    # Variable Cross: this is its partner in its own frame (team_no 0 for it), or
+    # the point while a partner's frame left its team_no at 0 (`vc_partner`).
+    a.w(0x61E3)                # mov r14,r1
+    a.movw(2, 'KTWO')          # mov.w STRUCT_STEP*2,r2
+    a.movl(3, 'KEND')          # mov.l STRUCT_END,r3
+    a.movw(5, 'KALL')          # mov.w STRUCT_STEP*6,r5
+    for k in range(2):
+        a.w(0x312C)            # add r2,r1             the next partner
+        a.w(0x3132)            # cmp/hs r3,r1
+        a.bf(f'in{k}')
+        a.w(0x3158)            # sub r5,r1             past the sixth: round to the first
+        a.label(f'in{k}')
+        a.movw(0, 'K411')      # mov.w 0x411,r0
+        a.w(0x001C | 1 << 4)   # mov.b @(r0,r1),r0     its team_no
+        a.w(0x2008)            # tst r0,r0
+        a.bf(f'pt{k}')         # a partner
+        a.movl(0, 'VCPART')    # mov.l VCPART,r0
+        a.w(0x402B)            # jmp @r0               0, on point too: Variable Cross
+        a.w(0x0009)            #  nop
+        a.label(f'pt{k}')
+        slot_of(a, 7, 1)       # r7 = its slot offset (uses r0)
+        a.movl(0, 'MISC')      # mov.l MISC,r0
+        a.w(0x370C)            # add r0,r7
+        a.w(0xE000)            # mov #0,r0
+        a.w(0x2701)            # mov.w r0,@r7          time left 0
+        a.w(0x8072)            # mov.b r0,@(2,r7)      window closed
+    # Variable Cross on this side (tools/variable_cross.py): it ends Custom Combo and
+    # Custom Combo can't start. Its start leaves the point's hyper_bg at TEAM_BG (the
+    # side's time keeps hyper_bg_tm up, so it stays), and each frame its partner
+    # stamps the frame into every slot of the side (`vcoff`).
+    a.movw(0, 'K327')          # mov.w 0x327,r0
+    a.w(0x00EC)                # mov.b @(r0,r14),r0    hyper_bg
+    a.w(0x8800 | TEAM_BG)      # cmp/eq #TEAM_BG,r0
+    a.bt('vcon')               # a team hyper combo's start: Variable Cross
+    a.w(0xE000 | VC_SEEN)      # mov #VC_SEEN,r0
+    a.w(0x02DE)                # mov.l @(r0,r13),r2    the frame a partner last stamped
+    a.movl(1, 'FRAME')         # mov.l FRAME,r1
+    a.w(0x6112)                # mov.l @r1,r1          now
+    a.w(0x3128)                # sub r2,r1
+    a.w(0xE201)                # mov #1,r2
+    a.w(0x3126)                # cmp/hi r2,r1
+    a.bt('novc')               # more than a frame ago: no Variable Cross
+    a.label('vcon')
+    a.w(0xE000)                # mov #0,r0
+    a.w(0x2D01)                # mov.w r0,@r13         time left 0
+    a.w(0x80D2)                # mov.b r0,@(2,r13)     window closed
+    bra(a, 'ret')              # and no start
+    a.w(0x0009)                #  nop
+    a.label('novc')
     a.w(0x61D1)                # mov.w @r13,r1         time left
     a.w(0x2118)                # tst r1,r1
     a.bf('on')
@@ -491,6 +571,10 @@ def code_refresh():
     bra(a, 'off')              # and Custom Combo ends
     a.w(0x0009)                #  nop
     a.word('K344', 0x344)
+    a.word('K411', TEAM_NO)
+    a.word('KTWO', STRUCT_STEP * 2)
+    a.word('KALL', STRUCT_STEP * 6)
+    a.long('KEND', STRUCT_BASE + STRUCT_STEP * 6)
     a.long('AUTO', Sym('custom_combo.auto'))
     a.word('KGAP', GAP)
     a.word('K1D0', 0x1D0)
@@ -504,8 +588,46 @@ def code_refresh():
     a.long('MISC', Sym('custom_combo.state'))
     a.long('FRAME', FRAME)
     a.long('START', Sym('custom_combo.start'))
+    a.long('VCPART', Sym('custom_combo.vc_partner'))
     a.long('CHAIN', Sym('custom_combo.chain'))
     a.long('STREND', Sym('custom_combo.string_end'))
+    return a.build(), a.relocs
+
+
+def code_vc_partner():
+    """From `refresh` (r14 = character, r13 = slot state; r13, r14, pr pushed): a
+    Variable Cross partner in its own frame (another of the side at team_no 0). None for anyone of its
+    side (itself, then the structs STRUCT_STEP * 2 and * 4 on), and each slot
+    stamped with the frame (second block, VC_SEEN), so the point knows its side is
+    in Variable Cross."""
+    a = Asm(0x8C000000)
+    a.movl(2, 'FRAME')         # mov.l FRAME,r2
+    a.w(0x6222)                # mov.l @r2,r2          now
+    a.w(0x61E3)                # mov r14,r1
+    a.movw(6, 'KTWO')          # mov.w STRUCT_STEP*2,r6
+    a.movl(3, 'KEND')          # mov.l STRUCT_END,r3
+    a.movw(5, 'KALL')          # mov.w STRUCT_STEP*6,r5
+    for k in range(3):
+        if k:
+            a.w(0x316C)        # add r6,r1             the next of the side
+            a.w(0x3132)        # cmp/hs r3,r1
+            a.bf(f'vin{k}')
+            a.w(0x3158)        # sub r5,r1             past the sixth: round to the first
+            a.label(f'vin{k}')
+        slot_of(a, 7, 1)       # r7 = its slot offset (uses r0)
+        a.movl(0, 'MISC')      # mov.l MISC,r0
+        a.w(0x370C)            # add r0,r7
+        a.w(0xE000)            # mov #0,r0
+        a.w(0x2701)            # mov.w r0,@r7          time left 0
+        a.w(0x8072)            # mov.b r0,@(2,r7)      window closed
+        a.w(0x7700 | VC_SEEN)  # add #VC_SEEN,r7
+        a.w(0x2722)            # mov.l r2,@r7          Variable Cross seen this frame
+    pop_return(a)
+    a.word('KTWO', STRUCT_STEP * 2)
+    a.word('KALL', STRUCT_STEP * 6)
+    a.long('KEND', STRUCT_BASE + STRUCT_STEP * 6)
+    a.long('MISC', Sym('custom_combo.state'))
+    a.long('FRAME', FRAME)
     return a.build(), a.relocs
 
 
@@ -1049,6 +1171,7 @@ def main():
     assert struct.unpack_from('<I', d, NML_SET_LIT - LOAD)[0] == NML_SET
     assert REPEAT_MAX < 128 and REPEAT_GAP < 0x8000
     pieces = [('custom_combo.refresh', code_refresh(), 'refresh, then the Custom Combo frame: time, contact, cancel'),
+              ('custom_combo.vc_partner', code_vc_partner(), 'a Variable Cross partner: none on its side, the frame stamped'),
               ('custom_combo.start', code_start(), 'start command: half circle back + LP+HP, state, bar'),
               ('custom_combo.go', code_go(), 'start: hyper freeze, freeze count, time, aura'),
               ('custom_combo.cancel', code_cancel(), 'cancel the move to neutral, as Universal Cancel'),

@@ -328,3 +328,202 @@ def _(s):
     try_start(s, '41236', ('LP', 'HP'), 'f')
     s.check('values', lambda r: say_start(r, 'f', 'half circle forward + LP+HP') or True)
     check_start(s, 'f', 'half circle forward + LP+HP starts it', True)
+
+
+# Off point (issue 22). Ryu (side 1, slot 0) starts Custom Combo, then stops being the
+# point: a tag, a snapback, a variable counter, a knock-out, the end of Variable Cross.
+# His time left once off point. Ken is slot 2.
+def cc_slot(s, slot):
+    return f'u16(0x{s.sym("custom_combo.state") + ((slot_base(slot) >> 10) & 7) * 8:08X})'
+
+
+FROZEN = 'u8(u32(0x8C2896B0)+6)'               # the game stopped for a flash
+
+
+def cc_on(s):
+    s.meter(0, bars=5, infinite=True)
+    s.meter(1, bars=5, infinite=True)
+    s.p1.motion('63214', 'LP', 'HP')
+    s.until(f'{cc_slot(s, 0)}>0', 120, 'Custom Combo on')
+    s.neutral(240)
+
+
+def off_point(s, timeout):
+    ryu = s.c[0]
+    cc = cc_slot(s, 0)
+    s.until(f'{ryu.team_no}~=0', timeout, 'Ryu off point')
+    s.snap('left', cc=cc, tn=ryu.team_no)
+    s.wait(60)
+    s.snap('later', cc=cc, tn=ryu.team_no, be=ryu.be, hp=ryu.health)
+
+
+def off_checks(s):
+    s.check('values', lambda r: r.say(f"off point: time left {r['left.cc']} as he left (team_no "
+                                      f"{r['left.tn']}), {r['later.cc']} 60 frames on (health "
+                                      f"{r['later.hp']}, on screen {r['later.be']})") or True)
+    s.check('off once off point', lambda r: r.eq(r['later.cc'], 0, 'time left 60 frames after'))
+
+
+@test('custom_combo', 'off point: a tag ends it; as an assist and back on point he has none',
+      features=FEATS, p1=TEAM, p2=TEAM, isolate=True, timeout=3000)
+def _(s):
+    ryu = s.c[0]
+    cc = cc_slot(s, 0)
+    cc_on(s)
+    s.snap('on', cc=cc)
+    s.p1.press('LP', 'LK', frames=3)                 # tag: Ken comes in
+    s.until(f'{ryu.team_no}~=0', 120, 'Ryu tagged out')
+    s.until(f'{s.c[2].act}<=1 and {s.c[2].team_no}==0', 300, 'Ken in and standing')
+    s.wait(30)
+    s.snap('out', cc=cc, tn=ryu.team_no)
+    s.p1.pick(f'{ryu.team_no}==1', [(5, ['A1'], 3)], [(5, ['A2'], 3)], label='assist button')
+    s.until(f'{ryu.be}==1', 60, 'Ryu called as an assist')
+    s.wait(40)
+    s.snap('assist', cc=cc, be=ryu.be)
+    s.until(f'{ryu.be}==0', 400, 'the assist has left')
+    s.wait(200)                                      # the tag's cool-down
+    s.until(f'{s.c[2].act}<=1', 300, 'Ken standing')
+    s.p1.pick(f'{ryu.team_no}==1', [(5, ['LP', 'LK'], 3)], [(5, ['HP', 'HK'], 3)], label='tag button')
+    s.until(f'{ryu.team_no}==0', 200, 'Ryu tagged back in')
+    s.wait(120)
+    s.snap('back', cc=cc, tn=ryu.team_no)
+    s.check('values', lambda r: r.say(f"on {r['on.cc']}; tagged out {r['out.cc']}; as an assist "
+                                      f"{r['assist.cc']}; back on point {r['back.cc']}") or True)
+    s.check('on before the tag', lambda r: r.ge(r['on.cc'], 1, 'time left on point'))
+    s.check('off once Ken is in', lambda r: r.eq(r['out.cc'], 0, 'time left with Ken in'))
+    s.check('the assist has none', lambda r: r.eq(r['assist.cc'], 0, 'time left as an assist'))
+    s.check('none back on point', lambda r: r.eq(r['back.cc'], 0, 'time left back on point'))
+
+
+@test('custom_combo', 'off point: a snapback ends it', features=FEATS, p1=TEAM, p2=TEAM, isolate=True,
+      timeout=3000)
+def _(s):
+    cc_on(s)
+    s.close_in(80)
+    s.p2.motion('236', 'A1')                         # side 2's snapback on Ryu
+    off_point(s, 300)
+    off_checks(s)
+
+
+@test('custom_combo', 'off point: a variable counter ends it', features=FEATS, p1=TEAM, p2=TEAM,
+      isolate=True, timeout=3000)
+def _(s):
+    cc_on(s)
+    s.close_in(80)
+    s.p1.hold(4)                                     # Ryu guards
+    s.p2.press('HP')
+    s.wait(4)
+    s.p1.motion('412', 'A1')                         # variable counter (back, down-back, down + A1)
+    s.p1.release()
+    off_point(s, 300)
+    off_checks(s)
+
+
+@test('custom_combo', 'off point: a TAC (air tag) ends it', features=FEATS + ['tac'], p1=TEAM, p2=TEAM,
+      isolate=True, timeout=3000)
+def _(s):
+    cc_on(s)
+    s.close_in(80)
+    s.p1.jump(8)                                     # straight up: a forward jump crosses over
+    s.wait(16)
+    s.until(f'{s.c[0].y}<200', 40, 'Ryu coming down')
+    s.p1.press('HK', frames=2)                       # jump-in kick
+    s.until(f'{s.pt[1].hitstop}>0', 30, 'the kick hits')
+    for _ in range(8):                               # tag while side 2 is in hitstun
+        s.p1.press('LP', 'LK', frames=1)
+        s.wait(1)
+    off_point(s, 300)
+    off_checks(s)
+
+
+@test('custom_combo', 'off point: a knock-out ends it', features=FEATS, p1=TEAM, p2=TEAM, isolate=True,
+      timeout=3000)
+def _(s):
+    cc_on(s)
+    s.steps.append({'op': 'poke_gs', 'off': 0xA6, 'value': 0})   # Sys->no_ko_flag: Training can knock out
+    s.close_in(80)
+    s.health(0, 1)
+    s.watch('ko', hp=s.c[0].health, tn=s.c[0].team_no, cc=cc_slot(s, 0), nko=f'u8(u32(0x8C26823C)+0xA6)')
+    for _ in range(4):
+        s.p2.press('HP')
+        s.wait(20)
+    s.wait(400)
+    s.snap('later', cc=cc_slot(s, 0), tn=s.c[0].team_no, hp=s.c[0].health, ktn=s.c[2].team_no)
+    s.unwatch('ko')
+    s.neutral(300)
+    s.p1.motion('63214', 'LP', 'HP')                 # the new point starts its own
+    s.wait(90)
+    s.snap('ken', cc=cc_slot(s, 2))
+
+    def report(r):
+        hps = sorted({x['hp'] for _, _, x in r.watches.get('ko', []) if x['hp'] is not None})
+        r.say(f"Ryu health values {hps}; no_ko_flag seen {sorted(set(r.values('ko', 'nko')))}; at the end: "
+              f"time left {r['later.cc']}, team_no {r['later.tn']} (Ken's {r['later.ktn']}); Ken's own after his start {r['ken.cc']}")
+        return True
+    s.check('values', report)
+    s.check('knocked out: off point', lambda r: r.ne(r['later.tn'], 0, 'Ryu team_no at the end'))
+    s.check('off at the end', lambda r: r.eq(r['later.cc'], 0, 'Ryu time left'))
+    s.check('the next point can start it', lambda r: r.ge(r['ken.cc'], 1, 'Ken time left'))
+
+
+@test('custom_combo', 'Variable Cross: starting it ends Custom Combo; Ryu hops out with none',
+      features=FEATS + ['variable_cross'], p1=TEAM, p2=TEAM, isolate=True, timeout=4000)
+def _(s):
+    ryu, ken = s.c[0], s.c[2]
+    cc, cck = cc_slot(s, 0), cc_slot(s, 2)
+    cc_on(s)
+    s.snap('on', cc=cc)
+    s.watch('w', cc=cc, ken=cck, bg=ryu.field(0x327), frozen=FROZEN)
+    s.p1.motion('214', 'A1')                         # Variable Cross: Ken beside Ryu
+    s.until(f'{ken.be}==1', 120, 'Ken in')
+    s.wait(60)
+    s.unwatch('w')
+    s.snap('during', cc=cc, ken=cck, tn=ryu.team_no, bg=ryu.field(0x327))
+    off_point(s, 900)
+    s.check('values', lambda r: r.say(f"on {r['on.cc']}; in Variable Cross: Ryu {r['during.cc']} "
+                                      f"(team_no {r['during.tn']}, hyper_bg {r['during.bg']}), Ken "
+                                      f"{r['during.ken']}; Ryu's time left seen {sorted(set(r.values('w', 'cc')))[:6]}; "
+                                      f"after it Ryu {r['left.cc']} as he hopped out, {r['later.cc']} 60 frames on") or True)
+    s.check('on before', lambda r: r.ge(r['on.cc'], 1, 'time left before Variable Cross'))
+    s.check('Variable Cross ended it', lambda r: r.eq(r['during.cc'], 0, 'Ryu time left beside Ken'))
+    s.check('Ken has none', lambda r: r.eq(r['during.ken'], 0, 'Ken time left'))
+    s.check('none once he hops out', lambda r: r.eq(r['later.cc'], 0, 'time left 60 frames after'))
+
+
+@test('custom_combo', "Variable Cross: Custom Combo can't be started in it (no bar, no flash)",
+      features=FEATS + ['variable_cross'], p1=TEAM, p2=TEAM, isolate=True, timeout=3000)
+def _(s):
+    ryu, ken = s.c[0], s.c[2]
+    s.meter(0, bars=5)
+    s.p1.motion('214', 'A1')                         # Variable Cross: 2 bars
+    s.until(f'{ken.be}==1', 120, 'Ken in')
+    s.wait(90)
+    s.snap('before', bars=s.bars(0))
+    s.watch('w', ryu=cc_slot(s, 0), ken=cc_slot(s, 2), frozen=FROZEN, bars=s.bars(0), act=ryu.act)
+    s.p1.motion('63214', 'LP', 'HP')                 # both read it (Ken plays the point's inputs)
+    s.wait(90)
+    s.unwatch('w')
+    s.snap('after', bars=s.bars(0), ryu=cc_slot(s, 0), ken=cc_slot(s, 2))
+    s.check('values', lambda r: r.say(f"bars {r['before.bars']} -> {r['after.bars']}; time left seen: Ryu "
+                                      f"{sorted(set(r.values('w', 'ryu')))}, Ken {sorted(set(r.values('w', 'ken')))}; "
+                                      f"frozen seen {sorted(set(r.values('w', 'frozen')))}") or True)
+    s.check('Ryu never has it', lambda r: r.eq(max(r.values('w', 'ryu')), 0, 'Ryu highest time left'))
+    s.check('Ken never has it', lambda r: r.eq(max(r.values('w', 'ken')), 0, 'Ken highest time left'))
+    s.check('no flash', lambda r: r.eq(max(r.values('w', 'frozen')), 0, 'game stopped for a flash'))
+    s.check('no bar spent', lambda r: r.eq(r['after.bars'], r['before.bars'], 'bars after'))
+
+
+@test('custom_combo', 'Variable Cross over: Custom Combo starts again on the new point',
+      features=FEATS + ['variable_cross'], p1=TEAM, p2=TEAM, isolate=True, timeout=3000)
+def _(s):
+    ryu, ken = s.c[0], s.c[2]
+    s.meter(0, bars=5, infinite=True)
+    s.p1.motion('214', 'A1')
+    s.until(f'{ken.be}==1', 120, 'Ken in')
+    s.until(f'{ken.team_no}==0 and {ryu.team_no}~=0', 900, 'Ken on point')
+    s.neutral(300)
+    s.wait(30)
+    s.p1.motion('63214', 'LP', 'HP')
+    s.wait(90)
+    s.snap('after', ken=cc_slot(s, 2))
+    s.check('Ken starts it', lambda r: r.ge(r['after.ken'], 1, 'Ken time left'))
