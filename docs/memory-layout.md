@@ -1335,6 +1335,63 @@ units on screen from a normal jump; out of reach the whiff lasts 19 screen frame
 recovery comes 180 game frames after the grab (143 screen frames at turbo speed 4), in the air
 too, where Colossus then lands free.
 
+The Mayhem feature `morrigan_shower` (`tools/morrigan_shower.py`) is a Finishing Shower of bats:
+↓↙← + LP+HP on the ground or in the air, 1 bar, on command work `com_w11` (+0x3C4), with the air
+Soul Fist's rule in the air (once per normal jump through `jump_com_cnt` +0x1D4, any number in a
+super jump). Its record has no ground or air flag (0x8100, `COM_HYPER | COM_ALL_SW`). It points
+`pl03_tbl[1]` (file 0x535C, +0x24 in each copy) at code that checks it first and `pl_sp_tbl[10]`
+(file 0x54E4, one of the table's `sp_soul` fillers) at its routine, special move 10 under `act_st`
+29. She holds her place (speeds 0, her stance as it was) on 22/0, 22/1 and 22/2, which nothing else
+plays, with her jump's body boxes (frame box 3 in place of 1); 22/0's last frame (`cg_type` 1)
+starts the hyper and has her Finishing Shower shout (voice 26 in `cg_se`). From the flash the bats
+leave in bursts of 6, 12 frames apart, the first 4 frames in; `timer1` (+0x1E) holds how many (16),
+and each punch newly pressed (`pl_now_lvbt` +0x348 & 0x0300) before the second burst leaves (while
+`routine_3`, the count fired, is at most 6) adds one, up to 20. Each bat is `shl03_00_set(her, 1,
+n)`, the air Soul Fist's work, with its routine (`jmp_addr` +0x10) changed to the bat's;
+`shl03_00` only stores `n` in `sub_type` (+0x21), so the bat keeps its own facts there: bits 0-1 its
+launch point, bit 2 the first bat, bit 3 launched facing left, bits 4-6 its place in the burst.
+`shl03_00_set` returns nothing in r0, so the new work is the one `work_get` put at the end of the
+shots' chain, `Work_chain_end[CHAIN_SHL]` (0x8C287A98). One shot sound (`pl_se_req` 72) plays a
+burst. The bat runs `shl03_00_init`, then takes record 0x4D (a copy of the ground Shower's 0x45,
+reaction 2, heavy, with damage 4), one of four launch points on her wings (40 to 62 dots behind
+her, 36 to 108 above) and 22/3, whose 9 flash frames (11 game frames) have no boxes and whose bat
+frames carry frame box 0x3A (attack box 71: x 8, w 14, y −2, h 11). It leaves along her facing at
+9 dots a frame, at 40, 28, 16, 4, −8 or −20 degrees up from level by its place in the burst, and
+flies straight 6 frames. Its point on her opponent's point is his middle (40 dots above his feet)
+moved by two draws of `nlRand` (0x8C11E730), up to 12 dots across and 50 up or down (some bats aim
+over his head or into the floor), kept in units in its `timer0` and `timer1` (+0x1C, +0x1E, which
+`shl03_00` never uses). Every frame after, in dots, it aims straight at the point while it is
+within 3 degrees of its heading and otherwise turns 3 degrees toward it. It gives up when the point
+is more than 120 degrees off its heading, or when the new heading would be more than 90 degrees
+from its launch heading (their dot product below 0): `routine_2` (+6, which `shl03_00` never uses
+either) = 1, and it flies straight on until it leaves the screen's side, reaches the floor or 90
+frames pass (`routine_3` counts them, then `routine_0` = 2, `shl03_00_end`). When it hits or
+reaches the floor it plays 22/4, its burst (`pl_char_set(Char_Super, 4)`); the air Soul Fist's
+own burst is 21/14, and 22/6 is one of Morrigan's own poses, with her voice. The first bat
+(`sub_type` bit 2) leaves level at 14 dots a frame, steers from its next frame and starts on 22/3's
+first bat frame (`pl_char_set2`, frame 9), with record 0x4E: 0x4D with reaction 0 (the heavy
+ground reaction, 24 frames) and power 0. Each burst's sixth bat takes record 0x4F instead: 0x4D
+with `NO_CHIP` (0x02) in `hit_flag` (byte 0x12), so a guard takes no chip from it; the others chip
+1 each (a hyper's chip, damage / 8, at least 1). A ground hit's slide (`dm_zuri`'s
+`guard_back_set`) is the step table of the record's strength, 78 dots for heavy (130 units on Ryu,
+out of the following bats' way), unless the striking work's `atck_attr` (+0x1AC) has
+`ATR_BACK_WORK` (0x1000): then it is `back_spd_tbl` by the power (with the weights), away from that
+work; the first bat has it, and Ryu moves under 10 units. With all fired she holds 22/2 for 48
+frames, then stands, or falls with a jump's gravity, and lands free. Measured against Ryu
+(`tests/autotest/test_morrigan_shower.py`): from a jump straight up with Ryu across the screen she
+holds 266 units up; her flash stops the fight for 36 frames (`game_stop`), in which her routine
+doesn't run, so the first burst leaves 3 frames after the stop ends, while Ryu still has 6 of the
+10 frames of `hit_stop` its end gives him. The bats' straight-stretch headings run from 20 degrees
+down to 40 up; no bat turns more than 3 degrees in a game frame or ends up more than 90 degrees
+from its launch heading. 14 of the 16 hit as one combo, 41 damage (4, 4, 4, 3 ... 2), the first 22
+frames into the firing and the second 7 frames later, Ryu on his feet between; on the ground from
+200 units away, 13, 39, the first two 2 frames apart; mashed early from 300 units away, 20 bats and
+18 hits, 45; mashed after the second burst, 16 bats. Guarding, 14 chips of 1 and no hit. In a jump
+right over Ryu, up to 11 bats give up at once and 5 hit; in a super jump over him none hits; a
+super jump forward by Ryu as she spreads her wings, from 300 units away, leaves 2 hits. A second
+Shower as soon as she can move after the first finds Ryu out of his hit stun: its first hit starts a
+new combo.
+
 The other move types nothing assigns either run a used routine or set no animation: Hulk 1, 7
 and 8; Juggernaut 5, 6 and 8 (`pl_stand_ret`); Storm 7, 9 and 10 (empty routines); Silver Samurai
 12; Omega Red 13 to 15; Iron Man 9; Thanos 5 and 7; Jin 6; Sabretooth 6. Mega Man's 13 is past the

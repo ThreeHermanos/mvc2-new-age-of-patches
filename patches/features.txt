@@ -973,6 +973,7 @@ dan_air_buraiken: dan_air_buraiken
 chun_li_shichisei: chun_li_shichisei
 sakura_haru_ichiban: haru_sfa3
 colossus_lift: colossus_lift
+morrigan_shower: morrigan_shower
 # >>> super_armor: written by tools/armor.py
 # super_armor = every character; super_armor.<character> = one character (any mix).
 # super_armor.core is the shared code they all need.

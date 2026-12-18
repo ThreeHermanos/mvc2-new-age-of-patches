@@ -385,6 +385,14 @@
    "colossus_lift"
   ],
   [
+   "chr",
+   "Character",
+   "Morrigan: Finishing Shower of Bats",
+   "Morrigan's Finishing Shower as a stream of bats: down, down-back, back + both punches, on the ground or in the air. She spreads her wings and bats fan out in front of her, then home in on the opponent, more of them if you mash punch. MvC2 has the animations for it, but no move ever plays them.",
+   "Down, down-back, back + LP+HP, on the ground or in the air, for 1 bar. In the air, once per normal jump (any number in a super jump), and not after another air special in the same normal jump, such as the air Soul Fist. The ground Finishing Shower (down, down-forward, forward + LP+HP) and the air Soul Fist are as they were.\n\nThe screen flashes as she opens her wings. Then she holds her place, standing or in the air, and sixteen bats fly from her wings in bursts of six. Punches pressed quickly, before the second burst leaves, add one bat each, up to 20. Each bat leaves straight out in front of her, the burst fanned out from high to low, flies straight a moment, then homes in on its own spot on the opponent, picked at random around his middle and spread far up and down, so some bats sail over his head or into the floor. A bat can only turn so sharply and never more than a right angle from the way it set out: if he gets too far off its path, it flies straight on and off the screen. From right above or beside him most bats can't turn in time, and a jump or a dash can dodge some of them. The first bat is faster than the rest: it hits the opponent on his feet with a long stun and hardly moves him, and the bats after it knock him into the air and keep him there. Against Ryu across the screen, about 14 of the sixteen hit as one combo, about 41 damage; mashed, about 18 of 20, 45. Blocked, every bat but each burst's sixth chips 1. The screen stays dark, and a partner can come in with a delayed hyper combo, while the bats fly. Then she holds her pose a moment before she stands, or falls as from a jump, so a second Finishing Shower doesn't combo after the first.\n\nIt works on the ground, from a jump straight up, forward or back and from a super jump. The computer doesn't use the move.",
+   "morrigan_shower"
+  ],
+  [
    "sys",
    "Testing",
    "Quick Start (testing)",
