@@ -1335,6 +1335,52 @@ units on screen from a normal jump; out of reach the whiff lasts 19 screen frame
 recovery comes 180 game frames after the grab (143 screen frames at turbo speed 4), in the air
 too, where Colossus then lands free.
 
+Dhalsim's counter poses are in `PL25_DAT.BIN` (group 21, section 5): 21/8 (the pose for 60 frames,
+then five frames of 6: a lunging palm), 21/9 (the same crouching) and 21/10 (the pose
+hovering about 28 units up, then four frames of a flying lunge), all on his body frame boxes
+48, 49 and 50 with no attack box; 20/10 to 20/12 are their first frames alone (60 frames each)
+on frame boxes 44 to 46, whose catch zones are hit boxes 46 (50 to 120 units ahead, 64 to 172
+up), 47 (down to the floor) and 48 (96 to 208 up). Nothing plays any of them. The game's counter
+stance is `push_ck` (0x8C045C0C), run before the hit check each frame: a fighter with
+`ATR_COUNTER` (0x80) in `dm_attr` +0x1AE whose frame box's `atck_box2` is 0 or less (the low 13
+bits a hit box) catches any opponent fighter's attack box that touches it, projectiles never;
+the counterer gets hitstop 10, `dm_flag` 0 that frame, `catch_ng_timer` 8 and `ATR_COUNTER`
+cleared, the attacker hitstop 11, and `clash_mark_set` plays the clash and sound 63. It doesn't
+look at the attack's kind or record who it was. Cammy's Cannon Revenge sets the flag over
+her animation's marked frames and flashes her through nine palettes (`ef_color_set`,
+0x8C03544C); Magneto's Forcefield for 16 frames (20 for the light one).
+
+The Mayhem feature `dhalsim_counter` (`tools/dhalsim_counter.py`) plays them as three counters,
+all on ←↓↙ (one record on command work `com_w11`, +0x3C4), move number 14: + punch the medium
+counter (21/8) and + kick the low counter (21/9) on the ground, + any button the air counter
+(21/10) in the air. Frame boxes 44 to 46 become the poses' first frames with his body boxes and
+a counter box: the low counter's zone 47, and for the medium and air counters a new zone, hit box
+161 (from just behind him to 167 ahead, 150 below his feet to 249 up), which reaches jump-ins.
+Frame boxes 79, 85 and 111 (unused) give the strike's frames 1 to 3 an attack box (hit box 159
+for the low strike, 0 to 333 units ahead and 257 up; 160 for the others, 0 to 300 ahead and 43
+below to 386 up). In the air the stance drifts as air Yoga Fire does (`sp_fire` in
+`s_pl25.c`): his speed across divided by 16 and up by 8, no push across, gravity divided by 64.
+Each frame of the catch window the stance sets `ATR_COUNTER` only while no opponent has an
+attack under way (`cg_atck_flag` +0x14A & 0xE0) that it doesn't counter, by the attack's record
+(byte 2: & 0x0F 4 a low, 0x20 a hyper combo) and the attacker's stance: the low counter takes
+lows from the ground, the medium counter anything but a low, the air counter anything, hyper
+combos never. Dhalsim blinks white meanwhile (`ef_color_set` with his get-up glow's palette
+`pl_color` × 5 + 4, 3 frames on, 3 off). The pose lasts 60 game frames; the window is game
+frames 3 to 42 for LP and LK, 3 to 22 for HP and HK. The flag gone, the strike plays with hit
+record 0x28 (his c.HK's knock-down, 14 damage) or 0x29 (Sabretooth's HP Berserker Claw, record
+0x31 of `PL2B_DAT.BIN`, 18 damage, at vector 0, straight up, and power 11). After the heavy
+strike's hit he vanishes (21/5 from frame 15), waits hidden until the victim's rising speed
+(+0x60) falls to 15 or less (at most 40 frames), forms 30 units short of him and 30 above (21/6
+frames 2 to 6, 10 frames, in the air: `pl_air_set` 0x8C053082) and falls free in a super jump
+(`sjump_flag` +0x1FC set to 1, so `pl_jump_ret` 0x8C05176E goes on to `pl_sjump_ret`). A
+counter that catches goes free at once; one whose pose runs out holds its last frame 10 more
+game frames (`routine_2` 6), open to hits and with no control, falling in the air with his super
+jump's gravity (−64 in `sjump_spd_tbl`, about 0.54 units a frame a frame). Measured against Ryu
+(`tests/autotest/test_dhalsim_counter.py`): the heavy pop peaks 416 units up from the ground,
+about 500 from the air; Dhalsim is free 18 to 21 screen frames before Ryu lands, 58 units from
+him and 25 to 40 below; in a jump forward the air stance drifts 20 units forward; the 18-frame
+strike lands on a Shoryuken after its invincible start.
+
 The Mayhem feature `morrigan_shower` (`tools/morrigan_shower.py`) is a Finishing Shower of bats:
 ↓↙← + LP+HP on the ground or in the air, 1 bar, on command work `com_w11` (+0x3C4), with the air
 Soul Fist's rule in the air (once per normal jump through `jump_com_cnt` +0x1D4, any number in a
@@ -1402,7 +1448,8 @@ borrowed-power animations of Rogue's (21/14 to 21/17, 21/21, 21/31; Power Drain 
 Ken's, Zangief's, Cammy's, Wolverine's, Bone Wolverine's and Akuma's; the new art is mostly the
 effects drawn on her own body frames), Colossus's lift-and-hurl set (15/10 to 15/22 and 20/8,
 with no boxes and no hold grips; the Mayhem feature `colossus_lift` plays 15/11, 15/12, 15/19
-and 15/20), Sakura's chain of sweeps (22/11) and Spiral's six-armed kick
+and 15/20), Dhalsim's counter poses (21/8 to 21/10, played by the Mayhem feature
+`dhalsim_counter`), Sakura's chain of sweeps (22/11) and Spiral's six-armed kick
 (20/4, frames 5 to 8).
 
 Some normals that look unused are picked by a held direction, the range, a chain or a state:

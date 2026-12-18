@@ -698,6 +698,16 @@ export const SECTIONS: Section[] = [
             180 game frames after the grab a victim still held goes straight into an air recovery (measured: on the ground and in a super jump).</li></ul>}
         code={<><Code f="src/pl_act.c" l="556-600" fn="pl_catch_set" />, <Code f="src/pl_main.c" l="1778-1812" fn="pl_caught" />, <Code f="src/pl_main.c" l="308-309" fn="pl_main" />, <Code f="src/hit.c" l="287-345" fn="pl_catch_ck, catch_stance_ck, catch_ck" />, <Code f="src/s_pl32.c" l="2286-2293" fn="pl32_hold" /></>}
         play="A throw can carry its victim anywhere its routine moves the thrower, as long as the routine keeps holding him, and both fighters are out of reach of every hit until it lets go." />
+      <Spec name="Counter stances" tags={['defence']}
+        trigger="A fighter with ATR_COUNTER in dm_attr, on a frame whose second attack box is a counter box, catches any opponent fighter's attack box that touches it. The check runs before the hit check each frame."
+        numbers={<ul><li>The counterer freezes 10 frames and the attacker 11. The attack can't land that frame, the counterer can't be hit or thrown for 8 frames, and the flag is cleared.</li>
+          <li>The check takes any attack of a fighter on the other side, assists included; projectiles never. The move that set the flag decides what it lets through.</li>
+          <li>Cammy's Cannon Revenge sets it over her animation's marked frames, flashing through nine palettes; Magneto's Forcefield for 16 frames (20 for the light one).</li></ul>}
+        more={<ul><li>The Marvelous Mayhem feature <Tool f="tools/dhalsim_counter.py">dhalsim_counter</Tool> gives Dhalsim three counters from his unused poses 21/8 to 21/10:
+            ←↓↙ + punch the medium counter and ←↓↙ + kick the low counter on the ground, ←↓↙ + any button the air counter in the air, where he drifts as in an air Yoga Fire. Each pose lasts 60 frames. The stance turns the flag on only while no opponent has an attack under way it doesn't counter (lows for the low counter, anything but a low for the medium, anything for the air counter, hyper combos never), and Dhalsim blinks white while it is on.
+            LP and LK catch on frames 3 to 42 and knock down (14 on Ryu). HP and HK catch on frames 3 to 22 and pop the attacker straight up helpless (Sabretooth's HP Berserker Claw hit, 18), peaking 416 units up; Dhalsim teleports up beside him and falls free in a super jump before he lands. A counter that catches nothing ends in 10 frames Dhalsim can be hit in and can't act in.</li></ul>}
+        code={<><Code f="src/hit.c" fn="push_ck_all, push_ck" />, <Code f="src/s_pl24.c" fn="sp_revenge" />, <Code f="src/s_pl2c.c" fn="sp_field" /></>}
+        play="A counter is a flag and a box: whatever touches the box while the flag is up is caught, so a counter that should only take some attacks has to drop the flag while the others are coming." />
       <Spec name="Invincibility" trigger="One timer, catch_ng_timer: while it runs the fighter can't be hit or thrown."
         numbers={<table className="grid"><tbody>
           <tr><td>Get-up, rise or roll</td><td>every frame</td></tr><tr><td>Lying down</td><td>2 frames, then hittable</td></tr>
