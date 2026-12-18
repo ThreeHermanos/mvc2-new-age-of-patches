@@ -1350,8 +1350,8 @@ if it comes before Ryu's wake-up; it takes him standing 170 units away, not 210;
 units above Colossus's feet; a jump carries him 144 units forward or back, a super jump to 548;
 the pile driver does 30, the suplex 16 and the hurl 24; the throw across the screen does 28 and
 peaks at 857 (1,275 from a super jump), reaching the stage's edge with the screen following, or
-about 560 units on screen from a normal jump; a Ryu mashing every frame breaks free 27 screen
-frames after the grab.
+about 560 units on screen from a normal jump; a Ryu mashing LP and LK breaks free 27 screen
+frames after the grab, and his next press there can turn the air recovery into an air attack.
 
 Its anti-air twin is ←↓↙ + one punch on the ground (the motion of Zangief's Iron Body), on
 command work `com_w12` (+0x3CC), checked after the lift's record; it starts special move 8.
@@ -1367,8 +1367,8 @@ Colossus to 360 ahead and up to 395 above the floor (the move's sprite on those 
 frames 6 to 3, reaches 70 behind, 220 ahead and 345 up); `catch_set` then plays 15/10 from frame
 11 (12 when caught from game frame 18) and the pickup ends on 15/11 frame 13, the lift's hold.
 With no grab the move ends with frame 10 and he stands. Measured against Ryu: a jump-in is
-grabbed 147 units ahead and 240 up, a jump straight up just ahead 162 ahead and 232 up, one 216
-ahead at 203 up, a fall from a super jump at 365 up; a super jump rising past him (600 to 720
+grabbed 147 units ahead and 240 up, a jump straight up just ahead 162 ahead and 232 up, ones 216
+and 312 ahead at 203 up, a fall from a super jump 132 ahead at 407 up; a super jump rising past him (600 to 720
 units over him in the window) is not grabbed, nor is a standing Ryu or one jumping 400 units
 away.
 

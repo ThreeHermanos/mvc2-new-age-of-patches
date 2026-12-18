@@ -18,6 +18,7 @@ STANCE, DOWN = 0x1F9, 3  # pl_stance; STANCE_DOWN, lying
 N_CATCH = 1              # routine_1 of a thrower (PL_CATCH)
 N_CAUGHT = 2             # routine_1 of the victim (PL_CAUGHT)
 N_AIR_RECOVER = 15       # act_st of an air recovery
+N_NML_ATCK = 20          # act_st of a normal attack
 HOLD_TIME = 300
 FLY_SCREEN = 0x235       # fly_screen_flag: the screen follows him
 SP_TYPE = 0x1E9          # pl_sp_type: 7 the lift's whiff
@@ -154,7 +155,8 @@ def _(s):
         t0 = max((x['t1'] for x in w), default=0)
         r.say(f'{len(w)} rows whiffing (special move 7), his clock from {t0} game frames; Ryu '
               f'{round(abs(r["a.rx"] - r["a.x"]))} units away; acts after {sorted({x["act"] for x in rs[-10:]})}')
-        return (r.true(t0 == WHIFF_TIME, 'the whiff\'s game frames', WHIFF_TIME, t0) and r.true(not grabbed, 'a grab', 'none', grabbed)
+        return (r.true(t0 in (WHIFF_TIME - 1, WHIFF_TIME), 'the whiff\'s game frames (its first row may be missed)',
+                       WHIFF_TIME, t0) and r.true(not grabbed, 'a grab', 'none', grabbed)
                 and r.true(rs[-1]['act'] == 0, 'Colossus after', 'standing (act 0)', rs[-1]['act']))
     s.check('a whiff, then he stands', whiff)
 
@@ -616,19 +618,23 @@ def _(s):
     s.p1.motion(QCB, 'LP')
     s.until(f'{s.pt[0].r1}=={N_CATCH}', 30, 'the lift')
     s.p2.seq([(4, ['LP'], 1), (6, [], 1), (4, ['LK'], 1), (6, [], 1)] * 40, wait=False)
-    s.until(f'{s.pt[1].act}=={N_AIR_RECOVER}', HOLD_TIME, 'the air recovery')
+    s.until(f'{s.pt[0].r1}~={N_CATCH}', HOLD_TIME, 'Colossus letting go')
+    s.wait(20)
     s.neutral(400)
     s.unwatch('w')
 
-    def free(r):
+    def free(r):                 # still mashing, he may turn the air recovery into an air attack
         rs = rows(r)
         g = next((i for i, d in enumerate(rs) if d['r1'] == N_CATCH), None)
         k = None if g is None else next((i for i in range(g, len(rs)) if rs[i]['r1'] != N_CATCH), None)
         mash = max((d['mash'] for d in rs), default=0)
         took = None if k is None else rs[k]['gt'] - rs[g]['gt']
-        r.say(f'let go {took} screen frames after the grab, his mash count {mash}')
+        after = [] if k is None else [(rs[i]['ract'], rs[i]['rst']) for i in range(k, min(k + 3, len(rs)))]
+        r.say(f'let go {took} screen frames after the grab, his mash count {mash}; Ryu after (act, stance) {after}')
         return (r.true(took is not None and took < HOLD_TIME // 2, 'let go within', HOLD_TIME // 2, took)
-                and r.ge(mash, MASH_NEED - 1, 'the mash count'))
+                and r.ge(mash, MASH_NEED - 1, 'the mash count')
+                and r.true(bool(after) and after[0][0] in (N_AIR_RECOVER, N_NML_ATCK) and after[0][1] == 2,
+                           'Ryu after', 'an air recovery (or an air attack from it)', after[:1]))
     s.check('mashing frees him', free)
 
 
