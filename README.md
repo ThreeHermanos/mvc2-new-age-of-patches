@@ -10,7 +10,7 @@ There are two ways to apply them, and both build exactly the same game:
 
 - **[Players: the patcher program](#quick-start-for-players)**. Download it,
   double-click it, locate your game, paste the command, Patch. No Python, no
-  terminal.
+  terminal. A [3-minute video](https://youtu.be/AcHzIG6v2DI) shows every step.
 - **[Developers: Python](#quick-start-with-python-for-developers)**. Get the
   code with git and run the patcher as a Python script, to change patches or
   follow the newest work.
@@ -22,6 +22,11 @@ There are two ways to apply them, and both build exactly the same game:
 ## Quick start for players
 
 <a name="setup"></a>
+
+[![How to patch your game: the video walkthrough](https://img.youtube.com/vi/AcHzIG6v2DI/hqdefault.jpg)](https://youtu.be/AcHzIG6v2DI)
+
+**[Watch the walkthrough](https://youtu.be/AcHzIG6v2DI)** (3 minutes): picking patches on the site,
+copying the command and building the game with the patcher.
 
 You need your own copy of the game, a dump of **Marvel vs. Capcom 2 (USA)** made
 of one `.cue` file and three `.bin` files, and the [Flycast](https://github.com/flyinghead/flycast) emulator to play it.
