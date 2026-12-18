@@ -2,7 +2,7 @@
 against Ryu. Quarter circle back + punch next to Ryu, standing, crouching or knocked down,
 picks him up and holds him overhead (out of reach, he whiffs: 15/20's reach); up (up-forward,
 up-back) and down-up jump or super jump carrying him, each landing hitting him (6, a super
-jump's 12); down + punch or kick pile-drives him (30); forward / back + punch hurl or suplex
+jump's 12); down + punch or kick pile-drives him (22); forward / back + punch hurl or suplex
 him; kick with another direction or none throws him across the screen; in the air down +
 punch or kick is a pile driver on landing, punch or kick otherwise the throw across the
 screen (the screen follows him only from a super jump); five seconds after the grab, or once
@@ -25,7 +25,7 @@ SP_TYPE = 0x1E9          # pl_sp_type: 7 the lift's whiff
 N_SPECIAL = 21           # act_st of a special move
 WHIFF_TIME = 41          # the lift's whiff, game frames
 AIR_WHIFF = 39           # the anti-air's whiff (15/10 frames 0 to 10), game frames
-DMG_LAND, DMG_SLAND, DMG_PILE = 6, 12, 30   # a carry jump's landing, a super jump's; the pile driver
+DMG_LAND, DMG_SLAND, DMG_PILE = 6, 12, 22   # a carry jump's landing, a super jump's; the pile driver
 MASH_NEED = 24           # the victim's new presses to break free
 QCB = '214'              # quarter circle back
 
@@ -131,7 +131,7 @@ def _(s):
     s.neutral(400)
     s.unwatch('w')
     s.check('he lifts the standing Ryu', lifted)
-    s.check('then the pile driver hits for 30', lambda r: thrown(r, 0xC1, 30))
+    s.check('then the pile driver hits for 22', lambda r: thrown(r, 0xC1, DMG_PILE))
 
 
 @test('colossus_lift', 'quarter circle back + LP with Ryu out of reach: the whiff, 15/20\'s reach, then standing',
@@ -274,7 +274,7 @@ for _d, _b in ((2, 'LP'), (2, 'LK'), (3, 'LK')):
             s.wait(60)
             s.neutral(400)
             s.unwatch('w')
-            s.check('the pile driver hits for 30', lambda r: thrown(r, 0xC1, DMG_PILE))
+            s.check('the pile driver hits for 22', lambda r: thrown(r, 0xC1, DMG_PILE))
     _mk(_d, _b)
 
 for _d, _b, _sj in ((5, 'LP', False), (6, 'LK', False), (4, 'LP', False), (5, 'LK', True), (4, 'LP', True)):
@@ -324,7 +324,7 @@ def _(s):
     s.unwatch('w')
     s.check('he lifts Ryu', lifted)
     s.check('super jump', lambda r: r.ge(max(d['y'] for d in rows(r)), 150, 'top y'))
-    s.check('the pile driver hits for 30', lambda r: thrown(r, 0xC1, DMG_PILE))
+    s.check('the pile driver hits for 22', lambda r: thrown(r, 0xC1, DMG_PILE))
 
 
 for _name, _d, _cno, _b in (('pile driver', 2, 0xC1, 'LP'), ('pile driver', 2, 0xC1, 'LK'),

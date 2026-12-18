@@ -1348,7 +1348,7 @@ hop, and Colossus stands (`pl_stand_ret`) or falls (`pl_jump_ret`). Measured aga
 (`tests/autotest/test_colossus_lift.py`): his crouching HK leaves Ryu lying and the lift takes him
 if it comes before Ryu's wake-up; it takes him standing 170 units away, not 210; Ryu is held 236
 units above Colossus's feet; a jump carries him 144 units forward or back, a super jump to 548;
-the pile driver does 30, the suplex 16 and the hurl 24; the throw across the screen does 28 and
+the pile driver does 22, the suplex 16 and the hurl 24; the throw across the screen does 28 and
 peaks at 857 (1,275 from a super jump), reaching the stage's edge with the screen following, or
 about 560 units on screen from a normal jump; a Ryu mashing LP and LK breaks free 27 screen
 frames after the grab, and his next press there can turn the air recovery into an air attack.

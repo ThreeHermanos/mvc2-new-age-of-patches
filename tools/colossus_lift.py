@@ -169,14 +169,14 @@ RISE, GRAV = 10.0, -1.2053571                  # the victim's hop into the air r
 REC_HURL = 0x26                                # the Giant Swing toss's (0x20, 24) without FLY_SCREEN
 REC_FLING, REC_FLING_LOW = 0x24, 0x25
 REC_JUMP_HIT, REC_SJUMP_HIT = 0x27, 0x29       # each carry jump's landing hit on him: 6, a super jump's 12
-REC_KICK, REC_PILE = 0x21, 0x28               # his kick throw's (pl32_at_throw_k, 16); the lift's pile driver's (30)
+REC_KICK, REC_PILE = 0x21, 0x28               # his kick throw's (pl32_at_throw_k, 16); the lift's pile driver's (22)
 FLING_VEC = 0x1B                               # 34 degrees up and forward: higher than a super jump
 NEW_RECORDS = {REC_FLING: (0x20, {0: 28, 8: FLING_VEC, 9: 0x10}),      # higher and harder, FLY_SCREEN
                REC_FLING_LOW: (0x20, {0: 28, 1: 0x02, 8: FLING_VEC, 9: 0x10}),  # the same, no FLY_SCREEN
                REC_HURL: (0x20, {1: 0x02}),                                  # the toss, no FLY_SCREEN
                REC_JUMP_HIT: (0x20, {0: 6, 1: 0x02}),                        # 6, and knocked away if it KOs
-               REC_PILE: (0x21, {0: 30}),                                    # his kick throw's, 30
-               REC_SJUMP_HIT: (0x20, {0: 12, 1: 0x02})}                      # a super jump's landing: 12                                    # his kick throw's, 30
+               REC_PILE: (0x21, {0: 22}),                                    # his kick throw's, 22
+               REC_SJUMP_HIT: (0x20, {0: 12, 1: 0x02})}                      # a super jump's landing: 12
 AFTER = 48                                     # frames a throw plays on after letting go, at most
 SP_NO = 7                                      # the command's move number: none of his
 REC = (3, 0x1000, SP_NO, 0, 0x1000, 0x1400, 0x0400, 0x0300)   # COM_GROUND; down, down-back, back, punch
