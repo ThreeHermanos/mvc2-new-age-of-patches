@@ -455,6 +455,13 @@ export const SECTIONS: Section[] = [
         numbers="On hit the point is sent out and the chosen partner (A1 slot 1, A2 slot 2) comes in; the one snapped out can't come back or recover red life for 300 frames."
         code={<><Code f="src/pl_com.c" l="523-537" />, <Code f="src/pl_team.c" l="511-528" fn="change_snap" /></>}
         play="With no meter the same input is an assist call (on the release)." />
+      <Spec name="Who is the point" trigger="Each character's team_no (+0x411): 0 the point, 1 or 2 a partner."
+        numbers={<ul><li>It changes the moment the point stops being the point: a tag (as it starts), a snapback, a crossover counter, a knock-out (the knocked-out point gets 2, the incoming partner 0).</li>
+          <li>The game's own frame reads the pad and the commands only for team_no 0: the input refresh runs for the point alone, never for a partner on screen as an assist.</li>
+          <li>Training leaves 1 life instead of a knock-out while <code>Sys-&gt;no_ko_flag</code> (+0xA6) is set.</li></ul>}
+        code={<><Code f="src/pl_team.c" l="238-265" fn="change_tag" />, <Code f="src/pl_team.c" l="341-367" fn="change_vcounter" />, <Code f="src/pl_team.c" l="511-528" fn="change_snap" /></>}
+        play="Anything that follows the point (the pad, the command reader, a mode like Custom Combo) has to watch team_no, not the character slot."
+        note={<>The Marvelous Mayhem feature <Tool f="tools/variable_cross.py">variable_cross</Tool> gives its partners team_no 0 for their own frames, so two characters of a side are at 0 then, and its end swaps team_no between the point and the called partner. <Tool f="tools/custom_combo.py">custom_combo</Tool> ends Custom Combo for any character whose team_no leaves 0, and for the point when Variable Cross starts.</>} />
       <Spec name="Incoming character" trigger="After a KO or a snapback."
         numbers="Falls in from above the screen edge in a falling-jump state: one air attack, no air dash; 22 frames without specials; can't be normal-thrown for 30 frames; can be hit on the way down."
         code={<><Code f="src/pl_team.c" l="270-302" fn="change_in" /></>}

@@ -202,6 +202,20 @@ each checked against the decomp:
   assist, doesn't run it. team_no (+0x411) changes as the tag starts (`pl_team.c`
   `change_tag`). Measured with Custom Combo's timer, which counts in a hook on this
   routine: it stops on the frame Ryu leaves point.
+- **Every way off point changes team_no** (+0x411: 0 the point, 1 or 2 a partner): a tag,
+  a TAC (Marvelous Mayhem's air tag, the game's own tag), a snapback, a variable counter, a
+  knock-out (the knocked-out point gets 2, the incoming partner 0) and the end of Variable Cross. Custom Combo ends on each (`tests/autotest/test_custom_combo.py`,
+  "off point").
+- **Training's no-knock-out flag** is `Sys->no_ko_flag`, byte +0xA6 of the struct that
+  0x8C26823C points to (`dm_data_set` leaves 1 life when it is set). Written 0 once, Training
+  knocks out like a match (measured: Ryu at 1 life was knocked out and Ken came in).
+- **A Variable Cross partner is on point for its own frame** (`tools/variable_cross.py`):
+  team_no 0, the same as the point's, so in that frame two characters of the side have
+  team_no 0. Outside it the partner has its own team_no again.
+- **Variable Cross keeps the point's hyper_bg (+0x327) at 4** for its whole length: its start
+  is a team hyper combo's (`pl_hyper_start`, team_type 4, which sets hyper_bg 4), and
+  each frame Variable Cross sets hyper_bg_tm (+0x328) to 5, so the frame routine's countdown
+  (0x8C0479BE) never clears it. A hyper combo started during it sets its own value.
 - **Stun per hit** (Ryu on Ryu, the meter of 40 that infinite_rework gives): s.LK 4 to 5,
   c.LK 2 to 5, Hadouken 0. Twelve c.LK hits empty the meter. One s.LK keeps Ryu in hit
   reaction for 17 frames.
