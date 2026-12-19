@@ -272,7 +272,7 @@ export const SECTIONS: Section[] = [
           <li>A hit during one of his moves, or the knock-out blow, plays abyss_dm_zuri: 13/0, 13/1 or 13/2 by the hit's strength, as dm_char_set picks the standing upper-body reaction.</li>
           <li>Throws pass him by: catch_ck and the command-throw check return 0 for him.</li></ul>}
         more={<ul><li>So the rest of group 13 and groups 16 and 17 are never played for him. Most of those entries point to the same data as 13/0 to 13/2;
-            the ones with their own frames are 13/9 and 13/28 in the first form (13/28 has the dizzy's frames), 13/6 in the second (its win pose's frames) and 13/6 in the third (its air guard's).</li>
+            the rest share data or pictures with animations he does play (13/28 in the first form has his walk back's pictures, 13/6 in the second his win pose's, 13/6 in the third his air guard's). Only 13/9 in the first form, a fall to the floor, is never seen.</li>
           <li>In the first and third forms 13/2 points to 13/1's data, so a heavy hit looks like a medium there.</li></ul>}
         code={<><Code f="src/pl_dmg.c" l="170-173" fn="pl_damage" />, <Code f="src/pl_dmg.c" l="2465-2521" fn="abyss_damage" />, <Code f="src/pl_dmg.c" l="1206-1224" fn="abyss_dm_zuri" />, <Code f="src/hit.c" l="331-333" fn="catch_ck" />, <Code f="src/pl_act.c" l="712" /></>}
         play={<>Nothing knocks Abyss down, launches him or dizzies him, and nothing throws him: damage and the armour count are the only ways through.</>} />
