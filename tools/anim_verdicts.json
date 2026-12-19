@@ -660,9 +660,9 @@
      ]
     ],
     "kind": "effect",
-    "text": "The claw-slash sparks of the Berserker Barrage Rogue steals from Wolverine, and of its hyper, Berserker Barrage X: a pair on each swipe.",
+    "text": "The claw-slash sparks of the Berserker Barrage Rogue steals from Wolverine, and of its hyper, Berserker Barrage X: a pair on each swipe. Like the move, it never runs in the game.",
     "code": "pls0a_03.c pls0a_03_init (from s_pl0a.c sp_barrage, sp_barragex)",
-    "item": "Berserker Barrage (stolen)",
+    "item": "Berserker Barrage (stolen, never runs)",
     "with": null
    },
    {
@@ -710,9 +710,9 @@
      ]
     ],
     "kind": "shared",
-    "text": "An overlay entry (the one drawn on Rogue's stolen leap and Shoryu-Reppa) with the same frames as 27/12, which the game plays; entry 27/5 itself is never set.",
+    "text": "An overlay entry (the one drawn on Rogue's stolen leap and Shoryu-Reppa) with the same frames as 27/12, which the game plays; entry 27/5 itself is never set. Like the move, it never runs in the game.",
     "code": "pls0a_01.c pls0a_01_move (no 5 never asked for)",
-    "item": "Leap (stolen from Ken) (H)",
+    "item": "Leap (stolen from Ken, never runs) (H)",
     "with": [
      27,
      12
@@ -738,9 +738,9 @@
      ]
     ],
     "kind": "effect",
-    "text": "An overlay drawn on Rogue during the heavy leap and the Shoryu-Reppa she steals from Ken, following the frames of those moves.",
+    "text": "An overlay drawn on Rogue during the heavy leap and the Shoryu-Reppa she steals from Ken, following the frames of those moves. Like the move, it never runs in the game.",
     "code": "pls0a_01.c pls0a_01_move (HI_BYTE cg_rival on 21/20, 22/15)",
-    "item": "Leap (stolen from Ken) (H)",
+    "item": "Leap (stolen from Ken, never runs) (H)",
     "with": null
    },
    {
@@ -751,9 +751,9 @@
      ]
     ],
     "kind": "effect",
-    "text": "An overlay drawn on Rogue during the Berserker Barrage and Berserker Barrage X she steals from Wolverine.",
+    "text": "An overlay drawn on Rogue during the Berserker Barrage and Berserker Barrage X she steals from Wolverine. Like the move, it never runs in the game.",
     "code": "pls0a_01.c pls0a_01_move (HI_BYTE cg_rival on 21/37-41, 22/11-12)",
-    "item": "Berserker Barrage (stolen)",
+    "item": "Berserker Barrage (stolen, never runs)",
     "with": null
    }
   ],

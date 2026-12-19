@@ -174,6 +174,21 @@ def abyss_ids(dec):
     return ids
 
 
+# animations only code that never runs plays, whose items the move list doesn't already mark:
+# Rogue's borrowed moves sit behind power_type checks, and power_set writes her own id back
+# before any of them reads it (s_pl0a.c drain_move, sugah_rise, power_set)
+NEVER_RUNS = {
+    0x0A: ({(7, 3), (7, 4), (15, 3), (15, 4), (15, 5), (15, 6), (15, 9), (15, 10), (21, 18), (21, 20), (21, 26), (21, 27),
+            (21, 33), (21, 34), (21, 37), (21, 38), (21, 40), (21, 41), (21, 48), (21, 49), (21, 53), (22, 5), (22, 10),
+            (22, 11), (22, 12), (22, 14), (22, 15), (23, 4), (23, 5), (23, 7), (23, 8), (23, 9), (23, 10), (23, 11), (23, 12),
+            (27, 13), (27, 14), (27, 15), (27, 16), (27, 17)},
+           'Never runs in the game: only a borrowed move plays it, behind a power_type check that power_set\'s write-back of '
+           'Rogue\'s own id keeps from passing.',
+           {(7, 3): 'Charge (stolen from Juggernaut)', (7, 4): 'Crawl after the charge (stolen from Juggernaut)',
+            (15, 3): 'Screw Piledriver throw (stolen from Zangief)'}),
+}
+
+
 # the reactions abyss_damage plays itself: abyss_dm_zuri, when a hit lands during one of his
 # moves or is the knock-out blow (in his normal state or in the air the armour takes it). It never
 # knocks him down or dizzies him, so the shared knockdown, dizzy and throw entries are left out
@@ -1114,6 +1129,11 @@ def build(cid, data, dec):
         for it in its:
             o = {'name': it['name'], 'anims': it['anims'], 'source': it['source']}
             if it['note']: o['note'] = it['note']
+            nr = NEVER_RUNS.get(cid)
+            if nr and all(tuple(a) in nr[0] for a in it['anims']) and 'never runs' not in it['name']:
+                nm = nr[2].get(tuple(it['anims'][0]), it['name'])
+                o['name'] = nm[:-1] + ', never runs)' if nm.endswith(')') and tuple(it['anims'][0]) in nr[2] else nm + ' (never runs)'
+                o['note'] = nr[1] + (' ' + it['note'] if it['note'] else '')
             out.append(o)
         groups.append({'name': c, 'items': out})
     used = []
