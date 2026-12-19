@@ -401,6 +401,14 @@
    "morrigan_shower"
   ],
   [
+   "chr",
+   "Character",
+   "Rogue: +1 Hyper Bar",
+   "Rogue's Power Drain on a character that gives her Regeneration fills a hyper combo bar when she has no red health to heal. MvC2's code has this power, but no character gives it.",
+   "Power Drain (down, down-back, back + kick) or Goodnight Sugah on Anakaris, Jill, B.B. Hood, Dan, Dhalsim, Shuma-Gorath or Servbot gives Rogue one bar of hyper combo gauge at once when she has no red health. With red health it gives Regeneration, as always.\nThe gauge stops at 5 bars: at 5 the drain gives nothing. During a Speed power the bar is not given. Like any drain, it ends the power she had.",
+   "rogue_plus_bar"
+  ],
+  [
    "sys",
    "Testing",
    "Quick Start (testing)",
