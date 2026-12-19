@@ -15,7 +15,7 @@ The output:
   window.MVC2_ANIM_GROUPS[character id] = {
     groups: [ { name, items: [ { name, anims, source, note? } ] } ],
     used: [ { anims, kind, text, code, item?, with? } ],
-    unsorted: [ { anim, state, why, dup?, lines?, lines_from? } ],
+    unsorted: [ { anim, state, why, ref?, dup?, lines?, lines_from? } ],
     no_shared?: [group]
   }
 
@@ -1045,13 +1045,18 @@ def build(cid, data, dec):
             why = f"not found in the code; {u['where']}{' (' + what + ')' if what else ''} sets group {g} with a number not worked out ({u['expr']})"
         elif p in unexplained: why = 'not played by any code path found (no move, effect or other code the tools read plays it, nor runs on into it)'
         else: why = 'not played by any code path found'
-        unsorted.append({'anim': [g, i], 'state': 'undetermined' if why.startswith('not found in the code;') else 'unused', 'why': why})
+        u = {'anim': [g, i], 'state': 'undetermined' if why.startswith('not found in the code;') else 'unused', 'why': why}
+        if (g, i) in SHARED_UNREACHED or why == ABYSS_NO_REACTION: u['ref'] = 'code'
+        unsorted.append(u)
     # the hand-read verdicts (tools/anim_verdicts.json): played ones leave unsorted for used
     H = data['verdicts'].get(sid, {})
     for k in ('unused', 'undetermined'):
         for v in H.get(k, []):
             for u in unsorted:
-                if u['anim'] == v['anim']: u['state'] = k; u['why'] = v['text'] + (f" ({v['code']})" if v.get('code') else '')
+                if u['anim'] == v['anim']:
+                    u['state'] = k; u['why'] = v['text'] + (f" ({v['code']})" if v.get('code') else '')
+                    if v.get('ref'): u['ref'] = v['ref']
+                    else: u.pop('ref', None)
     used_at = {X.at(g, i) for v in H.get('used', []) for g, i in v['anims']}
     unsorted = [u for u in unsorted if X.at(*u['anim']) not in used_at]
     # a duplicate: the same pictures as another animation of the character (a played one first,
@@ -1152,8 +1157,11 @@ HEADER = '''/* Every animation of each character, sorted the way a player thinks
          text   where and how the game plays them; code: the routine
          item   [group index, item index] of the move that plays them; else with: the played
                 [group, animation] they are shown with
-     unsorted: [ { anim: [group, animation], state, why, dup? } ]   the animations nothing plays:
+     unsorted: [ { anim: [group, animation], state, why, ref?, dup? } ]   the animations nothing plays:
        state 'unused', or 'undetermined' when a number worked out in a match might reach it;
+       ref 'code': an unused one some code would set, in a case that never comes up in the game
+       (a store overwritten before it shows, a reaction the character never runs, a hand verdict
+       marked so); without it, nothing in the code names it
        dup: the animation it duplicates (the same pictures, whatever the timing or order)
        lines: {palette line: [file palette per colour LP..A2]}, the colours the game's code gives
        its pictures where it plays them (ef_color_set); lines_from: where they come from

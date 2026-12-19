@@ -614,7 +614,7 @@ export interface AnimItem { name: string; anims: [number, number][]; source: str
 export interface UsedRec { anims: [number, number][]; kind: string; text: string; code: string; item?: [number, number]; with?: [number, number] }
 /** palette line -> the file palette it takes in each colour (LP..A2; null: the line's own) */
 export type AnimLines = Record<string, (number | null)[]>;
-export interface AnimGroups { groups: { name: string; items: AnimItem[] }[]; used?: UsedRec[]; unsorted: { anim: [number, number]; state?: 'unused' | 'undetermined'; why: string; dup?: [number, number]; lines?: AnimLines; lines_from?: string }[]; no_shared?: number[] }
+export interface AnimGroups { groups: { name: string; items: AnimItem[] }[]; used?: UsedRec[]; unsorted: { anim: [number, number]; state?: 'unused' | 'undetermined'; why: string; ref?: 'code'; dup?: [number, number]; lines?: AnimLines; lines_from?: string }[]; no_shared?: number[] }
 export const animGroups = (C: CharData): AnimGroups | null => window.MVC2_ANIM_GROUPS?.[C.id] ?? null;
 export const USED_KINDS: Record<string, string> = {
   move: 'Moves', effect: 'Effects', throw: 'Throws', assist: 'Assists', win: 'Win poses', intro: 'Intros',

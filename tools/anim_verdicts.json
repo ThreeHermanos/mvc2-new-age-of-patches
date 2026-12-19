@@ -1,5 +1,5 @@
 {
- "about": "Animations read by hand from the decompiled code, for tools/anim_groups.py: used (where and how the game plays animations the sorting cannot place), unused and undetermined (why nothing plays them). Keyed by character id.",
+ "about": "Animations read by hand from the decompiled code, for tools/anim_groups.py: used (where and how the game plays animations the sorting cannot place), unused and undetermined (why nothing plays them). Keyed by character id. An unused entry with ref \"code\" is one some code would set, in a case that never comes up in the game; the others nothing in the code names.",
  "0": {
   "used": [
    {
@@ -68,7 +68,8 @@
      2
     ],
     "text": "A Shinkuu Hadouken beam part shows the piece for the beam's step only once the head has reached it, and no part is reached on the first step, so 25/2 is never set.",
-    "code": "shl00_01.c shl00_01_char_set, shl00_01_part_cnt, shl00_01_anm_up"
+    "code": "shl00_01.c shl00_01_char_set, shl00_01_part_cnt, shl00_01_anm_up",
+    "ref": "code"
    },
    {
     "anim": [
@@ -2019,7 +2020,8 @@
      19
     ],
     "text": "The Pow shot starts its count one step down once it takes hold, so its top step 22/19 is never set.",
-    "code": "shl14_02.c shl14_02_stretch2, shl14_02_hold"
+    "code": "shl14_02.c shl14_02_stretch2, shl14_02_hold",
+    "ref": "code"
    },
    {
     "anim": [
@@ -2027,7 +2029,8 @@
      23
     ],
     "text": "The Pow shot starts its count one step down once it takes hold, so its top step 22/23 is never set.",
-    "code": "shl14_02.c shl14_02_stretch2, shl14_02_hold"
+    "code": "shl14_02.c shl14_02_stretch2, shl14_02_hold",
+    "ref": "code"
    },
    {
     "anim": [
@@ -2035,7 +2038,8 @@
      27
     ],
     "text": "The Pow shot starts its count one step down once it takes hold, so its top step 22/27 is never set.",
-    "code": "shl14_02.c shl14_02_stretch2, shl14_02_hold"
+    "code": "shl14_02.c shl14_02_stretch2, shl14_02_hold",
+    "ref": "code"
    },
    {
     "anim": [
@@ -2043,7 +2047,8 @@
      56
     ],
     "text": "The En'Ou rush effect copies SonSon's animation 7 entries on, and she never uses 22/49, so 22/56 is never set.",
-    "code": "shl14_04.c (master no + 7)"
+    "code": "shl14_04.c (master no + 7)",
+    "ref": "code"
    },
    {
     "anim": [
@@ -2300,7 +2305,8 @@
      2
     ],
     "text": "A Messatsu Gou Hadou beam part would show 25/2 only if the beam ended while some of its twelve parts were still to come, and the beam always lasts long enough for all of them, so 25/2 is never set.",
-    "code": "shl1e_01.c shl1e_01_char_set; s_pl1e.c gou_hadou_beam"
+    "code": "shl1e_01.c shl1e_01_char_set; s_pl1e.c gou_hadou_beam",
+    "ref": "code"
    },
    {
     "anim": [
@@ -3239,7 +3245,8 @@
      3
     ],
     "text": "Typhoon picks its entry by attack strength, and a player's strength never reaches 3, so 21/3 is never set.",
-    "code": "s_pl2a.c sp_typhoon (21/atck_level)"
+    "code": "s_pl2a.c sp_typhoon (21/atck_level)",
+    "ref": "code"
    },
    {
     "anim": [
@@ -3421,7 +3428,8 @@
      19
     ],
     "text": "This entry belongs to a copy of Iron Man's Proton Cannon pieces in War Machine's code, which nothing ever creates, so 23/19 is never set.",
-    "code": "shl2e_04.c (never set); shl2e_05.c, pls2e_00.c"
+    "code": "shl2e_04.c (never set); shl2e_05.c, pls2e_00.c",
+    "ref": "code"
    },
    {
     "anim": [
@@ -3429,7 +3437,8 @@
      20
     ],
     "text": "This entry belongs to a copy of Iron Man's Proton Cannon pieces in War Machine's code, which nothing ever creates, so 23/20 is never set.",
-    "code": "shl2e_04.c (never set); shl2e_05.c, pls2e_00.c"
+    "code": "shl2e_04.c (never set); shl2e_05.c, pls2e_00.c",
+    "ref": "code"
    },
    {
     "anim": [
@@ -3437,7 +3446,8 @@
      21
     ],
     "text": "This entry belongs to a copy of Iron Man's Proton Cannon pieces in War Machine's code, which nothing ever creates, so 23/21 is never set.",
-    "code": "shl2e_04.c (never set); shl2e_05.c, pls2e_00.c"
+    "code": "shl2e_04.c (never set); shl2e_05.c, pls2e_00.c",
+    "ref": "code"
    },
    {
     "anim": [
@@ -3445,7 +3455,8 @@
      22
     ],
     "text": "This entry belongs to a copy of Iron Man's Proton Cannon pieces in War Machine's code, which nothing ever creates, so 23/22 is never set.",
-    "code": "shl2e_04.c (never set); shl2e_05.c, pls2e_00.c"
+    "code": "shl2e_04.c (never set); shl2e_05.c, pls2e_00.c",
+    "ref": "code"
    },
    {
     "anim": [
@@ -3453,7 +3464,8 @@
      23
     ],
     "text": "This entry belongs to a copy of Iron Man's Proton Cannon pieces in War Machine's code, which nothing ever creates, so 23/23 is never set.",
-    "code": "shl2e_04.c (never set); shl2e_05.c, pls2e_00.c"
+    "code": "shl2e_04.c (never set); shl2e_05.c, pls2e_00.c",
+    "ref": "code"
    },
    {
     "anim": [
@@ -3461,7 +3473,8 @@
      24
     ],
     "text": "This entry belongs to a copy of Iron Man's Proton Cannon pieces in War Machine's code, which nothing ever creates, so 23/24 is never set.",
-    "code": "shl2e_04.c (never set); shl2e_05.c, pls2e_00.c"
+    "code": "shl2e_04.c (never set); shl2e_05.c, pls2e_00.c",
+    "ref": "code"
    },
    {
     "anim": [
@@ -3469,7 +3482,8 @@
      25
     ],
     "text": "This entry belongs to a copy of Iron Man's Proton Cannon pieces in War Machine's code, which nothing ever creates, so 23/25 is never set.",
-    "code": "shl2e_04.c (never set); shl2e_05.c, pls2e_00.c"
+    "code": "shl2e_04.c (never set); shl2e_05.c, pls2e_00.c",
+    "ref": "code"
    },
    {
     "anim": [
@@ -3477,7 +3491,8 @@
      26
     ],
     "text": "This entry belongs to a copy of Iron Man's Proton Cannon pieces in War Machine's code, which nothing ever creates, so 23/26 is never set.",
-    "code": "shl2e_04.c (never set); shl2e_05.c, pls2e_00.c"
+    "code": "shl2e_04.c (never set); shl2e_05.c, pls2e_00.c",
+    "ref": "code"
    },
    {
     "anim": [
@@ -3485,7 +3500,8 @@
      27
     ],
     "text": "This entry belongs to a copy of Iron Man's Proton Cannon pieces in War Machine's code, which nothing ever creates, so 23/27 is never set.",
-    "code": "shl2e_04.c (never set); shl2e_05.c, pls2e_00.c"
+    "code": "shl2e_04.c (never set); shl2e_05.c, pls2e_00.c",
+    "ref": "code"
    },
    {
     "anim": [
@@ -3493,7 +3509,8 @@
      28
     ],
     "text": "This entry belongs to a copy of Iron Man's Proton Cannon pieces in War Machine's code, which nothing ever creates, so 23/28 is never set.",
-    "code": "shl2e_04.c (never set); shl2e_05.c, pls2e_00.c"
+    "code": "shl2e_04.c (never set); shl2e_05.c, pls2e_00.c",
+    "ref": "code"
    },
    {
     "anim": [
@@ -3501,7 +3518,8 @@
      29
     ],
     "text": "This entry belongs to a copy of Iron Man's Proton Cannon pieces in War Machine's code, which nothing ever creates, so 23/29 is never set.",
-    "code": "shl2e_04.c (never set); shl2e_05.c, pls2e_00.c"
+    "code": "shl2e_04.c (never set); shl2e_05.c, pls2e_00.c",
+    "ref": "code"
    },
    {
     "anim": [
