@@ -30,7 +30,8 @@ he holds him, before he throws, the opponent can mash free, and each carry jump'
 
 Five seconds (HOLD_TIME frames) after the grab, if he is still held, or once he has mashed
 MASH_NEED frames (a new button or lever, the engine's lever_sw_renda_ck; about two seconds
-of mashing at 12 a second), the opponent breaks free into an air recovery and Colossus is back to
+of mashing at 12 a second) but never before MASH_MIN frames (two seconds) from the grab,
+the opponent breaks free into an air recovery and Colossus is back to
 normal.
 
 How it works (names are the NAOMI decompilation's, s_pl32.c and pl_act.c; the code is
@@ -78,7 +79,7 @@ pieces the build places in free space in 1ST_READ.BIN, tools/caves.py):
    its last, each with cg_type 1; then 15/11 frame 13, arms straight up); 1 holding him on the ground; 2 carrying him in a jump; 3 a throw
    played to its end (the hurl, the throw across the screen). Before the routine, while
    it is 0 to 2, lever_sw_renda_ck(victim) counts his mashing, and MASH_NEED of it lets him
-   go as the clock does. Each carry jump's landing hits him: his atck_no REC_JUMP_HIT, dm_hit_w
+   go as the clock does, once the clock is down to HOLD_TIME - MASH_MIN. Each carry jump's landing hits him: his atck_no REC_JUMP_HIT, dm_hit_w
    Colossus (REC_SJUMP_HIT after a super jump: our fall leaves timer1 -1 when it clears
    sjump_flag), catch_damage (Colossus), combo_hit, hit_mark_set (the hit mark on him, HIT_OFS_Y
    above his position) and down_se_req (the slam of a body against a wall),
@@ -195,16 +196,21 @@ AIR_WINDOW = (6, 20)                           # game frames of the move that ca
 AIR_SW_ADD = 8                                 # frames added to the engine's punch window after the motion
 AIR_LATE = 18                                  # a catch goes on from 15/10 frame PULL_FROM (+1 if caught from game frame 18)
 MASH_NEED = 24                                 # the victim's mashing frames (a new press or lever) to break free
+MASH_MIN = 120                                 # and not before this many frames from the grab: 2 seconds
 MASH = 0x2B5                                   # his own work (tlocal +0x11, unused): the victim's mashing
 HIT_TIME = 0x2B6                               # (tlocal +0x12): frames left of the victim's hit pose
 PILE = 0x2B7                                   # (tlocal +0x13): 1 while his kick throw is the lift's pile driver
 HIT_POSE_TIME = 10                             # frames the victim shows the hit pose after a jump's hit
 HIT_GRIP, HIT_POSE = 33, 14                    # the hit pose: the hold's grip (28) with pose 14
-# The grab: the opponent's position in a box well past (50 units each way, 140 ahead) the
-# move's sprite on its window frames (15/19 frames 6 to 3: 70 units behind him, 220 ahead,
-# 345 up; dots x 5/3 across, x 15/7 up).
+# The grab: the opponent's position (the point between his feet) in a box past the move's sprite
+# on its window frames (15/19 frames 6 to 3: 70 units behind him, 220 ahead, 364 up; dots x 5/3
+# across, x 15/7 up), and the higher he is the nearer: ahead + up at most DIAG. The fists reach
+# higher only nearer him (at their highest, frame 3, about 215 ahead and 280 to 320 up), so the
+# box's far top corner is out of their reach: without DIAG it grabbed a flying Sentinel 348 ahead
+# and 274 up, and a Ryu falling 407 up, above the fists.
 AHEAD = (-120.0, 360.0)                        # units ahead of him (by his facing)
-UP = (0.0, 395.0)                              # units above the floor
+UP = (0.0, 340.0)                              # units above the floor (the fists' top: 364)
+DIAG = 530.0                                   # ahead + up at most
 
 ENGINE = dict(LEVER_SW_RENDA_CK=0x8C055D7A, CATCH_DAMAGE=0x8C05933C, COMBO_HIT=0x8C059F64,
               CATCH_HITMARK=0x8C057B6E, COM_NML_CK=0x8C054E58, PL_CATCH_SET=0x8C0522E0, CHAR_SET=0x8C034E8C,
@@ -654,6 +660,7 @@ a_move:
     mov.w   =K41C,r0
     fmov.s  @(r0,r14),fr1       ! the floor under Colossus
     fsub    fr1,fr0             ! how high he is
+    fmov    fr0,fr3             ! kept for DIAG
     mov.l   =UP0,r1
     lds     r1,fpul
     fsts    fpul,fr2
@@ -687,6 +694,12 @@ a_ahead:
     fsts    fpul,fr2
     fcmp/gt fr2,fr0
     bt      a_done              ! out of reach
+    fadd    fr3,fr0             ! ahead + up
+    mov.l   =DIAG,r1
+    lds     r1,fpul
+    fsts    fpul,fr2
+    fcmp/gt fr2,fr0
+    bt      a_done              ! high and far: past his fists
     mov.w   =K1F7,r0
     mov     #-59,r1             ! catch_no 5 | CATCH_ESC_NG | CATCH_ESC2_NG (0xC5)
     mov.b   r1,@(r0,r14)
@@ -706,7 +719,7 @@ a_done:
     rts
     mov.l   @r15+,r14
 {pool({'CHAR_SET2': 0, 'CHAR_MOVE': 0, 'STAND_RET': 0, 'PL_CATCH_SET': 0, 'S_PL': SLOT0,
-       'UP0': f32(UP[0]), 'UP1': f32(UP[1]), 'AHEAD0': f32(AHEAD[0]), 'AHEAD1': f32(AHEAD[1])},
+       'UP0': f32(UP[0]), 'UP1': f32(UP[1]), 'AHEAD0': f32(AHEAD[0]), 'AHEAD1': f32(AHEAD[1]), 'DIAG': f32(DIAG)},
       dict(K1E9=0x1E9, KTIME=WHIFF_TIME, K1A4=0x1A4, KORIG=HOOKS[8][1], K20C=0x20C, K1F9=0x1F9,
            K411=0x411, K420=0x420, K19D=0x19D, K1ED=0x1ED, K41C=0x41C, K1D2=0x1D2, K1F7=0x1F7))}
 '''
@@ -746,7 +759,7 @@ orig:
 
 
 CATCH_CONSTS = dict(ENGINE, S_PL=SLOT0, RISE=f32(RISE), GRAV=f32(GRAV), K1F7=0x1F7, K1A4=0x1A4,
-                    KMASH=MASH, KHIT=HIT_TIME, KPILE=PILE, K150=0x150, K1B4=0x1B4, K420=0x420, HIT_OFS=f32(HIT_OFS_Y),
+                    KMASH=MASH, KMASHBY=HOLD_TIME - MASH_MIN, KHIT=HIT_TIME, KPILE=PILE, K150=0x150, K1B4=0x1B4, K420=0x420, HIT_OFS=f32(HIT_OFS_Y),
                     KORIG=HOOKS[11][1], K1C8=0x1C8, K1EA=0x1EA, K141=0x141, K34E=0x34E,
                     K34A=0x34A, KPUNCH=0x0300, KKICK=0x0060, KATCK=0x0360, KDOWN=0x1000,
                     KBACK=0x0400, KFWD=0x0800, KUP=0x2000, KLR=0x0C00, K1D3=0x1D3, K1FC=0x1FC,
@@ -866,7 +879,11 @@ mine:
     extu.b  r1,r1
     mov     #{MASH_NEED},r2
     cmp/hs  r2,r1
-    bt      release_far         ! mashed free
+    bf      no_mash
+    mov.w   @(28,r14),r0
+    mov.w   =KMASHBY,r2
+    cmp/gt  r2,r0
+    bf      release_far         ! mashed free, MASH_MIN frames or more after the grab
 no_mash:
     mov.b   @(6,r14),r0
     cmp/eq  #1,r0

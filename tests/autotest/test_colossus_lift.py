@@ -6,7 +6,7 @@ jump's 12); down + punch or kick pile-drives him (22); forward / back + punch hu
 him; kick with another direction or none throws him across the screen; in the air down +
 punch or kick is a pile driver on landing, punch or kick otherwise the throw across the
 screen (the screen follows him only from a super jump); five seconds after the grab, or once
-he mashes free, he breaks free into an air recovery. Back, down, down-back + punch is the
+he mashes free (never before two seconds), he breaks free into an air recovery. Back, down, down-back + punch is the
 anti-air version, grabbing him only in the air.
 """
 from dsl import test, GAME_TIMER, SPEED_RATE
@@ -27,6 +27,7 @@ WHIFF_TIME = 41          # the lift's whiff, game frames
 AIR_WHIFF = 39           # the anti-air's whiff (15/10 frames 0 to 10), game frames
 DMG_LAND, DMG_SLAND, DMG_PILE = 6, 12, 22   # a carry jump's landing, a super jump's; the pile driver
 MASH_NEED = 24           # the victim's new presses to break free
+MASH_MIN = 120           # and not before this many game frames from the grab
 QCB = '214'              # quarter circle back
 
 
@@ -532,8 +533,29 @@ def edge_test(name, ryu_x, jump, at_y, check, falling=False):
 
 edge_test('jumping straight up 215 ahead (past the first box, 180)', 203, [(8, [], 3)], 20,
           lambda ahead, up: ahead > 180)
-edge_test('falling from a super jump just ahead, high (past the first box, 320)', 120,
-          [(2, [], 3), (8, [], 3)], 650, lambda ahead, up: up > 320, falling=True)
+edge_test('falling from a super jump just ahead, at his fists\' height (340 up at most)', 120,
+          [(2, [], 3), (8, [], 3)], 560, lambda ahead, up: up <= 340, falling=True)
+
+
+@test('colossus_lift', 'back, down, down-back + LP against Ryu falling from a super jump, still above his '
+      'fists: no grab', timeout=900, **TEAMS)
+def _(s):
+    s.place(-120, 0)
+    s.neutral(20)
+    watch(s)
+    s.p2.seq([(2, [], 3), (8, [], 3), (5, [], 1)], wait=False)
+    s.until(f'{s.pt[1].y} > 600', 40, 'Ryu 600 up, rising')
+    s.p1.motion(RDP, 'LP')
+    s.wait(50)
+    s.neutral(400)
+    s.unwatch('w')
+
+    def high(r):
+        rs = rows(r)
+        mv = [round(d['ry'] - d['y']) for d in rs if d['act'] == N_SPECIAL and d['spt'] == SP_AIR]
+        r.say(f'Ryu up through the move {mv}')
+        return whiffed(r)
+    s.check('Ryu above his fists is out of reach', high)
 
 
 def whiffed(r):
@@ -609,7 +631,7 @@ def _(s):
         sorted({(d['act'], d['spt']) for d in rows(r)})))
 
 
-@test('colossus_lift', 'the lift, Ryu mashes: he breaks free into an air recovery before the 5 seconds',
+@test('colossus_lift', 'the lift, Ryu mashes every frame: he breaks free into an air recovery at 2 seconds, not before',
       timeout=900, **TEAMS)
 def _(s):
     s.close_in(80)
@@ -629,9 +651,14 @@ def _(s):
         k = None if g is None else next((i for i in range(g, len(rs)) if rs[i]['r1'] != N_CATCH), None)
         mash = max((d['mash'] for d in rs), default=0)
         took = None if k is None else rs[k]['gt'] - rs[g]['gt']
+        # game frames from the grab to the last row he is held, by the hold's clock: rows are screen
+        # frames, so in turbo that row can be a game frame or two before the release at MASH_MIN
+        held = None if k is None else HOLD_TIME - rs[k - 1]['t0']
         after = [] if k is None else [(rs[i]['ract'], rs[i]['rst']) for i in range(k, min(k + 3, len(rs)))]
-        r.say(f'let go {took} screen frames after the grab, his mash count {mash}; Ryu after (act, stance) {after}')
-        return (r.true(took is not None and took < HOLD_TIME // 2, 'let go within', HOLD_TIME // 2, took)
+        r.say(f'let go {took} screen frames ({held} game frames) after the grab, his mash count {mash}; '
+              f'Ryu after (act, stance) {after}')
+        return (r.true(held is not None and MASH_MIN - 3 <= held < MASH_MIN, 'game frames held to the last row',
+                       f'{MASH_MIN - 3} to {MASH_MIN - 1}', held)
                 and r.ge(mash, MASH_NEED - 1, 'the mash count')
                 and r.true(bool(after) and after[0][0] in (N_AIR_RECOVER, N_NML_ATCK) and after[0][1] == 2,
                            'Ryu after', 'an air recovery (or an air attack from it)', after[:1]))
