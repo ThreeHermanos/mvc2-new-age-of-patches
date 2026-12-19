@@ -1367,13 +1367,14 @@ lows from the ground, the medium counter anything but a low, the air counter any
 combos never. Dhalsim blinks white meanwhile (`ef_color_set` with his get-up glow's palette
 `pl_color` × 5 + 4, 3 frames on, 3 off). The pose lasts 60 game frames; the window is game
 frames 3 to 42 for LP and LK, 3 to 22 for HP and HK. The flag gone, the strike plays with hit
-record 0x28 (his c.HK's knock-down, 14 damage) or 0x29 (Sabretooth's HP Berserker Claw, record
+record 0x28 (his c.HK's knock-down, 18 damage) or 0x29 (Sabretooth's HP Berserker Claw, record
 0x31 of `PL2B_DAT.BIN`, 18 damage, at vector 0, straight up, and power 11). After the heavy
 strike's hit he vanishes (21/5 from frame 15), waits hidden until the victim's rising speed
 (+0x60) falls to 15 or less (at most 40 frames), forms 30 units short of him and 30 above (21/6
 frames 2 to 6, 10 frames, in the air: `pl_air_set` 0x8C053082) and falls free in a super jump
-(`sjump_flag` +0x1FC set to 1, so `pl_jump_ret` 0x8C05176E goes on to `pl_sjump_ret`). A
-counter that catches goes free at once; one whose pose runs out holds its last frame 10 more
+(`sjump_flag` +0x1FC set to 1, so `pl_jump_ret` 0x8C05176E goes on to `pl_sjump_ret`). From
+Yoga Float his flying flag (+0x201, 1) stays set through the counter; then `sjump_flag` stays 0
+and he goes back to his flight (act 24). A counter that catches goes free at once; one whose pose runs out holds its last frame 10 more
 game frames (`routine_2` 6), open to hits and with no control, falling in the air with his super
 jump's gravity (−64 in `sjump_spd_tbl`, about 0.54 units a frame a frame). Measured against Ryu
 (`tests/autotest/test_dhalsim_counter.py`): the heavy pop peaks 416 units up from the ground,

@@ -17,6 +17,7 @@ N_SPECIAL = 21
 PL_DAMAGE = 3            # routine_1 of a fighter hit
 CMD = '421'              # back, down, down-back
 N_SJUMP_AIR = 14         # in a super jump
+N_FLIGHT = 24            # in his Yoga Flight
 RECOVER = 10             # a whiff's recovery, game frames
 COL_WORK = 0x8C2659DC    # col_work: 48 bytes a palette (col_no +0x12E), its colours from +16
 
@@ -25,7 +26,7 @@ def watch(s):
     d, r = s.pt[0], s.pt[1]
     s.watch('w', act=d.act, r1=d.r1, r2=d.r2, r3=d.r3, spt=d.field(SP_TYPE),
             attr=d.field(DM_ATTR, 'u16'), t0=d.field(TIMER0, 's16'), x=d.x, y=d.y,
-            hp=d.health, disp=d.field(0x12C), sj=d.field(0x1FC),
+            hp=d.health, disp=d.field(0x12C), sj=d.field(0x1FC), fly=d.field(0x201),
             ract=r.act, rr1=r.r1, rst=r.field(STANCE), rx=r.x, ry=r.y, rhp=r.health)
 
 
@@ -44,13 +45,16 @@ def stance(s, motion, button, wait=4):
     s.shot(f'stance_{button}')
 
 
+STRIKE_DMG = 18           # the counter strike, light and heavy
+
+
 def caught(r):
     rs = rows(r)
     struck = [d for d in rs if d['spt'] == 14 and 2 <= d['r2'] <= 5]
     hit = sum(r.drops('w', 'rhp'))
     r.say(f'strike frames {len(struck)}; Ryu damage {hit}; Dhalsim damage '
           f'{sum(r.drops("w", "hp"))}; Ryu acts {sorted({d["ract"] for d in rs})}')
-    return r.ge(len(struck), 1, 'frames of the strike') and r.ge(hit, 1, 'damage to Ryu') and \
+    return r.ge(len(struck), 1, 'frames of the strike') and r.eq(hit, STRIKE_DMG, 'damage to Ryu') and \
         r.eq(sum(r.drops('w', 'hp')), 0, 'damage to Dhalsim') and \
         r.eq(sum(1 for d in rs if d['spt'] == 14 and d['r2'] == 6), 0, 'frames of a whiff\'s recovery')
 
@@ -352,6 +356,37 @@ def _(s):
     s.check('the heavy air counter in the air catches the Shoryuken', caught)
     s.check('the teleport, free before Ryu lands', bounced)
 
+
+
+@test('dhalsim_counter', 'in Yoga Flight, back, down, down-back + HP, Ryu\'s Shoryuken: the teleport, then his flight '
+      'again, no super jump flag', timeout=900, **TEAMS)
+def _(s):
+    s.health(1)
+    s.neutral()
+    s.place(0, 90)
+    s.wait(2)
+    watch(s)
+    s.p1.motion('214', 'LK', 'HK')          # Yoga Flight
+    s.wait(30)
+    s.p1.motion(CMD, 'HP')
+    s.until(f'{s.pt[0].act}=={N_SPECIAL} and {s.pt[0].field(0x201)}!=0', 30, 'the air stance, flying')
+    s.wait(3)
+    s.p2.motion('623', 'LP')
+    s.wait(140)
+    s.unwatch('w')
+    s.check('the heavy counter in flight catches the Shoryuken', caught)
+
+    def flies_on(r):
+        rs = rows(r)
+        gone = [i for i, d in enumerate(rs) if d['disp'] == 0]
+        after = [d for i, d in enumerate(rs) if gone and i > gone[-1] and d['act'] != N_SPECIAL]
+        d = after[0] if after else None
+        r.say(f'hidden {len(gone)} frames; after the counter: act {d and d["act"]}, flying flag {d and d["fly"]}, '
+              f'super jump flag {d and d["sj"]}; the most it reads after {max((x["sj"] for x in after), default=None)}')
+        return r.ge(len(gone), 1, 'frames hidden (the teleport)') and r.true(d is not None, 'free after it', 'yes', '') and \
+            r.eq(d['act'], N_FLIGHT, 'Dhalsim when free (act): his flight') and r.ne(d['fly'], 0, 'his flying flag') and \
+            r.eq(max(x['sj'] for x in after), 0, 'super jump flag after the teleport')
+    s.check('after the teleport he flies on, not as from a super jump', flies_on)
 
 
 @test('dhalsim_counter', 'jump forward, back, down, down-back + LP alone: the drift, then the recovery falling',

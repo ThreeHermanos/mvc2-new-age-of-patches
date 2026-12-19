@@ -11,7 +11,8 @@ counter (21/10): he drifts as in an air Yoga Fire and takes anything. Each holds
 caught; anything else hits him as usual. Light buttons (LP, LK) catch for 40 frames and the strike
 knocks the attacker down. Heavy buttons (HP, HK) catch for 20; the strike pops him straight up,
 helpless (Sabretooth's HP Berserker Claw's hit, higher), and Dhalsim teleports up beside him near
-the top and falls free in a super jump, his air attacks ready. While a stance can catch, he blinks
+the top and falls free in a super jump, his air attacks ready (from his Yoga Flight, he flies on
+instead). While a stance can catch, he blinks
 white. A counter that catches nothing ends in a recovery he can be hit in and can't act in: 10
 frames, falling in the air.
 
@@ -45,7 +46,7 @@ How it works:
  3. The strike. When the flag he set is gone, the stance was touched: the animation goes on
     from its frame 1, frames 1 to 3 given an attack box (frame boxes 79, 85, 111, unused,
     with hit box 159, the low strike's, or 160 reaching 333 or 300 units ahead) and the hit record 0x28 (light: his
-    sweep's knock-down, 14) or 0x29 (heavy: Sabretooth's 0x31, 18, straight up, knocked up
+    sweep's knock-down, 18) or 0x29 (heavy: Sabretooth's 0x31, 18, straight up, knocked up
     helpless until he lands). Its 18 frames outlast an attack's invincible start (a
     Shoryuken's). Dhalsim can't be hit or thrown (catch_ng_timer) from the catch until he
     is free again.
@@ -55,7 +56,9 @@ How it works:
     in the air SHORT units short of him on Dhalsim's side and ABOVE units over his height,
     the reappearance (21/6 from frame IN_FROM, cut at its sitting frame IN_TO), and a fall
     as from a super jump (pl_air_set 0x8C053082, then sjump_flag +0x1FC 1, so pl_jump_ret
-    0x8C05176E goes on to pl_sjump_ret), free to attack.
+    0x8C05176E goes on to pl_sjump_ret), free to attack. A counter started in his Yoga Flight
+    (his own flying flag +0x201 set, as it stays through the counter) leaves sjump_flag
+    alone: he goes back to his flight, and his attacks there don't cause flying screen.
  5. The end. A counter that caught goes free at once after its strike or teleport. One whose
     pose ran out with nothing caught has RECOVER frames (routine_2 6) of its last frame, open
     to hits and with no control; in the air he falls meanwhile with his super jump's gravity
@@ -103,7 +106,7 @@ HIT_BOXES = {159: (-100, 100, -60, 60),        # x, w, y, h in dots (x < 0 ahead
              160: (-90, 90, -80, 100),         # 0-333 units ahead; the air strike's: 0-300, 43 below to 386 up
              161: (-45, 55, -23, 93)}          # the air counter's zone: 167 ahead, 150 below his feet to 249 up
 REC_LIGHT, REC_HEAVY = 0x28, 0x29              # empty hit records
-LIGHT_FROM = ('PL25_DAT.BIN', 0x0B, {0: 14, 2: 0x10, 5: 12, 0x10: 0, 0x11: 0})   # his c.HK's
+LIGHT_FROM = ('PL25_DAT.BIN', 0x0B, {0: 18, 2: 0x10, 5: 12, 0x10: 0, 0x11: 0})   # his c.HK's
 HEAVY_FROM = ('PL2B_DAT.BIN', 0x31, {8: 0, 9: 11, 0x10: 0, 0x11: 0, 0x19: 0})   # Sabretooth's HP Berserker Claw: straight up, higher
 
 SP_NO = 14
@@ -841,6 +844,10 @@ r_end:
     mov.b   @(7,r14),r0
     tst     #0x40,r0
     bt      e_jump              ! not after the teleport
+    mov.w   =0x201,r0
+    mov.b   @(r0,r14),r0        ! his flying flag: set while in Yoga Flight
+    tst     r0,r0
+    bf      e_jump              ! flying: back to his flight, not as from a super jump
     mov     #1,r1
     mov.w   =0x1FC,r0
     mov.b   r1,@(r0,r14)        ! sjump_flag: falling from the teleport as from a super jump
