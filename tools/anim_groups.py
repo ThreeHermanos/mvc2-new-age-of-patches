@@ -15,7 +15,8 @@ The output:
   window.MVC2_ANIM_GROUPS[character id] = {
     groups: [ { name, items: [ { name, anims, source, note? } ] } ],
     used: [ { anims, kind, text, code, item?, with? } ],
-    unsorted: [ { anim, state, why, dup?, lines?, lines_from? } ]
+    unsorted: [ { anim, state, why, dup?, lines?, lines_from? } ],
+    no_shared?: [group]
   }
 
   groups    in a fixed order (CATEGORIES below), those with nothing left out; a few characters
@@ -159,6 +160,30 @@ SHARED = [
 ]
 # entries of the engine's groups that no code reaches, and why
 SHARED_UNREACHED = {(17, 1): 'act_get_up sets 1 and then 2 for a forward roll: 1 is never played'}
+
+
+def abyss_ids(dec):
+    """the characters ABYSS_CK (include/pl_def.h) names: every hit on them goes to pl_dmg.c
+    abyss_damage instead of the reactions, and the throw checks (hit.c, pl_act.c) pass them by"""
+    inc = os.path.join(dec, 'include')
+    m = re.search(r'#define\s+ABYSS_CK\b[^\n]*', open(os.path.join(inc, 'pl_def.h'), encoding='utf-8', errors='replace').read())
+    names = set(re.findall(r'PLB\d\(\s*(PL_\w+)\s*\)', m.group(0))) if m else set()
+    ids = set()
+    for k, v in re.findall(r'#define\s+(PL_\w+)\s+(0x[0-9A-Fa-f]+|\d+)', open(os.path.join(inc, 'fighter.h'), encoding='utf-8', errors='replace').read()):
+        if k in names: ids.add(int(v, 0))
+    return ids
+
+
+# the reactions abyss_damage plays itself: abyss_dm_zuri, when a hit lands during one of his
+# moves or is the knock-out blow (in his normal state or in the air the armour takes it). It never
+# knocks him down or dizzies him, so the shared knockdown, dizzy and throw entries are left out
+ABYSS_HITS = [(HIT, f'Hit during a move ({s})', [(13, k)], 'pl_dmg.c abyss_damage, abyss_dm_zuri',
+               'Every hit goes to abyss_damage. In his normal state or in the air his armour takes it; '
+               'a hit during one of his moves, or the knock-out blow, plays this by its strength.' if k == 0 else None)
+              for k, s in enumerate('LMH')]
+ABYSS_NO_REACTION = ('the reactions (pl_dmg.c dm_char_set, dm_air_char_set, dm_tbl) are never run for him: '
+                     'ABYSS_CK sends every hit to abyss_damage, which plays only 13/0 to 13/2 and never knocks him down or dizzies him, '
+                     'and the throw checks pass him by')
 # the group a routine's animation goes in when nothing better is known
 GROUP_CAT = {0: STAND, 1: JUMP, 2: DASH, 3: CROUCH, 4: STAND, 5: GUARD, 6: GUARD, 7: NORMAL, 8: NORMAL,
              9: NORMAL, 10: NORMAL, 11: NORMAL, 12: NORMAL, 13: HIT, 14: STATUS, 15: THROW, 16: HIT,
@@ -618,7 +643,9 @@ def build(cid, data, dec):
         return [w.split(' ', 1)[1] for w in aud('self', g, i) if ' ' in w and w.startswith('s_pl')]
 
     # ---- 3 (first, so the engine's moves are their animations' homes). the engine's own
-    for cat, name, anims, src, note in SHARED:
+    abyss = cid in abyss_ids(dec)
+    for cat, name, anims, src, note in (SHARED if not abyss else
+                                        [e for e in SHARED if e[0] not in (HIT, DOWN, STATUS) and not e[1].startswith('Breaking a throw')] + ABYSS_HITS):
         if name.endswith(': stopping') and cid in (0x38, 0x3A): continue   # their own walk-stop code
         it = X.add(cat, name, anims, src, note)
         if it and cat in (THROW, TEAM): it['late'] = True   # after the character's own
@@ -626,8 +653,9 @@ def build(cid, data, dec):
     for key in ('shared', 'opp'):
         caught += [int(i) for i in (data['audit'].get(key, {}).get('16') or {})]
     caught = sorted(set(i for i in caught if X.at(16, i)))
-    X.add(HIT, 'Being thrown (held)', [(16, i) for i in caught], 'pl_dm.c catch_pos_set',
-          'The poses a thrower puts this character in: its grip table (section 3 of its data) picks one each frame.', only_new=True)
+    if not abyss:
+        X.add(HIT, 'Being thrown (held)', [(16, i) for i in caught], 'pl_dm.c catch_pos_set',
+              'The poses a thrower puts this character in: its grip table (section 3 of its data) picks one each frame.', only_new=True)
 
     # ---- 1. the move list
     roots = {}   # function -> [items]
@@ -1008,6 +1036,7 @@ def build(cid, data, dec):
     for p, (g, i) in sorted(X.first.items(), key=lambda kv: kv[1]):
         if p in X.home: continue
         if (g, i) in SHARED_UNREACHED: why = SHARED_UNREACHED[(g, i)]
+        elif abyss and g in (13, 14, 16, 17): why = ABYSS_NO_REACTION
         elif g == 16: why = "no thrower's grip table puts this character in it, and no code sets it"
         elif g in unk and not (g == 16 and caught):
             u = unk[g][0]; fn = u['where'].split(' ')[-1]
@@ -1092,7 +1121,9 @@ def build(cid, data, dec):
         used.append(o)
     recolour_unsorted(cid, C, groups, used, unsorted, data['effects'].get(sid, []), dec)
     sorted_n = len(X.home) + len({p for p in used_at if p not in X.home})
-    return {'groups': groups, 'used': used, 'unsorted': unsorted}, X.problems, (sorted_n, len(unsorted))
+    out = {'groups': groups, 'used': used, 'unsorted': unsorted}
+    if abyss: out['no_shared'] = [13, 14, 16, 17]   # the engine's reactions never run for him
+    return out, X.problems, (sorted_n, len(unsorted))
 
 
 HEADER = '''/* Every animation of each character, sorted the way a player thinks of the character: what
@@ -1126,6 +1157,8 @@ HEADER = '''/* Every animation of each character, sorted the way a player thinks
        dup: the animation it duplicates (the same pictures, whatever the timing or order)
        lines: {palette line: [file palette per colour LP..A2]}, the colours the game's code gives
        its pictures where it plays them (ef_color_set); lines_from: where they come from
+     no_shared: the groups whose shared engine code never runs for this character (Abyss: his
+       hits go to abyss_damage), so the move viewer leaves the shared audit out for them
    }
    An animation several moves play is in each of their items. Used by moves.html. */
 '''

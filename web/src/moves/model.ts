@@ -220,12 +220,13 @@ export function buildAudit(C: CharData): Aud | null {
     if (!p) return; if (!by.has(p)) by.set(p, []);
     const l = by.get(p)!; if (l.length < 6 && !l.some(x => x[0] === how && x[1] === where)) l.push([how, where]);
   };
-  const from = (src: Where | undefined, how: string) => {
-    for (const g in src || {}) for (const i in src![g]) { const p = animAt(C, +g, +i); (src![g][i] || ['']).forEach(w => add(p, how, w)); }
+  const noShared = new Set(animGroups(C)?.no_shared || []);
+  const from = (src: Where | undefined, how: string, skip?: Set<number>) => {
+    for (const g in src || {}) if (!skip?.has(+g)) for (const i in src![g]) { const p = animAt(C, +g, +i); (src![g][i] || ['']).forEach(w => add(p, how, w)); }
   };
   const ch = A.chars[C.id] || {};
-  from(ch.self, 'its own code'); from(ch.effect, 'its effect objects'); from(A.shared, 'the shared engine code'); from(A.opp, 'a thrower\'s code');
-  (C.caught || []).forEach(i => add(animAt(C, 16, i), 'a thrower\'s hold table', ''));
+  from(ch.self, 'its own code'); from(ch.effect, 'its effect objects'); from(A.shared, 'the shared engine code', noShared); from(A.opp, 'a thrower\'s code', noShared);
+  if (!noShared.has(16)) (C.caught || []).forEach(i => add(animAt(C, 16, i), 'a thrower\'s hold table', ''));
   // the animations read by hand from the code (anim_groups.js used)
   const G = animGroups(C);
   G?.used?.forEach(u => u.anims.forEach(([g, i]) => add(animAt(C, g, i), 'the code, read by hand', u.code)));
@@ -613,7 +614,7 @@ export interface AnimItem { name: string; anims: [number, number][]; source: str
 export interface UsedRec { anims: [number, number][]; kind: string; text: string; code: string; item?: [number, number]; with?: [number, number] }
 /** palette line -> the file palette it takes in each colour (LP..A2; null: the line's own) */
 export type AnimLines = Record<string, (number | null)[]>;
-export interface AnimGroups { groups: { name: string; items: AnimItem[] }[]; used?: UsedRec[]; unsorted: { anim: [number, number]; state?: 'unused' | 'undetermined'; why: string; dup?: [number, number]; lines?: AnimLines; lines_from?: string }[] }
+export interface AnimGroups { groups: { name: string; items: AnimItem[] }[]; used?: UsedRec[]; unsorted: { anim: [number, number]; state?: 'unused' | 'undetermined'; why: string; dup?: [number, number]; lines?: AnimLines; lines_from?: string }[]; no_shared?: number[] }
 export const animGroups = (C: CharData): AnimGroups | null => window.MVC2_ANIM_GROUPS?.[C.id] ?? null;
 export const USED_KINDS: Record<string, string> = {
   move: 'Moves', effect: 'Effects', throw: 'Throws', assist: 'Assists', win: 'Win poses', intro: 'Intros',

@@ -266,6 +266,16 @@ export const SECTIONS: Section[] = [
         play={<>Against Magneto's wake-up setups every single hit is taken; only his instant overhead on Juggernaut (j.HK, 60) breaks
           it in one. So a jump or a jab that a meaty stops on Ryu goes on for these three: the all-character matrices mark those
           cells "armour".</>} />
+      <Spec name="Abyss's hits" tags={['Abyss']} trigger="Any hit on one of Abyss's three forms (the boss, ids 0x18 to 0x1A)."
+        numbers={<ul><li>ABYSS_CK sends every hit to abyss_damage, so the shared reactions (dm_tbl, dm_char_set, dm_air_char_set) never run for him: no knockdown, no launch, no dizzy, no air hit.</li>
+          <li>A hit in his normal state or in the air goes on his armour count (abyss_jug, else jug) and he plays no reaction.</li>
+          <li>A hit during one of his moves, or the knock-out blow, plays abyss_dm_zuri: 13/0, 13/1 or 13/2 by the hit's strength, as dm_char_set picks the standing upper-body reaction.</li>
+          <li>Throws pass him by: catch_ck and the command-throw check return 0 for him.</li></ul>}
+        more={<ul><li>So the rest of group 13 and groups 16 and 17 are never played for him. Most of those entries point to the same data as 13/0 to 13/2;
+            the ones with their own frames are 13/9 and 13/28 in the first form (13/28 has the dizzy's frames), 13/6 in the second (its win pose's frames) and 13/6 in the third (its air guard's).</li>
+          <li>In the first and third forms 13/2 points to 13/1's data, so a heavy hit looks like a medium there.</li></ul>}
+        code={<><Code f="src/pl_dmg.c" l="170-173" fn="pl_damage" />, <Code f="src/pl_dmg.c" l="2465-2521" fn="abyss_damage" />, <Code f="src/pl_dmg.c" l="1206-1224" fn="abyss_dm_zuri" />, <Code f="src/hit.c" l="331-333" fn="catch_ck" />, <Code f="src/pl_act.c" l="712" /></>}
+        play={<>Nothing knocks Abyss down, launches him or dizzies him, and nothing throws him: damage and the armour count are the only ways through.</>} />
       <Spec name="Pushback" trigger="A ground hit or block slides the defender back by a step table."
         numbers={<table className="grid"><thead><tr><th>Strength</th><th>Distance</th><th>Frames</th></tr></thead><tbody>
           <tr><td>Light</td><td className="num">30 dots</td><td className="num">11</td></tr><tr><td>Medium</td><td className="num">54 dots</td><td className="num">16</td></tr>
