@@ -1307,33 +1307,72 @@ vector) & 31 of 32 steps, so 24 is straight forward and 0 straight up; `FLY_SCRE
 `jump_dir` +0x1D3 is −1 straight up, 0 forward and 1 back (`pl_jump_spd_set`).
 
 The Mayhem feature `colossus_lift` (`tools/colossus_lift.py`) is the overhead lift of Children of
-the Atom as a command throw: →↘↓↙← + one punch on the ground (both punches stay his Super Armor),
-on command work `com_w11` (+0x3C4). With the opponent lying within 200 units across and 24 of his
-floor, or in reach of `pl_catch_ck`, it sets throw number 5 (with the no-escape bits, 0xC5) and
-calls `pl_catch_set`; with neither it starts special move 7, which holds 15/20's reach (given his
-standing body boxes) for 24 frames. It points `pl32_tbl[1]`, `[8]`, `[10]`, `[11]` and `[12]` at
-code that handles those and passes the rest on to his own. The lift plays 15/11 from frame 4 and
-holds frame 13; the victim is placed from frame 12 on, on grips 27 to 32 (15/11 frames 12 to 21,
-15/19 frames 0 to 4, 15/12), each made from that victim's grip 14 moved up to his hands. Holding
-him, ↑ jumps that way (`pl_jump_spd_set`; a super jump when ↓ came in the 12 frames before) on
-15/12, back to 15/11 frame 13 on landing; → or ← alone do nothing. ↓ + punch or kick hands over
-to his kick throw (`catch_no` 1) at 15/23, or in the air at its fall 15/7, so he lands in the
-sit-out slam; ← + punch to his punch throw (`catch_no` 2) at 15/6 frame 2; → or no direction +
-punch plays 15/19 and lets go on its `cg_type` frame with `catch_type` 1 and record 0x20; kick
-with no direction, → or ← (turning round), and punch or kick in the air without ↓, play 15/11
-from frame 14 and let go on frame 22 with record 0x24 (record 0x20 with 28 damage, vector 27 and
-power 16) on the ground and from a super jump, or 0x25 (the same without `FLY_SCREEN`) from a
-normal jump. 180 game frames after the grab (`timer0`; the throws stop it), a victim still held
-is let go with `pl_act_set(victim, N_AIR_RECOVER)` (0x8C0532A8, action 15) and a hop, and
-Colossus stands (`pl_stand_ret`) or falls (`pl_jump_ret`). Measured against Ryu
+the Atom as a command throw: ↓↙← + one punch on the ground, on command work `com_w11` (+0x3C4);
+with both punches the same motion stays his Super Armor (the hook passes both-punch presses on
+to `pl32_com_ck`). With the opponent lying within 270 units across and 24 of his floor, or in
+reach of `pl_catch_ck` with Colossus's x moved 70 units forward for the check alone (so his
+throw box reaches 70 units further and every throw rule still holds), it sets throw number 5
+(with the no-escape bits, 0xC5) and calls `pl_catch_set`; with neither it starts special move 7,
+which holds 15/20's reach (given his standing body boxes) for 41 game frames. It points
+`pl32_tbl[1]`, `[8]`, `[10]`, `[11]` and `[12]` at code that handles those and passes the rest
+on to his own. The lift plays 15/11 from frame 4 and holds frame 13; the victim is placed from
+frame 12 on, on grips 27 to 33 (15/11 frames 12 to 21, 15/19 frames 0 to 4, 15/12, and 33 the
+hold's grip with pose 14 for a hit), each made from that victim's grip 14 moved up to his hands.
+Holding him, ↑ jumps that way (`pl_jump_spd_set`; a super jump when ↓ came in the 12 frames
+before) on 15/12, back to 15/11 frame 13 on landing; → or ← alone do nothing. Each landing hits
+him: his `atck_no` record 0x27 (6 damage) or after a super jump 0x29 (12; the landing clears
+`sjump_flag` +0x1FC, so it leaves −1 in his `timer1` for the hit),
+`dm_hit_w` Colossus, `catch_damage` (0x8C05933C, which applies the record and draws no mark),
+`combo_hit` (0x8C059F64, the combo count), `catch_pos_set` to put him at the hit's grip first
+(the engine places a held victim after the thrower's routine, so his position is still the
+last frame's), `hit_mark_set` (0x8C0FDAB6: a mark at a fighter's position plus an offset; here
+mark 0, 130 units above him) and `down_se_req` (0x8C0423AC, the sound of a body against a wall:
+48, or 49 for a heavy fighter), then 10 frames at grip 33; a landing that knocks him out lets
+him go. ↓ + punch or kick hands over to his kick throw (`catch_no` 1) at 15/23, or in the air at
+its fall 15/7, so he lands in the sit-out slam; its record is 0x28 (0x21, his kick throw's, with
+30 damage), written over 0x21 after `pl32_catch` sets it while +0x2B7 (unused `tlocal` byte) is
+set, which only the lift's pile driver sets and every throw start clears; ← + punch to his punch
+throw (`catch_no` 2) at 15/6 frame 2; → or no direction + punch plays 15/19 and lets go on its
+`cg_type` frame with `catch_type` 1 and record 0x26 (0x20 without `FLY_SCREEN`); kick with no
+direction, → or ← (turning round), and punch or kick in the air without ↓, play 15/11 from frame
+14 and let go on frame 22 with record 0x24 (record 0x20 with 28 damage, vector 27 and power 16)
+on the ground and from a super jump, or 0x25 (the same without `FLY_SCREEN`) from a normal jump.
+Each throw has his yell (`pl_voice_req`, 0x8C042008): voice 6, his punch throw's (15/6 frame 5,
+which the suplex plays itself), on the hurl and the throws across the screen; voice 5, his kick
+throw's (15/3 frame 2), on the pile drivers and on the throw from a super jump. A voice or sound
+an animation frame asks for is its byte 12 (`cg_se` +0x14C: 1 to 63 a voice, 0x80 on a sound).
+300 game frames after the grab (`timer0`; the throws stop it), or once the victim has made 24
+new presses of a button or the stick before a throw (`lever_sw_renda_ck`, 0x8C055D7A, counted
+in +0x2B5) and 120 game frames have passed (`timer0` down to 180), he is let go with `pl_act_set(victim, N_AIR_RECOVER)` (0x8C0532A8, action 15) and a
+hop, and Colossus stands (`pl_stand_ret`) or falls (`pl_jump_ret`). Measured against Ryu
 (`tests/autotest/test_colossus_lift.py`): his crouching HK leaves Ryu lying and the lift takes him
-if it comes before Ryu's wake-up; it takes him standing too; Ryu is held 236 units above
-Colossus's feet; a jump carries him 144 units forward or back, a super jump to 548; the pile
-driver and the suplex do 16 and the hurl 24; the throw across the screen does 28 and peaks at 857
-(1,275 from a super jump), reaching the stage's edge with the screen following, or about 560
-units on screen from a normal jump; out of reach the whiff lasts 19 screen frames; the air
-recovery comes 180 game frames after the grab (143 screen frames at turbo speed 4), in the air
-too, where Colossus then lands free.
+if it comes before Ryu's wake-up; it takes him standing 170 units away, not 210; Ryu is held 236
+units above Colossus's feet; a jump carries him 144 units forward or back, a super jump to 548;
+the pile driver does 22, the suplex 16 and the hurl 24; the throw across the screen does 28 and
+peaks at 857 (1,275 from a super jump), reaching the stage's edge with the screen following, or
+about 560 units on screen from a normal jump; a Ryu mashing LP and LK every frame breaks free
+120 game frames after the grab (95 screen frames at turbo speed), and his next press there can turn the air recovery into an air attack.
+
+Its anti-air twin is ←↓↙ + one punch on the ground (the motion of Zangief's Iron Body), on
+command work `com_w12` (+0x3CC), checked after the lift's record; it starts special move 8.
+`com_nml_ck` waits for the punch 15 game frames after the last direction (a light button needs
+2 of them left, a heavy one 4), so a punch 10 frames late gives a crouching normal; the hook adds
+8 frames to the anti-air's wait when its motion completes. It plays 15/10 (32 frames, unused),
+whose frames 0 to 10 are 15/19's 8 to 3 and back to 8 (reaching up and forward and bringing the
+arms down, 39 game frames, the end on 10) and frames 11 to 15 15/19's 4 to 0 (the pull over,
+`cg_type` and the end on 15), with the hurl's grips and his standing body boxes, so he can be hit
+all through it. In its game frames 6 to 19 (rising and reaching) the opponent is grabbed if he is
+in the air (`pl_stance` 2), with the lift's other conditions, his position from 120 units behind
+Colossus to 360 ahead and up to 340 above the floor, ahead and up adding to 530 at most (the
+move's sprite on those frames, 15/19 frames 6 to 3, reaches 70 behind, 220 ahead and 364 up; the
+fists reach higher only nearer him, about 215 ahead and 280 to 320 up at their highest, frame 3); `catch_set` then plays 15/10 from frame
+11 (12 when caught from game frame 18) and the pickup ends on 15/11 frame 13, the lift's hold.
+With no grab the move ends with frame 10 and he stands. Measured against Ryu: a jump-in is
+grabbed 147 units ahead and 240 up, a jump straight up just ahead 162 ahead and 232 up, ones 216
+and 312 ahead at 203 up, a fall from a super jump 132 ahead at 258 up; a super jump rising past him (600 to 720
+units over him in the window) or falling past him above his fists (700 to 386 up in the window)
+is not grabbed, nor is a standing Ryu or one jumping 400 units away. A flying Sentinel 205 up is
+grabbed 320 ahead, 274 up 242 ahead but not 258.
 
 Dhalsim's counter poses are in `PL25_DAT.BIN` (group 21, section 5): 21/8 (the pose for 60 frames,
 then five frames of 6: a lunging palm), 21/9 (the same crouching) and 21/10 (the pose
@@ -1449,8 +1488,8 @@ borrowed-power animations of Rogue's (21/14 to 21/17, 21/21, 21/31; Power Drain 
 Ken's, Zangief's, Cammy's, Wolverine's, Bone Wolverine's and Akuma's; the new art is mostly the
 effects drawn on her own body frames), Colossus's lift-and-hurl set (15/10 to 15/22 and 20/8,
 with no boxes and no hold grips; the Mayhem feature `colossus_lift` plays 15/11, 15/12, 15/19
-and 15/20), Dhalsim's counter poses (21/8 to 21/10, played by the Mayhem feature
-`dhalsim_counter`), Sakura's chain of sweeps (22/11) and Spiral's six-armed kick
+and 15/20, and makes 15/10 pieces of 15/19), Dhalsim's counter poses (21/8 to 21/10, played by
+the Mayhem feature `dhalsim_counter`), Sakura's chain of sweeps (22/11) and Spiral's six-armed kick
 (20/4, frames 5 to 8).
 
 Some normals that look unused are picked by a held direction, the range, a chain or a state:
