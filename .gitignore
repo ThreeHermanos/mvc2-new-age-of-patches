@@ -60,6 +60,7 @@ patches/haru_sfa3.patch
 patches/colossus_lift.patch
 patches/dhalsim_counter.patch
 patches/morrigan_shower.patch
+patches/rogue_plus_bar.patch
 patches/shadow_projectiles.patch
 patches/short_jump.patch
 patches/speed_up.patch
