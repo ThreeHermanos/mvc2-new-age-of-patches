@@ -1404,8 +1404,8 @@ her, 36 to 108 above) and 22/3, whose 9 flash frames (11 game frames) have no bo
 frames carry frame box 0x3A (attack box 71: x 8, w 14, y −2, h 11). It leaves along her facing at
 9 dots a frame, at 40, 28, 16, 4, −8 or −20 degrees up from level by its place in the burst, and
 flies straight 6 frames. Its point on her opponent's point is his middle (40 dots above his feet)
-moved by two draws of `nlRand` (0x8C11E730), up to 12 dots across and 50 up or down (some bats aim
-over his head or into the floor), kept in units in its `timer0` and `timer1` (+0x1C, +0x1E, which
+moved by two draws of `nlRand` (0x8C11E730), up to 12 dots across and 25 up or down (15 to 65
+dots above his feet, on his body), kept in units in its `timer0` and `timer1` (+0x1C, +0x1E, which
 `shl03_00` never uses). Every frame after, in dots, it aims straight at the point while it is
 within 3 degrees of its heading and otherwise turns 3 degrees toward it. It gives up when the point
 is more than 120 degrees off its heading, or when the new heading would be more than 90 degrees
@@ -1431,10 +1431,10 @@ doesn't run, so the first burst leaves 3 frames after the stop ends, while Ryu s
 down to 40 up; no bat turns more than 3 degrees in a game frame or ends up more than 90 degrees
 from its launch heading. 14 of the 16 hit as one combo, 41 damage (4, 4, 4, 3 ... 2), the first 22
 frames into the firing and the second 7 frames later, Ryu on his feet between; on the ground from
-200 units away, 13, 39, the first two 2 frames apart; mashed early from 300 units away, 20 bats and
-18 hits, 45; mashed after the second burst, 16 bats. Guarding, 14 chips of 1 and no hit. In a jump
+200 units away, 14, 41, the first two 2 frames apart; mashed early from 300 units away, 20 bats and
+20 hits, 47; mashed after the second burst, 16 bats. Guarding, 14 chips of 1 and no hit. In a jump
 right over Ryu, up to 11 bats give up at once and 5 hit; in a super jump over him none hits; a
-super jump forward by Ryu as she spreads her wings, from 300 units away, leaves 2 hits. A second
+super jump forward by Ryu as she spreads her wings, from 300 units away, leaves none hitting. A second
 Shower as soon as she can move after the first finds Ryu out of his hit stun: its first hit starts a
 new combo.
 

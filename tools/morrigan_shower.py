@@ -159,7 +159,7 @@ STRAIGHT = 6                                  # frames a bat flies on its launch
 FAN = (40.0, 28.0, 16.0, 4.0, -8.0, -20.0)     # its launch heading, degrees up from her facing, by its place in the burst
 FIRST_FAN = 0.0                                # the first bat's: level
 LOST_LIFE = 90                                 # frames a lost bat flies on, straight, at most
-SPREAD_X, SPREAD_Y = 12, 50                    # dots: each bat's own point on him, at random this far from his middle
+SPREAD_X, SPREAD_Y = 12, 25                    # dots: each bat's own point on him, at random this far from his middle
 AIM_Y = 40.0                                   # dots above the opponent's feet
 # where the bats leave from, dots (forward, up) from her feet: along her wings, behind her
 LAUNCH = ((-60, 108), (-62, 56), (-45, 80), (-40, 36))
