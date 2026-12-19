@@ -1388,6 +1388,110 @@ units over him in the window) or falling past him above his fists (700 to 386 up
 is not grabbed, nor is a standing Ryu or one jumping 400 units away. A flying Sentinel 205 up is
 grabbed 320 ahead, 274 up 242 ahead but not 258.
 
+Dhalsim's counter poses are in `PL25_DAT.BIN` (group 21, section 5): 21/8 (the pose for 60 frames,
+then five frames of 6: a lunging palm), 21/9 (the same crouching) and 21/10 (the pose
+hovering about 28 units up, then four frames of a flying lunge), all on his body frame boxes
+48, 49 and 50 with no attack box; 20/10 to 20/12 are their first frames alone (60 frames each)
+on frame boxes 44 to 46, whose catch zones are hit boxes 46 (50 to 120 units ahead, 64 to 172
+up), 47 (down to the floor) and 48 (96 to 208 up). Nothing plays any of them. The game's counter
+stance is `push_ck` (0x8C045C0C), run before the hit check each frame: a fighter with
+`ATR_COUNTER` (0x80) in `dm_attr` +0x1AE whose frame box's `atck_box2` is 0 or less (the low 13
+bits a hit box) catches any opponent fighter's attack box that touches it, projectiles never;
+the counterer gets hitstop 10, `dm_flag` 0 that frame, `catch_ng_timer` 8 and `ATR_COUNTER`
+cleared, the attacker hitstop 11, and `clash_mark_set` plays the clash and sound 63. It doesn't
+look at the attack's kind or record who it was. Cammy's Cannon Revenge sets the flag over
+her animation's marked frames and flashes her through nine palettes (`ef_color_set`,
+0x8C03544C); Magneto's Forcefield for 16 frames (20 for the light one).
+
+The Mayhem feature `dhalsim_counter` (`tools/dhalsim_counter.py`) plays them as three counters,
+all on ←↓↙ (one record on command work `com_w11`, +0x3C4), move number 14: + punch the medium
+counter (21/8) and + kick the low counter (21/9) on the ground, + any button the air counter
+(21/10) in the air. Frame boxes 44 to 46 become the poses' first frames with his body boxes and
+a counter box: the low counter's zone 47, and for the medium and air counters a new zone, hit box
+161 (from just behind him to 167 ahead, 150 below his feet to 249 up), which reaches jump-ins.
+Frame boxes 79, 85 and 111 (unused) give the strike's frames 1 to 3 an attack box (hit box 159
+for the low strike, 0 to 333 units ahead and 257 up; 160 for the others, 0 to 300 ahead and 43
+below to 386 up). In the air the stance drifts as air Yoga Fire does (`sp_fire` in
+`s_pl25.c`): his speed across divided by 16 and up by 8, no push across, gravity divided by 64.
+Each frame of the catch window the stance sets `ATR_COUNTER` only while no opponent has an
+attack under way (`cg_atck_flag` +0x14A & 0xE0) that it doesn't counter, by the attack's record
+(byte 2: & 0x0F 4 a low, 0x20 a hyper combo) and the attacker's stance: the low counter takes
+lows from the ground, the medium counter anything but a low, the air counter anything, hyper
+combos never. Dhalsim blinks white meanwhile (`ef_color_set` with his get-up glow's palette
+`pl_color` × 5 + 4, 3 frames on, 3 off). The pose lasts 60 game frames; the window is game
+frames 3 to 42 for LP and LK, 3 to 22 for HP and HK. The flag gone, the strike plays with hit
+record 0x28 (his c.HK's knock-down, 18 damage) or 0x29 (Sabretooth's HP Berserker Claw, record
+0x31 of `PL2B_DAT.BIN`, 18 damage, at vector 0, straight up, and power 11). After the heavy
+strike's hit he vanishes (21/5 from frame 15), waits hidden until the victim's rising speed
+(+0x60) falls to 15 or less (at most 40 frames), forms 30 units short of him and 30 above (21/6
+frames 2 to 6, 10 frames, in the air: `pl_air_set` 0x8C053082) and falls free in a super jump
+(`sjump_flag` +0x1FC set to 1, so `pl_jump_ret` 0x8C05176E goes on to `pl_sjump_ret`). From
+Yoga Float his flying flag (+0x201, 1) stays set through the counter; then `sjump_flag` stays 0
+and he goes back to his flight (act 24). A counter that catches goes free at once; one whose pose runs out holds its last frame 10 more
+game frames (`routine_2` 6), open to hits and with no control, falling in the air with his super
+jump's gravity (−64 in `sjump_spd_tbl`, about 0.54 units a frame a frame). Measured against Ryu
+(`tests/autotest/test_dhalsim_counter.py`): the heavy pop peaks 416 units up from the ground,
+about 500 from the air; Dhalsim is free 18 to 21 screen frames before Ryu lands, 58 units from
+him and 25 to 40 below; in a jump forward the air stance drifts 20 units forward; the 18-frame
+strike lands on a Shoryuken after its invincible start.
+
+The Mayhem feature `morrigan_shower` (`tools/morrigan_shower.py`) is a Finishing Shower of bats:
+↓↙← + LP+HP on the ground or in the air, 1 bar, on command work `com_w11` (+0x3C4), with the air
+Soul Fist's rule in the air (once per normal jump through `jump_com_cnt` +0x1D4, any number in a
+super jump). Its record has no ground or air flag (0x8100, `COM_HYPER | COM_ALL_SW`). It points
+`pl03_tbl[1]` (file 0x535C, +0x24 in each copy) at code that checks it first and `pl_sp_tbl[10]`
+(file 0x54E4, one of the table's `sp_soul` fillers) at its routine, special move 10 under `act_st`
+29. She holds her place (speeds 0, her stance as it was) on 22/0, 22/1 and 22/2, which nothing else
+plays, with her jump's body boxes (frame box 3 in place of 1); 22/0's last frame (`cg_type` 1)
+starts the hyper and has her Finishing Shower shout (voice 26 in `cg_se`). From the flash the bats
+leave in bursts of 6, 12 frames apart, the first 4 frames in; `timer1` (+0x1E) holds how many (16),
+and each punch newly pressed (`pl_now_lvbt` +0x348 & 0x0300) before the second burst leaves (while
+`routine_3`, the count fired, is at most 6) adds one, up to 20. Each bat is `shl03_00_set(her, 1,
+n)`, the air Soul Fist's work, with its routine (`jmp_addr` +0x10) changed to the bat's;
+`shl03_00` only stores `n` in `sub_type` (+0x21), so the bat keeps its own facts there: bits 0-1 its
+launch point, bit 2 the first bat, bit 3 launched facing left, bits 4-6 its place in the burst.
+`shl03_00_set` returns nothing in r0, so the new work is the one `work_get` put at the end of the
+shots' chain, `Work_chain_end[CHAIN_SHL]` (0x8C287A98). One shot sound (`pl_se_req` 72) plays a
+burst. The bat runs `shl03_00_init`, then takes record 0x4D (a copy of the ground Shower's 0x45,
+reaction 2, heavy, with damage 4), one of four launch points on her wings (40 to 62 dots behind
+her, 36 to 108 above) and 22/3, whose 9 flash frames (11 game frames) have no boxes and whose bat
+frames carry frame box 0x3A (attack box 71: x 8, w 14, y −2, h 11). It leaves along her facing at
+9 dots a frame, at 40, 28, 16, 4, −8 or −20 degrees up from level by its place in the burst, and
+flies straight 6 frames. Its point on her opponent's point is his middle (40 dots above his feet)
+moved by two draws of `nlRand` (0x8C11E730), up to 12 dots across and 25 up or down (15 to 65
+dots above his feet, on his body), kept in units in its `timer0` and `timer1` (+0x1C, +0x1E, which
+`shl03_00` never uses). Every frame after, in dots, it aims straight at the point while it is
+within 3 degrees of its heading and otherwise turns 3 degrees toward it. It gives up when the point
+is more than 120 degrees off its heading, or when the new heading would be more than 90 degrees
+from its launch heading (their dot product below 0): `routine_2` (+6, which `shl03_00` never uses
+either) = 1, and it flies straight on until it leaves the screen's side, reaches the floor or 90
+frames pass (`routine_3` counts them, then `routine_0` = 2, `shl03_00_end`). When it hits or
+reaches the floor it plays 22/4, its burst (`pl_char_set(Char_Super, 4)`); the air Soul Fist's
+own burst is 21/14, and 22/6 is one of Morrigan's own poses, with her voice. The first bat
+(`sub_type` bit 2) leaves level at 14 dots a frame, steers from its next frame and starts on 22/3's
+first bat frame (`pl_char_set2`, frame 9), with record 0x4E: 0x4D with reaction 0 (the heavy
+ground reaction, 24 frames) and power 0. Each burst's sixth bat takes record 0x4F instead: 0x4D
+with `NO_CHIP` (0x02) in `hit_flag` (byte 0x12), so a guard takes no chip from it; the others chip
+1 each (a hyper's chip, damage / 8, at least 1). A ground hit's slide (`dm_zuri`'s
+`guard_back_set`) is the step table of the record's strength, 78 dots for heavy (130 units on Ryu,
+out of the following bats' way), unless the striking work's `atck_attr` (+0x1AC) has
+`ATR_BACK_WORK` (0x1000): then it is `back_spd_tbl` by the power (with the weights), away from that
+work; the first bat has it, and Ryu moves under 10 units. With all fired she holds 22/2 for 48
+frames, then stands, or falls with a jump's gravity, and lands free. Measured against Ryu
+(`tests/autotest/test_morrigan_shower.py`): from a jump straight up with Ryu across the screen she
+holds 266 units up; her flash stops the fight for 36 frames (`game_stop`), in which her routine
+doesn't run, so the first burst leaves 3 frames after the stop ends, while Ryu still has 6 of the
+10 frames of `hit_stop` its end gives him. The bats' straight-stretch headings run from 20 degrees
+down to 40 up; no bat turns more than 3 degrees in a game frame or ends up more than 90 degrees
+from its launch heading. 14 of the 16 hit as one combo, 41 damage (4, 4, 4, 3 ... 2), the first 22
+frames into the firing and the second 7 frames later, Ryu on his feet between; on the ground from
+200 units away, 14, 41, the first two 2 frames apart; mashed early from 300 units away, 20 bats and
+20 hits, 47; mashed after the second burst, 16 bats. Guarding, 14 chips of 1 and no hit. In a jump
+right over Ryu, up to 11 bats give up at once and 5 hit; in a super jump over him none hits; a
+super jump forward by Ryu as she spreads her wings, from 300 units away, leaves none hitting. A second
+Shower as soon as she can move after the first finds Ryu out of his hit stun: its first hit starts a
+new combo.
+
 The other move types nothing assigns either run a used routine or set no animation: Hulk 1, 7
 and 8; Juggernaut 5, 6 and 8 (`pl_stand_ret`); Storm 7, 9 and 10 (empty routines); Silver Samurai
 12; Omega Red 13 to 15; Iron Man 9; Thanos 5 and 7; Jin 6; Sabretooth 6. Mega Man's 13 is past the
@@ -1398,7 +1502,8 @@ borrowed-power animations of Rogue's (21/14 to 21/17, 21/21, 21/31; Power Drain 
 Ken's, Zangief's, Cammy's, Wolverine's, Bone Wolverine's and Akuma's; the new art is mostly the
 effects drawn on her own body frames), Colossus's lift-and-hurl set (15/10 to 15/22 and 20/8,
 with no boxes and no hold grips; the Mayhem feature `colossus_lift` plays 15/11, 15/12, 15/19
-and 15/20, and makes 15/10 pieces of 15/19), Sakura's chain of sweeps (22/11) and Spiral's six-armed kick
+and 15/20, and makes 15/10 pieces of 15/19), Dhalsim's counter poses (21/8 to 21/10, played by
+the Mayhem feature `dhalsim_counter`), Sakura's chain of sweeps (22/11) and Spiral's six-armed kick
 (20/4, frames 5 to 8).
 
 Some normals that look unused are picked by a held direction, the range, a chain or a state:

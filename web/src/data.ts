@@ -180,6 +180,9 @@ export const INPUT: Record<string, [string, string?][]> = {
   sakura_haru_ichiban: [['↓↘→ + LK+HK'], ['↓↙←↓↙← + LK/HK', 'in her dark form']],
   colossus_lift: [['↓↙← + LP/HP', 'next to the opponent, standing or knocked down'],
     ['←↓↙ + LP/HP', 'anti-air: the opponent in the air']],
+  dhalsim_counter: [['←↓↙ + LP/HP', 'medium counter, on the ground'], ['←↓↙ + LK/HK', 'low counter, on the ground'],
+    ['←↓↙ + LP/HP/LK/HK', 'air counter, in the air']],
+  morrigan_shower: [['↓↙← + LP+HP', 'on the ground or in the air'], ['LP / HP', 'mashed before the second burst: up to 20 bats']],
 };
 /** the build order of feature ids */
 export const ORDER = items.map(i => i.id);

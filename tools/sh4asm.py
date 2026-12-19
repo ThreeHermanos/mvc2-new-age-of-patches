@@ -125,7 +125,8 @@ def _table():
     for op, base in (('fmov', 0xF00C), ('fadd', 0xF000), ('fsub', 0xF001), ('fmul', 0xF002),
                      ('fdiv', 0xF003), ('fcmp/eq', 0xF004), ('fcmp/gt', 0xF005)):
         add(op, f'{FR},{FR}', ftwo(base))
-    for op, base in (('fneg', 0xF04D), ('fabs', 0xF05D), ('fldi0', 0xF08D), ('fldi1', 0xF09D)):
+    for op, base in (('fneg', 0xF04D), ('fabs', 0xF05D), ('fsqrt', 0xF06D), ('fldi0', 0xF08D),
+                     ('fldi1', 0xF09D)):
         add(op, FR, one(base))
     add('flds', f'{FR},fpul', one(0xF01D))
     add('fsts', f'fpul,{FR}', one(0xF00D))

@@ -66,6 +66,24 @@ dash's direction and speed, the second jump, or the bar spent and the timer for
 Speed-Up. It takes about 3 seconds a test. The sweep is not part of
 `--suite regression`.
 
+## Sparring with Dhalsim's counters
+
+`tools/autotest/spar.py` opens Flycast on the screen for a person to play Dhalsim
+while a Lua script (`dhalsim_spar.lua`) plays Ryu on side 2. Ryu attacks into each
+counter Dhalsim starts with what that counter catches (`--wrong`: with what it
+doesn't), or on his own every few seconds (`--drill`). Each attack and whether it was
+countered are printed as they happen. Build the disc first, then:
+
+```
+python tools/mvc2.py build quick_start quick_training dhalsim_counter quick_start.p1=dhalsim+ken+akuma quick_start.p2=ryu+ken+akuma
+python tools/autotest/spar.py build                 # Ryu attacks into each counter
+python tools/autotest/spar.py build --drill all     # Ryu attacks on his own, each kind in turn
+python tools/autotest/spar.py build --selftest --stop-after 60   # the script plays both sides
+```
+
+It doesn't take the autotest lock, so don't start it while a test run is going. Its
+sandbox is `spar/flycast/` in the disc folder (`build/spar/flycast/` for `build`).
+
 ## How it works
 
 1. **Group the tests.** Tests that need the same build (the same features and the
