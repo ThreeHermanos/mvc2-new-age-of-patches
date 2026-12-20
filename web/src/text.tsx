@@ -1,9 +1,10 @@
 /* The notes' text: lines containing "|" form a small table (first line = header); other
-   lines stay as text (shown with white-space: pre-line). "(see Basics)" opens the Basics dialog. */
+   lines stay as text (shown with white-space: pre-line). "(see Basics)" opens the Basics dialog, and a https:// address becomes a link. */
 import type { ReactNode } from 'react';
 import { useApp } from './ctx';
 
 const SEE = '(see Basics)';
+const LINK = /(https:\/\/[^\s)]+)/;
 
 export function Cell({ text }: { text?: string }) {
   const { showBasics } = useApp();
@@ -13,7 +14,10 @@ export function Cell({ text }: { text?: string }) {
     const t = lines.join('\n').replace(/^\n+|\n+$/g, '');
     t.split(SEE).forEach((part, i) => {
       if (i) out.push(<span key={out.length}>(see <button type="button" className="link see" onClick={showBasics}>Basics</button>)</span>);
-      if (part) out.push(part);
+      part.split(LINK).forEach((bit, k) => {
+        if (k % 2) out.push(<a key={out.length} href={bit} target="_blank" rel="noopener noreferrer">{bit}</a>);
+        else if (bit) out.push(bit);
+      });
     });
     lines = [];
   };
