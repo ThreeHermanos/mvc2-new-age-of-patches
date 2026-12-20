@@ -250,6 +250,10 @@ each checked against the decomp:
   (0x4C) and Servbot's plane burst (0x7B) can knock out, a hit doing at least 1 damage. Measured
   in Versus (vital +0x420 poked to 1 and 2): Psylocke's taunt knocks out Jin, Servbot's plane
   burst knocks out Akuma, and Chun-Li's taunt leaves Sakura at 1. Training's `no_ko_flag` stops every knockout.
+- **Taunt chip** (`pl_dmg.c` `guard_ef_set`): every taunt hit record is a special (+2 `atck_kind`
+  0x10), so a guarded taunt hit takes the damage over 8 (at least 1) and can knock out. Chun-Li's
+  (0x56) and Sakura's (0x3C) also carry `NO_CHIP` (+0x12 0x02) and do nothing through a guard.
+  Measured in Versus: Jin's fully charged taunt knocks out a Jin at 1 vital, guarding or not.
 - **Small stun** (`pl_dmg.c` 359, `dm_data_set`): a hit's stun is its hit data +4
   (`piyo`) plus a random 0 to 2, and none at all when +4 is 0, as for almost every
   special. With a stun under 20, a meter (+0x1E1) at the stun or less, but not at 1, goes
