@@ -1012,22 +1012,24 @@ Repeats within the card
 
 Side note (not card text): tools/wall_jump.py's docstring (about lines 98-104) says Extra Jump's count is NOT reset by a wall jump and that Extra Jump's air jump comes before the wall jump; both are stale against tools/extra_jump.py (reset on action 2's tick; hook at the game's air-jump call, after the wall jump). The card follows the current code.
 
-#### Armor (super_armor)
+#### Armor (armor)
 | # | Claim (short quote) | Verdict | Evidence | Suggested fix |
 |---|---|---|---|---|
-| 1 | "Super Armor (the default), like Juggernaut, Hulk and Sentinel get from some of their moves" | OK | timed armour set by s_pl29.c (Juggernaut), s_pl0d.c:276 (Hulk), s_pl34.c:331 (Sentinel); ROW_KINDS default super_armor (patch_notes.py:130) | - |
-| 2 | "Hyper Armor, like Mecha Zangief's" | OK | s_pl01.c:3798 armor_flag = ARMOR_HEAVY; ours uses bit 0x40 on the same path (armor.py code_damage; pl_dmg.c:263) | - |
-| 3 | "it applies to every character you pick (a build has one style or the other)" | OK | armor.py docstring 9-11 (super_armor.only conflict), ROW_KINDS | - |
-| 4 | "on the ground, a hit doesn't stagger ... shake, take the damage and a little push back, and carry on" | OK | pl_dmg.c:225-273 (damage applied by dm_data_set, then armor_back_set + hit mark, return); armor_hit_shake | - |
-| 5 | "The hits taken add up, and the hit that reaches the armour's limit gets through" | IMPRECISE / MISSING number | armor_ck (pl_dmg.c:2571-2585): each hit adds its own value (hit record `jug`, byte 0x0F) and the hit that brings the total to armor_max = 60 (armor_tbl, chrdef.c:154: 50,60 for every selectable character) gets through. Values across all PLxx_DAT.BIN: light normals 20, mediums 40, heavies 50; 594 of 675 hyper hits and 735 of 1128 special hits are 60-100, so they get through at once. It is points, not a hit count: 2 lights or 1 medium are absorbed, the next hit gets through; one heavy is absorbed; most hyper combos are never absorbed | "Each hit adds to a limit of 60: lights 20, mediums 40, heavies 50; most hyper combos and many specials (60 or more) get through at once." |
-| 6 | "The count starts again once the character is free, or after a pause in the hits" (how long) | MISSING number | armor_wait = armor_time = 50 frames, set on each absorbed hit; at 0 the count is cleared (pl_dmg.c:2537, 2576); the count is also cleared when the limit hit gets through (2580) | "...or 50 frames after the last absorbed hit" |
-| 7 | "In the air, in hitstun or dizzy there is no armour" | OK (one case missing) | armor_ck returns 1 for routine_1 != 0, STANCE_AIR, STANCE_DOWN, N_DIZZY, KO | Add "or knocked down" |
-| 8 | Hyper: "no hit staggers ... on the ground, in the air or in the middle of a move" | OK | armor_flag path (pl_dmg.c:263-272) has no stance/routine test | - |
-| 9 | "They can still be knocked out, and they can still block and be thrown" | OK | KO branch comes before the armour branch (pl_dmg.c:240); guard is only skipped for ARMOR_HEAVY (0x80), ours is 0x40 (pl_dmg.c:204) | - |
-| 10 | "point character only, not for a partner called in as an assist" | OK | armor.py code_rule/code_damage test team_no (+0x411) == 0 | - |
+| 1 | "Super Armor, like Juggernaut, Hulk and Sentinel have" | OK | their main routines set armor_timer to 2 every frame: s_pl29.c:243 (Juggernaut), s_pl0d.c:276 (Hulk), s_pl34.c:331 (Sentinel) | - |
+| 2 | "Hyper Armor, like Colossus during his Super Armor hyper combo" | OK | s_pl32.c:1366 sp_armor_move sets armor_flag = ARMOR_ON for 600 frames; ours sets bit 0x40 on the same path during pl_damage (armor.py code_damage; pl_dmg.c:263) | - |
+| 3 | "Heavy Armor, like Mecha Zangief's ... can't block at all" | OK | s_pl01.c:3798 armor_flag = ARMOR_HEAVY, which stops every guard (pl_act.c:730-782, pl_dmg.c:204); ours sets guard_ng_timer to 2 every frame, which the same guard checks refuse (armor.py code_rule) | - |
+| 4 | "Pick each character's type on the row ... One menu sets everyone at once" | OK | patch_notes.py armor csets (armor_type.row_char_setting); the build takes armor_type.<character>=hyper/heavy | - |
+| 5 | Super: "shake, take the damage and a little push back, and carry on" | OK | pl_dmg.c:225-273 (damage applied by dm_data_set, then armor_back_set + hit mark, return); armor_hit_shake | - |
+| 6 | Super: "usually 20 for a light attack, 40 for a medium and 50 for a heavy ... The hit that takes the count to 60 gets through" | OK | armor_ck (pl_dmg.c:2571-2585): each hit adds its hit record's jug, armor_max = 60 (armor_tbl, chrdef.c:154) | - |
+| 7 | Super: "or 50 frames after the last hit it took" | OK | armor_wait = armor_time = 50, cleared at 0 (pl_dmg.c:2537, 2576) | - |
+| 8 | Super: "no armour in the air, in hitstun, dizzy or knocked down. They can still block" | OK | armor_ck returns 1 for routine_1 != 0, STANCE_AIR, STANCE_DOWN, N_DIZZY; the guard check comes first (pl_dmg.c:204-214) | - |
+| 9 | Hyper: "on the ground, in the air or in the middle of a move ... They can still block" | OK | armor_flag path (pl_dmg.c:263-272) has no stance or routine test; bit 0x40 isn't ARMOR_HEAVY, so the guard check runs | - |
+| 10 | "Colossus's own lasts 10 seconds, this one stays on" | OK | lw->armor_timer = 600 (s_pl32.c:1367); armor.rule runs every frame | - |
+| 11 | "can still be knocked out, and none of them stops a throw" | OK | the KO branch comes before the armour branch (pl_dmg.c:240); throws take their damage through catch_hit_set, not pl_damage | - |
+| 12 | "point character only, not for a partner called in as an assist" | OK | armor.py code_rule/code_damage test team_no (+0x411) == 0 | - |
 
 Repeats within the card
-- "Super Armor (the default)" appears in the summary and again in the details.
+- None.
 
 #### Top problems
 1. Extra Jump: "air normals and air specials can be used again" is WRONG. The game's air jump (pl_air_jump_ck, decomp pl_act.c:262-302) only resets the air normals (jump_atk_cnt). Used air specials (+0x1D4) and air dashes (+0x1D5) stay used, and the patch does not clear them either. Fix: "so the character's air normals can be used again."

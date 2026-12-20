@@ -335,8 +335,8 @@ def _(s):
 # --- armor on a heavy (side 2 has it) ------------------------------------------------
 # On the original, Juggernaut standing doesn't flinch from a
 # s.LP, s.HP or s.HK (action stays 0, reaction +0x005 stays 0; he takes 3/11/11), so
-# ground armor shows nothing on him. In the air he does react: Hyper Armor (any hit,
-# anywhere) shows there; Super Armor does nothing in the air (tools/armor) and its
+# ground armor shows nothing on him. In the air he does react: Hyper Armor (armor_type
+# hyper: any hit, anywhere) shows there; Super Armor does nothing in the air (tools/armor) and its
 # ground case is Ryu's (test_mayhem.py), so on him it is tested in the air: unchanged.
 def air_reaction(r):
     rows = [d for _, _, d in r.watches.get('w', [])]
@@ -360,7 +360,8 @@ def reacts(r):
     return a is not None and any(x not in ('0x3', '0x4') for x in a)
 
 
-@test('hyper_armor', 'Juggernaut: an air hit no longer knocks him out of his jump', features=['hyper_armor.juggernaut'],
+@test('armor', 'Juggernaut: with Hyper Armor an air hit no longer knocks him out of his jump',
+      features=['armor.juggernaut', 'armor_type.juggernaut=hyper'],
       p2=TEAM['juggernaut'], original=True)
 def _(s):
     jugg_air_hit(s)
@@ -371,7 +372,7 @@ def _(s):
                                                 "his action after the air hit", 'still jumping (0x3/0x4)', air_reaction(r)))
 
 
-@test('super_armor', 'Juggernaut: Super Armor does nothing in the air', features=['super_armor.juggernaut'],
+@test('armor', 'Juggernaut: Super Armor does nothing in the air', features=['armor.juggernaut'],
       p2=TEAM['juggernaut'])
 def _(s):
     jugg_air_hit(s)

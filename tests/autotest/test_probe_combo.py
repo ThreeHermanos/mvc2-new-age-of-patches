@@ -385,7 +385,7 @@ def _(s):
 
 
 for btn in ('LP', 'HP', 'HK'):
-    @test('super_armor', f'probe jugg flinch {btn}', features=[], p2='juggernaut+ken+akuma', timeout=600)
+    @test('armor', f'probe jugg flinch {btn}', features=[], p2='juggernaut+ken+akuma', timeout=600)
     def _(s, btn=btn):
         s.close_in(125)
         s.watch('w', act=s.pt[1].act, re=s.pt[1].field(0x005), hp=s.pt[1].health, x=s.dist())

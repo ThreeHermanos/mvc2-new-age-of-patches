@@ -243,7 +243,7 @@ export const SECTIONS: Section[] = [
               Marvelous Mayhem's Speed-Up his heavy c.HP loops the same way. A sped-up Chun-Li's s.HP and c.HP land twice at most.</p>
             <p>Ryu's up-held j.HK and Iceman's j.HK and ↓+j.HK at 0x20: 18 frames of hitstun, Ryu's up-forward jump-in +6 hit low and
               +10 high, Iceman's +10, and Ryu's s.HP and Hadouken combo after it (measured).</p></Info></>} />
-      <Spec name="Armour" tags={['Hulk', 'Juggernaut', 'Sentinel']} trigger="A hit that isn't guarded, on an armoured fighter who is on the ground and acting freely (not already hit, throwing or thrown, in the air, down or dizzy)."
+      <Spec name="Super Armor" tags={['Hulk', 'Juggernaut', 'Sentinel']} trigger="A hit that isn't guarded, on an armoured fighter who is on the ground and acting freely (not already hit, throwing or thrown, in the air, down or dizzy)."
         numbers={<ul><li>Always on for Hulk, Juggernaut and Sentinel. Zangief, Rogue, Silver Samurai and Jin have it only during particular moves.</li>
           <li>Each hit adds its record's byte 0x0F (jug) to a count; the armour takes the hit while the count stays under 60, and 50 frames with no hit clear it. On the disc lights add 20, heavies 50, sweeps 90.</li>
           <li>A taken hit does its damage and its hit mark, with no hitstun; then what the fighter was doing goes on.</li>
@@ -266,6 +266,25 @@ export const SECTIONS: Section[] = [
         play={<>Against Magneto's wake-up setups every single hit is taken; only his instant overhead on Juggernaut (j.HK, 60) breaks
           it in one. So a jump or a jab that a meaty stops on Ryu goes on for these three: the all-character matrices mark those
           cells "armour".</>} />
+      <Spec name="Hyper Armor" tags={['Colossus']} trigger="Any hit that isn't guarded, on a fighter whose armor_flag is set: on the ground, in the air or in the middle of a move."
+        numbers={<ul><li>Colossus's Super Armor hyper combo (↓↙← + 2P) sets armor_flag to ARMOR_ON (0x01) for 600 frames (10 s), with a timer gauge and a glow. A knock-out, a win pose or the 600 frames end it.</li>
+          <li>Every hit is taken, with no count and no limit. It does its damage and its hit mark, with no hitstun, and the fighter shakes as on Super Armor.</li>
+          <li>The guard check comes first, so the fighter can still block. Throws never reach it.</li>
+          <li>Silver Samurai at element level 2 or more gets the same ARMOR_ON from his power-up. Below level 2 the power-up gives him Super Armor's timed armour for 1152 frames instead.</li></ul>}
+        more={<ul><li>pl_damage: once the hit's damage is taken (dm_data_set), any nonzero armor_flag goes to the armour's knock-back and hit mark and returns, before the reaction. A hit while held in a hold puts the fighter back on his feet (or into his jump) first.</li>
+          <li>The shake is armor_move, run each frame while armor_flag or armor_timer_flag is set.</li>
+          <li>Marvelous Mayhem's Armor feature gives any character this type: bit 0x40 of armor_flag, a bit the game never uses, is set only while pl_damage runs (tools/armor.py).</li></ul>}
+        code={<><Code f="src/pl_dmg.c" l="263-273" fn="pl_damage" />, <Code f="src/s_pl32.c" l="1359-1368" fn="sp_armor_move" />, <Code f="src/s_pl32.c" l="266-280" fn="armor_glow" />, <Code f="src/s_pl2f.c" l="1694-1695" /></>}
+        play={<>No hit stops Colossus's moves while it is on, and he can still block, so a throw is the only way to stop him without taking hits back.</>} />
+      <Spec name="Heavy Armor" tags={['Zangief']} trigger="Any hit, on a fighter in Mecha Zangief's form: on the ground, in the air or in the middle of a move. No guard can start."
+        numbers={<ul><li>Zangief's Mecha Zangief hyper combo sets armor_flag to ARMOR_HEAVY (0x80), and the next one clears it. Giant SonSon and King Servbot also have it. A tag-in clears it.</li>
+          <li>Every hit is taken, as on Hyper Armor: its damage and hit mark, no hitstun, a shake.</li>
+          <li>The fighter can't block at all: pl_guard_req_ck, pl_air_guard_req_ck, pl_guard_req_now_ck and pl_guard_ok refuse while ARMOR_HEAVY is set, and pl_damage skips its guard check. The computer doesn't guard either.</li>
+          <li>Throws never reach it.</li></ul>}
+        more={<ul><li>ARMOR_HEAVY also picks Mecha Zangief's own stance and walk pictures (animations +6), the slower walk_spd_armor_tbl, heavy hit sounds (heavy_se_tbl) and a screen quake on landing and on each step.</li>
+          <li>guard_ng_timer (+0x1F0) also stops every guard while it is set, and the frame routine counts it down, but nothing in the game sets it. Marvelous Mayhem's Heavy Armor sets it to 2 every frame and takes hits as its Hyper Armor does, so no fighter takes Mecha Zangief's pictures or sounds (tools/armor.py).</li></ul>}
+        code={<><Code f="src/s_pl01.c" l="3798-3799" fn="iron_move" />, <Code f="src/pl_dmg.c" l="204" fn="pl_damage" />, <Code f="src/pl_act.c" l="730-782" fn="pl_guard_req_ck" />, <Code f="src/pl_main.c" l="269" />, <Code f="src/pl_sub.c" l="776-781" fn="pl_walk_spd_set" /></>}
+        play={<>Every attack on Mecha Zangief does its damage, since he can't block, but none stops him: the opponent trades hits or throws him.</>} />
       <Spec name="Pushback" trigger="A ground hit or block slides the defender back by a step table."
         numbers={<table className="grid"><thead><tr><th>Strength</th><th>Distance</th><th>Frames</th></tr></thead><tbody>
           <tr><td>Light</td><td className="num">30 dots</td><td className="num">11</td></tr><tr><td>Medium</td><td className="num">54 dots</td><td className="num">16</td></tr>

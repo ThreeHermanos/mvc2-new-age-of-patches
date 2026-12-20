@@ -24,7 +24,7 @@ You only ever run `mvc2.py`, or the release's program made from it. See the main
 | `infinite_air.py` | Infinite Air Moves: `patches/infinite_air.patch` (`infinite_air.core`), `patches/infinite_air/` | `game/` |
 | `extra_jump.py` | Extra Jump: `patches/extra_jump.patch` (`extra_jump.core`), `patches/extra_jump/` | `game/` |
 | `wall_jump.py` | Wall Jump: `patches/wall_jump.patch` (`wall_jump.core`), `patches/wall_jump/` | `game/` |
-| `armor.py` | Armor: `patches/armor.patch`, `patches/super_armor/`, `patches/hyper_armor/` | `game/` |
+| `armor.py` | Armor: `patches/armor.patch`, `patches/armor/` (types: `armor_type.py`) | `game/` |
 | `char_table.py` | Shared by `infinite_air.py`, `parry.py`, `universal_cancel.py`, `extra_jump.py`, `wall_jump.py` and `armor.py`: the per-character patches (a byte per character id in the feature's table) and their `features.txt` block | — |
 | `start_commands.py` | The start command list that Custom Combo, Speed-Up and Flight (and any later feature with a start command) let each character choose from: the shared command records (`patches/start_commands.patch`, feature `start_commands.core`), the per-character menu, and `python tools/start_commands.py`, which lists the commands each character already has a move on | `game/` |
 | `short_jump.py` | Short Jump: `patches/short_jump.patch`, `patches/short_jump/` | `game/` |

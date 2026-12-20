@@ -324,9 +324,9 @@
    "sys",
    "Gameplay",
    "Armor",
-   "Give the characters you pick armour, in one of two styles: Super Armor (the default), like Juggernaut, Hulk and Sentinel get from some of their moves, or Hyper Armor, like Mecha Zangief's.",
-   "Pick the style on the row; it applies to every character you pick (a build has one style or the other).\n\nSuper Armor: on the ground, a hit doesn't stagger the character: they shake, take the damage and a little push back, and carry on with what they were doing. Each hit adds to a count by its strength, usually 20 for a light attack, 40 for a medium and 50 for a heavy (most hyper combos and many specials count 60 or more). The hit that takes the count to 60 gets through as usual, and so does the rest of that combo. The count starts again once the character is free, or 50 frames after the last hit it took. There is no armour in the air, in hitstun, dizzy or knocked down.\n\nHyper Armor: no hit staggers the character, on the ground, in the air or in the middle of a move: they take the damage and carry on. They can still be knocked out, and they can still block and be thrown.\n\nEither way it works for the point character only, not for a partner called in as an assist.",
-   "super_armor"
+   "Give the characters you pick armour, each in one of the game's three types: Super Armor, like Juggernaut, Hulk and Sentinel have, Hyper Armor, like Colossus during his Super Armor hyper combo, or Heavy Armor, like Mecha Zangief's.",
+   "Pick each character's type on the row (Super Armor unless you change it). One menu sets everyone at once.\n\nSuper Armor: on the ground, a hit doesn't stagger the character: they shake, take the damage and a little push back, and carry on with what they were doing. Each hit adds to a count by its strength, usually 20 for a light attack, 40 for a medium and 50 for a heavy (most hyper combos and many specials count 60 or more). The hit that takes the count to 60 gets through as usual, and so does the rest of that combo. The count starts again once the character is free, or 50 frames after the last hit it took. There is no armour in the air, in hitstun, dizzy or knocked down. They can still block.\n\nHyper Armor: no hit staggers the character, on the ground, in the air or in the middle of a move: they shake, take the damage and carry on. They can still block. Colossus's own lasts 10 seconds, this one stays on.\n\nHeavy Armor: the same as Hyper Armor, but the character can't block at all, on the ground or in the air.\n\nEvery type takes the damage, so the character can still be knocked out, and none of them stops a throw. It works for the point character only, not for a partner called in as an assist. Juggernaut, Hulk and Sentinel have Super Armor already, so giving them Super Armor changes nothing.",
+   "armor"
   ],
   [
    "sys",
@@ -5805,7 +5805,7 @@
     ]
    ]
   },
-  "super_armor": {
+  "armor": {
    "chars": [
     [
      "akuma",
@@ -6150,15 +6150,27 @@
     "bone_wolverine",
     "servbot"
    ],
-   "kinds": [
-    [
-     "super_armor",
-     "Super Armor"
-    ],
-    [
-     "hyper_armor",
-     "Hyper Armor"
-    ]
+   "csets": [
+    {
+     "feature": "armor_type",
+     "suffix": "",
+     "name": "Type",
+     "default": "super",
+     "options": [
+      [
+       "Super Armor",
+       "super"
+      ],
+      [
+       "Hyper Armor",
+       "hyper"
+      ],
+      [
+       "Heavy Armor",
+       "heavy"
+      ]
+     ]
+    }
    ]
   }
  },
@@ -6928,232 +6940,6 @@
   ],
   "ground_combos.servbot": [
    "ground_normal_weights"
-  ],
-  "super_armor.only": [
-   "hyper_armor.akuma",
-   "hyper_armor.amingo",
-   "hyper_armor.anakaris",
-   "hyper_armor.bb_hood",
-   "hyper_armor.blackheart",
-   "hyper_armor.bone_wolverine",
-   "hyper_armor.cable",
-   "hyper_armor.cammy",
-   "hyper_armor.captain_america",
-   "hyper_armor.captain_commando",
-   "hyper_armor.charlie",
-   "hyper_armor.chun_li",
-   "hyper_armor.colossus",
-   "hyper_armor.cyclops",
-   "hyper_armor.dan",
-   "hyper_armor.dhalsim",
-   "hyper_armor.doom",
-   "hyper_armor.felicia",
-   "hyper_armor.gambit",
-   "hyper_armor.guile",
-   "hyper_armor.hayato",
-   "hyper_armor.hulk",
-   "hyper_armor.iceman",
-   "hyper_armor.iron_man",
-   "hyper_armor.jill",
-   "hyper_armor.jin",
-   "hyper_armor.juggernaut",
-   "hyper_armor.ken",
-   "hyper_armor.m_bison",
-   "hyper_armor.magneto",
-   "hyper_armor.marrow",
-   "hyper_armor.mega_man",
-   "hyper_armor.morrigan",
-   "hyper_armor.omega_red",
-   "hyper_armor.psylocke",
-   "hyper_armor.rogue",
-   "hyper_armor.roll",
-   "hyper_armor.ruby_heart",
-   "hyper_armor.ryu",
-   "hyper_armor.sabretooth",
-   "hyper_armor.sakura",
-   "hyper_armor.sentinel",
-   "hyper_armor.servbot",
-   "hyper_armor.shuma_gorath",
-   "hyper_armor.silver_samurai",
-   "hyper_armor.sonson",
-   "hyper_armor.spider_man",
-   "hyper_armor.spiral",
-   "hyper_armor.storm",
-   "hyper_armor.strider",
-   "hyper_armor.thanos",
-   "hyper_armor.tron",
-   "hyper_armor.venom",
-   "hyper_armor.war_machine",
-   "hyper_armor.wolverine",
-   "hyper_armor.zangief"
-  ],
-  "hyper_armor.ryu": [
-   "super_armor.only"
-  ],
-  "hyper_armor.zangief": [
-   "super_armor.only"
-  ],
-  "hyper_armor.guile": [
-   "super_armor.only"
-  ],
-  "hyper_armor.morrigan": [
-   "super_armor.only"
-  ],
-  "hyper_armor.anakaris": [
-   "super_armor.only"
-  ],
-  "hyper_armor.strider": [
-   "super_armor.only"
-  ],
-  "hyper_armor.cyclops": [
-   "super_armor.only"
-  ],
-  "hyper_armor.wolverine": [
-   "super_armor.only"
-  ],
-  "hyper_armor.psylocke": [
-   "super_armor.only"
-  ],
-  "hyper_armor.iceman": [
-   "super_armor.only"
-  ],
-  "hyper_armor.rogue": [
-   "super_armor.only"
-  ],
-  "hyper_armor.captain_america": [
-   "super_armor.only"
-  ],
-  "hyper_armor.spider_man": [
-   "super_armor.only"
-  ],
-  "hyper_armor.hulk": [
-   "super_armor.only"
-  ],
-  "hyper_armor.venom": [
-   "super_armor.only"
-  ],
-  "hyper_armor.doom": [
-   "super_armor.only"
-  ],
-  "hyper_armor.tron": [
-   "super_armor.only"
-  ],
-  "hyper_armor.jill": [
-   "super_armor.only"
-  ],
-  "hyper_armor.hayato": [
-   "super_armor.only"
-  ],
-  "hyper_armor.ruby_heart": [
-   "super_armor.only"
-  ],
-  "hyper_armor.sonson": [
-   "super_armor.only"
-  ],
-  "hyper_armor.amingo": [
-   "super_armor.only"
-  ],
-  "hyper_armor.marrow": [
-   "super_armor.only"
-  ],
-  "hyper_armor.cable": [
-   "super_armor.only"
-  ],
-  "hyper_armor.chun_li": [
-   "super_armor.only"
-  ],
-  "hyper_armor.mega_man": [
-   "super_armor.only"
-  ],
-  "hyper_armor.roll": [
-   "super_armor.only"
-  ],
-  "hyper_armor.akuma": [
-   "super_armor.only"
-  ],
-  "hyper_armor.bb_hood": [
-   "super_armor.only"
-  ],
-  "hyper_armor.felicia": [
-   "super_armor.only"
-  ],
-  "hyper_armor.charlie": [
-   "super_armor.only"
-  ],
-  "hyper_armor.sakura": [
-   "super_armor.only"
-  ],
-  "hyper_armor.dan": [
-   "super_armor.only"
-  ],
-  "hyper_armor.cammy": [
-   "super_armor.only"
-  ],
-  "hyper_armor.dhalsim": [
-   "super_armor.only"
-  ],
-  "hyper_armor.m_bison": [
-   "super_armor.only"
-  ],
-  "hyper_armor.ken": [
-   "super_armor.only"
-  ],
-  "hyper_armor.gambit": [
-   "super_armor.only"
-  ],
-  "hyper_armor.juggernaut": [
-   "super_armor.only"
-  ],
-  "hyper_armor.storm": [
-   "super_armor.only"
-  ],
-  "hyper_armor.sabretooth": [
-   "super_armor.only"
-  ],
-  "hyper_armor.magneto": [
-   "super_armor.only"
-  ],
-  "hyper_armor.shuma_gorath": [
-   "super_armor.only"
-  ],
-  "hyper_armor.war_machine": [
-   "super_armor.only"
-  ],
-  "hyper_armor.silver_samurai": [
-   "super_armor.only"
-  ],
-  "hyper_armor.omega_red": [
-   "super_armor.only"
-  ],
-  "hyper_armor.spiral": [
-   "super_armor.only"
-  ],
-  "hyper_armor.colossus": [
-   "super_armor.only"
-  ],
-  "hyper_armor.iron_man": [
-   "super_armor.only"
-  ],
-  "hyper_armor.sentinel": [
-   "super_armor.only"
-  ],
-  "hyper_armor.blackheart": [
-   "super_armor.only"
-  ],
-  "hyper_armor.thanos": [
-   "super_armor.only"
-  ],
-  "hyper_armor.jin": [
-   "super_armor.only"
-  ],
-  "hyper_armor.captain_commando": [
-   "super_armor.only"
-  ],
-  "hyper_armor.bone_wolverine": [
-   "super_armor.only"
-  ],
-  "hyper_armor.servbot": [
-   "super_armor.only"
   ]
  },
  "generated": {

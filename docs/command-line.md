@@ -63,7 +63,7 @@ lists them all.
 Some features take settings, written `FEATURE.KEY=VALUE` (no spaces). The patch
 notes page writes them from its menus; these are the same settings by hand. A
 setting needs the feature it belongs to in the same command (`flight_time` needs
-`flight` or `flight.<character>`, and so on). Characters you don't name keep the
+`flight` or `flight.<character>`, `armor_type.<character>` needs `armor.<character>`, and so on). Characters you don't name keep the
 default.
 
 | Setting | Values | Default |
@@ -82,6 +82,7 @@ default.
 | `custom_combo_shadows.<character>_command=N`, `.command=N` | Custom Combo's start command: 1 to 8 from the start command list below | 0, its default |
 | `speed_up_command.<character>=N`, `speed_up_command.all=N` | Speed-Up's start command: 1 to 8 from the start command list below | 0, its default |
 | `flight_command.<character>=N`, `flight_command.all=N` | Flight's command, which starts and ends flight: 1 to 8 from the start command list below | 0, quarter circle back + LK+HK |
+| `armor_type.<character>=super\|hyper\|heavy` | The armour `armor.<character>` gives: Super Armor (Juggernaut's, Hulk's and Sentinel's), Hyper Armor (Colossus's Super Armor) or Heavy Armor (Mecha Zangief's, no blocking) | `super` |
 
 The start command list, shared by every feature with a start command setting
 (arrows for a character facing right, PP both punches and KK both kicks, as the
