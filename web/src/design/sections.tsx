@@ -365,6 +365,13 @@ export const SECTIONS: Section[] = [
         numbers="One OTG per knockdown: after it the fighter is invincible for the rest of that knockdown and gets up with a back roll."
         code={<><Code f="src/pl_dmg.c" l="142-151" />, <Code f="src/pl_dm.c" l="348" /></>}
         play="Any attack that reaches the lying hurt boxes can OTG; the classic is a low into a launcher. Throws can't take a lying fighter." />
+      <Spec name="Combo words and the announcer" trigger="A combo of 3 hits or more ends, 30 frames after its last hit."
+        numbers={<ul><li>The word by the combo's hits: 3, 4, 6, 8, 10, 30, 50 and 100 or more each have their own. 8 and 9 hits give VERY GOOD.</li>
+          <li>Each word asks for an announcer line from bank 0x3D (<code>na_req</code>), by the table <code>ef12_se_tbl</code> (0x8C160AF0 on the disc): lines 16, 17, 19, 18, 20, 21, 22 and 23 in that order. Line 23, the 100-hit combo's, is "Marvelous!" (heard on a test disc that gave it to 8-hit combos).</li>
+          <li>One word work for each side (<code>ef12</code>), run by <code>ef12_main</code> through a table of four states. A word is its kind in <code>size_top</code> (+0x13C) and <code>type</code> 3. Under the word, outside versus play and for a side a person plays, the combo's bonus points (<code>work3</code>).</li></ul>}
+        more={<>Marvelous Mayhem's Tea Bag Balance (<Tool f="tools/teabag.py">teabag</Tool>) starts VERY GOOD and line 23 from the word work's own state routine, with no bonus line.</>}
+        code={<><Code f="src/ef12.c" fn="ef12_hit_end" />, <Code f="src/sound.c" fn="na_req" /></>}
+        play="The longer the combo, the bigger the word and the line." />
       <Warn>No wall bounce: the code has a bounce reaction for a few moves, but a launched fighter that meets the wall only stops. No guard break meter either.</Warn>
     </>,
   },
@@ -794,7 +801,8 @@ export const SECTIONS: Section[] = [
           <li>Rise 30 frames for everyone (measured).</li>
           <li>Forward roll 42 (back, down-back or down + a button during the knockdown, after the throws and the hit reactions that set <code>ukemi_flag</code>, the sweep's among them); back roll 30, only after an OTG.</li>
           <li>An air hit that knocks down sets <code>down_hit_flag</code>, so lying down ends at once: after an air-combo slam the get-up starts 12 frames after landing.</li>
-          <li>Every get-up frame: can't be hit or thrown.</li></ul>}
+          <li>Every get-up frame: can't be hit or thrown.</li>
+          <li>The stance (<code>pl_stance</code> +0x1F9) is lying down (3) only until the lying animation ends: the get-up's setup (<code>act_get_up</code>, 0x8C0538D2) makes it crouching (1). A knocked-out fighter stays lying.</li></ul>}
         more={<ul><li>The rise ends on the frame marked END, where <Code f="src/pl_char.c" l="97" fn="pl_char_move" /> returns below 0 and <Code f="src/pl_main.c" l="867" fn="act_get_up_rise" /> stands him up. What the animation goes on to after it never plays, so the frame lengths added past END overcount (Guile's 36, Thanos's 32).</li>
           <li>Measured: after Ken's and Magneto's sweeps Ryu rolls straight from the hit reaction, about 500 units forward, without lying down, while the sweeper is still recovering, so no wake-up setup can be in place for it. Magneto's air-combo slam gave no roll.</li>
           <li>Training's dummy with air recovery on techs every knock-back into the air: <Code f="src/pl_com.c" l="236-252" fn="sjump_ukemi_ck" /> sets
