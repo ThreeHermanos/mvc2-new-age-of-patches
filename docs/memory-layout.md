@@ -243,6 +243,11 @@ each checked against the decomp:
   0x80. Six taunts have such frames: Psylocke 20/5, Chun-Li 20/7 (its first 21 frames), Sakura
   20/0, Jin's charged 20/7, Rogue 20/22 and Silver Samurai 21/37. Measured: all six cancel into
   a hyper combo, and Akuma's taunt, with no such frames, does not.
+- **Taunt knockouts** (`pl_dmg.c`, HIT_DATA +0x12 `hit_flag` 0x20 `NO_KO`): Chun-Li's (record
+  0x56) and Sakura's (0x3C) taunt hits leave 1 vital. Psylocke's (0x31), Jin's charged swing
+  (0x4C) and Servbot's plane burst (0x7B) can knock out, a hit doing at least 1 damage. Measured
+  in Versus (vital +0x420 poked to 1 and 2): Psylocke's taunt knocks out Jin, and Chun-Li's
+  leaves Sakura at 1. Training's `no_ko_flag` stops every knockout.
 - **Small stun** (`pl_dmg.c` 359, `dm_data_set`): a hit's stun is its hit data +4
   (`piyo`) plus a random 0 to 2, and none at all when +4 is 0, as for almost every
   special. With a stun under 20, a meter (+0x1E1) at the stun or less, but not at 1, goes
