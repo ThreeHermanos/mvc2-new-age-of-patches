@@ -1477,7 +1477,16 @@ with `NO_CHIP` (0x02) in `hit_flag` (byte 0x12), so a guard takes no chip from i
 out of the following bats' way), unless the striking work's `atck_attr` (+0x1AC) has
 `ATR_BACK_WORK` (0x1000): then it is `back_spd_tbl` by the power (with the weights), away from that
 work; the first bat has it, and Ryu moves under 10 units. With all fired she holds 22/2 for 48
-frames, then stands, or falls with a jump's gravity, and lands free. Measured against Ryu
+frames, then stands, or falls with a jump's gravity, and lands free. It is a delayed hyper combo
+too: `pl_delay_hyper_ck` runs the point's partner's `pl_tbl[13]` (`TBL_DELAY_CK`, file 0x538C,
+`pl03_delay_ck` at +0x614) during the point's hyper, with the point's buttons copied in, never
+her `pl_tbl[1]`. That entry points at code that checks the same command on `com_w11` and a bar,
+sets `delay_sp_type` (+0x258) to 10 and returns 1, or goes on to `pl03_delay_ck`. The point tags
+out (`act_st` 28), and `act_change_hyper_move` starts the move once she lands, standing. As a
+delayed hyper (`team_type` +0x255 = 6) the move sets `stop_move_flag` (+0x3F0) 0xFF and
+`stop_move_timer` (+0x3F1) 16 at its start and the timer to 2 each frame of the wings, both 0 at
+the flash, as her own Finishing Shower does, so she moves through her partner's flash. A delayed
+hyper always starts on the floor, so no partner can come in with an air hyper. Measured against Ryu
 (`tests/autotest/test_morrigan_shower.py`): from a jump straight up with Ryu across the screen she
 holds 266 units up; her flash stops the fight for 36 frames (`game_stop`), in which her routine
 doesn't run, so the first burst leaves 3 frames after the stop ends, while Ryu still has 6 of the
@@ -1490,7 +1499,8 @@ frames into the firing and the second 7 frames later, Ryu on his feet between; o
 right over Ryu, up to 11 bats give up at once and 5 hit; in a super jump over him none hits; a
 super jump forward by Ryu as she spreads her wings, from 300 units away, leaves none hitting. A second
 Shower as soon as she can move after the first finds Ryu out of his hit stun: its first hit starts a
-new combo.
+new combo. With Ryu on point and Morrigan his partner, the command during his Shinku Hadouken brings
+her in with the Shower: 16 bats, 2 bars in all.
 
 The other move types nothing assigns either run a used routine or set no animation: Hulk 1, 7
 and 8; Juggernaut 5, 6 and 8 (`pl_stand_ret`); Storm 7, 9 and 10 (empty routines); Silver Samurai
