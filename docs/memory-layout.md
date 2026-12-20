@@ -242,7 +242,9 @@ each checked against the decomp:
   to -1. A hyper combo may then cancel it on the frames whose attack phase (+0x14A & 0xE0) is
   0x80. Six taunts have such frames: Psylocke 20/5, Chun-Li 20/7 (its first 21 frames), Sakura
   20/0, Jin's charged 20/7, Rogue 20/22 and Silver Samurai 21/37. Measured: all six cancel into
-  a hyper combo, and Akuma's taunt, with no such frames, does not.
+  a hyper combo, and Akuma's taunt, with no such frames, does not. The same attack phase asks
+  for proximity guard: an opponent holding back near a taunting Rogue blocks though her taunt
+  has no attack box (measured), as with Storm's captured poses (`storm_captured_guard`).
 - **Taunt knockouts** (`pl_dmg.c`, HIT_DATA +0x12 `hit_flag` 0x20 `NO_KO`): Chun-Li's (record
   0x56) and Sakura's (0x3C) taunt hits leave 1 vital. Psylocke's (0x31), Jin's charged swing
   (0x4C) and Servbot's plane burst (0x7B) can knock out, a hit doing at least 1 damage. Measured
