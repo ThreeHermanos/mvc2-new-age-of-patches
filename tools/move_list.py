@@ -980,7 +980,8 @@ def read_cmd_atck(dec):
 def _w(name=None, input=None, note=None, drop=False, section=None):
     return {k: v for k, v in (('name', name), ('input', input), ('note', note), ('drop', drop), ('section', section)) if v}
 
-DRAIN = 'Only after Power Drain has taken that character\'s power.'
+DRAIN = ('Never runs in the game: Power Drain sets the drained character\'s id in power_type, but power_set writes '
+         'Rogue\'s own id back before this move\'s check reads it.')
 DARK = 'Dark Sakura only.'
 WIKI = {
  1: {'Flying Powerbomb (Atomic Suplex up close)': _w('Flying Power Bomb', note='Atomic Suplex when close.'),
@@ -999,14 +1000,14 @@ WIKI = {
  7: {'Drill Claw': _w(input='stick direction + HP + LK (also in the air)'), 'Berserker Charge': _w(note='Called Berserker Mode in some move lists.')},
  8: {'Kocho-Gakure': _w('Butterfly Hide'), 'A leaping slash, LP then back and HK; not in the move list': _w('Leaping slash (hidden)', note='Not in the published move lists.')},
  9: {'Ice Beam, in the air': _w('Ice Beam (air)')},
- 10: {'Screw Piledriver, Zangief\'s power': _w('Screw Piledriver (stolen)', note=DRAIN),
-      'Ken\'s power: a leap forward and down': _w('Leap (stolen from Ken)', note=DRAIN),
-      'Berserker Barrage, Wolverine\'s power': _w('Berserker Barrage (stolen)', note=DRAIN),
-      'Cannon Spike, Cammy\'s power': _w('Cannon Spike (stolen)', note=DRAIN),
-      'Shun Goku Satsu, Akuma\'s power': _w('Shun Goku Satsu (stolen)', note=DRAIN),
+ 10: {'Screw Piledriver, Zangief\'s power': _w('Screw Piledriver (stolen, never runs)', note=DRAIN),
+      'Ken\'s power: a leap forward and down': _w('Leap (stolen from Ken, never runs)', note=DRAIN),
+      'Berserker Barrage, Wolverine\'s power': _w('Berserker Barrage (stolen, never runs)', note=DRAIN),
+      'Cannon Spike, Cammy\'s power': _w('Cannon Spike (stolen, never runs)', note=DRAIN),
+      'Shun Goku Satsu, Akuma\'s power': _w('Shun Goku Satsu (stolen, never runs)', note=DRAIN),
       'Goodnight Sugah': _w('Goodnight Sugar'),
-      'Berserker Barrage X, Wolverine\'s power (team hyper)': _w('Berserker Barrage X (stolen)', note=DRAIN),
-      'Shoryu-Reppa, Ken\'s power (team hyper)': _w('Shoryu-Reppa (stolen)', note=DRAIN)},
+      'Berserker Barrage X, Wolverine\'s power (team hyper)': _w('Berserker Barrage X (stolen, never runs)', note=DRAIN),
+      'Shoryu-Reppa, Ken\'s power (team hyper)': _w('Shoryu-Reppa (stolen, never runs)', note=DRAIN)},
  11: {'Roll': _w('Cartwheel')},
  13: {'Gamma Charge, upward': _w('Gamma Charge (anti-air)')},
  14: {'Sp_gamma': _w('Launcher')},

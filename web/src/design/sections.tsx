@@ -285,6 +285,16 @@ export const SECTIONS: Section[] = [
           <li>guard_ng_timer (+0x1F0) also stops every guard while it is set, and the frame routine counts it down, but nothing in the game sets it. Marvelous Mayhem's Heavy Armor sets it to 2 every frame and takes hits as its Hyper Armor does, so no fighter takes Mecha Zangief's pictures or sounds (tools/armor.py).</li></ul>}
         code={<><Code f="src/s_pl01.c" l="3798-3799" fn="iron_move" />, <Code f="src/pl_dmg.c" l="204" fn="pl_damage" />, <Code f="src/pl_act.c" l="730-782" fn="pl_guard_req_ck" />, <Code f="src/pl_main.c" l="269" />, <Code f="src/pl_sub.c" l="776-781" fn="pl_walk_spd_set" /></>}
         play={<>Every attack on Mecha Zangief does its damage, since he can't block, but none stops him: the opponent trades hits or throws him.</>} />
+      <Spec name="Abyss's hits" tags={['Abyss']} trigger="Any hit on one of Abyss's three forms (the boss, ids 0x18 to 0x1A)."
+        numbers={<ul><li>ABYSS_CK sends every hit to abyss_damage, so the shared reactions (dm_tbl, dm_char_set, dm_air_char_set) never run for him: no knockdown, no launch, no dizzy, no air hit.</li>
+          <li>A hit in his normal state or in the air goes on his armour count (abyss_jug, else jug) and he plays no reaction.</li>
+          <li>A hit during one of his moves, or the knock-out blow, plays abyss_dm_zuri: 13/0, 13/1 or 13/2 by the hit's strength, as dm_char_set picks the standing upper-body reaction.</li>
+          <li>Throws pass him by: catch_ck and the command-throw check return 0 for him.</li></ul>}
+        more={<ul><li>So the rest of group 13 and groups 16 and 17 are never played for him. Most of those entries point to the same data as 13/0 to 13/2;
+            the rest share data or pictures with animations he does play (13/28 in the first form has his walk back's pictures, 13/6 in the second his win pose's, 13/6 in the third his air guard's). Only 13/9 in the first form, a fall to the floor, is never seen.</li>
+          <li>In the first and third forms 13/2 points to 13/1's data, so a heavy hit looks like a medium there.</li></ul>}
+        code={<><Code f="src/pl_dmg.c" l="170-173" fn="pl_damage" />, <Code f="src/pl_dmg.c" l="2465-2521" fn="abyss_damage" />, <Code f="src/pl_dmg.c" l="1206-1224" fn="abyss_dm_zuri" />, <Code f="src/hit.c" l="331-333" fn="catch_ck" />, <Code f="src/pl_act.c" l="712" /></>}
+        play={<>Nothing knocks Abyss down, launches him or dizzies him, and nothing throws him: damage and the armour count are the only ways through.</>} />
       <Spec name="Pushback" trigger="A ground hit or block slides the defender back by a step table."
         numbers={<table className="grid"><thead><tr><th>Strength</th><th>Distance</th><th>Frames</th></tr></thead><tbody>
           <tr><td>Light</td><td className="num">30 dots</td><td className="num">11</td></tr><tr><td>Medium</td><td className="num">54 dots</td><td className="num">16</td></tr>

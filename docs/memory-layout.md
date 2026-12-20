@@ -1508,13 +1508,19 @@ and 8; Juggernaut 5, 6 and 8 (`pl_stand_ret`); Storm 7, 9 and 10 (empty routines
 end of his routine table. Juggernaut's `unused_jmp` plays 20/3, which his live code also plays.
 
 Among the animations nothing plays, those with art that no played animation shows include six
-borrowed-power animations of Rogue's (21/14 to 21/17, 21/21, 21/31; Power Drain gives only
-Ken's, Zangief's, Cammy's, Wolverine's, Bone Wolverine's and Akuma's; the new art is mostly the
-effects drawn on her own body frames), Colossus's lift-and-hurl set (15/10 to 15/22 and 20/8,
+borrowed-power animations of Rogue's (21/14 to 21/17, 21/21, 21/31, which nothing sets; the new
+art is mostly the effects drawn on her own body frames), Colossus's lift-and-hurl set (15/10 to 15/22 and 20/8,
 with no boxes and no hold grips; the Mayhem feature `colossus_lift` plays 15/11, 15/12, 15/19
 and 15/20, and makes 15/10 pieces of 15/19), Dhalsim's counter poses (21/8 to 21/10, played by
 the Mayhem feature `dhalsim_counter`), Sakura's chain of sweeps (22/11) and Spiral's six-armed kick
 (20/4, frames 5 to 8).
+
+Rogue's code also holds complete borrowed moves (Ken's Shoryuken and Shoryu-Reppa, Zangief's
+Screw Piledriver, Cammy's drill, Wolverine's Berserker Barrage and Barrage X, Akuma's Shun Goku
+Satsu, Juggernaut's charge into a crawl), each behind a check of `power_type` (her work +0x2A8).
+Power Drain and Goodnight Sugah set it to the drained character's id and call `power_set`, which
+writes her own id (0x0A) back before it returns, so no check ever passes and none of those moves
+runs. The move viewer marks them "never runs".
 
 Some normals that look unused are picked by a held direction, the range, a chain or a state:
 Hayato's 20/6 to 20/12 and 20/14 to 20/17 (later hits of a chain), Storm's 11/6 and 11/7 (↓ or ↑ + j.MP), Doom's
