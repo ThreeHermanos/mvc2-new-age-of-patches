@@ -225,6 +225,35 @@ each checked against the decomp:
   (`sublimation_shot_flag`). Both are made by `shl13_00_set` (0x8C07A428), a creator with
   17 call sites. Fantome's hit puts Ruby herself in hit stop; Sublimation's 3 hits don't
   (measured).
+- **Ruby Heart's flight turns** (Schwarzaile and her hyper flight, `s_pl13.c` `schwarz_fly`,
+  `schwarz_next`, `flammeile_next`): a turn takes a new punch press (`pl_now_lvbt` +0x348 or
+  `pl_stop_now` +0x352), and none comes in the flight's first frames: from its timer (+0x1C)
+  at about 22 on, the timer starting near 30. The turn's index (+0x23) is the held stick and
+  buttons, `pl_new_lvbt` (+0x340) shifted right by 10 (S_PL13 0x1D28 and 0x2B16), unmasked,
+  so a held Start (0x8000) adds 32. Up-forward then gives 41, not 9: the speeds come from past
+  the 16-entry tables (schwarz_spd, file 0x4424, flammeile_spd, 0x45E4) and the flight stops
+  climbing (measured). `ruby_heart_flight_start` masks the index to the stick (`and #15`).
+  On the disc, Schwarzaile's rows 32 to 38 are the hyper's computer turn table
+  (`flammeile_auto_tbl`) and rows 39 to 47 are addresses, read as floats near 0: Start with
+  up-forward (41) gives a speed of 0, and Start with down-forward (37) gives animation -33,
+  which, as the Uint8 `routine_3`, asks for 21/226, an animation she does not have.
+- **Taunt cancels** (`pl_chouhatsu_ck`, `sp_ok_hyper_ck`, `act_st_set`): a taunt starts like a
+  special, out of a normal through `sp_ok_ck`, and as a special act sets `cancel_timer` (+0x27A)
+  to -1. A hyper combo may then cancel it on the frames whose attack phase (+0x14A & 0xE0) is
+  0x80. Six taunts have such frames: Psylocke 20/5, Chun-Li 20/7 (its first 21 frames), Sakura
+  20/0, Jin's charged 20/7, Rogue 20/22 and Silver Samurai 21/37. Measured: all six cancel into
+  a hyper combo, and Akuma's taunt, with no such frames, does not. The same attack phase asks
+  for proximity guard: an opponent holding back near a taunting Rogue blocks though her taunt
+  has no attack box (measured), as with Storm's captured poses (`storm_captured_guard`).
+- **Taunt knockouts** (`pl_dmg.c`, HIT_DATA +0x12 `hit_flag` 0x20 `NO_KO`): Chun-Li's (record
+  0x56) and Sakura's (0x3C) taunt hits leave 1 vital. Psylocke's (0x31), Jin's charged swing
+  (0x4C) and Servbot's plane burst (0x7B) can knock out, a hit doing at least 1 damage. Measured
+  in Versus (vital +0x420 poked to 1 and 2): Psylocke's taunt knocks out Jin, Servbot's plane
+  burst knocks out Akuma, and Chun-Li's taunt leaves Sakura at 1. Training's `no_ko_flag` stops every knockout.
+- **Taunt chip** (`pl_dmg.c` `guard_ef_set`): every taunt hit record is a special (+2 `atck_kind`
+  0x10), so a guarded taunt hit takes the damage over 8 (at least 1) and can knock out. Chun-Li's
+  (0x56) and Sakura's (0x3C) also carry `NO_CHIP` (+0x12 0x02) and do nothing through a guard.
+  Measured in Versus: Jin's fully charged taunt knocks out a Jin at 1 vital, guarding or not.
 - **Small stun** (`pl_dmg.c` 359, `dm_data_set`): a hit's stun is its hit data +4
   (`piyo`) plus a random 0 to 2, and none at all when +4 is 0, as for almost every
   special. With a stun under 20, a meter (+0x1E1) at the stun or less, but not at 1, goes

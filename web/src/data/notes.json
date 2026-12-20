@@ -199,6 +199,15 @@
    "jill_assist"
   ],
   [
+   "chr",
+   "Character",
+   "Ruby Heart: Start no longer breaks her flights",
+   "Holding Start while turning Schwarzaile or her hyper flight sent her off on a path the stick didn’t ask for. Schwarzaile shot off at odd speeds and could ask for an animation she doesn’t have, and the hyper flight stopped dead in the air. Each turn looks up the stick in a table of flights, and the button bits were left in, so Start pushed the lookup past the end of the table.",
+   "Each turn keeps only the stick when it looks up the next flight.",
+   "Holding Start while flying turns her the same way as not holding it. Turns without Start are unchanged.",
+   "ruby_heart_flight_start"
+  ],
+  [
    "sys",
    "UX",
    "Quicker Training Mode",
