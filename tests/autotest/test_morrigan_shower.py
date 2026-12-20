@@ -8,7 +8,9 @@ flies straight 6 frames, then steers at its own point on Ryu, at random up to 12
 more than 120 degrees at once, or end up more than 90 degrees from the way it set out, flies
 straight on and off the screen. The first bat holds Ryu on his feet in a heavy hit stun. Every
 bat but each burst's sixth does chip damage. After the last burst she holds her finish 48 frames,
-so a second Shower does not combo after the first.
+so a second Shower does not combo after the first. On the ground it is also a delayed hyper
+combo: with Ryu on point and Morrigan his partner, the command during his Shinku Hadouken brings
+her in with it.
 """
 import math
 import sys
@@ -514,3 +516,64 @@ def _(s):
     s.check('some bats give up and miss', gave_up)
     s.check('none turns past 90 degrees from the way it set out', lambda r: steering(r, 45))
     s.check('they leave: no bat is left', no_bats_left)
+
+
+DHC_TEAMS = dict(p1='ryu+morrigan+akuma', p2='ryu+ken+akuma')
+N_CHANGE = 28            # act_st: the point leaves as the partner comes in
+GAME_STOP = 0x8C2895F6   # game_stop: the hyper flash's freeze
+DELAY_FLAG = 0x3F9       # delay_flag: set by pl_hyper_start, his partners' delayed hyper checks run
+
+
+def dhc(s, motion):
+    """Ryu's Shinku Hadouken, then Morrigan's command during it: her delayed hyper combo."""
+    s.meter(0, bars=3)
+    s.health(1)
+    s.close_in(200)
+    s.neutral()
+    s.wait(20)
+    watch(s)
+    s.p1.motion('236', 'LP', 'HP')
+    s.until(f'{s.pt[0].act}=={N_SUPER}', 60, 'his hyper')
+    s.until(f'{s.pt[0].field(DELAY_FLAG)}~=0', 120, 'his flash: the delayed hyper window')
+    s.until(f'u8(0x{GAME_STOP:08X})==0', 120, 'the fight goes on after his flash')
+    s.wait(3)
+    s.p1.motion(motion, 'LP', 'HP')
+    s.wait(300)
+    s.neutral(400)
+    s.unwatch('w')
+    s.snap('after', bars=f'u8(0x{METER_LEVEL:08X})', act=s.pt[0].act, y=s.pt[0].y)
+
+
+@test('morrigan_shower', 'during Ryu\'s Shinku Hadouken, down, down-back, back + LP+HP: Morrigan comes in '
+      'with the Finishing Shower of bats as a delayed hyper combo', timeout=400, original=True, **DHC_TEAMS)
+def _(s):
+    dhc(s, '214')
+    tagged = lambda r: any(d['act'] == N_CHANGE for d in rows(r))
+    if s.original:
+        s.check('no partner and no bats', lambda r: (
+            r.true(not tagged(r), 'act 28', 'never', sorted({d['act'] for d in rows(r)}))
+            and r.true(not any(d['bats'] for d in rows(r)), 'her bats', 'none', '')))
+        return
+    s.check('Ryu tags out (act 28)', lambda r: r.true(tagged(r), 'act 28', 'seen', sorted({d['act'] for d in rows(r)})))
+
+    def shower(r):
+        bats = max((d['bats'] for d in rows(r)), default=0)
+        stand = [d['y'] for d in in_move(r, SHOWER)]
+        r.say(f'bats in flight at once up to {bats}; her height in the move {max(stand, default=None)}')
+        return (r.true(bool(stand) and max(stand) < 1, 'Morrigan in the Shower (act 29, type 10)', 'on the floor',
+                       max(stand, default=None))
+                and r.ge(bats, 1, 'her bats'))
+    s.check('Morrigan does the Shower standing, and its bats fly', shower)
+    s.check(f'the combo goes on: at least {MOST} hits', lambda r: bat_hits(r, MOST))
+    s.check('2 bars in all', lambda r: r.eq(r['after.bars'], 1, 'bars after (3 before)'))
+    s.check('no bat is left after the move', no_bats_left)
+
+
+@test('morrigan_shower', 'during Ryu\'s Shinku Hadouken, down, down-forward, forward + LP+HP is still her '
+      'ground Finishing Shower as a delayed hyper combo', timeout=400, **DHC_TEAMS)
+def _(s):
+    dhc(s, '236')
+    s.check('Morrigan comes in with her own Finishing Shower (act 29, type 7), never the bats', lambda r: (
+        r.true(any(d['act'] == N_CHANGE for d in rows(r)), 'act 28', 'seen', sorted({d['act'] for d in rows(r)}))
+        and r.true(bool(in_move(r, GROUND_SHOWER)), 'act 29, type 7', 'seen', sorted({(d['act'], d['sp']) for d in rows(r)}))
+        and r.true(not in_move(r, SHOWER), 'act 29, type 10', 'never', '')))

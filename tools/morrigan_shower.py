@@ -17,7 +17,8 @@ GIVE_UP degrees from the way it set out: from right above or beside him, or as h
 dashes, bats miss. The first bat is faster, leaves level and holds the opponent on his feet
 in a heavy hit stun; the others knock him into the air, as the ground Finishing Shower's.
 Every bat but each burst's NOCHIP_PLACE-th (counting from 0) does chip damage. A bat
-bursts where it hits or on the floor.
+bursts where it hits or on the floor. On the ground it is also a delayed hyper combo: during
+a partner's hyper, the same command brings Morrigan in, and she does it as she lands.
 
 The art is in her file and nothing plays it (PL03_DAT.BIN, group 22, Char_Super): 22/0
 (her wings opening, 30 frames, cg_type 1 on its last frame), 22/1 (the same pose held: 4
@@ -39,12 +40,22 @@ is pieces the build places in free space in 1ST_READ.BIN, tools/caves.py):
    pl_sp_type (+0x1E9) = SP_NO, act_st_set(N_SUPER), as her ground hypers start.
    Otherwise on to pl03_com_ck, so her own commands are as they were (a half circle back
    + one punch is still Vector Drain).
+ - `morrigan_shower.delay` (pl03_tbl[13], file 0x538C, TBL_DELAY_CK: the check
+   pl_delay_hyper_ck runs on the point's partner during the point's hyper, with the
+   point's buttons copied in): the same command on com_w11 and a bar, then
+   delay_sp_type (+0x258) = SP_NO and 1, a delayed hyper combo; the point tags out and
+   act_change_hyper_move starts the move once she lands, standing (pl_sp_type =
+   delay_sp_type, act_st_set(N_SUPER)). Otherwise on to pl03_delay_ck, her own three.
+   No partner can come in with an air hyper: a delayed hyper starts on the floor.
  - `morrigan_shower.sp` (pl_sp_tbl[SP_NO], file 0x54E4, one of the table's sp_soul
    fillers that no command sets), by routine_2, as Dan's sp_jburaiken (s_pl23.c):
      0 the start: pl_dir_set, pl_sp_ef_set, her speeds to 0 (she holds her place, her
-       stance as it was), 22/0;
-     1 the wings: 22/0 until its last frame's cg_type, then pl_hyper_start (the flash,
-       the bar), 22/1, timer0 = FIRST_WAIT (frames to the next bat), timer1 (+0x1E) =
+       stance as it was), 22/0; as a delayed hyper (team_type +0x255 = 6),
+       stop_move_flag (+0x3F0) = 0xFF and stop_move_timer (+0x3F1) = 16, so she moves
+       through her partner's flash, as her own Finishing Shower does;
+     1 the wings: stop_move_timer = 2 as a delayed hyper, else 0; 22/0 until its last
+       frame's cg_type, then stop_move_flag and stop_move_timer = 0, pl_hyper_start (the
+       flash, the bar), 22/1, timer0 = FIRST_WAIT (frames to the next bat), timer1 (+0x1E) =
        SHOTS (bats to fire), routine_3 = 0 (bats fired);
      2 the firing: a punch newly pressed (pl_now_lvbt +0x348 & 0x0300) while no more
        than MASH_UNTIL are fired (before the second burst) adds one to timer1, up to
@@ -122,6 +133,8 @@ CODE_FILES = [f'S_PL03{s}.BIN' for s in 'ABCDEF']
 SLOT0, SLOT = 0x0CE30000, 0x8000
 TBL_COM = 0x535C                               # pl03_tbl[1]
 COM_CK = 0x24                                  # pl03_com_ck, from the slot's start
+TBL_DELAY = 0x538C                             # pl03_tbl[13] (TBL_DELAY_CK)
+DELAY_CK = 0x614                               # pl03_delay_ck, from the slot's start
 SP_TBL = 0x54BC                                # pl03_sp_atck's table
 SP_NO = 10                                     # an sp_soul filler: no command sets it
 SP_SOUL = 0x1EC0                               # sp_soul, the filler's routine
@@ -197,6 +210,61 @@ def call(name, reg='r14'):
     mov.l   ={name},r1
     jsr     @r1
     mov     {reg},r4'''
+
+
+def code_delay():
+    """pl03_tbl[13], her delayed hyper check (the DHC): the Shower's command and a bar set
+    delay_sp_type to SP_NO; otherwise her own pl03_delay_ck."""
+    src = f'''
+    mov.l   r14,@-r15
+    mov.l   r13,@-r15
+    sts.l   pr,@-r15
+    mov     r4,r14
+    mov.w   =K1A4,r0
+    mov.b   @(r0,r14),r13
+    extu.b  r13,r13
+    shll16  r13
+    shlr    r13                 ! work_no * 0x8000
+    mov.l   =S_PL,r2
+    add     r2,r13              ! her code copy
+    mov.l   =REC,r5
+    mov.w   =K3C4,r6
+    add     r14,r6              ! com_w11
+    mov.l   =COM_NML_CK,r1
+    jsr     @r1
+    mov     r14,r4
+    extu.b  r0,r0
+    tst     r0,r0
+    bt      orig                ! not done
+    mov.w   =K40C,r0
+    mov.l   @(r0,r14),r2
+    mov.b   @r2,r3
+    tst     r3,r3
+    bt      orig                ! no bar
+    mov.w   =K258,r0
+    mov     #{SP_NO},r1
+    mov.b   r1,@(r0,r14)        ! delay_sp_type: the Shower, once she is in
+    mov     #1,r0
+    lds.l   @r15+,pr
+    mov.l   @r15+,r13
+    rts
+    mov.l   @r15+,r14
+orig:
+    mov.w   =KDELAY,r1
+    add     r13,r1              ! pl03_delay_ck in her copy
+    mov     r14,r4
+    lds.l   @r15+,pr
+    mov.l   @r15+,r13
+    jmp     @r1
+    mov.l   @r15+,r14
+    .word   K1A4, 0x1A4
+    .word   K3C4, 0x3C4
+    .word   K40C, 0x40C
+    .word   K258, 0x258
+    .word   KDELAY, {DELAY_CK}
+{longs(S_PL=SLOT0, REC='{morrigan_shower.rec}', COM_NML_CK=0)}
+'''
+    return assemble(src)
 
 
 def code_com():
@@ -326,6 +394,17 @@ air:
     bra     out
     nop
 start:
+    mov.w   =K255,r0
+    mov.b   @(r0,r14),r0
+    cmp/eq  #6,r0
+    bf      own                 ! team_type 6: a delayed hyper (DHC)
+    mov     #-1,r1
+    mov.w   =K3F0,r0
+    mov.b   r1,@(r0,r14)        ! stop_move_flag: she moves through her partner's flash
+    mov     #16,r1
+    mov.w   =K3F1,r0
+    mov.b   r1,@(r0,r14)        ! stop_move_timer
+own:
     mov     #1,r0
     mov.b   r0,@(6,r14)
     {call('DIR_SET')}
@@ -341,6 +420,13 @@ start:
     bra     out
     nop
 wings:
+    mov.w   =K255,r0
+    mov.b   @(r0,r14),r0
+    cmp/eq  #6,r0
+    movt    r1
+    shll    r1
+    mov.w   =K3F1,r0
+    mov.b   r1,@(r0,r14)        ! stop_move_timer: 2 for a DHC, else 0
     {call('CHAR_MOVE')}
     mov.w   =K141,r0
     mov.b   @(r0,r14),r1
@@ -348,6 +434,10 @@ wings:
     bt      out                 ! not the flash's frame yet
     mov     #0,r1
     mov.b   r1,@(r0,r14)        ! cg_type 0
+    mov.w   =K3F0,r0
+    mov.b   r1,@(r0,r14)        ! stop_move_flag
+    mov.w   =K3F1,r0
+    mov.b   r1,@(r0,r14)        ! stop_move_timer
     mov.l   =FLASH_X,r1
     mov.l   r1,@r15
     mov.l   =FLASH_Y,r1
@@ -465,6 +555,9 @@ out:
     mov.l   @r15+,r14
     .word   K3F8, 0x3F8
     .word   K328, 0x328
+    .word   K255, 0x255
+    .word   K3F0, 0x3F0
+    .word   K3F1, 0x3F1
     .word   K1F9, 0x1F9
     .word   K141, 0x141
     .word   K348, {PUNCH_NOW:#x}
@@ -990,14 +1083,17 @@ def main():
         d = game_files.read(name)
         base = SLOT0 + k * SLOT
         u32 = lambda o: struct.unpack_from('<I', d, o)[0]
-        assert (u32(TBL_COM), u32(sp)) == (base + COM_CK, base + SP_SOUL), name
+        assert (u32(TBL_COM), u32(sp), u32(TBL_DELAY)) == (base + COM_CK, base + SP_SOUL, base + DELAY_CK), name
         L += [f'file /{name}    # Morrigan, code copy {"ABCDEF"[k]}',
               caves.edit_line(f'{TBL_COM:08X}', d[TBL_COM:TBL_COM + 4], '{morrigan_shower.com}',
                               'pl03_tbl[1] com_ck -> the Finishing Shower of bats\' check, then her own'),
+              caves.edit_line(f'{TBL_DELAY:08X}', d[TBL_DELAY:TBL_DELAY + 4], '{morrigan_shower.delay}',
+                              'pl03_tbl[13] delay_ck -> the Finishing Shower of bats as a DHC, then her own'),
               caves.edit_line(f'{sp:08X}', d[sp:sp + 4], '{morrigan_shower.sp}',
                               f'pl_sp_tbl[{SP_NO}] (sp_soul, unused) -> the Finishing Shower of bats')]
     L += dat_lines()
     pieces = [('com', code_com(), 'the Finishing Shower of bats\' command, then pl03_com_ck'),
+              ('delay', code_delay(), 'the Finishing Shower of bats as a delayed hyper (DHC), else pl03_delay_ck'),
               ('sp', code_sp(), 'the Finishing Shower of bats, each frame'),
               ('bat', code_bat(), 'a bat: an air Soul Fist\'s work, aimed at the opponent')]
     L += ['', '# The code: pieces the build places in free space in 1ST_READ.BIN (tools/caves.py).',
