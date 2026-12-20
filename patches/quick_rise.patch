@@ -1,0 +1,17 @@
+# The recovery roll after a throw comes in two lengths: a light button rolls the
+# short way, a heavy one the long way.
+#
+# A thrown character may roll out on landing: back, down-back, down and an attack
+# button while thrown (pl_com.c sjump_ukemi_ck, com_ukemi). com_sw_set keeps the
+# button's strength in +0x1A3 (LP or LK 0, HP or HK 1). The get-up's setup
+# (action-init table 0x8C14EA7C entry 17, 0x8C0538D2) picks its animation in
+# +0x158: 17/0 getting up in place, 17/3 rolling back, and for the forward roll
+# 17/(strength + 1), or for the computer 17/(random 0 or 1 + 1). 17/1 is the
+# short roll (18 frames, drawn for 39 characters), 17/2 the long one (42 frames).
+#
+# The game's setup writes 2 over the choice in the delay slot of the store's
+# branch, so every forward roll is 17/2. This patch puts a nop in that delay slot,
+# which keeps the choice. The training dummy's own recovery sets the strength to
+# 1, so it rolls the long way.
+file /1ST_READ.BIN
+8C053940  34 0e -> 09 00   # nop in place of mov.b r3,@(r0,r14), +0x158 = 2

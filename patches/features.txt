@@ -976,6 +976,7 @@ sakura_haru_ichiban: haru_sfa3
 colossus_lift: colossus_lift
 dhalsim_counter: dhalsim_counter
 morrigan_shower: morrigan_shower
+quick_rise: quick_rise
 # >>> armor: written by tools/armor.py
 # armor = every character; armor.<character> = one character (any mix).
 # armor.core is the shared code they all need.

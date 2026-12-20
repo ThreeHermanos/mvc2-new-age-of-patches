@@ -1241,12 +1241,13 @@ export const SECTIONS: Section[] = [
         trigger="A forward recovery roll: back, down-back or down + a button while ukemi_flag is set, after a throw or a hit reaction that sets it."
         numbers={<ul><li>The command reader's <code>com_sw_set</code> leaves the button's strength in atck_level (+0x1A3): 0 for a light button, 1 for a heavy one. The computer picks at random.</li>
           <li>The get-up's setup (action 17's entry in the action-init table 0x8C14EA7C, at 0x8C0538D2) writes atck_level + 1 into the animation index (+0x158): 17/1 the short roll, 17/2 the long one.</li>
-          <li>The branch's delay slot at 0x8C053940 (<code>mov.b r3,@(r0,r14)</code>) then writes 2 over it, so every forward roll is 17/2, 42 frames.</li></ul>}
+          <li>The branch's delay slot at 0x8C053940 (<code>mov.b r3,@(r0,r14)</code>) then writes 2 over it, so every forward roll is 17/2, 42 frames. 17/1 runs 18 frames.</li></ul>}
         more={<ul><li>The four get-up animations: 17/0 the rise in place (jump_dir -1, after lying down), 17/1 the short forward roll, 17/2 the long forward roll (jump_dir 0, the recovery roll), 17/3 the back roll (jump_dir 1, after an OTG).</li>
           <li>17/1 is one of the get-up animations every character's set carries, so it is in most characters' files though none plays it. <Tool f="tools/anim_groups.py">anim_groups.py</Tool> lists it as never played. <code>tools/anim_audit.py</code> counts it as played, since the index is written before the overwrite.</li>
-          <li>With the store at 0x8C053940 replaced by a nop (a test build), a light button rolls the short way and a heavy one the long way (measured).</li></ul>}
+          <li>For 43 characters 17/1 shows the long roll's pictures. In Morrigan's, Spider-Man's, B.B. Hood's, Storm's, War Machine's, Silver Samurai's and Iron Man's files it has pictures of its own. Five show another animation's pictures: Sakura's thrown slam (13/27), Dan's forward dash (2/0), Magneto's and Thanos's rise in place (17/0) and Shuma-Gorath's throw break (13/33) (<code>docs/anim_groups.js</code>).</li>
+          <li>Marvelous Mayhem's Quick Rise (<Tool f="patches/quick_rise.patch">quick_rise</Tool>) replaces the store at 0x8C053940 with a nop. A light button rolls 17/1 and a heavy one 17/2 (measured). The computer picks one of the two at random. The training dummy's own recovery sets atck_level to 1, so it rolls 17/2.</li></ul>}
         code={<><Code f="src/pl_act.c" fn="act_get_up" />, <Code f="src/pl_com.c" fn="sjump_ukemi_ck" /></>}
-        play="The recovery roll has one length. A light button and a heavy one give the same 42-frame roll."
+        play="The recovery roll has one length. A light button and a heavy one give the same 42-frame roll. Marvelous Mayhem's Quick Rise gives a light button the 18-frame roll."
         note="The overwrite is in the decompilation and on the disc." />
       <Spec name="guard_ng_timer" tags={['+0x1F0', 'never set']}
         trigger="Any frame on which guard_ng_timer is above 0."
