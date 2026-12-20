@@ -233,6 +233,16 @@ each checked against the decomp:
   so a held Start (0x8000) adds 32. Up-forward then gives 41, not 9: the speeds come from past
   the 16-entry tables (schwarz_spd, file 0x4424, flammeile_spd, 0x45E4) and the flight stops
   climbing (measured). `ruby_heart_flight_start` masks the index to the stick (`and #15`).
+  On the disc, Schwarzaile's rows 32 to 38 are the hyper's computer turn table
+  (`flammeile_auto_tbl`) and rows 39 to 47 are addresses, read as floats near 0: Start with
+  up-forward (41) gives a speed of 0, and Start with down-forward (37) gives animation -33,
+  which, as the Uint8 `routine_3`, asks for 21/226, an animation she does not have.
+- **Taunt cancels** (`pl_chouhatsu_ck`, `sp_ok_hyper_ck`, `act_st_set`): a taunt starts like a
+  special, out of a normal through `sp_ok_ck`, and as a special act sets `cancel_timer` (+0x27A)
+  to -1. A hyper combo may then cancel it on the frames whose attack phase (+0x14A & 0xE0) is
+  0x80. Six taunts have such frames: Psylocke 20/5, Chun-Li 20/7 (its first 21 frames), Sakura
+  20/0, Jin's charged 20/7, Rogue 20/22 and Silver Samurai 21/37. Measured: all six cancel into
+  a hyper combo, and Akuma's taunt, with no such frames, does not.
 - **Small stun** (`pl_dmg.c` 359, `dm_data_set`): a hit's stun is its hit data +4
   (`piyo`) plus a random 0 to 2, and none at all when +4 is 0, as for almost every
   special. With a stun under 20, a meter (+0x1E1) at the stun or less, but not at 1, goes

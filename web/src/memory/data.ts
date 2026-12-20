@@ -272,7 +272,7 @@ export const F: Field[] = [
 [0x276,1,"u8","combo_hit_types",'hit',"All combo_hit_type values in the combo, or'd.",'NAOMI decomp',0,1],
 [0x277,1,"u8","assist_dm_cnt",'team',"Hits taken from the other side's assists; while nonzero, no assist call.",'NAOMI decomp',0,1],
 [0x278,2,"s16","escape_timer",'hit',"Throw escape timer.",'NAOMI decomp',0,1],
-[0x27A,1,"s8","cancel_timer",'act',"Frames left to cancel a special into a hyper.",'NAOMI decomp',0,1],
+[0x27A,1,"s8","cancel_timer",'act',"Frames left to cancel a special into a hyper. -1 (0xFF) as a special starts (act_st_set): a hyper may then cancel it only on frames whose attack phase (+0x14A & 0xE0) is 0x80. Moves that open a cancel window set 16. Taunts are specials, so the six taunts with 0x80 frames cancel into a hyper (measured: Psylocke, Chun-Li, Sakura, charged Jin, Rogue, Silver Samurai; Akuma's taunt, with none, does not).",'NAOMI decomp; measured',0,1],
 [0x27C,2,"s16","combo_damage",'hit',"Health when the combo on the player began.",'NAOMI decomp',0,1],
 [0x27E,1,"s8","armor_time",'hit',"Frames before the armour hit count resets.",'NAOMI decomp',0,1],
 [0x27F,1,"u8","armor_max",'hit',"The count that breaks the armour: 60 for everyone (armor_tbl). Used by design page (armour).",'NAOMI decomp',0,1],
