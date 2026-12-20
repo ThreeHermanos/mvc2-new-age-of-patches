@@ -431,7 +431,7 @@
    "Gameplay",
    "Reclaimed: Quick Rise",
    "Roll out of a throw with a light button for a short, quick forward roll, or with a heavy button for the long one. MvC2 has the short roll's animation, but the game never plays it.",
-   "Roll out of a throw as usual: back, down-back or down + an attack button while you're thrown. LP or LK rolls forward the short way, in 18 frames. HP or HK rolls the long way, in 42 frames, the one roll the original game has.\n\nThe computer picks the short or the long roll at random. The training dummy's own recovery always rolls the long way.",
+   "Roll out of a throw as usual: back, down-back or down + an attack button while you're thrown. LP or LK rolls forward the short way, in 18 frames. HP or HK rolls the long way, in 42 frames, the one roll the original game has.\n\nThe computer picks the short or the long roll at random. The training dummy's own recovery always rolls the long way.\n\nMvC2’s director, Tatsuya Nakae, in a March 2000 interview for Arcadia: “We’ve also reduced the number of ukemi options, which lessens the advantageous nature of wake-up attacks.” Translated by shmuplations: https://shmuplations.com/marvelvscapcom2/",
    "quick_rise"
   ],
   [
