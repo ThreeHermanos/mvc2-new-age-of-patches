@@ -59,10 +59,10 @@ export function App() {
   const words = q.toLowerCase().split(/\s+/).filter(Boolean);
   const all = items.filter(i => i.page === page);
   const list = all.filter(it => (!only || s.sel.has(it.id)) && words.every(w => it.text.includes(w)));
-  /* the cards shown: every character's own ability goes on the one group card, where the first of them would be */
+  /* the cards shown: every character's own ability goes on the one group card, always the last, across its own row */
   const members = list.filter(inGroup);
   const cards: (Item | null)[] = list.filter(it => !inGroup(it));
-  if (members.length) cards.splice(list.findIndex(inGroup), 0, null);
+  if (members.length) cards.push(null);
   const ids = members.length ? [...list.map(i => i.id), GROUP.id] : list.map(i => i.id);
 
   /* expand / collapse one card; keep it and its button where the reader is */
