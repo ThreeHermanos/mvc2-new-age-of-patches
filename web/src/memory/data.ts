@@ -539,6 +539,8 @@ export const FN: [string, string, string, string][] = [
 ['8C054184','8-way air dash','Air dash check (Storm, Magneto, Iron Man…). Decomp name: pl_air_dash_sw_ck.','magic_rom_gen'],
 ['8C0544D8','jump cancel','Super jump / jump cancel to action 0x0D.','(disassembly)'],
 ['8C05496C','tag check','LP+LK / HP+HK tag. Decomp name: pl_change_ck.','tac'],
+['8C054DA0','taunt check','A person taunts when Start is pressed (+0x348, 0x8000) with LK held (+0x340, 0x40), the computer when its script asks. Standing or crouching only (Dan also in the air). With start_taunt the LK test at 0x8C054DDE is turned around: Start alone taunts. Decomp name: pl_chouhatsu_ck.','start_taunt'],
+['8C036D0C','pause request','A side asks for the pause when Start is pressed (sw_work +4, 0x8000) and LK is not held in its pad_sw (+0x4DC). Start alone ends the pause. With start_taunt the LK test at 0x8C036DB8 is turned around: Start + LK pauses. Decomp name: pause_sw_ck.','start_taunt'],
 ['8C054E58','command reader','(char, record, state). Decomp name: com_nml_ck.','custom_combo, flight'],
 ['8C0559DA','may act','Refuses during specials, tags, etc. Decomp name: sp_ok_ck.','tac'],
 ['8C055C3A','consume','After a command match. Decomp name: com_sw_set.','custom_combo'],

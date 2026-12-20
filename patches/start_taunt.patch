@@ -1,0 +1,16 @@
+# Start alone taunts, as on the arcade, and Start + LK pauses.
+#
+# Both checks read the same press of Start and differ only in whether LK is held.
+# pause_sw_ck (0x8C036D0C) asks for the pause when Start is pressed (sw_work +4,
+# 0x8000) and LK is not held in the side's pad_sw (+0x4DC). pl_chouhatsu_ck
+# (0x8C054DA0) taunts when LK is held (+0x340, 0x40) and Start is pressed
+# (+0x348, 0x8000). Each LK test's branch is turned around: the pause needs LK
+# held, the taunt needs it up. Start alone still ends a pause, and the computer's
+# taunts are unchanged.
+#
+# Ending a pause with Start alone taunts on the first frame back if the fighter is
+# free to: that frame sees Start as a new press. Holding LK as Start ends the
+# pause, or picking CONTINUE, does not.
+file /1ST_READ.BIN
+8C036DB8  0f 8b -> 0f 89   # bt: the pause needs LK held
+8C054DDE  28 89 -> 28 8b   # bf: the taunt needs LK up

@@ -36,6 +36,7 @@ wavedash_crouch: wavedash_crouch
 amingo_assist: amingo_assist
 jill_assist: jill_assist
 throw_tech_super_jump: throw_tech_super_jump
+start_taunt: start_taunt
 quick_training: quick_training
 
 [mayhem]
