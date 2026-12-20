@@ -102,7 +102,7 @@ export const SECTIONS: Section[] = [
       <Spec name="The Start button" tags={['0x8000', 'taunt']}
         trigger="Start in the input words (bit 0x8000, above the stick's 0x3C00)."
         numbers={<ul><li>The taunt (<code>pl_chouhatsu_ck</code>): Start on the arcade, Start + LK on the Dreamcast, where Start alone pauses unless LK is held (<code>pause_sw_ck</code>). Dan can also taunt in the air while falling.</li>
-          <li>Moves on Start: Dan's ↓↘→ + Start rolling taunt (Zenten Chouhatsu), ↓↙← + Start back roll taunt (Kouten Chouhatsu) and ↓↘→↓↘→ + Start hyper taunt (Chouhatsu Densetsu). Servbot's ↓↘→ + Start paper planes, which drift while Start is held and fall once it is let go.</li>
+          <li>Moves on Start: Dan's ↓↘→ + Start rolling taunt (Zenten Chouhatsu), ↓↙← + Start back roll taunt (Kouten Chouhatsu) and ↓↘→↓↘→ + Start hyper taunt (Chouhatsu Densetsu). Servbot's ↓↘→ + Start paper plane, which hits. It flies on for up to 80 frames while Start is held, and ↑ or ↓ held moves it up or down 0.75 dots a frame (<code>shl3a_02_move</code>). Let go of Start and it slows, blinks and falls.</li>
           <li>Taunts kept up by Start: Cable's loops while Start is pressed during the loop. Silver Samurai's lasts 60 frames, or as long as Start is held.</li>
           <li>Jin's taunt hits, and pressing attack buttons 8 times in a second during it raises a charge, up to 3, with a voice at each level and sparks at 3.</li>
           <li>Spider-Man's taunt bubble is picked by the stick held as it appears: forward 23/26, back 23/27, down 23/28, none a random one of the three (23/29 to 23/31 for the other facing). 23/32 to 23/35 are copies of four of them that no code sets.</li>
