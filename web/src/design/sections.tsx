@@ -1201,6 +1201,66 @@ export const SECTIONS: Section[] = [
     </>,
   },
   {
+    id: 'unused', title: 'Unused engine code', body: <>
+      <Spec name="Online match rules" tags={['network mode', 'never on']}
+        trigger={<>A network game. When the home mode is HOME_NETWORK, <Code f="src/game.c" fn="game_root_init" /> calls <Code f="src/pl_sw.c" fn="net_rule_set" />, which copies the network game's sixteen rules (<code>net_w.rule</code>, the same on both consoles) into the system work.</>}
+        numbers={<table className="grid"><thead><tr><th>Rule</th><th>System work</th><th>What it does</th></tr></thead><tbody>
+          <tr><td>0 to 4</td><td>damage_level, time_speed, round_time_no, speed_fix, auto_gauge</td><td>The same settings the options and the home modes set.</td></tr>
+          <tr><td>5</td><td>gauge_double (+0x52)</td><td>The hyper combo gauge fills twice as fast.</td></tr>
+          <tr><td>6</td><td>red_vital_keep (+0x53)</td><td>Red health never comes back.</td></tr>
+          <tr><td>7</td><td>vital_drain (+0x54)</td><td>Each point character loses 1 health and 1 red health every 100 frames, down to 1.</td></tr>
+          <tr><td>8</td><td>red_vital_rule (+0x55)</td><td>0 the usual red health. 1 no red health. 2 all the damage turns red.</td></tr>
+          <tr><td>9</td><td>guard_dm_rule (+0x56)</td><td>1 a blocked hit does no chip damage. 2 it does double.</td></tr>
+          <tr><td>10</td><td>share_vital (+0x57)</td><td>A team shares one health bar. The partners copy the point character's health and fall with him.</td></tr>
+          <tr><td>11, bit 1</td><td>one_char (+0x58)</td><td>One character a side. The point character alone counts for the win, and the results name him.</td></tr>
+          <tr><td>11, bit 2</td><td>+0xB7</td><td>Nothing reads it.</td></tr>
+          <tr><td>12</td><td>delay_hyper_free (+0xAC)</td><td>A character already in the chain of delayed hyper combos may join it again.</td></tr>
+          <tr><td>13</td><td>armor_all (+0xB3)</td><td>Every fighter has Super Armor's timed armour.</td></tr>
+          <tr><td>14</td><td>+0xB4, and the character select's same_flag</td><td>The same character on both sides. Nothing reads the system work's copy.</td></tr>
+          <tr><td>15</td><td>partner_ng (+0xB5), partner_free (+0xB6)</td><td>1 no partner can be called in. 2 a partner can be called in at any time, even with two characters already out.</td></tr>
+        </tbody></table>}
+        more={<ul><li>Only the network game calls <code>net_rule_set</code>. The US home menu turns HOME_NETWORK into HOME_ARCADE as soon as it is picked (<Code f="src/dc/home_menu.c" fn="home_menu_decide" />), and the network menu's body is switched off (<Code f="src/dc/net_menu.c" />).</li>
+          <li>The settings load (<Code f="src/dc/system.c" fn="sys_set_load" />) clears gauge_double through one_char, and nothing else sets them, armor_all, partner_ng or partner_free.</li>
+          <li>delay_hyper_free is the one rule that still comes on: training's settings page has it as an item.</li>
+          <li>The network defaults (<code>net_rule_init</code>: damage level 1, game speed 1, round time 2, speed fix 1, the rest 0) and the network pause (<code>net_pause_set</code>, <code>net_pause_move</code>) are never called.</li>
+          <li>The Japanese Dreamcast release had online play, through Capcom's Matching Service. This code is what the US build kept of it. Which rules the Japanese network menu offered is not checked: no Japanese disc has been read.</li></ul>}
+        code={<><Code f="src/pl_sw.c" fn="net_rule_set" />, <Code f="src/pl_dmg.c" fn="gauge_add" />, <Code f="src/pl_dmg.c" fn="guard_ef_set" />, <Code f="src/pl_dmg.c" fn="dm_red_set" />, <Code f="src/pl_dmg.c" fn="vital_red_recover" />, <Code f="src/pl_dmg.c" fn="team_ko_set" />, <Code f="src/vs_sys.c" fn="ko_ck" />, <Code f="src/pl_main.c" fn="pl_move_fight" />, <Code f="src/pl_com.c" fn="partner_ck" />, <Code f="src/pl_act.c" fn="act_st_set" /></>}
+        play={<>None of these rules can come on in the US game. Marvelous Mayhem's Armor feature takes the armor_all path per character (<Tool f="tools/armor.py" />).</>}
+        note="Read from the decompilation." />
+      <Spec name="Short recovery roll" tags={['17/1', 'never plays']}
+        trigger="A forward recovery roll: back, down-back or down + a button while ukemi_flag is set, after a throw or a hit reaction that sets it."
+        numbers={<ul><li>The command reader's <code>com_sw_set</code> leaves the button's strength in atck_level (+0x1A3): 0 for a light button, 1 for a heavy one. The computer picks at random.</li>
+          <li>The get-up's setup (action 17's entry in the action-init table 0x8C14EA7C, at 0x8C0538D2) writes atck_level + 1 into the animation index (+0x158): 17/1 the short roll, 17/2 the long one.</li>
+          <li>The branch's delay slot at 0x8C053940 (<code>mov.b r3,@(r0,r14)</code>) then writes 2 over it, so every forward roll is 17/2, 42 frames.</li></ul>}
+        more={<ul><li>The four get-up animations: 17/0 the rise in place (jump_dir -1, after lying down), 17/1 the short forward roll, 17/2 the long forward roll (jump_dir 0, the recovery roll), 17/3 the back roll (jump_dir 1, after an OTG).</li>
+          <li>17/1 is one of the get-up animations every character's set carries, so it is in most characters' files though none plays it. <Tool f="tools/anim_groups.py">anim_groups.py</Tool> lists it as never played. <code>tools/anim_audit.py</code> counts it as played, since the index is written before the overwrite.</li>
+          <li>With the store at 0x8C053940 replaced by a nop (a test build), a light button rolls the short way and a heavy one the long way (measured).</li></ul>}
+        code={<><Code f="src/pl_act.c" fn="act_get_up" />, <Code f="src/pl_com.c" fn="sjump_ukemi_ck" /></>}
+        play="The recovery roll has one length. A light button and a heavy one give the same 42-frame roll."
+        note="The overwrite is in the decompilation and on the disc." />
+      <Spec name="guard_ng_timer" tags={['+0x1F0', 'never set']}
+        trigger="Any frame on which guard_ng_timer is above 0."
+        numbers="No guard can start: the four guard checks refuse, and so does the computer's guard script. The frame routine counts it down."
+        code={<><Code f="src/pl_act.c" fn="pl_guard_req_ck" />, <Code f="src/em_script.c" fn="guard" />, <Code f="src/pl_main.c" fn="pl_move_fight" /></>}
+        play="Nothing in the game sets it. Marvelous Mayhem's Heavy Armor sets it to 2 every frame (tools/armor.py)."
+        note="Read from the decompilation." />
+      <Spec name="walk_ng_flag" tags={['+0x29D', 'never set']}
+        trigger="A free standing or walking fighter whose walk_ng_flag is set."
+        numbers={<><code>pl_stand_ck</code> puts him back in the stand action (N_STAND), after the attack, guard, turn, jump and crouch checks and before the walk check, so he can do anything but walk.</>}
+        code={<><Code f="src/pl_act.c" fn="pl_stand_ck" />, <Code f="src/pl_main.c" /></>}
+        play="Nothing in the game sets it."
+        note="Read from the decompilation." />
+      <Spec name="Action 16: fall" tags={['N_FALL', 'never started']}
+        trigger="pl_act_set with action 16."
+        numbers={<ul><li>The setup puts the fighter in the air with no speed, gravity 0.375 dots a frame, and the jump's animation 9.</li>
+          <li>Each frame he moves, may block in the air, and lands at the floor.</li></ul>}
+        more="Both action tables have it (the setups at 0x8C14EA7C and the frame routines). On the disc none of pl_act_set's callers (0x8C0532A8, 91 through the literal pools and 98 direct) passes 16."
+        code={<><Code f="src/pl_act.c" fn="act_fall" />, <Code f="src/pl_main.c" fn="act_fall" />, <Code f="include/pl_def.h" /></>}
+        play="No move or reaction drops a fighter this way. A plain drop from no speed would be a fall with no hit reaction."
+        note="The callers are checked on the disc." />
+    </>,
+  },
+  {
     id: 'differ', title: 'Where the sources differ', body: <>
       <table className="grid"><thead><tr><th>Point</th><th>Outside source</th><th>The code</th></tr></thead><tbody>
         <tr><td>Push block length</td><td>23 frames <Cite id="scSystem" /></td><td>27 steps of <code>guard_back_tbl</code>; this page uses 27.</td></tr>
