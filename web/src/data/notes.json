@@ -410,6 +410,14 @@
    "morrigan_shower"
   ],
   [
+   "chr",
+   "Character",
+   "Anakaris: Pharaoh Magic's fist",
+   "Hold Start as Pharaoh Magic's last coffin drops and a giant fist falls instead. The game already checks for Start at that moment, but nothing uses it. The fist is an unused picture in Anakaris's files.",
+   "Pharaoh Magic as usual. Hold Start as the coffin appears at the top of the screen (Start + LK on a disc without Start taunts, where Start alone pauses). The fist drops the coffin's way, does the coffin's damage and shakes the screen as it lands. It stays 8 frames on the ground, against the coffin's 45, then rises out of sight.\n\nIts hit box is narrower and taller than the coffin's: 32 by 80 against 146 by 32. The computer never holds Start, so it always drops the coffin.",
+   "anakaris_fist"
+  ],
+  [
    "sys",
    "Gameplay",
    "Reclaimed: Quick Rise",

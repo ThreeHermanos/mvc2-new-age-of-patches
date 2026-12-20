@@ -978,6 +978,7 @@ dhalsim_counter: dhalsim_counter
 morrigan_shower: morrigan_shower
 quick_rise: quick_rise
 teabag: teabag
+anakaris_fist: anakaris_fist
 # >>> armor: written by tools/armor.py
 # armor = every character; armor.<character> = one character (any mix).
 # armor.core is the shared code they all need.
