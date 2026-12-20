@@ -1,0 +1,104 @@
+# Ruby Heart: holding Start while turning a flight no longer throws it off course.
+#
+# Schwarzaile and her hyper flight turn when a punch is pressed mid-flight, the way
+# the stick points (s_pl13.c schwarz_next, flammeile_next). The turn takes the held
+# stick and buttons (+0x340) shifted right by 10 as an index into a 16-entry table
+# of flights (7 floats each: speeds, accelerations, whether it turns, the facing,
+# the animation). Nothing masks the result, so a held Start (0x8000) adds 32 and the
+# index runs past the table: Schwarzaile reads the hyper's automatic flight path as
+# speeds and animations, among them animation 226 of a list that ends far sooner,
+# and the hyper reads data that comes out as speeds near 0, so it stops in the air.
+#
+# Each read is rewritten in place to keep only the four stick bits (and #15): the
+# load goes to r0, which and #imm needs, and fldi0 fr2 moves to the end. The value
+# is 0 to 15, so the extu after it goes. The same bytes in all six code copies.
+file /S_PL13A.BIN    # Ruby Heart, code copy A
+00001D28  ed 05 -> ed 00   # mov.w @(r0,r14),r0    Schwarzaile's turn: the held stick and buttons
+00001D2A  23 e0 -> 19 40   # shlr8 r0
+00001D2C  8d f2 -> 09 40   # shlr2 r0
+00001D2E  5d 65 -> 0f c9   # and #15,r0            the stick alone
+00001D30  19 45 -> 03 65   # mov r0,r5
+00001D32  09 45 -> 23 e0   # mov #35,r0
+00001D36  5c 65 -> 8d f2   # fldi0 fr2
+00002B16  ed 05 -> ed 00   # mov.w @(r0,r14),r0    the hyper flight's turn
+00002B18  23 e0 -> 19 40   # shlr8 r0
+00002B1A  8d f2 -> 09 40   # shlr2 r0
+00002B1C  5d 65 -> 0f c9   # and #15,r0
+00002B1E  19 45 -> 03 65   # mov r0,r5
+00002B20  09 45 -> 23 e0   # mov #35,r0
+00002B24  5d 65 -> 8d f2   # fldi0 fr2
+file /S_PL13B.BIN    # Ruby Heart, code copy B
+00001D28  ed 05 -> ed 00   # mov.w @(r0,r14),r0    Schwarzaile's turn: the held stick and buttons
+00001D2A  23 e0 -> 19 40   # shlr8 r0
+00001D2C  8d f2 -> 09 40   # shlr2 r0
+00001D2E  5d 65 -> 0f c9   # and #15,r0            the stick alone
+00001D30  19 45 -> 03 65   # mov r0,r5
+00001D32  09 45 -> 23 e0   # mov #35,r0
+00001D36  5c 65 -> 8d f2   # fldi0 fr2
+00002B16  ed 05 -> ed 00   # mov.w @(r0,r14),r0    the hyper flight's turn
+00002B18  23 e0 -> 19 40   # shlr8 r0
+00002B1A  8d f2 -> 09 40   # shlr2 r0
+00002B1C  5d 65 -> 0f c9   # and #15,r0
+00002B1E  19 45 -> 03 65   # mov r0,r5
+00002B20  09 45 -> 23 e0   # mov #35,r0
+00002B24  5d 65 -> 8d f2   # fldi0 fr2
+file /S_PL13C.BIN    # Ruby Heart, code copy C
+00001D28  ed 05 -> ed 00   # mov.w @(r0,r14),r0    Schwarzaile's turn: the held stick and buttons
+00001D2A  23 e0 -> 19 40   # shlr8 r0
+00001D2C  8d f2 -> 09 40   # shlr2 r0
+00001D2E  5d 65 -> 0f c9   # and #15,r0            the stick alone
+00001D30  19 45 -> 03 65   # mov r0,r5
+00001D32  09 45 -> 23 e0   # mov #35,r0
+00001D36  5c 65 -> 8d f2   # fldi0 fr2
+00002B16  ed 05 -> ed 00   # mov.w @(r0,r14),r0    the hyper flight's turn
+00002B18  23 e0 -> 19 40   # shlr8 r0
+00002B1A  8d f2 -> 09 40   # shlr2 r0
+00002B1C  5d 65 -> 0f c9   # and #15,r0
+00002B1E  19 45 -> 03 65   # mov r0,r5
+00002B20  09 45 -> 23 e0   # mov #35,r0
+00002B24  5d 65 -> 8d f2   # fldi0 fr2
+file /S_PL13D.BIN    # Ruby Heart, code copy D
+00001D28  ed 05 -> ed 00   # mov.w @(r0,r14),r0    Schwarzaile's turn: the held stick and buttons
+00001D2A  23 e0 -> 19 40   # shlr8 r0
+00001D2C  8d f2 -> 09 40   # shlr2 r0
+00001D2E  5d 65 -> 0f c9   # and #15,r0            the stick alone
+00001D30  19 45 -> 03 65   # mov r0,r5
+00001D32  09 45 -> 23 e0   # mov #35,r0
+00001D36  5c 65 -> 8d f2   # fldi0 fr2
+00002B16  ed 05 -> ed 00   # mov.w @(r0,r14),r0    the hyper flight's turn
+00002B18  23 e0 -> 19 40   # shlr8 r0
+00002B1A  8d f2 -> 09 40   # shlr2 r0
+00002B1C  5d 65 -> 0f c9   # and #15,r0
+00002B1E  19 45 -> 03 65   # mov r0,r5
+00002B20  09 45 -> 23 e0   # mov #35,r0
+00002B24  5d 65 -> 8d f2   # fldi0 fr2
+file /S_PL13E.BIN    # Ruby Heart, code copy E
+00001D28  ed 05 -> ed 00   # mov.w @(r0,r14),r0    Schwarzaile's turn: the held stick and buttons
+00001D2A  23 e0 -> 19 40   # shlr8 r0
+00001D2C  8d f2 -> 09 40   # shlr2 r0
+00001D2E  5d 65 -> 0f c9   # and #15,r0            the stick alone
+00001D30  19 45 -> 03 65   # mov r0,r5
+00001D32  09 45 -> 23 e0   # mov #35,r0
+00001D36  5c 65 -> 8d f2   # fldi0 fr2
+00002B16  ed 05 -> ed 00   # mov.w @(r0,r14),r0    the hyper flight's turn
+00002B18  23 e0 -> 19 40   # shlr8 r0
+00002B1A  8d f2 -> 09 40   # shlr2 r0
+00002B1C  5d 65 -> 0f c9   # and #15,r0
+00002B1E  19 45 -> 03 65   # mov r0,r5
+00002B20  09 45 -> 23 e0   # mov #35,r0
+00002B24  5d 65 -> 8d f2   # fldi0 fr2
+file /S_PL13F.BIN    # Ruby Heart, code copy F
+00001D28  ed 05 -> ed 00   # mov.w @(r0,r14),r0    Schwarzaile's turn: the held stick and buttons
+00001D2A  23 e0 -> 19 40   # shlr8 r0
+00001D2C  8d f2 -> 09 40   # shlr2 r0
+00001D2E  5d 65 -> 0f c9   # and #15,r0            the stick alone
+00001D30  19 45 -> 03 65   # mov r0,r5
+00001D32  09 45 -> 23 e0   # mov #35,r0
+00001D36  5c 65 -> 8d f2   # fldi0 fr2
+00002B16  ed 05 -> ed 00   # mov.w @(r0,r14),r0    the hyper flight's turn
+00002B18  23 e0 -> 19 40   # shlr8 r0
+00002B1A  8d f2 -> 09 40   # shlr2 r0
+00002B1C  5d 65 -> 0f c9   # and #15,r0
+00002B1E  19 45 -> 03 65   # mov r0,r5
+00002B20  09 45 -> 23 e0   # mov #35,r0
+00002B24  5d 65 -> 8d f2   # fldi0 fr2
