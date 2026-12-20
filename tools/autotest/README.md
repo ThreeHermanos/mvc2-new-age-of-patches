@@ -84,6 +84,25 @@ python tools/autotest/spar.py build --selftest --stop-after 60   # the script pl
 It doesn't take the autotest lock, so don't start it while a test run is going. Its
 sandbox is `spar/flycast/` in the disc folder (`build/spar/flycast/` for `build`).
 
+## A sparring partner that knocks you down
+
+`tools/autotest/knockdown_spar.py` opens Flycast on the screen for a person to play side 1
+while a Lua script (`knockdown_spar.lua`) plays side 2's point. Every few seconds (`--gap`,
+3 by default), with both points free on the ground, side 2 steps into range and trips
+(crouching HK) or throws (forward + HP), in turn if both are given to `--moves`. Each of
+side 1's get-ups is printed with its animation (17/0 in place, 17/1 the short roll, 17/2
+the long one, 17/3 the back roll), the button that picked a roll and its length in screen
+frames. A trip always ends in 17/0. Roll out of a throw with back, down-back or down and a
+button. Build the disc first, then:
+
+```
+python tools/mvc2.py build quick_start quick_training quick_rise quick_start.p1=anakaris+sakura+morrigan quick_start.p2=ryu+ryu+ryu
+python tools/autotest/knockdown_spar.py build --moves throw
+```
+
+Like `spar.py`, it doesn't take the autotest lock, and its sandbox is `spar/flycast/` in
+the disc folder.
+
 ## How it works
 
 1. **Group the tests.** Tests that need the same build (the same features and the
