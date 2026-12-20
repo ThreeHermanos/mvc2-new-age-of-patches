@@ -225,6 +225,14 @@ each checked against the decomp:
   (`sublimation_shot_flag`). Both are made by `shl13_00_set` (0x8C07A428), a creator with
   17 call sites. Fantome's hit puts Ruby herself in hit stop; Sublimation's 3 hits don't
   (measured).
+- **Ruby Heart's flight turns** (Schwarzaile and her hyper flight, `s_pl13.c` `schwarz_fly`,
+  `schwarz_next`, `flammeile_next`): a turn takes a new punch press (`pl_now_lvbt` +0x348 or
+  `pl_stop_now` +0x352), and none comes in the flight's first frames: from its timer (+0x1C)
+  at about 22 on, the timer starting near 30. The turn's index (+0x23) is the held stick and
+  buttons, `pl_new_lvbt` (+0x340) shifted right by 10 (S_PL13 0x1D28 and 0x2B16), unmasked,
+  so a held Start (0x8000) adds 32. Up-forward then gives 41, not 9: the speeds come from past
+  the 16-entry tables (schwarz_spd, file 0x4424, flammeile_spd, 0x45E4) and the flight stops
+  climbing (measured). `ruby_heart_flight_start` masks the index to the stick (`and #15`).
 - **Small stun** (`pl_dmg.c` 359, `dm_data_set`): a hit's stun is its hit data +4
   (`piyo`) plus a random 0 to 2, and none at all when +4 is 0, as for almost every
   special. With a stun under 20, a meter (+0x1E1) at the stun or less, but not at 1, goes

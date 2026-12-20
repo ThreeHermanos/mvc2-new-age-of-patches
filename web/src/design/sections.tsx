@@ -99,6 +99,18 @@ export const SECTIONS: Section[] = [
           <li>No input history: each command has its own small state machine.</li></ul>}
         code={<Code f="src/pl_sub.c" l="722-734" fn="pl_sw_set" />}
         play="Directions are judged by the facing at the moment they are read: on a cross-up, a motion entered before Magneto crosses keeps its old meaning." />
+      <Spec name="The Start button" tags={['0x8000', 'taunt']}
+        trigger="Start in the input words (bit 0x8000, above the stick's 0x3C00)."
+        numbers={<ul><li>The taunt (<code>pl_chouhatsu_ck</code>): Start on the arcade, Start + LK on the Dreamcast, where Start alone pauses unless LK is held (<code>pause_sw_ck</code>). Dan can also taunt in the air while falling.</li>
+          <li>Moves on Start: Dan's ↓↘→ + Start rolling taunt (Zenten Chouhatsu), ↓↙← + Start back roll taunt (Kouten Chouhatsu) and ↓↘→↓↘→ + Start hyper taunt (Chouhatsu Densetsu). Servbot's ↓↘→ + Start paper planes, which drift while Start is held and fall once it is let go.</li>
+          <li>Taunts kept up by Start: Cable's loops while Start is pressed during the loop. Silver Samurai's lasts 60 frames, or as long as Start is held.</li>
+          <li>Jin's taunt hits, and pressing attack buttons 8 times in a second during it raises a charge, up to 3, with a voice at each level and sparks at 3.</li>
+          <li>Spider-Man's taunt bubble is picked by the stick held as it appears: forward 23/26, back 23/27, down 23/28, none a random one of the three (23/29 to 23/31 for the other facing). 23/32 to 23/35 are copies of four of them that no code sets.</li>
+          <li>The winner's Start ends the win pose.</li>
+          <li>Anakaris: Start held as Pharaoh Magic's last coffin is set sets its <code>dir</code> (+0x22) to 1, which the coffin's code never reads.</li>
+          <li>Ruby Heart's Schwarzaile and hyper flight turn by the held stick shifted right by 10, with nothing masking it: a held Start adds 32, past the end of the 16-flight table. Schwarzaile then reads the hyper's automatic path as speeds and animations (up to animation 226), and the hyper flight reads near-zero speeds and stops in the air. The New Age of Patches fix <Tool f="patches/ruby_heart_flight_start.patch">ruby_heart_flight_start</Tool> keeps the four stick bits. Storm's air dash hyper reads the stick the same way but masks it.</li></ul>}
+        code={<><Code f="src/pl_com.c" fn="pl_chouhatsu_ck" />, <Code f="src/s_pl13.c" fn="schwarz_next, flammeile_next" />, <Code f="src/s_pl23.c" fn="com_zenten, com_kouten, com_densetsu" />, <Code f="src/s_pl3a.c" fn="com_plane" />, <Code f="src/shl3a_02.c" />, <Code f="src/s_pl17.c" fn="chouhatsu_loop" />, <Code f="src/s_pl2f.c" fn="sp_chouhatsu" />, <Code f="src/s_pl37.c" fn="chouhatsu_charge" />, <Code f="src/s_pl04.c" fn="magic_shot" />, <Code f="src/vs_sys.c" /></>}
+        play="Start is a button of its own in a handful of moves. Every character has one taunt routine, started by its own check." />
       <Spec name="Motion commands" tags={['specials', 'hypers']}
         trigger="Each direction of the motion must be held exactly (down-back does not count as down), each within a timer; then the button."
         numbers={<ul><li>12 to 17 frames per step, drawn at random each step (usually 12 or 13).</li>

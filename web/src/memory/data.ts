@@ -100,7 +100,7 @@ export const F: Field[] = [
 [0x2A0,2,'u16','out','team','Nonzero: out of the match (can\'t be tagged in).','tac'],
 [0x2A4,32,'bytes','character work area','misc','Per-character state for its own moves (e.g. Juggernaut +0x2A8/+0x2A9 and his palette-cycle step +0x2AB, 0-7 a frame while he glows; Magneto\'s flight timer +0x2AA, Cammy +0x2B0, Dan\'s kouryuu_cnt +0x2A5: his Kouryuuken uses 0-3, the fourth playing 21/37 or 21/39 instead of 21/3 or 21/5).','cammy_kba_three_hits, juggernaut_powerup_flash, flight; decomp src/s_pl23.c; wake-up tests'],
 [0x327,2,'u8×2','speed-up voice','pow','Counted down by the frame routine.','speed_up'],
-[0x340,2,'u16','held (raw)','in','Buttons held this frame, raw.','short_jump, universal_cancel'],
+[0x340,2,'u16','held (raw)','in','Buttons held this frame, raw.','short_jump, universal_cancel, ruby_heart_flight_start'],
 [0x342,6,'u16×3','held history','in','Held buttons of the last three frames.','universal_cancel, custom_combo'],
 [0x348,2,'u16','pressed','in','New presses this frame (buffered).','custom_combo, tac'],
 [0x34A,2,'u16','held','in','Held, turned for facing (0x0400 back, 0x0800 forward).','extra_jump, speed_up, parry'],
