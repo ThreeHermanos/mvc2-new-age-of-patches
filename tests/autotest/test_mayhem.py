@@ -647,7 +647,11 @@ def _(s):
 
 # --- armor ----------------------------------------------------------------------
 # Super Armor: on the ground a hit doesn't stagger (until the hits add up); none in
-# the air. Hyper Armor: no hit staggers, anywhere. Side 2 (Ryu) has it.
+# the air. Hyper Armor: no hit staggers, anywhere, and blocking still works. Heavy
+# Armor: Hyper Armor, but no block. Side 2 (Ryu) has it.
+HYPER, HEAVY = ['armor.ryu', 'armor_type.ryu=hyper'], ['armor.ryu', 'armor_type.ryu=heavy']
+
+
 def ground_jab(s):
     s.close_in(80)
     s.watch('w', act=s.pt[1].act, hp=s.pt[1].health)
@@ -689,31 +693,7 @@ def air_reaction(r):
     return [hex(d['act']) for d in rows[hit:hit + 6]]
 
 
-@test('super_armor', "a jab doesn't stagger Ryu on the ground", features=['super_armor.ryu'],
-      original=True)
-def _(s):
-    ground_jab(s)
-    ground_check(s)
-
-
-@test('super_armor', 'Super Armor does nothing in the air', features=['super_armor.ryu'])
-def _(s):
-    air_hit(s)
-    s.check('staggers in the air', lambda r: r.true(
-        air_reaction(r) is not None and any(a not in ('0x3', '0x4') for a in air_reaction(r)),
-        "side 2's action after the air hit", 'a hit reaction', air_reaction(r)))
-
-
-@test('hyper_armor', "a jab doesn't stagger Ryu on the ground", features=['hyper_armor.ryu'],
-      original=True)
-def _(s):
-    ground_jab(s)
-    ground_check(s)
-
-
-@test('hyper_armor', "Hyper Armor holds in the air too", features=['hyper_armor.ryu'], original=True)
-def _(s):
-    air_hit(s)
+def air_check(s):
     if s.original:
         s.check('staggers', lambda r: r.true(
             air_reaction(r) is not None and any(a not in ('0x3', '0x4') for a in air_reaction(r)),
@@ -722,6 +702,78 @@ def _(s):
         s.check('no stagger', lambda r: r.true(
             air_reaction(r) is not None and all(a in ('0x3', '0x4') for a in air_reaction(r)),
             "side 2's action after the air hit", 'still jumping (0x3/0x4)', air_reaction(r)))
+
+
+def guard_jab(s):
+    """Side 2 holds down-back from the start (down-back: with no guard he crouches rather
+    than walk away); side 1 jabs. guard_cnt (+0x211) counts blocks."""
+    s.close_in(80)
+    s.p2.guard('crouch')
+    s.wait(10)
+    s.watch('w', act=s.pt[1].act, hp=s.pt[1].health, g=s.pt[1].field(0x211))
+    s.p1.press('LP', frames=2)
+    s.wait(30)
+    s.unwatch('w')
+    s.p2.release()
+
+
+def blocks(s):
+    s.check('blocked', lambda r: r.true(any(g > 0 for g in r.values('w', 'g')) and not r.drops('w', 'hp'),
+                                        "side 2's guard count (+0x211) and health", 'a block, no damage',
+                                        (max(r.values('w', 'g') or [0]), acts_hex(r))))
+
+
+@test('armor', "Super Armor: a jab doesn't stagger Ryu on the ground", features=['armor.ryu'],
+      original=True)
+def _(s):
+    ground_jab(s)
+    ground_check(s)
+
+
+@test('armor', 'Super Armor does nothing in the air', features=['armor.ryu'])
+def _(s):
+    air_hit(s)
+    s.check('staggers in the air', lambda r: r.true(
+        air_reaction(r) is not None and any(a not in ('0x3', '0x4') for a in air_reaction(r)),
+        "side 2's action after the air hit", 'a hit reaction', air_reaction(r)))
+
+
+@test('armor', "Hyper Armor: a jab doesn't stagger Ryu on the ground", features=HYPER, original=True)
+def _(s):
+    ground_jab(s)
+    ground_check(s)
+
+
+@test('armor', 'Hyper Armor holds in the air too', features=HYPER, original=True)
+def _(s):
+    air_hit(s)
+    air_check(s)
+
+
+@test('armor', 'Hyper Armor: Ryu still blocks', features=HYPER, original=True)
+def _(s):
+    guard_jab(s)
+    blocks(s)
+
+
+@test('armor', 'Heavy Armor holds in the air too', features=HEAVY, original=True)
+def _(s):
+    air_hit(s)
+    air_check(s)
+
+
+@test('armor', "Heavy Armor: Ryu can't block, the jab is taken with no stagger", features=HEAVY, original=True)
+def _(s):
+    guard_jab(s)
+    if s.original:
+        blocks(s)
+    else:
+        s.check('no block', lambda r: r.true(not any(g > 0 for g in r.values('w', 'g')),
+                                             "side 2's guard count (+0x211)", '0: no block', max(r.values('w', 'g') or [0])))
+        s.check('hit', lambda r: r.true(bool(r.drops('w', 'hp')), 'damage to side 2', 'the jab hits', acts_hex(r)))
+        s.check('no stagger', lambda r: r.true(set(r.values('w', 'act')) <= {5, 6}, "side 2's action",
+                                               'crouching down or crouching (0x5/0x6): no guard (0x12), no hit reaction',
+                                               acts_hex(r)))
 
 
 # --- parry ----------------------------------------------------------------------

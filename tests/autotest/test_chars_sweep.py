@@ -394,8 +394,7 @@ FAMILY = {
     'flight': (check_flight, False),
     'ground_combos': (check_ground_combos, False),
     'parry': (check_parry, True),
-    'super_armor': (check_ground_armor, True),
-    'hyper_armor': (check_air_armor, True),
+    'armor': (check_ground_armor, True),
 }
 
 
@@ -423,3 +422,8 @@ for fam, who, fid in per_character_ids():
     @test(fam, f'sweep: {who}', features=[fid], **kw)
     def _(s, chk=chk, who=who):
         chk(s, who)
+
+    if fam == 'armor':                   # Hyper Armor holds in the air too (armor_type)
+        @test(fam, f'sweep: {who} (Hyper Armor)', features=[fid, f'armor_type.{who}=hyper'], **kw)
+        def _(s, who=who):
+            check_air_armor(s, who)

@@ -123,7 +123,7 @@ def air(s):
 
 
 for who in ('morrigan', 'cable', 'zangief'):
-    @test('hyper_armor', f'probe air {who}', p2=f'{who}+ken+akuma', features=[f'hyper_armor.{who}'])
+    @test('armor', f'probe air {who}', p2=f'{who}+ken+akuma', features=[f'armor.{who}', f'armor_type.{who}=hyper'])
     def _(s):
         air(s)
 
@@ -177,7 +177,7 @@ def air2(s, how):
 
 for who in ('morrigan', 'cable', 'zangief', 'iron_man', 'spiral', 'ryu', 'sentinel', 'servbot'):
     for how in ('crhp', 'shp', 'jumpafter'):
-        @test('hyper_armor', f'probe air2 {how} {who}', p2=f'{who}+ken+akuma', features=[f'hyper_armor.{who}'])
+        @test('armor', f'probe air2 {how} {who}', p2=f'{who}+ken+akuma', features=[f'armor.{who}', f'armor_type.{who}=hyper'])
         def _(s, how=how):
             air2(s, how)
 
@@ -200,7 +200,7 @@ for who in ('sentinel', 'ryu'):
 
 
 for how in ('stand', 'crouch'):
-    @test('super_armor', f'probe jab {how} servbot', p2='servbot+ken+akuma', features=['super_armor.servbot'])
+    @test('armor', f'probe jab {how} servbot', p2='servbot+ken+akuma', features=['armor.servbot'])
     def _(s, how=how):
         s.place(-30.0, 30.0)
         s.wait(8)
@@ -295,13 +295,13 @@ def air3(s, how):
 
 for who in ('morrigan', 'cable', 'zangief', 'iron_man', 'spiral', 'ryu', 'strider', 'servbot'):
     for how in ('level', 'fwd', 'late'):
-        @test('hyper_armor', f'probe air3 {how} {who}', p2=f'{who}+ken+akuma', features=[f'hyper_armor.{who}'])
+        @test('armor', f'probe air3 {how} {who}', p2=f'{who}+ken+akuma', features=[f'armor.{who}', f'armor_type.{who}=hyper'])
         def _(s, how=how):
             air3(s, how)
 
 
 # --- round 4: Gambit ----------------------------------------------------------------------
-@test('hyper_armor', 'probe air4 gambit', p2='gambit+ken+akuma', features=['hyper_armor.gambit'])
+@test('armor', 'probe air4 gambit', p2='gambit+ken+akuma', features=['armor.gambit', 'armor_type.gambit=hyper'])
 def _(s):
     import importlib.util, pathlib
     sp = importlib.util.spec_from_file_location('cs_probe', pathlib.Path(__file__).with_name('test_chars_sweep.py'))

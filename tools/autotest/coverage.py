@@ -53,8 +53,7 @@ REQUIRED = {
     #  Ryu's Hadouken, Iron Man's Unibeam, Cable's Viper Beam, Sentinel's drones.
     'flight': ['ryu', 'sentinel', 'juggernaut'],
     'parry': ['ryu', 'sentinel'],
-    'super_armor': ['ryu', 'juggernaut'],
-    'hyper_armor': ['ryu', 'juggernaut'],
+    'armor': ['ryu', 'juggernaut'],
     'extra_jump': ['ryu', 'sentinel'],
     'short_jump': ['ryu', 'juggernaut'],
     'wall_jump': ['ryu', 'juggernaut'],

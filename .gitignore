@@ -27,7 +27,7 @@ patches/air_dash_slow/
 patches/custom_combo/
 patches/extra_jump/
 patches/flight/
-patches/hyper_armor/
+patches/armor/
 patches/ground_combos/
 patches/infinite_air/
 patches/magic_rom/
@@ -35,7 +35,6 @@ patches/parry/
 patches/shadow_projectiles/
 patches/short_jump/
 patches/speed_up/
-patches/super_armor/
 patches/universal_cancel/
 patches/wall_jump/
 patches/air_dash.patch
