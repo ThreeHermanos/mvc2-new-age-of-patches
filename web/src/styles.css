@@ -269,14 +269,14 @@ table.mini tr:last-child td{border-bottom:0}
 .shown{margin-left:0;flex-basis:100%}
 .full.nap{grid-template-columns:1fr}}
 
-/* the group card: every character's own ability, each checked on its own. Collapsed (the
-   summary) it is one card of character and ability names; expanded (the details) it takes
-   the whole row, with each ability's text and settings */
-.card.grp.wide{grid-column:1/-1}
+/* the group card: every character's own ability, each checked on its own. It is always the
+   page's last card and takes the whole row. Collapsed (the summary) it lists the character and
+   ability names; expanded (the details) each ability's text and settings */
+.card.grp{grid-column:1/-1}
 .card.grp>label{flex:none;padding-bottom:4px}
 .grp .gn{color:var(--dim);font-size:13px;white-space:nowrap}
 .gms{display:grid;grid-template-columns:1fr;padding:0 16px 4px;flex:1;align-content:start}
-.grp.wide .gms{grid-template-columns:repeat(auto-fill,minmax(min(260px,100%),1fr));gap:0 24px}
+.grp .gms{grid-template-columns:repeat(auto-fill,minmax(min(260px,100%),1fr));gap:0 24px}
 .gm{display:flex;flex-direction:column;gap:6px;padding:8px 0;border-top:1px solid var(--line)}
 .grp.wide .gm{padding:12px 0}
 .gm>label{display:block;cursor:pointer}
