@@ -1508,13 +1508,19 @@ and 8; Juggernaut 5, 6 and 8 (`pl_stand_ret`); Storm 7, 9 and 10 (empty routines
 end of his routine table. Juggernaut's `unused_jmp` plays 20/3, which his live code also plays.
 
 Among the animations nothing plays, those with art that no played animation shows include six
-borrowed-power animations of Rogue's (21/14 to 21/17, 21/21, 21/31; Power Drain gives only
-Ken's, Zangief's, Cammy's, Wolverine's, Bone Wolverine's and Akuma's; the new art is mostly the
-effects drawn on her own body frames), Colossus's lift-and-hurl set (15/10 to 15/22 and 20/8,
+borrowed-power animations of Rogue's (21/14 to 21/17, 21/21, 21/31, which nothing sets; the new
+art is mostly the effects drawn on her own body frames), Colossus's lift-and-hurl set (15/10 to 15/22 and 20/8,
 with no boxes and no hold grips; the Mayhem feature `colossus_lift` plays 15/11, 15/12, 15/19
 and 15/20, and makes 15/10 pieces of 15/19), Dhalsim's counter poses (21/8 to 21/10, played by
 the Mayhem feature `dhalsim_counter`), Sakura's chain of sweeps (22/11) and Spiral's six-armed kick
 (20/4, frames 5 to 8).
+
+Rogue's code also holds complete borrowed moves (Ken's Shoryuken and Shoryu-Reppa, Zangief's
+Screw Piledriver, Cammy's drill, Wolverine's Berserker Barrage and Barrage X, Akuma's Shun Goku
+Satsu, Juggernaut's charge into a crawl), each behind a check of `power_type` (her work +0x2A8).
+Power Drain and Goodnight Sugah set it to the drained character's id and call `power_set`, which
+writes her own id (0x0A) back before it returns, so no check ever passes and none of those moves
+runs. The move viewer marks them "never runs".
 
 Some normals that look unused are picked by a held direction, the range, a chain or a state:
 Hayato's 20/6 to 20/12 and 20/14 to 20/17 (later hits of a chain), Storm's 11/6 and 11/7 (↓ or ↑ + j.MP), Doom's
@@ -1554,6 +1560,30 @@ on 22/0's first picture. Jin's 7/3 and
 9/3 start on his s.LP's (7/0) and c.LP's (9/0) last pictures. Servbot's 22/8 ends on King
 Servbot's 22/14 (the next sprite, 69% of its cells, 4 dots lower). The thrown poses 16/7 of
 Zangief, Anakaris, Hulk, Chun-Li and Sakura are their crouching hit pictures (13/7 or 13/8).
+
+## Unused engine code
+
+Engine code that no character owns, whole in the build, that never runs or never takes effect. Read
+from the NAOMI decomp unless the row says the disc.
+
+| What | Where | Why it never takes effect |
+|---|---|---|
+| Online match rules | `pl_sw.c` `net_rule_set` copies `net_w.rule[0..15]` into Sys (the game struct, `*(0x8C26823C)`) | Called only from `game.c` `game_root_init` when `home_mode` is HOME_NETWORK. The US home menu turns HOME_NETWORK into HOME_ARCADE (`dc/home_menu.c` `home_menu_decide`), and the network menu's body is switched off (`dc/net_menu.c`). `dc/system.c` `sys_set_load` clears Sys +0x52 to +0x58. |
+| The rules' effects | gauge_double +0x52 (`pl_dmg.c` `gauge_add`, the gauge ×2), red_vital_keep +0x53 (`vital_red_recover`), vital_drain +0x54 (`vital_drain_move`, a point every 100 frames, from `pl_team.c`), red_vital_rule +0x55 (`dm_red_set`, `guard_ef_set`: 1 none, 2 all), guard_dm_rule +0x56 (`guard_ef_set`: 1 no chip, 2 double), share_vital +0x57 (`team_ko_set`), one_char +0x58 (`pl_sub.c`, `vs_sys.c` `ko_ck`, `pl_dmg.c`), armor_all +0xB3 (`pl_main.c` `pl_move_fight`), partner_ng +0xB5 and partner_free +0xB6 (rule 15 = 1 or 2, `pl_com.c` `partner_ck`) | Nothing but `net_rule_set` sets them. Rule 14 (+0xB4, also `sel_w.same_flag` in `select.c`, the same character on both sides) and rule 11's bit 2 (+0xB7) are copied and never read. delay_hyper_free (+0xAC, rule 12, `pl_act.c` `act_st_set`) is also training's settings item, so it does come on. |
+| Network helpers | `pl_sw.c` `net_rule_init` (the defaults), `net_pause_set`, `net_pause_move` | Never called. |
+| Short recovery roll, animation 17/1 | Get-up setup, action 17 of the action-init table 0x8C14EA7C, at 0x8C0538D2 (`pl_act.c` `act_get_up`) | It writes atck_level + 1 (0 for a light button, 1 for a heavy one, from `com_sw_set`) into the animation index +0x158, then the branch's delay slot at 0x8C053940 (`mov.b r3,@(r0,r14)`, disc) writes 2 over it. Every forward recovery roll is 17/2. A test build with that store replaced by a nop rolls 17/1 for a light button (measured). |
+| guard_ng_timer +0x1F0 | Read by `pl_guard_req_ck`, `pl_air_guard_req_ck`, `pl_guard_req_now_ck`, `pl_guard_ok` and the computer's `em_script.c` `guard`, counted down in `pl_main.c` `pl_move_fight` | Nothing sets it. Marvelous Mayhem's Heavy Armor sets it (`tools/armor.py`). |
+| walk_ng_flag +0x29D | `pl_act.c` `pl_stand_ck`, called from the stand and walk checks in `pl_main.c` | Nothing sets it. While set it would put a free fighter back in N_STAND instead of walking. |
+| Action 16, N_FALL | `pl_act.c` `act_fall` (into the air with no speed, gravity 0.375, jump animation 9), `pl_main.c` `act_fall` (moves, may block in the air, lands) | In both action tables, never started. On the disc none of pl_act_set's (0x8C0532A8) 91 literal-pool and 98 direct callers passes 16. |
+| Entrance wait | `vs_sys.c` `vs_move_appear` | `vs_timer = 90` is written over at once by 250, the READY wait. A retune, not a lost mechanic. |
+
+The get-up animations: 17/0 the rise in place (jump_dir -1, after lying down), 17/1 the short
+forward roll (never played), 17/2 the long forward roll (jump_dir 0, the recovery roll after a throw
+or a hit reaction that sets ukemi_flag), 17/3 the back roll (jump_dir 1, set by `pl_dm.c`
+`dm_down_hit_move` when a fighter hit while down lands with down_hit_flag set, so after an OTG).
+
+The Japanese Dreamcast release had online play through Capcom's Matching Service. Which of these
+rules its network menu offered is not checked: no Japanese disc has been read.
 
 ## Mega Man's and Roll's helpers and items
 
