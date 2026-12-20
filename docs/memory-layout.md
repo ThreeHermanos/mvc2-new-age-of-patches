@@ -1502,6 +1502,18 @@ Shower as soon as she can move after the first finds Ryu out of his hit stun: it
 new combo. With Ryu on point and Morrigan his partner, the command during his Shinku Hadouken brings
 her in with the Shower: 16 bats, 2 bars in all.
 
+The Mayhem feature `teabag` (`tools/teabag.py`), Tea Bag Balance, hooks two calls. The literal
+0x8C047B40, `pl_move_fight`'s call of `pl_wall_ck` (every fight frame, hit stop included), goes to
+`teabag.code`: a fighter whose act (+0x1D0) is crouching down (5) this frame and wasn't on its last
+frame, with the opposing point (+0x20C) in the fight, lying down (stance +0x1F9 = 3) or getting up
+(`routine_1` 0, act 17) and less than 144 units away in x, plays `hit_se_req` sound 0 on it, a
+`hit_mark_set` mark 2 and `pl_gauge_add` 9. The stance alone isn't enough: `act_get_up` makes it
+crouching (1) as soon as the lying animation ends. Each side's timer in `teabag.state` restarts at
+30 frames, counted down on the side's point's frame. Entry 1 of `ef12_main`'s table (0x8C160B04,
+`ef12_run`) goes to `teabag.word`: once the timer runs out and the side's word work waits (type 0
+or 1), it starts word 6 (VERY GOOD) and announcer line 23 ("Marvelous!"), and clears `work3` (the
+bonus line) while that word shows. At the round's end (type 5) the side's timer and word flag clear.
+
 The other move types nothing assigns either run a used routine or set no animation: Hulk 1, 7
 and 8; Juggernaut 5, 6 and 8 (`pl_stand_ret`); Storm 7, 9 and 10 (empty routines); Silver Samurai
 12; Omega Red 13 to 15; Iron Man 9; Thanos 5 and 7; Jin 6; Sabretooth 6. Mega Man's 13 is past the
@@ -1631,6 +1643,7 @@ Sounds are asked for by bank and request number (`sound.c`):
 | Call | Bank | File |
 |---|---|---|
 | `pl_se_req( w, n )`, `com_se_req( n )` | common, 0x3C (`BANK_COMMON`) | `SE_COMN.BIN` |
+| `na_req( n )`: the announcer and the menus | 0x3D (`BANK_NA`) | `SE_COMN.BIN` |
 | `voice_req`, `pl_voice_req( w, n )` (n 0 to 63) | the character's id | `PLxx_VOI.BIN` |
 | an animation frame's `cg_se` (`cg_se_req`, when the frame starts) | 1 to 63: the character's voice; 0x80 to 0xD0: common sound `cg_se` − 0x80 | |
 
@@ -1655,6 +1668,11 @@ The files are DTPK banks:
 - **Samples**: a count less one, then 16 bytes each: the file offset (low 23 bits; 0x01000000
   4-bit Yamaha ADPCM, 0x00800000 8-bit PCM, neither 16-bit), loop start and end in samples, a
   channel flag (0x80 stereo) and the size in bytes.
+
+The combo words (`ef12.c`) ask for the announcer's lines 16 to 23 by the combo's length through
+`ef12_se_tbl` (0x8C160AF0, by word kind): 3 hits 16, 4 hits 17, 6 hits 19, 8 hits 18, 10 hits 20,
+30 hits 21, 50 hits 22, 100 or more 23. Line 23 is "Marvelous!" (heard on a test disc that gave it
+to 8-hit combos).
 
 Sounds of some moves, from their animation frames' `cg_se` and their effects' code:
 

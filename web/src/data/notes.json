@@ -419,6 +419,14 @@
   ],
   [
    "sys",
+   "Gameplay",
+   "Tea Bag Balance",
+   "Crouch over a knocked-down opponent to smack them. Each tea bag gives the fighter on the floor a little meter. Stop for half a second and VERY GOOD flies in while the announcer says \"Marvelous!\"",
+   "Press down to crouch while the opposing point is lying down or getting up, within about a character's length. It works on a knocked-out point too, while the body lies there before the next character comes in. Each new crouch is one tea bag. Holding the crouch counts once.\n\nEach tea bag plays a light hit's sound and a hit spark on the body, and gives the side on the floor 9 of a bar's 144 (16 tea bags fill a bar).\n\nHalf a second after the last tea bag, VERY GOOD flies in on the tea-bagging side's half of the screen, as after an 8-hit combo, and the announcer says \"Marvelous!\", the line of a 100-hit combo. A combo count or word already on screen goes first.\n\nMeter is only added while the round is on, so a tea bag after the round's last KO gives none.",
+   "teabag"
+  ],
+  [
+   "sys",
    "Testing",
    "Quick Start (testing)",
    "A testing convenience for checking patches in an emulator, not a gameplay change. The game boots straight into Training with both teams already chosen and both controllers playing: no logo, intro, title, menus or picking.",
