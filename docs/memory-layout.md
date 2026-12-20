@@ -1192,6 +1192,18 @@ Bone Wolverine also uses `pls07_00` types 1 to 6. The Mayhem feature `speed_up.b
 starts it when he is on the ground (`tools/speed_up.py`, step 5): routine_1 to 3 = 0, `pl_sp_type`
 +0x1E9 = 7, `act_st_set` (0x8C0530D8) with N_SUPER (29).
 
+Anakaris's Pharaoh Magic (`s_pl04.c` `magic_shot`) makes its last shot with `shl04_00_set(pl, 2)`,
+the coffin that drops from the top of the screen, then sets the coffin's dir (+0x22) to 1 when the
+player holds Start. Nothing reads it. The coffin's first frame calls its setup through the table at
+0x8C152070 by type: entry 2 (0x8C152078) is `shl04_00_magic_init` (0x8C064102), which turns it the
+other way, sets its hit and ends with `pl_char_set(work, 22, 14)`. 22/15 shows the same pictures
+with no boxes. Nothing plays 22/23, a big fist in a gold cuff (sprite 0x2D1, 160 by 120 dots,
+centred on its position, one frame of 8 game frames that ends the animation, attack box 77:
+32 by 80 dots against the coffin's box 81, 146 by 32), nor 22/24, a smaller fist (sprite 0x2D2,
+box 78). The Mayhem feature `anakaris_fist` (`tools/anakaris_fist.py`) points entry 2 at a piece
+that runs the setup, then sets 22/23 when dir is 1: the fist falls the coffin's way, does its damage,
+shakes the screen as it lands and rises out of sight after its 8 frames.
+
 Sakura's 22/11 (0x5D08, file 0xCCAA8 in `PL22_DAT.BIN`; 30 frames, 75 game frames, looping) is
 Street Fighter Alpha 3's level 1 Haru Ichiban: four sweeps and a standing roundhouse. MvC2's own
 Haru Ichiban (`sp_haru`, type 14, ↓↙← + 2K) is a different move, a rising kick on 22/15 and 22/16.
