@@ -75,7 +75,7 @@ class CommandError(Exception):
 
 
 PROGRAM = re.compile(r'(python3?|py|&|.*mvc2(-nap)?(\.exe|\.py)?)$', re.I)
-FEATURE_TOKEN = re.compile(r'^[A-Za-z0-9_.,=+\-]+$')
+FEATURE_TOKEN = re.compile(r'^[A-Za-z0-9_.,=+:\-]+$')   # ':' for an assist type (cable:b)
 
 
 def command_args(text):
@@ -289,20 +289,37 @@ class App:
                          padx=10, pady=2, highlightthickness=0)
 
     def message(self, parent):
-        """A line for errors and progress: shown only while it has something to say."""
+        """A line for errors and progress: shown only while it has something to say. An
+        error has a Copy button beside it that puts its text on the clipboard."""
         before = parent.pack_slaves()[-1]
-        m = tk.Label(parent, font=self.f, bg=BG, anchor='w', justify='left',
-                     wraplength=int(self.COLS * self.f.measure('0')))
+        m = tk.Frame(parent, bg=BG)
+        m.copy = self.button(m, 'Copy', lambda: self.copy(m))
+        m.text = tk.Label(m, font=self.f, bg=BG, anchor='w', justify='left',
+                          wraplength=int((self.COLS - 8) * self.f.measure('0')))
+        m.text.pack(side='left', fill='x', expand=True)
         m.after_widget = before
         return m
 
     def say(self, m, text, color=BAD):
         if text:
-            m.configure(text=text, fg=color)
+            m.text.configure(text=text, fg=color)
+            if color == BAD:
+                m.copy.configure(text='Copy')
+                m.copy.pack(side='right', anchor='n', padx=(int(8 * self.S), 0))
+            else:
+                m.copy.pack_forget()
             if not m.winfo_ismapped():
                 m.pack(fill='x', pady=(int(4 * self.S), 0), after=m.after_widget)
         else:
             m.pack_forget()
+
+    def copy(self, m):
+        """The message's text to the clipboard."""
+        self.root.clipboard_clear()
+        self.root.clipboard_append(m.text.cget('text'))
+        self.root.update()                     # keep it on the clipboard after the window closes
+        m.copy.configure(text='Copied')
+        self.root.after(1500, lambda: m.copy.configure(text='Copy'))
 
     # ---- reading what the player gives ----
     def load_features(self):
