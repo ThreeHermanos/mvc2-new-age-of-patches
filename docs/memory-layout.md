@@ -1476,7 +1476,7 @@ about 500 from the air; Dhalsim is free 18 to 21 screen frames before Ryu lands,
 him and 25 to 40 below; in a jump forward the air stance drifts 20 units forward; the 18-frame
 strike lands on a Shoryuken after its invincible start.
 
-The Mayhem feature `morrigan_shower` (`tools/morrigan_shower.py`) is a Finishing Shower of bats:
+The Mayhem feature `morrigan_shower` (`tools/morrigan_shower.py`) is a Finishing Shower:
 ↓↙← + LP+HP on the ground or in the air, 1 bar, on command work `com_w11` (+0x3C4), with the air
 Soul Fist's rule in the air (once per normal jump through `jump_com_cnt` +0x1D4, any number in a
 super jump). Its record has no ground or air flag (0x8100, `COM_HYPER | COM_ALL_SW`). It points
