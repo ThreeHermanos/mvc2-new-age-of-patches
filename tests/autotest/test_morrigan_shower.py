@@ -1,4 +1,4 @@
-"""Morrigan's Finishing Shower of bats (morrigan_shower, tools/morrigan_shower.py): Morrigan on
+"""Morrigan's Finishing Shower (morrigan_shower, tools/morrigan_shower.py): Morrigan on
 point against Ryu. Down, down-back, back + LP+HP, on the ground or in a jump, with a bar: she
 holds her place, spreads her wings and sixteen bats fly from them (22/0 to 22/4) in bursts of
 six, 12 frames apart; a punch pressed before the second burst leaves adds a bat, up to 20. Each
@@ -219,7 +219,7 @@ def steering(r, least_dev=0):
 
 
 @test('morrigan_shower', 'down, down-back, back + LP+HP in a jump straight up, Ryu across the screen: the '
-      'Finishing Shower of bats for 1 bar, its bats hit him, and she lands', timeout=300, original=True, **TEAMS)
+      'Finishing Shower for 1 bar, its bats hit him, and she lands', timeout=300, original=True, **TEAMS)
 def _(s):
     s.meter(0, bars=3)
     s.health(1)
@@ -297,7 +297,7 @@ def _(s):
     s.check('16 bats leave', lambda r: r.eq(max(x['fired'] for x in rows(r)), ms.SHOTS, 'bats'))
 
 
-@test('morrigan_shower', 'on the ground: the Finishing Shower of bats where she stands', timeout=300, **TEAMS)
+@test('morrigan_shower', 'on the ground: the Finishing Shower where she stands', timeout=300, **TEAMS)
 def _(s):
     s.meter(0, bars=3)
     s.health(1)
@@ -545,7 +545,7 @@ def dhc(s, motion):
 
 
 @test('morrigan_shower', 'during Ryu\'s Shinku Hadouken, down, down-back, back + LP+HP: Morrigan comes in '
-      'with the Finishing Shower of bats as a delayed hyper combo', timeout=400, original=True, **DHC_TEAMS)
+      'with the Finishing Shower as a delayed hyper combo', timeout=400, original=True, **DHC_TEAMS)
 def _(s):
     dhc(s, '214')
     tagged = lambda r: any(d['act'] == N_CHANGE for d in rows(r))
