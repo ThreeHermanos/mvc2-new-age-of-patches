@@ -237,6 +237,14 @@ each checked against the decomp:
   (`flammeile_auto_tbl`) and rows 39 to 47 are addresses, read as floats near 0: Start with
   up-forward (41) gives a speed of 0, and Start with down-forward (37) gives animation -33,
   which, as the Uint8 `routine_3`, asks for 21/226, an animation she does not have.
+- **Dan's taunts** (`s_pl23.c` `chouhatsu_init`): a table by stance picks the animation and the
+  meter: standing 21/14 and 24, crouching 21/15 and 24, air 21/16 and 8. The crouching row is never
+  read, because `pl_chouhatsu_ck` (0x8C054DA0) sets everyone but Servbot to standing (at 0x8C054E4E)
+  as it accepts a taunt on the ground. Nothing else plays 21/15, though its pictures (137, 138) also
+  end his rolls. The air taunt needs `spd.y` at 0 or above, so it works on the way up only. The
+  Mayhem patch `patches/dan_crouching_taunt.patch` leaves Dan's stance alone too: down and the taunt
+  plays 21/15 with stance 1, and he ends it crouching if down is still held (measured). Standing HP
+  of Sentinel and Magneto hits his standing taunt and passes over the crouching one (measured).
 - **Taunt cancels** (`pl_chouhatsu_ck`, `sp_ok_hyper_ck`, `act_st_set`): a taunt starts like a
   special, out of a normal through `sp_ok_ck`, and as a special act sets `cancel_timer` (+0x27A)
   to -1. A hyper combo may then cancel it on the frames whose attack phase (+0x14A & 0xE0) is
@@ -254,6 +262,23 @@ each checked against the decomp:
   0x10), so a guarded taunt hit takes the damage over 8 (at least 1) and can knock out. Chun-Li's
   (0x56) and Sakura's (0x3C) also carry `NO_CHIP` (+0x12 0x02) and do nothing through a guard.
   Measured in Versus: Jin's fully charged taunt knocks out a Jin at 1 vital, guarding or not.
+- **START and the win pose** (`vs_sys.c` `pl_win_end_ck`, 0x8C046C8A): every win pose asks it each
+  frame. START ends the pose and gives control back until the fade when the win was a KO, the winner
+  is alone on the screen (`be_cnt` 1) and `win_wait` (+0x326) is 0. It never does after a win on time
+  (`time_over` +3), with a partner on the screen, against Abyss, with the ending due (`ending_flag`)
+  or under the one-character rule. The first two are measured, the rest read from the code. A pose
+  that ignores START writes 0xFF to `win_wait` each frame. Measured over all 56 characters with START
+  held: Morrigan's with Lilith, Felicia's cat, two of Sakura's, Cammy's with M. Bison, two of
+  Sabretooth's with Birdie, Captain America's eagle, two of Mega Man's, three of Roll's, M. Bison's
+  vanishing, Marrow's cracked screen, Jill's smoke and B.B. Hood's money never let go. Rogue's leap
+  lets go as she lands, Tron's walk as she stops. The pose is picked by the buttons held or at random
+  (`Krnd0` 0x8C1F9D7C, `Krnd1` 0x8C1F9D7D).
+- **The time after a win**: `vs_timer` (+0x12, 0x8C289602) starts at 130 as the win pose begins
+  (`vs_st` 6) and counts down to the fade. The Mayhem feature `escape_win_poses`
+  (`tools/escape_win_poses.py`) adds 450 when START frees a side, 6 seconds at the default speed.
+  It sets the point's `win_flag` (+0x1F8) bit 0x80, the mark the game's own START leaves, and
+  `pl_win_end_ck` reads that bit ahead of its other rules. After a win on time the loser takes a hit
+  reaction and no damage counts, and in a draw on time each side needs its own START (measured).
 - **Small stun** (`pl_dmg.c` 359, `dm_data_set`): a hit's stun is its hit data +4
   (`piyo`) plus a random 0 to 2, and none at all when +4 is 0, as for almost every
   special. With a stun under 20, a meter (+0x1E1) at the stun or less, but not at 1, goes

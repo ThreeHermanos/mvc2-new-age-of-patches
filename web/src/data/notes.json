@@ -427,6 +427,14 @@
    "anakaris_fist"
   ],
   [
+   "chr",
+   "Character",
+   "Dan: Crouching Taunt",
+   "Dan can taunt while crouching. The animation was left in the game, but the game stands every character except Servbot up before it picks a taunt, so it never plays.",
+   "Hold down and press Start (Start + LK on a disc without Start taunts, where Start alone pauses). Dan stays low through the taunt, gains the same meter as from his standing one, and is still crouching at the end if you keep holding down.\n\nAttacks that pass over a crouching character pass over it too. The standing HP of Sentinel and Magneto hits his standing taunt but misses this one.\n\nHis standing and air taunts are unchanged.",
+   "dan_crouching_taunt"
+  ],
+  [
    "sys",
    "Gameplay",
    "Reclaimed: Quick Rise",
@@ -441,6 +449,14 @@
    "Crouch over a knocked-down opponent to smack them. Each tea bag gives the fighter on the floor a little meter. Stop for half a second and VERY GOOD flies in while the announcer says \"Marvelous!\"",
    "Press down to crouch while the opposing point is lying down or getting up, within about a character's length. It works on a knocked-out point too, while the body lies there before the next character comes in. Each new crouch is one tea bag. Holding the crouch counts once.\n\nEach tea bag plays a light hit's sound and a hit spark on the body, and gives the side on the floor 9 of a bar's 144 (16 tea bags fill a bar).\n\nHalf a second after the last tea bag, VERY GOOD flies in on the tea-bagging side's half of the screen, as after an 8-hit combo, and the announcer says \"Marvelous!\", the line of a 100-hit combo. A combo count or word already on screen goes first.\n\nMeter is only added while the round is on, so a tea bag after the round's last KO gives none.",
    "teabag"
+  ],
+  [
+   "sys",
+   "Gameplay",
+   "Always Escape Win Poses",
+   "Press Start to break out of any win pose and keep playing. Breaking out also extends the end of the round by an extra 6 seconds. The original game only lets you break out after a win by KO, with nobody else on the screen, and not in every pose.",
+   "Win, then press Start. It works in the cases the original game refuses:\n\nPoses that ignore Start, such as Marrow's cracked screen. A second character the pose brought in may stay on the screen.\n\nA partner still on the screen. The partner stays, and copies the point character's inputs until the screen fades.\n\nA win on time. The loser stays helpless in the losing pose and can be hit.\n\nA draw on time. Each player breaks out with their own Start, and both can fight on.\n\nThe extra 6 seconds are at the default game speed. Without a press of Start, the round ends when it always did.\n\nThe result is already decided, so nothing after the win changes it. The game's ending and a win over Abyss are left as they are. It can't go in the same build as Variable Cross.",
+   "escape_win_poses"
   ],
   [
    "sys",
@@ -6982,6 +6998,12 @@
   ],
   "ground_combos.servbot": [
    "ground_normal_weights"
+  ],
+  "variable_cross": [
+   "escape_win_poses"
+  ],
+  "escape_win_poses": [
+   "variable_cross"
   ]
  },
  "generated": {
