@@ -487,6 +487,7 @@ export const GB: [string, string, string, string][] = [
 
 export const T: [string, string, string, string][] = [
 ['8C13A29C','hit table','Can this attack hit this hurt state: [attack][hurt], 0 = yes (4×4).','custom_combo_hits'],
+['8C144134','button functions','What a pad button can be set to do, as input bits, by its number in the button config (12 shorts: L.PUNCH, H.PUNCH, L.KICK, H.KICK, PARTNER-A, PARTNER-B, the pairs, TAUNT). TAUNT, entry 11 at 0x8C14414A, is Start + LK (0x8040). With start_taunt it is Start alone (0x8000). Each side\'s six settings are at 0x8C212C1C (12 bytes a side: X, Y, A, B, L, R). Decomp name: key_func_tbl.','start_taunt'],
 ['8C144160','mode select steps','Mode select step table (entry 1 the menu 0x8C0120CE).','quick_training'],
 ['8C144178','mode table','Mode jump table (entry 2 Training).','quick_training'],
 ['8C14D1A4','top states','gs+0 handlers.','quick_training'],
@@ -539,7 +540,7 @@ export const FN: [string, string, string, string][] = [
 ['8C054184','8-way air dash','Air dash check (Storm, Magneto, Iron Man…). Decomp name: pl_air_dash_sw_ck.','magic_rom_gen'],
 ['8C0544D8','jump cancel','Super jump / jump cancel to action 0x0D.','(disassembly)'],
 ['8C05496C','tag check','LP+LK / HP+HK tag. Decomp name: pl_change_ck.','tac'],
-['8C054DA0','taunt check','A person taunts when Start is pressed (+0x348, 0x8000) with LK held (+0x340, 0x40), the computer when its script asks. Standing or crouching only (Dan also in the air). With start_taunt the LK test at 0x8C054DDE is turned around: Start alone taunts. Decomp name: pl_chouhatsu_ck.','start_taunt'],
+['8C054DA0','taunt check','A person taunts when Start is pressed (+0x348, 0x8000) with LK held (+0x340, 0x40), the computer when its script asks. Standing or crouching only (Dan also in the air while rising). With start_taunt the LK test at 0x8C054DDE is turned around: Start alone taunts. Decomp name: pl_chouhatsu_ck.','start_taunt'],
 ['8C036D0C','pause request','A side asks for the pause when Start is pressed (sw_work +4, 0x8000) and LK is not held in its pad_sw (+0x4DC). Start alone ends the pause. With start_taunt the LK test at 0x8C036DB8 is turned around: Start + LK pauses. Decomp name: pause_sw_ck.','start_taunt'],
 ['8C054E58','command reader','(char, record, state). Decomp name: com_nml_ck.','custom_combo, flight'],
 ['8C0559DA','may act','Refuses during specials, tags, etc. Decomp name: sp_ok_ck.','tac'],
