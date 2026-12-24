@@ -68,8 +68,8 @@
    "Gameplay",
    "Start taunts, Start + LK pauses",
    "The Dreamcast version moved the taunt to Start + LK, so that Start alone pauses the game. On the arcade, Start alone taunts.",
-   "Start alone taunts, as on the arcade. Start + LK pauses the game, or opens the training menu in Training. Start alone still ends a pause.",
-   "A stray Start press in a match taunts instead of pausing. The computer's taunts are unchanged. Ending a pause with Start alone taunts on the first frame back if the character is free to. Hold LK as you press Start, or pick CONTINUE, to avoid it.",
+   "Start alone taunts, as on the arcade. Start + LK pauses the game, or opens the training menu in Training. Start alone still ends a pause. A button set to TAUNT in the button config also taunts.",
+   "A stray Start press in a match taunts instead of pausing. The computer's taunts are unchanged. Ending a pause with Start alone taunts on the first frame back if the character is free to. Hold LK as you press Start, or pick CONTINUE, to avoid it. Pausing needs a button set to L.KICK, so if A is set to TAUNT, put L.KICK on another button.",
    "start_taunt"
   ],
   [
