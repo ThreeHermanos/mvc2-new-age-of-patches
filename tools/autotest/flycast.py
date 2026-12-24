@@ -15,11 +15,13 @@ so the mouse and keyboard stay yours; only the window appears.
 """
 from __future__ import annotations
 
+import ctypes
 import json
 import os
 import shutil
 import subprocess
 import sys
+import threading
 import time
 from pathlib import Path
 
@@ -368,6 +370,46 @@ def _unlink(f: Path, wait: float = 3.0) -> bool:
             time.sleep(0.1)
 
 
+def _folder(root: Path) -> Path:
+    """Where this sandbox's Flycast lives: root/flycast, or root/flycast2 and on when a Flycast
+    that won't close still holds that one's files. A run there would read that one's old results."""
+    for n in range(1, 10):
+        d = root / ('flycast' if n == 1 else f'flycast{n}')
+        try:
+            for f in ('results.txt', 'go.txt', 'ack.txt'):
+                (d / f).unlink(missing_ok=True)
+            return d
+        except OSError:
+            continue
+    raise RuntimeError(f'every Flycast folder in {root} is held by a Flycast that has not closed')
+
+
+_job, _job_lock = None, threading.Lock()
+
+
+def _close_with_us(pid: int):
+    """Have Windows close this Flycast when our process ends, however it ends: a run that is
+    killed must not leave its Flycast behind, holding the sandbox's files."""
+    global _job
+    if os.name != 'nt':
+        return
+    k = ctypes.WinDLL('kernel32', use_last_error=True)
+    k.CreateJobObjectW.restype = k.OpenProcess.restype = ctypes.c_void_p
+    k.SetInformationJobObject.argtypes = [ctypes.c_void_p, ctypes.c_int, ctypes.c_void_p, ctypes.c_uint32]
+    k.AssignProcessToJobObject.argtypes = [ctypes.c_void_p, ctypes.c_void_p]
+    k.CloseHandle.argtypes = [ctypes.c_void_p]
+    with _job_lock:
+        if _job is None:
+            _job = k.CreateJobObjectW(None, None)
+            info = (ctypes.c_byte * 144)()                     # JOBOBJECT_EXTENDED_LIMIT_INFORMATION, 64 bit
+            ctypes.c_uint32.from_buffer(info, 16).value = 0x2000        # LimitFlags: KILL_ON_JOB_CLOSE
+            k.SetInformationJobObject(_job, 9, info, 144)
+    h = k.OpenProcess(0x0101, False, pid)                      # PROCESS_SET_QUOTA | PROCESS_TERMINATE
+    if h:
+        k.AssignProcessToJobObject(_job, h)
+        k.CloseHandle(h)
+
+
 def _fb_save(f: Path, path: Path) -> bool:
     from PIL import Image
     try:
@@ -487,7 +529,7 @@ def capture(hwnd: int, path: Path, folder: Path | None) -> dict:
 class Sandbox:
     def __init__(self, root: Path, source_exe: Path, vsync=True, fast_boot=True):
         self.root = root
-        self.dir = root / 'flycast'
+        self.dir = _folder(root)
         self.exe = self.dir / 'flycast.exe'
         self.source = source_exe
         self.vsync = vsync
@@ -580,6 +622,7 @@ class Sandbox:
             self.proc = subprocess.Popen([str(self.exe), str(disc)], cwd=self.dir,
                                          stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL,
                                          creationflags=flags, **extra)
+        _close_with_us(self.proc.pid)
         if self.recorder:
             self.recorder.start(self.proc.pid)
         end = time.time() + timeout_s
