@@ -427,6 +427,14 @@
    "anakaris_fist"
   ],
   [
+   "chr",
+   "Character",
+   "Dan: Crouching Taunt",
+   "Dan can taunt while crouching. The animation was left in the game, but the game stands every character except Servbot up before it picks a taunt, so it never plays.",
+   "Hold down and press Start (Start + LK on a disc without Start taunts, where Start alone pauses). Dan stays low through the taunt, gains the same meter as from his standing one, and is still crouching at the end if you keep holding down.\n\nAttacks that pass over a crouching character pass over it too. The standing HP of Sentinel and Magneto hits his standing taunt but misses this one.\n\nHis standing and air taunts are unchanged.",
+   "dan_crouching_taunt"
+  ],
+  [
    "sys",
    "Gameplay",
    "Reclaimed: Quick Rise",

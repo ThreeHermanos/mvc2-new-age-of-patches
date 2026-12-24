@@ -237,6 +237,14 @@ each checked against the decomp:
   (`flammeile_auto_tbl`) and rows 39 to 47 are addresses, read as floats near 0: Start with
   up-forward (41) gives a speed of 0, and Start with down-forward (37) gives animation -33,
   which, as the Uint8 `routine_3`, asks for 21/226, an animation she does not have.
+- **Dan's taunts** (`s_pl23.c` `chouhatsu_init`): a table by stance picks the animation and the
+  meter: standing 21/14 and 24, crouching 21/15 and 24, air 21/16 and 8. The crouching row is never
+  read, because `pl_chouhatsu_ck` (0x8C054DA0) sets everyone but Servbot to standing (at 0x8C054E4E)
+  as it accepts a taunt on the ground. Nothing else plays 21/15, though its pictures (137, 138) also
+  end his rolls. The air taunt needs `spd.y` at 0 or above, so it works on the way up only. The
+  Mayhem patch `patches/dan_crouching_taunt.patch` leaves Dan's stance alone too: down and the taunt
+  plays 21/15 with stance 1, and he ends it crouching if down is still held (measured). Standing HP
+  of Sentinel and Magneto hits his standing taunt and passes over the crouching one (measured).
 - **Taunt cancels** (`pl_chouhatsu_ck`, `sp_ok_hyper_ck`, `act_st_set`): a taunt starts like a
   special, out of a normal through `sp_ok_ck`, and as a special act sets `cancel_timer` (+0x27A)
   to -1. A hyper combo may then cancel it on the frames whose attack phase (+0x14A & 0xE0) is
