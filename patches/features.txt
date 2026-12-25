@@ -970,8 +970,9 @@ wall_jump.servbot: wall_jump/servbot +wall_jump.core
 # <<< wall_jump
 true_reversal: true_reversal
 samurai_teleport: samurai_teleport
-variable_cross: variable_cross
-escape_win_poses: escape_win_poses !variable_cross
+partner_play.core: partner_play   # the code Variable Cross and Always Escape Win Poses share
+variable_cross: variable_cross +partner_play.core
+escape_win_poses: escape_win_poses +partner_play.core
 dan_air_buraiken: dan_air_buraiken
 chun_li_shichisei: chun_li_shichisei
 sakura_haru_ichiban: haru_sfa3
