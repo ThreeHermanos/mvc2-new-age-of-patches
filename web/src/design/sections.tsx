@@ -513,7 +513,7 @@ export const SECTIONS: Section[] = [
           <li>Training leaves 1 life instead of a knock-out while <code>Sys-&gt;no_ko_flag</code> (+0xA6) is set.</li></ul>}
         code={<><Code f="src/pl_team.c" l="238-265" fn="change_tag" />, <Code f="src/pl_team.c" l="341-367" fn="change_vcounter" />, <Code f="src/pl_team.c" l="511-528" fn="change_snap" /></>}
         play="Anything that follows the point (the pad, the command reader, a mode like Custom Combo) has to watch team_no, not the character slot."
-        note={<>The Marvelous Mayhem feature <Tool f="tools/variable_cross.py">variable_cross</Tool> gives its partners team_no 0 for their own frames, so two characters of a side are at 0 then, and its end swaps team_no between the point and the called partner. <Tool f="tools/custom_combo.py">custom_combo</Tool> ends Custom Combo for any character whose team_no leaves 0, and for the point when Variable Cross starts.</>} />
+        note={<>The Marvelous Mayhem feature <Tool f="tools/variable_cross.py">variable_cross</Tool> gives its partners team_no 0 for their own frames, so two characters of a side are at 0 then, and when its time is up team_no is swapped between the point and the called partner. <Tool f="tools/custom_combo.py">custom_combo</Tool> ends Custom Combo for any character whose team_no leaves 0, and for the point when Variable Cross starts.</>} />
       <Spec name="Incoming character" trigger="After a KO or a snapback."
         numbers="Falls in from above the screen edge in a falling-jump state: one air attack, no air dash; 22 frames without specials; can't be normal-thrown for 30 frames; can be hit on the way down."
         code={<><Code f="src/pl_team.c" l="270-302" fn="change_in" /></>}

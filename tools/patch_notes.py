@@ -151,7 +151,7 @@ problems += [f'"{r[2]}" has no feature id' for r in mayhem if not r[-1]]
 problems += [f'unknown feature id {i} (not in patches/features.txt)' for i in ids if i and i not in feats]
 problems += [f'feature id {i} is on more than one row' for i in sorted(set(ids)) if i and ids.count(i) > 1]
 problems += [f'{i} has no row on either page' for i in order
-             if i not in ids and i not in vids and i not in sids and i not in oids and not i.startswith(('magic_rom.', 'air_dash.', 'flight.', 'speed_up.', 'ground_combos.', 'short_jump.', 'custom_combo.', 'start_commands.',
+             if i not in ids and i not in vids and i not in sids and i not in oids and not i.startswith(('magic_rom.', 'air_dash.', 'flight.', 'speed_up.', 'ground_combos.', 'short_jump.', 'custom_combo.', 'start_commands.', 'partner_play.',
                                     *(f + '.' for f in CHAR_TABLE), *(s for s, _ in mg.row_styles()[1:])))
              and i not in {s['feature'] for r in ROSTER_SETTINGS for s in r}]
 problems += [f'variant {v} of {f}: not in patches/features.txt' for f, (_, opts) in VARIANTS.items()

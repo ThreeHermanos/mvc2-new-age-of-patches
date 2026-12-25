@@ -204,12 +204,13 @@ each checked against the decomp:
   routine: it stops on the frame Ryu leaves point.
 - **Every way off point changes team_no** (+0x411: 0 the point, 1 or 2 a partner): a tag,
   a TAC (Marvelous Mayhem's air tag, the game's own tag), a snapback, a variable counter, a
-  knock-out (the knocked-out point gets 2, the incoming partner 0) and the end of Variable Cross. Custom Combo ends on each (`tests/autotest/test_custom_combo.py`,
+  knock-out (the knocked-out point gets 2, the incoming partner 0) and the end of Variable Cross (not when a win ends it: the point stays). Custom Combo ends on each (`tests/autotest/test_custom_combo.py`,
   "off point").
 - **Training's no-knock-out flag** is `Sys->no_ko_flag`, byte +0xA6 of the struct that
   0x8C26823C points to (`dm_data_set` leaves 1 life when it is set). Written 0 once, Training
   knocks out like a match (measured: Ryu at 1 life was knocked out and Ken came in).
-- **A Variable Cross partner is on point for its own frame** (`tools/variable_cross.py`):
+- **A partner that plays from the point's controller is on point for its own frame** (`tools/partner_play.py`, used
+  by Variable Cross and by Always Escape Win Poses after the win):
   team_no 0, the same as the point's, so in that frame two characters of the side have
   team_no 0. Outside it the partner has its own team_no again.
 - **Variable Cross keeps the point's hyper_bg (+0x327) at 4** for its whole length: its start
