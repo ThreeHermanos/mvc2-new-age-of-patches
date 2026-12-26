@@ -208,6 +208,15 @@
    "ruby_heart_flight_start"
   ],
   [
+   "chr",
+   "Character",
+   "Silver Samurai: Can be thrown while crouching",
+   "Almost nobody could throw Silver Samurai while he crouched. Every character has a box that a throw has to touch, separate from the boxes that take hits. His crouching one sat behind him. An opponent standing right against him came up short and got a normal attack instead of a throw. Only Zangief, Juggernaut and Colossus could reach.",
+   "His crouching throw box now sits on his body, as far forward and as wide as his standing one. The boxes that take hits don't change.",
+   "Every character's normal throw can reach him while he crouches, so crouching no longer keeps him safe from throws. The same box is used in his crouching attacks and a few other low poses, so he is easier to throw out of those too.",
+   "samurai_crouch_throw"
+  ],
+  [
    "sys",
    "UX",
    "Quicker Training Mode",
