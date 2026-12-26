@@ -1,0 +1,21 @@
+# Silver Samurai can be thrown while he crouches.
+#
+# A throw connects when the thrower's throw box overlaps the target's catch box,
+# a box of its own beside the hurt boxes (box set field 6; hit.c catch_ck, box_ck).
+# Silver Samurai's crouch has its catch box centered 16 dots behind him: it reaches
+# 14 dots in front and 46 behind. His crouch keeps an opponent 32 dots from his
+# center, so face to face 53 of the 56 characters' normal throws fall short
+# (Zangief, Juggernaut and Colossus reach).
+#
+# The box gets the center and width of his standing catch box (4 dots in front,
+# half-width 35): 39 dots in front, 31 behind. By the boxes, every character's throw
+# then reaches him from both sides. Its height stays.
+#
+# PL2F_DAT.BIN section 7 (0x124120, 8-byte boxes, s16): x (a minus is in front),
+# half-width, y, half-height. Box 7 is only ever a catch box: box sets 33, 34, 35,
+# 110, 138 and 140 name it in field 6 (the crouch, his crouching normals, crouching
+# guard and hits, and the crouched frames of s.HP, the launcher, his throw, the back
+# dash, the tag in and Hyougaken).
+file /PL2F_DAT.BIN
+00124158  10 00 -> fc ff   # box 7 x: 16 behind -> 4 in front
+0012415A  1e 00 -> 23 00   # box 7 half-width: 30 -> 35

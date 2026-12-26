@@ -837,6 +837,10 @@ object pool 0x8C26AA54 + i×0x1D0 (ef_no +0x26, master_w +0x18). What it showed,
   Ryu's up-back air-guards it on 8 and his Shoryuken (L) meets her on 8.
 - **Catch boxes during attacks:** Thanos's cr.LP and cr.HP have no catch box on any frame, so `catch_ck` can't take
   him once either has started (Magneto's frame-4 throw comes out as his s.HP).
+- **Silver Samurai's crouching catch box** is box 7 of `PL2F_DAT.BIN` (section 7, 0x124158: x 16, half-width 30, y -29,
+  half-height 30), centered 16 dots behind him: 14 dots in front, 46 behind. His standing one is x -4, half-width 35.
+  Box sets 33, 34, 35, 110, 138 and 140 use it, only as the catch box (field 6). The other 55 crouches center theirs
+  between 5 dots behind and 31 in front. `samurai_crouch_throw` sets x -4 and half-width 35.
 - **Blackheart's holding fiends** (`shl35_04.c`): his s.HP's five fiends hold the opponent (`shl35_04_hp_hold`,
   `hold_timer` 120) and each, on odd frames, calls `hold_damage(-1)` (`shl35_04_dm_ck`), which sets `vital_fill_cnt`
   (+0x32A) to 50 and moves the combo damage. The drain goes on through a guard and the defender's own hit stop.
