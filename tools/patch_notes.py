@@ -70,6 +70,7 @@ import extra_jump_count  # noqa: E402
 import air_dash_speed  # noqa: E402
 import wall_jump  # noqa: E402
 import armor_type  # noqa: E402
+import tandem  # noqa: E402
 
 ROOT = Path(__file__).resolve().parent.parent
 _args = [a for a in sys.argv[1:] if not a.startswith('--')]
@@ -110,8 +111,9 @@ if 'Basics' in wb.sheetnames:
 
 # Versions of one feature shown as a setting of its row instead of rows of their own:
 # row feature id -> (setting name, [(feature id, option), ...]); the first option is
-# the row's own id. The versions are built alone, so they conflict with each other.
-VARIANTS = {}
+# the row's own id. A version is built alone, so it conflicts with the others,
+# or needs the row's own id (tandem_timed).
+VARIANTS = {'tandem': tandem.row_variants()}
 
 # Generated features set by numbers on another feature's row instead of a row of
 # their own: setting id -> the generator's row_setting() (feature, key, name,
