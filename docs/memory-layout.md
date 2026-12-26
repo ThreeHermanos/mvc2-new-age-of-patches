@@ -210,13 +210,38 @@ each checked against the decomp:
   0x8C26823C points to (`dm_data_set` leaves 1 life when it is set). Written 0 once, Training
   knocks out like a match (measured: Ryu at 1 life was knocked out and Ken came in).
 - **A partner that plays from the point's controller is on point for its own frame** (`tools/partner_play.py`, used
-  by Variable Cross and by Always Escape Win Poses after the win):
+  by Variable Cross, by Always Escape Win Poses after the win, and by Tandem Attack, which writes the input itself):
   team_no 0, the same as the point's, so in that frame two characters of the side have
   team_no 0. Outside it the partner has its own team_no again.
 - **Variable Cross keeps the point's hyper_bg (+0x327) at 4** for its whole length: its start
   is a team hyper combo's (`pl_hyper_start`, team_type 4, which sets hyper_bg 4), and
   each frame Variable Cross sets hyper_bg_tm (+0x328) to 5, so the frame routine's countdown
   (0x8C0479BE) never clears it. A hyper combo started during it sets its own value.
+- **The hyper combo flash ends the freeze it started**: the flash effect calls `pl_hyper_stop_clr`
+  (0x8C050FE0) when it is over, about 45 game frames in, and that clears game_stop (`vs_st` +6). A freeze
+  longer than the flash has to keep that call from doing anything (`tools/tandem.py`, whose freeze is
+  200 frames; measured).
+- **A jump's sideways speed is limited per character** (`pl_jump_move`, `jump_limit_tbl`): a larger spd.x is
+  cut to the limit, so a character can only be carried further in the air by moving pos.x (measured).
+- **A player is held inside the screen** by `pl_wall_ck`, at 285 dots either side of the camera's centre.
+  The timer at +0x1F4 (`wall_ng_timer`) turns that off while it runs, so a character can start off screen.
+- **A charge is counted by one routine**, `com_tame_ck` (0x8C055066), for every charge move. Answering "full"
+  there on the charge's first frame gives a move with no charge (measured: Guile's Sonic Boom and flash kick).
+- **A held first direction goes stale for one frame at a time** (`com_nml_lever` 0x8C054EE2, reached through
+  `com_nml_jmp` 0x8C14EB3C): a motion starts when its first direction is seen and is dropped when its timer runs out,
+  then starts again on the next frame if the direction is still held. With down held from a crouching attack, a
+  motion whose last down frame is the one it is dropped on doesn't come out (measured: Ken's c.HP into tatsu;
+  Tandem Attack keeps the first direction fresh for its partner).
+- **A landing can be cancelled at once** (`act_land`, action 4): into an attack, a special, a dash, a jump or a
+  crouch, with no wait for its animation. An attack in a normal jump that touches just above the ground still takes a
+  chain in the air, and the landing cuts that short (`tandem.landing` keeps such a press for the ground).
+- **A recorded pad plays back like live hands if hit stop is left running** (`tandem_timed`): given Ken's stick and buttons
+  frame by frame, s.LP to s.HP, c.HP to Tatsumaki and c.HP to a super jump connect at the same press gaps as for a point
+  character (measured: 11 gaps each, 2 to 28 screen frames). With the playback held still during his hit stop, most of the
+  gaps that connect live miss. The game reads presses in a hit stop too (`pl_stop_now`).
+- **A launcher's jump cancel** (`pl_sjump_set`, `pl_com.c` 228) needs the move to have hit and not been blocked,
+  the opponent already in the air, and up in `pl_sw_new` on a frame the move can be cancelled. The hit stop
+  comes first, so up has to be held through it (measured: Ken's c.HP).
 - **Stun per hit** (Ryu on Ryu, the meter of 40 that infinite_rework gives): s.LK 4 to 5,
   c.LK 2 to 5, Hadouken 0. Twelve c.LK hits empty the meter. One s.LK keeps Ryu in hit
   reaction for 17 frames.
@@ -812,6 +837,10 @@ object pool 0x8C26AA54 + i×0x1D0 (ef_no +0x26, master_w +0x18). What it showed,
   Ryu's up-back air-guards it on 8 and his Shoryuken (L) meets her on 8.
 - **Catch boxes during attacks:** Thanos's cr.LP and cr.HP have no catch box on any frame, so `catch_ck` can't take
   him once either has started (Magneto's frame-4 throw comes out as his s.HP).
+- **Silver Samurai's crouching catch box** is box 7 of `PL2F_DAT.BIN` (section 7, 0x124158: x 16, half-width 30, y -29,
+  half-height 30), centered 16 dots behind him: 14 dots in front, 46 behind. His standing one is x -4, half-width 35.
+  Box sets 33, 34, 35, 110, 138 and 140 use it, only as the catch box (field 6). The other 55 crouches center theirs
+  between 5 dots behind and 31 in front. `samurai_crouch_throw` sets x -4 and half-width 35.
 - **Blackheart's holding fiends** (`shl35_04.c`): his s.HP's five fiends hold the opponent (`shl35_04_hp_hold`,
   `hold_timer` 120) and each, on odd frames, calls `hold_damage(-1)` (`shl35_04_dm_ck`), which sets `vital_fill_cnt`
   (+0x32A) to 50 and moves the combo damage. The drain goes on through a guard and the defender's own hit stop.
@@ -1386,6 +1415,15 @@ punch, `com_catch`). A held victim is let go when the thrower sets his `catch_ty
 vector) & 31 of 32 steps, so 24 is straight forward and 0 straight up; `FLY_SCREEN` in its
 `damage_type` sets `fly_screen_flag` +0x235, the screen following him), 2 `caught_slam` slams him.
 `jump_dir` +0x1D3 is −1 straight up, 0 forward and 1 back (`pl_jump_spd_set`).
+
+Normal and command throws start from a throw box: `pl_catch_ck`, or `pl_catch_ck2` (0x8C0457E0), which leaves out the
+stance rules. With no one in reach a normal throw's press is the normal attack (`pl_nml_atck_ck`),
+and a command throw is its whiff. Four command throws are only done in reach: Akuma's →↘↓↙← + HK and Dhalsim's
+→↘↓↙← + HP are the Tatsumaki and the Yoga Flame out of it, Cyclops's →↘↓↙← + punch is
+his Optic Sweep, and Zangief's ↓↙← + LP is a jab. A finished command asks `com_ok` (0x8C055920; the command record
+in r5: its direction count +0, flags +2, move number +4) if its move may start. Holds taken off a hit
+(`pl_sp_catch_ck`, `pl_ef_catch_set`) don't use the throw box. `tools/tandem.py` lists the
+command throws by their records (`THROWS`).
 
 The Mayhem feature `colossus_lift` (`tools/colossus_lift.py`) is the overhead lift of Children of
 the Atom as a command throw: ↓↙← + one punch on the ground, on command work `com_w11` (+0x3C4);

@@ -38,6 +38,7 @@ jill_assist: jill_assist
 throw_tech_super_jump: throw_tech_super_jump
 start_taunt: start_taunt
 ruby_heart_flight_start: ruby_heart_flight_start
+samurai_crouch_throw: samurai_crouch_throw
 quick_training: quick_training
 
 [mayhem]
@@ -970,8 +971,10 @@ wall_jump.servbot: wall_jump/servbot +wall_jump.core
 # <<< wall_jump
 true_reversal: true_reversal
 samurai_teleport: samurai_teleport
-partner_play.core: partner_play   # the code Variable Cross and Always Escape Win Poses share
+partner_play.core: partner_play   # the code Variable Cross, Always Escape Win Poses and Tandem Attack share
 variable_cross: variable_cross +partner_play.core
+tandem: tandem +partner_play.core
+tandem_timed: tandem_timed +tandem   # the "as timed" playback, picked on the tandem row
 escape_win_poses: escape_win_poses +partner_play.core
 dan_air_buraiken: dan_air_buraiken
 chun_li_shichisei: chun_li_shichisei
