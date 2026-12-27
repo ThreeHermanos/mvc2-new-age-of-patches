@@ -18,12 +18,13 @@ aren't touched.
 seconds after the last round, and the hyper starts the moment it ends, from wherever he stands and toward the
 side you are on. Nobody is moved or tagged: snap in the one you want to practice against. Each round says how many hits
 you parried, how early or late the tap that missed was, and how fast the game ran. --wait 1-3 changes the
-seconds, --me CHARACTER who you play. --selftest has the script parry in your place (to test this script).
+seconds, --me CHARACTER who you play (--me random: a new team of three each time). --selftest has the script parry in your place (to test this script).
 
 --stop-after S closes that Flycast after S seconds. --hidden plays it silently on a desktop you
 don't see (to test this script).
 """
 import os
+import random
 import shutil
 import subprocess
 import sys
@@ -33,8 +34,9 @@ from pathlib import Path
 os.environ.setdefault('AUTOTEST_VOLUME', '100')
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parent.parent
-sys.path.insert(0, str(HERE))
+sys.path[:0] = [str(HERE), str(ROOT / 'tools')]
 import flycast  # noqa: E402
+from char_table import IDS, NAMES, slug  # noqa: E402
 from dsl import lua  # noqa: E402
 from parry_scenes import FOES, SCENES, TEAMS, at, taps  # noqa: E402
 from run import find_flycast, layout_syms  # noqa: E402
@@ -84,7 +86,11 @@ def main():
     sc = dict(SCENES['ken'], name='The team', p2=TEAMS[args[0]]) if team else dict(SCENES[args[0]])
     # one scene's hyper only, or each character of the team in turn
     foes = [FOES[c] if team or i == 0 else False for i, c in enumerate(sc['p2'].split('+'))]
-    if me:
+    if me == 'random':
+        mine = random.sample(IDS, 3)
+        sc['p1'] = '+'.join(slug(i) for i in mine)
+        print('You play ' + ', '.join(NAMES[i] for i in mine) + '.', flush=True)
+    elif me:
         sc['p1'] = '+'.join([me] + [c for c in ('ken', 'akuma', 'ryu') if c != me][:2])
     lo, hi = (round(float(x) * 60) for x in wait.split('-'))
     src = find_flycast(None)
