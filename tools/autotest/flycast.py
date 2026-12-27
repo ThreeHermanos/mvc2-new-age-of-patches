@@ -2,8 +2,8 @@
 
 The tests never touch your own Flycast set-up. The first run copies flycast.exe
 into build/autotest/flycast/ (git ignores build/) with an emu.cfg of its own:
-its own VMU and save-state folders, Lua on, sound muted (AUTOTEST_VOLUME sets it: record_sound.py),
-no Discord, no boxart.
+its own VMU, save-state and screenshot folders, Lua on, sound muted (Sandbox.volume, for the
+sound of a clip), no Discord, no boxart.
 Your VMU save for the game is copied in once, so the options and unlocks match
 yours; the game's writes go to the copy.
 
@@ -15,10 +15,13 @@ so the mouse and keyboard stay yours; only the window appears.
 """
 from __future__ import annotations
 
+import ctypes
 import json
 import os
 import shutil
 import subprocess
+import sys
+import threading
 import time
 from pathlib import Path
 
@@ -50,7 +53,7 @@ aica.Volume = {volume}
 rend.vsync = {vsync}
 rend.ShowFPS = no
 ta.skip = {skip}
-rend.Resolution = 480
+rend.Resolution = {height}
 
 [audio]
 backend = auto
@@ -285,19 +288,19 @@ def _capture(hwnd: int, path: Path) -> bool:
 
 # --- Pictures that survive a locked PC -------------------------------------------
 # Flycast's own screenshot (btn_screenshot, F10 in the sandbox's map) reads the
-# emulator's last rendered frame, 640x480, without the overlay or the fast-forward
-# mark, and needs no desktop: it doesn't depend on where the window is, or on the
-# screen being unlocked. Flycast always saves it in the user's Screenshots folder as
-# 'Flycast-<date> <time>.png', to the second. So one capture at a time across every
-# sandbox and run (a lock file), and each file is moved out as soon as it is whole:
-# nothing of ours stays in that folder. AUTOTEST_CAPTURE=window uses the window's
-# picture instead (PrintWindow, which needs the desktop).
+# emulator's last rendered frame without the overlay or the fast-forward mark, and
+# needs no desktop: it doesn't depend on where the window is, or on the screen being
+# unlocked. Flycast saves it in the Screenshots folder of the Windows profile it runs
+# in, as 'Flycast-<date> <time>.png', to the second. So each sandbox runs with a
+# profile folder of its own (USERPROFILE, <sandbox>/home): its pictures are the only
+# ones there, and any number of Flycasts film side by side. AUTOTEST_CAPTURE=window
+# uses the window's picture instead (PrintWindow, which needs the desktop).
 CAPTURE = os.environ.get('AUTOTEST_CAPTURE', 'frame')
 F10 = (0x79, 0x44)
 
 
-def _screenshots_dir() -> Path:
-    """The user's Screenshots known folder (where Flycast saves)."""
+def _screenshots_dir() -> Path | None:
+    """The Screenshots folder Windows gives this process (where a Flycast it starts would save)."""
     import ctypes
     from ctypes import wintypes
 
@@ -310,81 +313,34 @@ def _screenshots_dir() -> Path:
             out = Path(p.value)
             ctypes.windll.ole32.CoTaskMemFree(p)
             return out
-    except OSError:
+    except (AttributeError, OSError):
         pass
-    return Path.home() / 'Pictures' / 'Screenshots'
+    return None
 
 
-class _ShotLock:
-    """One Flycast screenshot at a time, across processes (they share one folder)."""
-    path = Path(os.environ.get('TEMP', '.')) / 'mvc2_autotest_screenshot.lock'
-
-    def __enter__(self):
-        import msvcrt
-        self.f = open(self.path, 'a+b')
-        while True:
-            try:
-                self.f.seek(0)
-                msvcrt.locking(self.f.fileno(), msvcrt.LK_NBLCK, 1)
-                return self
-            except OSError:
-                time.sleep(0.005)
-
-    def __exit__(self, *a):
-        import msvcrt
-        self.f.seek(0)
-        msvcrt.locking(self.f.fileno(), msvcrt.LK_UNLCK, 1)
-        self.f.close()
+def private_shots(home: Path) -> Path:
+    """Make `home` a profile folder with a Screenshots folder of its own, and check that Windows
+    gives that one to a program run with it (it doesn't if the user has moved Pictures by hand)."""
+    shots = home / 'Pictures' / 'Screenshots'
+    shots.mkdir(parents=True, exist_ok=True)
+    r = subprocess.run([sys.executable, '-c', 'import flycast; print(flycast._screenshots_dir())'], cwd=HERE,
+                       env=dict(os.environ, USERPROFILE=str(home)), capture_output=True, text=True)
+    got = r.stdout.strip()
+    if os.path.normcase(got) != os.path.normcase(str(shots)):
+        raise SystemExit(f'Flycast would save its pictures in {got or "an unknown folder"}, not in the sandbox\'s '
+                         f'own {shots}. Set AUTOTEST_CAPTURE=window to film the windows instead.')
+    return shots
 
 
 FB_WAIT = float(os.environ.get('AUTOTEST_FB_WAIT', '0.6'))
-FB_LATE = float(os.environ.get('AUTOTEST_FB_LATE', '30'))   # the lock is kept this long for a late picture
+FB_LATE = float(os.environ.get('AUTOTEST_FB_LATE', '30'))   # how long a late picture is waited for
 FB_NEWEST = os.environ.get('AUTOTEST_FB_NEWEST', '1') != '0'
 
 
-ORPHANS = Path(os.environ.get('TEMP', '.')) / 'mvc2_autotest_orphans.json'
-
-
-def _orphans_load() -> list:
-    try:
-        return json.loads(ORPHANS.read_text(encoding='utf-8'))
-    except Exception:
-        return []
-
-
-def clean_orphans(folder: Path | None = None) -> int:
-    """Remove the late pictures of taps that gave up waiting (each recorded in
-    ORPHANS with the folder's names before the tap): the one new Flycast picture that
-    came after it. Only those: the user's own pictures in the folder are left alone.
-    Call with the screenshot lock held. Returns how many were removed."""
-    folder = folder or _screenshots_dir()
-    recs, keep, n = _orphans_load(), [], 0
-    for r in recs:
-        new = []
-        for f in folder.glob('Flycast-*.png'):
-            try:
-                m = f.stat().st_mtime
-            except OSError:
-                continue
-            if f.name not in r['before'] and m >= r['t'] - 1:
-                new.append((m, f))
-        if new:
-            new.sort(key=lambda x: x[0])
-            if _unlink(new[0][1]):
-                n += 1
-                continue
-        if time.time() - r['t'] < 600:        # not come yet: keep looking for ten minutes
-            keep.append(r)
-    if recs != keep:
-        ORPHANS.write_text(json.dumps(keep), encoding='utf-8')
-    return n
-
-
 def _fb_new(folder: Path, before: dict) -> list:
-    """The Flycast pictures new since `before`, newest first. The newest is this
-    tap's: an older new one is another sandbox's picture that came after its lock
-    was given up, and taking it would put the other build's frame in this clip (and
-    leave this one for the next tap, so the two keep trading frames)."""
+    """The Flycast pictures new since `before`, newest first. The newest is this tap's: an
+    older new one is the late picture of a tap that gave up waiting, and taking it would
+    leave every picture after it one behind."""
     out = []
     for f in folder.glob('Flycast-*.png'):
         try:
@@ -414,6 +370,46 @@ def _unlink(f: Path, wait: float = 3.0) -> bool:
             time.sleep(0.1)
 
 
+def _folder(root: Path) -> Path:
+    """Where this sandbox's Flycast lives: root/flycast, or root/flycast2 and on when a Flycast
+    that won't close still holds that one's files. A run there would read that one's old results."""
+    for n in range(1, 10):
+        d = root / ('flycast' if n == 1 else f'flycast{n}')
+        try:
+            for f in ('results.txt', 'go.txt', 'ack.txt'):
+                (d / f).unlink(missing_ok=True)
+            return d
+        except OSError:
+            continue
+    raise RuntimeError(f'every Flycast folder in {root} is held by a Flycast that has not closed')
+
+
+_job, _job_lock = None, threading.Lock()
+
+
+def _close_with_us(pid: int):
+    """Have Windows close this Flycast when our process ends, however it ends: a run that is
+    killed must not leave its Flycast behind, holding the sandbox's files."""
+    global _job
+    if os.name != 'nt':
+        return
+    k = ctypes.WinDLL('kernel32', use_last_error=True)
+    k.CreateJobObjectW.restype = k.OpenProcess.restype = ctypes.c_void_p
+    k.SetInformationJobObject.argtypes = [ctypes.c_void_p, ctypes.c_int, ctypes.c_void_p, ctypes.c_uint32]
+    k.AssignProcessToJobObject.argtypes = [ctypes.c_void_p, ctypes.c_void_p]
+    k.CloseHandle.argtypes = [ctypes.c_void_p]
+    with _job_lock:
+        if _job is None:
+            _job = k.CreateJobObjectW(None, None)
+            info = (ctypes.c_byte * 144)()                     # JOBOBJECT_EXTENDED_LIMIT_INFORMATION, 64 bit
+            ctypes.c_uint32.from_buffer(info, 16).value = 0x2000        # LimitFlags: KILL_ON_JOB_CLOSE
+            k.SetInformationJobObject(_job, 9, info, 144)
+    h = k.OpenProcess(0x0101, False, pid)                      # PROCESS_SET_QUOTA | PROCESS_TERMINATE
+    if h:
+        k.AssignProcessToJobObject(_job, h)
+        k.CloseHandle(h)
+
+
 def _fb_save(f: Path, path: Path) -> bool:
     from PIL import Image
     try:
@@ -432,21 +428,14 @@ def _fb_save(f: Path, path: Path) -> bool:
     return True
 
 
-def _fb_capture(hwnd: int, path: Path):
+def _fb_capture(hwnd: int, path: Path, folder: Path):
     """Flycast's own screenshot of the frame the emulator is held on, moved to path.
     Returns (True, None), or (False, finish) when none came in FB_WAIT. On some
     frames Flycast's window thread is itself waiting for the held frame's picture
     (the window capture then blocks too), and the screenshot is saved as soon as the
     frame is let go: it is that frame's picture. The caller lets the frame go, then
-    calls finish(), which waits for that file and moves it to path. The lock is held
-    until then, so it can't be taken for another picture, or another sandbox's."""
-    from PIL import Image
-    folder = _screenshots_dir()
-    lock = _ShotLock().__enter__()
-    if folder.exists():
-        clean_orphans(folder)
-    before = {f.name: f.stat().st_mtime_ns for f in folder.glob('Flycast-*.png')} if folder.exists() else {}
-    t_tap = time.time()
+    calls finish(), which waits for that file and moves it to path."""
+    before = {f.name: f.stat().st_mtime_ns for f in folder.glob('Flycast-*.png')}
     _tap(hwnd, *F10)
     end = time.time() + FB_WAIT
     while time.time() < end:
@@ -454,25 +443,17 @@ def _fb_capture(hwnd: int, path: Path):
         got = _fb_new(folder, before)
         if not got:
             continue
-        if not _fb_save(got[0], path):
-            continue
-        lock.__exit__()
-        return True, None
+        if _fb_save(got[0], path):
+            return True, None
 
     def finish(wait=FB_LATE):
-        try:
-            end = time.time() + wait
-            while time.time() < end:
-                time.sleep(0.005)
-                late = _fb_new(folder, before)
-                if late and _fb_save(late[0], path):
-                    return True
-            recs = _orphans_load()            # its picture may still come: removed when it does
-            recs.append({'t': t_tap, 'before': sorted(before)})
-            ORPHANS.write_text(json.dumps(recs), encoding='utf-8')
-            return False
-        finally:
-            lock.__exit__()
+        end = time.time() + wait
+        while time.time() < end:
+            time.sleep(0.005)
+            late = _fb_new(folder, before)
+            if late and _fb_save(late[0], path):
+                return True
+        return False
     return False, finish
 
 
@@ -519,14 +500,15 @@ def frame_quality(path: Path, window=False) -> str | None:
 SHARP_MIN = float(os.environ.get('AUTOTEST_SHARP_MIN', '15'))
 
 
-def capture(hwnd: int, path: Path) -> dict:
-    """One picture of the held frame: Flycast's own, or the window's if that fails.
+def capture(hwnd: int, path: Path, folder: Path | None) -> dict:
+    """One picture of the held frame: Flycast's own (folder: where this one saves them), or the
+    window's (AUTOTEST_CAPTURE=window).
     Returns what happened, for the session's capture log."""
     locked = workstation_locked()
     rec = {'path': f'{path.parent.name}/{path.name}', 'how': None, 'locked': locked, 'bad': None}
     t0 = time.time()
     if CAPTURE == 'frame':
-        ok, finish = _fb_capture(hwnd, path)
+        ok, finish = _fb_capture(hwnd, path, folder)
         if ok:
             rec['how'] = 'frame'
         else:
@@ -547,7 +529,7 @@ def capture(hwnd: int, path: Path) -> dict:
 class Sandbox:
     def __init__(self, root: Path, source_exe: Path, vsync=True, fast_boot=True):
         self.root = root
-        self.dir = root / 'flycast'
+        self.dir = _folder(root)
         self.exe = self.dir / 'flycast.exe'
         self.source = source_exe
         self.vsync = vsync
@@ -562,6 +544,11 @@ class Sandbox:
         self.video = False                   # --video: every test frame captured (frames/)
         self.frames = root / 'frames'
         self.skip = int(os.environ.get('AUTOTEST_SKIP', '8'))   # frames not drawn per one drawn, in turbo
+        self.height = 480                    # the pictures' height (480 is the game's own; 960 twice that)
+        self.volume = 0                      # 0-100: a sandbox is muted unless its sound is recorded
+        self.recorder = None                 # sound.Recorder: records this Flycast's sound, the tests wait for it
+        self.home = self.dir / 'home'        # its Windows profile folder: Flycast's screenshots land in it
+        self.fb_dir: Path | None = None
         self.timeline: dict = {}             # seconds from launch: window, lua, ready, done; focus
         self.boot_shots: Path | None = None  # set: a picture of the window every 0.1 s until READY
 
@@ -581,13 +568,18 @@ class Sandbox:
             dst = d / 'vmu' / f.name
             if not dst.exists():
                 shutil.copy2(f, dst)
+        if os.name == 'nt' and CAPTURE == 'frame':
+            if self.fb_dir is None:
+                self.fb_dir = private_shots(self.home)
+            for f in self.fb_dir.glob('Flycast-*.png'):     # late pictures of an earlier session
+                _unlink(f)
         (d / 'mappings').mkdir(exist_ok=True)
         (d / 'mappings' / 'SDL_Keyboard.cfg').write_text(KEYBOARD_MAP)
         (d / 'emu.cfg').write_text(CFG.format(vmu=d / 'vmu', states=d / 'states',
                                               saves=d / 'saves',
                                               vsync='yes' if self.vsync else 'no',
                                               skip=self.skip if self.fast_boot else 0,
-                                              volume=int(os.environ.get('AUTOTEST_VOLUME', '0'))))
+                                              height=self.height, volume=self.volume))
 
     def write_session(self, plan_lua: str):
         (self.dir / 'session.lua').write_text(plan_lua + '\n' + RUNNER.read_text(),
@@ -604,6 +596,7 @@ class Sandbox:
         for f in (res, go, ack):
             _unlink(f)
         flags, extra = 0, {}
+        env = dict(os.environ, USERPROFILE=str(self.home)) if self.fb_dir else dict(os.environ)
         if os.name == 'nt':
             flags = subprocess.CREATE_NEW_PROCESS_GROUP
             # Open the window without taking the focus (the user keeps typing where they
@@ -612,7 +605,7 @@ class Sandbox:
             si.dwFlags |= subprocess.STARTF_USESHOWWINDOW
             si.wShowWindow = 7 if HIDE == 'min' else 4   # SW_SHOWMINNOACTIVE, SW_SHOWNOACTIVATE
             extra = {'startupinfo': si,
-                     'env': dict(os.environ, SDL_WINDOW_NO_ACTIVATION_WHEN_SHOWN='1')}
+                     'env': dict(env, SDL_WINDOW_NO_ACTIVATION_WHEN_SHOWN='1')}
         states = self.dir / 'states'
         _unlink(self.dir / 'captures.jsonl')   # this session's pictures only
         for f in list(states.glob('*.state')) + list(states.glob('*.state.tmp')):
@@ -624,11 +617,14 @@ class Sandbox:
         tl = self.timeline
         if HIDE == 'desktop':                # its own desktop: never on the user's screen
             import hidden_desktop
-            self.proc = hidden_desktop.launch([self.exe, disc], self.dir, dict(os.environ))
+            self.proc = hidden_desktop.launch([self.exe, disc], self.dir, env)
         else:
             self.proc = subprocess.Popen([str(self.exe), str(disc)], cwd=self.dir,
                                          stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL,
                                          creationflags=flags, **extra)
+        _close_with_us(self.proc.pid)
+        if self.recorder:
+            self.recorder.start(self.proc.pid)
         end = time.time() + timeout_s
         shot_n, checked = 0, 0.0
         scanned = complete = 0               # lines handled; whole lines in the file
@@ -673,9 +669,9 @@ class Sandbox:
                         wins = wins_cache
                         if key == 'shot' and wins and len(parts) > 3:
                             # the runner holds the emulator until the ack: the frame on screen is its
-                            self._log_capture(capture(wins[0], self.shots / f'{parts[3]}.png'), 'shot')
+                            self._log_capture(capture(wins[0], self.shots / f'{parts[3]}.png', self.fb_dir), 'shot')
                         elif key == 'frame' and wins and len(parts) > 3:
-                            self._log_capture(capture(wins[0], self.frames / f'{parts[3]}.jpg'), 'frame')
+                            self._log_capture(capture(wins[0], self.frames / f'{parts[3]}.jpg', self.fb_dir), 'frame')
                         elif key in KEYS and wins:
                             _tap(wins[0], *KEYS[key])     # the runner waits on the game, not on this
                         ack.write_text(n)
@@ -701,7 +697,8 @@ class Sandbox:
                         if (vbl - tapped[1]) / (time.time() - tapped[0]) < 100:
                             _tap_tab(ffwd)
                             tapped = (time.time(), vbl)
-                if any(ln.startswith('FFWAIT') for ln in lines) and not go.exists():
+                if any(ln.startswith('FFWAIT') for ln in lines) and not go.exists() \
+                        and (not self.recorder or self.recorder.up()):
                     if ffwd is not None and not self.turbo:
                         _tap_tab(ffwd)           # back to normal speed for the tests
                     go.write_text('go')
@@ -730,6 +727,8 @@ class Sandbox:
                 lines.append('LUAERR session timed out after %ds' % timeout_s)
         finally:
             self.stop()
+            if self.recorder:
+                self.recorder.stop()
         if lines and lines[-1].strip() == 'DONE' and 'done' not in tl:
             tl['done'] = round(time.time() - t0, 2)
         if res.exists():                     # anything written after the last poll
@@ -741,7 +740,6 @@ class Sandbox:
     def _log_capture(self, rec: dict, kind: str):
         """One line a picture in captures.jsonl: how it was taken, whether the PC was
         locked, and whether it looks like a game frame (run.py reports the bad ones)."""
-        import json
         if 'later' in rec:                     # finished once the frame is let go (run())
             self._later = (rec.pop('later'), kind)
             return

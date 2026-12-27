@@ -188,11 +188,23 @@ Limits:
   missing: `python tools/autotest/locked.py python tools/mvc2.py check`. Hotkeys go to each
   Flycast's own windows, so the instances don't disturb each other. 16 tests in
   8 sessions: 95 s on 1 job, 43 s on 3.
-- **One run at a time.** Every run.py, in the main checkout or a copy of it under
-  `build/autotest/`, waits for `build/autotest_flycast.lock` in the main checkout
-  before it starts a Flycast ("waiting for another autotest run to finish"), so runs
-  from different sessions queue instead of sharing the machine. Its own child runs (a
-  repeat, a recapture, the filmed pass) inherit it. `--dry` and `--list` don't wait.
+- **Flycast slots (`slots.py`).** Any number of runs can go at once, from any checkout:
+  each Flycast waits for one of the PC's slots (3 by default) and gives it back when it
+  closes. The pool is `build/flycast_slots/` in the main checkout, which every worktree
+  finds through git. A free slot goes to the waiting run with the fewest Flycasts
+  going, then to the one that has waited longest, so a clip doesn't sit behind an
+  hour of tests. `python tools/autotest/slots.py` lists who is running and who is
+  waiting, and `--set N` changes how many run at once. Each slot is an OS file lock: a
+  run that dies gives its slots back. Runs in the same checkout share
+  `build/autotest/`, so they go one after another (`build/autotest_run.lock`): give
+  each session a worktree of its own. `--dry` and `--list` don't wait. A new worktree's
+  first run links the disc and the game's files in from the main checkout, and uses its
+  Flycast path.
+- **Filming (`film.py`).** The one command for a finished clip:
+  `python tools/autotest/film.py kos -k "struck before rogue" --out DIR`, or
+  `film.film('kos', k=['rogue'], out=DIR)` from Python. It films the tests at 1280x960,
+  records their sound, checks both and lists each clip with anything wrong with it. It is
+  `run.py --video --sound --height 960` underneath.
 - **Filming a sample.** The wake-up matrix files (`wakeup`, `wakeup_hit`,
   `wakeup_cancel`) run unfilmed by default, then film a stable 2% of their tests
   (`--video-sample PCT`, chosen by a hash of the test id, so the same ones each run)
@@ -251,17 +263,17 @@ Limits:
   doesn't depend on the desktop: it works on the hidden desktop (the default) and
   with the window parked or minimized (`AUTOTEST_WINDOW=off` / `=min`). Capture
   while the PC is locked is untested.
-  - **Where Flycast saves it.** Always the user's Screenshots folder, as
-    `Flycast-<date> <time>.png` (to the second). So one capture happens at a time
-    across every sandbox and run (a lock file in %TEMP%), and each file is moved
-    into the run's folder as soon as it is whole. Nothing of ours stays in
-    Screenshots.
+  - **Where Flycast saves it.** In the Screenshots folder of the Windows profile it
+    runs in, as `Flycast-<date> <time>.png` (to the second). Each sandbox runs with a
+    profile folder of its own (`USERPROFILE` = `<sandbox>/home`), so no Flycast sees
+    another's pictures, any number film side by side, and nothing goes in the user's
+    Screenshots. A sandbox checks that Windows gives it that folder before it starts.
   - **Frames that save late.** On a few frames (about 1 in 60, the same frames on
     every run) Flycast's window thread is itself waiting for the held frame. Its
     screenshot, and a window capture too, come only once the frame is let go. That
     late file is the held frame's own picture: it differs from both neighbours, and
-    in clips no frame repeats. The capture releases the frame, waits for that file,
-    and keeps the lock until then (about 0.75 s instead of 0.07).
+    in clips no frame repeats. The capture releases the frame and waits for that file
+    (about 0.75 s instead of 0.07).
   - `AUTOTEST_CAPTURE=window` uses the window's picture instead (PrintWindow, which
     needs the desktop and includes the overlay).
 - **Every picture is checked** (`captures.jsonl` in the sandbox, then report.json's
@@ -307,6 +319,21 @@ Limits:
   frame repeats the one before, so frame k stays frame k. About 75 ms a frame (a
   200-frame test takes about 15 s), up to 1500 frames a test. Example:
   `python tools/autotest/run.py --file base -k wavedash --video`.
+- **Sound (`--sound`, `sound.py`).** The pictures are taken with the emulator held, so a
+  clip has no sound of its own. With `--sound` each filmed session is played once more at
+  normal speed with no pictures, and that Flycast's sound alone is recorded (WASAPI
+  process loopback), so other windows and other runs don't get into it. `sound.mp4` is the
+  clip with that stretch under it. A Flycast's sound runs 60 to 270 ms late, a different
+  time on every start, so each take measures its own delay: the sound chip is muted up to
+  the clip's first frame and after its last, so the recording begins one delay after the
+  first frame and is as long as the clip. That length is the check. On a busy PC the sound
+  can slip: from some point in the clip on it plays 23 ms later, or a few times that, and is
+  that much longer than the clip's frames. A clean take is within 2 ms of them. One
+  more than 6 ms off is recorded again, five times at most. A clip whose first or last frames
+  are quiet is shorter in every take: it passes once two takes agree. A clip that starts on a
+  state load is heard one frame early, as the load brings the volume back: the runner notes
+  that (`.early`) and the frame is left out.
+  Without `--video` it records the sound of clips already filmed.
 - **Turbo.** The tests run fast-forwarded too (about 300 screen frames a second,
   5 times real time): the Lua callback still runs once an emulated frame, so
   inputs and reads are frame-exact all the same; only the drawing skips frames.

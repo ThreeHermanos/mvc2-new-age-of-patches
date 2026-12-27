@@ -395,7 +395,7 @@ class Script:
 
     def touch(self, path: str):
         """Write a file on this frame (its vblank inside): a marker for a tool watching the game
-        in real time (record_sound.py, the game's sound for a clip)."""
+        in real time."""
         self.steps.append({'op': 'touch', 'path': str(path).replace('\\', '/')})
 
     def shot(self, label: str):

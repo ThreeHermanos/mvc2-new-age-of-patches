@@ -10,8 +10,8 @@
                                                 every test unfilmed, then a stable 2% of them
                                                 and the --film ones filmed (report_video.json)
 
-One run.py at a time drives Flycast, across sessions and checkouts: a run waits for
-build/autotest_flycast.lock (in the main checkout) before it starts.
+Every Flycast takes one of the PC's slots (slots.py), so runs from different sessions and
+checkouts play side by side. To film a clip with its sound, use film.py.
 
 Each group of tests that needs the same build (features and the six characters)
 is one session: build the disc with those features plus Quick Start (straight into
@@ -48,7 +48,9 @@ sys.path.insert(0, str(HERE))
 sys.path.insert(0, str(TOOLS))
 
 import dsl  # noqa: E402
-from flycast import Sandbox, _ShotLock, _unlink, clean_orphans  # noqa: E402
+import slots  # noqa: E402
+import sound  # noqa: E402
+from flycast import Sandbox, _unlink  # noqa: E402
 
 WORK = ROOT / 'build' / 'autotest'
 DISC_DIR = WORK / 'disc'
@@ -108,7 +110,9 @@ def suite_checks():
 
 
 def settings():
-    return json.loads(SETTINGS.read_text()) if SETTINGS.exists() else {}
+    main = slots.MAIN / 'build' / 'autotest' / 'settings.json'      # a worktree uses the main checkout's
+    f = SETTINGS if SETTINGS.exists() else main
+    return json.loads(f.read_text()) if f.exists() else {}
 
 
 def find_flycast(arg):
@@ -127,6 +131,23 @@ def find_flycast(arg):
         s['flycast'] = str(exe)
         SETTINGS.write_text(json.dumps(s, indent=1))
     return exe
+
+
+def borrow_disc():
+    """A new worktree has no disc or game files (git ignores them): give it the main checkout's,
+    as hard links, which take no space and are safe to delete with the worktree."""
+    for name in ('rom', 'game'):
+        src, dst = slots.MAIN / name, ROOT / name
+        if src == dst or not src.exists() or (dst.exists() and any(f.name != 'README.md' for f in dst.iterdir())):
+            continue
+        for f in src.rglob('*'):
+            to = dst / f.relative_to(src)
+            if f.is_file() and not to.exists():
+                to.parent.mkdir(parents=True, exist_ok=True)
+                try:
+                    os.link(f, to)
+                except OSError:            # another drive
+                    shutil.copy2(f, to)
 
 
 _build_lock = threading.Lock()
@@ -168,59 +189,22 @@ class _BuildLock:
 GENERATED = False                          # the generated patches written this run
 
 
-def _main_checkout() -> Path:
-    """the checkout whose build/ holds the shared locks: this one, or the one a nested
-    checkout (build/autotest/<name>/, a session's own copy) sits in"""
-    p = ROOT
-    while p.parent.name == 'autotest' and p.parent.parent.name == 'build':
-        p = p.parent.parent.parent
-    return p
-
-
-class _FlycastLock:
-    """One run.py driving Flycast at a time, across sessions and checkouts. An OS file lock:
-    a run that dies lets go of it. A run started by one holding it (a repeat, a recapture,
-    the filmed pass) inherits it through AUTOTEST_FLYCAST_LOCK_HELD."""
-    path = _main_checkout() / 'build' / 'autotest_flycast.lock'
+class _RunLock:
+    """One run.py at a time in a checkout: its runs share build/autotest/. A run started by the
+    one holding it (a repeat, a recapture, the filmed pass) goes along with it."""
 
     def __enter__(self):
-        self.f = None
-        if os.environ.get('AUTOTEST_FLYCAST_LOCK_HELD'):
-            return self
-        self.path.parent.mkdir(parents=True, exist_ok=True)
-        self.f = open(self.path, 'a+b')
-        said, t0 = False, time.time()
-        while True:
-            try:
-                if os.name == 'nt':
-                    import msvcrt
-                    self.f.seek(0)
-                    msvcrt.locking(self.f.fileno(), msvcrt.LK_NBLCK, 1)
-                else:
-                    import fcntl
-                    fcntl.flock(self.f, fcntl.LOCK_EX | fcntl.LOCK_NB)
-                break
-            except OSError:
-                if not said:
-                    print(f'waiting for another autotest run to finish ({self.path.name})', flush=True)
-                    said = True
-                time.sleep(2)
-        if said:
-            print(f'Flycast free after {time.time() - t0:.0f}s', flush=True)
-        os.environ['AUTOTEST_FLYCAST_LOCK_HELD'] = str(os.getpid())
+        self.lock = None
+        if os.environ.get('AUTOTEST_RUN_LOCK') != str(ROOT):
+            self.lock = slots.FileLock(ROOT / 'build' / 'autotest_run.lock')
+            self.lock.wait(1, 'waiting for this checkout\'s other run to finish')
+            os.environ['AUTOTEST_RUN_LOCK'] = str(ROOT)
         return self
 
     def __exit__(self, *exc):
-        if self.f is None:
-            return
-        os.environ.pop('AUTOTEST_FLYCAST_LOCK_HELD', None)
-        try:
-            if os.name == 'nt':
-                import msvcrt
-                self.f.seek(0)
-                msvcrt.locking(self.f.fileno(), msvcrt.LK_UNLCK, 1)
-        finally:
-            self.f.close()
+        if self.lock:
+            os.environ.pop('AUTOTEST_RUN_LOCK', None)
+            self.lock.free()
 
 
 # the files whose runs film a sample by default (--video-sample's default for them)
@@ -338,7 +322,7 @@ BOOT_SKIP = int(os.environ.get('AUTOTEST_BOOT_SKIP', '8')) or None   # frame ski
 
 
 def plan_lua(tests_steps, out, syms=None, preround=False, fast_boot=True, shot_prefix='s', turbo=False,
-             video=False, cache_load=False, cache_save=False):
+             video=False, cache_load=False, cache_save=False, sound_dir=None):
     m = {k: v for k, v in dsl.PAD_MAP.items()}
     for k, v in dsl.DC.items():                      # raw pad buttons, for calibration
         m['DC_' + k] = {'btn': v}
@@ -348,7 +332,7 @@ def plan_lua(tests_steps, out, syms=None, preround=False, fast_boot=True, shot_p
             'settle': 20, 'reset_zero': reset_zero(syms or {}), 'preround': preround,
             'fast_boot': fast_boot, 'turbo': turbo, 'states': True, 'shot_prefix': shot_prefix,
             'boot_skip': BOOT_SKIP if fast_boot else None, 'video': video,
-            'boot_cache_load': cache_load, 'boot_cache_save': cache_save,
+            'sound': sound_dir and sound_dir.as_posix() + '/', 'boot_cache_load': cache_load, 'boot_cache_save': cache_save,
             'tests': [{'name': name, 'steps': steps} for name, steps in tests_steps]}
     return 'PLAN = ' + dsl.lua(plan)
 
@@ -497,6 +481,11 @@ def main():
     ap.add_argument('--video', action='store_true',
                     help='film every test frame by frame from its first step: '
                          'build/autotest/clips/<feature>/<test>/{original,fixed,side_by_side}.mp4')
+    ap.add_argument('--sound', action='store_true',
+                    help='record each clip\'s sound too: the tests are played again at normal speed (sound.py), '
+                         'and the clip with its sound is sound.mp4. Without --video: for clips already filmed')
+    ap.add_argument('--height', type=int, default=480, choices=(480, 960, 1440),
+                    help='the height of the pictures and clips (default 480, the game\'s own; 960 is sharper)')
     ap.add_argument('--recapture', action='store_true',
                     help='run again only the tests whose pictures were rejected (build/autotest/recapture.json), '
                          'and merge them into report.json')
@@ -546,7 +535,7 @@ def main():
         return
 
     WORK.mkdir(parents=True, exist_ok=True)
-    with (contextlib.nullcontext() if args.dry else _FlycastLock()):     # --dry starts no Flycast
+    with (contextlib.nullcontext() if args.dry else _RunLock()):     # --dry starts no Flycast
         _run(args, sel, pre, before if args.recapture else None, started_suite if args.suite else None)
         if film:
             ids = WORK / 'film_ids.json'
@@ -563,7 +552,7 @@ REPORT_NAME = 'report'
 
 
 def _run(args, sel, pre, before, started_suite):
-    if args.video:
+    if args.video or args.sound:
         os.environ['AUTOTEST_VIDEO'] = '1'      # tests that skip ahead (a checkpoint) play whole
     if not args.dry:
         (WORK / f'{REPORT_NAME}_captures.jsonl').unlink(missing_ok=True)
@@ -582,14 +571,12 @@ def _run(args, sel, pre, before, started_suite):
     groups = split
 
     exe = None if args.dry else find_flycast(args.flycast)
+    if not args.dry:
+        borrow_disc()
     # Sessions run in parallel, each job with a folder, a disc and a Flycast of its
     # own (job 1 keeps WORK and DISC_DIR, so wrappers that set those still work).
-    jobs = 1 if args.dry else max(1, min(args.jobs, len(groups)))
-    if args.video and jobs > 1 and os.environ.get('AUTOTEST_VIDEO_JOBS') != 'any':
-        # Flycast saves its pictures in the user's one Screenshots folder, and a picture
-        # can be taken up by the other sandbox: a clip would show the other build.
-        print('--video: one Flycast at a time (two can swap each other\'s frames)')
-        jobs = 1
+    # Each waits for one of the PC's slots before it starts its Flycast (slots.py).
+    jobs = 1 if args.dry else max(1, min(args.jobs, len(groups), slots.count()))
     sandboxes = []
     for j in range(jobs):
         root = WORK if j == 0 else WORK / f'job{j + 1}'
@@ -600,6 +587,7 @@ def _run(args, sel, pre, before, started_suite):
         sb.disc_dir = DISC_DIR if j == 0 else root / 'disc'
         sb.job = j + 1
         sb.video = args.video and not args.dry
+        sb.height = args.height
         if sb.video:
             shutil.rmtree(sb.frames, ignore_errors=True)
         if args.boot_shots:
@@ -689,20 +677,26 @@ def _run(args, sel, pre, before, started_suite):
                 p.write_text(lua, encoding='utf-8')
                 say.append(f'  wrote {p}')
                 return say, logged, done, pend
-            sb.prepare()
-            sb.write_session(lua)
             budget = BOOT_S + sum(t.timeout for t in ts) / 60 * 1.5 + 30
             if sb.video:                       # up to about 0.7 s a filmed frame while others capture
                 budget += sum(t.timeout for t in ts) * 1.0
-            lines = sb.run(disc, budget)
-            if not any(ln.startswith('READY') for ln in lines):
-                say.append('  the fight never started; booting once more')
-                logged.append('\n'.join(lines) + '\n(retry)\n')
-                if sb.boot_cache_in:           # no cache the second time
-                    _unlink(sb.boot_cache_in)
-                    sb.boot_cache_in = None
-                    sb.write_session(lua.replace("boot_cache_load = true", "boot_cache_load = false"))
+            name = f"{', '.join(args.file) or label}: {ts[0].title}" + (f' and {len(ts) - 1} more' if len(ts) > 1 else '')
+            if args.sound and not args.video:      # the clips are there: only their sound
+                record(sb, disc, steps, out, syms, preround, n, ts, name, say)
+                return say, logged, [(t, 'PASS' if SOUND[t.id].get('path') else 'ERROR', SOUND[t.id].get('problem')
+                                      or 'sound recorded') for t in ts if t.id in SOUND], pend
+            with slots.Slot(('film ' if sb.video else '') + name):
+                sb.prepare()
+                sb.write_session(lua)
                 lines = sb.run(disc, budget)
+                if not any(ln.startswith('READY') for ln in lines):
+                    say.append('  the fight never started; booting once more')
+                    logged.append('\n'.join(lines) + '\n(retry)\n')
+                    if sb.boot_cache_in:           # no cache the second time
+                        _unlink(sb.boot_cache_in)
+                        sb.boot_cache_in = None
+                        sb.write_session(lua.replace("boot_cache_load = true", "boot_cache_load = false"))
+                    lines = sb.run(disc, budget)
             cache = next((ln.split()[1] for ln in lines if ln.startswith('BOOTCACHE ')), None)
             logged.append('\n'.join(lines) + '\n')
             tl = sb.timeline
@@ -739,9 +733,11 @@ def _run(args, sel, pre, before, started_suite):
                         CLIPS[t.id] = {'path': clip.relative_to(ROOT).as_posix(), 'fps': 60,
                                        'start_vbl': r.clip['start_vbl'], 'state_vbl': r.clip['start_vbl'] - 1,
                                        'start_gframe': r.clip['start_gframe'],
-                                       'frames': r.clip['frames'],
+                                       'frames': r.clip['frames'], 'missing': MISSING[t.id],
                                        'shots': {k: v - 1 for k, v in r.clip_shots.items()}}
                         say.append(f'  clip {clip.relative_to(WORK)}')
+            if sb.video and args.sound:
+                record(sb, disc, steps, out, syms, preround, n, ts, name, say)
             for i, (t, s) in enumerate(zip(ts, scripts)):
                 if s is not None:
                     r = res.get(f't{i}')
@@ -758,6 +754,48 @@ def _run(args, sel, pre, before, started_suite):
             return say, logged, done, pend
         finally:
             free.put(sb)
+
+    def record(sb, disc, steps, out, syms, preround, n, ts, name, say):
+        """Play a filmed session again at normal speed and put its sound under its clips; again
+        (TAKES times at most) for a play that didn't keep to normal speed or whose sound slipped."""
+        left, film = {f't{i}': t for i, t in enumerate(ts)}, sb.video
+        cached = sb.boot_cache_in or sb.boot_cache_out
+        sb.boot_cache_in, sb.boot_cache_out = (cached if cached and cached.exists() else None), None
+        sb.video, sb.turbo, sb.volume = False, False, 100
+        sb.recorder = rec = sound.Recorder(sb.root / 'sound')
+        try:
+            for _ in range(TAKES):
+                st = [x for x in steps if x[0] in left]
+                if not st:
+                    break
+                lua = plan_lua(st, out, syms, preround, sb.fast_boot, f's{n}', False, False,
+                               sb.boot_cache_in is not None, False, rec.marks)
+                with slots.Slot('sound ' + name):
+                    sb.prepare()
+                    sb.write_session(lua)
+                    lines = sb.run(disc, BOOT_S + sum(t.timeout for t in ts) / 60 * 1.5 + 30)
+                res = parse(lines)[0]
+                for key, t in list(left.items()):
+                    clip, r = clip_dir(t) / ('original.mp4' if t.original else 'fixed.mp4'), res.get(key)
+                    why = 'no clip to put it under' if not clip.exists() else \
+                        'the test did not run' if r is None or not r.clip else \
+                        sound.problem(rec, f's{n}_{key}', r.clip['frames']) or \
+                        (f"played {r.clip['frames']} frames, the clip has {_frames(clip)}"
+                         if r.clip['frames'] != _frames(clip) else None)
+                    SOUND[t.id] = {'problem': why}
+                    if why:
+                        say.append(f'  sound taken again: {why}')
+                    if not why:
+                        path, loud, late = sound.mux(rec, f's{n}_{key}', clip, r.clip['frames'])
+                        SOUND[t.id] = {'path': path.relative_to(ROOT).as_posix(), 'max_db': loud, 'delay_ms': late and round(late * 1000),
+                                       **({'problem': 'silent'} if loud < -60 else {})}
+                        del left[key]
+                        say.append(f'  sound {path.relative_to(WORK)}, ' +
+                                   ('its delay could not be measured' if late is None else f'{late * 1000:.0f} ms late, put right'))
+            for key, t in left.items():
+                say.append(f"  no sound for {t.title}: {SOUND[t.id]['problem']}")
+        finally:
+            sb.recorder, sb.volume, sb.video, sb.turbo = None, 0, film, sb.fast_boot and not args.realtime
 
     try:
         with ThreadPoolExecutor(max_workers=jobs) as pool:
@@ -841,6 +879,9 @@ def _run(args, sel, pre, before, started_suite):
 
 SHOTS = {}       # test id -> {s.shot label: its picture, from the repo's root}
 CLIPS = {}       # test id -> its clip (report.json 'clip'): path, fps, start_vbl, frames, shots (0-based)
+TAKES = 5        # how often a clip's sound is recorded before giving up on it
+SOUND = {}       # test id -> its clip with sound (report.json 'sound'): path, max_db, or the problem
+MISSING = {}     # test id -> how many of its clip's pictures were not taken
 CAPTURES = {}    # test id -> its pictures: count, how, locked, bad (report.json 'captures')
 RECAPTURE = WORK / 'recapture.json'
 
@@ -884,13 +925,14 @@ def make_clip(frames, t, count=None):
     frame that wasn't taken repeats the one before, so frame k stays frame k."""
     if not frames.exists() or not any(frames.glob('*.jpg')):
         return None
-    prev = None
+    prev, MISSING[t.id] = None, 0
     for k in range(1, (count or 0) + 1):
         f = frames / f'{k:05d}.jpg'
         if f.exists():
             prev = f
         elif prev:
             shutil.copy2(prev, f)
+            MISSING[t.id] += 1
     ff = shutil.which('ffmpeg')
     if not ff:
         print('  --video: ffmpeg not found; the frames stay in', frames)
@@ -1023,7 +1065,7 @@ def report(rows, secs, pictures=None):
     (WORK / f'{REPORT_NAME}.json').write_text(json.dumps(
         [{'feature': t.feature, 'test': t.title, 'id': t.id, 'result': st, 'detail': d,
           'pictures': str(pictures[t.id]) if t.id in pictures else None,
-          'clip': CLIPS.get(t.id), 'shots': SHOTS.get(t.id), 'captures': CAPTURES.get(t.id),
+          'clip': CLIPS.get(t.id), 'sound': SOUND.get(t.id), 'shots': SHOTS.get(t.id), 'captures': CAPTURES.get(t.id),
           'needs_recapture': bool(CAPTURES.get(t.id, {}).get('bad'))} for t, st, d in rows],
         indent=1), encoding='utf-8')
     redo = sorted(t.id for t, _, _ in rows if CAPTURES.get(t.id, {}).get('bad'))
@@ -1037,13 +1079,6 @@ def report(rows, secs, pictures=None):
             print(f'{st:6} {t.id}\n       {d[:500]}')
     print('\n' + '\n'.join(md[:3]))
     print(f'report: {WORK / (REPORT_NAME + ".md")}')
-    try:                                       # late Flycast pictures of this run, out of the user's folder
-        with _ShotLock():
-            n = clean_orphans()
-        if n:
-            print(f'removed {n} late Flycast picture(s) of this run from the Screenshots folder')
-    except Exception as e:
-        print('could not tidy the Screenshots folder:', e)
 
 
 if __name__ == '__main__':

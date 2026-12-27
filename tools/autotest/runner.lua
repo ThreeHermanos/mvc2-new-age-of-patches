@@ -376,15 +376,40 @@ end
 -- screen at vblank first_vbl + k - 1, the vblank numbering of the watch rows and
 -- marks. A test films from its first step, or from its checkpoint when it resumes
 -- there, or between its clip_start and clip_stop steps if it has them.
+-- For a clip's sound (sound.py) the same frames play at normal speed with no pictures:
+-- PLAN.sound is a folder, and a file is written there on the clip's first frame and one
+-- (.end) after its last, which the recorder logs against the sound. The sound chip's
+-- master volume is 0 up to the clip's first frame and for 45 frames after its last, so the
+-- recording's sound begins as long after the first mark as this Flycast's sound runs late, which
+-- is a different time on every start, and lasts as long as the clip's frames (sound.problem).
+-- A state load brings the game's volume back, so a clip that starts on one is heard from the frame
+-- before its first: a third file (.early) says so.
+local MVOL, volume = 0xA0702800, nil   -- the sound chip's master volume, and the game's own setting of it
+local open = false                     -- it was up during the frame before this one
+local function mute()
+  local v = u8(MVOL)
+  open = v ~= 0
+  if open then volume = v end
+  w8(MVOL, 0)
+end
 local film = nil                       -- { name, dir, first_vbl, first_gf, n }
+local function sound_mark(f, tail)
+  local h = io.open(PLAN.sound .. f.dir .. tail, 'w')
+  if h then h:write(tostring(vbl)); h:close() end
+end
 local function film_stop()
   if not film then return end
   video_hook = nil
+  local muted = PLAN.sound and film.n > 0
+  if muted then sound_mark(film, '.end') end
   W('CLIP', film.name, film.dir, film.first_vbl or -1, film.first_gf or -1, film.n)
   film = nil
+  if muted then
+    for _ = 1, 45 do mute(); yield() end
+  end
 end
 local function film_start(name)
-  if not PLAN.video or film then return end
+  if not (PLAN.video or PLAN.sound) or film then return end
   pcall(function() flycast.config.video.SkipFrame = 0 end)
   local f = { name = name, dir = string.format('%s_%s', PLAN.shot_prefix or 's', name), n = 0 }
   film = f
@@ -393,6 +418,14 @@ local function film_start(name)
     if f.n >= (PLAN.video_max or 1500) then return end
     if f.n == 0 then f.first_vbl, f.first_gf = vbl, GFRAME() end
     f.n = f.n + 1
+    if PLAN.sound then
+      if f.n == 1 then
+        w8(MVOL, volume or 15)
+        sound_mark(f, '')
+        if open then sound_mark(f, '.early') end
+      end
+      return
+    end
     request_held('frame', string.format('%s/%05d', f.dir, f.n))
   end
 end
@@ -408,6 +441,7 @@ end
 -- (it doesn't step while the callback runs), so the window shows this very frame,
 -- fast-forward or not. Frame skip is off for one frame first, so it is drawn.
 function ops.shot(s)
+  if PLAN.sound then return end           -- taken already, while it was filmed
   local file = string.format('%s_%s_%s', PLAN.shot_prefix or 's', current, s.label)
   local skip
   pcall(function() skip = flycast.config.video.SkipFrame; flycast.config.video.SkipFrame = 0 end)
@@ -512,7 +546,7 @@ end
 function ops.clip_start(s) film_start(current) end
 function ops.clip_stop(s) film_stop() end
 -- a file written on this frame (its vblank inside), for a tool outside watching the game in
--- real time: record_sound.py marks where a clip starts in the sound it records
+-- real time
 function ops.touch(s)
   local f = io.open(s.path, 'w')
   if f then f:write(tostring(vbl)); f:close() end
@@ -842,6 +876,7 @@ local finished = false
 local function tick()
   vbl = vbl + 1
   for a, p in pairs(pins) do p[1](a, p[2]) end
+  if PLAN.sound and not film then mute() end
   if not finished then
     local ok, err = coroutine.resume(co)
     if not ok then W('LUAERR', tostring(err)); W('DONE'); finished = true end
