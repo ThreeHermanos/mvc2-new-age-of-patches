@@ -198,7 +198,8 @@ def launched(s, how):
     elif how == 'level':
         s.until(f'{s.pt[0].y}>{s.pt[1].y}-120', 60, 'nearing Ryu\'s height')
     else:
-        s.until(f'{s.pt[0].y}>{s.pt[1].y}-90', 60, 'near Ryu')
+        # -100 to -150 hit from every turbo step; at -90 a step later he has risen past Ryu
+        s.until(f'{s.pt[0].y}>{s.pt[1].y}-120', 60, 'near Ryu')
         s.p1.press('LK', frames=2)
         s.until(f'{s.pt[1].field(0x270, "s16")}>=2', 30, 'the j.LK hits')
     s.p1.motion('214', 'LK', 'HK')

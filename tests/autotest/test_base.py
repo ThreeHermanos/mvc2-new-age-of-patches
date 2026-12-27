@@ -392,6 +392,7 @@ def zangief_splash(s, crhp_at):
     s.watch('t', vbl='VBL()', ra=s.pt[0].act, rdir=s.pt[0].field(0x1D2), za=s.pt[1].act,
             dx=f'{s.pt[1].x}-{s.pt[0].x}', zy=s.pt[1].y, zhp=s.pt[1].health, rhp=s.pt[0].health,
             grp=s.pt[0].field(0x159), idx=s.pt[0].field(0x158), zhs=s.pt[1].hitstop)
+    s.sync_speed()                                                     # every frame count below is from one turbo step
     s.p2.seq([(2, [], 2), (9, [], 3), (5, [], 1)])                    # Zangief: super jump forward
     s.until(f'{s.pt[1].y}>20', 20, 'Zangief leaves the ground')
     s.mark('up')
