@@ -760,6 +760,12 @@ local function main()
     end
     clear_inputs()
   end
+  -- The first 48 frames of a live round refuse every throw (bit 8 of vs_sys_work's ctrl_flag,
+  -- 0x8C2895F1: the throw check pl_catch_ck reads it). How far into them the wait above ends is
+  -- wall-clock, so a state saved inside them can make throws miss: let them pass first.
+  if not PLAN.preround then
+    wait_until(function() return u8(0x8C2895F1) & 8 == 0 end, 300)
+  end
   for _ = 1, PLAN.settle or 30 do yield() end
   -- Where the fight started: each test is put back here (Flycast can't save a
   -- state from inside this callback, so the tests share one fight).

@@ -54,13 +54,13 @@ def tele(s, place=None, d=None, after=60):
 
 def count(r):
     """teleports: each time he is shown again in ours (pl_sp_type stays set between them, so a
-    new one is told by his forming again)"""
+    new one is told by his forming again). Read row by row: r.values() drops repeats, each key's
+    own, so its lists don't line up."""
     n, prev = 0, None
-    acts, sps, shown = r.values('w', 'act'), r.values('w', 'sp'), r.values('w', 'shown')
-    for a, sp, sh in zip(acts, sps, shown):
-        if prev is not None and sh and not prev and a == 0x15 and sp == OURS:
+    for _, _, d in r.watches.get('w', []):
+        if prev is not None and d['shown'] and not prev and d['act'] == 0x15 and d['sp'] == OURS:
             n += 1
-        prev = sh
+        prev = d['shown']
     return n
 
 

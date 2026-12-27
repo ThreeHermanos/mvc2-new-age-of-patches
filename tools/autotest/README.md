@@ -123,6 +123,8 @@ the disc folder.
    frame:
    - It waits for the round to go live: round phase 4 at `0x8C2895F0`, and both
      points' `+0x004` = 1.
+   - It lets the round's first 48 frames pass: they refuse every throw (bit 8 of
+     `0x8C2895F1`), so a state saved in them would too.
    - It runs each test's steps in turn: inputs (`flycast.input`, ports 1 and 2),
      waits, memory pokes, snapshots, and watches (a value logged each frame it
      changes).
@@ -204,9 +206,9 @@ Limits:
 - **Boot cache (on by default; `--no-boot-cache` turns it off).** A session's first
   boot of a build keeps the fight's start in `build/autotest/bootcache/<sources>/<build>.state`
   (Flycast's disk state, about 7 MB). The build key covers the features and the
-  characters, and `<sources>` is a digest of `patches/`, the build tools and the game
-  files. A later session of the same build loads that state from Flycast's disk slot
-  instead of booting: the fight is ready in about 1.6 s instead of 6. If it isn't
+  characters, and `<sources>` is a digest of `patches/`, the build tools, the game
+  files and `runner.lua` (which picks the frame it is saved on). A later session of
+  the same build loads that state from Flycast's disk slot instead of booting: the fight is ready in about 1.6 s instead of 6. If it isn't
   ready within 2 s of the load, the session boots as usual. If the fight never starts,
   the state is deleted and the session boots again. Folders for older sources are
   deleted at the start of a run. Tests that need the round intro (`preround`) always
