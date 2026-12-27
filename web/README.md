@@ -89,6 +89,7 @@ Without `sprites/index.js` the page says how to make it.
 | `src/moves/showcase.ts` | Showcases: custom moves made of a real move and extra effects from the character's own data (Ryu's electric Hadoukens) |
 | `src/moves/Info.tsx` | The ⓘ buttons that hold longer explanations, and the side panel's tabs |
 | `src/credits.tsx` | Every outside source, credited once: the move viewer's About tab and the memory map's Sources show it |
+| `src/sources/own.ts` | The Sources page's lists of how the project checks its own work, by topic: one tool, test or finding an item |
 | `src/moves/Stage.tsx` | The canvas the animation is drawn on: each sprite piece in its own palette line (a sprite's first piece nearest), sized, turned or mirrored by its frame's zoom record, the move's effects behind or in front |
 | `src/moves/CharPicker.tsx` | The character box (type to filter) |
 | `src/memory/data.ts` | The memory map's data: struct fields, globals, tables, routines, actions, data file layout |
