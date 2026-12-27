@@ -304,18 +304,19 @@ for i in hit_data.IDS:
 
 # --- heavy_stun: the fix, against the original game ---------------------------------------------
 # Chun-Li's s.HP and c.HP and Wolverine's and Bone Wolverine's c.HP hit with strength 0x40, the
-# light reaction; heavy_stun makes Chun-Li's and Bone Wolverine's 0x30. Wolverine's stays 0x40 (a
-# heavy c.HP loops in his Berserker Charge: test_heavy_stun_loops.py). Each test also runs without
+# light reaction; heavy_stun makes Chun-Li's 0x30 and Bone Wolverine's 0x20 (a heavy c.HP is a ground
+# infinite for him). Wolverine's stays 0x40 (a heavy one loops in his Berserker Charge: both in
+# test_heavy_stun_loops.py). Each test also runs without
 # heavy_stun (original=True).
-FIXED = [('chun_li', 's.HP', 24), ('chun_li', 'c.HP', 24), ('bone_wolverine', 'c.HP', 24),
-         ('wolverine', 'c.HP', 11)]          # character, move, hitstun with heavy_stun
+FIXED = [('chun_li', 's.HP', 24, 18), ('chun_li', 'c.HP', 24, 18), ('bone_wolverine', 'c.HP', 18, 14),
+         ('wolverine', 'c.HP', 11, 18)]      # character, move, hitstun and blockstun with heavy_stun
 FIX_CANCELS = [('chun_li', 's.HP', 'Kikou Ken', '41236', ['LP']),
                ('chun_li', 's.HP', 'Tenshoukyaku', '623', ['LK']),
                ('chun_li', 'c.HP', 'Kikou Ken', '41236', ['LP'])]
-# Bone Wolverine's specials combo after his c.HP either way (no Berserker Slash for him); what the heavy
-# reaction adds is a link once he recovers: s.LK and s.HP (measured; c.LK, c.LP and s.LP don't reach
-# after the slide, and c.HK and s.HK don't link).
-FIX_LINKS = [('bone_wolverine', 'c.HP', b, [(5, [k], 1), (5, [], 1)]) for b, k in (('s.LK', 'LK'), ('s.HP', 'HP'))]
+# Bone Wolverine's specials combo after his c.HP either way (no Berserker Slash for him). No normal links
+# after it, with heavy_stun or without.
+FIX_NO_LINKS = [('bone_wolverine', 'c.HP', b, [(d, [k], 1), (d, [], 1)])
+                for b, d, k in (('s.LK', 5, 'LK'), ('c.LP', 2, 'LP'), ('s.HP', 5, 'HP'))]
 FEATS = ['heavy_stun', 'quick_training']
 
 
@@ -343,12 +344,13 @@ def fixed_hit_body(sl, move, fixed=24):
             r.say(f"FIXROW hit {move} | stun {stun} | adv {adv} | slide {slide * 3 / 5:.0f} dots | reaction {m['dm_no']}")
             ok = r.true(m['dm_no'] == 0 and not m['air'], 'a ground reaction', 'reaction 0', m['dm_no'])
             return r.true(stun == want, "Ryu's frames unable to act after the hit stop", want, stun) and ok
-        s.check(f'{move}: {"a heavy" if want == 24 else "the light"} hitstun', check)
+        s.check(f'{move}: { {24: "a heavy", 18: "a medium"}.get(want, "the light") } hitstun', check)
     return body
 
 
-def fixed_block_body(sl, move):
+def fixed_block_body(sl, move, fixed=18):
     def body(s):
+        want = 18 if s.original else fixed
         setup(s, guard=1 if move.startswith('c.') else 4, walker=sl)
         s.p1.seq(MOVES[move], wait=False)
         s.wait(WINDOW)
@@ -366,8 +368,8 @@ def fixed_block_body(sl, move):
             adv = d_free + 1 - m['a_free'] if d_free is not None and m['a_free'] is not None else None
             slide = abs(t[d_free]['d_x'] - t[c]['d_x']) if d_free in t else 0
             r.say(f"FIXROW block {move} | blockstun {stun} | adv {adv} | slide {slide * 3 / 5:.0f} dots")
-            return r.true(stun == 18, 'blockstun (unchanged)', 18, stun)
-        s.check(f'{move} blocked: 18 frames either way', check)
+            return r.true(stun == want, 'blockstun', want, stun)
+        s.check(f'{move} blocked: {want} frames', check)
     return body
 
 
@@ -395,11 +397,13 @@ def fixed_cancel_body(sl, move, label, motion, buttons):
     return body
 
 
-for sl, move, fixed in FIXED:
+for sl, move, fixed, blocked in FIXED:
     p1 = team(hit_data.BY_SLUG[sl])
     test('heavy_stun', f'hit {move} {sl}', features=FEATS, p1=p1, p2=P2, timeout=900, original=True)(fixed_hit_body(sl, move, fixed))
-    test('heavy_stun', f'block {move} {sl}', features=FEATS, p1=p1, p2=P2, timeout=900, original=True)(fixed_block_body(sl, move))
-def fixed_link_body(sl, move, label, mash):
+    test('heavy_stun', f'block {move} {sl}', features=FEATS, p1=p1, p2=P2, timeout=900, original=True)(fixed_block_body(sl, move, blocked))
+
+
+def no_link_body(sl, move, label, mash):
     def body(s):
         setup(s, walker=sl)
         s.p1.seq(MOVES[move][:2], wait=False)
@@ -412,18 +416,20 @@ def fixed_link_body(sl, move, label, mash):
 
         def check(r):
             t = timeline(r)
-            cc = max((d['a_cc'] for d in t.values()), default=0)
-            r.say(f"LINKROW {sl} {move}, {label} | combo {cc}")
-            if s.original:
-                return r.true(cc == 1, 'no link (the light reaction)', 1, cc)
-            return r.true(cc >= 2, 'it links', '2 or more hits', cc)
-        s.check(f'{move}, {label}: {"no link" if s.original else "links"}', check)
+            vs = sorted(t)
+            hits = [v for v in vs[1:] if t[v]['d_hs'] > t[v - 1]['d_hs']]
+            counts = [t[min(v + 2, vs[-1])]['a_cc'] for v in hits]     # the combo counter at each hit
+            r.say(f"LINKROW {sl} {move}, {label} | the counter at each hit {counts} | hits at {[v - hits[0] for v in hits]}")
+            # a link counts 1, 2. A light that comes too late starts again from 1 (a second one can join it)
+            return r.true(counts[:1] == [1] and counts[1:2] != [2], 'no link: the second hit counts from 1 again',
+                          '1, then 1 or no hit', counts)
+        s.check(f'{move}, {label}: no link', check)
     return body
 
 
-for sl, move, label, mash in FIX_LINKS:
+for sl, move, label, mash in FIX_NO_LINKS:
     test('heavy_stun', f'{sl}: {move}, {label}', features=FEATS, p1=team(hit_data.BY_SLUG[sl]), p2=P2,
-         timeout=900, original=True)(fixed_link_body(sl, move, label, mash))
+         timeout=900, original=True)(no_link_body(sl, move, label, mash))
 for sl, move, label, motion, buttons in FIX_CANCELS:
     p1 = team(hit_data.BY_SLUG[sl])
     test('heavy_stun', f'{sl}: {move} xx {label}', features=FEATS, p1=p1, p2=P2, timeout=900,

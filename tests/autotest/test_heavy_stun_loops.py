@@ -3,20 +3,22 @@
 A sped-up character (speed_up_flag +0x200: Wolverine's Berserker Charge, or Marvelous Mayhem's
 Speed-Up for anyone else) runs a normal's routine twice a frame (pl_main.c act_nml_atck), so the
 move's start-up and recovery are about halved while the victim's hitstun stays what the record
-gives: 11 frames light (0x10, or the 0x40 these records have on the disc), 24 heavy (0x30).
+gives: 11 frames light (0x10, or the 0x40 these records have on the disc), 18 medium (0x20), 24
+heavy (0x30).
 
-Measured: with a heavy reaction a sped-up Wolverine's or Bone Wolverine's c.HP links into itself,
+Measured: with a heavy reaction a sped-up Wolverine's c.HP links into itself,
 its step forward matching the push back, on Zangief and Roll, midscreen and in the corner, turbo
 or not, until the speed-up ends (19-20 hits in a Berserker Charge). With the light one it never
-does. So heavy_stun gives the heavy reaction to Bone Wolverine's c.HP, who has no speed-up in the
-game, and not to Wolverine's; with Speed-Up for Bone Wolverine (Marvelous Mayhem) his loops. A
-sped-up Chun-Li's s.HP and c.HP land twice at most. Nothing loops without a speed-up.
+does, so heavy_stun leaves Wolverine's alone. Bone Wolverine has no speed-up in the game, and
+heavy_stun makes his c.HP medium (a heavy one is a ground infinite without a speed-up: the link tests
+at the end). With Speed-Up for Bone Wolverine (Marvelous Mayhem) the medium one still loops. A
+sped-up Chun-Li's s.HP and c.HP land twice at most. With heavy_stun nothing loops without a speed-up.
 
 Each test: P1 gets sped up (or not), stands next to P2 midscreen or in P2's corner, then holds
 down and mashes HP (or alternates LK and HP: c.HP -> c.LK -> c.HP), or mashes HP standing for
 Chun-Li's s.HP, for the window. P2 does nothing. LOOPROW reports the first unbroken combo: how
 many hits of the move, how many in all, why it ended, and the distance at each of the move's hits.
-The stun is 'light' (no heavy_stun) or 'heavy' (heavy_stun).
+The stun is 'light' (no heavy_stun) or 'heavy' (heavy_stun: Bone Wolverine's c.HP is medium with it).
 """
 from dsl import test
 
@@ -153,3 +155,54 @@ for stun in ('light', 'heavy'):
 
 # how long Bone Wolverine's loop lasts with Speed-Up: a whole speed-up
 add('bone_wolverine', 'speed_up', 'c.HP', 'heavy', 'roll', True, window=LONG)
+
+
+# --- Bone Wolverine's c.HP with no speed-up: does a light link after it? -------------------------
+# With a heavy reaction c.HP, dash, c.LP or s.LP, s.MP, c.HP is a ground infinite: the dash brings him
+# back to where the first c.HP hit from. The loop needs the light to link, so each test presses it once,
+# `wait` pictures after the c.HP's hit stop, with the dash or without (sooner, from further away),
+# started on each of 8 pictures in a row. The game's combo counter starting again is a drop.
+def link_body(light, wait, dash, phase):
+    d, b = light
+    def body(s):
+        a, v = s.pt[0], s.pt[1]
+        s.neutral()
+        s.close_in(100, port=1)
+        s.neutral()
+        s.watch('w', a_x=a.x, a_cc=a.combo_cnt, d_x=v.x, d_hs=v.hitstop, d_rec=v.field(DM_ATCK_NO))
+        s.wait(phase)
+        s.p1.seq([(2, [], 3), (2, ['HP'], 2), (2, [], 1)], wait=False)
+        s.until(f'{v.hitstop}>0', 60, 'contact')
+        s.until(f'{v.hitstop}==0', 60, 'the hit stop over')
+        go = [(6, [], 1), (5, [], 1)] * (wait // 2) + [(6, ['LP', 'HP'], 2), (5, [], 1)] if dash else [(d, [], wait)]
+        s.p1.seq(go + [(d, [b], 2), (d, [], 1)])
+        s.wait(40)
+        s.p1.release()
+        s.unwatch('w')
+
+        def check(r):
+            t, cur = [], {}
+            for at, _, dd in r.watches.get('w', []):
+                cur = {**cur, **dd}
+                t.append((at, dict(cur)))
+            hits = [i for i in range(1, len(t)) if t[i][1]['d_hs'] > t[i - 1][1]['d_hs']]
+            if not hits or t[min(hits[0] + 2, len(t) - 1)][1]['d_rec'] != 8:
+                return r.true(False, 'the c.HP hits', 'record 8', [t[i][1]['d_rec'] for i in hits])
+            cc = max(x['a_cc'] for _, x in t)
+            r.say(f"LINKROW {'dash ' if dash else ''}{d}{b} wait {wait} | combo {cc} | hits at "
+                  f"{[(t[i][0] - t[hits[0]][0], round(abs(t[i][1]['a_x'] - t[i][1]['d_x']))) for i in hits]}")
+            return r.true(cc == 1, 'combo counter: no link', 1, cc)
+        s.check('no light links after the c.HP', check)
+    return body
+
+
+for name, light in (('c.LP', (2, 'LP')), ('s.LK', (5, 'LK'))):
+    for defender in ('magneto', 'roll'):
+        for phase in range(8):
+            for wait in (11, 12, 13):
+                test('heavy_stun', f'bone_wolverine c.HP, {name} after {wait} on {defender} {phase}',
+                     features=['heavy_stun', 'quick_training'], p1=TEAM['bone_wolverine'],
+                     p2=f'{defender}+ken+akuma', timeout=900)(link_body(light, wait, False, phase))
+            test('heavy_stun', f'bone_wolverine c.HP, dash, {name} on {defender} {phase}',
+                 features=['heavy_stun', 'quick_training'], p1=TEAM['bone_wolverine'],
+                 p2=f'{defender}+ken+akuma', timeout=900)(link_body(light, 12, True, phase))

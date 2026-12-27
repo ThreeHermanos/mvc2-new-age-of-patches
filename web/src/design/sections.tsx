@@ -262,18 +262,22 @@ export const SECTIONS: Section[] = [
         play="Advantage on block = blockstun − the frames the attacker has left after contact, unless the attacker's animation runs on through the hit stop or the move is blocked twice. A heavy with the light reaction often drops its combo."
         note={<>This project's medium_stun (<Tool f="patches/strider_bison_smk.patch">strider_bison_smk</Tool> and two more patches)
           makes four normals the data marks light into mediums. Its heavy_stun (<Tool f="patches/chun_li_hp_stun.patch">chun_li_hp_stun</Tool>,{' '}
-          <Tool f="patches/bone_wolverine_chp_stun.patch">bone_wolverine_chp_stun</Tool>) gives Chun-Li's s.HP and c.HP and Bone
-          Wolverine's c.HP 0x30, and Ryu's up-held j.HK and Iceman's j.HK and ↓+j.HK 0x20 (<Tool f="patches/ryu_jhk_stun.patch">ryu_jhk_stun</Tool>,{' '}
+          <Tool f="patches/bone_wolverine_chp_stun.patch">bone_wolverine_chp_stun</Tool>) gives Chun-Li's s.HP and c.HP
+          0x30, and Bone Wolverine's c.HP, Ryu's up-held j.HK and Iceman's j.HK and ↓+j.HK 0x20 (<Tool f="patches/ryu_jhk_stun.patch">ryu_jhk_stun</Tool>,{' '}
           <Tool f="patches/iceman_jhk_stun.patch">iceman_jhk_stun</Tool>).{' '}
           <Info title="heavy_stun in play">
-            <p>Chun-Li's s.HP and c.HP and Bone Wolverine's c.HP at 0x30: 24 frames of hitstun, Chun-Li's +4 on hit and Bone
-              Wolverine's +9, with the blockstun still 18 and a heavy's slide (78 dots). Her s.HP then combos into Kikou Ken and
-              Tenshoukyaku, and his c.HP links into his s.LK and s.HP (measured); Sen'en Shuu still doesn't combo.</p>
+            <p>Chun-Li's s.HP and c.HP at 0x30: 24 frames of hitstun, s.HP +4 on hit, with the blockstun still 18 and a heavy's slide
+              (78 dots). Her s.HP then combos into Kikou Ken and Tenshoukyaku (measured). Sen'en Shuu still doesn't combo.</p>
+            <p>Bone Wolverine's c.HP at 0x20: 18 frames of hitstun and 14 of blockstun, +3 on hit and −1 blocked, with a medium's
+              slide (54 dots). No normal links after it. His c.LP is the closest: on its best frame it hits as the hitstun ends, the
+              combo counter starts again, and a crouching guard blocks it (measured at turbo on Magneto, Roll and Zangief).</p>
+            <p>At 0x30 the same c.HP is a ground infinite: c.HP, dash, c.LP or s.LP, s.MP, c.HP. The dash brings him back to where
+              the first c.HP hit from (measured at turbo: 108 units apart after 103 on Magneto, 91 after 87 on Roll).</p>
             <p>Wolverine's c.HP keeps 0x40: sped up (his Berserker Charge, or Speed-Up for anyone), a normal's routine runs twice a
               frame (<Code f="src/pl_main.c" l="1121-1131" fn="act_nml_atck" />), so a heavy c.HP links into itself, its step forward
               matching the push back, until the speed-up ends: 19 or 20 hits on Zangief and Roll, midscreen and in the corner
               (measured; <code>tests/autotest/test_heavy_stun_loops.py</code>). Bone Wolverine has no speed-up in the game; with
-              Marvelous Mayhem's Speed-Up his heavy c.HP loops the same way. A sped-up Chun-Li's s.HP and c.HP land twice at most.</p>
+              Marvelous Mayhem's Speed-Up his medium c.HP loops the same way. A sped-up Chun-Li's s.HP and c.HP land twice at most.</p>
             <p>Ryu's up-held j.HK and Iceman's j.HK and ↓+j.HK at 0x20: 18 frames of hitstun, Ryu's up-forward jump-in +6 hit low and
               +10 high, Iceman's +10, and Ryu's s.HP and Hadouken combo after it (measured).</p></Info></>} />
       <Spec name="Super Armor" tags={['Hulk', 'Juggernaut', 'Sentinel']} trigger="A hit that isn't guarded, on an armoured fighter who is on the ground and acting freely (not already hit, throwing or thrown, in the air, down or dizzy)."
