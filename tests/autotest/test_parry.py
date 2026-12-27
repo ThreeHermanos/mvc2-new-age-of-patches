@@ -220,6 +220,78 @@ for _what in WINDOWS:
     window(_what)
 
 
+# Ryu's jump, the gap and when Ken's Shoryuken starts: he meets it on the way down or up. (Up after a
+# quick down is a super jump.)
+HOP = 0.3
+FLIGHTS = {
+    'falling forward': ([(9, 4)], 330, 20), 'falling straight down': ([(8, 4)], 90, 22),
+    'rising': ([(8, 4)], 90, 2), 'rising forward': ([(9, 4)], 150, 2),
+    'falling out of a super jump': ([(2, 2), (8, 4)], 90, 54),
+}
+
+
+@test('parry', 'an air parry: a fall turns into a hop, and the flight goes on with no push',
+      features=['quick_training', 'parry'], p1='ryu+ken+akuma', p2='ken+iron_man+akuma', timeout=3000)
+def _(s):
+    p, t = s.pt[0], s.sym('parry.table')
+    for i, (jump, gap, at) in enumerate(FLIGHTS.values()):
+        s.neutral()
+        s.place(-gap / 2, gap / 2)
+        s.wait(45)
+        s.sync_speed()
+        s.watch(f'w{i}', stop=p.hitstop, guard=p.guard_timer, act=p.act, hp=p.health, y=p.field(0x38, 'f32'),
+                vx=p.field(0x5C, 'f32'), vy=p.field(0x60, 'f32'), fall=p.field(0x6C, 'f32'))
+        s.p1.seq([(d, [], n) for d, n in jump] + [(5, [], 1)], wait=False)
+        s.p2.seq([(5, [], at), (6, [], 2), (2, [], 2), (3, ['HP'], 3), (5, [], 1)], wait=False)
+        s.wait(8)
+        s.pin(t, 8, 33)
+        s.wait(at + 45)
+        s.unpin(t)
+        s.wait(40)
+        s.unwatch(f'w{i}')
+
+    def meets(r, i):
+        """The frame before the first parry, and its first frame."""
+        rows = [d for _, _, d in r.watches[f'w{i}']]
+        return next(((a, b) for a, b in zip(rows, rows[1:]) if b['stop'] and not a['stop'] and not b['guard']), (None, None))
+
+    def goes_on(r, i):
+        a, b = meets(r, i)
+        if not a:
+            return False
+        speeds = [a['vy'] + k * a['fall'] for k in (0, 1, 2)]         # one or two game frames later
+        return abs(a['vx'] - b['vx']) < 0.1 and any(abs(b['vy'] - (v if v >= 0 else -HOP * v)) < 0.05 for v in speeds)
+    for i, name in enumerate(FLIGHTS):
+        s.check(name, lambda r, i=i: r.true(goes_on(r, i), 'speeds (x, y) before and after', 'x kept, y kept or -30%',
+                                            [d and (round(d['vx'], 2), round(d['vy'], 2)) for d in meets(r, i)]))
+        s.check(f'{name}: unhurt', lambda r, i=i: r.eq(r.drops(f'w{i}', 'hp'), [], 'damage'))
+
+
+@test('parry', 'in the air: forward parries and down does not, in a jump and in a super jump',
+      features=['quick_training', 'parry'], p1='ryu+ken+akuma', p2='ken+iron_man+akuma', timeout=3000)
+def _(s):
+    p, t = s.pt[0], s.sym('parry.table')
+    cases = [(name, way, k) for name in ('falling straight down', 'falling out of a super jump')
+             for k, way in enumerate(('forward', 'down'))]
+    for i, (name, way, k) in enumerate(cases):
+        jump, gap, at = FLIGHTS[name]
+        s.neutral()
+        s.place(-gap / 2, gap / 2)
+        s.wait(45)
+        s.sync_speed()
+        s.watch(f'w{i}', stop=p.hitstop, guard=p.guard_timer, act=p.act, hp=p.health)
+        s.p1.seq([(d, [], n) for d, n in jump] + [(5, [], 1)], wait=False)
+        s.p2.seq([(5, [], at), (6, [], 2), (2, [], 2), (3, ['HP'], 3), (5, [], 1)], wait=False)
+        s.wait(12)
+        s.pin(t + k, 8, 33)
+        s.wait(at + 41)
+        s.unpin(t + k)
+        s.wait(40)
+        s.unwatch(f'w{i}')
+    for i, (name, way, k) in enumerate(cases):
+        s.check(f'{name}: {way}', lambda r, i=i, k=k: r.eq(bool(r.drops(f'w{i}', 'hp')), bool(k), 'damage'))
+
+
 @test('parry', 'blocking in the air: a tap older than 3 frames blocks a hyper, a fresh one parries it',
       features=['quick_training', 'parry'], p1='ryu+ken+akuma', p2='iron_man+ken+akuma', timeout=3000)
 def _(s):

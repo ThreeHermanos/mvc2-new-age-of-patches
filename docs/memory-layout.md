@@ -396,6 +396,11 @@ Measured with `run.py --file base`, every fix against the original game:
   1 for a crouching one (2 is the known in-air value); +0x1C0 and +0x1C1 also differ, but
   are box-set values. Measured with `test_punish.py`'s calibration test (Ryu blocking a
   jab holding ← and then ↙).
+- **Which guard check a hit gets (0x8C0528DA, r4 = character).** The hit routine asks it at
+  0x8C05608E. 1 is the ordinary check (0x8C056920): on the ground, in the air guard (action
+  0x13), in a super jump (+0x1FC) and in some other air states. 0 is 0x8C056A02: a normal jump,
+  and anyone with +0x202 & 0x80, +0x1F0 or +0x411 set. It doesn't say whether a character is in
+  the air. +0x1F9 == 2 does.
 - **Jab mash vs bait has a faster punish than the dash.** Ryu crouches as he mashes
   his cr.LP, so Magneto's cr.LP (reach 133 dots into a crouching Ryu, disc data) hits
   him from 195 units with no dash: on 30 when pressed on his first attack frame (27),

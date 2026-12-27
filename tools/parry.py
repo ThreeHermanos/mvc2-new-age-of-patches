@@ -38,9 +38,9 @@ How it works (1ST_READ.BIN):
     A live one drops to 23 when another direction is pressed, or the same one again, or it is
     still held 7 frames after the press. 3rd Strike's rule (check_10 in its decompilation,
     CMD_MAIN.c), where the limit is 6: one more here makes up for turbo.
- 2. Hit. The hit routine asks whether the defender (r14) is on the ground
-    (0x8C0528DA) through a literal (0x8C0560C0) that only that call loads, then
-    runs the ground or air guard check. The literal points at `parry.gate`
+ 2. Hit. The hit routine asks which guard check the defender (r14) gets
+    (0x8C0528DA: not whether it is on the ground, a super jump gets the ordinary one) through a literal (0x8C0560C0) that only that call loads, then
+    runs that check. The literal points at `parry.gate`
     instead: for a defender whose byte in parry.chars (by character id, +0x01)
     is 0 it jumps to the game's own call; else to `parry`, which makes the same call and keeps its answer, then parries when:
       - the defender is in a free state: +0x05 == 0 (3 in hitstun), back not held
@@ -49,7 +49,7 @@ How it works (1ST_READ.BIN):
         down tap that was let go is still in 7 when the hit lands), the super
         jump (0x0D, 0x0E), or guard (0x12, 0x13; a parry in blockstun);
       - the hit (record at +0x1BC) isn't unguardable (byte 2 & 8);
-      - forward is live and the defender is in the air, or the hit isn't a low
+      - forward is live and the defender is in the air (+0x1F9 == 2), or the hit isn't a low
         (byte 2 & 15 == 4); or down is live, the defender is on the ground and the
         hit isn't an overhead (byte 2 & 15 == 2; the guard check
         0x8C056920 lets 4 be blocked only crouching or holding down);
@@ -58,7 +58,7 @@ How it works (1ST_READ.BIN):
         in place of 23 (`parry.red`). 3rd Strike's guard parry has 3 and 2 frames
         against 10. One more here makes up for turbo's 5 game frames in 4 screen frames (make_red_blocking_time and defense_ground in its
         decompilation, HITCHECK.c). A tap that is too old is blocked, as with no tap.
-    Otherwise it returns the ground answer and the game goes on as before.
+    Otherwise it returns the game's answer and the game goes on as before.
  3. Parry. The game's block result (0x8C056B06) puts the
     defender in the guard pose, with the defender's health (+0x420) saved and put
     back, so no chip; the blockstun (+0x1DE) it set is zeroed, which marks the guard
@@ -79,6 +79,9 @@ How it works (1ST_READ.BIN):
         can't-be-hit timer (+0x1ED) is set to 1, stands still in hitstop and runs out on
         the first free frame. So a fast multi-hit move lands its next hit after the freeze.
       - Both timers are cleared. Only one tap is ever live, so the down timer tells which it was.
+      - In the air (`parry.block`, around the block result): the block's push is undone, so the flight
+        goes on with the speeds it had (+0x5C to +0x6C), and a fall becomes a hop, up at 30% of the
+        speed it fell at. 3rd Strike's rule (remake_mvxy_PoSB in its decompilation, PLS02.c).
       - Pose: on the ground, for down the crouching guard going up (group 5, 4), for forward the
         pose of a variable counter call (group 24, 1), which everyone has but Marrow: she shows the
         standing guard going up (group 5, 0). Its first 2 frames are skipped, so it shows at once.
@@ -133,7 +136,8 @@ OUT = ROOT / 'patches' / 'parry.patch'
 TICK_LIT = 0x8C04790C          # frame routine: literal of the move-check gate call
 GATE = 0x8C053CF4              # move-check gate (r4 char)
 HIT_LIT = 0x8C0560C0           # hit routine: literal of the on-the-ground call
-GROUND = 0x8C0528DA            # (r4 char) -> r0 != 0 on the ground
+GROUND = 0x8C0528DA            # (r4 char) -> r0 != 0 if the ordinary guard check applies: on the ground, and
+                               # in a super jump and some other air states. Not where the character is
 BLOCK = 0x8C056B06             # block result (r4 defender, r5 attacker)
 EXIT = 0x8C0563FC              # the hit routine's exit
 CHARS = 0x8C268340             # first character struct
@@ -156,6 +160,7 @@ RISE = 100                     # the ring and glow this far above the character'
 SOUND = 0x8C04223A             # play a sound at a character (r4 char, r5 sound)
 SOUND_ID = 66                  # the parry's sound, picked by ear
 NO_HIT = 0x1ED                 # catch_ng_timer: can't be hit or thrown while it runs; stands still in hitstop
+HOP = 30                       # percent of the falling speed that an air parry sends the character back up with
 FREEZE = 15                    # the parrying character's freeze, whatever the hit's own (+0x1A0 hitstop)
 STALL = 8                      # the attacker's is this much longer
 SHAKE = 20                     # the attacker shakes for the last this many frames of it (a multiple of 4, so
@@ -485,8 +490,13 @@ def code_hit():
 
 def code_red():
     """The parry check, between P3 and P4 (r14 = defender, r3 = the timer a live tap is above): in
-    blockstun a tap is live only for its first frames, as Street Fighter III's guard parry."""
+    blockstun a tap is live only for its first frames, as Street Fighter III's guard parry. Leaves
+    r5 = 0 for a defender in the air."""
     return assemble(f'''
+        mov.w   =0x1F9,r0
+        mov.b   @(r0,r14),r0
+        add     #-2,r0
+        mov     r0,r5
         mov.w   =0x1D0,r0
         mov.b   @(r0,r14),r0
         and     #0xFE,r0
@@ -507,6 +517,59 @@ def code_red():
         jmp     @r0
         nop
     ''', consts=CONSTS)
+
+
+def code_block():
+    """The game's block result (r4 = r14 = defender, r5 = attacker), and in the air none of its push: the
+    flight goes on as it was, a fall turned into a small hop, as Street Fighter III's (remake_mvxy_PoSB)."""
+    return assemble(f'''
+        sts.l   pr,@-r15
+        add     #-20,r15
+        mov     r14,r2              ! its speeds and accelerations, +0x5C to +0x6C
+        add     #0x5C,r2
+        mov     r15,r1
+        mov     #5,r3
+    save:
+        mov.l   @r2+,r0
+        mov.l   r0,@r1
+        dt      r3
+        bf/s    save
+        add     #4,r1
+        mov.l   =BLOCK,r0
+        jsr     @r0
+        nop
+        mov.w   =0x1F9,r0
+        mov.b   @(r0,r14),r0
+        cmp/eq  #2,r0
+        bf      blocked             ! on the ground
+        mov     r14,r2
+        add     #0x5C,r2
+        mov     r15,r1
+        mov     #5,r3
+    back:
+        mov.l   @r1+,r0
+        mov.l   r0,@r2
+        dt      r3
+        bf/s    back
+        add     #4,r2
+        mov     #0x60,r0
+        fmov.s  @(r0,r14),fr3
+        fldi0   fr4
+        fcmp/gt fr3,fr4             ! falling?
+        bf      blocked
+        mov.l   =HOP,r1
+        lds     r1,fpul
+        fsts    fpul,fr4
+        fmul    fr4,fr3
+        fmov.s  fr3,@(r0,r14)
+    blocked:
+        add     #20,r15
+        lds.l   @r15+,pr
+        rts
+        nop
+        .align
+        .long   HOP, {struct.unpack('<I', struct.pack('<f', -HOP / 100))[0]:#x}
+    ''', consts={k: v for k, v in CONSTS.items() if k != 'HOP'})
 
 
 def code_show():
@@ -810,10 +873,10 @@ def code_parry():
     a.label('parry')                 # r4 = r14 = defender, r13 = attacker
     a.w(0x4F22)                      # sts.l pr,@-r15
     a.movl(0, 'GROUND')              # mov.l GROUND,r0
-    a.w(0x400B)                      # jsr @r0               on the ground?
+    a.w(0x400B)                      # jsr @r0               the game's own question
     a.w(0x0009)                      # nop
     a.w(0x4F26)                      # lds.l @r15+,pr
-    a.w(0x670C)                      # extu.b r0,r7          r7 = answer (0 = air)
+    a.w(0x670C)                      # extu.b r0,r7          r7 = its answer, given back if no parry
     a.w(0x84E5)                      # mov.b @(5,r14),r0
     a.w(0x2008)                      # tst r0,r0
     a.bf('out1')                     # in hitstun etc.
@@ -878,7 +941,7 @@ def code_parry():
     a.w(0x6120)                      # mov.b @r2,r1          forward
     a.w(0x3137)                      # cmp/gt r3,r1
     a.bf('down')
-    a.w(0x2778)                      # tst r7,r7
+    a.w(0x2558)                      # tst r5,r5             0 in the air
     a.bt('yes')                      # air: forward parries anything
     a.w(0x6063)                      # mov r6,r0
     a.w(0x8804)                      # cmp/eq #4,r0
@@ -887,7 +950,7 @@ def code_parry():
     a.w(0x8421)                      # mov.b @(1,r2),r0      down
     a.w(0x3037)                      # cmp/gt r3,r0
     a.bf('out')
-    a.w(0x2778)                      # tst r7,r7
+    a.w(0x2558)                      # tst r5,r5             0 in the air
     a.bt('out')                      # down is for the ground
     a.w(0x6063)                      # mov r6,r0
     a.w(0x8802)                      # cmp/eq #2,r0
@@ -897,7 +960,7 @@ def code_parry():
     a.w(0x01ED)                      # mov.w @(r0,r14),r1    health
     a.w(0x2F16)                      # mov.l r1,@-r15
     a.w(0x64E3)                      # mov r14,r4
-    a.movl(0, 'BLOCK')               # mov.l BLOCK,r0
+    a.movl(0, 'BLOCK')               # mov.l parry.block,r0
     a.w(0x400B)                      # jsr @r0               the block result
     a.w(0x65D3)                      # mov r13,r5
     a.w(0x61F6)                      # mov.l @r15+,r1
@@ -917,7 +980,7 @@ def code_parry():
     a.word('K420', 0x420)
     a.word('P_K1DE', 0x1DE)
     a.word('P_K352', 0x352)
-    a.long('BLOCK', BLOCK)
+    a.long('BLOCK', Sym('parry.block'))
     a.long('TO_S', Sym('parry.hit'))
     return a
 
@@ -947,6 +1010,7 @@ def main():
     gate, gate_relocs = code_gate()
     pieces = {'hit': (code_hit(), 'the parry: freezes, mark, ring and glow, sound, pose'),
               'red': (code_red(), 'a tap in blockstun: live for 4 frames, 3 against a special or hyper'),
+              'block': (code_block(), 'the block result, with the hop of an air parry in place of its push'),
               'show': (code_show(), 'set an animation and step it, silently'),
               'step': (code_step(), 'step an animation, silently'),
               'frame': (code_frame(), 'each frame: the shake, the pose, the way out of the freeze')}

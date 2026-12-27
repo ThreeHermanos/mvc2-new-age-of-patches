@@ -76,7 +76,8 @@ local function watch(a)
       count = count + 1
     elseif now.hurt ~= 0 and last.hurt == 0 and not miss then
       miss = { at = v }
-      if tap <= LIVE and no_tap and v - no_tap.at <= 15 then miss.why = no_tap.why
+      if last.fwd <= LIVE and last.down > LIVE and u8(a + 0x1F9) == 2 then miss.why = 'down does not parry in the air'
+      elseif tap <= LIVE and no_tap and v - no_tap.at <= 15 then miss.why = no_tap.why
       elseif tap > LIVE and tap <= LIVE + 2 and last.act <= 6 then miss.why = '1 frame early'    -- it ran out on this frame
       elseif tap > LIVE then miss.why = string.format('hit with a tap still live, %s (action %02X)',
                                                  last.act == 0x14 and 'mid-attack' or last.act > 6 and 'mid-move' or 'free', last.act)
