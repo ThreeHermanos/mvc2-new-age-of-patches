@@ -38,6 +38,55 @@
    "attacker": "magneto",
    "assist": "psylocke",
    "defender": "bb_hood",
+   "a": "crhp",
+   "d": "cg",
+   "tr": false,
+   "explorer": {
+    "side": "N",
+    "short": "block",
+    "title": "Blocked crouching: Magneto -14, out of reach",
+    "ev": {
+     "k": "blk",
+     "at": 1,
+     "from": 1,
+     "crouch": true,
+     "by": "att",
+     "why": "B.B. Hood is ahead, but Magneto is about 217–255 units away: nothing of B.B. Hood's reaches him before he is free, and a walk-up throw comes long after (measured with Magneto against Ryu)."
+    }
+   },
+   "events": [
+    [
+     1,
+     "def_block"
+    ]
+   ],
+   "damage": {
+    "bb_hood": 0,
+    "magneto": 0,
+    "psylocke": 0
+   },
+   "adv": -15,
+   "free": {
+    "last_contact": 1,
+    "defender": 29,
+    "attacker": 44,
+    "bb_hood": 29,
+    "magneto": 44
+   },
+   "consequence": null,
+   "knockdown": "sweep",
+   "pass": true,
+   "on_frame": true,
+   "test": "def bb_hood: cg vs crhp",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "magneto",
+   "assist": "psylocke",
+   "defender": "bb_hood",
    "a": "dashpsy",
    "d": "cg",
    "tr": false,
@@ -571,6 +620,65 @@
    "pass": true,
    "on_frame": null,
    "test": "def bb_hood: fj vs bait",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "magneto",
+   "assist": "psylocke",
+   "defender": "bb_hood",
+   "a": "crhp",
+   "d": "fj",
+   "tr": false,
+   "explorer": {
+    "side": "M",
+    "short": "hit",
+    "title": "The cr.HP catches the jump start",
+    "ev": {
+     "k": "hitR",
+     "at": 1,
+     "how": "hi",
+     "by": "att"
+    }
+   },
+   "events": [
+    [
+     1,
+     "def_dmg"
+    ],
+    [
+     1,
+     "def_hit"
+    ],
+    [
+     1,
+     "def_stun"
+    ],
+    [
+     43,
+     "def_airborne"
+    ]
+   ],
+   "damage": {
+    "bb_hood": 13,
+    "magneto": 0,
+    "psylocke": 0
+   },
+   "adv": 14,
+   "free": {
+    "last_contact": 1,
+    "defender": 58,
+    "attacker": 44,
+    "bb_hood": 58,
+    "magneto": 44
+   },
+   "consequence": null,
+   "knockdown": "sweep",
+   "pass": true,
+   "on_frame": true,
+   "test": "def bb_hood: fj vs crhp",
    "result": "PASS",
    "clip": null,
    "absorbed": null,
@@ -1175,7 +1283,7 @@
     "ev": {
      "k": "punish",
      "at": 30,
-     "blocked": 5,
+     "blocked": 6,
      "why": "measured: magneto is free 4 frames first (frame 48) and punishes: cr.LP (walked in) hits on frame 69 for 11"
     }
    },
@@ -1230,7 +1338,7 @@
    "adv_after": "the follow-up",
    "consequence": {
     "gainer": "magneto",
-    "from": 9,
+    "from": 10,
     "hit": 69,
     "damage": 11,
     "move": "cr.LP (walked in)",
@@ -1256,6 +1364,65 @@
    "pass": true,
    "on_frame": null,
    "test": "def bb_hood: mash vs bait",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "magneto",
+   "assist": "psylocke",
+   "defender": "bb_hood",
+   "a": "crhp",
+   "d": "mash",
+   "tr": false,
+   "explorer": {
+    "side": "M",
+    "short": "hit",
+    "title": "The attack is active first",
+    "ev": {
+     "k": "hitR",
+     "at": 1,
+     "how": "cr",
+     "by": "att"
+    }
+   },
+   "events": [
+    [
+     1,
+     "def_dmg"
+    ],
+    [
+     1,
+     "def_hit"
+    ],
+    [
+     1,
+     "def_stun"
+    ],
+    [
+     43,
+     "def_airborne"
+    ]
+   ],
+   "damage": {
+    "bb_hood": 13,
+    "magneto": 0,
+    "psylocke": 0
+   },
+   "adv": 14,
+   "free": {
+    "last_contact": 1,
+    "defender": 58,
+    "attacker": 44,
+    "bb_hood": 58,
+    "magneto": 44
+   },
+   "consequence": null,
+   "knockdown": "sweep",
+   "pass": true,
+   "on_frame": true,
+   "test": "def bb_hood: mash vs crhp",
    "result": "PASS",
    "clip": null,
    "absorbed": null,
@@ -1895,6 +2062,65 @@
    "attacker": "magneto",
    "assist": "psylocke",
    "defender": "bb_hood",
+   "a": "crhp",
+   "d": "nj",
+   "tr": false,
+   "explorer": {
+    "side": "M",
+    "short": "hit",
+    "title": "The cr.HP catches the jump start",
+    "ev": {
+     "k": "hitR",
+     "at": 1,
+     "how": "hi",
+     "by": "att"
+    }
+   },
+   "events": [
+    [
+     1,
+     "def_dmg"
+    ],
+    [
+     1,
+     "def_hit"
+    ],
+    [
+     1,
+     "def_stun"
+    ],
+    [
+     43,
+     "def_airborne"
+    ]
+   ],
+   "damage": {
+    "bb_hood": 13,
+    "magneto": 0,
+    "psylocke": 0
+   },
+   "adv": 14,
+   "free": {
+    "last_contact": 1,
+    "defender": 58,
+    "attacker": 44,
+    "bb_hood": 58,
+    "magneto": 44
+   },
+   "consequence": null,
+   "knockdown": "sweep",
+   "pass": true,
+   "on_frame": true,
+   "test": "def bb_hood: nj vs crhp",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "magneto",
+   "assist": "psylocke",
+   "defender": "bb_hood",
    "a": "dashpsy",
    "d": "nj",
    "tr": false,
@@ -2475,6 +2701,56 @@
    "pass": true,
    "on_frame": null,
    "test": "def bb_hood: pb vs bait",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "magneto",
+   "assist": "psylocke",
+   "defender": "bb_hood",
+   "a": "crhp",
+   "d": "pb",
+   "tr": false,
+   "explorer": {
+    "side": "N",
+    "short": "push",
+    "title": "Blocks, then push-blocks Magneto away",
+    "ev": {
+     "k": "blk",
+     "at": 1,
+     "from": 1,
+     "crouch": true,
+     "by": "att",
+     "pb": true,
+     "why": "B.B. Hood is ahead, but Magneto is about 217–255 units away: nothing of B.B. Hood's reaches him before he is free, and a walk-up throw comes long after (measured with Magneto against Ryu)."
+    }
+   },
+   "events": [
+    [
+     1,
+     "def_block"
+    ]
+   ],
+   "damage": {
+    "bb_hood": 0,
+    "magneto": 0,
+    "psylocke": 0
+   },
+   "adv": 20,
+   "free": {
+    "last_contact": 1,
+    "defender": 64,
+    "attacker": 44,
+    "bb_hood": 64,
+    "magneto": 44
+   },
+   "consequence": null,
+   "knockdown": "sweep",
+   "pass": true,
+   "on_frame": true,
+   "test": "def bb_hood: pb vs crhp",
    "result": "PASS",
    "clip": null,
    "absorbed": null,
@@ -3075,6 +3351,55 @@
    "pass": true,
    "on_frame": null,
    "test": "def bb_hood: sg vs bait",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "magneto",
+   "assist": "psylocke",
+   "defender": "bb_hood",
+   "a": "crhp",
+   "d": "sg",
+   "tr": false,
+   "explorer": {
+    "side": "N",
+    "short": "block",
+    "title": "Blocked standing: Magneto -14, out of reach",
+    "ev": {
+     "k": "blk",
+     "at": 1,
+     "from": 1,
+     "crouch": false,
+     "by": "att",
+     "why": "B.B. Hood is ahead, but Magneto is about 217–255 units away: nothing of B.B. Hood's reaches him before he is free, and a walk-up throw comes long after (measured with Magneto against Ryu)."
+    }
+   },
+   "events": [
+    [
+     1,
+     "def_block"
+    ]
+   ],
+   "damage": {
+    "bb_hood": 0,
+    "magneto": 0,
+    "psylocke": 0
+   },
+   "adv": -15,
+   "free": {
+    "last_contact": 1,
+    "defender": 29,
+    "attacker": 44,
+    "bb_hood": 29,
+    "magneto": 44
+   },
+   "consequence": null,
+   "knockdown": "sweep",
+   "pass": true,
+   "on_frame": true,
+   "test": "def bb_hood: sg vs crhp",
    "result": "PASS",
    "clip": null,
    "absorbed": null,
@@ -3782,6 +4107,65 @@
    "attacker": "magneto",
    "assist": "psylocke",
    "defender": "bb_hood",
+   "a": "crhp",
+   "d": "srk",
+   "tr": false,
+   "explorer": {
+    "side": "M",
+    "short": "hit",
+    "title": "No reversal: the cr.HP hits",
+    "ev": {
+     "k": "hitR",
+     "at": 1,
+     "how": "cr",
+     "by": "att"
+    }
+   },
+   "events": [
+    [
+     1,
+     "def_dmg"
+    ],
+    [
+     1,
+     "def_hit"
+    ],
+    [
+     1,
+     "def_stun"
+    ],
+    [
+     43,
+     "def_airborne"
+    ]
+   ],
+   "damage": {
+    "bb_hood": 13,
+    "magneto": 0,
+    "psylocke": 0
+   },
+   "adv": 14,
+   "free": {
+    "last_contact": 1,
+    "defender": 58,
+    "attacker": 44,
+    "bb_hood": 58,
+    "magneto": 44
+   },
+   "consequence": null,
+   "knockdown": "sweep",
+   "pass": true,
+   "on_frame": true,
+   "test": "def bb_hood: srk vs crhp",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "magneto",
+   "assist": "psylocke",
+   "defender": "bb_hood",
    "a": "dashpsy",
    "d": "srk",
    "tr": false,
@@ -4413,6 +4797,65 @@
    "pass": true,
    "on_frame": null,
    "test": "def bb_hood: tech vs bait",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "magneto",
+   "assist": "psylocke",
+   "defender": "bb_hood",
+   "a": "crhp",
+   "d": "tech",
+   "tr": false,
+   "explorer": {
+    "side": "M",
+    "short": "hit",
+    "title": "Holding → is no guard",
+    "ev": {
+     "k": "hitR",
+     "at": 1,
+     "how": "hi",
+     "by": "att"
+    }
+   },
+   "events": [
+    [
+     1,
+     "def_dmg"
+    ],
+    [
+     1,
+     "def_hit"
+    ],
+    [
+     1,
+     "def_stun"
+    ],
+    [
+     43,
+     "def_airborne"
+    ]
+   ],
+   "damage": {
+    "bb_hood": 13,
+    "magneto": 0,
+    "psylocke": 0
+   },
+   "adv": 14,
+   "free": {
+    "last_contact": 1,
+    "defender": 58,
+    "attacker": 44,
+    "bb_hood": 58,
+    "magneto": 44
+   },
+   "consequence": null,
+   "knockdown": "sweep",
+   "pass": true,
+   "on_frame": true,
+   "test": "def bb_hood: tech vs crhp",
    "result": "PASS",
    "clip": null,
    "absorbed": null,
@@ -5070,6 +5513,59 @@
    "pass": true,
    "on_frame": null,
    "test": "def bb_hood: ub vs bait",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "magneto",
+   "assist": "psylocke",
+   "defender": "bb_hood",
+   "a": "crhp",
+   "d": "ub",
+   "tr": false,
+   "explorer": {
+    "side": "N",
+    "short": "block",
+    "title": "Guards standing: blocks the cr.HP, Magneto -14, out of reach",
+    "ev": {
+     "k": "blk",
+     "at": 1,
+     "from": -5,
+     "crouch": false,
+     "by": "att",
+     "why": "B.B. Hood is ahead, but Magneto is about 217–255 units away: nothing of B.B. Hood's reaches him before he is free, and a walk-up throw comes long after (measured with Magneto against Ryu)."
+    }
+   },
+   "events": [
+    [
+     1,
+     "def_block"
+    ],
+    [
+     30,
+     "def_airborne"
+    ]
+   ],
+   "damage": {
+    "bb_hood": 0,
+    "magneto": 0,
+    "psylocke": 0
+   },
+   "adv": -15,
+   "free": {
+    "last_contact": 1,
+    "defender": 29,
+    "attacker": 44,
+    "bb_hood": 29,
+    "magneto": 44
+   },
+   "consequence": null,
+   "knockdown": "sweep",
+   "pass": true,
+   "on_frame": true,
+   "test": "def bb_hood: ub vs crhp",
    "result": "PASS",
    "clip": null,
    "absorbed": null,
@@ -5786,6 +6282,65 @@
    "attacker": "magneto",
    "assist": "psylocke",
    "defender": "bb_hood",
+   "a": "crhp",
+   "d": "xg",
+   "tr": false,
+   "explorer": {
+    "side": "M",
+    "short": "hit",
+    "title": "Holding toward Magneto is no guard",
+    "ev": {
+     "k": "hitR",
+     "at": 1,
+     "how": "hi",
+     "by": "att"
+    }
+   },
+   "events": [
+    [
+     1,
+     "def_dmg"
+    ],
+    [
+     1,
+     "def_hit"
+    ],
+    [
+     1,
+     "def_stun"
+    ],
+    [
+     43,
+     "def_airborne"
+    ]
+   ],
+   "damage": {
+    "bb_hood": 13,
+    "magneto": 0,
+    "psylocke": 0
+   },
+   "adv": 14,
+   "free": {
+    "last_contact": 1,
+    "defender": 58,
+    "attacker": 44,
+    "bb_hood": 58,
+    "magneto": 44
+   },
+   "consequence": null,
+   "knockdown": "sweep",
+   "pass": true,
+   "on_frame": true,
+   "test": "def bb_hood: xg vs crhp",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "magneto",
+   "assist": "psylocke",
+   "defender": "bb_hood",
    "a": "dashpsy",
    "d": "xg",
    "tr": false,
@@ -6421,6 +6976,65 @@
    "pass": true,
    "on_frame": null,
    "test": "def bb_hood: srk vs bait (True Reversals)",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "magneto",
+   "assist": "psylocke",
+   "defender": "bb_hood",
+   "a": "crhp",
+   "d": "srk",
+   "tr": true,
+   "explorer": {
+    "side": "M",
+    "short": "hit",
+    "title": "No reversal: the Cheer & Fire (angled) (L) comes out, and the cr.HP hits it",
+    "ev": {
+     "k": "hitR",
+     "at": 1,
+     "how": "hi",
+     "by": "att"
+    }
+   },
+   "events": [
+    [
+     1,
+     "def_dmg"
+    ],
+    [
+     1,
+     "def_hit"
+    ],
+    [
+     1,
+     "def_stun"
+    ],
+    [
+     43,
+     "def_airborne"
+    ]
+   ],
+   "damage": {
+    "bb_hood": 13,
+    "magneto": 0,
+    "psylocke": 0
+   },
+   "adv": 14,
+   "free": {
+    "last_contact": 1,
+    "defender": 58,
+    "attacker": 44,
+    "bb_hood": 58,
+    "magneto": 44
+   },
+   "consequence": null,
+   "knockdown": "sweep",
+   "pass": true,
+   "on_frame": true,
+   "test": "def bb_hood: srk vs crhp (True Reversals)",
    "result": "PASS",
    "clip": null,
    "absorbed": null,

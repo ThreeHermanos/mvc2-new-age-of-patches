@@ -61,10 +61,14 @@ THROW_WINDOW = int(os.environ.get("THROW_WINDOW", 120))   # long enough for the 
 # frame 129 and he lands on 148 (measured, 'sg vs thr4'); the thrower's, as attacker or defender
 THROW_WINDOW_ATT = {'blackheart': 160}
 LOG_END = 200                         # observe() reads this far past frame 1 (a follow-up lengthens the test)
+LOG_END_UP = 330                      # the same for an "up, then a move" row: the longest hypers end past 250
 ACT_GUARD = 0x12
 # measured: inputs timed from the anchor's vblank land a frame late (meaty hits on 2, the frame-5
 # throw on 6, the jab on 5), so they go a frame sooner
 ANCHOR_LATE = 1
+UP_TRY = os.environ.get('UP_TRY', '')                   # the same for the "up, then a move" rows (up_punish.py); 's.LP@land': timed to meet his landing
+UP_IDLE = bool(os.environ.get('UP_IDLE'))               # the attacker stands still: the first frame the move reaches him (up_measured.json, first)
+BAIT_TRY = os.environ.get('BAIT_TRY', '')               # a bait's punish tried with this normal, pressed on the gainer's first free frame ('dash s.LP': out of a dash)
 LOSER_GUARD = int(os.environ.get('ALLCHARS_LOSER_GUARD', '1'))     # the attacker's guard when the defender gains: 1 crouch, 4 stand
 ANCHOR_TIMER = int(os.environ.get('ANCHOR_TIMER', '0x10001'), 0)               # written to game_timer0 on the anchor: its parity sets the move order
 GAME_TIMER = 0x8C26825C               # SystemWork.game_timer0: its parity picks which side moves first
@@ -206,6 +210,8 @@ def attacker_events(a, c, pair):
         return gap(pair['gLow']), ev(press_of(mv['low'], 2 - mv['low']['startup'] if mv['low'] else 1))
     if a == 'shk':
         return gap(pair['gShk']), ev(press_of(mv['sHK'], 2 - mv['sHK']['startup'] if mv['sHK'] else 1))
+    if a == 'crhp':
+        return gap(pair['gCrhp']), ev(press_of(mv['crHP'], 2 - mv['crHP']['startup'] if mv['crHP'] else 1))
     if a == 'slp':
         return gap(pair['gSlp']), ev(press_of(mv['sLP'], 2 - mv['sLP']['startup'] if mv['sLP'] else 1))
     if a == 'late':
@@ -305,6 +311,16 @@ def attacker_events(a, c, pair):
     raise KeyError(a)
 
 
+UP = {f"{s}|{r['id']}": r for s, l in json.loads((HERE.parents[1] / 'web/src/design/truelow.json').read_text(encoding='utf-8'))['rows'].items() for r in l}
+SPECIAL_ACTS = (21, 28, 29, 30)       # a special, a tag, a hyper, a command throw through the normal throw's check
+
+
+def up_row(slug, d):
+    """An "up on frame 1, then a move on frame 2" row (web/src/design/truelow.json, tools/true_low.py), else None:
+    its inputs as [frame, stick, buttons], each held until the next, and what is held through the knockdown."""
+    return UP[f'{slug}|{d}'] if d.startswith('up_') else None
+
+
 def defender_events(d, c, tr=False):
     """-> [(frame, port, op, ...)]; the roll is entered during the knockdown."""
     held = {'sg': 4, 'cg': 1, 'xg': 6, 'ub': 7, 'nj': 8, 'fj': 9}
@@ -316,7 +332,8 @@ def defender_events(d, c, tr=False):
         return ([(-10, 1, 'hold', 6)] + [(f, 1, 'seq', [(6, ['HP'], 1)]) for f in range(5, 30, 2)]
                 + [(30, 1, 'hold', 4), (WINDOW, 1, 'release')])
     if d == 'pb':
-        return [(-10, 1, 'hold', 1)] + [(f, 1, 'seq', [(1, ['LP', 'HP'], 1)]) for f in range(1, 30, 2)] + [(WINDOW, 1, 'release')]
+        # from frame 3: a press on frame 1 is lost without the assist's call, and with it is a back dash, which can't guard
+        return [(-10, 1, 'hold', 1)] + [(f, 1, 'seq', [(1, ['LP', 'HP'], 1)]) for f in range(3, 30, 2)] + [(WINDOW, 1, 'release')]
     if d == 'srk':
         if not c['reversal']:
             # nothing invincible to try: the matrix says what a refused special leaves him
@@ -343,8 +360,13 @@ def defender_events(d, c, tr=False):
         # lost: still the get-up). One sequence, so it runs on under a follow-up (act_out leaves the
         # loser's inputs alone)
         return [(-10, 1, 'hold', 2), (-4, 1, 'seq', [(2, ['LP'], 1), (2, [], 1)] * 18), (WINDOW, 1, 'release')]
+    if d == 'tag':
+        # LP+LK once: on 2, the earliest that counts, or on exactly frame 1 with True Reversals (test_wakeup_tag.py)
+        return [(1 if tr else 2, 1, 'seq', [(5, ['LP', 'LK'], 1), (5, [], 1)])]
     if d == 'roll':
         return []
+    if d.startswith('up_'):
+        return [(f, 1, 'hold', st, *b) for f, st, b in up_row(c['slug'], d)['steps']]
     raise KeyError(d)
 
 
@@ -393,6 +415,8 @@ def emit(s, events, cal, window=WINDOW):
 
 
 _AHEAD = HERE / 'wakeup_ahead.json'
+BAITS = json.loads((HERE / 'bait_punish.json').read_text(encoding='utf-8')) if (HERE / 'bait_punish.json').exists() else {}     # bait_punish.py: Magneto's best punish after each shimmy (null: none, the s.LP is tried)
+UP_OPEN = json.loads((HERE / 'up_punish.json').read_text(encoding='utf-8')) if (HERE / 'up_punish.json').exists() else {}
 AHEAD = json.loads(_AHEAD.read_text(encoding='utf-8'))['cells'] if _AHEAD.exists() else {}
 
 
@@ -404,7 +428,8 @@ def follow_up(cell, att, de, tables, title=None):
     - punish (the attacker blocked a move he can punish), by the matrix's frame: the loser is in
       his move's recovery, so the reach is into that pose (the stepping punch's, the reversal's);
     - a standing block, then the low (allchars.ts thenLow): the guard is held, so no deadline;
-    - the bait's jab mash: the jabber can't guard, so no deadline either;
+    - the bait's jab mash: no deadline, but the jabber guards once his jab is over (act_out), so only a hit
+      inside its recovery lands;
     - esc (the defender's jump clears an attacker who isn't free before the landing)."""
     ev = cell['ev']
     if ev['k'] == 'punish' and cell['side'] == 'M':
@@ -413,7 +438,16 @@ def follow_up(cell, att, de, tables, title=None):
         # 'from': a whiffed move's punish starts once it is past (allchars.ts MEASURED), else 4 after the block
         start = ev.get('from') or (ev.get('blocked') or 1) + 4
         return 'M', start, {'port': 2, 'side': ATT, 'other': DEF, 'table': tables['M'],
-                                                   'pose': pose, 'by': None if mash_bait else ev['at'] + 3}
+                                                   'pose': pose, 'by': None if mash_bait else ev['at'] + 3, 'bait': cell['a'] == 'bait' and (BAIT_TRY or (BAITS.get(f"{de['slug']}|{cell['d']}|{int(cell['tr'])}") or {}).get('move', 's.LP')
+                                                                                    if att['slug'] == 'magneto' else 'pick')}
+    if cell['d'].startswith('up_'):
+        # what Magneto's punish does after he blocks the move, or it misses: up_punish.py (its tries, then the one that hits)
+        o = UP_OPEN.get(f"{de['slug']}|{cell['a']}|{cell['d']}") if att['slug'] == 'magneto' else None
+        mv = UP_TRY or (o or {}).get('move')
+        if not o or not mv:
+            return None
+        return 'M', o['start'], {'port': 2, 'side': ATT, 'other': DEF, 'table': tables['M'], 'pose': None, 'by': None, 'bait': mv.split('@')[0],
+                                 'hold': o['hold'], 'land': o.get('land') if mv.endswith('@land') else None}
     if ev['k'] == 'blk' and ev.get('then') and cell['side'] == 'M':
         lo = att['moves'].get('low')
         if not lo:
@@ -477,12 +511,29 @@ def act_out(s, plan, cal):
     # only the gainer lets go: the loser keeps his option's own inputs and guard (test_wakeup.py); an
     # attacker who loses to the defender's escape guards (setup)
     pad.release()
-    pad.hold(4)
+    pad.hold(plan.get('guard', 4))        # (standing, or as he guarded in the first pass: test_pair_att.py)
+    now = f'(VBL() - MARKS.anchor - {cal} + 1 + {ANCHOR_LATE})'     # the frame, as the matrix counts
+    if plan.get('hold'):
+        s.until(f"{now} >= {plan['hold']}", 330, "the move's last hit is blocked")
     s.until(f"{side.guard_timer}<={LAG - 1} or {free_expr(s, plan['side'])}", 150, 'the guard stun is over')
     pad.release()
     s.until(f"({side.act}=={ACT_GUARD} and {side.guard_timer}<={LAG - 1}) or {free_expr(s, plan['side'])}", 150,
             'the gainer can start a move')
-    now = f'(VBL() - MARKS.anchor - {cal} + 1 + {ANCHOR_LATE})'     # the frame, as the matrix counts
+    if plan.get('bait'):
+        # the loser guards from here: his option's presses are over, and what he still held would have him walk or
+        # crouch into the follow-up once his move is done, a lead that isn't one
+        (s.p1 if plan['port'] == 2 else s.p2).hold(1)
+    if plan.get('bait') not in (None, False, 'pick'):
+        m = next(m for m in t['normals'] if m['name'] == plan['bait'].removeprefix('dash '))
+        st = 1 if m['input']['stick'] == 2 else 5
+        seq = [(st, m['input']['btns'], 1), (st, [], 1)] * 12
+        if plan['bait'].startswith('dash '):
+            seq = [(6, [], 1), (5, [], 1), (6, [], plan.get('dash', 7))] + seq
+        if plan.get('land'):
+            # its first active frame just after he lands
+            lead = m['startup'] + (2 + plan.get('dash', 7) if plan['bait'].startswith('dash ') else 0)
+            s.until(f"{now} >= {plan['land'] + 1 - lead + 1 - LAG}", 330, 'he comes down')
+        cands = [{'name': plan['bait'], 'seq': seq, 'startup': m['startup'], 'reach': 9999.0}]
     left = None if plan['by'] is None else f"{plan['by']} - {now}"
     if plan['pose'] == 'rev':
         # a blocked or missed reversal that leaves the ground is rising or falling long after the
@@ -497,6 +548,8 @@ def act_out(s, plan, cal):
                 f"if AIR_SEEN then return {y} <= 0 end; return {now} >= {plan['by'] - 8} end)()", 200,
                 "the reversal's landing or last frames")
         left = f"(AIR_SEEN and 99 or ({left}))"
+    if plan.get('bait') not in (None, False, 'pick'):
+        left = None
     quick = min(t['normals'], key=lambda m: m['startup']) if t['normals'] else None
 
     def fallback(f):
@@ -695,8 +748,11 @@ def knockdown(s, att):
 
 def setup(s, a, d, att, de, pair, tr=False, follow=None, window=WINDOW, kd='sweep'):
     gap, a_ev = attacker_events(a, att, pair)
+    if UP_IDLE and d.startswith('up_'):
+        a_ev = []
     d_ev = defender_events(d, de, tr)
-    if a == 'tjf' and d == 'srk' and a_ev:
+    up_mv = up_row(de['slug'], d)
+    if a == 'tjf' and (d == 'srk' or up_mv) and a_ev:
         # after the j.LK he guards as he comes down: a reversal that goes through it reaches him after he
         # lands (allchars.ts TJF_LAND), and he blocks it (measured: Cammy's, Guile's, Spider-Man's)
         a_ev = a_ev + [(1, 2, 'guard', 1)]
@@ -723,11 +779,16 @@ def setup(s, a, d, att, de, pair, tr=False, follow=None, window=WINDOW, kd='swee
         window = start
     if gap is None:
         raise Skip('no spacing')
-    lead_ok(a_ev + d_ev, de, d == 'roll')
-    cal = de['rollF']['total'] if d == 'roll' else de['getUp']   # from the get-up's first frame to frame 1
+    # (after the slam no roll comes: he gets up as usual)
+    rolls = d == 'roll' and kd != 'slam'
+    lead_ok(a_ev + d_ev, de, rolls)
+    cal = de['rollF']['total'] if rolls else de['getUp']   # from the get-up's first frame to frame 1
     dist = s.dist()
     s.pin(SPEED_RATE, 8, 0)
     s.neutral()
+    if up_mv:
+        s.meter(0, 5)                     # (the hypers)
+        s.watch('up', gt=read_expr(f'{GAME_TIMER:#x}', 'u32'))   # (tells observe() which row this is)
     s.watch('w', d_act=s.c[DEF].act, d_r1=pt(s, DEF, R1), d_hp=s.c[DEF].health,
             d_gb=pt(s, DEF, GUARD_BACK, 's8'), d_x=s.c[DEF].x, d_y=s.c[DEF].y, d_hs=pt(s, DEF, 0x1A0),
             a_act=s.c[ATT].act, a_r1=pt(s, ATT, R1), a_hp=s.c[ATT].health, a_gb=pt(s, ATT, GUARD_BACK, 's8'),
@@ -812,6 +873,8 @@ def setup(s, a, d, att, de, pair, tr=False, follow=None, window=WINDOW, kd='swee
         for _ in range(3):
             s.p1.seq([(4, [], 2), (1, [], 2), (2, ['LK'], 3), (5, [], 3)])
     ch = charge_of(de['reversal']) if d == 'srk' else None
+    if up_mv and up_mv.get('charge'):
+        s.p1.hold(up_mv['charge'], *up_mv.get('chargeBtn', []))
     if ch:
         s.p1.hold(ch)                     # the charge, kept through the knockdown
     lies = KD['lies'].get(att['slug'], True) and kd != 'slam'
@@ -832,7 +895,7 @@ def setup(s, a, d, att, de, pair, tr=False, follow=None, window=WINDOW, kd='swee
         if hasattr(s, 'checkpoint'):
             s.checkpoint()                # lying still, the air chain behind him
     if lies:
-        s.steps.append({'op': 'poke_pt', 'side': DEF, 'off': DOWN_TIMER, 'size': 16, 'value': DOWN_HOLD})
+        s.steps.append({'op': 'poke_pt', 'side': DEF, 'off': DOWN_TIMER, 'size': 16, 'value': DOWN_HOLD + ((up_mv or {}).get('lie') or 0)})
     fr = KD['free'].get(att['slug']) if kd != 'slam' else (KD.get('slam', {}).get(de['slug']) or {}).get('ground')
     if fr is not None:
         # a held direction (the throws' walk-in) moves him only once he is free after his sweep, as
@@ -919,8 +982,8 @@ def setup(s, a, d, att, de, pair, tr=False, follow=None, window=WINDOW, kd='swee
     # Frame 1 comes rise_extra frames later after a 30-frame get-up (Iceman's, Mega Man's, Roll's and
     # Sentinel's sweeps), so the parity moves with it: otherwise the attacker moves first on frame 4,
     # while the defender's nml_catch_ng_timer still reads 1, and the frame-4 throw comes out as the s.HP
-    # (measured). The slam keeps ANCHOR_TIMER.
-    s.poke(GAME_TIMER, 32, ANCHOR_TIMER + (extra if kd != 'slam' else 0))
+    # (measured). After the slam frame 1 comes 30 frames after the anchor, one more than after a sweep.
+    s.poke(GAME_TIMER, 32, ANCHOR_TIMER + (extra if kd != 'slam' else 1))
     s.place(-g / 2, g / 2)
     if SPACE_RULE.get(a, ('gap', 8))[0] == 'back':
         # both slides stop where they are placed: the defender's knockdown slide, the attacker's out of
@@ -1004,7 +1067,7 @@ def observe(r):
     def first(pred, key):
         prev = None
         for v, d in log:
-            if v < f1 - 3 or v > f1 + LOG_END:
+            if v < f1 - 3 or v > f1 + (LOG_END_UP if r.watches.get('up') else LOG_END):
                 prev = d
                 continue
             if pred(d, prev):
@@ -1294,6 +1357,11 @@ def hit_after(o, p, start):
 
 def judge(cell, names, gap=None, first_att=None, conseq=None, walked=0.0):
     want, never, at = expected(cell)
+    up_mv = up_row(names[2], cell['d'])
+    if up_mv:
+        # an "up on frame 1, then a move" row has no worked-out verdict: the test checks that the move came out on its
+        # frame, unless he is stopped first, and cast_measured.py reads the verdict from what happened
+        want, never, at = [], [], None
 
     def matches(r):
         o = observe(r)
@@ -1305,6 +1373,12 @@ def judge(cell, names, gap=None, first_att=None, conseq=None, walked=0.0):
         r.say(f"seen (frame: event): {', '.join(f'{f}: {k}' for f, k in o['events']) or 'nothing'}")
         r.say(f"frame 1 came {o['cal']} frames after the anchor")
         seen = lambda k: f'frame {o[k]}' if k in o else 'not seen'
+        if up_mv:
+            began = next((o['fr'](v) for v, d in o['log'] if o['fr'](v) >= 1 and d['d_act'] in SPECIAL_ACTS), None)
+            stopped = min((o[k] for k in ('def_stun', 'def_thrown', 'def_block') if o.get(k, 0) >= 1), default=None)
+            # (a throw that goes through the normal throw's check does nothing with no one in reach: he jumps)
+            return r.true(began == up_mv['starts'] or (began is None and (stopped is not None and stopped <= up_mv['starts'] or bool(up_mv.get('gap')))),
+                          f"the {asc(up_mv['move'])} starts", f"on frame {up_mv['starts']}, or he is stopped by then", f'{began}, stopped {stopped}')
         ok = all([r.true(k in o, k, 'seen', seen(k)) for k in want])
         if names[0] in LAUNCHER:
             # set up by the harness: the launcher's hit, his recovery held off (HELD_DOWN). The get-up
@@ -1435,6 +1509,11 @@ def judge(cell, names, gap=None, first_att=None, conseq=None, walked=0.0):
         hit = next((f for f, k in o['events'] if k == 'att_hit' and 1 <= f < first_att), None)
         if hit is not None:
             return r.true(True, 'attacker free', f'hit by the defender on frame {hit}, before his input on {first_att}', 'the result')
+        if up_mv:
+            # the same where the defender's move throws him, is blocked by him, or leaps over him (his held → is then a guard)
+            got = next((f for f, k in o['events'] if k in ('att_thrown', 'att_block') and 1 <= f < first_att), None)
+            if got is not None or (act == ACT_GUARD and first_att > 1):
+                return r.true(True, 'attacker free', f"stopped by the defender's move before his input on {first_att}", 'the result')
         # after the slam he falls free and calls the assist in the air, as test_wakeup.py has it
         ok_acts = FREE_ACTS + (AIR_FREE_ACTS if cell.get('kd') == 'slam' else ())
         # or free on the input's own frame: the input lands on his first free frame, as a player's would (measured:
@@ -1463,6 +1542,8 @@ def register(tag, slug, half, att, de, p1, p2):
     pair = dict(half['pair'], de=de['slug'])     # the defender: per-defender setup calibrations
     for cell in half['cells']:
         a, d, tr = cell['a'], cell['d'], cell['tr']
+        if d == 'tag':
+            continue                      # Magneto's are test_pair_tag.py's, against every defender
         title = f"{tag} {slug}: {d} vs {a}" + (' (True Reversals)' if tr else '')
         feats = ['true_reversal'] if tr else []
         try:
@@ -1487,7 +1568,8 @@ def register(tag, slug, half, att, de, p1, p2):
             # a throw's damage comes after the throw animation (Ken's: past frame 70)
             thrower = att['slug'] if cell['ev']['k'] == 'thrR' else de['slug'] if cell['ev']['k'] == 'thrM' else None
             throw_w = THROW_WINDOW_ATT.get(thrower, THROW_WINDOW)
-            setup(s, a, d, att, de, pair, tr, conseq, window=throw_w if cell['ev']['k'] in ('thrR', 'thrM') else WINDOW,
+            up_mv = up_row(de['slug'], d)     # (what they do, throws and hypers too, is not known beforehand)
+            setup(s, a, d, att, de, pair, tr, conseq, window=(330 if up_mv['hyper'] else 170) if up_mv and a in ('bait', 'late') else 150 if up_mv else throw_w if cell['ev']['k'] in ('thrR', 'thrM') else WINDOW,
                   kd=cell.get('kd', 'sweep'))
             gap, a_ev = attacker_events(a, att, pair)
             # a held direction takes effect whenever he is free (the throws' walk-in); a press doesn't

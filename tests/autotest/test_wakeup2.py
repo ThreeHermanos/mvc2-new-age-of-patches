@@ -83,9 +83,6 @@ JUMPED = lambda st: st in JUMPS
 MAG2 = {
     'crmk': ('cr.MK, chained', 'low', 'medium'),
     'crhk': ('cr.HK', 'low', 'heavy'),
-    'smk': ('s.MK, chained', 'mid', 'medium'),
-    'shk': ('s.HK', 'mid', 'heavy'),
-    'shp': ('s.HP', 'high', 'heavy'),
     'crhp': ('cr.HP launcher', 'high', 'heavy'),
     'throw': ('tick throw', 'throw', ''),
     'shimmy': ('shimmy', 'shimmy', ''),
@@ -97,14 +94,13 @@ MAG2 = {
 MAG2_CALL = {
     'capmk': ('cr.MK on Captain, chained', 'assist', 'medium'),
     'caphp': ('cr.HP on Captain', 'assist', 'heavy'),
-    'shock': ('Magnetic Shockwave', 'assist', 'hyper'),
+    # (the Magnetic Shockwave, 'shock', is left out of the explorer for now: mag2() still plays it)
     'snap': ('snapback (A1)', 'snapback', 'hyper'),
-    'guardem': ('block the Corridor, EM Disruptor', 'assist', 'special'),
 }
 # MvC2 has no medium button: a medium is the light pressed again in a chain. After a ground light
 # the medium is chained to it; after a tri-jump he starts with the light (mag2), and with no light
 # left to chain to as Captain lands (after the s.LP or a tri-jump), so does the cr.MK at Captain
-TJ_NAMES = {'crmk': 'cr.LK → cr.MK', 'smk': 's.LK → s.MK', 'capmk': 'cr.LK → cr.MK on Captain'}
+TJ_NAMES = {'crmk': 'cr.LK → cr.MK → assist (A1)', 'capmk': 'cr.LK → cr.MK on Captain'}
 
 
 def mag_name(st, m):
@@ -144,7 +140,6 @@ JHK_AT = {'meaty_nj': 30, 'meaty_fj': 30}          # Ryu's j.HK, pressed on this
 CAP_HIT_AT = 24          # Magneto's normal, pressed as Captain lands: it hits him on 33
 CAP_LK_AT = 31           # a cr.LK (active 2 frames on, for 4) pressed here: active on 33
 SHOCK_AT = 15            # the Shockwave's motion: buttons on 19, the only frames that hit Captain cleanly
-EM_AT = 64               # the EM Disruptor's motion, once the Corridor's guard stun is over (free on 68)
 
 
 def meter(s):
@@ -153,22 +148,26 @@ def meter(s):
 
 
 # (stick, button) of each attack
-ATK = {'crmk': (2, 'LK'), 'crhk': (2, 'HK'), 'smk': (5, 'LK'), 'shk': (5, 'HK'),
-       'shp': (5, 'HP'), 'crhp': (2, 'HP')}
+ATK = {'crmk': (2, 'LK'), 'crhk': (2, 'HK'), 'crhp': (2, 'HP')}
 
 # calibrated by the probes (CAL2): frames counted from Magneto's free frame
 # →+HP: after a ground light, frames after Magneto's free frame (he walks in from it);
 # after a tri-jump, frames after Ryu's free frame (Magneto walks in as he lands)
 THROW_AT = {'meaty': 10, 'slp': 10, 'tjf': 7, 'tjx': 7}
-TJ_START = {'meaty': 0, 'slp': 0, 'tjf': 0, 'tjx': 12}      # the super jump, after his free frame
+TJ_START = {'meaty': 0, 'slp': 0, 'tjf': 3, 'tjx': 12}      # the super jump, after his free frame (tjf: after the blocked ↓+LK an earlier ↓ ↑ is a plain jump, measured)
 TJ_DIR = {'meaty': 3, 'slp': 3, 'tjf': 3, 'tjx': 2}         # the air dash's direction (from on top of Ryu: down)
-SHIMMY_PAST = 4          # he walks back until this many frames after Ryu is free, then waits
-SHIMMY_SEE = 60          # and for this many frames punishes any attack he sees with s.HK
+SHIMMY_PAST = 0          # he walks back until this many frames after Ryu is free, then guards
+SHIMMY_SEE = 60          # and holds the crouching guard this many frames: the step's window
 TJ_DASH, TJ_KICK = 10, 15                                   # air dash, then j.LK
 # after a tri-jump: his first attack presses, from his first frame on the ground. After the
 # front one he is free in the air on 12 and lands on 14 (measured: a press on 12 is an air
 # normal, a heavy pressed on 14 is out on 14); after the cross-up he is free on the ground (16)
 TJ_GROUND = {'tjf': 14, 'tjx': 16}
+# after a tri-jump, the cr.LK → cr.MK ends with the assist call (A1, Psylocke), the BnB: A1 pressed
+# every other frame from this frame for 12 frames, the cr.MK's cancel window on hit or block (it
+# starts on 26 after the front tri-jump, 31 after the cross-up; an assist call is allowed in a
+# normal's cancel window, measured)
+CRMK_A1 = {'tjf': 28, 'tjx': 33}
 
 
 def tap(d, *b, n=1):
@@ -223,10 +222,8 @@ def mag2(opt, st, k=None):
                 # chain can come out frames after its press, and it takes the stick then)
                 ev += [(f0, 2, 'hold', 2)]
                 ev += [(f, 2, 'seq', [(2, ['LK'], 1), (2, [], 1)]) for f in [f0] + list(range(f0 + 3, f0 + 19, 2))]
-            elif opt == 'smk':
-                # the s.LK, then LK again: the s.MK chained to it
-                ev += [(f0, 2, 'seq', tap(d, 'LK'))]
-                ev += [(f, 2, 'seq', tap(d, 'LK')) for f in range(f0 + 3, f0 + 15, 2)]
+                if k is None and a in CRMK_A1:
+                    ev += [(f, 2, 'seq', [(2, ['A1'], 1), (2, [], 1)]) for f in range(CRMK_A1[a], CRMK_A1[a] + 12, 2)]
             else:
                 # pressed on his free frame and twice more: a single press on the first free
                 # frame after landing can be lost (measured), and a heavy chains into nothing,
@@ -259,31 +256,17 @@ def mag2(opt, st, k=None):
         f0 = (c if a in GROUND else mf) if k is None else k
         ev += [(f0, 2, 'seq', [(2, [], 2), (3, [], 2), (6, ['A1'], 2), (5, [], 1)])]
         end = WINDOW
-    elif opt == 'guardem':
-        # back off guarding, block the Corridor on 37, then ←↙↓↘→ + LP at Captain
-        f0 = EM_AT if k is None else k
-        ev += [(mf, 2, 'thold', 4)]
-        if k is not None:
-            ev += [(f0, 2, 'seq', EM_MOTION)]
-        else:
-            # from f0, at the end of his guard stun (blocking a Shoryuken and the Corridor runs
-            # it long) and facing Ryu: a motion begun facing the other way reads backwards (his
-            # s.LP, measured)
-            ev += [(t, 2, 'em', None) for t in range(f0, WINDOW)]
-        end = f0 + 40
     elif opt == 'throw':
         t = (mf if a in GROUND else rf) + (THROW_AT[a] if k is None else k)
         ev += [(mf, 2, 'thold', 6)]
         ev += [(t, 2, 'seq', [(6, ['HP'], 2), (5, [], 1)]), (t + 2, 2, 'release')]
         end = t + 30
     elif opt == 'shimmy':
-        # walks back out of throw range, then crouch-guards and answers what he sees: Ryu's
-        # attack (a throw that misses comes out as a normal) is punished with cr.HK in its
-        # recovery; if Ryu only guards, nothing. The runner's pick reads the condition on the
-        # frame itself: Ryu in an attack whose hitting frames are over
-        stop = rf + (SHIMMY_PAST if k is None else k)
-        ev += [(mf, 2, 'hold', 4), (stop, 2, 'thold', 1)]
-        ev += [(f, 2, 'pick', 'RYU_RECOVERS', tap(5, 'HK'), []) for f in range(stop, stop + SHIMMY_SEE, 2)]
+        # walks back (← held) while Ryu can't act yet, then holds ↙ from the frame Ryu is free: a
+        # crouching guard at that range, which guards his lows too. A shimmy never attacks: what
+        # Magneto does about Ryu's answer (a punish of a whiffed attack) is the next decision
+        stop = max(mf, rf + (SHIMMY_PAST if k is None else k))
+        ev += ([(mf, 2, 'hold', 4)] if stop > mf else []) + [(stop, 2, 'thold', 1)]
         end = stop + SHIMMY_SEE
     elif opt == 'tj':
         j0 = mf + TJ_START[a]
@@ -308,18 +291,20 @@ RYU2 = {
     'ub': 'jump back (↖)',
     'mash': 'mash cr.LP',
     'thr': 'throw (←+HP mashed)',
-    'srk': 'Shoryuken when free',
     'pb': 'push block (LP+HP)',
+    'fb': 'standing heavy fireball (↓↘→+HP)',
 }
 
 
 # Ryu's in the jump-out: a jump-in j.HK, the chicken guard (← in the air, then a Shoryuken on
-# landing), the Shoryuken on landing without the guard, or landing in a crouch guard
+# landing), the Shoryuken on landing without the guard, landing in a crouch guard, or the bad
+# choice: no guard at all, nothing held from the air to the landing
 JRYU2 = {
     'jhk': 'j.HK on the way down',
-    'chicken': 'air guard (←), Shoryuken on landing',
+    'chicken': 'air guard (any back), Shoryuken on landing',
     'landsrk': 'Shoryuken on landing',
     'landcg': 'land, crouch guard',
+    'jnone': 'no block, nothing held (bad)',
 }
 
 
@@ -338,6 +323,12 @@ def srk_on_landing(rf, crossed, k=None):
 # on, 3 tries at most, until it is out. Fired by the game's state, not on fixed frames: a motion
 # repeated blind while the stun lasts reads as ↓↘→ + LP, a Hadouken (measured)
 SRK_MOTION = [(6, [], 2), (2, [], 2), (3, ['LP'], 1), (3, [], 1), (3, ['LP'], 1), (5, [], 1)]
+# the heavy Hadoken: ↓ ↘ → with HP on its 5th frame and 2 later
+FB_MOTION = [(2, [], 2), (3, [], 2), (6, ['HP'], 1), (6, [], 1), (6, ['HP'], 1), (5, [], 1)]
+# the fireball's window: its motion may start from this many frames before Ryu's free frame to
+# this many after, once (the first frame he is ready and facing Magneto). A fireball any later is
+# a later decision, not this one
+FB_WINDOW = (-6, 8)
 
 
 EM_MOTION = [(4, [], 1), (1, [], 1), (2, [], 1), (3, [], 1), (6, ['LP'], 2), (5, [], 1)]
@@ -346,10 +337,12 @@ EM_MOTION = [(4, [], 1), (1, [], 1), (2, [], 1), (3, [], 1), (6, ['LP'], 2), (5,
 def em_cond(s, reset):
     """Magneto's EM Disruptor motion, once: buffered over his guard stun's last 4 frames (or from
     his first free frame), facing Ryu: the game turns him toward Ryu once he is free, so a
-    motion begun facing the other way would turn under him and read backwards"""
+    motion begun facing the other way would turn under him and read backwards. A guard with its
+    timer at 0 is the proximity guard (an attack near, none blocked): a motion there is lost
+    (measured: after the push-blocked front tri-jump, the Corridor passes him by)"""
     c, flag = s.c[MAG], 'Gem'
     free = ' or '.join(f'{c.act}=={a}' for a in W.FREE_ACTS)
-    ready = f'{W.pt(s, MAG, W.R1)}==0 and (({c.act}=={W.ACT_GUARD} and {c.guard_timer}<=4) or {free}) and (({W.pt(s, MAG, 0x1D2)}==1) == ({s.c[RYU].x} > {c.x}))'
+    ready = f'{W.pt(s, MAG, W.R1)}==0 and (({c.act}=={W.ACT_GUARD} and 0<{c.guard_timer} and {c.guard_timer}<=4) or {free}) and (({W.pt(s, MAG, 0x1D2)}==1) == ({s.c[RYU].x} > {c.x}))'
     return ((f'(function() {flag}d = nil; return false end)() or ' if reset else '') +
             f'(function() if {flag}d then return false end if {ready} then {flag}d = true return true end return false end)()')
 
@@ -372,9 +365,9 @@ def srk_when(f0, n=60, ground=False):
     return [(t, 1, 'srk', ground) for t in range(f0, f0 + n)]
 
 
-def srk_cond(s, ground, reset):
-    """the Lua condition of srk_when's frames"""
-    c, r1, flag = s.c[RYU], W.pt(s, RYU, W.R1), 'Gsrk'
+def srk_cond(s, ground, reset, flag='Gsrk', tries=3):
+    """the Lua condition of srk_when's frames (and the fireball's: its own flag, one try)"""
+    c, r1 = s.c[RYU], W.pt(s, RYU, W.R1)
     free = ' or '.join(f'{c.act}=={a}' for a in W.FREE_ACTS)
     # and facing Magneto: the motion is read by his facing, which turns to a cross-up only once he
     # is free (a motion begun before the turn reads the other way: no Shoryuken, measured)
@@ -383,7 +376,7 @@ def srk_cond(s, ground, reset):
     return ((f'(function() {flag}n = nil; {flag}t = nil; {flag}d = nil; return false end)() or ' if reset else '') +
             f'(function() if {flag}d then return false end '
             f'if {flag}n and not ({free} or {c.act}=={W.ACT_GUARD}) then {flag}d = true return false end '
-            f'if ({ready}) and (not {flag}t or VBL() - {flag}t >= 8) and ({flag}n or 0) < 3 then '
+            f'if ({ready}) and (not {flag}t or VBL() - {flag}t >= 8) and ({flag}n or 0) < {tries} then '
             f'{flag}n = ({flag}n or 0) + 1 {flag}t = VBL() return true end return false end)()')
 
 
@@ -411,6 +404,8 @@ def jryu2(resp, st, k=None, vs=None):
         return [(5, 1, 'hold', 5)] + srk_when(rf - 4, 44, ground=True) + [(rf + 40, 1, 'thold', 1)]
     if resp == 'landcg':
         return [(5, 1, 'hold', 5), (rf - 1, 1, 'thold', 1)]
+    if resp == 'jnone':
+        return [(5, 1, 'hold', 5)]
     raise KeyError(resp)
 
 
@@ -434,12 +429,12 @@ def ryu2(resp, st, k=None, vs=None):
         return [(r0, 1, 'thold', 2)] + [(f, 1, 'mash', 'LP') for f in range(r0, WINDOW, 2)]
     if resp == 'thr':
         return [(r0, 1, 'thold', 4)] + [(f, 1, 'mash', 'HP') for f in range(rf - 2, WINDOW, 2)]
-    if resp == 'srk':
-        # the buffered Shoryuken (srk_when): LP on his free frame, however long the stun runs
-        return [(r0, 1, 'thold', 1)] + (srk_when(r0, WINDOW - r0) if k is None else
-                                       [(t - 4, 1, 'seq', SRK_MOTION) for t in range(k, k + 32, 8)])
     if resp == 'pb':
         return [(r0, 1, 'thold', 1)] + [(f, 1, 'seq', tap(5, 'LP', 'HP')) for f in range(r0, r0 + 24, 2)]
+    if resp == 'fb':
+        # crouch guard, then the fireball's motion once, from the first frame of FB_WINDOW around
+        # his free frame that he is ready and facing Magneto
+        return [(r0, 1, 'thold', 1)] + [(t, 1, 'fb') for t in range(max(r0, rf + FB_WINDOW[0]), rf + FB_WINDOW[1])]
     raise KeyError(resp)
 
 
@@ -447,7 +442,7 @@ def ryu2(resp, st, k=None, vs=None):
 def emit(s, events, window, cp_at=None, after_cp=None):
     """test_wakeup.emit with tracked holds ('thold'). cp_at: the decision checkpoint's frame
     (decision_cp), then after_cp(s)."""
-    cur, srk0, em0, mash0 = 0, True, True, True
+    cur, srk0, em0, mash0, fb0 = 0, True, True, True, True
     cp_t = None if cp_at is None else max(0, W.CAL + cp_at - 1 - W.LAG)
     for f, port, op, *rest in sorted(events, key=lambda e: e[0]):
         t = max(0, W.CAL + f - 1 - W.LAG)
@@ -466,6 +461,9 @@ def emit(s, events, window, cp_at=None, after_cp=None):
             # a True after the ground flag starts a fresh count of tries there
             pad.pick(srk_cond(s, rest[0], srk0 or rest[1:2] == [True]), SRK_MOTION, [], label='srk', wait=False)
             srk0 = False
+        elif op == 'fb':
+            pad.pick(srk_cond(s, False, fb0, flag='Gfb', tries=1), FB_MOTION, [], label='fb', wait=False)
+            fb0 = False
         elif op == 'em':
             pad.pick(em_cond(s, em0), EM_MOTION, [], label='em', wait=False)
             em0 = False
@@ -504,7 +502,7 @@ def _ends(e):
     """the frame after an input event's sequence has played (a pick's longer branch)"""
     f, _, op, *rest = e
     n = lambda seq: sum(x[2] for x in seq)
-    return f + {'seq': lambda: n(rest[0]), 'srk': lambda: n(SRK_MOTION), 'em': lambda: n(EM_MOTION),
+    return f + {'seq': lambda: n(rest[0]), 'srk': lambda: n(SRK_MOTION), 'fb': lambda: n(FB_MOTION), 'em': lambda: n(EM_MOTION),
                 'mash': lambda: n(tap(5, rest[0])),
                 'pick': lambda: max(n(rest[1]), n(rest[2] or [(5, [], 1)]))}.get(op, lambda: 0)()
 
@@ -541,8 +539,9 @@ def _moving(events, at):
     return last.get(2) in (4, 6, 7, 8, 9)
 
 
-def play(s, st, mag_ev, ryu_ev, cell_id, after_cp=None):
-    """test_wakeup.setup's knockdown, then the first step and both second choices."""
+def play(s, st, mag_ev, ryu_ev, cell_id, after_cp=None, window=WINDOW):
+    """test_wakeup.setup's knockdown, then the first step and both second choices, played to
+    frame `window`."""
     a, d, *_ = STATES[st]
     _, first = W.magneto(a)
     if a == 'tjf' and d in W.TJF_CROUCH:
@@ -598,7 +597,7 @@ def play(s, st, mag_ev, ryu_ev, cell_id, after_cp=None):
         after_cp(s)
     s.until(f'{s.c[RYU].y}<=0', 90, 'the slam lands')
     s.mark('anchor')
-    emit(s, first + r1 + mag_ev + ryu_ev, WINDOW, cp_at=cp_at,
+    emit(s, first + r1 + mag_ev + ryu_ev, window, cp_at=cp_at,
          after_cp=lambda s: s.mark('cell:' + cell_id))
     s.p1.release()
     s.p2.release()
@@ -607,11 +606,11 @@ def play(s, st, mag_ev, ryu_ev, cell_id, after_cp=None):
 
 
 # --- reading the log ------------------------------------------------------------------------
-def frames(log, f1):
-    """{explorer frame: the watched values on it}: the log holds changes only"""
+def frames(log, f1, upto=WINDOW):
+    """{explorer frame: the watched values on it} to frame upto: the log holds changes only"""
     out, cur, k = {}, None, 0
     rows = list(log)
-    for f in range(-40, WINDOW + 1):
+    for f in range(-40, upto + 1):
         v = f1 + f - 1
         while k < len(rows) and rows[k][0] <= v:
             cur = rows[k][1]
@@ -802,6 +801,13 @@ def judge(st, m, r):
         pos = lambda f: None if f is None or f not in fa else {'rx': fa[f]['r_x'], 'ry': fa[f]['r_y'], 'mx': fa[f]['m_x'], 'my': fa[f]['m_y'],
                                                              'gap': round(abs(fa[f]['m_x'] - fa[f]['r_x']), 1)}
         res['at_ryu'], res['at_mag'] = pos(nf_r), pos(nf_m)
+        # Psylocke called in the second step (the tri-jump's cr.LK → cr.MK → assist): her first frame
+        # on the screen after the contact, and her blade's first frame
+        pin = next((f for f in sorted(fa) if f > c and fa[f].get('p_be') and not fa.get(f - 1, {}).get('p_be')), None)
+        if pin is not None:
+            res['psy'] = {'in': pin, 'attack': next((f for f in sorted(fa) if f >= pin and fa[f].get('p_act') == W.ACT_SPECIAL), None)}
+        if os.environ.get('WAKEUP2_TRACE') == '1':
+            print('TRACE2', json.dumps({f: {k: fa[f].get(k) for k in ('m_act', 'm_atk', 'm_y', 'm_x', 'r_act', 'r_x')} for f in sorted(fa) if -4 <= f <= int(os.environ.get('WAKEUP2_TRACE_TO', 40))}))
         # Ryu's landing: the first frame back on the ground after he was off it
         fy = frames(log, f1)
         res['land'] = next((f for f in sorted(fy) if f > 5 and fy[f]['r_y'] <= 0 and fy.get(f - 1, {}).get('r_y', 0) > 0), None)
@@ -829,9 +835,16 @@ def judge(st, m, r):
     return chk
 
 
+# what the explorer leaves out after the front tri-jump's blocked light: the cr.HP launcher
+TJ_DROP = {'tjf': ('crhp',)}
+
+
 def mags(st):
     """Magneto's second choices in a state: with the call, his answers to Captain Commando too"""
-    return list(JMAG2) if JUMPED(st) else list(MAG2) + (list(MAG2_CALL) if CALLED(st) else [])
+    if JUMPED(st):
+        return list(JMAG2)
+    drop = TJ_DROP.get(STATES[st][0], ())
+    return [m for m in MAG2 if m not in drop] + (list(MAG2_CALL) if CALLED(st) else [])
 
 
 for st in STATES:
@@ -853,7 +866,7 @@ for st in STATES:
 # set THROW_AT, SHIMMY_*, TJ_* and the chain window.
 PROBES = []
 for st in ('meaty_blk', 'tjf_blk'):
-    for r in ('thr', 'mash', 'srk', 'sg'):
+    for r in ('thr', 'mash', 'sg'):
         PROBES.append((st, 'shimmy', r, None))
 # the jump-outs: the landing, the anti-airs' timing, the j.HK's, the walk in to throw
 for st in JUMPS:

@@ -38,6 +38,55 @@
    "attacker": "magneto",
    "assist": "psylocke",
    "defender": "shuma_gorath",
+   "a": "crhp",
+   "d": "cg",
+   "tr": false,
+   "explorer": {
+    "side": "N",
+    "short": "block",
+    "title": "Blocked crouching: Magneto -14, out of reach",
+    "ev": {
+     "k": "blk",
+     "at": 1,
+     "from": 1,
+     "crouch": true,
+     "by": "att",
+     "why": "Shuma-Gorath is ahead, but Magneto is about 217–255 units away: nothing of Shuma-Gorath's reaches him before he is free, and a walk-up throw comes long after (measured with Magneto against Ryu)."
+    }
+   },
+   "events": [
+    [
+     1,
+     "def_block"
+    ]
+   ],
+   "damage": {
+    "shuma_gorath": 0,
+    "magneto": 0,
+    "psylocke": 0
+   },
+   "adv": -15,
+   "free": {
+    "last_contact": 1,
+    "defender": 29,
+    "attacker": 44,
+    "shuma_gorath": 29,
+    "magneto": 44
+   },
+   "consequence": null,
+   "knockdown": "sweep",
+   "pass": true,
+   "on_frame": true,
+   "test": "def shuma_gorath: cg vs crhp",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "magneto",
+   "assist": "psylocke",
+   "defender": "shuma_gorath",
    "a": "dashpsy",
    "d": "cg",
    "tr": false,
@@ -549,6 +598,65 @@
    "pass": true,
    "on_frame": null,
    "test": "def shuma_gorath: fj vs bait",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "magneto",
+   "assist": "psylocke",
+   "defender": "shuma_gorath",
+   "a": "crhp",
+   "d": "fj",
+   "tr": false,
+   "explorer": {
+    "side": "M",
+    "short": "hit",
+    "title": "The cr.HP catches the jump start",
+    "ev": {
+     "k": "hitR",
+     "at": 1,
+     "how": "hi",
+     "by": "att"
+    }
+   },
+   "events": [
+    [
+     1,
+     "def_dmg"
+    ],
+    [
+     1,
+     "def_hit"
+    ],
+    [
+     1,
+     "def_stun"
+    ],
+    [
+     43,
+     "def_airborne"
+    ]
+   ],
+   "damage": {
+    "shuma_gorath": 14,
+    "magneto": 0,
+    "psylocke": 0
+   },
+   "adv": 14,
+   "free": {
+    "last_contact": 1,
+    "defender": 58,
+    "attacker": 44,
+    "shuma_gorath": 58,
+    "magneto": 44
+   },
+   "consequence": null,
+   "knockdown": "sweep",
+   "pass": true,
+   "on_frame": true,
+   "test": "def shuma_gorath: fj vs crhp",
    "result": "PASS",
    "clip": null,
    "absorbed": null,
@@ -1153,6 +1261,65 @@
    "attacker": "magneto",
    "assist": "psylocke",
    "defender": "shuma_gorath",
+   "a": "crhp",
+   "d": "mash",
+   "tr": false,
+   "explorer": {
+    "side": "M",
+    "short": "hit",
+    "title": "The attack is active first",
+    "ev": {
+     "k": "hitR",
+     "at": 1,
+     "how": "cr",
+     "by": "att"
+    }
+   },
+   "events": [
+    [
+     1,
+     "def_dmg"
+    ],
+    [
+     1,
+     "def_hit"
+    ],
+    [
+     1,
+     "def_stun"
+    ],
+    [
+     43,
+     "def_airborne"
+    ]
+   ],
+   "damage": {
+    "shuma_gorath": 14,
+    "magneto": 0,
+    "psylocke": 0
+   },
+   "adv": 14,
+   "free": {
+    "last_contact": 1,
+    "defender": 58,
+    "attacker": 44,
+    "shuma_gorath": 58,
+    "magneto": 44
+   },
+   "consequence": null,
+   "knockdown": "sweep",
+   "pass": true,
+   "on_frame": true,
+   "test": "def shuma_gorath: mash vs crhp",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "magneto",
+   "assist": "psylocke",
+   "defender": "shuma_gorath",
    "a": "dashpsy",
    "d": "mash",
    "tr": false,
@@ -1713,6 +1880,65 @@
    "attacker": "magneto",
    "assist": "psylocke",
    "defender": "shuma_gorath",
+   "a": "crhp",
+   "d": "nj",
+   "tr": false,
+   "explorer": {
+    "side": "M",
+    "short": "hit",
+    "title": "The cr.HP catches the jump start",
+    "ev": {
+     "k": "hitR",
+     "at": 1,
+     "how": "hi",
+     "by": "att"
+    }
+   },
+   "events": [
+    [
+     1,
+     "def_dmg"
+    ],
+    [
+     1,
+     "def_hit"
+    ],
+    [
+     1,
+     "def_stun"
+    ],
+    [
+     43,
+     "def_airborne"
+    ]
+   ],
+   "damage": {
+    "shuma_gorath": 14,
+    "magneto": 0,
+    "psylocke": 0
+   },
+   "adv": 14,
+   "free": {
+    "last_contact": 1,
+    "defender": 58,
+    "attacker": 44,
+    "shuma_gorath": 58,
+    "magneto": 44
+   },
+   "consequence": null,
+   "knockdown": "sweep",
+   "pass": true,
+   "on_frame": true,
+   "test": "def shuma_gorath: nj vs crhp",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "magneto",
+   "assist": "psylocke",
+   "defender": "shuma_gorath",
    "a": "dashpsy",
    "d": "nj",
    "tr": false,
@@ -2217,6 +2443,56 @@
    "pass": true,
    "on_frame": null,
    "test": "def shuma_gorath: pb vs bait",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "magneto",
+   "assist": "psylocke",
+   "defender": "shuma_gorath",
+   "a": "crhp",
+   "d": "pb",
+   "tr": false,
+   "explorer": {
+    "side": "N",
+    "short": "push",
+    "title": "Blocks, then push-blocks Magneto away",
+    "ev": {
+     "k": "blk",
+     "at": 1,
+     "from": 1,
+     "crouch": true,
+     "by": "att",
+     "pb": true,
+     "why": "Shuma-Gorath is ahead, but Magneto is about 217–255 units away: nothing of Shuma-Gorath's reaches him before he is free, and a walk-up throw comes long after (measured with Magneto against Ryu)."
+    }
+   },
+   "events": [
+    [
+     1,
+     "def_block"
+    ]
+   ],
+   "damage": {
+    "shuma_gorath": 0,
+    "magneto": 0,
+    "psylocke": 0
+   },
+   "adv": 21,
+   "free": {
+    "last_contact": 1,
+    "defender": 65,
+    "attacker": 44,
+    "shuma_gorath": 65,
+    "magneto": 44
+   },
+   "consequence": null,
+   "knockdown": "sweep",
+   "pass": true,
+   "on_frame": true,
+   "test": "def shuma_gorath: pb vs crhp",
    "result": "PASS",
    "clip": null,
    "absorbed": null,
@@ -2744,6 +3020,55 @@
    "pass": true,
    "on_frame": null,
    "test": "def shuma_gorath: sg vs bait",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "magneto",
+   "assist": "psylocke",
+   "defender": "shuma_gorath",
+   "a": "crhp",
+   "d": "sg",
+   "tr": false,
+   "explorer": {
+    "side": "N",
+    "short": "block",
+    "title": "Blocked standing: Magneto -14, out of reach",
+    "ev": {
+     "k": "blk",
+     "at": 1,
+     "from": 1,
+     "crouch": false,
+     "by": "att",
+     "why": "Shuma-Gorath is ahead, but Magneto is about 217–255 units away: nothing of Shuma-Gorath's reaches him before he is free, and a walk-up throw comes long after (measured with Magneto against Ryu)."
+    }
+   },
+   "events": [
+    [
+     1,
+     "def_block"
+    ]
+   ],
+   "damage": {
+    "shuma_gorath": 0,
+    "magneto": 0,
+    "psylocke": 0
+   },
+   "adv": -15,
+   "free": {
+    "last_contact": 1,
+    "defender": 29,
+    "attacker": 44,
+    "shuma_gorath": 29,
+    "magneto": 44
+   },
+   "consequence": null,
+   "knockdown": "sweep",
+   "pass": true,
+   "on_frame": true,
+   "test": "def shuma_gorath: sg vs crhp",
    "result": "PASS",
    "clip": null,
    "absorbed": null,
@@ -3396,6 +3721,65 @@
    "attacker": "magneto",
    "assist": "psylocke",
    "defender": "shuma_gorath",
+   "a": "crhp",
+   "d": "srk",
+   "tr": false,
+   "explorer": {
+    "side": "M",
+    "short": "hit",
+    "title": "No reversal: the cr.HP hits",
+    "ev": {
+     "k": "hitR",
+     "at": 1,
+     "how": "cr",
+     "by": "att"
+    }
+   },
+   "events": [
+    [
+     1,
+     "def_dmg"
+    ],
+    [
+     1,
+     "def_hit"
+    ],
+    [
+     1,
+     "def_stun"
+    ],
+    [
+     43,
+     "def_airborne"
+    ]
+   ],
+   "damage": {
+    "shuma_gorath": 14,
+    "magneto": 0,
+    "psylocke": 0
+   },
+   "adv": 14,
+   "free": {
+    "last_contact": 1,
+    "defender": 58,
+    "attacker": 44,
+    "shuma_gorath": 58,
+    "magneto": 44
+   },
+   "consequence": null,
+   "knockdown": "sweep",
+   "pass": true,
+   "on_frame": true,
+   "test": "def shuma_gorath: srk vs crhp",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "magneto",
+   "assist": "psylocke",
+   "defender": "shuma_gorath",
    "a": "dashpsy",
    "d": "srk",
    "tr": false,
@@ -3918,10 +4302,10 @@
    "explorer": {
     "side": "M",
     "short": "punished",
-    "title": "s.HP blocked: Shuma-Gorath -16; the s.LP reaches his recovery",
+    "title": "s.HP blocked: Shuma-Gorath -10; the s.LP reaches his recovery",
     "ev": {
      "k": "punish",
-     "at": 45,
+     "at": 39,
      "blocked": 17,
      "why": "measured: magneto is free 5 frames first (frame 45) and punishes: none fitted: the quickest, mashed hits on frame 63 for 11"
     }
@@ -3993,12 +4377,71 @@
      "cr.HP",
      "cr.HP (walked in)"
     ],
-    "by": 48
+    "by": 42
    },
    "knockdown": "sweep",
    "pass": true,
    "on_frame": null,
    "test": "def shuma_gorath: tech vs bait",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "magneto",
+   "assist": "psylocke",
+   "defender": "shuma_gorath",
+   "a": "crhp",
+   "d": "tech",
+   "tr": false,
+   "explorer": {
+    "side": "M",
+    "short": "hit",
+    "title": "Holding → is no guard",
+    "ev": {
+     "k": "hitR",
+     "at": 1,
+     "how": "hi",
+     "by": "att"
+    }
+   },
+   "events": [
+    [
+     1,
+     "def_dmg"
+    ],
+    [
+     1,
+     "def_hit"
+    ],
+    [
+     1,
+     "def_stun"
+    ],
+    [
+     43,
+     "def_airborne"
+    ]
+   ],
+   "damage": {
+    "shuma_gorath": 14,
+    "magneto": 0,
+    "psylocke": 0
+   },
+   "adv": 14,
+   "free": {
+    "last_contact": 1,
+    "defender": 58,
+    "attacker": 44,
+    "shuma_gorath": 58,
+    "magneto": 44
+   },
+   "consequence": null,
+   "knockdown": "sweep",
+   "pass": true,
+   "on_frame": true,
+   "test": "def shuma_gorath: tech vs crhp",
    "result": "PASS",
    "clip": null,
    "absorbed": null,
@@ -4555,6 +4998,59 @@
    "pass": true,
    "on_frame": null,
    "test": "def shuma_gorath: ub vs bait",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "magneto",
+   "assist": "psylocke",
+   "defender": "shuma_gorath",
+   "a": "crhp",
+   "d": "ub",
+   "tr": false,
+   "explorer": {
+    "side": "N",
+    "short": "block",
+    "title": "Guards standing: blocks the cr.HP, Magneto -14, out of reach",
+    "ev": {
+     "k": "blk",
+     "at": 1,
+     "from": -5,
+     "crouch": false,
+     "by": "att",
+     "why": "Shuma-Gorath is ahead, but Magneto is about 217–255 units away: nothing of Shuma-Gorath's reaches him before he is free, and a walk-up throw comes long after (measured with Magneto against Ryu)."
+    }
+   },
+   "events": [
+    [
+     1,
+     "def_block"
+    ],
+    [
+     30,
+     "def_airborne"
+    ]
+   ],
+   "damage": {
+    "shuma_gorath": 0,
+    "magneto": 0,
+    "psylocke": 0
+   },
+   "adv": -15,
+   "free": {
+    "last_contact": 1,
+    "defender": 29,
+    "attacker": 44,
+    "shuma_gorath": 29,
+    "magneto": 44
+   },
+   "consequence": null,
+   "knockdown": "sweep",
+   "pass": true,
+   "on_frame": true,
+   "test": "def shuma_gorath: ub vs crhp",
    "result": "PASS",
    "clip": null,
    "absorbed": null,
@@ -5197,6 +5693,65 @@
    "attacker": "magneto",
    "assist": "psylocke",
    "defender": "shuma_gorath",
+   "a": "crhp",
+   "d": "xg",
+   "tr": false,
+   "explorer": {
+    "side": "M",
+    "short": "hit",
+    "title": "Holding toward Magneto is no guard",
+    "ev": {
+     "k": "hitR",
+     "at": 1,
+     "how": "hi",
+     "by": "att"
+    }
+   },
+   "events": [
+    [
+     1,
+     "def_dmg"
+    ],
+    [
+     1,
+     "def_hit"
+    ],
+    [
+     1,
+     "def_stun"
+    ],
+    [
+     43,
+     "def_airborne"
+    ]
+   ],
+   "damage": {
+    "shuma_gorath": 14,
+    "magneto": 0,
+    "psylocke": 0
+   },
+   "adv": 14,
+   "free": {
+    "last_contact": 1,
+    "defender": 58,
+    "attacker": 44,
+    "shuma_gorath": 58,
+    "magneto": 44
+   },
+   "consequence": null,
+   "knockdown": "sweep",
+   "pass": true,
+   "on_frame": true,
+   "test": "def shuma_gorath: xg vs crhp",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "magneto",
+   "assist": "psylocke",
+   "defender": "shuma_gorath",
    "a": "dashpsy",
    "d": "xg",
    "tr": false,
@@ -5759,6 +6314,65 @@
    "pass": true,
    "on_frame": null,
    "test": "def shuma_gorath: srk vs bait (True Reversals)",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "magneto",
+   "assist": "psylocke",
+   "defender": "shuma_gorath",
+   "a": "crhp",
+   "d": "srk",
+   "tr": true,
+   "explorer": {
+    "side": "M",
+    "short": "hit",
+    "title": "No invincible reversal: the cr.HP hits",
+    "ev": {
+     "k": "hitR",
+     "at": 1,
+     "how": "cr",
+     "by": "att"
+    }
+   },
+   "events": [
+    [
+     1,
+     "def_dmg"
+    ],
+    [
+     1,
+     "def_hit"
+    ],
+    [
+     1,
+     "def_stun"
+    ],
+    [
+     43,
+     "def_airborne"
+    ]
+   ],
+   "damage": {
+    "shuma_gorath": 14,
+    "magneto": 0,
+    "psylocke": 0
+   },
+   "adv": 14,
+   "free": {
+    "last_contact": 1,
+    "defender": 58,
+    "attacker": 44,
+    "shuma_gorath": 58,
+    "magneto": 44
+   },
+   "consequence": null,
+   "knockdown": "sweep",
+   "pass": true,
+   "on_frame": true,
+   "test": "def shuma_gorath: srk vs crhp (True Reversals)",
    "result": "PASS",
    "clip": null,
    "absorbed": null,

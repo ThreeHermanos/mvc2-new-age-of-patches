@@ -38,6 +38,55 @@
    "attacker": "magneto",
    "assist": "psylocke",
    "defender": "iceman",
+   "a": "crhp",
+   "d": "cg",
+   "tr": false,
+   "explorer": {
+    "side": "N",
+    "short": "block",
+    "title": "Blocked crouching: Magneto -14, out of reach",
+    "ev": {
+     "k": "blk",
+     "at": 1,
+     "from": 1,
+     "crouch": true,
+     "by": "att",
+     "why": "Iceman is ahead, but Magneto is about 217–255 units away: nothing of Iceman's reaches him before he is free, and a walk-up throw comes long after (measured with Magneto against Ryu)."
+    }
+   },
+   "events": [
+    [
+     1,
+     "def_block"
+    ]
+   ],
+   "damage": {
+    "iceman": 0,
+    "magneto": 0,
+    "psylocke": 0
+   },
+   "adv": -15,
+   "free": {
+    "last_contact": 1,
+    "defender": 29,
+    "attacker": 44,
+    "iceman": 29,
+    "magneto": 44
+   },
+   "consequence": null,
+   "knockdown": "sweep",
+   "pass": true,
+   "on_frame": true,
+   "test": "def iceman: cg vs crhp",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "magneto",
+   "assist": "psylocke",
+   "defender": "iceman",
    "a": "late",
    "d": "cg",
    "tr": false,
@@ -408,6 +457,65 @@
    "pass": true,
    "on_frame": null,
    "test": "def iceman: fj vs bait",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "magneto",
+   "assist": "psylocke",
+   "defender": "iceman",
+   "a": "crhp",
+   "d": "fj",
+   "tr": false,
+   "explorer": {
+    "side": "M",
+    "short": "hit",
+    "title": "The cr.HP catches the jump start",
+    "ev": {
+     "k": "hitR",
+     "at": 1,
+     "how": "hi",
+     "by": "att"
+    }
+   },
+   "events": [
+    [
+     1,
+     "def_dmg"
+    ],
+    [
+     1,
+     "def_hit"
+    ],
+    [
+     1,
+     "def_stun"
+    ],
+    [
+     43,
+     "def_airborne"
+    ]
+   ],
+   "damage": {
+    "iceman": 14,
+    "magneto": 0,
+    "psylocke": 0
+   },
+   "adv": 14,
+   "free": {
+    "last_contact": 1,
+    "defender": 58,
+    "attacker": 44,
+    "iceman": 58,
+    "magneto": 44
+   },
+   "consequence": null,
+   "knockdown": "sweep",
+   "pass": true,
+   "on_frame": true,
+   "test": "def iceman: fj vs crhp",
    "result": "PASS",
    "clip": null,
    "absorbed": null,
@@ -798,7 +906,7 @@
     "ev": {
      "k": "punish",
      "at": 30,
-     "blocked": 5,
+     "blocked": 6,
      "why": "measured: magneto is free first and punishes: cr.LP hits on frame 31 for 11"
     }
    },
@@ -855,7 +963,7 @@
    "adv_first_why": "the follow-up hit on frame 31, before iceman was free",
    "consequence": {
     "gainer": "magneto",
-    "from": 9,
+    "from": 10,
     "hit": 31,
     "damage": 11,
     "move": "cr.LP",
@@ -881,6 +989,65 @@
    "pass": true,
    "on_frame": null,
    "test": "def iceman: mash vs bait",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "magneto",
+   "assist": "psylocke",
+   "defender": "iceman",
+   "a": "crhp",
+   "d": "mash",
+   "tr": false,
+   "explorer": {
+    "side": "M",
+    "short": "hit",
+    "title": "The attack is active first",
+    "ev": {
+     "k": "hitR",
+     "at": 1,
+     "how": "cr",
+     "by": "att"
+    }
+   },
+   "events": [
+    [
+     1,
+     "def_dmg"
+    ],
+    [
+     1,
+     "def_hit"
+    ],
+    [
+     1,
+     "def_stun"
+    ],
+    [
+     43,
+     "def_airborne"
+    ]
+   ],
+   "damage": {
+    "iceman": 14,
+    "magneto": 0,
+    "psylocke": 0
+   },
+   "adv": 14,
+   "free": {
+    "last_contact": 1,
+    "defender": 58,
+    "attacker": 44,
+    "iceman": 58,
+    "magneto": 44
+   },
+   "consequence": null,
+   "knockdown": "sweep",
+   "pass": true,
+   "on_frame": true,
+   "test": "def iceman: mash vs crhp",
    "result": "PASS",
    "clip": null,
    "absorbed": null,
@@ -1355,6 +1522,65 @@
    "attacker": "magneto",
    "assist": "psylocke",
    "defender": "iceman",
+   "a": "crhp",
+   "d": "nj",
+   "tr": false,
+   "explorer": {
+    "side": "M",
+    "short": "hit",
+    "title": "The cr.HP catches the jump start",
+    "ev": {
+     "k": "hitR",
+     "at": 1,
+     "how": "hi",
+     "by": "att"
+    }
+   },
+   "events": [
+    [
+     1,
+     "def_dmg"
+    ],
+    [
+     1,
+     "def_hit"
+    ],
+    [
+     1,
+     "def_stun"
+    ],
+    [
+     43,
+     "def_airborne"
+    ]
+   ],
+   "damage": {
+    "iceman": 14,
+    "magneto": 0,
+    "psylocke": 0
+   },
+   "adv": 14,
+   "free": {
+    "last_contact": 1,
+    "defender": 58,
+    "attacker": 44,
+    "iceman": 58,
+    "magneto": 44
+   },
+   "consequence": null,
+   "knockdown": "sweep",
+   "pass": true,
+   "on_frame": true,
+   "test": "def iceman: nj vs crhp",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "magneto",
+   "assist": "psylocke",
+   "defender": "iceman",
    "a": "late",
    "d": "nj",
    "tr": false,
@@ -1767,6 +1993,56 @@
    "pass": true,
    "on_frame": true,
    "test": "def iceman: pb vs bait",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "magneto",
+   "assist": "psylocke",
+   "defender": "iceman",
+   "a": "crhp",
+   "d": "pb",
+   "tr": false,
+   "explorer": {
+    "side": "N",
+    "short": "push",
+    "title": "Blocks, then push-blocks Magneto away",
+    "ev": {
+     "k": "blk",
+     "at": 1,
+     "from": 1,
+     "crouch": true,
+     "by": "att",
+     "pb": true,
+     "why": "Iceman is ahead, but Magneto is about 217–255 units away: nothing of Iceman's reaches him before he is free, and a walk-up throw comes long after (measured with Magneto against Ryu)."
+    }
+   },
+   "events": [
+    [
+     1,
+     "def_block"
+    ]
+   ],
+   "damage": {
+    "iceman": 0,
+    "magneto": 0,
+    "psylocke": 0
+   },
+   "adv": 19,
+   "free": {
+    "last_contact": 1,
+    "defender": 63,
+    "attacker": 44,
+    "iceman": 63,
+    "magneto": 44
+   },
+   "consequence": null,
+   "knockdown": "sweep",
+   "pass": true,
+   "on_frame": true,
+   "test": "def iceman: pb vs crhp",
    "result": "PASS",
    "clip": null,
    "absorbed": null,
@@ -2203,6 +2479,55 @@
    "pass": true,
    "on_frame": null,
    "test": "def iceman: sg vs bait",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "magneto",
+   "assist": "psylocke",
+   "defender": "iceman",
+   "a": "crhp",
+   "d": "sg",
+   "tr": false,
+   "explorer": {
+    "side": "N",
+    "short": "block",
+    "title": "Blocked standing: Magneto -14, out of reach",
+    "ev": {
+     "k": "blk",
+     "at": 1,
+     "from": 1,
+     "crouch": false,
+     "by": "att",
+     "why": "Iceman is ahead, but Magneto is about 217–255 units away: nothing of Iceman's reaches him before he is free, and a walk-up throw comes long after (measured with Magneto against Ryu)."
+    }
+   },
+   "events": [
+    [
+     1,
+     "def_block"
+    ]
+   ],
+   "damage": {
+    "iceman": 0,
+    "magneto": 0,
+    "psylocke": 0
+   },
+   "adv": -15,
+   "free": {
+    "last_contact": 1,
+    "defender": 29,
+    "attacker": 44,
+    "iceman": 29,
+    "magneto": 44
+   },
+   "consequence": null,
+   "knockdown": "sweep",
+   "pass": true,
+   "on_frame": true,
+   "test": "def iceman: sg vs crhp",
    "result": "PASS",
    "clip": null,
    "absorbed": null,
@@ -2701,6 +3026,65 @@
    "attacker": "magneto",
    "assist": "psylocke",
    "defender": "iceman",
+   "a": "crhp",
+   "d": "srk",
+   "tr": false,
+   "explorer": {
+    "side": "M",
+    "short": "hit",
+    "title": "No reversal: the cr.HP hits",
+    "ev": {
+     "k": "hitR",
+     "at": 1,
+     "how": "cr",
+     "by": "att"
+    }
+   },
+   "events": [
+    [
+     1,
+     "def_dmg"
+    ],
+    [
+     1,
+     "def_hit"
+    ],
+    [
+     1,
+     "def_stun"
+    ],
+    [
+     43,
+     "def_airborne"
+    ]
+   ],
+   "damage": {
+    "iceman": 14,
+    "magneto": 0,
+    "psylocke": 0
+   },
+   "adv": 14,
+   "free": {
+    "last_contact": 1,
+    "defender": 58,
+    "attacker": 44,
+    "iceman": 58,
+    "magneto": 44
+   },
+   "consequence": null,
+   "knockdown": "sweep",
+   "pass": true,
+   "on_frame": true,
+   "test": "def iceman: srk vs crhp",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "magneto",
+   "assist": "psylocke",
+   "defender": "iceman",
    "a": "late",
    "d": "srk",
    "tr": false,
@@ -3116,6 +3500,65 @@
    "pass": true,
    "on_frame": null,
    "test": "def iceman: tech vs bait",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "magneto",
+   "assist": "psylocke",
+   "defender": "iceman",
+   "a": "crhp",
+   "d": "tech",
+   "tr": false,
+   "explorer": {
+    "side": "M",
+    "short": "hit",
+    "title": "Holding → is no guard",
+    "ev": {
+     "k": "hitR",
+     "at": 1,
+     "how": "hi",
+     "by": "att"
+    }
+   },
+   "events": [
+    [
+     1,
+     "def_dmg"
+    ],
+    [
+     1,
+     "def_hit"
+    ],
+    [
+     1,
+     "def_stun"
+    ],
+    [
+     43,
+     "def_airborne"
+    ]
+   ],
+   "damage": {
+    "iceman": 14,
+    "magneto": 0,
+    "psylocke": 0
+   },
+   "adv": 14,
+   "free": {
+    "last_contact": 1,
+    "defender": 58,
+    "attacker": 44,
+    "iceman": 58,
+    "magneto": 44
+   },
+   "consequence": null,
+   "knockdown": "sweep",
+   "pass": true,
+   "on_frame": true,
+   "test": "def iceman: tech vs crhp",
    "result": "PASS",
    "clip": null,
    "absorbed": null,
@@ -3562,6 +4005,59 @@
    "pass": true,
    "on_frame": null,
    "test": "def iceman: ub vs bait",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "magneto",
+   "assist": "psylocke",
+   "defender": "iceman",
+   "a": "crhp",
+   "d": "ub",
+   "tr": false,
+   "explorer": {
+    "side": "N",
+    "short": "block",
+    "title": "Guards standing: blocks the cr.HP, Magneto -14, out of reach",
+    "ev": {
+     "k": "blk",
+     "at": 1,
+     "from": -5,
+     "crouch": false,
+     "by": "att",
+     "why": "Iceman is ahead, but Magneto is about 217–255 units away: nothing of Iceman's reaches him before he is free, and a walk-up throw comes long after (measured with Magneto against Ryu)."
+    }
+   },
+   "events": [
+    [
+     1,
+     "def_block"
+    ],
+    [
+     30,
+     "def_airborne"
+    ]
+   ],
+   "damage": {
+    "iceman": 0,
+    "magneto": 0,
+    "psylocke": 0
+   },
+   "adv": -15,
+   "free": {
+    "last_contact": 1,
+    "defender": 29,
+    "attacker": 44,
+    "iceman": 29,
+    "magneto": 44
+   },
+   "consequence": null,
+   "knockdown": "sweep",
+   "pass": true,
+   "on_frame": true,
+   "test": "def iceman: ub vs crhp",
    "result": "PASS",
    "clip": null,
    "absorbed": null,
@@ -4060,6 +4556,65 @@
    "attacker": "magneto",
    "assist": "psylocke",
    "defender": "iceman",
+   "a": "crhp",
+   "d": "xg",
+   "tr": false,
+   "explorer": {
+    "side": "M",
+    "short": "hit",
+    "title": "Holding toward Magneto is no guard",
+    "ev": {
+     "k": "hitR",
+     "at": 1,
+     "how": "hi",
+     "by": "att"
+    }
+   },
+   "events": [
+    [
+     1,
+     "def_dmg"
+    ],
+    [
+     1,
+     "def_hit"
+    ],
+    [
+     1,
+     "def_stun"
+    ],
+    [
+     43,
+     "def_airborne"
+    ]
+   ],
+   "damage": {
+    "iceman": 14,
+    "magneto": 0,
+    "psylocke": 0
+   },
+   "adv": 14,
+   "free": {
+    "last_contact": 1,
+    "defender": 58,
+    "attacker": 44,
+    "iceman": 58,
+    "magneto": 44
+   },
+   "consequence": null,
+   "knockdown": "sweep",
+   "pass": true,
+   "on_frame": true,
+   "test": "def iceman: xg vs crhp",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "magneto",
+   "assist": "psylocke",
+   "defender": "iceman",
    "a": "late",
    "d": "xg",
    "tr": false,
@@ -4481,6 +5036,65 @@
    "pass": true,
    "on_frame": null,
    "test": "def iceman: srk vs bait (True Reversals)",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "magneto",
+   "assist": "psylocke",
+   "defender": "iceman",
+   "a": "crhp",
+   "d": "srk",
+   "tr": true,
+   "explorer": {
+    "side": "M",
+    "short": "hit",
+    "title": "No invincible reversal: the cr.HP hits",
+    "ev": {
+     "k": "hitR",
+     "at": 1,
+     "how": "cr",
+     "by": "att"
+    }
+   },
+   "events": [
+    [
+     1,
+     "def_dmg"
+    ],
+    [
+     1,
+     "def_hit"
+    ],
+    [
+     1,
+     "def_stun"
+    ],
+    [
+     43,
+     "def_airborne"
+    ]
+   ],
+   "damage": {
+    "iceman": 14,
+    "magneto": 0,
+    "psylocke": 0
+   },
+   "adv": 14,
+   "free": {
+    "last_contact": 1,
+    "defender": 58,
+    "attacker": 44,
+    "iceman": 58,
+    "magneto": 44
+   },
+   "consequence": null,
+   "knockdown": "sweep",
+   "pass": true,
+   "on_frame": true,
+   "test": "def iceman: srk vs crhp (True Reversals)",
    "result": "PASS",
    "clip": null,
    "absorbed": null,

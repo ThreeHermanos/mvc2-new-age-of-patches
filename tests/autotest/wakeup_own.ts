@@ -73,6 +73,8 @@ for (const p of bundle.chars) {
       const hit0 = (x.m.hitK?.[0] ?? x.m.hit.map((_, i) => i)).map(i => x.m!.hit[i]);
       e[`air${k}`] = { ...x, hit0, sec: lm.section, input: lm.input };
     });
+  // Storm's dive (ownsets.ts 'la'): guarded high or low (measured)
+  if (p.slug === 'storm') { e.la = extra(C, list, 'Lightning Attack', true); if (e.la.m) e.la.m.guard = 'mid'; }
   if (PASS_ATTACK[p.slug]) e.pass = extra(C, list, PASS_ATTACK[p.slug], true);
   if (PASS_CROSS[p.slug]) e.cross = extra(C, list, PASS_CROSS[p.slug], true);
   if (p.airDash === 'fwd') e.adash = extra(C, list, 'Air dash', false, true);

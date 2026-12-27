@@ -38,7 +38,7 @@ from wakeup2_results import game_of, score  # noqa: E402
 # go to the Corridor's two states by distance. late and thr1 keep their verdicts.
 MAIN = {('crhp', 'sg', False): 'crhp_blk', ('crhp', 'cg', False): 'crhp_blk', ('crhp', 'ub', False): 'crhp_blk',
         ('dashpsy', 'xg', False): 'dpsy_blk', ('dashpsy', 'fj', False): 'dpsy_blk', ('dashpsy', 'cfj', False): 'dpsy_blk',
-        ('dashpsy', 'tech', False): 'dpsy_blk', ('psy', 'cg', False): 'psy_blk', ('psy', 'pb', False): 'psy_pb',
+        ('dashpsy', 'tech', False): 'dpsy_blk',
         ('dashpsy', 'srk', True): 'srk_whiff', ('slp', 'cg', False): 'slp_whiff',
         ('thr4', 'tech', False): 'tech_thr4', ('thr4', 'pb', False): 'tech_thr4'}
 SKIP = ('late', 'thr1')
@@ -47,7 +47,7 @@ SKIP = ('late', 'thr1')
 # attacks coming out from frame 3 (with the call too: Captain lands on 23, after the punish)
 FORCE = {('slp', 'cg'): 'slp_whiff'}
 # the main cells with a second step already (wakeup2.json): second.ts STATE_OF
-SECOND = {'meaty': ('cg', 'nj', 'fj', 'cnj', 'cfj'), 'slp': ('sg', 'ub'), 'tjf': ('sg', 'ub'), 'tjx': ('xg', 'fj')}
+SECOND = {'meaty': ('cg', 'nj', 'fj', 'cnj', 'cfj'), 'slp': ('sg', 'ub'), 'tjf': ('sg', 'ub'), 'tjx': ('xg', 'fj', 'cfj', 'tech')}
 CLOSE = 200        # game units: Ryu ahead within this is close
 M_FAR = 200        # game units: Magneto ahead farther than this is far
 
@@ -63,8 +63,20 @@ def lead_gap(res):
     return who, abs(adv), at.get('gap')
 
 
-def third(res, r=None, call=False):
+def late_move(rec):
+    """Ryu's heavy fireball thrown on or after the frame the cell's next step would start (the first
+    side's free frame): the step would begin with his second-step move still to come, so the cell ends
+    as it is, with no third step"""
+    res, free = rec.get('res') or {}, [f for f in ((rec.get('res') or {}).get('free') or {}).values() if f is not None]
+    if rec.get('r') != 'fb' or not free:
+        return False
+    return any(e[1] == 'ryu_atk' and e[0] >= min(free) for e in rec.get('events') or [])
+
+
+def third(res, r=None, call=False, rec=None):
     """the shared third step an open cell ends closest to, or (None, why)"""
+    if rec is not None and late_move(rec):
+        return None, "Ryu's fireball comes after the first side is free: the second step's moves aren't over"
     who, n, gap = lead_gap(res)
     if who is None:
         return None, 'a side is never free in the window'
@@ -123,6 +135,9 @@ def main(argv):
         p = B['path']
         out['bases'][b] = {'layer': B['layer'], 'title': B['title'], 'path': list(p), 'free': {'ryu': B['rf'], 'magneto': B['mf']},
                            'gap': B['gap'], 'mags': MS, 'ryus': RS, 'cells': cells, 'game': game_of(cells, MS, RS) if cells else None}
+    # the explorer's verdict now (wakeup_matrix.json, made from engine.ts), by cell
+    NOW = {(c['a'], c['d'], bool(c['tr']), bool(c.get('call'))): c['side']
+           for c in json.loads((Path(__file__).resolve().parent / 'wakeup_matrix.json').read_text(encoding='utf-8'))['cells']}
     # the links: main cells
     for name, r in results(end1):
         if 'end' not in r or not r.get('end'):
@@ -137,6 +152,9 @@ def main(argv):
             out['links']['main'][key] = {'base': FORCE[(a, d)], 'end': ['open', 'Ryu free from frame 3 (measured in the step)']}
             continue
         if cls[0] != 'open':
+            continue
+        # a cell the explorer gives Ryu (his reversal, jab or throw lands) ends the scenario there
+        if NOW.get((a, d, bool(tr), bool(call))) == 'R':
             continue
         base = None if call else MAIN.get((a, d, tr))
         if base is None and call:
@@ -155,7 +173,7 @@ def main(argv):
         if cls[0] != 'open':
             continue
         key = f"{r['state']}|{r['m']}|{r['r']}"
-        base, why = third(res, r['r'], call=r['state'].endswith('+call'))
+        base, why = third(res, r['r'], call=r['state'].endswith('+call'), rec=r)
         if base:
             out['links']['two'][key] = {'base': base, 'end': cls}
         else:

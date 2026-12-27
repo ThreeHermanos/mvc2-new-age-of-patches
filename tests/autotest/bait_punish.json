@@ -1,0 +1,270 @@
+{
+ "akuma|mash|0": null,
+ "akuma|srk|1": {
+  "move": "cr.LK",
+  "at": 82
+ },
+ "akuma|tech|0": {
+  "move": "cr.LK",
+  "at": 71
+ },
+ "amingo|mash|0": null,
+ "amingo|tech|0": null,
+ "anakaris|mash|0": {
+  "move": "cr.LK",
+  "at": 60
+ },
+ "anakaris|tech|0": {
+  "move": "s.LP",
+  "at": 47
+ },
+ "bb_hood|mash|0": null,
+ "bb_hood|tech|0": {
+  "move": "cr.LK",
+  "at": 43
+ },
+ "blackheart|mash|0": {
+  "move": "s.LP",
+  "at": 48
+ },
+ "bone_wolverine|mash|0": null,
+ "bone_wolverine|tech|0": {
+  "move": "s.LP",
+  "at": 44
+ },
+ "cable|mash|0": null,
+ "cable|tech|0": null,
+ "cammy|mash|0": {
+  "move": "cr.LK",
+  "at": 28
+ },
+ "cammy|srk|1": null,
+ "cammy|tech|0": null,
+ "captain_america|mash|0": null,
+ "captain_america|srk|1": {
+  "move": "s.LP",
+  "at": 53
+ },
+ "captain_america|tech|0": {
+  "move": "s.LP",
+  "at": 49
+ },
+ "captain_commando|mash|0": {
+  "move": "s.LP",
+  "at": 29
+ },
+ "captain_commando|tech|0": {
+  "move": "cr.LP",
+  "at": 48
+ },
+ "charlie|mash|0": null,
+ "charlie|srk|0": {
+  "move": "cr.LK",
+  "at": 61
+ },
+ "charlie|srk|1": {
+  "move": "cr.LK",
+  "at": 61
+ },
+ "charlie|tech|0": null,
+ "chun_li|mash|0": null,
+ "colossus|mash|0": {
+  "move": "cr.LP",
+  "at": 55
+ },
+ "cyclops|mash|0": {
+  "move": "s.LP",
+  "at": 31
+ },
+ "cyclops|srk|1": {
+  "move": "s.HP",
+  "at": 52
+ },
+ "cyclops|tech|0": {
+  "move": "cr.LK",
+  "at": 34
+ },
+ "dan|mash|0": {
+  "move": "cr.LP",
+  "at": 30
+ },
+ "dan|srk|1": null,
+ "dhalsim|mash|0": null,
+ "doom|mash|0": null,
+ "doom|tech|0": {
+  "move": "s.HP",
+  "at": 56
+ },
+ "felicia|mash|0": null,
+ "felicia|srk|1": {
+  "move": "cr.LK",
+  "at": 36
+ },
+ "felicia|tech|0": null,
+ "gambit|mash|0": null,
+ "gambit|srk|1": {
+  "move": "cr.LK",
+  "at": 39
+ },
+ "gambit|tech|0": {
+  "move": "dash s.LP",
+  "at": 57
+ },
+ "guile|mash|0": null,
+ "guile|tech|0": {
+  "move": "s.HP",
+  "at": 49
+ },
+ "hayato|mash|0": null,
+ "hayato|srk|1": null,
+ "hulk|mash|0": {
+  "move": "dash s.LP",
+  "at": 84
+ },
+ "hulk|tech|0": {
+  "move": "s.LP",
+  "at": 55
+ },
+ "iceman|mash|0": {
+  "move": "s.LP",
+  "at": 30
+ },
+ "iron_man|mash|0": {
+  "move": "cr.LK",
+  "at": 29
+ },
+ "jill|mash|0": {
+  "move": "cr.LP",
+  "at": 30
+ },
+ "jin|mash|0": null,
+ "jin|tech|0": {
+  "move": "cr.LK",
+  "at": 51
+ },
+ "juggernaut|mash|0": {
+  "move": "cr.LK",
+  "at": 36
+ },
+ "ken|mash|0": {
+  "move": "cr.LP",
+  "at": 30
+ },
+ "ken|srk|1": {
+  "move": "cr.LK",
+  "at": 82
+ },
+ "m_bison|mash|0": null,
+ "magneto|mash|0": {
+  "move": "cr.LP",
+  "at": 53
+ },
+ "marrow|mash|0": null,
+ "marrow|srk|1": null,
+ "mega_man|mash|0": {
+  "move": "s.LP",
+  "at": 27
+ },
+ "mega_man|srk|1": {
+  "move": "cr.LP",
+  "at": 59
+ },
+ "morrigan|mash|0": null,
+ "morrigan|tech|0": null,
+ "omega_red|mash|0": null,
+ "omega_red|srk|1": {
+  "move": "s.LP",
+  "at": 50
+ },
+ "omega_red|tech|0": {
+  "move": "cr.LK",
+  "at": 47
+ },
+ "psylocke|mash|0": null,
+ "psylocke|srk|1": null,
+ "psylocke|tech|0": null,
+ "rogue|mash|0": null,
+ "rogue|srk|1": null,
+ "rogue|tech|0": null,
+ "ruby_heart|mash|0": null,
+ "ruby_heart|tech|0": {
+  "move": "s.HP",
+  "at": 52
+ },
+ "sabretooth|mash|0": null,
+ "sabretooth|tech|0": null,
+ "sakura|mash|0": {
+  "move": "cr.LK",
+  "at": 29
+ },
+ "sakura|tech|0": null,
+ "sentinel|mash|0": {
+  "move": "cr.LP",
+  "at": 82
+ },
+ "servbot|tech|0": null,
+ "shuma_gorath|mash|0": null,
+ "shuma_gorath|tech|0": null,
+ "silver_samurai|mash|0": {
+  "move": "cr.LP",
+  "at": 89
+ },
+ "silver_samurai|srk|1": null,
+ "silver_samurai|tech|0": {
+  "move": "cr.LK",
+  "at": 26
+ },
+ "sonson|mash|0": null,
+ "sonson|srk|1": null,
+ "sonson|tech|0": null,
+ "spider_man|mash|0": null,
+ "spider_man|srk|1": {
+  "move": "cr.LP",
+  "at": 52
+ },
+ "spider_man|tech|0": {
+  "move": "s.LP",
+  "at": 46
+ },
+ "spiral|mash|0": null,
+ "spiral|tech|0": null,
+ "storm|mash|0": null,
+ "storm|tech|0": null,
+ "strider|mash|0": null,
+ "strider|tech|0": null,
+ "thanos|mash|0": {
+  "move": "s.LP",
+  "at": 53
+ },
+ "thanos|tech|0": {
+  "move": "s.LP",
+  "at": 58
+ },
+ "tron|mash|0": {
+  "move": "s.LP",
+  "at": 32
+ },
+ "tron|tech|0": {
+  "move": "s.HP",
+  "at": 87
+ },
+ "venom|mash|0": null,
+ "war_machine|mash|0": {
+  "move": "cr.LK",
+  "at": 28
+ },
+ "wolverine|mash|0": null,
+ "wolverine|tech|0": {
+  "move": "s.LP",
+  "at": 44
+ },
+ "zangief|mash|0": {
+  "move": "s.LP",
+  "at": 53
+ },
+ "zangief|srk|0": null,
+ "zangief|srk|1": {
+  "move": "s.HP",
+  "at": 72
+ }
+}

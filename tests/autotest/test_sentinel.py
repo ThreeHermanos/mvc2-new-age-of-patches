@@ -105,7 +105,7 @@ def magneto(d):
     if d == 'tech':
         return [(-10, 1, 'hold', 6)] + mash(['HP'], 5, 29) + [(30, 1, 'hold', 4), (WINDOW, 1, 'release')]
     if d == 'pb':
-        return [(-10, 1, 'hold', 1)] + mash(['LP', 'HP'], 1, 29) + [(WINDOW, 1, 'release')]
+        return [(-10, 1, 'hold', 1)] + mash(['LP', 'HP'], 3, 29) + [(WINDOW, 1, 'release')]
     if d == 'mash':
         return [(-10, 1, 'hold', 2)] + mash(['LK'], -4, 30) + [(WINDOW, 1, 'release')]
     if d == 'fly':

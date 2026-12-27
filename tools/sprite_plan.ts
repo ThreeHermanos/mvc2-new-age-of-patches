@@ -58,8 +58,9 @@ import { poseAt, sceneLayers, VIEW } from '../web/src/design/scene';
 import { PUSH_BOX, playPush, pushBox, stanceOf } from '../web/src/design/push';
 import { matrixOf, moveOf, profileOf, PSYLOCKE, withMeasured } from '../web/src/design/allchars';
 import { pairScene } from '../web/src/design/pairscene';
-import { playRules } from '../web/src/design/hitsim';
-import { playMeasured } from '../web/src/design/measured';
+import { cellScene, ownScene } from '../web/src/design/pairplay';
+import { ownMatrixOf } from '../web/src/design/ownsets';
+import OWNSETS from '../web/src/design/ownsets.json';
 import { inflate } from '../web/src/moves/model';
 import PROFILES from '../web/src/design/profiles.json';
 
@@ -113,21 +114,22 @@ async function main(): Promise<unknown> {
     return args[0] === 'second' ? one(JSON.parse(args[1] || '{}')) : (JSON.parse(args[1]) as any[]).map(one);
   }
   // pair: an any-pair scene (pairscene.ts, the attacker's setup against the defender's answer,
-  // from both characters' own data and profile.ts), played by the same rules as the explorer's
-  // (holdback aside): {"att":0x2C,"def":0x27,"a":"meaty","d":"srk","tr":true}
+  // from both characters' own data and profile.ts), played as the explorer plays it (pairplay.ts):
+  // {"att":0x2C,"def":0x27,"a":"meaty","d":"srk","tr":true}. own: a is one of the attacker's own setups
+  // (ownsets.ts: flyhi, proj, air0, ...)
   if (args[0] === 'pair') {
-    const q = JSON.parse(args[1] || '{}') as { att: number; def: number; a: string; d: string; tr?: boolean; rules?: boolean };
+    const q = JSON.parse(args[1] || '{}') as { att: number; def: number; a: string; d: string; tr?: boolean; own?: boolean; rules?: boolean };
     const B = (PROFILES as any).default ?? PROFILES;
     const prof = (id: number) => ({ ...profileOf(charOf(id), win.MVC2_NORMALS?.[id], win.MVC2_MOVE_LIST?.[id]), kd: B.chars.find((c: any) => c.id === id)?.kd ?? null });
     const A = prof(q.att), D = prof(q.def), PC = charOf(PSYLOCKE), psy = moveOf(PC, 'Psy-Blade', [[21, 12]], 60);
-    const Mx = withMeasured(matrixOf(A, D, psy), B.measured ?? null);
-    const cell = Mx.cells.find(c => c.a === q.a && c.d === q.d && c.tr === (!!q.tr && q.d === 'srk'));
-    if (!cell) throw new Error(`no cell ${q.a} against ${q.d} for ${A.name} and ${D.name}`);
     const cast = async (id: number) => { const C = charOf(id); return { C, pix: await inflate(C.pixels) }; };
-    const P0 = pairScene(cell, A, D, Mx.pair, psy, { A: await cast(q.att), D: await cast(q.def), psy: await cast(PSYLOCKE) });
-    // sides and roles, as engine.ts sets them: the defender's team 0, the attacker's (and Psylocke) 1
-    const P1 = { ...P0, actors: P0.actors.map(x => ({ ...x, team: x.C.id === q.def && x.front ? 0 : 1, point: x.C.id !== PSYLOCKE, assist: x.C.id === PSYLOCKE })) };
-    const S = q.rules === false ? P1 : playPush(playMeasured(playRules(P1 as any, { pushBlock: q.d === 'pb' }), q.d));
+    const casts = { A: await cast(q.att), D: await cast(q.def), psy: await cast(PSYLOCKE) }, tr = !!q.tr && q.d === 'srk';
+    const own = q.own ? ownMatrixOf(A, D, psy, ((OWNSETS as any).default ?? OWNSETS).moves, B.measured ?? null) : null;
+    const Mx = withMeasured(matrixOf(A, D, psy), B.measured ?? null), o = own?.attacks.find(x => x.id === q.a);
+    const cell = (own ?? Mx).cells.find(c => c.a === q.a && c.d === q.d && c.tr === tr);
+    if (!cell || own && !o) throw new Error(`no cell ${q.a} against ${q.d} for ${A.name} and ${D.name}`);
+    const S = o ? ownScene(o, cell, A, D, psy, ((OWNSETS as any).default ?? OWNSETS).moves, casts)
+      : q.rules === false ? pairScene(cell, A, D, Mx.pair, psy, casts) : cellScene(cell, A, D, Mx.pair, psy, casts);
     return dumpScene(S, { name: `${D.name} ${q.d} against ${A.name} ${q.a}`, verdict: cell.title, ev: cell.ev });
   }
   function dumpScene(S: any, head: Record<string, unknown>) {

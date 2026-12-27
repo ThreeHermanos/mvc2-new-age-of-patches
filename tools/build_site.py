@@ -9,6 +9,7 @@
       docs/sources.html     the sources
       docs/design.html      the game mechanics (the design document and the wake-up explorer)
       docs/*.js             the move viewer's data (move_list.js, move_effects.js, ...)
+      docs/wakeup/*.js      the wake-up explorer's recorded scenes, a file a pair (tests/autotest/cast_scenes.py)
       docs/sprites/*.js     the sprites, from your disc (tools/sprite_dump.py)
 
     python tools/build_site.py [OUT] [--no-sprites] [--gzip]
@@ -66,6 +67,8 @@ def main():
     if missing: print('not in docs/ (run the tools that make them):', ', '.join(missing))
     for n in DATA:
         if n not in missing: shutil.copy2(os.path.join(DOCS, n), os.path.join(out, 'docs', n))
+    if os.path.isdir(os.path.join(DOCS, 'wakeup')):
+        shutil.copytree(os.path.join(DOCS, 'wakeup'), os.path.join(out, 'docs', 'wakeup'))
     if sprites:
         src = os.path.join(DOCS, 'sprites')
         if not os.path.exists(os.path.join(src, 'index.js')):

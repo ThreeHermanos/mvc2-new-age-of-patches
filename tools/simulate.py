@@ -46,8 +46,8 @@ import hit_marks as HM  # noqa: E402
 
 DOT_X, DOT_Y = 3 / 5, 7 / 15          # dots a game unit, across and up (docs/sprite-rendering.md)
 # sound.c hit_se_tbl: a hit record's hit_se (byte 0x0D) -> the common sound dm_se_req asks for
-HIT_SE = [0xff, 0x00, 0x01, 0x02, 0x03, 0x00, 0x01, 0x02, 0x03, 0x00, 0x01, 0x02, 0x03, 0x04, 0x05, 0x06,
-          0x06, 0x08, 0x08, 0x0d, 0x00, 0x07, 0x09, 0x0a, 0x0b, 0x0c, 0x0e, 0x0f, 0x10]
+# (read from 1ST_READ.BIN by tools/game_tables.py)
+HIT_SE = json.loads((ROOT / 'web' / 'src' / 'design' / 'game_tables.json').read_text())['hit_se_tbl']
 GUARD_SE = 37                          # pl_dmg.c guard_mark_set (38 for a metal character)
 HIT_VOICES = (42, 43)                  # dm_se_req: voice_req( victim, 42 ), ( victim, 43 )
 FOOTAGE_LAG = 1                        # a Flycast clip shows a game frame's state one frame later
@@ -115,6 +115,15 @@ def explorer(attack, defence, tr=True, call=False):
     """The explorer's scene as the site plays it (engine.ts sceneOf, hitsim.ts's rules)."""
     q = {'a': S._scene_id('attacks', attack), 'd': S._scene_id('defences', defence), 'tr': bool(tr), 'call': bool(call)}
     return _from_plan(S._node('scene', json.dumps(q)))
+
+
+def pair(att, defender, attack, defence, tr=False, own=False):
+    """An any-pair cell as the site plays it (pairscene.ts, played by pairplay.ts): att sets up against
+    defender (names or ids), attack and defence the matrix's column and row ids (allchars.ts: 'meaty',
+    'tjf', ...; 'sg', 'cg', ...). own: attack is one of the attacker's own setups (ownsets.ts: 'flyhi',
+    'proj', ...)."""
+    q = {'att': S.char_id(att), 'def': S.char_id(defender), 'a': attack, 'd': defence, 'tr': bool(tr), 'own': bool(own)}
+    return _from_plan(S._node('pair', json.dumps(q)))
 
 
 def load(path):

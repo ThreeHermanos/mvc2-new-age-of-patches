@@ -13,6 +13,7 @@ const F = fallbackMoves();
 const cells = [];
 // call: Ryu also calls Captain Commando as he gets up (the explorer's call switch)
 for (const call of [false, true]) for (const tr of [false, true]) for (const d of DEFENCES) for (const a of ATTACKS) {
+  if (call && d.id === 'tag') continue;   // no raw tag with an assist on screen
   const o = resolve(a, d, { tr, F, call });
   cells.push({ a: a.id, d: d.id, tr, call, side: o.side, short: o.short, title: o.title, ev: o.ev, cap: o.cap ?? null });
 }

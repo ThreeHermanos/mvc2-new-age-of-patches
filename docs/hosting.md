@@ -19,6 +19,7 @@ This writes `site/` (it is in `.gitignore`):
 | `patch_notes.html` | the players' page, linking to the two tools |
 | `docs/moves.html`, `docs/memory_map.html` | the move viewer and the memory map |
 | `docs/*.js` | the move viewer's data |
+| `docs/wakeup/*.js` | the wake-up explorer's scenes as Flycast played them, a file a pair (about 9 MB before compression) |
 | `docs/sprites/*.js` | the sprites (about 52 MB before compression) |
 
 `--gzip` compresses every file under its own name, so the sprites download at about a quarter

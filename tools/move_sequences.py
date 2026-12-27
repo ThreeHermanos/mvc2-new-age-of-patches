@@ -1500,12 +1500,13 @@ def refine(whole, lab):
 CUR_A = None              # the Anims of the move explore() last ran
 
 def play_len(A, g, i, fr=0):
-    """the frames one play of an animation lasts from frame fr, and whether it loops"""
+    """the frames one play of an animation lasts from frame fr, and whether it loops (a frame of
+    length 0 is passed over: pl_char_move and pl_char_set step on while cg_ctr is 0)"""
     p = A.ptr(g, i) if A else 0
     t = 0; seen = set(); first = True
     while p and p not in seen and p in A.anims:
         seen.add(p); frames, nx = A.anims[p]
-        for ctr, b in frames[(fr if first else 0):]: t += ctr if ctr not in (0, 255) else 1
+        for ctr, b in frames[(fr if first else 0):]: t += 1 if ctr == 255 else ctr
         first = False; p = nx
     return t, bool(p and p in seen)
 

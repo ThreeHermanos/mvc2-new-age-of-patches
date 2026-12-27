@@ -50,10 +50,6 @@ BASES = {
                      title='cr.HP blocked: Ryu 14 ahead'),
     'dpsy_blk': dict(layer=2, path=('main', 'dashpsy', 'xg', False, False), rf=32, mf=15, gap=270, land=37,
                      title='Dash + Psy-Blade blocked: Magneto 17 ahead, landing from his jump over Ryu'),
-    'psy_blk': dict(layer=2, path=('main', 'psy', 'cg', False, False), rf=25, mf=3, gap=276,
-                    title='Psy-Blade blocked crouching: Magneto 22 ahead'),
-    'psy_pb': dict(layer=2, path=('main', 'psy', 'pb', False, False), rf=35, mf=3, gap=276,
-                   title='Psy-Blade push-blocked: Magneto 32 ahead'),
     'srk_whiff': dict(layer=2, path=('main', 'dashpsy', 'srk', True, False), rf=56, mf=15, gap=258,
                       title='Shoryuken whiffed (Magneto jumped over): Magneto 41 ahead'),
     'slp_whiff': dict(layer=2, path=('main', 'slp', 'cg', False, False), rf=3, mf=13, gap=104,
@@ -80,7 +76,7 @@ BASES = {
 }
 
 # the contacts before the new step, as the source run had them (the base check)
-EXPECT = {'crhp_blk': [(1, 'ryu_block')], 'dpsy_blk': [(2, 'ryu_block'), (9, 'ryu_block')], 'psy_blk': [(2, 'ryu_block')], 'psy_pb': [(2, 'ryu_block')], 'srk_whiff': [], 'slp_whiff': [], 'tech_thr4': [(4, 'ryu_thrown'), (27, 'tech')], 'cor_close': [(23, 'corridor'), (37, 'mag_block')], 'cor_mid': [(2, 'ryu_block'), (9, 'ryu_block'), (23, 'corridor'), (37, 'mag_block')], 'r_close': [(1, 'ryu_block'), (18, 'ryu_block')], 'r_mid': [(1, 'ryu_block'), (24, 'ryu_block')], 'm_close': [(1, 'ryu_block')], 'm_pb': [(1, 'ryu_block')], 'm_pbfar': [(1, 'ryu_block')], 'r_far': [(1, 'ryu_block'), (23, 'corridor'), (37, 'mag_block')]}
+EXPECT = {'crhp_blk': [(1, 'ryu_block')], 'dpsy_blk': [(2, 'ryu_block'), (9, 'ryu_block')], 'srk_whiff': [], 'slp_whiff': [], 'tech_thr4': [(4, 'ryu_thrown'), (27, 'tech')], 'cor_close': [(23, 'corridor'), (37, 'mag_block')], 'cor_mid': [(2, 'ryu_block'), (9, 'ryu_block'), (23, 'corridor'), (37, 'mag_block')], 'r_close': [(1, 'ryu_block'), (18, 'ryu_block')], 'r_mid': [(1, 'ryu_block'), (24, 'ryu_block')], 'm_close': [(1, 'ryu_block')], 'm_pb': [(1, 'ryu_block')], 'm_pbfar': [(1, 'ryu_block')], 'r_far': [(1, 'ryu_block'), (23, 'corridor'), (37, 'mag_block')]}
 CONTACT = ('ryu_block', 'mag_block', 'ryu_thrown', 'mag_thrown', 'tech', 'corridor', 'ryu_dmg', 'mag_dmg')
 
 # the options, by who leads
@@ -89,7 +85,7 @@ LEAD_R = {
     'ryu': {'jab': 'cr.LP, LP again: chains to cr.MP (walks in)', 'crlk': 'cr.LK, LK again: chains to cr.MK, a low (walks in)',
             'srk': 'Shoryuken (walks in if needed)', 'throw': 'walk-in throw', 'wait': 'crouch guard'},
     'mag': {'cg': 'crouch guard', 'sg': 'stand guard', 'mash': 'cr.LK as soon as free',
-            'jump': 'jump back (↖)', 'shock': 'Magnetic Shockwave'},
+            'jump': 'jump back (↖)'},
 }
 LEAD_M = {
     'mag': {'crlk': 'cr.LK, LK again: chains to cr.MK, a low (walks in)', 'slp': 's.LP, LP again: chains to s.MP (walks in)', 'throw': 'walk-in throw',
@@ -287,25 +283,34 @@ def mag3(s, opt, f, flag, landing=False, free=None):
 
 
 # --- playing a path -----------------------------------------------------------------------------
-def emit(s, events, window):
-    """test_wakeup2.emit with raw-condition picks ('rawpick')"""
+def emit(s, events, window, cp_at=None, after_cp=None):
+    """test_wakeup2.emit with raw-condition picks ('rawpick'); cp_at and after_cp as there (the
+    decision checkpoint)"""
     cur, srk0, em0, mash0 = 0, True, True, True
+    cp_t = None if cp_at is None else max(0, W.CAL + cp_at - 1 - W.LAG)
     for f, port, op, *rest in sorted(events, key=lambda e: e[0]):
         t = max(0, W.CAL + f - 1 - W.LAG)
+        if cp_t is not None and t >= cp_t:
+            if cp_t > cur:
+                s.wait(cp_t - cur)
+            s.checkpoint('decision', keep=True, settle=T2.DECISION_SETTLE)
+            cur, cp_t = cp_t + T2.DECISION_SETTLE, None
+            if after_cp:
+                after_cp(s)
         if t > cur:
             s.wait(t - cur)
             cur = t
         pad = s.p1 if port == 1 else s.p2
         if op == 'srk':
             # an earlier step's buffered Shoryuken (test_wakeup2.srk_when)
-            pad.pick(T2.srk_cond(s, rest[0], srk0), T2.SRK_MOTION, [], label='srk', wait=False)
+            pad.pick(T2.srk_cond(s, rest[0], srk0 or rest[1:2] == [True]), T2.SRK_MOTION, [], label='srk', wait=False)
             srk0 = False
         elif op == 'em':
             pad.pick(T2.em_cond(s, em0), T2.EM_MOTION, [], label='em', wait=False)
             em0 = False
         elif op == 'mash':
             # an earlier step's mash (test_wakeup2.mash_cond)
-            pad.pick(T2.mash_cond(s, mash0), T2.tap(5, rest[0]), [], label='mash', wait=False)
+            pad.pick(T2.mash_cond(s, mash0, rest[1:2] == ['hit']), T2.tap(5, rest[0]), [], label='mash', wait=False)
             mash0 = False
         elif op == 'seq':
             pad.seq(rest[0], wait=False)

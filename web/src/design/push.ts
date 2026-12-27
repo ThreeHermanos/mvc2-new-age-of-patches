@@ -45,8 +45,9 @@ export function pushBox(C: CharData, stance: number, x: number, y: number, face:
   return { x: x + (face > 0 ? -cx : cx), w, y: y + cy, h };
 }
 
-/** the scene with the push boxes applied: each fighter's pushes added to his offsets (dx) */
-export function playPush<S extends Scene>(S: S): S {
+/** the scene with the push boxes applied: each fighter's pushes added to his offsets (dx). from: the first
+ *  frame they push on (an any-pair setup starts from places that have the earlier pushes in them) */
+export function playPush<S extends Scene>(S: S, from = 0): S {
   const actors = S.actors.map(a => ({ ...a, dx: [...(a.dx ?? new Array(S.total).fill(0))] }));
   // the game's order (pl_push_ck): each of side 0 against side 1's point, then its next fighter
   const side = (k: number) => actors[k].team ?? (k === actors.length - 1 ? 0 : 1);
@@ -55,7 +56,10 @@ export function playPush<S extends Scene>(S: S): S {
   const pairs = point(B).flatMap(b => point(A).map(a => [a, b] as [number, number]));
   const off = actors.map(() => 0);
   const ox = new Array(actors.length).fill(0).map(() => new Array(S.total).fill(0));
+  const held = actors.map(() => false);
   for (let t = 0; t < S.total; t++) {
+    // (one held is where his thrower's grip has him, the thrower's own pushes in it)
+    actors.forEach((a, k) => { const by = poseAt(a, t)?.s.heldBy; if (by != null && !held[k]) off[k] = off[by]; held[k] = by != null; });
     const st = actors.map(a => {
       const p = poseAt(a, t); if (!p || !p.fr) return null;
       const halt = (p.s.fz ?? []).some(([f, L]) => t >= f && t < f + L);
@@ -64,7 +68,7 @@ export function playPush<S extends Scene>(S: S): S {
       const stance = a.assist && p.s.g === 1 && p.s.i === 1 ? STAND : stanceOf(p.s.g, p.s.i, p.y);
       return { p, halt, stance, out: p.s.g === THROW || p.s.g === CAUGHT || p.s.g === CHANGE && p.s.i === HOP && a.assist, pushed: !!p.s.pushed };
     });
-    for (const [a, b] of pairs) {
+    if (t >= from) for (const [a, b] of pairs) {
       const u = st[a], v = st[b]; if (!u || !v || u.out || v.out || u.halt && v.halt) continue;
       const xu = u.p.x + off[a], xv = v.p.x + off[b];
       const pu = pushBox(actors[a].C, u.stance, xu, u.p.y, u.p.s.face), pv = pushBox(actors[b].C, v.stance, xv, v.p.y, v.p.s.face);

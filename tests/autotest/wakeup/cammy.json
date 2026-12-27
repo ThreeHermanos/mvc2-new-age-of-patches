@@ -194,6 +194,33 @@
      41
     ]
    },
+   "crHP": {
+    "name": "cr.HP",
+    "anim": [
+     [
+      9,
+      2
+     ]
+    ],
+    "startup": 9,
+    "active": 4,
+    "total": 34,
+    "inv": 0,
+    "guard": "mid",
+    "level": 3,
+    "down": 0,
+    "input": {
+     "stick": 2,
+     "btns": [
+      "HP"
+     ]
+    },
+    "reach": 98,
+    "height": [
+     44,
+     86
+    ]
+   },
    "stepHP": {
     "name": "s.HP",
     "anim": [
@@ -382,6 +409,7 @@
    "gSlp": 57,
    "gOvh": null,
    "gIoh": 57,
+   "gCrhp": 57,
    "iohLow": 78,
    "cTop": 68,
    "ioh": {
@@ -404,6 +432,13 @@
     "cr": true
    },
    "shk": {
+    "s": true,
+    "c": true,
+    "j": true,
+    "cr": true,
+    "ci": true
+   },
+   "crhp": {
     "s": true,
     "c": true,
     "j": true,
@@ -452,13 +487,8 @@
    },
    {
     "id": "bait",
-    "name": "Wait and block",
-    "short": "Bait"
-   },
-   {
-    "id": "psy",
-    "name": "Psylocke α assist alone",
-    "short": "Assist"
+    "name": "Shimmy (back off and block)",
+    "short": "Shimmy"
    },
    {
     "id": "late",
@@ -487,22 +517,22 @@
    {
     "id": "tjf",
     "name": "Tri-jump j.LK, in front",
-    "why": "n/a after a sweep: Cammy is free on frame -28 after his cr.HK against Ryu (measured), and this setup's first input is on frame -36"
+    "why": "n/a after a sweep: Cammy is free on frame -28 after his cr.HK against Ryu (measured); this setup starts on frame -36"
    },
    {
     "id": "tjx",
     "name": "Tri-jump j.HK, cross-up",
-    "why": "n/a after a sweep: Cammy is free on frame -28 after his cr.HK against Ryu (measured), and this setup's first input is on frame -36"
+    "why": "n/a after a sweep: Cammy is free on frame -28 after his cr.HK against Ryu (measured); this setup starts on frame -36"
    },
    {
     "id": "dashpsy",
     "name": "Dash, assist, jump over",
-    "why": "a cross-up: the explorer only draws it for the 8-way air dashers, and which plain jumps cross up isn't in the data"
+    "why": "a cross-up: drawn only for 8-way air dashers; which plain jumps cross up isn't in the data"
    },
    {
     "id": "tje",
     "name": "Empty tri-jump, cr.LK on landing",
-    "why": "n/a after a sweep: Cammy is free on frame -28 after his cr.HK against Ryu (measured), and this setup's first input is on frame -36"
+    "why": "n/a after a sweep: Cammy is free on frame -28 after his cr.HK against Ryu (measured); this setup starts on frame -36"
    }
   ],
   "defences": [
@@ -538,8 +568,8 @@
    },
    {
     "id": "tech",
-    "name": "Hold →, mash HP (tech; else →+s.HP)",
-    "short": "→+HP"
+    "name": "Throw attempt (→+HP mashed; out of reach, →+s.HP)",
+    "short": "Throw"
    },
    {
     "id": "pb",
@@ -552,9 +582,24 @@
     "short": "Reversal"
    },
    {
+    "id": "up_shoryuken",
+    "name": "↑ on frame 1, then Shoryuken on frame 2 (→↓↘ + P)",
+    "short": "↑ Shoryuken"
+   },
+   {
+    "id": "up_hadouken",
+    "name": "↑ on frame 1, then Hadouken on frame 2 (↓↘→ + P)",
+    "short": "↑ Hadouken"
+   },
+   {
     "id": "mash",
     "name": "Mash cr.LP",
     "short": "Mash"
+   },
+   {
+    "id": "tag",
+    "name": "Raw tag (LP+LK: partner 1)",
+    "short": "Raw tag"
    },
    {
     "id": "roll",
@@ -645,7 +690,7 @@
     "short": "thrown",
     "title": "Thrown on frame 4",
     "why": [
-     "Ryu can't be thrown during the get-up nor before nml_catch_ng_timer is 0. It reaches 0 on frame 4 in Ryu's own move, and which side moves first swaps every frame (pl_list_set, game_timer0 & 1): a throw on frame 4 grabs only when Ryu's side moved first, and the setup makes it so (measured).",
+     "Ryu can't be thrown during the get-up or before nml_catch_ng_timer reaches 0, on frame 4 of his own move. Which side moves first swaps every frame (pl_list_set, game_timer0 & 1): a throw on frame 4 grabs only when Ryu's side moves first, and the setup arranges that (measured).",
      "With nothing out Ryu isn't guarding, and can be thrown (catch_ck refuses only N_GUARD)."
     ],
     "ev": {
@@ -670,32 +715,6 @@
     },
     "basis": "rule",
     "uses": []
-   },
-   {
-    "a": "psy",
-    "d": "sg",
-    "tr": false,
-    "side": "M",
-    "short": "blocked, then low",
-    "title": "Blocks the assist; Cammy dashes in low",
-    "why": [
-     "An assist's attack counts for proximity guard like the point's own.",
-     "A mid is blocked standing or crouching.",
-     "Cammy is free while Ryu still guards standing: his cr.LK, a low, hits on frame 30."
-    ],
-    "ev": {
-     "k": "blk",
-     "at": 2,
-     "from": 2,
-     "crouch": false,
-     "by": "psy",
-     "then": 30
-    },
-    "basis": "inferred",
-    "uses": [
-     "cr.LK (low, start-up 4) reaches Ryu's standing guard: true",
-     "Cammy is free first by Magneto's margin (a forward dash under the Psy-Blade), measured only with Magneto against Ryu"
-    ]
    },
    {
     "a": "late",
@@ -726,7 +745,7 @@
     "short": "block",
     "title": "No throw yet: s.HP is blocked",
     "why": [
-     "Ryu can't be thrown during the get-up nor before nml_catch_ng_timer is 0. It reaches 0 on frame 4 in Ryu's own move, and which side moves first swaps every frame (pl_list_set, game_timer0 & 1): a throw on frame 4 grabs only when Ryu's side moved first, and the setup makes it so (measured).",
+     "Ryu can't be thrown during the get-up or before nml_catch_ng_timer reaches 0, on frame 4 of his own move. Which side moves first swaps every frame (pl_list_set, game_timer0 & 1): a throw on frame 4 grabs only when Ryu's side moves first, and the setup arranges that (measured).",
      "No throw comes out before frame 4 (nor on frame 4 when Cammy's side moves first): the →+HP is Cammy's s.HP (pl_nml_atck_ck)."
     ],
     "ev": {
@@ -821,7 +840,7 @@
     "short": "thrown",
     "title": "Thrown on frame 4",
     "why": [
-     "Ryu can't be thrown during the get-up nor before nml_catch_ng_timer is 0. It reaches 0 on frame 4 in Ryu's own move, and which side moves first swaps every frame (pl_list_set, game_timer0 & 1): a throw on frame 4 grabs only when Ryu's side moved first, and the setup makes it so (measured).",
+     "Ryu can't be thrown during the get-up or before nml_catch_ng_timer reaches 0, on frame 4 of his own move. Which side moves first swaps every frame (pl_list_set, game_timer0 & 1): a throw on frame 4 grabs only when Ryu's side moves first, and the setup arranges that (measured).",
      "With nothing out Ryu isn't guarding, and can be thrown (catch_ck refuses only N_GUARD)."
     ],
     "ev": {
@@ -848,30 +867,6 @@
     },
     "basis": "rule",
     "uses": []
-   },
-   {
-    "a": "psy",
-    "d": "cg",
-    "tr": false,
-    "side": "N",
-    "short": "block",
-    "title": "Blocks the assist",
-    "why": [
-     "An assist's attack counts for proximity guard like the point's own.",
-     "A mid is blocked standing or crouching."
-    ],
-    "ev": {
-     "k": "blk",
-     "at": 2,
-     "from": 2,
-     "crouch": true,
-     "by": "psy",
-     "why": "Cammy is ahead, but Ryu is crouch-guarding: his lows are blocked and no overhead of his is fast enough (measured with Magneto against Ryu)."
-    },
-    "basis": "data",
-    "uses": [
-     "the Psy-Blade reaches the height of Ryu's crouching guard: true"
-    ]
    },
    {
     "a": "late",
@@ -904,7 +899,7 @@
     "short": "block",
     "title": "No throw yet: s.HP is blocked",
     "why": [
-     "Ryu can't be thrown during the get-up nor before nml_catch_ng_timer is 0. It reaches 0 on frame 4 in Ryu's own move, and which side moves first swaps every frame (pl_list_set, game_timer0 & 1): a throw on frame 4 grabs only when Ryu's side moved first, and the setup makes it so (measured).",
+     "Ryu can't be thrown during the get-up or before nml_catch_ng_timer reaches 0, on frame 4 of his own move. Which side moves first swaps every frame (pl_list_set, game_timer0 & 1): a throw on frame 4 grabs only when Ryu's side moves first, and the setup arranges that (measured).",
      "No throw comes out before frame 4 (nor on frame 4 when Cammy's side moves first): the →+HP is Cammy's s.HP (pl_nml_atck_ck)."
     ],
     "ev": {
@@ -991,7 +986,7 @@
     "short": "thrown",
     "title": "Thrown on frame 4",
     "why": [
-     "Ryu can't be thrown during the get-up nor before nml_catch_ng_timer is 0. It reaches 0 on frame 4 in Ryu's own move, and which side moves first swaps every frame (pl_list_set, game_timer0 & 1): a throw on frame 4 grabs only when Ryu's side moved first, and the setup makes it so (measured).",
+     "Ryu can't be thrown during the get-up or before nml_catch_ng_timer reaches 0, on frame 4 of his own move. Which side moves first swaps every frame (pl_list_set, game_timer0 & 1): a throw on frame 4 grabs only when Ryu's side moves first, and the setup arranges that (measured).",
      "With nothing out Ryu isn't guarding, and can be thrown (catch_ck refuses only N_GUARD)."
     ],
     "ev": {
@@ -1013,25 +1008,6 @@
     ],
     "ev": {
      "k": "none"
-    },
-    "basis": "rule",
-    "uses": []
-   },
-   {
-    "a": "psy",
-    "d": "xg",
-    "tr": false,
-    "side": "M",
-    "short": "hit",
-    "title": "Holding toward the assist is no guard",
-    "why": [
-     "An assist's attack counts for proximity guard like the point's own."
-    ],
-    "ev": {
-     "k": "hitR",
-     "at": 2,
-     "how": "hi",
-     "by": "psy"
     },
     "basis": "rule",
     "uses": []
@@ -1065,7 +1041,7 @@
     "short": "hit",
     "title": "No throw yet: s.HP hits",
     "why": [
-     "Ryu can't be thrown during the get-up nor before nml_catch_ng_timer is 0. It reaches 0 on frame 4 in Ryu's own move, and which side moves first swaps every frame (pl_list_set, game_timer0 & 1): a throw on frame 4 grabs only when Ryu's side moved first, and the setup makes it so (measured).",
+     "Ryu can't be thrown during the get-up or before nml_catch_ng_timer reaches 0, on frame 4 of his own move. Which side moves first swaps every frame (pl_list_set, game_timer0 & 1): a throw on frame 4 grabs only when Ryu's side moves first, and the setup arranges that (measured).",
      "No throw comes out before frame 4 (nor on frame 4 when Cammy's side moves first): the →+HP is Cammy's s.HP (pl_nml_atck_ck).",
      "Ryu only guards once an attack of Cammy's side is out (proximity guard, pl_guard_req_ck): holding back with nothing out is a walk."
     ],
@@ -1162,7 +1138,7 @@
     "short": "whiffs",
     "title": "Jumps clear of the throw; the s.HP misses",
     "why": [
-     "Ryu can't be thrown during the get-up nor before nml_catch_ng_timer is 0. It reaches 0 on frame 4 in Ryu's own move, and which side moves first swaps every frame (pl_list_set, game_timer0 & 1): a throw on frame 4 grabs only when Ryu's side moved first, and the setup makes it so (measured).",
+     "Ryu can't be thrown during the get-up or before nml_catch_ng_timer reaches 0, on frame 4 of his own move. Which side moves first swaps every frame (pl_list_set, game_timer0 & 1): a throw on frame 4 grabs only when Ryu's side moves first, and the setup arranges that (measured).",
      "Ryu leaves the ground on frame 5: a ground throw can't take an airborne fighter (catch_stance_ck), so →+HP comes out as Cammy's s.HP (pl_nml_atck_ck)."
     ],
     "ev": {
@@ -1194,33 +1170,6 @@
     ]
    },
    {
-    "a": "psy",
-    "d": "ub",
-    "tr": false,
-    "side": "M",
-    "short": "blocked, then low",
-    "title": "Blocks the assist; Cammy dashes in low",
-    "why": [
-     "An assist's attack counts for proximity guard like the point's own.",
-     "pl_stand_ret checks guard before jump: with an attack out, ↖ is a standing guard.",
-     "Cammy is free while Ryu still guards standing: his cr.LK, a low, hits on frame 30."
-    ],
-    "ev": {
-     "k": "blk",
-     "at": 2,
-     "from": 2,
-     "crouch": false,
-     "by": "psy",
-     "then": 30
-    },
-    "basis": "inferred",
-    "uses": [
-     "Ryu's pre-jump: 4 frames",
-     "cr.LK (low, start-up 4) reaches Ryu's standing guard: true",
-     "Cammy is free first by Magneto's margin (a forward dash under the Psy-Blade), measured only with Magneto against Ryu"
-    ]
-   },
-   {
     "a": "late",
     "d": "ub",
     "tr": false,
@@ -1230,7 +1179,7 @@
     "why": [
      "Up held as the get-up ends starts the jump on frame 1; its 4 pre-jump frames are on the ground but have the jump's hurt boxes.",
      "By frame 8 the jump has risen 37 dots, clear of the cr.LK's hit box.",
-     "Cammy has recovered by frame 20 and Ryu only lands on about 51: escaping gains nothing."
+     "Cammy is free on 20 and Ryu lands only on about 51: escaping gains nothing."
     ],
     "ev": {
      "k": "esc"
@@ -1278,7 +1227,7 @@
     "why": [
      "Up held as the get-up ends starts the jump on frame 1; its 4 pre-jump frames are on the ground but have the jump's hurt boxes.",
      "The jump's hurt box doesn't come down to the cr.LK's hit box.",
-     "Cammy has recovered by frame 13 and Ryu only lands on about 51: escaping gains nothing."
+     "Cammy is free on 13 and Ryu lands only on about 51: escaping gains nothing."
     ],
     "ev": {
      "k": "esc"
@@ -1344,9 +1293,9 @@
     "short": "escapes",
     "title": "Jumps clear of the throw and the s.HP",
     "why": [
-     "Ryu can't be thrown during the get-up nor before nml_catch_ng_timer is 0. It reaches 0 on frame 4 in Ryu's own move, and which side moves first swaps every frame (pl_list_set, game_timer0 & 1): a throw on frame 4 grabs only when Ryu's side moved first, and the setup makes it so (measured).",
+     "Ryu can't be thrown during the get-up or before nml_catch_ng_timer reaches 0, on frame 4 of his own move. Which side moves first swaps every frame (pl_list_set, game_timer0 & 1): a throw on frame 4 grabs only when Ryu's side moves first, and the setup arranges that (measured).",
      "Ryu leaves the ground on frame 5: a ground throw can't take an airborne fighter (catch_stance_ck), so →+HP comes out as Cammy's s.HP (pl_nml_atck_ck).",
-     "Cammy has recovered by frame 35 and Ryu only lands on about 51: escaping gains nothing."
+     "Cammy is free on 35 and Ryu lands only on about 51: escaping gains nothing."
     ],
     "ev": {
      "k": "esc"
@@ -1378,29 +1327,6 @@
     ]
    },
    {
-    "a": "psy",
-    "d": "nj",
-    "tr": false,
-    "side": "M",
-    "short": "hit",
-    "title": "The blade hits the jump start",
-    "why": [
-     "Up held as the get-up ends starts the jump on frame 1; its 4 pre-jump frames are on the ground but have the jump's hurt boxes.",
-     "An assist's attack counts for proximity guard like the point's own."
-    ],
-    "ev": {
-     "k": "hitR",
-     "at": 2,
-     "how": "hi",
-     "by": "psy"
-    },
-    "basis": "data",
-    "uses": [
-     "Ryu's pre-jump: 4 frames",
-     "the Psy-Blade reaches the height of the jump's box: true"
-    ]
-   },
-   {
     "a": "late",
     "d": "nj",
     "tr": false,
@@ -1410,7 +1336,7 @@
     "why": [
      "Up held as the get-up ends starts the jump on frame 1; its 4 pre-jump frames are on the ground but have the jump's hurt boxes.",
      "By frame 8 the jump has risen 35 dots, clear of the cr.LK's hit box.",
-     "Cammy has recovered by frame 20 and Ryu only lands on about 51: escaping gains nothing."
+     "Cammy is free on 20 and Ryu lands only on about 51: escaping gains nothing."
     ],
     "ev": {
      "k": "esc"
@@ -1431,7 +1357,7 @@
     "title": "s.HP misses the jump",
     "why": [
      "No throw comes out before frame 4 (nor on frame 4 when Cammy's side moves first): the →+HP is Cammy's s.HP (pl_nml_atck_ck).",
-     "Cammy has recovered by frame 32 and Ryu only lands on about 51: escaping gains nothing."
+     "Cammy is free on 32 and Ryu lands only on about 51: escaping gains nothing."
     ],
     "ev": {
      "k": "esc"
@@ -1453,7 +1379,7 @@
     "why": [
      "Up held as the get-up ends starts the jump on frame 1; its 4 pre-jump frames are on the ground but have the jump's hurt boxes.",
      "The jump's hurt box doesn't come down to the cr.LK's hit box.",
-     "Cammy has recovered by frame 13 and Ryu only lands on about 51: escaping gains nothing."
+     "Cammy is free on 13 and Ryu lands only on about 51: escaping gains nothing."
     ],
     "ev": {
      "k": "esc"
@@ -1519,9 +1445,9 @@
     "short": "escapes",
     "title": "Jumps clear of the throw and the s.HP",
     "why": [
-     "Ryu can't be thrown during the get-up nor before nml_catch_ng_timer is 0. It reaches 0 on frame 4 in Ryu's own move, and which side moves first swaps every frame (pl_list_set, game_timer0 & 1): a throw on frame 4 grabs only when Ryu's side moved first, and the setup makes it so (measured).",
+     "Ryu can't be thrown during the get-up or before nml_catch_ng_timer reaches 0, on frame 4 of his own move. Which side moves first swaps every frame (pl_list_set, game_timer0 & 1): a throw on frame 4 grabs only when Ryu's side moves first, and the setup arranges that (measured).",
      "Ryu leaves the ground on frame 5: a ground throw can't take an airborne fighter (catch_stance_ck), so →+HP comes out as Cammy's s.HP (pl_nml_atck_ck).",
-     "Cammy has recovered by frame 35 and Ryu only lands on about 51: escaping gains nothing."
+     "Cammy is free on 35 and Ryu lands only on about 51: escaping gains nothing."
     ],
     "ev": {
      "k": "esc"
@@ -1553,29 +1479,6 @@
     ]
    },
    {
-    "a": "psy",
-    "d": "fj",
-    "tr": false,
-    "side": "M",
-    "short": "hit",
-    "title": "The blade hits the jump start",
-    "why": [
-     "Up held as the get-up ends starts the jump on frame 1; its 4 pre-jump frames are on the ground but have the jump's hurt boxes.",
-     "An assist's attack counts for proximity guard like the point's own."
-    ],
-    "ev": {
-     "k": "hitR",
-     "at": 2,
-     "how": "hi",
-     "by": "psy"
-    },
-    "basis": "data",
-    "uses": [
-     "Ryu's pre-jump: 4 frames",
-     "the Psy-Blade reaches the height of the jump's box: true"
-    ]
-   },
-   {
     "a": "late",
     "d": "fj",
     "tr": false,
@@ -1585,7 +1488,7 @@
     "why": [
      "Up held as the get-up ends starts the jump on frame 1; its 4 pre-jump frames are on the ground but have the jump's hurt boxes.",
      "By frame 8 the jump has risen 36 dots, clear of the cr.LK's hit box.",
-     "Cammy has recovered by frame 20 and Ryu only lands on about 51: escaping gains nothing."
+     "Cammy is free on 20 and Ryu lands only on about 51: escaping gains nothing."
     ],
     "ev": {
      "k": "esc"
@@ -1606,7 +1509,7 @@
     "title": "s.HP misses the jump",
     "why": [
      "No throw comes out before frame 4 (nor on frame 4 when Cammy's side moves first): the →+HP is Cammy's s.HP (pl_nml_atck_ck).",
-     "Cammy has recovered by frame 32 and Ryu only lands on about 51: escaping gains nothing."
+     "Cammy is free on 32 and Ryu lands only on about 51: escaping gains nothing."
     ],
     "ev": {
      "k": "esc"
@@ -1683,7 +1586,7 @@
     "short": "tech",
     "title": "Throw broken: both knocked apart",
     "why": [
-     "Ryu can't be thrown during the get-up nor before nml_catch_ng_timer is 0. It reaches 0 on frame 4 in Ryu's own move, and which side moves first swaps every frame (pl_list_set, game_timer0 & 1): a throw on frame 4 grabs only when Ryu's side moved first, and the setup makes it so (measured).",
+     "Ryu can't be thrown during the get-up or before nml_catch_ng_timer reaches 0, on frame 4 of his own move. Which side moves first swaps every frame (pl_list_set, game_timer0 & 1): a throw on frame 4 grabs only when Ryu's side moves first, and the setup arranges that (measured).",
      "After the 10-frame freeze, ← or → with HP or HK breaks the throw for 4 frames (pl_catch_escape).",
      "Grabbed on frame 4, knocked apart on 27 (measured with Ryu)."
     ],
@@ -1703,7 +1606,7 @@
     "short": "block",
     "title": "→+s.HP blocked: Ryu -13, out of reach",
     "why": [
-     "Measured with Magneto against Ryu: the attacker blocks twice (27 and about 40) and ends about 255 units (153 dots) away, free 6 frames before Ryu; the punish has to reach Ryu's recovery from there. Magneto's s.LP does: it hits Ryu on 74 from 264 units.",
+     "Measured with Magneto against Ryu: the attacker blocks twice (27 and about 40) and ends about 255 units (153 dots) away, free 6 frames before Ryu; the punish must reach Ryu's recovery from there. Magneto's s.LP does: it hits Ryu on 74 from 264 units.",
      "Cammy's s.LP reaches 138."
     ],
     "ev": {
@@ -1711,30 +1614,11 @@
     },
     "basis": "inferred",
     "uses": [
-     "Ryu's throw reaches 59 dots; the baiting Cammy is about 86.5 dots away on frame 5 (walk_spd_tbl, from the Magneto vs Ryu measurement)",
+     "Ryu's throw reaches 59 dots; the shimmying Cammy is about 86.5 dots away on frame 5 (walk_spd_tbl, from the Magneto vs Ryu measurement)",
      "→+s.HP on block: -13",
      "Cammy's s.LP reaches 138 dots into Ryu's stepping punch recovery; about 153 apart once both are free",
      "the two blocks push Cammy about as far as Magneto from Ryu"
     ]
-   },
-   {
-    "a": "psy",
-    "d": "tech",
-    "tr": false,
-    "side": "M",
-    "short": "hit",
-    "title": "Holding → is no guard",
-    "why": [
-     "An assist's attack counts for proximity guard like the point's own."
-    ],
-    "ev": {
-     "k": "hitR",
-     "at": 2,
-     "how": "hi",
-     "by": "psy"
-    },
-    "basis": "rule",
-    "uses": []
    },
    {
     "a": "late",
@@ -1859,8 +1743,8 @@
     "short": "tech",
     "title": "Thrown, but the mash breaks it",
     "why": [
-     "Nothing was blocked, so LP+HP isn't a push block: in a crouch the game checks normals before the dash (act_crouching), so it is Ryu's cr.HP, pressed on frame 3 (frame 1's press is lost in the get-up; measured with Ryu) and active on 12.",
-     "Ryu can't be thrown during the get-up nor before nml_catch_ng_timer is 0. It reaches 0 on frame 4 in Ryu's own move, and which side moves first swaps every frame (pl_list_set, game_timer0 & 1): a throw on frame 4 grabs only when Ryu's side moved first, and the setup makes it so (measured).",
+     "Nothing was blocked, so LP+HP isn't a push block: in a crouch normals are checked before the dash (act_crouching), so it is Ryu's cr.HP, pressed on frame 3 (frame 1's press is lost in the get-up; measured with Ryu) and active on 12.",
+     "Ryu can't be thrown during the get-up or before nml_catch_ng_timer reaches 0, on frame 4 of his own move. Which side moves first swaps every frame (pl_list_set, game_timer0 & 1): a throw on frame 4 grabs only when Ryu's side moves first, and the setup arranges that (measured).",
      "A fighter starting an attack can be thrown, but ↙ holds back, so an HP pressed in the 4 frames after the throw's freeze breaks it (pl_catch_escape: ← or → with HP or HK). Grabbed on 4, apart on 27 (measured with Ryu)."
     ],
     "ev": {
@@ -1882,8 +1766,8 @@
     "short": "block",
     "title": "Cammy blocks the cr.HP, pushed out of reach",
     "why": [
-     "Nothing was blocked, so LP+HP isn't a push block: in a crouch the game checks normals before the dash (act_crouching), so it is Ryu's cr.HP, pressed on frame 3 (frame 1's press is lost in the get-up; measured with Ryu) and active on 12.",
-     "Blocked it leaves Ryu -7, but the block pushes Cammy away and nothing of his reaches before Ryu recovers."
+     "Nothing was blocked, so LP+HP isn't a push block: in a crouch normals are checked before the dash (act_crouching), so it is Ryu's cr.HP, pressed on frame 3 (frame 1's press is lost in the get-up; measured with Ryu) and active on 12.",
+     "Blocked, it leaves Ryu -7, but the block pushes Cammy away: nothing of his reaches before Ryu recovers."
     ],
     "ev": {
      "k": "none",
@@ -1896,30 +1780,6 @@
     ]
    },
    {
-    "a": "psy",
-    "d": "pb",
-    "tr": false,
-    "side": "N",
-    "short": "push",
-    "title": "Blocks; the push block moves Psylocke",
-    "why": [
-     "A push block moves the fighter whose attack was blocked (dm_at_w)."
-    ],
-    "ev": {
-     "k": "blk",
-     "at": 2,
-     "from": 2,
-     "crouch": true,
-     "by": "psy",
-     "pb": true,
-     "why": "Cammy is ahead, but Ryu is crouch-guarding: his lows are blocked and no overhead of his is fast enough (measured with Magneto against Ryu)."
-    },
-    "basis": "data",
-    "uses": [
-     "the Psy-Blade reaches the crouching guard's height: true"
-    ]
-   },
-   {
     "a": "late",
     "d": "pb",
     "tr": false,
@@ -1927,7 +1787,7 @@
     "short": "hit",
     "title": "The cr.LK hits the cr.HP's start-up",
     "why": [
-     "Nothing was blocked, so LP+HP isn't a push block: in a crouch the game checks normals before the dash (act_crouching), so it is Ryu's cr.HP, pressed on frame 3 (frame 1's press is lost in the get-up; measured with Ryu) and active on 12.",
+     "Nothing was blocked, so LP+HP isn't a push block: in a crouch normals are checked before the dash (act_crouching), so it is Ryu's cr.HP, pressed on frame 3 (frame 1's press is lost in the get-up; measured with Ryu) and active on 12.",
      "An attack's start-up is no guard."
     ],
     "ev": {
@@ -1950,7 +1810,7 @@
     "short": "hit",
     "title": "The s.HP hits the cr.HP's start-up",
     "why": [
-     "Nothing was blocked, so LP+HP isn't a push block: in a crouch the game checks normals before the dash (act_crouching), so it is Ryu's cr.HP, pressed on frame 3 (frame 1's press is lost in the get-up; measured with Ryu) and active on 12.",
+     "Nothing was blocked, so LP+HP isn't a push block: in a crouch normals are checked before the dash (act_crouching), so it is Ryu's cr.HP, pressed on frame 3 (frame 1's press is lost in the get-up; measured with Ryu) and active on 12.",
      "An attack's start-up is no guard."
     ],
     "ev": {
@@ -2038,7 +1898,7 @@
     "title": "No reversal: thrown on frame 4",
     "why": [
      "In the original game a special pressed during the get-up is refused (sp_ok_ck, N_GET_UP) and the earliest one starts on frame 2: Ryu stands up holding the motion's last direction, not guarding.",
-     "Ryu can't be thrown during the get-up nor before nml_catch_ng_timer is 0. It reaches 0 on frame 4 in Ryu's own move, and which side moves first swaps every frame (pl_list_set, game_timer0 & 1): a throw on frame 4 grabs only when Ryu's side moved first, and the setup makes it so (measured)."
+     "Ryu can't be thrown during the get-up or before nml_catch_ng_timer reaches 0, on frame 4 of his own move. Which side moves first swaps every frame (pl_list_set, game_timer0 & 1): a throw on frame 4 grabs only when Ryu's side moves first, and the setup arranges that (measured)."
     ],
     "ev": {
      "k": "thrR",
@@ -2064,28 +1924,6 @@
     },
     "basis": "rule",
     "uses": []
-   },
-   {
-    "a": "psy",
-    "d": "srk",
-    "tr": false,
-    "side": "M",
-    "short": "hit",
-    "title": "No reversal: the blade hits",
-    "why": [
-     "In the original game a special pressed during the get-up is refused (sp_ok_ck, N_GET_UP) and the earliest one starts on frame 2: Ryu stands up holding the motion's last direction, not guarding.",
-     "An assist's attack counts for proximity guard like the point's own."
-    ],
-    "ev": {
-     "k": "hitR",
-     "at": 2,
-     "how": "cr",
-     "by": "psy"
-    },
-    "basis": "data",
-    "uses": [
-     "the blade reaches the crouch: true"
-    ]
    },
    {
     "a": "late",
@@ -2132,13 +1970,209 @@
    },
    {
     "a": "meaty",
+    "d": "up_shoryuken",
+    "tr": false,
+    "uses": [],
+    "side": "N",
+    "short": "…",
+    "title": "Not worked out or tested yet",
+    "why": [],
+    "ev": {
+     "k": "none"
+    },
+    "basis": "inferred"
+   },
+   {
+    "a": "shk",
+    "d": "up_shoryuken",
+    "tr": false,
+    "uses": [],
+    "side": "N",
+    "short": "…",
+    "title": "Not worked out or tested yet",
+    "why": [],
+    "ev": {
+     "k": "none"
+    },
+    "basis": "inferred"
+   },
+   {
+    "a": "slp",
+    "d": "up_shoryuken",
+    "tr": false,
+    "uses": [],
+    "side": "N",
+    "short": "…",
+    "title": "Not worked out or tested yet",
+    "why": [],
+    "ev": {
+     "k": "none"
+    },
+    "basis": "inferred"
+   },
+   {
+    "a": "thr4",
+    "d": "up_shoryuken",
+    "tr": false,
+    "uses": [],
+    "side": "N",
+    "short": "…",
+    "title": "Not worked out or tested yet",
+    "why": [],
+    "ev": {
+     "k": "none"
+    },
+    "basis": "inferred"
+   },
+   {
+    "a": "bait",
+    "d": "up_shoryuken",
+    "tr": false,
+    "uses": [],
+    "side": "N",
+    "short": "…",
+    "title": "Not worked out or tested yet",
+    "why": [],
+    "ev": {
+     "k": "none"
+    },
+    "basis": "inferred"
+   },
+   {
+    "a": "late",
+    "d": "up_shoryuken",
+    "tr": false,
+    "uses": [],
+    "side": "N",
+    "short": "…",
+    "title": "Not worked out or tested yet",
+    "why": [],
+    "ev": {
+     "k": "none"
+    },
+    "basis": "inferred"
+   },
+   {
+    "a": "thr1",
+    "d": "up_shoryuken",
+    "tr": false,
+    "uses": [],
+    "side": "N",
+    "short": "…",
+    "title": "Not worked out or tested yet",
+    "why": [],
+    "ev": {
+     "k": "none"
+    },
+    "basis": "inferred"
+   },
+   {
+    "a": "meaty",
+    "d": "up_hadouken",
+    "tr": false,
+    "uses": [],
+    "side": "N",
+    "short": "…",
+    "title": "Not worked out or tested yet",
+    "why": [],
+    "ev": {
+     "k": "none"
+    },
+    "basis": "inferred"
+   },
+   {
+    "a": "shk",
+    "d": "up_hadouken",
+    "tr": false,
+    "uses": [],
+    "side": "N",
+    "short": "…",
+    "title": "Not worked out or tested yet",
+    "why": [],
+    "ev": {
+     "k": "none"
+    },
+    "basis": "inferred"
+   },
+   {
+    "a": "slp",
+    "d": "up_hadouken",
+    "tr": false,
+    "uses": [],
+    "side": "N",
+    "short": "…",
+    "title": "Not worked out or tested yet",
+    "why": [],
+    "ev": {
+     "k": "none"
+    },
+    "basis": "inferred"
+   },
+   {
+    "a": "thr4",
+    "d": "up_hadouken",
+    "tr": false,
+    "uses": [],
+    "side": "N",
+    "short": "…",
+    "title": "Not worked out or tested yet",
+    "why": [],
+    "ev": {
+     "k": "none"
+    },
+    "basis": "inferred"
+   },
+   {
+    "a": "bait",
+    "d": "up_hadouken",
+    "tr": false,
+    "uses": [],
+    "side": "N",
+    "short": "…",
+    "title": "Not worked out or tested yet",
+    "why": [],
+    "ev": {
+     "k": "none"
+    },
+    "basis": "inferred"
+   },
+   {
+    "a": "late",
+    "d": "up_hadouken",
+    "tr": false,
+    "uses": [],
+    "side": "N",
+    "short": "…",
+    "title": "Not worked out or tested yet",
+    "why": [],
+    "ev": {
+     "k": "none"
+    },
+    "basis": "inferred"
+   },
+   {
+    "a": "thr1",
+    "d": "up_hadouken",
+    "tr": false,
+    "uses": [],
+    "side": "N",
+    "short": "…",
+    "title": "Not worked out or tested yet",
+    "why": [],
+    "ev": {
+     "k": "none"
+    },
+    "basis": "inferred"
+   },
+   {
+    "a": "meaty",
     "d": "mash",
     "tr": false,
     "side": "M",
     "short": "hit",
     "title": "The attack is active first",
     "why": [
-     "Normals are not held over from the get-up, so the jab has to be pressed on frame 1 itself; a mash does that.",
+     "Normals aren't held over from the get-up: the jab must be pressed on frame 1 itself, as a mash does.",
      "It is active on frame 5."
     ],
     "ev": {
@@ -2161,7 +2195,7 @@
     "short": "hit",
     "title": "The attack is active first",
     "why": [
-     "Normals are not held over from the get-up, so the jab has to be pressed on frame 1 itself; a mash does that.",
+     "Normals aren't held over from the get-up: the jab must be pressed on frame 1 itself, as a mash does.",
      "It is active on frame 5."
     ],
     "ev": {
@@ -2184,7 +2218,7 @@
     "short": "hit",
     "title": "The attack is active first",
     "why": [
-     "Normals are not held over from the get-up, so the jab has to be pressed on frame 1 itself; a mash does that.",
+     "Normals aren't held over from the get-up: the jab must be pressed on frame 1 itself, as a mash does.",
      "It is active on frame 5."
     ],
     "ev": {
@@ -2207,7 +2241,7 @@
     "short": "thrown",
     "title": "Thrown as the jab comes out",
     "why": [
-     "Ryu can't be thrown during the get-up nor before nml_catch_ng_timer is 0. It reaches 0 on frame 4 in Ryu's own move, and which side moves first swaps every frame (pl_list_set, game_timer0 & 1): a throw on frame 4 grabs only when Ryu's side moved first, and the setup makes it so (measured).",
+     "Ryu can't be thrown during the get-up or before nml_catch_ng_timer reaches 0, on frame 4 of his own move. Which side moves first swaps every frame (pl_list_set, game_timer0 & 1): a throw on frame 4 grabs only when Ryu's side moves first, and the setup arranges that (measured).",
      "Throws are settled before the frame's hit check (play_move), so a throw beats an attack that becomes active that frame."
     ],
     "ev": {
@@ -2227,7 +2261,7 @@
     "short": "punished",
     "title": "The jabs are blocked; Cammy punishes the crouching jabber",
     "why": [
-     "Cammy blocks the jab and is free before Ryu stops jabbing. Ryu crouches as he jabs, so the follow-up is the quickest normal that reaches a crouch (Magneto against Ryu: free on 26, his cr.LP reaches the crouching Ryu from 222 units and hits on 30 with no dash; the s.LP blast passes over a crouch; measured by the runner's s.punish)."
+     "Cammy blocks the jab and is free before Ryu stops jabbing. Ryu crouches as he jabs, so the follow-up is the quickest normal that reaches a crouch (measured with Magneto against Ryu: free on 26, his cr.LP reaches the crouching Ryu from 222 units and hits on 30 with no dash; the s.LP blast passes over a crouch)."
     ],
     "ev": {
      "k": "punish",
@@ -2237,30 +2271,8 @@
     "basis": "inferred",
     "uses": [
      "cr.LP pressed on frame 2 (the mash presses on even frames), active on 5",
-     "cr.LP reaches the baiting Cammy (about 86.5 dots away on frame 5): true",
-     "Cammy is free while Ryu still jabs, and something of his reaches the crouching jabber (measured with Magneto against Ryu)"
-    ]
-   },
-   {
-    "a": "psy",
-    "d": "mash",
-    "tr": false,
-    "side": "M",
-    "short": "hit",
-    "title": "The blade is active first",
-    "why": [
-     "An assist's attack counts for proximity guard like the point's own."
-    ],
-    "ev": {
-     "k": "hitR",
-     "at": 2,
-     "how": "cr",
-     "by": "psy"
-    },
-    "basis": "data",
-    "uses": [
-     "cr.LP pressed on frame 2 (the mash presses on even frames), active on 5",
-     "the blade reaches the crouch: true"
+     "cr.LP reaches the shimmying Cammy (about 86.5 dots away on frame 5): true",
+     "Cammy is free while Ryu still jabs, and something of his reaches the crouching jabber (measured with Magneto: so against Ryu and 22 of 53 others, the rest guard in time)"
     ]
    },
    {
@@ -2309,21 +2321,168 @@
    },
    {
     "a": "meaty",
+    "d": "tag",
+    "tr": false,
+    "uses": [
+     "cr.LK reaches the standing Ryu: true"
+    ],
+    "basis": "inferred",
+    "side": "M",
+    "short": "hit",
+    "title": "Hit on frame 1, before the tag can start",
+    "why": [
+     "LP+LK can't be entered in the get-up: the earliest press that counts is frame 2 (pl_change_ck, measured)."
+    ],
+    "ev": {
+     "k": "hitR",
+     "at": 1,
+     "how": "hi",
+     "by": "att"
+    }
+   },
+   {
+    "a": "shk",
+    "d": "tag",
+    "tr": false,
+    "uses": [
+     "s.HK reaches the standing Ryu: true"
+    ],
+    "basis": "inferred",
+    "side": "M",
+    "short": "hit",
+    "title": "Hit on frame 1, before the tag can start",
+    "why": [
+     "LP+LK can't be entered in the get-up: the earliest press that counts is frame 2 (pl_change_ck, measured)."
+    ],
+    "ev": {
+     "k": "hitR",
+     "at": 1,
+     "how": "hi",
+     "by": "att"
+    }
+   },
+   {
+    "a": "slp",
+    "d": "tag",
+    "tr": false,
+    "uses": [
+     "s.LP reaches the standing Ryu: true"
+    ],
+    "basis": "inferred",
+    "side": "M",
+    "short": "hit",
+    "title": "Hit on frame 1, before the tag can start",
+    "why": [
+     "LP+LK can't be entered in the get-up: the earliest press that counts is frame 2 (pl_change_ck, measured)."
+    ],
+    "ev": {
+     "k": "hitR",
+     "at": 1,
+     "how": "hi",
+     "by": "att"
+    }
+   },
+   {
+    "a": "thr4",
+    "d": "tag",
+    "tr": false,
+    "uses": [],
+    "basis": "inferred",
+    "side": "R",
+    "short": "tag hits",
+    "title": "Captain Commando's kick hits Cammy, still recovering",
+    "why": [
+     "LP+LK can't be entered in the get-up: the earliest press that counts is frame 2 (pl_change_ck, measured).",
+     "From the tag's first frame Ryu can't be hit or thrown (measured)."
+    ],
+    "ev": {
+     "k": "hitM",
+     "at": 26,
+     "by": "tag"
+    }
+   },
+   {
+    "a": "bait",
+    "d": "tag",
+    "tr": false,
+    "uses": [],
+    "basis": "inferred",
+    "side": "M",
+    "short": "punished",
+    "title": "Cammy blocks Captain Commando's kick and punishes him",
+    "why": [
+     "LP+LK can't be entered in the get-up: the earliest press that counts is frame 2 (pl_change_ck, measured).",
+     "From the tag's first frame Ryu can't be hit or thrown (measured).",
+     "Captain Commando lands on about 49 and is free on 89; Cammy is free about 30 frames sooner (measured with Magneto)."
+    ],
+    "ev": {
+     "k": "punish",
+     "at": 61,
+     "blocked": 31,
+     "from": 59
+    }
+   },
+   {
+    "a": "late",
+    "d": "tag",
+    "tr": false,
+    "uses": [
+     "cr.LK reaches the standing Ryu: true"
+    ],
+    "basis": "inferred",
+    "side": "M",
+    "short": "punished",
+    "title": "Cammy blocks Captain Commando's kick and punishes him",
+    "why": [
+     "LP+LK can't be entered in the get-up: the earliest press that counts is frame 2 (pl_change_ck, measured).",
+     "From the tag's first frame Ryu can't be hit or thrown (measured).",
+     "Captain Commando lands on about 49 and is free on 89; Cammy is free about 30 frames sooner (measured with Magneto)."
+    ],
+    "ev": {
+     "k": "punish",
+     "at": 61,
+     "blocked": 31,
+     "from": 59
+    }
+   },
+   {
+    "a": "thr1",
+    "d": "tag",
+    "tr": false,
+    "uses": [
+     "s.HP active on 9"
+    ],
+    "basis": "inferred",
+    "side": "R",
+    "short": "tag hits",
+    "title": "Captain Commando's kick hits Cammy, still recovering",
+    "why": [
+     "LP+LK can't be entered in the get-up: the earliest press that counts is frame 2 (pl_change_ck, measured).",
+     "From the tag's first frame Ryu can't be hit or thrown (measured)."
+    ],
+    "ev": {
+     "k": "hitM",
+     "at": 26,
+     "by": "tag"
+    }
+   },
+   {
+    "a": "meaty",
     "d": "roll",
     "tr": false,
     "side": "N",
     "short": "n/a",
     "title": "After a sweep he rolls as he lands: no setup is ready",
     "why": [
-     "Ryu can roll after a sweep: ← ↙ ↓ + a button during the knockdown, and he rolls forward (42 frames) as he lands, with no lying state (the sweep's reaction sets ukemi_flag, as a throw does; measured after Ken's and Magneto's sweeps on Ryu). The attacker is still recovering from his sweep then, so no setup here can be ready for it.",
-     "These cells assume the all-pairs knockdown, the attacker's sweep (the launcher, held down, for Hulk, Spiral and Blackheart). The explorer's Magneto vs Ryu knocks down with the air-combo slam instead, which gives no roll."
+     "Ryu can roll after a sweep: ← ↙ ↓ + a button during the knockdown rolls him forward (42 frames) as he lands, with no lying state (the sweep's reaction sets ukemi_flag, as a throw does; measured after Ken's and Magneto's sweeps on Ryu). The attacker is still recovering from his sweep, so no setup is ready for it.",
+     "These cells follow the all-pairs knockdown: the attacker's sweep (for Hulk, Spiral and Blackheart, the launcher, held down). The explorer's Magneto vs Ryu knocks down with the air-combo slam, which gives no roll."
     ],
     "ev": {
      "k": "none"
     },
     "basis": "data",
     "uses": [
-     "he rolls as he lands from the sweep, before the attacker has recovered from it"
+     "he rolls as he lands from the sweep, before the attacker recovers"
     ]
    },
    {
@@ -2334,15 +2493,15 @@
     "short": "n/a",
     "title": "After a sweep he rolls as he lands: no setup is ready",
     "why": [
-     "Ryu can roll after a sweep: ← ↙ ↓ + a button during the knockdown, and he rolls forward (42 frames) as he lands, with no lying state (the sweep's reaction sets ukemi_flag, as a throw does; measured after Ken's and Magneto's sweeps on Ryu). The attacker is still recovering from his sweep then, so no setup here can be ready for it.",
-     "These cells assume the all-pairs knockdown, the attacker's sweep (the launcher, held down, for Hulk, Spiral and Blackheart). The explorer's Magneto vs Ryu knocks down with the air-combo slam instead, which gives no roll."
+     "Ryu can roll after a sweep: ← ↙ ↓ + a button during the knockdown rolls him forward (42 frames) as he lands, with no lying state (the sweep's reaction sets ukemi_flag, as a throw does; measured after Ken's and Magneto's sweeps on Ryu). The attacker is still recovering from his sweep, so no setup is ready for it.",
+     "These cells follow the all-pairs knockdown: the attacker's sweep (for Hulk, Spiral and Blackheart, the launcher, held down). The explorer's Magneto vs Ryu knocks down with the air-combo slam, which gives no roll."
     ],
     "ev": {
      "k": "none"
     },
     "basis": "data",
     "uses": [
-     "he rolls as he lands from the sweep, before the attacker has recovered from it"
+     "he rolls as he lands from the sweep, before the attacker recovers"
     ]
    },
    {
@@ -2353,15 +2512,15 @@
     "short": "n/a",
     "title": "After a sweep he rolls as he lands: no setup is ready",
     "why": [
-     "Ryu can roll after a sweep: ← ↙ ↓ + a button during the knockdown, and he rolls forward (42 frames) as he lands, with no lying state (the sweep's reaction sets ukemi_flag, as a throw does; measured after Ken's and Magneto's sweeps on Ryu). The attacker is still recovering from his sweep then, so no setup here can be ready for it.",
-     "These cells assume the all-pairs knockdown, the attacker's sweep (the launcher, held down, for Hulk, Spiral and Blackheart). The explorer's Magneto vs Ryu knocks down with the air-combo slam instead, which gives no roll."
+     "Ryu can roll after a sweep: ← ↙ ↓ + a button during the knockdown rolls him forward (42 frames) as he lands, with no lying state (the sweep's reaction sets ukemi_flag, as a throw does; measured after Ken's and Magneto's sweeps on Ryu). The attacker is still recovering from his sweep, so no setup is ready for it.",
+     "These cells follow the all-pairs knockdown: the attacker's sweep (for Hulk, Spiral and Blackheart, the launcher, held down). The explorer's Magneto vs Ryu knocks down with the air-combo slam, which gives no roll."
     ],
     "ev": {
      "k": "none"
     },
     "basis": "data",
     "uses": [
-     "he rolls as he lands from the sweep, before the attacker has recovered from it"
+     "he rolls as he lands from the sweep, before the attacker recovers"
     ]
    },
    {
@@ -2372,15 +2531,15 @@
     "short": "n/a",
     "title": "After a sweep he rolls as he lands: no setup is ready",
     "why": [
-     "Ryu can roll after a sweep: ← ↙ ↓ + a button during the knockdown, and he rolls forward (42 frames) as he lands, with no lying state (the sweep's reaction sets ukemi_flag, as a throw does; measured after Ken's and Magneto's sweeps on Ryu). The attacker is still recovering from his sweep then, so no setup here can be ready for it.",
-     "These cells assume the all-pairs knockdown, the attacker's sweep (the launcher, held down, for Hulk, Spiral and Blackheart). The explorer's Magneto vs Ryu knocks down with the air-combo slam instead, which gives no roll."
+     "Ryu can roll after a sweep: ← ↙ ↓ + a button during the knockdown rolls him forward (42 frames) as he lands, with no lying state (the sweep's reaction sets ukemi_flag, as a throw does; measured after Ken's and Magneto's sweeps on Ryu). The attacker is still recovering from his sweep, so no setup is ready for it.",
+     "These cells follow the all-pairs knockdown: the attacker's sweep (for Hulk, Spiral and Blackheart, the launcher, held down). The explorer's Magneto vs Ryu knocks down with the air-combo slam, which gives no roll."
     ],
     "ev": {
      "k": "none"
     },
     "basis": "data",
     "uses": [
-     "he rolls as he lands from the sweep, before the attacker has recovered from it"
+     "he rolls as he lands from the sweep, before the attacker recovers"
     ]
    },
    {
@@ -2391,34 +2550,15 @@
     "short": "n/a",
     "title": "After a sweep he rolls as he lands: no setup is ready",
     "why": [
-     "Ryu can roll after a sweep: ← ↙ ↓ + a button during the knockdown, and he rolls forward (42 frames) as he lands, with no lying state (the sweep's reaction sets ukemi_flag, as a throw does; measured after Ken's and Magneto's sweeps on Ryu). The attacker is still recovering from his sweep then, so no setup here can be ready for it.",
-     "These cells assume the all-pairs knockdown, the attacker's sweep (the launcher, held down, for Hulk, Spiral and Blackheart). The explorer's Magneto vs Ryu knocks down with the air-combo slam instead, which gives no roll."
+     "Ryu can roll after a sweep: ← ↙ ↓ + a button during the knockdown rolls him forward (42 frames) as he lands, with no lying state (the sweep's reaction sets ukemi_flag, as a throw does; measured after Ken's and Magneto's sweeps on Ryu). The attacker is still recovering from his sweep, so no setup is ready for it.",
+     "These cells follow the all-pairs knockdown: the attacker's sweep (for Hulk, Spiral and Blackheart, the launcher, held down). The explorer's Magneto vs Ryu knocks down with the air-combo slam, which gives no roll."
     ],
     "ev": {
      "k": "none"
     },
     "basis": "data",
     "uses": [
-     "he rolls as he lands from the sweep, before the attacker has recovered from it"
-    ]
-   },
-   {
-    "a": "psy",
-    "d": "roll",
-    "tr": false,
-    "side": "N",
-    "short": "n/a",
-    "title": "After a sweep he rolls as he lands: no setup is ready",
-    "why": [
-     "Ryu can roll after a sweep: ← ↙ ↓ + a button during the knockdown, and he rolls forward (42 frames) as he lands, with no lying state (the sweep's reaction sets ukemi_flag, as a throw does; measured after Ken's and Magneto's sweeps on Ryu). The attacker is still recovering from his sweep then, so no setup here can be ready for it.",
-     "These cells assume the all-pairs knockdown, the attacker's sweep (the launcher, held down, for Hulk, Spiral and Blackheart). The explorer's Magneto vs Ryu knocks down with the air-combo slam instead, which gives no roll."
-    ],
-    "ev": {
-     "k": "none"
-    },
-    "basis": "data",
-    "uses": [
-     "he rolls as he lands from the sweep, before the attacker has recovered from it"
+     "he rolls as he lands from the sweep, before the attacker recovers"
     ]
    },
    {
@@ -2429,15 +2569,15 @@
     "short": "n/a",
     "title": "After a sweep he rolls as he lands: no setup is ready",
     "why": [
-     "Ryu can roll after a sweep: ← ↙ ↓ + a button during the knockdown, and he rolls forward (42 frames) as he lands, with no lying state (the sweep's reaction sets ukemi_flag, as a throw does; measured after Ken's and Magneto's sweeps on Ryu). The attacker is still recovering from his sweep then, so no setup here can be ready for it.",
-     "These cells assume the all-pairs knockdown, the attacker's sweep (the launcher, held down, for Hulk, Spiral and Blackheart). The explorer's Magneto vs Ryu knocks down with the air-combo slam instead, which gives no roll."
+     "Ryu can roll after a sweep: ← ↙ ↓ + a button during the knockdown rolls him forward (42 frames) as he lands, with no lying state (the sweep's reaction sets ukemi_flag, as a throw does; measured after Ken's and Magneto's sweeps on Ryu). The attacker is still recovering from his sweep, so no setup is ready for it.",
+     "These cells follow the all-pairs knockdown: the attacker's sweep (for Hulk, Spiral and Blackheart, the launcher, held down). The explorer's Magneto vs Ryu knocks down with the air-combo slam, which gives no roll."
     ],
     "ev": {
      "k": "none"
     },
     "basis": "data",
     "uses": [
-     "he rolls as he lands from the sweep, before the attacker has recovered from it"
+     "he rolls as he lands from the sweep, before the attacker recovers"
     ]
    },
    {
@@ -2448,15 +2588,15 @@
     "short": "n/a",
     "title": "After a sweep he rolls as he lands: no setup is ready",
     "why": [
-     "Ryu can roll after a sweep: ← ↙ ↓ + a button during the knockdown, and he rolls forward (42 frames) as he lands, with no lying state (the sweep's reaction sets ukemi_flag, as a throw does; measured after Ken's and Magneto's sweeps on Ryu). The attacker is still recovering from his sweep then, so no setup here can be ready for it.",
-     "These cells assume the all-pairs knockdown, the attacker's sweep (the launcher, held down, for Hulk, Spiral and Blackheart). The explorer's Magneto vs Ryu knocks down with the air-combo slam instead, which gives no roll."
+     "Ryu can roll after a sweep: ← ↙ ↓ + a button during the knockdown rolls him forward (42 frames) as he lands, with no lying state (the sweep's reaction sets ukemi_flag, as a throw does; measured after Ken's and Magneto's sweeps on Ryu). The attacker is still recovering from his sweep, so no setup is ready for it.",
+     "These cells follow the all-pairs knockdown: the attacker's sweep (for Hulk, Spiral and Blackheart, the launcher, held down). The explorer's Magneto vs Ryu knocks down with the air-combo slam, which gives no roll."
     ],
     "ev": {
      "k": "none"
     },
     "basis": "data",
     "uses": [
-     "he rolls as he lands from the sweep, before the attacker has recovered from it"
+     "he rolls as he lands from the sweep, before the attacker recovers"
     ]
    },
    {
@@ -2537,7 +2677,7 @@
     "title": "Shoryuken (L) can't be thrown",
     "why": [
      "True Reversals keeps the press from the get-up's last 10 frames and starts the special on frame 1.",
-     "Ryu can't be thrown during the get-up nor before nml_catch_ng_timer is 0. It reaches 0 on frame 4 in Ryu's own move, and which side moves first swaps every frame (pl_list_set, game_timer0 & 1): a throw on frame 4 grabs only when Ryu's side moved first, and the setup makes it so (measured)."
+     "Ryu can't be thrown during the get-up or before nml_catch_ng_timer reaches 0, on frame 4 of his own move. Which side moves first swaps every frame (pl_list_set, game_timer0 & 1): a throw on frame 4 grabs only when Ryu's side moves first, and the setup arranges that (measured)."
     ],
     "ev": {
      "k": "hitM",
@@ -2556,7 +2696,7 @@
     "tr": true,
     "side": "M",
     "short": "punished",
-    "title": "Shoryuken (L) misses the baiting Cammy: punished",
+    "title": "Shoryuken (L) misses the shimmying Cammy: punished",
     "why": [
      "At the edge of its reach: the walking-back Cammy is out of it, and punishes the landing on 44 (measured).",
      "Model gap: Within 3 dots, as above. Measured: a miss."
@@ -2568,34 +2708,9 @@
     "basis": "measured",
     "uses": [
      "Shoryuken (L): starts on frame 1, active on 4, no hurt or throw box on 1–13, 40 frames",
-     "Shoryuken (L) reaches 87 dots; the baiting Cammy is about 87 dots away on frame 4",
-     "within a few dots either way: measured, Ryu's Shoryuken (L) missed Ken and blocked on Akuma at the same 86 against 87",
+     "Shoryuken (L) reaches 87 dots; the shimmying Cammy is about 87 dots away on frame 4",
+     "within a few dots: measured, Ryu's Shoryuken (L) misses Ken and is blocked by Akuma at the same 86 against 87",
      "measured cell"
-    ]
-   },
-   {
-    "a": "psy",
-    "d": "srk",
-    "tr": true,
-    "side": "R",
-    "short": "trade",
-    "title": "Hits Psylocke; Cammy answers from afar",
-    "why": [
-     "True Reversals keeps the press from the get-up's last 10 frames and starts the special on frame 1.",
-     "The point is free while Psylocke attacks, but far away.",
-     "Measured with Magneto against Ryu: Psylocke takes 23; Magneto's s.LP blast hits Ryu on frame 42 (4 damage). A trade the defender wins."
-    ],
-    "ev": {
-     "k": "hitPsy",
-     "at": 4,
-     "then": 36,
-     "why": "A trade in Ryu's favour: Psylocke loses far more than Ryu (measured with Magneto against Ryu: 23 against 4)."
-    },
-    "basis": "inferred",
-    "uses": [
-     "Shoryuken (L): starts on frame 1, active on 4, no hurt or throw box on 1–13, 40 frames",
-     "Shoryuken (L) reaches Psylocke",
-     "Cammy answers from afar with something that reaches (Magneto's s.LP blast, measured against Ryu), and Shoryuken (L) on Psylocke outdamages it"
     ]
    },
    {
@@ -2643,12 +2758,163 @@
      "the attack first reaches Shoryuken (L)'s hurt boxes on frame none of 9-11",
      "Shoryuken (L) reaches Cammy at 46: true"
     ]
+   },
+   {
+    "a": "meaty",
+    "d": "tag",
+    "tr": true,
+    "uses": [
+     "cr.LK reaches the standing Ryu: true"
+    ],
+    "basis": "inferred",
+    "side": "M",
+    "short": "punished",
+    "title": "Cammy blocks Captain Commando's kick and punishes him",
+    "why": [
+     "LP+LK can't be entered in the get-up: with True Reversals a press on exactly frame 1 starts the tag there (pl_change_ck, measured).",
+     "From the tag's first frame Ryu can't be hit or thrown (measured).",
+     "Captain Commando lands on about 49 and is free on 89; Cammy is free about 30 frames sooner (measured with Magneto)."
+    ],
+    "ev": {
+     "k": "punish",
+     "at": 61,
+     "blocked": 31,
+     "from": 59
+    }
+   },
+   {
+    "a": "shk",
+    "d": "tag",
+    "tr": true,
+    "uses": [
+     "s.HK reaches the standing Ryu: true"
+    ],
+    "basis": "inferred",
+    "side": "R",
+    "short": "tag hits",
+    "title": "Captain Commando's kick hits Cammy, still recovering",
+    "why": [
+     "LP+LK can't be entered in the get-up: with True Reversals a press on exactly frame 1 starts the tag there (pl_change_ck, measured).",
+     "From the tag's first frame Ryu can't be hit or thrown (measured)."
+    ],
+    "ev": {
+     "k": "hitM",
+     "at": 31,
+     "by": "tag"
+    }
+   },
+   {
+    "a": "slp",
+    "d": "tag",
+    "tr": true,
+    "uses": [
+     "s.LP reaches the standing Ryu: true"
+    ],
+    "basis": "inferred",
+    "side": "M",
+    "short": "punished",
+    "title": "Cammy blocks Captain Commando's kick and punishes him",
+    "why": [
+     "LP+LK can't be entered in the get-up: with True Reversals a press on exactly frame 1 starts the tag there (pl_change_ck, measured).",
+     "From the tag's first frame Ryu can't be hit or thrown (measured).",
+     "Captain Commando lands on about 49 and is free on 89; Cammy is free about 30 frames sooner (measured with Magneto)."
+    ],
+    "ev": {
+     "k": "punish",
+     "at": 61,
+     "blocked": 31,
+     "from": 59
+    }
+   },
+   {
+    "a": "thr4",
+    "d": "tag",
+    "tr": true,
+    "uses": [],
+    "basis": "inferred",
+    "side": "R",
+    "short": "tag hits",
+    "title": "Captain Commando's kick hits Cammy, still recovering",
+    "why": [
+     "LP+LK can't be entered in the get-up: with True Reversals a press on exactly frame 1 starts the tag there (pl_change_ck, measured).",
+     "From the tag's first frame Ryu can't be hit or thrown (measured)."
+    ],
+    "ev": {
+     "k": "hitM",
+     "at": 26,
+     "by": "tag"
+    }
+   },
+   {
+    "a": "bait",
+    "d": "tag",
+    "tr": true,
+    "uses": [],
+    "basis": "inferred",
+    "side": "M",
+    "short": "punished",
+    "title": "Cammy blocks Captain Commando's kick and punishes him",
+    "why": [
+     "LP+LK can't be entered in the get-up: with True Reversals a press on exactly frame 1 starts the tag there (pl_change_ck, measured).",
+     "From the tag's first frame Ryu can't be hit or thrown (measured).",
+     "Captain Commando lands on about 49 and is free on 89; Cammy is free about 30 frames sooner (measured with Magneto)."
+    ],
+    "ev": {
+     "k": "punish",
+     "at": 61,
+     "blocked": 31,
+     "from": 59
+    }
+   },
+   {
+    "a": "late",
+    "d": "tag",
+    "tr": true,
+    "uses": [
+     "cr.LK reaches the standing Ryu: true"
+    ],
+    "basis": "inferred",
+    "side": "M",
+    "short": "punished",
+    "title": "Cammy blocks Captain Commando's kick and punishes him",
+    "why": [
+     "LP+LK can't be entered in the get-up: with True Reversals a press on exactly frame 1 starts the tag there (pl_change_ck, measured).",
+     "From the tag's first frame Ryu can't be hit or thrown (measured).",
+     "Captain Commando lands on about 49 and is free on 89; Cammy is free about 30 frames sooner (measured with Magneto)."
+    ],
+    "ev": {
+     "k": "punish",
+     "at": 61,
+     "blocked": 31,
+     "from": 59
+    }
+   },
+   {
+    "a": "thr1",
+    "d": "tag",
+    "tr": true,
+    "uses": [
+     "s.HP active on 9"
+    ],
+    "basis": "inferred",
+    "side": "R",
+    "short": "tag hits",
+    "title": "Captain Commando's kick hits Cammy, still recovering",
+    "why": [
+     "LP+LK can't be entered in the get-up: with True Reversals a press on exactly frame 1 starts the tag there (pl_change_ck, measured).",
+     "From the tag's first frame Ryu can't be hit or thrown (measured)."
+    ],
+    "ev": {
+     "k": "hitM",
+     "at": 26,
+     "by": "tag"
+    }
    }
   ],
   "basis": {
-   "data": 71,
-   "inferred": 12,
-   "rule": 12,
+   "data": 64,
+   "inferred": 37,
+   "rule": 10,
    "measured": 1
   }
  },
@@ -2666,6 +2932,7 @@
    "gSlp": 66,
    "gOvh": null,
    "gIoh": 66,
+   "gCrhp": 66,
    "iohLow": 83.46875,
    "cTop": 61,
    "ioh": {
@@ -2688,6 +2955,13 @@
     "cr": true
    },
    "shk": {
+    "s": true,
+    "c": true,
+    "j": true,
+    "cr": true,
+    "ci": true
+   },
+   "crhp": {
     "s": true,
     "c": true,
     "j": true,
@@ -2720,9 +2994,9 @@
     "short": "cr.LK"
    },
    {
-    "id": "shk",
-    "name": "Meaty s.HK",
-    "short": "s.HK"
+    "id": "crhp",
+    "name": "Meaty cr.HP (the launcher)",
+    "short": "cr.HP"
    },
    {
     "id": "slp",
@@ -2741,8 +3015,8 @@
    },
    {
     "id": "bait",
-    "name": "Wait and block",
-    "short": "Bait"
+    "name": "Shimmy (back off and block)",
+    "short": "Shimmy"
    },
    {
     "id": "late",
@@ -2771,22 +3045,17 @@
    {
     "id": "tjx",
     "name": "Tri-jump j.HK, cross-up",
-    "why": "n/a after a sweep: Magneto is free on frame -21 after his cr.HK against Cammy (measured), and this setup's first input is on frame -24; the air-combo slam (test_wakeup.py's knockdown) doesn't knock Cammy down (measured: the combo drops)"
-   },
-   {
-    "id": "psy",
-    "name": "Psylocke α assist alone",
-    "why": "n/a after a sweep: Magneto is free on frame -21 after his cr.HK against Cammy (measured), and this setup's first input is on frame -26; the air-combo slam (test_wakeup.py's knockdown) doesn't knock Cammy down (measured: the combo drops)"
+    "why": "n/a after a sweep: Magneto is free on frame -21 after his cr.HK against Cammy (measured); this setup starts on frame -24; the air-combo slam (test_wakeup.py's knockdown) doesn't knock Cammy down (measured: the combo drops)"
    },
    {
     "id": "dashpsy",
     "name": "Dash, assist, jump over",
-    "why": "n/a after a sweep: Magneto is free on frame -21 after his cr.HK against Cammy (measured), and this setup's first input is on frame -26; the air-combo slam (test_wakeup.py's knockdown) doesn't knock Cammy down (measured: the combo drops)"
+    "why": "n/a after a sweep: Magneto is free on frame -21 after his cr.HK against Cammy (measured); this setup starts on frame -26; the air-combo slam (test_wakeup.py's knockdown) doesn't knock Cammy down (measured: the combo drops)"
    },
    {
     "id": "tje",
     "name": "Empty tri-jump, cr.LK on landing",
-    "why": "Magneto's air dash comes out 10 frames into the super jump at the earliest and lasts 23 frames, skimming 16 dots up, then he falls for 10 more: the earliest empty tri-jump after a knockdown lands on frame 19 (measured)"
+    "why": "Magneto's air dash comes out 10 frames into the super jump at the earliest and lasts 23 frames, 16 dots up; he falls for 10 more: the earliest empty tri-jump after a knockdown lands on frame 19 (measured)"
    }
   ],
   "defences": [
@@ -2822,8 +3091,8 @@
    },
    {
     "id": "tech",
-    "name": "Hold →, mash HP (tech; else s.HP)",
-    "short": "→+HP"
+    "name": "Throw attempt (→+HP mashed; out of reach, s.HP)",
+    "short": "Throw"
    },
    {
     "id": "pb",
@@ -2836,9 +3105,24 @@
     "short": "Reversal"
    },
    {
+    "id": "up_cannon_spike",
+    "name": "↑ on frame 1, then Cannon Spike on frame 2 (→↓↘ + K)",
+    "short": "↑ Cannon Spike"
+   },
+   {
+    "id": "up_reverse_shaft_breaker",
+    "name": "↑ on frame 1, then Reverse Shaft Breaker on frame 2 (↓↙← + 2K)",
+    "short": "↑ Reverse Shaft Breaker"
+   },
+   {
     "id": "mash",
     "name": "Mash cr.LP",
     "short": "Mash"
+   },
+   {
+    "id": "tag",
+    "name": "Raw tag (LP+LK: partner 1)",
+    "short": "Raw tag"
    },
    {
     "id": "roll",
@@ -2870,12 +3154,12 @@
     ]
    },
    {
-    "a": "shk",
+    "a": "crhp",
     "d": "sg",
     "tr": false,
     "side": "N",
     "short": "block",
-    "title": "Blocked standing: Magneto -9, out of reach",
+    "title": "Blocked standing: Magneto -14, out of reach",
     "why": [
      "A mid is blocked standing or crouching."
     ],
@@ -2889,9 +3173,9 @@
     },
     "basis": "inferred",
     "uses": [
-     "s.HK (mid) reaches Cammy's standing guard: true",
-     "s.HK on block -9",
-     "a punish reaches Magneto after the s.HK's pushback (not modelled; measured with Magneto's s.HK: out of reach)"
+     "cr.HP (mid) reaches Cammy's standing guard: true",
+     "cr.HP on block -14",
+     "a punish reaches Magneto after the cr.HP's pushback (not modelled; measured with Magneto's s.HK: out of reach)"
     ]
    },
    {
@@ -2955,7 +3239,7 @@
     "short": "thrown",
     "title": "Thrown on frame 4",
     "why": [
-     "Cammy can't be thrown during the get-up nor before nml_catch_ng_timer is 0. It reaches 0 on frame 4 in Cammy's own move, and which side moves first swaps every frame (pl_list_set, game_timer0 & 1): a throw on frame 4 grabs only when Cammy's side moved first, and the setup makes it so (measured).",
+     "Cammy can't be thrown during the get-up or before nml_catch_ng_timer reaches 0, on frame 4 of his own move. Which side moves first swaps every frame (pl_list_set, game_timer0 & 1): a throw on frame 4 grabs only when Cammy's side moves first, and the setup arranges that (measured).",
      "With nothing out Cammy isn't guarding, and can be thrown (catch_ck refuses only N_GUARD)."
     ],
     "ev": {
@@ -3010,7 +3294,7 @@
     "short": "block",
     "title": "No throw yet: s.HP is blocked",
     "why": [
-     "Cammy can't be thrown during the get-up nor before nml_catch_ng_timer is 0. It reaches 0 on frame 4 in Cammy's own move, and which side moves first swaps every frame (pl_list_set, game_timer0 & 1): a throw on frame 4 grabs only when Cammy's side moved first, and the setup makes it so (measured).",
+     "Cammy can't be thrown during the get-up or before nml_catch_ng_timer reaches 0, on frame 4 of his own move. Which side moves first swaps every frame (pl_list_set, game_timer0 & 1): a throw on frame 4 grabs only when Cammy's side moves first, and the setup arranges that (measured).",
      "No throw comes out before frame 4 (nor on frame 4 when Magneto's side moves first): the →+HP is Magneto's s.HP (pl_nml_atck_ck)."
     ],
     "ev": {
@@ -3050,12 +3334,12 @@
     ]
    },
    {
-    "a": "shk",
+    "a": "crhp",
     "d": "cg",
     "tr": false,
     "side": "N",
     "short": "block",
-    "title": "Blocked crouching: Magneto -9, out of reach",
+    "title": "Blocked crouching: Magneto -14, out of reach",
     "why": [
      "A mid is blocked standing or crouching."
     ],
@@ -3069,9 +3353,9 @@
     },
     "basis": "inferred",
     "uses": [
-     "s.HK (mid) reaches Cammy's crouching guard: true",
-     "s.HK on block -9",
-     "a punish reaches Magneto after the s.HK's pushback (not modelled; measured with Magneto's s.HK: out of reach)"
+     "cr.HP (mid) reaches Cammy's crouching guard: true",
+     "cr.HP on block -14",
+     "a punish reaches Magneto after the cr.HP's pushback (not modelled; measured with Magneto's s.HK: out of reach)"
     ]
    },
    {
@@ -3122,7 +3406,7 @@
     "short": "thrown",
     "title": "Thrown on frame 4",
     "why": [
-     "Cammy can't be thrown during the get-up nor before nml_catch_ng_timer is 0. It reaches 0 on frame 4 in Cammy's own move, and which side moves first swaps every frame (pl_list_set, game_timer0 & 1): a throw on frame 4 grabs only when Cammy's side moved first, and the setup makes it so (measured).",
+     "Cammy can't be thrown during the get-up or before nml_catch_ng_timer reaches 0, on frame 4 of his own move. Which side moves first swaps every frame (pl_list_set, game_timer0 & 1): a throw on frame 4 grabs only when Cammy's side moves first, and the setup arranges that (measured).",
      "With nothing out Cammy isn't guarding, and can be thrown (catch_ck refuses only N_GUARD)."
     ],
     "ev": {
@@ -3181,7 +3465,7 @@
     "short": "block",
     "title": "No throw yet: s.HP is blocked",
     "why": [
-     "Cammy can't be thrown during the get-up nor before nml_catch_ng_timer is 0. It reaches 0 on frame 4 in Cammy's own move, and which side moves first swaps every frame (pl_list_set, game_timer0 & 1): a throw on frame 4 grabs only when Cammy's side moved first, and the setup makes it so (measured).",
+     "Cammy can't be thrown during the get-up or before nml_catch_ng_timer reaches 0, on frame 4 of his own move. Which side moves first swaps every frame (pl_list_set, game_timer0 & 1): a throw on frame 4 grabs only when Cammy's side moves first, and the setup arranges that (measured).",
      "No throw comes out before frame 4 (nor on frame 4 when Magneto's side moves first): the →+HP is Magneto's s.HP (pl_nml_atck_ck)."
     ],
     "ev": {
@@ -3219,7 +3503,7 @@
     ]
    },
    {
-    "a": "shk",
+    "a": "crhp",
     "d": "xg",
     "tr": false,
     "side": "M",
@@ -3236,7 +3520,7 @@
     },
     "basis": "data",
     "uses": [
-     "s.HK reaches the standing Cammy: true"
+     "cr.HP reaches the standing Cammy: true"
     ]
    },
    {
@@ -3289,7 +3573,7 @@
     "short": "thrown",
     "title": "Thrown on frame 4",
     "why": [
-     "Cammy can't be thrown during the get-up nor before nml_catch_ng_timer is 0. It reaches 0 on frame 4 in Cammy's own move, and which side moves first swaps every frame (pl_list_set, game_timer0 & 1): a throw on frame 4 grabs only when Cammy's side moved first, and the setup makes it so (measured).",
+     "Cammy can't be thrown during the get-up or before nml_catch_ng_timer reaches 0, on frame 4 of his own move. Which side moves first swaps every frame (pl_list_set, game_timer0 & 1): a throw on frame 4 grabs only when Cammy's side moves first, and the setup arranges that (measured).",
      "With nothing out Cammy isn't guarding, and can be thrown (catch_ck refuses only N_GUARD)."
     ],
     "ev": {
@@ -3344,7 +3628,7 @@
     "short": "hit",
     "title": "No throw yet: s.HP hits",
     "why": [
-     "Cammy can't be thrown during the get-up nor before nml_catch_ng_timer is 0. It reaches 0 on frame 4 in Cammy's own move, and which side moves first swaps every frame (pl_list_set, game_timer0 & 1): a throw on frame 4 grabs only when Cammy's side moved first, and the setup makes it so (measured).",
+     "Cammy can't be thrown during the get-up or before nml_catch_ng_timer reaches 0, on frame 4 of his own move. Which side moves first swaps every frame (pl_list_set, game_timer0 & 1): a throw on frame 4 grabs only when Cammy's side moves first, and the setup arranges that (measured).",
      "No throw comes out before frame 4 (nor on frame 4 when Magneto's side moves first): the →+HP is Magneto's s.HP (pl_nml_atck_ck).",
      "Cammy only guards once an attack of Magneto's side is out (proximity guard, pl_guard_req_ck): holding back with nothing out is a walk."
     ],
@@ -3382,12 +3666,12 @@
     ]
    },
    {
-    "a": "shk",
+    "a": "crhp",
     "d": "ub",
     "tr": false,
     "side": "N",
     "short": "block",
-    "title": "Guards standing: blocks the s.HK, Magneto -9, out of reach",
+    "title": "Guards standing: blocks the cr.HP, Magneto -14, out of reach",
     "why": [
      "pl_stand_ret checks guard before jump: with an attack out, ↖ is a standing guard.",
      "A mid is blocked standing or crouching."
@@ -3403,7 +3687,7 @@
     "basis": "inferred",
     "uses": [
      "Cammy's pre-jump: 4 frames",
-     "a punish reaches Magneto after the s.HK's pushback (not modelled; measured with Magneto's s.HK: out of reach)"
+     "a punish reaches Magneto after the cr.HP's pushback (not modelled; measured with Magneto's s.HK: out of reach)"
     ]
    },
    {
@@ -3468,7 +3752,7 @@
     "short": "block",
     "title": "Jumps clear of the throw; air-guards the normal",
     "why": [
-     "Cammy can't be thrown during the get-up nor before nml_catch_ng_timer is 0. It reaches 0 on frame 4 in Cammy's own move, and which side moves first swaps every frame (pl_list_set, game_timer0 & 1): a throw on frame 4 grabs only when Cammy's side moved first, and the setup makes it so (measured).",
+     "Cammy can't be thrown during the get-up or before nml_catch_ng_timer reaches 0, on frame 4 of his own move. Which side moves first swaps every frame (pl_list_set, game_timer0 & 1): a throw on frame 4 grabs only when Cammy's side moves first, and the setup arranges that (measured).",
      "Cammy leaves the ground on frame 5: a ground throw can't take an airborne fighter (catch_stance_ck), so →+HP comes out as Magneto's s.HP (pl_nml_atck_ck).",
      "Holding up-back, Cammy guards it in the air (measured with Ryu)."
     ],
@@ -3515,7 +3799,7 @@
     "why": [
      "Up held as the get-up ends starts the jump on frame 1; its 4 pre-jump frames are on the ground but have the jump's hurt boxes.",
      "By frame 6 the jump has risen 22 dots, clear of the cr.LK's hit box.",
-     "Magneto has recovered by frame 19 and Cammy only lands on about 49: escaping gains nothing."
+     "Magneto is free on 19 and Cammy lands only on about 49: escaping gains nothing."
     ],
     "ev": {
      "k": "esc"
@@ -3563,7 +3847,7 @@
     "why": [
      "Up held as the get-up ends starts the jump on frame 1; its 4 pre-jump frames are on the ground but have the jump's hurt boxes.",
      "The jump's hurt box doesn't come down to the cr.LK's hit box.",
-     "Magneto has recovered by frame 14 and Cammy only lands on about 49: escaping gains nothing."
+     "Magneto is free on 14 and Cammy lands only on about 49: escaping gains nothing."
     ],
     "ev": {
      "k": "esc"
@@ -3576,12 +3860,12 @@
     ]
    },
    {
-    "a": "shk",
+    "a": "crhp",
     "d": "nj",
     "tr": false,
     "side": "M",
     "short": "hit",
-    "title": "The s.HK catches the jump start",
+    "title": "The cr.HP catches the jump start",
     "why": [
      "Up held as the get-up ends starts the jump on frame 1; its 4 pre-jump frames are on the ground but have the jump's hurt boxes.",
      "Its hit box overlaps the jump's hurt box."
@@ -3595,7 +3879,7 @@
     "basis": "data",
     "uses": [
      "Cammy's pre-jump: 4 frames",
-     "s.HK reaches Cammy's jump-start hurt box: true"
+     "cr.HP reaches Cammy's jump-start hurt box: true"
     ]
    },
    {
@@ -3651,7 +3935,7 @@
     "short": "hit",
     "title": "Jumps clear of the throw; the s.HP catches the jump",
     "why": [
-     "Cammy can't be thrown during the get-up nor before nml_catch_ng_timer is 0. It reaches 0 on frame 4 in Cammy's own move, and which side moves first swaps every frame (pl_list_set, game_timer0 & 1): a throw on frame 4 grabs only when Cammy's side moved first, and the setup makes it so (measured).",
+     "Cammy can't be thrown during the get-up or before nml_catch_ng_timer reaches 0, on frame 4 of his own move. Which side moves first swaps every frame (pl_list_set, game_timer0 & 1): a throw on frame 4 grabs only when Cammy's side moves first, and the setup arranges that (measured).",
      "Cammy leaves the ground on frame 5: a ground throw can't take an airborne fighter (catch_stance_ck), so →+HP comes out as Magneto's s.HP (pl_nml_atck_ck)."
     ],
     "ev": {
@@ -3695,7 +3979,7 @@
     "why": [
      "Up held as the get-up ends starts the jump on frame 1; its 4 pre-jump frames are on the ground but have the jump's hurt boxes.",
      "By frame 6 the jump has risen 22 dots, clear of the cr.LK's hit box.",
-     "Magneto has recovered by frame 19 and Cammy only lands on about 49: escaping gains nothing."
+     "Magneto is free on 19 and Cammy lands only on about 49: escaping gains nothing."
     ],
     "ev": {
      "k": "esc"
@@ -3715,7 +3999,7 @@
     "short": "hit",
     "title": "s.HP catches the jump",
     "why": [
-     "Cammy can't be thrown during the get-up nor before nml_catch_ng_timer is 0. It reaches 0 on frame 4 in Cammy's own move, and which side moves first swaps every frame (pl_list_set, game_timer0 & 1): a throw on frame 4 grabs only when Cammy's side moved first, and the setup makes it so (measured).",
+     "Cammy can't be thrown during the get-up or before nml_catch_ng_timer reaches 0, on frame 4 of his own move. Which side moves first swaps every frame (pl_list_set, game_timer0 & 1): a throw on frame 4 grabs only when Cammy's side moves first, and the setup arranges that (measured).",
      "No throw comes out before frame 4 (nor on frame 4 when Magneto's side moves first): the →+HP is Magneto's s.HP (pl_nml_atck_ck)."
     ],
     "ev": {
@@ -3740,7 +4024,7 @@
     "why": [
      "Up held as the get-up ends starts the jump on frame 1; its 4 pre-jump frames are on the ground but have the jump's hurt boxes.",
      "The jump's hurt box doesn't come down to the cr.LK's hit box.",
-     "Magneto has recovered by frame 14 and Cammy only lands on about 49: escaping gains nothing."
+     "Magneto is free on 14 and Cammy lands only on about 49: escaping gains nothing."
     ],
     "ev": {
      "k": "esc"
@@ -3753,12 +4037,12 @@
     ]
    },
    {
-    "a": "shk",
+    "a": "crhp",
     "d": "fj",
     "tr": false,
     "side": "M",
     "short": "hit",
-    "title": "The s.HK catches the jump start",
+    "title": "The cr.HP catches the jump start",
     "why": [
      "Up held as the get-up ends starts the jump on frame 1; its 4 pre-jump frames are on the ground but have the jump's hurt boxes.",
      "Its hit box overlaps the jump's hurt box."
@@ -3772,7 +4056,7 @@
     "basis": "data",
     "uses": [
      "Cammy's pre-jump: 4 frames",
-     "s.HK reaches Cammy's jump-start hurt box: true"
+     "cr.HP reaches Cammy's jump-start hurt box: true"
     ]
    },
    {
@@ -3828,7 +4112,7 @@
     "short": "hit",
     "title": "Jumps clear of the throw; the s.HP catches the jump",
     "why": [
-     "Cammy can't be thrown during the get-up nor before nml_catch_ng_timer is 0. It reaches 0 on frame 4 in Cammy's own move, and which side moves first swaps every frame (pl_list_set, game_timer0 & 1): a throw on frame 4 grabs only when Cammy's side moved first, and the setup makes it so (measured).",
+     "Cammy can't be thrown during the get-up or before nml_catch_ng_timer reaches 0, on frame 4 of his own move. Which side moves first swaps every frame (pl_list_set, game_timer0 & 1): a throw on frame 4 grabs only when Cammy's side moves first, and the setup arranges that (measured).",
      "Cammy leaves the ground on frame 5: a ground throw can't take an airborne fighter (catch_stance_ck), so →+HP comes out as Magneto's s.HP (pl_nml_atck_ck)."
     ],
     "ev": {
@@ -3872,7 +4156,7 @@
     "why": [
      "Up held as the get-up ends starts the jump on frame 1; its 4 pre-jump frames are on the ground but have the jump's hurt boxes.",
      "By frame 6 the jump has risen 22 dots, clear of the cr.LK's hit box.",
-     "Magneto has recovered by frame 19 and Cammy only lands on about 49: escaping gains nothing."
+     "Magneto is free on 19 and Cammy lands only on about 49: escaping gains nothing."
     ],
     "ev": {
      "k": "esc"
@@ -3892,7 +4176,7 @@
     "short": "hit",
     "title": "s.HP catches the jump",
     "why": [
-     "Cammy can't be thrown during the get-up nor before nml_catch_ng_timer is 0. It reaches 0 on frame 4 in Cammy's own move, and which side moves first swaps every frame (pl_list_set, game_timer0 & 1): a throw on frame 4 grabs only when Cammy's side moved first, and the setup makes it so (measured).",
+     "Cammy can't be thrown during the get-up or before nml_catch_ng_timer reaches 0, on frame 4 of his own move. Which side moves first swaps every frame (pl_list_set, game_timer0 & 1): a throw on frame 4 grabs only when Cammy's side moves first, and the setup arranges that (measured).",
      "No throw comes out before frame 4 (nor on frame 4 when Magneto's side moves first): the →+HP is Magneto's s.HP (pl_nml_atck_ck)."
     ],
     "ev": {
@@ -3927,7 +4211,7 @@
     "uses": []
    },
    {
-    "a": "shk",
+    "a": "crhp",
     "d": "tech",
     "tr": false,
     "side": "M",
@@ -3991,7 +4275,7 @@
     "short": "tech",
     "title": "Throw broken: both knocked apart",
     "why": [
-     "Cammy can't be thrown during the get-up nor before nml_catch_ng_timer is 0. It reaches 0 on frame 4 in Cammy's own move, and which side moves first swaps every frame (pl_list_set, game_timer0 & 1): a throw on frame 4 grabs only when Cammy's side moved first, and the setup makes it so (measured).",
+     "Cammy can't be thrown during the get-up or before nml_catch_ng_timer reaches 0, on frame 4 of his own move. Which side moves first swaps every frame (pl_list_set, game_timer0 & 1): a throw on frame 4 grabs only when Cammy's side moves first, and the setup arranges that (measured).",
      "After the 10-frame freeze, ← or → with HP or HK breaks the throw for 4 frames (pl_catch_escape).",
      "Grabbed on frame 4, knocked apart on 27 (measured with Ryu)."
     ],
@@ -4011,7 +4295,7 @@
     "short": "punished",
     "title": "s.HP blocked: Cammy -4; the s.LP reaches his recovery",
     "why": [
-     "Measured with Magneto against Ryu: the attacker blocks twice (27 and about 40) and ends about 255 units (153 dots) away, free 6 frames before Cammy; the punish has to reach Cammy's recovery from there. Magneto's s.LP does: it hits Ryu on 74 from 264 units.",
+     "Measured with Magneto against Ryu: the attacker blocks twice (27 and about 40) and ends about 255 units (153 dots) away, free 6 frames before Cammy; the punish must reach Cammy's recovery from there. Magneto's s.LP does: it hits Ryu on 74 from 264 units.",
      "Magneto's s.LP reaches 178."
     ],
     "ev": {
@@ -4021,7 +4305,7 @@
     },
     "basis": "inferred",
     "uses": [
-     "Cammy's throw reaches 63 dots; the baiting Magneto is about 83.5 dots away on frame 5 (walk_spd_tbl, from the Magneto vs Ryu measurement)",
+     "Cammy's throw reaches 63 dots; the shimmying Magneto is about 83.5 dots away on frame 5 (walk_spd_tbl, from the Magneto vs Ryu measurement)",
      "s.HP on block: -4",
      "Magneto's s.LP reaches 178 dots into Cammy's stepping punch recovery; about 153 apart once both are free",
      "the two blocks push Magneto about as far as Magneto from Ryu, and Cammy's recovery reaches as far as his s.HP's first active frame"
@@ -4094,7 +4378,7 @@
     ]
    },
    {
-    "a": "shk",
+    "a": "crhp",
     "d": "pb",
     "tr": false,
     "side": "N",
@@ -4115,7 +4399,7 @@
     },
     "basis": "data",
     "uses": [
-     "s.HK reaches the crouching guard: true"
+     "cr.HP reaches the crouching guard: true"
     ]
    },
    {
@@ -4126,7 +4410,7 @@
     "short": "cr.HP",
     "title": "The s.LP passes over; the cr.HP hits",
     "why": [
-     "Nothing was blocked, so LP+HP isn't a push block: in a crouch the game checks normals before the dash (act_crouching), so it is Cammy's cr.HP, pressed on frame 3 (frame 1's press is lost in the get-up; measured with Ryu) and active on 11."
+     "Nothing was blocked, so LP+HP isn't a push block: in a crouch normals are checked before the dash (act_crouching), so it is Cammy's cr.HP, pressed on frame 3 (frame 1's press is lost in the get-up; measured with Ryu) and active on 11."
     ],
     "ev": {
      "k": "hitM",
@@ -4173,8 +4457,8 @@
     "short": "tech",
     "title": "Thrown, but the mash breaks it",
     "why": [
-     "Nothing was blocked, so LP+HP isn't a push block: in a crouch the game checks normals before the dash (act_crouching), so it is Cammy's cr.HP, pressed on frame 3 (frame 1's press is lost in the get-up; measured with Ryu) and active on 11.",
-     "Cammy can't be thrown during the get-up nor before nml_catch_ng_timer is 0. It reaches 0 on frame 4 in Cammy's own move, and which side moves first swaps every frame (pl_list_set, game_timer0 & 1): a throw on frame 4 grabs only when Cammy's side moved first, and the setup makes it so (measured).",
+     "Nothing was blocked, so LP+HP isn't a push block: in a crouch normals are checked before the dash (act_crouching), so it is Cammy's cr.HP, pressed on frame 3 (frame 1's press is lost in the get-up; measured with Ryu) and active on 11.",
+     "Cammy can't be thrown during the get-up or before nml_catch_ng_timer reaches 0, on frame 4 of his own move. Which side moves first swaps every frame (pl_list_set, game_timer0 & 1): a throw on frame 4 grabs only when Cammy's side moves first, and the setup arranges that (measured).",
      "A fighter starting an attack can be thrown, but ↙ holds back, so an HP pressed in the 4 frames after the throw's freeze breaks it (pl_catch_escape: ← or → with HP or HK). Grabbed on 4, apart on 27 (measured with Ryu)."
     ],
     "ev": {
@@ -4196,8 +4480,8 @@
     "short": "block",
     "title": "Magneto blocks the cr.HP, pushed out of reach",
     "why": [
-     "Nothing was blocked, so LP+HP isn't a push block: in a crouch the game checks normals before the dash (act_crouching), so it is Cammy's cr.HP, pressed on frame 3 (frame 1's press is lost in the get-up; measured with Ryu) and active on 11.",
-     "Blocked it leaves Cammy -7, but the block pushes Magneto away and nothing of his reaches before Cammy recovers."
+     "Nothing was blocked, so LP+HP isn't a push block: in a crouch normals are checked before the dash (act_crouching), so it is Cammy's cr.HP, pressed on frame 3 (frame 1's press is lost in the get-up; measured with Ryu) and active on 11.",
+     "Blocked, it leaves Cammy -7, but the block pushes Magneto away: nothing of his reaches before Cammy recovers."
     ],
     "ev": {
      "k": "none",
@@ -4217,7 +4501,7 @@
     "short": "hit",
     "title": "The cr.LK hits the cr.HP's start-up",
     "why": [
-     "Nothing was blocked, so LP+HP isn't a push block: in a crouch the game checks normals before the dash (act_crouching), so it is Cammy's cr.HP, pressed on frame 3 (frame 1's press is lost in the get-up; measured with Ryu) and active on 11.",
+     "Nothing was blocked, so LP+HP isn't a push block: in a crouch normals are checked before the dash (act_crouching), so it is Cammy's cr.HP, pressed on frame 3 (frame 1's press is lost in the get-up; measured with Ryu) and active on 11.",
      "An attack's start-up is no guard."
     ],
     "ev": {
@@ -4240,7 +4524,7 @@
     "short": "hit",
     "title": "The s.HP hits the cr.HP's start-up",
     "why": [
-     "Nothing was blocked, so LP+HP isn't a push block: in a crouch the game checks normals before the dash (act_crouching), so it is Cammy's cr.HP, pressed on frame 3 (frame 1's press is lost in the get-up; measured with Ryu) and active on 11.",
+     "Nothing was blocked, so LP+HP isn't a push block: in a crouch normals are checked before the dash (act_crouching), so it is Cammy's cr.HP, pressed on frame 3 (frame 1's press is lost in the get-up; measured with Ryu) and active on 11.",
      "An attack's start-up is no guard."
     ],
     "ev": {
@@ -4278,12 +4562,12 @@
     ]
    },
    {
-    "a": "shk",
+    "a": "crhp",
     "d": "srk",
     "tr": false,
     "side": "M",
     "short": "hit",
-    "title": "No reversal: the s.HK hits",
+    "title": "No reversal: the cr.HP hits",
     "why": [
      "In the original game a special pressed during the get-up is refused (sp_ok_ck, N_GET_UP) and the earliest one starts on frame 2: Cammy stands up holding the motion's last direction, not guarding."
     ],
@@ -4295,7 +4579,7 @@
     },
     "basis": "data",
     "uses": [
-     "s.HK reaches the crouch: true; its first picture: true"
+     "cr.HP reaches the crouch: true; its first picture: true"
     ]
    },
    {
@@ -4344,7 +4628,7 @@
     "title": "No reversal: thrown on frame 4",
     "why": [
      "In the original game a special pressed during the get-up is refused (sp_ok_ck, N_GET_UP) and the earliest one starts on frame 2: Cammy stands up holding the motion's last direction, not guarding.",
-     "Cammy can't be thrown during the get-up nor before nml_catch_ng_timer is 0. It reaches 0 on frame 4 in Cammy's own move, and which side moves first swaps every frame (pl_list_set, game_timer0 & 1): a throw on frame 4 grabs only when Cammy's side moved first, and the setup makes it so (measured)."
+     "Cammy can't be thrown during the get-up or before nml_catch_ng_timer reaches 0, on frame 4 of his own move. Which side moves first swaps every frame (pl_list_set, game_timer0 & 1): a throw on frame 4 grabs only when Cammy's side moves first, and the setup arranges that (measured)."
     ],
     "ev": {
      "k": "thrR",
@@ -4416,13 +4700,247 @@
    },
    {
     "a": "meaty",
+    "d": "up_cannon_spike",
+    "tr": false,
+    "uses": [],
+    "side": "R",
+    "short": "reversal",
+    "title": "Avoids the cr.LK, then the Cannon Spike hits Magneto on frame 6",
+    "why": [
+     "Up on frame 1: the cr.LK passes under the jump's start-up. The Cannon Spike starts on frame 2."
+    ],
+    "basis": "measured",
+    "ev": {
+     "k": "hitM",
+     "at": 6,
+     "by": "rev"
+    }
+   },
+   {
+    "a": "crhp",
+    "d": "up_cannon_spike",
+    "tr": false,
+    "uses": [],
+    "side": "N",
+    "short": "…",
+    "title": "Not worked out or tested yet",
+    "why": [],
+    "ev": {
+     "k": "none"
+    },
+    "basis": "inferred"
+   },
+   {
+    "a": "slp",
+    "d": "up_cannon_spike",
+    "tr": false,
+    "uses": [],
+    "side": "N",
+    "short": "…",
+    "title": "Not worked out or tested yet",
+    "why": [],
+    "ev": {
+     "k": "none"
+    },
+    "basis": "inferred"
+   },
+   {
+    "a": "tjf",
+    "d": "up_cannon_spike",
+    "tr": false,
+    "uses": [],
+    "side": "N",
+    "short": "…",
+    "title": "Not worked out or tested yet",
+    "why": [],
+    "ev": {
+     "k": "none"
+    },
+    "basis": "inferred"
+   },
+   {
+    "a": "thr4",
+    "d": "up_cannon_spike",
+    "tr": false,
+    "uses": [],
+    "side": "N",
+    "short": "…",
+    "title": "Not worked out or tested yet",
+    "why": [],
+    "ev": {
+     "k": "none"
+    },
+    "basis": "inferred"
+   },
+   {
+    "a": "bait",
+    "d": "up_cannon_spike",
+    "tr": false,
+    "uses": [],
+    "side": "N",
+    "short": "…",
+    "title": "Not worked out or tested yet",
+    "why": [],
+    "ev": {
+     "k": "none"
+    },
+    "basis": "inferred"
+   },
+   {
+    "a": "late",
+    "d": "up_cannon_spike",
+    "tr": false,
+    "uses": [],
+    "side": "N",
+    "short": "…",
+    "title": "Not worked out or tested yet",
+    "why": [],
+    "ev": {
+     "k": "none"
+    },
+    "basis": "inferred"
+   },
+   {
+    "a": "thr1",
+    "d": "up_cannon_spike",
+    "tr": false,
+    "uses": [],
+    "side": "N",
+    "short": "…",
+    "title": "Not worked out or tested yet",
+    "why": [],
+    "ev": {
+     "k": "none"
+    },
+    "basis": "inferred"
+   },
+   {
+    "a": "meaty",
+    "d": "up_reverse_shaft_breaker",
+    "tr": false,
+    "uses": [],
+    "side": "M",
+    "short": "hit",
+    "title": "Avoids the cr.LK on frame 1, then it hits the Reverse Shaft Breaker on 2",
+    "basis": "measured",
+    "why": [
+     "Up on frame 1: the cr.LK passes under the jump's start-up. The Reverse Shaft Breaker starts on frame 2.",
+     "The move has no protection as it starts, and the cr.LK is active to frame 4. Against a low whose last active frame is 1, it wins."
+    ],
+    "ev": {
+     "k": "hitR",
+     "at": 2,
+     "how": "hi",
+     "by": "att"
+    }
+   },
+   {
+    "a": "crhp",
+    "d": "up_reverse_shaft_breaker",
+    "tr": false,
+    "uses": [],
+    "side": "N",
+    "short": "…",
+    "title": "Not worked out or tested yet",
+    "why": [],
+    "ev": {
+     "k": "none"
+    },
+    "basis": "inferred"
+   },
+   {
+    "a": "slp",
+    "d": "up_reverse_shaft_breaker",
+    "tr": false,
+    "uses": [],
+    "side": "N",
+    "short": "…",
+    "title": "Not worked out or tested yet",
+    "why": [],
+    "ev": {
+     "k": "none"
+    },
+    "basis": "inferred"
+   },
+   {
+    "a": "tjf",
+    "d": "up_reverse_shaft_breaker",
+    "tr": false,
+    "uses": [],
+    "side": "N",
+    "short": "…",
+    "title": "Not worked out or tested yet",
+    "why": [],
+    "ev": {
+     "k": "none"
+    },
+    "basis": "inferred"
+   },
+   {
+    "a": "thr4",
+    "d": "up_reverse_shaft_breaker",
+    "tr": false,
+    "uses": [],
+    "side": "N",
+    "short": "…",
+    "title": "Not worked out or tested yet",
+    "why": [],
+    "ev": {
+     "k": "none"
+    },
+    "basis": "inferred"
+   },
+   {
+    "a": "bait",
+    "d": "up_reverse_shaft_breaker",
+    "tr": false,
+    "uses": [],
+    "side": "N",
+    "short": "…",
+    "title": "Not worked out or tested yet",
+    "why": [],
+    "ev": {
+     "k": "none"
+    },
+    "basis": "inferred"
+   },
+   {
+    "a": "late",
+    "d": "up_reverse_shaft_breaker",
+    "tr": false,
+    "uses": [],
+    "side": "N",
+    "short": "…",
+    "title": "Not worked out or tested yet",
+    "why": [],
+    "ev": {
+     "k": "none"
+    },
+    "basis": "inferred"
+   },
+   {
+    "a": "thr1",
+    "d": "up_reverse_shaft_breaker",
+    "tr": false,
+    "uses": [],
+    "side": "N",
+    "short": "…",
+    "title": "Not worked out or tested yet",
+    "why": [],
+    "ev": {
+     "k": "none"
+    },
+    "basis": "inferred"
+   },
+   {
+    "a": "meaty",
     "d": "mash",
     "tr": false,
     "side": "M",
     "short": "hit",
     "title": "The attack is active first",
     "why": [
-     "Normals are not held over from the get-up, so the jab has to be pressed on frame 1 itself; a mash does that.",
+     "Normals aren't held over from the get-up: the jab must be pressed on frame 1 itself, as a mash does.",
      "It is active on frame 5."
     ],
     "ev": {
@@ -4438,14 +4956,14 @@
     ]
    },
    {
-    "a": "shk",
+    "a": "crhp",
     "d": "mash",
     "tr": false,
     "side": "M",
     "short": "hit",
     "title": "The attack is active first",
     "why": [
-     "Normals are not held over from the get-up, so the jab has to be pressed on frame 1 itself; a mash does that.",
+     "Normals aren't held over from the get-up: the jab must be pressed on frame 1 itself, as a mash does.",
      "It is active on frame 5."
     ],
     "ev": {
@@ -4457,7 +4975,7 @@
     "basis": "data",
     "uses": [
      "cr.LP pressed on frame 2 (the mash presses on even frames), active on 5",
-     "s.HK reaches the crouch: true"
+     "cr.HP reaches the crouch: true"
     ]
    },
    {
@@ -4512,7 +5030,7 @@
     "short": "thrown",
     "title": "Thrown as the jab comes out",
     "why": [
-     "Cammy can't be thrown during the get-up nor before nml_catch_ng_timer is 0. It reaches 0 on frame 4 in Cammy's own move, and which side moves first swaps every frame (pl_list_set, game_timer0 & 1): a throw on frame 4 grabs only when Cammy's side moved first, and the setup makes it so (measured).",
+     "Cammy can't be thrown during the get-up or before nml_catch_ng_timer reaches 0, on frame 4 of his own move. Which side moves first swaps every frame (pl_list_set, game_timer0 & 1): a throw on frame 4 grabs only when Cammy's side moves first, and the setup arranges that (measured).",
      "Throws are settled before the frame's hit check (play_move), so a throw beats an attack that becomes active that frame."
     ],
     "ev": {
@@ -4532,7 +5050,7 @@
     "short": "punished",
     "title": "The jabs are blocked; Magneto punishes the crouching jabber",
     "why": [
-     "Magneto blocks the jab and is free before Cammy stops jabbing. Cammy crouches as he jabs, so the follow-up is the quickest normal that reaches a crouch (Magneto against Ryu: free on 26, his cr.LP reaches the crouching Ryu from 222 units and hits on 30 with no dash; the s.LP blast passes over a crouch; measured by the runner's s.punish)."
+     "Magneto blocks the jab and is free before Cammy stops jabbing. Cammy crouches as he jabs, so the follow-up is the quickest normal that reaches a crouch (measured with Magneto against Ryu: free on 26, his cr.LP reaches the crouching Ryu from 222 units and hits on 30 with no dash; the s.LP blast passes over a crouch)."
     ],
     "ev": {
      "k": "punish",
@@ -4542,8 +5060,8 @@
     "basis": "inferred",
     "uses": [
      "cr.LP pressed on frame 2 (the mash presses on even frames), active on 5",
-     "cr.LP reaches the baiting Magneto (about 83.5 dots away on frame 5): true",
-     "Magneto is free while Cammy still jabs, and something of his reaches the crouching jabber (measured with Magneto against Ryu)"
+     "cr.LP reaches the shimmying Magneto (about 83.5 dots away on frame 5): true",
+     "Magneto is free while Cammy still jabs, and something of his reaches the crouching jabber (measured with Magneto: so against Ryu and 22 of 53 others, the rest guard in time)"
     ]
    },
    {
@@ -4592,40 +5110,208 @@
    },
    {
     "a": "meaty",
+    "d": "tag",
+    "tr": false,
+    "uses": [
+     "cr.LK reaches the standing Cammy: true"
+    ],
+    "basis": "inferred",
+    "side": "M",
+    "short": "hit",
+    "title": "Hit on frame 1, before the tag can start",
+    "why": [
+     "LP+LK can't be entered in the get-up: the earliest press that counts is frame 2 (pl_change_ck, measured)."
+    ],
+    "ev": {
+     "k": "hitR",
+     "at": 1,
+     "how": "hi",
+     "by": "att"
+    }
+   },
+   {
+    "a": "crhp",
+    "d": "tag",
+    "tr": false,
+    "uses": [
+     "cr.HP reaches the standing Cammy: true"
+    ],
+    "basis": "inferred",
+    "side": "M",
+    "short": "hit",
+    "title": "Hit on frame 1, before the tag can start",
+    "why": [
+     "LP+LK can't be entered in the get-up: the earliest press that counts is frame 2 (pl_change_ck, measured)."
+    ],
+    "ev": {
+     "k": "hitR",
+     "at": 1,
+     "how": "hi",
+     "by": "att"
+    }
+   },
+   {
+    "a": "slp",
+    "d": "tag",
+    "tr": false,
+    "uses": [
+     "s.LP reaches the standing Cammy: true"
+    ],
+    "basis": "inferred",
+    "side": "M",
+    "short": "hit",
+    "title": "Hit on frame 1, before the tag can start",
+    "why": [
+     "LP+LK can't be entered in the get-up: the earliest press that counts is frame 2 (pl_change_ck, measured)."
+    ],
+    "ev": {
+     "k": "hitR",
+     "at": 1,
+     "how": "hi",
+     "by": "att"
+    }
+   },
+   {
+    "a": "tjf",
+    "d": "tag",
+    "tr": false,
+    "uses": [
+     "j.↓+LK guard: overhead"
+    ],
+    "basis": "inferred",
+    "side": "M",
+    "short": "hit",
+    "title": "Hit on frame 1, before the tag can start",
+    "why": [
+     "LP+LK can't be entered in the get-up: the earliest press that counts is frame 2 (pl_change_ck, measured)."
+    ],
+    "ev": {
+     "k": "hitR",
+     "at": 1,
+     "how": "hi",
+     "by": "att"
+    }
+   },
+   {
+    "a": "thr4",
+    "d": "tag",
+    "tr": false,
+    "uses": [],
+    "basis": "inferred",
+    "side": "R",
+    "short": "tag hits",
+    "title": "Captain Commando's kick hits Magneto, still recovering",
+    "why": [
+     "LP+LK can't be entered in the get-up: the earliest press that counts is frame 2 (pl_change_ck, measured).",
+     "From the tag's first frame Cammy can't be hit or thrown (measured)."
+    ],
+    "ev": {
+     "k": "hitM",
+     "at": 26,
+     "by": "tag"
+    }
+   },
+   {
+    "a": "bait",
+    "d": "tag",
+    "tr": false,
+    "uses": [],
+    "basis": "inferred",
+    "side": "M",
+    "short": "punished",
+    "title": "Magneto blocks Captain Commando's kick and punishes him",
+    "why": [
+     "LP+LK can't be entered in the get-up: the earliest press that counts is frame 2 (pl_change_ck, measured).",
+     "From the tag's first frame Cammy can't be hit or thrown (measured).",
+     "Captain Commando lands on about 49 and is free on 89; Magneto is free about 30 frames sooner (measured with Magneto)."
+    ],
+    "ev": {
+     "k": "punish",
+     "at": 61,
+     "blocked": 31,
+     "from": 59
+    }
+   },
+   {
+    "a": "late",
+    "d": "tag",
+    "tr": false,
+    "uses": [
+     "cr.LK reaches the standing Cammy: true"
+    ],
+    "basis": "inferred",
+    "side": "M",
+    "short": "punished",
+    "title": "Magneto blocks Captain Commando's kick and punishes him",
+    "why": [
+     "LP+LK can't be entered in the get-up: the earliest press that counts is frame 2 (pl_change_ck, measured).",
+     "From the tag's first frame Cammy can't be hit or thrown (measured).",
+     "Captain Commando lands on about 49 and is free on 89; Magneto is free about 30 frames sooner (measured with Magneto)."
+    ],
+    "ev": {
+     "k": "punish",
+     "at": 61,
+     "blocked": 31,
+     "from": 59
+    }
+   },
+   {
+    "a": "thr1",
+    "d": "tag",
+    "tr": false,
+    "uses": [
+     "s.HP active on 6"
+    ],
+    "basis": "inferred",
+    "side": "R",
+    "short": "tag hits",
+    "title": "Captain Commando's kick hits Magneto, still recovering",
+    "why": [
+     "LP+LK can't be entered in the get-up: the earliest press that counts is frame 2 (pl_change_ck, measured).",
+     "From the tag's first frame Cammy can't be hit or thrown (measured)."
+    ],
+    "ev": {
+     "k": "hitM",
+     "at": 26,
+     "by": "tag"
+    }
+   },
+   {
+    "a": "meaty",
     "d": "roll",
     "tr": false,
     "side": "N",
     "short": "n/a",
     "title": "After a sweep he rolls as he lands: no setup is ready",
     "why": [
-     "Cammy can roll after a sweep: ← ↙ ↓ + a button during the knockdown, and he rolls forward (42 frames) as he lands, with no lying state (the sweep's reaction sets ukemi_flag, as a throw does; measured after Ken's and Magneto's sweeps on Ryu). The attacker is still recovering from his sweep then, so no setup here can be ready for it.",
-     "These cells assume the all-pairs knockdown, the attacker's sweep (the launcher, held down, for Hulk, Spiral and Blackheart). The explorer's Magneto vs Ryu knocks down with the air-combo slam instead, which gives no roll."
+     "Cammy can roll after a sweep: ← ↙ ↓ + a button during the knockdown rolls him forward (42 frames) as he lands, with no lying state (the sweep's reaction sets ukemi_flag, as a throw does; measured after Ken's and Magneto's sweeps on Ryu). The attacker is still recovering from his sweep, so no setup is ready for it.",
+     "These cells follow the all-pairs knockdown: the attacker's sweep (for Hulk, Spiral and Blackheart, the launcher, held down). The explorer's Magneto vs Ryu knocks down with the air-combo slam, which gives no roll."
     ],
     "ev": {
      "k": "none"
     },
     "basis": "data",
     "uses": [
-     "he rolls as he lands from the sweep, before the attacker has recovered from it"
+     "he rolls as he lands from the sweep, before the attacker recovers"
     ]
    },
    {
-    "a": "shk",
+    "a": "crhp",
     "d": "roll",
     "tr": false,
     "side": "N",
     "short": "n/a",
     "title": "After a sweep he rolls as he lands: no setup is ready",
     "why": [
-     "Cammy can roll after a sweep: ← ↙ ↓ + a button during the knockdown, and he rolls forward (42 frames) as he lands, with no lying state (the sweep's reaction sets ukemi_flag, as a throw does; measured after Ken's and Magneto's sweeps on Ryu). The attacker is still recovering from his sweep then, so no setup here can be ready for it.",
-     "These cells assume the all-pairs knockdown, the attacker's sweep (the launcher, held down, for Hulk, Spiral and Blackheart). The explorer's Magneto vs Ryu knocks down with the air-combo slam instead, which gives no roll."
+     "Cammy can roll after a sweep: ← ↙ ↓ + a button during the knockdown rolls him forward (42 frames) as he lands, with no lying state (the sweep's reaction sets ukemi_flag, as a throw does; measured after Ken's and Magneto's sweeps on Ryu). The attacker is still recovering from his sweep, so no setup is ready for it.",
+     "These cells follow the all-pairs knockdown: the attacker's sweep (for Hulk, Spiral and Blackheart, the launcher, held down). The explorer's Magneto vs Ryu knocks down with the air-combo slam, which gives no roll."
     ],
     "ev": {
      "k": "none"
     },
     "basis": "data",
     "uses": [
-     "he rolls as he lands from the sweep, before the attacker has recovered from it"
+     "he rolls as he lands from the sweep, before the attacker recovers"
     ]
    },
    {
@@ -4636,15 +5322,15 @@
     "short": "n/a",
     "title": "After a sweep he rolls as he lands: no setup is ready",
     "why": [
-     "Cammy can roll after a sweep: ← ↙ ↓ + a button during the knockdown, and he rolls forward (42 frames) as he lands, with no lying state (the sweep's reaction sets ukemi_flag, as a throw does; measured after Ken's and Magneto's sweeps on Ryu). The attacker is still recovering from his sweep then, so no setup here can be ready for it.",
-     "These cells assume the all-pairs knockdown, the attacker's sweep (the launcher, held down, for Hulk, Spiral and Blackheart). The explorer's Magneto vs Ryu knocks down with the air-combo slam instead, which gives no roll."
+     "Cammy can roll after a sweep: ← ↙ ↓ + a button during the knockdown rolls him forward (42 frames) as he lands, with no lying state (the sweep's reaction sets ukemi_flag, as a throw does; measured after Ken's and Magneto's sweeps on Ryu). The attacker is still recovering from his sweep, so no setup is ready for it.",
+     "These cells follow the all-pairs knockdown: the attacker's sweep (for Hulk, Spiral and Blackheart, the launcher, held down). The explorer's Magneto vs Ryu knocks down with the air-combo slam, which gives no roll."
     ],
     "ev": {
      "k": "none"
     },
     "basis": "data",
     "uses": [
-     "he rolls as he lands from the sweep, before the attacker has recovered from it"
+     "he rolls as he lands from the sweep, before the attacker recovers"
     ]
    },
    {
@@ -4655,15 +5341,15 @@
     "short": "n/a",
     "title": "After a sweep he rolls as he lands: no setup is ready",
     "why": [
-     "Cammy can roll after a sweep: ← ↙ ↓ + a button during the knockdown, and he rolls forward (42 frames) as he lands, with no lying state (the sweep's reaction sets ukemi_flag, as a throw does; measured after Ken's and Magneto's sweeps on Ryu). The attacker is still recovering from his sweep then, so no setup here can be ready for it.",
-     "These cells assume the all-pairs knockdown, the attacker's sweep (the launcher, held down, for Hulk, Spiral and Blackheart). The explorer's Magneto vs Ryu knocks down with the air-combo slam instead, which gives no roll."
+     "Cammy can roll after a sweep: ← ↙ ↓ + a button during the knockdown rolls him forward (42 frames) as he lands, with no lying state (the sweep's reaction sets ukemi_flag, as a throw does; measured after Ken's and Magneto's sweeps on Ryu). The attacker is still recovering from his sweep, so no setup is ready for it.",
+     "These cells follow the all-pairs knockdown: the attacker's sweep (for Hulk, Spiral and Blackheart, the launcher, held down). The explorer's Magneto vs Ryu knocks down with the air-combo slam, which gives no roll."
     ],
     "ev": {
      "k": "none"
     },
     "basis": "data",
     "uses": [
-     "he rolls as he lands from the sweep, before the attacker has recovered from it"
+     "he rolls as he lands from the sweep, before the attacker recovers"
     ]
    },
    {
@@ -4674,15 +5360,15 @@
     "short": "n/a",
     "title": "After a sweep he rolls as he lands: no setup is ready",
     "why": [
-     "Cammy can roll after a sweep: ← ↙ ↓ + a button during the knockdown, and he rolls forward (42 frames) as he lands, with no lying state (the sweep's reaction sets ukemi_flag, as a throw does; measured after Ken's and Magneto's sweeps on Ryu). The attacker is still recovering from his sweep then, so no setup here can be ready for it.",
-     "These cells assume the all-pairs knockdown, the attacker's sweep (the launcher, held down, for Hulk, Spiral and Blackheart). The explorer's Magneto vs Ryu knocks down with the air-combo slam instead, which gives no roll."
+     "Cammy can roll after a sweep: ← ↙ ↓ + a button during the knockdown rolls him forward (42 frames) as he lands, with no lying state (the sweep's reaction sets ukemi_flag, as a throw does; measured after Ken's and Magneto's sweeps on Ryu). The attacker is still recovering from his sweep, so no setup is ready for it.",
+     "These cells follow the all-pairs knockdown: the attacker's sweep (for Hulk, Spiral and Blackheart, the launcher, held down). The explorer's Magneto vs Ryu knocks down with the air-combo slam, which gives no roll."
     ],
     "ev": {
      "k": "none"
     },
     "basis": "data",
     "uses": [
-     "he rolls as he lands from the sweep, before the attacker has recovered from it"
+     "he rolls as he lands from the sweep, before the attacker recovers"
     ]
    },
    {
@@ -4693,15 +5379,15 @@
     "short": "n/a",
     "title": "After a sweep he rolls as he lands: no setup is ready",
     "why": [
-     "Cammy can roll after a sweep: ← ↙ ↓ + a button during the knockdown, and he rolls forward (42 frames) as he lands, with no lying state (the sweep's reaction sets ukemi_flag, as a throw does; measured after Ken's and Magneto's sweeps on Ryu). The attacker is still recovering from his sweep then, so no setup here can be ready for it.",
-     "These cells assume the all-pairs knockdown, the attacker's sweep (the launcher, held down, for Hulk, Spiral and Blackheart). The explorer's Magneto vs Ryu knocks down with the air-combo slam instead, which gives no roll."
+     "Cammy can roll after a sweep: ← ↙ ↓ + a button during the knockdown rolls him forward (42 frames) as he lands, with no lying state (the sweep's reaction sets ukemi_flag, as a throw does; measured after Ken's and Magneto's sweeps on Ryu). The attacker is still recovering from his sweep, so no setup is ready for it.",
+     "These cells follow the all-pairs knockdown: the attacker's sweep (for Hulk, Spiral and Blackheart, the launcher, held down). The explorer's Magneto vs Ryu knocks down with the air-combo slam, which gives no roll."
     ],
     "ev": {
      "k": "none"
     },
     "basis": "data",
     "uses": [
-     "he rolls as he lands from the sweep, before the attacker has recovered from it"
+     "he rolls as he lands from the sweep, before the attacker recovers"
     ]
    },
    {
@@ -4712,15 +5398,15 @@
     "short": "n/a",
     "title": "After a sweep he rolls as he lands: no setup is ready",
     "why": [
-     "Cammy can roll after a sweep: ← ↙ ↓ + a button during the knockdown, and he rolls forward (42 frames) as he lands, with no lying state (the sweep's reaction sets ukemi_flag, as a throw does; measured after Ken's and Magneto's sweeps on Ryu). The attacker is still recovering from his sweep then, so no setup here can be ready for it.",
-     "These cells assume the all-pairs knockdown, the attacker's sweep (the launcher, held down, for Hulk, Spiral and Blackheart). The explorer's Magneto vs Ryu knocks down with the air-combo slam instead, which gives no roll."
+     "Cammy can roll after a sweep: ← ↙ ↓ + a button during the knockdown rolls him forward (42 frames) as he lands, with no lying state (the sweep's reaction sets ukemi_flag, as a throw does; measured after Ken's and Magneto's sweeps on Ryu). The attacker is still recovering from his sweep, so no setup is ready for it.",
+     "These cells follow the all-pairs knockdown: the attacker's sweep (for Hulk, Spiral and Blackheart, the launcher, held down). The explorer's Magneto vs Ryu knocks down with the air-combo slam, which gives no roll."
     ],
     "ev": {
      "k": "none"
     },
     "basis": "data",
     "uses": [
-     "he rolls as he lands from the sweep, before the attacker has recovered from it"
+     "he rolls as he lands from the sweep, before the attacker recovers"
     ]
    },
    {
@@ -4731,15 +5417,15 @@
     "short": "n/a",
     "title": "After a sweep he rolls as he lands: no setup is ready",
     "why": [
-     "Cammy can roll after a sweep: ← ↙ ↓ + a button during the knockdown, and he rolls forward (42 frames) as he lands, with no lying state (the sweep's reaction sets ukemi_flag, as a throw does; measured after Ken's and Magneto's sweeps on Ryu). The attacker is still recovering from his sweep then, so no setup here can be ready for it.",
-     "These cells assume the all-pairs knockdown, the attacker's sweep (the launcher, held down, for Hulk, Spiral and Blackheart). The explorer's Magneto vs Ryu knocks down with the air-combo slam instead, which gives no roll."
+     "Cammy can roll after a sweep: ← ↙ ↓ + a button during the knockdown rolls him forward (42 frames) as he lands, with no lying state (the sweep's reaction sets ukemi_flag, as a throw does; measured after Ken's and Magneto's sweeps on Ryu). The attacker is still recovering from his sweep, so no setup is ready for it.",
+     "These cells follow the all-pairs knockdown: the attacker's sweep (for Hulk, Spiral and Blackheart, the launcher, held down). The explorer's Magneto vs Ryu knocks down with the air-combo slam, which gives no roll."
     ],
     "ev": {
      "k": "none"
     },
     "basis": "data",
     "uses": [
-     "he rolls as he lands from the sweep, before the attacker has recovered from it"
+     "he rolls as he lands from the sweep, before the attacker recovers"
     ]
    },
    {
@@ -4766,7 +5452,7 @@
     ]
    },
    {
-    "a": "shk",
+    "a": "crhp",
     "d": "srk",
     "tr": true,
     "side": "R",
@@ -4784,7 +5470,7 @@
     "basis": "data",
     "uses": [
      "Cannon Spike (H, blocked/hit): starts on frame 1, active on 5, no hurt or throw box on 1–30, 30 frames",
-     "the attack first reaches Cannon Spike (H, blocked/hit)'s hurt boxes on frame none of 1-20",
+     "the attack first reaches Cannon Spike (H, blocked/hit)'s hurt boxes on frame none of 1-8",
      "Cannon Spike (H, blocked/hit) reaches Magneto at 66: true"
     ]
    },
@@ -4833,7 +5519,7 @@
      "the tri-jump is timed 0 frames early; Magneto lands on frame 4",
      "the attack first reaches Cannon Spike (H, blocked/hit)'s hurt boxes on frame none of 1-3",
      "Cannon Spike (H, blocked/hit) reaches Magneto in the air",
-     "Cannon Spike (H, blocked/hit) blocked: -7 (18 frames of guard stun assumed)",
+     "Cannon Spike (H, blocked/hit) blocked: -7 (18 frames of guard stun, its record's)",
      "Magneto's fastest normal: cr.LK, 2 frames, against a lead of 7",
      "the cr.LK reaches Cammy after the pushback"
     ]
@@ -4847,7 +5533,7 @@
     "title": "Cannon Spike (H, blocked/hit) can't be thrown",
     "why": [
      "True Reversals keeps the press from the get-up's last 10 frames and starts the special on frame 1.",
-     "Cammy can't be thrown during the get-up nor before nml_catch_ng_timer is 0. It reaches 0 on frame 4 in Cammy's own move, and which side moves first swaps every frame (pl_list_set, game_timer0 & 1): a throw on frame 4 grabs only when Cammy's side moved first, and the setup makes it so (measured)."
+     "Cammy can't be thrown during the get-up or before nml_catch_ng_timer reaches 0, on frame 4 of his own move. Which side moves first swaps every frame (pl_list_set, game_timer0 & 1): a throw on frame 4 grabs only when Cammy's side moves first, and the setup arranges that (measured)."
     ],
     "ev": {
      "k": "hitM",
@@ -4866,7 +5552,7 @@
     "tr": true,
     "side": "M",
     "short": "punished",
-    "title": "Cannon Spike (H, blocked/hit) misses the baiting Magneto: punished",
+    "title": "Cannon Spike (H, blocked/hit) misses the shimmying Magneto: punished",
     "why": [
      "True Reversals keeps the press from the get-up's last 10 frames and starts the special on frame 1.",
      "Magneto backs off out of its reach, and is free long before Cammy lands."
@@ -4878,8 +5564,8 @@
     "basis": "inferred",
     "uses": [
      "Cannon Spike (H, blocked/hit): starts on frame 1, active on 5, no hurt or throw box on 1–30, 30 frames",
-     "Cannon Spike (H, blocked/hit) reaches 83 dots; the baiting Magneto is about 84 dots away on frame 5",
-     "within a few dots either way: measured, Ryu's Shoryuken (L) missed Ken and blocked on Akuma at the same 86 against 87"
+     "Cannon Spike (H, blocked/hit) reaches 83 dots; the shimmying Magneto is about 84 dots away on frame 5",
+     "within a few dots: measured, Ryu's Shoryuken (L) misses Ken and is blocked by Akuma at the same 86 against 87"
     ]
    },
    {
@@ -4927,12 +5613,187 @@
      "the attack first reaches Cannon Spike (H, blocked/hit)'s hurt boxes on frame none of 6-12",
      "Cannon Spike (H, blocked/hit) reaches Magneto at 52: true"
     ]
+   },
+   {
+    "a": "meaty",
+    "d": "tag",
+    "tr": true,
+    "uses": [
+     "cr.LK reaches the standing Cammy: true"
+    ],
+    "basis": "inferred",
+    "side": "M",
+    "short": "punished",
+    "title": "Magneto blocks Captain Commando's kick and punishes him",
+    "why": [
+     "LP+LK can't be entered in the get-up: with True Reversals a press on exactly frame 1 starts the tag there (pl_change_ck, measured).",
+     "From the tag's first frame Cammy can't be hit or thrown (measured).",
+     "Captain Commando lands on about 49 and is free on 89; Magneto is free about 30 frames sooner (measured with Magneto)."
+    ],
+    "ev": {
+     "k": "punish",
+     "at": 61,
+     "blocked": 31,
+     "from": 59
+    }
+   },
+   {
+    "a": "crhp",
+    "d": "tag",
+    "tr": true,
+    "uses": [
+     "cr.HP reaches the standing Cammy: true"
+    ],
+    "basis": "inferred",
+    "side": "R",
+    "short": "tag hits",
+    "title": "Captain Commando's kick hits Magneto, still recovering",
+    "why": [
+     "LP+LK can't be entered in the get-up: with True Reversals a press on exactly frame 1 starts the tag there (pl_change_ck, measured).",
+     "From the tag's first frame Cammy can't be hit or thrown (measured)."
+    ],
+    "ev": {
+     "k": "hitM",
+     "at": 31,
+     "by": "tag"
+    }
+   },
+   {
+    "a": "slp",
+    "d": "tag",
+    "tr": true,
+    "uses": [
+     "s.LP reaches the standing Cammy: true"
+    ],
+    "basis": "inferred",
+    "side": "M",
+    "short": "punished",
+    "title": "Magneto blocks Captain Commando's kick and punishes him",
+    "why": [
+     "LP+LK can't be entered in the get-up: with True Reversals a press on exactly frame 1 starts the tag there (pl_change_ck, measured).",
+     "From the tag's first frame Cammy can't be hit or thrown (measured).",
+     "Captain Commando lands on about 49 and is free on 89; Magneto is free about 30 frames sooner (measured with Magneto)."
+    ],
+    "ev": {
+     "k": "punish",
+     "at": 61,
+     "blocked": 31,
+     "from": 59
+    }
+   },
+   {
+    "a": "tjf",
+    "d": "tag",
+    "tr": true,
+    "uses": [
+     "j.↓+LK guard: overhead"
+    ],
+    "basis": "inferred",
+    "side": "M",
+    "short": "punished",
+    "title": "Magneto blocks Captain Commando's kick and punishes him",
+    "why": [
+     "LP+LK can't be entered in the get-up: with True Reversals a press on exactly frame 1 starts the tag there (pl_change_ck, measured).",
+     "From the tag's first frame Cammy can't be hit or thrown (measured).",
+     "Captain Commando lands on about 49 and is free on 89; Magneto is free about 30 frames sooner (measured with Magneto)."
+    ],
+    "ev": {
+     "k": "punish",
+     "at": 61,
+     "blocked": 31,
+     "from": 59
+    }
+   },
+   {
+    "a": "thr4",
+    "d": "tag",
+    "tr": true,
+    "uses": [],
+    "basis": "inferred",
+    "side": "R",
+    "short": "tag hits",
+    "title": "Captain Commando's kick hits Magneto, still recovering",
+    "why": [
+     "LP+LK can't be entered in the get-up: with True Reversals a press on exactly frame 1 starts the tag there (pl_change_ck, measured).",
+     "From the tag's first frame Cammy can't be hit or thrown (measured)."
+    ],
+    "ev": {
+     "k": "hitM",
+     "at": 26,
+     "by": "tag"
+    }
+   },
+   {
+    "a": "bait",
+    "d": "tag",
+    "tr": true,
+    "uses": [],
+    "basis": "inferred",
+    "side": "M",
+    "short": "punished",
+    "title": "Magneto blocks Captain Commando's kick and punishes him",
+    "why": [
+     "LP+LK can't be entered in the get-up: with True Reversals a press on exactly frame 1 starts the tag there (pl_change_ck, measured).",
+     "From the tag's first frame Cammy can't be hit or thrown (measured).",
+     "Captain Commando lands on about 49 and is free on 89; Magneto is free about 30 frames sooner (measured with Magneto)."
+    ],
+    "ev": {
+     "k": "punish",
+     "at": 61,
+     "blocked": 31,
+     "from": 59
+    }
+   },
+   {
+    "a": "late",
+    "d": "tag",
+    "tr": true,
+    "uses": [
+     "cr.LK reaches the standing Cammy: true"
+    ],
+    "basis": "inferred",
+    "side": "M",
+    "short": "punished",
+    "title": "Magneto blocks Captain Commando's kick and punishes him",
+    "why": [
+     "LP+LK can't be entered in the get-up: with True Reversals a press on exactly frame 1 starts the tag there (pl_change_ck, measured).",
+     "From the tag's first frame Cammy can't be hit or thrown (measured).",
+     "Captain Commando lands on about 49 and is free on 89; Magneto is free about 30 frames sooner (measured with Magneto)."
+    ],
+    "ev": {
+     "k": "punish",
+     "at": 61,
+     "blocked": 31,
+     "from": 59
+    }
+   },
+   {
+    "a": "thr1",
+    "d": "tag",
+    "tr": true,
+    "uses": [
+     "s.HP active on 6"
+    ],
+    "basis": "inferred",
+    "side": "R",
+    "short": "tag hits",
+    "title": "Captain Commando's kick hits Magneto, still recovering",
+    "why": [
+     "LP+LK can't be entered in the get-up: with True Reversals a press on exactly frame 1 starts the tag there (pl_change_ck, measured).",
+     "From the tag's first frame Cammy can't be hit or thrown (measured)."
+    ],
+    "ev": {
+     "k": "hitM",
+     "at": 26,
+     "by": "tag"
+    }
    }
   ],
   "basis": {
    "data": 69,
-   "inferred": 15,
-   "rule": 12
+   "inferred": 45,
+   "rule": 12,
+   "measured": 2
   }
  },
  "punish": {

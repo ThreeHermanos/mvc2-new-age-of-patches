@@ -1,8 +1,8 @@
-/* Every attacker's own set (ownsets.ts) in the explorer's attacker-set shape (attackers.ts), so any
-   attacker against any defender can be shown the way a hand-made set (sentinel.ts) is. A hand-made
-   set wins where there is one: setOrOwn looks there first. */
-import { defencesOf, type Cell, type Ev, type Measured, type MoveInfo, type Profile } from './allchars';
-import { setFor, type AttackerSet, type XBasis, type XCell, type XEv, type XKnockdown, type XLack, type XOption } from './attackers';
+/* Every attacker's own set (ownsets.ts) in the attacker-set shape (attackers.ts), for the explorer. */
+import { TR_ROWS, defencesOf, isUp, upRowsOf, type Cell, type Ev, type Measured, type MoveInfo, type Profile } from './allchars';
+import { upInput } from './engine';
+import type { AttackerSet, XBasis, XCell, XEv, XKnockdown, XLack, XOption } from './attackers';
+import { withCall } from './called';
 import { NO_ROLL, ownMatrixOf, type Extras, type OwnMatrix } from './ownsets';
 
 const DEF_DESC: Record<string, string> = {
@@ -12,10 +12,12 @@ const DEF_DESC: Record<string, string> = {
   ub: 'An option select: with an attack out the guard check comes first (a standing guard); with none, a back jump.',
   nj: 'Hold up: the jump starts on frame 1, with the jump\'s hurt box (lows pass under) on its pre-jump frames.',
   fj: 'Hold up-forward: the same low-proof jump start, toward the attacker.',
-  tech: 'Hold forward and mash HP from frame 5: breaks a throw, else his own throw or stepping punch.',
-  pb: 'Hold down-back and press LP+HP: a push block in blockstun, else a crouching normal.',
+  tech: 'A throw attempt: hold forward and mash HP from frame 5. It throws a fighter in reach, breaks a throw, and with no one in reach is the stepping punch.',
+  pb: 'Hold down-back and press LP+HP from frame 3: a push block in blockstun, else a crouching normal.',
   srk: 'His invincible reversal, pressed during the get-up (True Reversals: on frame 1; else frame 2 at the earliest).',
+  up: 'The motion is entered during the get-up, up is held on frame 1 and the button comes on frame 2: a low passes under the jump start, and the move comes out of it.',
   mash: 'Mash his crouching jab from frame 1.',
+  tag: 'LP+LK on one frame: he leaves and his first partner, here Captain Commando (Ryu for Captain Commando himself), jumps in attacking. Only on the ground, free, and with no partner on screen, so never once an assist has been called. Without True Reversals the earliest press that counts is frame 2; with it, one on exactly frame 1.',
   roll: 'The roll input during the knockdown: it works only after a sweep or a throw.',
 };
 
@@ -29,7 +31,7 @@ function evOf(e: Ev): XEv {
     case 'thrR': return { ...w, k: 'thrD', at: e.at };
     case 'tech': return { ...w, k: 'tech', at: e.at };
     case 'thrM': return { ...w, k: 'thrA', at: e.at };
-    case 'hitM': return { ...w, k: 'hitA', at: e.at, by: e.by === 'rev' ? 'reversal' : e.by === 'jab' ? 'jab' : 'crouching normal' };
+    case 'hitM': return { ...w, k: 'hitA', at: e.at, by: e.by === 'rev' ? 'reversal' : e.by === 'jab' ? 'jab' : e.by === 'tag' ? 'raw tag' : e.by === 'cap' ? 'assist' : e.by === 'step' ? 'stepping punch' : 'crouching normal' };
     case 'arm': return { ...w, k: 'arm', at: e.at, by: e.by, then: e.back?.at ?? e.at + 6 };
     case 'punish': return { ...w, k: 'hitD', at: e.at, how: 'hi', by: 'att' };
     case 'hitPsy': return { why: why ?? 'The reversal hits the assist; the point answers from afar.', k: 'hitA', at: e.at, by: 'reversal (on the assist)' };
@@ -41,12 +43,12 @@ function evOf(e: Ev): XEv {
 }
 const cellOf = (c: Cell): XCell => ({ a: c.a, d: c.d, tr: c.tr, side: c.side, short: c.short, title: c.title, why: c.why, ev: evOf(c.ev), basis: c.basis as XBasis });
 
-/** one attacker's own set against one defender */
-export function ownSetOf(A: Profile, D: Profile, psy: MoveInfo | null, X: Extras | null, measured?: Measured | null): AttackerSet & { own: OwnMatrix } {
-  const m = ownMatrixOf(A, D, psy, X, measured);
+/** one attacker's own set against one defender; call: the defender's assist called as he gets up */
+export function ownSetOf(A: Profile, D: Profile, psy: MoveInfo | null, X: Extras | null, measured?: Measured | null, call = false): AttackerSet & { own: OwnMatrix } {
+  const m0 = ownMatrixOf(A, D, psy, X, measured), m = call ? withCall(m0, D) : m0;
   const attacks: XOption[] = m.attacks.map(o => ({ id: o.id, name: o.name, short: o.short, bad: o.bad,
     desc: `${o.desc} ${o.timingWhy}${o.after ? ` After his ${o.after.name}, free on frame ${o.after.free}.` : ''}` }));
-  const defences: XOption[] = defencesOf(D).map(o => ({ id: o.id, name: o.name, short: o.short, desc: DEF_DESC[o.id] ?? '', ...(o.id === 'srk' ? { tr: true } : {}) }));
+  const defences: XOption[] = defencesOf(D).map(o => ({ id: o.id, name: o.name, short: o.short, desc: isUp(o.id) ? `${DEF_DESC.up} ${upInput(upRowsOf(D).find(r => r.id === o.id)!.input)}` : DEF_DESC[o.id] ?? '', ...(TR_ROWS.has(o.id) ? { tr: true } : {}) }));
   const lacks: XLack[] = m.lacks.map(l => ({ id: l.id, name: l.name, why: l.why }));
   const knockdowns: XKnockdown[] = m.kds.map(k => ({ id: k.name, name: k.name, free: k.free, lies: k.name === 'air-combo slam' ? false : A.kd?.lies ?? null,
     roll: NO_ROLL[k.name] ? false : k.name === 'air-combo slam' ? false : (A.kd?.lies ?? true), basis: 'measured',
@@ -56,14 +58,9 @@ export function ownSetOf(A: Profile, D: Profile, psy: MoveInfo | null, X: Extras
     slug: `${A.slug}_${D.slug}_own`, attacker: { id: A.id, name: A.name }, defender: { id: D.id, name: D.name },
     knockdowns, kd: knockdowns[0]?.id ?? '', attacks, defences, lacks, dLacks: [],
     judge(a: string, d: string, tr: boolean): XCell {
-      const c = byKey.get(`${a}|${d}|${tr && d === 'srk' ? 1 : 0}`);
+      const c = byKey.get(`${a}|${d}|${tr && TR_ROWS.has(d) ? 1 : 0}`);
       return c ? cellOf(c) : { a, d, tr, side: 'N', short: '?', title: 'Not worked out', why: [], ev: { k: 'none' }, basis: 'inferred' };
     },
     own: m,
   };
-}
-
-/** the hand-made set where there is one (it is measured or worked by hand), else the attacker's own */
-export function setOrOwn(A: Profile, D: Profile, psy: MoveInfo | null, X: Extras | null, measured?: Measured | null): AttackerSet {
-  return setFor(A.id, D.id) ?? ownSetOf(A, D, psy, X, measured);
 }

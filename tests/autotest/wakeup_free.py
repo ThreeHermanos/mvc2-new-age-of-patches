@@ -124,7 +124,7 @@ def read_slam(p):
     return None if ground is None else {'air': (air if air is not None else ground) - anchor, 'ground': ground - anchor}
 
 
-SETUPS = {'meaty', 'shk', 'slp', 'late', 'ovh', 'ioh', 'thr4', 'thr1', 'bait', 'tjf', 'tjx', 'tje', 'psy', 'dashpsy'}
+SETUPS = {'meaty', 'shk', 'crhp', 'slp', 'late', 'ovh', 'ioh', 'thr4', 'thr1', 'bait', 'tjf', 'tjx', 'tje', 'psy', 'dashpsy'}
 
 
 def first_inputs():
