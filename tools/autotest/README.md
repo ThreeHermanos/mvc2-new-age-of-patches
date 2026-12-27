@@ -103,6 +103,21 @@ python tools/autotest/knockdown_spar.py build --moves throw
 Like `spar.py`, it doesn't take the autotest lock, and its sandbox is `spar/flycast/` in
 the disc folder.
 
+## Parry practice
+
+`tools/autotest/parry_demo.py` builds a disc with Parry and opens Flycast on the screen. It loops a scripted
+scene: Ryu parries every hit of a hyper, then punishes. With `--practice` you play side 1 instead. Every few
+seconds Ken taunts, then does Shoryu Reppa, and each round says how many hits you parried and how early or late
+the tap that missed was.
+
+```
+python tools/autotest/parry_demo.py iron_man          # Ryu parries Iron Man's Proton Cannon
+python tools/autotest/parry_demo.py ken               # Ryu parries Ken's Shoryu Reppa
+python tools/autotest/parry_demo.py ken --practice    # you parry it
+```
+
+It doesn't take the autotest lock either. The disc and its sandbox are in `build/parry_demo/`.
+
 ## How it works
 
 1. **Group the tests.** Tests that need the same build (the same features and the

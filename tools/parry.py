@@ -8,9 +8,12 @@ parry.<character> turns it on for one character (parry = all of them).
 
 Street Fighter III's parry. Tap forward just before a hit lands to parry a mid or
 an overhead, tap down to parry a mid or a low; in the air, tap forward. The tap
-counts for 10 frames. A parry takes no damage and no chip; the parrying character
-holds the guard pose through the freeze with the hyper's flash and a sound, then
-is free at once, while the attacker stays frozen 8 frames longer, so light attacks
+counts for 10 frames, or in blockstun (Street Fighter III's red parry) for its first 4
+against a normal and 3 against a special or a hyper. A parry takes no damage and no chip. A hit mark shows where the
+attack met the body, with a ring, a glow and a sound, on the frame of the contact.
+Whatever the hit, the parrying character freezes for 15 frames while its guard goes up
+(Ryu: his raised arm), then is free at once; the pose stays a moment longer, and any
+input ends it. The attacker stays frozen 8 frames longer and shakes, so light attacks
 can be punished. Each hit of a multi-hit move needs its own tap (a parry clears
 the taps). A tap that parries nothing locks that direction out for 23 frames, so
 mashing forward doesn't parry everything. Unblockable hits can't be parried, and
@@ -21,11 +24,13 @@ How it works (1ST_READ.BIN):
  1. Tap timers. A byte per character and direction (forward, down) in a table,
     indexed by the character struct's address (char >> 9 is a different value for
     each of the six structs at 0x8C268340 + k*0x5A4; forward at that index, down
-    one past it). The per-character frame routine (0x8C047758) calls the move-check gate 0x8C053CF4 through a literal (0x8C04790C)
+    one past it; 16 further on, the pose and shake bytes of 4, and 32, the stance). The per-character frame routine (0x8C047758) calls the move-check gate 0x8C053CF4 through a literal (0x8C04790C)
     that only that call loads, right after the input refresh and before the
     hitstop countdown, so it runs during hitstop too. The literal points at `tick`
     instead, which updates the timers and goes on to the gate: a running timer
-    counts down; an idle one (0) starts at 33 on a new press of its direction
+    counts down one a game frame (on a frame where the action changes the game runs the
+    frame routine twice, and the second run, told by move_again_flag 0x8C2895F5,
+    leaves the timers alone); an idle one (0) starts at 33 on a new press of its direction
     (+0x34E, turned around for facing; forward 0x0800, down 0x1000). A timer above
     23 (its first 10 frames) is a live tap; 23 to 1 is the lockout.
  2. Hit. The hit routine asks whether the defender (r14) is on the ground
@@ -41,35 +46,57 @@ How it works (1ST_READ.BIN):
       - forward is live and the defender is in the air, or the hit isn't a low
         (byte 2 & 15 == 4); or down is live, the defender is on the ground and the
         hit isn't an overhead (byte 2 & 15 == 2; the guard check
-        0x8C056920 lets 4 be blocked only crouching or holding down).
+        0x8C056920 lets 4 be blocked only crouching or holding down);
+      - in blockstun (action 0x12 or 0x13 with the guard timer, +0x1DE, running) the tap is
+        fresh: above 29 against a normal, 30 against a special or a hyper (byte 2 & 0x30),
+        in place of 23 (`parry.red`). 3rd Strike's guard parry has 3 and 2 frames
+        against 10. One more here makes up for turbo's 5 game frames in 4 screen frames (make_red_blocking_time and defense_ground in its
+        decompilation, HITCHECK.c). A tap that is too old is blocked, as with no tap.
     Otherwise it returns the ground answer and the game goes on as before.
  3. Parry. Both timers are cleared; the game's block result (0x8C056B06) puts the
     defender in the guard pose, with the defender's health (+0x420) saved and put
     back, so no chip; the blockstun (+0x1DE) it set is zeroed, which marks the guard
-    as a parry (a block always has blockstun through its freeze). Then 8 more frames of hitstop
-    (+0x1A0) for the attacker, the hyper's flash (0x8C0FFADC, which Universal Cancel
-    also plays) at the defender's own position (+0x34 x, y, z: the feet), the
-    sound (0x8C04223A, the routine the hit sounds use, sound 66), and the hit
-    routine's own exit
-    (0x8C0563FC), as a block leaves it. The defender's freeze press buffer (+0x352,
-    which the frame routine ORs each frozen frame's new presses into, and which the
-    game itself reads only to chain normals) is cleared, so it collects only the
-    presses made during the parry's freeze. Both freeze for the hit's hitstop (set
-    before the hit routine gets here).
-    Pose: a character with a byte in parry.poses (POSES: Ryu's raised arm, special
-    animation 18) shows that animation instead of the guard pose when parrying on
-    the ground: set with the game's setter (0x8C034E8C, group 21) and stepped
-    (0x8C034DEE) to its last frame, since the game doesn't step animations in
-    hitstop; that frame holds through the freeze.
- 4. Out of the pose. On the last frozen frame (hitstop == 1) with no blockstun,
-    if the defender is still guarding (0x12, 0x13; not hit by something else
-    meanwhile), the tick ends the guard and the freeze (hitstop 0, so this frame
-    is already free): the attack buttons pressed during the freeze (+0x352 &
-    0x0360) are added to this frame's new presses (+0x348, +0x34E), then on the
-    ground zero the x velocity and acceleration (no pushback) and set_action(0)
-    (standing), in the air the game's end-of-air-move routine (0x8C05176E), and
-    the move checks (the gate) run this same frame, so a button pressed during the
-    freeze comes out on the first free frame, as in Street Fighter III.
+    as a parry (a block always has blockstun through its freeze). The defender's freeze
+    press buffer (+0x352, which the frame routine ORs each frozen frame's new presses
+    into, and which the game itself reads only to chain normals) is cleared, so it
+    collects only the presses made during the parry's freeze. Then `parry.hit`:
+      - Freeze: hitstop (+0x1A0) is 15 for the defender and 23 for the attacker (r13, and
+        its owner at the defender's +0x1B8 when the attack is an object its owner holds,
+        +0x19C & 1), in place of the hit's own. A projectile freezes for the same 15 and
+        its owner doesn't.
+      - Contact: the heavy hit's mark (0x8C0FD966) where the two boxes meet (0x8C0579CC),
+        and the last two parts of the hyper's flash, the growing ring (0x8C0FF8C8) and the
+        glow (0x8C0FF9C4), 100 units above the defender's feet. The flash itself
+        (0x8C0FFADC) flies 13 sparks in for 15 frames before those two.
+      - The sound (0x8C04223A, the routine the hit sounds use, sound 66).
+      - Nothing else can hit or throw the defender during the freeze: the game's own
+        can't-be-hit timer (+0x1ED) is set to 1, stands still in hitstop and runs out on
+        the first free frame. So a fast multi-hit move lands its next hit after the freeze.
+      - Pose: on the ground, the animation of the guard going up (group 5, 0 or crouching 4);
+        for a character with a byte in parry.poses (POSES: Ryu's raised arm, special
+        animation 18), that one. Its first 2 frames are skipped, so it shows at once.
+    It leaves by the hit routine's own exit (0x8C0563FC), as a block does.
+ 4. Each frame (`parry.frame`, from the tick; not on a frame's second run):
+      - Freeze: the game doesn't step animations in hitstop, so this steps the parrying
+        character's, to its last frame (+0x143 & 0x80).
+      - Out of it: on the last frozen frame (hitstop == 1) with no blockstun, if the
+        defender is still guarding (0x12, 0x13; not hit by something else meanwhile), the
+        freeze ends (hitstop 0, so this frame is already free): the attack buttons pressed
+        during the freeze (+0x352 & 0x0360) are added to this frame's new presses (+0x348,
+        +0x34E), then on the ground zero the x velocity and acceleration (no pushback) and
+        set_action(0) (standing), in the air the game's end-of-air-move routine
+        (0x8C05176E), and the move checks (the gate) run this same frame, so a button
+        pressed during the freeze comes out on the first free frame, as in Street Fighter III.
+      - After it: standing with another animation on it for up to 12 frames. The guard going
+        down (group 5, 2), or the parry pose, held, with its first frames for the last 2. The
+        pose shows over the stance's own hurt boxes (frame_box, +0x1C0): Ryu's is low, and its
+        boxes would duck Proton Cannon and Shoryu Reppa's third hit. Standing takes every
+        input as usual and the new action sets its own animation, so nothing is delayed.
+        When the byte that counts it runs out, the stance's own animation comes back
+        (set_action(0) here would drop a character that floats as it stands).
+      - Shake: a character marked as a parried attacker moves 5/3 of a unit a frame, two
+        frames one way and two the other, as the game shakes one that was hit
+        (dm_ko_shake), for the last 20 frames of its freeze, and ends where it started.
 
 The new code is in unused bytes: blocks of unused library code (nothing on the
 disc calls, branches to, loads from or points into them; the release code's block
@@ -87,6 +114,7 @@ from magic_rom_gen import Asm  # noqa: E402
 import caves  # noqa: E402
 from caves import Sym  # noqa: E402
 import char_table  # noqa: E402
+from sh4asm import assemble  # noqa: E402
 
 import game_files  # noqa: E402
 ROOT = game_files.ROOT   # the repository, or the release's folder (tools/game_files.py)
@@ -102,38 +130,52 @@ GROUND = 0x8C0528DA            # (r4 char) -> r0 != 0 on the ground
 BLOCK = 0x8C056B06             # block result (r4 defender, r5 attacker)
 EXIT = 0x8C0563FC              # the hit routine's exit
 CHARS = 0x8C268340             # first character struct
+AGAIN = 0x8C2895F5             # move_again_flag: a new action sets it, and the frame routine runs once more
 TOTAL = 33                     # a tap's timer: live while above LOCK
 LOCK = 23
+RED, RED_SPECIAL = 4, 3        # the live frames of a tap in blockstun (10 out of it): against a normal, a special or hyper
 FREE = (1 << 0 | 1 << 1 | 1 << 2 | 1 << 3 | 1 << 4 | 1 << 5 | 1 << 6
         | 1 << 0x0D | 1 << 0x0E | 1 << 0x12 | 1 << 0x13)   # actions that can parry
 
 SET_ACTION = 0x8C0532A8        # (r4 char, r5 action)
 AIR_NEUTRAL = 0x8C05176E       # end of an air move: flight / super jump air state (r4 char)
-FLASH = 0x8C0FFADC             # the hyper's flash (burst, then two rings): (r4 &x,y,z)
+HIT_POS = 0x8C0579CC           # where the attack's box meets the body's (r4 defender, r5 attacker, r6 -> x, y, z)
+MARK = 0x8C0FD966              # place a hit mark (r4 &x,y,z, r5 facing, r6 mark, r7 vector)
+MARK_NO = 2                    # the heavy hit's mark
+RING = 0x8C0FF8C8              # the hyper flash's growing ring (r4 &x,y,z)
+GLOW = 0x8C0FF9C4              # and its glow (r4 &x,y,z)
+RISE = 100                     # the ring and glow this far above the character's feet
 SOUND = 0x8C04223A             # play a sound at a character (r4 char, r5 sound)
-STALL = 8                      # the attacker's extra freeze (+0x1A0 hitstop) on a parry
-BUTTONS = 0x0360               # the four attack buttons in the press words (+0x348, +0x34E)
 SOUND_ID = 66                  # the parry's sound, picked by ear
+NO_HIT = 0x1ED                 # catch_ng_timer: can't be hit or thrown while it runs; stands still in hitstop
+FREEZE = 15                    # the parrying character's freeze, whatever the hit's own (+0x1A0 hitstop)
+STALL = 8                      # the attacker's is this much longer
+SHAKE = 20                     # the attacker shakes for the last this many frames of it (a multiple of 4, so
+                               # it ends where it started)
+SHAKE_BY = 5 / 3               # units a frame, two one way and two the other
+BUTTONS = 0x0360               # the four attack buttons in the press words (+0x348, +0x34E)
 ANIM = 0x8C034E8C              # set an animation (r4 char, r5 group, r6 index)
 ANIM_ADV = 0x8C034DEE          # step the animation one game frame (r4 char)
+GUARDS = 5                     # animation group: guard (0 raise, 2 lower; 4 and 6 crouching)
 SPECIALS = 21                  # animation group: special moves
 POSES = {0x00: 17}             # parry pose by character id: an animation in SPECIALS
                                # (Ryu's 17, 18 and 19 are the same: a held raised arm)
+SKIP = 2                       # frames of a pose or guard skipped at the contact, so it shows at once
+REST = 12                      # the pose or lowering guard stays this long after the freeze (any input ends it)
+DROP = 2                       # and its first frames, the arm on its way, show for the last of them
 
-TICK = (0x8C128928, 0x8C12898E)    # unused library code: the tick
-TABLE = (0x8C11E656, 0x8C11E680)   # unused library code: the table
-TABLE_SIZE = 16                    # timers at 0, 3, 6, 9, 11, 14 (+1 for down)
+TICK = (0x8C12891C, 0x8C12898E)    # unused library code: the tick
+STATE = 16                         # a character's other two bytes, this far past its timers: the frames
+                                   # left of its pose after a parry's freeze, and (+1) that it shakes
+STANCE = 32                        # and its stance's animation (group 0), to go back to
+TABLE_SIZE = 48                    # timers at 0, 3, 6, 9, 11, 14 (+1 for down)
 STRINGS = {                        # library strings nothing points at
     'P1': (0x8C1C44A4, 0x8C1C44D0),    # "syHw Ver 1.07 ..."
     'P2': (0x8C1C437C, 0x8C1C43A8),    # "pd Ver 1.50 ..."
     'P3': (0x8C1C47E0, 0x8C1C480C),    # "pdLcd Ver 1.04 ..."
     'P4': (0x8C1C484C, 0x8C1C48AC),    # "bu Ver 1.47 ... VMS File System ..."
 }
-CODE = {                           # unused library code
-    'S': (0x8C1237AE, 0x8C1237DA),
-    'N': (0x8C125C08, 0x8C125C88),     # tripwire-tested: never ran in a long play session
-}
-BLOCKS = {**STRINGS, **CODE}
+BLOCKS = STRINGS
 
 
 class _Seen(dict):
@@ -219,9 +261,11 @@ class Frags(Asm):
 
 def code_tick():
     a = Asm(TICK[0])
-    table = TABLE[0]
-    assert TABLE[0] + TABLE_SIZE <= TABLE[1]
     a.label('tick')                  # r4 = character (the caller's delay slot)
+    a.movl(1, 'AGAIN')               # mov.l AGAIN,r1
+    a.w(0x6010)                      # mov.b @r1,r0
+    a.w(0x2008)                      # tst r0,r0
+    a.bf('counted')                  # the frame's second run: the timers have counted
     a.w(0x6243)                      # mov r4,r2
     a.w(0x4219)                      # shlr8 r2
     a.w(0x4201)                      # shlr r2
@@ -243,31 +287,23 @@ def code_tick():
         a.w(0xE100 | TOTAL)          # mov #33,r1            a tap
         a.label(done)
         a.w(0x2210)                  # mov.b r1,@r2
-    a.movw(0, 'K1A0')                # mov.w 0x1A0,r0
-    a.w(0x004C)                      # mov.b @(r0,r4),r0     hitstop
-    a.w(0x8801)                      # cmp/eq #1,r0
-    a.bf('gate')                     # not a freeze's last frame
-    a.movw(0, 'K1DE')                # mov.w 0x1DE,r0
-    a.w(0x004C)                      # mov.b @(r0,r4),r0     blockstun
-    a.w(0x2008)                      # tst r0,r0
-    a.bf('gate')                     # a block (or none): leave it
-    a.movl(1, 'TO_N')                # mov.l N,r1
-    a.w(0x412B)                      # jmp @r1               the freeze's last frame: out of it
+    a.movl(1, 'FRAME')               # mov.l parry.frame,r1
+    a.w(0x412B)                      # jmp @r1               the freeze, the pose and the shake
     a.w(0x0009)                      # nop
+    a.label('counted')
     a.label('gate')
     a.movl(1, 'GATE')                # mov.l GATE,r1
     a.w(0x412B)                      # jmp @r1               on to the move checks
     a.w(0x0009)                      # nop
     a.word('K34E', 0x34E)
-    a.word('K1A0', 0x1A0)
-    a.word('K1DE', 0x1DE)
+    a.long('AGAIN', AGAIN)
     a.long('TBL', Sym('parry.table', -(CHARS >> 9)))
     a.long('GATE', GATE)
-    a.long('TO_N', Sym('parry.N'))
+    a.long('FRAME', Sym('parry.frame'))
     code = a.build()
     for k in range(6):
         i = ((CHARS + k * 0x5A4) >> 9) - (CHARS >> 9)
-        assert 0 <= i and i + 1 < TABLE_SIZE
+        assert 0 <= i and i + 1 < STATE
     assert a.labels['tick'] == TICK[0]
     return code, a.relocs
 
@@ -295,51 +331,384 @@ def code_gate():
     return a.build(), a.relocs
 
 
-def code_pose():
-    """After the flash and sound (r14 = defender): a character with a parry pose
-    (piece parry.poses, a byte per character id: an animation in the special-move
-    group, 0 = none) on the ground shows it instead of the guard pose. The game
-    doesn't step animations in hitstop, so the pose is stepped to its last frame
-    here, which it holds through the freeze. Then the hit routine's exit."""
-    a = Asm(0x8C000000)              # any 4-aligned base: the piece is placed later
-    a.w(0x84E1)                      # mov.b @(1,r14),r0     character id
-    a.w(0x600C)                      # extu.b r0,r0
-    a.movl(1, 'POSES')               # mov.l POSES,r1
-    a.w(0x061C)                      # mov.b @(r0,r1),r6     its pose
-    a.w(0x2668)                      # tst r6,r6
-    a.bt('done')                     # none: the guard pose
-    a.movw(0, 'K1F9')                # mov.w 0x1F9,r0
-    a.w(0x00EC)                      # mov.b @(r0,r14),r0
-    a.w(0x8802)                      # cmp/eq #2,r0
-    a.bt('done')                     # in the air: the air guard pose
-    a.w(0x4F22)                      # sts.l pr,@-r15
-    a.w(0x64E3)                      # mov r14,r4
-    a.movl(0, 'ANIM')                # mov.l ANIM,r0
-    a.w(0x400B)                      # jsr @r0               set the pose
-    a.w(0xE500 | SPECIALS)           # mov #21,r5
-    a.label('step')
-    a.movw(0, 'K143')                # mov.w 0x143,r0
-    a.w(0x00EC)                      # mov.b @(r0,r14),r0    the frame's flags
-    a.w(0xC880)                      # tst #0x80,r0          its last frame?
-    a.bf('held')
-    a.movl(0, 'ADV')                 # mov.l ANIM_ADV,r0
-    a.w(0x400B)                      # jsr @r0
-    a.w(0x64E3)                      # mov r14,r4
-    a.f(lambda pc, L: 0xA000 | ((L['step'] - pc - 4) // 2) & 0xFFF)   # bra step
-    a.w(0x0009)                      # nop
-    a.label('held')
-    a.w(0x4F26)                      # lds.l @r15+,pr
-    a.label('done')
-    a.movl(0, 'EXIT')                # mov.l EXIT,r0
-    a.w(0x402B)                      # jmp @r0               the hit routine's exit
-    a.w(0x0009)                      # nop
-    a.word('K1F9', 0x1F9)
-    a.word('K143', 0x143)
-    a.long('POSES', Sym('parry.poses'))
-    a.long('ANIM', ANIM)
-    a.long('ADV', ANIM_ADV)
-    a.long('EXIT', EXIT)
-    return a.build(), a.relocs
+CONSTS = {k: v for k, v in globals().items() if k.isupper() and isinstance(v, int)}
+
+
+def code_hit():
+    """The parry's own effects, from the block result (r14 = defender, r13 = attacker, which may
+    be a projectile): the freezes, the mark where the attack met the body, the ring and glow, the
+    sound, and the pose. Then the hit routine's exit, which takes pr from its own stack."""
+    return assemble(f'''
+        add     #-12,r15
+        mov.w   =0x1A0,r0
+        mov     #FREEZE,r1
+        mov.b   r1,@(r0,r14)        ! the parrying character's freeze
+        bsr     attacker            ! r1 = the attack's freeze: a projectile's is the same
+        mov     r13,r4
+        mov.w   =0x19C,r0
+        mov.b   @(r0,r13),r0
+        tst     #1,r0               ! an attack that is an object held by its owner:
+        bt      placed
+        mov.w   =0x1B8,r0
+        bsr     attacker
+        mov.l   @(r0,r14),r4        ! the owner freezes with it
+        mov.w   =0x1A0,r0
+        mov.b   r1,@(r0,r4)
+    placed:
+        mov.w   =0x1A0,r0
+        mov.b   r1,@(r0,r13)
+        mov.w   =NO_HIT,r0
+        mov     #1,r1
+        mov.b   r1,@(r0,r14)        ! nothing hits or throws the character through the freeze
+        mov     r14,r4
+        mov     r13,r5
+        mov.l   =HIT_POS,r0
+        jsr     @r0
+        mov     r15,r6
+        mov     r15,r4
+        mov.w   =0x130,r0
+        mov.w   @(r0,r14),r5        ! facing
+        mov     #MARK_NO,r6
+        mov.l   =MARK,r0
+        jsr     @r0
+        mov     #0,r7
+        mov     #0x34,r0            ! the ring and glow: RISE above the feet
+        fmov.s  @(r0,r14),fr3
+        fmov.s  fr3,@r15
+        mov     #0x38,r0
+        fmov.s  @(r0,r14),fr3
+        mov     #RISE,r1
+        lds     r1,fpul
+        float   fpul,fr4
+        fadd    fr4,fr3
+        mov     #4,r0
+        fmov.s  fr3,@(r0,r15)
+        mov.l   =RING,r0
+        jsr     @r0
+        mov     r15,r4
+        mov.l   =GLOW,r0
+        jsr     @r0
+        mov     r15,r4
+        mov     r14,r4
+        mov.l   =SOUND,r0
+        jsr     @r0
+        mov     #SOUND_ID,r5
+        add     #12,r15
+        mov.w   =0x1F9,r0
+        mov.b   @(r0,r14),r0
+        cmp/eq  #2,r0
+        bt      done                ! in the air: the air guard as it is
+        mov.b   @(1,r14),r0         ! character id
+        extu.b  r0,r0
+        mov.l   ={{parry.poses}},r1
+        mov.b   @(r0,r1),r6
+        tst     r6,r6
+        bf/s    show                ! its own pose
+        mov     #SPECIALS,r5
+        mov.w   =0x158,r0           ! the block result set guard 3 (7 crouching):
+        mov.b   @(r0,r14),r6
+        add     #-3,r6              ! the guard going up, 0 (4)
+        mov     #GUARDS,r5
+    show:
+        mov     r14,r4
+        mov.l   ={{parry.show}},r0
+        jsr     @r0
+        mov     #SKIP,r7
+    done:
+        mov.l   =EXIT,r0
+        jmp     @r0
+        nop
+
+    attacker:                       ! r4, if it is a character, freezes for longer (r1) and shakes
+        mov.l   =CHARS,r2
+        mov     r4,r0
+        sub     r2,r0
+        mov.w   =0x21D8,r2          ! six characters of 0x5A4
+        cmp/hs  r2,r0
+        bt      no
+        mov     r4,r2
+        shlr8   r2
+        shlr    r2
+        mov.l   =STATES,r0
+        add     r0,r2
+        mov     #1,r0
+        mov.b   r0,@(1,r2)
+        mov     #{FREEZE + STALL},r1
+    no: rts
+        nop
+        .long   STATES, {{parry.table{STATE - (CHARS >> 9):+#x}}}
+    ''', consts=CONSTS)
+
+
+def code_red():
+    """The parry check, between P3 and P4 (r14 = defender, r3 = the timer a live tap is above): in
+    blockstun a tap is live only for its first frames, as Street Fighter III's guard parry."""
+    return assemble(f'''
+        mov.w   =0x1D0,r0
+        mov.b   @(r0,r14),r0
+        and     #0xFE,r0
+        cmp/eq  #0x12,r0            ! guarding
+        bf      go
+        mov.w   =0x1DE,r0
+        mov.b   @(r0,r14),r0
+        tst     r0,r0
+        bt      go                  ! with no blockstun left (or none: held back near an attack)
+        mov.w   =0x1BC,r0
+        mov.l   @(r0,r14),r1        ! the hit's record
+        mov.b   @(2,r1),r0
+        tst     #0x30,r0            ! a special or a hyper?
+        bt/s    go
+        mov     #{TOTAL - RED},r3
+        mov     #{TOTAL - RED_SPECIAL},r3
+    go: mov.l   ={{parry.P4}},r0
+        jmp     @r0
+        nop
+    ''', consts=CONSTS)
+
+
+def code_show():
+    """Set animation r5/r6 on character r4 and step it r7 frames, or to its last one."""
+    return assemble('''
+        mov.l   r14,@-r15
+        mov.l   r13,@-r15
+        sts.l   pr,@-r15
+        mov     r4,r14
+        mov.l   =ANIM,r0
+        jsr     @r0
+        mov     r7,r13
+    step:
+        tst     r13,r13
+        bt      shown
+        mov.w   =0x143,r0
+        mov.b   @(r0,r14),r0
+        tst     #0x80,r0            ! its last frame?
+        bf      shown
+        add     #-1,r13
+        mov.l   =ANIM_ADV,r0
+        jsr     @r0
+        mov     r14,r4
+        bra     step
+        nop
+    shown:
+        lds.l   @r15+,pr
+        mov.l   @r15+,r13
+        rts
+        mov.l   @r15+,r14
+    ''', consts=CONSTS)
+
+
+def code_frame():
+    """Each character's game frame, after the timers (r4 = character): the attacker's shake, the
+    pose after a freeze, and a parry's freeze. Then the move checks (the gate)."""
+    sym = f'{{parry.table{STATE - (CHARS >> 9):+#x}}}'
+    dot = struct.unpack('<I', struct.pack('<f', SHAKE_BY))[0]
+    return assemble(f'''
+        mov.l   r14,@-r15
+        mov.l   r13,@-r15
+        mov.l   r12,@-r15
+        sts.l   pr,@-r15
+        mov     r4,r14
+        mov     r4,r13
+        shlr8   r13
+        shlr    r13
+        mov.l   =STATES,r0
+        add     r0,r13              ! r13 = its two bytes
+        mov.w   =0x1A0,r0
+        mov.b   @(r0,r14),r12       ! r12 = hitstop
+
+        mov.b   @(1,r13),r0         ! shaking?
+        tst     r0,r0
+        bt      rest
+        tst     r12,r12
+        bf      quake
+        mov     #0,r0               ! the freeze is over
+        bra     rest
+        mov.b   r0,@(1,r13)
+    quake:
+        mov     #SHAKE,r1
+        cmp/gt  r1,r12
+        bt      rest
+        mov.l   =DOT,r1
+        lds     r1,fpul
+        fsts    fpul,fr4
+        mov     r12,r0
+        tst     #2,r0
+        bf      right
+        fneg    fr4
+    right:
+        mov     #0x34,r0
+        fmov.s  @(r0,r14),fr3
+        fadd    fr4,fr3
+        fmov.s  fr3,@(r0,r14)
+
+    rest:                           ! the pose after a freeze
+        mov.b   @r13,r0
+        tst     r0,r0
+        bt      freeze
+        tst     r12,r12
+        bf      drop                ! frozen again
+        mov     r0,r1
+        mov.b   @(5,r14),r0
+        tst     r0,r0
+        bf      drop                ! hit
+        mov.w   =0x1D0,r0
+        mov.b   @(r0,r14),r0
+        tst     r0,r0
+        bf      drop                ! doing something else
+        add     #-1,r1
+        tst     r1,r1
+        bt/s    stand
+        mov.b   r1,@r13
+        mov.b   @(1,r14),r0
+        extu.b  r0,r0
+        mov.l   ={{parry.poses}},r2
+        mov.b   @(r0,r2),r6
+        tst     r6,r6
+        bt      lower
+        mov     r1,r0
+        cmp/eq  #DROP,r0
+        bf      go
+        bsr     wear                ! the arm on its way down
+        mov     #2,r7
+        bra     go
+        nop
+    lower:                          ! the guard's last picture: standing in 2 frames
+        mov     #2,r2
+        cmp/gt  r2,r1
+        bf      go
+        mov.w   =0x143,r0
+        mov.b   @(r0,r14),r0
+        tst     #0x80,r0
+        bt      go
+        bra     go
+        mov.b   r2,@r13
+    stand:                          ! the stance's animation back, the action as it is (a new one
+        mov     #{STANCE - STATE},r0         ! would drop a character that floats)
+        mov.b   @(r0,r13),r6
+        mov     r14,r4
+        mov.l   =ANIM,r0
+        jsr     @r0
+        mov     #0,r5
+        bra     go
+        nop
+    drop:
+        mov     #0,r0
+        mov.b   r0,@r13
+        .align
+
+    freeze:
+        tst     r12,r12
+        bt      go                  ! not frozen
+        mov.w   =0x1DE,r0
+        mov.b   @(r0,r14),r0        ! blockstun
+        tst     r0,r0
+        bf      go                  ! a block
+        mov.w   =0x1D0,r0
+        mov.b   @(r0,r14),r0
+        and     #0xFE,r0
+        cmp/eq  #0x12,r0            ! guarding, so a parry
+        bf      go
+        mov     r12,r0
+        cmp/eq  #1,r0
+        bt      free
+        mov.w   =0x143,r0           ! frozen: the animation plays on, to its last frame
+        mov.b   @(r0,r14),r0
+        tst     #0x80,r0
+        bf      go
+        mov.l   =ANIM_ADV,r0
+        jsr     @r0
+        mov     r14,r4
+        bra     go
+        nop
+
+    free:                           ! the freeze's last frame: out of it, with its presses
+        mov.w   =0x1A0,r0
+        mov     #0,r1
+        mov.b   r1,@(r0,r14)
+        mov.w   =0x352,r0
+        mov.w   @(r0,r14),r1        ! presses during the freeze
+        mov.w   =BUTTONS,r2
+        and     r2,r1
+        mov.w   =0x348,r0           ! as new presses this frame (both press words)
+        mov.w   @(r0,r14),r2
+        or      r1,r2
+        mov.w   r2,@(r0,r14)
+        mov.w   =0x34E,r0
+        mov.w   @(r0,r14),r2
+        or      r1,r2
+        mov.w   r2,@(r0,r14)
+        mov.w   =0x1F9,r0
+        mov.b   @(r0,r14),r0
+        cmp/eq  #2,r0
+        bf      ground
+        mov.l   =AIR_NEUTRAL,r0
+        jsr     @r0
+        mov     r14,r4
+        bra     go
+        nop
+    ground:
+        fldi0   fr4
+        mov     #0x5C,r0            ! no pushback
+        fmov.s  fr4,@(r0,r14)
+        mov     #0x68,r0
+        fmov.s  fr4,@(r0,r14)
+        mov     r14,r4
+        mov.l   =SET_ACTION,r0
+        jsr     @r0
+        mov     #0,r5               ! standing, free to do anything
+        mov.w   =0x158,r0
+        mov.b   @(r0,r14),r1        ! the stance's animation, for later
+        mov     #{STANCE - STATE},r0
+        mov.b   r1,@(r0,r13)
+        mov     #REST,r1
+        mov.b   @(1,r14),r0         ! and the pose stays on it:
+        extu.b  r0,r0
+        mov.l   ={{parry.poses}},r2
+        mov.b   @(r0,r2),r6
+        tst     r6,r6
+        bt/s    guard
+        mov.b   r1,@r13
+        bsr     wear                ! its own, held
+        mov     #100,r7
+        bra     go
+        nop
+    guard:                          ! or the guard going down
+        mov     r14,r4
+        mov     #GUARDS,r5
+        mov     #2,r6
+        mov.l   ={{parry.show}},r0
+        jsr     @r0
+        mov     #0,r7
+
+    go: mov     r14,r4
+        mov.l   =GATE,r0
+        lds.l   @r15+,pr
+        mov.l   @r15+,r12
+        mov.l   @r15+,r13
+        jmp     @r0                 ! the move checks, this same frame
+        mov.l   @r15+,r14
+
+    wear:                           ! pose r6, r7 frames in, over the stance's boxes (frame_box, +0x1C0)
+        sts.l   pr,@-r15
+        mov.w   =0x1C0,r0
+        mov.l   @(r0,r14),r1
+        mov.l   r1,@-r15
+        mov     r14,r4
+        mov.l   ={{parry.show}},r0
+        jsr     @r0
+        mov     #SPECIALS,r5
+        mov.l   @r15+,r1
+        mov.w   =0x1C0,r0
+        mov.l   r1,@(r0,r14)
+        mov.w   =0x142,r0           ! and this frame stays: the next one would bring its own
+        mov     #100,r1
+        mov.b   r1,@(r0,r14)
+        lds.l   @r15+,pr
+        rts
+        nop
+        .long   STATES, {sym}
+        .long   DOT, {dot:#x}
+    ''', consts=CONSTS)
 
 
 def code_parry():
@@ -404,9 +773,11 @@ def code_parry():
     a.w(0x4201)                      # shlr r2
     a.movl(1, 'TBL')                 # mov.l TABLE-(CHARS>>9),r1
     a.w(0x321C)                      # add r1,r2             forward timer, down at +1
-    a.bra('P4')
+    a.movl(0, 'RED')                 # mov.l parry.red,r0
+    a.w(0x402B)                      # jmp @r0               a tap in blockstun is live for less
     a.w(0xE300 | LOCK)               # mov #23,r3            live: above this
     a.word('K1BC', 0x1BC)
+    a.long('RED', Sym('parry.red'))
     a.long('TBL', Sym('parry.table', -(CHARS >> 9)))
 
     a.org('P4')
@@ -447,7 +818,7 @@ def code_parry():
     a.w(0x0E14)                      # mov.b r1,@(r0,r14)    no blockstun: marks the parry
     a.movw(0, 'P_K352')              # mov.w 0x352,r0
     a.w(0x0E15)                      # mov.w r1,@(r0,r14)    freeze buffer: only this freeze's presses
-    a.movl(0, 'TO_S')                # mov.l S,r0
+    a.movl(0, 'TO_S')                # mov.l parry.hit,r0
     a.w(0x402B)                      # jmp @r0               on to the parry's own effects
     a.w(0x0009)                      # nop
     a.label('out')
@@ -457,91 +828,19 @@ def code_parry():
     a.word('P_K1DE', 0x1DE)
     a.word('P_K352', 0x352)
     a.long('BLOCK', BLOCK)
-    a.long('TO_S', 'S')
-
-    a.org('N')                       # from the tick (r4 = character) on a parry's
-    a.label('N')                     # last frozen frame: out of the guard pose
-    a.movw(0, 'N_K1D0')              # mov.w 0x1D0,r0
-    a.w(0x004C)                      # mov.b @(r0,r4),r0     action
-    a.w(0xC9FE)                      # and #0xFE,r0
-    a.w(0x8812)                      # cmp/eq #0x12,r0       still guarding (0x12, 0x13)?
-    a.bf('go')                       # hit meanwhile: leave it be
-    a.w(0x4F22)                      # sts.l pr,@-r15
-    a.w(0x2F46)                      # mov.l r4,@-r15
-    a.w(0xE100)                      # mov #0,r1
-    a.movw(0, 'N_K1A0')              # mov.w 0x1A0,r0
-    a.w(0x0414)                      # mov.b r1,@(r0,r4)     the freeze ends now
-    a.movw(0, 'N_K352')              # mov.w 0x352,r0
-    a.w(0x014D)                      # mov.w @(r0,r4),r1     presses during the freeze
-    a.movw(2, 'N_BTN')               # mov.w BUTTONS,r2
-    a.w(0x2129)                      # and r2,r1             attack buttons only
-    for off in ('N_K348', 'N_K34E'): # as new presses this frame (both press words)
-        a.movw(0, off)               # mov.w off,r0
-        a.w(0x024D)                  # mov.w @(r0,r4),r2
-        a.w(0x221B)                  # or r1,r2
-        a.w(0x0425)                  # mov.w r2,@(r0,r4)
-    a.movw(0, 'K1F9')                # mov.w 0x1F9,r0
-    a.w(0x004C)                      # mov.b @(r0,r4),r0
-    a.w(0x8802)                      # cmp/eq #2,r0          in the air
-    a.movl(1, 'AIR')                 # mov.l AIR_NEUTRAL,r1
-    a.f(lambda pc, L: 0x8D00 | Asm._d8(L['call'] - pc - 4))   # bt/s call
-    a.w(0xE500)                      # mov #0,r5             standing (crouches if down is held)
-    a.w(0xF48D)                      # fldi0 fr4
-    for off in (92, 104):            # ground: no pushback (x velocity, x acceleration)
-        a.w(0xE000 | off)            # mov #off,r0
-        a.w(0xF447)                  # fmov fr4,@(r0,r4)
-    a.movl(1, 'SET_ACTION')          # mov.l SET_ACTION,r1
-    a.label('call')
-    a.w(0x410B)                      # jsr @r1
-    a.w(0x0009)                      # nop
-    a.w(0x64F6)                      # mov.l @r15+,r4
-    a.w(0x4F26)                      # lds.l @r15+,pr        then the move checks this same frame
-    a.label('go')
-    a.movl(0, 'GATE')                # mov.l GATE,r0
-    a.w(0x402B)                      # jmp @r0
-    a.w(0x0009)                      # nop
-    a.word('N_K1D0', 0x1D0)
-    a.word('N_K1A0', 0x1A0)
-    a.word('N_K352', 0x352)
-    a.word('N_BTN', BUTTONS)
-    a.word('N_K348', 0x348)
-    a.word('N_K34E', 0x34E)
-    a.word('K1F9', 0x1F9)
-    a.long('AIR', AIR_NEUTRAL)
-    a.long('SET_ACTION', SET_ACTION)
-    a.long('GATE', GATE)
-
-    a.org('S')                       # the attacker stays frozen longer; flash; sound
-    a.label('S')
-    a.movw(0, 'K1A0')                # mov.w 0x1A0,r0
-    a.w(0x01DC)                      # mov.b @(r0,r13),r1    the attacker's hitstop
-    a.w(0x7100 | STALL)              # add #8,r1
-    a.w(0x0D14)                      # mov.b r1,@(r0,r13)
-    a.w(0x64E3)                      # mov r14,r4
-    a.movl(0, 'FLASH')               # mov.l FLASH,r0
-    a.w(0x400B)                      # jsr @r0               the hyper's flash
-    a.w(0x7434)                      # add #52,r4            at the defender's x, y, z (+0x34)
-    a.w(0x64E3)                      # mov r14,r4
-    a.movl(0, 'SOUND')               # mov.l SOUND,r0
-    a.w(0x400B)                      # jsr @r0               the sound
-    a.w(0xE500 | SOUND_ID)           # mov #66,r5
-    a.movl(0, 'EXIT')                # mov.l POSE,r0
-    a.w(0x402B)                      # jmp @r0               the pose, then the hit routine's exit
-    a.w(0x0009)                      # nop
-    a.long('FLASH', FLASH)
-    a.long('SOUND', SOUND)
-    a.long('EXIT', Sym('parry.pose'))
-    a.word('K1A0', 0x1A0)
+    a.long('TO_S', Sym('parry.hit'))
     return a
 
 
 HEADER = """# Parry (Marvelous Mayhem). Generated by tools/parry.py; edit that, not this file.
 #
 # Street Fighter III's parry: tap forward just before a hit to parry a mid or an
-# overhead, down for a mid or a low, forward in the air. No damage, no chip; the
-# guard pose, a flash and a sound through the freeze, then the parrying character
-# is free while the attacker stays frozen 8 frames longer. Ryu shows his raised-arm
-# pose (special animation 18) instead of the guard pose on the ground.
+# overhead, down for a mid or a low, forward in the air. No damage, no chip; a hit
+# mark, a ring, a glow and a sound at the contact, a 15-frame freeze with the guard
+# going up, then the parrying character is free while the attacker stays frozen 8
+# frames longer, shaking. In blockstun the tap has 4 frames instead of 10, or 3
+# against a special or a hyper. Ryu shows his raised-arm pose (special animation 18)
+# instead of the guard on the ground.
 #
 # The core (feature parry.core): only characters whose byte is set in the table
 # (piece parry.chars) parry; each is a patch in patches/parry/ (parry.<character>).
@@ -555,7 +854,10 @@ def main():
     assert struct.unpack_from('<I', d, HIT_LIT - LOAD)[0] == GROUND
     tick, tick_relocs = code_tick()
     gate, gate_relocs = code_gate()
-    pose, pose_relocs = code_pose()
+    pieces = {'hit': (code_hit(), 'the parry: freezes, mark, ring and glow, sound, pose'),
+              'red': (code_red(), 'a tap in blockstun: live for 4 frames, 3 against a special or hyper'),
+              'show': (code_show(), 'set an animation and step it'),
+              'frame': (code_frame(), 'each frame: the shake, the pose, the way out of the freeze')}
     poses = bytearray(char_table.SIZE)
     for i, n in POSES.items():
         poses[i] = n
@@ -564,7 +866,7 @@ def main():
     assert a.labels['parry'] == BLOCKS['P1'][0]
     for k, b in frags.items():
         s, e = BLOCKS[k]
-        if k in STRINGS:
+        if True:
             assert all(c >= 0x20 or c in (0, 10) for c in d[s - LOAD:e - LOAD]), k
     L = HEADER.splitlines() + ['', 'file ' + FILE]
     L.append(caves.edit_line(TICK_LIT, d[TICK_LIT - LOAD:TICK_LIT - LOAD + 4], '{parry.tick}',
@@ -573,28 +875,28 @@ def main():
                              'hit routine: on the ground? -> the same, then the parry check'))
     L += ['', '# The code and the tap timers: pieces the build places in free space (tools/caves.py).']
     L += caves.piece_lines('parry.tick', tick, tick_relocs, at=TICK[0], note='tap timers, then the gate')
-    L += caves.piece_lines('parry.table', bytes(TABLE_SIZE), at=TABLE[0],
-                           note='tap timers: a forward and a down byte per character')
+    L += caves.piece_lines('parry.table', bytes(TABLE_SIZE),
+                           note='a byte per character: forward timer, down timer; pose frames left, shaking; stance')
     L += caves.piece_lines('parry.gate', gate, gate_relocs, note='the parry for the characters who have it')
     L += caves.piece_lines('parry.chars', bytes(char_table.SIZE),
                            note='a byte per character id: 1 = can parry')
-    L += caves.piece_lines('parry.pose', pose, pose_relocs, note='the parry pose, then the hit routine exit')
+    for k, ((b, relocs), note) in pieces.items():
+        L += caves.piece_lines('parry.' + k, b, relocs, note=note)
     L += caves.piece_lines('parry.poses', bytes(poses),
                            note='parry pose by character id: a special-move animation, 0 = guard pose')
     notes = {'P1': 'parry: ground call, hitstun and back checks',
              'P2': 'parry: free action check',
              'P3': 'parry: unguardable, height, timers',
-             'P4': 'parry: tap checks and the parry',
-             'N': 'parry: out of the guard pose, buffered presses, move checks',
-             'S': 'parry: attacker frozen longer, flash, sound, then the pose'}
+             'P4': 'parry: tap checks and the block result'}
     for k, b in frags.items():
         L += caves.piece_lines('parry.' + k, b, a.relocs[k], at=BLOCKS[k][0], note=notes[k])
     out.write_text('\n'.join(L) + '\n')
     if len(sys.argv) == 1:
         char_table.char_patches('parry', 'parry.chars', 'Parry', 'parry')
         char_table.write_features('parry', 'parry', 'parry', old=['parry: parry'])
-    print(f'wrote {out}: gate {len(gate)}, pose {len(pose)}, tick {len(tick)}, table {TABLE_SIZE}, '
-          + ', '.join(f'{k} {len(b)}' for k, b in frags.items()) + ' bytes')
+    print(f'wrote {out}: gate {len(gate)}, tick {len(tick)}, table {TABLE_SIZE}, '
+          + ', '.join(f'{k} {len(b)}' for k, b in [*frags.items(), *((k, v[0][0]) for k, v in pieces.items())])
+          + ' bytes')
 
 
 if __name__ == '__main__':

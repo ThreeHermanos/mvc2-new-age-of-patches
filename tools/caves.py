@@ -70,7 +70,7 @@ FREE = [
     (0x8C11E2B4, 0x8C11E2D2, 0xC02CC440),   #   30  in use: uc TABLE; tripwire-tested
     (0x8C11E4A6, 0x8C11E4D6, 0xBFEA4128),   #   48  tripwire-tested
     (0x8C11E4E6, 0x8C11E510, 0x4A240D87),   #   42  tripwire-tested
-    (0x8C11E656, 0x8C11E680, 0xE17EE090),   #   42  in use: parry TABLE
+    (0x8C11E656, 0x8C11E680, 0xE17EE090),   #   42
     (0x8C11EA1C, 0x8C11EA72, 0xAF11991A),   #   86  in use: flight DATA; tripwire-tested
     (0x8C11EC56, 0x8C11EC82, 0xEE1220EB),   #   44  tripwire-tested
     (0x8C11F370, 0x8C11F414, 0xBADF3A8D),   #  164  tripwire-tested
@@ -103,12 +103,12 @@ FREE = [
     (0x8C1232C6, 0x8C1232E4, 0xCECF4518),   #   30  tripwire-tested
     (0x8C1232E6, 0x8C12332A, 0xAC452E58),   #   68  tripwire-tested
     (0x8C123392, 0x8C1233AA, 0xFFEAFD25),   #   24  tripwire-tested
-    (0x8C1237AE, 0x8C1237DA, 0xEDA72F8D),   #   44  in use: parry S; tripwire-tested
+    (0x8C1237AE, 0x8C1237DA, 0xEDA72F8D),   #   44  tripwire-tested
     (0x8C123864, 0x8C1238F2, 0x22B261F3),   #  142  in use: uc CODE2
     (0x8C1241B4, 0x8C124202, 0x52F45AAD),   #   78  tripwire-tested
     (0x8C125A5A, 0x8C125B68, 0x7A09AB19),   #  270  in use: flight CODE5; tripwire-tested
     (0x8C125BC0, 0x8C125BF0, 0xDF79F7BC),   #   48  tripwire-tested
-    (0x8C125C08, 0x8C125D66, 0x5A7320D2),   #  350  in use: parry N; tripwire-tested
+    (0x8C125C08, 0x8C125D66, 0x5A7320D2),   #  350  tripwire-tested
     (0x8C12641A, 0x8C126434, 0x06F83BBB),   #   26  tripwire-tested
     (0x8C126994, 0x8C1269B6, 0x8B2952C2),   #   34  tripwire-tested
     (0x8C126B96, 0x8C126C12, 0x64D798A6),   #  124  in use: uc CODE4; tripwire-tested
