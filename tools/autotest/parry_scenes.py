@@ -5,7 +5,11 @@ Frames are screen frames from the scene's first frame, which is the one just aft
 the turbo's doubled frames fall the same way every time. A press reaches the game 2 frames after its
 frame here. Directions are numpad, 6 = toward the way the character faces when the list starts."""
 
-QCF_PP = [(2, [], 3), (3, [], 3), (6, [], 1), (6, ['LP', 'HP'], 3)]      # both hypers
+def qcf(*buttons):
+    return [(2, [], 3), (3, [], 3), (6, [], 1), (6, list(buttons), 3)]
+
+
+QCF_PP = qcf('LP', 'HP')             # Proton Cannon, Shoryu Reppa
 
 
 def at(frame, entries):
@@ -41,6 +45,25 @@ SCENES = {
         'length': 500,
     },
 }
+# What each character does as side 2's point in the practice (parry_demo.py --practice): its commands (one is
+# picked at random each round) and what to call each, whether it taunts first, the frames a round waits for a
+# first contact, the frames without another that end it, and its own wait between rounds (None: --wait).
+def foe(name, *moves, kinds=(), taunt=True, least=120, quiet=20, wait=None):
+    return {'name': name, 'moves': [at(0, m) for m in moves], 'kinds': list(kinds), 'taunt': taunt,
+            'least': least, 'quiet': quiet, 'wait': wait}
+
+
+FOES = {
+    'ken': foe('Ken: Shoryu Reppa', QCF_PP),
+    'iron_man': foe('Iron Man: Proton Cannon', QCF_PP),
+    'sentinel': foe('Sentinel: Hyper Sentinel Force', qcf('LK', 'HK'), least=200, quiet=60),
+    'ryu': foe('Ryu: Hadouken', qcf('LP'), qcf('HP'), kinds=('light', 'heavy'), taunt=False, least=130, quiet=20,
+               wait=(20, 110)),
+    'chun_li': foe('Chun-Li: Senretsukyaku', qcf('LK', 'HK')),
+}
+# practice against a team: a snapback brings in the next one
+TEAMS = {'team': 'sentinel+ryu+chun_li'}
+
 TAP = 2                              # frames each tap is held
 
 

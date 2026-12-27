@@ -5,6 +5,9 @@
   python tools/autotest/parry_demo.py ken --no-taps     the same scene with no taps: the hyper hits
   python tools/autotest/parry_demo.py ken --practice    you play Ryu: every so often Ken taunts, then does
                                                         Shoryu Reppa, and you parry it (iron_man too)
+  python tools/autotest/parry_demo.py team --practice   you play Ryu against Sentinel, Ryu and Chun-Li: whoever
+                                                        is on point does Hyper Sentinel Force, light or heavy
+                                                        Hadoukens, or Senretsukyaku. Snap in the one you want
 
 It builds the disc first (quick_start, quick_training and parry, in build/parry_demo/). Then the scene
 loops until you close the window. Each time round it prints how many hits were parried. Both pads are the
@@ -12,7 +15,8 @@ script's, except with --practice. The Flycast is a sandbox of its own, so your o
 aren't touched.
 
 --practice copies in your controller settings, and every controller plays side 1. The taunt comes 2 to 6
-seconds after both characters are free, and the hyper starts the moment it ends. Each round says how many hits
+seconds after the last round, and the hyper starts the moment it ends, from wherever he stands and toward the
+side you are on. Nobody is moved or tagged: snap in the one you want to practice against. Each round says how many hits
 you parried, how early or late the tap that missed was, and how fast the game ran. --wait 1-3 changes the
 seconds, --me CHARACTER who you play. --selftest has the script parry in your place (to test this script).
 
@@ -32,7 +36,7 @@ ROOT = HERE.parent.parent
 sys.path.insert(0, str(HERE))
 import flycast  # noqa: E402
 from dsl import lua  # noqa: E402
-from parry_scenes import SCENES, at, taps  # noqa: E402
+from parry_scenes import FOES, SCENES, TEAMS, at, taps  # noqa: E402
 from run import find_flycast, layout_syms  # noqa: E402
 
 WORK = ROOT / 'build' / 'parry_demo'
@@ -74,9 +78,12 @@ def main():
     if practice:
         no_taps = '--selftest' not in flags
     args = [a for a in args if a not in flags]
-    if len(args) != 1 or args[0] not in SCENES:
+    if len(args) != 1 or args[0] not in ({**SCENES, **TEAMS} if practice else SCENES):
         sys.exit(__doc__)
-    sc = dict(SCENES[args[0]])
+    team = args[0] in TEAMS
+    sc = dict(SCENES['ken'], name='The team', p2=TEAMS[args[0]]) if team else dict(SCENES[args[0]])
+    # one scene's hyper only, or each character of the team in turn
+    foes = [FOES[c] if team or i == 0 else False for i, c in enumerate(sc['p2'].split('+'))]
     if me:
         sc['p1'] = '+'.join([me] + [c for c in ('ken', 'akuma', 'ryu') if c != me][:2])
     lo, hi = (round(float(x) * 60) for x in wait.split('-'))
@@ -112,7 +119,7 @@ def main():
         f"FOE = {presses(at(0, sc['foe']))}\nTAPS = {presses([] if no_taps else taps(sc))}\n"
         f"PUNISH = {presses(sc['punish'])}\nTOTAL = {len(sc['hits'])}\nLENGTH = {sc['length']}\n"
         f"TIMER = {layout_syms(disc_dir)['parry.table']}\nPAUSE = 60\n"
-        f"WAIT_MIN = {lo}\nWAIT_MAX = {hi}\n"
+        f"WAIT_MIN = {lo}\nWAIT_MAX = {hi}\nSELFTEST = {lua('--selftest' in flags)}\nFOES = {lua(foes)}\n"
         + (HERE / 'parry_pads.lua').read_text(encoding='utf-8')
         + (HERE / ('parry_practice.lua' if practice else 'parry_demo.lua')).read_text(encoding='utf-8'), encoding='utf-8')
     for f in (d / 'states').glob('*.state'):

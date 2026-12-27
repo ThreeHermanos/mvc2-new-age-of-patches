@@ -920,6 +920,15 @@ explorer's scenes by these rules and scores them against the traces (docs/media-
   The beam doesn't stand still in hit stop (shl33_04.c: a head and parts that move 50 a frame while Iron Man
   is in his super) and lands again on the first frame its target is free, so a longer freeze means fewer hits:
   12 with the hits' own hit stop, 8 with Parry's 15.
+- **Setting an animation without its sound:** `pl_char_set2` (0x8C034F54: r4 fighter, r5 group, r6 index, r7 the frame to
+  start on) does what `pl_char_set` (0x8C034E8C) does but never asks for the frame's `cg_se`. The step
+  (`pl_char_move`, 0x8C034DEE) always asks for it.
+- **The variable counter call's pose** is animation 24/1. Every playable character has it but Marrow. Parry shows it
+  for a forward tap.
+- **Standing back up** from a crouch is action 7 (animation 3/2). A down tap that was let go is in it when the hit lands.
+- **The stick, turned by the facing:** `pl_sw_new` (+0x34A) is what is held this frame and `pl_sw_old` (+0x34C) the
+  frame before: back 0x0400, forward 0x0800, down 0x1000, up 0x2000. Parry reads both to take a tap only from
+  neutral (`tests/autotest/test_parry.py`).
 - **Blockstun, told from guarding:** the guard action (0x12, in the air 0x13) also covers holding back near an
   attack and the frames after the stun. `guard_timer` (+0x1DE) is above 0 only in the stun, its hit stop included.
   A blocking character goes on blocking through it with the stick let go or forward. Parry's window in a block

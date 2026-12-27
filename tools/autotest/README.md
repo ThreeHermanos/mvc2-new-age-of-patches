@@ -114,6 +114,7 @@ the tap that missed was.
 python tools/autotest/parry_demo.py iron_man          # Ryu parries Iron Man's Proton Cannon
 python tools/autotest/parry_demo.py ken               # Ryu parries Ken's Shoryu Reppa
 python tools/autotest/parry_demo.py ken --practice    # you parry it
+python tools/autotest/parry_demo.py team --practice   # against Sentinel, Ryu and Chun-Li: snap in the one you want
 ```
 
 It doesn't take the autotest lock either. The disc and its sandbox are in `build/parry_demo/`.
