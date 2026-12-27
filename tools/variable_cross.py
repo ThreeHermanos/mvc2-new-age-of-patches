@@ -18,39 +18,23 @@ same time (the second from the far edge, its portrait on that side); the first
 partner stays in at the end. If the time runs out during a hyper combo of the
 side's, it ends when the hyper combo does (no new hyper combo can be started then).
 
-It ends at once if the point character is knocked out or the round ends (the
-called partner takes over if it can). A partner knocked out during it leaves the
+It ends at once if the point character is knocked out (the called partner takes over
+if it can) or the round ends. If its side has won, everyone stays on the screen for
+the win, as after a team hyper combo; if not, it ends as when the time is up. A partner knocked out during it leaves the
 fight as an assist does. The computer never starts it.
 
 How it works (names are the NAOMI decompilation's; the new code is pieces the
 build places in free space in 1ST_READ.BIN, tools/caves.py):
 
- - On screen beside the point, a partner keeps its team_no (+0x411: 0 point,
-   1 and 2 partners) between frames, so the game's order (team_w), the camera,
-   the opponent's target and a knock-out all stay as they are. But the
-   character's own frame asks "!team_no" where it means "can act as the
-   point": reading the controller (pl_move_fight), the command check
-   (pl_wait_com_ck), the hit reactions, mashing out. So for the length of its
-   own frame a Variable Cross partner has team_no 0, the old one kept in
-   `variable_cross.saved`. All play from the point's controller as the point faces:
-   a partner facing the other way has left and right of its pad_sw.now
-   (+0x4DC) swapped for its frame, before pl_sw_set turns them by its own facing.
- - `variable_cross.start`: the frame routine's call of the computer's input (em_play,
-   0x8C05B440, through the literal 0x8C0477F0, now taken by every character:
-   its `bt` at 0x8C047790 is a nop), early in the frame: a living partner's
-   team_no is kept and set to 0; unk_212 (+0x212, a spare byte the game never
-   reads) is set to the result; on a side in Variable Cross delay_flag (+0x3F9)
-   is cleared, so no delayed hyper combo calls a partner in; then em_play for
-   the computer.
- - `variable_cross.back`: the frame routine's call of armor_back_move (0x8C057694,
-   through the literal 0x8C047C34, the routine's last call) goes here, which
-   calls it and then puts the kept team_no back. A frame that returns before it
-   is mended by `variable_cross.sync`.
- - Code run outside the character's own frame (the opponent's hit checks
-   asking whether it may block or be thrown: pl_guard_req_ck and its kin,
-   guard_ng_ck, catch_ck, pl_sp_catch_ck; and the damage an assist takes extra:
-   dm_calc, dm_freeze_air, dm_curse, dm_red_set) reads team_no through a word in
-   its function's literal pool (0x0411); each reads unk_212 instead (GATES).
+ - The partners play through the code it shares with Always Escape Win Poses
+   (tools/partner_play.py, the feature partner_play.core): a character whose
+   `partner_play.member` is 1 is on point for its own frame, with the point's inputs.
+   2 is a partner leaving.
+ - `variable_cross.who`: its hook at each character's frame start. On a side in
+   Variable Cross delay_flag (+0x3F9) is cleared, so no delayed hyper combo calls a
+   partner in. It answers 0: `partner_play.member` says who acts.
+ - `variable_cross.level`: its hook at the frame's end, the character's meter level back
+   (see `variable_cross.zero` below).
  - `variable_cross.frame`: the players' frame calls pl_push_ck (0x8C04F628) through the
    literal 0x8C043DE8, after the team changes and team_w_set. Here, after it, for
    each side: in Variable Cross, the time; the point's hyper background
@@ -91,18 +75,17 @@ build places in free space in 1ST_READ.BIN, tools/caves.py):
    stopped (the time stays at its last frame), and a partner leaving waits
    for its hyper combo; while it waits the
    side's characters can start no new one: for each one's own frame
-   (`variable_cross.start` to `variable_cross.back`, mended by `variable_cross.sync`) its
+   (`variable_cross.who` to `variable_cross.level`, mended by `variable_cross.sync`) its
    gauge_level (+0x40C, a pointer to the side's level that every hyper combo's
    command reads) points at `variable_cross.zero`, so none of them has a level; at the end every
    character of the side has its hyper_stop_flag (+0x248) cleared. A partner's
    hyper stop was never let go by the game (game_stop_ck looks at the points
-   only), and kept by the partner that goes on point it froze the fight.
- - `variable_cross.stop`: game_stop_ck (0x8C045DE0, each frame: the stop of the fight
-   for a hyper combo's flash) jumps here. It does as the game's does for the two
-   points (pl_hyper_stop_ck on each stopping, pl_hyper_stop_clr on each if one
-   ended), and for the partners in Variable Cross too, so their hyper combos
-   freeze the fight and keep their portraits up as the point's do.
- - `variable_cross.end`: the called partner, still in and standing, swaps team_no with
+   only), and kept by the partner that goes on point it froze the fight. While it
+   acts, `partner_play.stop` lets go of it.
+ - `variable_cross.end`: once the fight is over (vs_st from VS_END_WAIT) with the side the
+   winner (winner_id +0x3E) and its point alive, the partners are only let go
+   (`partner_play.member` 0): the game sends no partner out from then on, and each one
+   does its win pose. Otherwise the called partner, still in and standing, swaps team_no with
    the point (team_w_set again), and every other partner of the side is marked
    to leave.
  - `variable_cross.sync`: a kept team_no back, unk_212; a partner marked to leave, once it is free (in the
@@ -127,6 +110,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 from magic_rom_gen import Asm  # noqa: E402
 import caves  # noqa: E402
 from caves import Sym  # noqa: E402
+import partner_play as PP  # noqa: E402
 
 import game_files  # noqa: E402
 ROOT = game_files.ROOT   # the repository, or the release's folder (tools/game_files.py)
@@ -151,20 +135,12 @@ PL_COLOR_SET = 0x8C035162
 PL_HYPER_START = 0x8C050834       # pl_hyper_start(character, &VEC3 ofs, levels)
 PL_PIC_SET = 0x8C0F2A48           # pl_pic_set(character, 1): the team portraits
 HYPER_STOP_SET = 0x8C050FA8
-GAME_STOP_CK = 0x8C045DE0         # the hyper stops of both sides, each frame (the points only)
-GAME_STOP_OLD = 'e6 2f 21 d4 d6 2f c6 2f 3c 90 b6 2f'
-PL_HYPER_STOP_CK = 0x8C05107C
-PL_HYPER_STOP_CLR = 0x8C050FE0
 V_COMBI_CK = 0x8C054508           # pl_v_combi_ck, the first of every command check
 V_COMBI_OLD = 'e6 2f d6 2f c6 2f b6 2f a6 2f 22 4f'
 PL_PUSH_CK = 0x8C04F628
 TEAM_W_SET = 0x8C043EF4
-EM_PLAY = 0x8C05B440
 
-EM_LIT, EM_BT = 0x8C0477F0, 0x8C047790        # the frame routine's call of em_play
 PUSH_LIT = 0x8C043DE8                          # the players' frame's call of pl_push_ck
-BACK_LIT = 0x8C047C34                          # the frame routine's call of armor_back_move, near its end
-ARMOR_BACK_MOVE = 0x8C057694
 GAUGE_SUB = 0x8C056F10
 GAUGE_SUB_OLD = '52 90 4e 03 30 62 58 32 20 23 2e 62'
 TEAM_END_CK_ALL = 0x8C044C4A                   # each frame, for both sides: partners done -> out
@@ -173,24 +149,11 @@ TEAM_END_OLD = 'e6 2f 05 e2 10 de 22 4f e0 63'
 TIMER_GAUGE_SET = 0x8C0F047C                   # Timer_Gauge_Set(character, &s16 time, colour)
 GAUGE_COLOUR = 5               # gauge_timer_col_tbl[5], violet (Speed Up's is 2, Custom Combo's 0)
 
-TEAM_NO, SHADOW = 0x0411, 0x0212
-GATES = [                      # literal-pool words holding 0x0411 for "may act as the point"
-    (0x8C05273A, 'pl_sp_catch_ck, pl_guard_req_ck: command throws, blocking'),
-    (0x8C052912, 'pl_guard_req_now_ck, pl_guard_ok: blocking'),
-    (0x8C056AD4, 'guard_ng_ck: blocking a hit'),
-    (0x8C0568A6, 'dm_calc: the extra damage a partner takes'),
-    (0x8C04597E, 'catch_ck: being thrown'),
-    (0x8C058208, 'dm_freeze_air: the reaction'),
-    (0x8C058458, 'dm_curse: the reaction'),
-    (0x8C0590CE, 'dm_red_set: red vital'),
-]
-
 N_JUMP_AIR, N_GUARD, N_AIR_GUARD, N_CHANGE, N_SUPER = 3, 18, 19, 28, 29
 STANCE_AIR = 2
 FREEZE = 40                    # frames of the flash and freeze before the partners come in
 NEAR = 40                      # dots behind the point the first partner comes down
 KEY_BACK, KEY_DOWN, KEY_ASSIST = 0x0400, 0x1000, 0x0090
-KEY_LEFT, KEY_RIGHT = 0x0800, 0x0400   # the stick as held (pad_sw +0x4DC, pl_new_lvbt)
 REC = [3, 0, 0, 0, KEY_DOWN, KEY_DOWN | KEY_BACK, KEY_BACK, KEY_ASSIST]
 
 DOT_X, DOT_Y = 1.6666666, 2.142857
@@ -267,54 +230,10 @@ def real_level(a, reg):
     a.w(0x0016 | reg << 8)     # mov.l r1,@(r0,rN)
 
 
-def code_start():
-    """At each character's frame start (r4): a partner on point for its frame, unk_212,
-    delay_flag; em_play for the computer."""
+def code_who():
+    """At each character's frame start (r4), from partner_play.start: on a side in Variable
+    Cross no delayed hyper combo, and no meter while its time waits at its end. r0 = 0."""
     a = Asm(0x8C000000)
-    slot_of(a, 4, 3)           # r3 = slot
-    a.movl(1, 'MEMBER')
-    a.w(0x011C)                # mov.b @(r0,r1),r1     member
-    a.movw(0, 'K411')
-    a.w(0x024C)                # mov.b @(r0,r4),r2     team_no
-    a.w(0x6013)                # mov r1,r0
-    a.w(0x8801)                # cmp/eq #1,r0
-    a.bf('keep')
-    a.movw(0, 'K420')
-    a.w(0x014D)                # mov.w @(r0,r4),r1     vital_new
-    a.w(0x4115)                # cmp/pl r1
-    a.bf('keep')               # knocked out: as a partner
-    a.movl(1, 'SAVED')
-    a.w(0x6033)                # mov r3,r0
-    a.w(0x0124)                # mov.b r2,@(r0,r1)     its team_no, kept
-    a.w(0xE200)                # mov #0,r2             on point for its frame
-    a.movw(0, 'K411')
-    a.w(0x0424)                # mov.b r2,@(r0,r4)     team_no = 0
-    # its stick as the point's: left and right swapped if it faces the other way, so
-    # pl_sw_set, turning them by its own facing, gives the point's forward and back
-    a.w(0x8442)                # mov.b @(2,r4),r0      pl_no
-    a.w(0xC901)
-    a.w(0x4008)
-    a.w(0x4008)
-    a.movl(1, 'STATE')
-    a.w(0x310C)
-    a.w(0x5111)                # mov.l @(4,r1),r1      the point
-    a.movw(0, 'K1D2')
-    a.w(0x011C)                # mov.b @(r0,r1),r1     its pl_dir
-    a.w(0x004C)                # mov.b @(r0,r4),r0     the partner's
-    a.w(0x3010)                # cmp/eq r1,r0
-    a.bt('keep')
-    a.movw(0, 'K4DC')
-    a.w(0x014D)                # mov.w @(r0,r4),r1     pad_sw.now
-    a.movw(3, 'KLR')
-    a.w(0x6513)                # mov r1,r5
-    a.w(0x2539)                # and r3,r5
-    a.w(0x2558)                # tst r5,r5
-    a.bt('keep')
-    a.w(0x213A)                # xor r3,r1
-    a.w(0x0415)                # mov.w r1,@(r0,r4)
-    a.label('keep')
-    a.movw(0, 'K212')
-    a.w(0x0424)                # mov.b r2,@(r0,r4)     unk_212
     a.w(0x8442)                # mov.b @(2,r4),r0      pl_no
     a.w(0xC901)                # and #1,r0
     a.w(0x4008)
@@ -322,66 +241,35 @@ def code_start():
     a.movl(1, 'STATE')
     a.w(0x011D)                # mov.w @(r0,r1),r1     the side's time
     a.w(0x2118)                # tst r1,r1
-    a.bt('cpu')
+    a.bt('done')
     a.movw(0, 'K3F9')
     a.w(0xE200)
     a.w(0x0424)                # mov.b r2,@(r0,r4)     delay_flag = 0
     a.w(0x6013)                # mov r1,r0
     a.w(0x8801)                # cmp/eq #1,r0          its time over, waiting for a hyper combo
-    a.bf('cpu')
+    a.bf('done')
     a.movl(1, 'ZERO')
     a.w(0x2120)                # mov.b r2,@r1          0
     a.movw(0, 'K40C')
     a.w(0x0416)                # mov.l r1,@(r0,r4)     no meter for its frame: no new hyper combo
-    a.label('cpu')
-    a.movw(0, 'K525')
-    a.w(0x004C)                # mov.b @(r0,r4),r0     cpu_flag
-    a.w(0x2008)
-    a.bt('done')
-    a.movl(1, 'EM_PLAY')
-    a.w(0x412B)                # jmp @r1
-    a.w(0x0009)
     a.label('done')
     a.w(0x000B)
-    a.w(0x0009)
-    for k in ('K411', 'K420', 'K212', 'K3F9', 'K525', 'K40C', 'K1D2', 'K4DC'):
-        a.word(k, int(k[1:], 16))
-    a.word('KLR', KEY_LEFT | KEY_RIGHT)
-    a.long('MEMBER', Sym('variable_cross.member'))
-    a.long('SAVED', Sym('variable_cross.saved'))
+    a.w(0xE000)                #  mov #0,r0
+    a.word('K3F9', 0x3F9)
+    a.word('K40C', 0x40C)
     a.long('STATE', Sym('variable_cross.state'))
     a.long('ZERO', Sym('variable_cross.zero'))
-    a.long('EM_PLAY', EM_PLAY)
     return a
 
 
-def code_back():
-    """armor_back_move(r4), then the partner's team_no back (see code_start)."""
+def code_level():
+    """At each character's frame end (r4), from partner_play.back: its own meter level."""
     a = Asm(0x8C000000)
-    push(a, 14)
-    a.w(0x6E43)                # mov r4,r14
-    a.movl(1, 'ARMOR_BACK_MOVE')
-    a.w(0x410B)
+    real_level(a, 4)
+    a.w(0x000B)
     a.w(0x0009)
-    real_level(a, 14)
-    slot_of(a, 14, 0)
-    a.movl(1, 'SAVED')
-    a.w(0x021C)                # mov.b @(r0,r1),r2     kept team_no
-    a.w(0x622C)                # extu.b r2,r2
-    a.w(0xE3FF)                # mov #-1,r3
-    a.w(0x633C)                # extu.b r3,r3          0xFF: none kept
-    a.w(0x3230)                # cmp/eq r3,r2
-    a.bt('ret')
-    a.w(0x0134)                # mov.b r3,@(r0,r1)     none kept now
-    a.movw(0, 'K411')
-    a.w(0x0E24)                # mov.b r2,@(r0,r14)    team_no back
-    a.label('ret')
-    pop_rts(a, 14)
-    a.word('K411', 0x411)
     a.word('K40C', 0x40C)
     a.long('LEVELS', VS + 0x5A)
-    a.long('ARMOR_BACK_MOVE', ARMOR_BACK_MOVE)
-    a.long('SAVED', Sym('variable_cross.saved'))
     return a
 
 
@@ -600,11 +488,9 @@ def code_sync():
     slot_of(a, 14, 0)
     a.movl(1, 'SAVED')
     a.w(0x021C)                # mov.b @(r0,r1),r2     a team_no still kept?
-    a.w(0x622C)
-    a.w(0xE3FF)
-    a.w(0x633C)
-    a.w(0x3230)
+    a.w(0x2228)                # tst r2,r2
     a.bt('none_kept')
+    a.w(0xE300)
     a.w(0x0134)                # none kept now
     a.w(0x6303)                # mov r0,r3
     a.movw(0, 'K411')
@@ -615,6 +501,11 @@ def code_sync():
     a.w(0x3D0C)                # add r0,r13            its byte
     a.w(0x62D0)                # mov.b @r13,r2         member
     a.w(0x63E0)                # mov.b @r14,r3         be_flag
+    a.w(0x2338)                # tst r3,r3
+    a.bf('here')
+    a.movl(1, 'ON')
+    a.w(0x0134)                # mov.b r3,@(r0,r1)     gone: it acts no more
+    a.label('here')
     a.w(0x2228)                # tst r2,r2
     a.bt('as_team')
     a.w(0x2338)                # tst r3,r3
@@ -662,6 +553,15 @@ def code_sync():
     a.w(0xE102)
     a.w(0x0E14)                # change_type = 2: out
     a.label('as_team')
+    a.w(0x60D0)                # mov.b @r13,r0         member
+    a.w(0x2008)
+    a.bf('team')               # leaving
+    slot_of(a, 14, 0)
+    a.movl(1, 'ON')
+    a.w(0x001C)                # mov.b @(r0,r1),r0     a partner that acts for another feature:
+    a.w(0x2008)                #                       unk_212 stays as partner_play.start set it
+    a.bf('ret')
+    a.label('team')
     a.movw(0, 'K411')
     a.w(0x01EC)                # team_no
     a.movw(0, 'K212')
@@ -671,22 +571,44 @@ def code_sync():
     for k in ('K212', 'K420', 'K1A0', 'K1D0', 'K256', 'K411', 'K40C'):
         a.word(k, int(k[1:], 16))
     a.long('LEVELS', VS + 0x5A)
-    a.long('MEMBER', Sym('variable_cross.member'))
-    a.long('SAVED', Sym('variable_cross.saved'))
+    a.long('MEMBER', Sym('partner_play.member'))
+    a.long('SAVED', Sym('partner_play.saved'))
+    a.long('ON', Sym('partner_play.on'))
     a.long('ACT_ST_SET', ACT_ST_SET)
     return a
 
 
 def code_end():
-    """r4 = the side: the called partner becomes the point; the rest leave."""
+    """r4 = the side: it has won: all stay. Else the called partner becomes the point; the rest leave."""
     a = Asm(0x8C000000)
     push(a, 14, 13, 12, 11, 10)
     a.w(0x6D43)                # mov r4,r13            side
     side_state(a, 13, 12)
     a.w(0x5BC1)                # mov.l @(4,r12),r11    the point
     a.w(0x5EC2)                # mov.l @(8,r12),r14    the called partner
-    slot_of(a, 14, 0)
     a.movl(10, 'MEMBER')
+    a.movl(1, 'VS')
+    a.w(0x6010)                # mov.b @r1,r0          vs_st
+    a.w(0x600C)                # extu.b r0,r0
+    a.w(0xE205)
+    a.w(0x3022)                # cmp/hs r2,r0          VS_END_WAIT or after
+    a.bf('call')
+    a.w(0xE03E)
+    a.w(0x001C)                # mov.b @(r0,r1),r0     winner_id
+    a.w(0x30D0)                # cmp/eq r13,r0
+    a.bf('call')
+    a.movw(0, 'K420')
+    a.w(0x01BD)                # mov.w @(r0,r11),r1    the point's vital_new
+    a.w(0x4115)                # cmp/pl r1
+    a.bf('call')
+    a.movw(0, 'K411')
+    a.w(0x01BC)                # mov.b @(r0,r11),r1    its team_no
+    a.w(0x2118)
+    a.bf('call')
+    bra(a, 'partners')
+    a.w(0xEB00)                #  mov #0,r11           won: the partners stay
+    a.label('call')
+    slot_of(a, 14, 0)
     a.w(0x01AC)                # mov.b @(r0,r10),r1    its member byte
     a.w(0x6013)
     a.w(0x8801)
@@ -719,6 +641,8 @@ def code_end():
     a.w(0xE102)
     a.w(0x0A14)                # the old point: leave
     a.label('rest')            # every other partner of the side leaves
+    a.w(0xEB02)                # mov #2,r11
+    a.label('partners')        # r11 = member for each partner still in
     a.movl(14, 'PL_WORK')
     a.w(0xEC06)                # mov #6,r12
     a.label('each')
@@ -735,8 +659,7 @@ def code_end():
     a.w(0xE101)
     a.w(0x3210)                # cmp/eq r1,r2
     a.bf('skip')
-    a.w(0xE102)
-    a.w(0x0A14)                # leave
+    a.w(0x0AB4)                # mov.b r11,@(r0,r10)
     a.label('skip')
     a.movw(0, 'KSIZE')
     a.w(0x3E0C)
@@ -749,8 +672,9 @@ def code_end():
     for k in ('K420', 'K411', 'K248'):
         a.word(k, int(k[1:], 16))
     a.word('KSIZE', PL_SIZE)
+    a.long('VS', VS)
     a.long('STATE', Sym('variable_cross.state'))
-    a.long('MEMBER', Sym('variable_cross.member'))
+    a.long('MEMBER', Sym('partner_play.member'))
     a.long('PL_WORK', PL_WORK)
     a.long('TEAM_W_SET', TEAM_W_SET)
     return a
@@ -1086,85 +1010,6 @@ def code_flash():
     return a
 
 
-def code_stop():
-    """game_stop_ck, the same for the points and for the partners in Variable Cross:
-    the hyper stop of each (hyper_stop_flag +0x248) counted down (pl_hyper_stop_ck),
-    and if one ended, each that was stopping let go (pl_hyper_stop_clr); the stop
-    as it was this frame returned."""
-    a = Asm(0x8C000000)
-    push(a, 14, 13, 12, 11, 10)
-    a.movl(11, 'MEMBER')
-    a.w(0xEC00)                # r12 = the stop
-    a.w(0xEA00)                # r10 = the stop after
-    n = [0]
-
-    def each(body):
-        n[0] += 1
-        top, skip = f'top{n[0]}', f'skip{n[0]}'
-        a.movl(14, 'PL_WORK')
-        a.w(0xED06)            # mov #6,r13
-        a.label(top)
-        a.movw(0, 'K411')
-        a.w(0x00EC)            # mov.b @(r0,r14),r0    team_no
-        a.w(0x2008)
-        a.bt(top + 'y')        # a point
-        slot_of(a, 14, 0)
-        a.w(0x00BC)            # mov.b @(r0,r11),r0    member
-        a.w(0x8801)
-        a.bf(skip)             # nor in Variable Cross
-        a.label(top + 'y')
-        body(skip)
-        a.label(skip)
-        a.movw(0, 'KSIZE')
-        a.w(0x3E0C)
-        a.w(0x4D10)            # dt r13
-        a.bf(top)
-
-    def flag(skip, dst):
-        a.movw(0, 'K248')
-        a.w(0x01EC)            # mov.b @(r0,r14),r1
-        a.w(0x611C)
-        a.w(0x201B | dst << 8) # or r1,rdst
-
-    def tick(skip):
-        a.movw(0, 'K248')
-        a.w(0x00EC)
-        a.w(0x2008)
-        a.bt(skip)
-        a.movl(1, 'STOP_CK')
-        a.w(0x410B)
-        a.w(0x64E3)
-
-    def clr(skip):
-        a.w(0x84E2)            # pl_no
-        a.w(0xC901)
-        a.w(0xE101)
-        a.w(0x410D)            # shld r0,r1
-        a.w(0x21C8)            # tst r12,r1
-        a.bt(skip)
-        a.movl(1, 'STOP_CLR')
-        a.w(0x410B)
-        a.w(0x64E3)
-
-    each(lambda k: flag(k, 12))
-    each(tick)
-    each(lambda k: flag(k, 10))
-    a.w(0x3CA0)                # cmp/eq r10,r12
-    a.bt('done')
-    each(clr)
-    a.label('done')
-    a.w(0x60C3)                # mov r12,r0
-    pop_rts(a, 14, 13, 12, 11, 10)
-    a.word('K411', 0x411)
-    a.word('K248', 0x248)
-    a.word('KSIZE', PL_SIZE)
-    a.long('MEMBER', Sym('variable_cross.member'))
-    a.long('PL_WORK', PL_WORK)
-    a.long('STOP_CK', PL_HYPER_STOP_CK)
-    a.long('STOP_CLR', PL_HYPER_STOP_CLR)
-    return a
-
-
 def code_combi():
     """pl_v_combi_ck(r4), the first of every command check: nothing on a side in Variable
     Cross or its freeze; else the Variable Cross command, before the team hyper combo
@@ -1352,7 +1197,7 @@ def code_enter():
     for k in ('K12C', 'K255', 'K212', 'K20C', 'K1D2', 'K8C', 'K88', 'K41C',
               'K1D6', 'K1D4', 'K1D5', 'K1D9', 'K1F9', 'K1F4', 'K1F2', 'K1EB', 'K1D3'):
         a.word(k, int(k[1:], 16))
-    a.long('MEMBER', Sym('variable_cross.member'))
+    a.long('MEMBER', Sym('partner_play.member'))
     a.long('SCR', SCR)
     a.long('PL_DIR_SET', PL_DIR_SET)
     a.long('ACT_ST_SET', ACT_ST_SET)
@@ -1370,7 +1215,7 @@ HEADER = '''# Variable Cross (Marvelous Mayhem). Generated by tools/variable_cro
 # Down, down-back, back + an assist (2 levels; both assists, 4): the partner (or
 # both) jumps in and fights beside the point from the same controller for 10
 # seconds, the background flashing and hyper combos free; then the partner called
-# stays in as the point. A timer gauge shows the time left. It starts with a team
+# stays in as the point. After a win during it the whole team stays. A timer gauge shows the time left. It starts with a team
 # hyper combo's flash and freeze, on the ground only. See tools/variable_cross.py
 # for how it works.'''
 
@@ -1380,40 +1225,29 @@ def main():
     d = game_files.read('1ST_READ.BIN')
     at = lambda a, n=4: d[a - LOAD:a - LOAD + n]
     u32 = lambda a: struct.unpack('<I', at(a))[0]
-    assert u32(EM_LIT) == EM_PLAY and at(EM_BT, 2).hex() == '0289'
-    assert u32(BACK_LIT) == ARMOR_BACK_MOVE
     assert u32(PUSH_LIT) == PL_PUSH_CK and at(GAUGE_SUB, 12).hex(' ') == GAUGE_SUB_OLD
     assert at(TEAM_END_CK_ALL, 10).hex(' ') == TEAM_END_OLD and TEAM_END_CK_ALL % 4 == 2
     assert at(V_COMBI_CK, 12).hex(' ') == V_COMBI_OLD and V_COMBI_CK % 4 == 0
-    assert at(GAME_STOP_CK, 12).hex(' ') == GAME_STOP_OLD and GAME_STOP_CK % 4 == 0
     L = HEADER.splitlines() + ['', 'file /1ST_READ.BIN']
-    for addr, note in GATES:
-        assert struct.unpack('<H', at(addr, 2))[0] == TEAM_NO, hex(addr)
-        L.append(caves.edit_line(addr, at(addr, 2), f'{SHADOW & 0xFF:02x} {SHADOW >> 8:02x}',
-                                 note + ': team_no -> unk_212'))
-    L += [caves.edit_line(EM_BT, at(EM_BT, 2), '09 00', 'every character goes through the em_play call'),
-          caves.edit_line(EM_LIT, at(EM_LIT), '{variable_cross.start}', 'em_play -> unk_212, delay_flag, then em_play'),
+    L += [PP.hook_line('variable_cross.who', "each character's frame start"),
+          PP.hook_line('variable_cross.level', 'and its end'),
           caves.edit_line(PUSH_LIT, at(PUSH_LIT), '{variable_cross.frame}', 'pl_push_ck -> it, then Variable Cross'),
-          caves.edit_line(BACK_LIT, at(BACK_LIT), '{variable_cross.back}', "armor_back_move -> it, then a partner's team_no back"),
           caves.edit_line(GAUGE_SUB, at(GAUGE_SUB, 12), '01 d0 2b 40 09 00 09 00 {variable_cross.gauge}',
                           'pl_gauge_sub -> free in Variable Cross, else as it was'),
           caves.edit_line(TEAM_END_CK_ALL, at(TEAM_END_CK_ALL, 10), '01 d0 2b 40 09 00 {variable_cross.team_end}',
                           'team_end_ck_all -> the same, but not for a side in Variable Cross'),
-          caves.edit_line(GAME_STOP_CK, at(GAME_STOP_CK, 12), '01 d0 2b 40 09 00 09 00 {variable_cross.stop}',
-                          "game_stop_ck -> the same, with Variable Cross's partners"),
           caves.edit_line(V_COMBI_CK, at(V_COMBI_CK, 12), '01 d0 2b 40 09 00 09 00 {variable_cross.combi}',
                           'pl_v_combi_ck -> the Variable Cross command first, else as it was'),
           '', '# The code and its state: pieces the build places in free space (tools/caves.py).']
     total = 0
     for name, fn, note in (
-            ('start', code_start, "each character's frame start: unk_212, no delayed hyper; em_play"),
-            ('back', code_back, "after armor_back_move: a partner's team_no back"),
+            ('who', code_who, "each character's frame start: no delayed hyper, no meter at the end"),
+            ('level', code_level, "each character's frame end: its own meter level"),
             ('gauge', code_gauge, 'pl_gauge_sub, free in Variable Cross'),
             ('team_end', code_team_end, 'team_end_ck_all, skipping a side in Variable Cross'),
             ('frame', code_frame, 'after pl_push_ck: the time, the background, the end, the command'),
             ('sync', code_sync, 'a character: unk_212, and a partner leaving'),
             ('end', code_end, 'the end: the called partner on point, the others out'),
-            ('stop', code_stop, "game_stop_ck, with Variable Cross's partners"),
             ('combi', code_combi, 'pl_v_combi_ck: the Variable Cross command first'),
             ('combi_old', code_combi_old, "pl_v_combi_ck's first instructions, then the rest"),
             ('activate', code_activate, 'the command, the cost, the flash and freeze'),
@@ -1427,10 +1261,6 @@ def main():
                            note='by side: the time left (s16), the freeze (+2), act_st kept (+3), the point, the partner called, the other or 0')
     L += caves.piece_lines('variable_cross.zero', bytes(4),
                            note="the meter level a side's characters read while its time waits at its end")
-    L += caves.piece_lines('variable_cross.member', bytes(16),
-                           note='by slot (char >> 9 & 15): 1 a partner in it, 2 leaving')
-    L += caves.piece_lines('variable_cross.saved', b'\xff' * 16,
-                           note="by slot: a partner's team_no while it is on point for its frame (0xff none)")
     L += caves.piece_lines('variable_cross.com', bytes(128),
                            note="by slot: the command's own command work (8 bytes)")
     out.write_text('\n'.join(L) + '\n')

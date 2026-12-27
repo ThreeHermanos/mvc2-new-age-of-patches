@@ -1,6 +1,7 @@
 """Probe of the tracked guard (Pad.guard / hold(track=True)): a wake-up cell played
-twice, once as test_wakeup_all.py plays it (plain held guards) and once with the
-attacker's held guards tracked (back = away from the defender on every frame).
+twice, once with the attacker's guards all plain holds (back as he faced when each
+began) and once all tracked (back = away from the defender on every frame).
+test_wakeup_all.py itself tracks only its 'guard' events (the losing side's guard).
 No suite: run it with --file guard_track."""
 import importlib.util
 from pathlib import Path
@@ -16,7 +17,13 @@ _cells = REGISTRY[_n:]
 del REGISTRY[_n:]                 # its own cells are run from test_wakeup_all.py, not from here
 
 CELLS = ['att akuma: fj vs thr1']
-_plain = wa.emit
+_emit = wa.emit
+
+
+def _plain(s, events, cal, window=wa.WINDOW):
+    """As emit, with the attacker's tracked guards ('guard') plain holds."""
+    return _emit(s, [(f, port, 'hold' if op == 'guard' and port == 2 else op, *rest)
+                     for f, port, op, *rest in events], cal, window)
 
 
 def _tracked_emit(s, events, cal, window=wa.WINDOW):
@@ -24,14 +31,14 @@ def _tracked_emit(s, events, cal, window=wa.WINDOW):
     ev = [e for e in events if not (e[2] == 'hold' and e[1] == 2 and e[3] in (1, 4))]
     guards = [e for e in events if e not in ev]
     if not guards:
-        return _plain(s, events, cal, window)
+        return _emit(s, events, cal, window)
     orig = type(s.p2).hold
 
     def hold(self, d=5, *b, track=False):
         return orig(self, d, *b, track=track or (self is s.p2 and d in (1, 4)))
     type(s.p2).hold = hold
     try:
-        return _plain(s, events, cal, window)
+        return _emit(s, events, cal, window)
     finally:
         type(s.p2).hold = orig
 
@@ -45,7 +52,7 @@ for _title in CELLS:
             try:
                 fn(s)
             finally:
-                wa.emit = _plain
+                wa.emit = _emit
 
 
 # The cross-over itself: Akuma's thr1 (walk in for a throw) against Ryu's forward jump, with
@@ -90,7 +97,7 @@ for _mode in ('plain', 'tracked'):
         try:
             wa.setup(s, 'thr1', 'fj', _doc['character'], _ryu, _pair, False, _follow)
         finally:
-            wa.emit = _plain
+            wa.emit = _emit
 
         def check(r):
             cross, hit, guard = _crossed(r)

@@ -204,18 +204,44 @@ each checked against the decomp:
   routine: it stops on the frame Ryu leaves point.
 - **Every way off point changes team_no** (+0x411: 0 the point, 1 or 2 a partner): a tag,
   a TAC (Marvelous Mayhem's air tag, the game's own tag), a snapback, a variable counter, a
-  knock-out (the knocked-out point gets 2, the incoming partner 0) and the end of Variable Cross. Custom Combo ends on each (`tests/autotest/test_custom_combo.py`,
+  knock-out (the knocked-out point gets 2, the incoming partner 0) and the end of Variable Cross (not when a win ends it: the point stays). Custom Combo ends on each (`tests/autotest/test_custom_combo.py`,
   "off point").
 - **Training's no-knock-out flag** is `Sys->no_ko_flag`, byte +0xA6 of the struct that
   0x8C26823C points to (`dm_data_set` leaves 1 life when it is set). Written 0 once, Training
   knocks out like a match (measured: Ryu at 1 life was knocked out and Ken came in).
-- **A Variable Cross partner is on point for its own frame** (`tools/variable_cross.py`):
+- **A partner that plays from the point's controller is on point for its own frame** (`tools/partner_play.py`, used
+  by Variable Cross, by Always Escape Win Poses after the win, and by Tandem Attack, which writes the input itself):
   team_no 0, the same as the point's, so in that frame two characters of the side have
   team_no 0. Outside it the partner has its own team_no again.
 - **Variable Cross keeps the point's hyper_bg (+0x327) at 4** for its whole length: its start
   is a team hyper combo's (`pl_hyper_start`, team_type 4, which sets hyper_bg 4), and
   each frame Variable Cross sets hyper_bg_tm (+0x328) to 5, so the frame routine's countdown
   (0x8C0479BE) never clears it. A hyper combo started during it sets its own value.
+- **The hyper combo flash ends the freeze it started**: the flash effect calls `pl_hyper_stop_clr`
+  (0x8C050FE0) when it is over, about 45 game frames in, and that clears game_stop (`vs_st` +6). A freeze
+  longer than the flash has to keep that call from doing anything (`tools/tandem.py`, whose freeze is
+  200 frames; measured).
+- **A jump's sideways speed is limited per character** (`pl_jump_move`, `jump_limit_tbl`): a larger spd.x is
+  cut to the limit, so a character can only be carried further in the air by moving pos.x (measured).
+- **A player is held inside the screen** by `pl_wall_ck`, at 285 dots either side of the camera's centre.
+  The timer at +0x1F4 (`wall_ng_timer`) turns that off while it runs, so a character can start off screen.
+- **A charge is counted by one routine**, `com_tame_ck` (0x8C055066), for every charge move. Answering "full"
+  there on the charge's first frame gives a move with no charge (measured: Guile's Sonic Boom and flash kick).
+- **A held first direction goes stale for one frame at a time** (`com_nml_lever` 0x8C054EE2, reached through
+  `com_nml_jmp` 0x8C14EB3C): a motion starts when its first direction is seen and is dropped when its timer runs out,
+  then starts again on the next frame if the direction is still held. With down held from a crouching attack, a
+  motion whose last down frame is the one it is dropped on doesn't come out (measured: Ken's c.HP into tatsu;
+  Tandem Attack keeps the first direction fresh for its partner).
+- **A landing can be cancelled at once** (`act_land`, action 4): into an attack, a special, a dash, a jump or a
+  crouch, with no wait for its animation. An attack in a normal jump that touches just above the ground still takes a
+  chain in the air, and the landing cuts that short (`tandem.landing` keeps such a press for the ground).
+- **A recorded pad plays back like live hands if hit stop is left running** (`tandem_timed`): given Ken's stick and buttons
+  frame by frame, s.LP to s.HP, c.HP to Tatsumaki and c.HP to a super jump connect at the same press gaps as for a point
+  character (measured: 11 gaps each, 2 to 28 screen frames). With the playback held still during his hit stop, most of the
+  gaps that connect live miss. The game reads presses in a hit stop too (`pl_stop_now`).
+- **A launcher's jump cancel** (`pl_sjump_set`, `pl_com.c` 228) needs the move to have hit and not been blocked,
+  the opponent already in the air, and up in `pl_sw_new` on a frame the move can be cancelled. The hit stop
+  comes first, so up has to be held through it (measured: Ken's c.HP).
 - **Stun per hit** (Ryu on Ryu, the meter of 40 that infinite_rework gives): s.LK 4 to 5,
   c.LK 2 to 5, Hadouken 0. Twelve c.LK hits empty the meter. One s.LK keeps Ryu in hit
   reaction for 17 frames.
@@ -237,6 +263,14 @@ each checked against the decomp:
   (`flammeile_auto_tbl`) and rows 39 to 47 are addresses, read as floats near 0: Start with
   up-forward (41) gives a speed of 0, and Start with down-forward (37) gives animation -33,
   which, as the Uint8 `routine_3`, asks for 21/226, an animation she does not have.
+- **Dan's taunts** (`s_pl23.c` `chouhatsu_init`): a table by stance picks the animation and the
+  meter: standing 21/14 and 24, crouching 21/15 and 24, air 21/16 and 8. The crouching row is never
+  read, because `pl_chouhatsu_ck` (0x8C054DA0) sets everyone but Servbot to standing (at 0x8C054E4E)
+  as it accepts a taunt on the ground. Nothing else plays 21/15, though its pictures (137, 138) also
+  end his rolls. The air taunt needs `spd.y` at 0 or above, so it works on the way up only. The
+  Mayhem patch `patches/dan_crouching_taunt.patch` leaves Dan's stance alone too: down and the taunt
+  plays 21/15 with stance 1, and he ends it crouching if down is still held (measured). Standing HP
+  of Sentinel and Magneto hits his standing taunt and passes over the crouching one (measured).
 - **Taunt cancels** (`pl_chouhatsu_ck`, `sp_ok_hyper_ck`, `act_st_set`): a taunt starts like a
   special, out of a normal through `sp_ok_ck`, and as a special act sets `cancel_timer` (+0x27A)
   to -1. A hyper combo may then cancel it on the frames whose attack phase (+0x14A & 0xE0) is
@@ -254,6 +288,23 @@ each checked against the decomp:
   0x10), so a guarded taunt hit takes the damage over 8 (at least 1) and can knock out. Chun-Li's
   (0x56) and Sakura's (0x3C) also carry `NO_CHIP` (+0x12 0x02) and do nothing through a guard.
   Measured in Versus: Jin's fully charged taunt knocks out a Jin at 1 vital, guarding or not.
+- **START and the win pose** (`vs_sys.c` `pl_win_end_ck`, 0x8C046C8A): every win pose asks it each
+  frame. START ends the pose and gives control back until the fade when the win was a KO, the winner
+  is alone on the screen (`be_cnt` 1) and `win_wait` (+0x326) is 0. It never does after a win on time
+  (`time_over` +3), with a partner on the screen, against Abyss, with the ending due (`ending_flag`)
+  or under the one-character rule. The first two are measured, the rest read from the code. A pose
+  that ignores START writes 0xFF to `win_wait` each frame. Measured over all 56 characters with START
+  held: Morrigan's with Lilith, Felicia's cat, two of Sakura's, Cammy's with M. Bison, two of
+  Sabretooth's with Birdie, Captain America's eagle, two of Mega Man's, three of Roll's, M. Bison's
+  vanishing, Marrow's cracked screen, Jill's smoke and B.B. Hood's money never let go. Rogue's leap
+  lets go as she lands, Tron's walk as she stops. The pose is picked by the buttons held or at random
+  (`Krnd0` 0x8C1F9D7C, `Krnd1` 0x8C1F9D7D).
+- **The time after a win**: `vs_timer` (+0x12, 0x8C289602) starts at 130 as the win pose begins
+  (`vs_st` 6) and counts down to the fade. The Mayhem feature `escape_win_poses`
+  (`tools/escape_win_poses.py`) adds 450 when START frees a side, 6 seconds at the default speed.
+  It sets the point's `win_flag` (+0x1F8) bit 0x80, the mark the game's own START leaves, and
+  `pl_win_end_ck` reads that bit ahead of its other rules. After a win on time the loser takes a hit
+  reaction and no damage counts, and in a draw on time each side needs its own START (measured).
 - **Small stun** (`pl_dmg.c` 359, `dm_data_set`): a hit's stun is its hit data +4
   (`piyo`) plus a random 0 to 2, and none at all when +4 is 0, as for almost every
   special. With a stun under 20, a meter (+0x1E1) at the stun or less, but not at 1, goes
@@ -345,6 +396,11 @@ Measured with `run.py --file base`, every fix against the original game:
   1 for a crouching one (2 is the known in-air value); +0x1C0 and +0x1C1 also differ, but
   are box-set values. Measured with `test_punish.py`'s calibration test (Ryu blocking a
   jab holding ← and then ↙).
+- **Which guard check a hit gets (0x8C0528DA, r4 = character).** The hit routine asks it at
+  0x8C05608E. 1 is the ordinary check (0x8C056920): on the ground, in the air guard (action
+  0x13), in a super jump (+0x1FC) and in some other air states. 0 is 0x8C056A02: a normal jump,
+  and anyone with +0x202 & 0x80, +0x1F0 or +0x411 set. It doesn't say whether a character is in
+  the air. +0x1F9 == 2 does.
 - **Jab mash vs bait has a faster punish than the dash.** Ryu crouches as he mashes
   his cr.LP, so Magneto's cr.LP (reach 133 dots into a crouching Ryu, disc data) hits
   him from 195 units with no dash: on 30 when pressed on his first attack frame (27),
@@ -786,6 +842,10 @@ object pool 0x8C26AA54 + i×0x1D0 (ef_no +0x26, master_w +0x18). What it showed,
   Ryu's up-back air-guards it on 8 and his Shoryuken (L) meets her on 8.
 - **Catch boxes during attacks:** Thanos's cr.LP and cr.HP have no catch box on any frame, so `catch_ck` can't take
   him once either has started (Magneto's frame-4 throw comes out as his s.HP).
+- **Silver Samurai's crouching catch box** is box 7 of `PL2F_DAT.BIN` (section 7, 0x124158: x 16, half-width 30, y -29,
+  half-height 30), centered 16 dots behind him: 14 dots in front, 46 behind. His standing one is x -4, half-width 35.
+  Box sets 33, 34, 35, 110, 138 and 140 use it, only as the catch box (field 6). The other 55 crouches center theirs
+  between 5 dots behind and 31 in front. `samurai_crouch_throw` sets x -4 and half-width 35.
 - **Blackheart's holding fiends** (`shl35_04.c`): his s.HP's five fiends hold the opponent (`shl35_04_hp_hold`,
   `hold_timer` 120) and each, on odd frames, calls `hold_damage(-1)` (`shl35_04_dm_ck`), which sets `vital_fill_cnt`
   (+0x32A) to 50 and moves the combo damage. The drain goes on through a guard and the defender's own hit stop.
@@ -853,6 +913,43 @@ explorer's scenes by these rules and scores them against the traces (docs/media-
   and goes on to 664 after it. Only the animation plays on: the place holds (Psylocke's blade, 21/12,
   whose 539 frame has `cg_prm` 0x81, shows 539 at the same height through both of its hit stops). The fighter hit or guarding holds one frame more: its reaction's first
   frame shows on the contact frame, through the hit stop and on the two frames after.
+- **A new action runs the frame twice:** `pl_act_set` (0x8C0532A8) sets `move_again_flag` (0x8C2895F5), and
+  `pl_work_move` then calls `player_move` for that character once more in the same game frame. The flag is
+  cleared before the first call, so code hooked into the frame routine (0x8C047758) runs twice on those frames
+  and can tell the second run by the flag. Parry's tap timers skip it (`tests/autotest/test_parry.py`).
+- **`catch_ng_timer` (+0x1ED) stands still in hit stop:** while it is not 0, `dm_flag` is 0 and nothing hits or
+  throws the character. Set to 1 as a hit lands, it covers that hit's freeze and runs out on the first free
+  frame. Parry uses it (measured with Magneto).
+- **Proton Cannon's beam lands hits with different records, sometimes on consecutive frames.** One record has
+  hit stop 1, the others 10. From 400 apart only big characters met it (Sentinel, Juggernaut, Blackheart and Hulk).
+  The beam doesn't stand still in hit stop (shl33_04.c: a head and parts that move 50 a frame while Iron Man
+  is in his super) and lands again on the first frame its target is free, so a longer freeze means fewer hits:
+  12 with the hits' own hit stop, 8 with Parry's 15.
+- **Setting an animation without its sound:** `pl_char_set2` (0x8C034F54: r4 fighter, r5 group, r6 index, r7 the frame to
+  start on) does what `pl_char_set` (0x8C034E8C) does but never asks for the frame's `cg_se`. The step
+  (`pl_char_move`, 0x8C034DEE) always asks for it.
+- **The variable counter call's pose** is animation 24/1. Every playable character has it but Marrow. Parry shows it
+  for a forward tap.
+- **Standing back up** from a crouch is action 7 (animation 3/2). A down tap that was let go is in it when the hit lands.
+- **The stick, turned by the facing:** `pl_sw_new` (+0x34A) is what is held this frame and `pl_sw_old` (+0x34C) the
+  frame before: back 0x0400, forward 0x0800, down 0x1000, up 0x2000. Parry reads both to take a tap only from
+  neutral (`tests/autotest/test_parry.py`).
+- **Blockstun, told from guarding:** the guard action (0x12, in the air 0x13) also covers holding back near an
+  attack and the frames after the stun. `guard_timer` (+0x1DE) is above 0 only in the stun, its hit stop included.
+  A blocking character goes on blocking through it with the stick let go or forward. Parry's window in a block
+  (4 frames against a normal, 3 against a hit whose `atck_kind` has 0x10 or 0x20) reads both
+  (`tests/autotest/test_parry.py`).
+- **Marks at a contact:** 0x8C0579CC (`hit_pos_get`: r4 defender, r5 attacker, r6 a place for x, y, z) gives
+  the point where the two boxes meet, and 0x8C0FD966 (`hitmark_set`: r4 the point, r5 facing, r6 the mark, r7
+  the vector) puts a hit mark there. 0x8C057944 (`guard_mark_set`) is the guard's mark, sound and rumble.
+- **The hyper's flash** (0x8C0FFADC, r4 a point) flies 13 sparks in for 15 frames and only then makes its ring
+  (0x8C0FF8C8) and glow (0x8C0FF9C4). Both take a point in r4 and can be called on their own. Parry does.
+- **Standing with another animation on it:** `act_stand` plays whatever animation the character has and
+  leaves it only for a new action, so after `pl_act_set(0)` any animation can be set over it and every input
+  still works. Its boxes count: Ryu's low 21/17 ducks Proton Cannon and the third hit of Shoryu Reppa. Each
+  new animation frame sets `frame_box` (+0x1C0), so writing the stance's pointer back and holding the frame
+  (`cg_ctr`, +0x142) keeps the stance's boxes under another picture. To go back, set the stance's animation
+  (group 0). A second `pl_act_set(0)` drops a character that floats (Magneto) into a landing.
 - **Shake:** `dm_ko_shake` moves a fighter in `PL_DAMAGE` (hit, not guarding) 5/3 of a unit (a dot) a
   hit stop frame: back where bit (`hit_stop` & 31) of 0xCCCCCCCC is set, else forwards, by its
   `disp_dir`. A hit stop of 10 gives +1, +2, +1, 0, +1, +2, +1, 0, +1, +2 dots, and the last 2 dots
@@ -1360,6 +1457,15 @@ punch, `com_catch`). A held victim is let go when the thrower sets his `catch_ty
 vector) & 31 of 32 steps, so 24 is straight forward and 0 straight up; `FLY_SCREEN` in its
 `damage_type` sets `fly_screen_flag` +0x235, the screen following him), 2 `caught_slam` slams him.
 `jump_dir` +0x1D3 is −1 straight up, 0 forward and 1 back (`pl_jump_spd_set`).
+
+Normal and command throws start from a throw box: `pl_catch_ck`, or `pl_catch_ck2` (0x8C0457E0), which leaves out the
+stance rules. With no one in reach a normal throw's press is the normal attack (`pl_nml_atck_ck`),
+and a command throw is its whiff. Four command throws are only done in reach: Akuma's →↘↓↙← + HK and Dhalsim's
+→↘↓↙← + HP are the Tatsumaki and the Yoga Flame out of it, Cyclops's →↘↓↙← + punch is
+his Optic Sweep, and Zangief's ↓↙← + LP is a jab. A finished command asks `com_ok` (0x8C055920; the command record
+in r5: its direction count +0, flags +2, move number +4) if its move may start. Holds taken off a hit
+(`pl_sp_catch_ck`, `pl_ef_catch_set`) don't use the throw box. `tools/tandem.py` lists the
+command throws by their records (`THROWS`).
 
 The Mayhem feature `colossus_lift` (`tools/colossus_lift.py`) is the overhead lift of Children of
 the Atom as a command throw: ↓↙← + one punch on the ground, on command work `com_w11` (+0x3C4);

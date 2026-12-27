@@ -36,6 +36,7 @@ You only ever run `mvc2.py`, or the release's program made from it. See the main
 | `shadow_projectiles.py` | Custom Combo's shadows' projectiles: `patches/shadow_projectiles.patch` and `patches/shadow_projectiles/`. Part of Custom Combo, not a feature of its own: the shared patch is in `custom_combo.core` and each character's in `custom_combo.<character>` (`custom_combo.write_features()`, which both tools call) | `game/` |
 | `tac.py` | MvC2 TAC: `patches/tac.patch` | `game/` |
 | `true_reversal.py` | True Reversals: `patches/true_reversal.patch` | `game/` |
+| `partner_play.py` | A partner that plays from the point's controller, shared by Variable Cross and Always Escape Win Poses: `patches/partner_play.patch` | `game/` |
 | `variable_cross.py` | Variable Cross: `patches/variable_cross.patch` | `game/` |
 | `samurai_teleport.py` | Silver Samurai: Teleport: `patches/samurai_teleport.patch` | `game/` |
 | `quick_training.py` | Quicker Training Mode: `patches/quick_training.patch` | `game/` |

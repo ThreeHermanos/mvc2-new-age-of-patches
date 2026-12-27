@@ -67,9 +67,9 @@
    "sys",
    "Gameplay",
    "Start taunts, Start + LK pauses",
-   "The Dreamcast version moved the taunt to Start + LK, so that Start alone pauses the game. On the arcade, Start alone taunts.",
-   "Start alone taunts, as on the arcade. Start + LK pauses the game, or opens the training menu in Training. Start alone still ends a pause.",
-   "A stray Start press in a match taunts instead of pausing. The computer's taunts are unchanged. Ending a pause with Start alone taunts on the first frame back if the character is free to. Hold LK as you press Start, or pick CONTINUE, to avoid it.",
+   "The Dreamcast version moved the taunt to Start + LK by default, so that Start alone pauses the game. On the arcade, Start alone taunts.",
+   "Start alone taunts, as on the arcade. Start + LK pauses the game, or opens the training menu in Training. Start alone still ends a pause. A button set to TAUNT in the button config also taunts.",
+   "A stray Start press in a match taunts instead of pausing. The computer's taunts are unchanged. Ending a pause with Start alone taunts on the first frame back if the character is free to. Hold LK as you press Start, or pick CONTINUE, to avoid it. Pausing needs a button set to L.KICK, so if A is set to TAUNT, put L.KICK on another button.",
    "start_taunt"
   ],
   [
@@ -208,6 +208,15 @@
    "ruby_heart_flight_start"
   ],
   [
+   "chr",
+   "Character",
+   "Silver Samurai: Can be thrown while crouching",
+   "Almost nobody could throw Silver Samurai while he crouched. Every character has a box that a throw has to touch, separate from the boxes that take hits. His crouching one sat behind him. An opponent standing right against him came up short and got a normal attack instead of a throw. Only Zangief, Juggernaut and Colossus could reach.",
+   "His crouching throw box now sits on his body, as far forward and as wide as his standing one. The boxes that take hits don't change.",
+   "Every character's normal throw can reach him while he crouches, so crouching no longer keeps him safe from throws. The same box is used in his crouching attacks and a few other low poses, so he is easier to throw out of those too.",
+   "samurai_crouch_throw"
+  ],
+  [
    "sys",
    "UX",
    "Quicker Training Mode",
@@ -255,7 +264,7 @@
    "Gameplay",
    "Parry (beta)",
    "Street Fighter III's parry: tap forward (or down, for lows) just before a hit lands to take no damage and no chip, and leave the attacker frozen a little longer than you.",
-   "A parried hit flashes and plays a parry sound, and your character holds the guard pose through the freeze (Ryu raises his arm instead). When it ends you're free while the attacker stays frozen 8 frames longer. Buttons you press during the freeze come out on your first free frame, as in Street Fighter III.\n\nForward parries mids and overheads, down parries mids and lows, and in the air forward parries anything (down does nothing there). The tap counts for 10 frames. Every hit of a multi-hit move needs its own tap.\n\nA tap that parries nothing locks that direction out: the next tap with it counts 34 frames after the first, so mashing forward doesn't parry everything. You can parry while standing, walking, crouching, landing, in a jump or super jump, or blocking, but not in hitstun, during your own attacks and dashes, or while flying, air dashing, wall jumping, falling or turning round. Holding back still blocks as usual, and unblockable hits can't be parried.",
+   "A parried hit sparks where it lands, flashes and plays a parry sound, and your character strikes a pose: the one from a variable counter call for forward, the crouching guard for down (Marrow has no counter call pose, so she shows her standing guard). Every parry freezes you for 15 frames, whatever the hit. Nothing else can hit or throw you until the freeze ends. When it ends you're free while the attacker shakes and stays frozen 8 frames longer. Buttons you press during the freeze come out on your first free frame, as in Street Fighter III.\n\nForward parries mids and overheads, down parries mids and lows, and in the air forward parries anything (down does nothing there). The tap counts for 10 frames.\n\nAs in Street Fighter III, the stick has to start at neutral, go straight to forward or down, and be let go again within 7 frames. Forward at the end of a fireball motion doesn't parry, and neither does rolling from down to forward. Pressing another direction after the tap cancels it.\n\nEvery hit of a multi-hit move needs its own tap.\n\nAn air parry doesn't push you back. You keep your jump's direction and speed, and if you were falling you hop up a little, as in Street Fighter III.\n\nParrying out of a block is much harder, like Street Fighter III's red parry. While you're in blockstun the tap counts for only 4 frames against a normal and 3 against a special or a hyper. If you miss, you keep blocking.\n\nA tap that parries nothing locks that direction out: the next tap with it counts a little under half a second later, so mashing forward doesn't parry everything. You can parry while standing, walking, crouching, landing, in a jump or super jump, or blocking, but not in hitstun, during your own attacks and dashes, or while flying, air dashing, wall jumping, falling or turning round. Holding back still blocks as usual, and unblockable hits can't be parried.",
    "parry"
   ],
   [
@@ -359,8 +368,16 @@
    "Gameplay",
    "Variable Cross",
    "Marvel vs. Capcom's Variable Cross. Quarter circle back + an assist button spends 2 bars: that partner jumps in and fights beside the point character, both copying your inputs, for 600 frames (about 8 seconds at turbo speed).",
-   "Quarter circle back + assist 1 brings in the first partner, + assist 2 the second. Both assist buttons together bring in both partners for 4 bars (with 2 or 3 bars, they bring in one partner, the first, for 2). If the partner you call can't come in, the other one comes instead.\n\nIt starts like a team hyper combo: the screen flashes and freezes and the portraits slide on, then the partner drops in just behind the point character (with both, the second comes from the far side of the screen, and its portrait shows on that side).\n\nWhile it lasts the partners fight beside the point character, staying in when they land, all playing from your controller as the point character faces (a partner facing the other way still goes forward when you hold forward): they walk, jump, block, attack, and do their special moves and hyper combos at the same time. A partner's hyper combo freezes the fight and shows its portrait, as the point character's does. The side's hyper combos spend no meter, but starting one still needs the bars it would cost, so with the meter empty there are none until it builds again. Delayed hyper combos, tags and team hyper combos don't work then. The background flashes in changing colours, and a violet timer bar under the point character's vital shows the time left, which runs on through hyper combo freezes.\n\nIf the time runs out while one of the side is in a hyper combo, it waits for that to finish, and no new hyper combo can be started while it waits. When the time is up, the partner you called stays in as the point character and the others hop out, as from a tag (with both buttons, the first partner stays in). It ends at once if the round ends, or if the point character is knocked out (the partner you called takes over); a partner knocked out during it leaves the fight as an assist does.\n\nThe same rules as a team hyper combo: on the ground only, whenever a special move could be done (so it can cancel a normal attack), and not while a partner is on the screen or the assists aren't ready. The command is read before the assist call, so the button doesn't also call an assist, and no assist can be called during it. For people only, not the computer.",
+   "Quarter circle back + assist 1 brings in the first partner, + assist 2 the second. Both assist buttons together bring in both partners for 4 bars (with 2 or 3 bars, they bring in one partner, the first, for 2). If the partner you call can't come in, the other one comes instead.\n\nIt starts like a team hyper combo: the screen flashes and freezes and the portraits slide on, then the partner drops in just behind the point character (with both, the second comes from the far side of the screen, and its portrait shows on that side).\n\nWhile it lasts the partners fight beside the point character, staying in when they land, all playing from your controller as the point character faces (a partner facing the other way still goes forward when you hold forward): they walk, jump, block, attack, and do their special moves and hyper combos at the same time. A partner's hyper combo freezes the fight and shows its portrait, as the point character's does. The side's hyper combos spend no meter, but starting one still needs the bars it would cost, so with the meter empty there are none until it builds again. Delayed hyper combos, tags and team hyper combos don't work then. The background flashes in changing colours, and a violet timer bar under the point character's vital shows the time left, which runs on through hyper combo freezes.\n\nIf the time runs out while one of the side is in a hyper combo, it waits for that to finish, and no new hyper combo can be started while it waits. When the time is up, the partner you called stays in as the point character and the others hop out, as from a tag (with both buttons, the first partner stays in). It ends at once if the point character is knocked out (the partner you called takes over) or the round ends. If you win during it, your whole team stays on the screen for the win, as after a team hyper combo. A partner knocked out during it leaves the fight as an assist does.\n\nThe same rules as a team hyper combo: on the ground only, whenever a special move could be done (so it can cancel a normal attack), and not while a partner is on the screen or the assists aren't ready. The command is read before the assist call, so the button doesn't also call an assist, and no assist can be called during it. For people only, not the computer.",
    "variable_cross"
+  ],
+  [
+   "sys",
+   "Gameplay",
+   "Tandem Attack",
+   "JoJo's Bizarre Adventure's Tandem. LP+LK + assist 1, or HP+HK + assist 2, spends 2 bars and freezes the fight. Press a string of moves in the freeze, then that partner jumps in and does them while you keep playing your own character.",
+   "LP+LK + assist 1 brings the first partner, HP+HK + assist 2 the second. The three buttons don't have to land on exactly the same frame. It works on the ground, whenever a special move could be done (so it can cancel a normal attack).\n\nIt starts like a team hyper combo: the screen flashes and freezes and the portraits slide on. You then have about 2.6 seconds at turbo speed to press the partner's moves. The green bar under your vital shows the time left. When the freeze ends, the partner jumps in from the edge of the screen behind you and lands in front of the opponent. The bar then shows how much of your list is left.\n\nThere are two playbacks. In order: your presses are a list, so you can press them quickly. Each one waits until the partner's last move touches the opponent or ends. After a jump-in the next press waits for the ground and comes out as the partner lands. To make a jump-in hit low, wait a moment before you press its attack. Normals, chains, launchers, super jumps, air combos, specials and hyper combos all go in the list. Charge moves need no charge. JoJo's seems to work this way too.\n\nAs timed: the partner gets your stick and buttons exactly as you pressed them, starting from your first press. Holds, pauses, delayed hits and dashes all count. Press to the same rhythm as in a fight, hit stop included. A press that comes too early or too late is lost, so a combo is much harder to land. Charge moves need no charge here either.\n\nNeither the partner nor your point character can throw while it lasts. A throw press up close gives the normal attack, on the ground and in the air. A command throw, or a hyper combo that is a throw, doesn't come out and costs no bar. A move that hits first and then holds, such as Omega Red's Carbonadium Coil, still works. Your opponent can throw either of them. Throws are back as soon as the tandem ends.\n\nIf the partner does a hyper combo, the list ends there and the moves after it are dropped. The hyper combo costs its own bars on top of the 2.\n\nThe partner can't tag, call an assist, snap back, counter, start a team hyper combo or delay a hyper combo. Your point character can walk, jump, block, attack, snap back and do hyper combos, but can't tag, call an assist or delay a hyper combo while the partner is in.\n\nIt ends when the list is done, when the partner is hit or thrown, or when your point character is knocked out. The partner then hops out as an assist does.\n\nWhen it is refused the three buttons do nothing, so you never tag out by accident. It is refused with less than 2 bars, with that partner knocked out, with a partner on the screen, and during Variable Cross or Custom Combo. With only one character left there is no partner to call, so it can't be done. For people only, not the computer.",
+   "tandem"
   ],
   [
    "chr",
@@ -427,6 +444,14 @@
    "anakaris_fist"
   ],
   [
+   "chr",
+   "Character",
+   "Dan: Crouching Taunt",
+   "Dan can taunt while crouching. The animation was left in the game, but the game stands every character except Servbot up before it picks a taunt, so it never plays.",
+   "Hold down and press Start (Start + LK on a disc without Start taunts, where Start alone pauses). Dan stays low through the taunt, gains the same meter as from his standing one, and is still crouching at the end if you keep holding down.\n\nAttacks that pass over a crouching character pass over it too. The standing HP of Sentinel and Magneto hits his standing taunt but misses this one.\n\nHis standing and air taunts are unchanged.",
+   "dan_crouching_taunt"
+  ],
+  [
    "sys",
    "Gameplay",
    "Reclaimed: Quick Rise",
@@ -444,6 +469,14 @@
   ],
   [
    "sys",
+   "Gameplay",
+   "Always Escape Win Poses",
+   "Press Start to break out of any win pose and keep playing. Breaking out also extends the end of the round by an extra 6 seconds. The original game only lets you break out after a win by KO, with nobody else on the screen, and not in every pose.",
+   "Win, then press Start. It works in the cases the original game refuses:\n\nPoses that ignore Start, such as Marrow's cracked screen. A second character the pose brought in may stay on the screen.\n\nA partner still on the screen. The partner stays, and copies the point character's inputs until the screen fades.\n\nA win on time. The loser stays helpless in the losing pose and can be hit.\n\nA draw on time. Each player breaks out with their own Start, and both can fight on.\n\nThe extra 6 seconds are at the default game speed. Without a press of Start, the round ends when it always did.\n\nThe result is already decided, so nothing after the win changes it. The game's ending and a win over Abyss are left as they are.",
+   "escape_win_poses"
+  ],
+  [
+   "sys",
    "Testing",
    "Quick Start (testing)",
    "A testing convenience for checking patches in an emulator, not a gameplay change. The game boots straight into Training with both teams already chosen and both controllers playing: no logo, intro, title, menus or picking.",
@@ -458,11 +491,11 @@
   ],
   [
    "Meter",
-   "Features that cost meter spend bars of the hyper combo gauge, as a hyper combo does:\n\nFeature | Cost\nUniversal Cancel | ½ bar\nSpeed-Up | 1 bar\nCustom Combo | 1 bar\nMvC2 TAC | 1 bar\nVariable Cross | 2 bars a partner\n\nWithout enough meter they don't start."
+   "Features that cost meter spend bars of the hyper combo gauge, as a hyper combo does:\n\nFeature | Cost\nUniversal Cancel | ½ bar\nSpeed-Up | 1 bar\nCustom Combo | 1 bar\nMvC2 TAC | 1 bar\nVariable Cross | 2 bars a partner\nTandem Attack | 2 bars\n\nWithout enough meter they don't start."
   ],
   [
    "Hyper combo flash",
-   "Speed-Up and Custom Combo start like a hyper combo: the screen freezes and darkens, the character's portrait and flash play, and everyone is frozen. The character can act the moment the flash ends. Variable Cross starts like a team hyper combo instead."
+   "Speed-Up and Custom Combo start like a hyper combo: the screen freezes and darkens, the character's portrait and flash play, and everyone is frozen. The character can act the moment the flash ends. Variable Cross and Tandem Attack start like a team hyper combo instead."
   ],
   [
    "Frames and seconds",
@@ -7332,7 +7365,21 @@
    }
   }
  },
- "variants": {},
+ "variants": {
+  "tandem": {
+   "name": "Playback",
+   "opts": [
+    [
+     "tandem",
+     "in order (like JoJo)"
+    ],
+    [
+     "tandem_timed",
+     "as timed"
+    ]
+   ]
+  }
+ },
  "rowSettings": {},
  "rowOptions": {
   "speed_up": [

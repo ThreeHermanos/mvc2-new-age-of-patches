@@ -251,11 +251,12 @@ def build_tools() -> list:
 
 
 def source_digest() -> str:
-    """The patches (generated ones included), the build tools (build_tools) and the game's
-    files: two builds with the same features and characters and the same digest are the
-    same disc, so a boot of one can stand in for the other."""
+    """The patches (generated ones included), the build tools (build_tools), the game's files
+    and runner.lua: two builds with the same features and characters and the same digest are
+    the same disc, saved at the same point of the fight, so a boot of one can stand in for
+    the other."""
     h = hashlib.sha1()
-    files = sorted((ROOT / 'patches').rglob('*')) + build_tools() + [HERE / 'build.py']
+    files = sorted((ROOT / 'patches').rglob('*')) + build_tools() + [HERE / 'build.py', HERE / 'runner.lua']
     for f in files:
         if f.is_file():
             h.update(f.relative_to(ROOT).as_posix().encode())

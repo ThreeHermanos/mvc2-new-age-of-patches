@@ -65,6 +65,8 @@ export const CREDITS: Credit[] = [
     what: 'Yomi, the guessing game the wake-up interaction chart lays out.' },
   { name: 'Option select explainers', url: 'https://www.youtube.com/watch?v=rBLpz369i7Q', by: 'Sea Leaf Dojo, and Ghetto Shampoo (youtube.com/watch?v=aHHoGHcgK9k)', pages: ['design'],
     what: 'What an option select is, before the page lists the ones MvC2\'s code makes.' },
+  { name: 'JoJo\'s Bizarre Adventure: the Tandem command list', url: 'https://renote.net/articles/35221', by: 'renote.net, with the player blogs glahirahi2525.livedoor.blog/archives/27234507.html and jojo.sblo.jp, and Japanese Wikipedia\'s page on the game', pages: ['tools'],
+    what: 'How JoJo\'s programmed Tandem works: its command and cost, the freeze the moves are pressed in, the Stand rushing in to do them while the player\'s character is free, and charge moves with no charge. The Marvelous Mayhem feature tandem follows it.' },
   { name: 'Wake-up jumps in other Capcom games', url: 'https://wiki.supercombo.gg/w/JoJo%27s_Bizarre_Adventure:_Heritage_for_the_Future/In-depth_System_Info', by: 'the SuperCombo wiki (JoJo HFTF system page) and Shoryuken.com (TOOLASSISTED on Marvel vs. Capcom: Infinite)', pages: ['design'],
     what: 'Hurt boxes that turn into air boxes on the first pre-jump frame, so lows whiff: the same mechanism the game mechanics page reads from MvC2\'s data and code.' },
   { name: 'Analysis: What Makes a Move Overpowered?', url: 'https://www.youtube.com/watch?v=uQnfm911Xoc', by: 'Core-A Gaming', pages: ['design'],

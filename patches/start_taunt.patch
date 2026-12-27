@@ -11,6 +11,12 @@
 # Ending a pause with Start alone taunts on the first frame back if the fighter is
 # free to: that frame sees Start as a new press. Holding LK as Start ends the
 # pause, or picking CONTINUE, does not.
+#
+# A pad button set to TAUNT in the button config presses what key_func_tbl
+# (0x8C144134) has for it, entry 11: Start + LK (0x8040). The taunt needs LK up, so
+# the entry is Start alone (0x8000). The pause reads the pad's own Start, so that
+# button never pauses.
 file /1ST_READ.BIN
 8C036DB8  0f 8b -> 0f 89   # bt: the pause needs LK held
 8C054DDE  28 89 -> 28 8b   # bf: the taunt needs LK up
+8C14414A  40 -> 00         # the TAUNT button: Start alone

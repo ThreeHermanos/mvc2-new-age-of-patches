@@ -839,7 +839,7 @@ def build_char(cid, data, wiki):
         if 'chouhatsu' in fn and k not in referenced:
             an, vs = C.special(k)
             C.add('Movement', 'Taunt', 'Start', an, routine=f'{C.P}sp_atck: {fn}', sp=k, variants=vs,
-                  note='On the Dreamcast, Start + LK.' + (' Also in the air (falling).' if cid == 35 else ''))
+                  note='On the Dreamcast, Start + LK by default.' + (' Also in the air (rising).' if cid == 35 else ''))
             referenced.add(k); break
     # ---- other specials the code has a name for but no command
     for k, fn in enumerate(C.sp_tbl):

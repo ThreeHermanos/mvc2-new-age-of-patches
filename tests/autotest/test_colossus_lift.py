@@ -509,6 +509,7 @@ def edge_test(name, ryu_x, jump, at_y, check, falling=False):
         s.place(-120, -120 + ryu_x)
         s.neutral(20)
         watch(s)
+        s.sync_speed()                  # the box's edge is a frame of his jump away: one turbo step
         s.p2.seq(jump + [(5, [], 1)], wait=False)
         if falling:
             s.wait(35)                  # past his peak
@@ -637,6 +638,9 @@ def _(s):
     s.close_in(80)
     s.neutral()
     watch(s)
+    # he goes on the first press counted from game frame MASH_MIN on, and a game frame with no new
+    # press on it counts none: from this turbo step, frame MASH_MIN has one
+    s.sync_speed()
     s.p1.motion(QCB, 'LP')
     s.until(f'{s.pt[0].r1}=={N_CATCH}', 30, 'the lift')
     s.p2.seq([(4, ['LP'], 1), (6, [], 1), (4, ['LK'], 1), (6, [], 1)] * 40, wait=False)

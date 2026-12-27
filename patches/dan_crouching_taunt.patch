@@ -1,0 +1,19 @@
+# Dan can taunt while crouching (Marvelous Mayhem).
+#
+# Dan's taunt (s_pl23.c chouhatsu_init) reads a table by stance: standing 21/14, crouching
+# 21/15 and air 21/16, each with its own meter. Crouching is never read: pl_chouhatsu_ck
+# (0x8C054DA0) stands everyone but Servbot (type 0x3A) up as it accepts a ground taunt.
+# Here Dan (0x23) keeps his stance too, so down and the taunt plays 21/15 for 24 meter,
+# with its own low hurtboxes, and pl_stand_ret then leaves him crouching if down is held.
+#
+# The room for Dan's test comes from the lines before it, which copy ground_y (+0x41C) to
+# pos.y (+0x38) through a float register in 4 instructions: mov.l does it in 3, and the
+# type is below 0x80, so it needs no extu.b. Nothing is placed elsewhere.
+file /1ST_READ.BIN
+8C054E3C  e6 f3 -> ee 03   # mov.l @(r0,r14),r3    ground_y
+8C054E3E  38 e0 -> 3e 1e   # mov.l r3,@(56,r14)    pos.y
+8C054E40  37 fe -> e1 84   # mov.b @(1,r14),r0     the character
+8C054E42  e1 84 -> 3a 88   # cmp/eq #0x3A,r0       Servbot
+8C054E44  0c 60 -> 04 89   # bt 8C054E50           keeps his stance
+8C054E46  3a 88 -> 23 88   # cmp/eq #0x23,r0       Dan
+8C054E48  02 89 -> 02 89   # bt 8C054E50           keeps his

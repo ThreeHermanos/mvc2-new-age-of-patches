@@ -70,6 +70,7 @@ import extra_jump_count  # noqa: E402
 import air_dash_speed  # noqa: E402
 import wall_jump  # noqa: E402
 import armor_type  # noqa: E402
+import tandem  # noqa: E402
 
 ROOT = Path(__file__).resolve().parent.parent
 _args = [a for a in sys.argv[1:] if not a.startswith('--')]
@@ -110,8 +111,9 @@ if 'Basics' in wb.sheetnames:
 
 # Versions of one feature shown as a setting of its row instead of rows of their own:
 # row feature id -> (setting name, [(feature id, option), ...]); the first option is
-# the row's own id. The versions are built alone, so they conflict with each other.
-VARIANTS = {}
+# the row's own id. A version is built alone, so it conflicts with the others,
+# or needs the row's own id (tandem_timed).
+VARIANTS = {'tandem': tandem.row_variants()}
 
 # Generated features set by numbers on another feature's row instead of a row of
 # their own: setting id -> the generator's row_setting() (feature, key, name,
@@ -151,7 +153,7 @@ problems += [f'"{r[2]}" has no feature id' for r in mayhem if not r[-1]]
 problems += [f'unknown feature id {i} (not in patches/features.txt)' for i in ids if i and i not in feats]
 problems += [f'feature id {i} is on more than one row' for i in sorted(set(ids)) if i and ids.count(i) > 1]
 problems += [f'{i} has no row on either page' for i in order
-             if i not in ids and i not in vids and i not in sids and i not in oids and not i.startswith(('magic_rom.', 'air_dash.', 'flight.', 'speed_up.', 'ground_combos.', 'short_jump.', 'custom_combo.', 'start_commands.',
+             if i not in ids and i not in vids and i not in sids and i not in oids and not i.startswith(('magic_rom.', 'air_dash.', 'flight.', 'speed_up.', 'ground_combos.', 'short_jump.', 'custom_combo.', 'start_commands.', 'partner_play.',
                                     *(f + '.' for f in CHAR_TABLE), *(s for s, _ in mg.row_styles()[1:])))
              and i not in {s['feature'] for r in ROSTER_SETTINGS for s in r}]
 problems += [f'variant {v} of {f}: not in patches/features.txt' for f, (_, opts) in VARIANTS.items()
