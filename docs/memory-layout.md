@@ -396,6 +396,11 @@ Measured with `run.py --file base`, every fix against the original game:
   1 for a crouching one (2 is the known in-air value); +0x1C0 and +0x1C1 also differ, but
   are box-set values. Measured with `test_punish.py`'s calibration test (Ryu blocking a
   jab holding ← and then ↙).
+- **Which guard check a hit gets (0x8C0528DA, r4 = character).** The hit routine asks it at
+  0x8C05608E. 1 is the ordinary check (0x8C056920): on the ground, in the air guard (action
+  0x13), in a super jump (+0x1FC) and in some other air states. 0 is 0x8C056A02: a normal jump,
+  and anyone with +0x202 & 0x80, +0x1F0 or +0x411 set. It doesn't say whether a character is in
+  the air. +0x1F9 == 2 does.
 - **Jab mash vs bait has a faster punish than the dash.** Ryu crouches as he mashes
   his cr.LP, so Magneto's cr.LP (reach 133 dots into a crouching Ryu, disc data) hits
   him from 195 units with no dash: on 30 when pressed on his first attack frame (27),
@@ -908,6 +913,43 @@ explorer's scenes by these rules and scores them against the traces (docs/media-
   and goes on to 664 after it. Only the animation plays on: the place holds (Psylocke's blade, 21/12,
   whose 539 frame has `cg_prm` 0x81, shows 539 at the same height through both of its hit stops). The fighter hit or guarding holds one frame more: its reaction's first
   frame shows on the contact frame, through the hit stop and on the two frames after.
+- **A new action runs the frame twice:** `pl_act_set` (0x8C0532A8) sets `move_again_flag` (0x8C2895F5), and
+  `pl_work_move` then calls `player_move` for that character once more in the same game frame. The flag is
+  cleared before the first call, so code hooked into the frame routine (0x8C047758) runs twice on those frames
+  and can tell the second run by the flag. Parry's tap timers skip it (`tests/autotest/test_parry.py`).
+- **`catch_ng_timer` (+0x1ED) stands still in hit stop:** while it is not 0, `dm_flag` is 0 and nothing hits or
+  throws the character. Set to 1 as a hit lands, it covers that hit's freeze and runs out on the first free
+  frame. Parry uses it (measured with Magneto).
+- **Proton Cannon's beam lands hits with different records, sometimes on consecutive frames.** One record has
+  hit stop 1, the others 10. From 400 apart only big characters met it (Sentinel, Juggernaut, Blackheart and Hulk).
+  The beam doesn't stand still in hit stop (shl33_04.c: a head and parts that move 50 a frame while Iron Man
+  is in his super) and lands again on the first frame its target is free, so a longer freeze means fewer hits:
+  12 with the hits' own hit stop, 8 with Parry's 15.
+- **Setting an animation without its sound:** `pl_char_set2` (0x8C034F54: r4 fighter, r5 group, r6 index, r7 the frame to
+  start on) does what `pl_char_set` (0x8C034E8C) does but never asks for the frame's `cg_se`. The step
+  (`pl_char_move`, 0x8C034DEE) always asks for it.
+- **The variable counter call's pose** is animation 24/1. Every playable character has it but Marrow. Parry shows it
+  for a forward tap.
+- **Standing back up** from a crouch is action 7 (animation 3/2). A down tap that was let go is in it when the hit lands.
+- **The stick, turned by the facing:** `pl_sw_new` (+0x34A) is what is held this frame and `pl_sw_old` (+0x34C) the
+  frame before: back 0x0400, forward 0x0800, down 0x1000, up 0x2000. Parry reads both to take a tap only from
+  neutral (`tests/autotest/test_parry.py`).
+- **Blockstun, told from guarding:** the guard action (0x12, in the air 0x13) also covers holding back near an
+  attack and the frames after the stun. `guard_timer` (+0x1DE) is above 0 only in the stun, its hit stop included.
+  A blocking character goes on blocking through it with the stick let go or forward. Parry's window in a block
+  (4 frames against a normal, 3 against a hit whose `atck_kind` has 0x10 or 0x20) reads both
+  (`tests/autotest/test_parry.py`).
+- **Marks at a contact:** 0x8C0579CC (`hit_pos_get`: r4 defender, r5 attacker, r6 a place for x, y, z) gives
+  the point where the two boxes meet, and 0x8C0FD966 (`hitmark_set`: r4 the point, r5 facing, r6 the mark, r7
+  the vector) puts a hit mark there. 0x8C057944 (`guard_mark_set`) is the guard's mark, sound and rumble.
+- **The hyper's flash** (0x8C0FFADC, r4 a point) flies 13 sparks in for 15 frames and only then makes its ring
+  (0x8C0FF8C8) and glow (0x8C0FF9C4). Both take a point in r4 and can be called on their own. Parry does.
+- **Standing with another animation on it:** `act_stand` plays whatever animation the character has and
+  leaves it only for a new action, so after `pl_act_set(0)` any animation can be set over it and every input
+  still works. Its boxes count: Ryu's low 21/17 ducks Proton Cannon and the third hit of Shoryu Reppa. Each
+  new animation frame sets `frame_box` (+0x1C0), so writing the stance's pointer back and holding the frame
+  (`cg_ctr`, +0x142) keeps the stance's boxes under another picture. To go back, set the stance's animation
+  (group 0). A second `pl_act_set(0)` drops a character that floats (Magneto) into a landing.
 - **Shake:** `dm_ko_shake` moves a fighter in `PL_DAMAGE` (hit, not guarding) 5/3 of a unit (a dot) a
   hit stop frame: back where bit (`hit_stop` & 31) of 0xCCCCCCCC is set, else forwards, by its
   `disp_dir`. A hit stop of 10 gives +1, +2, +1, 0, +1, +2, +1, 0, +1, +2 dots, and the last 2 dots
