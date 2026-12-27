@@ -307,9 +307,14 @@ Limits:
   process loopback), so other windows and other runs don't get into it. `sound.mp4` is the
   clip with that stretch under it. A Flycast's sound runs 60 to 270 ms late, a different
   time on every start, so each take measures its own delay: the sound chip is muted up to
-  the clip's first frame and after its last, and the recording begins and ends one delay
-  after them. A take whose two delays differ (the sound slipped on a busy PC), or that ran
-  more than 50 ms off normal speed, is recorded again, five times at most.
+  the clip's first frame and after its last, so the recording begins one delay after the
+  first frame and is as long as the clip. That length is the check. On a busy PC the sound
+  can slip: from some point in the clip on it plays 23 ms later, or a few times that, and is
+  that much longer than the clip's frames. A clean take is within 2 ms of them. One
+  more than 6 ms off is recorded again, five times at most. A clip whose first or last frames
+  are quiet is shorter in every take: it passes once two takes agree. A clip that starts on a
+  state load is heard one frame early, as the load brings the volume back: the runner notes
+  that (`.early`) and the frame is left out.
   Without `--video` it records the sound of clips already filmed.
 - **Turbo.** The tests run fast-forwarded too (about 300 screen frames a second,
   5 times real time): the Lua callback still runs once an emulated frame, so

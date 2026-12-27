@@ -380,12 +380,16 @@ end
 -- PLAN.sound is a folder, and a file is written there on the clip's first frame and one
 -- (.end) after its last, which the recorder logs against the sound. The sound chip's
 -- master volume is 0 up to the clip's first frame and for 45 frames after its last, so the
--- recording's sound begins and ends as long after the marks as this Flycast's sound runs late,
--- which is a different time on every start (sound.delays).
+-- recording's sound begins as long after the first mark as this Flycast's sound runs late, which
+-- is a different time on every start, and lasts as long as the clip's frames (sound.problem).
+-- A state load brings the game's volume back, so a clip that starts on one is heard from the frame
+-- before its first: a third file (.early) says so.
 local MVOL, volume = 0xA0702800, nil   -- the sound chip's master volume, and the game's own setting of it
+local open = false                     -- it was up during the frame before this one
 local function mute()
   local v = u8(MVOL)
-  if v ~= 0 then volume = v end
+  open = v ~= 0
+  if open then volume = v end
   w8(MVOL, 0)
 end
 local film = nil                       -- { name, dir, first_vbl, first_gf, n }
@@ -418,6 +422,7 @@ local function film_start(name)
       if f.n == 1 then
         w8(MVOL, volume or 15)
         sound_mark(f, '')
+        if open then sound_mark(f, '.early') end
       end
       return
     end

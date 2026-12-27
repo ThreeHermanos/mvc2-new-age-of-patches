@@ -785,7 +785,7 @@ def _run(args, sel, pre, before, started_suite):
                     if why:
                         say.append(f'  sound taken again: {why}')
                     if not why:
-                        path, loud, late = sound.mux(rec, f's{n}_{key}', clip)
+                        path, loud, late = sound.mux(rec, f's{n}_{key}', clip, r.clip['frames'])
                         SOUND[t.id] = {'path': path.relative_to(ROOT).as_posix(), 'max_db': loud, 'delay_ms': late and round(late * 1000),
                                        **({'problem': 'silent'} if loud < -60 else {})}
                         del left[key]
