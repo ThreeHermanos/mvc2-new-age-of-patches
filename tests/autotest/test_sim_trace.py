@@ -69,8 +69,8 @@ def name(a, d, tr, call):
 # Shoryuken row, and each with and without Ryu's assist call
 for cell in W.MATRIX['cells']:
     a, d, tr, call = cell['a'], cell['d'], cell['tr'], cell.get('call', False)
-    if tr and d != 'srk':
-        continue
+    if (tr and d != 'srk') or d == 'tag':
+        continue                          # (the raw tag's are test_wakeup_tag.py's)
     title = f'{d} vs {a}' + (' (True Reversals)' if tr else '') + (' (call)' if call else '')
 
     def body(s, a=a, d=d, tr=tr, call=call, cell=cell, title=title):
@@ -101,3 +101,40 @@ for cell in W.MATRIX['cells']:
 
     test('sim_trace', title, features=['true_reversal'] if tr else [], p1=W.P1_ASSIST if call else W.P1,
          p2=W.P2, timeout=2400)(body)
+
+
+# Ryu's "↑ on frame 1, then a move" rows (truelow.json) against each setup: no verdict is held against them, they are
+# read from these traces (cast_measured.py). Magneto guards once his setup is done, as test_wakeup_all.py has him
+for r in W.UP.values():
+    for a in W.ATK:
+        title = f"{r['id']} vs {a}"
+
+        def body(s, a=a, r=r, title=title):
+            last = max(e[0] + (sum(x[2] for x in e[3]) if e[2] == 'seq' else 0) for e in W.magneto(a)[1]) + 1
+            follow = [] if a == 'bait' else [(last, 2, 'hold', 1)]
+            s.watch('sim', **fields(s))
+            W.setup(s, a, r['id'], at=40, follow=follow, cell_id=W.slug(title))
+            s.unwatch('sim')
+
+            def save(q):
+                o = W.observe(q)
+                rows = [[v, g, dd] for v, g, dd in q.watches.get('sim', [])]
+                f1 = o and o.get('f1')
+                OUT.mkdir(parents=True, exist_ok=True)
+                (OUT / (name(a, r['id'], False, False) + '.json')).write_text(json.dumps({
+                    'cell': {'a': a, 'd': r['id'], 'tr': False, 'call': False, 'short': ''}, 'title': title, 'slug': W.slug(title),
+                    'anchor': q.marks.get('anchor', (None,))[0], 'f1': f1, 'events': [[f, k] for f, k in (o or {}).get('events', [])], 'rows': rows}), encoding='utf-8')
+                return q.true(bool(rows) and f1 is not None, 'the trace', 'a log with frame 1', f'{len(rows)} rows')
+
+            def played(q):
+                o = W.observe(q)
+                good, why = W.setup_ok(q, o, a)
+                q.say(f"seen (frame: event): {', '.join(f'{f}: {k}' for f, k in o['events']) or 'nothing'}")
+                began = next((v - o['f1'] + 1 for v, d in o['log'] if v >= o['f1'] and d['r_act'] in (21, 28, 29, 30)), None)
+                stopped = min((o[k] for k in ('ryu_hit', 'ryu_thrown', 'ryu_block') if o.get(k, 0) >= 1), default=None)
+                return q.true(good and (began == r['starts'] or (began is None and stopped is not None and stopped <= r['starts'])),
+                              'the setup, and the move on its frame', f"on {r['starts']}, or stopped by then", f'{began}, stopped {stopped}; {why}')
+            s.check('trace written', save)
+            s.check('played', played)
+
+        test('sim_trace', title, features=[], p1=W.P1, p2=W.P2, timeout=2400)(body)

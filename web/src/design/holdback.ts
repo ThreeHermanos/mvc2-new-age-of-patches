@@ -18,14 +18,18 @@
    holds: which fighter (his place in the scene's actor list), from and to which plan frames, and
    whether he holds ↙. */
 import type { Actor, Scene, Seg } from './Duel';
-import MOTION from './measured_motion.json';
 import { animAt, chain, dur } from '../moves/model';
 import { poseAt, segAt } from './scene';
 import { STAGE } from './camera';
+import { walkPace } from './profile';
 
-export interface Hold { k: number; from: number; to: number; low?: boolean }
+export interface Hold { k: number; from: number; to: number; low?: boolean;
+  /** the side of the screen the stick is held to (-1: the left), as a script holds it: turned round by a
+   *  cross-up he walks forward on it, and it guards nothing. None: always back */
+  screen?: 1 | -1;
+  /** the plan's frame he lets go of the stick on: from it he stands, the guard he is in ending */
+  neutral?: number }
 
-const M = MOTION as unknown as { pace?: Record<string, Record<string, number>> };
 
 /** is fighter a's frame t an attack's (cg_atck_flag) */
 export function attackOut(a: Actor, t: number) {
@@ -53,13 +57,40 @@ function lengthOf(a: Actor, g: number, i: number) {
   return p ? chain(a.C, p).frames.reduce((n, f) => n + dur(f), 0) : 0;
 }
 
-export function playHold<S extends Scene & { free: number }>(S: S, holds: Hold[]): S {
+/** the frames an animation shows when its act runs it from the frame it is set on (a guard's start, 5/0 and
+ *  5/4; the way down into a crouch, 3/0; a broken throw's flight, 13/32): to the end of its first entry
+ *  with CG_END (frame byte 3, 0x80), less the frame it is set on (pl_char.c pl_char_move). Entries after it
+ *  are never played */
+export function startOf(a: { C: Actor['C'] }, g: number, i: number) {
+  const p = animAt(a.C, g, i), fr = p ? chain(a.C, p).frames : [], e = fr.findIndex(f => parseInt(f[2].substr(6, 2), 16) & 0x80);
+  return Math.max(1, (e < 0 ? fr : fr.slice(0, e + 1)).reduce((n, f) => n + dur(f), 0) - 1);
+}
+
+/** a guard comes up on an attack's own frame when the attacker's side is played first on it, else the frame
+ *  after: the two sides take turns (pl_team.c pl_list_set, game_timer0 & 1), the defender's first on the test's even
+ *  frames. The assist's counts as the other side's do (traced: Psylocke's blade) */
+const seenLate = (o: Actor, f: number) => o.point && o.team === 1 ? 1 - (Math.abs(f) & 1) : Math.abs(f) & 1;
+
+/** whole: a guard with nothing blocked plays its start in full, holds a frame and then its end, whether or
+ *  not the attack is still out (traced on every defender: 5/4, 5/5 for a frame, 5/6); when it comes up: seenLate. prev: the scene as last played, whose frames say when an attack is out (the
+ *  plan's have no hit stops yet) */
+export function playHold<S extends Scene & { free: number }>(S: S, holds: Hold[], whole = false, prev?: S): S {
   if (!holds.length) return S;
   const actors: Actor[] = S.actors.map(a => ({ ...a, segs: a.segs.map(s => ({ ...s })) }));
   const at = (f: number) => S.free - 1 + f;
   const H = holds.map(h => ({ ...h, t0: Math.max(0, at(h.from)), t1: Math.min(S.total, at(h.to) + 1), a: S.actors[h.k],
     shift: 0, guard: -1, walk: 0, end: -1, endLow: false, stun: -1, held: false, x: 0, out: [] as Seg[] }));
-  const foes = (k: number) => S.actors.filter((o, j) => j !== k && o.team != null && o.team !== S.actors[k].team);
+  /** the frame plan frame t of fighter k is played on in prev: the hit stops before it have moved it */
+  const playedAt = (k: number, t: number) => {
+    let s: Seg | null = null, z: Seg | null = null;
+    for (const q of prev!.actors[k].segs) if (q.pt != null) { if (q.pt <= t) s = q; else if (!z) z = q; }
+    const q = s ?? z; return q ? t + q.at - q.pt! : t;
+  };
+  const sees = (k: number, t: number) => S.actors.some((o, j) => {
+    if (j === k || o.team == null || o.team === S.actors[k].team) return false;
+    const T = prev ? playedAt(k, t) : t, a = prev ? prev.actors[j] : o;
+    return attackOut(a, T - (whole ? seenLate(o, T - S.free + 1) : o.team === 0 ? 0 : 1));
+  });
   const T0 = Math.min(...H.map(h => h.t0)), T1 = Math.max(...H.map(h => h.t1));
   for (let t = T0; t < T1; t++) {
     for (const h of H) {
@@ -76,7 +107,8 @@ export function playHold<S extends Scene & { free: number }>(S: S, holds: Hold[]
       }
       // from where he was the frame before when he held then (the plan's own walk is replaced)
       const p = poseAt(h.a, t)!, face = s.face, x = h.held ? h.x : p.x + h.shift;
-      const out = foes(h.k).some(o => attackOut(o, t - (o.team === 0 ? 0 : 1)));
+      const turned = h.screen != null && face === h.screen, let_go = h.neutral != null && t >= at(h.neutral);
+      const out = !turned && !let_go && sees(h.k, t);
       let g: number, i: number, e: number, nx = x;
       if (out && h.end === 0 && h.stun >= 0) {
         // straight out of a guard stun with an attack out, the stun's guard holds (act_guard_hold)
@@ -84,22 +116,32 @@ export function playHold<S extends Scene & { free: number }>(S: S, holds: Hold[]
       } else if (out) {
         h.stun = -1;
         h.guard++;
-        const [g0, i0, i1] = h.low ? [5, 4, 5] : [5, 0, 1], n0 = lengthOf(h.a, g0, i0);
+        const [g0, i0, i1] = h.low ? [5, 4, 5] : [5, 0, 1], n0 = whole ? startOf(h.a, g0, i0) : lengthOf(h.a, g0, i0);
         g = g0; i = h.guard < n0 ? i0 : i1; e = h.guard < n0 ? h.guard : h.guard - n0;
+      } else if (whole && h.end < 0 && h.guard >= 0 && h.guard < startOf(h.a, 5, h.low ? 4 : 0)) {
+        h.guard++;
+        const n0 = startOf(h.a, 5, h.low ? 4 : 0);
+        g = 5; i = (h.low ? 4 : 0) + (h.guard < n0 ? 0 : 1); e = h.guard < n0 ? h.guard : 0;
+        if (h.guard >= n0) { h.end = 0; h.endLow = !!h.low; }
+      } else if (whole && h.end < 0 && h.guard >= 0) {
+        g = 5; i = h.low ? 6 : 2; e = 0; h.end = 1; h.endLow = !!h.low;
       } else if (h.end >= 0 && h.end < lengthOf(h.a, 5, h.endLow ? 6 : 2)) {
         h.stun = -1;
         g = 5; i = h.endLow ? 6 : 2; e = h.end++;
       } else {
         h.guard = -1; h.end = -1;
-        if (h.low) { g = 3; i = 1; e = h.walk++; }
+        // (the plan's way down, 3/0, plays out)
+        if (h.low && whole && s.g === 3 && s.i === 0) { g = 3; i = 0; e = p.e; }
+        else if (h.low) { g = 3; i = 1; e = ++h.walk; }
+        else if (let_go) { g = 0; i = 0; e = ++h.walk; }
         else {
-          const v = M.pace?.[h.a.C.id]?.['0/3'] ?? 0;
-          g = 0; i = 3; e = h.walk++;
+          const v = turned ? -walkPace(h.a.C.id, 'f') : walkPace(h.a.C.id, 'b');
+          g = 0; i = turned ? 2 : 3; e = ++h.walk;             // (shown a frame on: startOf)
           nx = Math.max(STAGE.lo, Math.min(STAGE.hi, x - face * v));
         }
       }
       h.shift = nx - p.x; h.held = true; h.x = nx;
-      h.out.push({ at: t, n: 1, g, i, e0: e, hold: true, x0: nx, y0: 0, face });
+      h.out.push({ at: t, n: 1, g, i, e0: e, hold: true, x0: nx, y0: 0, face, ...(whole ? { pt: t } : {}) });
     }
   }
   // each holder's segments: the plan's before the hold, the hold's, and the plan's after it moved on

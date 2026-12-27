@@ -31,7 +31,8 @@ SP_ID = 0x1E9                # special id (the move being started)
 
 def watch_cap(s):
     s.watch('cap', c_be=s.c[CAP].be, c_act=s.c[CAP].act, c_sp=W.pt(s, CAP, SP_ID), c_x=s.c[CAP].x,
-            c_y=s.c[CAP].y, c_r1=W.pt(s, CAP, W.R1), c_hp=s.c[CAP].health, r_act=s.c[W.RYU].act, r_r1=W.pt(s, W.RYU, W.R1))
+            c_y=s.c[CAP].y, c_r1=W.pt(s, CAP, W.R1), c_hp=s.c[CAP].health, r_act=s.c[W.RYU].act, r_r1=W.pt(s, W.RYU, W.R1),
+            c_hs=s.c[CAP].hitstop, m_hs=s.c[W.MAG].hitstop, m_act=s.c[W.MAG].act)
 
 
 def show(s_name):
@@ -77,7 +78,7 @@ for typ in ('a', 'b', 'g'):
 # Magneto plays his setup, then guards crouching (tracked), as the matrix's cells do after
 # his part: the cell shows what the assist does to him.
 ASSIST = 'b'
-ATTACKS = ['meaty', 'crhp', 'slp', 'tjf', 'tjx', 'thr4', 'bait', 'psy', 'dashpsy', 'late', 'thr1']
+ATTACKS = ['meaty', 'crhp', 'slp', 'tjf', 'tjx', 'thr4', 'bait', 'dashpsy', 'late', 'thr1']
 GUARDS = {'acg': ('cg', 'crouch guard'), 'asg': ('sg', 'stand guard')}
 
 
@@ -92,8 +93,17 @@ def judge_cell(a, d):
         cap_hit = next((v - f1 + 1 for v, x in rows if x['c_r1'] == W.PL_DAMAGE), None)
         corridor = next((v - f1 + 1 for v, x in rows if x['c_act'] == W.ACT_SPECIAL), None)
         ev = dict((k, f) for f, k in o['events'])
+        # the Corridor's contact: its hit stop on Captain (HIT_OWNER) and on Magneto starting together
+        # after it starts, a hit inside a combo too (Magneto's mag_hit event only sees a hit from free)
+        prev, cor_at, cor_guard = None, None, None
+        for v, x in rows:
+            if corridor is not None and v - f1 + 1 >= corridor and x['c_hs'] and x['m_hs'] and not (prev and prev['c_hs']):
+                cor_at, cor_guard = v - f1 + 1, x['m_act'] == W.ACT_GUARD
+                break
+            prev = x
         rec = {'a': a, 'd': d, 'events': o['events'], 'damage': o.get('damage'), 'cap_in': cap_in,
-               'corridor': corridor, 'cap_hit': cap_hit, 'gap0': round(o['gap0'], 1)}
+               'corridor': corridor, 'cap_hit': cap_hit, 'gap0': round(o['gap0'], 1),
+               'cor_at': cor_at, 'cor_guard': cor_guard}
         r.say(f"events: {o['events']}; damage {o.get('damage')}; captain in {cap_in}, corridor {corridor}, hit {cap_hit}")
         r.say('RESULT ' + __import__('json').dumps(rec))
         r.say('captain: ' + ' '.join(f"{v - f1 + 1}:be{x['c_be']} act{x['c_act']} r1{x['c_r1']} y{x['c_y']:.0f}"

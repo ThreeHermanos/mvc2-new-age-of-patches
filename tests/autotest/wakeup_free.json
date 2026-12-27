@@ -118,6 +118,7 @@
  },
  "first": {
   "akuma": {
+   "crhp": -5,
    "dashpsy": -26,
    "late": 3,
    "meaty": -5,
@@ -132,6 +133,7 @@
    "tjx": -40
   },
   "amingo": {
+   "crhp": -9,
    "dashpsy": -26,
    "ioh": -7,
    "late": 3,
@@ -146,6 +148,7 @@
    "tjx": -24
   },
   "anakaris": {
+   "crhp": -7,
    "dashpsy": -26,
    "ioh": -9,
    "late": 3,
@@ -159,11 +162,13 @@
    "tje": -93
   },
   "bb_hood": {
+   "crhp": -10,
    "dashpsy": -26,
    "ioh": -7,
    "late": 3,
    "meaty": -4,
    "psy": -26,
+   "shk": -8,
    "slp": -2,
    "thr1": 1,
    "thr4": 4,
@@ -172,6 +177,7 @@
    "tjx": -42
   },
   "blackheart": {
+   "crhp": -13,
    "dashpsy": -26,
    "late": 3,
    "meaty": -5,
@@ -184,6 +190,7 @@
    "tjx": -24
   },
   "bone_wolverine": {
+   "crhp": -15,
    "dashpsy": -26,
    "ioh": -5,
    "late": 3,
@@ -198,6 +205,7 @@
    "tjx": -40
   },
   "cable": {
+   "crhp": -9,
    "dashpsy": -26,
    "ioh": -6,
    "late": 3,
@@ -212,6 +220,7 @@
    "tjx": -33
   },
   "cammy": {
+   "crhp": -9,
    "dashpsy": -26,
    "ioh": -6,
    "late": 3,
@@ -226,6 +235,7 @@
    "tjx": -36
   },
   "captain_america": {
+   "crhp": -10,
    "dashpsy": -26,
    "ioh": -6,
    "late": 3,
@@ -240,6 +250,7 @@
    "tjx": -47
   },
   "captain_commando": {
+   "crhp": -9,
    "dashpsy": -26,
    "late": 3,
    "meaty": -6,
@@ -253,6 +264,7 @@
    "tjx": -41
   },
   "charlie": {
+   "crhp": -9,
    "dashpsy": -26,
    "ioh": -7,
    "late": 3,
@@ -268,6 +280,7 @@
    "tjx": -48
   },
   "chun_li": {
+   "crhp": -8,
    "dashpsy": -26,
    "ioh": -5,
    "late": 3,
@@ -283,6 +296,7 @@
    "tjx": -40
   },
   "colossus": {
+   "crhp": -13,
    "dashpsy": -26,
    "late": 3,
    "meaty": -5,
@@ -296,6 +310,7 @@
    "tjx": -38
   },
   "cyclops": {
+   "crhp": -10,
    "dashpsy": -26,
    "late": 3,
    "meaty": -6,
@@ -309,9 +324,10 @@
    "tjx": -39
   },
   "dan": {
+   "crhp": -5,
    "dashpsy": -26,
    "late": 3,
-   "meaty": -7,
+   "meaty": -6,
    "psy": -26,
    "shk": -14,
    "slp": -2,
@@ -322,6 +338,7 @@
    "tjx": -42
   },
   "dhalsim": {
+   "crhp": -7,
    "dashpsy": -26,
    "ioh": -6,
    "late": 3,
@@ -335,6 +352,7 @@
    "tjx": -24
   },
   "doom": {
+   "crhp": -14,
    "dashpsy": -26,
    "late": 3,
    "meaty": -5,
@@ -346,6 +364,7 @@
    "tjf": -24
   },
   "felicia": {
+   "crhp": -8,
    "dashpsy": -26,
    "ioh": -6,
    "late": 3,
@@ -360,6 +379,7 @@
    "tjx": -30
   },
   "gambit": {
+   "crhp": -10,
    "dashpsy": -26,
    "ioh": -6,
    "late": 3,
@@ -374,6 +394,7 @@
    "tjx": -36
   },
   "guile": {
+   "crhp": -8,
    "dashpsy": -26,
    "ioh": -5,
    "late": 3,
@@ -388,6 +409,7 @@
    "tjx": -36
   },
   "hayato": {
+   "crhp": -11,
    "dashpsy": -26,
    "ioh": -7,
    "late": 3,
@@ -402,6 +424,7 @@
    "tjx": -97
   },
   "hulk": {
+   "crhp": -11,
    "dashpsy": -26,
    "ioh": -8,
    "late": 3,
@@ -416,11 +439,13 @@
    "tjx": -66
   },
   "iceman": {
+   "crhp": -9,
    "dashpsy": -26,
    "ioh": -7,
    "late": 3,
    "meaty": -5,
    "psy": -26,
+   "shk": -8,
    "slp": -3,
    "thr1": 1,
    "thr4": 4,
@@ -429,6 +454,7 @@
    "tjx": -44
   },
   "iron_man": {
+   "crhp": -20,
    "dashpsy": -26,
    "ioh": -5,
    "late": 3,
@@ -441,6 +467,7 @@
    "tjf": -24
   },
   "jill": {
+   "crhp": -5,
    "dashpsy": -26,
    "ioh": -8,
    "late": 3,
@@ -455,20 +482,22 @@
    "tjx": -41
   },
   "jin": {
+   "crhp": -11,
    "dashpsy": -26,
    "ioh": -8,
    "late": 3,
    "meaty": -13,
    "psy": -26,
-   "shk": -23,
+   "shk": -21,
    "slp": -1,
    "thr1": 1,
    "thr4": 4,
-   "tje": -46,
-   "tjf": -46,
-   "tjx": -46
+   "tje": -44,
+   "tjf": -44,
+   "tjx": -44
   },
   "juggernaut": {
+   "crhp": -13,
    "dashpsy": -26,
    "ioh": -9,
    "late": 3,
@@ -483,6 +512,7 @@
    "tjx": -48
   },
   "ken": {
+   "crhp": -10,
    "dashpsy": -26,
    "ioh": -6,
    "late": 3,
@@ -498,6 +528,7 @@
    "tjx": -40
   },
   "m_bison": {
+   "crhp": -9,
    "dashpsy": -26,
    "ioh": -6,
    "late": 3,
@@ -512,6 +543,7 @@
    "tjx": -46
   },
   "magneto": {
+   "crhp": -7,
    "dashpsy": -26,
    "ioh": -9,
    "late": 3,
@@ -525,6 +557,7 @@
    "tjx": -24
   },
   "marrow": {
+   "crhp": -9,
    "dashpsy": -26,
    "ioh": -11,
    "late": 3,
@@ -539,6 +572,7 @@
    "tjx": -44
   },
   "mega_man": {
+   "crhp": -10,
    "dashpsy": -26,
    "ioh": -5,
    "late": 3,
@@ -553,6 +587,7 @@
    "tjx": -48
   },
   "morrigan": {
+   "crhp": -7,
    "dashpsy": -26,
    "ioh": -5,
    "late": 3,
@@ -567,6 +602,7 @@
    "tjx": -56
   },
   "omega_red": {
+   "crhp": -14,
    "dashpsy": -26,
    "ioh": -6,
    "late": 3,
@@ -581,6 +617,7 @@
    "tjx": -56
   },
   "psylocke": {
+   "crhp": -5,
    "dashpsy": -26,
    "ioh": -7,
    "late": 3,
@@ -595,6 +632,7 @@
    "tjx": -41
   },
   "rogue": {
+   "crhp": -9,
    "dashpsy": -26,
    "late": 3,
    "meaty": -5,
@@ -608,8 +646,9 @@
    "tjx": -32
   },
   "roll": {
+   "crhp": -6,
    "dashpsy": -26,
-   "ioh": -6,
+   "ioh": -5,
    "late": 3,
    "meaty": -5,
    "psy": -26,
@@ -622,6 +661,7 @@
    "tjx": -44
   },
   "ruby_heart": {
+   "crhp": -10,
    "dashpsy": -26,
    "ioh": -8,
    "late": 3,
@@ -636,6 +676,7 @@
    "tjx": -38
   },
   "ryu": {
+   "crhp": -10,
    "dashpsy": -26,
    "ioh": -7,
    "late": 3,
@@ -651,6 +692,7 @@
    "tjx": -40
   },
   "sabretooth": {
+   "crhp": -11,
    "dashpsy": -26,
    "ioh": -13,
    "late": 3,
@@ -660,11 +702,12 @@
    "slp": -3,
    "thr1": 1,
    "thr4": 4,
-   "tje": -36,
-   "tjf": -36,
-   "tjx": -36
+   "tje": -26,
+   "tjf": -26,
+   "tjx": -26
   },
   "sakura": {
+   "crhp": -8,
    "dashpsy": -26,
    "late": 3,
    "meaty": -5,
@@ -679,6 +722,7 @@
    "tjx": -52
   },
   "sentinel": {
+   "crhp": -11,
    "dashpsy": -26,
    "ioh": -13,
    "late": 3,
@@ -693,6 +737,7 @@
    "tjx": -12
   },
   "servbot": {
+   "crhp": -13,
    "dashpsy": -26,
    "ioh": -5,
    "late": 3,
@@ -707,6 +752,7 @@
    "tjx": -44
   },
   "shuma_gorath": {
+   "crhp": -15,
    "dashpsy": -26,
    "ioh": -10,
    "late": 3,
@@ -721,6 +767,7 @@
    "tjx": -51
   },
   "silver_samurai": {
+   "crhp": -11,
    "dashpsy": -26,
    "ioh": -11,
    "late": 3,
@@ -735,6 +782,7 @@
    "tjx": -38
   },
   "sonson": {
+   "crhp": -11,
    "dashpsy": -26,
    "ioh": -7,
    "late": 3,
@@ -749,6 +797,7 @@
    "tjx": -66
   },
   "spider_man": {
+   "crhp": -9,
    "dashpsy": -26,
    "ioh": -5,
    "late": 3,
@@ -763,6 +812,7 @@
    "tjx": -34
   },
   "spiral": {
+   "crhp": -15,
    "dashpsy": -26,
    "ioh": -6,
    "late": 3,
@@ -777,6 +827,7 @@
    "tjx": -36
   },
   "storm": {
+   "crhp": -11,
    "dashpsy": -26,
    "ioh": -6,
    "late": 3,
@@ -790,6 +841,7 @@
    "tjx": -24
   },
   "strider": {
+   "crhp": -11,
    "dashpsy": -26,
    "ioh": -6,
    "late": 3,
@@ -804,6 +856,7 @@
    "tjx": -52
   },
   "thanos": {
+   "crhp": -11,
    "dashpsy": -26,
    "ioh": -7,
    "late": 3,
@@ -818,6 +871,7 @@
    "tjx": -30
   },
   "tron": {
+   "crhp": -11,
    "dashpsy": -26,
    "ioh": -9,
    "late": 3,
@@ -832,6 +886,7 @@
    "tjx": -48
   },
   "venom": {
+   "crhp": -12,
    "dashpsy": -26,
    "ioh": -6,
    "late": 3,
@@ -846,6 +901,7 @@
    "tjx": -36
   },
   "war_machine": {
+   "crhp": -5,
    "dashpsy": -26,
    "ioh": -6,
    "late": 3,
@@ -858,6 +914,7 @@
    "tjf": -24
   },
   "wolverine": {
+   "crhp": -15,
    "dashpsy": -26,
    "ioh": -5,
    "late": 3,
@@ -872,6 +929,7 @@
    "tjx": -40
   },
   "zangief": {
+   "crhp": -15,
    "dashpsy": -26,
    "ioh": -10,
    "late": 3,
@@ -888,6 +946,7 @@
  },
  "firstGround": {
   "akuma": {
+   "crhp": -5,
    "dashpsy": -22,
    "late": 3,
    "meaty": -5,
@@ -901,6 +960,7 @@
    "tjx": -40
   },
   "amingo": {
+   "crhp": -9,
    "dashpsy": -22,
    "ioh": -7,
    "late": 3,
@@ -914,6 +974,7 @@
    "tjx": -24
   },
   "anakaris": {
+   "crhp": -7,
    "dashpsy": -22,
    "ioh": -9,
    "late": 3,
@@ -926,10 +987,12 @@
    "tje": -93
   },
   "bb_hood": {
+   "crhp": -10,
    "dashpsy": -22,
    "ioh": -7,
    "late": 3,
    "meaty": -4,
+   "shk": -8,
    "slp": -2,
    "thr1": 1,
    "thr4": 4,
@@ -938,7 +1001,8 @@
    "tjx": -42
   },
   "blackheart": {
-   "dashpsy": -22,
+   "crhp": -13,
+   "dashpsy": -24,
    "late": 3,
    "meaty": -5,
    "shk": -9,
@@ -949,6 +1013,7 @@
    "tjx": -24
   },
   "bone_wolverine": {
+   "crhp": -15,
    "dashpsy": -22,
    "ioh": -5,
    "late": 3,
@@ -962,6 +1027,7 @@
    "tjx": -40
   },
   "cable": {
+   "crhp": -9,
    "dashpsy": -22,
    "ioh": -6,
    "late": 3,
@@ -975,6 +1041,7 @@
    "tjx": -33
   },
   "cammy": {
+   "crhp": -9,
    "dashpsy": -22,
    "ioh": -6,
    "late": 3,
@@ -988,6 +1055,7 @@
    "tjx": -36
   },
   "captain_america": {
+   "crhp": -10,
    "dashpsy": -22,
    "ioh": -6,
    "late": 3,
@@ -1001,6 +1069,7 @@
    "tjx": -47
   },
   "captain_commando": {
+   "crhp": -9,
    "dashpsy": -22,
    "late": 3,
    "meaty": -6,
@@ -1013,6 +1082,7 @@
    "tjx": -41
   },
   "charlie": {
+   "crhp": -9,
    "dashpsy": -22,
    "ioh": -7,
    "late": 3,
@@ -1027,6 +1097,7 @@
    "tjx": -48
   },
   "chun_li": {
+   "crhp": -8,
    "dashpsy": -22,
    "ioh": -5,
    "late": 3,
@@ -1041,6 +1112,7 @@
    "tjx": -40
   },
   "colossus": {
+   "crhp": -13,
    "dashpsy": -22,
    "late": 3,
    "meaty": -5,
@@ -1053,6 +1125,7 @@
    "tjx": -38
   },
   "cyclops": {
+   "crhp": -10,
    "dashpsy": -22,
    "late": 3,
    "meaty": -6,
@@ -1065,9 +1138,10 @@
    "tjx": -39
   },
   "dan": {
+   "crhp": -5,
    "dashpsy": -22,
    "late": 3,
-   "meaty": -7,
+   "meaty": -6,
    "shk": -14,
    "slp": -2,
    "thr1": 1,
@@ -1077,6 +1151,7 @@
    "tjx": -42
   },
   "dhalsim": {
+   "crhp": -7,
    "dashpsy": -22,
    "ioh": -6,
    "late": 3,
@@ -1089,6 +1164,7 @@
    "tjx": -24
   },
   "doom": {
+   "crhp": -14,
    "dashpsy": -22,
    "late": 3,
    "meaty": -5,
@@ -1099,6 +1175,7 @@
    "tjf": -24
   },
   "felicia": {
+   "crhp": -8,
    "dashpsy": -22,
    "ioh": -6,
    "late": 3,
@@ -1112,6 +1189,7 @@
    "tjx": -30
   },
   "gambit": {
+   "crhp": -10,
    "dashpsy": -22,
    "ioh": -6,
    "late": 3,
@@ -1125,6 +1203,7 @@
    "tjx": -36
   },
   "guile": {
+   "crhp": -8,
    "dashpsy": -22,
    "ioh": -5,
    "late": 3,
@@ -1138,6 +1217,7 @@
    "tjx": -36
   },
   "hayato": {
+   "crhp": -11,
    "dashpsy": -22,
    "ioh": -7,
    "late": 3,
@@ -1151,6 +1231,7 @@
    "tjx": -97
   },
   "hulk": {
+   "crhp": -11,
    "dashpsy": -22,
    "ioh": -8,
    "late": 3,
@@ -1164,10 +1245,12 @@
    "tjx": -66
   },
   "iceman": {
+   "crhp": -9,
    "dashpsy": -22,
    "ioh": -7,
    "late": 3,
    "meaty": -5,
+   "shk": -8,
    "slp": -3,
    "thr1": 1,
    "thr4": 4,
@@ -1176,6 +1259,7 @@
    "tjx": -44
   },
   "iron_man": {
+   "crhp": -20,
    "dashpsy": -22,
    "ioh": -5,
    "late": 3,
@@ -1187,6 +1271,7 @@
    "tjf": -24
   },
   "jill": {
+   "crhp": -5,
    "dashpsy": -22,
    "ioh": -8,
    "late": 3,
@@ -1200,19 +1285,21 @@
    "tjx": -41
   },
   "jin": {
+   "crhp": -11,
    "dashpsy": -22,
    "ioh": -8,
    "late": 3,
    "meaty": -13,
-   "shk": -23,
+   "shk": -21,
    "slp": -1,
    "thr1": 1,
    "thr4": 4,
-   "tje": -46,
-   "tjf": -46,
-   "tjx": -46
+   "tje": -44,
+   "tjf": -44,
+   "tjx": -44
   },
   "juggernaut": {
+   "crhp": -13,
    "dashpsy": -22,
    "ioh": -9,
    "late": 3,
@@ -1226,6 +1313,7 @@
    "tjx": -48
   },
   "ken": {
+   "crhp": -10,
    "dashpsy": -22,
    "ioh": -6,
    "late": 3,
@@ -1240,6 +1328,7 @@
    "tjx": -40
   },
   "m_bison": {
+   "crhp": -9,
    "dashpsy": -22,
    "ioh": -6,
    "late": 3,
@@ -1253,6 +1342,7 @@
    "tjx": -46
   },
   "magneto": {
+   "crhp": -7,
    "dashpsy": -22,
    "ioh": -9,
    "late": 3,
@@ -1265,6 +1355,7 @@
    "tjx": -24
   },
   "marrow": {
+   "crhp": -9,
    "dashpsy": -22,
    "ioh": -11,
    "late": 3,
@@ -1278,6 +1369,7 @@
    "tjx": -44
   },
   "mega_man": {
+   "crhp": -10,
    "dashpsy": -22,
    "ioh": -5,
    "late": 3,
@@ -1291,6 +1383,7 @@
    "tjx": -48
   },
   "morrigan": {
+   "crhp": -7,
    "dashpsy": -22,
    "ioh": -5,
    "late": 3,
@@ -1304,6 +1397,7 @@
    "tjx": -56
   },
   "omega_red": {
+   "crhp": -14,
    "dashpsy": -22,
    "ioh": -6,
    "late": 3,
@@ -1317,6 +1411,7 @@
    "tjx": -56
   },
   "psylocke": {
+   "crhp": -5,
    "dashpsy": -22,
    "ioh": -7,
    "late": 3,
@@ -1330,6 +1425,7 @@
    "tjx": -41
   },
   "rogue": {
+   "crhp": -9,
    "dashpsy": -22,
    "late": 3,
    "meaty": -5,
@@ -1342,8 +1438,9 @@
    "tjx": -32
   },
   "roll": {
+   "crhp": -6,
    "dashpsy": -22,
-   "ioh": -6,
+   "ioh": -5,
    "late": 3,
    "meaty": -5,
    "shk": -9,
@@ -1355,6 +1452,7 @@
    "tjx": -44
   },
   "ruby_heart": {
+   "crhp": -10,
    "dashpsy": -22,
    "ioh": -8,
    "late": 3,
@@ -1368,6 +1466,7 @@
    "tjx": -38
   },
   "ryu": {
+   "crhp": -10,
    "dashpsy": -22,
    "ioh": -7,
    "late": 3,
@@ -1382,6 +1481,7 @@
    "tjx": -40
   },
   "sabretooth": {
+   "crhp": -11,
    "dashpsy": -22,
    "ioh": -13,
    "late": 3,
@@ -1390,11 +1490,12 @@
    "slp": -3,
    "thr1": 1,
    "thr4": 4,
-   "tje": -36,
-   "tjf": -36,
-   "tjx": -36
+   "tje": -26,
+   "tjf": -26,
+   "tjx": -26
   },
   "sakura": {
+   "crhp": -8,
    "dashpsy": -22,
    "late": 3,
    "meaty": -5,
@@ -1408,6 +1509,7 @@
    "tjx": -52
   },
   "sentinel": {
+   "crhp": -11,
    "dashpsy": -22,
    "ioh": -13,
    "late": 3,
@@ -1421,6 +1523,7 @@
    "tjx": -12
   },
   "servbot": {
+   "crhp": -13,
    "dashpsy": -22,
    "ioh": -5,
    "late": 3,
@@ -1434,6 +1537,7 @@
    "tjx": -44
   },
   "shuma_gorath": {
+   "crhp": -15,
    "dashpsy": -22,
    "ioh": -10,
    "late": 3,
@@ -1447,6 +1551,7 @@
    "tjx": -51
   },
   "silver_samurai": {
+   "crhp": -11,
    "dashpsy": -22,
    "ioh": -11,
    "late": 3,
@@ -1460,6 +1565,7 @@
    "tjx": -38
   },
   "sonson": {
+   "crhp": -11,
    "dashpsy": -22,
    "ioh": -7,
    "late": 3,
@@ -1473,6 +1579,7 @@
    "tjx": -66
   },
   "spider_man": {
+   "crhp": -9,
    "dashpsy": -22,
    "ioh": -5,
    "late": 3,
@@ -1486,6 +1593,7 @@
    "tjx": -34
   },
   "spiral": {
+   "crhp": -15,
    "dashpsy": -22,
    "ioh": -6,
    "late": 3,
@@ -1499,6 +1607,7 @@
    "tjx": -36
   },
   "storm": {
+   "crhp": -11,
    "dashpsy": -22,
    "ioh": -6,
    "late": 3,
@@ -1511,6 +1620,7 @@
    "tjx": -24
   },
   "strider": {
+   "crhp": -11,
    "dashpsy": -22,
    "ioh": -6,
    "late": 3,
@@ -1524,6 +1634,7 @@
    "tjx": -52
   },
   "thanos": {
+   "crhp": -11,
    "dashpsy": -22,
    "ioh": -7,
    "late": 3,
@@ -1537,6 +1648,7 @@
    "tjx": -30
   },
   "tron": {
+   "crhp": -11,
    "dashpsy": -22,
    "ioh": -9,
    "late": 3,
@@ -1550,6 +1662,7 @@
    "tjx": -48
   },
   "venom": {
+   "crhp": -12,
    "dashpsy": -22,
    "ioh": -6,
    "late": 3,
@@ -1563,6 +1676,7 @@
    "tjx": -36
   },
   "war_machine": {
+   "crhp": -5,
    "dashpsy": -22,
    "ioh": -6,
    "late": 3,
@@ -1574,6 +1688,7 @@
    "tjf": -24
   },
   "wolverine": {
+   "crhp": -15,
    "dashpsy": -22,
    "ioh": -5,
    "late": 3,
@@ -1587,6 +1702,7 @@
    "tjx": -40
   },
   "zangief": {
+   "crhp": -15,
    "dashpsy": -22,
    "ioh": -10,
    "late": 3,
@@ -1618,7 +1734,10 @@
    "ground": 4
   },
   "blackheart": null,
-  "bone_wolverine": null,
+  "bone_wolverine": {
+   "air": -5,
+   "ground": 4
+  },
   "cable": {
    "air": -5,
    "ground": 7
@@ -1636,7 +1755,10 @@
    "air": -5,
    "ground": 5
   },
-  "chun_li": null,
+  "chun_li": {
+   "air": -5,
+   "ground": 4
+  },
   "colossus": {
    "air": -4,
    "ground": 5
@@ -1657,8 +1779,14 @@
    "air": -5,
    "ground": 6
   },
-  "felicia": null,
-  "gambit": null,
+  "felicia": {
+   "air": -5,
+   "ground": 4
+  },
+  "gambit": {
+   "air": -5,
+   "ground": 4
+  },
   "guile": {
    "air": -5,
    "ground": 5
@@ -1667,8 +1795,14 @@
    "air": -5,
    "ground": 5
   },
-  "hulk": null,
-  "iceman": null,
+  "hulk": {
+   "air": -6,
+   "ground": 6
+  },
+  "iceman": {
+   "air": -5,
+   "ground": 4
+  },
   "iron_man": {
    "air": -5,
    "ground": 5
@@ -1698,14 +1832,23 @@
    "air": -5,
    "ground": 7
   },
-  "mega_man": null,
-  "morrigan": null,
+  "mega_man": {
+   "air": -4,
+   "ground": 3
+  },
+  "morrigan": {
+   "air": -5,
+   "ground": 4
+  },
   "omega_red": {
    "air": -5,
    "ground": 5
   },
   "psylocke": null,
-  "rogue": null,
+  "rogue": {
+   "air": -5,
+   "ground": 6
+  },
   "roll": null,
   "ruby_heart": {
    "air": -5,
@@ -1724,7 +1867,10 @@
    "ground": 4
   },
   "sentinel": null,
-  "servbot": null,
+  "servbot": {
+   "air": -3,
+   "ground": 3
+  },
   "shuma_gorath": {
    "air": -5,
    "ground": 7
@@ -1738,12 +1884,18 @@
    "ground": 4
   },
   "spider_man": null,
-  "spiral": null,
+  "spiral": {
+   "air": -5,
+   "ground": 4
+  },
   "storm": {
    "air": -4,
    "ground": 5
   },
-  "strider": null,
+  "strider": {
+   "air": -5,
+   "ground": 4
+  },
   "thanos": {
    "air": -5,
    "ground": 6
@@ -1760,7 +1912,10 @@
    "air": -5,
    "ground": 5
   },
-  "wolverine": null,
+  "wolverine": {
+   "air": -5,
+   "ground": 4
+  },
   "zangief": {
    "air": -5,
    "ground": 6

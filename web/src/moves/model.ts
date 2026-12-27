@@ -32,6 +32,9 @@ export interface CharData {
   boxes: number[][];
   /** the animations of group 16 a thrower's hold tables can set */
   caught?: number[];
+  /** his grip table (pl_data.h CATCH_POS): by victim, then grip: [x, y, group 16 animation, turned round, priority, rotation],
+   *  x in dots in front of him, minus (tools/sprite_dump.py) */
+  grips?: Record<string, Record<string, number[]>>;
 }
 type Where = Record<string, Record<string, string[] | null>>;
 interface Audit {
@@ -197,7 +200,9 @@ export const fbox = (C: CharData, f: Frame) => {
 };
 export const attackFlag = (f: Frame) => parseInt(f[2].substr(20, 2), 16);
 export const hasHit = (C: CharData, f: Frame) => { const b = fbox(C, f); return (b[0] & 0x1fff) || (b[1] & 0x1fff); };
-export const dur = (f: Frame) => f[0] === 0 || f[0] === 255 ? 1 : f[0];
+/** how many frames an animation frame is shown: one of length 0 is passed over (pl_char_move and
+ *  pl_char_set step on while cg_ctr is 0) */
+export const dur = (f: Frame) => f[0] === 255 ? 1 : f[0];
 
 // ---- the animation audit (anim_audit.js): what can play each animation ----
 export interface Aud { by: Map<number, [string, string][]>; unk: Record<number, { g: number | null; where: string; expr: string }[]>; st: Map<number, 'unused' | 'undetermined'> }

@@ -194,6 +194,33 @@
      54
     ]
    },
+   "crHP": {
+    "name": "cr.HP",
+    "anim": [
+     [
+      9,
+      2
+     ]
+    ],
+    "startup": 5,
+    "active": 2,
+    "total": 24,
+    "inv": 0,
+    "guard": "mid",
+    "level": 3,
+    "down": 0,
+    "input": {
+     "stick": 2,
+     "btns": [
+      "HP"
+     ]
+    },
+    "reach": 79,
+    "height": [
+     33,
+     118
+    ]
+   },
    "stepHP": {
     "name": "s.HP",
     "anim": [
@@ -363,6 +390,7 @@
    "gSlp": 62,
    "gOvh": null,
    "gIoh": 62,
+   "gCrhp": 62,
    "iohLow": 85.671875,
    "cTop": 68,
    "ioh": {
@@ -385,6 +413,13 @@
     "cr": true
    },
    "shk": {
+    "s": true,
+    "c": true,
+    "j": true,
+    "cr": true,
+    "ci": true
+   },
+   "crhp": {
     "s": true,
     "c": true,
     "j": true,
@@ -433,13 +468,8 @@
    },
    {
     "id": "bait",
-    "name": "Wait and block",
-    "short": "Bait"
-   },
-   {
-    "id": "psy",
-    "name": "Psylocke α assist alone",
-    "short": "Assist"
+    "name": "Shimmy (back off and block)",
+    "short": "Shimmy"
    },
    {
     "id": "late",
@@ -468,22 +498,22 @@
    {
     "id": "tjf",
     "name": "Tri-jump j.LK, in front",
-    "why": "n/a after a sweep: Jill is free on frame -37 after his cr.HK against Ryu (measured), and this setup's first input is on frame -41"
+    "why": "n/a after a sweep: Jill is free on frame -37 after his cr.HK against Ryu (measured); this setup starts on frame -41"
    },
    {
     "id": "tjx",
     "name": "Tri-jump j.HK, cross-up",
-    "why": "n/a after a sweep: Jill is free on frame -37 after his cr.HK against Ryu (measured), and this setup's first input is on frame -41"
+    "why": "n/a after a sweep: Jill is free on frame -37 after his cr.HK against Ryu (measured); this setup starts on frame -41"
    },
    {
     "id": "dashpsy",
     "name": "Dash, assist, jump over",
-    "why": "a cross-up: the explorer only draws it for the 8-way air dashers, and which plain jumps cross up isn't in the data"
+    "why": "a cross-up: drawn only for 8-way air dashers; which plain jumps cross up isn't in the data"
    },
    {
     "id": "tje",
     "name": "Empty tri-jump, cr.LK on landing",
-    "why": "n/a after a sweep: Jill is free on frame -37 after his cr.HK against Ryu (measured), and this setup's first input is on frame -41"
+    "why": "n/a after a sweep: Jill is free on frame -37 after his cr.HK against Ryu (measured); this setup starts on frame -41"
    }
   ],
   "defences": [
@@ -519,8 +549,8 @@
    },
    {
     "id": "tech",
-    "name": "Hold →, mash HP (tech; else →+s.HP)",
-    "short": "→+HP"
+    "name": "Throw attempt (→+HP mashed; out of reach, →+s.HP)",
+    "short": "Throw"
    },
    {
     "id": "pb",
@@ -533,9 +563,24 @@
     "short": "Reversal"
    },
    {
+    "id": "up_shoryuken",
+    "name": "↑ on frame 1, then Shoryuken on frame 2 (→↓↘ + P)",
+    "short": "↑ Shoryuken"
+   },
+   {
+    "id": "up_hadouken",
+    "name": "↑ on frame 1, then Hadouken on frame 2 (↓↘→ + P)",
+    "short": "↑ Hadouken"
+   },
+   {
     "id": "mash",
     "name": "Mash cr.LP",
     "short": "Mash"
+   },
+   {
+    "id": "tag",
+    "name": "Raw tag (LP+LK: partner 1)",
+    "short": "Raw tag"
    },
    {
     "id": "roll",
@@ -625,7 +670,7 @@
     "short": "thrown",
     "title": "Thrown on frame 4",
     "why": [
-     "Ryu can't be thrown during the get-up nor before nml_catch_ng_timer is 0. It reaches 0 on frame 4 in Ryu's own move, and which side moves first swaps every frame (pl_list_set, game_timer0 & 1): a throw on frame 4 grabs only when Ryu's side moved first, and the setup makes it so (measured).",
+     "Ryu can't be thrown during the get-up or before nml_catch_ng_timer reaches 0, on frame 4 of his own move. Which side moves first swaps every frame (pl_list_set, game_timer0 & 1): a throw on frame 4 grabs only when Ryu's side moves first, and the setup arranges that (measured).",
      "With nothing out Ryu isn't guarding, and can be thrown (catch_ck refuses only N_GUARD)."
     ],
     "ev": {
@@ -650,32 +695,6 @@
     },
     "basis": "rule",
     "uses": []
-   },
-   {
-    "a": "psy",
-    "d": "sg",
-    "tr": false,
-    "side": "M",
-    "short": "blocked, then low",
-    "title": "Blocks the assist; Jill dashes in low",
-    "why": [
-     "An assist's attack counts for proximity guard like the point's own.",
-     "A mid is blocked standing or crouching.",
-     "Jill is free while Ryu still guards standing: his cr.LK, a low, hits on frame 30."
-    ],
-    "ev": {
-     "k": "blk",
-     "at": 2,
-     "from": 2,
-     "crouch": false,
-     "by": "psy",
-     "then": 30
-    },
-    "basis": "inferred",
-    "uses": [
-     "cr.LK (low, start-up 4) reaches Ryu's standing guard: true",
-     "Jill is free first by Magneto's margin (a forward dash under the Psy-Blade), measured only with Magneto against Ryu"
-    ]
    },
    {
     "a": "late",
@@ -706,7 +725,7 @@
     "short": "block",
     "title": "No throw yet: s.HP is blocked",
     "why": [
-     "Ryu can't be thrown during the get-up nor before nml_catch_ng_timer is 0. It reaches 0 on frame 4 in Ryu's own move, and which side moves first swaps every frame (pl_list_set, game_timer0 & 1): a throw on frame 4 grabs only when Ryu's side moved first, and the setup makes it so (measured).",
+     "Ryu can't be thrown during the get-up or before nml_catch_ng_timer reaches 0, on frame 4 of his own move. Which side moves first swaps every frame (pl_list_set, game_timer0 & 1): a throw on frame 4 grabs only when Ryu's side moves first, and the setup arranges that (measured).",
      "No throw comes out before frame 4 (nor on frame 4 when Jill's side moves first): the →+HP is Jill's s.HP (pl_nml_atck_ck)."
     ],
     "ev": {
@@ -800,7 +819,7 @@
     "short": "thrown",
     "title": "Thrown on frame 4",
     "why": [
-     "Ryu can't be thrown during the get-up nor before nml_catch_ng_timer is 0. It reaches 0 on frame 4 in Ryu's own move, and which side moves first swaps every frame (pl_list_set, game_timer0 & 1): a throw on frame 4 grabs only when Ryu's side moved first, and the setup makes it so (measured).",
+     "Ryu can't be thrown during the get-up or before nml_catch_ng_timer reaches 0, on frame 4 of his own move. Which side moves first swaps every frame (pl_list_set, game_timer0 & 1): a throw on frame 4 grabs only when Ryu's side moves first, and the setup arranges that (measured).",
      "With nothing out Ryu isn't guarding, and can be thrown (catch_ck refuses only N_GUARD)."
     ],
     "ev": {
@@ -827,30 +846,6 @@
     },
     "basis": "rule",
     "uses": []
-   },
-   {
-    "a": "psy",
-    "d": "cg",
-    "tr": false,
-    "side": "N",
-    "short": "block",
-    "title": "Blocks the assist",
-    "why": [
-     "An assist's attack counts for proximity guard like the point's own.",
-     "A mid is blocked standing or crouching."
-    ],
-    "ev": {
-     "k": "blk",
-     "at": 2,
-     "from": 2,
-     "crouch": true,
-     "by": "psy",
-     "why": "Jill is ahead, but Ryu is crouch-guarding: his lows are blocked and no overhead of his is fast enough (measured with Magneto against Ryu)."
-    },
-    "basis": "data",
-    "uses": [
-     "the Psy-Blade reaches the height of Ryu's crouching guard: true"
-    ]
    },
    {
     "a": "late",
@@ -883,7 +878,7 @@
     "short": "block",
     "title": "No throw yet: s.HP is blocked",
     "why": [
-     "Ryu can't be thrown during the get-up nor before nml_catch_ng_timer is 0. It reaches 0 on frame 4 in Ryu's own move, and which side moves first swaps every frame (pl_list_set, game_timer0 & 1): a throw on frame 4 grabs only when Ryu's side moved first, and the setup makes it so (measured).",
+     "Ryu can't be thrown during the get-up or before nml_catch_ng_timer reaches 0, on frame 4 of his own move. Which side moves first swaps every frame (pl_list_set, game_timer0 & 1): a throw on frame 4 grabs only when Ryu's side moves first, and the setup arranges that (measured).",
      "No throw comes out before frame 4 (nor on frame 4 when Jill's side moves first): the →+HP is Jill's s.HP (pl_nml_atck_ck)."
     ],
     "ev": {
@@ -970,7 +965,7 @@
     "short": "thrown",
     "title": "Thrown on frame 4",
     "why": [
-     "Ryu can't be thrown during the get-up nor before nml_catch_ng_timer is 0. It reaches 0 on frame 4 in Ryu's own move, and which side moves first swaps every frame (pl_list_set, game_timer0 & 1): a throw on frame 4 grabs only when Ryu's side moved first, and the setup makes it so (measured).",
+     "Ryu can't be thrown during the get-up or before nml_catch_ng_timer reaches 0, on frame 4 of his own move. Which side moves first swaps every frame (pl_list_set, game_timer0 & 1): a throw on frame 4 grabs only when Ryu's side moves first, and the setup arranges that (measured).",
      "With nothing out Ryu isn't guarding, and can be thrown (catch_ck refuses only N_GUARD)."
     ],
     "ev": {
@@ -992,25 +987,6 @@
     ],
     "ev": {
      "k": "none"
-    },
-    "basis": "rule",
-    "uses": []
-   },
-   {
-    "a": "psy",
-    "d": "xg",
-    "tr": false,
-    "side": "M",
-    "short": "hit",
-    "title": "Holding toward the assist is no guard",
-    "why": [
-     "An assist's attack counts for proximity guard like the point's own."
-    ],
-    "ev": {
-     "k": "hitR",
-     "at": 2,
-     "how": "hi",
-     "by": "psy"
     },
     "basis": "rule",
     "uses": []
@@ -1044,7 +1020,7 @@
     "short": "hit",
     "title": "No throw yet: s.HP hits",
     "why": [
-     "Ryu can't be thrown during the get-up nor before nml_catch_ng_timer is 0. It reaches 0 on frame 4 in Ryu's own move, and which side moves first swaps every frame (pl_list_set, game_timer0 & 1): a throw on frame 4 grabs only when Ryu's side moved first, and the setup makes it so (measured).",
+     "Ryu can't be thrown during the get-up or before nml_catch_ng_timer reaches 0, on frame 4 of his own move. Which side moves first swaps every frame (pl_list_set, game_timer0 & 1): a throw on frame 4 grabs only when Ryu's side moves first, and the setup arranges that (measured).",
      "No throw comes out before frame 4 (nor on frame 4 when Jill's side moves first): the →+HP is Jill's s.HP (pl_nml_atck_ck).",
      "Ryu only guards once an attack of Jill's side is out (proximity guard, pl_guard_req_ck): holding back with nothing out is a walk."
     ],
@@ -1140,7 +1116,7 @@
     "short": "whiffs",
     "title": "Jumps clear of the throw; the s.HP misses",
     "why": [
-     "Ryu can't be thrown during the get-up nor before nml_catch_ng_timer is 0. It reaches 0 on frame 4 in Ryu's own move, and which side moves first swaps every frame (pl_list_set, game_timer0 & 1): a throw on frame 4 grabs only when Ryu's side moved first, and the setup makes it so (measured).",
+     "Ryu can't be thrown during the get-up or before nml_catch_ng_timer reaches 0, on frame 4 of his own move. Which side moves first swaps every frame (pl_list_set, game_timer0 & 1): a throw on frame 4 grabs only when Ryu's side moves first, and the setup arranges that (measured).",
      "Ryu leaves the ground on frame 5: a ground throw can't take an airborne fighter (catch_stance_ck), so →+HP comes out as Jill's s.HP (pl_nml_atck_ck)."
     ],
     "ev": {
@@ -1172,33 +1148,6 @@
     ]
    },
    {
-    "a": "psy",
-    "d": "ub",
-    "tr": false,
-    "side": "M",
-    "short": "blocked, then low",
-    "title": "Blocks the assist; Jill dashes in low",
-    "why": [
-     "An assist's attack counts for proximity guard like the point's own.",
-     "pl_stand_ret checks guard before jump: with an attack out, ↖ is a standing guard.",
-     "Jill is free while Ryu still guards standing: his cr.LK, a low, hits on frame 30."
-    ],
-    "ev": {
-     "k": "blk",
-     "at": 2,
-     "from": 2,
-     "crouch": false,
-     "by": "psy",
-     "then": 30
-    },
-    "basis": "inferred",
-    "uses": [
-     "Ryu's pre-jump: 4 frames",
-     "cr.LK (low, start-up 4) reaches Ryu's standing guard: true",
-     "Jill is free first by Magneto's margin (a forward dash under the Psy-Blade), measured only with Magneto against Ryu"
-    ]
-   },
-   {
     "a": "late",
     "d": "ub",
     "tr": false,
@@ -1208,7 +1157,7 @@
     "why": [
      "Up held as the get-up ends starts the jump on frame 1; its 4 pre-jump frames are on the ground but have the jump's hurt boxes.",
      "By frame 8 the jump has risen 37 dots, clear of the cr.LK's hit box.",
-     "Jill has recovered by frame 18 and Ryu only lands on about 51: escaping gains nothing."
+     "Jill is free on 18 and Ryu lands only on about 51: escaping gains nothing."
     ],
     "ev": {
      "k": "esc"
@@ -1257,7 +1206,7 @@
     "why": [
      "Up held as the get-up ends starts the jump on frame 1; its 4 pre-jump frames are on the ground but have the jump's hurt boxes.",
      "The jump's hurt box doesn't come down to the cr.LK's hit box.",
-     "Jill has recovered by frame 11 and Ryu only lands on about 51: escaping gains nothing."
+     "Jill is free on 11 and Ryu lands only on about 51: escaping gains nothing."
     ],
     "ev": {
      "k": "esc"
@@ -1323,9 +1272,9 @@
     "short": "escapes",
     "title": "Jumps clear of the throw and the s.HP",
     "why": [
-     "Ryu can't be thrown during the get-up nor before nml_catch_ng_timer is 0. It reaches 0 on frame 4 in Ryu's own move, and which side moves first swaps every frame (pl_list_set, game_timer0 & 1): a throw on frame 4 grabs only when Ryu's side moved first, and the setup makes it so (measured).",
+     "Ryu can't be thrown during the get-up or before nml_catch_ng_timer reaches 0, on frame 4 of his own move. Which side moves first swaps every frame (pl_list_set, game_timer0 & 1): a throw on frame 4 grabs only when Ryu's side moves first, and the setup arranges that (measured).",
      "Ryu leaves the ground on frame 5: a ground throw can't take an airborne fighter (catch_stance_ck), so →+HP comes out as Jill's s.HP (pl_nml_atck_ck).",
-     "Jill has recovered by frame 30 and Ryu only lands on about 51: escaping gains nothing."
+     "Jill is free on 30 and Ryu lands only on about 51: escaping gains nothing."
     ],
     "ev": {
      "k": "esc"
@@ -1357,29 +1306,6 @@
     ]
    },
    {
-    "a": "psy",
-    "d": "nj",
-    "tr": false,
-    "side": "M",
-    "short": "hit",
-    "title": "The blade hits the jump start",
-    "why": [
-     "Up held as the get-up ends starts the jump on frame 1; its 4 pre-jump frames are on the ground but have the jump's hurt boxes.",
-     "An assist's attack counts for proximity guard like the point's own."
-    ],
-    "ev": {
-     "k": "hitR",
-     "at": 2,
-     "how": "hi",
-     "by": "psy"
-    },
-    "basis": "data",
-    "uses": [
-     "Ryu's pre-jump: 4 frames",
-     "the Psy-Blade reaches the height of the jump's box: true"
-    ]
-   },
-   {
     "a": "late",
     "d": "nj",
     "tr": false,
@@ -1389,7 +1315,7 @@
     "why": [
      "Up held as the get-up ends starts the jump on frame 1; its 4 pre-jump frames are on the ground but have the jump's hurt boxes.",
      "By frame 8 the jump has risen 35 dots, clear of the cr.LK's hit box.",
-     "Jill has recovered by frame 18 and Ryu only lands on about 51: escaping gains nothing."
+     "Jill is free on 18 and Ryu lands only on about 51: escaping gains nothing."
     ],
     "ev": {
      "k": "esc"
@@ -1409,7 +1335,7 @@
     "short": "hit",
     "title": "s.HP catches the jump",
     "why": [
-     "Ryu can't be thrown during the get-up nor before nml_catch_ng_timer is 0. It reaches 0 on frame 4 in Ryu's own move, and which side moves first swaps every frame (pl_list_set, game_timer0 & 1): a throw on frame 4 grabs only when Ryu's side moved first, and the setup makes it so (measured).",
+     "Ryu can't be thrown during the get-up or before nml_catch_ng_timer reaches 0, on frame 4 of his own move. Which side moves first swaps every frame (pl_list_set, game_timer0 & 1): a throw on frame 4 grabs only when Ryu's side moves first, and the setup arranges that (measured).",
      "No throw comes out before frame 4 (nor on frame 4 when Jill's side moves first): the →+HP is Jill's s.HP (pl_nml_atck_ck)."
     ],
     "ev": {
@@ -1434,7 +1360,7 @@
     "why": [
      "Up held as the get-up ends starts the jump on frame 1; its 4 pre-jump frames are on the ground but have the jump's hurt boxes.",
      "The jump's hurt box doesn't come down to the cr.LK's hit box.",
-     "Jill has recovered by frame 11 and Ryu only lands on about 51: escaping gains nothing."
+     "Jill is free on 11 and Ryu lands only on about 51: escaping gains nothing."
     ],
     "ev": {
      "k": "esc"
@@ -1500,9 +1426,9 @@
     "short": "escapes",
     "title": "Jumps clear of the throw and the s.HP",
     "why": [
-     "Ryu can't be thrown during the get-up nor before nml_catch_ng_timer is 0. It reaches 0 on frame 4 in Ryu's own move, and which side moves first swaps every frame (pl_list_set, game_timer0 & 1): a throw on frame 4 grabs only when Ryu's side moved first, and the setup makes it so (measured).",
+     "Ryu can't be thrown during the get-up or before nml_catch_ng_timer reaches 0, on frame 4 of his own move. Which side moves first swaps every frame (pl_list_set, game_timer0 & 1): a throw on frame 4 grabs only when Ryu's side moves first, and the setup arranges that (measured).",
      "Ryu leaves the ground on frame 5: a ground throw can't take an airborne fighter (catch_stance_ck), so →+HP comes out as Jill's s.HP (pl_nml_atck_ck).",
-     "Jill has recovered by frame 30 and Ryu only lands on about 51: escaping gains nothing."
+     "Jill is free on 30 and Ryu lands only on about 51: escaping gains nothing."
     ],
     "ev": {
      "k": "esc"
@@ -1534,29 +1460,6 @@
     ]
    },
    {
-    "a": "psy",
-    "d": "fj",
-    "tr": false,
-    "side": "M",
-    "short": "hit",
-    "title": "The blade hits the jump start",
-    "why": [
-     "Up held as the get-up ends starts the jump on frame 1; its 4 pre-jump frames are on the ground but have the jump's hurt boxes.",
-     "An assist's attack counts for proximity guard like the point's own."
-    ],
-    "ev": {
-     "k": "hitR",
-     "at": 2,
-     "how": "hi",
-     "by": "psy"
-    },
-    "basis": "data",
-    "uses": [
-     "Ryu's pre-jump: 4 frames",
-     "the Psy-Blade reaches the height of the jump's box: true"
-    ]
-   },
-   {
     "a": "late",
     "d": "fj",
     "tr": false,
@@ -1566,7 +1469,7 @@
     "why": [
      "Up held as the get-up ends starts the jump on frame 1; its 4 pre-jump frames are on the ground but have the jump's hurt boxes.",
      "By frame 8 the jump has risen 36 dots, clear of the cr.LK's hit box.",
-     "Jill has recovered by frame 18 and Ryu only lands on about 51: escaping gains nothing."
+     "Jill is free on 18 and Ryu lands only on about 51: escaping gains nothing."
     ],
     "ev": {
      "k": "esc"
@@ -1586,7 +1489,7 @@
     "short": "hit",
     "title": "s.HP catches the jump",
     "why": [
-     "Ryu can't be thrown during the get-up nor before nml_catch_ng_timer is 0. It reaches 0 on frame 4 in Ryu's own move, and which side moves first swaps every frame (pl_list_set, game_timer0 & 1): a throw on frame 4 grabs only when Ryu's side moved first, and the setup makes it so (measured).",
+     "Ryu can't be thrown during the get-up or before nml_catch_ng_timer reaches 0, on frame 4 of his own move. Which side moves first swaps every frame (pl_list_set, game_timer0 & 1): a throw on frame 4 grabs only when Ryu's side moves first, and the setup arranges that (measured).",
      "No throw comes out before frame 4 (nor on frame 4 when Jill's side moves first): the →+HP is Jill's s.HP (pl_nml_atck_ck)."
     ],
     "ev": {
@@ -1666,7 +1569,7 @@
     "short": "tech",
     "title": "Throw broken: both knocked apart",
     "why": [
-     "Ryu can't be thrown during the get-up nor before nml_catch_ng_timer is 0. It reaches 0 on frame 4 in Ryu's own move, and which side moves first swaps every frame (pl_list_set, game_timer0 & 1): a throw on frame 4 grabs only when Ryu's side moved first, and the setup makes it so (measured).",
+     "Ryu can't be thrown during the get-up or before nml_catch_ng_timer reaches 0, on frame 4 of his own move. Which side moves first swaps every frame (pl_list_set, game_timer0 & 1): a throw on frame 4 grabs only when Ryu's side moves first, and the setup arranges that (measured).",
      "After the 10-frame freeze, ← or → with HP or HK breaks the throw for 4 frames (pl_catch_escape).",
      "Grabbed on frame 4, knocked apart on 27 (measured with Ryu)."
     ],
@@ -1686,7 +1589,7 @@
     "short": "block",
     "title": "→+s.HP blocked: Ryu -13, out of reach",
     "why": [
-     "Measured with Magneto against Ryu: the attacker blocks twice (27 and about 40) and ends about 255 units (153 dots) away, free 6 frames before Ryu; the punish has to reach Ryu's recovery from there. Magneto's s.LP does: it hits Ryu on 74 from 264 units.",
+     "Measured with Magneto against Ryu: the attacker blocks twice (27 and about 40) and ends about 255 units (153 dots) away, free 6 frames before Ryu; the punish must reach Ryu's recovery from there. Magneto's s.LP does: it hits Ryu on 74 from 264 units.",
      "Jill's cr.LP reaches 125."
     ],
     "ev": {
@@ -1694,30 +1597,11 @@
     },
     "basis": "inferred",
     "uses": [
-     "Ryu's throw reaches 62 dots; the baiting Jill is about 86.5 dots away on frame 5 (walk_spd_tbl, from the Magneto vs Ryu measurement)",
+     "Ryu's throw reaches 62 dots; the shimmying Jill is about 86.5 dots away on frame 5 (walk_spd_tbl, from the Magneto vs Ryu measurement)",
      "→+s.HP on block: -13",
      "Jill's cr.LP reaches 125 dots into Ryu's stepping punch recovery; about 153 apart once both are free",
      "the two blocks push Jill about as far as Magneto from Ryu"
     ]
-   },
-   {
-    "a": "psy",
-    "d": "tech",
-    "tr": false,
-    "side": "M",
-    "short": "hit",
-    "title": "Holding → is no guard",
-    "why": [
-     "An assist's attack counts for proximity guard like the point's own."
-    ],
-    "ev": {
-     "k": "hitR",
-     "at": 2,
-     "how": "hi",
-     "by": "psy"
-    },
-    "basis": "rule",
-    "uses": []
    },
    {
     "a": "late",
@@ -1842,8 +1726,8 @@
     "short": "tech",
     "title": "Thrown, but the mash breaks it",
     "why": [
-     "Nothing was blocked, so LP+HP isn't a push block: in a crouch the game checks normals before the dash (act_crouching), so it is Ryu's cr.HP, pressed on frame 3 (frame 1's press is lost in the get-up; measured with Ryu) and active on 12.",
-     "Ryu can't be thrown during the get-up nor before nml_catch_ng_timer is 0. It reaches 0 on frame 4 in Ryu's own move, and which side moves first swaps every frame (pl_list_set, game_timer0 & 1): a throw on frame 4 grabs only when Ryu's side moved first, and the setup makes it so (measured).",
+     "Nothing was blocked, so LP+HP isn't a push block: in a crouch normals are checked before the dash (act_crouching), so it is Ryu's cr.HP, pressed on frame 3 (frame 1's press is lost in the get-up; measured with Ryu) and active on 12.",
+     "Ryu can't be thrown during the get-up or before nml_catch_ng_timer reaches 0, on frame 4 of his own move. Which side moves first swaps every frame (pl_list_set, game_timer0 & 1): a throw on frame 4 grabs only when Ryu's side moves first, and the setup arranges that (measured).",
      "A fighter starting an attack can be thrown, but ↙ holds back, so an HP pressed in the 4 frames after the throw's freeze breaks it (pl_catch_escape: ← or → with HP or HK). Grabbed on 4, apart on 27 (measured with Ryu)."
     ],
     "ev": {
@@ -1865,8 +1749,8 @@
     "short": "block",
     "title": "Jill blocks the cr.HP, pushed out of reach",
     "why": [
-     "Nothing was blocked, so LP+HP isn't a push block: in a crouch the game checks normals before the dash (act_crouching), so it is Ryu's cr.HP, pressed on frame 3 (frame 1's press is lost in the get-up; measured with Ryu) and active on 12.",
-     "Blocked it leaves Ryu -7, but the block pushes Jill away and nothing of his reaches before Ryu recovers."
+     "Nothing was blocked, so LP+HP isn't a push block: in a crouch normals are checked before the dash (act_crouching), so it is Ryu's cr.HP, pressed on frame 3 (frame 1's press is lost in the get-up; measured with Ryu) and active on 12.",
+     "Blocked, it leaves Ryu -7, but the block pushes Jill away: nothing of his reaches before Ryu recovers."
     ],
     "ev": {
      "k": "none",
@@ -1879,30 +1763,6 @@
     ]
    },
    {
-    "a": "psy",
-    "d": "pb",
-    "tr": false,
-    "side": "N",
-    "short": "push",
-    "title": "Blocks; the push block moves Psylocke",
-    "why": [
-     "A push block moves the fighter whose attack was blocked (dm_at_w)."
-    ],
-    "ev": {
-     "k": "blk",
-     "at": 2,
-     "from": 2,
-     "crouch": true,
-     "by": "psy",
-     "pb": true,
-     "why": "Jill is ahead, but Ryu is crouch-guarding: his lows are blocked and no overhead of his is fast enough (measured with Magneto against Ryu)."
-    },
-    "basis": "data",
-    "uses": [
-     "the Psy-Blade reaches the crouching guard's height: true"
-    ]
-   },
-   {
     "a": "late",
     "d": "pb",
     "tr": false,
@@ -1910,7 +1770,7 @@
     "short": "hit",
     "title": "The cr.LK hits the cr.HP's start-up",
     "why": [
-     "Nothing was blocked, so LP+HP isn't a push block: in a crouch the game checks normals before the dash (act_crouching), so it is Ryu's cr.HP, pressed on frame 3 (frame 1's press is lost in the get-up; measured with Ryu) and active on 12.",
+     "Nothing was blocked, so LP+HP isn't a push block: in a crouch normals are checked before the dash (act_crouching), so it is Ryu's cr.HP, pressed on frame 3 (frame 1's press is lost in the get-up; measured with Ryu) and active on 12.",
      "An attack's start-up is no guard."
     ],
     "ev": {
@@ -1933,7 +1793,7 @@
     "short": "hit",
     "title": "The s.HP hits the cr.HP's start-up",
     "why": [
-     "Nothing was blocked, so LP+HP isn't a push block: in a crouch the game checks normals before the dash (act_crouching), so it is Ryu's cr.HP, pressed on frame 3 (frame 1's press is lost in the get-up; measured with Ryu) and active on 12.",
+     "Nothing was blocked, so LP+HP isn't a push block: in a crouch normals are checked before the dash (act_crouching), so it is Ryu's cr.HP, pressed on frame 3 (frame 1's press is lost in the get-up; measured with Ryu) and active on 12.",
      "An attack's start-up is no guard."
     ],
     "ev": {
@@ -2021,7 +1881,7 @@
     "title": "No reversal: thrown on frame 4",
     "why": [
      "In the original game a special pressed during the get-up is refused (sp_ok_ck, N_GET_UP) and the earliest one starts on frame 2: Ryu stands up holding the motion's last direction, not guarding.",
-     "Ryu can't be thrown during the get-up nor before nml_catch_ng_timer is 0. It reaches 0 on frame 4 in Ryu's own move, and which side moves first swaps every frame (pl_list_set, game_timer0 & 1): a throw on frame 4 grabs only when Ryu's side moved first, and the setup makes it so (measured)."
+     "Ryu can't be thrown during the get-up or before nml_catch_ng_timer reaches 0, on frame 4 of his own move. Which side moves first swaps every frame (pl_list_set, game_timer0 & 1): a throw on frame 4 grabs only when Ryu's side moves first, and the setup arranges that (measured)."
     ],
     "ev": {
      "k": "thrR",
@@ -2047,28 +1907,6 @@
     },
     "basis": "rule",
     "uses": []
-   },
-   {
-    "a": "psy",
-    "d": "srk",
-    "tr": false,
-    "side": "M",
-    "short": "hit",
-    "title": "No reversal: the blade hits",
-    "why": [
-     "In the original game a special pressed during the get-up is refused (sp_ok_ck, N_GET_UP) and the earliest one starts on frame 2: Ryu stands up holding the motion's last direction, not guarding.",
-     "An assist's attack counts for proximity guard like the point's own."
-    ],
-    "ev": {
-     "k": "hitR",
-     "at": 2,
-     "how": "cr",
-     "by": "psy"
-    },
-    "basis": "data",
-    "uses": [
-     "the blade reaches the crouch: true"
-    ]
    },
    {
     "a": "late",
@@ -2115,13 +1953,209 @@
    },
    {
     "a": "meaty",
+    "d": "up_shoryuken",
+    "tr": false,
+    "uses": [],
+    "side": "N",
+    "short": "…",
+    "title": "Not worked out or tested yet",
+    "why": [],
+    "ev": {
+     "k": "none"
+    },
+    "basis": "inferred"
+   },
+   {
+    "a": "shk",
+    "d": "up_shoryuken",
+    "tr": false,
+    "uses": [],
+    "side": "N",
+    "short": "…",
+    "title": "Not worked out or tested yet",
+    "why": [],
+    "ev": {
+     "k": "none"
+    },
+    "basis": "inferred"
+   },
+   {
+    "a": "slp",
+    "d": "up_shoryuken",
+    "tr": false,
+    "uses": [],
+    "side": "N",
+    "short": "…",
+    "title": "Not worked out or tested yet",
+    "why": [],
+    "ev": {
+     "k": "none"
+    },
+    "basis": "inferred"
+   },
+   {
+    "a": "thr4",
+    "d": "up_shoryuken",
+    "tr": false,
+    "uses": [],
+    "side": "N",
+    "short": "…",
+    "title": "Not worked out or tested yet",
+    "why": [],
+    "ev": {
+     "k": "none"
+    },
+    "basis": "inferred"
+   },
+   {
+    "a": "bait",
+    "d": "up_shoryuken",
+    "tr": false,
+    "uses": [],
+    "side": "N",
+    "short": "…",
+    "title": "Not worked out or tested yet",
+    "why": [],
+    "ev": {
+     "k": "none"
+    },
+    "basis": "inferred"
+   },
+   {
+    "a": "late",
+    "d": "up_shoryuken",
+    "tr": false,
+    "uses": [],
+    "side": "N",
+    "short": "…",
+    "title": "Not worked out or tested yet",
+    "why": [],
+    "ev": {
+     "k": "none"
+    },
+    "basis": "inferred"
+   },
+   {
+    "a": "thr1",
+    "d": "up_shoryuken",
+    "tr": false,
+    "uses": [],
+    "side": "N",
+    "short": "…",
+    "title": "Not worked out or tested yet",
+    "why": [],
+    "ev": {
+     "k": "none"
+    },
+    "basis": "inferred"
+   },
+   {
+    "a": "meaty",
+    "d": "up_hadouken",
+    "tr": false,
+    "uses": [],
+    "side": "N",
+    "short": "…",
+    "title": "Not worked out or tested yet",
+    "why": [],
+    "ev": {
+     "k": "none"
+    },
+    "basis": "inferred"
+   },
+   {
+    "a": "shk",
+    "d": "up_hadouken",
+    "tr": false,
+    "uses": [],
+    "side": "N",
+    "short": "…",
+    "title": "Not worked out or tested yet",
+    "why": [],
+    "ev": {
+     "k": "none"
+    },
+    "basis": "inferred"
+   },
+   {
+    "a": "slp",
+    "d": "up_hadouken",
+    "tr": false,
+    "uses": [],
+    "side": "N",
+    "short": "…",
+    "title": "Not worked out or tested yet",
+    "why": [],
+    "ev": {
+     "k": "none"
+    },
+    "basis": "inferred"
+   },
+   {
+    "a": "thr4",
+    "d": "up_hadouken",
+    "tr": false,
+    "uses": [],
+    "side": "N",
+    "short": "…",
+    "title": "Not worked out or tested yet",
+    "why": [],
+    "ev": {
+     "k": "none"
+    },
+    "basis": "inferred"
+   },
+   {
+    "a": "bait",
+    "d": "up_hadouken",
+    "tr": false,
+    "uses": [],
+    "side": "N",
+    "short": "…",
+    "title": "Not worked out or tested yet",
+    "why": [],
+    "ev": {
+     "k": "none"
+    },
+    "basis": "inferred"
+   },
+   {
+    "a": "late",
+    "d": "up_hadouken",
+    "tr": false,
+    "uses": [],
+    "side": "N",
+    "short": "…",
+    "title": "Not worked out or tested yet",
+    "why": [],
+    "ev": {
+     "k": "none"
+    },
+    "basis": "inferred"
+   },
+   {
+    "a": "thr1",
+    "d": "up_hadouken",
+    "tr": false,
+    "uses": [],
+    "side": "N",
+    "short": "…",
+    "title": "Not worked out or tested yet",
+    "why": [],
+    "ev": {
+     "k": "none"
+    },
+    "basis": "inferred"
+   },
+   {
+    "a": "meaty",
     "d": "mash",
     "tr": false,
     "side": "M",
     "short": "hit",
     "title": "The attack is active first",
     "why": [
-     "Normals are not held over from the get-up, so the jab has to be pressed on frame 1 itself; a mash does that.",
+     "Normals aren't held over from the get-up: the jab must be pressed on frame 1 itself, as a mash does.",
      "It is active on frame 5."
     ],
     "ev": {
@@ -2144,7 +2178,7 @@
     "short": "hit",
     "title": "The attack is active first",
     "why": [
-     "Normals are not held over from the get-up, so the jab has to be pressed on frame 1 itself; a mash does that.",
+     "Normals aren't held over from the get-up: the jab must be pressed on frame 1 itself, as a mash does.",
      "It is active on frame 5."
     ],
     "ev": {
@@ -2167,7 +2201,7 @@
     "short": "hit",
     "title": "The attack is active first",
     "why": [
-     "Normals are not held over from the get-up, so the jab has to be pressed on frame 1 itself; a mash does that.",
+     "Normals aren't held over from the get-up: the jab must be pressed on frame 1 itself, as a mash does.",
      "It is active on frame 5."
     ],
     "ev": {
@@ -2190,7 +2224,7 @@
     "short": "thrown",
     "title": "Thrown as the jab comes out",
     "why": [
-     "Ryu can't be thrown during the get-up nor before nml_catch_ng_timer is 0. It reaches 0 on frame 4 in Ryu's own move, and which side moves first swaps every frame (pl_list_set, game_timer0 & 1): a throw on frame 4 grabs only when Ryu's side moved first, and the setup makes it so (measured).",
+     "Ryu can't be thrown during the get-up or before nml_catch_ng_timer reaches 0, on frame 4 of his own move. Which side moves first swaps every frame (pl_list_set, game_timer0 & 1): a throw on frame 4 grabs only when Ryu's side moves first, and the setup arranges that (measured).",
      "Throws are settled before the frame's hit check (play_move), so a throw beats an attack that becomes active that frame."
     ],
     "ev": {
@@ -2210,7 +2244,7 @@
     "short": "punished",
     "title": "The jabs are blocked; Jill punishes the crouching jabber",
     "why": [
-     "Jill blocks the jab and is free before Ryu stops jabbing. Ryu crouches as he jabs, so the follow-up is the quickest normal that reaches a crouch (Magneto against Ryu: free on 26, his cr.LP reaches the crouching Ryu from 222 units and hits on 30 with no dash; the s.LP blast passes over a crouch; measured by the runner's s.punish)."
+     "Jill blocks the jab and is free before Ryu stops jabbing. Ryu crouches as he jabs, so the follow-up is the quickest normal that reaches a crouch (measured with Magneto against Ryu: free on 26, his cr.LP reaches the crouching Ryu from 222 units and hits on 30 with no dash; the s.LP blast passes over a crouch)."
     ],
     "ev": {
      "k": "punish",
@@ -2220,30 +2254,8 @@
     "basis": "inferred",
     "uses": [
      "cr.LP pressed on frame 2 (the mash presses on even frames), active on 5",
-     "cr.LP reaches the baiting Jill (about 86.5 dots away on frame 5): true",
-     "Jill is free while Ryu still jabs, and something of his reaches the crouching jabber (measured with Magneto against Ryu)"
-    ]
-   },
-   {
-    "a": "psy",
-    "d": "mash",
-    "tr": false,
-    "side": "M",
-    "short": "hit",
-    "title": "The blade is active first",
-    "why": [
-     "An assist's attack counts for proximity guard like the point's own."
-    ],
-    "ev": {
-     "k": "hitR",
-     "at": 2,
-     "how": "cr",
-     "by": "psy"
-    },
-    "basis": "data",
-    "uses": [
-     "cr.LP pressed on frame 2 (the mash presses on even frames), active on 5",
-     "the blade reaches the crouch: true"
+     "cr.LP reaches the shimmying Jill (about 86.5 dots away on frame 5): true",
+     "Jill is free while Ryu still jabs, and something of his reaches the crouching jabber (measured with Magneto: so against Ryu and 22 of 53 others, the rest guard in time)"
     ]
    },
    {
@@ -2292,21 +2304,168 @@
    },
    {
     "a": "meaty",
+    "d": "tag",
+    "tr": false,
+    "uses": [
+     "cr.LK reaches the standing Ryu: true"
+    ],
+    "basis": "inferred",
+    "side": "M",
+    "short": "hit",
+    "title": "Hit on frame 1, before the tag can start",
+    "why": [
+     "LP+LK can't be entered in the get-up: the earliest press that counts is frame 2 (pl_change_ck, measured)."
+    ],
+    "ev": {
+     "k": "hitR",
+     "at": 1,
+     "how": "hi",
+     "by": "att"
+    }
+   },
+   {
+    "a": "shk",
+    "d": "tag",
+    "tr": false,
+    "uses": [
+     "s.HK reaches the standing Ryu: true"
+    ],
+    "basis": "inferred",
+    "side": "M",
+    "short": "hit",
+    "title": "Hit on frame 1, before the tag can start",
+    "why": [
+     "LP+LK can't be entered in the get-up: the earliest press that counts is frame 2 (pl_change_ck, measured)."
+    ],
+    "ev": {
+     "k": "hitR",
+     "at": 1,
+     "how": "hi",
+     "by": "att"
+    }
+   },
+   {
+    "a": "slp",
+    "d": "tag",
+    "tr": false,
+    "uses": [
+     "s.LP reaches the standing Ryu: true"
+    ],
+    "basis": "inferred",
+    "side": "M",
+    "short": "hit",
+    "title": "Hit on frame 1, before the tag can start",
+    "why": [
+     "LP+LK can't be entered in the get-up: the earliest press that counts is frame 2 (pl_change_ck, measured)."
+    ],
+    "ev": {
+     "k": "hitR",
+     "at": 1,
+     "how": "hi",
+     "by": "att"
+    }
+   },
+   {
+    "a": "thr4",
+    "d": "tag",
+    "tr": false,
+    "uses": [],
+    "basis": "inferred",
+    "side": "R",
+    "short": "tag hits",
+    "title": "Captain Commando's kick hits Jill, still recovering",
+    "why": [
+     "LP+LK can't be entered in the get-up: the earliest press that counts is frame 2 (pl_change_ck, measured).",
+     "From the tag's first frame Ryu can't be hit or thrown (measured)."
+    ],
+    "ev": {
+     "k": "hitM",
+     "at": 26,
+     "by": "tag"
+    }
+   },
+   {
+    "a": "bait",
+    "d": "tag",
+    "tr": false,
+    "uses": [],
+    "basis": "inferred",
+    "side": "M",
+    "short": "punished",
+    "title": "Jill blocks Captain Commando's kick and punishes him",
+    "why": [
+     "LP+LK can't be entered in the get-up: the earliest press that counts is frame 2 (pl_change_ck, measured).",
+     "From the tag's first frame Ryu can't be hit or thrown (measured).",
+     "Captain Commando lands on about 49 and is free on 89; Jill is free about 30 frames sooner (measured with Magneto)."
+    ],
+    "ev": {
+     "k": "punish",
+     "at": 61,
+     "blocked": 31,
+     "from": 59
+    }
+   },
+   {
+    "a": "late",
+    "d": "tag",
+    "tr": false,
+    "uses": [
+     "cr.LK reaches the standing Ryu: true"
+    ],
+    "basis": "inferred",
+    "side": "M",
+    "short": "punished",
+    "title": "Jill blocks Captain Commando's kick and punishes him",
+    "why": [
+     "LP+LK can't be entered in the get-up: the earliest press that counts is frame 2 (pl_change_ck, measured).",
+     "From the tag's first frame Ryu can't be hit or thrown (measured).",
+     "Captain Commando lands on about 49 and is free on 89; Jill is free about 30 frames sooner (measured with Magneto)."
+    ],
+    "ev": {
+     "k": "punish",
+     "at": 61,
+     "blocked": 31,
+     "from": 59
+    }
+   },
+   {
+    "a": "thr1",
+    "d": "tag",
+    "tr": false,
+    "uses": [
+     "s.HP active on 7"
+    ],
+    "basis": "inferred",
+    "side": "R",
+    "short": "tag hits",
+    "title": "Captain Commando's kick hits Jill, still recovering",
+    "why": [
+     "LP+LK can't be entered in the get-up: the earliest press that counts is frame 2 (pl_change_ck, measured).",
+     "From the tag's first frame Ryu can't be hit or thrown (measured)."
+    ],
+    "ev": {
+     "k": "hitM",
+     "at": 26,
+     "by": "tag"
+    }
+   },
+   {
+    "a": "meaty",
     "d": "roll",
     "tr": false,
     "side": "N",
     "short": "n/a",
     "title": "After a sweep he rolls as he lands: no setup is ready",
     "why": [
-     "Ryu can roll after a sweep: ← ↙ ↓ + a button during the knockdown, and he rolls forward (42 frames) as he lands, with no lying state (the sweep's reaction sets ukemi_flag, as a throw does; measured after Ken's and Magneto's sweeps on Ryu). The attacker is still recovering from his sweep then, so no setup here can be ready for it.",
-     "These cells assume the all-pairs knockdown, the attacker's sweep (the launcher, held down, for Hulk, Spiral and Blackheart). The explorer's Magneto vs Ryu knocks down with the air-combo slam instead, which gives no roll."
+     "Ryu can roll after a sweep: ← ↙ ↓ + a button during the knockdown rolls him forward (42 frames) as he lands, with no lying state (the sweep's reaction sets ukemi_flag, as a throw does; measured after Ken's and Magneto's sweeps on Ryu). The attacker is still recovering from his sweep, so no setup is ready for it.",
+     "These cells follow the all-pairs knockdown: the attacker's sweep (for Hulk, Spiral and Blackheart, the launcher, held down). The explorer's Magneto vs Ryu knocks down with the air-combo slam, which gives no roll."
     ],
     "ev": {
      "k": "none"
     },
     "basis": "data",
     "uses": [
-     "he rolls as he lands from the sweep, before the attacker has recovered from it"
+     "he rolls as he lands from the sweep, before the attacker recovers"
     ]
    },
    {
@@ -2317,15 +2476,15 @@
     "short": "n/a",
     "title": "After a sweep he rolls as he lands: no setup is ready",
     "why": [
-     "Ryu can roll after a sweep: ← ↙ ↓ + a button during the knockdown, and he rolls forward (42 frames) as he lands, with no lying state (the sweep's reaction sets ukemi_flag, as a throw does; measured after Ken's and Magneto's sweeps on Ryu). The attacker is still recovering from his sweep then, so no setup here can be ready for it.",
-     "These cells assume the all-pairs knockdown, the attacker's sweep (the launcher, held down, for Hulk, Spiral and Blackheart). The explorer's Magneto vs Ryu knocks down with the air-combo slam instead, which gives no roll."
+     "Ryu can roll after a sweep: ← ↙ ↓ + a button during the knockdown rolls him forward (42 frames) as he lands, with no lying state (the sweep's reaction sets ukemi_flag, as a throw does; measured after Ken's and Magneto's sweeps on Ryu). The attacker is still recovering from his sweep, so no setup is ready for it.",
+     "These cells follow the all-pairs knockdown: the attacker's sweep (for Hulk, Spiral and Blackheart, the launcher, held down). The explorer's Magneto vs Ryu knocks down with the air-combo slam, which gives no roll."
     ],
     "ev": {
      "k": "none"
     },
     "basis": "data",
     "uses": [
-     "he rolls as he lands from the sweep, before the attacker has recovered from it"
+     "he rolls as he lands from the sweep, before the attacker recovers"
     ]
    },
    {
@@ -2336,15 +2495,15 @@
     "short": "n/a",
     "title": "After a sweep he rolls as he lands: no setup is ready",
     "why": [
-     "Ryu can roll after a sweep: ← ↙ ↓ + a button during the knockdown, and he rolls forward (42 frames) as he lands, with no lying state (the sweep's reaction sets ukemi_flag, as a throw does; measured after Ken's and Magneto's sweeps on Ryu). The attacker is still recovering from his sweep then, so no setup here can be ready for it.",
-     "These cells assume the all-pairs knockdown, the attacker's sweep (the launcher, held down, for Hulk, Spiral and Blackheart). The explorer's Magneto vs Ryu knocks down with the air-combo slam instead, which gives no roll."
+     "Ryu can roll after a sweep: ← ↙ ↓ + a button during the knockdown rolls him forward (42 frames) as he lands, with no lying state (the sweep's reaction sets ukemi_flag, as a throw does; measured after Ken's and Magneto's sweeps on Ryu). The attacker is still recovering from his sweep, so no setup is ready for it.",
+     "These cells follow the all-pairs knockdown: the attacker's sweep (for Hulk, Spiral and Blackheart, the launcher, held down). The explorer's Magneto vs Ryu knocks down with the air-combo slam, which gives no roll."
     ],
     "ev": {
      "k": "none"
     },
     "basis": "data",
     "uses": [
-     "he rolls as he lands from the sweep, before the attacker has recovered from it"
+     "he rolls as he lands from the sweep, before the attacker recovers"
     ]
    },
    {
@@ -2355,15 +2514,15 @@
     "short": "n/a",
     "title": "After a sweep he rolls as he lands: no setup is ready",
     "why": [
-     "Ryu can roll after a sweep: ← ↙ ↓ + a button during the knockdown, and he rolls forward (42 frames) as he lands, with no lying state (the sweep's reaction sets ukemi_flag, as a throw does; measured after Ken's and Magneto's sweeps on Ryu). The attacker is still recovering from his sweep then, so no setup here can be ready for it.",
-     "These cells assume the all-pairs knockdown, the attacker's sweep (the launcher, held down, for Hulk, Spiral and Blackheart). The explorer's Magneto vs Ryu knocks down with the air-combo slam instead, which gives no roll."
+     "Ryu can roll after a sweep: ← ↙ ↓ + a button during the knockdown rolls him forward (42 frames) as he lands, with no lying state (the sweep's reaction sets ukemi_flag, as a throw does; measured after Ken's and Magneto's sweeps on Ryu). The attacker is still recovering from his sweep, so no setup is ready for it.",
+     "These cells follow the all-pairs knockdown: the attacker's sweep (for Hulk, Spiral and Blackheart, the launcher, held down). The explorer's Magneto vs Ryu knocks down with the air-combo slam, which gives no roll."
     ],
     "ev": {
      "k": "none"
     },
     "basis": "data",
     "uses": [
-     "he rolls as he lands from the sweep, before the attacker has recovered from it"
+     "he rolls as he lands from the sweep, before the attacker recovers"
     ]
    },
    {
@@ -2374,34 +2533,15 @@
     "short": "n/a",
     "title": "After a sweep he rolls as he lands: no setup is ready",
     "why": [
-     "Ryu can roll after a sweep: ← ↙ ↓ + a button during the knockdown, and he rolls forward (42 frames) as he lands, with no lying state (the sweep's reaction sets ukemi_flag, as a throw does; measured after Ken's and Magneto's sweeps on Ryu). The attacker is still recovering from his sweep then, so no setup here can be ready for it.",
-     "These cells assume the all-pairs knockdown, the attacker's sweep (the launcher, held down, for Hulk, Spiral and Blackheart). The explorer's Magneto vs Ryu knocks down with the air-combo slam instead, which gives no roll."
+     "Ryu can roll after a sweep: ← ↙ ↓ + a button during the knockdown rolls him forward (42 frames) as he lands, with no lying state (the sweep's reaction sets ukemi_flag, as a throw does; measured after Ken's and Magneto's sweeps on Ryu). The attacker is still recovering from his sweep, so no setup is ready for it.",
+     "These cells follow the all-pairs knockdown: the attacker's sweep (for Hulk, Spiral and Blackheart, the launcher, held down). The explorer's Magneto vs Ryu knocks down with the air-combo slam, which gives no roll."
     ],
     "ev": {
      "k": "none"
     },
     "basis": "data",
     "uses": [
-     "he rolls as he lands from the sweep, before the attacker has recovered from it"
-    ]
-   },
-   {
-    "a": "psy",
-    "d": "roll",
-    "tr": false,
-    "side": "N",
-    "short": "n/a",
-    "title": "After a sweep he rolls as he lands: no setup is ready",
-    "why": [
-     "Ryu can roll after a sweep: ← ↙ ↓ + a button during the knockdown, and he rolls forward (42 frames) as he lands, with no lying state (the sweep's reaction sets ukemi_flag, as a throw does; measured after Ken's and Magneto's sweeps on Ryu). The attacker is still recovering from his sweep then, so no setup here can be ready for it.",
-     "These cells assume the all-pairs knockdown, the attacker's sweep (the launcher, held down, for Hulk, Spiral and Blackheart). The explorer's Magneto vs Ryu knocks down with the air-combo slam instead, which gives no roll."
-    ],
-    "ev": {
-     "k": "none"
-    },
-    "basis": "data",
-    "uses": [
-     "he rolls as he lands from the sweep, before the attacker has recovered from it"
+     "he rolls as he lands from the sweep, before the attacker recovers"
     ]
    },
    {
@@ -2412,15 +2552,15 @@
     "short": "n/a",
     "title": "After a sweep he rolls as he lands: no setup is ready",
     "why": [
-     "Ryu can roll after a sweep: ← ↙ ↓ + a button during the knockdown, and he rolls forward (42 frames) as he lands, with no lying state (the sweep's reaction sets ukemi_flag, as a throw does; measured after Ken's and Magneto's sweeps on Ryu). The attacker is still recovering from his sweep then, so no setup here can be ready for it.",
-     "These cells assume the all-pairs knockdown, the attacker's sweep (the launcher, held down, for Hulk, Spiral and Blackheart). The explorer's Magneto vs Ryu knocks down with the air-combo slam instead, which gives no roll."
+     "Ryu can roll after a sweep: ← ↙ ↓ + a button during the knockdown rolls him forward (42 frames) as he lands, with no lying state (the sweep's reaction sets ukemi_flag, as a throw does; measured after Ken's and Magneto's sweeps on Ryu). The attacker is still recovering from his sweep, so no setup is ready for it.",
+     "These cells follow the all-pairs knockdown: the attacker's sweep (for Hulk, Spiral and Blackheart, the launcher, held down). The explorer's Magneto vs Ryu knocks down with the air-combo slam, which gives no roll."
     ],
     "ev": {
      "k": "none"
     },
     "basis": "data",
     "uses": [
-     "he rolls as he lands from the sweep, before the attacker has recovered from it"
+     "he rolls as he lands from the sweep, before the attacker recovers"
     ]
    },
    {
@@ -2431,15 +2571,15 @@
     "short": "n/a",
     "title": "After a sweep he rolls as he lands: no setup is ready",
     "why": [
-     "Ryu can roll after a sweep: ← ↙ ↓ + a button during the knockdown, and he rolls forward (42 frames) as he lands, with no lying state (the sweep's reaction sets ukemi_flag, as a throw does; measured after Ken's and Magneto's sweeps on Ryu). The attacker is still recovering from his sweep then, so no setup here can be ready for it.",
-     "These cells assume the all-pairs knockdown, the attacker's sweep (the launcher, held down, for Hulk, Spiral and Blackheart). The explorer's Magneto vs Ryu knocks down with the air-combo slam instead, which gives no roll."
+     "Ryu can roll after a sweep: ← ↙ ↓ + a button during the knockdown rolls him forward (42 frames) as he lands, with no lying state (the sweep's reaction sets ukemi_flag, as a throw does; measured after Ken's and Magneto's sweeps on Ryu). The attacker is still recovering from his sweep, so no setup is ready for it.",
+     "These cells follow the all-pairs knockdown: the attacker's sweep (for Hulk, Spiral and Blackheart, the launcher, held down). The explorer's Magneto vs Ryu knocks down with the air-combo slam, which gives no roll."
     ],
     "ev": {
      "k": "none"
     },
     "basis": "data",
     "uses": [
-     "he rolls as he lands from the sweep, before the attacker has recovered from it"
+     "he rolls as he lands from the sweep, before the attacker recovers"
     ]
    },
    {
@@ -2520,7 +2660,7 @@
     "title": "Shoryuken (L) can't be thrown",
     "why": [
      "True Reversals keeps the press from the get-up's last 10 frames and starts the special on frame 1.",
-     "Ryu can't be thrown during the get-up nor before nml_catch_ng_timer is 0. It reaches 0 on frame 4 in Ryu's own move, and which side moves first swaps every frame (pl_list_set, game_timer0 & 1): a throw on frame 4 grabs only when Ryu's side moved first, and the setup makes it so (measured)."
+     "Ryu can't be thrown during the get-up or before nml_catch_ng_timer reaches 0, on frame 4 of his own move. Which side moves first swaps every frame (pl_list_set, game_timer0 & 1): a throw on frame 4 grabs only when Ryu's side moves first, and the setup arranges that (measured)."
     ],
     "ev": {
      "k": "hitM",
@@ -2552,35 +2692,10 @@
     "basis": "inferred",
     "uses": [
      "Shoryuken (L): starts on frame 1, active on 4, no hurt or throw box on 1–13, 40 frames",
-     "Shoryuken (L) reaches 94 dots; the baiting Jill is about 87 dots away on frame 4",
-     "Shoryuken (L) blocked: -18 (18 frames of guard stun assumed)",
+     "Shoryuken (L) reaches 94 dots; the shimmying Jill is about 87 dots away on frame 4",
+     "Shoryuken (L) blocked: -18 (18 frames of guard stun, its record's)",
      "Jill's fastest normal: s.LP, 4 frames, against a lead of 18",
      "the s.LP reaches Ryu after the pushback"
-    ]
-   },
-   {
-    "a": "psy",
-    "d": "srk",
-    "tr": true,
-    "side": "R",
-    "short": "trade",
-    "title": "Hits Psylocke; Jill answers from afar",
-    "why": [
-     "True Reversals keeps the press from the get-up's last 10 frames and starts the special on frame 1.",
-     "The point is free while Psylocke attacks, but far away.",
-     "Measured with Magneto against Ryu: Psylocke takes 23; Magneto's s.LP blast hits Ryu on frame 42 (4 damage). A trade the defender wins."
-    ],
-    "ev": {
-     "k": "hitPsy",
-     "at": 4,
-     "then": 36,
-     "why": "A trade in Ryu's favour: Psylocke loses far more than Ryu (measured with Magneto against Ryu: 23 against 4)."
-    },
-    "basis": "inferred",
-    "uses": [
-     "Shoryuken (L): starts on frame 1, active on 4, no hurt or throw box on 1–13, 40 frames",
-     "Shoryuken (L) reaches Psylocke",
-     "Jill answers from afar with something that reaches (Magneto's s.LP blast, measured against Ryu), and Shoryuken (L) on Psylocke outdamages it"
     ]
    },
    {
@@ -2628,12 +2743,163 @@
      "the attack first reaches Shoryuken (L)'s hurt boxes on frame none of 7-8",
      "Shoryuken (L) reaches Jill at 48: true"
     ]
+   },
+   {
+    "a": "meaty",
+    "d": "tag",
+    "tr": true,
+    "uses": [
+     "cr.LK reaches the standing Ryu: true"
+    ],
+    "basis": "inferred",
+    "side": "M",
+    "short": "punished",
+    "title": "Jill blocks Captain Commando's kick and punishes him",
+    "why": [
+     "LP+LK can't be entered in the get-up: with True Reversals a press on exactly frame 1 starts the tag there (pl_change_ck, measured).",
+     "From the tag's first frame Ryu can't be hit or thrown (measured).",
+     "Captain Commando lands on about 49 and is free on 89; Jill is free about 30 frames sooner (measured with Magneto)."
+    ],
+    "ev": {
+     "k": "punish",
+     "at": 61,
+     "blocked": 31,
+     "from": 59
+    }
+   },
+   {
+    "a": "shk",
+    "d": "tag",
+    "tr": true,
+    "uses": [
+     "s.HK reaches the standing Ryu: true"
+    ],
+    "basis": "inferred",
+    "side": "R",
+    "short": "tag hits",
+    "title": "Captain Commando's kick hits Jill, still recovering",
+    "why": [
+     "LP+LK can't be entered in the get-up: with True Reversals a press on exactly frame 1 starts the tag there (pl_change_ck, measured).",
+     "From the tag's first frame Ryu can't be hit or thrown (measured)."
+    ],
+    "ev": {
+     "k": "hitM",
+     "at": 31,
+     "by": "tag"
+    }
+   },
+   {
+    "a": "slp",
+    "d": "tag",
+    "tr": true,
+    "uses": [
+     "s.LP reaches the standing Ryu: true"
+    ],
+    "basis": "inferred",
+    "side": "M",
+    "short": "punished",
+    "title": "Jill blocks Captain Commando's kick and punishes him",
+    "why": [
+     "LP+LK can't be entered in the get-up: with True Reversals a press on exactly frame 1 starts the tag there (pl_change_ck, measured).",
+     "From the tag's first frame Ryu can't be hit or thrown (measured).",
+     "Captain Commando lands on about 49 and is free on 89; Jill is free about 30 frames sooner (measured with Magneto)."
+    ],
+    "ev": {
+     "k": "punish",
+     "at": 61,
+     "blocked": 31,
+     "from": 59
+    }
+   },
+   {
+    "a": "thr4",
+    "d": "tag",
+    "tr": true,
+    "uses": [],
+    "basis": "inferred",
+    "side": "R",
+    "short": "tag hits",
+    "title": "Captain Commando's kick hits Jill, still recovering",
+    "why": [
+     "LP+LK can't be entered in the get-up: with True Reversals a press on exactly frame 1 starts the tag there (pl_change_ck, measured).",
+     "From the tag's first frame Ryu can't be hit or thrown (measured)."
+    ],
+    "ev": {
+     "k": "hitM",
+     "at": 26,
+     "by": "tag"
+    }
+   },
+   {
+    "a": "bait",
+    "d": "tag",
+    "tr": true,
+    "uses": [],
+    "basis": "inferred",
+    "side": "M",
+    "short": "punished",
+    "title": "Jill blocks Captain Commando's kick and punishes him",
+    "why": [
+     "LP+LK can't be entered in the get-up: with True Reversals a press on exactly frame 1 starts the tag there (pl_change_ck, measured).",
+     "From the tag's first frame Ryu can't be hit or thrown (measured).",
+     "Captain Commando lands on about 49 and is free on 89; Jill is free about 30 frames sooner (measured with Magneto)."
+    ],
+    "ev": {
+     "k": "punish",
+     "at": 61,
+     "blocked": 31,
+     "from": 59
+    }
+   },
+   {
+    "a": "late",
+    "d": "tag",
+    "tr": true,
+    "uses": [
+     "cr.LK reaches the standing Ryu: true"
+    ],
+    "basis": "inferred",
+    "side": "M",
+    "short": "punished",
+    "title": "Jill blocks Captain Commando's kick and punishes him",
+    "why": [
+     "LP+LK can't be entered in the get-up: with True Reversals a press on exactly frame 1 starts the tag there (pl_change_ck, measured).",
+     "From the tag's first frame Ryu can't be hit or thrown (measured).",
+     "Captain Commando lands on about 49 and is free on 89; Jill is free about 30 frames sooner (measured with Magneto)."
+    ],
+    "ev": {
+     "k": "punish",
+     "at": 61,
+     "blocked": 31,
+     "from": 59
+    }
+   },
+   {
+    "a": "thr1",
+    "d": "tag",
+    "tr": true,
+    "uses": [
+     "s.HP active on 7"
+    ],
+    "basis": "inferred",
+    "side": "R",
+    "short": "tag hits",
+    "title": "Captain Commando's kick hits Jill, still recovering",
+    "why": [
+     "LP+LK can't be entered in the get-up: with True Reversals a press on exactly frame 1 starts the tag there (pl_change_ck, measured).",
+     "From the tag's first frame Ryu can't be hit or thrown (measured)."
+    ],
+    "ev": {
+     "k": "hitM",
+     "at": 26,
+     "by": "tag"
+    }
    }
   ],
   "basis": {
-   "data": 73,
-   "inferred": 11,
-   "rule": 12
+   "data": 66,
+   "inferred": 36,
+   "rule": 10
   }
  },
  "asDefender": {
@@ -2650,6 +2916,7 @@
    "gSlp": 69,
    "gOvh": null,
    "gIoh": 69,
+   "gCrhp": 69,
    "iohLow": 83.46875,
    "cTop": 67,
    "ioh": {
@@ -2672,6 +2939,13 @@
     "cr": true
    },
    "shk": {
+    "s": true,
+    "c": true,
+    "j": true,
+    "cr": true,
+    "ci": true
+   },
+   "crhp": {
     "s": true,
     "c": true,
     "j": true,
@@ -2704,9 +2978,9 @@
     "short": "cr.LK"
    },
    {
-    "id": "shk",
-    "name": "Meaty s.HK",
-    "short": "s.HK"
+    "id": "crhp",
+    "name": "Meaty cr.HP (the launcher)",
+    "short": "cr.HP"
    },
    {
     "id": "slp",
@@ -2731,14 +3005,8 @@
    },
    {
     "id": "bait",
-    "name": "Wait and block",
-    "short": "Bait"
-   },
-   {
-    "id": "psy",
-    "name": "Psylocke α assist alone",
-    "short": "Assist",
-    "kd": "slam"
+    "name": "Shimmy (back off and block)",
+    "short": "Shimmy"
    },
    {
     "id": "dashpsy",
@@ -2773,7 +3041,7 @@
    {
     "id": "tje",
     "name": "Empty tri-jump, cr.LK on landing",
-    "why": "Magneto's air dash comes out 10 frames into the super jump at the earliest and lasts 23 frames, skimming 16 dots up, then he falls for 10 more: the earliest empty tri-jump after a knockdown lands on frame 19 (measured)"
+    "why": "Magneto's air dash comes out 10 frames into the super jump at the earliest and lasts 23 frames, 16 dots up; he falls for 10 more: the earliest empty tri-jump after a knockdown lands on frame 19 (measured)"
    }
   ],
   "defences": [
@@ -2809,8 +3077,8 @@
    },
    {
     "id": "tech",
-    "name": "Hold →, mash HP (tech; else s.HP)",
-    "short": "→+HP"
+    "name": "Throw attempt (→+HP mashed; out of reach, s.HP)",
+    "short": "Throw"
    },
    {
     "id": "pb",
@@ -2823,9 +3091,24 @@
     "short": "No rev."
    },
    {
+    "id": "up_charging_stars",
+    "name": "↑ on frame 1, then Charging Stars on frame 2 (↓↘→ + P)",
+    "short": "↑ Charging Stars"
+   },
+   {
+    "id": "up_rocket_launcher",
+    "name": "↑ on frame 1, then Rocket Launcher on frame 2 (↓↘→ + 2K)",
+    "short": "↑ Rocket Launcher"
+   },
+   {
     "id": "mash",
     "name": "Mash cr.LP",
     "short": "Mash"
+   },
+   {
+    "id": "tag",
+    "name": "Raw tag (LP+LK: partner 1)",
+    "short": "Raw tag"
    },
    {
     "id": "roll",
@@ -2857,12 +3140,12 @@
     ]
    },
    {
-    "a": "shk",
+    "a": "crhp",
     "d": "sg",
     "tr": false,
     "side": "N",
     "short": "block",
-    "title": "Blocked standing: Magneto -9, out of reach",
+    "title": "Blocked standing: Magneto -14, out of reach",
     "why": [
      "A mid is blocked standing or crouching."
     ],
@@ -2876,9 +3159,9 @@
     },
     "basis": "inferred",
     "uses": [
-     "s.HK (mid) reaches Jill's standing guard: true",
-     "s.HK on block -9",
-     "a punish reaches Magneto after the s.HK's pushback (not modelled; measured with Magneto's s.HK: out of reach)"
+     "cr.HP (mid) reaches Jill's standing guard: true",
+     "cr.HP on block -14",
+     "a punish reaches Magneto after the cr.HP's pushback (not modelled; measured with Magneto's s.HK: out of reach)"
     ]
    },
    {
@@ -2942,7 +3225,7 @@
     "short": "hit",
     "title": "The cross-up turns the guard around",
     "why": [
-     "Magneto lands behind Jill: back is now the other way."
+     "Magneto lands behind Jill: back is the other way."
     ],
     "ev": {
      "k": "hitR",
@@ -2965,7 +3248,7 @@
     "short": "thrown",
     "title": "Thrown on frame 4",
     "why": [
-     "Jill can't be thrown during the get-up nor before nml_catch_ng_timer is 0. It reaches 0 on frame 4 in Jill's own move, and which side moves first swaps every frame (pl_list_set, game_timer0 & 1): a throw on frame 4 grabs only when Jill's side moved first, and the setup makes it so (measured).",
+     "Jill can't be thrown during the get-up or before nml_catch_ng_timer reaches 0, on frame 4 of his own move. Which side moves first swaps every frame (pl_list_set, game_timer0 & 1): a throw on frame 4 grabs only when Jill's side moves first, and the setup arranges that (measured).",
      "With nothing out Jill isn't guarding, and can be thrown (catch_ck refuses only N_GUARD)."
     ],
     "ev": {
@@ -2990,33 +3273,6 @@
     },
     "basis": "rule",
     "uses": []
-   },
-   {
-    "a": "psy",
-    "d": "sg",
-    "tr": false,
-    "side": "M",
-    "short": "blocked, then low",
-    "title": "Blocks the assist; Magneto dashes in low",
-    "why": [
-     "An assist's attack counts for proximity guard like the point's own.",
-     "A mid is blocked standing or crouching.",
-     "Magneto is free while Jill still guards standing: his cr.LK, a low, hits on frame 28."
-    ],
-    "ev": {
-     "k": "blk",
-     "at": 2,
-     "from": 2,
-     "crouch": false,
-     "by": "psy",
-     "then": 28
-    },
-    "basis": "inferred",
-    "uses": [
-     "cr.LK (low, start-up 2) reaches Jill's standing guard: true",
-     "Magneto is free first by Magneto's margin (a forward dash under the Psy-Blade), measured only with Magneto against Ryu"
-    ],
-    "kd": "slam"
    },
    {
     "a": "dashpsy",
@@ -3069,7 +3325,7 @@
     "short": "block",
     "title": "No throw yet: s.HP is blocked",
     "why": [
-     "Jill can't be thrown during the get-up nor before nml_catch_ng_timer is 0. It reaches 0 on frame 4 in Jill's own move, and which side moves first swaps every frame (pl_list_set, game_timer0 & 1): a throw on frame 4 grabs only when Jill's side moved first, and the setup makes it so (measured).",
+     "Jill can't be thrown during the get-up or before nml_catch_ng_timer reaches 0, on frame 4 of his own move. Which side moves first swaps every frame (pl_list_set, game_timer0 & 1): a throw on frame 4 grabs only when Jill's side moves first, and the setup arranges that (measured).",
      "No throw comes out before frame 4 (nor on frame 4 when Magneto's side moves first): the →+HP is Magneto's s.HP (pl_nml_atck_ck)."
     ],
     "ev": {
@@ -3109,12 +3365,12 @@
     ]
    },
    {
-    "a": "shk",
+    "a": "crhp",
     "d": "cg",
     "tr": false,
     "side": "N",
     "short": "block",
-    "title": "Blocked crouching: Magneto -9, out of reach",
+    "title": "Blocked crouching: Magneto -14, out of reach",
     "why": [
      "A mid is blocked standing or crouching."
     ],
@@ -3128,9 +3384,9 @@
     },
     "basis": "inferred",
     "uses": [
-     "s.HK (mid) reaches Jill's crouching guard: true",
-     "s.HK on block -9",
-     "a punish reaches Magneto after the s.HK's pushback (not modelled; measured with Magneto's s.HK: out of reach)"
+     "cr.HP (mid) reaches Jill's crouching guard: true",
+     "cr.HP on block -14",
+     "a punish reaches Magneto after the cr.HP's pushback (not modelled; measured with Magneto's s.HK: out of reach)"
     ]
    },
    {
@@ -3181,7 +3437,7 @@
     "short": "hit",
     "title": "The cross-up turns the guard around",
     "why": [
-     "Magneto lands behind Jill: back is now the other way."
+     "Magneto lands behind Jill: back is the other way."
     ],
     "ev": {
      "k": "hitR",
@@ -3204,7 +3460,7 @@
     "short": "thrown",
     "title": "Thrown on frame 4",
     "why": [
-     "Jill can't be thrown during the get-up nor before nml_catch_ng_timer is 0. It reaches 0 on frame 4 in Jill's own move, and which side moves first swaps every frame (pl_list_set, game_timer0 & 1): a throw on frame 4 grabs only when Jill's side moved first, and the setup makes it so (measured).",
+     "Jill can't be thrown during the get-up or before nml_catch_ng_timer reaches 0, on frame 4 of his own move. Which side moves first swaps every frame (pl_list_set, game_timer0 & 1): a throw on frame 4 grabs only when Jill's side moves first, and the setup arranges that (measured).",
      "With nothing out Jill isn't guarding, and can be thrown (catch_ck refuses only N_GUARD)."
     ],
     "ev": {
@@ -3231,31 +3487,6 @@
     },
     "basis": "rule",
     "uses": []
-   },
-   {
-    "a": "psy",
-    "d": "cg",
-    "tr": false,
-    "side": "N",
-    "short": "block",
-    "title": "Blocks the assist",
-    "why": [
-     "An assist's attack counts for proximity guard like the point's own.",
-     "A mid is blocked standing or crouching."
-    ],
-    "ev": {
-     "k": "blk",
-     "at": 2,
-     "from": 2,
-     "crouch": true,
-     "by": "psy",
-     "why": "Magneto is ahead, but Jill is crouch-guarding: his lows are blocked and no overhead of his is fast enough (measured with Magneto against Ryu)."
-    },
-    "basis": "data",
-    "uses": [
-     "the Psy-Blade reaches the height of Jill's crouching guard: true"
-    ],
-    "kd": "slam"
    },
    {
     "a": "dashpsy",
@@ -3310,7 +3541,7 @@
     "short": "block",
     "title": "No throw yet: s.HP is blocked",
     "why": [
-     "Jill can't be thrown during the get-up nor before nml_catch_ng_timer is 0. It reaches 0 on frame 4 in Jill's own move, and which side moves first swaps every frame (pl_list_set, game_timer0 & 1): a throw on frame 4 grabs only when Jill's side moved first, and the setup makes it so (measured).",
+     "Jill can't be thrown during the get-up or before nml_catch_ng_timer reaches 0, on frame 4 of his own move. Which side moves first swaps every frame (pl_list_set, game_timer0 & 1): a throw on frame 4 grabs only when Jill's side moves first, and the setup arranges that (measured).",
      "No throw comes out before frame 4 (nor on frame 4 when Magneto's side moves first): the →+HP is Magneto's s.HP (pl_nml_atck_ck)."
     ],
     "ev": {
@@ -3348,7 +3579,7 @@
     ]
    },
    {
-    "a": "shk",
+    "a": "crhp",
     "d": "xg",
     "tr": false,
     "side": "M",
@@ -3365,7 +3596,7 @@
     },
     "basis": "data",
     "uses": [
-     "s.HK reaches the standing Jill: true"
+     "cr.HP reaches the standing Jill: true"
     ]
    },
    {
@@ -3446,7 +3677,7 @@
     "short": "thrown",
     "title": "Thrown on frame 4",
     "why": [
-     "Jill can't be thrown during the get-up nor before nml_catch_ng_timer is 0. It reaches 0 on frame 4 in Jill's own move, and which side moves first swaps every frame (pl_list_set, game_timer0 & 1): a throw on frame 4 grabs only when Jill's side moved first, and the setup makes it so (measured).",
+     "Jill can't be thrown during the get-up or before nml_catch_ng_timer reaches 0, on frame 4 of his own move. Which side moves first swaps every frame (pl_list_set, game_timer0 & 1): a throw on frame 4 grabs only when Jill's side moves first, and the setup arranges that (measured).",
      "With nothing out Jill isn't guarding, and can be thrown (catch_ck refuses only N_GUARD)."
     ],
     "ev": {
@@ -3471,26 +3702,6 @@
     },
     "basis": "rule",
     "uses": []
-   },
-   {
-    "a": "psy",
-    "d": "xg",
-    "tr": false,
-    "side": "M",
-    "short": "hit",
-    "title": "Holding toward the assist is no guard",
-    "why": [
-     "An assist's attack counts for proximity guard like the point's own."
-    ],
-    "ev": {
-     "k": "hitR",
-     "at": 2,
-     "how": "hi",
-     "by": "psy"
-    },
-    "basis": "rule",
-    "uses": [],
-    "kd": "slam"
    },
    {
     "a": "dashpsy",
@@ -3546,7 +3757,7 @@
     "short": "hit",
     "title": "No throw yet: s.HP hits",
     "why": [
-     "Jill can't be thrown during the get-up nor before nml_catch_ng_timer is 0. It reaches 0 on frame 4 in Jill's own move, and which side moves first swaps every frame (pl_list_set, game_timer0 & 1): a throw on frame 4 grabs only when Jill's side moved first, and the setup makes it so (measured).",
+     "Jill can't be thrown during the get-up or before nml_catch_ng_timer reaches 0, on frame 4 of his own move. Which side moves first swaps every frame (pl_list_set, game_timer0 & 1): a throw on frame 4 grabs only when Jill's side moves first, and the setup arranges that (measured).",
      "No throw comes out before frame 4 (nor on frame 4 when Magneto's side moves first): the →+HP is Magneto's s.HP (pl_nml_atck_ck).",
      "Jill only guards once an attack of Magneto's side is out (proximity guard, pl_guard_req_ck): holding back with nothing out is a walk."
     ],
@@ -3584,12 +3795,12 @@
     ]
    },
    {
-    "a": "shk",
+    "a": "crhp",
     "d": "ub",
     "tr": false,
     "side": "N",
     "short": "block",
-    "title": "Guards standing: blocks the s.HK, Magneto -9, out of reach",
+    "title": "Guards standing: blocks the cr.HP, Magneto -14, out of reach",
     "why": [
      "pl_stand_ret checks guard before jump: with an attack out, ↖ is a standing guard.",
      "A mid is blocked standing or crouching."
@@ -3605,7 +3816,7 @@
     "basis": "inferred",
     "uses": [
      "Jill's pre-jump: 4 frames",
-     "a punish reaches Magneto after the s.HK's pushback (not modelled; measured with Magneto's s.HK: out of reach)"
+     "a punish reaches Magneto after the cr.HP's pushback (not modelled; measured with Magneto's s.HK: out of reach)"
     ]
    },
    {
@@ -3668,7 +3879,7 @@
     "tr": false,
     "side": "M",
     "short": "hit",
-    "title": "↖ points at the attacker now: no guard",
+    "title": "↖ points at the attacker: no guard",
     "why": [
      "Up held as the get-up ends starts the jump on frame 1; its 4 pre-jump frames are on the ground but have the jump's hurt boxes."
     ],
@@ -3693,7 +3904,7 @@
     "short": "block",
     "title": "Jumps clear of the throw; air-guards the normal",
     "why": [
-     "Jill can't be thrown during the get-up nor before nml_catch_ng_timer is 0. It reaches 0 on frame 4 in Jill's own move, and which side moves first swaps every frame (pl_list_set, game_timer0 & 1): a throw on frame 4 grabs only when Jill's side moved first, and the setup makes it so (measured).",
+     "Jill can't be thrown during the get-up or before nml_catch_ng_timer reaches 0, on frame 4 of his own move. Which side moves first swaps every frame (pl_list_set, game_timer0 & 1): a throw on frame 4 grabs only when Jill's side moves first, and the setup arranges that (measured).",
      "Jill leaves the ground on frame 5: a ground throw can't take an airborne fighter (catch_stance_ck), so →+HP comes out as Magneto's s.HP (pl_nml_atck_ck).",
      "Holding up-back, Jill guards it in the air (measured with Ryu)."
     ],
@@ -3731,42 +3942,14 @@
     ]
    },
    {
-    "a": "psy",
-    "d": "ub",
-    "tr": false,
-    "side": "M",
-    "short": "blocked, then low",
-    "title": "Blocks the assist; Magneto dashes in low",
-    "why": [
-     "An assist's attack counts for proximity guard like the point's own.",
-     "pl_stand_ret checks guard before jump: with an attack out, ↖ is a standing guard.",
-     "Magneto is free while Jill still guards standing: his cr.LK, a low, hits on frame 28."
-    ],
-    "ev": {
-     "k": "blk",
-     "at": 2,
-     "from": 2,
-     "crouch": false,
-     "by": "psy",
-     "then": 28
-    },
-    "basis": "inferred",
-    "uses": [
-     "Jill's pre-jump: 4 frames",
-     "cr.LK (low, start-up 2) reaches Jill's standing guard: true",
-     "Magneto is free first by Magneto's margin (a forward dash under the Psy-Blade), measured only with Magneto against Ryu"
-    ],
-    "kd": "slam"
-   },
-   {
     "a": "dashpsy",
     "d": "ub",
     "tr": false,
     "side": "M",
     "short": "hit",
-    "title": "↖ points at the attacker now: the blade hits the jump",
+    "title": "↖ points at the attacker: the blade hits the jump",
     "why": [
-     "Jill turns to face Magneto as the get-up ends, and the stick is read from the new facing (pl_guard_req_ck takes back from the opposing point, wherever it is): a held ↗ is now up-back and a held ↘ is now ↙ (measured with Ryu).",
+     "Jill turns to face Magneto as the get-up ends, and the stick is read from the new facing (pl_guard_req_ck takes back from the opposing point): a held ↗ becomes up-back and a held ↘ becomes ↙ (measured with Ryu).",
      "Up held as the get-up ends starts the jump on frame 1; its 4 pre-jump frames are on the ground but have the jump's hurt boxes.",
      "An assist's attack counts for proximity guard like the point's own."
     ],
@@ -3793,7 +3976,7 @@
     "why": [
      "Up held as the get-up ends starts the jump on frame 1; its 4 pre-jump frames are on the ground but have the jump's hurt boxes.",
      "By frame 6 the jump has risen 20 dots, clear of the cr.LK's hit box.",
-     "Magneto has recovered by frame 19 and Jill only lands on about 51: escaping gains nothing."
+     "Magneto is free on 19 and Jill lands only on about 51: escaping gains nothing."
     ],
     "ev": {
      "k": "esc"
@@ -3841,7 +4024,7 @@
     "why": [
      "Up held as the get-up ends starts the jump on frame 1; its 4 pre-jump frames are on the ground but have the jump's hurt boxes.",
      "The jump's hurt box doesn't come down to the cr.LK's hit box.",
-     "Magneto has recovered by frame 14 and Jill only lands on about 51: escaping gains nothing."
+     "Magneto is free on 14 and Jill lands only on about 51: escaping gains nothing."
     ],
     "ev": {
      "k": "esc"
@@ -3854,12 +4037,12 @@
     ]
    },
    {
-    "a": "shk",
+    "a": "crhp",
     "d": "nj",
     "tr": false,
     "side": "M",
     "short": "hit",
-    "title": "The s.HK catches the jump start",
+    "title": "The cr.HP catches the jump start",
     "why": [
      "Up held as the get-up ends starts the jump on frame 1; its 4 pre-jump frames are on the ground but have the jump's hurt boxes.",
      "Its hit box overlaps the jump's hurt box."
@@ -3873,7 +4056,7 @@
     "basis": "data",
     "uses": [
      "Jill's pre-jump: 4 frames",
-     "s.HK reaches Jill's jump-start hurt box: true"
+     "cr.HP reaches Jill's jump-start hurt box: true"
     ]
    },
    {
@@ -3952,7 +4135,7 @@
     "short": "hit",
     "title": "Jumps clear of the throw; the s.HP catches the jump",
     "why": [
-     "Jill can't be thrown during the get-up nor before nml_catch_ng_timer is 0. It reaches 0 on frame 4 in Jill's own move, and which side moves first swaps every frame (pl_list_set, game_timer0 & 1): a throw on frame 4 grabs only when Jill's side moved first, and the setup makes it so (measured).",
+     "Jill can't be thrown during the get-up or before nml_catch_ng_timer reaches 0, on frame 4 of his own move. Which side moves first swaps every frame (pl_list_set, game_timer0 & 1): a throw on frame 4 grabs only when Jill's side moves first, and the setup arranges that (measured).",
      "Jill leaves the ground on frame 5: a ground throw can't take an airborne fighter (catch_stance_ck), so →+HP comes out as Magneto's s.HP (pl_nml_atck_ck)."
     ],
     "ev": {
@@ -3987,30 +4170,6 @@
     ]
    },
    {
-    "a": "psy",
-    "d": "nj",
-    "tr": false,
-    "side": "M",
-    "short": "hit",
-    "title": "The blade hits the jump start",
-    "why": [
-     "Up held as the get-up ends starts the jump on frame 1; its 4 pre-jump frames are on the ground but have the jump's hurt boxes.",
-     "An assist's attack counts for proximity guard like the point's own."
-    ],
-    "ev": {
-     "k": "hitR",
-     "at": 2,
-     "how": "hi",
-     "by": "psy"
-    },
-    "basis": "data",
-    "uses": [
-     "Jill's pre-jump: 4 frames",
-     "the Psy-Blade reaches the height of the jump's box: true"
-    ],
-    "kd": "slam"
-   },
-   {
     "a": "dashpsy",
     "d": "nj",
     "tr": false,
@@ -4044,7 +4203,7 @@
     "why": [
      "Up held as the get-up ends starts the jump on frame 1; its 4 pre-jump frames are on the ground but have the jump's hurt boxes.",
      "By frame 6 the jump has risen 19 dots, clear of the cr.LK's hit box.",
-     "Magneto has recovered by frame 19 and Jill only lands on about 51: escaping gains nothing."
+     "Magneto is free on 19 and Jill lands only on about 51: escaping gains nothing."
     ],
     "ev": {
      "k": "esc"
@@ -4064,7 +4223,7 @@
     "short": "hit",
     "title": "s.HP catches the jump",
     "why": [
-     "Jill can't be thrown during the get-up nor before nml_catch_ng_timer is 0. It reaches 0 on frame 4 in Jill's own move, and which side moves first swaps every frame (pl_list_set, game_timer0 & 1): a throw on frame 4 grabs only when Jill's side moved first, and the setup makes it so (measured).",
+     "Jill can't be thrown during the get-up or before nml_catch_ng_timer reaches 0, on frame 4 of his own move. Which side moves first swaps every frame (pl_list_set, game_timer0 & 1): a throw on frame 4 grabs only when Jill's side moves first, and the setup arranges that (measured).",
      "No throw comes out before frame 4 (nor on frame 4 when Magneto's side moves first): the →+HP is Magneto's s.HP (pl_nml_atck_ck)."
     ],
     "ev": {
@@ -4089,7 +4248,7 @@
     "why": [
      "Up held as the get-up ends starts the jump on frame 1; its 4 pre-jump frames are on the ground but have the jump's hurt boxes.",
      "The jump's hurt box doesn't come down to the cr.LK's hit box.",
-     "Magneto has recovered by frame 14 and Jill only lands on about 51: escaping gains nothing."
+     "Magneto is free on 14 and Jill lands only on about 51: escaping gains nothing."
     ],
     "ev": {
      "k": "esc"
@@ -4102,12 +4261,12 @@
     ]
    },
    {
-    "a": "shk",
+    "a": "crhp",
     "d": "fj",
     "tr": false,
     "side": "M",
     "short": "hit",
-    "title": "The s.HK catches the jump start",
+    "title": "The cr.HP catches the jump start",
     "why": [
      "Up held as the get-up ends starts the jump on frame 1; its 4 pre-jump frames are on the ground but have the jump's hurt boxes.",
      "Its hit box overlaps the jump's hurt box."
@@ -4121,7 +4280,7 @@
     "basis": "data",
     "uses": [
      "Jill's pre-jump: 4 frames",
-     "s.HK reaches Jill's jump-start hurt box: true"
+     "cr.HP reaches Jill's jump-start hurt box: true"
     ]
    },
    {
@@ -4177,7 +4336,7 @@
     "short": "blocked, then low",
     "title": "Blocked the cross-up; Magneto goes low",
     "why": [
-     "Jill turns to face Magneto as the get-up ends, and the stick is read from the new facing (pl_guard_req_ck takes back from the opposing point, wherever it is): a held ↗ is now up-back and a held ↘ is now ↙ (measured with Ryu).",
+     "Jill turns to face Magneto as the get-up ends, and the stick is read from the new facing (pl_guard_req_ck takes back from the opposing point): a held ↗ becomes up-back and a held ↘ becomes ↙ (measured with Ryu).",
      "pl_stand_ret checks guard before jump: with an attack out, ↖ is a standing guard.",
      "Magneto is free while Jill still guards standing: his cr.LK, a low, hits on frame 19."
     ],
@@ -4205,7 +4364,7 @@
     "short": "hit",
     "title": "Jumps clear of the throw; the s.HP catches the jump",
     "why": [
-     "Jill can't be thrown during the get-up nor before nml_catch_ng_timer is 0. It reaches 0 on frame 4 in Jill's own move, and which side moves first swaps every frame (pl_list_set, game_timer0 & 1): a throw on frame 4 grabs only when Jill's side moved first, and the setup makes it so (measured).",
+     "Jill can't be thrown during the get-up or before nml_catch_ng_timer reaches 0, on frame 4 of his own move. Which side moves first swaps every frame (pl_list_set, game_timer0 & 1): a throw on frame 4 grabs only when Jill's side moves first, and the setup arranges that (measured).",
      "Jill leaves the ground on frame 5: a ground throw can't take an airborne fighter (catch_stance_ck), so →+HP comes out as Magneto's s.HP (pl_nml_atck_ck)."
     ],
     "ev": {
@@ -4240,38 +4399,14 @@
     ]
    },
    {
-    "a": "psy",
-    "d": "fj",
-    "tr": false,
-    "side": "M",
-    "short": "hit",
-    "title": "The blade hits the jump start",
-    "why": [
-     "Up held as the get-up ends starts the jump on frame 1; its 4 pre-jump frames are on the ground but have the jump's hurt boxes.",
-     "An assist's attack counts for proximity guard like the point's own."
-    ],
-    "ev": {
-     "k": "hitR",
-     "at": 2,
-     "how": "hi",
-     "by": "psy"
-    },
-    "basis": "data",
-    "uses": [
-     "Jill's pre-jump: 4 frames",
-     "the Psy-Blade reaches the height of the jump's box: true"
-    ],
-    "kd": "slam"
-   },
-   {
     "a": "dashpsy",
     "d": "fj",
     "tr": false,
     "side": "N",
     "short": "block",
-    "title": "↗ is up-back now: guards the blade standing",
+    "title": "↗ reads as up-back: guards the blade standing",
     "why": [
-     "Jill turns to face Magneto as the get-up ends, and the stick is read from the new facing (pl_guard_req_ck takes back from the opposing point, wherever it is): a held ↗ is now up-back and a held ↘ is now ↙ (measured with Ryu).",
+     "Jill turns to face Magneto as the get-up ends, and the stick is read from the new facing (pl_guard_req_ck takes back from the opposing point): a held ↗ becomes up-back and a held ↘ becomes ↙ (measured with Ryu).",
      "pl_stand_ret checks guard before jump: with an attack out, ↖ is a standing guard.",
      "An assist's attack counts for proximity guard like the point's own."
     ],
@@ -4300,7 +4435,7 @@
     "why": [
      "Up held as the get-up ends starts the jump on frame 1; its 4 pre-jump frames are on the ground but have the jump's hurt boxes.",
      "By frame 6 the jump has risen 19 dots, clear of the cr.LK's hit box.",
-     "Magneto has recovered by frame 19 and Jill only lands on about 51: escaping gains nothing."
+     "Magneto is free on 19 and Jill lands only on about 51: escaping gains nothing."
     ],
     "ev": {
      "k": "esc"
@@ -4320,7 +4455,7 @@
     "short": "hit",
     "title": "s.HP catches the jump",
     "why": [
-     "Jill can't be thrown during the get-up nor before nml_catch_ng_timer is 0. It reaches 0 on frame 4 in Jill's own move, and which side moves first swaps every frame (pl_list_set, game_timer0 & 1): a throw on frame 4 grabs only when Jill's side moved first, and the setup makes it so (measured).",
+     "Jill can't be thrown during the get-up or before nml_catch_ng_timer reaches 0, on frame 4 of his own move. Which side moves first swaps every frame (pl_list_set, game_timer0 & 1): a throw on frame 4 grabs only when Jill's side moves first, and the setup arranges that (measured).",
      "No throw comes out before frame 4 (nor on frame 4 when Magneto's side moves first): the →+HP is Magneto's s.HP (pl_nml_atck_ck)."
     ],
     "ev": {
@@ -4355,7 +4490,7 @@
     "uses": []
    },
    {
-    "a": "shk",
+    "a": "crhp",
     "d": "tech",
     "tr": false,
     "side": "M",
@@ -4419,7 +4554,7 @@
     "short": "blocked, then low",
     "title": "Blocked the cross-up; Magneto goes low",
     "why": [
-     "Magneto lands behind Jill: back is now the other way.",
+     "Magneto lands behind Jill: back is the other way.",
      "Magneto is free while Jill still guards standing: his cr.LK, a low, hits on frame 19."
     ],
     "ev": {
@@ -4445,7 +4580,7 @@
     "short": "tech",
     "title": "Throw broken: both knocked apart",
     "why": [
-     "Jill can't be thrown during the get-up nor before nml_catch_ng_timer is 0. It reaches 0 on frame 4 in Jill's own move, and which side moves first swaps every frame (pl_list_set, game_timer0 & 1): a throw on frame 4 grabs only when Jill's side moved first, and the setup makes it so (measured).",
+     "Jill can't be thrown during the get-up or before nml_catch_ng_timer reaches 0, on frame 4 of his own move. Which side moves first swaps every frame (pl_list_set, game_timer0 & 1): a throw on frame 4 grabs only when Jill's side moves first, and the setup arranges that (measured).",
      "After the 10-frame freeze, ← or → with HP or HK breaks the throw for 4 frames (pl_catch_escape).",
      "Grabbed on frame 4, knocked apart on 27 (measured with Ryu)."
     ],
@@ -4470,29 +4605,9 @@
     },
     "basis": "data",
     "uses": [
-     "Jill's throw reaches 68 dots; the baiting Magneto is about 81.5 dots away on frame 5 (walk_spd_tbl, from the Magneto vs Ryu measurement)",
+     "Jill's throw reaches 68 dots; the shimmying Magneto is about 81.5 dots away on frame 5 (walk_spd_tbl, from the Magneto vs Ryu measurement)",
      "s.HP on block: -1"
     ]
-   },
-   {
-    "a": "psy",
-    "d": "tech",
-    "tr": false,
-    "side": "M",
-    "short": "hit",
-    "title": "Holding → is no guard",
-    "why": [
-     "An assist's attack counts for proximity guard like the point's own."
-    ],
-    "ev": {
-     "k": "hitR",
-     "at": 2,
-     "how": "hi",
-     "by": "psy"
-    },
-    "basis": "rule",
-    "uses": [],
-    "kd": "slam"
    },
    {
     "a": "dashpsy",
@@ -4585,7 +4700,7 @@
     ]
    },
    {
-    "a": "shk",
+    "a": "crhp",
     "d": "pb",
     "tr": false,
     "side": "N",
@@ -4606,7 +4721,7 @@
     },
     "basis": "data",
     "uses": [
-     "s.HK reaches the crouching guard: true"
+     "cr.HP reaches the crouching guard: true"
     ]
    },
    {
@@ -4617,7 +4732,7 @@
     "short": "cr.HP",
     "title": "The s.LP passes over; the cr.HP hits",
     "why": [
-     "Nothing was blocked, so LP+HP isn't a push block: in a crouch the game checks normals before the dash (act_crouching), so it is Jill's cr.HP, pressed on frame 3 (frame 1's press is lost in the get-up; measured with Ryu) and active on 7."
+     "Nothing was blocked, so LP+HP isn't a push block: in a crouch normals are checked before the dash (act_crouching), so it is Jill's cr.HP, pressed on frame 3 (frame 1's press is lost in the get-up; measured with Ryu) and active on 7."
     ],
     "ev": {
      "k": "hitM",
@@ -4686,8 +4801,8 @@
     "short": "tech",
     "title": "Thrown, but the mash breaks it",
     "why": [
-     "Nothing was blocked, so LP+HP isn't a push block: in a crouch the game checks normals before the dash (act_crouching), so it is Jill's cr.HP, pressed on frame 3 (frame 1's press is lost in the get-up; measured with Ryu) and active on 7.",
-     "Jill can't be thrown during the get-up nor before nml_catch_ng_timer is 0. It reaches 0 on frame 4 in Jill's own move, and which side moves first swaps every frame (pl_list_set, game_timer0 & 1): a throw on frame 4 grabs only when Jill's side moved first, and the setup makes it so (measured).",
+     "Nothing was blocked, so LP+HP isn't a push block: in a crouch normals are checked before the dash (act_crouching), so it is Jill's cr.HP, pressed on frame 3 (frame 1's press is lost in the get-up; measured with Ryu) and active on 7.",
+     "Jill can't be thrown during the get-up or before nml_catch_ng_timer reaches 0, on frame 4 of his own move. Which side moves first swaps every frame (pl_list_set, game_timer0 & 1): a throw on frame 4 grabs only when Jill's side moves first, and the setup arranges that (measured).",
      "A fighter starting an attack can be thrown, but ↙ holds back, so an HP pressed in the 4 frames after the throw's freeze breaks it (pl_catch_escape: ← or → with HP or HK). Grabbed on 4, apart on 27 (measured with Ryu)."
     ],
     "ev": {
@@ -4709,8 +4824,8 @@
     "short": "block",
     "title": "Magneto blocks the cr.HP, pushed out of reach",
     "why": [
-     "Nothing was blocked, so LP+HP isn't a push block: in a crouch the game checks normals before the dash (act_crouching), so it is Jill's cr.HP, pressed on frame 3 (frame 1's press is lost in the get-up; measured with Ryu) and active on 7.",
-     "Blocked it leaves Jill -1, but the block pushes Magneto away and nothing of his reaches before Jill recovers."
+     "Nothing was blocked, so LP+HP isn't a push block: in a crouch normals are checked before the dash (act_crouching), so it is Jill's cr.HP, pressed on frame 3 (frame 1's press is lost in the get-up; measured with Ryu) and active on 7.",
+     "Blocked, it leaves Jill -1, but the block pushes Magneto away: nothing of his reaches before Jill recovers."
     ],
     "ev": {
      "k": "none",
@@ -4723,31 +4838,6 @@
     ]
    },
    {
-    "a": "psy",
-    "d": "pb",
-    "tr": false,
-    "side": "N",
-    "short": "push",
-    "title": "Blocks; the push block moves Psylocke",
-    "why": [
-     "A push block moves the fighter whose attack was blocked (dm_at_w)."
-    ],
-    "ev": {
-     "k": "blk",
-     "at": 2,
-     "from": 2,
-     "crouch": true,
-     "by": "psy",
-     "pb": true,
-     "why": "Magneto is ahead, but Jill is crouch-guarding: his lows are blocked and no overhead of his is fast enough (measured with Magneto against Ryu)."
-    },
-    "basis": "data",
-    "uses": [
-     "the Psy-Blade reaches the crouching guard's height: true"
-    ],
-    "kd": "slam"
-   },
-   {
     "a": "dashpsy",
     "d": "pb",
     "tr": false,
@@ -4755,7 +4845,7 @@
     "short": "hit",
     "title": "The cross-up: ↙ points at the attacker",
     "why": [
-     "Jill turns to face Magneto as the get-up ends, and the stick is read from the new facing (pl_guard_req_ck takes back from the opposing point, wherever it is): a held ↗ is now up-back and a held ↘ is now ↙ (measured with Ryu).",
+     "Jill turns to face Magneto as the get-up ends, and the stick is read from the new facing (pl_guard_req_ck takes back from the opposing point): a held ↗ becomes up-back and a held ↘ becomes ↙ (measured with Ryu).",
      "An assist's attack counts for proximity guard like the point's own."
     ],
     "ev": {
@@ -4778,7 +4868,7 @@
     "short": "hit",
     "title": "The cr.LK hits the cr.HP's start-up",
     "why": [
-     "Nothing was blocked, so LP+HP isn't a push block: in a crouch the game checks normals before the dash (act_crouching), so it is Jill's cr.HP, pressed on frame 3 (frame 1's press is lost in the get-up; measured with Ryu) and active on 7.",
+     "Nothing was blocked, so LP+HP isn't a push block: in a crouch normals are checked before the dash (act_crouching), so it is Jill's cr.HP, pressed on frame 3 (frame 1's press is lost in the get-up; measured with Ryu) and active on 7.",
      "An attack's start-up is no guard."
     ],
     "ev": {
@@ -4801,7 +4891,7 @@
     "short": "hit",
     "title": "The s.HP hits the cr.HP's start-up",
     "why": [
-     "Nothing was blocked, so LP+HP isn't a push block: in a crouch the game checks normals before the dash (act_crouching), so it is Jill's cr.HP, pressed on frame 3 (frame 1's press is lost in the get-up; measured with Ryu) and active on 7.",
+     "Nothing was blocked, so LP+HP isn't a push block: in a crouch normals are checked before the dash (act_crouching), so it is Jill's cr.HP, pressed on frame 3 (frame 1's press is lost in the get-up; measured with Ryu) and active on 7.",
      "An attack's start-up is no guard."
     ],
     "ev": {
@@ -4839,12 +4929,12 @@
     ]
    },
    {
-    "a": "shk",
+    "a": "crhp",
     "d": "srk",
     "tr": false,
     "side": "M",
     "short": "hit",
-    "title": "No reversal: the s.HK hits",
+    "title": "No reversal: the cr.HP hits",
     "why": [
      "In the original game a special pressed during the get-up is refused (sp_ok_ck, N_GET_UP) and the earliest one starts on frame 2: Jill stands up holding the motion's last direction, not guarding."
     ],
@@ -4856,7 +4946,7 @@
     },
     "basis": "data",
     "uses": [
-     "s.HK reaches the crouch: true; its first picture: true"
+     "cr.HP reaches the crouch: true; its first picture: true"
     ]
    },
    {
@@ -4902,10 +4992,10 @@
     "tr": false,
     "side": "M",
     "short": "hit",
-    "title": "No reversal; ↘ is now a crouching guard, and the j.HK is an overhead",
+    "title": "No reversal; ↘ reads as a crouching guard, and the j.HK is an overhead",
     "why": [
      "In the original game a special pressed during the get-up is refused (sp_ok_ck, N_GET_UP) and the earliest one starts on frame 2: Jill stands up holding the motion's last direction, not guarding.",
-     "Jill turns to face Magneto as the get-up ends, and the stick is read from the new facing (pl_guard_req_ck takes back from the opposing point, wherever it is): a held ↗ is now up-back and a held ↘ is now ↙ (measured with Ryu).",
+     "Jill turns to face Magneto as the get-up ends, and the stick is read from the new facing (pl_guard_req_ck takes back from the opposing point): a held ↗ becomes up-back and a held ↘ becomes ↙ (measured with Ryu).",
      "The j.HK is an overhead: a crouching guard can't stop it. Its box faces away from Jill and reaches the front of his turned crouch from up to 38 dots behind, so the spacing decides it (measured with Magneto's j.HK vs Ryu: hit on frame 2 from 15 dots behind, a miss by under a dot from about 30)."
     ],
     "ev": {
@@ -4930,7 +5020,7 @@
     "title": "No reversal: thrown on frame 4",
     "why": [
      "In the original game a special pressed during the get-up is refused (sp_ok_ck, N_GET_UP) and the earliest one starts on frame 2: Jill stands up holding the motion's last direction, not guarding.",
-     "Jill can't be thrown during the get-up nor before nml_catch_ng_timer is 0. It reaches 0 on frame 4 in Jill's own move, and which side moves first swaps every frame (pl_list_set, game_timer0 & 1): a throw on frame 4 grabs only when Jill's side moved first, and the setup makes it so (measured)."
+     "Jill can't be thrown during the get-up or before nml_catch_ng_timer reaches 0, on frame 4 of his own move. Which side moves first swaps every frame (pl_list_set, game_timer0 & 1): a throw on frame 4 grabs only when Jill's side moves first, and the setup arranges that (measured)."
     ],
     "ev": {
      "k": "thrR",
@@ -4958,38 +5048,15 @@
     "uses": []
    },
    {
-    "a": "psy",
-    "d": "srk",
-    "tr": false,
-    "side": "M",
-    "short": "hit",
-    "title": "No reversal: the blade hits",
-    "why": [
-     "In the original game a special pressed during the get-up is refused (sp_ok_ck, N_GET_UP) and the earliest one starts on frame 2: Jill stands up holding the motion's last direction, not guarding.",
-     "An assist's attack counts for proximity guard like the point's own."
-    ],
-    "ev": {
-     "k": "hitR",
-     "at": 2,
-     "how": "cr",
-     "by": "psy"
-    },
-    "basis": "data",
-    "uses": [
-     "the blade reaches the crouch: true"
-    ],
-    "kd": "slam"
-   },
-   {
     "a": "dashpsy",
     "d": "srk",
     "tr": false,
     "side": "N",
     "short": "block",
-    "title": "No reversal; ↘ is now a crouching guard",
+    "title": "No reversal; ↘ reads as a crouching guard",
     "why": [
      "In the original game a special pressed during the get-up is refused (sp_ok_ck, N_GET_UP) and the earliest one starts on frame 2: Jill stands up holding the motion's last direction, not guarding.",
-     "Jill turns to face Magneto as the get-up ends, and the stick is read from the new facing (pl_guard_req_ck takes back from the opposing point, wherever it is): a held ↗ is now up-back and a held ↘ is now ↙ (measured with Ryu).",
+     "Jill turns to face Magneto as the get-up ends, and the stick is read from the new facing (pl_guard_req_ck takes back from the opposing point): a held ↗ becomes up-back and a held ↘ becomes ↙ (measured with Ryu).",
      "An assist's attack counts for proximity guard like the point's own.",
      "A mid is blocked standing or crouching."
     ],
@@ -5052,13 +5119,307 @@
    },
    {
     "a": "meaty",
+    "d": "up_charging_stars",
+    "tr": false,
+    "uses": [],
+    "side": "R",
+    "short": "reversal",
+    "title": "Avoids the cr.LK, then the Charging Stars hits Magneto on frame 10",
+    "why": [
+     "Up on frame 1: the cr.LK passes under the jump's start-up. The Charging Stars starts on frame 2."
+    ],
+    "basis": "measured",
+    "ev": {
+     "k": "hitM",
+     "at": 10,
+     "by": "rev"
+    }
+   },
+   {
+    "a": "crhp",
+    "d": "up_charging_stars",
+    "tr": false,
+    "uses": [],
+    "side": "N",
+    "short": "…",
+    "title": "Not worked out or tested yet",
+    "why": [],
+    "ev": {
+     "k": "none"
+    },
+    "basis": "inferred"
+   },
+   {
+    "a": "slp",
+    "d": "up_charging_stars",
+    "tr": false,
+    "uses": [],
+    "side": "N",
+    "short": "…",
+    "title": "Not worked out or tested yet",
+    "why": [],
+    "ev": {
+     "k": "none"
+    },
+    "basis": "inferred"
+   },
+   {
+    "a": "tjf",
+    "d": "up_charging_stars",
+    "tr": false,
+    "uses": [],
+    "side": "N",
+    "short": "…",
+    "title": "Not worked out or tested yet",
+    "why": [],
+    "ev": {
+     "k": "none"
+    },
+    "basis": "inferred"
+   },
+   {
+    "a": "tjx",
+    "d": "up_charging_stars",
+    "tr": false,
+    "uses": [],
+    "side": "N",
+    "short": "…",
+    "title": "Not worked out or tested yet",
+    "why": [],
+    "ev": {
+     "k": "none"
+    },
+    "basis": "inferred",
+    "kd": "slam"
+   },
+   {
+    "a": "thr4",
+    "d": "up_charging_stars",
+    "tr": false,
+    "uses": [],
+    "side": "N",
+    "short": "…",
+    "title": "Not worked out or tested yet",
+    "why": [],
+    "ev": {
+     "k": "none"
+    },
+    "basis": "inferred"
+   },
+   {
+    "a": "bait",
+    "d": "up_charging_stars",
+    "tr": false,
+    "uses": [],
+    "side": "N",
+    "short": "…",
+    "title": "Not worked out or tested yet",
+    "why": [],
+    "ev": {
+     "k": "none"
+    },
+    "basis": "inferred"
+   },
+   {
+    "a": "dashpsy",
+    "d": "up_charging_stars",
+    "tr": false,
+    "uses": [],
+    "side": "N",
+    "short": "…",
+    "title": "Not worked out or tested yet",
+    "why": [],
+    "ev": {
+     "k": "none"
+    },
+    "basis": "inferred",
+    "kd": "slam"
+   },
+   {
+    "a": "late",
+    "d": "up_charging_stars",
+    "tr": false,
+    "uses": [],
+    "side": "N",
+    "short": "…",
+    "title": "Not worked out or tested yet",
+    "why": [],
+    "ev": {
+     "k": "none"
+    },
+    "basis": "inferred"
+   },
+   {
+    "a": "thr1",
+    "d": "up_charging_stars",
+    "tr": false,
+    "uses": [],
+    "side": "N",
+    "short": "…",
+    "title": "Not worked out or tested yet",
+    "why": [],
+    "ev": {
+     "k": "none"
+    },
+    "basis": "inferred"
+   },
+   {
+    "a": "meaty",
+    "d": "up_rocket_launcher",
+    "tr": false,
+    "uses": [],
+    "side": "M",
+    "short": "hit",
+    "title": "Avoids the cr.LK on frame 1, then it hits the Rocket Launcher on 2",
+    "basis": "measured",
+    "why": [
+     "Up on frame 1: the cr.LK passes under the jump's start-up. The Rocket Launcher starts on frame 2.",
+     "The move has no protection as it starts, and the cr.LK is active to frame 4. Against a low whose last active frame is 1, it wins."
+    ],
+    "ev": {
+     "k": "hitR",
+     "at": 2,
+     "how": "hi",
+     "by": "att"
+    }
+   },
+   {
+    "a": "crhp",
+    "d": "up_rocket_launcher",
+    "tr": false,
+    "uses": [],
+    "side": "N",
+    "short": "…",
+    "title": "Not worked out or tested yet",
+    "why": [],
+    "ev": {
+     "k": "none"
+    },
+    "basis": "inferred"
+   },
+   {
+    "a": "slp",
+    "d": "up_rocket_launcher",
+    "tr": false,
+    "uses": [],
+    "side": "N",
+    "short": "…",
+    "title": "Not worked out or tested yet",
+    "why": [],
+    "ev": {
+     "k": "none"
+    },
+    "basis": "inferred"
+   },
+   {
+    "a": "tjf",
+    "d": "up_rocket_launcher",
+    "tr": false,
+    "uses": [],
+    "side": "N",
+    "short": "…",
+    "title": "Not worked out or tested yet",
+    "why": [],
+    "ev": {
+     "k": "none"
+    },
+    "basis": "inferred"
+   },
+   {
+    "a": "tjx",
+    "d": "up_rocket_launcher",
+    "tr": false,
+    "uses": [],
+    "side": "N",
+    "short": "…",
+    "title": "Not worked out or tested yet",
+    "why": [],
+    "ev": {
+     "k": "none"
+    },
+    "basis": "inferred",
+    "kd": "slam"
+   },
+   {
+    "a": "thr4",
+    "d": "up_rocket_launcher",
+    "tr": false,
+    "uses": [],
+    "side": "N",
+    "short": "…",
+    "title": "Not worked out or tested yet",
+    "why": [],
+    "ev": {
+     "k": "none"
+    },
+    "basis": "inferred"
+   },
+   {
+    "a": "bait",
+    "d": "up_rocket_launcher",
+    "tr": false,
+    "uses": [],
+    "side": "N",
+    "short": "…",
+    "title": "Not worked out or tested yet",
+    "why": [],
+    "ev": {
+     "k": "none"
+    },
+    "basis": "inferred"
+   },
+   {
+    "a": "dashpsy",
+    "d": "up_rocket_launcher",
+    "tr": false,
+    "uses": [],
+    "side": "N",
+    "short": "…",
+    "title": "Not worked out or tested yet",
+    "why": [],
+    "ev": {
+     "k": "none"
+    },
+    "basis": "inferred",
+    "kd": "slam"
+   },
+   {
+    "a": "late",
+    "d": "up_rocket_launcher",
+    "tr": false,
+    "uses": [],
+    "side": "N",
+    "short": "…",
+    "title": "Not worked out or tested yet",
+    "why": [],
+    "ev": {
+     "k": "none"
+    },
+    "basis": "inferred"
+   },
+   {
+    "a": "thr1",
+    "d": "up_rocket_launcher",
+    "tr": false,
+    "uses": [],
+    "side": "N",
+    "short": "…",
+    "title": "Not worked out or tested yet",
+    "why": [],
+    "ev": {
+     "k": "none"
+    },
+    "basis": "inferred"
+   },
+   {
+    "a": "meaty",
     "d": "mash",
     "tr": false,
     "side": "M",
     "short": "hit",
     "title": "The attack is active first",
     "why": [
-     "Normals are not held over from the get-up, so the jab has to be pressed on frame 1 itself; a mash does that.",
+     "Normals aren't held over from the get-up: the jab must be pressed on frame 1 itself, as a mash does.",
      "It is active on frame 5."
     ],
     "ev": {
@@ -5074,14 +5435,14 @@
     ]
    },
    {
-    "a": "shk",
+    "a": "crhp",
     "d": "mash",
     "tr": false,
     "side": "M",
     "short": "hit",
     "title": "The attack is active first",
     "why": [
-     "Normals are not held over from the get-up, so the jab has to be pressed on frame 1 itself; a mash does that.",
+     "Normals aren't held over from the get-up: the jab must be pressed on frame 1 itself, as a mash does.",
      "It is active on frame 5."
     ],
     "ev": {
@@ -5093,7 +5454,7 @@
     "basis": "data",
     "uses": [
      "cr.LP pressed on frame 2 (the mash presses on even frames), active on 5",
-     "s.HK reaches the crouch: true"
+     "cr.HP reaches the crouch: true"
     ]
    },
    {
@@ -5170,7 +5531,7 @@
     "short": "thrown",
     "title": "Thrown as the jab comes out",
     "why": [
-     "Jill can't be thrown during the get-up nor before nml_catch_ng_timer is 0. It reaches 0 on frame 4 in Jill's own move, and which side moves first swaps every frame (pl_list_set, game_timer0 & 1): a throw on frame 4 grabs only when Jill's side moved first, and the setup makes it so (measured).",
+     "Jill can't be thrown during the get-up or before nml_catch_ng_timer reaches 0, on frame 4 of his own move. Which side moves first swaps every frame (pl_list_set, game_timer0 & 1): a throw on frame 4 grabs only when Jill's side moves first, and the setup arranges that (measured).",
      "Throws are settled before the frame's hit check (play_move), so a throw beats an attack that becomes active that frame."
     ],
     "ev": {
@@ -5190,7 +5551,7 @@
     "short": "punished",
     "title": "The jabs are blocked; Magneto punishes the crouching jabber",
     "why": [
-     "Magneto blocks the jab and is free before Jill stops jabbing. Jill crouches as he jabs, so the follow-up is the quickest normal that reaches a crouch (Magneto against Ryu: free on 26, his cr.LP reaches the crouching Ryu from 222 units and hits on 30 with no dash; the s.LP blast passes over a crouch; measured by the runner's s.punish)."
+     "Magneto blocks the jab and is free before Jill stops jabbing. Jill crouches as he jabs, so the follow-up is the quickest normal that reaches a crouch (measured with Magneto against Ryu: free on 26, his cr.LP reaches the crouching Ryu from 222 units and hits on 30 with no dash; the s.LP blast passes over a crouch)."
     ],
     "ev": {
      "k": "punish",
@@ -5200,32 +5561,9 @@
     "basis": "inferred",
     "uses": [
      "cr.LP pressed on frame 2 (the mash presses on even frames), active on 5",
-     "cr.LP reaches the baiting Magneto (about 81.5 dots away on frame 5): true",
-     "Magneto is free while Jill still jabs, and something of his reaches the crouching jabber (measured with Magneto against Ryu)"
+     "cr.LP reaches the shimmying Magneto (about 81.5 dots away on frame 5): true",
+     "Magneto is free while Jill still jabs, and something of his reaches the crouching jabber (measured with Magneto: so against Ryu and 22 of 53 others, the rest guard in time)"
     ]
-   },
-   {
-    "a": "psy",
-    "d": "mash",
-    "tr": false,
-    "side": "M",
-    "short": "hit",
-    "title": "The blade is active first",
-    "why": [
-     "An assist's attack counts for proximity guard like the point's own."
-    ],
-    "ev": {
-     "k": "hitR",
-     "at": 2,
-     "how": "cr",
-     "by": "psy"
-    },
-    "basis": "data",
-    "uses": [
-     "cr.LP pressed on frame 2 (the mash presses on even frames), active on 5",
-     "the blade reaches the crouch: true"
-    ],
-    "kd": "slam"
    },
    {
     "a": "dashpsy",
@@ -5296,40 +5634,253 @@
    },
    {
     "a": "meaty",
+    "d": "tag",
+    "tr": false,
+    "uses": [
+     "cr.LK reaches the standing Jill: true"
+    ],
+    "basis": "inferred",
+    "side": "M",
+    "short": "hit",
+    "title": "Hit on frame 1, before the tag can start",
+    "why": [
+     "LP+LK can't be entered in the get-up: the earliest press that counts is frame 2 (pl_change_ck, measured)."
+    ],
+    "ev": {
+     "k": "hitR",
+     "at": 1,
+     "how": "hi",
+     "by": "att"
+    }
+   },
+   {
+    "a": "crhp",
+    "d": "tag",
+    "tr": false,
+    "uses": [
+     "cr.HP reaches the standing Jill: true"
+    ],
+    "basis": "inferred",
+    "side": "M",
+    "short": "hit",
+    "title": "Hit on frame 1, before the tag can start",
+    "why": [
+     "LP+LK can't be entered in the get-up: the earliest press that counts is frame 2 (pl_change_ck, measured)."
+    ],
+    "ev": {
+     "k": "hitR",
+     "at": 1,
+     "how": "hi",
+     "by": "att"
+    }
+   },
+   {
+    "a": "slp",
+    "d": "tag",
+    "tr": false,
+    "uses": [
+     "s.LP reaches the standing Jill: true"
+    ],
+    "basis": "inferred",
+    "side": "M",
+    "short": "hit",
+    "title": "Hit on frame 1, before the tag can start",
+    "why": [
+     "LP+LK can't be entered in the get-up: the earliest press that counts is frame 2 (pl_change_ck, measured)."
+    ],
+    "ev": {
+     "k": "hitR",
+     "at": 1,
+     "how": "hi",
+     "by": "att"
+    }
+   },
+   {
+    "a": "tjf",
+    "d": "tag",
+    "tr": false,
+    "uses": [
+     "j.↓+LK guard: overhead"
+    ],
+    "basis": "inferred",
+    "side": "M",
+    "short": "hit",
+    "title": "Hit on frame 1, before the tag can start",
+    "why": [
+     "LP+LK can't be entered in the get-up: the earliest press that counts is frame 2 (pl_change_ck, measured)."
+    ],
+    "ev": {
+     "k": "hitR",
+     "at": 1,
+     "how": "hi",
+     "by": "att"
+    }
+   },
+   {
+    "a": "tjx",
+    "d": "tag",
+    "tr": false,
+    "uses": [
+     "j.HK guard: overhead",
+     "j.HK's box starts 3 dots ahead of Magneto; Jill's standing front edge is 33 dots out: it touches from up to 30 dots behind, and the cross-up needs more than 14"
+    ],
+    "basis": "inferred",
+    "side": "M",
+    "short": "hit",
+    "title": "Hit on frame 1, before the tag can start",
+    "why": [
+     "LP+LK can't be entered in the get-up: the earliest press that counts is frame 2 (pl_change_ck, measured)."
+    ],
+    "ev": {
+     "k": "hitR",
+     "at": 1,
+     "how": "hi",
+     "by": "att"
+    },
+    "kd": "slam"
+   },
+   {
+    "a": "thr4",
+    "d": "tag",
+    "tr": false,
+    "uses": [],
+    "basis": "inferred",
+    "side": "R",
+    "short": "tag hits",
+    "title": "Captain Commando's kick hits Magneto, still recovering",
+    "why": [
+     "LP+LK can't be entered in the get-up: the earliest press that counts is frame 2 (pl_change_ck, measured).",
+     "From the tag's first frame Jill can't be hit or thrown (measured)."
+    ],
+    "ev": {
+     "k": "hitM",
+     "at": 26,
+     "by": "tag"
+    }
+   },
+   {
+    "a": "bait",
+    "d": "tag",
+    "tr": false,
+    "uses": [],
+    "basis": "inferred",
+    "side": "M",
+    "short": "punished",
+    "title": "Magneto blocks Captain Commando's kick and punishes him",
+    "why": [
+     "LP+LK can't be entered in the get-up: the earliest press that counts is frame 2 (pl_change_ck, measured).",
+     "From the tag's first frame Jill can't be hit or thrown (measured).",
+     "Captain Commando lands on about 49 and is free on 89; Magneto is free about 30 frames sooner (measured with Magneto)."
+    ],
+    "ev": {
+     "k": "punish",
+     "at": 61,
+     "blocked": 31,
+     "from": 59
+    }
+   },
+   {
+    "a": "dashpsy",
+    "d": "tag",
+    "tr": false,
+    "uses": [
+     "the dash and jump over put the attacker behind on frame 1 (drawn, not measured)"
+    ],
+    "basis": "inferred",
+    "side": "R",
+    "short": "hits Psylocke",
+    "title": "Captain Commando's kick hits Psylocke",
+    "why": [
+     "LP+LK can't be entered in the get-up: the earliest press that counts is frame 2 (pl_change_ck, measured).",
+     "From the tag's first frame Jill can't be hit or thrown (measured)."
+    ],
+    "ev": {
+     "k": "hitPsy",
+     "at": 23,
+     "then": 0
+    },
+    "kd": "slam"
+   },
+   {
+    "a": "late",
+    "d": "tag",
+    "tr": false,
+    "uses": [
+     "cr.LK reaches the standing Jill: true"
+    ],
+    "basis": "inferred",
+    "side": "M",
+    "short": "punished",
+    "title": "Magneto blocks Captain Commando's kick and punishes him",
+    "why": [
+     "LP+LK can't be entered in the get-up: the earliest press that counts is frame 2 (pl_change_ck, measured).",
+     "From the tag's first frame Jill can't be hit or thrown (measured).",
+     "Captain Commando lands on about 49 and is free on 89; Magneto is free about 30 frames sooner (measured with Magneto)."
+    ],
+    "ev": {
+     "k": "punish",
+     "at": 61,
+     "blocked": 31,
+     "from": 59
+    }
+   },
+   {
+    "a": "thr1",
+    "d": "tag",
+    "tr": false,
+    "uses": [
+     "s.HP active on 6"
+    ],
+    "basis": "inferred",
+    "side": "R",
+    "short": "tag hits",
+    "title": "Captain Commando's kick hits Magneto, still recovering",
+    "why": [
+     "LP+LK can't be entered in the get-up: the earliest press that counts is frame 2 (pl_change_ck, measured).",
+     "From the tag's first frame Jill can't be hit or thrown (measured)."
+    ],
+    "ev": {
+     "k": "hitM",
+     "at": 26,
+     "by": "tag"
+    }
+   },
+   {
+    "a": "meaty",
     "d": "roll",
     "tr": false,
     "side": "N",
     "short": "n/a",
     "title": "After a sweep he rolls as he lands: no setup is ready",
     "why": [
-     "Jill can roll after a sweep: ← ↙ ↓ + a button during the knockdown, and he rolls forward (42 frames) as he lands, with no lying state (the sweep's reaction sets ukemi_flag, as a throw does; measured after Ken's and Magneto's sweeps on Ryu). The attacker is still recovering from his sweep then, so no setup here can be ready for it.",
-     "These cells assume the all-pairs knockdown, the attacker's sweep (the launcher, held down, for Hulk, Spiral and Blackheart). The explorer's Magneto vs Ryu knocks down with the air-combo slam instead, which gives no roll."
+     "Jill can roll after a sweep: ← ↙ ↓ + a button during the knockdown rolls him forward (42 frames) as he lands, with no lying state (the sweep's reaction sets ukemi_flag, as a throw does; measured after Ken's and Magneto's sweeps on Ryu). The attacker is still recovering from his sweep, so no setup is ready for it.",
+     "These cells follow the all-pairs knockdown: the attacker's sweep (for Hulk, Spiral and Blackheart, the launcher, held down). The explorer's Magneto vs Ryu knocks down with the air-combo slam, which gives no roll."
     ],
     "ev": {
      "k": "none"
     },
     "basis": "data",
     "uses": [
-     "he rolls as he lands from the sweep, before the attacker has recovered from it"
+     "he rolls as he lands from the sweep, before the attacker recovers"
     ]
    },
    {
-    "a": "shk",
+    "a": "crhp",
     "d": "roll",
     "tr": false,
     "side": "N",
     "short": "n/a",
     "title": "After a sweep he rolls as he lands: no setup is ready",
     "why": [
-     "Jill can roll after a sweep: ← ↙ ↓ + a button during the knockdown, and he rolls forward (42 frames) as he lands, with no lying state (the sweep's reaction sets ukemi_flag, as a throw does; measured after Ken's and Magneto's sweeps on Ryu). The attacker is still recovering from his sweep then, so no setup here can be ready for it.",
-     "These cells assume the all-pairs knockdown, the attacker's sweep (the launcher, held down, for Hulk, Spiral and Blackheart). The explorer's Magneto vs Ryu knocks down with the air-combo slam instead, which gives no roll."
+     "Jill can roll after a sweep: ← ↙ ↓ + a button during the knockdown rolls him forward (42 frames) as he lands, with no lying state (the sweep's reaction sets ukemi_flag, as a throw does; measured after Ken's and Magneto's sweeps on Ryu). The attacker is still recovering from his sweep, so no setup is ready for it.",
+     "These cells follow the all-pairs knockdown: the attacker's sweep (for Hulk, Spiral and Blackheart, the launcher, held down). The explorer's Magneto vs Ryu knocks down with the air-combo slam, which gives no roll."
     ],
     "ev": {
      "k": "none"
     },
     "basis": "data",
     "uses": [
-     "he rolls as he lands from the sweep, before the attacker has recovered from it"
+     "he rolls as he lands from the sweep, before the attacker recovers"
     ]
    },
    {
@@ -5340,15 +5891,15 @@
     "short": "n/a",
     "title": "After a sweep he rolls as he lands: no setup is ready",
     "why": [
-     "Jill can roll after a sweep: ← ↙ ↓ + a button during the knockdown, and he rolls forward (42 frames) as he lands, with no lying state (the sweep's reaction sets ukemi_flag, as a throw does; measured after Ken's and Magneto's sweeps on Ryu). The attacker is still recovering from his sweep then, so no setup here can be ready for it.",
-     "These cells assume the all-pairs knockdown, the attacker's sweep (the launcher, held down, for Hulk, Spiral and Blackheart). The explorer's Magneto vs Ryu knocks down with the air-combo slam instead, which gives no roll."
+     "Jill can roll after a sweep: ← ↙ ↓ + a button during the knockdown rolls him forward (42 frames) as he lands, with no lying state (the sweep's reaction sets ukemi_flag, as a throw does; measured after Ken's and Magneto's sweeps on Ryu). The attacker is still recovering from his sweep, so no setup is ready for it.",
+     "These cells follow the all-pairs knockdown: the attacker's sweep (for Hulk, Spiral and Blackheart, the launcher, held down). The explorer's Magneto vs Ryu knocks down with the air-combo slam, which gives no roll."
     ],
     "ev": {
      "k": "none"
     },
     "basis": "data",
     "uses": [
-     "he rolls as he lands from the sweep, before the attacker has recovered from it"
+     "he rolls as he lands from the sweep, before the attacker recovers"
     ]
    },
    {
@@ -5359,15 +5910,15 @@
     "short": "n/a",
     "title": "After a sweep he rolls as he lands: no setup is ready",
     "why": [
-     "Jill can roll after a sweep: ← ↙ ↓ + a button during the knockdown, and he rolls forward (42 frames) as he lands, with no lying state (the sweep's reaction sets ukemi_flag, as a throw does; measured after Ken's and Magneto's sweeps on Ryu). The attacker is still recovering from his sweep then, so no setup here can be ready for it.",
-     "These cells assume the all-pairs knockdown, the attacker's sweep (the launcher, held down, for Hulk, Spiral and Blackheart). The explorer's Magneto vs Ryu knocks down with the air-combo slam instead, which gives no roll."
+     "Jill can roll after a sweep: ← ↙ ↓ + a button during the knockdown rolls him forward (42 frames) as he lands, with no lying state (the sweep's reaction sets ukemi_flag, as a throw does; measured after Ken's and Magneto's sweeps on Ryu). The attacker is still recovering from his sweep, so no setup is ready for it.",
+     "These cells follow the all-pairs knockdown: the attacker's sweep (for Hulk, Spiral and Blackheart, the launcher, held down). The explorer's Magneto vs Ryu knocks down with the air-combo slam, which gives no roll."
     ],
     "ev": {
      "k": "none"
     },
     "basis": "data",
     "uses": [
-     "he rolls as he lands from the sweep, before the attacker has recovered from it"
+     "he rolls as he lands from the sweep, before the attacker recovers"
     ]
    },
    {
@@ -5378,15 +5929,15 @@
     "short": "n/a",
     "title": "After a sweep he rolls as he lands: no setup is ready",
     "why": [
-     "Jill can roll after a sweep: ← ↙ ↓ + a button during the knockdown, and he rolls forward (42 frames) as he lands, with no lying state (the sweep's reaction sets ukemi_flag, as a throw does; measured after Ken's and Magneto's sweeps on Ryu). The attacker is still recovering from his sweep then, so no setup here can be ready for it.",
-     "These cells assume the all-pairs knockdown, the attacker's sweep (the launcher, held down, for Hulk, Spiral and Blackheart). The explorer's Magneto vs Ryu knocks down with the air-combo slam instead, which gives no roll."
+     "Jill can roll after a sweep: ← ↙ ↓ + a button during the knockdown rolls him forward (42 frames) as he lands, with no lying state (the sweep's reaction sets ukemi_flag, as a throw does; measured after Ken's and Magneto's sweeps on Ryu). The attacker is still recovering from his sweep, so no setup is ready for it.",
+     "These cells follow the all-pairs knockdown: the attacker's sweep (for Hulk, Spiral and Blackheart, the launcher, held down). The explorer's Magneto vs Ryu knocks down with the air-combo slam, which gives no roll."
     ],
     "ev": {
      "k": "none"
     },
     "basis": "data",
     "uses": [
-     "he rolls as he lands from the sweep, before the attacker has recovered from it"
+     "he rolls as he lands from the sweep, before the attacker recovers"
     ],
     "kd": "slam"
    },
@@ -5398,15 +5949,15 @@
     "short": "n/a",
     "title": "After a sweep he rolls as he lands: no setup is ready",
     "why": [
-     "Jill can roll after a sweep: ← ↙ ↓ + a button during the knockdown, and he rolls forward (42 frames) as he lands, with no lying state (the sweep's reaction sets ukemi_flag, as a throw does; measured after Ken's and Magneto's sweeps on Ryu). The attacker is still recovering from his sweep then, so no setup here can be ready for it.",
-     "These cells assume the all-pairs knockdown, the attacker's sweep (the launcher, held down, for Hulk, Spiral and Blackheart). The explorer's Magneto vs Ryu knocks down with the air-combo slam instead, which gives no roll."
+     "Jill can roll after a sweep: ← ↙ ↓ + a button during the knockdown rolls him forward (42 frames) as he lands, with no lying state (the sweep's reaction sets ukemi_flag, as a throw does; measured after Ken's and Magneto's sweeps on Ryu). The attacker is still recovering from his sweep, so no setup is ready for it.",
+     "These cells follow the all-pairs knockdown: the attacker's sweep (for Hulk, Spiral and Blackheart, the launcher, held down). The explorer's Magneto vs Ryu knocks down with the air-combo slam, which gives no roll."
     ],
     "ev": {
      "k": "none"
     },
     "basis": "data",
     "uses": [
-     "he rolls as he lands from the sweep, before the attacker has recovered from it"
+     "he rolls as he lands from the sweep, before the attacker recovers"
     ]
    },
    {
@@ -5417,36 +5968,16 @@
     "short": "n/a",
     "title": "After a sweep he rolls as he lands: no setup is ready",
     "why": [
-     "Jill can roll after a sweep: ← ↙ ↓ + a button during the knockdown, and he rolls forward (42 frames) as he lands, with no lying state (the sweep's reaction sets ukemi_flag, as a throw does; measured after Ken's and Magneto's sweeps on Ryu). The attacker is still recovering from his sweep then, so no setup here can be ready for it.",
-     "These cells assume the all-pairs knockdown, the attacker's sweep (the launcher, held down, for Hulk, Spiral and Blackheart). The explorer's Magneto vs Ryu knocks down with the air-combo slam instead, which gives no roll."
+     "Jill can roll after a sweep: ← ↙ ↓ + a button during the knockdown rolls him forward (42 frames) as he lands, with no lying state (the sweep's reaction sets ukemi_flag, as a throw does; measured after Ken's and Magneto's sweeps on Ryu). The attacker is still recovering from his sweep, so no setup is ready for it.",
+     "These cells follow the all-pairs knockdown: the attacker's sweep (for Hulk, Spiral and Blackheart, the launcher, held down). The explorer's Magneto vs Ryu knocks down with the air-combo slam, which gives no roll."
     ],
     "ev": {
      "k": "none"
     },
     "basis": "data",
     "uses": [
-     "he rolls as he lands from the sweep, before the attacker has recovered from it"
+     "he rolls as he lands from the sweep, before the attacker recovers"
     ]
-   },
-   {
-    "a": "psy",
-    "d": "roll",
-    "tr": false,
-    "side": "N",
-    "short": "n/a",
-    "title": "After a sweep he rolls as he lands: no setup is ready",
-    "why": [
-     "Jill can roll after a sweep: ← ↙ ↓ + a button during the knockdown, and he rolls forward (42 frames) as he lands, with no lying state (the sweep's reaction sets ukemi_flag, as a throw does; measured after Ken's and Magneto's sweeps on Ryu). The attacker is still recovering from his sweep then, so no setup here can be ready for it.",
-     "These cells assume the all-pairs knockdown, the attacker's sweep (the launcher, held down, for Hulk, Spiral and Blackheart). The explorer's Magneto vs Ryu knocks down with the air-combo slam instead, which gives no roll."
-    ],
-    "ev": {
-     "k": "none"
-    },
-    "basis": "data",
-    "uses": [
-     "he rolls as he lands from the sweep, before the attacker has recovered from it"
-    ],
-    "kd": "slam"
    },
    {
     "a": "dashpsy",
@@ -5456,15 +5987,15 @@
     "short": "n/a",
     "title": "After a sweep he rolls as he lands: no setup is ready",
     "why": [
-     "Jill can roll after a sweep: ← ↙ ↓ + a button during the knockdown, and he rolls forward (42 frames) as he lands, with no lying state (the sweep's reaction sets ukemi_flag, as a throw does; measured after Ken's and Magneto's sweeps on Ryu). The attacker is still recovering from his sweep then, so no setup here can be ready for it.",
-     "These cells assume the all-pairs knockdown, the attacker's sweep (the launcher, held down, for Hulk, Spiral and Blackheart). The explorer's Magneto vs Ryu knocks down with the air-combo slam instead, which gives no roll."
+     "Jill can roll after a sweep: ← ↙ ↓ + a button during the knockdown rolls him forward (42 frames) as he lands, with no lying state (the sweep's reaction sets ukemi_flag, as a throw does; measured after Ken's and Magneto's sweeps on Ryu). The attacker is still recovering from his sweep, so no setup is ready for it.",
+     "These cells follow the all-pairs knockdown: the attacker's sweep (for Hulk, Spiral and Blackheart, the launcher, held down). The explorer's Magneto vs Ryu knocks down with the air-combo slam, which gives no roll."
     ],
     "ev": {
      "k": "none"
     },
     "basis": "data",
     "uses": [
-     "he rolls as he lands from the sweep, before the attacker has recovered from it"
+     "he rolls as he lands from the sweep, before the attacker recovers"
     ],
     "kd": "slam"
    },
@@ -5476,15 +6007,15 @@
     "short": "n/a",
     "title": "After a sweep he rolls as he lands: no setup is ready",
     "why": [
-     "Jill can roll after a sweep: ← ↙ ↓ + a button during the knockdown, and he rolls forward (42 frames) as he lands, with no lying state (the sweep's reaction sets ukemi_flag, as a throw does; measured after Ken's and Magneto's sweeps on Ryu). The attacker is still recovering from his sweep then, so no setup here can be ready for it.",
-     "These cells assume the all-pairs knockdown, the attacker's sweep (the launcher, held down, for Hulk, Spiral and Blackheart). The explorer's Magneto vs Ryu knocks down with the air-combo slam instead, which gives no roll."
+     "Jill can roll after a sweep: ← ↙ ↓ + a button during the knockdown rolls him forward (42 frames) as he lands, with no lying state (the sweep's reaction sets ukemi_flag, as a throw does; measured after Ken's and Magneto's sweeps on Ryu). The attacker is still recovering from his sweep, so no setup is ready for it.",
+     "These cells follow the all-pairs knockdown: the attacker's sweep (for Hulk, Spiral and Blackheart, the launcher, held down). The explorer's Magneto vs Ryu knocks down with the air-combo slam, which gives no roll."
     ],
     "ev": {
      "k": "none"
     },
     "basis": "data",
     "uses": [
-     "he rolls as he lands from the sweep, before the attacker has recovered from it"
+     "he rolls as he lands from the sweep, before the attacker recovers"
     ]
    },
    {
@@ -5495,15 +6026,15 @@
     "short": "n/a",
     "title": "After a sweep he rolls as he lands: no setup is ready",
     "why": [
-     "Jill can roll after a sweep: ← ↙ ↓ + a button during the knockdown, and he rolls forward (42 frames) as he lands, with no lying state (the sweep's reaction sets ukemi_flag, as a throw does; measured after Ken's and Magneto's sweeps on Ryu). The attacker is still recovering from his sweep then, so no setup here can be ready for it.",
-     "These cells assume the all-pairs knockdown, the attacker's sweep (the launcher, held down, for Hulk, Spiral and Blackheart). The explorer's Magneto vs Ryu knocks down with the air-combo slam instead, which gives no roll."
+     "Jill can roll after a sweep: ← ↙ ↓ + a button during the knockdown rolls him forward (42 frames) as he lands, with no lying state (the sweep's reaction sets ukemi_flag, as a throw does; measured after Ken's and Magneto's sweeps on Ryu). The attacker is still recovering from his sweep, so no setup is ready for it.",
+     "These cells follow the all-pairs knockdown: the attacker's sweep (for Hulk, Spiral and Blackheart, the launcher, held down). The explorer's Magneto vs Ryu knocks down with the air-combo slam, which gives no roll."
     ],
     "ev": {
      "k": "none"
     },
     "basis": "data",
     "uses": [
-     "he rolls as he lands from the sweep, before the attacker has recovered from it"
+     "he rolls as he lands from the sweep, before the attacker recovers"
     ]
    },
    {
@@ -5529,12 +6060,12 @@
     ]
    },
    {
-    "a": "shk",
+    "a": "crhp",
     "d": "srk",
     "tr": true,
     "side": "M",
     "short": "hit",
-    "title": "No reversal: the Grenade Launcher (L) comes out, and the s.HK hits it",
+    "title": "No reversal: the Grenade Launcher (L) comes out, and the cr.HP hits it",
     "why": [
      "With True Reversals the →↓↘ + LP brings out Jill's Grenade Launcher (L) on frame 1. Nothing of it is invincible, and Jill neither crouches nor guards (measured: B.B. Hood, Jill, Roll, Sentinel, Spiral, Strider and Tron attack on 1, M. Bison warps)."
     ],
@@ -5546,7 +6077,7 @@
     },
     "basis": "data",
     "uses": [
-     "s.HK reaches the Grenade Launcher (L)'s first picture: true"
+     "cr.HP reaches the Grenade Launcher (L)'s first picture: true"
     ]
    },
    {
@@ -5597,7 +6128,7 @@
     "tr": true,
     "side": "M",
     "short": "hit",
-    "title": "No invincible reversal; ↘ is now a crouching guard, and the j.HK is an overhead",
+    "title": "No invincible reversal; ↘ reads as a crouching guard, and the j.HK is an overhead",
     "why": [
      "No ground special or hyper of Jill's starts without hurt boxes."
     ],
@@ -5652,29 +6183,6 @@
     "uses": [
      "Jill has no special starting with frames free of hurt boxes (invincibility set in code is not read)"
     ]
-   },
-   {
-    "a": "psy",
-    "d": "srk",
-    "tr": true,
-    "side": "M",
-    "short": "hit",
-    "title": "No reversal: the Grenade Launcher (L) comes out, and the blade hits it",
-    "why": [
-     "An assist's attack counts for proximity guard like the point's own.",
-     "With True Reversals the →↓↘ + LP brings out Jill's Grenade Launcher (L) on frame 1. Nothing of it is invincible, and Jill neither crouches nor guards (measured: B.B. Hood, Jill, Roll, Sentinel, Spiral, Strider and Tron attack on 1, M. Bison warps)."
-    ],
-    "ev": {
-     "k": "hitR",
-     "at": 2,
-     "how": "hi",
-     "by": "psy"
-    },
-    "basis": "data",
-    "uses": [
-     "the Psy-Blade meets the Grenade Launcher (L)'s picture on frame 2: true"
-    ],
-    "kd": "slam"
    },
    {
     "a": "dashpsy",
@@ -5742,12 +6250,234 @@
      "Jill has no special starting with frames free of hurt boxes (invincibility set in code is not read)",
      "s.HP reaches the crouch: true"
     ]
+   },
+   {
+    "a": "meaty",
+    "d": "tag",
+    "tr": true,
+    "uses": [
+     "cr.LK reaches the standing Jill: true"
+    ],
+    "basis": "inferred",
+    "side": "M",
+    "short": "punished",
+    "title": "Magneto blocks Captain Commando's kick and punishes him",
+    "why": [
+     "LP+LK can't be entered in the get-up: with True Reversals a press on exactly frame 1 starts the tag there (pl_change_ck, measured).",
+     "From the tag's first frame Jill can't be hit or thrown (measured).",
+     "Captain Commando lands on about 49 and is free on 89; Magneto is free about 30 frames sooner (measured with Magneto)."
+    ],
+    "ev": {
+     "k": "punish",
+     "at": 61,
+     "blocked": 31,
+     "from": 59
+    }
+   },
+   {
+    "a": "crhp",
+    "d": "tag",
+    "tr": true,
+    "uses": [
+     "cr.HP reaches the standing Jill: true"
+    ],
+    "basis": "inferred",
+    "side": "R",
+    "short": "tag hits",
+    "title": "Captain Commando's kick hits Magneto, still recovering",
+    "why": [
+     "LP+LK can't be entered in the get-up: with True Reversals a press on exactly frame 1 starts the tag there (pl_change_ck, measured).",
+     "From the tag's first frame Jill can't be hit or thrown (measured)."
+    ],
+    "ev": {
+     "k": "hitM",
+     "at": 31,
+     "by": "tag"
+    }
+   },
+   {
+    "a": "slp",
+    "d": "tag",
+    "tr": true,
+    "uses": [
+     "s.LP reaches the standing Jill: true"
+    ],
+    "basis": "inferred",
+    "side": "M",
+    "short": "punished",
+    "title": "Magneto blocks Captain Commando's kick and punishes him",
+    "why": [
+     "LP+LK can't be entered in the get-up: with True Reversals a press on exactly frame 1 starts the tag there (pl_change_ck, measured).",
+     "From the tag's first frame Jill can't be hit or thrown (measured).",
+     "Captain Commando lands on about 49 and is free on 89; Magneto is free about 30 frames sooner (measured with Magneto)."
+    ],
+    "ev": {
+     "k": "punish",
+     "at": 61,
+     "blocked": 31,
+     "from": 59
+    }
+   },
+   {
+    "a": "tjf",
+    "d": "tag",
+    "tr": true,
+    "uses": [
+     "j.↓+LK guard: overhead"
+    ],
+    "basis": "inferred",
+    "side": "M",
+    "short": "punished",
+    "title": "Magneto blocks Captain Commando's kick and punishes him",
+    "why": [
+     "LP+LK can't be entered in the get-up: with True Reversals a press on exactly frame 1 starts the tag there (pl_change_ck, measured).",
+     "From the tag's first frame Jill can't be hit or thrown (measured).",
+     "Captain Commando lands on about 49 and is free on 89; Magneto is free about 30 frames sooner (measured with Magneto)."
+    ],
+    "ev": {
+     "k": "punish",
+     "at": 61,
+     "blocked": 31,
+     "from": 59
+    }
+   },
+   {
+    "a": "tjx",
+    "d": "tag",
+    "tr": true,
+    "uses": [
+     "j.HK guard: overhead",
+     "j.HK's box starts 3 dots ahead of Magneto; Jill's standing front edge is 33 dots out: it touches from up to 30 dots behind, and the cross-up needs more than 14"
+    ],
+    "basis": "inferred",
+    "side": "M",
+    "short": "punished",
+    "title": "Magneto blocks Captain Commando's kick and punishes him",
+    "why": [
+     "LP+LK can't be entered in the get-up: with True Reversals a press on exactly frame 1 starts the tag there (pl_change_ck, measured).",
+     "From the tag's first frame Jill can't be hit or thrown (measured).",
+     "Captain Commando lands on about 49 and is free on 89; Magneto is free about 30 frames sooner (measured with Magneto)."
+    ],
+    "ev": {
+     "k": "punish",
+     "at": 61,
+     "blocked": 31,
+     "from": 59
+    },
+    "kd": "slam"
+   },
+   {
+    "a": "thr4",
+    "d": "tag",
+    "tr": true,
+    "uses": [],
+    "basis": "inferred",
+    "side": "R",
+    "short": "tag hits",
+    "title": "Captain Commando's kick hits Magneto, still recovering",
+    "why": [
+     "LP+LK can't be entered in the get-up: with True Reversals a press on exactly frame 1 starts the tag there (pl_change_ck, measured).",
+     "From the tag's first frame Jill can't be hit or thrown (measured)."
+    ],
+    "ev": {
+     "k": "hitM",
+     "at": 26,
+     "by": "tag"
+    }
+   },
+   {
+    "a": "bait",
+    "d": "tag",
+    "tr": true,
+    "uses": [],
+    "basis": "inferred",
+    "side": "M",
+    "short": "punished",
+    "title": "Magneto blocks Captain Commando's kick and punishes him",
+    "why": [
+     "LP+LK can't be entered in the get-up: with True Reversals a press on exactly frame 1 starts the tag there (pl_change_ck, measured).",
+     "From the tag's first frame Jill can't be hit or thrown (measured).",
+     "Captain Commando lands on about 49 and is free on 89; Magneto is free about 30 frames sooner (measured with Magneto)."
+    ],
+    "ev": {
+     "k": "punish",
+     "at": 61,
+     "blocked": 31,
+     "from": 59
+    }
+   },
+   {
+    "a": "dashpsy",
+    "d": "tag",
+    "tr": true,
+    "uses": [
+     "the dash and jump over put the attacker behind on frame 1 (drawn, not measured)"
+    ],
+    "basis": "inferred",
+    "side": "R",
+    "short": "hits Psylocke",
+    "title": "Captain Commando's kick hits Psylocke",
+    "why": [
+     "LP+LK can't be entered in the get-up: with True Reversals a press on exactly frame 1 starts the tag there (pl_change_ck, measured).",
+     "From the tag's first frame Jill can't be hit or thrown (measured)."
+    ],
+    "ev": {
+     "k": "hitPsy",
+     "at": 22,
+     "then": 0
+    },
+    "kd": "slam"
+   },
+   {
+    "a": "late",
+    "d": "tag",
+    "tr": true,
+    "uses": [
+     "cr.LK reaches the standing Jill: true"
+    ],
+    "basis": "inferred",
+    "side": "M",
+    "short": "punished",
+    "title": "Magneto blocks Captain Commando's kick and punishes him",
+    "why": [
+     "LP+LK can't be entered in the get-up: with True Reversals a press on exactly frame 1 starts the tag there (pl_change_ck, measured).",
+     "From the tag's first frame Jill can't be hit or thrown (measured).",
+     "Captain Commando lands on about 49 and is free on 89; Magneto is free about 30 frames sooner (measured with Magneto)."
+    ],
+    "ev": {
+     "k": "punish",
+     "at": 61,
+     "blocked": 31,
+     "from": 59
+    }
+   },
+   {
+    "a": "thr1",
+    "d": "tag",
+    "tr": true,
+    "uses": [
+     "s.HP active on 6"
+    ],
+    "basis": "inferred",
+    "side": "R",
+    "short": "tag hits",
+    "title": "Captain Commando's kick hits Magneto, still recovering",
+    "why": [
+     "LP+LK can't be entered in the get-up: with True Reversals a press on exactly frame 1 starts the tag there (pl_change_ck, measured).",
+     "From the tag's first frame Jill can't be hit or thrown (measured)."
+    ],
+    "ev": {
+     "k": "hitM",
+     "at": 26,
+     "by": "tag"
+    }
    }
   ],
   "basis": {
-   "data": 85,
-   "inferred": 33,
-   "rule": 14
+   "data": 77,
+   "inferred": 69,
+   "rule": 12,
+   "measured": 2
   }
  },
  "punish": {

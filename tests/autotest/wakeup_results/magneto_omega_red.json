@@ -38,6 +38,55 @@
    "attacker": "magneto",
    "assist": "psylocke",
    "defender": "omega_red",
+   "a": "crhp",
+   "d": "cg",
+   "tr": false,
+   "explorer": {
+    "side": "N",
+    "short": "block",
+    "title": "Blocked crouching: Magneto -14, out of reach",
+    "ev": {
+     "k": "blk",
+     "at": 1,
+     "from": 1,
+     "crouch": true,
+     "by": "att",
+     "why": "Omega Red is ahead, but Magneto is about 217–255 units away: nothing of Omega Red's reaches him before he is free, and a walk-up throw comes long after (measured with Magneto against Ryu)."
+    }
+   },
+   "events": [
+    [
+     1,
+     "def_block"
+    ]
+   ],
+   "damage": {
+    "omega_red": 0,
+    "magneto": 0,
+    "psylocke": 0
+   },
+   "adv": -15,
+   "free": {
+    "last_contact": 1,
+    "defender": 29,
+    "attacker": 44,
+    "omega_red": 29,
+    "magneto": 44
+   },
+   "consequence": null,
+   "knockdown": "sweep",
+   "pass": true,
+   "on_frame": true,
+   "test": "def omega_red: cg vs crhp",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "magneto",
+   "assist": "psylocke",
+   "defender": "omega_red",
    "a": "dashpsy",
    "d": "cg",
    "tr": false,
@@ -588,6 +637,65 @@
    "pass": true,
    "on_frame": null,
    "test": "def omega_red: fj vs bait",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "magneto",
+   "assist": "psylocke",
+   "defender": "omega_red",
+   "a": "crhp",
+   "d": "fj",
+   "tr": false,
+   "explorer": {
+    "side": "M",
+    "short": "hit",
+    "title": "The cr.HP catches the jump start",
+    "ev": {
+     "k": "hitR",
+     "at": 1,
+     "how": "hi",
+     "by": "att"
+    }
+   },
+   "events": [
+    [
+     1,
+     "def_dmg"
+    ],
+    [
+     1,
+     "def_hit"
+    ],
+    [
+     1,
+     "def_stun"
+    ],
+    [
+     43,
+     "def_airborne"
+    ]
+   ],
+   "damage": {
+    "omega_red": 12,
+    "magneto": 0,
+    "psylocke": 0
+   },
+   "adv": 14,
+   "free": {
+    "last_contact": 1,
+    "defender": 58,
+    "attacker": 44,
+    "omega_red": 58,
+    "magneto": 44
+   },
+   "consequence": null,
+   "knockdown": "sweep",
+   "pass": true,
+   "on_frame": true,
+   "test": "def omega_red: fj vs crhp",
    "result": "PASS",
    "clip": null,
    "absorbed": null,
@@ -1309,6 +1417,65 @@
    "attacker": "magneto",
    "assist": "psylocke",
    "defender": "omega_red",
+   "a": "crhp",
+   "d": "mash",
+   "tr": false,
+   "explorer": {
+    "side": "M",
+    "short": "hit",
+    "title": "The attack is active first",
+    "ev": {
+     "k": "hitR",
+     "at": 1,
+     "how": "cr",
+     "by": "att"
+    }
+   },
+   "events": [
+    [
+     1,
+     "def_dmg"
+    ],
+    [
+     1,
+     "def_hit"
+    ],
+    [
+     1,
+     "def_stun"
+    ],
+    [
+     43,
+     "def_airborne"
+    ]
+   ],
+   "damage": {
+    "omega_red": 12,
+    "magneto": 0,
+    "psylocke": 0
+   },
+   "adv": 14,
+   "free": {
+    "last_contact": 1,
+    "defender": 58,
+    "attacker": 44,
+    "omega_red": 58,
+    "magneto": 44
+   },
+   "consequence": null,
+   "knockdown": "sweep",
+   "pass": true,
+   "on_frame": true,
+   "test": "def omega_red: mash vs crhp",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "magneto",
+   "assist": "psylocke",
+   "defender": "omega_red",
    "a": "dashpsy",
    "d": "mash",
    "tr": false,
@@ -1924,6 +2091,65 @@
    "attacker": "magneto",
    "assist": "psylocke",
    "defender": "omega_red",
+   "a": "crhp",
+   "d": "nj",
+   "tr": false,
+   "explorer": {
+    "side": "M",
+    "short": "hit",
+    "title": "The cr.HP catches the jump start",
+    "ev": {
+     "k": "hitR",
+     "at": 1,
+     "how": "hi",
+     "by": "att"
+    }
+   },
+   "events": [
+    [
+     1,
+     "def_dmg"
+    ],
+    [
+     1,
+     "def_hit"
+    ],
+    [
+     1,
+     "def_stun"
+    ],
+    [
+     43,
+     "def_airborne"
+    ]
+   ],
+   "damage": {
+    "omega_red": 12,
+    "magneto": 0,
+    "psylocke": 0
+   },
+   "adv": 14,
+   "free": {
+    "last_contact": 1,
+    "defender": 58,
+    "attacker": 44,
+    "omega_red": 58,
+    "magneto": 44
+   },
+   "consequence": null,
+   "knockdown": "sweep",
+   "pass": true,
+   "on_frame": true,
+   "test": "def omega_red: nj vs crhp",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "magneto",
+   "assist": "psylocke",
+   "defender": "omega_red",
    "a": "dashpsy",
    "d": "nj",
    "tr": false,
@@ -2504,6 +2730,56 @@
    "pass": true,
    "on_frame": null,
    "test": "def omega_red: pb vs bait",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "magneto",
+   "assist": "psylocke",
+   "defender": "omega_red",
+   "a": "crhp",
+   "d": "pb",
+   "tr": false,
+   "explorer": {
+    "side": "N",
+    "short": "push",
+    "title": "Blocks, then push-blocks Magneto away",
+    "ev": {
+     "k": "blk",
+     "at": 1,
+     "from": 1,
+     "crouch": true,
+     "by": "att",
+     "pb": true,
+     "why": "Omega Red is ahead, but Magneto is about 217–255 units away: nothing of Omega Red's reaches him before he is free, and a walk-up throw comes long after (measured with Magneto against Ryu)."
+    }
+   },
+   "events": [
+    [
+     1,
+     "def_block"
+    ]
+   ],
+   "damage": {
+    "omega_red": 0,
+    "magneto": 0,
+    "psylocke": 0
+   },
+   "adv": 21,
+   "free": {
+    "last_contact": 1,
+    "defender": 65,
+    "attacker": 44,
+    "omega_red": 65,
+    "magneto": 44
+   },
+   "consequence": null,
+   "knockdown": "sweep",
+   "pass": true,
+   "on_frame": true,
+   "test": "def omega_red: pb vs crhp",
    "result": "PASS",
    "clip": null,
    "absorbed": null,
@@ -3120,6 +3396,55 @@
    "pass": true,
    "on_frame": null,
    "test": "def omega_red: sg vs bait",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "magneto",
+   "assist": "psylocke",
+   "defender": "omega_red",
+   "a": "crhp",
+   "d": "sg",
+   "tr": false,
+   "explorer": {
+    "side": "N",
+    "short": "block",
+    "title": "Blocked standing: Magneto -14, out of reach",
+    "ev": {
+     "k": "blk",
+     "at": 1,
+     "from": 1,
+     "crouch": false,
+     "by": "att",
+     "why": "Omega Red is ahead, but Magneto is about 217–255 units away: nothing of Omega Red's reaches him before he is free, and a walk-up throw comes long after (measured with Magneto against Ryu)."
+    }
+   },
+   "events": [
+    [
+     1,
+     "def_block"
+    ]
+   ],
+   "damage": {
+    "omega_red": 0,
+    "magneto": 0,
+    "psylocke": 0
+   },
+   "adv": -15,
+   "free": {
+    "last_contact": 1,
+    "defender": 29,
+    "attacker": 44,
+    "omega_red": 29,
+    "magneto": 44
+   },
+   "consequence": null,
+   "knockdown": "sweep",
+   "pass": true,
+   "on_frame": true,
+   "test": "def omega_red: sg vs crhp",
    "result": "PASS",
    "clip": null,
    "absorbed": null,
@@ -3817,6 +4142,65 @@
    "pass": true,
    "on_frame": null,
    "test": "def omega_red: srk vs bait",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "magneto",
+   "assist": "psylocke",
+   "defender": "omega_red",
+   "a": "crhp",
+   "d": "srk",
+   "tr": false,
+   "explorer": {
+    "side": "M",
+    "short": "hit",
+    "title": "No reversal: Omega Red stands, and the cr.HP hits",
+    "ev": {
+     "k": "hitR",
+     "at": 1,
+     "how": "hi",
+     "by": "att"
+    }
+   },
+   "events": [
+    [
+     1,
+     "def_dmg"
+    ],
+    [
+     1,
+     "def_hit"
+    ],
+    [
+     1,
+     "def_stun"
+    ],
+    [
+     43,
+     "def_airborne"
+    ]
+   ],
+   "damage": {
+    "omega_red": 12,
+    "magneto": 0,
+    "psylocke": 0
+   },
+   "adv": 14,
+   "free": {
+    "last_contact": 1,
+    "defender": 58,
+    "attacker": 44,
+    "omega_red": 58,
+    "magneto": 44
+   },
+   "consequence": null,
+   "knockdown": "sweep",
+   "pass": true,
+   "on_frame": true,
+   "test": "def omega_red: srk vs crhp",
    "result": "PASS",
    "clip": null,
    "absorbed": null,
@@ -4548,6 +4932,65 @@
    "attacker": "magneto",
    "assist": "psylocke",
    "defender": "omega_red",
+   "a": "crhp",
+   "d": "tech",
+   "tr": false,
+   "explorer": {
+    "side": "M",
+    "short": "hit",
+    "title": "Holding → is no guard",
+    "ev": {
+     "k": "hitR",
+     "at": 1,
+     "how": "hi",
+     "by": "att"
+    }
+   },
+   "events": [
+    [
+     1,
+     "def_dmg"
+    ],
+    [
+     1,
+     "def_hit"
+    ],
+    [
+     1,
+     "def_stun"
+    ],
+    [
+     43,
+     "def_airborne"
+    ]
+   ],
+   "damage": {
+    "omega_red": 12,
+    "magneto": 0,
+    "psylocke": 0
+   },
+   "adv": 14,
+   "free": {
+    "last_contact": 1,
+    "defender": 58,
+    "attacker": 44,
+    "omega_red": 58,
+    "magneto": 44
+   },
+   "consequence": null,
+   "knockdown": "sweep",
+   "pass": true,
+   "on_frame": true,
+   "test": "def omega_red: tech vs crhp",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "magneto",
+   "assist": "psylocke",
+   "defender": "omega_red",
    "a": "dashpsy",
    "d": "tech",
    "tr": false,
@@ -5220,6 +5663,59 @@
    "pass": true,
    "on_frame": null,
    "test": "def omega_red: ub vs bait",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "magneto",
+   "assist": "psylocke",
+   "defender": "omega_red",
+   "a": "crhp",
+   "d": "ub",
+   "tr": false,
+   "explorer": {
+    "side": "N",
+    "short": "block",
+    "title": "Guards standing: blocks the cr.HP, Magneto -14, out of reach",
+    "ev": {
+     "k": "blk",
+     "at": 1,
+     "from": -5,
+     "crouch": false,
+     "by": "att",
+     "why": "Omega Red is ahead, but Magneto is about 217–255 units away: nothing of Omega Red's reaches him before he is free, and a walk-up throw comes long after (measured with Magneto against Ryu)."
+    }
+   },
+   "events": [
+    [
+     1,
+     "def_block"
+    ],
+    [
+     30,
+     "def_airborne"
+    ]
+   ],
+   "damage": {
+    "omega_red": 0,
+    "magneto": 0,
+    "psylocke": 0
+   },
+   "adv": -15,
+   "free": {
+    "last_contact": 1,
+    "defender": 29,
+    "attacker": 44,
+    "omega_red": 29,
+    "magneto": 44
+   },
+   "consequence": null,
+   "knockdown": "sweep",
+   "pass": true,
+   "on_frame": true,
+   "test": "def omega_red: ub vs crhp",
    "result": "PASS",
    "clip": null,
    "absorbed": null,
@@ -5927,6 +6423,65 @@
    "pass": true,
    "on_frame": null,
    "test": "def omega_red: xg vs bait",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "magneto",
+   "assist": "psylocke",
+   "defender": "omega_red",
+   "a": "crhp",
+   "d": "xg",
+   "tr": false,
+   "explorer": {
+    "side": "M",
+    "short": "hit",
+    "title": "Holding toward Magneto is no guard",
+    "ev": {
+     "k": "hitR",
+     "at": 1,
+     "how": "hi",
+     "by": "att"
+    }
+   },
+   "events": [
+    [
+     1,
+     "def_dmg"
+    ],
+    [
+     1,
+     "def_hit"
+    ],
+    [
+     1,
+     "def_stun"
+    ],
+    [
+     43,
+     "def_airborne"
+    ]
+   ],
+   "damage": {
+    "omega_red": 12,
+    "magneto": 0,
+    "psylocke": 0
+   },
+   "adv": 14,
+   "free": {
+    "last_contact": 1,
+    "defender": 58,
+    "attacker": 44,
+    "omega_red": 58,
+    "magneto": 44
+   },
+   "consequence": null,
+   "knockdown": "sweep",
+   "pass": true,
+   "on_frame": true,
+   "test": "def omega_red: xg vs crhp",
    "result": "PASS",
    "clip": null,
    "absorbed": null,
@@ -6651,6 +7206,69 @@
    "pass": true,
    "on_frame": null,
    "test": "def omega_red: srk vs bait (True Reversals)",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "magneto",
+   "assist": "psylocke",
+   "defender": "omega_red",
+   "a": "crhp",
+   "d": "srk",
+   "tr": true,
+   "explorer": {
+    "side": "M",
+    "short": "hit",
+    "title": "Omega Strike (L) is hit before it is active",
+    "ev": {
+     "k": "hitR",
+     "at": 4,
+     "how": "cr",
+     "by": "att"
+    }
+   },
+   "events": [
+    [
+     1,
+     "def_attacks"
+    ],
+    [
+     4,
+     "def_dmg"
+    ],
+    [
+     4,
+     "def_hit"
+    ],
+    [
+     4,
+     "def_stun"
+    ],
+    [
+     46,
+     "def_airborne"
+    ]
+   ],
+   "damage": {
+    "omega_red": 12,
+    "magneto": 0,
+    "psylocke": 0
+   },
+   "adv": 17,
+   "free": {
+    "last_contact": 4,
+    "defender": 61,
+    "attacker": 44,
+    "omega_red": 61,
+    "magneto": 44
+   },
+   "consequence": null,
+   "knockdown": "sweep",
+   "pass": true,
+   "on_frame": true,
+   "test": "def omega_red: srk vs crhp (True Reversals)",
    "result": "PASS",
    "clip": null,
    "absorbed": null,

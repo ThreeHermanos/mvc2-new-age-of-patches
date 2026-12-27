@@ -4454,7 +4454,7 @@
     "short": "block",
     "ev": {
      "k": "blk",
-     "at": 11,
+     "at": 10,
      "from": 5,
      "crouch": true,
      "by": "att",
@@ -4499,7 +4499,7 @@
     "short": "hit",
     "ev": {
      "k": "hitR",
-     "at": 11,
+     "at": 10,
      "how": "cr",
      "by": "att",
      "why": "measured: ryu is free 2 frames first after the last contact (frame 10: ryu free on 32, dan on 34)"
@@ -4528,7 +4528,7 @@
     "short": "hit",
     "ev": {
      "k": "hitR",
-     "at": 11,
+     "at": 10,
      "how": "lo",
      "by": "att",
      "why": "measured: ryu is free 2 frames first after the last contact (frame 10: ryu free on 32, dan on 34)"
@@ -4567,7 +4567,7 @@
      "from": 1,
      "crouch": false,
      "by": "att",
-     "then": 26,
+     "then": 25,
      "why": "measured: dan is free 4 frames first (frame 18) and punishes: cr.LK hits on frame 26 for 11"
     }
    },
@@ -4576,7 +4576,7 @@
     "short": "hit",
     "ev": {
      "k": "hitR",
-     "at": 11,
+     "at": 10,
      "how": "cr",
      "by": "att",
      "why": "measured: ryu is free 2 frames first after the last contact (frame 10: ryu free on 32, dan on 34)"
@@ -4629,14 +4629,15 @@
    },
    "slp|ub|0": {
     "side": "N",
-    "short": "block",
+    "short": "blocked",
     "ev": {
      "k": "blk",
      "at": 1,
      "from": -2,
      "crouch": false,
      "by": "att",
-     "why": "measured: dan is free 4 frames first after the last contact (frame 1: ryu free on 22, dan on 18)"
+     "then": 25,
+     "why": "measured: dan is free 4 frames first (frame 18), but can't use it: tried cr.LK, cr.LK (walked in), s.LP, s.LP (walked in), cr.LP, cr.LP (walked in), s.HP, s.HP (walked in), s.HK, s.HK (walked in), cr.HP, cr.HP (walked in) from frame 17, due by frame None: cr.LK: missed"
     }
    },
    "late|xg|0": {
@@ -4644,7 +4645,7 @@
     "short": "hit",
     "ev": {
      "k": "hitR",
-     "at": 11,
+     "at": 10,
      "how": "lo",
      "by": "att",
      "why": "measured: ryu is free 2 frames first after the last contact (frame 10: ryu free on 32, dan on 34)"
@@ -9333,7 +9334,7 @@
     "ev": {
      "k": "punish",
      "at": 30,
-     "blocked": 5,
+     "blocked": 6,
      "why": "measured: magneto is free 4 frames first (frame 48) and punishes: cr.LP (walked in) hits on frame 69 for 11"
     }
    },
@@ -9644,8 +9645,8 @@
     "ev": {
      "k": "punish",
      "at": 30,
-     "blocked": 5,
-     "why": "measured: magneto is free 22 frames first (frame 45), but can't use it: tried cr.LK, cr.LK (walked in), s.LP, s.LP (walked in), cr.LP, cr.LP (walked in), s.HP, s.HP (walked in), s.HK, s.HK (walked in), cr.HP, cr.HP (walked in) from frame 9, due by frame None: cr.LP: missed"
+     "blocked": 4,
+     "why": "measured: magneto is free 22 frames first (frame 45), but can't use it: tried cr.LK, cr.LK (walked in), s.LP, s.LP (walked in), cr.LP, cr.LP (walked in), s.HP, s.HP (walked in), s.HK, s.HK (walked in), cr.HP, cr.HP (walked in) from frame 8, due by frame None: cr.LP: missed"
     }
    },
    "late|mash|0": {
@@ -9911,7 +9912,7 @@
     "ev": {
      "k": "punish",
      "at": 30,
-     "blocked": 5,
+     "blocked": 4,
      "why": "measured: magneto is free 7 frames first (frame 45) and punishes: cr.LP (walked in) hits on frame 63 for 14"
     }
    },
@@ -10449,6 +10450,16 @@
      "why": "measured: magneto is free 30 frames first after the last contact (frame 4: cable free on 68, magneto on 38)"
     }
    },
+   "crhp|srk|1": {
+    "side": "N",
+    "short": "trade",
+    "ev": {
+     "k": "trade",
+     "at": 4,
+     "then": 4,
+     "why": "measured damage: cable 13, magneto 8, psylocke 0"
+    }
+   },
    "dashpsy|srk|1": {
     "side": "M",
     "short": "trade",
@@ -10947,13 +10958,13 @@
     }
    },
    "bait|tech|0": {
-    "side": "N",
-    "short": "no follow-up",
+    "side": "M",
+    "short": "punished",
     "ev": {
      "k": "punish",
-     "at": 49,
+     "at": 47,
      "blocked": 18,
-     "why": "measured: magneto is free 16 frames first (frame 46), but can't use it: tried cr.LK, cr.LK (walked in), s.LP, s.LP (walked in), cr.LP, cr.LP (walked in), s.HP, s.HP (walked in), s.HK, s.HK (walked in), cr.HP, cr.HP (walked in) from frame 22, due by frame 52: cr.LK: missed"
+     "why": "measured: magneto is free 16 frames first (frame 46) and punishes: none fitted: the quickest, mashed hits on frame 96 for 9"
     }
    },
    "dashpsy|tech|0": {
@@ -11609,6 +11620,16 @@
      "why": "measured: magneto is free first and punishes: cr.LK hits on frame 61 for 11"
     }
    },
+   "crhp|srk|0": {
+    "side": "N",
+    "short": "trade",
+    "ev": {
+     "k": "trade",
+     "at": 7,
+     "then": 7,
+     "why": "measured: magneto is free 22 frames first after the last contact (frame 7: charlie free on 64, magneto on 42); measured damage: charlie 13, magneto 19, psylocke 0"
+    }
+   },
    "thr1|srk|0": {
     "side": "N",
     "short": "trade",
@@ -11781,6 +11802,16 @@
      "why": "measured: magneto is free first and punishes: cr.LK hits on frame 61 for 11"
     }
    },
+   "crhp|srk|1": {
+    "side": "N",
+    "short": "trade",
+    "ev": {
+     "k": "trade",
+     "at": 7,
+     "then": 7,
+     "why": "measured: magneto is free 22 frames first after the last contact (frame 7: charlie free on 64, magneto on 42); measured damage: charlie 13, magneto 19, psylocke 0"
+    }
+   },
    "thr1|srk|1": {
     "side": "N",
     "short": "trade",
@@ -11833,7 +11864,7 @@
     "ev": {
      "k": "punish",
      "at": 30,
-     "blocked": 5,
+     "blocked": 4,
      "why": "measured: magneto is free 2 frames first (frame 45) and punishes: cr.LP (walked in) hits on frame 66 for 11"
     }
    },
@@ -12081,7 +12112,7 @@
     "ev": {
      "k": "punish",
      "at": 30,
-     "blocked": 5,
+     "blocked": 6,
      "why": "measured: magneto is free first and punishes: cr.LP hits on frame 55 for 8"
     }
    },
@@ -12475,7 +12506,7 @@
     "ev": {
      "k": "punish",
      "at": 30,
-     "blocked": 5,
+     "blocked": 7,
      "why": "measured: magneto is free first and punishes: cr.LP hits on frame 32 for 11"
     }
    },
@@ -13230,7 +13261,7 @@
     "ev": {
      "k": "punish",
      "at": 30,
-     "blocked": 5,
+     "blocked": 4,
      "why": "measured: magneto is free 2 frames first (frame 43) and punishes: cr.LP (walked in) hits on frame 64 for 11"
     }
    },
@@ -13591,7 +13622,7 @@
     "ev": {
      "k": "punish",
      "at": 30,
-     "blocked": 5,
+     "blocked": 6,
      "why": "measured: magneto is free 6 frames first (frame 51) and punishes: cr.LP (walked in) hits on frame 71 for 9"
     }
    },
@@ -14191,7 +14222,7 @@
     "ev": {
      "k": "punish",
      "at": 30,
-     "blocked": 5,
+     "blocked": 4,
      "why": "measured: magneto is free 3 frames first (frame 47) and punishes: cr.LP (walked in) hits on frame 66 for 11"
     }
    },
@@ -14594,6 +14625,16 @@
      "why": "measured: magneto is free 21 frames first after the last contact (frame 18: guile free on 67, magneto on 46)"
     }
    },
+   "crhp|srk|0": {
+    "side": "N",
+    "short": "trade",
+    "ev": {
+     "k": "trade",
+     "at": 7,
+     "then": 7,
+     "why": "measured: magneto is free 16 frames first after the last contact (frame 7: guile free on 66, magneto on 50); measured damage: guile 13, magneto 17, psylocke 0"
+    }
+   },
    "dashpsy|srk|0": {
     "side": "R",
     "short": "trade",
@@ -14776,6 +14817,16 @@
      "why": "measured: magneto is free 21 frames first after the last contact (frame 18: guile free on 67, magneto on 46)"
     }
    },
+   "crhp|srk|1": {
+    "side": "N",
+    "short": "trade",
+    "ev": {
+     "k": "trade",
+     "at": 7,
+     "then": 7,
+     "why": "measured: magneto is free 16 frames first after the last contact (frame 7: guile free on 66, magneto on 50); measured damage: guile 13, magneto 17, psylocke 0"
+    }
+   },
    "dashpsy|srk|1": {
     "side": "R",
     "short": "trade",
@@ -14877,7 +14928,7 @@
     "ev": {
      "k": "punish",
      "at": 30,
-     "blocked": 5,
+     "blocked": 9,
      "why": "measured: magneto is free first and punishes: cr.LP (walked in) hits on frame 73 for 11"
     }
    },
@@ -15266,6 +15317,18 @@
      "why": "measured: hulk is free 10 frames first (frame 2), but can't use it: tried cr.LK, cr.LK (walked in), s.LP, s.LP (walked in), cr.LP, cr.LP (walked in), s.HP, s.HP (walked in), s.HK, s.HK (walked in), cr.HP, cr.HP (walked in) from frame 1, due by frame 12: none of his normals reaches in time (out of reach or too slow)"
     }
    },
+   "crhp|fj|0": {
+    "side": "M",
+    "short": "armour",
+    "ev": {
+     "k": "arm",
+     "at": 1,
+     "how": "hi",
+     "by": "att",
+     "jump": true,
+     "why": "measured damage in the cell (to frame 44): hulk 11, magneto and psylocke 0"
+    }
+   },
    "meaty|fj|0": {
     "side": "M",
     "short": "armour",
@@ -15308,8 +15371,23 @@
     "ev": {
      "k": "punish",
      "at": 30,
-     "blocked": 5,
+     "blocked": 9,
      "why": "measured: magneto is free 26 frames first (frame 71) and punishes: s.HP (walked in) hits on frame 100 for 11"
+    }
+   },
+   "crhp|mash|0": {
+    "side": "M",
+    "short": "trade",
+    "ev": {
+     "k": "trade",
+     "at": 1,
+     "how": "cr",
+     "by": "att",
+     "back": {
+      "at": 25,
+      "by": "jab"
+     },
+     "why": "measured damage in the cell (to frame None): hulk 11, magneto and psylocke 6"
     }
    },
    "late|mash|0": {
@@ -15373,6 +15451,18 @@
      "how": "cr",
      "by": "att",
      "why": "measured damage in the cell (to frame 12): hulk 3, magneto and psylocke 0; measured: hulk is free 10 frames first (frame 2), but can't use it: tried cr.LK, cr.LK (walked in), s.LP, s.LP (walked in), cr.LP, cr.LP (walked in), s.HP, s.HP (walked in), s.HK, s.HK (walked in), cr.HP, cr.HP (walked in) from frame 1, due by frame 12: none of his normals reaches in time (out of reach or too slow)"
+    }
+   },
+   "crhp|nj|0": {
+    "side": "M",
+    "short": "armour",
+    "ev": {
+     "k": "arm",
+     "at": 1,
+     "how": "hi",
+     "by": "att",
+     "jump": true,
+     "why": "measured damage in the cell (to frame 44): hulk 11, magneto and psylocke 0"
     }
    },
    "meaty|nj|0": {
@@ -15527,6 +15617,17 @@
      "why": "measured: magneto is free 5 frames first (frame 62), but can't use it: tried cr.LK, cr.LK (walked in), s.LP, s.LP (walked in), cr.LP, cr.LP (walked in), s.HP, s.HP (walked in), s.HK, s.HK (walked in), cr.HP, cr.HP (walked in) from frame 11, due by frame None: cr.LK: missed"
     }
    },
+   "crhp|srk|0": {
+    "side": "M",
+    "short": "armour",
+    "ev": {
+     "k": "arm",
+     "at": 1,
+     "how": "cr",
+     "by": "att",
+     "why": "measured damage in the cell (to frame 44): hulk 11, magneto and psylocke 0"
+    }
+   },
    "late|srk|0": {
     "side": "M",
     "short": "armour",
@@ -15590,6 +15691,21 @@
      "at": 63,
      "blocked": 18,
      "why": "measured: magneto is free 32 frames first (frame 52), but can't use it: tried cr.LK, cr.LK (walked in), s.LP, s.LP (walked in), cr.LP, cr.LP (walked in), s.HP, s.HP (walked in), s.HK, s.HK (walked in), cr.HP, cr.HP (walked in) from frame 22, due by frame 66: cr.LK: missed"
+    }
+   },
+   "crhp|tech|0": {
+    "side": "R",
+    "short": "trade",
+    "ev": {
+     "k": "trade",
+     "at": 1,
+     "how": "hi",
+     "by": "att",
+     "back": {
+      "at": 34,
+      "by": "step"
+     },
+     "why": "measured damage: hulk 11, magneto 17, psylocke 0"
     }
    },
    "meaty|tech|0": {
@@ -15697,6 +15813,17 @@
      "why": "measured: magneto is free 5 frames first (frame 62), but can't use it: tried cr.LK, cr.LK (walked in), s.LP, s.LP (walked in), cr.LP, cr.LP (walked in), s.HP, s.HP (walked in), s.HK, s.HK (walked in), cr.HP, cr.HP (walked in) from frame 11, due by frame None: cr.LK: missed"
     }
    },
+   "crhp|xg|0": {
+    "side": "M",
+    "short": "armour",
+    "ev": {
+     "k": "arm",
+     "at": 1,
+     "how": "hi",
+     "by": "att",
+     "why": "measured damage in the cell (to frame 44): hulk 11, magneto and psylocke 0"
+    }
+   },
    "late|xg|0": {
     "side": "M",
     "short": "armour",
@@ -15750,6 +15877,17 @@
      "how": "hi",
      "by": "att",
      "why": "measured damage in the cell (to frame 12): hulk 3, magneto and psylocke 0; measured: hulk is free 10 frames first (frame 2), but can't use it: tried cr.LK, cr.LK (walked in), s.LP, s.LP (walked in), cr.LP, cr.LP (walked in), s.HP, s.HP (walked in), s.HK, s.HK (walked in), cr.HP, cr.HP (walked in) from frame 1, due by frame 12: none of his normals reaches in time (out of reach or too slow)"
+    }
+   },
+   "crhp|srk|1": {
+    "side": "M",
+    "short": "armour",
+    "ev": {
+     "k": "arm",
+     "at": 1,
+     "how": "cr",
+     "by": "att",
+     "why": "measured damage in the cell (to frame 44): hulk 11, magneto and psylocke 0"
     }
    },
    "late|srk|1": {
@@ -15839,7 +15977,7 @@
     "ev": {
      "k": "punish",
      "at": 30,
-     "blocked": 5,
+     "blocked": 6,
      "why": "measured: magneto is free first and punishes: cr.LP hits on frame 31 for 11"
     }
    },
@@ -16133,7 +16271,7 @@
     "ev": {
      "k": "punish",
      "at": 30,
-     "blocked": 5,
+     "blocked": 6,
      "why": "measured: magneto is free first and punishes: cr.LK hits on frame 29 for 11"
     }
    },
@@ -16811,7 +16949,7 @@
     "ev": {
      "k": "punish",
      "at": 30,
-     "blocked": 5,
+     "blocked": 4,
      "why": "measured: magneto is free first and punishes: cr.LP (walked in) hits on frame 76 for 11"
     }
    },
@@ -17139,6 +17277,18 @@
      "why": "measured: juggernaut is free 10 frames first (frame 2), but can't use it: tried cr.LK, cr.LK (walked in), s.LP, s.LP (walked in), cr.LP, cr.LP (walked in), s.HP, s.HP (walked in), s.HK, s.HK (walked in), cr.HP, cr.HP (walked in) from frame 1, due by frame 12: none of his normals reaches in time (out of reach or too slow)"
     }
    },
+   "crhp|fj|0": {
+    "side": "M",
+    "short": "armour",
+    "ev": {
+     "k": "arm",
+     "at": 1,
+     "how": "hi",
+     "by": "att",
+     "jump": true,
+     "why": "measured damage in the cell (to frame 44): juggernaut 11, magneto and psylocke 0"
+    }
+   },
    "slp|fj|0": {
     "side": "M",
     "short": "armour",
@@ -17169,8 +17319,23 @@
     "ev": {
      "k": "trade",
      "at": 30,
-     "blocked": 5,
+     "blocked": 11,
      "why": "measured damage in the cell (to frame 109): juggernaut 3, magneto and psylocke 10"
+    }
+   },
+   "crhp|mash|0": {
+    "side": "M",
+    "short": "trade",
+    "ev": {
+     "k": "trade",
+     "at": 1,
+     "how": "cr",
+     "by": "att",
+     "back": {
+      "at": 27,
+      "by": "jab"
+     },
+     "why": "measured damage in the cell (to frame None): juggernaut 11, magneto and psylocke 7"
     }
    },
    "late|mash|0": {
@@ -17234,6 +17399,18 @@
      "how": "cr",
      "by": "att",
      "why": "measured damage in the cell (to frame 12): juggernaut 3, magneto and psylocke 0; measured: juggernaut is free 10 frames first (frame 2), but can't use it: tried cr.LK, cr.LK (walked in), s.LP, s.LP (walked in), cr.LP, cr.LP (walked in), s.HP, s.HP (walked in), s.HK, s.HK (walked in), cr.HP, cr.HP (walked in) from frame 1, due by frame 12: none of his normals reaches in time (out of reach or too slow)"
+    }
+   },
+   "crhp|nj|0": {
+    "side": "M",
+    "short": "armour",
+    "ev": {
+     "k": "arm",
+     "at": 1,
+     "how": "hi",
+     "by": "att",
+     "jump": true,
+     "why": "measured damage in the cell (to frame 44): juggernaut 11, magneto and psylocke 0"
     }
    },
    "slp|nj|0": {
@@ -17376,6 +17553,17 @@
      "why": "measured: magneto is free 5 frames first (frame 63), but can't use it: tried cr.LK, cr.LK (walked in), s.LP, s.LP (walked in), cr.LP, cr.LP (walked in), s.HP, s.HP (walked in), s.HK, s.HK (walked in), cr.HP, cr.HP (walked in) from frame 11, due by frame None: cr.LK: missed"
     }
    },
+   "crhp|srk|0": {
+    "side": "M",
+    "short": "armour",
+    "ev": {
+     "k": "arm",
+     "at": 1,
+     "how": "cr",
+     "by": "att",
+     "why": "measured damage in the cell (to frame 44): juggernaut 11, magneto and psylocke 0"
+    }
+   },
    "late|srk|0": {
     "side": "M",
     "short": "armour",
@@ -17429,6 +17617,21 @@
      "how": "cr",
      "by": "att",
      "why": "measured damage in the cell (to frame 12): juggernaut 3, magneto and psylocke 0; measured: juggernaut is free 10 frames first (frame 2), but can't use it: tried cr.LK, cr.LK (walked in), s.LP, s.LP (walked in), cr.LP, cr.LP (walked in), s.HP, s.HP (walked in), s.HK, s.HK (walked in), cr.HP, cr.HP (walked in) from frame 1, due by frame 12: none of his normals reaches in time (out of reach or too slow)"
+    }
+   },
+   "crhp|tech|0": {
+    "side": "R",
+    "short": "trade",
+    "ev": {
+     "k": "trade",
+     "at": 1,
+     "how": "hi",
+     "by": "att",
+     "back": {
+      "at": 33,
+      "by": "step"
+     },
+     "why": "measured damage: juggernaut 11, magneto 21, psylocke 0"
     }
    },
    "meaty|tech|0": {
@@ -17524,6 +17727,17 @@
      "why": "measured: magneto is free 5 frames first (frame 63), but can't use it: tried cr.LK, cr.LK (walked in), s.LP, s.LP (walked in), cr.LP, cr.LP (walked in), s.HP, s.HP (walked in), s.HK, s.HK (walked in), cr.HP, cr.HP (walked in) from frame 11, due by frame None: cr.LK: missed"
     }
    },
+   "crhp|xg|0": {
+    "side": "M",
+    "short": "armour",
+    "ev": {
+     "k": "arm",
+     "at": 1,
+     "how": "hi",
+     "by": "att",
+     "why": "measured damage in the cell (to frame 44): juggernaut 11, magneto and psylocke 0"
+    }
+   },
    "late|xg|0": {
     "side": "M",
     "short": "armour",
@@ -17577,6 +17791,17 @@
      "how": "hi",
      "by": "att",
      "why": "measured damage in the cell (to frame 12): juggernaut 3, magneto and psylocke 0; measured: juggernaut is free 10 frames first (frame 2), but can't use it: tried cr.LK, cr.LK (walked in), s.LP, s.LP (walked in), cr.LP, cr.LP (walked in), s.HP, s.HP (walked in), s.HK, s.HK (walked in), cr.HP, cr.HP (walked in) from frame 1, due by frame 12: none of his normals reaches in time (out of reach or too slow)"
+    }
+   },
+   "crhp|srk|1": {
+    "side": "M",
+    "short": "armour",
+    "ev": {
+     "k": "arm",
+     "at": 1,
+     "how": "cr",
+     "by": "att",
+     "why": "measured damage in the cell (to frame 44): juggernaut 11, magneto and psylocke 0"
     }
    },
    "late|srk|1": {
@@ -17993,7 +18218,7 @@
     "ev": {
      "k": "punish",
      "at": 30,
-     "blocked": 5,
+     "blocked": 4,
      "why": "measured: magneto is free first and punishes: cr.LP (walked in) hits on frame 60 for 11"
     }
    },
@@ -19023,8 +19248,8 @@
     "ev": {
      "k": "punish",
      "at": 30,
-     "blocked": 5,
-     "why": "measured: magneto is free 22 frames first (frame 24), but can't use it: tried cr.LK, cr.LK (walked in), s.LP, s.LP (walked in), cr.LP, cr.LP (walked in), s.HP, s.HP (walked in), s.HK, s.HK (walked in), cr.HP, cr.HP (walked in) from frame 9, due by frame None: cr.LK (walked in): missed"
+     "blocked": 3,
+     "why": "measured: magneto is free 22 frames first (frame 24), but can't use it: tried cr.LK, cr.LK (walked in), cr.LP, cr.LP (walked in), s.HP, s.HP (walked in), s.HK, s.HK (walked in), cr.HP, cr.HP (walked in) from frame 7, due by frame None: cr.LK (walked in): missed"
     }
    },
    "late|mash|0": {
@@ -20182,6 +20407,16 @@
      "why": "measured: magneto is free 14 frames first (frame 33) and punishes: cr.LK hits on frame 59 for 11"
     }
    },
+   "crhp|srk|1": {
+    "side": "N",
+    "short": "trade",
+    "ev": {
+     "k": "trade",
+     "at": 4,
+     "then": 4,
+     "why": "measured damage: psylocke 14, magneto 7, psylocke 0"
+    }
+   },
    "shk|srk|1": {
     "side": "N",
     "short": "trade",
@@ -20224,8 +20459,8 @@
     "ev": {
      "k": "punish",
      "at": 30,
-     "blocked": 5,
-     "why": "measured damage in the cell (to frame 59): rogue 0, magneto and psylocke 8; measured: magneto is free 2 frames first (frame 59), but can't use it: tried cr.LK, cr.LK (walked in), s.LP, s.LP (walked in), cr.LP, cr.LP (walked in), s.HP, s.HP (walked in), s.HK, s.HK (walked in), cr.HP, cr.HP (walked in) from frame 9, due by frame None: cr.LP: missed"
+     "blocked": 6,
+     "why": "measured damage in the cell (to frame 59): rogue 0, magneto and psylocke 8; measured: magneto is free 2 frames first (frame 59), but can't use it: tried cr.LK, cr.LK (walked in), s.LP, s.LP (walked in), cr.LP, cr.LP (walked in), s.HP, s.HP (walked in), s.HK, s.HK (walked in), cr.HP, cr.HP (walked in) from frame 10, due by frame None: cr.LP: missed"
     }
    },
    "late|mash|0": {
@@ -20738,7 +20973,7 @@
     "ev": {
      "k": "punish",
      "at": 30,
-     "blocked": 5,
+     "blocked": 6,
      "why": "measured: magneto is free 3 frames first (frame 46) and punishes: cr.LP (walked in) hits on frame 65 for 11"
     }
    },
@@ -21121,7 +21356,7 @@
     "ev": {
      "k": "punish",
      "at": 30,
-     "blocked": 5,
+     "blocked": 6,
      "why": "measured: magneto is free 4 frames first (frame 50) and punishes: cr.LP (walked in) hits on frame 64 for 11"
     }
    },
@@ -21463,7 +21698,7 @@
     "ev": {
      "k": "punish",
      "at": 30,
-     "blocked": 5,
+     "blocked": 6,
      "why": "measured: magneto is free first and punishes: cr.LP hits on frame 31 for 11"
     }
    },
@@ -21821,8 +22056,23 @@
     "ev": {
      "k": "punish",
      "at": 30,
-     "blocked": 5,
+     "blocked": 9,
      "why": "measured: magneto is free 13 frames first (frame 78) and punishes: s.HP (walked in) hits on frame 102 for 9"
+    }
+   },
+   "crhp|mash|0": {
+    "side": "M",
+    "short": "trade",
+    "ev": {
+     "k": "trade",
+     "at": 1,
+     "how": "cr",
+     "by": "att",
+     "back": {
+      "at": 25,
+      "by": "jab"
+     },
+     "why": "measured damage in the cell (to frame None): sentinel 9, magneto and psylocke 7"
     }
    },
    "late|mash|0": {
@@ -22028,6 +22278,17 @@
      "why": "measured: magneto is free 10 frames first (frame 12), but can't use it: tried cr.LK, cr.LK (walked in), s.LP, s.LP (walked in), cr.LP, cr.LP (walked in), s.HP, s.HP (walked in), s.HK, s.HK (walked in), cr.HP, cr.HP (walked in) from frame 11, due by frame None: cr.LK: missed"
     }
    },
+   "crhp|srk|0": {
+    "side": "M",
+    "short": "armour",
+    "ev": {
+     "k": "arm",
+     "at": 1,
+     "how": "cr",
+     "by": "att",
+     "why": "measured damage in the cell (to frame 44): sentinel 9, magneto and psylocke 0"
+    }
+   },
    "late|srk|0": {
     "side": "M",
     "short": "armour",
@@ -22081,6 +22342,17 @@
      "how": "cr",
      "by": "att",
      "why": "measured damage in the cell (to frame 12): sentinel 3, magneto and psylocke 0; measured: sentinel is free 10 frames first (frame 2), but can't use it: tried cr.LK, cr.LK (walked in), s.LP, s.LP (walked in), cr.LP, cr.LP (walked in), s.HK, s.HK (walked in) from frame 1, due by frame 12: none of his normals reaches in time (out of reach or too slow)"
+    }
+   },
+   "crhp|tech|0": {
+    "side": "M",
+    "short": "armour",
+    "ev": {
+     "k": "arm",
+     "at": 1,
+     "how": "hi",
+     "by": "att",
+     "why": "measured damage in the cell (to frame 44): sentinel 9, magneto and psylocke 0"
     }
    },
    "meaty|tech|0": {
@@ -22176,6 +22448,17 @@
      "why": "measured: magneto is free 10 frames first (frame 12), but can't use it: tried cr.LK, cr.LK (walked in), s.LP, s.LP (walked in), cr.LP, cr.LP (walked in), s.HP, s.HP (walked in), s.HK, s.HK (walked in), cr.HP, cr.HP (walked in) from frame 11, due by frame None: cr.LK: missed"
     }
    },
+   "crhp|xg|0": {
+    "side": "M",
+    "short": "armour",
+    "ev": {
+     "k": "arm",
+     "at": 1,
+     "how": "hi",
+     "by": "att",
+     "why": "measured damage in the cell (to frame 44): sentinel 9, magneto and psylocke 0"
+    }
+   },
    "late|xg|0": {
     "side": "M",
     "short": "armour",
@@ -22237,6 +22520,17 @@
     "ev": {
      "k": "none",
      "why": "measured: magneto is free 4 frames first after the last contact (frame 16: sentinel free on 48, magneto on 44)"
+    }
+   },
+   "crhp|srk|1": {
+    "side": "M",
+    "short": "armour",
+    "ev": {
+     "k": "arm",
+     "at": 1,
+     "how": "hi",
+     "by": "att",
+     "why": "measured damage in the cell (to frame None): sentinel 9, magneto and psylocke 0"
     }
    },
    "late|srk|1": {
@@ -22768,7 +23062,7 @@
     "short": "punished",
     "ev": {
      "k": "punish",
-     "at": 45,
+     "at": 39,
      "blocked": 17,
      "why": "measured: magneto is free 5 frames first (frame 45) and punishes: none fitted: the quickest, mashed hits on frame 63 for 11"
     }
@@ -23282,7 +23576,7 @@
     "ev": {
      "k": "punish",
      "at": 30,
-     "blocked": 5,
+     "blocked": 6,
      "why": "measured: magneto is free 29 frames first (frame 58) and punishes: cr.LP (walked in) hits on frame 89 for 12"
     }
    },
@@ -23573,7 +23867,7 @@
     "ev": {
      "k": "punish",
      "at": 30,
-     "blocked": 5,
+     "blocked": 4,
      "why": "measured: magneto is free 2 frames first (frame 45) and punishes: cr.LP (walked in) hits on frame 58 for 13"
     }
    },
@@ -23820,7 +24114,7 @@
     "ev": {
      "k": "punish",
      "at": 30,
-     "blocked": 5,
+     "blocked": 6,
      "why": "measured: magneto is free 1 frames first (frame 48) and punishes: cr.LP (walked in) hits on frame 70 for 11"
     }
    },
@@ -24460,7 +24754,7 @@
     "ev": {
      "k": "punish",
      "at": 30,
-     "blocked": 5,
+     "blocked": 4,
      "why": "measured: magneto is free 2 frames first (frame 44) and punishes: cr.LP (walked in) hits on frame 64 for 13"
     }
    },
@@ -24717,7 +25011,7 @@
     "ev": {
      "k": "punish",
      "at": 30,
-     "blocked": 5,
+     "blocked": 6,
      "why": "measured: magneto is free 4 frames first (frame 50) and punishes: s.HP hits on frame 59 for 12"
     }
    },
@@ -25126,7 +25420,7 @@
     "ev": {
      "k": "trade",
      "at": 30,
-     "blocked": 5,
+     "blocked": 6,
      "why": "measured damage in the cell (to frame 62): tron 3, magneto and psylocke 5"
     }
    },
@@ -26201,7 +26495,7 @@
     "ev": {
      "k": "punish",
      "at": 30,
-     "blocked": 5,
+     "blocked": 4,
      "why": "measured: magneto is free 7 frames first (frame 45) and punishes: cr.LP (walked in) hits on frame 63 for 13"
     }
    },
@@ -26475,7 +26769,7 @@
     "ev": {
      "k": "punish",
      "at": 30,
-     "blocked": 5,
+     "blocked": 6,
      "why": "measured: magneto is free 14 frames first (frame 50) and punishes: cr.LP (walked in) hits on frame 68 for 9"
     }
    },

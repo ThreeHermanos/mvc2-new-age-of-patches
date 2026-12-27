@@ -38,6 +38,55 @@
    "attacker": "magneto",
    "assist": "psylocke",
    "defender": "mega_man",
+   "a": "crhp",
+   "d": "cg",
+   "tr": false,
+   "explorer": {
+    "side": "N",
+    "short": "block",
+    "title": "Blocked crouching: Magneto -14, out of reach",
+    "ev": {
+     "k": "blk",
+     "at": 1,
+     "from": 1,
+     "crouch": true,
+     "by": "att",
+     "why": "Mega Man is ahead, but Magneto is about 217–255 units away: nothing of Mega Man's reaches him before he is free, and a walk-up throw comes long after (measured with Magneto against Ryu)."
+    }
+   },
+   "events": [
+    [
+     1,
+     "def_block"
+    ]
+   ],
+   "damage": {
+    "mega_man": 0,
+    "magneto": 0,
+    "psylocke": 0
+   },
+   "adv": -15,
+   "free": {
+    "last_contact": 1,
+    "defender": 29,
+    "attacker": 44,
+    "mega_man": 29,
+    "magneto": 44
+   },
+   "consequence": null,
+   "knockdown": "sweep",
+   "pass": true,
+   "on_frame": true,
+   "test": "def mega_man: cg vs crhp",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "magneto",
+   "assist": "psylocke",
+   "defender": "mega_man",
    "a": "late",
    "d": "cg",
    "tr": false,
@@ -359,6 +408,65 @@
    "pass": true,
    "on_frame": null,
    "test": "def mega_man: fj vs bait",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "magneto",
+   "assist": "psylocke",
+   "defender": "mega_man",
+   "a": "crhp",
+   "d": "fj",
+   "tr": false,
+   "explorer": {
+    "side": "M",
+    "short": "hit",
+    "title": "The cr.HP catches the jump start",
+    "ev": {
+     "k": "hitR",
+     "at": 1,
+     "how": "hi",
+     "by": "att"
+    }
+   },
+   "events": [
+    [
+     1,
+     "def_dmg"
+    ],
+    [
+     1,
+     "def_hit"
+    ],
+    [
+     1,
+     "def_stun"
+    ],
+    [
+     43,
+     "def_airborne"
+    ]
+   ],
+   "damage": {
+    "mega_man": 13,
+    "magneto": 0,
+    "psylocke": 0
+   },
+   "adv": 14,
+   "free": {
+    "last_contact": 1,
+    "defender": 58,
+    "attacker": 44,
+    "mega_man": 58,
+    "magneto": 44
+   },
+   "consequence": null,
+   "knockdown": "sweep",
+   "pass": true,
+   "on_frame": true,
+   "test": "def mega_man: fj vs crhp",
    "result": "PASS",
    "clip": null,
    "absorbed": null,
@@ -690,8 +798,8 @@
     "ev": {
      "k": "punish",
      "at": 30,
-     "blocked": 5,
-     "why": "measured: magneto is free 22 frames first (frame 24), but can't use it: tried cr.LK, cr.LK (walked in), s.LP, s.LP (walked in), cr.LP, cr.LP (walked in), s.HP, s.HP (walked in), s.HK, s.HK (walked in), cr.HP, cr.HP (walked in) from frame 9, due by frame None: cr.LK (walked in): missed"
+     "blocked": 3,
+     "why": "measured: magneto is free 22 frames first (frame 24), but can't use it: tried cr.LK, cr.LK (walked in), cr.LP, cr.LP (walked in), s.HP, s.HP (walked in), s.HK, s.HK (walked in), cr.HP, cr.HP (walked in) from frame 7, due by frame None: cr.LK (walked in): missed"
     }
    },
    "matrix": {
@@ -699,7 +807,7 @@
     "ev": {
      "k": "punish",
      "at": 30,
-     "blocked": 5
+     "blocked": 3
     }
    },
    "events": [
@@ -737,7 +845,7 @@
    "adv_after": "the follow-up",
    "consequence": {
     "gainer": "magneto",
-    "from": 9,
+    "from": 7,
     "hit": null,
     "damage": 0,
     "move": "cr.LK (walked in)",
@@ -746,8 +854,6 @@
     "tried": [
      "cr.LK",
      "cr.LK (walked in)",
-     "s.LP",
-     "s.LP (walked in)",
      "cr.LP",
      "cr.LP (walked in)",
      "s.HP",
@@ -763,6 +869,65 @@
    "pass": true,
    "on_frame": null,
    "test": "def mega_man: mash vs bait",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "magneto",
+   "assist": "psylocke",
+   "defender": "mega_man",
+   "a": "crhp",
+   "d": "mash",
+   "tr": false,
+   "explorer": {
+    "side": "M",
+    "short": "hit",
+    "title": "The attack is active first",
+    "ev": {
+     "k": "hitR",
+     "at": 1,
+     "how": "cr",
+     "by": "att"
+    }
+   },
+   "events": [
+    [
+     1,
+     "def_dmg"
+    ],
+    [
+     1,
+     "def_hit"
+    ],
+    [
+     1,
+     "def_stun"
+    ],
+    [
+     43,
+     "def_airborne"
+    ]
+   ],
+   "damage": {
+    "mega_man": 13,
+    "magneto": 0,
+    "psylocke": 0
+   },
+   "adv": 14,
+   "free": {
+    "last_contact": 1,
+    "defender": 58,
+    "attacker": 44,
+    "mega_man": 58,
+    "magneto": 44
+   },
+   "consequence": null,
+   "knockdown": "sweep",
+   "pass": true,
+   "on_frame": true,
+   "test": "def mega_man: mash vs crhp",
    "result": "PASS",
    "clip": null,
    "absorbed": null,
@@ -1180,6 +1345,65 @@
    "attacker": "magneto",
    "assist": "psylocke",
    "defender": "mega_man",
+   "a": "crhp",
+   "d": "nj",
+   "tr": false,
+   "explorer": {
+    "side": "M",
+    "short": "hit",
+    "title": "The cr.HP catches the jump start",
+    "ev": {
+     "k": "hitR",
+     "at": 1,
+     "how": "hi",
+     "by": "att"
+    }
+   },
+   "events": [
+    [
+     1,
+     "def_dmg"
+    ],
+    [
+     1,
+     "def_hit"
+    ],
+    [
+     1,
+     "def_stun"
+    ],
+    [
+     43,
+     "def_airborne"
+    ]
+   ],
+   "damage": {
+    "mega_man": 13,
+    "magneto": 0,
+    "psylocke": 0
+   },
+   "adv": 14,
+   "free": {
+    "last_contact": 1,
+    "defender": 58,
+    "attacker": 44,
+    "mega_man": 58,
+    "magneto": 44
+   },
+   "consequence": null,
+   "knockdown": "sweep",
+   "pass": true,
+   "on_frame": true,
+   "test": "def mega_man: nj vs crhp",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "magneto",
+   "assist": "psylocke",
+   "defender": "mega_man",
    "a": "late",
    "d": "nj",
    "tr": false,
@@ -1532,6 +1756,56 @@
    "pass": true,
    "on_frame": null,
    "test": "def mega_man: pb vs bait",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "magneto",
+   "assist": "psylocke",
+   "defender": "mega_man",
+   "a": "crhp",
+   "d": "pb",
+   "tr": false,
+   "explorer": {
+    "side": "N",
+    "short": "push",
+    "title": "Blocks, then push-blocks Magneto away",
+    "ev": {
+     "k": "blk",
+     "at": 1,
+     "from": 1,
+     "crouch": true,
+     "by": "att",
+     "pb": true,
+     "why": "Mega Man is ahead, but Magneto is about 217–255 units away: nothing of Mega Man's reaches him before he is free, and a walk-up throw comes long after (measured with Magneto against Ryu)."
+    }
+   },
+   "events": [
+    [
+     1,
+     "def_block"
+    ]
+   ],
+   "damage": {
+    "mega_man": 0,
+    "magneto": 0,
+    "psylocke": 0
+   },
+   "adv": 19,
+   "free": {
+    "last_contact": 1,
+    "defender": 63,
+    "attacker": 44,
+    "mega_man": 63,
+    "magneto": 44
+   },
+   "consequence": null,
+   "knockdown": "sweep",
+   "pass": true,
+   "on_frame": true,
+   "test": "def mega_man: pb vs crhp",
    "result": "PASS",
    "clip": null,
    "absorbed": null,
@@ -1918,6 +2192,55 @@
    "pass": true,
    "on_frame": null,
    "test": "def mega_man: sg vs bait",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "magneto",
+   "assist": "psylocke",
+   "defender": "mega_man",
+   "a": "crhp",
+   "d": "sg",
+   "tr": false,
+   "explorer": {
+    "side": "N",
+    "short": "block",
+    "title": "Blocked standing: Magneto -14, out of reach",
+    "ev": {
+     "k": "blk",
+     "at": 1,
+     "from": 1,
+     "crouch": false,
+     "by": "att",
+     "why": "Mega Man is ahead, but Magneto is about 217–255 units away: nothing of Mega Man's reaches him before he is free, and a walk-up throw comes long after (measured with Magneto against Ryu)."
+    }
+   },
+   "events": [
+    [
+     1,
+     "def_block"
+    ]
+   ],
+   "damage": {
+    "mega_man": 0,
+    "magneto": 0,
+    "psylocke": 0
+   },
+   "adv": -15,
+   "free": {
+    "last_contact": 1,
+    "defender": 29,
+    "attacker": 44,
+    "mega_man": 29,
+    "magneto": 44
+   },
+   "consequence": null,
+   "knockdown": "sweep",
+   "pass": true,
+   "on_frame": true,
+   "test": "def mega_man: sg vs crhp",
    "result": "PASS",
    "clip": null,
    "absorbed": null,
@@ -2320,6 +2643,65 @@
    "attacker": "magneto",
    "assist": "psylocke",
    "defender": "mega_man",
+   "a": "crhp",
+   "d": "srk",
+   "tr": false,
+   "explorer": {
+    "side": "M",
+    "short": "hit",
+    "title": "No reversal: the cr.HP hits",
+    "ev": {
+     "k": "hitR",
+     "at": 1,
+     "how": "cr",
+     "by": "att"
+    }
+   },
+   "events": [
+    [
+     1,
+     "def_dmg"
+    ],
+    [
+     1,
+     "def_hit"
+    ],
+    [
+     1,
+     "def_stun"
+    ],
+    [
+     43,
+     "def_airborne"
+    ]
+   ],
+   "damage": {
+    "mega_man": 13,
+    "magneto": 0,
+    "psylocke": 0
+   },
+   "adv": 14,
+   "free": {
+    "last_contact": 1,
+    "defender": 58,
+    "attacker": 44,
+    "mega_man": 58,
+    "magneto": 44
+   },
+   "consequence": null,
+   "knockdown": "sweep",
+   "pass": true,
+   "on_frame": true,
+   "test": "def mega_man: srk vs crhp",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "magneto",
+   "assist": "psylocke",
+   "defender": "mega_man",
    "a": "late",
    "d": "srk",
    "tr": false,
@@ -2676,6 +3058,65 @@
    "pass": true,
    "on_frame": null,
    "test": "def mega_man: tech vs bait",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "magneto",
+   "assist": "psylocke",
+   "defender": "mega_man",
+   "a": "crhp",
+   "d": "tech",
+   "tr": false,
+   "explorer": {
+    "side": "M",
+    "short": "hit",
+    "title": "Holding → is no guard",
+    "ev": {
+     "k": "hitR",
+     "at": 1,
+     "how": "hi",
+     "by": "att"
+    }
+   },
+   "events": [
+    [
+     1,
+     "def_dmg"
+    ],
+    [
+     1,
+     "def_hit"
+    ],
+    [
+     1,
+     "def_stun"
+    ],
+    [
+     43,
+     "def_airborne"
+    ]
+   ],
+   "damage": {
+    "mega_man": 13,
+    "magneto": 0,
+    "psylocke": 0
+   },
+   "adv": 14,
+   "free": {
+    "last_contact": 1,
+    "defender": 58,
+    "attacker": 44,
+    "mega_man": 58,
+    "magneto": 44
+   },
+   "consequence": null,
+   "knockdown": "sweep",
+   "pass": true,
+   "on_frame": true,
+   "test": "def mega_man: tech vs crhp",
    "result": "PASS",
    "clip": null,
    "absorbed": null,
@@ -3066,6 +3507,59 @@
    "attacker": "magneto",
    "assist": "psylocke",
    "defender": "mega_man",
+   "a": "crhp",
+   "d": "ub",
+   "tr": false,
+   "explorer": {
+    "side": "N",
+    "short": "block",
+    "title": "Guards standing: blocks the cr.HP, Magneto -14, out of reach",
+    "ev": {
+     "k": "blk",
+     "at": 1,
+     "from": -5,
+     "crouch": false,
+     "by": "att",
+     "why": "Mega Man is ahead, but Magneto is about 217–255 units away: nothing of Mega Man's reaches him before he is free, and a walk-up throw comes long after (measured with Magneto against Ryu)."
+    }
+   },
+   "events": [
+    [
+     1,
+     "def_block"
+    ],
+    [
+     30,
+     "def_airborne"
+    ]
+   ],
+   "damage": {
+    "mega_man": 0,
+    "magneto": 0,
+    "psylocke": 0
+   },
+   "adv": -15,
+   "free": {
+    "last_contact": 1,
+    "defender": 29,
+    "attacker": 44,
+    "mega_man": 29,
+    "magneto": 44
+   },
+   "consequence": null,
+   "knockdown": "sweep",
+   "pass": true,
+   "on_frame": true,
+   "test": "def mega_man: ub vs crhp",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "magneto",
+   "assist": "psylocke",
+   "defender": "mega_man",
    "a": "late",
    "d": "ub",
    "tr": false,
@@ -3444,6 +3938,65 @@
    "pass": true,
    "on_frame": null,
    "test": "def mega_man: xg vs bait",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "magneto",
+   "assist": "psylocke",
+   "defender": "mega_man",
+   "a": "crhp",
+   "d": "xg",
+   "tr": false,
+   "explorer": {
+    "side": "M",
+    "short": "hit",
+    "title": "Holding toward Magneto is no guard",
+    "ev": {
+     "k": "hitR",
+     "at": 1,
+     "how": "hi",
+     "by": "att"
+    }
+   },
+   "events": [
+    [
+     1,
+     "def_dmg"
+    ],
+    [
+     1,
+     "def_hit"
+    ],
+    [
+     1,
+     "def_stun"
+    ],
+    [
+     43,
+     "def_airborne"
+    ]
+   ],
+   "damage": {
+    "mega_man": 13,
+    "magneto": 0,
+    "psylocke": 0
+   },
+   "adv": 14,
+   "free": {
+    "last_contact": 1,
+    "defender": 58,
+    "attacker": 44,
+    "mega_man": 58,
+    "magneto": 44
+   },
+   "consequence": null,
+   "knockdown": "sweep",
+   "pass": true,
+   "on_frame": true,
+   "test": "def mega_man: xg vs crhp",
    "result": "PASS",
    "clip": null,
    "absorbed": null,
@@ -3882,6 +4435,65 @@
    "pass": true,
    "on_frame": null,
    "test": "def mega_man: srk vs bait (True Reversals)",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "magneto",
+   "assist": "psylocke",
+   "defender": "mega_man",
+   "a": "crhp",
+   "d": "srk",
+   "tr": true,
+   "explorer": {
+    "side": "M",
+    "short": "hit",
+    "title": "Mega Uppercut (L, ground) is hit before it is active",
+    "ev": {
+     "k": "hitR",
+     "at": 1,
+     "how": "cr",
+     "by": "att"
+    }
+   },
+   "events": [
+    [
+     1,
+     "def_dmg"
+    ],
+    [
+     1,
+     "def_hit"
+    ],
+    [
+     1,
+     "def_stun"
+    ],
+    [
+     43,
+     "def_airborne"
+    ]
+   ],
+   "damage": {
+    "mega_man": 13,
+    "magneto": 0,
+    "psylocke": 0
+   },
+   "adv": 14,
+   "free": {
+    "last_contact": 1,
+    "defender": 58,
+    "attacker": 44,
+    "mega_man": 58,
+    "magneto": 44
+   },
+   "consequence": null,
+   "knockdown": "sweep",
+   "pass": true,
+   "on_frame": true,
+   "test": "def mega_man: srk vs crhp (True Reversals)",
    "result": "PASS",
    "clip": null,
    "absorbed": null,

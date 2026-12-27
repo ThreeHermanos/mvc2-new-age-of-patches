@@ -47,7 +47,7 @@
     "title": "Blocked crouching: Dan -2",
     "ev": {
      "k": "blk",
-     "at": 11,
+     "at": 10,
      "from": 5,
      "crouch": true,
      "by": "att",
@@ -1626,7 +1626,7 @@
     "title": "The cr.LK hits the cr.HP's start-up",
     "ev": {
      "k": "hitR",
-     "at": 11,
+     "at": 10,
      "how": "cr",
      "by": "att",
      "why": "measured: ryu is free 2 frames first after the last contact (frame 10: ryu free on 32, dan on 34)"
@@ -2031,7 +2031,7 @@
     "title": "The low hits a standing guard",
     "ev": {
      "k": "hitR",
-     "at": 11,
+     "at": 10,
      "how": "lo",
      "by": "att",
      "why": "measured: ryu is free 2 frames first after the last contact (frame 10: ryu free on 32, dan on 34)"
@@ -2294,7 +2294,7 @@
      "from": 1,
      "crouch": false,
      "by": "att",
-     "then": 26,
+     "then": 25,
      "why": "measured: dan is free 4 frames first (frame 18) and punishes: cr.LK hits on frame 26 for 11"
     }
    },
@@ -2520,7 +2520,7 @@
     "title": "No reversal: the low hits",
     "ev": {
      "k": "hitR",
-     "at": 11,
+     "at": 10,
      "how": "cr",
      "by": "att",
      "why": "measured: ryu is free 2 frames first after the last contact (frame 10: ryu free on 32, dan on 34)"
@@ -3615,15 +3615,27 @@
    "tr": false,
    "explorer": {
     "side": "N",
-    "short": "block",
-    "title": "Guards standing: blocks the s.LP, Dan +5",
+    "short": "blocked",
+    "title": "Guards standing; Dan goes low before the jump",
     "ev": {
      "k": "blk",
      "at": 1,
      "from": -2,
      "crouch": false,
      "by": "att",
-     "why": "measured: dan is free 4 frames first after the last contact (frame 1: ryu free on 22, dan on 18)"
+     "then": 25,
+     "why": "measured: dan is free 4 frames first (frame 18), but can't use it: tried cr.LK, cr.LK (walked in), s.LP, s.LP (walked in), cr.LP, cr.LP (walked in), s.HP, s.HP (walked in), s.HK, s.HK (walked in), cr.HP, cr.HP (walked in) from frame 17, due by frame None: cr.LK: missed"
+    }
+   },
+   "matrix": {
+    "side": "M",
+    "ev": {
+     "k": "blk",
+     "at": 1,
+     "from": -2,
+     "crouch": false,
+     "by": "att",
+     "then": 25
     }
    },
    "events": [
@@ -3651,7 +3663,40 @@
     "ryu": 22,
     "dan": 18
    },
-   "consequence": null,
+   "adv_first": 4,
+   "free_first": {
+    "last_contact": 1,
+    "defender": 22,
+    "attacker": 18,
+    "ryu": 22,
+    "dan": 18
+   },
+   "adv_first_after": "the first exchange",
+   "adv_after": "the follow-up",
+   "consequence": {
+    "gainer": "dan",
+    "from": 17,
+    "hit": null,
+    "damage": 0,
+    "move": "cr.LK",
+    "probe": true,
+    "why_not": "cr.LK: missed",
+    "tried": [
+     "cr.LK",
+     "cr.LK (walked in)",
+     "s.LP",
+     "s.LP (walked in)",
+     "cr.LP",
+     "cr.LP (walked in)",
+     "s.HP",
+     "s.HP (walked in)",
+     "s.HK",
+     "s.HK (walked in)",
+     "cr.HP",
+     "cr.HP (walked in)"
+    ],
+    "by": null
+   },
    "knockdown": "sweep",
    "pass": true,
    "on_frame": true,
@@ -3783,7 +3828,7 @@
     "title": "Holding toward Dan is no guard",
     "ev": {
      "k": "hitR",
-     "at": 11,
+     "at": 10,
      "how": "lo",
      "by": "att",
      "why": "measured: ryu is free 2 frames first after the last contact (frame 10: ryu free on 32, dan on 34)"

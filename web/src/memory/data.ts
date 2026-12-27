@@ -278,7 +278,7 @@ export const F: Field[] = [
 [0x27F,1,"u8","armor_max",'hit',"The count that breaks the armour: 60 for everyone (armor_tbl). Used by design page (armour).",'NAOMI decomp',0,1],
 [0x280,1,"u8","armor_cnt",'hit',"The armour's count: each hit adds its record's jug (byte 0x0F: lights 20, heavies 50, sweeps 90); under armor_max the hit is taken (armor_ck). Used by design page (armour) and tests/autotest/test_sentinel.py (a rise with no hitstun is a taken hit).",'NAOMI decomp',0,1],
 [0x281,1,"u8","armor_hit_flag",'hit',"A hit landed on the armour this hitstop. tests/autotest/test_sentinel.py ends a follow-up on it: a taken hit counts as a hit.",'NAOMI decomp',0,1],
-[0x282,1,"u8","armor_back_timer",'hit',"Frames of pushback taken on armour.",'NAOMI decomp',0,1],
+[0x282,1,"u8","armor_back_timer",'hit',"Frames of pushback taken on armour: 5 from the hit (armor_back_set), moved by armor_back_move under whatever he is doing once the hit stop (6 frames longer than the attacker's) is over.",'NAOMI decomp',0,1],
 [0x283,1,"s8","armor_wait",'hit',"Counts down to clear armor_cnt.",'NAOMI decomp',0,1],
 [0x284,12,"VEC3","pl_scale",'anim',"The player's own scale, which the draw scale resets to.",'NAOMI decomp',0,1],
 [0x290,4,"f32","armor_back_spd",'hit',"Pushback x speed on armour.",'NAOMI decomp',0,1],

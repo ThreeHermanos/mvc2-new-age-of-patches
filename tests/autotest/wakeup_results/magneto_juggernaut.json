@@ -38,6 +38,55 @@
    "attacker": "magneto",
    "assist": "psylocke",
    "defender": "juggernaut",
+   "a": "crhp",
+   "d": "cg",
+   "tr": false,
+   "explorer": {
+    "side": "N",
+    "short": "block",
+    "title": "Blocked crouching: Magneto -14, out of reach",
+    "ev": {
+     "k": "blk",
+     "at": 1,
+     "from": 1,
+     "crouch": true,
+     "by": "att",
+     "why": "Juggernaut is ahead, but Magneto is about 217–255 units away: nothing of Juggernaut's reaches him before he is free, and a walk-up throw comes long after (measured with Magneto against Ryu)."
+    }
+   },
+   "events": [
+    [
+     1,
+     "def_block"
+    ]
+   ],
+   "damage": {
+    "juggernaut": 0,
+    "magneto": 0,
+    "psylocke": 0
+   },
+   "adv": -15,
+   "free": {
+    "last_contact": 1,
+    "defender": 29,
+    "attacker": 44,
+    "juggernaut": 29,
+    "magneto": 44
+   },
+   "consequence": null,
+   "knockdown": "sweep",
+   "pass": true,
+   "on_frame": true,
+   "test": "def juggernaut: cg vs crhp",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "magneto",
+   "assist": "psylocke",
+   "defender": "juggernaut",
    "a": "ioh",
    "d": "cg",
    "tr": false,
@@ -518,6 +567,73 @@
    "result": "PASS",
    "clip": null,
    "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "magneto",
+   "assist": "psylocke",
+   "defender": "juggernaut",
+   "a": "crhp",
+   "d": "fj",
+   "tr": false,
+   "explorer": {
+    "side": "M",
+    "short": "armour",
+    "title": "Armour takes the cr.HP; the jump goes on",
+    "ev": {
+     "k": "arm",
+     "at": 1,
+     "how": "hi",
+     "by": "att",
+     "jump": true,
+     "why": "measured damage in the cell (to frame 44): juggernaut 11, magneto and psylocke 0"
+    }
+   },
+   "matrix": {
+    "side": "R",
+    "ev": {
+     "k": "arm",
+     "at": 1,
+     "how": "hi",
+     "by": "att",
+     "jump": true
+    }
+   },
+   "events": [
+    [
+     1,
+     "def_dmg"
+    ],
+    [
+     1,
+     "def_hit"
+    ],
+    [
+     20,
+     "def_airborne"
+    ]
+   ],
+   "damage": {
+    "juggernaut": 11,
+    "magneto": 0,
+    "psylocke": 0
+   },
+   "adv": -24,
+   "free": {
+    "last_contact": 1,
+    "defender": 20,
+    "attacker": 44,
+    "juggernaut": 20,
+    "magneto": 44
+   },
+   "consequence": null,
+   "absorbed": null,
+   "knockdown": "sweep",
+   "pass": true,
+   "on_frame": true,
+   "test": "def juggernaut: fj vs crhp",
+   "result": "PASS",
+   "clip": null,
    "consistency": null
   },
   {
@@ -1159,7 +1275,7 @@
     "ev": {
      "k": "trade",
      "at": 30,
-     "blocked": 5,
+     "blocked": 11,
      "why": "measured damage in the cell (to frame 109): juggernaut 3, magneto and psylocke 10"
     }
    },
@@ -1168,7 +1284,7 @@
     "ev": {
      "k": "punish",
      "at": 30,
-     "blocked": 5
+     "blocked": 11
     }
    },
    "events": [
@@ -1220,7 +1336,7 @@
    "adv_first_why": "the follow-up hit on frame 36, before juggernaut was free",
    "consequence": {
     "gainer": "magneto",
-    "from": 9,
+    "from": 15,
     "hit": 36,
     "damage": 3,
     "move": "cr.LK",
@@ -1249,6 +1365,83 @@
    "result": "PASS",
    "clip": null,
    "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "magneto",
+   "assist": "psylocke",
+   "defender": "juggernaut",
+   "a": "crhp",
+   "d": "mash",
+   "tr": false,
+   "explorer": {
+    "side": "M",
+    "short": "trade",
+    "title": "Armour takes the cr.HP; the cr.LP hits back",
+    "ev": {
+     "k": "trade",
+     "at": 1,
+     "how": "cr",
+     "by": "att",
+     "back": {
+      "at": 27,
+      "by": "jab"
+     },
+     "why": "measured damage in the cell (to frame None): juggernaut 11, magneto and psylocke 7"
+    }
+   },
+   "matrix": {
+    "side": "R",
+    "ev": {
+     "k": "arm",
+     "at": 1,
+     "how": "cr",
+     "by": "att",
+     "back": {
+      "at": 27,
+      "by": "jab"
+     }
+    }
+   },
+   "events": [
+    [
+     1,
+     "def_dmg"
+    ],
+    [
+     1,
+     "def_hit"
+    ],
+    [
+     18,
+     "def_attacks"
+    ],
+    [
+     27,
+     "att_hit"
+    ]
+   ],
+   "damage": {
+    "juggernaut": 11,
+    "magneto": 7,
+    "psylocke": 0
+   },
+   "adv": null,
+   "free": {
+    "last_contact": 27,
+    "defender": null,
+    "attacker": 50,
+    "juggernaut": null,
+    "magneto": 50
+   },
+   "consequence": null,
+   "absorbed": null,
+   "knockdown": "sweep",
+   "pass": true,
+   "on_frame": true,
+   "test": "def juggernaut: mash vs crhp",
+   "result": "PASS",
+   "clip": null,
    "consistency": null
   },
   {
@@ -2042,6 +2235,73 @@
    "attacker": "magneto",
    "assist": "psylocke",
    "defender": "juggernaut",
+   "a": "crhp",
+   "d": "nj",
+   "tr": false,
+   "explorer": {
+    "side": "M",
+    "short": "armour",
+    "title": "Armour takes the cr.HP; the jump goes on",
+    "ev": {
+     "k": "arm",
+     "at": 1,
+     "how": "hi",
+     "by": "att",
+     "jump": true,
+     "why": "measured damage in the cell (to frame 44): juggernaut 11, magneto and psylocke 0"
+    }
+   },
+   "matrix": {
+    "side": "R",
+    "ev": {
+     "k": "arm",
+     "at": 1,
+     "how": "hi",
+     "by": "att",
+     "jump": true
+    }
+   },
+   "events": [
+    [
+     1,
+     "def_dmg"
+    ],
+    [
+     1,
+     "def_hit"
+    ],
+    [
+     20,
+     "def_airborne"
+    ]
+   ],
+   "damage": {
+    "juggernaut": 11,
+    "magneto": 0,
+    "psylocke": 0
+   },
+   "adv": -24,
+   "free": {
+    "last_contact": 1,
+    "defender": 20,
+    "attacker": 44,
+    "juggernaut": 20,
+    "magneto": 44
+   },
+   "consequence": null,
+   "absorbed": null,
+   "knockdown": "sweep",
+   "pass": true,
+   "on_frame": true,
+   "test": "def juggernaut: nj vs crhp",
+   "result": "PASS",
+   "clip": null,
+   "consistency": null
+  },
+  {
+   "attacker": "magneto",
+   "assist": "psylocke",
+   "defender": "juggernaut",
    "a": "ioh",
    "d": "nj",
    "tr": false,
@@ -2716,6 +2976,56 @@
    "attacker": "magneto",
    "assist": "psylocke",
    "defender": "juggernaut",
+   "a": "crhp",
+   "d": "pb",
+   "tr": false,
+   "explorer": {
+    "side": "N",
+    "short": "push",
+    "title": "Blocks, then push-blocks Magneto away",
+    "ev": {
+     "k": "blk",
+     "at": 1,
+     "from": 1,
+     "crouch": true,
+     "by": "att",
+     "pb": true,
+     "why": "Juggernaut is ahead, but Magneto is about 217–255 units away: nothing of Juggernaut's reaches him before he is free, and a walk-up throw comes long after (measured with Magneto against Ryu)."
+    }
+   },
+   "events": [
+    [
+     1,
+     "def_block"
+    ]
+   ],
+   "damage": {
+    "juggernaut": 0,
+    "magneto": 0,
+    "psylocke": 0
+   },
+   "adv": 21,
+   "free": {
+    "last_contact": 1,
+    "defender": 65,
+    "attacker": 44,
+    "juggernaut": 65,
+    "magneto": 44
+   },
+   "consequence": null,
+   "knockdown": "sweep",
+   "pass": true,
+   "on_frame": true,
+   "test": "def juggernaut: pb vs crhp",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "magneto",
+   "assist": "psylocke",
+   "defender": "juggernaut",
    "a": "ioh",
    "d": "pb",
    "tr": false,
@@ -3233,6 +3543,55 @@
    "pass": true,
    "on_frame": null,
    "test": "def juggernaut: sg vs bait",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "magneto",
+   "assist": "psylocke",
+   "defender": "juggernaut",
+   "a": "crhp",
+   "d": "sg",
+   "tr": false,
+   "explorer": {
+    "side": "N",
+    "short": "block",
+    "title": "Blocked standing: Magneto -14, out of reach",
+    "ev": {
+     "k": "blk",
+     "at": 1,
+     "from": 1,
+     "crouch": false,
+     "by": "att",
+     "why": "Juggernaut is ahead, but Magneto is about 217–255 units away: nothing of Juggernaut's reaches him before he is free, and a walk-up throw comes long after (measured with Magneto against Ryu)."
+    }
+   },
+   "events": [
+    [
+     1,
+     "def_block"
+    ]
+   ],
+   "damage": {
+    "juggernaut": 0,
+    "magneto": 0,
+    "psylocke": 0
+   },
+   "adv": -15,
+   "free": {
+    "last_contact": 1,
+    "defender": 29,
+    "attacker": 44,
+    "juggernaut": 29,
+    "magneto": 44
+   },
+   "consequence": null,
+   "knockdown": "sweep",
+   "pass": true,
+   "on_frame": true,
+   "test": "def juggernaut: sg vs crhp",
    "result": "PASS",
    "clip": null,
    "absorbed": null,
@@ -3767,6 +4126,67 @@
    "result": "PASS",
    "clip": null,
    "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "magneto",
+   "assist": "psylocke",
+   "defender": "juggernaut",
+   "a": "crhp",
+   "d": "srk",
+   "tr": false,
+   "explorer": {
+    "side": "M",
+    "short": "armour",
+    "title": "Armour takes the cr.HP: damage, no flinch",
+    "ev": {
+     "k": "arm",
+     "at": 1,
+     "how": "cr",
+     "by": "att",
+     "why": "measured damage in the cell (to frame 44): juggernaut 11, magneto and psylocke 0"
+    }
+   },
+   "matrix": {
+    "side": "N",
+    "ev": {
+     "k": "arm",
+     "at": 1,
+     "how": "cr",
+     "by": "att"
+    }
+   },
+   "events": [
+    [
+     1,
+     "def_dmg"
+    ],
+    [
+     1,
+     "def_hit"
+    ]
+   ],
+   "damage": {
+    "juggernaut": 11,
+    "magneto": 0,
+    "psylocke": 0
+   },
+   "adv": -42,
+   "free": {
+    "last_contact": 1,
+    "defender": 2,
+    "attacker": 44,
+    "juggernaut": 2,
+    "magneto": 44
+   },
+   "consequence": null,
+   "absorbed": null,
+   "knockdown": "sweep",
+   "pass": true,
+   "on_frame": true,
+   "test": "def juggernaut: srk vs crhp",
+   "result": "PASS",
+   "clip": null,
    "consistency": null
   },
   {
@@ -4520,6 +4940,70 @@
    "attacker": "magneto",
    "assist": "psylocke",
    "defender": "juggernaut",
+   "a": "crhp",
+   "d": "tech",
+   "tr": false,
+   "explorer": {
+    "side": "R",
+    "short": "trade",
+    "title": "Armour takes the cr.HP; the →+s.HP hits back",
+    "ev": {
+     "k": "trade",
+     "at": 1,
+     "how": "hi",
+     "by": "att",
+     "back": {
+      "at": 33,
+      "by": "step"
+     },
+     "why": "measured damage: juggernaut 11, magneto 21, psylocke 0"
+    }
+   },
+   "events": [
+    [
+     1,
+     "def_dmg"
+    ],
+    [
+     1,
+     "def_hit"
+    ],
+    [
+     19,
+     "def_attacks"
+    ],
+    [
+     31,
+     "att_hit"
+    ]
+   ],
+   "damage": {
+    "juggernaut": 11,
+    "magneto": 21,
+    "psylocke": 0
+   },
+   "adv": null,
+   "free": {
+    "last_contact": 31,
+    "defender": null,
+    "attacker": null,
+    "juggernaut": null,
+    "magneto": null
+   },
+   "consequence": null,
+   "absorbed": null,
+   "knockdown": "sweep",
+   "pass": true,
+   "on_frame": true,
+   "test": "def juggernaut: tech vs crhp",
+   "result": "PASS",
+   "clip": null,
+   "consistency": null
+  },
+  {
+   "attacker": "magneto",
+   "assist": "psylocke",
+   "defender": "juggernaut",
    "a": "ioh",
    "d": "tech",
    "tr": false,
@@ -5250,6 +5734,59 @@
    "attacker": "magneto",
    "assist": "psylocke",
    "defender": "juggernaut",
+   "a": "crhp",
+   "d": "ub",
+   "tr": false,
+   "explorer": {
+    "side": "N",
+    "short": "block",
+    "title": "Guards standing: blocks the cr.HP, Magneto -14, out of reach",
+    "ev": {
+     "k": "blk",
+     "at": 1,
+     "from": -5,
+     "crouch": false,
+     "by": "att",
+     "why": "Juggernaut is ahead, but Magneto is about 217–255 units away: nothing of Juggernaut's reaches him before he is free, and a walk-up throw comes long after (measured with Magneto against Ryu)."
+    }
+   },
+   "events": [
+    [
+     1,
+     "def_block"
+    ],
+    [
+     30,
+     "def_airborne"
+    ]
+   ],
+   "damage": {
+    "juggernaut": 0,
+    "magneto": 0,
+    "psylocke": 0
+   },
+   "adv": -15,
+   "free": {
+    "last_contact": 1,
+    "defender": 29,
+    "attacker": 44,
+    "juggernaut": 29,
+    "magneto": 44
+   },
+   "consequence": null,
+   "knockdown": "sweep",
+   "pass": true,
+   "on_frame": true,
+   "test": "def juggernaut: ub vs crhp",
+   "result": "PASS",
+   "clip": null,
+   "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "magneto",
+   "assist": "psylocke",
+   "defender": "juggernaut",
    "a": "ioh",
    "d": "ub",
    "tr": false,
@@ -5794,6 +6331,67 @@
    "result": "PASS",
    "clip": null,
    "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "magneto",
+   "assist": "psylocke",
+   "defender": "juggernaut",
+   "a": "crhp",
+   "d": "xg",
+   "tr": false,
+   "explorer": {
+    "side": "M",
+    "short": "armour",
+    "title": "Armour takes the cr.HP: damage, no flinch",
+    "ev": {
+     "k": "arm",
+     "at": 1,
+     "how": "hi",
+     "by": "att",
+     "why": "measured damage in the cell (to frame 44): juggernaut 11, magneto and psylocke 0"
+    }
+   },
+   "matrix": {
+    "side": "N",
+    "ev": {
+     "k": "arm",
+     "at": 1,
+     "how": "hi",
+     "by": "att"
+    }
+   },
+   "events": [
+    [
+     1,
+     "def_dmg"
+    ],
+    [
+     1,
+     "def_hit"
+    ]
+   ],
+   "damage": {
+    "juggernaut": 11,
+    "magneto": 0,
+    "psylocke": 0
+   },
+   "adv": -42,
+   "free": {
+    "last_contact": 1,
+    "defender": 2,
+    "attacker": 44,
+    "juggernaut": 2,
+    "magneto": 44
+   },
+   "consequence": null,
+   "absorbed": null,
+   "knockdown": "sweep",
+   "pass": true,
+   "on_frame": true,
+   "test": "def juggernaut: xg vs crhp",
+   "result": "PASS",
+   "clip": null,
    "consistency": null
   },
   {
@@ -6525,6 +7123,67 @@
    "result": "PASS",
    "clip": null,
    "absorbed": null,
+   "consistency": null
+  },
+  {
+   "attacker": "magneto",
+   "assist": "psylocke",
+   "defender": "juggernaut",
+   "a": "crhp",
+   "d": "srk",
+   "tr": true,
+   "explorer": {
+    "side": "M",
+    "short": "armour",
+    "title": "Armour takes the cr.HP: damage, no flinch",
+    "ev": {
+     "k": "arm",
+     "at": 1,
+     "how": "cr",
+     "by": "att",
+     "why": "measured damage in the cell (to frame 44): juggernaut 11, magneto and psylocke 0"
+    }
+   },
+   "matrix": {
+    "side": "N",
+    "ev": {
+     "k": "arm",
+     "at": 1,
+     "how": "cr",
+     "by": "att"
+    }
+   },
+   "events": [
+    [
+     1,
+     "def_dmg"
+    ],
+    [
+     1,
+     "def_hit"
+    ]
+   ],
+   "damage": {
+    "juggernaut": 11,
+    "magneto": 0,
+    "psylocke": 0
+   },
+   "adv": -42,
+   "free": {
+    "last_contact": 1,
+    "defender": 2,
+    "attacker": 44,
+    "juggernaut": 2,
+    "magneto": 44
+   },
+   "consequence": null,
+   "absorbed": null,
+   "knockdown": "sweep",
+   "pass": true,
+   "on_frame": true,
+   "test": "def juggernaut: srk vs crhp (True Reversals)",
+   "result": "PASS",
+   "clip": null,
    "consistency": null
   },
   {

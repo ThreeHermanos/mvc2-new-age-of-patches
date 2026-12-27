@@ -420,6 +420,29 @@ second step (Magneto's cancel of his blocked move) starts earlier: the one first
 past its second decision. The second step still starts on its own decision frame, so its clips
 play the first level to that frame and then the step.
 
+## Joining a shared step
+
+A step from wakeup3.json is measured once, from one path, and shared by every cell that ends close
+to it. ThirdStep.tsx `spliceScene` plays it after the earlier scene:
+- Each side takes the step over on his own frame (the step's free frame for him, shifted to this
+  path); until then he plays on with the earlier scene's move.
+- The side that takes over first stays where the earlier scene shows him (its hit stops and pushes,
+  the actor's per-frame `dx`, included); Ryu when both do at once. The step's tracks are shifted by
+  that one amount.
+- The step's measured distance between them can differ from this path's: the two Corridor steps,
+  cor_close (measured after the shimmy) and cor_mid (after the dash-in Psylocke), each stand for
+  every cell the Corridor holds Magneto in. The other side is carried from where the earlier scene shows him to where the shifted
+  track takes him over, evenly over the frames he is still busy (a guard stun, a move's end), as a
+  push would, through his per-frame `dx`. No one jumps on the join.
+- A step measured with the two on the other sides of each other is played mirrored: each x turned
+  about the middle and each facing turned. The game plays the same either way round.
+- The earlier scene's per-frame offsets end on each side's takeover frame: from there his track is
+  the measured one.
+
+`tests/autotest/second_scene_check.ts` checks every join: the earlier scene's sprites up to each
+side's own frame and its places up to the step's start, and no frame across the join moving a side
+more than 12 dots beyond the faster of the two scenes' own motion there.
+
 ## Holding back
 
 holdback.ts plays a held ← or ↙ frame by frame (pl_guard_req_ck):
@@ -496,6 +519,155 @@ WAKEUP_NOCP=1 python tools/autotest/run.py --file sim_trace --video
 A Flycast clip shows each traced frame's state one frame later (`FOOTAGE_LAG`, which
 `side_by_side` applies to the footage).
 
+## Recorded scenes (`traced.ts`)
+
+Magneto's pages in the wake-up explorer play each cell as Flycast played it, not as the rules below work it out. The
+wake-up tests log every frame of every cell, and `tests/autotest/cast_scenes.py` turns the logs into
+`docs/wakeup/magneto_<defender>.js` (about 170 KB a defender), which the page loads with the pair:
+
+| Tests | Cells |
+|---|---|
+| `test_pair_trace.py` | the shared setups against every defender |
+| `test_pair_own.py` | his own setups, and the shared ones after his air-combo slam against a roll |
+| `test_pair_tag.py` | the Raw tag row (`tag_read.py` says what came of it, for every attacker) |
+| `test_sim_trace.py`, `test_wakeup_tag.py` | Magneto against Ryu |
+
+A fighter is a list of straight runs: an animation from one of its frames, going on or held, between two places.
+Hit stops, shakes, pushes and the camera's eye are in them, so no contact rule runs over a recording. `traced.ts` works out two
+things: the record each contact hits with (the spark's mark and the sound) and where the spark lands.
+
+- **End:** 24 frames after the tested follow-up lands. Where a follow-up only tried and reached nothing, the frame before
+  it. Otherwise frame 70, or 59 for the shimmy.
+- **An "up, then a move" row** (`truelow.json`) ends 24 frames after the punish, or after the first thing that lands, however late (up to frame 330: a
+  hyper's flash holds the hit back). It plays from recordings only.
+- **Magneto's place before frame 0:** the harness puts both points in place on frame 0. Where his move has pushed him
+  back by then (the EM Disruptor), the frames before are drawn from the place he is put in.
+- **Magneto against Ryu:** a scene ends where the worked-out one does, and the second step goes on from the worked-out one, unless
+  it is a recorded one (`ryusecond.ts`), which plays whole from its recording. The
+  cr.HP's hit confirms stay worked out: their launcher combo isn't in the recording.
+- **Effects:** the common animations (standing, jumping, dashing, guarding, hit, held, getting up) draw only the body's own
+  layers. An effect a move makes over one of them, such as Hulk's Gamma Charge after-image over his stand, is that move's.
+- **No recording:** the cell is worked out (`pairplay.ts`). The Raw tag row has recordings only.
+
+`cast_measured.py` holds each cell's verdict against its recording and writes `cast_measured.json`: it confirms the verdict,
+moves it to its own frame, or replaces it, and the page tags the cell as tested. A punish counts only if it hits the
+defender inside his own move; `bait_punish.py` picks the shimmy's punish from a run with each of Magneto's normals. The "up, then a move" rows
+take their verdict from the recording itself (`up_seen`), their punish from `up_punish.py`, and the other attackers' from
+`up_measured.json`; `up_infer_check.ts` holds the cells worked out for the rest (`allchars.ts upCell`) against those: 803 of 838
+the same, 17 different, 16 left open, 2 a frame or more apart. `traced_check.ts` checks that every
+scene draws its fighters on every frame and has the contact its verdict names on that frame.
+
+**With the assist called** (Magneto's and Sentinel's pages, every defender): `test_pair_call.py` plays every option but the raw tag with
+A1 pressed in the get-up (`call_cells.ts` lists the cells, `call_tune.json` the spacings and presses that differ from the plain setup).
+`call_measured.py` reads the verdicts from the traces into `call_measured.json`, `call_scenes.py` makes `docs/wakeup/<attacker>_<defender>_call.js`,
+and `called.ts` puts both on the page. The first exchange decides a cell and what the assist did is said after it. A scene runs to
+the end of the Corridor's block (84), or past the attacker's punish or a hyper's delayed landing. `call_check.py` compares them with the cells
+without the call, and `traced_check.ts --call` checks their scenes. They play from recordings only.
+
+## An attacker's matrix from his own knockdowns (`att_*`)
+
+Magneto's and Sentinel's cells against every defender are played in Flycast from the knockdown itself, with nobody put in place:
+
+1. `real_kd.py` holds the knockdown, the distance it leaves (`real_nat.json`) and the walk to the setup's spacing.
+2. `att_tune.py` picks each defender's timing for the setups that need one, from `test_att_tune.py`'s runs, and writes
+   `att_tune.json` and the page's `att_setups.json`. A setup that never reaches gets its tested reason instead.
+3. `att_cells.ts` lists the cells, and `test_pair_att.py` plays them.
+4. `att_measured.py --plans` works out who is ahead and from when. The second pass (`ATT_PASS=2`) plays that side's punish. The
+   losing side guards from the moment his own move has started. `att_try.py` tries every normal, plain and out of a dash, where the first choice lands nothing.
+5. `att_measured.py` writes the verdicts to `docs/wakeup/<attacker>_cells.js`, and `att_scenes.py` the recordings to
+   `docs/wakeup/<attacker>_<defender>.js`. A punish play whose loser does something else than in the first pass is not used.
+
+### Magneto's second step (`second_*`)
+
+What Magneto goes on with after a setup hit or was blocked, for every defender, from the same knockdowns:
+
+1. `second_plan.py states` groups the first step's recordings by what they leave (who is free when, how far apart, in the air or not).
+2. `second_plan.py probe` and `tune` plan each follow-up at several timings, and `test_pair_second.py` plays them (`SEC_ROUND=<name>`
+   reads `build/second/<name>.json`). `retune` and `low` plan more timings where a defender's combo does less than it should for
+   his defense, and `keep <name>` takes over the ones that do more.
+3. `second_plan.py matrix` plans the full set: the combos after a hit, both sides' choices after a block.
+4. `second_scenes.py` reads the plays (`second_read.py`), solves the blocked states as Ryu's are, and writes
+   `docs/wakeup/magneto_<defender>_2.js`, which `OwnSecond.tsx` shows. Ryu's page has `wakeup2.json`, and
+   `ryusecond.ts` adds to it from his file, which keeps only what follows a hit: the two air combos into the slam, the snapback, and
+   every follow-up of the "up, then a move" rows and of the cr.HP.
+
+**The snapback** is a follow-up of its own, listed only where one combo runs through to its hit and the defender leaves the screen.
+`second_call.py snap0` plans its routes on one hit of each kind, `snap0b` the slower ones where none of those works, `snap0h` the one by way
+of Psylocke's blade after the cr.HP, and `snap0f` and `snap0g` give every other hit the route that works on its kind.
+
+**With the assist called** (`second_call.py`, Captain Commando, or Ryu when Captain Commando defends) the same steps start from
+`test_pair_call.py`'s recordings (`CALL_REAL=magneto`: from the real knockdown), and nothing is carried over from the plays without the call:
+
+1. `states` groups them by what they leave. A third kind joins the hits and the blocks: the assist hits Magneto (`cor`).
+2. `probe` and `probeb` play the combos, `snap`, `snapb`, `snapf` and `snapg` the snapbacks, `block` both sides' choices after a block, and
+   `cor` and `cor2` the defender's own hit joined to the assist's and Magneto's cancel into Flight.
+3. `double` finds each double snapback's route; `double1` and `double2` try other routes and timings where that missed. `launch` plays the route
+   each one is shown with on into the relaunch (`test_pair_second.py` relaunch): the assist launched over and over to the KO. `launch1` has other
+   heights and timings for a play that loses him. The page's scene shows the first two launchers, ends as the assist falls to the third and loops. The assist is never knocked down there: he leaves the stage off it.
+4. `second_scenes.py --call` writes `docs/wakeup/magneto_<defender>_2_call.js`. `OwnSecond.tsx` and `ryusecond.ts` show it.
+
+**What a hit comes to** (`best.ts`) is its kind, never its damage: a double snapback, a hit confirm, a snapback, or a hit nothing follows.
+`second_read.py goes_on` calls a combo a hit confirm where one of its hits launches the defender, or Magneto is free while the defender is
+still in its hit stun off the floor. A double snapback leads only where `second_read.py after_launch` sees the assist stay
+on the stage to his KO.
+
+**Where a scene stops** (`decided.ts`): with the Guaranteed outcome setting off, on the moment that decides the cell and a short hold after it, before
+anyone's next action. With it on, at the end of the follow-up. It is a cut in the playback of the same scene.
+
+## Any pair's scenes (`pairplay.ts`)
+
+`pairscene.ts` plans a cell of the all-character matrix, and `pairplay.ts` plays it: held guards
+(`holdback.ts`), contacts (`hitsim.ts`), measured and coded motion (`measured.ts`, `course.ts`),
+launches, throws and later hits (`flight.ts`, `blow.ts`), push boxes and walls. `ownScene` does the same
+for an attacker's own setups. Every cell has a scene, an attacker's own setups and shared ones alike.
+
+What the game does, and where the rule is:
+
+- **Frames of length 0** are skipped (`moves/model.ts dur`), and an animation ends on its first
+  `CG_END` frame (`holdback.ts startOf`).
+- **Acts show a frame on.** Groups 0, 1, 2, 3, 5 and 26 have moved a frame when they first show, points only
+  (`SHOWN_ON`).
+- **Guards take turns.** A held guard comes up on the attack's frame or the one after, by the parity
+  of the game's frame counter (`seenLate`).
+- **Air normals.** One that ends in the air falls on at 0.375 dots a frame each frame, after one
+  frame at the jump's own gravity (`hitsim.ts normalFall`). The hit stop's jump-code frames bring its
+  end sooner. One that met no one sinks 20 dots past the floor (`blow.ts SINK`).
+- **Air recovery.** A punch pressed in 13/30 is an air normal (`Scene.airPress`): he then moves back no faster
+  than `jump_limit_tbl` allows, and past the top falls at his super jump's gravity (`sjump_fall_tbl`).
+- **Armour.** 6 frames more hit stop for the defender, a shake of 4 dots, then 5 frames of slide
+  under what he is doing (`ARMOUR_WAIT`, `ARMOUR_SHAKE`, `ARMOUR_BACK`).
+- **Later hits** are found by the boxes (`boxstep.ts`): none lands in the attacker's own hit stop, and
+  a shot's hit stops only the victim (`Contact.shot`).
+- **A trade** holds both for the longer hit stop, and a reversal is struck where its path has it
+  by then, in the air if it has left the floor.
+- **Follow-ups** (`follow.ts`). The attacker lets go of ← as his last guard stun ends, and walks once the guard's
+  end has played. Where a reversal lands after frame 70 the scene runs on to the punish (`Cell.span`).
+- **LP+HP held as a push block** gives Zangief his lariat, and SonSon and Silver Samurai their mashed
+  specials out of the crouching HP (`TWO_PUNCH`).
+
+`own_measured.json` (`tests/autotest/pair_own_measured.py`) holds the outcome Flycast gave each of
+Magneto's own setups: it confirms the rules' verdict or replaces it, and the page tags it as tested.
+
+**Checks.** `pair_trace_check.ts` compares scenes with the traces of `test_pair_trace.py` and
+`test_pair_own.py`, frame by frame up to the test's own follow-up. Over Magneto against all 56
+defenders (6,381 cells):
+
+| Share of frames | Setup | Frame 1 to the contact | After the contact |
+|---|---|---|---|
+| Magneto's animation | 96.8% | 99.0% | 96.5% |
+| Magneto's sprite | 85.6% | 89.3% | 93.0% |
+| Defender's animation | 99.9% | 98.8% | 97.2% |
+| Defender's sprite | 99.6% | 82.9% | 91.0% |
+
+After the contact the places are 5 dots across and 2 up from the game's on average for Magneto, 4 and 1 for
+the defender. `pair_scene_check.ts` checks that every scene draws both fighters on every frame.
+
+**Known limits.**
+
+- Of the later hits the boxes add, about 7% don't happen in the game. They are in multi-hit specials: Guile's flash
+  kick, SonSon's and Silver Samurai's mashed specials, Captain America's and Spider-Man's reversals.
+- Where the test's script moves a fighter after an even block, the scene doesn't follow it.
+
 ## Adding a character
 
 The rules ask `web/src/design/profile.ts` for a character's values, by character number and
@@ -536,8 +708,9 @@ For a new pair:
 1. Record the wake-up cells: `ALLCHARS_TRACE=1 ALLCHARS_TRACE_FROM=-1 ALLCHARS_TRACE_TO=72
    python tools/autotest/run.py --file wakeup_all -k "def <slug>: <d> vs <a>"`. Each result's
    `trace` holds both points' place and act a frame.
-2. For the paths, the explorer's own traces (`test_sim_trace.py`) cover Magneto against Ryu
-   only. A pair needs a run of its own before `measure_motion.py` can read its moves' paths.
+2. For the paths, `test_pair_trace.py` and `test_pair_own.py` trace a pair's cells to
+   `build/sim/pairs`, and `tools/pair_motion.py` reads `pair_motion.json` from them: moves that carry
+   their fighter, what they go on to, his throw, and a throw's fling.
 3. `node build/sprite_plan.mjs DOCS pair '{"att":44,"def":39,"a":"meaty","d":"srk","tr":true}'`
    plays an any-pair scene (`pairscene.ts`) through the same rules (`playRules`, `playMeasured`,
    `playPush`). `M.load` on its output renders it.
@@ -551,5 +724,3 @@ For a new pair:
 - Rules that name animations by the engine's names (`CAP_HURT`, the `ANIM` tables). Other pairs
   go through `pairscene.ts`, which names the common animations by number.
 - The second step's measured runs, which exist for Magneto and Ryu only.
-- A Shoryuken's later hits: the profile has the count (Ken's and Akuma's HP 3) and the scenes
-  play the first.

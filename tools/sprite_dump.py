@@ -54,9 +54,12 @@ The format (PLxx_DAT.BIN starts with a table of 16 u32 section offsets):
   section 3  where the character holds a thrown victim: 64 rows (the victim's character
              number) of 128 grips (picked by the thrower's frame), 8 bytes each: s16 x,
              s16 y, u8 the victim's animation in group 16, u8 dir, s8 prio, u8 rot.
-             The grip is the low byte of a frame's +0x10 (cg_rival). 'caught' lists, for
-             each character, the group 16 animations a thrower's table puts it in at a
-             grip one of the thrower's frames names (moves.html's animation audit).
+             The grip is the low byte of a frame's +0x10 (cg_rival). 'grips' is the
+             character's own table at the grips its frames name, as pl_dm.c catch_pos_set
+             reads it: {victim: {grip: [x, y, animation, dir & 1, prio, rot]}} (hold_table).
+             'caught' lists, for each character, the group 16 animations a thrower's table
+             puts it in at a grip one of the thrower's frames names (moves.html's animation
+             audit).
 
 Field names follow the NAOMI decompilation (github.com/gibletto/mvc2-naomi-dc,
 include/pl_work.h and pl_data.h), whose layouts match the Dreamcast game's.
@@ -290,26 +293,37 @@ def character(i, tables):
             'frame_boxes': frame_boxes, 'boxes': boxes}
 
 
-def caught_numbers(grips):
-    """{victim: [group 16 animations]} from every character's section 3, at the grips its
-    frames use (grips: {thrower: set of grips})"""
+def hold_table(a, gs):
+    """{victim: {grip: [x, y, no, dir, prio, rot]}}: thrower a's section 3 (catch_pos_tbl) at the
+    grips gs its frames name, as pl_dm.c catch_pos_set reads an entry (CATCH_POS): x dots in front
+    of the thrower, y dots above it, no the victim's animation in group 16, dir 1 if the victim
+    turns round (dir & 1), prio the victim's draw priority against the thrower's (s8: above it
+    when > 0), rot the victim's turn in 256ths of the 16-bit angle. Empty entries are left out."""
+    out = {}
+    p = GAME / f'PL{a:02X}_DAT.BIN'
+    if not p.exists():
+        return out
+    d = p.read_bytes()
+    s3 = struct.unpack_from('<16I', d, 0)[3]
+    for v in range(len(NAMES)):
+        for g in sorted(gs):
+            e = d[s3 + 1024 * v + 8 * g:s3 + 1024 * v + 8 * g + 8]
+            if len(e) < 8 or not any(e):
+                continue
+            x, y, no, dr, prio, rot = struct.unpack_from('<hhBBbB', e)
+            # a few characters' frames use the byte for something else, at grips past
+            # their table: those read as nonsense (a turn other than 0 or 1, far away)
+            if dr <= 1 and abs(x) < 400 and abs(y) < 400:
+                out.setdefault(v, {})[g] = [x, y, no, dr & 1, prio, rot]
+    return out
+
+
+def caught_numbers(holds):
+    """{victim: [group 16 animations]} from every thrower's hold table (hold_table)"""
     out = {i: set() for i in range(len(NAMES))}
-    for a, gs in grips.items():
-        p = GAME / f'PL{a:02X}_DAT.BIN'
-        if not p.exists():
-            continue
-        d = p.read_bytes()
-        s3 = struct.unpack_from('<16I', d, 0)[3]
-        for v in range(len(NAMES)):
-            for g in gs:
-                e = d[s3 + 1024 * v + 8 * g:s3 + 1024 * v + 8 * g + 8]
-                if len(e) < 8 or not any(e):
-                    continue
-                x, y, no, dr = struct.unpack_from('<hhBB', e)
-                # a few characters' frames use the byte for something else, at grips past
-                # their table: those read as nonsense (a turn other than 0 or 1, far away)
-                if dr <= 1 and abs(x) < 400 and abs(y) < 400:
-                    out[v].add(no)
+    for t in holds.values():
+        for v, row in t.items():
+            out[v].update(e[2] for e in row.values())
     return {k: sorted(v) for k, v in out.items()}
 
 
@@ -331,13 +345,16 @@ def main(args):
         print(f'PL{i:02X} {NAMES[i]}: {sum(1 for p in c["parts"] if p[1])} parts, '
               f'{len(c["sprites"])} sprites, {len(c["anims"])} animations')
     have = sorted(int(p.stem[2:], 16) for p in OUT.glob('PL*.js'))
-    # the throw holds need every character's frames: read them back, then add 'caught'
+    # the throw holds need every character's frames: read them back, then add 'grips' and
+    # 'caught'
     data = {}
     for i in have:
         t = (OUT / f'PL{i:02X}.js').read_text(encoding='utf-8')
         data[i] = json.loads(t[t.index('=', t.index(']')) + 1:].rstrip().rstrip(';'))
-    caught = caught_numbers({i: frame_grips(c) for i, c in data.items()})
+    holds = {i: hold_table(i, frame_grips(c)) for i, c in data.items()}
+    caught = caught_numbers(holds)
     for i, c in data.items():
+        c['grips'] = {str(v): {str(g): e for g, e in row.items()} for v, row in holds[i].items()}
         c['caught'] = caught[i]
         (OUT / f'PL{i:02X}.js').write_text(
             f'(window.MVC2_SPRITES=window.MVC2_SPRITES||{{}})[{i}]=' +

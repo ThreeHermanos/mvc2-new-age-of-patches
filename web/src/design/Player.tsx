@@ -9,13 +9,13 @@ import { Duel, type Scene } from './Duel';
 import type { Row } from './engine';
 
 const LEGEND: [string, string][] = [['su', 'start-up'], ['ac', 'active'], ['re', 'recovery'], ['iv', 'invincible'], ['gu', 'guarding'], ['ai', 'airborne']];
-/** frames the last frame is held before the loop starts again */
+/** frames the last frame is held before the loop starts again (a scene stopped on its first decision holds longer: decided.ts) */
 const HOLD = 30;
 
 /** the scene played on a loop at the game's 60 frames a second, whole: a later step's scene
  *  (second.ts secondScene, secondsim.ts sceneFrom) plays its first level too, from frame 0, whenever the scene changes and
  *  on every loop */
-function usePlayback(scene: Scene & { start?: number }) {
+function usePlayback(scene: Scene & { start?: number; hold?: number }) {
   const [t, setT] = useState(0);
   const [playing, setPlaying] = useState(true);
   useEffect(() => { setT(0); setPlaying(true); }, [scene]);
@@ -26,7 +26,7 @@ function usePlayback(scene: Scene & { start?: number }) {
       raf = requestAnimationFrame(loop);
       acc += now - last; last = now;
       const n = Math.floor(acc / (1000 / 60)); if (!n) return; acc -= n * 1000 / 60;
-      setT(x => x + n < scene.total + HOLD ? x + n : 0);
+      setT(x => x + n < scene.total + (scene.hold ?? HOLD) ? x + n : 0);
     };
     raf = requestAnimationFrame(loop);
     return () => cancelAnimationFrame(raf);

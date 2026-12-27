@@ -54,11 +54,12 @@ export function clipOf(C: CharData, g: number, i: number, n: number, hold = fals
     const body: Frame[] = [], frames: Frame[] = [], starts: number[] = [];
     let k = 0, left = dur(c.frames[0]), ended = false;
     for (let t = 0; t < n; t++) {
-      if (t && !ended && --left <= 0) {
+      if (!t) { frames.push(c.frames[0]); starts.push(0); } else left--;
+      // (a frame of length 0 is passed over: model.ts dur)
+      for (let j = 0; !ended && left <= 0 && j <= c.frames.length; j++) {
         if (k + 1 < c.frames.length) k++; else if (c.loops && !hold) k = c.loopAt; else ended = true;
         if (!ended) { left = dur(c.frames[k]); frames.push(c.frames[k]); starts.push(t); }
       }
-      if (!t) { frames.push(c.frames[0]); starts.push(0); }
       body.push(c.frames[k]);
     }
     const fx = moveFx(C, frames, starts, n, [{ g, i, at: 0, n: frames.length }]);

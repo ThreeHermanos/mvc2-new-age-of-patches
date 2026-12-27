@@ -1,0 +1,153 @@
+{
+ "note": "Made by tests/autotest/ryu_real.py from Flycast traces. Do not edit by hand.",
+ "cells": {
+  "bait|mash|0": {
+   "side": "M",
+   "short": "punished",
+   "title": "Magneto blocks the jab on frame 5; Magneto hits Ryu on 30",
+   "ev": {
+    "at": 30,
+    "blocked": 5,
+    "k": "punish"
+   }
+  },
+  "bait|srk|1": {
+   "side": "M",
+   "short": "punished",
+   "title": "Magneto blocks the Shoryuken (L) on frame 4; Magneto hits Ryu on 53",
+   "ev": {
+    "at": 53,
+    "blocked": 4,
+    "k": "punish"
+   }
+  },
+  "bait|tag|0": {
+   "side": "M",
+   "short": "punished",
+   "title": "Magneto blocks Captain Commando's kick and hits him on frame 57",
+   "ev": {
+    "at": 57,
+    "blocked": 27,
+    "from": 55,
+    "k": "punish"
+   }
+  },
+  "bait|tag|1": {
+   "side": "M",
+   "short": "punished",
+   "title": "Magneto blocks Captain Commando's kick and hits him on frame 57",
+   "ev": {
+    "at": 57,
+    "blocked": 27,
+    "from": 55,
+    "k": "punish"
+   }
+  },
+  "bait|tech|0": {
+   "side": "M",
+   "short": "punished",
+   "title": "Magneto blocks the heavy punch on frame 27; Magneto hits Ryu on 74",
+   "ev": {
+    "at": 74,
+    "blocked": 27,
+    "k": "punish"
+   }
+  },
+  "bait|up_hadouken|0": {
+   "side": "M",
+   "short": "punished",
+   "title": "Magneto blocks the Hadouken on frame 9; Magneto hits Ryu on 37",
+   "ev": {
+    "at": 37,
+    "blocked": 9,
+    "k": "punish"
+   }
+  },
+  "bait|up_shoryuken|0": {
+   "side": "M",
+   "short": "punished",
+   "title": "Magneto blocks the Shoryuken on frame 5; Magneto hits Ryu on 54",
+   "ev": {
+    "at": 54,
+    "blocked": 5,
+    "k": "punish"
+   }
+  },
+  "dashpsy|up_shoryuken|0": {
+   "side": "M",
+   "short": "punished",
+   "title": "They miss each other; Magneto hits Ryu on 50",
+   "ev": {
+    "at": 50,
+    "from": 40,
+    "k": "punish"
+   }
+  },
+  "late|tag|0": {
+   "side": "M",
+   "short": "punished",
+   "title": "Magneto blocks Captain Commando's kick and hits him on frame 59",
+   "ev": {
+    "at": 59,
+    "blocked": 29,
+    "from": 57,
+    "k": "punish"
+   }
+  },
+  "late|tag|1": {
+   "side": "M",
+   "short": "punished",
+   "title": "Magneto blocks Captain Commando's kick and hits him on frame 59",
+   "ev": {
+    "at": 59,
+    "blocked": 29,
+    "from": 57,
+    "k": "punish"
+   }
+  },
+  "meaty|tag|1": {
+   "side": "M",
+   "short": "punished",
+   "title": "Magneto blocks Captain Commando's kick and hits him on frame 55",
+   "ev": {
+    "at": 55,
+    "blocked": 25,
+    "from": 53,
+    "k": "punish"
+   }
+  },
+  "slp|tag|1": {
+   "side": "M",
+   "short": "punished",
+   "title": "Magneto blocks Captain Commando's kick and hits him on frame 55",
+   "ev": {
+    "at": 55,
+    "blocked": 25,
+    "from": 53,
+    "k": "punish"
+   }
+  },
+  "tjf|tag|1": {
+   "side": "M",
+   "short": "punished",
+   "title": "Magneto blocks Captain Commando's kick and hits him on frame 57",
+   "ev": {
+    "at": 57,
+    "blocked": 24,
+    "from": 52,
+    "k": "punish"
+   }
+  },
+  "tjx|tag|1": {
+   "side": "M",
+   "short": "punished",
+   "title": "Magneto blocks Captain Commando's kick and hits him on frame 60",
+   "ev": {
+    "at": 60,
+    "blocked": 30,
+    "from": 58,
+    "k": "punish"
+   }
+  }
+ }
+}

@@ -1,0 +1,1044 @@
+{
+ "akuma|bait|up_gou_shouryuuken": {
+  "start": 10,
+  "hold": 7,
+  "blocks": [
+   6
+  ],
+  "free": 66,
+  "land": 51,
+  "mag": 41,
+  "move": "s.LP",
+  "at": 37
+ },
+ "akuma|dashpsy|up_gou_shouryuuken": {
+  "start": 20,
+  "hold": 16,
+  "free": 56,
+  "land": 41,
+  "mag": 33,
+  "move": "s.LP",
+  "at": 37
+ },
+ "akuma|bait|up_jigoku_guruma": {
+  "start": 15,
+  "hold": 69,
+  "blocks": [
+   11,
+   30,
+   49,
+   68
+  ],
+  "free": 100,
+  "land": 95,
+  "mag": 103,
+  "move": "cr.LK",
+  "at": 98
+ },
+ "akuma|bait|up_tatsumaki_zankuukyaku": {
+  "start": 15,
+  "hold": 69,
+  "blocks": [
+   11,
+   30,
+   49,
+   68
+  ],
+  "free": 100,
+  "land": 95,
+  "mag": 103,
+  "move": "cr.LK",
+  "at": 98
+ },
+ "akuma|bait|up_messatsu_gou_shouryuu": {
+  "start": 56,
+  "hold": 201,
+  "blocks": [
+   52,
+   59,
+   68,
+   78,
+   87,
+   105,
+   114,
+   123,
+   132,
+   151,
+   176,
+   200
+  ],
+  "free": 288,
+  "land": 280,
+  "mag": 245,
+  "move": "cr.LK@land",
+  "at": 281
+ },
+ "bb_hood|bait|up_beautiful_memory": {
+  "start": 60,
+  "hold": 65,
+  "blocks": [
+   64
+  ],
+  "free": 125,
+  "land": 124,
+  "mag": 89,
+  "move": "dash s.LP",
+  "at": 94
+ },
+ "bb_hood|late|up_beautiful_memory": {
+  "start": 60,
+  "hold": 65,
+  "blocks": [
+   64
+  ],
+  "free": 125,
+  "land": 124,
+  "mag": 89,
+  "move": "s.HP",
+  "at": 91
+ },
+ "bb_hood|thr4|up_beautiful_memory": {
+  "start": 60,
+  "hold": 65,
+  "blocks": [
+   64
+  ],
+  "free": 125,
+  "land": 124,
+  "mag": 89,
+  "move": "s.HP",
+  "at": 91
+ },
+ "bone_wolverine|bait|up_tornado_claw": {
+  "start": 12,
+  "hold": 19,
+  "blocks": [
+   8,
+   18
+  ],
+  "free": 68,
+  "land": 61,
+  "mag": 50,
+  "move": "s.LP",
+  "at": 45
+ },
+ "bone_wolverine|bait|up_berserker_barrage": {
+  "start": 13,
+  "hold": 16,
+  "blocks": [
+   9,
+   15
+  ],
+  "free": 44,
+  "mag": 48
+ },
+ "cable|bait|up_psimitar": {
+  "start": 9,
+  "hold": 6,
+  "blocks": [
+   5
+  ],
+  "free": 69,
+  "land": 53,
+  "mag": 66,
+  "move": "s.HP",
+  "at": 48
+ },
+ "cammy|bait|up_cannon_spike": {
+  "start": 15,
+  "hold": 12,
+  "blocks": [
+   11
+  ],
+  "free": 85,
+  "land": 69,
+  "mag": 46,
+  "move": "dash s.LP",
+  "at": 67
+ },
+ "cammy|bait|up_reverse_shaft_breaker": {
+  "start": 59,
+  "hold": 145,
+  "free": 185,
+  "land": 177,
+  "mag": 72,
+  "move": "dash s.LP",
+  "at": 174
+ },
+ "captain_america|bait|up_stars_stripes": {
+  "start": 8,
+  "hold": 5,
+  "blocks": [
+   4
+  ],
+  "free": 60,
+  "land": 49,
+  "mag": 39,
+  "move": "s.LP",
+  "at": 35
+ },
+ "captain_commando|bait|up_captain_kick": {
+  "start": 12,
+  "hold": 29,
+  "blocks": [
+   8,
+   28
+  ],
+  "free": 79,
+  "land": 66,
+  "mag": 65,
+  "move": "s.LP",
+  "at": 61
+ },
+ "charlie|bait|up_somersault_shell": {
+  "start": 12,
+  "hold": 22,
+  "blocks": [
+   8,
+   21
+  ],
+  "free": 75,
+  "land": 58,
+  "mag": 66,
+  "move": "s.LP",
+  "at": 52
+ },
+ "charlie|bait|up_somersault_justice": {
+  "start": 60,
+  "hold": 152,
+  "blocks": [
+   56,
+   65,
+   73,
+   95,
+   104,
+   112,
+   131,
+   137,
+   144,
+   151
+  ],
+  "free": 236,
+  "land": 219,
+  "mag": 182,
+  "move": "cr.LK@land",
+  "at": 220
+ },
+ "chun_li|bait|up_tenshoukyaku": {
+  "start": 13,
+  "hold": 10,
+  "blocks": [
+   9
+  ],
+  "free": 70,
+  "land": 57,
+  "mag": 44,
+  "move": "s.HP",
+  "at": 46
+ },
+ "chun_li|bait|up_hyakuretsukyaku": {
+  "start": 14,
+  "hold": 23,
+  "blocks": [
+   10,
+   22
+  ],
+  "free": 52,
+  "mag": 53
+ },
+ "chun_li|bait|up_senen_shuu": {
+  "start": 46,
+  "hold": 43,
+  "blocks": [
+   42
+  ],
+  "free": 77,
+  "land": 54,
+  "mag": 77,
+  "move": "cr.LK",
+  "at": 72
+ },
+ "chun_li|bait|up_hazan_tenshoukyaku": {
+  "start": 60,
+  "hold": 58,
+  "blocks": [
+   57
+  ],
+  "free": 164,
+  "land": 152,
+  "mag": 86,
+  "move": "cr.LP@land",
+  "at": 153
+ },
+ "chun_li|late|up_hazan_tenshoukyaku": {
+  "start": 55,
+  "hold": 120,
+  "free": 160,
+  "land": 148,
+  "mag": 3,
+  "move": "s.LP",
+  "at": 142
+ },
+ "cyclops|bait|up_gene_splice": {
+  "start": 11,
+  "hold": 8,
+  "blocks": [
+   7
+  ],
+  "free": 63,
+  "land": 42,
+  "mag": 66,
+  "move": "s.HP",
+  "at": 44
+ },
+ "cyclops|bait|up_optic_crush": {
+  "start": 34,
+  "hold": 31,
+  "blocks": [
+   30
+  ],
+  "free": 70,
+  "mag": 59,
+  "move": "s.HP",
+  "at": 61
+ },
+ "dan|bait|up_dankuukyaku": {
+  "start": 14,
+  "hold": 57,
+  "blocks": [
+   10,
+   32,
+   56
+  ],
+  "free": 98,
+  "land": 82,
+  "mag": 91,
+  "move": "cr.LK",
+  "at": 86
+ },
+ "dan|bait|up_kouryuu_rekka": {
+  "start": 57,
+  "hold": 54,
+  "blocks": [
+   53
+  ],
+  "free": 148,
+  "land": 140,
+  "mag": 96,
+  "move": "cr.LP@land",
+  "at": 141
+ },
+ "dan|dashpsy|up_kouryuu_rekka": {
+  "start": 55,
+  "hold": 104,
+  "free": 144,
+  "land": 136,
+  "mag": 89,
+  "move": "dash s.LP",
+  "at": 133
+ },
+ "dan|bait|up_kouryuuken": {
+  "start": 10,
+  "hold": 7,
+  "blocks": [
+   6
+  ],
+  "free": 59,
+  "land": 51,
+  "mag": 41,
+  "move": "s.HP",
+  "at": 43
+ },
+ "dhalsim|bait|up_yoga_noogie": {
+  "start": 36,
+  "hold": 84,
+  "blocks": [
+   32,
+   62,
+   83
+  ],
+  "free": 140,
+  "mag": 112
+ },
+ "doom|bait|up_molecular_shield": {
+  "start": 12,
+  "hold": 41,
+  "blocks": [
+   8,
+   11,
+   14,
+   17,
+   24,
+   27,
+   30,
+   33,
+   40
+  ],
+  "free": 133,
+  "mag": 75,
+  "move": "s.HP",
+  "at": 77
+ },
+ "doom|bait|up_sphere_flame": {
+  "start": 60,
+  "hold": 84,
+  "blocks": [
+   62,
+   73,
+   75,
+   83
+  ],
+  "free": 221,
+  "mag": 112,
+  "move": "s.HP",
+  "at": 114
+ },
+ "felicia|bait|up_delta_kick": {
+  "start": 12,
+  "hold": 56,
+  "blocks": [
+   8,
+   42,
+   55
+  ],
+  "free": 104,
+  "land": 70,
+  "mag": 92,
+  "move": "s.HP",
+  "at": 94
+ },
+ "felicia|bait|up_hell_cat": {
+  "start": 12,
+  "hold": 12,
+  "free": 28,
+  "mag": 2,
+  "move": "s.LP",
+  "at": 18
+ },
+ "felicia|bait|up_rolling_buckler": {
+  "start": 16,
+  "hold": 13,
+  "blocks": [
+   12
+  ],
+  "free": 64,
+  "land": 52,
+  "mag": 47,
+  "move": "s.HP",
+  "at": 49
+ },
+ "felicia|bait|up_dancing_flash": {
+  "start": 60,
+  "hold": 60,
+  "blocks": [
+   59
+  ],
+  "free": 111,
+  "land": 95,
+  "mag": 90,
+  "move": "s.LP",
+  "at": 88
+ },
+ "felicia|bait|up_super_sand_splash": {
+  "start": 59,
+  "hold": 126,
+  "blocks": [
+   55,
+   68,
+   77,
+   86,
+   96,
+   105,
+   115,
+   125
+  ],
+  "free": 196,
+  "mag": 160
+ },
+ "gambit|bait|up_cajun_slash": {
+  "start": 13,
+  "hold": 10,
+  "blocks": [
+   9
+  ],
+  "free": 52,
+  "mag": 45,
+  "move": "cr.LK",
+  "at": 40
+ },
+ "guile|bait|up_somersault_kick": {
+  "start": 12,
+  "hold": 20,
+  "blocks": [
+   8,
+   19
+  ],
+  "free": 65,
+  "land": 52,
+  "mag": 66,
+  "move": "s.LP",
+  "at": 50
+ },
+ "guile|bait|up_somersault_strike": {
+  "start": 60,
+  "hold": 152,
+  "blocks": [
+   56,
+   64,
+   66,
+   73,
+   95,
+   103,
+   105,
+   112,
+   130,
+   134,
+   142,
+   144,
+   151
+  ],
+  "free": 236,
+  "land": 219,
+  "mag": 182,
+  "move": "cr.LK@land",
+  "at": 220
+ },
+ "guile|bait|up_sonic_hurricane": {
+  "start": 60,
+  "hold": 173,
+  "blocks": [
+   59,
+   64,
+   70,
+   76,
+   82,
+   88,
+   94,
+   100,
+   106,
+   112,
+   118,
+   124,
+   130,
+   136,
+   142,
+   148,
+   154,
+   160,
+   166,
+   172
+  ],
+  "free": 209,
+  "mag": 198,
+  "move": "s.LP",
+  "at": 194
+ },
+ "hayato|bait|up_byakkou_hou": {
+  "start": 12,
+  "hold": 12,
+  "free": 38,
+  "mag": 2,
+  "move": "s.LP",
+  "at": 18
+ },
+ "hayato|bait|up_shiden": {
+  "start": 13,
+  "hold": 38,
+  "blocks": [
+   9,
+   37
+  ],
+  "free": 82,
+  "mag": 72,
+  "move": "s.LP",
+  "at": 68
+ },
+ "hayato|bait|up_engetsu": {
+  "start": 60,
+  "hold": 105,
+  "blocks": [
+   63,
+   78,
+   89,
+   104
+  ],
+  "free": 184,
+  "mag": 139,
+  "move": "dash s.LP",
+  "at": 160
+ },
+ "jill|bait|up_charging_stars": {
+  "start": 14,
+  "hold": 21,
+  "blocks": [
+   10,
+   20
+  ],
+  "free": 55,
+  "mag": 55,
+  "move": "s.LP",
+  "at": 51
+ },
+ "jill|bait|up_rocket_launcher": {
+  "start": 14,
+  "hold": 250,
+  "blocks": [
+   10,
+   93,
+   95,
+   117,
+   119,
+   141,
+   143,
+   167,
+   169,
+   187,
+   189,
+   206,
+   208,
+   226,
+   228,
+   247,
+   249
+  ],
+  "free": 322,
+  "land": 285,
+  "mag": 284
+ },
+ "jin|bait|up_saotome_dynamite": {
+  "start": 14,
+  "hold": 11,
+  "blocks": [
+   10
+  ],
+  "free": 76,
+  "mag": 42,
+  "move": "s.HP",
+  "at": 44
+ },
+ "juggernaut|bait|up_juggernaut_headcrush": {
+  "start": 57,
+  "hold": 91,
+  "blocks": [
+   53,
+   60,
+   75,
+   90
+  ],
+  "free": 164,
+  "mag": 125,
+  "move": "cr.LK",
+  "at": 120
+ },
+ "juggernaut|bait|up_juggernaut_body_press": {
+  "start": 32,
+  "hold": 29,
+  "blocks": [
+   28
+  ],
+  "free": 78,
+  "land": 43,
+  "mag": 63,
+  "move": "cr.LK",
+  "at": 58
+ },
+ "ken|bait|up_shouryuuken": {
+  "start": 10,
+  "hold": 7,
+  "blocks": [
+   6
+  ],
+  "free": 66,
+  "land": 51,
+  "mag": 41,
+  "move": "s.LP",
+  "at": 37
+ },
+ "ken|dashpsy|up_shouryuuken": {
+  "start": 20,
+  "hold": 16,
+  "free": 56,
+  "land": 41,
+  "mag": 33,
+  "move": "s.LP",
+  "at": 37
+ },
+ "ken|bait|up_tatsumaki_senpuukyaku": {
+  "start": 18,
+  "hold": 65,
+  "blocks": [
+   14,
+   28,
+   42,
+   64
+  ],
+  "free": 112,
+  "land": 100,
+  "mag": 99,
+  "move": "s.LP",
+  "at": 95
+ },
+ "ken|bait|up_shouryuu_reppa": {
+  "start": 57,
+  "hold": 166,
+  "blocks": [
+   53,
+   63,
+   73,
+   94,
+   103,
+   112,
+   133,
+   142,
+   155,
+   165
+  ],
+  "free": 239,
+  "land": 231,
+  "mag": 196,
+  "move": "cr.LK@land",
+  "at": 232
+ },
+ "mega_man|bait|up_charged_mega_buster": {
+  "start": 15,
+  "hold": 19,
+  "blocks": [
+   11,
+   18
+  ],
+  "free": 48,
+  "mag": 49
+ },
+ "mega_man|bait|up_mega_uppercut": {
+  "start": 14,
+  "hold": 11,
+  "blocks": [
+   10
+  ],
+  "free": 80,
+  "land": 68,
+  "mag": 58,
+  "move": "cr.LK@land",
+  "at": 69
+ },
+ "morrigan|bait|up_shadow_blade": {
+  "start": 9,
+  "hold": 6,
+  "blocks": [
+   5
+  ],
+  "free": 57,
+  "land": 43,
+  "mag": 40,
+  "move": "s.LP",
+  "at": 34
+ },
+ "morrigan|bait|up_vector_drain": {
+  "start": 12,
+  "hold": 12,
+  "free": 34,
+  "mag": 2,
+  "move": "cr.LK",
+  "at": 17
+ },
+ "morrigan|bait|up_silhouette_blade": {
+  "start": 60,
+  "hold": 88,
+  "blocks": [
+   66,
+   74,
+   87
+  ],
+  "free": 141,
+  "mag": 122,
+  "move": "dash s.LP",
+  "at": 127
+ },
+ "psylocke|bait|up_leaping_slash": {
+  "start": 8,
+  "hold": 5,
+  "blocks": [
+   4
+  ],
+  "free": 78,
+  "land": 62,
+  "mag": 39,
+  "move": "s.HP",
+  "at": 41
+ },
+ "psylocke|thr4|up_leaping_slash": {
+  "start": 12,
+  "hold": 28,
+  "free": 68,
+  "land": 52,
+  "mag": 2,
+  "move": "s.HP",
+  "at": 50
+ },
+ "psylocke|bait|up_psy_blade": {
+  "start": 9,
+  "hold": 13,
+  "blocks": [
+   5,
+   12
+  ],
+  "free": 51,
+  "land": 36,
+  "mag": 41,
+  "move": "cr.LK",
+  "at": 36
+ },
+ "psylocke|bait|up_psy_blast": {
+  "start": 13,
+  "hold": 10,
+  "blocks": [
+   9
+  ],
+  "free": 44,
+  "mag": 44,
+  "move": "s.LP",
+  "at": 40
+ },
+ "rogue|bait|up_repeating_punches": {
+  "start": 14,
+  "hold": 38,
+  "blocks": [
+   10,
+   23,
+   37
+  ],
+  "free": 93,
+  "land": 81,
+  "mag": 72,
+  "move": "s.LP",
+  "at": 68
+ },
+ "rogue|bait|up_rising_repeating_punches": {
+  "start": 9,
+  "hold": 44,
+  "blocks": [
+   5,
+   43
+  ],
+  "free": 88,
+  "mag": 80,
+  "move": "s.HP",
+  "at": 82
+ },
+ "ruby_heart|bait|up_flammeile": {
+  "start": 59,
+  "hold": 78,
+  "blocks": [
+   55,
+   60,
+   77
+  ],
+  "free": 125,
+  "land": 111,
+  "mag": 106,
+  "move": "s.LP",
+  "at": 102
+ },
+ "ryu|bait|up_shoryuken": {
+  "start": 9,
+  "hold": 6,
+  "blocks": [
+   5
+  ],
+  "free": 67,
+  "land": 50,
+  "mag": 40
+ },
+ "ryu|dashpsy|up_shoryuken": {
+  "start": 20,
+  "hold": 17,
+  "free": 57,
+  "land": 40,
+  "mag": 33
+ },
+ "ryu|bait|up_hadouken": {
+  "start": 13,
+  "hold": 10,
+  "blocks": [
+   9
+  ],
+  "free": 50,
+  "mag": 40
+ },
+ "sakura|bait|up_shououken": {
+  "start": 11,
+  "hold": 8,
+  "blocks": [
+   7
+  ],
+  "free": 54,
+  "land": 39,
+  "mag": 40,
+  "move": "s.HP",
+  "at": 42
+ },
+ "sakura|bait|up_haru_ichiban": {
+  "start": 60,
+  "hold": 64,
+  "blocks": [
+   63
+  ],
+  "free": 168,
+  "land": 164,
+  "mag": 92,
+  "move": "dash s.LP@land",
+  "at": 165
+ },
+ "sakura|bait|up_shinkuu_hadouken": {
+  "start": 60,
+  "hold": 153,
+  "blocks": [
+   62,
+   72,
+   82,
+   92,
+   102,
+   112,
+   122,
+   132,
+   142,
+   152
+  ],
+  "free": 190,
+  "mag": 187,
+  "move": "s.HP",
+  "at": 189
+ },
+ "shuma_gorath|bait|up_chaos_dimension": {
+  "start": 55,
+  "hold": 52,
+  "free": 76,
+  "mag": 72,
+  "move": "s.HP",
+  "at": 68
+ },
+ "sonson|bait|up_fuusetsu_zan": {
+  "start": 10,
+  "hold": 35,
+  "blocks": [
+   6,
+   20,
+   34
+  ],
+  "free": 71,
+  "mag": 65
+ },
+ "sonson|bait|up_seiten_rengeki": {
+  "start": 10,
+  "hold": 16,
+  "blocks": [
+   6,
+   15
+  ],
+  "free": 71,
+  "land": 70,
+  "mag": 60,
+  "move": "s.LP",
+  "at": 62
+ },
+ "spider_man|bait|up_spider_sting": {
+  "start": 10,
+  "hold": 7,
+  "blocks": [
+   6
+  ],
+  "free": 70,
+  "land": 48,
+  "mag": 41,
+  "move": "s.LP",
+  "at": 37
+ },
+ "spiral|bait|up_metamorphosis": {
+  "start": 60,
+  "hold": 57,
+  "blocks": [
+   56
+  ],
+  "free": 78,
+  "mag": 91
+ },
+ "thanos|bait|up_titan_crush": {
+  "start": 14,
+  "hold": 11,
+  "blocks": [
+   10
+  ],
+  "free": 71,
+  "mag": 45,
+  "move": "cr.LK",
+  "at": 40
+ },
+ "thanos|ji|up_titan_crush": {
+  "start": 12,
+  "hold": 21,
+  "free": 61,
+  "mag": 22,
+  "move": "dash s.LP",
+  "at": 51
+ },
+ "tron|bait|up_bonne_strike": {
+  "start": 12,
+  "hold": 46,
+  "blocks": [
+   8,
+   14,
+   22,
+   30,
+   38,
+   45
+  ],
+  "free": 91,
+  "mag": 82,
+  "move": "cr.LK",
+  "at": 77
+ },
+ "wolverine|bait|up_tornado_claw": {
+  "start": 12,
+  "hold": 19,
+  "blocks": [
+   8,
+   18
+  ],
+  "free": 68,
+  "land": 61,
+  "mag": 50,
+  "move": "s.LP",
+  "at": 45
+ },
+ "wolverine|bait|up_berserker_barrage": {
+  "start": 13,
+  "hold": 16,
+  "blocks": [
+   9,
+   15
+  ],
+  "free": 44,
+  "mag": 48
+ },
+ "wolverine|bait|up_berserker_charge": {
+  "start": 60,
+  "hold": 61,
+  "blocks": [
+   60
+  ],
+  "free": 95,
+  "mag": 95
+ },
+ "zangief|bait|up_launching_throw": {
+  "start": 12,
+  "hold": 12,
+  "free": 39,
+  "mag": 2
+ },
+ "zangief|late|up_launching_throw": {
+  "start": 12,
+  "hold": 12,
+  "free": 39,
+  "mag": 2
+ }
+}

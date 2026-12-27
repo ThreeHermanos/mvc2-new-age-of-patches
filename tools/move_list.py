@@ -365,6 +365,10 @@ class Char:
             variants.append({'label': lab, 'anims': fl})
         if not variants:
             return [], []
+        # the ground cases first and the light ones first, as special() has them: the first is the
+        # one shown, and the one the wake-up explorer reads (Iron Man's Unibeam, Cyclops' Gene Splice)
+        variants.sort(key=lambda v: (bool(re.search(r'\bair\b', v['label'])) and 'ground' not in v['label'],
+                                     v['label'].startswith('H')))
         out = variants[0]['anims']
         if len(variants) < 2: variants = []
         return out, variants

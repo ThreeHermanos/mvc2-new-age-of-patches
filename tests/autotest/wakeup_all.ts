@@ -67,7 +67,7 @@ const mv = (m: MoveInfo | null) => m && {
 const span = (l: { lo: number; hi: number; f: number }[]) => l.length ? { lo: Math.min(...l.map(b => b.lo)), hi: Math.max(...l.map(b => b.hi)), front: Math.max(...l.map(b => b.f)) } : null;
 const summary = (p: Profile) => ({
   id: p.id, name: p.name, slug: p.slug,
-  moves: { low: mv(p.low), sLP: mv(p.sLP), sHK: mv(p.sHK), sHP: mv(p.sHP), jLK: mv(p.jLK), jHK: mv(p.jHK), crLP: mv(p.crLP), stepHP: mv(p.stepHP), sweep: mv(p.sweep),
+  moves: { low: mv(p.low), sLP: mv(p.sLP), sHK: mv(p.sHK), sHP: mv(p.sHP), jLK: mv(p.jLK), jHK: mv(p.jHK), crLP: mv(p.crLP), crHP: mv(p.crHP), stepHP: mv(p.stepHP), sweep: mv(p.sweep),
     ovh: mv(p.ovh), ioh: p.ioh && { ...mv(p.ioh.m), airFrame: p.ioh.at, height: Math.round(p.ioh.h) } },
   reversal: p.rev && { ...mv(p.rev.m), name: p.rev.name, input: p.rev.input, kind: p.rev.kind },
   hurt: { stand: span(p.stand), crouch: span(p.crouch), standGuard: span(p.sGuard), crouchGuard: span(p.cGuard), jumpStart: span(p.jump), catch: span(p.catchBox) },

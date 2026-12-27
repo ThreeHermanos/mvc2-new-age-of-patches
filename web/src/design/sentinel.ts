@@ -98,7 +98,7 @@ const ATTACKS: XOption[] = [
   { id: 'flk', name: 'Fly j.LK (fast overhead)', short: 'Fly LK', desc: `The fast fly: ↓↙← + LK+HK on ${FREE}, LK on -12 to end the take-off (35 dots up), and LK again on -4: the j.LK reaches him on frame 1. An overhead.` },
   { id: 'fhk', name: 'Fly j.HK (fast heavy overhead)', short: 'Fly HK', desc: `The same flight with j.HK (start-up ${S.jHK.st}, ${S.jHK.dmg} damage): HK on -12, HK on -9, active on frame 1.` },
   { id: 'unfly', name: 'Fly in, unfly, low', short: 'Unfly low', desc: `The flight, forward through the air (fast: about 11 units a frame), the flight command again to drop, and a cr.LK as he lands. It can't be on frame 1: about frame ${AT.unfly}.` },
-  { id: 'bait', name: 'Wait and block', short: 'Bait', desc: `Sentinel crouch-guards where he stands, ${GAP} dots out, and punishes what Magneto does.` },
+  { id: 'bait', name: 'Shimmy (hold and block)', short: 'Shimmy', desc: `Sentinel crouch-guards where he stands, ${GAP} dots out, and punishes what Magneto does.` },
   { id: 'psy', name: 'Psylocke α assist', short: 'Assist', desc: `Sentinel calls Psylocke's Psy-Blade (a mid) on his first free frame and walks back: the blade hits on frame ${AT.psy}.` },
   { id: 'late', bad: true, name: 'Mistimed meaty: s.LP on frame 5', short: 'Late f5', desc: `The walk, then the s.LP pressed on frame 5, active on ${AT.late}: Magneto has 12 frames before it.` },
 ];
@@ -111,7 +111,7 @@ const DEFENCES: XOption[] = [
   { id: 'nj', name: 'Jump straight up', short: '↑ jump', desc: 'Up held: the jump starts on frame 1, 4 frames on the ground, with the jump\'s hurt box from the first.' },
   { id: 'fj', name: 'Jump forward', short: '↗ jump', desc: 'The same jump, toward and over Sentinel.' },
   { id: 'fly', tr: true, name: 'Flight (↓↙← + LK+HK)', short: 'Flight', desc: 'Magneto\'s own flight as a wake-up escape. Without True Reversals the press during the get-up is refused and he stands holding ←, which is the stand guard; with it the flight starts on frame 1.' },
-  { id: 'tech', name: 'Hold →, mash HP (tech)', short: '→+HP', desc: 'Forward held and HP mashed from frame 5 to 29, then ← to guard: the throw break as players do it. Out of throw reach the press is his stepping s.HP.' },
+  { id: 'tech', name: 'Throw attempt (→ held, HP mashed)', short: 'Throw', desc: 'A throw attempt: forward held and HP mashed from frame 5 to 29, then ← to guard, which also breaks a throw. Out of throw reach the press is his stepping s.HP.' },
   { id: 'pb', name: 'Hold ↙, press LP+HP (push block)', short: '↙ PP', desc: 'Crouch-guard and push block what he blocks; with nothing out it is his cr.HP.' },
   { id: 'hyp', tr: true, name: 'Magnetic Shockwave (↓↘→ + LP+HP)', short: 'Hyper', desc: 'His hyper as a reversal. Without True Reversals the press is refused and he stands holding →, walking in; with it the Shockwave starts on frame 1, with no invincible frames on the disc.' },
   { id: 'mash', name: 'Mash cr.LK', short: 'Mash', desc: 'Down held, LK on every other frame from frame 1: his fastest normal (start-up 2).' },

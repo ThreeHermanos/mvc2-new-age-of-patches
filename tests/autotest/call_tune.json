@@ -1,0 +1,8 @@
+{
+ "sentinel|*|proj": {
+  "shift": -1
+ },
+ "sentinel|servbot|proj": {
+  "shift": -2
+ }
+}

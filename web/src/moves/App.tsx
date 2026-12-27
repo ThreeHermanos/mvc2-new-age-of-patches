@@ -289,7 +289,12 @@ export function App() {
       raf = requestAnimationFrame(loop);
       const step = 1000 / 60 / speed; if (ts - last < step) return; last = ts;
       tick.current++;
-      if (tick.current >= dur(move.frames[curRef.current])) { tick.current = 0; const n = (curRef.current + 1) % move.frames.length; curRef.current = n; setCur(n); }
+      if (tick.current >= dur(move.frames[curRef.current])) {
+        tick.current = 0; let n = curRef.current;
+        // (a frame of length 0 is passed over: model.ts dur)
+        for (let j = 0; j < move.frames.length; j++) { n = (n + 1) % move.frames.length; if (dur(move.frames[n])) break; }
+        curRef.current = n; setCur(n);
+      }
     };
     raf = requestAnimationFrame(loop);
     return () => cancelAnimationFrame(raf);

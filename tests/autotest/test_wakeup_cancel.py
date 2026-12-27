@@ -62,11 +62,12 @@ CMAG = {
 # its sub-game and the cells' colours) while CANCEL_SHOCK is false: the user judged it unreliable.
 # The hit follow-ups' Shockwave (test_wakeup_hit.py) is unaffected
 CANCEL_SHOCK = False
-SHOWN = [m for m in CMAG if CANCEL_SHOCK or m != 'shock']
+# the EM Disruptor cancel is left out of the explorer for now too (still measured)
+SHOWN = [m for m in CMAG if (CANCEL_SHOCK or m != 'shock') and m != 'em']
 # the explorer's row with no runs: why it can't be done here
 UNAVAILABLE = {'counter': ('Variable Counter', 'needs Magneto in guard stun (vcounter_ck: act_st N_GUARD, guard_timer); '
                                                'his own heavy\'s recovery is not, and he can\'t guard in it')}
-CRYU = ['cg', 'sg', 'ub', 'mash', 'thr', 'srk']
+CRYU = ['cg', 'sg', 'ub', 'mash', 'thr', 'fb']
 FREE_FILE = HERE / 'wakeup_cancel_free.json'
 FREE = json.loads(FREE_FILE.read_text(encoding='utf-8')) if FREE_FILE.exists() else {}
 # the cancel's button: frames after the contact (the probes' earliest that comes out)

@@ -17,14 +17,28 @@ export interface Seg { at: number; n: number; g: number; i: number; from?: numbe
   fz?: [number, number, boolean][];
   /** measured motion (measured.ts): the animation's game frame the segment starts on */
   e0?: number;
+  /** the plan's frame a held direction's frame stands for (holdback.ts) */
+  pt?: number;
+  /** cut short by what he chains into: it starts on the first frame after his hit stop (hitsim.ts) */
+  chained?: boolean;
+  /** a launching hit's first segment: he was crouching (pairscene.ts knows his option's stick) */
+  low?: boolean;
   /** its motion is fixed, a run traced in Flycast (second.ts, from wakeup2.json) or an act's own speeds
    *  (profile.ts landWaitOf): measured.ts keeps it */
   traced?: boolean;
+  /** held by this fighter's throw (his place in the scene's list): push.ts */
+  heldBy?: number;
   /** its place is a measured run's, the game's pushes in it (second.ts, Magneto's replayed runs):
    *  push.ts doesn't push it again */
   pushed?: boolean;
+  /** an assist launched with Ryu (second.ts captain, a happy birthday's snapback): where Ryu is
+   *  as the scene plays, this many dots across from him (secondsim.ts follows) */
+  follow?: number;
   /** shows its frame e0 the whole segment while it moves (an act waiting on a frame for the ground, profile.ts landWaitOf) */
-  still?: boolean }
+  still?: boolean;
+  /** a step the move's own code takes: from its frame `from` (counted as its motion is, without the
+   *  hit stops) for n frames, px dots a frame along the facing (engine.ts stepPunch) */
+  walk?: [number, number, number] }
 /** dx, dy: dots added to the actor's place each frame (hitsim.ts: a hit's shake and the slide,
  *  measured.ts: a move's measured path) */
 export interface Actor { C: CharData; pix: Uint8Array; segs: Seg[]; colour: number; front?: boolean; dx?: number[]; dy?: number[];
@@ -34,6 +48,12 @@ export interface Actor { C: CharData; pix: Uint8Array; segs: Seg[]; colour: numb
  *  by: whose hit it is, a point's or an assist's, where the nearest fighter isn't the attacker;
  *  rec: the attacker's hit record, where its animation names none */
 export interface Spark { at: number; n: number; x: number; y: number; kind: 'hit' | 'guard' | 'tech' | 'whiff'; mark?: number; by?: 'point' | 'assist'; rec?: number;
+  /** found by the boxes in the played scene (flight.ts) */
+  found?: boolean;
+  /** by a shot, found by the boxes: the hit stop is the shot's, its owner goes on (hitsim.ts) */
+  shot?: true;
+  /** taken by the defender's armour: no reaction (hitsim.ts) */
+  armour?: boolean;
   /** the turn of marks 4 to 6 (hit_spark.c), 0 to 31: the hit record's vector (byte 8), mirrored
    *  when the attacker faces right (pl_dmg.c dm_hitmark_set) */
   vector?: number }
@@ -45,7 +65,23 @@ export interface Scene { actors: Actor[]; sparks: Spark[]; total: number; labels
   dim?: { at: number; n: number; team: 0 | 1 }[];
   /** a hyper combo's background (hyper_bg_req, measured: the Magnetic Shockwave's, from its stop's
    *  first frame): game frames [at, at + n) */
-  bg?: { at: number; n: number }[] }
+  bg?: { at: number; n: number }[];
+  /** what actor k does from game frame t on, back on his feet at x facing f: what he holds
+   *  (flight.ts: after a flight the plan doesn't time) */
+  /** what a fighter whose attack just met someone goes on to (his mash's next button), from the frame after it */
+  chain?: (k: number, at: number, played?: number) => Seg[] | null;
+  /** the camera's eye a frame as the game had it (a scene played from its trace, engine.ts tagScene) */
+  cam?: { x: number; rise: number }[];
+  /** where the camera's eye starts (camera.ts): midway between the points on this frame, off to the side by so
+   *  many dots, and running from it */
+  eye?: { at: number; off: number };
+  /** the way each actor holds his stick once he is hit, 1 the screen's right, -1 its left (flight.ts, blow.ts drift) */
+  drift?: Record<number, 1 | -1>;
+  /** the frame a throw is broken on (flight.ts) */
+  broke?: number;
+  /** the air normal fighter k presses on frame t if he can act in the air, and the most he moves back in a jump (blow.ts) */
+  airPress?: (k: number, t: number) => [g: number, i: number, limit: number] | null;
+  resume?: (k: number, t: number, x: number, f: 1 | -1, hit?: boolean) => Seg[] }
 /** the scene's stop at game frame t, if any: the team drawn dim */
 export const stopAt = (scene: Scene, t: number) => scene.dim?.find(d => d.at <= t && t < d.at + d.n) ?? null;
 
@@ -60,14 +96,22 @@ function framesBefore(C: CharData, g: number, i: number, from: number) {
   const p = animAt(C, g, i); if (!p || !from) return 0;
   return chain(C, p).frames.slice(0, from).reduce((n, f) => n + dur(f), 0);
 }
-/** where an actor is at frame t, what it shows, and its layers (body, overlays, effects) */
+/** where an actor is at frame t, what it shows, and its layers (body, overlays, effects).
+    A point whose first segment starts on frame 1 shows that segment's first frame on frame 0 too
+    (engine.ts planScene: the plans start on frame -40, the scene one frame before) */
+/** the animations every act shares (standing, jumping, dashing, guarding, hit, held, getting up): an effect a move makes
+ *  over one of them (Captain America's win pose's shield, Hulk's Gamma Charge) is that move's, never a scene's stand */
+const common = (g: number) => g < 7 || g === 13 || g === 14 || g >= 16 && g < 20;
+
 export function poseAt(a: Actor, t: number) {
+  if (t === 0 && a.point && a.segs[0]?.at === 1) t = 1;
   const s = segAt(a, t); if (!s) return null;
   // frames into the segment, less its hit stops so far
   let el = t - s.at;
   for (const [f, L] of s.fz ?? []) el -= Math.min(Math.max(0, t - f), L);
   const k = Math.min(1, Math.max(0, el / Math.max(1, s.n)));
-  const x = s.x0 + ((s.x1 ?? s.x0) - s.x0) * k + (a.dx?.[Math.min(t, a.dx.length - 1)] ?? 0);
+  const x = s.x0 + ((s.x1 ?? s.x0) - s.x0) * k + (a.dx?.[Math.min(t, a.dx.length - 1)] ?? 0)
+    + (s.walk ? s.face * s.walk[2] * Math.min(s.walk[1], Math.max(0, el - s.walk[0] + 1)) : 0);
   const y = (s.y0 ?? 0) + ((s.y1 ?? s.y0 ?? 0) - (s.y0 ?? 0)) * k + (s.arc ? 4 * s.arc * k * (1 - k) : 0) + (a.dy?.[Math.min(t, a.dy.length - 1)] ?? 0);
   // the segment's animation from its start, so overlays and effects keep their timing; shown from
   // its frame `from`
@@ -77,14 +121,17 @@ export function poseAt(a: Actor, t: number) {
   // m: the animation frame the motion is at. A hit stop holds the fighter's place while the frames
   // with a jump code play on (pl_frame_jump): e moves on, m doesn't
   const m = e;
-  for (const [f, L, att] of s.fz ?? []) {
+  // (a later hit stop starts where the earlier ones' jump codes have left the animation)
+  let jumped = 0;
+  for (const [f, L, att] of [...(s.fz ?? [])].sort((u, v) => u[0] - v[0])) {
     if (!att || t <= f) continue;
     const el0 = f - s.at - (s.fz ?? []).filter(z => z[0] < f).reduce((m, z) => m + Math.min(Math.max(0, f - z[0]), z[1]), 0);
-    const e0 = (s.e0 ?? off) + Math.min(el0, Math.max(0, s.n - 1));
-    e += jumpCodes(a.C, s.g, s.i, e0, Math.min(t - f, L)) - e0;
+    const e0 = (s.e0 ?? off) + Math.min(el0, Math.max(0, s.n - 1)) + jumped;
+    jumped += jumpCodes(a.C, s.g, s.i, e0, Math.min(t - f, L)) - e0;
   }
+  e += jumped;
   const clip = clipOf(a.C, s.g, s.i, Math.max(off + Math.max(1, s.n), e + 1), s.hold);
-  const layers = clip ? clipLayers(a.C, clip, e).filter(L => !L.fx || L.kind === 'body' || L.fx.at >= off) : [];
+  const layers = clip ? clipLayers(a.C, clip, e).filter(L => !L.fx || L.kind === 'body' || L.fx.at >= off && !common(s.g)) : [];
   return { s, x, y, fr: (clip?.body[e] ?? null) as Frame | null, layers, off, e, m };
 }
 

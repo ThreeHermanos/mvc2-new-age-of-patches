@@ -3,9 +3,10 @@
    defender, and each attacker's own setups against Ryu. Hidden while ALL_PAIRS is false: the
    section then reads Magneto against Ryu from the explorer's own matrix (engine.ts). */
 import { useEffect, useMemo, useState } from 'react';
-import { ATTACKS, DEFENCES, resolve, type Option } from './engine';
+import { ATTACKS, ROWS, resolve, type Option } from './engine';
 import { fallbackMoves, loadAll, type Loaded } from './frames';
 import { Info } from './parts';
+import { shownCell } from './ryureal';
 
 /** the all-pairs results: off, the section is Magneto against Ryu only (the all-pairs code and
  *  best_wakeup.json stay, for when the other pairs come back) */
@@ -29,7 +30,7 @@ const opt = (D: Def, id: string | null) => D.options.find(o => o.d === id);
 
 /** the options by their common names (each character's own carry its move) */
 const GEN: Record<string, string> = { sg: 'holding ← (stand guard)', cg: 'holding ↙ (crouch guard)', xg: 'holding → (cross-up guard)', ub: 'holding ↖ (guard or jump back)',
-  nj: 'jumping ↑', fj: 'jumping ↗', tech: 'holding → and mashing HP (tech)', pb: 'the push block', srk: 'the reversal', 'srk TR': 'the reversal with True Reversals',
+  nj: 'jumping ↑', fj: 'jumping ↗', tech: 'a throw attempt (→+HP mashed)', pb: 'the push block', srk: 'the reversal', 'srk TR': 'the reversal with True Reversals',
   mash: 'mashing a fast normal', roll: 'Ryu\'s roll' };
 const gen = (d: string, nm: string) => GEN[d] ?? nm;
 const cap = (t: string) => t[0].toUpperCase() + t.slice(1);
@@ -64,8 +65,8 @@ function RyuBest() {
   useEffect(() => { loadAll().then(setL, () => undefined); }, []);
   const F = L?.moves ?? fallbackMoves();
   const setups = ATTACKS.filter(a => !a.bad);
-  const T = useMemo(() => [false, true].map(tr => DEFENCES.map(d => {
-    const v = setups.map(a => ({ a, s: resolve(a, d, { tr, F }).side }));
+  const T = useMemo(() => [false, true].map(tr => ROWS.map(d => {
+    const v = setups.map(a => ({ a, s: shownCell(a.id, d.id, tr, false, resolve(a, d, { tr, F })).side }));
     return { d, lose: v.filter(x => x.s === 'M').map(x => x.a), win: v.filter(x => x.s === 'R').map(x => x.a), even: v.filter(x => x.s === 'N').length };
   })), [F]);
   const [off, on] = T, sOff = safest(off), bOff = rewarded(off), sOn = safest(on), bOn = rewarded(on);
@@ -107,7 +108,7 @@ function AllPairsBest() {
         <p>Every cell was played and passed in the game. {S.measured.toLocaleString()} of the {S.cells.toLocaleString()} carry a measured
           verdict, marked <sup className="meas-mark">m</sup> in the lists.</p>
         <p><b>Beaten by</b> counts the setups that leave the attacker ahead (a hit, a throw or a punish); <b>beats</b>, the ones that
-          leave the defender ahead. Damage is summed over the setups.</p>
+          leave the defender ahead.</p>
       </Info></p>
     <ul>
       <li><b>Safest:</b> {cap(gen(safe.d, safe.name))} for {safe.n} of {S.defenders} characters. It guards standing and jumps out of throws:
@@ -148,9 +149,9 @@ function DefRow({ D }: { D: Def }) {
   return <>
     <tr className="best-row" onClick={() => setOpen(!open)}><th>{open ? '▾' : '▸'} {D.name}</th><OptCell o={opt(D, D.safest)} /><OptCell o={opt(D, D.best)} /><td>{tr || <span className="dim">same</span>}</td></tr>
     {open && <tr><td colSpan={4}><table className="grid best-inner">
-      <thead><tr><th>Option</th><th>Beaten by</th><th>Beats</th><th className="num">Even</th><th className="num">Taken</th><th className="num">Dealt</th></tr></thead>
+      <thead><tr><th>Option</th><th>Beaten by</th><th>Beats</th><th className="num">Even</th></tr></thead>
       <tbody>{D.options.map(o => <tr key={o.d} className={o.d === D.safest || o.d === D.best ? 'pick' : ''}><th>{o.name}</th>
-        <td><Names xs={o.beatenBy} /></td><td><Names xs={o.beats} /></td><td className="num">{o.even}</td><td className="num">{o.taken}</td><td className="num">{o.dealt}</td></tr>)}</tbody>
+        <td><Names xs={o.beatenBy} /></td><td><Names xs={o.beats} /></td><td className="num">{o.even}</td></tr>)}</tbody>
     </table></td></tr>}
   </>;
 }

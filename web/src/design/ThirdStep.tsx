@@ -16,7 +16,8 @@ import { useEffect, useRef, useState } from 'react';
 import type { Actor, Scene, Seg, Spark } from './Duel';
 import type { Row, Span, SpanKind } from './engine';
 import { MAGNETO, RYU, type Loaded } from './frames';
-import { Info } from './parts';
+import { ANSWER, averageLabel, CHOICE, CHOICE_WHIFF, LABEL, stepLabel } from './labels';
+import { poseAt } from './scene';
 
 type Track = { segs: [number, number, number, number, number, number, number, number, number, 1 | -1, 'hit' | 'guard' | null][]; spans: [number, number, SpanKind][] };
 export type T3Cell = { k: string; side: 'M' | 'R' | 'N'; score: number; at: number | null; dmg: { ryu: number; magneto: number } | null;
@@ -58,7 +59,7 @@ export const startOf = (B: Base) => Math.min(B.free.ryu, B.free.magneto);
 const list = (xs: string[]) => xs.length < 2 ? xs.join('') : `${xs.slice(0, -1).join(', ')} and ${xs[xs.length - 1]}`;
 const lead = (c: T3Cell) => !c.adv ? 'even' : `${c.adv > 0 ? 'Magneto' : 'Ryu'} +${Math.abs(c.adv)}`;
 
-/** a cell's text, short (for the matrix) */
+/** a cell's result in a scene's caption (the matrix's own words: labels.ts) */
 export function short(c: T3Cell) {
   switch (c.k) {
     case 'hitR': return 'Magneto hits';
@@ -82,10 +83,10 @@ export function sentence(T: ThirdData, b: string, c: T3Cell, m: string, r: strin
     ? layer >= 3 ? ` Not neutral yet (${c.end[1]}); the explorer stops at three steps.` : ` Not neutral yet (${c.end[1]}): a third step follows.`
     : '';
   switch (c.k) {
-    case 'hitR': return `Magneto (${M}) hits Ryu${at} (${c.dmg?.ryu ?? 0} damage).${after}${open}`;
-    case 'thrR': return `Magneto throws Ryu${at} (${c.dmg?.ryu ?? 0} damage).`;
-    case 'hitM': return `Ryu (${R}) hits Magneto${at} (${c.dmg?.magneto ?? 0} damage).${after}${open}`;
-    case 'thrM': return `Ryu throws Magneto${at} (${c.dmg?.magneto ?? 0} damage).`;
+    case 'hitR': return `Magneto (${M}) hits Ryu${at}.${after}${open}`;
+    case 'thrR': return `Magneto throws Ryu${at}.`;
+    case 'hitM': return `Ryu (${R}) hits Magneto${at}.${after}${open}`;
+    case 'thrM': return `Ryu throws Magneto${at}.`;
     case 'tech': return `A throw is broken${at}: both are knocked apart.${after}${open}`;
     case 'blocked': return `Ryu blocks${c.blocks?.length ? ` (frame ${c.blocks.join(', ')})` : ''} and nothing else lands.${after}${open}`;
     case 'mblocked': return `Magneto blocks${c.mblocks?.length ? ` (frame ${c.mblocks.join(', ')})` : ''} and nothing lands.${after}${open}`;
@@ -93,20 +94,21 @@ export function sentence(T: ThirdData, b: string, c: T3Cell, m: string, r: strin
   }
 }
 
-export type StepVerdict = { side: 'M' | 'R' | 'N'; head: string; tail: string; text: string };
+/** label: what the cell says (labels.ts); text: the detail pane's */
+export type StepVerdict = { side: 'M' | 'R' | 'N'; label: string; text: string };
 /** the step's sub-game result, for the cell that leads to it */
 export function stepVerdict(T: ThirdData, b: string): StepVerdict | null {
   const B = T.bases[b], G = B?.game;
   if (!G) return null;
-  if (G.mag_dominant.length) return { side: 'M', head: 'Magneto', tail: G.mag_dominant.length === 1 ? '1 option beats all' : `${G.mag_dominant.length} options beat all`,
+  if (G.mag_dominant.length) return { side: 'M', label: LABEL.all,
     text: `Magneto wins outright: ${list(G.mag_dominant.map(m => magName(T, b, m)))} each beat every answer.` };
-  if (G.ryu_dominant.length) return { side: 'R', head: 'Ryu', tail: G.ryu_dominant.length === 1 ? '1 option beats all' : `${G.ryu_dominant.length} options beat all`,
+  if (G.ryu_dominant.length) return { side: 'R', label: LABEL.all,
     text: `Ryu wins outright: ${list(G.ryu_dominant.map(r => ryuName(T, r)))} each beat every option of Magneto's.` };
-  if (G.ryu_safe.length) return { side: 'N', head: 'neutral', tail: `${G.ryu_safe.length} safe for Ryu`,
+  if (G.ryu_safe.length) return { side: 'N', label: LABEL.neutral,
     text: `Neutral: against ${list(G.ryu_safe.map(r => ryuName(T, r)))} nothing of Magneto's lands.` };
   const side = G.value > 0.05 ? 'M' : G.value < -0.05 ? 'R' : 'N';
   const n = Math.round(G.value * 100);
-  return { side, head: 'a guess', tail: `Magneto ${n > 0 ? '+' : ''}${n} in 100`, text: `A guess: Magneto's best mix wins ${n > 0 ? '+' : ''}${n} in 100 on balance.` };
+  return { side, label: averageLabel(n), text: `A guess: Magneto's best mix wins ${n > 0 ? '+' : ''}${n} in 100 on balance.` };
 }
 
 /** the neutral rule, in words (the explorer's ⓘ) */
@@ -149,29 +151,19 @@ export function StepOverlay({ T, b, title, onClose, onBack, pick, setPick, onNex
         ahead by a similar margin, at a distance that can differ by up to about 130 dots, so its scene puts Magneto
         at the measured distance where the step starts)</>}. Both choose again as the step starts: the side still busy goes on with the earlier step's move (in
       the run, he holds his guard or a jump) until he is free, and his part of the step starts there. Every cell is measured in Flycast.
-      <Info title={`How the ${nth} step is played`}>
-        <p>An attack walks in until its reach and starts on the first frame its side is free there; a light is pressed again
-          every 3 frames, so on contact it chains into its medium (the magic series: MvC2 has no medium button). A throw waits
-          until the other can be thrown. A guard holds its direction from the step's start; a mash presses from the step's start
-          until 30 frames after the side is free.</p>
-        <p>A cell is Magneto's (red) or Ryu's (green) when he hits or throws first. With nothing landing it is neutral (amber): it
-          names who is free first afterwards, by how many frames. {B.layer === 2
-            ? <>A cell marked <span className="two-mark">3</span> isn't neutral yet: its third step follows.</>
-            : <>The explorer stops here: a cell that still isn't neutral only says who leads.</>}</p>
-        <p>{NEUTRAL_RULE}</p>
-      </Info></p>
+      {' '}<a className="info" href="#about-steps" title="How a step is played, on the About tab" aria-label="How a step is played (About)"><span aria-hidden="true">ⓘ</span></a></p>
     {V && <div className={'verdict ' + V.side}>{V.text}</div>}
     <div className="ov-body">
       <div className="ov-table">
         <table className="mx sub2">
-          <thead><tr><th>Ryu ↓ / Magneto →</th>{B.mags.map(m => <th key={m}>{magName(T, b, m)}</th>)}</tr></thead>
-          <tbody>{B.ryus.map(r => <tr key={r}><th>{ryuName(T, r)}</th>{B.mags.map(m => {
+          <thead><tr><th>Ryu ↓ / Magneto →</th>{B.mags.map(m => <th key={m} title={magName(T, b, m)}>{(b === 'srk_whiff' ? CHOICE_WHIFF : CHOICE)[m] ?? magName(T, b, m)}</th>)}</tr></thead>
+          <tbody>{B.ryus.map(r => <tr key={r}><th title={ryuName(T, r)}>{r === 'srk' ? 'DP' : ANSWER[r] ?? ryuName(T, r)}</th>{B.mags.map(m => {
             const c = B.cells[m]?.[r];
             if (!c) return <td key={m} className="na" title="Not measured">·</td>;
             const on = pick && pick[0] === m && pick[1] === r;
             const nx = B.layer === 2 && c.next && T.bases[c.next] ? c.next : null;
             return <td key={m} className={c.side + (on ? ' sel' : '') + (nx ? ' two' : '')} onClick={e => { if (e.target === e.currentTarget) setPick([m, r]); }}>
-              <button type="button" className="cell-btn" onClick={() => setPick([m, r])} title={sentence(T, b, c, m, r, B.layer)}>{short(c)}</button>
+              <button type="button" className="cell-btn" onClick={() => setPick([m, r])} title={sentence(T, b, c, m, r, B.layer)}>{stepLabel(c)}</button>
               {nx && onNext && <button type="button" className="two-btn" aria-haspopup="dialog" aria-label={`Open the third step: ${ryuName(T, r)} against ${magName(T, b, m)}`}
                 title="Open the third step" onClick={e => { e.stopPropagation(); setPick([m, r]); onNext(m, r); }}>3</button>}</td>;
           })}</tr>)}</tbody>
@@ -223,16 +215,38 @@ export function spliceScene(L: Loaded, S0: Scene & { free: number }, rows0: Row[
   if (!ryuA || !magA) return null;
   // each side's own frame, in the step's frames and the scene's
   const fR = own.ryu - dt, fM = own.mag - dt, TR = own.ryu + lead - 1, TM = own.mag + lead - 1;
-  const ryuT = from(tr.ryu, fR), magT = from(tr.mag, fM);
-  const rx = posAt(ryuA, TR), first = ryuT[0];
-  if (rx == null || !first) return null;
-  // the game's x against the scene's: Ryu stays where the earlier scene has him
-  const dx = rx - first[4];
+  // a shared step measured with the two on the other sides of each other than here is played
+  // mirrored (the game is the same either way round): each x turned about the middle, each facing turned
+  const tAt = (k: Track, f: number) => { const q = k.segs.find(q => q[0] <= f && f < q[0] + q[1]) ?? k.segs[0]; return q ? lerp(q[4], q[5], Math.min(1, Math.max(0, (f - q[0]) / Math.max(1, q[1])))) : 0; };
+  // where the earlier scene shows each side (its hit stops and pushes, the actor's dx, included)
+  const shown = (a: Actor, f: number) => poseAt(a, f)?.x ?? posAt(a, f);
+  const sR = shown(ryuA, T0), sM = shown(magA, T0), f0 = t - dt;
+  const flip = sR != null && sM != null && Math.sign(sM - sR) * Math.sign(tAt(tr.mag, f0) - tAt(tr.ryu, f0)) < 0;
+  const turned = (k: Track): Track => flip ? { ...k, segs: k.segs.map(q => { const m = [...q] as typeof q; m[4] = -q[4]; m[5] = -q[5]; m[9] = (-q[9]) as 1 | -1; return m; }) } : k;
+  const ryuT = from(turned(tr.ryu), fR), magT = from(turned(tr.mag), fM);
+  const rx = shown(ryuA, TR), mx = shown(magA, TM), r0 = ryuT[0], m0 = magT[0];
+  if (rx == null || !r0) return null;
+  // the game's x against the scene's. A shared step is measured from its own path, so the distance
+  // between them can differ from this path's: the side that takes the step over first stays where the
+  // earlier scene has him (Ryu when both do at once), and the other, still busy with the earlier
+  // step's move (held in a guard, a move's end), is carried from where the earlier scene has him to
+  // where the step's track takes him over, evenly over those frames, as a push would. Neither jumps.
+  const magFirst = TM < TR && mx != null && !!m0;
+  const dx = magFirst ? mx! - m0![4] : rx - r0[4];
   const segsOf = (k: TSeg[]): Seg[] => k.map(([at, n, g, i, x0, x1, y0, y1, arc, face, tint]) => ({
     at: at + dt + lead - 1, n, g, i, hold: !LOOP_GROUPS.has(g), x0: x0 + dx, x1: x1 + dx, y0, y1, arc: arc || undefined, face,
     tint: tint ?? undefined }));
-  const actors = S0.actors.map(a => a === ryuA ? { ...a, segs: [...cutSegs(a, TR), ...segsOf(ryuT)] }
-    : a === magA ? { ...a, segs: [...cutSegs(a, TM), ...segsOf(magT)] } : a);
+  /** an actor's per-frame offsets (the actor's dx) to his own frame T, plus the carry: `by` dots,
+   *  evenly from the step's start to T; from T on none (his track is the measured one, placed by dx) */
+  const carried = (v: number[] | undefined, T: number, by: number) => {
+    if (!v && !by) return v;
+    const out: number[] = [];
+    for (let f = 0; f < T; f++) out.push((v?.[Math.min(f, v.length - 1)] ?? 0) + (by && T > T0 ? by * Math.min(1, Math.max(0, (f - T0) / (T - T0))) : 0));
+    return [...out, 0];
+  };
+  const ryuBy = magFirst ? r0[4] + dx - rx : 0, magBy = !magFirst && mx != null && m0 ? m0[4] + dx - mx : 0;
+  const actors = S0.actors.map(a => a === ryuA ? { ...a, dx: carried(a.dx, TR, ryuBy), dy: carried(a.dy, TR, 0), segs: [...cutSegs(a, TR), ...segsOf(ryuT)] }
+    : a === magA ? { ...a, dx: carried(a.dx, TM, magBy), dy: carried(a.dy, TM, 0), segs: [...cutSegs(a, TM), ...segsOf(magT)] } : a);
   const xAt = (k: TSeg[], f: number) => { const s = k.filter(q => q[0] + dt <= f).pop() ?? k[0]; return s ? s[4] + dx : 0; };
   const sparks: Spark[] = S0.sparks.filter(s => s.at < T0);
   const sp = (f: number, k: TSeg[], kind: Spark['kind']) => sparks.push({ at: f + lead - 1, n: 8, x: xAt(k, f), y: 60, kind });

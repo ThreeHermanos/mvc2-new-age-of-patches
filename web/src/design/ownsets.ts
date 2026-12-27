@@ -22,9 +22,14 @@
    teleports, projectiles). A rule here is marked 'inferred' unless it is a rule of the code that
    holds for everyone. The setups are theory except where a cell says measured: wakeup_results
    holds what the game showed. */
-import { ARMOUR, defencesOf, isCharge, isTwoButton, jumpHeight, judgeAll, kdFreeAt, landsOn, matrixOf, optionsOf, pairOf, PSYLOCKE,
+import { ARMOUR, TR_ROWS, isUp, upCell, tagCellOf, armoured, defencesOf, isCharge, isTwoButton, jumpHeight, judgeAll, kdFreeAt, landsOn, matrixOf, optionsOf, pairOf, PSYLOCKE,
   type Basis, type Box, type Cell, type Ev, type Lack, type Measured, type MoveInfo, type Opt, type Profile } from './allchars';
+import { PENDING, tagSafe } from './allchars';
 import type { Side } from './engine';
+import { loadScript } from '../moves/model';
+import ATT_SETUPS from './att_setups.json';
+import OWNM from './own_measured.json';
+import CASTM from './cast_measured.json';
 
 /** what a setup is, for the judge */
 export type Kind = 'low' | 'mid' | 'high' | 'ovh' | 'ioh' | 'ioh2' | 'ji' | 'dive' | 'adj' | 'tjf' | 'tjx' | 'tje' | 'dj' | 'flyhi' | 'flylo'
@@ -65,6 +70,12 @@ export const TELES: Record<string, string> = {
  *  by a button on its 9th frame; the air normal is the next press, 3 frames later; unflying, he lands the
  *  low 15 frames after the take-off's end, plus its start-up */
 export const FLY_CUT = 9, FLY_GAP = 3, FLY_UNFLY = 15;
+/** how high a take-off carries a flier in n frames, in dots (up at 6, slowed 0.125 a frame: fly_init of
+ *  every flier but Sentinel), and how far ↓ brings him down a frame (pl_fly.c fly_pos_move at 600) */
+const flyRise = (n: number) => (n * 6 - 0.125 * n * (n - 1) / 2) * 15 / 7 * 7 / 15, FLY_DOWN = 4.8;
+/** air command normals known to carry on along the jump they are pressed in (jump_atck's pl_jump_move;
+ *  measured): one whose jump would start before he is free can't be done from a plain jump */
+const ALONG_JUMP: Record<string, string[]> = { magneto: ['air0'] };
 /** the earliest air dash, frames into the jump: measured for Magneto's and Storm's super jumps
  *  (allchars TJE_NO_LAND), assumed for the forward dashers' plain jumps */
 export const ADASH_AT = 10;
@@ -93,7 +104,7 @@ export const PROJ: Record<string, { name: string; low?: boolean }> = {
 /** what the move lists have that no column here covers yet, per character: the known gaps */
 export const NOT_COVERED: Record<string, string[]> = {
   anakaris: ['Coffin Drop and Mummy Drop as meaties (effects)', 'the dives only from a super jump: the move code\'s height rule'],
-  storm: ['Lightning Attack (↓ + HP + LK in the air): a dive with the push off (sp_lattack), not in the move list as an air entry'],
+  storm: ['Lightning Attack out of an air dash, to come down behind him'],
   wolverine: ['Drill Claw (↓ + HP + LK) as a dive'], bone_wolverine: ['Drill Claw (↓ + HP + LK) as a dive'],
   iceman: ['Ice Avalanche'], cammy: ['Hooligan Combination (its throw)'],
   m_bison: ['Head Press and Somersault Skull Diver (charge dives)'], strider: ['Formations and Vajra (wall cling) as meaties', 'Excalibur in the air (a dive; the push is off 16 frames after its hit): not judged as a dive'],
@@ -124,6 +135,8 @@ const OK_FREE = (A: Profile, D: Profile) => kdFreeAt(A, D);
 /** free: his first free frame on the ground; air: in the air, where he falls free from the knockdown
  *  (Magneto's slam: he can fly or call an assist before he lands) */
 export interface Kd { name: string; free: number; air?: number }
+/** the frame Magneto lands on after his slam against D (the matrix's count), null where it isn't measured */
+export const slamLands = (A: Profile, D: Profile): number | null => { const sl = A.kd?.slam?.[D.slug]; return sl ? sl.ground - D.getUp + 2 - ((A.kd?.slamRise ?? 29) - 29) : null; };
 function knockdowns(A: Profile, D: Profile): Kd[] {
   const out: Kd[] = [];
   const f = OK_FREE(A, D), kdName = A.kd?.lies === false && !A.sweep ? 'launcher' : (A.sweep?.name ?? 'sweep');
@@ -146,7 +159,7 @@ export const NO_ROLL: Record<string, Basis> = { 'air-combo slam': 'measured', 'l
 export const grabAt = (g: MoveInfo) => g.startup || g.total + 1;
 /** the forward jump-in: the first air frame on the way down at which the air normal, pressed so it is
  *  active then, reaches the standing defender's top (its hit box's bottom at or under it) */
-function jumpInAt(A: Profile, D: Profile, m: MoveInfo) {
+export function jumpInAt(A: Profile, D: Profile, m: MoveInfo) {
   if (!m.hit.length || !D.stand.length) return null;
   const lo = Math.min(...m.hit.map(b => b.lo)), top = Math.max(...D.stand.map(b => b.hi));
   let apex = 1; while ((jumpHeight(A.id, apex + 1) ?? -1) > (jumpHeight(A.id, apex) ?? 0)) apex++;
@@ -159,21 +172,46 @@ const swap = (A: Profile, k: keyof Profile, m: MoveInfo | null): Profile => ({ .
  *  later), else j.LK */
 const airNormal = (A: Profile) => (A.jHK?.guard === 'overhead' ? A.jHK : null) ?? A.jLK ?? A.jHK;
 
+/** what the tests found for a setup on one defender (tests/autotest/att_tune.py, from the real knockdown): why it can't
+ *  land, or its timing there, the knockdown it needs and the frame it lands on where that isn't 1 */
+interface Found { why?: string; how?: string; shift?: number; kd?: 'slam'; at?: number }
+const FOUND = ATT_SETUPS as Record<string, Record<string, Record<string, Found>>>;
 export function ownOptionsOf(A: Profile, D: Profile, X: Extras | null): { has: OwnOpt[]; lacks: OwnLack[]; kds: Kd[] } {
+  const r = ruleOptionsOf(A, D, X), found = FOUND[A.slug]?.[D.slug];
+  if (!found) return r;
+  // (a setup whose usual timing starts before he is free, with a later one that lands in the game)
+  const later = r.lacks.filter(l => found[l.id]?.how).flatMap(l => {
+    const A2 = A.kd ? { ...A, kd: { ...A.kd, starts: { ...A.kd.starts, [l.id]: 0 } } } : A, o = ruleOptionsOf(A2, D, X).has.find(x => x.id === l.id);
+    return o ? [{ ...o, after: r.kds.find(k => k.name === 'air-combo slam') ?? o.after }] : [];
+  });
+  const has: OwnOpt[] = [], lacks = r.lacks.filter(l => !later.some(o => o.id === l.id));
+  for (const o of [...r.has, ...later]) {
+    const f = found[o.id];
+    if (f?.why) { lacks.push({ id: o.id, name: o.name, kind: o.kind, why: f.why }); continue; }
+    if (!f) { has.push(o); continue; }
+    const how = f.how ? `Against ${D.name}: ${f.how}${f.at ? `. It lands on frame ${f.at}, the earliest found` : ''} (tested).` : o.timingWhy;
+    has.push({ ...o, ...(f.how?.includes('straight up') ? { desc: o.desc.replace('A plain forward jump', 'A jump straight up') } : {}), assumed: undefined, timing: 'measured', timingWhy: how, ...(f.kd ? { after: r.kds.find(k => k.name === 'air-combo slam') ?? o.after } : {}) });
+  }
+  // (each setup after the knockdown it was played from: test_pair_att.py kd_of. The rest of Magneto's are after his sweep)
+  const slam = r.kds.find(k => k.name === 'air-combo slam'), sweep = r.kds.find(k => k !== slam);
+  if (slam && sweep) for (const o of has) o.after = ['tjx', 'dashpsy', 'ji'].includes(o.id) || found[o.id]?.kd === 'slam' ? slam : sweep;
+  return { ...r, has, lacks };
+}
+function ruleOptionsOf(A: Profile, D: Profile, X: Extras | null): { has: OwnOpt[]; lacks: OwnLack[]; kds: Kd[] } {
   const gen = optionsOf(A, D), kds = knockdowns(A, D), ex = X?.[A.slug] ?? {};
   const has: OwnOpt[] = [], lacks: OwnLack[] = [];
   // the first knockdown in kds's order (the measured one) that gives the time
-  /** flight can start in the air, as he falls free from the knockdown */
-  const freeOf = (k: Kd, air: boolean) => air && k.air != null ? Math.min(k.air, k.free) : k.free;
-  const best = (first: number | null, air = false) => first == null ? kds[0] : kds.find(k => freeOf(k, air) <= first) ?? null;
-  const tooLate = (first: number, air = false) => kds.length
-    ? kds.map(k => `free on frame ${freeOf(k, air)}${air && k.air != null ? ' in the air' : ''} after his ${k.name} against ${D.name}`).join('; ') + ` (measured), and this setup's first input is on frame ${first}`
+  // (a flight started in the air, as he falls free from the slam (k.air), gains nothing: he is still about 74
+  // dots up there (measured), and its take-off carries him up from that)
+  const best = (first: number | null) => first == null ? kds[0] : kds.find(k => k.free <= first) ?? null;
+  const tooLate = (first: number) => kds.length
+    ? kds.map(k => `free on frame ${k.free} after his ${k.name} against ${D.name}`).join('; ') + ` (measured), and this setup's first input is on frame ${first}`
     : `no knockdown of ${A.name}'s is measured`;
   /** keep a setup if a real knockdown gives its time, else list it */
   const add = (o: OwnOpt) => {
     if (o.first != null && kds.length) {
-      const air = o.kind === 'flyhi' || o.kind === 'flylo', k = best(o.first, air);
-      if (!k) { lacks.push({ id: o.id, name: o.name, kind: o.kind, why: `n/a: ${tooLate(o.first, air)}. ${o.timingWhy}` }); return; }
+      const k = best(o.first);
+      if (!k) { lacks.push({ id: o.id, name: o.name, kind: o.kind, why: `n/a: ${tooLate(o.first)}. ${o.timingWhy}` }); return; }
       o.after = k;
     } else if (kds.length) o.after = kds[0];
     has.push(o);
@@ -183,14 +221,15 @@ export function ownOptionsOf(A: Profile, D: Profile, X: Extras | null): { has: O
   const GEN: Record<string, { kind: Kind; desc: string }> = {
     meaty: { kind: 'low', desc: `${an} stands just outside throw reach and times his ${lo?.name ?? 'low'} to be active on frame 1.` },
     shk: { kind: 'mid', desc: `His ${A.sHK?.name ?? 's.HK'} active on frame 1 from the meaty spacing.` },
+    crhp: { kind: 'mid', desc: `His ${A.crHP?.name ?? 'cr.HP'}, the launcher, active on frame 1 from the meaty spacing.` },
     slp: { kind: 'high', desc: `His ${A.sLP?.name ?? 's.LP'} active on frame 1: it hits standing or jumping, and may pass over a crouch.` },
     ovh: { kind: 'ovh', desc: `His ground overhead (${A.ovh?.name ?? '—'}) active on frame 1: only a standing guard blocks it.` },
     ioh: { kind: 'ioh', desc: `A jump straight up with ${A.ioh?.m.name ?? 'an air normal'} pressed on the first frame in the air (an instant overhead).` },
     tjf: { kind: 'tjf', desc: 'Super jump, air dash down-forward, an air normal active on frame 1 in front.' },
     tjx: { kind: 'tjx', desc: 'Super jump forward, air dash down-forward over him: more than 14 dots behind before his frame 1, an air normal that reaches behind.' },
     tje: { kind: 'tje', desc: 'The empty tri-jump: the air dash lands and his low comes late.' },
-    thr4: { kind: 'thr4', desc: 'Walk up and throw (→ + HP) on frame 4, the first frame he can be thrown.' },
-    thr1: { kind: 'thr1', desc: `→ + HP on frame 1: no throw yet, so it is his ${A.sHP?.name ?? 's.HP'}.` },
+    thr4: { kind: 'thr4', desc: `${A.slug === 'sentinel' ? 'Dash in, stop and throw' : 'Walk up and throw'} (→ + ${A.throwBtn === 'HK' ? 'HK' : 'HP'}) on frame 4, the first frame he can be thrown.` },
+    thr1: { kind: 'thr1', desc: `→ + ${A.throwBtn === 'HK' ? 'HK' : 'HP'} on frame 1: no throw yet, so it is his ${A.throwBtn === 'HK' ? A.stepHK?.name ?? 's.HK' : A.sHP?.name ?? 's.HP'}.` },
     bait: { kind: 'bait', desc: 'Stand just outside throw reach, do nothing, block and punish.' },
     psy: { kind: 'psy', desc: 'Call Psylocke\'s Psy-Blade (α) as he lands; it is active on frame 2.' },
     dashpsy: { kind: 'dashpsy', desc: 'Dash in calling Psylocke, jump over him without attacking: the blade hits from the front while he is behind.' },
@@ -204,7 +243,12 @@ export function ownOptionsOf(A: Profile, D: Profile, X: Extras | null): { has: O
       timingWhy: free ? 'Nothing to time: he only has to be free and stand there.' : st != null ? `First input on frame ${st} (measured: test_wakeup_probe.py).` : 'Its first input isn\'t measured.',
       after: o.kd === 'slam' ? kds.find(k => k.name === 'air-combo slam') : (st != null ? best(st) : null) ?? kds[0] });
   }
-  for (const l of gen.lacks) lacks.push({ ...l, kind: GEN[l.id]?.kind ?? 'low' });
+  for (const l of gen.lacks) if (!(A.slug === 'iron_man' && l.id === 'tjx')) lacks.push({ ...l, kind: GEN[l.id]?.kind ?? 'low' });
+  // Iron Man's cross-up: his air dash is slow, but his sweep leaves the time for it (tested on every defender). His j.LK is the
+  // one that hits as he comes down behind
+  if (A.slug === 'iron_man' && A.jLK) has.splice(has.findIndex(o => o.id === 'tjf') + 1, 0, { id: 'tjx', name: `Tri-jump ${A.jLK.name}, cross-up`, short: 'TJ cross', ...GEN.tjx, via: 'tjx', swapIn: { jHK: A.jLK },
+    first: -26, timing: 'measured', timingWhy: `Super jump ↗, the air dash ↘ after 10 frames or more, and the ${A.jLK.name} on frame -2.`, after: kds[0],
+    desc: `Super jump forward, air dash down-forward over him, and ${A.jLK.name} as ${an} comes down more than 14 dots behind him.` });
 
   // the jump-in: forward jump, the air normal active on frame 1 at the first frame of the descent
   // its hit box reaches the top of the standing defender
@@ -222,16 +266,20 @@ export function ownOptionsOf(A: Profile, D: Profile, X: Extras | null): { has: O
     const fly = ex.fly?.m, F = fly?.total ?? null, an2 = airNormal(A);
     if (F == null || !an2) lacks.push({ id: 'flyhi', name: 'Flight', kind: 'flyhi', why: `${FLIERS[A.slug]}: its start animation${an2 ? '' : ' or an air normal'} isn't in the data` });
     else {
-      // measured with Sentinel in the game: a button from the take-off's 9th frame ends it and
-      // starts nothing; the next press, 3 frames later, is the air normal, which then hits on frame 1 from his
-      // sweep's distance with no drift. The same 9th frame is assumed for the other fliers (or the take-off's
-      // end, if shorter).
-      const cut = Math.min(FLY_CUT, F), sentinel = A.slug === 'sentinel';
-      const hi = 2 - an2.startup - FLY_GAP - (cut - 1);
-      add({ id: 'flyhi', name: `${FLIERS[A.slug]}, ${an2.name} on frame 1`, short: `Fly ${an2.name}`, kind: 'flyhi', via: 'tjf', move: an2 === A.jHK ? 'jHK' : 'jLK', first: hi, timing: sentinel ? 'measured' : 'inferred',
-        timingWhy: `${FLIERS[A.slug]} needs both kicks (com_fly checks all the kick buttons). A button on the take-off's ${cut}th frame ends it and starts nothing; ${FLY_GAP} frames later the ${an2.name} (${an2.startup} frames) is pressed for frame 1: the flight input is on frame ${hi}. ${sentinel ? 'Measured with Sentinel against Magneto: kicks on -20, HK on -12, HK on -9, hit on 1, with no drift from his sweep\'s distance.' : `Measured with Sentinel only (his take-off is cut on its 9th frame); assumed the same for ${an}, and that the ${an2.name} reaches from his knockdown's distance without drifting.`}`,
-        ...(sentinel ? {} : { timing: 'assumed' as Timing, assumed: [`the take-off cut by a button on its ${cut}th frame (measured on Sentinel only)`, `the air normal ${FLY_GAP} frames after the cut (measured on Sentinel only)`, `no drift needed: the ${an2.name} reaches from the knockdown's distance (measured on Sentinel only)`] }),
-        desc: `↓↙← + 2K, cut the take-off with a button, and time ${an2.name} (${an2.guard ?? 'guard unknown'}) for frame 1. In flight he stays in the air after it, so a blocked attack leaves him above the guard.` });
+      // Sentinel's take-off reads the buttons from its 9th frame (s_pl34.c flight_move: timer0 <= 8 and
+      // pl_sw_now) and a press ends it, starting nothing; the next press, 3 frames later, is the air
+      // normal (measured: on frame 1 from his sweep's distance with no drift). Every other flier's
+      // take-off (fly_move) ends only with its animation, rising at 6 less 0.125 a frame all the while
+      // (measured with Magneto: buttons on its 9th and 12th frames do nothing); then he can attack, and
+      // ↓ brings him down 10.3 units a frame (pl_fly.c fly_pos_move)
+      const sentinel = A.slug === 'sentinel', cut = sentinel ? Math.min(FLY_CUT, F) : F;
+      const rise = sentinel ? 0 : flyRise(F - 1), lowest = an2.hit.length ? Math.min(...an2.hit.map(b => b.lo)) : 0, top2 = D.stand.length ? Math.max(...D.stand.map(b => b.hi)) : 90;
+      const down = sentinel ? 0 : Math.max(0, Math.ceil((rise + lowest - top2) / FLY_DOWN));
+      const hi = sentinel ? 2 - an2.startup - FLY_GAP - (cut - 1) : 2 - an2.startup - down - (F - 1);
+      add({ id: 'flyhi', name: `${FLIERS[A.slug]}, ${an2.name} on frame 1`, short: `Fly ${an2.name}`, kind: 'flyhi', via: 'tjf', move: an2 === A.jHK ? 'jHK' : 'jLK', first: hi, timing: sentinel ? 'measured' : 'data',
+        timingWhy: sentinel ? `${FLIERS[A.slug]} needs both kicks (com_fly checks all the kick buttons). A button on the take-off's ${cut}th frame ends it and starts nothing; ${FLY_GAP} frames later the ${an2.name} (${an2.startup} frames) is pressed for frame 1: the flight input is on frame ${hi}. Measured with Sentinel against Magneto: kicks on -20, HK on -12, HK on -9, hit on 1, with no drift from his sweep's distance.`
+          : `${FLIERS[A.slug]} needs both kicks (com_fly checks all the kick buttons). Its take-off can't be cut short (only Sentinel's code reads the buttons in it): it plays its ${F - 1} frames and carries him ${Math.round(rise)} dots up. From there the ${an2.name}'s hit box needs ${down} frames of flying down to reach ${D.name}'s standing top (${Math.round(top2)} dots), then its own ${an2.startup}.`,
+        desc: `↓↙← + 2K, ${sentinel ? 'cut the take-off with a button' : 'fly down to him'}, and time ${an2.name} (${an2.guard ?? 'guard unknown'}) for frame 1. In flight he stays in the air after it, so a blocked attack leaves him above the guard.` });
       if (lo) {
         const lw = 1 - F - FLY_UNFLY - (lo.startup - 1);
         add({ id: 'flylo', name: `${FLIERS[A.slug]}, unfly, ${lo.name}`, short: `Unfly ${lo.name}`, kind: 'flylo', via: 'meaty', move: 'low', first: lw,
@@ -240,6 +288,26 @@ export function ownOptionsOf(A: Profile, D: Profile, X: Extras | null): { has: O
           desc: `The low half of the flight mix-up: the same approach, then unfly and ${lo.name} on frame 1. On frame 1 it is the meaty low, so it is judged as one.` });
       }
     }
+  }
+  // Sentinel's two others from where his sweep leaves them, 260 to 300 units apart: the sweep again, which reaches with no dash, and the
+  // flight with his faster air normal (measured against Magneto: test_sentinel.py)
+  if (A.slug === 'sentinel' && A.sweep && A.jLK) {
+    add({ id: 'swp', name: `Meaty ${A.sweep.name}`, short: A.sweep.name, kind: 'low', via: 'meaty', swapIn: { low: A.sweep }, move: 'sweep', first: -20, timing: 'measured',
+      timingWhy: `Down on his first free frame, HK on the next. It needs ${A.sweep.startup} frames, so it comes out a little after frame 1.`,
+      desc: `His ${A.sweep.name} again from where he stands: it reaches ${D.name} without the dash his other close setups need.` });
+    add({ id: 'flk', name: `Flight, ${A.jLK.name} on frame 1`, short: `Fly ${A.jLK.name}`, kind: 'flyhi', via: 'tjf', move: 'jLK', first: -20, timing: 'measured',
+      timingWhy: `The flight on frame -20, a button on -12 that ends its take-off, and the ${A.jLK.name} on -4.`, desc: 'The same flight with his faster air normal.' });
+  }
+  // Cable's jump clears the two tallest, and his j.HK meets them from behind on the way over (test_att_tune.py cable)
+  if (A.slug === 'cable' && A.jHK && ['sentinel', 'blackheart'].includes(D.slug))
+    add({ id: 'jx', name: `Jump over him, ${A.jHK.name}, cross-up`, short: `X ${A.jHK.name}`, kind: 'tjx', via: 'tjx', move: 'jHK', first: -28, timing: 'measured',
+      timingWhy: `The jump forward on frame -28, the ${A.jHK.name} on -11.`,
+      desc: `A plain forward jump from where his sweep leaves them carries ${an} over ${D.name} and more than 14 dots behind before frame 1; the ${A.jHK.name} reaches his head from there. Only ${D.name}'s height makes it possible.` });
+  // Storm's Lightning Attack out of a forward jump: a dive down-forward (measured on every defender: test_att_tune.py storm)
+  if (A.slug === 'storm' && ex.la?.m) {
+    add({ id: 'la', name: 'Lightning Attack on frame 1', short: 'L. Attack', kind: 'dive', via: 'tjf', move: 'la', first: -27, timing: 'measured',
+      timingWhy: 'A forward jump on frame -27, then ↘ + HP + LK on -16. The dive starts 10 frames after the press and falls about 17 units a frame.',
+      desc: `Jump forward and dive on ${D.name} with Lightning Attack. It is guarded high or low, and a guard takes chip damage. Off a guard Storm bounces up and away.` });
   }
   // the double jump
   if (DOUBLE_JUMP[A.slug] && air && ji) {
@@ -330,12 +398,17 @@ export function ownOptionsOf(A: Profile, D: Profile, X: Extras | null): { has: O
     const j = jumpInAt(A, D, v.m), nm = v.name.replace(/^Jumping /, 'j.');
     if (!j) { lacks.push({ id: k, name: nm, kind: 'dive', why: `its hit boxes don't come down to ${D.name}'s standing top on the jump's fall` }); continue; }
     const bound = 2 - A.preJump - j.k, fits = kds.some(x => x.free <= bound);
+    if (!fits && kds.length && ALONG_JUMP[A.slug]?.includes(k)) {
+      lacks.push({ id: k, name: `${nm} out of a jump`, kind: 'dive', why: `n/a: it carries on along the jump's own arc (measured), so the jump would have to start on frame ${bound}: ${tooLate(bound)}.${A.slug === 'magneto' ? ' Out of his tri-jump it fits: that is the TJ front column.' : ''}` });
+      continue;
+    }
     const short = nm.replace(/ \(.*\)$/, '').replace(/ \+ /g, '+').replace(/ in the air$| \(air\)$/, '');
     const o: OwnOpt = { id: k, name: `${nm} on frame 1`, short: short.length > 14 ? short.split(' ').map(w => w[0]).join('') : short, kind: 'dive', via: 'tjf', move: k,
       first: fits ? bound : null, timing: fits ? 'assumed' : 'unknown',
       timingWhy: `${v.name} (${v.input}), active ${v.m.startup} frames after the press. Along the plain jump's fall its hit box first reaches ${D.name}'s standing top ${j.k} frames into the air, a jump on frame ${bound}; ${fits ? 'the knockdown gives that time' : `the knockdown doesn't give that (${kds.map(x => `free on ${x.free}`).join(', ') || 'no knockdown measured'}), so it fits only if the move falls faster than the jump`}. Its own travel is set by its move code, not the disc data.`,
       assumed: ['the move falls along the plain jump\'s arc (its own speed is in the move code)', 'a forward jump from the meaty spacing carries him over the defender\'s front'],
-      desc: `${v.name}: jump and ${(v.input ?? '').replace(/ \(in the air\)/, '')}, timed to hit on frame 1 (${v.m.guard ?? 'guard unknown'}).` };
+      desc: A.slug === 'iron_man' ? `Super jump straight up, air dash ↓, and ${nm} as he drops, timed to hit on frame 1 (${v.m.guard ?? 'guard unknown'}).`
+        : `${v.name}: jump and ${(v.input ?? '').replace(/ \(in the air\)/, '')}, timed to hit on frame 1 (${v.m.guard ?? 'guard unknown'}).` };
     if (fits) add(o); else has.push({ ...o, after: kds[0] });
   }
   // the forward air dash (pl_air_dash_ck only): jump, dash, the air normal on frame 1
@@ -356,13 +429,32 @@ export function ownOptionsOf(A: Profile, D: Profile, X: Extras | null): { has: O
   if (PROJ[A.slug]) {
     const p = ex.proj?.m, low = p?.guard ? p.guard === 'low' : !!PROJ[A.slug].low;
     has.push({ id: 'proj', name: `${PROJ[A.slug].name} meaty`, short: PROJ[A.slug].name.split(' (')[0], kind: 'proj', move: 'proj', first: null, timing: 'unknown',
-      timingWhy: 'The projectile is an effect: when it leaves and how fast it travels aren\'t in the data, so the frame it must be fired on isn\'t known. Assumed possible from the knockdown\'s range; the column stays until measured.',
-      desc: `${PROJ[A.slug].name} fired from range to reach him on frame 1 (${low ? 'a low' : 'guarded high or low'}); ${an} recovers far away.`, after: kds[0] });
+      timingWhy: A.slug === 'magneto' ? 'The beam\'s boxes are on another piece, out 5 frames after the press and growing: from about 150 dots it is pressed so that they are on a standing and a crouching guard on frame 1, as his sweep leaves time for.'
+        : 'The projectile is an effect: when it leaves and how fast it travels aren\'t in the data, so the frame it must be fired on isn\'t known. Assumed possible from the knockdown\'s range; the column stays until measured.',
+      desc: A.slug === 'iron_man' ? `${PROJ[A.slug].name} fired from where his sweep leaves them, to reach him on frame 1 (guarded high or low).` : `${PROJ[A.slug].name} ${A.slug === 'cable' ? 'timed' : 'fired from range'} to reach him on frame 1 (${low ? 'a low' : 'guarded high or low'}); ${an} ${A.slug === 'cable' ? 'fires it from where his sweep leaves them, 130 units apart' : 'recovers far away'}.`, after: kds[0] });
   }
   // the generic ones first, in allchars' order, then the new ones before the bad options
   const bad = (o: OwnOpt) => !!o.bad;
   return { has: [...has.filter(o => !bad(o)), ...has.filter(bad)], lacks, kds };
 }
+
+/** Magneto's own setups as Flycast played them (tests/autotest/pair_own_measured.py) */
+const OWN_MEASURED = OWNM as unknown as Record<string, Record<string, 1 | { side: Side; short: string; title: string; ev: Ev }>>;
+const MAGNETO = 0x2C;
+/** every other cell of his against every defender, the raw tag's row among them, as Flycast played them
+ *  (tests/autotest/cast_measured.py): 1 where it came out as judged, else its verdict */
+const CAST_MEASURED = CASTM as unknown as typeof OWN_MEASURED;
+/** an attacker's cells from his real knockdown (tests/autotest/att_measured.py), in docs/wakeup/<attacker>_cells.js:
+ *  loadAttCells brings them in before his matrix is made. Magneto against Ryu keeps his own page's recordings, but for
+ *  the EM Disruptor, a column of these setups only; the two tables above stand in where the file isn't there */
+/** what a played raw tag's words add: the rule of the press, and when he is safe, unless he was hit before it started */
+const tagWhy = (rule: string, v: { title: string }, dn: string) => /before the tag can start/.test(v.title) ? [rule] : [rule, tagSafe(dn, /armour takes the hit/i.test(v.title))];
+type AttCells = typeof OWN_MEASURED;
+declare global { interface Window { MVC2_ATT?: Record<string, AttCells> } }
+export async function loadAttCells(slug: string) { if (!window.MVC2_ATT?.[slug]) await loadScript(`wakeup/${slug}_cells.js`); }
+const attCells = (A: string, D: string, a: string) => A === 'magneto' && D === 'ryu' && a !== 'proj' ? undefined : (globalThis as { window?: Window }).window?.MVC2_ATT?.[A]?.[D];
+/** (the tests' setups are made from the rules alone: pair_own_setups.ts) */
+const noOwnMeasured = () => !!(globalThis as { MVC2_NO_OWN_MEASURED?: boolean }).MVC2_NO_OWN_MEASURED;
 
 /* ---------- the judge ---------- */
 const relabel = (c: Cell, o: OwnOpt): Cell => ({ ...c, a: o.id });
@@ -393,6 +485,7 @@ function judgeOwn(o: OwnOpt, d: string, tr: boolean, A: Profile, D: Profile, psy
   const V = (side: Side, short: string, title: string, why: string[], ev: Ev, basis: Basis = 'inferred'): Cell => ({ a: o.id, d, tr, side, short, title, why, ev, basis, uses });
   const rev = D.rev, revOn = !!rev && (tr || isCharge(rev.input) || isTwoButton(rev.input));
   if (d === 'roll') return relabel(judgeAll('meaty', 'roll', tr, A, D, psy, pairOf(A, D, psy)), o);
+  if (d === 'tag') return tagCellOf(judgeOwn(o, 'xg', false, A, D, psy, X), o.id, tr, A, D, o.kind === 'psy' || o.kind === 'dashpsy');
   switch (o.kind) {
     case 'grab': {
       const g = X?.[A.slug]?.[o.move!]?.m;
@@ -461,8 +554,8 @@ function judgeOwn(o: OwnOpt, d: string, tr: boolean, A: Profile, D: Profile, psy
 /** the roll row after a knockdown with no roll: he rises as usual and stands on frame 1 holding
  *  nothing, so every setup lands as on a fighter who does nothing (engine.ts, measured after the slam) */
 function noRoll(o: OwnOpt, A: Profile, D: Profile, xg: Cell | undefined, basis: Basis, kd: string): Cell {
-  const why = [`No roll after the ${kd}: the roll check (sjump_ukemi_ck) needs ukemi_flag, which only a throw's catch or a sweep's hit reaction sets, so the input does nothing. ${D.name} rises as usual and stands on frame 1 holding nothing${basis === 'measured' ? ' (measured with Ryu after Magneto\'s slam)' : ' (inferred from the code; measured only after Magneto\'s slam)'}.`];
-  const base = { a: o.id, d: 'roll', tr: false, why, basis, uses: [] as string[] };
+  const why = [`No roll after the ${kd}: the roll is taken only as he lands from the knockdown (dm_buttobi_down, dm_slam_down), so entered while he lies there the input does nothing. ${D.name} rises as usual and stands on frame 1 holding nothing${basis === 'measured' ? ' (measured with Ryu after Magneto\'s slam)' : ' (inferred from the code; measured only after Magneto\'s slam)'}.`];
+  const base = { a: o.id, d: 'roll', tr: false, rises: true, why, basis, uses: [] as string[] };
   if (o.kind === 'bait') return { ...base, side: 'N', short: '—', title: 'Nothing happens', ev: { k: 'none' } };
   if (o.kind === 'thr4') return { ...base, side: 'M', short: 'thrown', title: 'No roll: thrown on frame 4', ev: { k: 'thrR', at: 4 } };
   if (o.kind === 'grab') return { ...base, side: 'M', short: 'grabbed', title: 'No roll: grabbed on frame 1', ev: { k: 'thrR', at: 1 }, basis: 'inferred' };
@@ -482,11 +575,13 @@ export function ownMatrixOf(A: Profile, D: Profile, psy: MoveInfo | null, X: Ext
   const via = new Map<string, Cell[]>();
   for (const o of has) if (o.via && o.via !== o.id) via.set(o.id, viaMatrix(o, A, D, psy, X));
   for (const tr of [false, true]) for (const { id: d } of defences) for (const o of has) {
-    if (tr && d !== 'srk') continue;
+    if (tr && !TR_ROWS.has(d)) continue;
     let c: Cell;
-    if (o.via === o.id) c = gen.find(x => x.a === o.id && x.d === d && x.tr === tr) ?? relabel(judgeAll(o.id, d, tr, A, D, psy, pairOf(A, D, psy)), o);
+    // (a setup with a shared column's judgement is that column's, where its attack is the same one)
+    if (isUp(d)) c = { ...upCell(o.via === o.id || o.move === 'low' ? o.via ?? o.id : o.id, d, A, D, cells.find(x => x.a === o.id && x.d === 'nj' && !x.tr)), a: o.id };
+    else if (o.via === o.id) { const A2: Profile = { ...A, ...(o.swapIn ?? {}) }; c = gen.find(x => x.a === o.id && x.d === d && x.tr === tr) ?? relabel(judgeAll(o.id, d, tr, A2, D, psy, pairOf(A2, D, psy)), o); }
     else if (o.via) c = viaGeneric(o, d, tr, A, D, psy, via.get(o.id)!);
-    else c = judgeOwn(o, d, tr, A, D, psy, X);
+    else { c = judgeOwn(o, d, tr, A, D, psy, X); if (o.kind === 'proj') c = armoured(c, A, D, psy, X?.[A.slug]?.proj?.m); }
     // a setup reusing a generic column with the same move ends in the same frame-1 situation: the
     // measured cell (wakeup_measured.json) carries over, and says so
     if (o.via && (o.via === o.id || (o.kind === 'flylo' && o.move === 'low'))) {
@@ -501,14 +596,27 @@ export function ownMatrixOf(A: Profile, D: Profile, psy: MoveInfo | null, X: Ext
     if (d === 'roll' && o.after && NO_ROLL[o.after.name]) c = noRoll(o, A, D, cells.find(x => x.a === o.id && x.d === 'xg' && !x.tr), NO_ROLL[o.after.name], o.after.name);
     // judged as another setup's frame-1 situation: what happens before frame 1 (the approach, the
     // follow-up's landing) is carried over from the generic column, so the cell is an inference
-    if (o.via && o.id !== o.via && c.basis !== 'measured') c = { ...c, basis: 'inferred', uses: [...c.uses, `judged as the ${o.via} column with this setup's move`, o.timingWhy] };
+    if (!isUp(d) && o.via && o.id !== o.via && c.basis !== 'measured') c = { ...c, basis: 'inferred', uses: [...c.uses, `judged as the ${o.via} column with this setup's move`, o.timingWhy] };
     // what the setup takes on trust is said in every cell, so nobody mistakes it for measured
-    if (o.assumed?.length && c.basis !== 'measured') c = { ...c, basis: 'inferred', why: [...c.why, `Assumed, not measured: ${o.assumed.join('; ')}.`] };
+    if (!isUp(d) && o.assumed?.length && c.basis !== 'measured') c = { ...c, basis: 'inferred', why: [...c.why, `Assumed, not measured: ${o.assumed.join('; ')}.`] };
+    // played in Flycast (own_measured.json, from the traces): 1 where it came out as judged, else its verdict
+    const q = !noOwnMeasured() ? attCells(A.slug, D.slug, o.id)?.[`${o.id}|${d}|${tr ? 1 : 0}`] : undefined;
+    const t = A.id === MAGNETO && !q && !noOwnMeasured() ? OWN_MEASURED[D.slug]?.[`${o.id}|${d}|${tr ? 1 : 0}`] : undefined;
+    // (every other cell of his: cast_measured.json, from the same traces and the tests' own checks)
+    const p = A.id === MAGNETO && !q && !t && !noOwnMeasured() ? CAST_MEASURED[D.slug]?.[`${o.id}|${d}|${tr ? 1 : 0}`] : undefined;
+    if (q === 1) c = { ...c, basis: 'measured', why: c.why.filter(w => !w.startsWith('Assumed, not measured')) };
+    else if (q) c = { ...c, ...q, basis: 'measured', why: [`Played in Flycast: ${q.title.charAt(0).toLowerCase()}${q.title.slice(1)}.`, ...(d === 'tag' ? tagWhy(c.why[0], q, D.name) : [])] };
+    if (p === 1) c = { ...c, basis: 'measured' };
+    else if (p) c = { ...c, ...p, basis: 'measured', why: [`Played in Flycast: ${p.title.charAt(0).toLowerCase()}${p.title.slice(1)}.`, ...(d === 'tag' ? tagWhy(c.why[0], p, D.name) : [])] };
+    if (t === 1) c = { ...c, basis: 'measured', why: c.why.filter(w => !w.startsWith('Assumed, not measured')) };
+    else if (t) c = { ...c, ...t, basis: 'measured', why: [t.ev.k === 'none' ? `Played in Flycast: the ${o.name} meets nothing.` : `Played in Flycast: ${t.title.toLowerCase()}.`] };
     cells.push(c);
   }
+  // a setup played in every row rests on no assumption (the roll isn't played after a sweep: he rolls before the attacker recovers)
+  const played = (o: OwnOpt) => cells.every(c => c.a !== o.id || c.basis === 'measured' || isUp(c.d) || (c.d === 'roll' && !!attCells(A.slug, D.slug, o.id)));
   // Psylocke has no assist of her own here
   const psyNa = A.id === PSYLOCKE ? ['Psylocke can\'t call herself'] : [];
-  return { attacker: A.slug, defender: D.slug, attacks: has, lacks, defences, cells, kds, notCovered: [...(NOT_COVERED[A.slug] ?? []), ...psyNa] };
+  return { attacker: A.slug, defender: D.slug, attacks: has.map(o => o.assumed?.length && played(o) ? { ...o, assumed: undefined } : o), lacks, defences, cells, kds, notCovered: [...(NOT_COVERED[A.slug] ?? []), ...psyNa] };
 }
 
 /** the side and the count of each, for a matrix: TR off, plus the TR reversal row */
@@ -517,7 +625,7 @@ export function tallyOf(m: OwnMatrix) {
   // lands on frame 1, counted apart from the setups known to fit
   const t = { M: 0, R: 0, N: 0, na: 0, unk: 0 };
   const unknown = new Set(m.attacks.filter(a => a.timing === 'unknown').map(a => a.id));
-  for (const c of m.cells) { if (c.short === 'n/a') t.na++; else if (unknown.has(c.a)) t.unk++; else t[c.side]++; }
+  for (const c of m.cells) { if (c.short === PENDING) continue; if (c.short === 'n/a') t.na++; else if (unknown.has(c.a)) t.unk++; else t[c.side]++; }
   t.na += m.lacks.length * m.defences.length;
   return t;
 }

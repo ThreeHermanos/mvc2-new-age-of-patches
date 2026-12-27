@@ -9,15 +9,16 @@
    "reversal": "Shoryuken (L)",
    "gaps": [],
    "asAttacker": {
-    "data": 82,
-    "inferred": 13,
-    "rule": 12,
+    "data": 75,
+    "inferred": 42,
+    "rule": 10,
     "measured": 1
    },
    "asDefender": {
-    "data": 95,
-    "inferred": 21,
-    "rule": 16
+    "data": 87,
+    "inferred": 58,
+    "rule": 13,
+    "measured": 2
    }
   },
   {
@@ -28,15 +29,15 @@
    "reversal": "Double Lariat",
    "gaps": [],
    "asAttacker": {
-    "data": 74,
-    "inferred": 10,
-    "rule": 12
+    "data": 67,
+    "inferred": 35,
+    "rule": 10
    },
    "asDefender": {
-    "data": 83,
-    "inferred": 23,
-    "rule": 12,
-    "measured": 2
+    "data": 75,
+    "inferred": 80,
+    "rule": 10,
+    "measured": 6
    }
   },
   {
@@ -47,14 +48,15 @@
    "reversal": "Somersault Kick (L)",
    "gaps": [],
    "asAttacker": {
-    "data": 52,
-    "inferred": 11,
-    "rule": 9
+    "data": 45,
+    "inferred": 28,
+    "rule": 7
    },
    "asDefender": {
-    "data": 88,
-    "inferred": 32,
-    "rule": 12
+    "data": 82,
+    "inferred": 75,
+    "rule": 10,
+    "measured": 3
    }
   },
   {
@@ -65,14 +67,15 @@
    "reversal": "Shadow Blade (L)",
    "gaps": [],
    "asAttacker": {
-    "data": 71,
-    "inferred": 25,
-    "rule": 12
+    "data": 64,
+    "inferred": 54,
+    "rule": 10
    },
    "asDefender": {
     "data": 71,
-    "inferred": 13,
-    "rule": 12
+    "inferred": 50,
+    "rule": 12,
+    "measured": 3
    }
   },
   {
@@ -88,14 +91,14 @@
     "j.HK: no attack box on the body (a projectile or effect), not modelled"
    ],
    "asAttacker": {
-    "data": 59,
-    "inferred": 28,
-    "rule": 9
+    "data": 52,
+    "inferred": 53,
+    "rule": 7
    },
    "asDefender": {
-    "data": 74,
-    "inferred": 32,
-    "rule": 14
+    "data": 67,
+    "inferred": 47,
+    "rule": 12
    }
   },
   {
@@ -108,13 +111,13 @@
     "no ground special or hyper starts with frames free of hurt boxes"
    ],
    "asAttacker": {
-    "data": 73,
-    "inferred": 23,
-    "rule": 12
+    "data": 66,
+    "inferred": 52,
+    "rule": 10
    },
    "asDefender": {
     "data": 56,
-    "inferred": 17,
+    "inferred": 31,
     "rule": 11
    }
   },
@@ -131,15 +134,15 @@
     "s.HP: its attack is an effect's (a projectile), placed as the effect run has it"
    ],
    "asAttacker": {
-    "data": 72,
-    "inferred": 12,
-    "rule": 12
+    "data": 65,
+    "inferred": 37,
+    "rule": 10
    },
    "asDefender": {
-    "data": 85,
-    "inferred": 32,
-    "rule": 14,
-    "measured": 1
+    "data": 78,
+    "inferred": 77,
+    "rule": 12,
+    "measured": 3
    }
   },
   {
@@ -150,14 +153,15 @@
    "reversal": "Tornado Claw (L)",
    "gaps": [],
    "asAttacker": {
-    "data": 69,
-    "inferred": 27,
-    "rule": 12
+    "data": 62,
+    "inferred": 56,
+    "rule": 10
    },
    "asDefender": {
     "data": 61,
-    "inferred": 12,
-    "rule": 11
+    "inferred": 44,
+    "rule": 11,
+    "measured": 3
    }
   },
   {
@@ -169,14 +173,15 @@
    "gaps": [],
    "asAttacker": {
     "data": 62,
-    "inferred": 11,
+    "inferred": 39,
     "rule": 10,
     "measured": 1
    },
    "asDefender": {
     "data": 69,
-    "inferred": 15,
-    "rule": 12
+    "inferred": 52,
+    "rule": 12,
+    "measured": 3
    }
   },
   {
@@ -190,18 +195,19 @@
     "no ground special or hyper starts with frames free of hurt boxes",
     "s.HK: its attack is an effect's (a projectile), placed as the effect run has it",
     "s.HP: its attack is an effect's (a projectile), placed as the effect run has it",
+    "j.LP: its attack is an effect's (a projectile), placed as the effect run has it",
     "cr.HP: its attack is an effect's (a projectile), placed as the effect run has it",
     "s.HP: its attack is an effect's (a projectile), placed as the effect run has it",
     "s.HK: its attack is an effect's (a projectile), placed as the effect run has it"
    ],
    "asAttacker": {
-    "data": 76,
-    "rule": 12,
-    "inferred": 8
+    "data": 69,
+    "rule": 10,
+    "inferred": 33
    },
    "asDefender": {
     "data": 63,
-    "inferred": 20,
+    "inferred": 36,
     "rule": 12,
     "measured": 1
    }
@@ -215,13 +221,14 @@
    "gaps": [],
    "asAttacker": {
     "data": 64,
-    "inferred": 10,
+    "inferred": 38,
     "rule": 10
    },
    "asDefender": {
     "data": 70,
-    "inferred": 14,
-    "rule": 12
+    "inferred": 51,
+    "rule": 12,
+    "measured": 3
    }
   },
   {
@@ -232,14 +239,15 @@
    "reversal": "Stars & Stripes (L)",
    "gaps": [],
    "asAttacker": {
-    "data": 73,
-    "inferred": 23,
-    "rule": 12
+    "data": 66,
+    "inferred": 52,
+    "rule": 10
    },
    "asDefender": {
-    "data": 89,
-    "inferred": 29,
-    "rule": 14
+    "data": 82,
+    "inferred": 55,
+    "rule": 12,
+    "measured": 1
    }
   },
   {
@@ -250,14 +258,15 @@
    "reversal": "Spider Sting (L, miss)",
    "gaps": [],
    "asAttacker": {
-    "data": 73,
-    "inferred": 11,
-    "rule": 12
+    "data": 66,
+    "inferred": 36,
+    "rule": 10
    },
    "asDefender": {
     "data": 69,
-    "inferred": 15,
-    "rule": 12
+    "inferred": 38,
+    "rule": 12,
+    "measured": 1
    }
   },
   {
@@ -271,13 +280,13 @@
     "no ground special or hyper starts with frames free of hurt boxes"
    ],
    "asAttacker": {
-    "data": 69,
-    "inferred": 27,
-    "rule": 12
+    "data": 62,
+    "inferred": 56,
+    "rule": 10
    },
    "asDefender": {
-    "rule": 40,
-    "inferred": 34,
+    "rule": 37,
+    "inferred": 55,
     "data": 34
    }
   },
@@ -291,15 +300,15 @@
     "no ground special or hyper starts with frames free of hurt boxes"
    ],
    "asAttacker": {
-    "data": 70,
-    "inferred": 13,
-    "rule": 12,
+    "data": 63,
+    "inferred": 38,
+    "rule": 10,
     "measured": 1
    },
    "asDefender": {
-    "data": 67,
-    "inferred": 28,
-    "rule": 13
+    "data": 60,
+    "inferred": 41,
+    "rule": 11
    }
   },
   {
@@ -309,17 +318,19 @@
    "airDash": "8way",
    "reversal": null,
    "gaps": [
-    "no ground special or hyper starts with frames free of hurt boxes"
+    "no ground special or hyper starts with frames free of hurt boxes",
+    "j.HP: its attack is an effect's (a projectile), placed as the effect run has it"
    ],
    "asAttacker": {
-    "data": 76,
-    "inferred": 18,
-    "rule": 14
+    "data": 69,
+    "inferred": 47,
+    "rule": 12
    },
    "asDefender": {
-    "data": 74,
-    "inferred": 32,
-    "rule": 14
+    "data": 67,
+    "inferred": 63,
+    "rule": 12,
+    "measured": 2
    }
   },
   {
@@ -333,14 +344,15 @@
     "no ground special or hyper starts with frames free of hurt boxes"
    ],
    "asAttacker": {
-    "data": 70,
-    "inferred": 26,
-    "rule": 12
+    "data": 63,
+    "inferred": 55,
+    "rule": 10
    },
    "asDefender": {
-    "data": 84,
-    "inferred": 46,
-    "rule": 14
+    "data": 76,
+    "inferred": 76,
+    "rule": 12,
+    "measured": 1
    }
   },
   {
@@ -353,14 +365,15 @@
     "no ground special or hyper starts with frames free of hurt boxes"
    ],
    "asAttacker": {
-    "data": 73,
-    "inferred": 11,
-    "rule": 12
+    "data": 66,
+    "inferred": 36,
+    "rule": 10
    },
    "asDefender": {
-    "data": 85,
-    "inferred": 33,
-    "rule": 14
+    "data": 77,
+    "inferred": 69,
+    "rule": 12,
+    "measured": 2
    }
   },
   {
@@ -368,18 +381,19 @@
    "name": "Hayato",
    "slug": "hayato",
    "airDash": null,
-   "reversal": "Guren (L)",
+   "reversal": "Guren (L, ground)",
    "gaps": [],
    "asAttacker": {
-    "data": 68,
-    "inferred": 14,
-    "rule": 12,
+    "data": 61,
+    "inferred": 39,
+    "rule": 10,
     "measured": 2
    },
    "asDefender": {
-    "data": 91,
-    "inferred": 27,
-    "rule": 14
+    "data": 83,
+    "inferred": 72,
+    "rule": 12,
+    "measured": 3
    }
   },
   {
@@ -392,14 +406,15 @@
     "no ground special or hyper starts with frames free of hurt boxes"
    ],
    "asAttacker": {
-    "data": 72,
-    "inferred": 12,
-    "rule": 12
+    "data": 65,
+    "inferred": 37,
+    "rule": 10
    },
    "asDefender": {
-    "data": 80,
-    "inferred": 38,
-    "rule": 14
+    "data": 73,
+    "inferred": 64,
+    "rule": 12,
+    "measured": 1
    }
   },
   {
@@ -410,15 +425,15 @@
    "reversal": "Seiten Rengeki (L, ground)",
    "gaps": [],
    "asAttacker": {
-    "data": 68,
-    "inferred": 16,
-    "rule": 12
+    "data": 61,
+    "inferred": 41,
+    "rule": 10
    },
    "asDefender": {
-    "data": 80,
-    "inferred": 26,
-    "rule": 13,
-    "measured": 1
+    "data": 72,
+    "inferred": 58,
+    "rule": 11,
+    "measured": 3
    }
   },
   {
@@ -431,14 +446,14 @@
     "no ground special or hyper starts with frames free of hurt boxes"
    ],
    "asAttacker": {
-    "data": 74,
-    "inferred": 22,
-    "rule": 12
+    "data": 67,
+    "inferred": 51,
+    "rule": 10
    },
    "asDefender": {
-    "data": 80,
-    "inferred": 38,
-    "rule": 14
+    "data": 73,
+    "inferred": 55,
+    "rule": 12
    }
   },
   {
@@ -449,14 +464,14 @@
    "reversal": "Towering Spine",
    "gaps": [],
    "asAttacker": {
-    "data": 73,
-    "inferred": 11,
-    "rule": 12
+    "data": 66,
+    "inferred": 36,
+    "rule": 10
    },
    "asDefender": {
-    "data": 84,
-    "inferred": 22,
-    "rule": 14
+    "data": 76,
+    "inferred": 38,
+    "rule": 12
    }
   },
   {
@@ -465,16 +480,18 @@
    "slug": "cable",
    "airDash": null,
    "reversal": "Psimitar (L)",
-   "gaps": [],
+   "gaps": [
+    "j.HP: no attack box on the body (a projectile or effect), not modelled"
+   ],
    "asAttacker": {
-    "data": 72,
-    "inferred": 12,
-    "rule": 12
+    "data": 65,
+    "inferred": 37,
+    "rule": 10
    },
    "asDefender": {
-    "data": 82,
-    "inferred": 23,
-    "rule": 14,
+    "data": 75,
+    "inferred": 47,
+    "rule": 12,
     "measured": 1
    }
   },
@@ -488,15 +505,16 @@
     "no ground special or hyper starts with frames free of hurt boxes"
    ],
    "asAttacker": {
-    "data": 78,
-    "inferred": 12,
-    "rule": 12,
+    "data": 71,
+    "inferred": 41,
+    "rule": 10,
     "measured": 6
    },
    "asDefender": {
     "data": 56,
-    "inferred": 17,
-    "rule": 11
+    "inferred": 55,
+    "rule": 11,
+    "measured": 4
    }
   },
   {
@@ -508,19 +526,20 @@
    "gaps": [
     "cr.HP: its attack is an effect's (a projectile), placed as the effect run has it",
     "s.HP: its attack is an effect's (a projectile), placed as the effect run has it",
+    "j.HP: its attack is an effect's (a projectile), placed as the effect run has it",
     "cr.HP: its attack is an effect's (a projectile), placed as the effect run has it",
     "s.HP: its attack is an effect's (a projectile), placed as the effect run has it"
    ],
    "asAttacker": {
     "data": 63,
-    "inferred": 23,
+    "inferred": 55,
     "rule": 10
    },
    "asDefender": {
     "data": 61,
-    "inferred": 11,
+    "inferred": 37,
     "rule": 11,
-    "measured": 1
+    "measured": 3
    }
   },
   {
@@ -533,16 +552,16 @@
     "no ground special or hyper starts with frames free of hurt boxes"
    ],
    "asAttacker": {
-    "data": 69,
-    "inferred": 26,
-    "rule": 12,
+    "data": 62,
+    "inferred": 55,
+    "rule": 10,
     "measured": 1
    },
    "asDefender": {
     "data": 58,
-    "inferred": 13,
+    "inferred": 28,
     "rule": 11,
-    "measured": 2
+    "measured": 1
    }
   },
   {
@@ -553,14 +572,15 @@
    "reversal": "Gou Shouryuuken (H)",
    "gaps": [],
    "asAttacker": {
-    "data": 84,
-    "inferred": 12,
-    "rule": 12
+    "data": 77,
+    "inferred": 41,
+    "rule": 10
    },
    "asDefender": {
-    "data": 86,
-    "inferred": 32,
-    "rule": 14
+    "data": 79,
+    "inferred": 95,
+    "rule": 12,
+    "measured": 4
    }
   },
   {
@@ -575,16 +595,16 @@
     "j.HK: its attack is an effect's (a projectile), placed as the effect run has it"
    ],
    "asAttacker": {
-    "data": 75,
-    "inferred": 19,
-    "rule": 11,
+    "data": 68,
+    "inferred": 48,
+    "rule": 9,
     "measured": 3
    },
    "asDefender": {
-    "data": 83,
-    "inferred": 34,
-    "rule": 14,
-    "measured": 1
+    "data": 75,
+    "inferred": 61,
+    "rule": 12,
+    "measured": 2
    }
   },
   {
@@ -595,14 +615,15 @@
    "reversal": "Cat Spike (L)",
    "gaps": [],
    "asAttacker": {
-    "data": 75,
-    "inferred": 21,
-    "rule": 12
+    "data": 68,
+    "inferred": 50,
+    "rule": 10
    },
    "asDefender": {
     "data": 70,
-    "inferred": 14,
-    "rule": 12
+    "inferred": 65,
+    "rule": 12,
+    "measured": 5
    }
   },
   {
@@ -613,14 +634,15 @@
    "reversal": "Somersault Shell (L)",
    "gaps": [],
    "asAttacker": {
-    "data": 81,
-    "inferred": 15,
-    "rule": 12
+    "data": 74,
+    "inferred": 44,
+    "rule": 10
    },
    "asDefender": {
-    "data": 86,
-    "inferred": 34,
-    "rule": 12
+    "data": 80,
+    "inferred": 68,
+    "rule": 10,
+    "measured": 2
    }
   },
   {
@@ -633,14 +655,15 @@
     "no ground special or hyper starts with frames free of hurt boxes"
    ],
    "asAttacker": {
-    "data": 81,
-    "inferred": 15,
-    "rule": 12
+    "data": 74,
+    "inferred": 44,
+    "rule": 10
    },
    "asDefender": {
-    "data": 80,
-    "inferred": 38,
-    "rule": 14
+    "data": 73,
+    "inferred": 82,
+    "rule": 12,
+    "measured": 3
    }
   },
   {
@@ -651,15 +674,16 @@
    "reversal": "Kouryuuken (L)",
    "gaps": [],
    "asAttacker": {
-    "data": 75,
-    "inferred": 8,
-    "rule": 12,
+    "data": 67,
+    "inferred": 34,
+    "rule": 10,
     "measured": 1
    },
    "asDefender": {
-    "data": 91,
-    "inferred": 27,
-    "rule": 14
+    "data": 83,
+    "inferred": 81,
+    "rule": 12,
+    "measured": 4
    }
   },
   {
@@ -670,15 +694,16 @@
    "reversal": "Cannon Spike (H, blocked/hit)",
    "gaps": [],
    "asAttacker": {
-    "data": 71,
-    "inferred": 12,
-    "rule": 12,
+    "data": 64,
+    "inferred": 37,
+    "rule": 10,
     "measured": 1
    },
    "asDefender": {
     "data": 69,
-    "inferred": 15,
-    "rule": 12
+    "inferred": 45,
+    "rule": 12,
+    "measured": 2
    }
   },
   {
@@ -691,15 +716,15 @@
     "no ground special or hyper starts with frames free of hurt boxes"
    ],
    "asAttacker": {
-    "data": 87,
-    "inferred": 30,
-    "rule": 14,
+    "data": 80,
+    "inferred": 67,
+    "rule": 12,
     "measured": 1
    },
    "asDefender": {
-    "data": 80,
-    "inferred": 38,
-    "rule": 14
+    "data": 73,
+    "inferred": 65,
+    "rule": 12
    }
   },
   {
@@ -713,13 +738,13 @@
    ],
    "asAttacker": {
     "data": 66,
-    "inferred": 8,
+    "inferred": 36,
     "rule": 10
    },
    "asDefender": {
-    "data": 85,
-    "inferred": 31,
-    "rule": 14,
+    "data": 77,
+    "inferred": 49,
+    "rule": 12,
     "measured": 2
    }
   },
@@ -731,14 +756,15 @@
    "reversal": "Shouryuuken (H)",
    "gaps": [],
    "asAttacker": {
-    "data": 72,
-    "inferred": 12,
-    "rule": 12
+    "data": 65,
+    "inferred": 37,
+    "rule": 10
    },
    "asDefender": {
-    "data": 87,
-    "inferred": 31,
-    "rule": 14
+    "data": 80,
+    "inferred": 75,
+    "rule": 12,
+    "measured": 3
    }
   },
   {
@@ -749,14 +775,15 @@
    "reversal": "Cajun Slash (L)",
    "gaps": [],
    "asAttacker": {
-    "data": 73,
-    "inferred": 11,
-    "rule": 12
+    "data": 66,
+    "inferred": 36,
+    "rule": 10
    },
    "asDefender": {
     "data": 70,
-    "inferred": 14,
-    "rule": 12
+    "inferred": 37,
+    "rule": 12,
+    "measured": 1
    }
   },
   {
@@ -769,14 +796,15 @@
     "no ground special or hyper starts with frames free of hurt boxes"
    ],
    "asAttacker": {
-    "data": 69,
-    "inferred": 15,
-    "rule": 12
+    "data": 62,
+    "inferred": 40,
+    "rule": 10
    },
    "asDefender": {
-    "rule": 38,
-    "inferred": 33,
-    "data": 37
+    "rule": 35,
+    "inferred": 70,
+    "data": 37,
+    "measured": 2
    }
   },
   {
@@ -789,15 +817,15 @@
     "no ground special or hyper starts with frames free of hurt boxes"
    ],
    "asAttacker": {
-    "data": 90,
-    "inferred": 27,
-    "rule": 14,
+    "data": 83,
+    "inferred": 64,
+    "rule": 12,
     "measured": 1
    },
    "asDefender": {
-    "data": 80,
-    "inferred": 38,
-    "rule": 14
+    "data": 73,
+    "inferred": 55,
+    "rule": 12
    }
   },
   {
@@ -810,14 +838,14 @@
     "no ground special or hyper starts with frames free of hurt boxes"
    ],
    "asAttacker": {
-    "data": 72,
-    "inferred": 12,
-    "rule": 12
+    "data": 65,
+    "inferred": 37,
+    "rule": 10
    },
    "asDefender": {
-    "data": 74,
-    "inferred": 32,
-    "rule": 14
+    "data": 67,
+    "inferred": 47,
+    "rule": 12
    }
   },
   {
@@ -831,14 +859,15 @@
     "no ground special or hyper starts with frames free of hurt boxes"
    ],
    "asAttacker": {
-    "data": 95,
-    "inferred": 21,
-    "rule": 16
+    "data": 87,
+    "inferred": 58,
+    "rule": 13,
+    "measured": 2
    },
    "asDefender": {
-    "data": 79,
-    "inferred": 38,
-    "rule": 14,
+    "data": 72,
+    "inferred": 55,
+    "rule": 12,
     "measured": 1
    }
   },
@@ -852,16 +881,16 @@
     "no ground special or hyper starts with frames free of hurt boxes"
    ],
    "asAttacker": {
-    "data": 69,
-    "inferred": 22,
-    "rule": 12,
+    "data": 62,
+    "inferred": 51,
+    "rule": 10,
     "measured": 5
    },
    "asDefender": {
-    "data": 74,
-    "inferred": 31,
-    "rule": 14,
-    "measured": 1
+    "data": 67,
+    "inferred": 62,
+    "rule": 12,
+    "measured": 3
    }
   },
   {
@@ -879,14 +908,14 @@
     "s.HP: its attack is an effect's (a projectile), placed as the effect run has it"
    ],
    "asAttacker": {
-    "data": 75,
-    "inferred": 31,
-    "rule": 14
+    "data": 68,
+    "inferred": 64,
+    "rule": 12
    },
    "asDefender": {
-    "data": 80,
-    "inferred": 37,
-    "rule": 14,
+    "data": 73,
+    "inferred": 54,
+    "rule": 12,
     "measured": 1
    }
   },
@@ -898,15 +927,15 @@
    "reversal": "Hyakuretsutou (L)",
    "gaps": [],
    "asAttacker": {
-    "data": 66,
-    "inferred": 16,
-    "rule": 12,
+    "data": 59,
+    "inferred": 41,
+    "rule": 10,
     "measured": 2
    },
    "asDefender": {
-    "data": 80,
-    "inferred": 22,
-    "rule": 14,
+    "data": 72,
+    "inferred": 38,
+    "rule": 12,
     "measured": 4
    }
   },
@@ -920,14 +949,14 @@
     "cr.HK: its attack is an effect's (a projectile), placed as the effect run has it"
    ],
    "asAttacker": {
-    "data": 73,
-    "inferred": 11,
-    "rule": 12
+    "data": 66,
+    "inferred": 36,
+    "rule": 10
    },
    "asDefender": {
-    "data": 88,
-    "inferred": 28,
-    "rule": 14,
+    "data": 80,
+    "inferred": 46,
+    "rule": 12,
     "measured": 2
    }
   },
@@ -942,16 +971,16 @@
     "no ground special or hyper starts with frames free of hurt boxes"
    ],
    "asAttacker": {
-    "data": 71,
-    "inferred": 24,
-    "rule": 12,
+    "data": 64,
+    "inferred": 53,
+    "rule": 10,
     "measured": 1
    },
    "asDefender": {
     "data": 64,
-    "inferred": 19,
+    "inferred": 42,
     "rule": 12,
-    "measured": 1
+    "measured": 2
    }
   },
   {
@@ -964,14 +993,14 @@
     "no ground special or hyper starts with frames free of hurt boxes"
    ],
    "asAttacker": {
-    "data": 71,
-    "inferred": 13,
-    "rule": 12
+    "data": 64,
+    "inferred": 38,
+    "rule": 10
    },
    "asDefender": {
-    "data": 81,
-    "inferred": 37,
-    "rule": 14
+    "data": 74,
+    "inferred": 54,
+    "rule": 12
    }
   },
   {
@@ -989,14 +1018,14 @@
     "s.HP: its attack is an effect's (a projectile), placed as the effect run has it"
    ],
    "asAttacker": {
-    "data": 77,
-    "inferred": 29,
-    "rule": 14
+    "data": 70,
+    "inferred": 62,
+    "rule": 12
    },
    "asDefender": {
-    "data": 81,
-    "inferred": 37,
-    "rule": 14
+    "data": 74,
+    "inferred": 54,
+    "rule": 12
    }
   },
   {
@@ -1013,15 +1042,15 @@
     "s.HP: its attack is an effect's (a projectile), placed as the effect run has it"
    ],
    "asAttacker": {
-    "data": 55,
-    "inferred": 24,
+    "data": 57,
+    "inferred": 54,
     "rule": 10,
     "measured": 7
    },
    "asDefender": {
-    "rule": 39,
-    "inferred": 32,
-    "data": 36,
+    "rule": 36,
+    "inferred": 51,
+    "data": 38,
     "measured": 1
    }
   },
@@ -1036,17 +1065,18 @@
     "cr.MP: its attack is an effect's (a projectile), placed as the effect run has it",
     "no normal knocks down: the tests knock down with the launcher, his air recovery held off",
     "no ground special or hyper starts with frames free of hurt boxes",
-    "j.HK: no attack box on the body (a projectile or effect), not modelled"
+    "j.HK: no attack box on the body (a projectile or effect), not modelled",
+    "j.HP: its attack is an effect's (a projectile), placed as the effect run has it"
    ],
    "asAttacker": {
-    "data": 81,
-    "inferred": 19,
-    "rule": 12,
+    "data": 74,
+    "inferred": 52,
+    "rule": 10,
     "measured": 8
    },
    "asDefender": {
     "data": 63,
-    "inferred": 21,
+    "inferred": 37,
     "rule": 12
    }
   },
@@ -1060,14 +1090,15 @@
     "no ground special or hyper starts with frames free of hurt boxes"
    ],
    "asAttacker": {
-    "data": 69,
-    "inferred": 27,
-    "rule": 12
+    "data": 62,
+    "inferred": 56,
+    "rule": 10
    },
    "asDefender": {
-    "data": 74,
-    "inferred": 44,
-    "rule": 14
+    "data": 67,
+    "inferred": 70,
+    "rule": 12,
+    "measured": 1
    }
   },
   {
@@ -1080,15 +1111,16 @@
     "no ground special or hyper starts with frames free of hurt boxes"
    ],
    "asAttacker": {
-    "data": 51,
-    "inferred": 22,
-    "rule": 9,
+    "data": 62,
+    "inferred": 54,
+    "rule": 10,
     "measured": 2
    },
    "asDefender": {
-    "data": 80,
-    "inferred": 38,
-    "rule": 14
+    "data": 73,
+    "inferred": 64,
+    "rule": 12,
+    "measured": 1
    }
   },
   {
@@ -1101,14 +1133,15 @@
     "no ground special or hyper starts with frames free of hurt boxes"
    ],
    "asAttacker": {
-    "data": 70,
-    "inferred": 14,
-    "rule": 12
+    "data": 63,
+    "inferred": 39,
+    "rule": 10
    },
    "asDefender": {
-    "data": 80,
-    "inferred": 38,
-    "rule": 14
+    "data": 73,
+    "inferred": 64,
+    "rule": 12,
+    "measured": 1
    }
   },
   {
@@ -1119,14 +1152,15 @@
    "reversal": "Tornado Claw (L)",
    "gaps": [],
    "asAttacker": {
-    "data": 69,
-    "inferred": 27,
-    "rule": 12
+    "data": 62,
+    "inferred": 56,
+    "rule": 10
    },
    "asDefender": {
     "data": 61,
-    "inferred": 12,
-    "rule": 11
+    "inferred": 38,
+    "rule": 11,
+    "measured": 2
    }
   },
   {
@@ -1139,51 +1173,148 @@
     "no ground special or hyper starts with frames free of hurt boxes"
    ],
    "asAttacker": {
-    "data": 72,
-    "inferred": 23,
-    "rule": 12,
+    "data": 65,
+    "inferred": 52,
+    "rule": 10,
     "measured": 1
    },
    "asDefender": {
-    "data": 49,
-    "inferred": 12,
-    "rule": 10,
+    "data": 56,
+    "inferred": 30,
+    "rule": 11,
     "measured": 1
    }
   }
  ],
  "totals": {
   "asAttacker": {
-   "data": 4030,
-   "inferred": 995,
-   "rule": 666,
-   "measured": 45
+   "data": 3691,
+   "inferred": 2560,
+   "rule": 566,
+   "measured": 47
   },
   "asDefender": {
-   "data": 4137,
-   "inferred": 1520,
-   "rule": 811,
-   "measured": 24
+   "data": 3884,
+   "inferred": 3106,
+   "rule": 730,
+   "measured": 100
   }
  },
  "magnetoVsRyu": {
-  "cells": 132,
+  "cells": 290,
   "differ": [
+   "sg vs slp: explorer N blk@1 \"Blocked standing: +2\"; here M blk@1 \"Blocked standing: +2, then low\" [data]",
+   "sg vs tjf: explorer N blk@1 \"Blocked high\"; here M blk@1 \"Blocked high; Magneto lands first and goes low\" [data]",
+   "xg vs tjx: explorer N blk@1 \"Blocked the cross-up\"; here M blk@1 \"Blocked the cross-up; Magneto goes low\" [data]",
+   "ub vs slp: explorer N blk@1 \"Guards standing\"; here M blk@1 \"Guards standing; Magneto goes low before the jump\" [data]",
+   "ub vs tjf: explorer N blk@1 \"Guards standing\"; here M blk@1 \"Blocked high; Magneto lands first and goes low\" [data]",
+   "cnj vs meaty: missing",
+   "cnj vs crhp: missing",
+   "cnj vs slp: missing",
+   "cnj vs tjf: missing",
+   "cnj vs tjx: missing",
+   "cnj vs thr4: missing",
+   "cnj vs bait: missing",
+   "cnj vs dashpsy: missing",
+   "cnj vs late: missing",
+   "cnj vs thr1: missing",
+   "cfj vs meaty: missing",
+   "cfj vs crhp: missing",
+   "cfj vs slp: missing",
+   "cfj vs tjf: missing",
+   "cfj vs tjx: missing",
+   "cfj vs thr4: missing",
+   "cfj vs bait: missing",
+   "cfj vs dashpsy: missing",
+   "cfj vs late: missing",
+   "cfj vs thr1: missing",
+   "fj vs tjx: explorer N blk@1 \"↗ is up-back now: Ryu guards\"; here M blk@1 \"Blocked the cross-up; Magneto goes low\" [data]",
+   "tech vs tjx: explorer N blk@1 \"→ happens to guard\"; here M blk@1 \"Blocked the cross-up; Magneto goes low\" [rule]",
+   "tech vs bait: explorer N punish@74 \"The throw attempt finds no one: its stepping punch is blocked, the s.LP blast reaches\"; here M punish@74 \"→+s.HP blocked: Ryu -13; the s.LP reaches his recovery\" [data]",
+   "srk vs slp: explorer R hitM@5 \"The s.LP passes over; the Shoryuken on frame 2 hits\"; here N none@- \"No reversal, but the s.LP passes over\" [data]",
+   "srk vs thr4: explorer R hitM@5 \"The Shoryuken on frame 2 can't be thrown\"; here M thrR@4 \"No reversal: thrown on frame 4\" [data]",
+   "srk vs bait: explorer N punish@36 \"Blocked: Ryu -18\"; here N none@- \"Nothing happens\" [rule]",
+   "srk vs dashpsy: explorer M hitR@2 \"The turn reverses the motion: the blade hits\"; here N blk@2 \"No reversal; ↘ reads as a crouching guard\" [inferred]",
+   "srk vs late: explorer R hitM@5 \"The Shoryuken on frame 2 hits before Magneto moves\"; here M hitR@6 \"No reversal: the low hits\" [data]",
+   "srk vs thr1: explorer R hitM@5 \"The Shoryuken on frame 2 beats the s.HP\"; here M hitR@6 \"No reversal: the s.HP hits\" [data]",
+   "mash vs bait: explorer N punish@30 \"The jabs are blocked\"; here M punish@30 \"The jabs are blocked; Magneto punishes the crouching jabber\" [data]",
+   "tag vs thr4: explorer R tag@28 \"The tag goes through; Captain Commando's kick hits Magneto\"; here R hitM@26 \"Captain Commando's kick hits Magneto, still recovering\" [inferred]",
+   "tag vs bait: explorer N tag@33 \"The tag gets out; Magneto blocks the kick and is free first\"; here M punish@61 \"Magneto blocks Captain Commando's kick and punishes him\" [inferred]",
+   "tag vs dashpsy: explorer R tag@23 \"The tag goes through the blade; Captain Commando's kick hits Psylocke\"; here R hitPsy@23 \"Captain Commando's kick hits Psylocke\" [inferred]",
+   "tag vs late: explorer N tag@31 \"The tag gets out; Magneto blocks the kick and is free first\"; here M punish@61 \"Magneto blocks Captain Commando's kick and punishes him\" [inferred]",
+   "tag vs thr1: explorer R tag@28 \"The tag goes through; Captain Commando's kick hits Magneto\"; here R hitM@26 \"Captain Commando's kick hits Magneto, still recovering\" [inferred]",
    "roll vs meaty: explorer M hitR@1 \"No roll: the meaty hits\"; here N none@- \"After a sweep he rolls as he lands: no setup is ready\" [data]",
-   "roll vs shk: explorer M hitR@1 \"No roll: the meaty hits\"; here N none@- \"After a sweep he rolls as he lands: no setup is ready\" [data]",
+   "roll vs crhp: explorer M hitR@1 \"No roll: the meaty hits\"; here N none@- \"After a sweep he rolls as he lands: no setup is ready\" [data]",
    "roll vs slp: explorer M hitR@1 \"No roll: the meaty hits\"; here N none@- \"After a sweep he rolls as he lands: no setup is ready\" [data]",
    "roll vs tjf: explorer M hitR@1 \"No roll: the meaty hits\"; here N none@- \"After a sweep he rolls as he lands: no setup is ready\" [data]",
    "roll vs tjx: explorer M hitR@1 \"No roll: the meaty hits\"; here N none@- \"After a sweep he rolls as he lands: no setup is ready\" [data]",
    "roll vs thr4: explorer M thrR@4 \"No roll: thrown on frame 4\"; here N none@- \"After a sweep he rolls as he lands: no setup is ready\" [data]",
-   "roll vs psy: explorer M hitR@2 \"No roll: the blade hits\"; here N none@- \"After a sweep he rolls as he lands: no setup is ready\" [data]",
    "roll vs dashpsy: explorer M hitR@2 \"No roll: the blade hits\"; here N none@- \"After a sweep he rolls as he lands: no setup is ready\" [data]",
    "roll vs late: explorer M hitR@6 \"No roll: the late low hits\"; here N none@- \"After a sweep he rolls as he lands: no setup is ready\" [data]",
-   "roll vs thr1: explorer M hitR@6 \"No roll: the s.HP hits\"; here N none@- \"After a sweep he rolls as he lands: no setup is ready\" [data]"
+   "roll vs thr1: explorer M hitR@6 \"No roll: the s.HP hits\"; here N none@- \"After a sweep he rolls as he lands: no setup is ready\" [data]",
+   "srk vs bait (TR): explorer N punish@35 \"Blocked: Ryu -18\"; here M punish@35 \"Blocked: Ryu -18\" [inferred]",
+   "sg vs crhp: explorer R hitM@37 \"Blocks; the Corridor hits Magneto\"; here N blk@1 \"Blocked standing: Magneto -14, out of reach\" [inferred]",
+   "sg vs slp: explorer N blk@1 \"Blocked standing: +2\"; here M blk@1 \"Blocked standing: +2, then low\" [data]",
+   "sg vs tjf: explorer N blk@1 \"Blocked high\"; here M blk@1 \"Blocked high; Magneto lands first and goes low\" [data]",
+   "sg vs thr1: explorer R hitM@37 \"Blocks; the Corridor hits Magneto\"; here N blk@6 \"No throw yet: s.HP is blocked\" [data]",
+   "cg vs crhp: explorer R hitM@37 \"Blocks; the Corridor hits Magneto\"; here N blk@1 \"Blocked crouching: Magneto -14, out of reach\" [inferred]",
+   "cg vs thr1: explorer R hitM@37 \"Blocks; the Corridor hits Magneto\"; here N blk@6 \"No throw yet: s.HP is blocked\" [data]",
+   "xg vs tjx: explorer N blk@1 \"Blocked the cross-up\"; here M blk@1 \"Blocked the cross-up; Magneto goes low\" [data]",
+   "ub vs crhp: explorer R hitM@37 \"Blocks; the Corridor hits Magneto\"; here N blk@1 \"Guards standing: blocks the cr.HP, Magneto -14, out of reach\" [inferred]",
+   "ub vs slp: explorer N blk@1 \"Guards standing\"; here M blk@1 \"Guards standing; Magneto goes low before the jump\" [data]",
+   "ub vs tjf: explorer N blk@1 \"Guards standing\"; here M blk@1 \"Blocked high; Magneto lands first and goes low\" [data]",
+   "ub vs thr4: explorer R hitM@37 \"Blocks; the Corridor hits Magneto\"; here N blk@12 \"Jumps clear of the throw; air-guards the normal\" [data]",
+   "ub vs thr1: explorer R hitM@37 \"Blocks; the Corridor hits Magneto\"; here N blk@6 \"Guards standing before the jump leaves\" [data]",
+   "cnj vs meaty: missing",
+   "cnj vs crhp: missing",
+   "cnj vs slp: missing",
+   "cnj vs tjf: missing",
+   "cnj vs tjx: missing",
+   "cnj vs thr4: missing",
+   "cnj vs bait: missing",
+   "cnj vs dashpsy: missing",
+   "cnj vs late: missing",
+   "cnj vs thr1: missing",
+   "cfj vs meaty: missing",
+   "cfj vs crhp: missing",
+   "cfj vs slp: missing",
+   "cfj vs tjf: missing",
+   "cfj vs tjx: missing",
+   "cfj vs thr4: missing",
+   "cfj vs bait: missing",
+   "cfj vs dashpsy: missing",
+   "cfj vs late: missing",
+   "cfj vs thr1: missing",
+   "fj vs tjx: explorer N blk@1 \"↗ is up-back now: Ryu guards\"; here M blk@1 \"Blocked the cross-up; Magneto goes low\" [data]",
+   "tech vs tjx: explorer N blk@1 \"→ happens to guard\"; here M blk@1 \"Blocked the cross-up; Magneto goes low\" [rule]",
+   "tech vs bait: explorer N punish@74 \"The throw attempt finds no one: its stepping punch is blocked, the s.LP blast reaches\"; here M punish@74 \"→+s.HP blocked: Ryu -13; the s.LP reaches his recovery\" [data]",
+   "pb vs meaty: explorer M hitR@1 \"Hit on frame 1: with the call, the push block doesn't help\"; here N blk@1 \"Blocks, then push-blocks Magneto away\" [data]",
+   "pb vs crhp: explorer M hitR@1 \"Hit on frame 1: with the call, the push block doesn't help\"; here N blk@1 \"Blocks, then push-blocks Magneto away\" [data]",
+   "pb vs slp: explorer M hitR@1 \"Hit on frame 1: with the call, the push block doesn't help\"; here R hitM@12 \"The s.LP passes over; the cr.HP hits\" [data]",
+   "pb vs thr4: explorer M hitR@14 \"Hit on frame 14: with the call, the push block doesn't help\"; here N tech@27 \"Thrown, but the mash breaks it\" [data]",
+   "pb vs late: explorer N none@- \"Nothing lands: with the call, the cr.HP doesn't connect\"; here M hitR@6 \"The cr.LK hits the cr.HP's start-up\" [data]",
+   "pb vs thr1: explorer N none@- \"Nothing lands: with the call, the cr.HP doesn't connect\"; here M hitR@6 \"The s.HP hits the cr.HP's start-up\" [inferred]",
+   "srk vs slp: explorer R hitM@5 \"The s.LP passes over; the Shoryuken on frame 2 hits; the Corridor misses\"; here N none@- \"No reversal, but the s.LP passes over\" [data]",
+   "srk vs thr4: explorer R hitM@5 \"The Shoryuken on frame 2 can't be thrown; the Corridor misses\"; here M thrR@4 \"No reversal: thrown on frame 4\" [data]",
+   "srk vs bait: explorer N punish@36 \"Blocked: Ryu -18\"; here N none@- \"Nothing happens\" [rule]",
+   "srk vs dashpsy: explorer M hitR@2 \"The turn reverses the motion: the blade hits\"; here N blk@2 \"No reversal; ↘ reads as a crouching guard\" [inferred]",
+   "srk vs late: explorer R hitM@5 \"The Shoryuken on frame 2 hits before Magneto moves; the Corridor misses\"; here M hitR@6 \"No reversal: the low hits\" [data]",
+   "srk vs thr1: explorer R hitM@5 \"The Shoryuken on frame 2 beats the s.HP; the Corridor misses\"; here M hitR@6 \"No reversal: the s.HP hits\" [data]",
+   "mash vs bait: explorer N punish@30 \"The jabs are blocked\"; here M punish@30 \"The jabs are blocked; Magneto punishes the crouching jabber\" [data]",
+   "roll vs meaty: explorer M hitR@1 \"No roll: the meaty hits\"; here N none@- \"After a sweep he rolls as he lands: no setup is ready\" [data]",
+   "roll vs crhp: explorer M hitR@1 \"No roll: the meaty hits\"; here N none@- \"After a sweep he rolls as he lands: no setup is ready\" [data]",
+   "roll vs slp: explorer M hitR@1 \"No roll: the meaty hits\"; here N none@- \"After a sweep he rolls as he lands: no setup is ready\" [data]",
+   "roll vs tjf: explorer M hitR@1 \"No roll: the meaty hits\"; here N none@- \"After a sweep he rolls as he lands: no setup is ready\" [data]",
+   "roll vs tjx: explorer M hitR@1 \"No roll: the meaty hits\"; here N none@- \"After a sweep he rolls as he lands: no setup is ready\" [data]",
+   "roll vs thr4: explorer M thrR@4 \"No roll: thrown on frame 4; Captain Commando leaves\"; here N none@- \"After a sweep he rolls as he lands: no setup is ready\" [data]",
+   "roll vs dashpsy: explorer M hitR@2 \"No roll: the blade hits\"; here N none@- \"After a sweep he rolls as he lands: no setup is ready\" [data]",
+   "roll vs late: explorer M hitR@6 \"No roll: the late low hits\"; here N none@- \"After a sweep he rolls as he lands: no setup is ready\" [data]",
+   "roll vs thr1: explorer M hitR@6 \"No roll: the s.HP hits\"; here N none@- \"After a sweep he rolls as he lands: no setup is ready\" [data]",
+   "srk vs bait (TR): explorer N punish@35 \"Blocked: Ryu -18\"; here M punish@35 \"Blocked: Ryu -18\" [inferred]"
   ],
   "timing": [
-   "mash vs slp: explorer R hitM@4 \"Under the s.LP, the jab hits\"; here R hitM@5 \"Under the s.LP, the jab hits\" [data]",
-   "mash vs late: explorer R hitM@4 \"The jab hits first\"; here R hitM@5 \"The jab hits first\" [data]",
-   "mash vs thr1: explorer R hitM@4 \"The jab beats the s.HP\"; here R hitM@5 \"The jab hits first\" [data]"
+   "srk vs tjx: explorer M hitR@1 \"Too late: the j.HK hits on frame 1\"; here M hitR@2 \"No reversal; ↘ reads as a crouching guard, and the j.HK is an overhead\" [data]",
+   "srk vs tjx: explorer M hitR@1 \"Too late: the j.HK hits on frame 1\"; here M hitR@2 \"No reversal; ↘ reads as a crouching guard, and the j.HK is an overhead\" [data]"
   ]
  }
 }

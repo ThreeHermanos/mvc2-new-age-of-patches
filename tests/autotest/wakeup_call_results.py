@@ -33,6 +33,10 @@ def cells(report):
         tr = '(True Reversals)' in name
         ev = [(f, k) for f, k in j['events']]
         at37 = {k for f, k in ev if f == 37}
+        # the Corridor's own contact (cor_at) where the run logged it: it also sees a hit inside a
+        # combo, which Magneto's events don't
+        if j.get('cor_at') is not None:
+            at37 |= {'mag_block' if j['cor_guard'] else 'mag_hit'}
         fate = ('leave' if j['corridor'] is None else 'hit' if 'mag_hit' in at37
                 else 'block' if 'mag_block' in at37 else 'whiff')
         c = {'fate': fate, 'pass': t['result'] == 'PASS', 'damage': j.get('damage'),
