@@ -205,6 +205,10 @@ Limits:
   `film.film('kos', k=['rogue'], out=DIR)` from Python. It films the tests at 1280x960,
   records their sound, checks both and lists each clip with anything wrong with it. It is
   `run.py --video --sound --height 960` underneath.
+  - **Drafts.** `--draft` (or `height=film.DRAFT`) films at 640x480, which is quicker. The
+    frames and the sound are the same, so slides and timings made with a draft clip still fit
+    when it is filmed again at full size. `film.py --drafts DIR` lists the clips in a folder
+    that are still drafts, and its exit code is 1 if there are any: run it before a final render.
 - **Filming a sample.** The wake-up matrix files (`wakeup`, `wakeup_hit`,
   `wakeup_cancel`) run unfilmed by default, then film a stable 2% of their tests
   (`--video-sample PCT`, chosen by a hash of the test id, so the same ones each run)
@@ -273,7 +277,18 @@ Limits:
     screenshot, and a window capture too, come only once the frame is let go. That
     late file is the held frame's own picture: it differs from both neighbours, and
     in clips no frame repeats. The capture releases the frame and waits for that file
-    (about 0.75 s instead of 0.07).
+    (about 0.75 s).
+  - **Saved in the background.** The game is held only until Flycast's PNG is whole and out of
+    its folder. Turning it into the clip's JPEG and checking it happens on other threads
+    while the game plays on (`Sandbox._keep`), and the session waits for the last of them before its
+    clip is made. The frame stays held 5 ms longer (40 around a late picture) for Flycast's window
+    thread to get back to waiting: with no pause, runs of 4 and 6 late pictures came up.
+  - **A whole clip of late pictures.** Now and then (3 of about 22 runs of one clip) every picture from the
+    second on comes late, and the clip takes about 4 times as long. The pictures are right. What starts it
+    isn't known: it isn't the pause or fast-forward. After three late ones in a row the frame is held
+    0.25 s for each instead of 0.6.
+  - A late picture is waited for on the spot, so that it can't be taken for the
+    next frame's.
   - `AUTOTEST_CAPTURE=window` uses the window's picture instead (PrintWindow, which
     needs the desktop and includes the overlay).
 - **Every picture is checked** (`captures.jsonl` in the sandbox, then report.json's
@@ -316,8 +331,8 @@ Limits:
   draws a pose for one frame that looks out of place (Ryu standing for one frame
   in the middle of a fall, with the rest of the scene carrying on), so check a
   frame against its neighbours before calling it a capture fault. A missing
-  frame repeats the one before, so frame k stays frame k. About 75 ms a frame (a
-  200-frame test takes about 15 s), up to 1500 frames a test. Example:
+  frame repeats the one before, so frame k stays frame k. About 80 ms a frame at 640x480
+  and 160 at 1280x960 (a 200-frame test takes about 16 s, or 32), up to 1500 frames a test. Example:
   `python tools/autotest/run.py --file base -k wavedash --video`.
 - **Sound (`--sound`, `sound.py`).** The pictures are taken with the emulator held, so a
   clip has no sound of its own. With `--sound` each filmed session is played once more at
@@ -328,8 +343,11 @@ Limits:
   the clip's first frame and after its last, so the recording begins one delay after the
   first frame and is as long as the clip. That length is the check. On a busy PC the sound
   can slip: from some point in the clip on it plays 23 ms later, or a few times that, and is
-  that much longer than the clip's frames. A clean take is within 2 ms of them. One
-  more than 6 ms off is recorded again, five times at most. A clip whose first or last frames
+  that much longer than the clip's frames. That is Flycast running out of sound for a moment: it
+  plays one or more blocks of silence (11.6 ms each) and the rest comes after them, with nothing lost.
+  A clean take is within 2 ms of the clip's length. In one more than 6 ms long the holes are looked
+  for: up to three that add up to the whole slip are cut out, and the sound is back in time. Any other is
+  recorded again, five times at most. A clip whose first or last frames
   are quiet is shorter in every take: it passes once two takes agree. A clip that starts on a
   state load is heard one frame early, as the load brings the volume back: the runner notes
   that (`.early`) and the frame is left out.

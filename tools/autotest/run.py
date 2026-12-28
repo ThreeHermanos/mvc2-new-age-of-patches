@@ -791,7 +791,8 @@ def _run(args, sel, pre, before, started_suite):
                                        **({'problem': 'silent'} if loud < -60 else {})}
                         del left[key]
                         say.append(f'  sound {path.relative_to(WORK)}, ' +
-                                   ('its delay could not be measured' if late is None else f'{late * 1000:.0f} ms late, put right'))
+                                   ('its delay could not be measured' if late is None else f'{late * 1000:.0f} ms late, put right') +
+                                   (f', {len(rec.cuts[f"s{n}_{key}"])} gap(s) cut out' if rec.cuts.get(f's{n}_{key}') else ''))
             for key, t in left.items():
                 say.append(f"  no sound for {t.title}: {SOUND[t.id]['problem']}")
         finally:
