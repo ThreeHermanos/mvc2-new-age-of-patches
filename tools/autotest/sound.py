@@ -18,6 +18,11 @@ longer than the clip's frames. A clean take is within 2 ms of them, so a take mo
 SLIP_MS off is recorded again. The marks can't tell: they come up to about 17 ms off the sound's own
 clock, and a play that is held up holds them up too.
 
+Where a slip comes from: Flycast is held up for a moment, its sound output runs dry and plays a block
+of silence, and all the sound after it is that much later. Nothing is lost, so a take is put right by cutting
+the block out (_blocks), but only when the holes found in the sound add up to all of the slip. Any other
+is recorded again.
+
 The sound's two ends are where it rises above and falls below a share (EDGE) of how loud it is there,
 not where the recording is silent: some recordings have a faint ringing around the cut, about 5 ms
 before it and 13 ms after it, at 1% of the sound's level.
@@ -35,6 +40,9 @@ LATEST = .5                # the longest delay looked for, in seconds (the runne
 SLIP_MS = 6                # a take whose sound is this much longer or shorter than its clip is recorded again
 SAME_MS = 2                # two takes of a clip that begins or ends quiet agree to this
 EDGE, HEAD_MS, TAIL_MS = .04, 10, 18   # the sound's ends: over this share of its loudest in the first and last ms
+BLOCK_MS = 512 / 44.1       # Flycast's sound comes in blocks of this: a slip is a whole number of them
+HOLE, BESIDE = 40, 200      # a hole's samples are all under the first, and the sound right beside it is over the second
+MOST_HOLES = 3              # a take with more than this is recorded again
 FPS = 59.94                # the game's frames a second, at normal speed
 OFF_MS = 50                # a play this far off normal speed, by the marks, where the sound can't be measured
 
@@ -48,6 +56,7 @@ class Recorder:
         self.marks = folder / 'marks'
         self.wav, self.log, self.stop_file = folder / 'game.wav', folder / 'log.txt', folder / 'stop'
         self.p = None
+        self.cuts = {}          # clip: the blocks of silence to cut from its take, [(first sample, samples)]
         self.lengths = {}       # clip: how long each take's sound was, in ms more than its frames (problem)
 
     def start(self, pid: int):
@@ -119,10 +128,63 @@ def _heard(rec: Recorder, clip: str) -> tuple[int, int] | None:
     return next(k for k in head if loud(k, high)) + early, next(k for k in tail if loud(k, low)) + 1
 
 
+def _blocks(pcm, a: int, b: int, rate: int, slip: float) -> list[tuple[int, int]] | None:
+    """The blocks of silence in the clip's sound (samples a to b) that make it slip ms too long:
+    [(first sample, samples)]. None: what is there does not explain the slip."""
+    total = round(slip / BLOCK_MS)
+    if total < 1 or abs(slip - total * BLOCK_MS) > SAME_MS:
+        return None
+    ms, holes, k = rate / 1000, [], a
+    while k < b:
+        if abs(pcm[k]) > HOLE:
+            k += 1
+            continue
+        end = k
+        while end < b and abs(pcm[end]) <= HOLE:
+            end += 1
+        beside = round(3 * ms)
+        if end - k > 7 * ms and k - a > beside and b - end > beside and \
+                min(max(abs(x) for x in pcm[k - beside:k]), max(abs(x) for x in pcm[end:end + beside])) > BESIDE:
+            holes.append((k, end, max(1, round(((end - k) / ms + 1.5) / BLOCK_MS))))
+        k = end
+    alone = [h for h in holes if h[2] == total]
+    if sum(h[2] for h in holes) != total:      # the game's own silences are holes too: one that fits, and only one
+        if len(alone) != 1 or any(h[2] < total for h in holes):
+            return None
+        holes = alone
+    if len(holes) > MOST_HOLES:
+        return None
+    cuts = []
+    for k, end, n in holes:
+        long = round(n * BLOCK_MS * ms)
+        cuts.append((max(a, (k + end - long) // 2), long))
+    return cuts
+
+
+def _cut(rec: Recorder, clip: str) -> Path:
+    """The recording with the clip's blocks of silence cut out, each join faded over 1 ms."""
+    import wave
+    with wave.open(str(rec.wav)) as w:
+        how, pcm = w.getparams(), array.array('h', w.readframes(w.getnframes()))
+    ch, fade = how.nchannels, how.framerate // 1000
+    for first, n in sorted(rec.cuts[clip], reverse=True):
+        for i in range(fade):
+            for c in range(ch):
+                x, y = (first - fade + i) * ch + c, (first + n - fade + i) * ch + c
+                pcm[x] = round((pcm[x] * (fade - i) + pcm[y] * i) / fade)
+        del pcm[first * ch:(first + n) * ch]
+    out = rec.dir / 'cut.wav'
+    with wave.open(str(out), 'wb') as w:
+        w.setparams(how)
+        w.writeframes(pcm.tobytes())
+    return out
+
+
 def problem(rec: Recorder, clip: str, frames: int) -> str | None:
     """Why this clip's sound can't be used (None: it can)."""
     if rec.error:
         return rec.error
+    rec.cuts.pop(clip, None)
     rate, spans = rec.spans()
     a, b = spans.get(clip, (None, None))
     if a is None or b is None:
@@ -136,6 +198,10 @@ def problem(rec: Recorder, clip: str, frames: int) -> str | None:
     alike, shortest = any(abs(long - x) <= SAME_MS for x in others), min([long, *others])
     others.append(long)
     if long > SLIP_MS:
+        cuts = _blocks(_pcm(rec), *at, rate, long)
+        if cuts:
+            rec.cuts[clip] = cuts
+            return None
         return f'the sound slipped: it is {long:.0f} ms longer than the clip'
     # Shorter: the game was quiet on the clip's first or last frames, which every take shows alike
     if long < -SLIP_MS and not (alike and long <= shortest + SAME_MS):
@@ -149,6 +215,7 @@ def mux(rec: Recorder, clip: str, video: Path, frames: int) -> tuple[Path, float
     out = video.with_name('sound.mp4' if video.stem == 'fixed' else f'{video.stem}_sound.mp4')
     dur = float(subprocess.run(['ffprobe', '-v', 'error', '-show_entries', 'format=duration', '-of', 'csv=p=0',
                                 str(video)], capture_output=True, text=True).stdout.strip())
+    wav = _cut(rec, clip) if rec.cuts.get(clip) else rec.wav
     at, usual, late = _heard(rec, clip), spans[clip][0] / rate + DELAY_MS / 1000, None
     start = usual
     if at:
@@ -157,7 +224,7 @@ def mux(rec: Recorder, clip: str, video: Path, frames: int) -> tuple[Path, float
             start = full                                             # the clip's first frames were quiet
         late = start - spans[clip][0] / rate
     subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', str(video), '-ss', f'{start:.4f}', '-t', f'{dur:.4f}',
-                    '-i', str(rec.wav), '-map', '0:v', '-map', '1:a', '-c:v', 'copy', '-af', 'apad', '-c:a', 'aac',
+                    '-i', str(wav), '-map', '0:v', '-map', '1:a', '-c:v', 'copy', '-af', 'apad', '-c:a', 'aac',
                     '-b:a', '192k', '-shortest', str(out)], check=True)
     r = subprocess.run(['ffmpeg', '-hide_banner', '-i', str(out), '-vn', '-af', 'volumedetect', '-f', 'null', '-'],
                        capture_output=True, text=True)

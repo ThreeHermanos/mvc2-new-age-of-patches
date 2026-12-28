@@ -23,6 +23,8 @@ import subprocess
 import sys
 import threading
 import time
+from collections import deque
+from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
@@ -333,6 +335,7 @@ def private_shots(home: Path) -> Path:
 
 
 FB_WAIT = float(os.environ.get('AUTOTEST_FB_WAIT', '0.6'))
+FB_WAIT_ROW = .25           # the same, once several in a row were late: the next will be too
 FB_LATE = float(os.environ.get('AUTOTEST_FB_LATE', '30'))   # how long a late picture is waited for
 FB_NEWEST = os.environ.get('AUTOTEST_FB_NEWEST', '1') != '0'
 
@@ -388,7 +391,7 @@ _job, _job_lock = None, threading.Lock()
 
 
 def _close_with_us(pid: int):
-    """Have Windows close this Flycast when our process ends, however it ends: a run that is
+    """Have Windows close this program (a Flycast, its sound recorder) when our process ends, however it ends: a run that is
     killed must not leave its Flycast behind, holding the sandbox's files."""
     global _job
     if os.name != 'nt':
@@ -410,6 +413,19 @@ def _close_with_us(pid: int):
         k.CloseHandle(h)
 
 
+SAVERS = 3                  # pictures saved at a time, for all of a run's Flycasts
+SETTLE, SETTLE_LATE = .005, .04   # seconds a frame stays held after its picture, and around a late one
+SAVE_AHEAD = 24             # taken pictures one Flycast may have waiting to be saved
+_pool, _pool_lock = None, threading.Lock()
+
+
+def _savers() -> ThreadPoolExecutor:
+    global _pool
+    with _pool_lock:
+        _pool = _pool or ThreadPoolExecutor(SAVERS, thread_name_prefix='picture')
+        return _pool
+
+
 def _fb_save(f: Path, path: Path) -> bool:
     from PIL import Image
     try:
@@ -428,33 +444,51 @@ def _fb_save(f: Path, path: Path) -> bool:
     return True
 
 
-def _fb_capture(hwnd: int, path: Path, folder: Path):
-    """Flycast's own screenshot of the frame the emulator is held on, moved to path.
-    Returns (True, None), or (False, finish) when none came in FB_WAIT. On some
+def _whole(f: Path) -> bool:
+    """The PNG is written to its end (its last chunk is there)."""
+    try:
+        with open(f, 'rb') as h:
+            h.seek(-12, os.SEEK_END)
+            return h.read(12)[4:8] == b'IEND'
+    except OSError:                            # not there, still held, or under 12 bytes
+        return False
+
+
+def _fb_take(f: Path, path: Path) -> Path | None:
+    """Move Flycast's finished picture out of its folder, beside where it goes. None: not finished."""
+    if not _whole(f):
+        return None
+    raw = path.with_name(path.stem + '.raw.png')
+    try:
+        raw.parent.mkdir(parents=True, exist_ok=True)
+        os.replace(f, raw)
+        return raw
+    except OSError:                            # Flycast has not let go of it yet
+        return None
+
+
+def _fb_capture(hwnd: int, path: Path, folder: Path, hold: float = FB_WAIT):
+    """Flycast's own screenshot of the frame the emulator is held on, moved beside path as it is
+    (_fb_save turns it into path later, with the game running on).
+    Returns (the file, None), or (None, finish) when none came in hold seconds. On some
     frames Flycast's window thread is itself waiting for the held frame's picture
     (the window capture then blocks too), and the screenshot is saved as soon as the
     frame is let go: it is that frame's picture. The caller lets the frame go, then
-    calls finish(), which waits for that file and moves it to path."""
+    calls finish(), which waits for that file and returns it."""
     before = {f.name: f.stat().st_mtime_ns for f in folder.glob('Flycast-*.png')}
     _tap(hwnd, *F10)
-    end = time.time() + FB_WAIT
-    while time.time() < end:
-        time.sleep(0.004)
-        got = _fb_new(folder, before)
-        if not got:
-            continue
-        if _fb_save(got[0], path):
-            return True, None
 
-    def finish(wait=FB_LATE):
-        end = time.time() + wait
+    def wait(seconds, pause):
+        end = time.time() + seconds
         while time.time() < end:
-            time.sleep(0.005)
-            late = _fb_new(folder, before)
-            if late and _fb_save(late[0], path):
-                return True
-        return False
-    return False, finish
+            time.sleep(pause)
+            got = _fb_new(folder, before)
+            raw = got and _fb_take(got[0], path)
+            if raw:
+                return raw
+        return None
+    raw = wait(hold, .003)
+    return (raw, None) if raw else (None, lambda: wait(FB_LATE, .005))
 
 
 def workstation_locked() -> bool:
@@ -500,30 +534,31 @@ def frame_quality(path: Path, window=False) -> str | None:
 SHARP_MIN = float(os.environ.get('AUTOTEST_SHARP_MIN', '15'))
 
 
-def capture(hwnd: int, path: Path, folder: Path | None) -> dict:
+def capture(hwnd: int, path: Path, folder: Path | None, hold: float = FB_WAIT) -> tuple[dict, object]:
     """One picture of the held frame: Flycast's own (folder: where this one saves them), or the
-    window's (AUTOTEST_CAPTURE=window).
-    Returns what happened, for the session's capture log."""
-    locked = workstation_locked()
-    rec = {'path': f'{path.parent.name}/{path.name}', 'how': None, 'locked': locked, 'bad': None}
+    window's (AUTOTEST_CAPTURE=window). Returns what happened, for the session's capture log, and
+    what is left to do once the frame is let go (None: nothing): it finishes the record."""
+    rec = {'path': f'{path.parent.name}/{path.name}', 'how': None, 'locked': workstation_locked(), 'bad': None}
     t0 = time.time()
-    if CAPTURE == 'frame':
-        ok, finish = _fb_capture(hwnd, path, folder)
-        if ok:
-            rec['how'] = 'frame'
-        else:
-            def later():                       # once the frame is let go (see _fb_capture)
-                rec['how'] = 'frame after release' if finish() else None
-                rec['bad'] = frame_quality(path) if rec['how'] else 'not taken'
-                rec['ms'] = round((time.time() - t0) * 1000)
-                return rec
-            rec['later'] = later
-            return rec
-    elif _capture(hwnd, path):
-        rec['how'] = 'window'
-    rec['bad'] = frame_quality(path, rec['how'] == 'window') if rec['how'] else 'not taken'
-    rec['ms'] = round((time.time() - t0) * 1000)
-    return rec
+    held = lambda: round((time.time() - t0) * 1000)                         # noqa: E731
+    if CAPTURE != 'frame':
+        rec['how'] = 'window' if _capture(hwnd, path) else None
+        rec['bad'] = frame_quality(path, True) if rec['how'] else 'not taken'
+        rec['ms'] = held()
+        return rec, None
+    raw, finish = _fb_capture(hwnd, path, folder, hold)
+    rec['ms'] = held()
+
+    def save():
+        got, how = (raw, 'frame') if raw else (finish(), 'frame after release')
+        if not raw:
+            rec['ms'] = held()
+        rec['how'] = how if got and _fb_save(got, path) else None
+        rec['bad'] = frame_quality(path) if rec['how'] else 'not taken'
+        return rec
+    # a late picture must be in before the next one is asked for: it can't wait its turn
+    save.late = not raw
+    return rec, save
 
 
 class Sandbox:
@@ -549,6 +584,9 @@ class Sandbox:
         self.recorder = None                 # sound.Recorder: records this Flycast's sound, the tests wait for it
         self.home = self.dir / 'home'        # its Windows profile folder: Flycast's screenshots land in it
         self.fb_dir: Path | None = None
+        self._saving: deque = deque()        # pictures being saved in the background (_keep)
+        self._log_lock = threading.Lock()
+        self._late_row = 0                   # how many pictures in a row came late
         self.timeline: dict = {}             # seconds from launch: window, lua, ready, done; focus
         self.boot_shots: Path | None = None  # set: a picture of the window every 0.1 s until READY
 
@@ -625,6 +663,7 @@ class Sandbox:
         _close_with_us(self.proc.pid)
         if self.recorder:
             self.recorder.start(self.proc.pid)
+            _close_with_us(self.recorder.p.pid)
         end = time.time() + timeout_s
         shot_n, checked = 0, 0.0
         scanned = complete = 0               # lines handled; whole lines in the file
@@ -666,20 +705,21 @@ class Sandbox:
                             continue
                         if not wins_cache or not ctypes_alive(wins_cache[0]):
                             wins_cache = _windows(self.proc.pid)
-                        wins = wins_cache
+                        wins, later = wins_cache, None
+                        hold = FB_WAIT if self._late_row < 3 else FB_WAIT_ROW
                         if key == 'shot' and wins and len(parts) > 3:
                             # the runner holds the emulator until the ack: the frame on screen is its
-                            self._log_capture(capture(wins[0], self.shots / f'{parts[3]}.png', self.fb_dir), 'shot')
+                            later = (*capture(wins[0], self.shots / f'{parts[3]}.png', self.fb_dir, hold), 'shot')
                         elif key == 'frame' and wins and len(parts) > 3:
-                            self._log_capture(capture(wins[0], self.frames / f'{parts[3]}.jpg', self.fb_dir), 'frame')
+                            later = (*capture(wins[0], self.frames / f'{parts[3]}.jpg', self.fb_dir, hold), 'frame')
                         elif key in KEYS and wins:
                             _tap(wins[0], *KEYS[key])     # the runner waits on the game, not on this
+                        if later:
+                            self._settle(late=later[1] is not None and later[1].late)
                         ack.write_text(n)
                         done_req = int(n)
-                        if getattr(self, '_later', None):
-                            later, kind = self._later   # the held frame's picture, saved once let go
-                            self._later = None
-                            self._log_capture(later(), kind)
+                        if later:                         # the frame is let go: save its picture
+                            self._keep(*later)
                 if self.fast_boot and not go.exists():
                     beats = [int(ln.split()[1]) for ln in lines if ln.startswith('B ')]
                     vbl = beats[-1] if beats else 0
@@ -729,6 +769,8 @@ class Sandbox:
             self.stop()
             if self.recorder:
                 self.recorder.stop()
+            while self._saving:                            # every picture is a file before run.py reads them
+                self._saving.popleft().result()
         if lines and lines[-1].strip() == 'DONE' and 'done' not in tl:
             tl['done'] = round(time.time() - t0, 2)
         if res.exists():                     # anything written after the last poll
@@ -737,14 +779,31 @@ class Sandbox:
                 lines = final + [ln for ln in lines if ln.startswith('LUAERR')]
         return lines
 
+    def _settle(self, late: bool):
+        """A moment between a picture and the next frame, for Flycast's window thread to get back to
+        waiting for a frame."""
+        end = time.perf_counter() + (SETTLE_LATE if late or self._late_row else SETTLE)
+        self._late_row = self._late_row + 1 if late else 0
+        while time.perf_counter() < end:                   # sleep() would round it up to 16 ms
+            pass
+
+    def _keep(self, rec: dict, save, kind: str):
+        """Save a taken picture as its file and check it, in the background: the game plays on
+        meanwhile. run() waits for all of them before it returns."""
+        rec['t'] = round(time.time(), 3)
+        if save is None or save.late:
+            self._log_capture(save() if save else rec, kind)
+            return
+        while len(self._saving) >= SAVE_AHEAD:             # the PC can't keep up: let it
+            self._saving.popleft().result()
+        self._saving.append(_savers().submit(lambda: self._log_capture(save(), kind)))
+
     def _log_capture(self, rec: dict, kind: str):
         """One line a picture in captures.jsonl: how it was taken, whether the PC was
-        locked, and whether it looks like a game frame (run.py reports the bad ones)."""
-        if 'later' in rec:                     # finished once the frame is let go (run())
-            self._later = (rec.pop('later'), kind)
-            return
-        rec['kind'], rec['t'] = kind, round(time.time(), 3)
-        with open(self.dir / 'captures.jsonl', 'a', encoding='utf-8') as f:
+        locked, and whether it looks like a game frame (run.py reports the bad ones).
+        ms: how long the game was held for it."""
+        rec['kind'] = kind
+        with self._log_lock, open(self.dir / 'captures.jsonl', 'a', encoding='utf-8') as f:
             f.write(json.dumps(rec) + '\n')
 
     def _keep_boot_state(self, states: Path, since: float):
