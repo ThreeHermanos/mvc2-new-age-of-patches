@@ -94,7 +94,7 @@ PL0..PL5_DATA_ADRS) and code slots (S_PL_ADRS, 0x8000 apart), and the jump table
 | 8C0526D6 | "air physics" | decomp: `pl_guard_req_ck` | The decomp is right. It is the proximity guard check: in the air (+0x1F9 == 2) it goes to the air version; else combo reset, heavy armour / no-guard timer refusals, then back held near an attack (0x8C0529EC) starts action 0x12, the guard. `wall_jump` ("the guard check") and `storm_captured_guard` ("proximity guard") read it that way, so no feature relies on the "air physics" reading. |
 | 8C05ACF8 | "air dash routes" | decomp: `pl_fly_start` | Both are right. Action 0x1A's handler is the decomp's `act_air_dash`, which calls `pl_fly_start`: Capcom names air-dash starts `fly_start*`. It routes by character (Morrigan, Spider-Man, Venom, Tron, SonSon, Omega Red their own; Rogue; Doom/War Machine/Iron Man; Storm/Magneto/Dhalsim; Blackheart; the rest `fly_start`). |
 | 8C289608, 8C289614 | "darkening owner/state" | decomp: `vs_sys_work.team_w[0]`, `team_w[1]` | They are each side's three characters, the point first; `universal_cancel` itself reads them as the point characters. |
-| game block +0x80 | "combo counter" | decomp: `hit_cnt` | Attacks that hit this round, +1 for the attacker in every `pl_damage`; it does not reset per combo. The combo on screen is `combo_total` (+0x4E, 0x8C28963E). `custom_combo_hits` bumps +0x80 the way the game does, so it is unaffected. mvc2-oracle's "combo" 0x8C289670 is this field. |
+| game block +0x80 | "combo counter" | decomp: `hit_cnt` | Attacks that hit this round, +1 for the attacker in every `pl_damage`; it does not reset per combo. The combo on screen is `combo_total` (+0x4E, 0x8C28963E, for side 1; +0x50 for side 2; measured). `custom_combo_hits` bumps +0x80 the way the game does, so it is unaffected. mvc2-oracle's "combo" 0x8C289670 is this field. |
 | 8C0F047C | "glow" | decomp: `Timer_Gauge_Set` | Compatible: an aura object with a timer. |
 | 8C053C8E | "in-air guard" | decomp: `sjump_ck` | Consistent (super jump check refuses in the air). |
 | stage | 8C26A95C (decomp `stage_no`, marvelous2) | 8C289638 (mvc2-oracle) | 8C289638 is `vs_sys_work.game_mode`, copied from `stage_no` when a fight starts (8 marks the boss); the stage itself is `stage_no`. |
@@ -220,7 +220,7 @@ each checked against the decomp:
 - **The hyper combo flash ends the freeze it started**: the flash effect calls `pl_hyper_stop_clr`
   (0x8C050FE0) when it is over, about 45 game frames in, and that clears game_stop (`vs_st` +6). A freeze
   longer than the flash has to keep that call from doing anything (`tools/tandem.py`, whose freeze is
-  200 frames; measured).
+  135 frames, or 270; measured).
 - **A jump's sideways speed is limited per character** (`pl_jump_move`, `jump_limit_tbl`): a larger spd.x is
   cut to the limit, so a character can only be carried further in the air by moving pos.x (measured).
 - **A player is held inside the screen** by `pl_wall_ck`, at 285 dots either side of the camera's centre.
@@ -845,8 +845,10 @@ played in the game. What it relies on:
   0) drops him about 10 frames from 34 units, so the cr.LK lands about frame 19, a late low. The 9th frame and the fall
   are assumed the same for the other fliers.
 - **Body collision and pass-through** (decomp). `pl_push_ck`/`pl_push` (`src/pl_sub.c`) push
-  overlapping push boxes apart each frame, using one push box per stance (`hit_box_tbl + pl_stance + PUSH_BOX`), and
-  skip the pair while either fighter's `push_ng_timer` is set (or during a catch, or when both are in hit stop).
+  overlapping push boxes apart each frame, using one push box per stance (`hit_box_tbl + pl_stance + PUSH_BOX`, +0x170 and 0x7E0 bytes on), and
+  skip the pair while either fighter's `push_ng_timer` is set (or during a catch, or when both are in hit stop). A box
+  reaches half width - centre x dots forward, since a negative centre is in front: Ryu 24, Cyclops 31, Sentinel 38, Juggernaut
+  50 (36 wide, 14 ahead). Two fighters face to face touch when their sum apart (measured).
   Moves that travel through the opponent set it every frame: Sabretooth's Berserker Claw (`berserk_move`, `s_pl2b.c`:
   a 20-frame dash, 32 for the heavy one, ended early only when guarded), Wolverine's Berserker Slash (`slash_dash`),
   Venom Fang (`fang_move`), Shuma-Gorath's Mystic Smash, Captain America's Cartwheel, Ken's Zenpou Tenshin and SonSon's

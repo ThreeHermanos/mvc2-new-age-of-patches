@@ -1,7 +1,7 @@
 """Tandem Attack (tools/tandem.py): LP + LK + assist 1, or HP + HK + assist 2.
 
-Side 1: Ryu, Ken (assist 1, struct slot 2), Akuma (assist 2, slot 4). COST = 2 bars. The
-freeze takes WINDOW = 200 game frames (about 157 screen frames at turbo) of input, then
+Side 1: Ryu, Ken (assist 1, struct slot 2), Akuma (assist 2, slot 4). COST = 1 bar. The
+freeze takes WINDOW = 135 game frames (108 screen frames at turbo) of input, as timed after a pause of 45 (36), then
 the partner jumps in and plays the list. ST is the side's state (CONSTS in tools/tandem.py):
 phase 1 the freeze, 2 coming in, 3 the list, 4 a hyper combo, 5 the last move, 0 none.
 """
@@ -35,7 +35,7 @@ def start(s, bars=5, button='A1', gap=120.0):
     s.wait(5)
     watch(s, AKUMA if button == 'A2' else KEN)
     s.p1.press(*TRIO[button])
-    s.p1.seq([(5, [], 8)])
+    s.p1.seq([(5, [], 8 + (36 if 'tandem_timed.pause' in s.syms else 0))])      # as timed: the pause before the recording
 
 
 def runs(s):
@@ -51,7 +51,7 @@ def ran(r, a, b):
 
 
 for _timed in (False, True):
-    @test('tandem_timed' if _timed else 'tandem', 'LP+LK+A1: 2 bars, a freeze, Ken does LP LK HP and hops out', features=TIMED if _timed else FEATS, p1=TEAM, p2=TEAM,
+    @test('tandem_timed' if _timed else 'tandem', 'LP+LK+A1: 1 bar, a freeze, Ken does LP LK HP and hops out', features=TIMED if _timed else FEATS, p1=TEAM, p2=TEAM,
           isolate=True, priority=True)
     def _(s):
         start(s)
@@ -65,7 +65,7 @@ for _timed in (False, True):
         s.shot('playing2')
         s.wait(265)
         s.snap('end', bars=s.bars(0), ken=nz(s.c[KEN].be), phase=st(s, 0), ryu=s.c[0].act)
-        s.check('2 bars spent', lambda r: r.eq(min(r.values('w', 'bars')), 3, 'lowest bars (from 5)'))
+        s.check('1 bar spent', lambda r: r.eq(min(r.values('w', 'bars')), 4, 'lowest bars (from 5)'))
         s.check('3 presses kept', lambda r: r.ge(max(r.values('w', 'count')), 3, 'entries on the list'))
         s.check('the phases in order', lambda r: r.eq(r.values('w', 'phase'), [0, 1, 2, 3, 5, 0], 'phase'))
         s.check('Ken attacks', lambda r: r.true(NML in r.values('w', 'act'), 'Ken', 'a normal', r.values('w', 'act')))
@@ -111,7 +111,7 @@ def _(s):
         [d['left'] for _, _, d in r.watches['w'] if d['phase'] == 4][:1], [0], 'left at the hyper combo'))
     s.check('no move after it', lambda r: r.true(
         NML not in [d['act'] for _, _, d in r.watches['w'] if d['phase'] in (4, 5)], 'Ken', 'no normal', 'acts'))
-    s.check('it costs a bar more', lambda r: r.eq(min(r.values('w', 'bars')), 2, 'lowest bars (from 5)'))
+    s.check('it costs a bar more', lambda r: r.eq(min(r.values('w', 'bars')), 3, 'lowest bars (from 5)'))
     s.check('leaves, no stop left', lambda r: r.eq((r['end.ken'], r['end.phase'], r['end.stop']), (0, 0, 0), '(in, phase, stop)'))
 
 
@@ -121,11 +121,11 @@ def refused(s, why):
 
 
 for _timed in (False, True):
-    @test('tandem_timed' if _timed else 'tandem', 'refused with 1 bar', features=TIMED if _timed else FEATS, p1=TEAM, p2=TEAM, isolate=True)
+    @test('tandem_timed' if _timed else 'tandem', 'refused with no bar', features=TIMED if _timed else FEATS, p1=TEAM, p2=TEAM, isolate=True)
     def _(s):
-        start(s, bars=1)
+        start(s, bars=0)
         refused(s, 'no tandem')
-        s.check('no bar spent', lambda r: r.eq(r.values('w', 'bars'), [1], 'bars'))
+        s.check('no bar spent', lambda r: r.eq(r.values('w', 'bars'), [0], 'bars'))
 
 
 @test('tandem', 'refused with that partner knocked out, and alone', features=FEATS, p1=TEAM, p2=TEAM, isolate=True)
@@ -148,12 +148,12 @@ def _(s):
 @test('tandem', 'the assist buttons are not played back', features=FEATS, p1=TEAM, p2=TEAM, isolate=True)
 def _(s):
     start(s)
-    # an assist, a snapback, both assists (a team hyper combo), then LP
-    s.p1.seq([(5, ['A2'], 3), (5, [], 4), (2, [], 2), (3, [], 2), (6, [], 2), (6, ['A1'], 3), (5, [], 4),
+    # more time, then an assist, a snapback, both assists (a team hyper combo), then LP
+    s.p1.seq([(5, ['A1'], 3), (5, [], 4), (5, ['A2'], 3), (5, [], 4), (2, [], 2), (3, [], 2), (6, [], 2), (6, ['A1'], 3), (5, [], 4),
               (5, ['A1', 'A2'], 3), (5, [], 20), (5, ['LP'], 3), (5, [], 4)])
-    s.wait(340)
+    s.wait(420)
     s.check('Akuma never comes', lambda r: r.eq(max(r.values('w', 'akuma')), 0, 'Akuma in'))
-    s.check('only the 2 bars', lambda r: r.eq(min(r.values('w', 'bars')), 3, 'lowest bars'))
+    s.check('only the 2 bars, with the time', lambda r: r.eq(min(r.values('w', 'bars')), 3, 'lowest bars'))
     s.check('LP is done', lambda r: r.true(NML in r.values('w', 'act'), 'Ken', 'a normal', r.values('w', 'act')))
 
 
@@ -220,21 +220,22 @@ for _timed in (False, True):
 
 for _timed in (False, True):
     @test('tandem_timed' if _timed else 'tandem', 'side 2 does it, facing left', features=TIMED if _timed else FEATS, p1=TEAM, p2=TEAM, isolate=True)
-    def _(s):
+    def _(s, timed=_timed):
         s.neutral()
         s.place(-60.0, 60.0)
         s.meter(1, bars=5)
         s.wait(5)
-        s.watch('w', phase=st(s, 32), act=s.c[KEN + 1].act, x=s.c[KEN + 1].x, combo=f'u8(0x{VS + 0x4F:08X})', bars=s.bars(1),
+        s.watch('w', phase=st(s, 32), act=s.c[KEN + 1].act, x=s.c[KEN + 1].x, combo=f'u8(0x{VS + 0x50:08X})', bars=s.bars(1),
                 left=st(s, 46, 16), count=st(s, 50, 16))
         s.p2.press(*TRIO['A1'])
-        s.p2.seq([(5, [], 8), (2, ['LK'], 3), (2, [], 4), (2, ['HP'], 3), (2, [], 3), (3, [], 2), (6, [], 2), (6, ['HP'], 3), (5, [], 4)])
+        s.p2.seq([(5, [], 8 + (36 if timed else 0)), (2, ['LK'], 3), (2, [], 4), (2, ['HP'], 3), (2, [], 3), (3, [], 2), (6, [], 2), (6, ['HP'], 3), (5, [], 4)])
         s.wait(380)
         s.snap('end', ken=nz(s.c[KEN + 1].be), phase=st(s, 32))
         s.check('normals, then a special', lambda r: r.true(ran(r, [NML, SPECIAL], r.values('w', 'act')), 'Ken', 'normal then special',
                                                             r.values('w', 'act')))
         s.check('from the right edge', lambda r: r.ge(max(r.values('w', 'x')), 250, 'x'))
-        s.check('leaves', lambda r: r.eq((r['end.ken'], r['end.phase'], min(r.values('w', 'bars'))), (0, 0, 3), '(in, phase, bars)'))
+        s.check('leaves', lambda r: r.eq((r['end.ken'], r['end.phase'], min(r.values('w', 'bars'))), (0, 0, 4), '(in, phase, bars)'))
+        s.check('it hits', lambda r: r.ge(max(r.values('w', 'combo')), 1 if timed else 2, 'combo hits'))      # as side 1's
 
 
 @test('tandem', 'while it lasts: no assist, no tag, no second tandem, no delayed hyper combo', features=FEATS, p1=TEAM, p2=TEAM,
@@ -299,7 +300,7 @@ def _(s):
     s.wait(380)
     vc = f'u16(0x{s.sym("variable_cross.state"):08X})'
     s.snap('one', bars=s.bars(0), vc=vc, phase=st(s, 0))
-    s.check('the tandem alone', lambda r: r.eq((r['one.bars'], r['one.vc'], max(r.values('w', 'phase')) > 0), (3, 0, True),
+    s.check('the tandem alone', lambda r: r.eq((r['one.bars'], r['one.vc'], max(r.values('w', 'phase')) > 0), (4, 0, True),
                                                '(bars, Variable Cross time, tandem)'))
     s.meter(0, bars=5)
     s.wait(60)
@@ -349,7 +350,7 @@ def _(s):
     s.wait(380)
     s.snap('end', ken=nz(s.c[KEN].be), phase=st(s, 0), bars=s.bars(0))
     s.check('combo', lambda r: r.ge(max(r.values('w', 'combo')), 4, 'combo hits'))
-    s.check('leaves', lambda r: r.eq((r['end.ken'], r['end.phase'], min(r.values('w', 'bars'))), (0, 0, 3), '(in, phase, lowest bars)'))
+    s.check('leaves', lambda r: r.eq((r['end.ken'], r['end.phase'], min(r.values('w', 'bars'))), (0, 0, 4), '(in, phase, lowest bars)'))
 
 
 @test('tandem', 'the list goes on when it is blocked', features=FEATS, p1=TEAM, p2=TEAM, isolate=True)
@@ -491,14 +492,14 @@ for (_name, (_team, _seq)), _timed in itertools.product(SKIPS.items(), (False, T
         s.snap('end', partner=nz(s.c[KEN].be), phase=st(s, 0))
         no_throw(s)
         s.check('no special, no hyper', lambda r: r.true(not {SPECIAL, SUPER, 23, 30} & set(r.values('w', 'act')), 'its acts', 'none', r.values('w', 'act')))
-        s.check('no bar spent', lambda r: r.eq(min(r.values('w', 'bars')), 3, 'bars'))
+        s.check('no bar spent', lambda r: r.eq(min(r.values('w', 'bars')), 4, 'bars'))
         s.check('the two normals', lambda r: r.eq(len({int(d['char']) for _, _, d in r.watches['w'] if d['act'] == NML}), 2, 'normals (by animation)'))
         s.check('no jump', lambda r: r.true(max(d['y'] for _, _, d in r.watches['w'] if d['phase'] == 3) < 10, 'y', 'on the ground',
                                             max(d['y'] for _, _, d in r.watches['w'] if d['phase'] == 3)))
         s.check('leaves', lambda r: r.eq((r['end.partner'], r['end.phase']), (0, 0), '(in, phase)'))
 
 
-for _name, _press, _bars in (('Spinning Pile Driver', ['HP'], 3), ('Final Atomic Buster', ['LP', 'HP'], 2)):
+for _name, _press, _bars in (('Spinning Pile Driver', ['HP'], 4), ('Final Atomic Buster', ['LP', 'HP'], 3)):
     @test('tandem', f'after it Zangief\'s {_name} works again', features=FEATS, p1=ZANGIEF, p2=TEAM, isolate=True)
     def _(s, press=_press, bars=_bars):
         start(s)
@@ -516,7 +517,7 @@ for _name, _press, _bars in (('Spinning Pile Driver', ['HP'], 3), ('Final Atomic
 def point_during(s, gap=40.0):
     """The point and the opponent close together while the partner's list, only jumps, goes on."""
     start(s)
-    s.p1.seq([(8, [], 8), (5, [], 8)] * 7 + [(5, ['LP'], 3), (5, [], 5)])
+    s.p1.seq([(8, [], 8), (5, [], 8)] * 5 + [(5, ['LP'], 3), (5, [], 5)])      # all of it in the freeze
     s.until(f'{st(s, 0)}==3', 320, 'the list begins')
     foe(s)
     s.place(-gap / 2, gap / 2)
@@ -571,7 +572,7 @@ for _name, _press, _cost in (('Spinning Pile Driver', ['HP'], 0), ('Final Atomic
         s.p1.seq(TURN + [(8, press, 3), (5, [], 5)])
         s.wait(150)
         s.snap('end', bars=s.bars(0))
-        s.check('refused', lambda r: r.eq((r['mid.phase'] > 0, r['mid.bars'], r['over.bars']), (True, 3, 3), '(during it, bars, bars after it)'))
+        s.check('refused', lambda r: r.eq((r['mid.phase'] > 0, r['mid.bars'], r['over.bars']), (True, 4, 4), '(during it, bars, bars after it)'))
         s.check('no special, no hyper, no grab', lambda r: r.true(not {SPECIAL, SUPER, 23, 30} & {d['act'] for d in live(r)}, 'Zangief', 'none',
                                                                   sorted({d['act'] for d in live(r)})))
         s.check('back after it', lambda r: r.true(CAUGHT in r.values('u', 'foe'), 'the opponent', 'caught', r.values('u', 'foe')))
@@ -682,23 +683,23 @@ for _name, _seq in ORDERS.items():
         s.snap('list', **runs(s))
         s.wait(320)
         s.snap('end', ken=nz(s.c[KEN].be), phase=st(s, 0), point='PT(0)', ryu=s.c[0].act)
-        s.check('it starts', lambda r: r.eq((max(r.values('w', 'phase')) > 0, min(r.values('w', 'bars'))), (True, 3), '(tandem, bars)'))
+        s.check('it starts', lambda r: r.eq((max(r.values('w', 'phase')) > 0, min(r.values('w', 'bars'))), (True, 4), '(tandem, bars)'))
         s.check('Ken: LP, HP and no more', lambda r: r.true(len({int(d['char']) for _, _, d in r.watches['w'] if d['act'] == NML}) == 2,
                 'Ken', 'two normals', ([hex(int(c)) for c in r.values('w', 'char')], [hex(r[f'list.e{i}']) for i in range(6)])))
         s.check('no tag, Ryu stands', lambda r: r.eq((r['end.point'], r['end.ken'], r['end.phase'], r['end.ryu']), (slot_base(0), 0, 0, 0),
                                                      '(point, Ken in, phase, Ryu act)'))
 
 
-@test('tandem', 'refused with 1 bar: no tag, no assist, no attack', features=FEATS, p1=TEAM, p2=TEAM, isolate=True)
+@test('tandem', 'refused with no bar: no tag, no assist, no attack', features=FEATS, p1=TEAM, p2=TEAM, isolate=True)
 def _(s):
     s.neutral()
-    s.meter(0, bars=1)
+    s.meter(0, bars=0)
     s.wait(5)
     watch(s)
     s.p1.seq([(5, ['LP', 'LK', 'A1'], 12), (5, [], 40), (5, ['LP', 'LK'], 2), (5, ['LP', 'LK', 'A1'], 12), (5, [], 60)])
     s.snap('end', point='PT(0)', bars=s.bars(0), ryu=s.c[0].act)
     s.check('nothing came of it', lambda r: r.eq((max(r.values('w', 'phase')), max(r.values('w', 'ken')), r['end.point'], r['end.bars'], r['end.ryu']),
-                                                 (0, 0, slot_base(0), 1, 0), '(phase, Ken in, point, bars, Ryu act)'))
+                                                 (0, 0, slot_base(0), 0, 0), '(phase, Ken in, point, bars, Ryu act)'))
     s.check('no normal', lambda r: r.true(NML not in r.values('w', 'ryu_act'), 'Ryu', 'no normal', r.values('w', 'ryu_act')))
 
 
@@ -810,16 +811,6 @@ for _gap in (25, 40, 60):
                                                  [x[0] - starts(r)[0][0] for x in starts(r)]))
 
 
-@test('tandem_timed', 'time before the first press is not played back', features=TIMED, p1=TEAM, p2=TEAM, isolate=True)
-def _(s):
-    start(s)
-    s.p1.seq([(5, [], 70), (5, ['LP'], 3), (5, [], 5)])
-    s.snap('list', count=st(s, 18, 16))
-    s.wait(260)
-    s.check('the list is the press', lambda r: r.true(r['list.count'] <= 6, 'frames', 'a few', r['list.count']))
-    s.check('a jab', lambda r: r.eq(len(starts(r)), 1, 'normals'))
-
-
 GAPS = {'s.LP to s.HP': (lambda g: [(5, ['LP'], 2), (5, [], g), (5, ['HP'], 3)], {2: True, 6: True, 10: True, 14: False, 20: False}),
         'c.HP to Tatsumaki': (lambda g: [(2, ['HP'], 2), (2, [], g - 6), (1, [], 2), (4, [], 2), (4, ['HK'], 3)], {8: True, 14: True, 20: False})}
 for _name, (_make, _want) in GAPS.items():
@@ -876,6 +867,6 @@ def _(s):
     s.wait(420)
     s.snap('end', ken=nz(s.c[KEN].be), phase=st(s, 0))
     s.check('the hyper combo', lambda r: r.true(SUPER in r.values('w', 'act') and 4 in r.values('w', 'phase'), 'Ken', 'a hyper combo', (r.values('w', 'act'), r.values('w', 'phase'))))
-    s.check('3 bars in all', lambda r: r.true(min(r.values('w', 'bars')) == 2, 'bars', 2, min(r.values('w', 'bars'))))
+    s.check('2 bars in all', lambda r: r.true(min(r.values('w', 'bars')) == 3, 'bars', 3, min(r.values('w', 'bars'))))
     s.check('no kick after it', lambda r: r.true(NML not in r.values('w', 'act'), 'Ken', 'no normal', r.values('w', 'act')))
     s.check('over', lambda r: r.eq((r['end.ken'], r['end.phase']), (0, 0), '(in, phase)'))

@@ -8,8 +8,11 @@ of moves, then the Stand rushes in and does them while the player's character is
 
 Here: LP + LK + assist 1 (or HP + HK + assist 2) spends COST levels of meter. A team hyper
 combo's flash and freeze, and for WINDOW frames the stick and the attack buttons are
-recorded. Then that assist's partner jumps in from the screen's edge behind the point
-character, lands in front of the opponent and does the recorded moves in order. The point
+recorded. The partner's own assist button, still held HOLD frames after the command or let go and pressed again
+in the freeze, adds MORE frames for MORE_COST levels. Or the other assist button does for SWAP_COST levels, and what is
+pressed from there is the other partner's part. One of the two, once. Then that assist's partner jumps in from the screen's edge behind the point
+character, lands FRONT in front of it (GAP from the opponent if that is nearer) and does the recorded moves in order.
+With forward held as the command is done it first dashes at the opponent, and its first move begins LEAD before the two touch or as the dash is over. The point
 plays on from the controller. It is done on the ground, can cancel a normal attack, and
 is refused with the partner knocked out or not free, with too little meter, with a partner on
 the screen, in Variable Cross and in Custom Combo. The computer never does it.
@@ -27,7 +30,8 @@ comes out as the partner lands, with its stick done in the last LOW dots of the 
 length, until the partner has fallen to LOW dots, so that a jump-in can be timed; in a super jump it
 is CAP_AIR frames at most. Time the partner is busy counts as part of a pause.
 The stick let go for 15 frames or more ends a motion before it, as it would have for a
-player. A direction held as the freeze begins is no part of the list until it changes or
+player. That takes time, so it is only waited for after a stick that may have begun a motion.
+A side held from one press to the next is no walk between them. A direction held as the freeze begins is no part of the list until it changes or
 a button is pressed. A charge move needs no charge. The assist buttons are not
 recorded, so the partner can't call an assist, snap back, counter or start a team move.
 Neither the partner nor the point can throw while it lasts. A direction and a heavy button up close
@@ -35,11 +39,19 @@ is the normal attack. A command throw or a throw hyper combo doesn't come out an
 partner's list goes on at once. The opponent throws as ever.
 
 The option tandem_timed (patches/tandem_timed.patch, "as timed" on the tandem row) plays the
-freeze back as it was pressed instead: the stick and the buttons of every frame, from the first one
-that has any, starting once the partner has landed. Holds, pauses, dashes and delays are kept, and
+freeze back as it was pressed instead. The recording starts PAUSE frames after the command: the gauge
+fills until then, red, and it turning green and a ring of light at the point show the start. A button or a new direction pressed in the
+pause and still held at its end counts from the start. It keeps the stick and the buttons of every frame, on a clock that
+starts with the recording and, for the partner, once it has landed and any dash in is over. So the wait before the first
+press is played too, but for the second partner's part, which starts with its first press to keep
+the combo going. Holds, pauses, dashes and delays are kept, and
 nothing waits: a press the partner can't use is lost, as in a fight. The same gaps connect as for a
 point character (measured: Ken's s.LP to s.HP, c.HP to Tatsumaki, c.HP to a super jump, 11 gaps each).
 Everything else here is the same in both.
+
+After a swap each partner does its own part in turn. The second one jumps in once the first one's last move has touched the opponent (a special that a hyper combo may cancel: at once) or is over, and after
+a hyper combo once that is over. It lands GAP_NEXT in front of the opponent, about 14 frames after that touch, and never dashes in. The
+first ends its move and hops out. A part with nothing pressed is left out.
 
 It ends after the last recorded move, when the partner starts a hyper combo (the rest of the
 list is dropped, the hyper combo is done to its end and costs its own meter), when the partner
@@ -49,7 +61,7 @@ an assist does. No delayed hyper combo can be done while it lasts.
 How it works (names are the NAOMI decompilation's; the code is pieces the build places in
 free space, tools/caves.py). The partner plays through tools/partner_play.py.
 
- - `tandem.state`, 32 bytes a side: laid out in CONSTS below. `tandem.runs`, RUNS entries a side of the
+ - `tandem.state`, 32 bytes a side and 32 a side for the parts: laid out in CONSTS below. `tandem.runs`, ROOM bytes a side: entries of the
    stick and buttons (u16, KEY_ bits with left and right as forward and back), its frames (u8) and
    1 if buttons are pressed in it (u8).
  - `tandem.who`: partner_play's hook at each character's frame start, before its input is
@@ -62,13 +74,21 @@ free space, tools/caves.py). The partner plays through tools/partner_play.py.
    command does nothing at all: its buttons are unread until they are let go. Then the checks, the cost and a team hyper combo's start as
    Variable Cross does it, and pad_sw.now (+0x4DC) cleared for this frame, so the
    same press starts nothing else.
+ - `tandem.extend`: in the freeze, an assist button pressed or the command's held: its cost, more time and a full gauge.
+   `tandem.swap`: the other partner's. The part so far is kept as the other part and a new one begins.
+ - `tandem.deal` ends the freeze with the first part, `tandem.next` brings the second partner in,
+   `tandem.turn` exchanges the two parts, `tandem.leave` lets the first partner end its move and sends it
+   out as team_end_ck would.
  - `tandem.frame`: once a frame through the literal 0x8C043DEC (vital_red_recover, after the
-   team changes). In the freeze it calls `tandem.record`, and at its end `tandem.enter`. After
+   team changes). In the freeze it calls `tandem.extend` and `tandem.record`, and at its end `tandem.enter`. After
    it, the ends above. Then a team_no partner_play still keeps goes back, and team_w_set.
  - `tandem.play`: the partner's input for this frame, from the list: the S_ steps in CONSTS.
+ - `tandem.come`: its way in through the air. `tandem.dash`: the dash after it, before the list begins.
  - `tandem.landing`: whether a press waits for the partner to land.
+ - `tandem.cap`: how long a stick position on the ground is played at most.
  - `tandem.waits`: whether a long pause in a normal jump goes on: down to LOW dots up.
- - `tandem.modes`: the option's `play` and `record`, or 0. `tandem_timed.record` keeps a u16 a frame in
+ - `tandem.modes`: the option's `play`, `record` and `pause`, or 0. `tandem_timed.pause` holds off the recording while
+   the gauge fills, then sets off the ring and glow of the hyper's flash. `tandem_timed.record` keeps a u16 a frame in
    `tandem.runs`, and `tandem_timed.play` hands the partner one a frame. A hyper combo's flash
    stops it, a hit stop doesn't.
  - `tandem.team_end`: team_end_ck (0x8C044A16) sends a partner that stands free out. Not
@@ -103,14 +123,26 @@ ROOT = game_files.ROOT
 OUT = ROOT / 'patches' / 'tandem.patch'
 OUT_TIMED = ROOT / 'patches' / 'tandem_timed.patch'
 
-COST = 2                       # meter levels
-WINDOW = 200                   # game frames to press moves in (turbo runs about 76 a second)
-GAP = 45                       # dots in front of the opponent the partner lands
+COST = 1                       # meter levels
+WINDOW = 135                   # game frames to press moves in: 1.8 seconds (turbo runs 75 a second)
+MORE_COST, MORE = 1, 135       # the partner's assist button in the freeze: levels, and the game frames it adds
+PAUSE = 45                     # as timed: game frames from the command until the recording starts, while the gauge fills
+HOLD = 25                      # game frames the command's own assist button is held for the same as another press
+SWAP_COST = 2                  # or the other assist button: levels for its partner to go on, and MORE frames
+FRONT = 40                     # dots in front of the point the partner lands
+GAP = 45                       # and at least this far from the opponent
+LEAD = 24                      # dots between the two bodies as a dash in's first move begins: it slides on into the hit
+GLIDE = 6.4                    # dots a frame it slides on from the landing until the dash itself moves
+BLACKHEART = 0x35              # his dash is a teleport no attack cancels
+DASH_MAX = 60                  # game frames a dash in may take
+GAP_NEXT = 35                  # the same after a swap: the opponent still slides back from the last hit
 LIMIT = 1200                   # game frames the list may take before the rest is dropped
 TRY = 7                        # frames a press has to start its move
 JOIN = 3                       # frames apart two presses still count as one
-RUNS = 127
+ROOM = 2048                    # bytes of tandem.runs a side: 4 for an entry, one a frame at most
+assert (WINDOW + MORE) * 4 <= ROOM
 TOGETHER = 6                   # game frames the three buttons may be apart, + 1
+SETTLE = 3                     # frames after an as-timed part before its last move is looked at
 COMMAND = 6                    # frames from up to a press for the up to be part of a command
 CAP_AIR, CAP_DOWN, CAP_NONE, CAP_MOVE = 20, 2, 2, 8     # longest a stick position is played: in the air, down, let go, else
 LOW = 64                       # dots up: a longer wait in a normal jump goes on until it falls to here
@@ -161,17 +193,31 @@ CONSTS = dict(
     TEAM_END_REST=TEAM_END_CK + 10, TAME_REST=TAME_CK + 10, TAME_RUN=0x8C055094, STOP_CLR_REST=STOP_CLR + 12,
     COM_OK_REST=COM_OK + 12, CATCH_REST=CATCH_CK + 12, CATCH2_REST=CATCH_CK2 + 12,
     NML_START=NML_START, NML_LEVER=NML_LEVER,
-    SP_OK_CK=0x8C0559DA, ACT_ST_SET=0x8C0530D8, PL_DIR_SET=0x8C05218A,
+    SP_OK_CK=0x8C0559DA, ACT_ST_SET=0x8C0530D8, COMBO_RESET=0x8C05A2CC, PL_DIR_SET=0x8C05218A,
     PL_CHAR_SET=0x8C034E8C, PL_COLOR_SET=0x8C035162, PL_HYPER_START=0x8C050834,
     HYPER_STOP_SET=0x8C050FA8, PL_GAUGE_SUB=0x8C056F10, TEAM_W_SET=0x8C043EF4,
     TIMER_GAUGE_SET=0x8C0F047C, SW_SET=SW_SET,
     CC_JUMP=struct.unpack('<I', bytes.fromhex(CC_JUMP))[0],
-    COST=COST, WINDOW=WINDOW, WINDOW2=WINDOW - 2, LIMIT=LIMIT, TRY=TRY, JOIN=JOIN, RUNS=RUNS, GAUGE=4,
-    TOGETHER=TOGETHER, EATEN=8, COMMAND=COMMAND, CAP_AIR=CAP_AIR, CAP_DOWN=CAP_DOWN, CAP_NONE=CAP_NONE, CAP_MOVE=CAP_MOVE,
+    COST=COST, WINDOW=WINDOW, WINDOW2=WINDOW - 2, MORE=MORE, MORE_COST=MORE_COST, SWAP_COST=SWAP_COST, LIMIT=LIMIT, TRY=TRY, JOIN=JOIN, GAUGE=4, FILLING=0,     # gauge_timer_col_tbl: green, and red in the pause
+   
+    TOGETHER=TOGETHER, EATEN=8, COMMAND=COMMAND, SETTLE=SETTLE, CAP_AIR=CAP_AIR, CAP_DOWN=CAP_DOWN, CAP_NONE=CAP_NONE, CAP_MOVE=CAP_MOVE,
     KEYS=0xBF60, LEVER=0x3C00, PRESS=0x8360, SIDES=0x0C00, NOT_UP=0x1C00,
     # tandem.state
     PHASE=0, ACT_KEPT=1, SUB=2, TRIES=3, POINT=4, PARTNER=8, JUMPED=12, ACT0=13, HELD=13, LEFT=14, POS=16,
     COUNT=18, CNT=20, LAST=22, CHAR0=24, START=26, TOTAL=28, SKIP=30,
+    DASH=31, DASH_MAX=DASH_MAX, CLOSER=0x40, FORWARD=0x0800, BLACKHEART=BLACKHEART,   # the dash in: its frames, 0 none, and CLOSER once it moves by itself; the list's forward
+    # in the freeze: the assist buttons held (ASSISTS), SECOND for the second partner, USED, and
+    # KEPT while the command's assist button has not been let go
+    ASKED=3, SECOND=2, USED=1, KEPT=4, LET_GO=0xFF - 4, STAYS=2 | 4, AT_FIRST=0x90 | 4, HOLD_AT=WINDOW - HOLD,
+    ASSISTS=0x90,
+    # and SIDE_PARTS bytes on: the list being recorded or played, the partner on its way out, and the
+    # other part of a freeze with a swap, if there is one: its partner, list and length
+    BASE=0, LEAVING=4, OTHER=8, PLACE=12, LENGTH=16,
+    PAUSE=PAUSE, HOLD=HOLD,
+    FILL=24, GO=26,             # as timed (s16s): the pause's frames so far, 0 out of it, and 1 once the recording is on
+    RING=0x8C0FF8C8, GLOW=0x8C0FF9C4, RISE=100,     # the last two parts of the hyper's flash (r4 &x,y,z), units above the feet
+    DASH_AT=20,                 # and how far from the opponent the dash in should be if it doesn't move by itself
+    PUSH=0x7E0,                 # in hit_box_tbl (+0x170): the standing push box, s16s in dots: centre x, half width
     # its phases
     P_NONE=0, P_FREEZE=1, P_ENTER=2, P_LIST=3, P_HYPER=4, P_LAST=5,
     # the list's steps (+SUB)
@@ -193,7 +239,7 @@ def f32(x):
     return struct.unpack('<I', struct.pack('<f', x))[0]
 
 
-CONSTS.update(POINT_FROM=4 * PARTNER_ONLY, TRIO1=TRIO1, TRIO2=TRIO2, F_EDGE=f32(80 * DOT_X), F_GAP=f32(GAP * DOT_X), F_LOW=f32(LOW * DOT_Y), F_HIGH=f32(192 * DOT_Y), F_SPD=f32(-9 * DOT_Y),
+CONSTS.update(POINT_FROM=4 * PARTNER_ONLY, TRIO1=TRIO1, TRIO2=TRIO2, F_EDGE=f32(80 * DOT_X), F_FRONT=f32(FRONT * DOT_X), F_LEAD=f32(LEAD * DOT_X), F_GLIDE=f32(GLIDE * DOT_X), F_DOT=f32(DOT_X), F_ONE=f32(1.0), F_GAP=f32(GAP * DOT_X), F_GAP2=f32(GAP_NEXT * DOT_X), F_LOW=f32(LOW * DOT_Y), F_HIGH=f32(192 * DOT_Y), F_SPD=f32(-9 * DOT_Y),
               F_ACC=f32(-0.375 * DOT_Y), AIRTIME=AIRTIME)
 
 SIDE_STATE = '''mov.b   @(2,{r}),r0         ! pl_no
@@ -203,6 +249,15 @@ SIDE_STATE = '''mov.b   @(2,{r}),r0         ! pl_no
         shll    r0
         mov.l   ={{tandem.state}},{d}
         add     r0,{d}'''
+
+
+SIDE_PARTS = 64                # from a side's tandem.state to its parts
+
+
+def parts(d, s='r13'):
+    """d = where the parts of the state in s are."""
+    return f'''mov     {s},{d}
+        add     #{SIDE_PARTS},{d}'''
 
 
 def asm(src):
@@ -216,6 +271,16 @@ def code_who():
         sts.l   pr,@-r15
         mov     r4,r14
         ''' + SIDE_STATE.format(r='r14', d='r13') + '''
+        ''' + parts('r5') + '''
+        mov.l   @(LEAVING,r5),r1
+        cmp/eq  r1,r14
+        bf      asked
+        mov.l   ={tandem.leave},r1
+        jsr     @r1
+        mov     r14,r4
+        bra     out
+        nop
+    asked:
         mov.b   @(PHASE,r13),r0
         tst     r0,r0
         bf      under
@@ -595,6 +660,23 @@ def code_activate():
         mov.w   r1,@(r0,r14)
         mov     r2,r0
         mov.w   r0,@(LAST,r13)
+        mov.w   =0x1D2,r0
+        mov.b   @(r0,r14),r0        ! pl_dir: 1 facing right
+        tst     r0,r0
+        mov.w   =FORWARD,r1
+        bt      facing
+        shlr    r1                  ! right
+    facing:
+        and     r1,r2
+        tst     r2,r2
+        movt    r1
+        mov     #1,r0
+        xor     r0,r1
+        mov     #DASH,r0
+        mov.b   r1,@(r0,r13)        ! forward held: the partner dashes in
+        mov.l   ={tandem.open},r1
+        jsr     @r1
+        nop
     ! the side's state
         mov.w   =0x1D0,r0
         mov.b   @(r0,r14),r0
@@ -610,11 +692,20 @@ def code_activate():
         mov.w   r0,@(START,r13)
         mov.w   r0,@(TOTAL,r13)
         mov.b   r0,@(SUB,r13)
-        mov.b   r0,@(TRIES,r13)
         mov.b   r0,@(JUMPED,r13)
         mov     #P_FREEZE,r0
         mov.b   r0,@(PHASE,r13)
         mov.b   r0,@(HELD,r13)
+        mov     r9,r0
+        tst     #0x80,r0            ! assist 1 or 2
+        movt    r0
+        shll    r0                  ! SECOND
+        or      #AT_FIRST,r0        ! the command's assist button is no press until it is let go or held for HOLD
+        mov.b   r0,@(ASKED,r13)
+        mov.l   ={tandem.modes},r1
+        mov.l   @(8,r1),r1
+        tst     r1,r1
+        bf      no                  ! the pause has its own gauge
         mov     r14,r4
         mov     r13,r5
         add     #LEFT,r5
@@ -666,11 +757,31 @@ def code_frame():
         mov.l   @(PARTNER,r13),r11
         cmp/eq  #P_FREEZE,r0
         bf      played
+        mov.l   ={tandem.modes},r1
+        mov.l   @(8,r1),r1
+        tst     r1,r1
+        bt      usual
+        mov     r14,r4
+        jsr     @r1
+        mov     r13,r5
+        tst     r0,r0
+        bt      reading
+        bra     held                ! not recording yet
+        nop
     ! the freeze. Its first two frames still see the pad cleared by the command
+    usual:
+        mov.b   @(ASKED,r13),r0
+        tst     #USED,r0
+        bf      reading
         mov.w   @(LEFT,r13),r0
         mov.w   =WINDOW2,r1
         cmp/gt  r1,r0
         bt      held
+    reading:
+        mov.l   ={tandem.extend},r1
+        mov     r14,r4
+        jsr     @r1
+        mov     r13,r5
         mov.l   ={tandem.modes},r1
         mov.l   @(4,r1),r1
         tst     r1,r1
@@ -678,9 +789,8 @@ def code_frame():
         mov.l   ={tandem.record},r1
     timed:
         mov     r14,r4
-        mov     r13,r5
         jsr     @r1
-        mov     r12,r6
+        mov     r13,r5
     held:
         mov.w   =0x1D0,r0
         mov     #29,r1
@@ -697,6 +807,7 @@ def code_frame():
         mov.w   r0,@(LEFT,r13)
         tst     r0,r0
         bf      tonext
+        mov.b   r0,@(TRIES,r13)     ! ASKED until now
         mov.b   @(ACT_KEPT,r13),r0
         mov     r0,r1
         mov.w   =0x1D0,r0
@@ -708,10 +819,10 @@ def code_frame():
         mov.w   @(r0,r14),r1
         mov.w   =0x340,r0
         mov.w   r1,@(r0,r14)        ! pl_new_lvbt: what is held is no press for the point
-        mov.l   ={tandem.enter},r1
+        mov.l   ={tandem.deal},r1
         mov     r14,r4
         jsr     @r1
-        mov     r13,r5
+        nop
         bra     gauge
         nop
     tonext:
@@ -763,6 +874,18 @@ def code_frame():
         mov.b   @(PHASE,r13),r0
         mov     #P_LAST,r1
         cmp/eq  r0,r1
+        bt      onward
+        cmp/eq  #P_HYPER,r0
+        bf      stays
+    onward:                         ! is there a part after this one?
+        mov.l   ={tandem.next},r1
+        mov     r14,r4
+        jsr     @r1
+        nop
+    stays:
+        mov.b   @(PHASE,r13),r0
+        mov     #P_LAST,r1
+        cmp/eq  r0,r1
         bt      zero
         cmp/eq  #P_HYPER,r0
         bt      zero
@@ -796,6 +919,9 @@ def code_frame():
         jsr     @r1
         mov     #GAUGE,r6
     next:
+        mov.l   ={tandem.gone},r1
+        jsr     @r1
+        nop
         add     #32,r13
         add     #1,r12
         mov     r12,r0
@@ -845,17 +971,445 @@ def code_frame():
     ''')
 
 
-RUNS_OF = '''        mov.l   ={tandem.runs},r7
-        tst     r6,r6
-        bt      side0
-        mov.w   =512,r0
-        add     r0,r7
-    side0:
+def runs(state):
+    """r7 = the list being recorded or played."""
+    return parts('r7', state) + '''
+        mov.l   @(BASE,r7),r7
 '''
 
 
+def code_extend():
+    """r4 = the point, r5 = the state: an assist button pressed in the freeze makes it MORE frames longer,
+    once. The partner's own, or the command's press of it held for HOLD frames: for MORE_COST levels. The other's: `tandem.swap`. With too little meter it
+    does nothing, and is not used up."""
+    return asm('''
+        mov.l   r14,@-r15
+        mov.l   r13,@-r15
+        sts.l   pr,@-r15
+        mov     r4,r14
+        mov     r5,r13
+        mov.w   =0x4DC,r0
+        mov.w   @(r0,r14),r0        ! pad_sw.now
+        and     #ASSISTS,r0
+        mov     r0,r1
+        mov.b   @(ASKED,r13),r0
+        tst     #USED,r0
+        bf      no
+        not     r0,r2
+        and     r1,r2               ! r2 = pressed on this frame
+        and     #STAYS,r0
+        or      r1,r0
+        mov.b   r0,@(ASKED,r13)
+        tst     #SECOND,r0
+        bt      first
+        shll2   r1                  ! assist 2 where assist 1 is
+        shll    r1
+        shll2   r2
+        shll    r2
+    first:
+        mov     r1,r0
+        tst     #0x80,r0
+        mov.b   @(ASKED,r13),r0
+        bf      down
+        and     #LET_GO,r0
+        mov.b   r0,@(ASKED,r13)
+    down:
+        tst     #KEPT,r0
+        bt      pressed
+        ''' + parts('r3') + '''
+        mov.w   @(FILL,r3),r0
+        cmp/eq  #HOLD,r0            ! held since the command: as if pressed again
+        bt      own
+        mov.w   @(LEFT,r13),r0
+        cmp/eq  #HOLD_AT,r0
+        bt      own
+    pressed:
+        tst     r2,r2
+        bt      no
+        mov     r2,r0
+        tst     #0x80,r0
+        bf      own
+        mov.l   ={tandem.swap},r1   ! the other's
+        jsr     @r1
+        nop
+        tst     r0,r0
+        bt      no
+        bra     longer
+        nop
+    own:
+        mov     #MORE_COST,r2
+        mov.w   =0x40C,r0
+        mov.l   @(r0,r14),r1
+        mov.b   @r1,r1              ! gauge_level
+        cmp/ge  r2,r1
+        bf      no
+        mov.l   =PL_GAUGE_SUB,r1
+        mov     r14,r4
+        jsr     @r1
+        mov     r2,r5
+    longer:
+        mov     #USED,r0
+        mov.b   r0,@(ASKED,r13)
+        mov.w   @(LEFT,r13),r0
+        mov.w   =MORE,r1
+        add     r1,r0
+        mov.w   r0,@(LEFT,r13)
+        ''' + parts('r3') + '''
+        mov.w   @(FILL,r3),r0
+        tst     r0,r0
+        bf      no                  ! still filling
+        mov     r14,r4              ! the gauge starts full again
+        mov     r13,r5
+        add     #LEFT,r5
+        mov.l   =TIMER_GAUGE_SET,r1
+        jsr     @r1
+        mov     #GAUGE,r6
+    no:
+        lds.l   @r15+,pr
+        mov.l   @r15+,r13
+        rts
+        mov.l   @r15+,r14
+    ''')
+
+
+def code_open():
+    """r13 = the state (kept), as a tandem begins: its list, and no other part."""
+    return asm('''
+        ''' + parts('r2') + '''
+        mov.l   ={tandem.state},r0
+        mov     r13,r1
+        sub     r0,r1               ! the side * 32
+        shll2   r1
+        shll2   r1
+        shll2   r1                  ! * ROOM
+        mov.l   ={tandem.runs},r0
+        add     r0,r1
+        mov.l   r1,@(BASE,r2)
+        mov     #0,r0
+        mov.l   r0,@(LEAVING,r2)
+        mov.l   r0,@(FILL,r2)       ! and GO
+        rts
+        mov.l   r0,@(OTHER,r2)
+    ''')
+
+
+def code_swap():
+    """r14 = the point, r13 = the state, in the freeze: the other partner's assist button. For SWAP_COST levels
+    what is pressed from here is that partner's part, on the list after the first one's. r0 = 1 if so, 0
+    if it does nothing: too little meter, or a partner that is knocked out or not free."""
+    return asm('''
+        mov.l   r11,@-r15
+        sts.l   pr,@-r15
+        mov.w   =0x40C,r0
+        mov.l   @(r0,r14),r1
+        mov.b   @r1,r1              ! gauge_level
+        mov     #SWAP_COST,r2
+        cmp/ge  r2,r1
+        bf      no
+        mov.b   @(2,r14),r0
+        and     #1,r0
+        shll2   r0
+        mov     r0,r1
+        add     r0,r0
+        add     r1,r0
+        mov.l   =VS,r2
+        add     #0x18,r2
+        add     r0,r2
+        mov.l   @(4,r2),r3
+        mov.b   @(ASKED,r13),r0
+        tst     #SECOND,r0
+        bf      other
+        mov.l   @(8,r2),r3
+    other:                          ! r3 = the other partner
+        mov.b   @r3,r1              ! be_flag
+        tst     r1,r1
+        bf      no
+        mov.w   =0x420,r0
+        mov.w   @(r0,r3),r1         ! vital_new
+        cmp/pl  r1
+        bf      no
+        mov.w   =0x2A0,r0
+        mov.w   @(r0,r3),r1         ! vital_red_wait
+        tst     r1,r1
+        bt      may
+    no:
+        bra     out
+        mov     #0,r0
+    may:
+        ''' + parts('r11') + '''
+        mov.w   @(COUNT,r13),r0
+        mov     r0,r1               ! r1 = the first part's length
+        mov.l   @(BASE,r11),r2
+        mov.l   r2,@(PLACE,r11)
+        mov.l   ={tandem.modes},r0
+        mov.l   @r0,r0
+        tst     r0,r0
+        bt      entries
+        add     r1,r2               ! as timed: 2 bytes a frame, to the last that has any
+        bra     sized
+        add     r1,r2
+    entries:
+        mov     r1,r0
+        shll2   r0
+        add     r0,r2
+    trim:                           ! the stick after its last press leads nowhere
+        tst     r1,r1
+        bt      sized
+        mov     r2,r0
+        add     #-4,r0
+        mov.b   @(3,r0),r0
+        tst     r0,r0
+        bf      sized
+        add     #-4,r2
+        bra     trim
+        add     #-1,r1
+    sized:
+        tst     r1,r1
+        bt      empty               ! nothing pressed: no first part
+        mov.l   r1,@(LENGTH,r11)
+        mov.l   r2,@(BASE,r11)
+        mov.l   @(PARTNER,r13),r0
+        mov.l   r0,@(OTHER,r11)
+    empty:
+        mov.l   r3,@(PARTNER,r13)
+        mov     #0,r0
+        mov.w   r0,@(COUNT,r13)
+        mov.w   r0,@(CNT,r13)
+        mov.w   r0,@(START,r13)
+        mov     #P_FREEZE,r0
+        mov.b   r0,@(HELD,r13)
+        mov.l   =PL_GAUGE_SUB,r1
+        mov     r14,r4
+        jsr     @r1
+        mov     #SWAP_COST,r5
+        mov     #1,r0
+    out:
+        lds.l   @r15+,pr
+        rts
+        mov.l   @r15+,r11
+    ''')
+
+
+def code_deal():
+    """r4 = the point, r13 = the state (kept), as the freeze ends: the first partner comes in."""
+    return asm('''
+        mov.l   r4,@-r15
+        sts.l   pr,@-r15
+        ''' + parts('r2') + '''
+        mov.l   @(OTHER,r2),r1
+        tst     r1,r1
+        bt      one
+        mov.l   ={tandem.turn},r1
+        jsr     @r1
+        nop
+        mov.l   @(LENGTH,r2),r1
+        tst     r1,r1
+        bf      one
+        mov.l   r1,@(OTHER,r2)      ! nothing pressed after the swap: the first part alone
+    one:
+        lds.l   @r15+,pr
+        mov.l   @r15+,r4
+        mov.l   ={tandem.enter},r1
+        jmp     @r1
+        mov     r13,r5
+    ''')
+
+
+def code_turn():
+    """r13 = the state: the other part is the one to play, and this one the other. r2 = the parts. Uses r0, r1, r3."""
+    return asm('''
+        ''' + parts('r2') + '''
+        mov.l   @(OTHER,r2),r1
+        mov.l   @(PARTNER,r13),r3
+        mov.l   r1,@(PARTNER,r13)
+        mov.l   r3,@(OTHER,r2)
+        mov.l   @(PLACE,r2),r1
+        mov.l   @(BASE,r2),r3
+        mov.l   r1,@(BASE,r2)
+        mov.l   r3,@(PLACE,r2)
+        mov.w   @(COUNT,r13),r0
+        mov     r0,r3
+        mov.l   @(LENGTH,r2),r0
+        mov.w   r0,@(COUNT,r13)
+        mov.l   r3,@(LENGTH,r2)
+        mov     #0,r0
+        mov.w   r0,@(POS,r13)
+        mov.w   r0,@(CNT,r13)
+        mov.b   r0,@(SUB,r13)
+        mov.b   r0,@(TRIES,r13)
+        mov.b   r0,@(JUMPED,r13)
+        mov     #SKIP,r1
+        add     r13,r1
+        rts
+        mov.b   r0,@r1
+    ''')
+
+
+def code_next():
+    """r4 = the point, r13 = the state (kept), in a part's last move or its hyper combo: with a part after
+    it, that partner jumps in once the move has touched the opponent or is over, after a hyper combo
+    once it is over. The one before ends its move and leaves (tandem.leave)."""
+    return asm('''
+        mov.l   r14,@-r15
+        mov.l   r12,@-r15
+        mov.l   r11,@-r15
+        sts.l   pr,@-r15
+        mov     r4,r12
+        ''' + parts('r11') + '''
+        mov.l   @(OTHER,r11),r1
+        tst     r1,r1
+        bt      out                 ! none
+        mov.b   @r1,r1              ! be_flag
+        tst     r1,r1
+        bf      out
+        mov.l   =VS,r1
+        mov.b   @(6,r1),r0          ! game_stop
+        tst     r0,r0
+        bf      out
+        mov.l   @(PARTNER,r13),r14
+        mov.b   @(PHASE,r13),r0
+        cmp/eq  #P_HYPER,r0
+        bt      look
+        mov.w   @(CNT,r13),r0       ! SETTLE frames, hit stop not counted
+        tst     r0,r0
+        bt      look
+        mov     r0,r1
+        mov.w   =0x1A0,r0
+        mov.b   @(r0,r14),r0        ! hit_stop
+        tst     r0,r0
+        bf      out
+        mov     r1,r0
+        add     #-1,r0
+        bra     out
+        mov.w   r0,@(CNT,r13)
+    look:
+        mov.l   ={tandem.ready},r1
+        jsr     @r1
+        nop
+        tst     r0,r0
+        bt      out
+        cmp/eq  #2,r0
+        bt      over
+        mov.b   @(PHASE,r13),r0
+        cmp/eq  #P_HYPER,r0
+        bt      out
+    over:
+        mov.l   ={tandem.turn},r1
+        jsr     @r1
+        nop
+        mov.l   r14,@(LEAVING,r11)
+        mov     #0,r0
+        mov.l   r0,@(OTHER,r11)
+        mov.l   ={tandem.enter},r1
+        mov     r12,r4
+        jsr     @r1
+        mov     r13,r5
+        mov     r12,r4
+        mov     r13,r5
+        add     #LEFT,r5
+        mov.l   =TIMER_GAUGE_SET,r1
+        jsr     @r1
+        mov     #GAUGE,r6
+    out:
+        lds.l   @r15+,pr
+        mov.l   @r15+,r11
+        mov.l   @r15+,r12
+        rts
+        mov.l   @r15+,r14
+    ''')
+
+
+def code_leave():
+    """r4 = a partner whose part is over, r5 = its side's parts: r0 = 1 it still acts, with nothing
+    pressed, to the end of its last move. Then 0, and once it stands it hops out, as team_end_ck has it do."""
+    return asm('''
+        mov     #0,r1
+        mov.b   @(5,r4),r0          ! routine_1: thrown or hit
+        tst     r0,r0
+        bf      free
+        mov.w   =0x420,r0
+        mov.w   @(r0,r4),r2
+        cmp/pl  r2
+        bf      free
+        mov.w   =0x1D0,r0
+        mov.b   @(r0,r4),r0
+        cmp/eq  #20,r0
+        bt      acts
+        cmp/eq  #21,r0
+        bt      acts
+        cmp/eq  #29,r0
+        bt      acts
+        cmp/eq  #34,r0
+        bt      acts
+        cmp/eq  #28,r0              ! on its way
+        bt      free
+        cmp/eq  #23,r0              ! down
+        bt      free
+        mov.w   =0x1F9,r0
+        mov.b   @(r0,r4),r0
+        cmp/eq  #2,r0
+        bt      free                ! in the air
+        mov.l   r14,@-r15
+        sts.l   pr,@-r15
+        mov     r4,r14
+        mov.w   =0x248,r0
+        mov.b   r1,@(r0,r14)        ! hyper_stop_flag
+        mov.w   =0x19D,r0
+        mov.b   r1,@(r0,r14)        ! dm_flag
+        mov     #3,r2
+        mov.w   =0x1ED,r0
+        mov.b   r2,@(r0,r14)        ! catch_ng_timer
+        mov     #2,r2
+        mov.w   =0x256,r0
+        mov.b   r2,@(r0,r14)        ! change_type
+        mov.l   =ACT_ST_SET,r1
+        jsr     @r1
+        mov     #28,r5
+        mov     #0,r0
+        mov.b   r0,@(6,r14)
+        mov.b   r0,@(7,r14)
+        mov.l   =COMBO_RESET,r1
+        jsr     @r1
+        mov     r14,r4
+        lds.l   @r15+,pr
+        mov.l   @r15+,r14
+    free:
+        rts
+        mov     #0,r0
+    acts:
+        mov.w   =0x4DC,r0
+        mov.w   r1,@(r0,r4)
+        rts
+        mov     #1,r0
+    ''')
+
+
+def code_gone():
+    """r13 = a side's state, each frame: the one on its way out is forgotten once it is off the screen, or
+    the fight is over."""
+    return asm('''
+        ''' + parts('r2') + '''
+        mov.l   @(LEAVING,r2),r1
+        tst     r1,r1
+        bt      no
+        mov.b   @r1,r0              ! be_flag
+        tst     r0,r0
+        bt      clear
+        mov.l   =VS,r1
+        mov.b   @r1,r0              ! vs_st
+        cmp/eq  #4,r0
+        bt      no
+    clear:
+        mov     #0,r0
+        mov.l   r0,@(LEAVING,r2)
+    no:
+        rts
+        nop
+    ''')
+
+
 def code_record():
-    """r4 = the point, r5 = the state, r6 = the side: this frame's stick and buttons onto the list."""
+    """r4 = the point, r5 = the state: this frame's stick and buttons onto the list."""
     return asm('''
         mov.w   =0x1D2,r0
         mov.b   @(r0,r4),r3         ! pl_dir
@@ -877,7 +1431,7 @@ def code_record():
         mov.w   =KEYS,r0
         extu.w  r0,r0
         and     r0,r1
-    ''' + RUNS_OF + '''
+        ''' + runs('r5') + '''
         mov.b   @(HELD,r5),r0       ! the stick held as it began, still the same?
         tst     r0,r0
         bt      begun
@@ -927,9 +1481,6 @@ def code_record():
         mov.b   r0,@(2,r6)
     new:
         mov.w   @(COUNT,r5),r0
-        mov     #RUNS,r1
-        cmp/ge  r1,r0
-        bt      done
         mov     r0,r1
         shll2   r1
         add     r7,r1
@@ -962,7 +1513,7 @@ def code_record():
 
 def code_timed_record():
     """`record` for the timed playback: the stick and buttons of every frame (u16), from the first
-    time one of them moves. COUNT ends after the last frame with anything held. A button already
+    frame, or for the second partner from the first time one of them moves. COUNT ends after the last frame with anything held. A button already
     held as the freeze begins is not read until it is pressed again (START: the ones pressed)."""
     return asm('''
         mov.w   =0x1D2,r0
@@ -990,7 +1541,9 @@ def code_timed_record():
         xor     r1,r0
         mov.w   =LEVER,r1
         tst     r1,r0
-        bt      quiet
+        bf      let
+        bra     faced               ! it counts as let go
+        mov     #0,r4
     let:
         mov     #0,r0
         mov.b   r0,@(HELD,r5)
@@ -1011,15 +1564,21 @@ def code_timed_record():
         xor     r0,r4
     faced:
         or      r2,r4
+        ''' + parts('r7', 'r5') + '''
+        mov.w   @(FILL,r7),r0
+        tst     r0,r0
+        bf      quiet               ! the pause: only what is held at its end counts
         mov.w   @(CNT,r5),r0
         mov     r0,r1
         or      r4,r0
         tst     r0,r0
-        bt      quiet               ! nothing yet
-        mov.w   =WINDOW,r0
-        cmp/ge  r0,r1
-        bt      quiet
-    ''' + RUNS_OF + '''
+        bf      keep
+        ''' + parts('r7', 'r5') + '''
+        mov.l   @(OTHER,r7),r0
+        tst     r0,r0
+        bf      quiet               ! the second partner's: nothing yet
+    keep:
+        ''' + runs('r5') + '''
         mov     r1,r0
         add     r0,r0
         mov.w   r4,@(r0,r7)
@@ -1035,9 +1594,109 @@ def code_timed_record():
     ''')
 
 
+def code_timed_pause():
+    """r4 = the point, r5 = the state, each frame of the freeze: r0 = 1 in the pause before the recording, else 0.
+    The gauge fills in it. A button pressed in it and still held at its end is pressed on the recording's first
+    frame, and a direction too, if it is not the one held since the command. The assist buttons work."""
+    return asm('''
+        mov.l   r14,@-r15
+        mov.l   r13,@-r15
+        mov.l   r12,@-r15
+        sts.l   pr,@-r15
+        mov     r4,r14
+        mov     r5,r13
+        ''' + parts('r12') + '''
+        mov.w   @(GO,r12),r0
+        tst     r0,r0
+        bt      pausing
+        bra     out
+        mov     #0,r0
+    pausing:
+        mov.w   @(FILL,r12),r0
+        tst     r0,r0
+        bf      on
+        mov     #PAUSE,r0           ! the gauge is as long as its time / its time as it is set
+        mov.w   r0,@(FILL,r12)
+        mov     r12,r5
+        add     #FILL,r5
+        mov.l   =TIMER_GAUGE_SET,r1
+        jsr     @r1
+        mov     #FILLING,r6
+        bra     wait
+        mov     #1,r0
+    on:
+        add     #1,r0
+        mov     #PAUSE,r1
+        cmp/ge  r1,r0
+        bt      go
+        mov.w   r0,@(FILL,r12)
+        mov     #3,r1
+        cmp/ge  r1,r0
+        bf      kept                ! two frames still see the pad cleared by the command
+        mov.l   ={tandem.extend},r1
+        mov     r14,r4
+        jsr     @r1
+        mov     r13,r5
+        mov.l   ={tandem_timed.record},r1
+        mov     r14,r4
+        jsr     @r1
+        mov     r13,r5
+    kept:
+        mov.w   @(FILL,r12),r0
+    wait:
+        mov.w   r0,@(FILL,r12)
+        mov.w   @(LEFT,r13),r0      ! tandem.frame takes it off again
+        add     #1,r0
+        mov.w   r0,@(LEFT,r13)
+        bra     out
+        mov     #1,r0
+    go:
+        mov     #0,r0
+        mov.w   r0,@(FILL,r12)      ! that gauge goes
+        mov     #1,r0
+        mov.w   r0,@(GO,r12)
+        mov     r14,r4
+        mov     r13,r5
+        add     #LEFT,r5
+        mov.l   =TIMER_GAUGE_SET,r1
+        jsr     @r1
+        mov     #GAUGE,r6
+        add     #-12,r15            ! the ring and glow
+        mov     #0x34,r0
+        fmov.s  @(r0,r14),fr3
+        fmov.s  fr3,@r15
+        mov     #0x38,r0
+        fmov.s  @(r0,r14),fr3
+        mov     #RISE,r1
+        lds     r1,fpul
+        float   fpul,fr4
+        fadd    fr4,fr3
+        mov     #4,r0
+        fmov.s  fr3,@(r0,r15)
+        mov     #0x3C,r0
+        fmov.s  @(r0,r14),fr3
+        mov     #8,r0
+        fmov.s  fr3,@(r0,r15)
+        mov.l   =RING,r1
+        jsr     @r1
+        mov     r15,r4
+        mov.l   =GLOW,r1
+        jsr     @r1
+        mov     r15,r4
+        add     #12,r15
+        mov     #0,r0
+    out:
+        lds.l   @r15+,pr
+        mov.l   @r15+,r12
+        mov.l   @r15+,r13
+        rts
+        mov.l   @r15+,r14
+    ''')
+
+
 def code_enter():
     """r4 = the point, r5 = the state: the partner jumps in from the screen's edge behind the point,
-    to land GAP in front of the opponent."""
+    to land where `tandem.come` takes it."""
     zero = [(0x1D6, 0x11), (0x1D4, 0), (0x1D5, 1), (0x1D9, 4), (0x1F9, 2), (0x1F4, 18), (0x1F2, 15), (0x1EB, 30), (0x1D3, 0)]
     return asm('''
         mov.l   r14,@-r15
@@ -1047,14 +1706,15 @@ def code_enter():
         mov     r4,r12
         mov     r5,r13
         mov.l   @(PARTNER,r13),r14
-    ! the list, from the first time the stick or a button moves
-        mov.b   @(2,r12),r0
-        and     #1,r0
-        mov     r0,r6
-    ''' + RUNS_OF + '''
+    ! the list. In order: from the first time the stick or a button moves
+        ''' + runs('r13') + '''
         mov.w   @(COUNT,r13),r0
         tst     r0,r0
         bt      listed
+        mov.l   ={tandem.modes},r0
+        mov.l   @r0,r0
+        tst     r0,r0
+        bf      listed              ! as timed: the wait too
         mov.w   @r7,r0
         tst     r0,r0
         bf      listed
@@ -1206,6 +1866,317 @@ def code_ready():
     ''')
 
 
+def code_come():
+    """r14 = the partner, r13 = the state: a frame of its way in (a jump's own speed has a limit for
+    each character), in what is left of AIRTIME. To FRONT in front of the point, or GAP in front of the
+    opponent if that is nearer. After a swap: GAP_NEXT in front of the opponent. r0 = its input: the first
+    forward of a dash in, just before it lands, so that the dash begins as it does."""
+    return asm('''
+        mov.w   @(TOTAL,r13),r0
+        tst     r0,r0
+        bt      there
+        lds     r0,fpul
+        float   fpul,fr3            ! frames left
+        add     #-1,r0
+        mov.w   r0,@(TOTAL,r13)
+        mov.w   =0x1D2,r0
+        mov.b   @(r0,r14),r3        ! r3 = it faces right
+        mov.w   =0x20C,r0
+        mov.l   @(r0,r14),r2        ! target_w
+        mov.l   @(POINT,r13),r1
+        mov     #0x34,r0
+        fmov.s  @(r0,r2),fr2
+        fmov.s  @(r0,r1),fr4
+        fmov.s  @(r0,r14),fr0
+        ''' + parts('r6') + '''
+        mov.l   @(LEAVING,r6),r6
+        mov.l   =F_GAP,r1
+        tst     r6,r6
+        bt      firstin
+        mov.l   =F_GAP2,r1
+    firstin:
+        lds     r1,fpul
+        fsts    fpul,fr1
+        mov.l   =F_FRONT,r1
+        lds     r1,fpul
+        fsts    fpul,fr5
+        tst     r3,r3
+        bf      fromleft
+        fneg    fr1
+        fneg    fr5
+    fromleft:
+        fsub    fr1,fr2             ! by the opponent
+        fadd    fr5,fr4             ! by the point
+        tst     r6,r6
+        bf      near
+        tst     r3,r3
+        bt      toleft
+        fcmp/gt fr4,fr2
+        bf      near
+        bra     chosen
+        fmov    fr4,fr2
+    toleft:
+        fcmp/gt fr2,fr4
+        bf      near
+        bra     chosen
+        fmov    fr4,fr2
+    near:                           ! it lands by the opponent: no dash
+        mov     #0,r1
+        mov     #DASH,r0
+        mov.b   r1,@(r0,r13)
+        mov     #0x34,r0
+    chosen:
+        fsub    fr0,fr2
+        fdiv    fr3,fr2
+        fadd    fr2,fr0
+        fmov.s  fr0,@(r0,r14)
+        mov     #DASH,r0
+        mov.b   @(r0,r13),r1
+        tst     r1,r1
+        bt      there
+        mov.w   @(TOTAL,r13),r0
+        cmp/eq  #3,r0
+        bt      tap
+        cmp/eq  #2,r0
+        bf      there
+    tap:
+        rts
+        mov.w   =FORWARD,r0
+    there:
+        rts
+        mov     #0,r0
+    ''')
+
+
+def code_dash():
+    """r14 = the partner, on the ground, r13 = the state: r1 = 1 in a dash in, and r0 = its input for this
+    frame. r1 = 0 if there is none or it is over: LEAD from touching the opponent, the dash ended, or
+    DASH_MAX. The dash is the second of two taps forward (both punches are Zangief's lariat); the first
+    was in the air. Until it moves by itself the partner slides on, GLIDE a frame."""
+    return asm('''
+        sts.l   pr,@-r15
+        mov     #DASH,r0
+        mov.b   @(r0,r13),r3
+        tst     r3,r3
+        bt      tonone
+        ''' + parts('r5') + '''
+        mov.w   =0x20C,r0
+        mov.l   @(r0,r14),r6        ! target_w
+        mov     #0x34,r0
+        fmov.s  @(r0,r6),fr2
+        fmov.s  @(r0,r14),fr0
+        fsub    fr0,fr2
+        fmov    fr2,fr4             ! fr4 > 0: it is to the right
+        fabs    fr2                 ! fr2 = how far it is
+        mov     r3,r0
+        and     #0x3F,r0
+        mov     r0,r4               ! r4 = its frames
+        cmp/eq  #1,r0
+        bf      going
+        mov.l   ={tandem.ready},r1
+        jsr     @r1
+        nop
+        cmp/eq  #2,r0
+        bt      going
+    tonone:
+        bra     none                ! not yet
+        nop
+    going:
+        mov     #DASH_MAX,r1
+        cmp/ge  r1,r4
+        bt      todone
+        mov     #8,r1
+        cmp/ge  r1,r4
+        bf      begins              ! it may not have begun
+        mov.w   =0x1D0,r0
+        mov.b   @(r0,r14),r0
+        cmp/eq  #10,r0
+        bt      begins
+    todone:
+        bra     done
+        nop
+    begins:
+        mov.b   @(1,r14),r0
+        extu.b  r0,r0
+        cmp/eq  #BLACKHEART,r0
+        bt      on
+        mov.w   =0x170,r0           ! how far the two bodies reach forward, and LEAD
+        mov.l   @(r0,r14),r1
+        mov.l   @(r0,r6),r2
+        mov.w   =PUSH,r0
+        add     r0,r1
+        add     r0,r2
+        mov.w   @(2,r1),r0          ! half width - centre x (negative is forward)
+        mov     r0,r7
+        mov.w   @r1,r0
+        sub     r0,r7
+        mov.w   @(2,r2),r0
+        add     r0,r7
+        mov.w   @r2,r0
+        sub     r0,r7
+        lds     r7,fpul
+        float   fpul,fr1
+        mov.l   =F_DOT,r1
+        lds     r1,fpul
+        fsts    fpul,fr3
+        fmul    fr3,fr1
+        mov.l   =F_LEAD,r1
+        lds     r1,fpul
+        fsts    fpul,fr3
+        fadd    fr3,fr1
+        fcmp/gt fr2,fr1
+        bt      done
+        mov     r3,r0
+        tst     #CLOSER,r0
+        bf      on
+        mov     #1,r0
+        cmp/eq  r0,r4
+        bt      glide
+        mov     #DASH_AT,r0
+        fmov.s  @(r0,r5),fr3
+        mov.l   =F_ONE,r1
+        lds     r1,fpul
+        fsts    fpul,fr1
+        fadd    fr2,fr1
+        fcmp/gt fr1,fr3
+        bf      glide
+        mov     r3,r0
+        or      #CLOSER,r0          ! the dash moves
+        bra     on
+        mov     r0,r3
+    glide:
+        mov.l   =F_GLIDE,r1
+        lds     r1,fpul
+        fsts    fpul,fr1
+        fsub    fr1,fr2
+        mov     #DASH_AT,r0
+        fmov.s  fr2,@(r0,r5)
+        fldi0   fr3
+        fcmp/gt fr3,fr4
+        bt      ahead
+        fneg    fr1
+    ahead:
+        fadd    fr1,fr0
+        mov     #0x34,r0
+        fmov.s  fr0,@(r0,r14)
+    on:
+        add     #1,r3
+        mov     #DASH,r0
+        mov.b   r3,@(r0,r13)
+        mov     #1,r1
+        bra     out
+        mov.w   =FORWARD,r0
+    done:
+        mov     #0,r3
+        mov     #DASH,r0
+        mov.b   r3,@(r0,r13)
+    none:
+        mov     #0,r1
+        mov     #0,r0
+    out:
+        lds.l   @r15+,pr
+        rts
+        nop
+    ''')
+
+
+def code_cap():
+    """r10 = an entry with no button and no up in it, for the ground, r12 = the list, r13 = the state, r2 = its
+    stick (kept): r3 = the frames it is played at most. Let go for long after a stick that may have
+    begun a motion: until that is over, as it was. A side held from the press before to the next: a frame."""
+    return asm('''
+        mov.w   =LEVER,r5
+        tst     r2,r2
+        bf      held
+        mov     #CAP_NONE,r3
+        mov.b   @(2,r10),r0
+        extu.b  r0,r0
+        mov     #14,r1
+        cmp/gt  r1,r0
+        bf      end                 ! not for long
+        mov     r10,r6
+        mov.w   =0x1000,r7
+        mov     #0,r4               ! r4 = a down before it
+    back:
+        cmp/hi  r12,r6
+        bf      ahead
+        add     #-4,r6
+        mov.w   @r6,r0
+        and     r5,r0
+        tst     r0,r0
+        bt      none
+        cmp/eq  r7,r0
+        bf      over                ! a direction that may begin a motion
+        bra     back
+        mov     #1,r4
+    none:
+        mov.b   @(3,r6),r0
+        tst     r0,r0
+        bf      back
+        mov.b   @(2,r6),r0
+        extu.b  r0,r0
+        cmp/gt  r1,r0
+        bf      back                ! let go for long: what is before that is over
+    ahead:
+        tst     r4,r4
+        bt      end
+        mov.w   @(COUNT,r13),r0     ! after a down only an up makes one: a flash kick
+        shll2   r0
+        mov     r0,r4
+        add     r12,r4
+        mov     r10,r6
+        mov.w   =0x2000,r7
+    next:
+        add     #4,r6
+        cmp/hs  r4,r6
+        bt      end
+        mov.w   @r6,r0
+        tst     r7,r0
+        bf      over
+        mov.b   @(3,r6),r0
+        tst     r0,r0
+        bt      next
+    end:
+        rts
+        nop
+    over:
+        rts
+        mov     #17,r3
+    held:
+        mov.w   =0x1000,r0
+        tst     r0,r2
+        bt      side
+        rts
+        mov     #CAP_DOWN,r3
+    side:
+        mov     #CAP_MOVE,r3
+        cmp/hi  r12,r10
+        bf      end
+        mov     r10,r6
+        add     #-4,r6
+        mov.w   @r6,r0
+        and     r5,r0
+        cmp/eq  r2,r0
+        bf      end
+        mov.b   @(3,r6),r0
+        tst     r0,r0
+        bt      end
+        mov.w   @(COUNT,r13),r0
+        shll2   r0
+        mov     r0,r4
+        add     r12,r4
+        add     #8,r6
+        cmp/hs  r4,r6
+        bt      end
+        mov.w   @r6,r0
+        and     r5,r0
+        cmp/eq  r2,r0
+        bf      end
+        rts
+        mov     #1,r3
+    ''')
+
+
 def code_waits():
     """r14 = the partner: r0 = 1 it is in a normal jump and higher than LOW. Uses r1, fr0, fr1."""
     return asm('''
@@ -1336,10 +2307,7 @@ PLAY_HEAD = '''
         mov     r4,r14
         mov     r5,r13
         mov     #0,r11              ! r11 = the input
-        mov.b   @(2,r14),r0
-        and     #1,r0
-        mov     r0,r6
-    ''' + RUNS_OF + '''
+        ''' + runs('r13') + '''
         mov     r7,r12              ! r12 = the list
         mov.b   @(5,r14),r0         ! routine_1: thrown or hit
         extu.b  r0,r0
@@ -1355,40 +2323,20 @@ PLAY_HEAD = '''
         bt      list
         cmp/eq  #P_ENTER,r0
         bf      last
-    ! coming in: to GAP in front of the opponent, wherever it goes (a jump's own speed has a
-    ! limit for each character)
-        mov.w   @(TOTAL,r13),r0
-        tst     r0,r0
-        bt      there
-        lds     r0,fpul
-        float   fpul,fr3            ! frames left
-        add     #-1,r0
-        mov.w   r0,@(TOTAL,r13)
-        mov.w   =0x20C,r0
-        mov.l   @(r0,r14),r2        ! target_w
-        mov     #0x34,r0
-        fmov.s  @(r0,r2),fr2
-        fmov.s  @(r0,r14),fr0
-        mov.l   =F_GAP,r1
-        lds     r1,fpul
-        fsts    fpul,fr1
-        mov.w   =0x1D2,r0
-        mov.b   @(r0,r14),r0
-        tst     r0,r0
-        bf      fromleft
-        fneg    fr1
-    fromleft:
-        fsub    fr1,fr2
-        fsub    fr0,fr2
-        fdiv    fr3,fr2
-        fadd    fr2,fr0
-        mov     #0x34,r0
-        fmov.s  fr0,@(r0,r14)
-    there:
+        mov.l   ={tandem.come},r1   ! coming in
+        jsr     @r1
+        nop
+        mov     r0,r11
         mov.w   =0x1F9,r0
         mov.b   @(r0,r14),r0
         cmp/eq  #2,r0
         bt      toemit
+        mov.l   ={tandem.dash},r1   ! landed: the dash in, if there is one
+        jsr     @r1
+        nop
+        mov     r0,r11
+        tst     r1,r1
+        bf      toemit
         mov.l   ={tandem.ready},r1
         jsr     @r1
         nop
@@ -1411,6 +2359,10 @@ PLAY_HEAD = '''
         bt      toemit
         cmp/eq  #34,r0
         bt      toemit
+        ''' + parts('r2') + '''
+        mov.l   @(OTHER,r2),r0
+        tst     r0,r0
+        bf      toemit              ! free, and the next partner comes: tandem.next
     tolet:
         bra     let
         nop
@@ -1513,23 +2465,11 @@ PLAY_LIST = '''    list:
         mov.w   =0x2000,r0
         tst     r0,r2
         bf      up
-        tst     r2,r2
-        bf      moved
-        mov     #CAP_NONE,r3
-        mov.b   @(2,r10),r0
-        extu.b  r0,r0
-        mov     #14,r1
-        cmp/gt  r1,r0
-        bf      capped
-        bra     capped              ! let go for long: a motion before it is over, as it was
-        mov     #17,r3
-    moved:
-        mov     #CAP_DOWN,r3
-        mov.w   =0x1000,r0
-        tst     r0,r2
-        bf      capped
+        mov.l   ={tandem.cap},r1
+        jsr     @r1
+        nop
         bra     capped
-        mov     #CAP_MOVE,r3
+        nop
     ! up, on the ground: with a press right after it, part of a command (a turn of the stick, a
     ! charge up), so a frame of it. Else a jump: held until it starts, as after a launcher
     up:
@@ -1938,6 +2878,8 @@ TIMED_LIST = '''
         bra     emit
         mov.b   r0,@(JUMPED,r13)
     finish:
+        mov     #SETTLE,r0          ! its last press may not have begun its move yet (tandem.next)
+        mov.w   r0,@(CNT,r13)
         mov     #P_LAST,r0
         mov.b   r0,@(PHASE,r13)
         bra     last
@@ -1954,6 +2896,8 @@ def code_timed_play():
 
 
 def code_team_end():
+    """team_end_ck(the point, its two partners): sends out those that stand free. Not in a tandem: a
+    partner whose part is over leaves by itself (tandem.leave)."""
     return asm('''
         mov.b   @(2,r4),r0
         and     #1,r0
@@ -2212,8 +3156,9 @@ def row_variants():
 
 HEADER = '''# Tandem Attack (Marvelous Mayhem). Generated by tools/tandem.py; edit that, not this file.
 #
-# LP + LK + assist 1, or HP + HK + assist 2 (2 levels): the fight freezes, the player presses a
-# string of moves, and that partner jumps in and does them while the point plays on.
+# LP + LK + assist 1, or HP + HK + assist 2 (1 level): the fight freezes, the player presses a
+# string of moves, and that partner jumps in and does them while the point plays on. That
+# partner's assist button makes the freeze longer for 1 level, or the other one swaps partner for 2.
 # See tools/tandem.py for how it works.'''
 
 
@@ -2253,10 +3198,21 @@ def main():
     for name, fn, note in (('who', code_who, "each character's frame start: the command, the partner's input"),
                            ('activate', code_activate, 'the command, the checks, the cost, the flash and freeze'),
                            ('frame', code_frame, 'each frame: the freeze, the ends, team_no kept goes back'),
+                           ('extend', code_extend, 'an assist button in the freeze: longer'),
+                           ('open', code_open, 'the list'),
+                           ('swap', code_swap, "the other partner's button in the freeze: a part for it"),
+                           ('deal', code_deal, 'the freeze ends: the first part'),
+                           ('turn', code_turn, 'the other part'),
+                           ('next', code_next, 'the next partner comes in'),
+                           ('leave', code_leave, 'the one before ends its move'),
+                           ('gone', code_gone, 'and is forgotten'),
                            ('record', code_record, "a freeze frame's input onto the list"),
                            ('enter', code_enter, 'the partner jumps in'),
+                           ('come', code_come, 'its way in'),
+                           ('dash', code_dash, 'its dash in'),
                            ('ready', code_ready, 'can the partner start its next move?'),
                            ('landing', code_landing, 'does its next press wait for the ground?'),
+                           ('cap', code_cap, 'how long is a stick position played?'),
                            ('waits', code_waits, 'may a pause in its jump go on?'),
                            ('play', code_play, "the partner's input from the list"),
                            ('team_end', code_team_end, 'team_end_ck, not for a side in a tandem'),
@@ -2270,9 +3226,9 @@ def main():
         L += caves.piece_lines('tandem.' + name, c, r, note=note)
         total += len(c)
     L += caves.piece_lines('tandem.throws', throws_table(), note="the command throws: character, com[0], move number")
-    L += caves.piece_lines('tandem.state', bytes(64), note='32 bytes a side: see CONSTS in tools/tandem.py')
-    L += caves.piece_lines('tandem.modes', bytes(8), note="another playback's play and record (tandem_timed), or 0")
-    L += caves.piece_lines('tandem.runs', bytes(1024), note='the list, 128 entries of 4 bytes a side')
+    L += caves.piece_lines('tandem.state', bytes(2 * SIDE_PARTS), note='32 bytes a side, then 32 a side for the parts: see CONSTS in tools/tandem.py')
+    L += caves.piece_lines('tandem.modes', bytes(12), note="another playback's play, record and pause (tandem_timed), or 0")
+    L += caves.piece_lines('tandem.runs', bytes(2 * ROOM), note='the list, ROOM bytes a side')
     L += caves.piece_lines('tandem.com', bytes(32), note="the command's own work, 16 bytes a side")
     out.write_text('\n'.join(L) + '\n')
     print(f'wrote {out.name} ({total} bytes of code)')
@@ -2280,9 +3236,11 @@ def main():
         return
     L = HEADER_TIMED.splitlines() + ['', 'file /1ST_READ.BIN',
          caves.edit_line('tandem.modes+00', bytes(4), '{tandem_timed.play}', "the partner's input"),
-         caves.edit_line('tandem.modes+04', bytes(4), '{tandem_timed.record}', "a freeze frame's input"), '']
+         caves.edit_line('tandem.modes+04', bytes(4), '{tandem_timed.record}', "a freeze frame's input"),
+         caves.edit_line('tandem.modes+08', bytes(4), '{tandem_timed.pause}', 'the pause before the recording'), '']
     for name, fn, note in (('play', code_timed_play, "the partner's input, a recorded frame a frame"),
-                           ('record', code_timed_record, "a freeze frame's stick and buttons")):
+                           ('record', code_timed_record, "a freeze frame's stick and buttons"),
+                           ('pause', code_timed_pause, 'the pause before it: the gauge fills, then a flash')):
         c, r = fn()
         L += caves.piece_lines('tandem_timed.' + name, c, r, note=note)
     OUT_TIMED.write_text('\n'.join(L) + '\n')
