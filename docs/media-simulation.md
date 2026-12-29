@@ -141,8 +141,8 @@ sc.save('clip.mp4')
   script (every 5th frame, and its places) against `tests/autotest/sim_hashes.json`. It also
   fails if the script's place jumps.
 
-`M.cells()` lists the 308 cells: 11 attacks against 13 defences, with and without the call, and
-True Reversals against the Shoryuken. `M.stem(a, d, tr, call)` names a cell's files.
+`M.cells()` lists the 290 cells: 10 attacks against 14 defences, with and without the call (a tag
+only without it), and True Reversals against the Shoryuken. `M.stem(a, d, tr, call)` names a cell's files.
 
 ### The state model
 

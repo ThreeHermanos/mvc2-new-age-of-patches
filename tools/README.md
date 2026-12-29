@@ -1,5 +1,7 @@
 # Tools
 
+To call these from your own code, see [docs/toolkit-api.md](../docs/toolkit-api.md).
+
 ## For players
 
 | Tool | What it does | Needs |
