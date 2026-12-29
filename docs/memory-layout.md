@@ -2011,6 +2011,24 @@ Power Drain and Goodnight Sugah set it to the drained character's id and call `p
 writes her own id (0x0A) back before it returns, so no check ever passes and none of those moves
 runs. The move viewer marks them "never runs".
 
+The Mayhem feature `rogue_steal_moves` (`tools/rogue_steal_moves.py`) lets the checks pass. It edits
+bytes in place in her code (S_PL0AA to F.BIN, one copy a slot, 0x8000 apart from 8CE30000; offsets in the
+file):
+
+- 0x46D8, the store in `power_set`, and 0x5AC, the one in `lose` (`pl0a_main`, a power's timer
+  runs out) are nops. `power_type` keeps the character she stole from until her next steal.
+- `power_set` reads em's own id (+0x01) where it read `power_type`: to look the power up (0x45D8) and to
+  switch on a character's special case (0x4602). `lose` calls it with Rogue herself as em, which gives no
+  power, so the powers end as in the original game.
+- `pl0a_tlocal_init` (0x4910) clears `tlocal` from +0x2AC (0x4928, 0x49CA), after `power_type`. It runs when
+  she tags in, at her win pose and under Anakaris's curse. A match starts with `tlocal_clear` in the main
+  program, which clears all 0x80 bytes from +0x2A4.
+
+A power's number comes from a byte per character id (`power_no`, 0x508C in the same files): 1 Attack,
+2 Defense, 3 Speed, 4 Super Armor, 5 Life. Power 6 is Gauge Up, a hyper combo bar at once with its own
+pop-up, and no character has it. The Mayhem feature `rogue_plus_bar` (`tools/rogue_plus_bar.py`) gives it
+to the characters picked. Rogue's own byte has to stay 0, because `power_set` runs on her when a power ends.
+
 Some normals that look unused are picked by a held direction, the range, a chain or a state:
 Hayato's 20/6 to 20/12 and 20/14 to 20/17 (later hits of a chain), Storm's 11/6 and 11/7 (↓ or ↑ + j.MP), Doom's
 12/2 and Shuma-Gorath's 12/5 (↓ + j.HK high enough above the ground), Thanos's 8/3 (← + HK),

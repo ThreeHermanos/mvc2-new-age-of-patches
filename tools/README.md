@@ -25,7 +25,7 @@ You only ever run `mvc2.py`, or the release's program made from it. See the main
 | `extra_jump.py` | Extra Jump: `patches/extra_jump.patch` (`extra_jump.core`), `patches/extra_jump/` | `game/` |
 | `wall_jump.py` | Wall Jump: `patches/wall_jump.patch` (`wall_jump.core`), `patches/wall_jump/` | `game/` |
 | `armor.py` | Armor: `patches/armor.patch`, `patches/armor/` (types: `armor_type.py`) | `game/` |
-| `char_table.py` | Shared by `infinite_air.py`, `parry.py`, `universal_cancel.py`, `extra_jump.py`, `wall_jump.py` and `armor.py`: the per-character patches (a byte per character id in the feature's table) and their `features.txt` block | — |
+| `char_table.py` | Shared by `infinite_air.py`, `parry.py`, `universal_cancel.py`, `extra_jump.py`, `wall_jump.py` and `armor.py` (and the `features.txt` block of `rogue_plus_bar.py`): the per-character patches (a byte per character id in the feature's table) and their `features.txt` block | — |
 | `start_commands.py` | The start command list that Custom Combo, Speed-Up and Flight (and any later feature with a start command) let each character choose from: the shared command records (`patches/start_commands.patch`, feature `start_commands.core`), the per-character menu, and `python tools/start_commands.py`, which lists the commands each character already has a move on | `game/` |
 | `short_jump.py` | Short Jump: `patches/short_jump.patch`, `patches/short_jump/` | `game/` |
 | `speed_up.py` | Speed-Up: `patches/speed_up.patch`, `patches/speed_up/` and its two options | `game/` |
@@ -39,6 +39,8 @@ You only ever run `mvc2.py`, or the release's program made from it. See the main
 | `partner_play.py` | A partner that plays from the point's controller, shared by Variable Cross and Always Escape Win Poses: `patches/partner_play.patch` | `game/` |
 | `variable_cross.py` | Variable Cross: `patches/variable_cross.patch` | `game/` |
 | `samurai_teleport.py` | Silver Samurai: Teleport: `patches/samurai_teleport.patch` | `game/` |
+| `rogue_steal_moves.py` | Rogue: Borrowed Moves: `patches/rogue_steal_moves.patch` | `game/` |
+| `rogue_plus_bar.py` | Rogue: Gauge Up: `patches/rogue_plus_bar.patch` (`rogue_plus_bar.core`), `patches/rogue_plus_bar/` | `game/` |
 | `quick_training.py` | Quicker Training Mode: `patches/quick_training.patch` | `game/` |
 | `patch_notes.py` | Writes the page's data (`web/src/data/notes.json`) from `patch_notes.xlsx`, the generators and `patches/features.txt`, then builds the React app in `web/` into `patch_notes.html` (`--no-build`: only the data) | `openpyxl`, Node.js |
 | `build_site.py` | Builds the whole website (the patch notes, the move viewer, the memory map, the sources) into `site/` for a static host; see [docs/hosting.md](../docs/hosting.md) | Node.js |

@@ -986,6 +986,65 @@ quick_rise: quick_rise
 teabag: teabag
 anakaris_fist: anakaris_fist
 dan_crouching_taunt: dan_crouching_taunt
+rogue_steal_moves: rogue_steal_moves
+# >>> rogue_plus_bar: written by tools/rogue_plus_bar.py
+# rogue_plus_bar = Psylocke, Cable, M. Bison; rogue_plus_bar.all = every character; rogue_plus_bar.<character> = one character (any mix).
+# rogue_plus_bar.core is the shared code they all need.
+rogue_plus_bar: +rogue_plus_bar.psylocke +rogue_plus_bar.cable +rogue_plus_bar.m_bison
+rogue_plus_bar.all: +rogue_plus_bar.ryu +rogue_plus_bar.zangief +rogue_plus_bar.guile +rogue_plus_bar.morrigan +rogue_plus_bar.anakaris +rogue_plus_bar.strider +rogue_plus_bar.cyclops +rogue_plus_bar.wolverine +rogue_plus_bar.psylocke +rogue_plus_bar.iceman +rogue_plus_bar.spider_man +rogue_plus_bar.venom +rogue_plus_bar.doom +rogue_plus_bar.tron +rogue_plus_bar.jill +rogue_plus_bar.hayato +rogue_plus_bar.ruby_heart +rogue_plus_bar.sonson +rogue_plus_bar.amingo +rogue_plus_bar.marrow +rogue_plus_bar.cable +rogue_plus_bar.chun_li +rogue_plus_bar.mega_man +rogue_plus_bar.roll +rogue_plus_bar.akuma +rogue_plus_bar.bb_hood +rogue_plus_bar.felicia +rogue_plus_bar.charlie +rogue_plus_bar.sakura +rogue_plus_bar.dan +rogue_plus_bar.cammy +rogue_plus_bar.dhalsim +rogue_plus_bar.m_bison +rogue_plus_bar.ken +rogue_plus_bar.gambit +rogue_plus_bar.storm +rogue_plus_bar.sabretooth +rogue_plus_bar.magneto +rogue_plus_bar.shuma_gorath +rogue_plus_bar.war_machine +rogue_plus_bar.silver_samurai +rogue_plus_bar.omega_red +rogue_plus_bar.spiral +rogue_plus_bar.colossus +rogue_plus_bar.iron_man +rogue_plus_bar.blackheart +rogue_plus_bar.thanos +rogue_plus_bar.jin +rogue_plus_bar.captain_commando +rogue_plus_bar.bone_wolverine +rogue_plus_bar.servbot
+rogue_plus_bar.core: rogue_plus_bar
+rogue_plus_bar.ryu: rogue_plus_bar/ryu +rogue_plus_bar.core
+rogue_plus_bar.zangief: rogue_plus_bar/zangief +rogue_plus_bar.core
+rogue_plus_bar.guile: rogue_plus_bar/guile +rogue_plus_bar.core
+rogue_plus_bar.morrigan: rogue_plus_bar/morrigan +rogue_plus_bar.core
+rogue_plus_bar.anakaris: rogue_plus_bar/anakaris +rogue_plus_bar.core
+rogue_plus_bar.strider: rogue_plus_bar/strider +rogue_plus_bar.core
+rogue_plus_bar.cyclops: rogue_plus_bar/cyclops +rogue_plus_bar.core
+rogue_plus_bar.wolverine: rogue_plus_bar/wolverine +rogue_plus_bar.core
+rogue_plus_bar.psylocke: rogue_plus_bar/psylocke +rogue_plus_bar.core
+rogue_plus_bar.iceman: rogue_plus_bar/iceman +rogue_plus_bar.core
+rogue_plus_bar.spider_man: rogue_plus_bar/spider_man +rogue_plus_bar.core
+rogue_plus_bar.venom: rogue_plus_bar/venom +rogue_plus_bar.core
+rogue_plus_bar.doom: rogue_plus_bar/doom +rogue_plus_bar.core
+rogue_plus_bar.tron: rogue_plus_bar/tron +rogue_plus_bar.core
+rogue_plus_bar.jill: rogue_plus_bar/jill +rogue_plus_bar.core
+rogue_plus_bar.hayato: rogue_plus_bar/hayato +rogue_plus_bar.core
+rogue_plus_bar.ruby_heart: rogue_plus_bar/ruby_heart +rogue_plus_bar.core
+rogue_plus_bar.sonson: rogue_plus_bar/sonson +rogue_plus_bar.core
+rogue_plus_bar.amingo: rogue_plus_bar/amingo +rogue_plus_bar.core
+rogue_plus_bar.marrow: rogue_plus_bar/marrow +rogue_plus_bar.core
+rogue_plus_bar.cable: rogue_plus_bar/cable +rogue_plus_bar.core
+rogue_plus_bar.chun_li: rogue_plus_bar/chun_li +rogue_plus_bar.core
+rogue_plus_bar.mega_man: rogue_plus_bar/mega_man +rogue_plus_bar.core
+rogue_plus_bar.roll: rogue_plus_bar/roll +rogue_plus_bar.core
+rogue_plus_bar.akuma: rogue_plus_bar/akuma +rogue_plus_bar.core
+rogue_plus_bar.bb_hood: rogue_plus_bar/bb_hood +rogue_plus_bar.core
+rogue_plus_bar.felicia: rogue_plus_bar/felicia +rogue_plus_bar.core
+rogue_plus_bar.charlie: rogue_plus_bar/charlie +rogue_plus_bar.core
+rogue_plus_bar.sakura: rogue_plus_bar/sakura +rogue_plus_bar.core
+rogue_plus_bar.dan: rogue_plus_bar/dan +rogue_plus_bar.core
+rogue_plus_bar.cammy: rogue_plus_bar/cammy +rogue_plus_bar.core
+rogue_plus_bar.dhalsim: rogue_plus_bar/dhalsim +rogue_plus_bar.core
+rogue_plus_bar.m_bison: rogue_plus_bar/m_bison +rogue_plus_bar.core
+rogue_plus_bar.ken: rogue_plus_bar/ken +rogue_plus_bar.core
+rogue_plus_bar.gambit: rogue_plus_bar/gambit +rogue_plus_bar.core
+rogue_plus_bar.storm: rogue_plus_bar/storm +rogue_plus_bar.core
+rogue_plus_bar.sabretooth: rogue_plus_bar/sabretooth +rogue_plus_bar.core
+rogue_plus_bar.magneto: rogue_plus_bar/magneto +rogue_plus_bar.core
+rogue_plus_bar.shuma_gorath: rogue_plus_bar/shuma_gorath +rogue_plus_bar.core
+rogue_plus_bar.war_machine: rogue_plus_bar/war_machine +rogue_plus_bar.core
+rogue_plus_bar.silver_samurai: rogue_plus_bar/silver_samurai +rogue_plus_bar.core
+rogue_plus_bar.omega_red: rogue_plus_bar/omega_red +rogue_plus_bar.core
+rogue_plus_bar.spiral: rogue_plus_bar/spiral +rogue_plus_bar.core
+rogue_plus_bar.colossus: rogue_plus_bar/colossus +rogue_plus_bar.core
+rogue_plus_bar.iron_man: rogue_plus_bar/iron_man +rogue_plus_bar.core
+rogue_plus_bar.blackheart: rogue_plus_bar/blackheart +rogue_plus_bar.core
+rogue_plus_bar.thanos: rogue_plus_bar/thanos +rogue_plus_bar.core
+rogue_plus_bar.jin: rogue_plus_bar/jin +rogue_plus_bar.core
+rogue_plus_bar.captain_commando: rogue_plus_bar/captain_commando +rogue_plus_bar.core
+rogue_plus_bar.bone_wolverine: rogue_plus_bar/bone_wolverine +rogue_plus_bar.core
+rogue_plus_bar.servbot: rogue_plus_bar/servbot +rogue_plus_bar.core
+# <<< rogue_plus_bar
 # >>> armor: written by tools/armor.py
 # armor = every character; armor.<character> = one character (any mix).
 # armor.core is the shared code they all need.

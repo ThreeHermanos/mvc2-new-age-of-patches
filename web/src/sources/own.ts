@@ -92,6 +92,11 @@ export const OWN: Topic[] = [
     '`all_move.c` and `pl_sub.c` (`game_stop`, `hyper_stop_set`) show when the bats can leave.',
     'Dan\'s `sp_jburaiken` (`s_pl23.c`) shows an air hyper\'s hold and fall.',
   ] },
+  { title: 'Rogue\'s steals', items: [
+    '`tools/rogue_steal_moves.py` and `tools/rogue_plus_bar.py` make them, and `tests/autotest/test_rogue_steal_moves.py` and `test_rogue_plus_bar.py` play them in Flycast.',
+    'Her powers, the moves and the checks for them are in `s_pl0a.c` (`power_set`, `pl0a_main`, `leap_ck`, `screw_ck`, `shungoku_ck`, `pl0a_sp_unison`).',
+    'What a tag and a match start clear is in `pl_sub.c` (`pl_change_set`, `tlocal_clear`) and `s_pl0a.c` (`pl0a_tlocal_init`).',
+  ] },
   { title: 'Unused engine code', items: [
     'The game mechanics page reads it from `pl_sw.c` (`net_rule_set`), `pl_dmg.c`, `vs_sys.c` (`ko_ck`), `pl_com.c` (`partner_ck`), `pl_act.c` (`act_get_up`, `pl_stand_ck`, `act_fall`), `dc/home_menu.c` and `dc/system.c`.',
     'The get-up\'s overwrite and action 16\'s callers are checked in 1ST_READ.BIN with `tools/sh4.py`.',

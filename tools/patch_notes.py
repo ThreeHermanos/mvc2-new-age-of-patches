@@ -68,6 +68,7 @@ import flight_speed  # noqa: E402
 import flight_takeoff  # noqa: E402
 import extra_jump_count  # noqa: E402
 import air_dash_speed  # noqa: E402
+import rogue_plus_bar  # noqa: E402
 import wall_jump  # noqa: E402
 import armor_type  # noqa: E402
 import tandem  # noqa: E402
@@ -140,7 +141,7 @@ ROSTER_SETTINGS = [flight_takeoff.row_char_settings(), [flight_speed.row_char_se
 # Rows picked by character through tools/char_table.py: row feature id -> its generator.
 CHAR_TABLE = {'infinite_air': 'infinite_air', 'parry': 'parry', 'universal_cancel': 'universal_cancel',
               'extra_jump': 'extra_jump', 'wall_jump': 'wall_jump',
-              'armor': 'armor'}
+              'armor': 'armor', 'rogue_plus_bar': 'rogue_plus_bar'}
 
 generate()                       # the generated patches (not committed) are read below
 feats, default, order, needs, conflicts, gens = load_features()
@@ -181,8 +182,8 @@ def roster(ids, orig, all_id, rec=None, fixed=None, off=None):
     'Recommended' button's characters (None: no button); default: picked when the
     feature is checked (every character); fixed: [key, name, why] of characters who
     have it already, listed with a checkbox that is always checked and can't be changed;
-    off: why every other selectable character can't have it (listed with a checkbox
-    that is never checked)."""
+    off: why every other selectable character can't have it, one reason for all or
+    {id: reason} (listed with a checkbox that is never checked)."""
     keys = lambda c: [mg.slug(i) for i in c]
     r = {'chars': [[mg.slug(i), mg.NAMES[i]] for i in sorted(ids, key=lambda i: mg.NAMES[i])],
          'orig': keys(orig), 'all': all_id, 'rec': keys(rec) if rec else None,
@@ -192,7 +193,7 @@ def roster(ids, orig, all_id, rec=None, fixed=None, off=None):
     rest = [i for i in char_table.IDS if i not in ids and i not in dict(fixed or ())]
     if rest:
         assert off, f'roster leaves out {[mg.NAMES[i] for i in rest]} without saying why'
-        r['off'] = [[mg.slug(i), mg.NAMES[i], off] for i in rest]
+        r['off'] = [[mg.slug(i), mg.NAMES[i], off[i] if isinstance(off, dict) else off] for i in rest]
     return r
 
 
@@ -224,6 +225,8 @@ rom['armor']['csets'] = [armor_type.row_char_setting()]
 _wall = wall_jump.native((ROOT / 'game' / '1ST_READ.BIN').read_bytes())   # they wall jump already
 rom['wall_jump'] = roster([i for i in char_table.IDS if i not in _wall], [i for i in char_table.IDS if i not in _wall], None,
                           fixed=[(i, 'Already wall jumps in the original game') for i in _wall])
+rom['rogue_plus_bar'] = {**roster(rogue_plus_bar.IDS, rogue_plus_bar.START, 'rogue_plus_bar.all', off=rogue_plus_bar.OFF),
+                         'default': [mg.slug(i) for i in rogue_plus_bar.START]}
 for f, tool in (('magic_rom', 'magic_rom_gen'), ('air_dash', 'magic_rom_gen'), ('flight', 'flight'),
                 ('speed_up', 'speed_up'), ('custom_combo', 'custom_combo'), ('ground_combos', 'ground_combos'), ('short_jump', 'short_jump'),
                 *CHAR_TABLE.items()):

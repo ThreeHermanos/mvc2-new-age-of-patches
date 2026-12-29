@@ -45,17 +45,20 @@ def char_patches(name, piece, what, tool, file='/1ST_READ.BIN', ids=IDS, values=
                                                f'{NAMES[i]}: ' + (values or {}).get(i, (1, 'on'))[1]) + '\n')
 
 
-def write_features(name, core, tool, extra=(), old=(), ids=IDS, more=None, top=''):
+def write_features(name, core, tool, extra=(), old=(), ids=IDS, more=None, top='', orig=None):
     """The <name> block of features.txt, between markers. The first time it takes the
     place of the lines in `old` (the feature's earlier lines). extra: more lines
     (options) after the core line. more: {character id: patch files} a character's
     feature takes besides its own (a string for all of them, or a dict). top: more
-    tokens for the every-character line."""
+    tokens for the every-character line. orig: the characters the plain <name> builds,
+    when that isn't all of them; <name>.all is then every character."""
     begin, end = f'# >>> {name}: written by tools/{tool}.py', f'# <<< {name}'
     L = [begin,
-         f'# {name} = every character; {name}.<character> = one character (any mix).',
+         f'# {name} = {"every character" if orig is None else ", ".join(NAMES[i] for i in orig)}; '
+         + (f'{name}.all = every character; ' if orig is not None else '') + f'{name}.<character> = one character (any mix).',
          f'# {name}.core is the shared code they all need.',
-         f'{name}: ' + ' '.join(f'+{name}.{slug(i)}' for i in ids) + (f' {top}' if top else ''),
+         f'{name}: ' + ' '.join(f'+{name}.{slug(i)}' for i in (ids if orig is None else orig)) + (f' {top}' if top else ''),
+         *([f'{name}.all: ' + ' '.join(f'+{name}.{slug(i)}' for i in ids) + (f' {top}' if top else '')] if orig is not None else []),
          f'{name}.core: {core}', *extra]
     if isinstance(more, str):
         more = {i: more for i in ids}
