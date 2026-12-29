@@ -32,7 +32,8 @@ Shuma-Gorath, Silver Samurai, Spiral, Jin), still gives that. OFF lists who can'
 pl_gauge_add refuses the bar while Rogue has a Speed power running (SPEED_UP_CK), and the
 drain still ends her current power, as any drain does. No new code.
 
-With rogue_steal_moves, a picked character still gives their move.
+With rogue_steal_moves, a picked character still gives their move. This power has no timer to
+end it, so the move stays until her next steal or a tag.
 """
 import sys
 from pathlib import Path

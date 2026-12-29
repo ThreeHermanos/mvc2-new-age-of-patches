@@ -1,6 +1,6 @@
 """Rogue's borrowed moves (rogue_steal_moves, tools/rogue_steal_moves.py): Rogue on point
 steals from the opponent's point with Power Drain (down, down-back, back + HK), then does
-the move she takes. She keeps it when the power runs out and when she tags out, until she
+the move she takes. She loses it when the power runs out, when she tags out and when she
 steals from somebody else. On the original game the drain gives the power alone.
 """
 from dsl import test
@@ -167,34 +167,58 @@ def state(s, name):
 
 
 def over(r, name, marker=0):
-    """No part of a power is left. marker: Speed and Super Armour leave theirs, in the original game too."""
+    """No part of a power is left."""
     got = [r[f'{name}.{k}'] for k in ('power', 'atk', 'dfn', 'flag', 'timers', 'speed', 'armor')]
     return r.eq(got, [marker, 0, 0, 0, 0, 0, 0], 'power, atck_pow, def_pow, armor_flag, timers, speed_up_timer, armor_timer')
 
 
 def expiry(slug, cid, frames, name, move, sp, marker=0):
-    @test('rogue_steal_moves', f'steal from {slug} and wait out the power: the power ends' + (f', the {name} stays' if move else ''),
+    """marker: what a Speed or Super Armor power leaves in +0xCC in the original game."""
+    @test('rogue_steal_moves', f'steal from {slug} and wait out the power: it ends' + (f', and the {name} with it' if move else ''),
           p1=TEAM, p2=f'{slug}+ryu+ken', timeout=frames + 900, original=True)
     def _(s):
         drain(s, slug)
         s.wait(frames)
         s.neutral()
         state(s, 'expired')
-        s.check('the power is over', lambda r: over(r, 'expired', marker))
+        s.check('the power is over', lambda r: over(r, 'expired', marker if s.original else 0))
+        s.check('her own id', lambda r: r.eq(r['expired.pt'], ROGUE, 'power_type'))
         if s.original:
-            s.check('her own id', lambda r: r.eq(r['expired.pt'], ROGUE, 'power_type'))
             return
-        s.check('whom she stole from', lambda r: r.eq((r['drained.pt'], r['expired.pt']), (cid, cid), 'power_type'))
+        s.check('during the power: whom she stole from', lambda r: r.eq(r['drained.pt'], cid, 'power_type'))
         if move:
             does(s, slug, name, move, sp, 'm')
-            s.check(f'the {name} still comes out', lambda r: r.true(did(r, sp, 'm'), 'the move', 'seen', rows(r)[-1:]))
+            s.check(f'no {name}', lambda r: r.true(not did(r, sp, 'm'), 'the move', 'never', rows(r)[-1:]))
 
 
-expiry('ken', 0x27, 940, 'Shoryuken', qcf_k, LEAP)                          # Attack: 900 frames, ends in lose
-expiry('zangief', 0x01, 940, 'Spinning Pile Driver', spd, SCREW)            # Defence, the same
-expiry('cammy', 0x24, 640, 'Cannon Drill', qcf_k, SPIKE, 3)                 # Speed: 600 frames, no lose
-expiry('juggernaut', 0x29, 940, 'Earthquake Punch', charge, None, 4)        # Super Armour: 900 frames, no lose
-expiry('captain_america', 0x0B, 940, None, None, None)                      # a special case in power_set, read again from lose
+def during(slug, frames, timer, name, move, sp):
+    @test('rogue_steal_moves', f'steal from {slug}: the {name} still comes out late in the power', p1=TEAM, p2=f'{slug}+ryu+ken',
+          timeout=frames + 900)
+    def _(s):
+        left = s.pt[0].field(timer, 'u32')
+        s.watch('t', left=left, pt=s.pt[0].field(POWER_TYPE, 'u32'))
+        drain(s, slug)
+        s.wait(frames)
+        s.snap('late', left=left)
+        does(s, slug, name, move, sp, 'm')
+        s.wait(200)
+        s.unwatch('t')
+        s.check('the power is still on', lambda r: r.true(0 < r['late.left'] < 300, 'its timer', '1 to 299', r['late.left']))
+        s.check(f'the {name}', lambda r: r.true(did(r, sp, 'm'), 'the move', 'seen', rows(r)[-1:]))
+        s.check('the move goes when the timer is at 0', lambda r: r.eq(
+            {d['left'] for d in rows(r, 't') if d['pt'] == ROGUE}, {0}, 'the timer with her own id back'))
+
+
+expiry('ken', 0x27, 940, 'Shoryuken', qcf_k, LEAP)                          # Attack: 900 frames
+expiry('zangief', 0x01, 940, 'Spinning Pile Driver', spd, SCREW)            # Defense, the same
+expiry('akuma', 0x1E, 940, 'Shun Goku Satsu', shungoku, SHUNGOKU)           # Attack
+expiry('cammy', 0x24, 640, 'Cannon Drill', qcf_k, SPIKE, 3)                 # Speed: 600 frames
+expiry('wolverine', 0x07, 640, 'Berserker Barrage', qcf_k, BARRAGE, 3)
+expiry('bone_wolverine', 0x39, 640, 'Berserker Barrage', qcf_k, BARRAGE, 3)
+expiry('juggernaut', 0x29, 940, 'Earthquake Punch', charge, None, 4)        # Super Armor: 900 frames
+expiry('captain_america', 0x0B, 940, None, None, None)                      # a special case in power_set
+during('cammy', 250, 0x2D8, 'Cannon Drill', qcf_k, SPIKE)
+during('juggernaut', 480, 0x2E0, 'Earthquake Punch', charge, None)
 
 
 def tag(s):
@@ -208,7 +232,7 @@ def tag(s):
         s.wait(200)
 
 
-@test('rogue_steal_moves', 'steal from Ken, tag out and in: the power is gone, the Shoryuken stays', p1=TEAM, p2='ken+guile+morrigan',
+@test('rogue_steal_moves', 'steal from Ken, tag out and in: the power and the Shoryuken are gone', p1=TEAM, p2='ken+guile+morrigan',
       timeout=2400, original=True)
 def _(s):
     drain(s, 'ken')
@@ -217,11 +241,8 @@ def _(s):
     s.check('Rogue is back', lambda r: r.eq(r['in.id'], ROGUE, 'character'))
     s.check('no power', lambda r: r.eq([r[f'in.{k}'] for k in ('atk', 'dfn', 'flag', 'timers')], [0, 0, 0, 0], 'atck_pow, def_pow, armor_flag, timers'))
     does(s, 'ken', 'Shoryuken', qcf_k, LEAP, 'm')
-    if s.original:
-        s.check('no Shoryuken', lambda r: r.true(not did(r, LEAP, 'm'), 'the move', 'never', None))
-        return
-    s.check('whom she stole from', lambda r: r.eq(r['in.pt'], 0x27, 'power_type'))
-    s.check('the Shoryuken comes out', lambda r: r.true(did(r, LEAP, 'm'), 'the move', 'seen', rows(r)[-1:]))
+    s.check('no Shoryuken', lambda r: r.true(not did(r, LEAP, 'm'), 'the move', 'never', None))
+    s.check('nobody', lambda r: r.eq(r['in.pt'], 0, 'power_type'))
 
 
 def replaced(slug, cid, power):
