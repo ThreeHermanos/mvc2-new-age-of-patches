@@ -30,11 +30,10 @@ the decompilation's):
    pl_sp_type (+0x1E9) = 11, act_st_set(N_SUPER). Otherwise on to pl1b_com_ck.
    sp_shichisei's pl_hyper_start(..., 1) takes the bar.
  - Her animations. 22/11 to 22/15 all point at one 5-frame placeholder (that
-   group 15/2 and 24/0 also play). New frames (FRAMES below) go over a 12-frame
-   Kikouken loop at section 5 +0x3DE4 that no animation table, continuation or
-   pl_char_set2 reaches (one of six such spans in her file). Animation offsets
-   are char_adrs + the table's word, and char_adrs differs by slot, so they must
-   be in her own file.
+   group 15/2 and 24/0 also play). New frames go over spans of her file that no
+   animation table, continuation or pl_char_set2 reaches (SPANS below: her
+   leftover frames). Animation offsets are char_adrs + the table's word, and
+   char_adrs differs by slot, so they must be in her own file.
      22/11 the start: Kaku Yoku Da's tuck (12/5 frame 0), then the wind-up of
            her jumping LK, a side kick (12/0 frame 0; it carries cg_type 1, which
            shichisei_start waits for to start the dash and the flash), then the
@@ -53,22 +52,21 @@ the decompilation's):
            by the thrower's pl_dir) flings it on backward. The code never steps
            the pose (shichisei_throw holds it).
      22/15 landing: her jump landing (1/3).
- - The stars. 23/14 to 23/16 point at her entrance; they become a twinkling
-   point of light (16: the first two frames of the Kikoushou ball, sprites 416
-   and 417), a steady one (15: 416) and Alcor (14: the Kikouken's spark, 382).
-   Those sprites are drawn away from their origin, so the stars' places
-   (shl1b_00_10_pos, 0x8C1548BC) move by each sprite's offset, to put each light
-   where the code places its star. The places are MvC1's: the shape and size
-   are kept, moved right so the constellation covers the screen as in MvC1.
- - The kanji. There is no art for them (23/9 to 23/13 point at her entrance,
-   like 23/14 to 23/16). Kind 9 shows the first frame of its animation without
-   moving it, at frames 36, 46, 74, 84 and 98 of the freeze, until the freeze
-   effect ends. Those animations point at frames of her own kicks instead
-   (POSES: her Tenshokyaku, flying kicks and a side kick, frames already inside
-   her group-20 animations), so five after-images of her come out where the
-   kanji were. Their places (shl1b_00_9_pos, 0x8C154874, two on the right first,
-   then three on the left) are moved on screen: the game's put them in the
-   middle and off the left edge.
+ - The pictures. The move's own art is in her file, in no frame: sprites 433 to
+   437 are the five characters of its name (TITLE), and 438 to 458 are three star
+   flashes, small, medium and large (STARS), each ending in a small point of light.
+   The code asks for them as 23/9 to 23/13 (kind 9: each character shows still, at
+   frames 36, 46, 74, 84 and 98 of the freeze, until the freeze effect ends) and
+   23/14 to 23/16 (kind 10: the eighth star Alcor, the two steady ones, the other
+   five), but all eight point at her entrance. New frames show the art, and the
+   tables point at them. A star flashes once, then its point twinkles. The
+   sprites are centred on their origin, so the game's own places (shl1b_00_9_pos
+   0x8C154874, shl1b_00_10_pos 0x8C1548BC) are right as they are.
+ - The stars' colours. Their cells ask for palette line 14, and she has 8 (0 to 7), so
+   they were drawn in whatever another line held, dark blue and black. Of her 458
+   sprites only these 21 do. Their pixels are a ramp, 1 the core to 8 the rim, and her
+   line 2, which the title characters use, is one of the same length, white to blue, the
+   same in all six of her colours: the cells ask for line 2.
  - The effects. The freeze effect (kind 8) runs one of three routines a frame
    from a table (0x8C154848: wait, count, hold). All three point at the piece
    `chun_li_shichisei.fx`, which adds, then goes on to the game's routine:
@@ -81,7 +79,7 @@ the decompilation's):
      the hold's last BURST frames, every 2nd frame: a hit mark (hitmark_set
        kind SPARK_KIND) at a random point on the victim, each with a hit sound
        (hit_se_req(victim, SPARK_SE), the sound her hyper hits make through
-       hit_se_tbl), a burst after the after-images, just before the knock-away.
+       hit_se_tbl), a burst just before the knock-away.
  - The contact hit. Record 0x5D (pl1b_at_shichisei) is empty: it becomes her
    Senretsu Kyaku kick (record 0x45) at CONTACT_DAMAGE, one hit. The knock-away
    is the game's own record 0x22 (32 damage).
@@ -118,17 +116,6 @@ COM_SW_SET = 0x8C055C3A
 ACT_ST_SET = 0x8C0530D8
 REC = [3, 0xA100, SP_SHICHISEI, 0, 0x1000, 0x1800, 0x0800, 0x0060]   # what com_shichisei holds
 
-KANJI_POS = 0x8C154874         # shl1b_00_9_pos: 5 x (x, y) floats
-# kind 9's five pictures (23/9 to 23/13, in the order they show): frames already in
-# her group-20 animations (section 5 offsets), their sprites, and their places
-# (the sprite's origin, her feet, on the 640 x 480 picture; an unzoomed kind-9
-# picture shows at (x - POSE_X0, y - 33), measured on screen)
-POSES = [(0x43B8, 0xA3, (590, 430), 'Tenshokyaku (20/13 f4)'),
-         (0x4470, 0xC6, (600, 320), 'flying kick (20/5 f2)'),
-         (0x43E0, 0xA5, (60, 430), 'Tenshokyaku (20/13 f6)'),
-         (0x53BC, 0x9E, (170, 420), 'side kick (20/10 f2)'),
-         (0x4448, 0xC4, (55, 335), 'flying kick (20/5 f0)')]
-POSE_X0 = 113
 FX_TABLE = 0x8C154848          # shl1b_00_shichisei_move's table: wait, count, hold
 FX_ORIG = [0x8C08B366, 0x8C08B3B0, 0x8C08B3F4]
 SYS, FLASH_WHITE_SET, SCR_QUAKE = 0x8C26823C, 0x8C030F9E, 0x8C26A518 + 5
@@ -138,19 +125,20 @@ BURST = 24                     # the hold's last frames with sparks
 SPARK_SE = 3                   # hit_se_req's sound: the common bank's heaviest hit (her hyper hits' own)
 SPARK_KIND = 4                 # hitmark_set's mark
 BG_COLOURS = [3, 2, 3, 4]      # the hold's background colours, 8 frames each (red, green, red, white)
-STAR_POS = 0x8C1548BC          # shl1b_00_10_pos: 8 x (x, y) floats
-STAR_ANIM = [16, 16, 16, 15, 16, 16, 15, 14]   # shl1b_00_10_tbl's animations (23/n) by star
-DOT_X, DOT_Y = 1.6666666, 2.142857
+TITLE = [433, 434, 435, 436, 437]      # the move's name, one sprite a character (23/9 to 23/13)
+STARS = [(14, range(438, 444), 'small star (Alcor)'),
+         (15, range(444, 451), 'medium star'),
+         (16, range(451, 459), 'large star')]   # 23/n, the flash's sprites; the last two are its point of light
+STAR_LINE, STAR_LINE_OLD = 2, 14       # the palette line the stars' cells ask for, and asked for
+FLASH, TWINKLE = 3, 5          # frames each sprite of the flash shows, and each of the last two
 
 CONTACT_DAMAGE = 4
 SENRETSU_REC, CONTACT_REC, THROW_REC = 0x45, 0x5D, 0x22
 
 TURN = 0x2F4A                  # shichisei_throw: em->pl_dir = em->disp_dir = em->pl_dir ^ 1 (the xor, kept)
-ZOOM_STAR, STAR_SCALE = 1, 4000    # the stars' zoom record and size (thousandths)
-ZOOM_ALCOR, ALCOR_SCALE = 2, 1500
-FIT, FIT_TO = 1.0, (355.0, 65.0)    # the constellation's scale and top-left place (see star_lines)
-FREE = 0x3DE4                  # section 5 offset of the unreached span the frames go in
-FREE_LEN = 244
+# spans of section 5 no animation reaches: (offset, length), her leftover frames
+SPANS = {'kikouken': (0x3DE4, 244), 'kick_a': (0x31AC, 164), 'kick_b': (0x3380, 164),
+         'low': (0x1714, 44), 'jump': (0x1910, 24)}
 
 
 def u32(d, o):
@@ -182,33 +170,15 @@ def frame(src, ctr, end=False, cg_type=None, grip=None, atck=None, box=None):
     return bytes(f)
 
 
-def light(sprite, ctr, end=False, zoom=0):
-    """An effect frame showing one of her sprites, no boxes, no sound (as 23/0's),
-    drawn through zoom record `zoom` (+0xD, 0 none)."""
-    return (bytes([0, 0, ctr, 0x80 if end else 0]) + struct.pack('<H', sprite) + bytes([0, 0, 0x80, 0, 0, 0, 0, zoom])
-            + bytes(6))
-
-
-def sprite_centre(d, s0, s1, k):
-    """The middle of sprite k from her origin, in dots (x as stored, y down)."""
-    a = s1 + u32(d, s1 + 4 * k)
-    cnt = struct.unpack_from('<H', d, a)[0]
-    px = py = 0
-    xs, ys = [], []
-    for j in range(cnt):
-        dx, dy, fl, part = struct.unpack_from('<hhHH', d, a + 2 + 8 * j)
-        px -= dx
-        py -= dy
-        lw, lh = d[s0 + u32(d, s0 + 4 * part)], d[s0 + u32(d, s0 + 4 * part) + 1]
-        xs += [px, px + 8 * lw]
-        ys += [py, py + 8 * lh]
-    return (min(xs) + max(xs)) / 2, (min(ys) + max(ys)) / 2
+def picture(sprite, ctr, end=False):
+    """An effect frame showing one of her sprites, no boxes, no sound (as 23/0's)."""
+    return bytes([0, 0, ctr, 0x80 if end else 0]) + struct.pack('<H', sprite) + bytes([0, 0, 0x80]) + bytes(11)
 
 
 def dat_lines():
     d = game_files.read(DAT)
     S = struct.unpack_from('<16I', d, 0)
-    s0, s1, s5, s8 = S[0], S[1], S[5], S[8]
+    s5, s8 = S[5], S[8]
     gt = s5 + 0x100
     group = lambda g: s5 + u32(d, gt + 4 * g)
     anim = lambda g, i: u32(d, group(g) + 4 * i)
@@ -227,8 +197,6 @@ def dat_lines():
     kick = frames_of(12, 0)                 # jumping LK, a side kick: wind-up, kick (box), kick, recover
     assert [struct.unpack_from('<H', f, 4)[0] for f in kick[:3]] == [196, 198, 198]
     assert kick[1][0x12] == 0x13 and kick[2][0x12] == 0x4A       # with and without the attack box
-    spark = frames_of(23, 0)
-    assert struct.unpack_from('<H', spark[0], 4)[0] == 382
     placeholder = anim(22, 11)
     assert all(anim(22, i) == placeholder for i in range(11, 16)) and placeholder == 0x4DA8
     entrance = anim(18, 0)
@@ -236,56 +204,54 @@ def dat_lines():
     for g, i, off in ((1, 9, 0x0C54), (1, 3, 0x0B74)):
         assert anim(g, i) == off
 
-    # the new animations, one after another from FREE
-    start = FREE
-    start_f = [frame(tuck[0], 4), frame(kick[0], 3, cg_type=1), frame(kick[1], 60, end=True)]
-    hold = start + 20 * 3 + 4
-    hold_f = [frame(kick[2], 60, end=True, grip=9)]
-    star = hold + 24
-    star_f = [light(416, 6, zoom=ZOOM_STAR), light(417, 6, end=True, zoom=ZOOM_STAR)]
-    steady = star + 44
-    steady_f = [light(417, 60, end=True, zoom=ZOOM_STAR)]
-    alcor = steady + 24
-    alcor_f = [light(382, 60, end=True, zoom=ZOOM_ALCOR)]
-    end = alcor + 24
-    assert end - FREE <= FREE_LEN
-    blob = (b''.join(start_f) + struct.pack('<I', start + 40) +
-            b''.join(hold_f) + struct.pack('<I', hold) +
-            b''.join(star_f) + struct.pack('<I', star) +
-            b''.join(steady_f) + struct.pack('<I', steady) +
-            b''.join(alcor_f) + struct.pack('<I', alcor))
-    assert len(blob) == end - FREE
+    # the new animations, placed in the spans: each one its frames, then the offset
+    # of the frame it goes on at (none for a title character, which never moves on)
     L = [f'file /{DAT}    # Chun-Li: section 5 (animations) at 0x{s5:X}, section 8 (hit records) at 0x{s8:X}',
-         '# new frames, over a Kikouken loop no animation reaches (section 5 +0x3DE4)']
-    names = [(start, 'start 22/11: tuck (12/5 f0)'), (start + 20, 'wind-up (12/0 f0), cg_type 1: dash and flash'),
-             (start + 40, 'side kick (12/0 f1), held'), (start + 60, 'goes on at the kick'),
-             (hold, 'freeze 22/14: the kick (12/0 f2), grip 9, no attack box'), (hold + 20, 'stays'),
-             (star, 'star 23/16: light 416'), (star + 20, 'light 417'), (star + 40, 'loops'),
-             (steady, 'steady star 23/15: light 416'), (steady + 20, 'stays'),
-             (alcor, 'Alcor 23/14: spark 382'), (alcor + 20, 'stays')]
-    for k, (off, note) in enumerate(names):
-        nxt = names[k + 1][0] if k + 1 < len(names) else end
-        L.append(line(s5 + off, d[s5 + off:s5 + nxt], blob[off - FREE:nxt - FREE], note))
-    # zoom records (SPR_PRM, 16 bytes each before the group table; all of hers are
-    # 1000/1000 and no frame of hers picks one): two of them enlarge the lights. With
-    # no turn, sprite_disp scales the sprite about its origin (the centre fields are
-    # only for a turn), so star_lines places the origins by the scaled middle.
-    L.append('# zoom records the star frames pick (+0xD): the lights enlarged')
-    for z, scale in ((ZOOM_STAR, STAR_SCALE), (ZOOM_ALCOR, ALCOR_SCALE)):
-        a = s5 + 16 * z
-        assert struct.unpack_from('<HHHhhH', d, a) == (1000, 1000, 0, 0, 0, 0)
-        new = struct.pack('<HH', scale, scale)
-        L.append(line(a, d[a:a + 4], new, f'zoom record {z}: x{scale / 1000:g}'))
+         '# new frames, over leftover frames no animation reaches']
+    at = {k: o for k, (o, _) in SPANS.items()}
+
+    def put(span, frames, loop, note):
+        """Frames into a span, one patch line each; loop is the frame to go on at."""
+        off = o = at[span]
+        parts = [(f, note if k == 0 else f'frame {k}') for k, f in enumerate(frames)]
+        if loop is not None:
+            parts.append((struct.pack('<I', off + 20 * loop), f'goes on at frame {loop}'))
+        for b, n in parts:
+            L.append(line(s5 + o, d[s5 + o:s5 + o + len(b)], b, n))
+            o += len(b)
+        assert o <= sum(SPANS[span]), span
+        at[span] = o
+        return off
+
+    start = put('kikouken', [frame(tuck[0], 4), frame(kick[0], 3, cg_type=1), frame(kick[1], 60, end=True)], 2,
+                'start 22/11: tuck (12/5 f0), wind-up (12/0 f0, cg_type 1: dash and flash), side kick (12/0 f1)')
+    hold = put('kikouken', [frame(kick[2], 60, end=True, grip=9)], 0,
+               'freeze 22/14: the kick (12/0 f2), grip 9, no attack box')
+    star = {}
+    for (n, sprites, note), span in zip(STARS, ('kikouken', 'kick_b', 'kick_a')):
+        k = len(sprites) - 1
+        star[n] = put(span, [picture(s, TWINKLE if j >= k - 1 else FLASH, end=j == k) for j, s in enumerate(sprites)],
+                      k - 1, f'{note} 23/{n}: sprites {sprites[0]} to {sprites[-1]}')
+    title = [put(span, [picture(s, 60, end=True)], None, f'title character {k + 1} of 5, 23/{9 + k}: sprite {s}')
+             for k, (s, span) in enumerate(zip(TITLE, ('kikouken', 'kick_b', 'low', 'low', 'jump')))]
     L.append('# animation tables')
-    for g, i, new, note in ((22, 11, start, 'start and dash'), (22, 13, 0x0C54, 'bounced off: falling (1/9)'),
-                            (22, 14, hold, 'the freeze'), (22, 15, 0x0B74, 'landing (1/3)'),
-                            (23, 14, alcor, 'Alcor'), (23, 15, steady, 'steady star'), (23, 16, star, 'star')):
+    tables = [(22, 11, start, 'start and dash'), (22, 13, 0x0C54, 'bounced off: falling (1/9)'),
+              (22, 14, hold, 'the freeze'), (22, 15, 0x0B74, 'landing (1/3)')]
+    tables += [(23, 9 + k, o, f'title character {k + 1}') for k, o in enumerate(title)]
+    tables += [(23, n, star[n], note) for n, _, note in STARS]
+    for g, i, new, note in tables:
         a = group(g) + 4 * i
         L.append(line(a, d[a:a + 4], struct.pack('<I', new), f'{g}/{i}: {note}'))
-    for k, (off, sprite, _, note) in enumerate(POSES):
-        assert struct.unpack_from('<H', d, s5 + off + 4)[0] == sprite, note
-        a = group(23) + 4 * (9 + k)
-        L.append(line(a, d[a:a + 4], struct.pack('<I', off), f'23/{9 + k}, kanji picture {k}: {note}'))
+    L.append(f'# the stars\' cells (dx, dy, attr, part): palette line {STAR_LINE_OLD}, which she has not -> {STAR_LINE}, white to blue')
+    for _, sprites, _ in STARS:
+        for s in sprites:
+            a = S[1] + u32(d, S[1] + 4 * s)
+            for j in range(struct.unpack_from('<H', d, a)[0]):
+                o = a + 2 + 8 * j + 4
+                attr = struct.unpack_from('<H', d, o)[0]
+                assert attr >> 4 & 0x3F == STAR_LINE_OLD, (s, j)
+                new = attr & ~0x3F0 | STAR_LINE << 4
+                L.append(line(o, d[o:o + 2], struct.pack('<H', new), f'sprite {s}, cell {j}'))
     rec = lambda r: s8 + 28 * r
     assert not any(d[rec(CONTACT_REC):rec(CONTACT_REC) + 28]) and d[rec(THROW_REC)] == 0x20
     r = bytearray(d[rec(SENRETSU_REC):rec(SENRETSU_REC) + 28])
@@ -294,56 +260,18 @@ def dat_lines():
     L.append(line(rec(CONTACT_REC), bytes(28), bytes(r),
                   f'record 0x5D, the contact hit: Senretsu Kyaku\'s kick (0x45), {CONTACT_DAMAGE} damage, 1 hit'))
     assert d[rec(THROW_REC) + 8] == 4       # the knock-away, backward past her back (kept)
-    centre = {k: sprite_centre(d, s0, s1, k) for k in (416, 382)}
-    return L, centre
+    return L
 
 
-def star_lines(centre):
-    """shl1b_00_10_pos moved so each light shows where the code places its star.
-    A kind-10 effect shows its sprite mirrored (her sprite data faces left): a
-    sprite whose middle is stored (cx, cy) dots from its origin shows (-cx, cy)
-    from it on screen (y down). A zoomed frame (zoom z) shows it z * cy down and,
-    mirrored, (2 - z) * -cx across (measured on screen at z 1 and 2.5). So the
-    place's x gains (2 - z) * cx * DOT_X, and its y (taken from the screen's middle)
-    loses z * cy * DOT_Y. A probe with a body sprite in every star's animation
-    shows the origins on screen."""
+def table_lines():
+    """The freeze effect's three routines -> the effects piece."""
     d = game_files.read('1ST_READ.BIN')
-    o = STAR_POS - 0x8C010000
-    old = d[o:o + 64]
-    pos = struct.unpack('<16f', old)
-    new = []
-    # The table is MvC1's Big Dipper at MvC1's size: 480 by 412 pixels, the bowl's
-    # top star at the top right and the handle's end at the bottom left, as MvC1
-    # shows it. On MvC2's screen a place shows at about (x - 318, y - 33) pixels, so
-    # the game's places put the top star on the timer and the handle off the left
-    # edge. The shape is kept (FIT 1) and moved right, its corner to (37, 32) of the
-    # 640 x 480 picture, where MvC1 shows it: the bowl's top star at the top right,
-    # the handle's end at the bottom left, the stars spread over the whole screen.
-    x0 = min(pos[0::2])
-    y0 = min(pos[1::2])
-    orig = pos
-    pos = [FIT_TO[k % 2] + FIT * (p - (x0, y0)[k % 2]) for k, p in enumerate(pos)]
-    for k in range(8):
-        alcor = STAR_ANIM[k] == 14
-        cx, cy = centre[382 if alcor else 416]
-        z = (ALCOR_SCALE if alcor else STAR_SCALE) / 1000
-        new += [pos[2 * k] + (2 - z) * cx * DOT_X, pos[2 * k + 1] - z * cy * DOT_Y]
     L = ['file /1ST_READ.BIN']
-    o9 = KANJI_POS - 0x8C010000
-    for k, (_, _, (x, y), note) in enumerate(POSES):
-        a = o9 + 8 * k
-        L.append(line(KANJI_POS + 8 * k, d[a:a + 8], struct.pack('<2f', x + POSE_X0, y + 33),
-                      f'kanji picture {k} ({note}): its feet at ({x}, {y}) on screen'))
     t = FX_TABLE - 0x8C010000
     assert list(struct.unpack_from('<3I', d, t)) == FX_ORIG
     for k, name in enumerate(('wait', 'count', 'hold')):
         L.append(caves.edit_line(FX_TABLE + 4 * k, d[t + 4 * k:t + 4 * k + 4], '{chun_li_shichisei.fx}',
                                  f'the freeze effect\'s {name} -> the effects, then the game\'s'))
-    for k in range(8):
-        a = o + 8 * k
-        L.append(line(STAR_POS + 8 * k, d[a:a + 8], struct.pack('<2f', *new[2 * k:2 * k + 2]),
-                      f'star {k} ({["star", "steady", "Alcor"][16 - STAR_ANIM[k]]}): '
-                      f'({orig[2 * k]:.1f}, {orig[2 * k + 1]:.1f}) -> ({new[2 * k]:.1f}, {new[2 * k + 1]:.1f})'))
     return L
 
 
@@ -508,9 +436,9 @@ HEADER = '''# Chun-Li's Shichisei Senkuu Kyaku (Marvelous Mayhem). Generated by 
 # Her Marvel vs. Capcom air hyper combo, whose code MvC2 still holds: in the air,
 # down, down-forward, forward + LK+HK (1 bar). A flying kick dash; on a hit the
 # screen goes dark, both freeze, the Big Dipper comes out star by star, and the
-# opponent is knocked away. In the freeze: a white flash and a quake, five
-# after-images of her kicks where the MvC1 kanji were, the background flashing
-# red, green and white, and a burst of sparks on the victim before the knock-away. See tools/chun_li_shichisei.py for how it works.'''
+# opponent is knocked away. In the freeze: a white flash and a quake, the move's
+# name written across the screen, the background flashing red, green and white, and
+# a burst of sparks on the victim before the knock-away. See tools/chun_li_shichisei.py for how it works.'''
 
 
 def main():
@@ -527,8 +455,7 @@ def main():
               caves.edit_line(f'{TBL_COM:08X}', d[TBL_COM:TBL_COM + 4], '{chun_li_shichisei.com}',
                               'pl_tbl[1] com_ck -> the hyper\'s command, then her own'),
               line(HOLD_LIT, d[HOLD_LIT:HOLD_LIT + 2], struct.pack('<H', HOLD), f'the freeze: 300 -> {HOLD} frames')]
-    dl, centre = dat_lines()
-    L += [''] + dl + [''] + star_lines(centre)
+    L += [''] + dat_lines() + [''] + table_lines()
     c, rc = code_com()
     L += ['', '# The code: a piece the build places in free space in 1ST_READ.BIN (tools/caves.py).']
     L += caves.piece_lines('chun_li_shichisei.com', c, rc, note='the hyper\'s command, then pl1b_com_ck')

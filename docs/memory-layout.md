@@ -1590,7 +1590,7 @@ assigns, or by their command table, which nothing checks:
 
 | Character | Move | Routine | Animations (group/entry) | Why it never runs |
 |---|---|---|---|---|
-| Silver Samurai (2f) | Bushin (hyper): a stance and a chain of five after-images (`shl2f_03`) | `s_pl2f.c sp_bushin` | 21/15, 21/16; the after-images play 20/3, 20/4 | `com_bushin` (↓↙← + K) never checked; its input is Toki-Hyo/Toki-En's |
+| Silver Samurai (2f) | Bushin (hyper): a stance and a chain of five after-images (`shl2f_03`), no hit and no meter | `s_pl2f.c sp_bushin` | 21/15, 21/16; the after-images play 20/3, 20/4 | `com_bushin` (↓↙← + both kicks) never checked. The Mayhem features `samurai_bushin` and `samurai_bushin_shadows` check it |
 | Silver Samurai (2f) | vanish into a ribbon and back, ground or air | `s_pl2f.c sp_09` | 21/19 | type 9 never assigned; no command |
 | Dan (23) | Air Hisshou Buraiken (hyper), 10 hits, records 0x4D/0x4E | `s_pl23.c sp_jburaiken` | 22/4, 22/5 | `com_jburaiken` (air ↓↙← + LK+HK) never checked; its hit count never ends |
 | Bone Wolverine (39) | Fatal Claw (hyper), record 0x44, effect `shl07_02` | `s_pl39.c sp_fatal` | 22/11 or 22/12, 22/13, jump 1/1 from frame 8 | `com_fatal` never checked; type 6 never assigned |
@@ -1599,6 +1599,84 @@ assigns, or by their command table, which nothing checks:
 | Chun-Li (1b) | Shichisei Ranka (air hyper throw), records 0x5D, 0x22 | `s_pl1b.c sp_shichisei` | 22/11–22/15, all one 5-frame placeholder that runs into 15/2 | `com_shichisei` never checked; the art is not in the data |
 | Mega Man (1c) | Rockman 10th Anniversary logo in a projection bubble (sprites 263, 264) | none | 25/13 and 26/13, one animation (offset 0x6C14) | no `pl_char_set` of 25/13 or 26/13; no animation runs into it |
 | Mega Man (1c), Roll (1d) | Dr. Light talking in a projection bubble, facing the other way from 27/36 (Mega Man's sprites 292–301, Roll's 859–868) | none | 27/37 | no `char_set` of 27/37 and no `pls1c_00_data` entry for it; no animation runs into it. Rush's wins show 27/36 |
+
+### Turning on Bushin and the sliding Sonic Hurricane
+
+Both moves are whole routines that nothing calls. Each can be shown by changing bytes in place,
+with no added code, at the cost of one move the character already has. The features
+`samurai_bushin` and `guile_sonic_slide` add a command instead, and keep every move.
+
+A character's code is on the disc six times (`S_PLxxA`–`F.BIN`, one for each team slot), so an
+edit in it goes into all six files at the same file offset.
+
+**Bushin in place of Toki-Hyo and Toki-En** (one byte a file):
+
+| Where | Bytes | What it does |
+|---|---|---|
+| `S_PL2FA`–`F.BIN` 0x348 | `0A E2` → `04 E2` | `elem_k_ck`: ↓↙← + kick starts `pl_sp_type` 4 (Bushin), not 10 |
+
+It needs a bar to start, because `elem_k_ck` checks for one, and spends none.
+
+**The sliding Sonic Hurricane in place of the Sonic Hurricane** (one pointer a file, and one byte):
+
+| Where | Bytes | What it does |
+|---|---|---|
+| `S_PL02A`–`F.BIN` 0x253C | `E4 11 06 8C` → `80 1A 06 8C` | `hurricane_move` makes `shl02_04`, not `shl02_01` |
+| `1ST_READ.BIN` 0x8C061B74 | `05 E6` → `04 E6` | `shl02_04_init` plays 23/4, which has an attack box, not 23/5, which has none |
+
+With the first edit alone the boom slides out and never hits. With both it hits 8 times.
+
+**With their own commands** (the two features). Each points the character's literal of
+`pl_vcounter_ck` (`S_PL2F` 0xC8, `S_PL02` 0xC4) at a piece of new code (`tools/move_command.py`)
+that calls it, then reads one more command:
+
+| Step | Bushin | Sliding Sonic Hurricane |
+|---|---|---|
+| Command | the game's own `com_bushin`, ↓↙← + both kicks | a new record, ↓↙← + both punches |
+| Meter | none | 1 bar, checked before it starts |
+| Start | `com_sw_set`, `pl_sp_type` 4, `act_st_set(N_SUPER)` | the same, with `routine_3` 1 to mark it |
+| More | nothing | entry 0 of `shl02_01_boom_jmp` (0x8C151E88) makes `shl02_04` when `routine_3` is 1, and the 23/4 byte above |
+
+What the moves are, once on:
+
+- **Bushin** is a stance of 45 frames and five after-images behind him, 32 dots apart and 8
+  frames apart, that stand for 120 frames and dissolve. They have no attack box and can't be hit.
+  `bushin_move` counts `type` down from 3 and nothing reads it. There is no more of it in the code.
+- **The sliding boom** starts at 8 dots a frame, slows by 1/8 dot a frame to a stop, and hits every
+  12 frames for 92 frames. Its first hit uses attack 0, his standing LP, because `shl02_04` sets its
+  own attack number after 12 frames: the same 4 damage, but no chip. All 8 hits combo.
+- `shl02_05` is only a picture (23/7) that slides out with the boom. The feature makes it too. The
+  boom works without it.
+
+**The finished versions** are features of their own, so the moves as the game holds them stay
+available:
+
+- **`guile_sonic_slide_finish`** goes with `guile_sonic_slide`. The boom's last hit starts with 8 of
+  its 92 frames left. Entry 1 of `shl02_04_jmp` (0x8C151ED0) points at a piece that calls
+  `shl02_04_move` and from that frame sets `atck_no` to 0x41 (`pl02_at_hurricane_end`), the Sonic
+  Hurricane's own last hit. It does 20 damage before scaling and knocks the opponent away. All 8
+  hits combo.
+- **`samurai_bushin_shadows`** takes the place of `samurai_bushin`. In X-Men: Children of the Atom
+  the images are shadows: they follow him in single file about 8 frames apart, repeat what he
+  does, and hit on their own until enough hits or time have passed. Entry 1 of `shl2f_03_jmp`
+  (0x8C15673C) points at a piece that does this with the game's own five images. The first image
+  keeps a history of his position, picture, boxes and attack. Image k shows the entry
+  8 × (k + 1) frames back, and enters itself in the hit check with `atck_flag` 0x40, which is a body
+  attack without `HIT_OWNER`, so his own hit stop and chains are not touched. Its `hit_data_tbl`
+  points at a private copy of the attack's record.
+
+| Bushin | Children of the Atom | `samurai_bushin_shadows` |
+|---|---|---|
+| Cost | 71 of 142 X-Power | 1 bar |
+| Shadows | about five, in his colors, behind him | the game's five images |
+| Hits | 16 seen from heavy attacks. Heavy ones use them up sooner | 32 to spend: a heavy attack uses 2, others 1 |
+| Time | short, not measured | 480 frames after the stance |
+| Damage | about 13% for 16 heavy hits | a quarter of his own attack's, 1 at the least |
+| Hit during the stance | he keeps them | he keeps those that formed |
+
+An effect's work can hit like a character: any work entered with `hit_work_set` is checked with its
+own `frame_box`, `hit_box_tbl`, position, facing and scale, and `pl_damage` credits the player at
+`work_no`. An effect's work is only 0x1D0 bytes, so nothing past `act_st` can be read from it.
 
 Bone Wolverine's Berserker Charge (`S_PL39A.BIN` `sp_atck_jmp[7]` = 0x8CE33BF4: init 0x8CE33C06,
 wait 0x8CE33C86, end 0x8CE33D4E) is the adamantium Wolverine's (`S_PL07A.BIN` 0x8CE33D00) byte for
@@ -1672,7 +1750,12 @@ to 23/13. Kind 9 shows the first frame of its animation without moving it (prio 
 (x − 113, y − 33) on the 640 × 480 picture (measured). Kind 8 runs one of three routines a frame
 from the table at 0x8C154848 (wait 0x8C08B366, count 0x8C08B3B0, hold 0x8C08B3F4), by its
 `routine_1`, with `timer1` counting each phase down. None of these animations
-has its own art: 22/11 to 22/15 point at one 5-frame placeholder and 23/9 to 23/16 at her entrance. Section
+has its own frames: 22/11 to 22/15 point at one 5-frame placeholder and 23/9 to 23/16 at her entrance. The
+pictures' art is in her file, in no frame: sprites 433 to 437 are the five kanji, and 438 to 458 three star
+flashes (small 438 to 443, medium 444 to 450, large 451 to 458), all centred on their origin. The
+stars' cells ask for palette line 14, and she has lines 0 to 7, so the game draws them in whatever
+is there. Their pixels are an eight-step ramp, which her line 2 (white to blue, the title's own
+line) fits. That line 2 is the one meant is read from the art, not known. Section
 5 holds six frame spans that no table, continuation or `pl_char_set2` reaches: +0x1714 (44
 bytes), +0x1910 (24), +0x2840 (24), +0x31AC (164), +0x3380 (164) and +0x3DE4 (244). Grip 9
 (section 3, 1024 bytes a victim, 8 a grip; 82 dots for Ryu) and the knock-away record's vector
@@ -1682,12 +1765,10 @@ it reaches a standing opponent only from a low (tiger-knee) start; during the fr
 is 0 and the round's frame counter runs. The Mayhem feature `chun_li_shichisei`
 (`tools/chun_li_shichisei.py`) checks the command, builds 22/11 and 22/14 from her jumping LK (a
 level side kick, its attack box 42 to 66 dots above her origin; Kaku Yoku Da's kick has it 68 to
-90 up, over a standing opponent from any dash height) and the star animations from her Kikoushou
-and Kikouken sprites in the span at +0x3DE4, moves the stars' places right (the shape and size
-kept: `shl1b_00_10_pos` is MvC1's Big Dipper, 480 by 412 pixels, which MvC1 shows across the whole
-screen, the bowl's top star at the top right and the handle's end at the bottom left), fills record 0x5D from her Senretsu
-Kyaku kick (0x45), holds the freeze for 224 frames, points 23/9 to 23/13 at frames of her own
-kicks in group 20 (five after-images where the kanji were), and points kind 8's three routines at
+90 up, over a standing opponent from any dash height) in the span at +0x3DE4, and the kanji and the
+stars from their own sprites in that span and the ones at +0x1714, +0x1910, +0x31AC and +0x3380
+(the places stay the game's: `shl1b_00_10_pos` is MvC1's Big Dipper, 480 by 412 pixels), fills record 0x5D from her Senretsu
+Kyaku kick (0x45), holds the freeze for 224 frames, and points kind 8's three routines at
 a piece that adds, on the catch's first frame, `flash_white_set` (unless `Sys->no_flash_flag`),
 a level-3 screen quake and `Vib_req(pl_no, 5)`; in the hold, the hyper background's colour (the
 low four bits of `vs_sys_w->hyper_bg_req`, read each frame: 1 blue, 2 green, 3 red, 4 white)

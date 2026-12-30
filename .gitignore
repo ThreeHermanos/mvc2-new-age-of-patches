@@ -52,6 +52,10 @@ patches/parry.patch
 patches/quick_training.patch
 patches/quick_start.patch
 patches/samurai_teleport.patch
+patches/samurai_bushin.patch
+patches/samurai_bushin_shadows.patch
+patches/guile_sonic_slide.patch
+patches/guile_sonic_slide_finish.patch
 patches/partner_play.patch
 patches/tandem.patch
 patches/tandem_timed.patch

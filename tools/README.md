@@ -39,6 +39,9 @@ You only ever run `mvc2.py`, or the release's program made from it. See the main
 | `partner_play.py` | A partner that plays from the point's controller, shared by Variable Cross and Always Escape Win Poses: `patches/partner_play.patch` | `game/` |
 | `variable_cross.py` | Variable Cross: `patches/variable_cross.patch` | `game/` |
 | `samurai_teleport.py` | Silver Samurai: Teleport: `patches/samurai_teleport.patch` | `game/` |
+| `samurai_bushin.py`, `samurai_bushin_shadows.py` | Silver Samurai: Bushin, as the game holds it and finished: `patches/samurai_bushin.patch`, `patches/samurai_bushin_shadows.patch` | `game/` |
+| `guile_sonic_slide.py`, `guile_sonic_slide_finish.py` | Guile: the sliding Sonic Hurricane, and its last hit that knocks down: `patches/guile_sonic_slide.patch`, `patches/guile_sonic_slide_finish.patch` | `game/` |
+| `move_command.py` | The piece that starts one of a character's own moves on a new command. Used by those | |
 | `rogue_steal_moves.py` | Rogue: Borrowed Moves: `patches/rogue_steal_moves.patch` | `game/` |
 | `rogue_plus_bar.py` | Rogue: Gauge Up: `patches/rogue_plus_bar.patch` (`rogue_plus_bar.core`), `patches/rogue_plus_bar/` | `game/` |
 | `quick_training.py` | Quicker Training Mode: `patches/quick_training.patch` | `game/` |
