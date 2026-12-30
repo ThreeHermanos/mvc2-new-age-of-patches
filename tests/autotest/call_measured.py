@@ -11,8 +11,8 @@ attack met nobody) or 'none' (he never attacked, though nothing had hit the defe
     defender's, and one that is blocked leaves it even with him ahead;
   - where the attacker hit first and the assist then hit him, the cell goes to the side that can act first after it (the
     damage counts for nothing).
-Magneto's come from the real knockdowns (CALL_REAL, build/sim/call_real; Ryu's page has its own matrix, test_wakeup.py's), the others' from build/sim/call. Sentinel's cr.HK (swp)
-and Fly j.LK (flk) follow his real sweep: played with CALL_REAL=sentinel and CALL_OUT set to build/sim/call.
+Every attacker's but Sentinel's come from the real knockdowns (CALL_REAL, build/sim/call_real; Magneto against Ryu has its own matrix, test_wakeup.py's),
+Sentinel's from build/sim/call. His cr.HK (swp) and Fly j.LK (flk) follow his real sweep: played with CALL_REAL=sentinel and CALL_OUT set to build/sim/call.
 """
 import collections
 import json
@@ -32,8 +32,8 @@ CHARS = json.loads((ROOT / 'web/src/design/profiles.json').read_text(encoding='u
 CHARS = {c['slug']: c for c in CHARS}
 LAND, SPECIAL = 23, 0x15                # the frame an assist called into frame 1 lands, and looks at its point
 MOVES = {'meaty': 'low', 'late': 'low', 'crhp': 'crHP', 'slp': 'sLP', 'shk': 'sHK', 'thr1': 'sHP', 'thr4': 'sHP'}
-OWN = {'proj': {'magneto': 'EM Disruptor', 'sentinel': 'Rocket Punch'}, 'tjf': 'air attack', 'tjx': 'cross-up', 'ioh': 'instant overhead',
-       'ioh2': 'instant overhead', 'ji': 'jump-in', 'air0': '↓+LK', 'flyhi': 'j.HK', 'psy': 'Psy-Blade', 'dashpsy': 'Psy-Blade', 'bait': 'punish',
+OWN = {'proj': {'magneto': 'EM Disruptor', 'sentinel': 'Rocket Punch', 'cable': 'Viper Beam', 'iron_man': 'Unibeam', 'storm': 'Typhoon'}, 'tjf': 'air attack', 'tjx': 'cross-up', 'ioh': 'instant overhead',
+       'ioh2': 'instant overhead', 'ji': 'jump-in', 'air0': {'magneto': '↓+LK', 'sentinel': '↓+LK', 'iron_man': 'j.↓+HP'}, 'la': 'Lightning Attack', 'flylo': 'cr.LK', 'jx': 'cross-up', 'flyhi': 'j.HK', 'psy': 'Psy-Blade', 'dashpsy': 'Psy-Blade', 'bait': 'punish',
        'swp': 'cr.HK', 'flk': 'j.LK'}
 DOES = {'mash': 'jab', 'pb': 'cr.HP', 'tech': 'heavy punch'}
 
@@ -86,9 +86,14 @@ def acts_first(t, at):
     return free('r', at) <= free('m', at + 3)
 
 
+def split(name):
+    """<attacker>_<defender>, where either may have a _ of its own"""
+    return next((a, name[len(a) + 1:]) for a in NAMES if name.startswith(a + '_') and name[len(a) + 1:] in NAMES)
+
+
 def pairs(only):
     """the folders of traces to read, by pair"""
-    d = {p.name: p for p in SIM.glob('*_*')} | {p.name: p for p in REAL.glob('magneto_*') if p.name != 'magneto_ryu'}
+    d = {p.name: p for p in SIM.glob('*_*')} | {p.name: p for p in REAL.glob('*_*') if p.name != 'magneto_ryu'}
     return [d[n] for n in sorted(d) if not only or n in only]
 
 
@@ -193,7 +198,7 @@ def main():
     n, odd = collections.Counter(), []
     with ProcessPoolExecutor(4) as ex:
         for name, cells, bad in ex.map(pair, pairs(only)):
-            att, slug = name.split('_', 1)
+            att, slug = split(name)
             out[f'{att}|{slug}'] = cells
             odd += bad
             for key, v in cells.items():

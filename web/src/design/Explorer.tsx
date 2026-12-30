@@ -26,6 +26,7 @@ import { shownCell, type Shown } from './ryureal';
 import { firstDecision } from './decided';
 import { aheadSays, averageLabel, cellLabel, kindLabel, LABEL } from './labels';
 import { afterOf, chosen, OwnStep, stateOf, useSecond, useSecondScene, verdictOf } from './OwnSecond';
+import { ClockLine, ClockTag, useClock } from './clock';
 import { isRecorded, recordedSecond, withRecorded } from './ryusecond';
 
 /** a switch of the settings gear, kept in the browser */
@@ -115,6 +116,7 @@ export function Explorer() {
   const D2 = useMemo(() => measured2 && withRecorded(measured2, T2, call), [measured2, T2, call]);
   // Magneto's own columns (ownsets.ts), the ones ATTACKS doesn't have: beside the others, their second step from the recordings (OwnSecond.tsx)
   const { S: OP, cast: ownCast } = useOwnPair(MAGNETO_ID, RYU_ID, classic, call), ownP = OP && OP !== 'none' ? OP : null;
+  const skip = useClock('magneto', 'ryu');
   const owns = useMemo(() => ownP ? ownP.set.attacks.filter(a => !a.bad && !ATTACKS.some(x => x.id === a.id)) : [], [ownP]);
   useEffect(() => { loadAll().then(setL, () => setFailed(true)); }, []);
   const F = L?.moves ?? fallbackMoves();
@@ -354,7 +356,7 @@ export function Explorer() {
 
   /** Magneto's own columns' headings and cells, drawn after the others and before the bad options */
   const ownHeads = owns.map(a => <th key={a.id} className={oc === a ? 'sel' : ''} title={a.desc}>
-    <button type="button" onClick={() => setOwnPick(a.id)}>{a.short}</button></th>);
+    <button type="button" onClick={() => setOwnPick(a.id)}>{a.short}</button><ClockTag of={skip?.[a.id]} bad={a.bad} /></th>);
   const ownCells = (r: number) => owns.map(a => {
     // (with the assist called, the raw tag against his own columns isn't played yet)
     if (call && ROWS[r].id === 'tag') return <td key={a.id} className="na" title={`${ROWS[r].name} against ${a.name}: not tested yet`}>—</td>;
@@ -381,7 +383,7 @@ export function Explorer() {
           <thead><tr className="grp"><th />{groups.map(([b, n]) => <th key={String(b)} colSpan={n} className={b ? 'bad' : ''}>
             {b ? 'Bad options' : 'Setups'}</th>)}</tr>
           <tr><th className="corner">Ryu ↓ / Magneto → <a className="info" href="#about-explorer" title="Reading the matrix, on the About tab" aria-label="Reading the matrix (About)"><span aria-hidden="true">ⓘ</span></a></th>{cols.map(k => { const a = ATTACKS[k]; return <Fragment key={a.id}>{k === firstBad && ownHeads}<th className={(k === ai && !oc ? 'sel' : '') + (a.bad ? ' bad' : '') + (k === firstBad ? ' gap' : '')} title={a.desc}>
-            <button type="button" onClick={() => setPick([di, k])}>{a.short}</button></th></Fragment>; })}{firstBad < 0 && ownHeads}</tr></thead>
+            <button type="button" onClick={() => setPick([di, k])}>{a.short}</button><ClockTag of={skip?.[a.id]} bad={a.bad} /></th></Fragment>; })}{firstBad < 0 && ownHeads}</tr></thead>
           <tbody>{ROWS.map((d, r) => <tr key={d.id}>
             <th className={r === di ? 'sel' : ''} title={d.desc}><button type="button" disabled={barred(r)} onClick={() => setCell([r, ai])}>{d.short}</button></th>
             {barred(r) ? <td className="na" colSpan={cols.length + owns.length} title={grid[r][0].on.why.join(' ')}>{LABEL.no}</td> : cols.map(k => {
@@ -399,7 +401,7 @@ export function Explorer() {
           </tr>)}</tbody>
         </table>
         <div className="picked">
-          <div className="o"><span className="who">Magneto</span><b>{(oc ?? ATTACKS[ai]).name}</b>{(oc ?? ATTACKS[ai]).desc}</div>
+          <div className="o"><span className="who">Magneto</span><b>{(oc ?? ATTACKS[ai]).name}</b>{(oc ?? ATTACKS[ai]).desc}<ClockLine of={skip?.[(oc ?? ATTACKS[ai]).id]} bad={(oc ?? ATTACKS[ai]).bad} name={(oc ?? ATTACKS[ai]).name} /></div>
           <div className="o"><span className="who">Ryu</span><b>{ROWS[di].name}</b>{ROWS[di].desc}</div>
         </div>
         <p className="sub">Pick a row or column heading to read its option here.</p>
