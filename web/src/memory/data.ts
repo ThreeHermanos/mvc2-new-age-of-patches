@@ -98,7 +98,7 @@ export const F: Field[] = [
 [0x256,1,'u8','tag sub-type','team','Action 0x1C sub-type: 0 tag out, 2 leaving, 9 tag attack.','tac'],
 [0x257,1,'u8','partner','team','Partner picked for the tag (1 or 2).','tac'],
 [0x2A0,2,'u16','out','team','Nonzero: out of the match (can\'t be tagged in).','tac'],
-[0x2A4,32,'bytes','character work area','misc','Per-character state for its own moves (e.g. Juggernaut +0x2A8/+0x2A9 and his palette-cycle step +0x2AB, 0-7 a frame while he glows; Magneto\'s flight timer +0x2AA, Cammy +0x2B0, Dan\'s kouryuu_cnt +0x2A5: his Kouryuuken uses 0-3, the fourth playing 21/37 or 21/39 instead of 21/3 or 21/5).','cammy_kba_three_hits, juggernaut_powerup_flash, flight; decomp src/s_pl23.c; wake-up tests'],
+[0x2A4,32,'bytes','character work area','misc','Per-character state for its own moves (e.g. Juggernaut +0x2A8/+0x2A9 and his palette-cycle step +0x2AB, 0-7 a frame while he glows; Magneto\'s flight timer +0x2AA, Cammy +0x2B0, Dan\'s kouryuu_cnt +0x2A5: his Kouryuuken uses 0-3, the fourth playing 21/37 or 21/39 instead of 21/3 or 21/5; Rogue\'s power_type +0x2A8, u32: the character she stole from, set back to her own id by power_set).','cammy_kba_three_hits, juggernaut_powerup_flash, flight, rogue_steal_moves; decomp src/s_pl23.c; wake-up tests'],
 [0x327,2,'u8×2','speed-up voice','pow','Counted down by the frame routine.','speed_up'],
 [0x340,2,'u16','held (raw)','in','Buttons held this frame, raw.','short_jump, universal_cancel, ruby_heart_flight_start'],
 [0x342,6,'u16×3','held history','in','Held buttons of the last three frames.','universal_cancel, custom_combo'],

@@ -180,6 +180,8 @@ export const INPUT: Record<string, [string, string?][]> = {
   dhalsim_counter: [['←↓↙ + LP/HP', 'medium counter, on the ground'], ['←↓↙ + LK/HK', 'low counter, on the ground'],
     ['←↓↙ + LP/HP/LK/HK', 'air counter, in the air']],
   morrigan_shower: [['↓↙← + LP+HP', 'on the ground or in the air'], ['LP / HP', 'mashed before the second burst: up to 20 bats'], ['↓↙← + LP+HP', "during a partner's hyper: a delayed hyper combo"]],
+  rogue_steal_moves: [['↓↘→ + LK/HK', 'stolen from Ken, Cammy or either Wolverine'], ['360 + LP/HP', 'stolen from Zangief'],
+    ['LP, LP, →, LK, HP', 'stolen from Akuma'], ['→ + HP', 'stolen from Juggernaut']],
 };
 /** the build order of feature ids */
 export const ORDER = items.map(i => i.id);
