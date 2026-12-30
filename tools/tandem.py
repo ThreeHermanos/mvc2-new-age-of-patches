@@ -12,7 +12,7 @@ recorded. The partner's own assist button, still held HOLD frames after the comm
 in the freeze, adds MORE frames for MORE_COST levels. Or the other assist button does for SWAP_COST levels, and what is
 pressed from there is the other partner's part. One of the two, once. Then that assist's partner jumps in from the screen's edge behind the point
 character, lands FRONT in front of it (GAP from the opponent if that is nearer) and does the recorded moves in order.
-With forward held as the command is done it first dashes at the opponent, and its first move begins LEAD before the two touch or as the dash is over. The point
+The point
 plays on from the controller. It is done on the ground, can cancel a normal attack, and
 is refused with the partner knocked out or not free, with too little meter, with a partner on
 the screen, in Variable Cross and in Custom Combo. The computer never does it.
@@ -31,7 +31,8 @@ length, until the partner has fallen to LOW dots, so that a jump-in can be timed
 is CAP_AIR frames at most. Time the partner is busy counts as part of a pause.
 The stick let go for 15 frames or more ends a motion before it, as it would have for a
 player. That takes time, so it is only waited for after a stick that may have begun a motion.
-A side held from one press to the next is no walk between them. A direction held as the freeze begins is no part of the list until it changes or
+A side held from one press to the next is no walk between them. The press after a dash forward waits until LEAD before the
+two touch, or the end of the dash (Blackheart's teleport: always its end). A direction held as the freeze begins is no part of the list until it changes or
 a button is pressed. A charge move needs no charge. The assist buttons are not
 recorded, so the partner can't call an assist, snap back, counter or start a team move.
 Neither the partner nor the point can throw while it lasts. A direction and a heavy button up close
@@ -39,10 +40,11 @@ is the normal attack. A command throw or a throw hyper combo doesn't come out an
 partner's list goes on at once. The opponent throws as ever.
 
 The option tandem_timed (patches/tandem_timed.patch, "as timed" on the tandem row) plays the
-freeze back as it was pressed instead. The recording starts PAUSE frames after the command: the gauge
-fills until then, red, and it turning green and a ring of light at the point show the start. A button or a new direction pressed in the
-pause and still held at its end counts from the start. It keeps the stick and the buttons of every frame, on a clock that
-starts with the recording and, for the partner, once it has landed and any dash in is over. So the wait before the first
+freeze back as it was pressed instead. The recording starts with the first attack button, up, or second tap of a dash,
+that is held once the hyper's flash is over (FLASH frames), or by itself PAUSE frames after the command: the gauge
+fills until then, red, and it turning green and a ring of light at the point show the start. The stick's way to that
+button is kept, RUNUP frames at most, so a motion comes out. It keeps the stick and the buttons of every frame, on a clock that
+starts with the recording and, for the partner, once it has landed. So the wait before the first
 press is played too, but for the second partner's part, which starts with its first press to keep
 the combo going. Holds, pauses, dashes and delays are kept, and
 nothing waits: a press the partner can't use is lost, as in a fight. The same gaps connect as for a
@@ -50,7 +52,7 @@ point character (measured: Ken's s.LP to s.HP, c.HP to Tatsumaki, c.HP to a supe
 Everything else here is the same in both.
 
 After a swap each partner does its own part in turn. The second one jumps in once the first one's last move has touched the opponent (a special that a hyper combo may cancel: at once) or is over, and after
-a hyper combo once that is over. It lands GAP_NEXT in front of the opponent, about 14 frames after that touch, and never dashes in. The
+a hyper combo once that is over. It lands GAP_NEXT in front of the opponent, about 14 frames after that touch. The
 first ends its move and hops out. A part with nothing pressed is left out.
 
 It ends after the last recorded move, when the partner starts a hyper combo (the rest of the
@@ -83,12 +85,12 @@ free space, tools/caves.py). The partner plays through tools/partner_play.py.
    team changes). In the freeze it calls `tandem.extend` and `tandem.record`, and at its end `tandem.enter`. After
    it, the ends above. Then a team_no partner_play still keeps goes back, and team_w_set.
  - `tandem.play`: the partner's input for this frame, from the list: the S_ steps in CONSTS.
- - `tandem.come`: its way in through the air. `tandem.dash`: the dash after it, before the list begins.
+ - `tandem.come`: its way in through the air. `tandem.closing`: whether its dash is still on the way to the opponent.
  - `tandem.landing`: whether a press waits for the partner to land.
  - `tandem.cap`: how long a stick position on the ground is played at most.
  - `tandem.waits`: whether a long pause in a normal jump goes on: down to LOW dots up.
  - `tandem.modes`: the option's `play`, `record` and `pause`, or 0. `tandem_timed.pause` holds off the recording while
-   the gauge fills, then sets off the ring and glow of the hyper's flash. `tandem_timed.record` keeps a u16 a frame in
+   the gauge fills, until `tandem_timed.trim` finds its start, then sets off the ring and glow of the hyper's flash. `tandem_timed.record` keeps a u16 a frame in
    `tandem.runs`, and `tandem_timed.play` hands the partner one a frame. A hyper combo's flash
    stops it, a hit stop doesn't.
  - `tandem.team_end`: team_end_ck (0x8C044A16) sends a partner that stands free out. Not
@@ -126,15 +128,16 @@ OUT_TIMED = ROOT / 'patches' / 'tandem_timed.patch'
 COST = 1                       # meter levels
 WINDOW = 135                   # game frames to press moves in: 1.8 seconds (turbo runs 75 a second)
 MORE_COST, MORE = 1, 135       # the partner's assist button in the freeze: levels, and the game frames it adds
-PAUSE = 45                     # as timed: game frames from the command until the recording starts, while the gauge fills
+PAUSE = 45                     # as timed: game frames from the command until the recording starts by itself, while the gauge fills
+FLASH = 15                     # and the first of them a press starts it on: the hyper's flash is over
+RUNUP = 24                     # the stick's frames before the start that are kept, for a motion
 HOLD = 25                      # game frames the command's own assist button is held for the same as another press
 SWAP_COST = 2                  # or the other assist button: levels for its partner to go on, and MORE frames
 FRONT = 40                     # dots in front of the point the partner lands
 GAP = 45                       # and at least this far from the opponent
-LEAD = 24                      # dots between the two bodies as a dash in's first move begins: it slides on into the hit
-GLIDE = 6.4                    # dots a frame it slides on from the landing until the dash itself moves
+LEAD = 24                      # in order: dots between the two bodies as the move after a dash begins: it slides on into the hit
 BLACKHEART = 0x35              # his dash is a teleport no attack cancels
-DASH_MAX = 60                  # game frames a dash in may take
+DASH_MAX = 60                  # game frames the move after a dash waits at most
 GAP_NEXT = 35                  # the same after a swap: the opponent still slides back from the last hit
 LIMIT = 1200                   # game frames the list may take before the rest is dropped
 TRY = 7                        # frames a press has to start its move
@@ -188,6 +191,7 @@ PARTNER_ONLY = 2
 #: throws other features add, by the same three numbers (tools/colossus_lift.py)
 ADDED_THROWS = [(0x32, 3, 7, 'Colossus: the lift'), (0x32, 3, 8, 'the lift, anti-air')]
 
+PRESSES = 0x8360               # the attack buttons
 CONSTS = dict(
     VS=VS, PL_WORK=PL_WORK, PL_SIZE=PL_SIZE, SCR=SCR, RED_RECOVER=RED_RECOVER,
     TEAM_END_REST=TEAM_END_CK + 10, TAME_REST=TAME_CK + 10, TAME_RUN=0x8C055094, STOP_CLR_REST=STOP_CLR + 12,
@@ -201,11 +205,11 @@ CONSTS = dict(
     COST=COST, WINDOW=WINDOW, WINDOW2=WINDOW - 2, MORE=MORE, MORE_COST=MORE_COST, SWAP_COST=SWAP_COST, LIMIT=LIMIT, TRY=TRY, JOIN=JOIN, GAUGE=4, FILLING=0,     # gauge_timer_col_tbl: green, and red in the pause
    
     TOGETHER=TOGETHER, EATEN=8, COMMAND=COMMAND, SETTLE=SETTLE, CAP_AIR=CAP_AIR, CAP_DOWN=CAP_DOWN, CAP_NONE=CAP_NONE, CAP_MOVE=CAP_MOVE,
-    KEYS=0xBF60, LEVER=0x3C00, PRESS=0x8360, SIDES=0x0C00, NOT_UP=0x1C00,
+    KEYS=0xBF60, LEVER=0x3C00, PRESS=PRESSES, SIDES=0x0C00, NOT_UP=0x1C00,
     # tandem.state
     PHASE=0, ACT_KEPT=1, SUB=2, TRIES=3, POINT=4, PARTNER=8, JUMPED=12, ACT0=13, HELD=13, LEFT=14, POS=16,
     COUNT=18, CNT=20, LAST=22, CHAR0=24, START=26, TOTAL=28, SKIP=30,
-    DASH=31, DASH_MAX=DASH_MAX, CLOSER=0x40, FORWARD=0x0800, BLACKHEART=BLACKHEART,   # the dash in: its frames, 0 none, and CLOSER once it moves by itself; the list's forward
+    DASH=31, DASH_MAX=DASH_MAX, FORWARD=0x0800, BLACKHEART=BLACKHEART,   # in order: the frames of its dash so far; the list's forward
     # in the freeze: the assist buttons held (ASSISTS), SECOND for the second partner, USED, and
     # KEPT while the command's assist button has not been let go
     ASKED=3, SECOND=2, USED=1, KEPT=4, LET_GO=0xFF - 4, STAYS=2 | 4, AT_FIRST=0x90 | 4, HOLD_AT=WINDOW - HOLD,
@@ -213,10 +217,9 @@ CONSTS = dict(
     # and SIDE_PARTS bytes on: the list being recorded or played, the partner on its way out, and the
     # other part of a freeze with a swap, if there is one: its partner, list and length
     BASE=0, LEAVING=4, OTHER=8, PLACE=12, LENGTH=16,
-    PAUSE=PAUSE, HOLD=HOLD,
+    PAUSE=PAUSE, HOLD=HOLD, FLASH=FLASH, WAY=-2 * RUNUP, STARTS=PRESSES | 0x2000,     # the attack buttons and up
     FILL=24, GO=26,             # as timed (s16s): the pause's frames so far, 0 out of it, and 1 once the recording is on
     RING=0x8C0FF8C8, GLOW=0x8C0FF9C4, RISE=100,     # the last two parts of the hyper's flash (r4 &x,y,z), units above the feet
-    DASH_AT=20,                 # and how far from the opponent the dash in should be if it doesn't move by itself
     PUSH=0x7E0,                 # in hit_box_tbl (+0x170): the standing push box, s16s in dots: centre x, half width
     # its phases
     P_NONE=0, P_FREEZE=1, P_ENTER=2, P_LIST=3, P_HYPER=4, P_LAST=5,
@@ -239,7 +242,7 @@ def f32(x):
     return struct.unpack('<I', struct.pack('<f', x))[0]
 
 
-CONSTS.update(POINT_FROM=4 * PARTNER_ONLY, TRIO1=TRIO1, TRIO2=TRIO2, F_EDGE=f32(80 * DOT_X), F_FRONT=f32(FRONT * DOT_X), F_LEAD=f32(LEAD * DOT_X), F_GLIDE=f32(GLIDE * DOT_X), F_DOT=f32(DOT_X), F_ONE=f32(1.0), F_GAP=f32(GAP * DOT_X), F_GAP2=f32(GAP_NEXT * DOT_X), F_LOW=f32(LOW * DOT_Y), F_HIGH=f32(192 * DOT_Y), F_SPD=f32(-9 * DOT_Y),
+CONSTS.update(POINT_FROM=4 * PARTNER_ONLY, TRIO1=TRIO1, TRIO2=TRIO2, F_EDGE=f32(80 * DOT_X), F_FRONT=f32(FRONT * DOT_X), F_LEAD=f32(LEAD * DOT_X), F_DOT=f32(DOT_X), F_GAP=f32(GAP * DOT_X), F_GAP2=f32(GAP_NEXT * DOT_X), F_LOW=f32(LOW * DOT_Y), F_HIGH=f32(192 * DOT_Y), F_SPD=f32(-9 * DOT_Y),
               F_ACC=f32(-0.375 * DOT_Y), AIRTIME=AIRTIME)
 
 SIDE_STATE = '''mov.b   @(2,{r}),r0         ! pl_no
@@ -660,20 +663,8 @@ def code_activate():
         mov.w   r1,@(r0,r14)
         mov     r2,r0
         mov.w   r0,@(LAST,r13)
-        mov.w   =0x1D2,r0
-        mov.b   @(r0,r14),r0        ! pl_dir: 1 facing right
-        tst     r0,r0
-        mov.w   =FORWARD,r1
-        bt      facing
-        shlr    r1                  ! right
-    facing:
-        and     r1,r2
-        tst     r2,r2
-        movt    r1
-        mov     #1,r0
-        xor     r0,r1
         mov     #DASH,r0
-        mov.b   r1,@(r0,r13)        ! forward held: the partner dashes in
+        mov.b   r1,@(r0,r13)
         mov.l   ={tandem.open},r1
         jsr     @r1
         nop
@@ -1564,10 +1555,6 @@ def code_timed_record():
         xor     r0,r4
     faced:
         or      r2,r4
-        ''' + parts('r7', 'r5') + '''
-        mov.w   @(FILL,r7),r0
-        tst     r0,r0
-        bf      quiet               ! the pause: only what is held at its end counts
         mov.w   @(CNT,r5),r0
         mov     r0,r1
         or      r4,r0
@@ -1596,8 +1583,8 @@ def code_timed_record():
 
 def code_timed_pause():
     """r4 = the point, r5 = the state, each frame of the freeze: r0 = 1 in the pause before the recording, else 0.
-    The gauge fills in it. A button pressed in it and still held at its end is pressed on the recording's first
-    frame, and a direction too, if it is not the one held since the command. The assist buttons work."""
+    The gauge fills in it. The first attack button, up or second tap of a dash held from FLASH on ends it, or its last frame does. What is
+    recorded in it goes to `trim`. The assist buttons work."""
     return asm('''
         mov.l   r14,@-r15
         mov.l   r13,@-r15
@@ -1622,17 +1609,15 @@ def code_timed_pause():
         mov.l   =TIMER_GAUGE_SET,r1
         jsr     @r1
         mov     #FILLING,r6
-        bra     wait
         mov     #1,r0
+        bra     wait
+        mov.w   r0,@(FILL,r12)
     on:
         add     #1,r0
-        mov     #PAUSE,r1
-        cmp/ge  r1,r0
-        bt      go
         mov.w   r0,@(FILL,r12)
         mov     #3,r1
         cmp/ge  r1,r0
-        bf      kept                ! two frames still see the pad cleared by the command
+        bf      wait                ! two frames still see the pad cleared by the command
         mov.l   ={tandem.extend},r1
         mov     r14,r4
         jsr     @r1
@@ -1641,16 +1626,13 @@ def code_timed_pause():
         mov     r14,r4
         jsr     @r1
         mov     r13,r5
-    kept:
-        mov.w   @(FILL,r12),r0
-    wait:
-        mov.w   r0,@(FILL,r12)
-        mov.w   @(LEFT,r13),r0      ! tandem.frame takes it off again
-        add     #1,r0
-        mov.w   r0,@(LEFT,r13)
-        bra     out
-        mov     #1,r0
-    go:
+        mov     #0,r0
+        mov.w   r0,@(COUNT,r13)     ! a swap in the pause has no first part
+        mov.l   ={tandem_timed.trim},r1
+        jsr     @r1
+        nop
+        tst     r0,r0
+        bt      wait
         mov     #0,r0
         mov.w   r0,@(FILL,r12)      ! that gauge goes
         mov     #1,r0
@@ -1684,13 +1666,142 @@ def code_timed_pause():
         jsr     @r1
         mov     r15,r4
         add     #12,r15
-        mov     #0,r0
+    wait:
+        mov.w   @(LEFT,r13),r0      ! tandem.frame takes it off again. The start's own frame is recorded already
+        add     #1,r0
+        mov.w   r0,@(LEFT,r13)
+        mov     #1,r0
     out:
         lds.l   @r15+,pr
         mov.l   @r15+,r12
         mov.l   @r15+,r13
         rts
         mov.l   @r15+,r14
+    ''')
+
+
+def code_timed_trim():
+    """r13 = the state, r12 = its parts (both kept), after a frame of the pause is recorded: r0 = 1 if the recording starts on it.
+    Then the list is that frame, after the stick's way to it: RUNUP frames at most, from the last time it was let go
+    for 15 frames, and one frame of the position it began in. With the stick and the buttons let go, that frame alone."""
+    return asm('''
+        mov.l   @(BASE,r12),r7
+        mov.w   @(CNT,r13),r0
+        mov     r0,r6
+        add     #-1,r6
+        shll    r6
+        add     r7,r6               ! r6 = this frame
+        mov.w   @r6,r3
+        extu.w  r3,r3
+        mov.w   =LEVER,r5
+        mov.w   @(FILL,r12),r0
+        mov     #PAUSE,r1
+        cmp/ge  r1,r0
+        bt      full
+        mov     #FLASH,r1
+        cmp/ge  r1,r0
+        bf      no
+        mov.w   =STARTS,r1
+        extu.w  r1,r1
+        tst     r1,r3
+        bf      begins
+        mov     r3,r1               ! or the second of two taps to a side, a dash
+        and     r5,r1
+        mov.w   =SIDES,r0
+        tst     r0,r1
+        bt      no
+        mov.w   =0x1000,r0
+        tst     r0,r1
+        bf      no
+        mov     r6,r2
+        mov     #0,r4               ! r4 = frames between them
+    tap:
+        cmp/hi  r7,r2
+        bf      no
+        add     #-2,r2
+        mov.w   @r2,r0
+        and     r5,r0
+        cmp/eq  r1,r0
+        bf      other
+        tst     r4,r4
+        bt      tap
+        bra     begins
+        nop
+    other:
+        tst     r0,r0
+        bf      no
+        add     #1,r4
+        mov     #14,r0
+        cmp/gt  r0,r4
+        bf      tap
+    no:
+        rts
+        mov     #0,r0
+    full:
+        tst     r3,r3
+        bf      begins
+        bra     copy
+        mov     r6,r2               ! nothing held: no way to it
+    begins:
+        mov     r6,r1
+        add     #WAY,r1
+        cmp/hs  r7,r1
+        bt      far
+        mov     r7,r1
+    far:                            ! r1 = as far back as it goes
+        mov     r6,r2
+        mov     #0,r4               ! r4 = frames let go
+    back:
+        cmp/hi  r1,r2
+        bf      found
+        add     #-2,r2
+        mov.w   @r2,r0
+        tst     r5,r0
+        bt      loose
+        bra     back
+        mov     #0,r4
+    loose:
+        add     #1,r4
+        mov     #15,r0
+        cmp/ge  r0,r4
+        bf      back
+        add     #28,r2              ! what is before that is over
+    found:
+        mov     r6,r1
+        add     #-2,r1
+    same:                           ! held on in one place: a frame of it
+        cmp/hs  r1,r2
+        bt      copy
+        mov.w   @r2,r3
+        mov.w   @(2,r2),r0
+        xor     r3,r0
+        tst     r5,r0
+        bf      copy
+        bra     same
+        add     #2,r2
+    copy:
+        mov     #0,r4
+    each:
+        mov.w   @r2+,r0
+        cmp/hi  r6,r2
+        bt      last
+        and     r5,r0               ! only the stick
+        mov.w   r0,@r7
+        add     #2,r7
+        bra     each
+        add     #1,r4
+    last:
+        mov.w   r0,@r7
+        add     #1,r4
+        mov     r0,r1
+        mov     r4,r0
+        mov.w   r0,@(CNT,r13)
+        tst     r1,r1
+        bt      starts
+        mov.w   r0,@(COUNT,r13)
+    starts:
+        rts
+        mov     #1,r0
     ''')
 
 
@@ -1869,8 +1980,7 @@ def code_ready():
 def code_come():
     """r14 = the partner, r13 = the state: a frame of its way in (a jump's own speed has a limit for
     each character), in what is left of AIRTIME. To FRONT in front of the point, or GAP in front of the
-    opponent if that is nearer. After a swap: GAP_NEXT in front of the opponent. r0 = its input: the first
-    forward of a dash in, just before it lands, so that the dash begins as it does."""
+    opponent if that is nearer. After a swap: GAP_NEXT in front of the opponent."""
     return asm('''
         mov.w   @(TOTAL,r13),r0
         tst     r0,r0
@@ -1920,86 +2030,44 @@ def code_come():
         bf      near
         bra     chosen
         fmov    fr4,fr2
-    near:                           ! it lands by the opponent: no dash
-        mov     #0,r1
-        mov     #DASH,r0
-        mov.b   r1,@(r0,r13)
-        mov     #0x34,r0
+    near:
     chosen:
         fsub    fr0,fr2
         fdiv    fr3,fr2
         fadd    fr2,fr0
         fmov.s  fr0,@(r0,r14)
-        mov     #DASH,r0
-        mov.b   @(r0,r13),r1
-        tst     r1,r1
-        bt      there
-        mov.w   @(TOTAL,r13),r0
-        cmp/eq  #3,r0
-        bt      tap
-        cmp/eq  #2,r0
-        bf      there
-    tap:
-        rts
-        mov.w   =FORWARD,r0
     there:
         rts
-        mov     #0,r0
+        nop
     ''')
 
 
-def code_dash():
-    """r14 = the partner, on the ground, r13 = the state: r1 = 1 in a dash in, and r0 = its input for this
-    frame. r1 = 0 if there is none or it is over: LEAD from touching the opponent, the dash ended, or
-    DASH_MAX. The dash is the second of two taps forward (both punches are Zangief's lariat); the first
-    was in the air. Until it moves by itself the partner slides on, GLIDE a frame."""
+def code_closing():
+    """r14 = the partner, r13 = the state (r5 kept): r0 = 0 it is in no dash forward, 1 in one and still more than LEAD
+    from touching the opponent, 2 that near, or DASH_MAX frames on. Blackheart's is 1 to its end."""
     return asm('''
-        sts.l   pr,@-r15
+        mov.w   =0x1D0,r0
+        mov.b   @(r0,r14),r0        ! act_st
+        cmp/eq  #10,r0
+        bf      none
+        mov.b   @(1,r14),r0
+        extu.b  r0,r0
+        cmp/eq  #BLACKHEART,r0
+        bt      far                 ! to its end
         mov     #DASH,r0
         mov.b   @(r0,r13),r3
-        tst     r3,r3
-        bt      tonone
-        ''' + parts('r5') + '''
+        mov     #DASH_MAX,r1
+        cmp/ge  r1,r3
+        bt      near
+        add     #1,r3
+        mov.b   r3,@(r0,r13)
         mov.w   =0x20C,r0
         mov.l   @(r0,r14),r6        ! target_w
         mov     #0x34,r0
         fmov.s  @(r0,r6),fr2
         fmov.s  @(r0,r14),fr0
         fsub    fr0,fr2
-        fmov    fr2,fr4             ! fr4 > 0: it is to the right
         fabs    fr2                 ! fr2 = how far it is
-        mov     r3,r0
-        and     #0x3F,r0
-        mov     r0,r4               ! r4 = its frames
-        cmp/eq  #1,r0
-        bf      going
-        mov.l   ={tandem.ready},r1
-        jsr     @r1
-        nop
-        cmp/eq  #2,r0
-        bt      going
-    tonone:
-        bra     none                ! not yet
-        nop
-    going:
-        mov     #DASH_MAX,r1
-        cmp/ge  r1,r4
-        bt      todone
-        mov     #8,r1
-        cmp/ge  r1,r4
-        bf      begins              ! it may not have begun
-        mov.w   =0x1D0,r0
-        mov.b   @(r0,r14),r0
-        cmp/eq  #10,r0
-        bt      begins
-    todone:
-        bra     done
-        nop
-    begins:
-        mov.b   @(1,r14),r0
-        extu.b  r0,r0
-        cmp/eq  #BLACKHEART,r0
-        bt      on
         mov.w   =0x170,r0           ! how far the two bodies reach forward, and LEAD
         mov.l   @(r0,r14),r1
         mov.l   @(r0,r6),r2
@@ -2025,58 +2093,19 @@ def code_dash():
         fsts    fpul,fr3
         fadd    fr3,fr1
         fcmp/gt fr2,fr1
-        bt      done
-        mov     r3,r0
-        tst     #CLOSER,r0
-        bf      on
+        bt      near
+    far:
+        rts
         mov     #1,r0
-        cmp/eq  r0,r4
-        bt      glide
-        mov     #DASH_AT,r0
-        fmov.s  @(r0,r5),fr3
-        mov.l   =F_ONE,r1
-        lds     r1,fpul
-        fsts    fpul,fr1
-        fadd    fr2,fr1
-        fcmp/gt fr1,fr3
-        bf      glide
-        mov     r3,r0
-        or      #CLOSER,r0          ! the dash moves
-        bra     on
-        mov     r0,r3
-    glide:
-        mov.l   =F_GLIDE,r1
-        lds     r1,fpul
-        fsts    fpul,fr1
-        fsub    fr1,fr2
-        mov     #DASH_AT,r0
-        fmov.s  fr2,@(r0,r5)
-        fldi0   fr3
-        fcmp/gt fr3,fr4
-        bt      ahead
-        fneg    fr1
-    ahead:
-        fadd    fr1,fr0
-        mov     #0x34,r0
-        fmov.s  fr0,@(r0,r14)
-    on:
-        add     #1,r3
-        mov     #DASH,r0
-        mov.b   r3,@(r0,r13)
-        mov     #1,r1
-        bra     out
-        mov.w   =FORWARD,r0
-    done:
-        mov     #0,r3
-        mov     #DASH,r0
-        mov.b   r3,@(r0,r13)
+    near:
+        rts
+        mov     #2,r0
     none:
         mov     #0,r1
-        mov     #0,r0
-    out:
-        lds.l   @r15+,pr
+        mov     #DASH,r0
+        mov.b   r1,@(r0,r13)
         rts
-        nop
+        mov     #0,r0
     ''')
 
 
@@ -2149,6 +2178,29 @@ def code_cap():
         rts
         mov     #CAP_DOWN,r3
     side:
+        mov.w   @(COUNT,r13),r0     ! the first tap of a dash: two frames of it
+        shll2   r0
+        mov     r0,r4
+        add     r12,r4
+        mov     r10,r6
+        add     #8,r6
+        cmp/hs  r4,r6
+        bt      notap
+        mov.w   @(4,r10),r0
+        tst     r0,r0
+        bf      notap
+        mov.b   @(6,r10),r0
+        extu.b  r0,r0
+        mov     #14,r1
+        cmp/gt  r1,r0
+        bt      notap
+        mov.w   @r6,r0
+        and     r5,r0
+        cmp/eq  r2,r0
+        bf      notap
+        rts
+        mov     #CAP_DOWN,r3
+    notap:
         mov     #CAP_MOVE,r3
         cmp/hi  r12,r10
         bf      end
@@ -2326,17 +2378,10 @@ PLAY_HEAD = '''
         mov.l   ={tandem.come},r1   ! coming in
         jsr     @r1
         nop
-        mov     r0,r11
         mov.w   =0x1F9,r0
         mov.b   @(r0,r14),r0
         cmp/eq  #2,r0
         bt      toemit
-        mov.l   ={tandem.dash},r1   ! landed: the dash in, if there is one
-        jsr     @r1
-        nop
-        mov     r0,r11
-        tst     r1,r1
-        bf      toemit
         mov.l   ={tandem.ready},r1
         jsr     @r1
         nop
@@ -2452,7 +2497,38 @@ PLAY_LIST = '''    list:
     path:
         mov.b   @(3,r10),r0
         tst     r0,r0
-        bf      atpress
+        bf      toatpress
+        mov.l   ={tandem.closing},r1
+        jsr     @r1                 ! in a dash forward: on until it is near, but for a jump
+        nop
+        tst     r0,r0
+        bt      nodash
+        mov.w   @r10,r1
+        mov.w   =0x2000,r2
+        tst     r2,r1
+        bf      nodash
+        cmp/eq  #1,r0
+        bf      reached
+        mov.w   =0x1000,r2
+        tst     r2,r1
+        bf      onward              ! a down would end it
+        mov     r1,r11
+    onward:
+        bra     emit
+        nop
+    toatpress:
+        bra     atpress
+        nop
+    reached:                        ! and no pause then
+        tst     r1,r1
+        bt      toafter
+        mov.w   =FORWARD,r2
+        cmp/eq  r2,r1
+        bf      nodash
+    toafter:
+        bra     after
+        nop
+    nodash:
         mov.w   @r10,r2             ! the stick
         mov     #CAP_AIR,r3
         mov.w   =0x1F9,r0
@@ -2587,6 +2663,17 @@ PLAY_LIST = '''    list:
         and     r0,r11
     now:
         mov     r0,r5
+        mov.l   ={tandem.closing},r1
+        jsr     @r1
+        nop
+        cmp/eq  #1,r0
+        bf      free
+        mov.w   @r10,r1             ! in a dash forward: the press is for when it is near
+        mov.w   =SIDES,r0
+        and     r0,r1
+        bra     emit
+        mov     r1,r11
+    free:
         mov.w   =0x1F9,r0
         mov.b   @(r0,r14),r0
         cmp/eq  #2,r0
@@ -3209,7 +3296,7 @@ def main():
                            ('record', code_record, "a freeze frame's input onto the list"),
                            ('enter', code_enter, 'the partner jumps in'),
                            ('come', code_come, 'its way in'),
-                           ('dash', code_dash, 'its dash in'),
+                           ('closing', code_closing, 'is its dash still on the way to the opponent?'),
                            ('ready', code_ready, 'can the partner start its next move?'),
                            ('landing', code_landing, 'does its next press wait for the ground?'),
                            ('cap', code_cap, 'how long is a stick position played?'),
@@ -3240,7 +3327,8 @@ def main():
          caves.edit_line('tandem.modes+08', bytes(4), '{tandem_timed.pause}', 'the pause before the recording'), '']
     for name, fn, note in (('play', code_timed_play, "the partner's input, a recorded frame a frame"),
                            ('record', code_timed_record, "a freeze frame's stick and buttons"),
-                           ('pause', code_timed_pause, 'the pause before it: the gauge fills, then a flash')):
+                           ('pause', code_timed_pause, 'the pause before it: the gauge fills, then a flash'),
+                           ('trim', code_timed_trim, 'does the recording start, and with what stick before it?')):
         c, r = fn()
         L += caves.piece_lines('tandem_timed.' + name, c, r, note=note)
     OUT_TIMED.write_text('\n'.join(L) + '\n')

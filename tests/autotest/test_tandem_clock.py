@@ -1,5 +1,5 @@
 """Tandem Attack as timed (tools/tandem.py): a pause while the gauge fills, then the clock starts, so the wait before
-the first press is played back too, from when the partner has landed and any dash in is over."""
+the first press is played back too, from when the partner has landed."""
 from dsl import test, nz, VS
 
 TEAM = 'ryu+ken+akuma'
@@ -37,11 +37,10 @@ for _n in (20, 60, 100):
         s.check('the wait', lambda r: r.true(abs(wait(r) - n) <= 4, 'screen frames', n, wait(r)))
 
 
-@test('tandem_timed', 'as timed: forward still held from the command counts as let go, and the wait is kept after the dash in', features=TIMED, p1=TEAM, p2=TEAM)
+@test('tandem_timed', 'as timed: forward still held from the command counts as let go', features=TIMED, p1=TEAM, p2=TEAM)
 def _(s):
     go(s, [(6, [], PAUSE + 37), (5, ['LP'], 3), (5, [], 5)], d=6)
     s.check('the wait', lambda r: r.true(abs(wait(r) - 40) <= 4, 'screen frames', 40, wait(r)))
-    s.check('it hits', lambda r: r.ge(max(r.values('w', 'combo')), 1, 'combo hits'))
 
 
 @test('tandem_timed', 'as timed: nothing pressed, the partner comes and goes at once', features=TIMED, p1=TEAM, p2=TEAM)
@@ -115,16 +114,86 @@ def _(s):
     s.check('180 game frames', lambda r: r.true(abs(frozen(r) - 144) <= 4, 'screen frames', 144, frozen(r)))
 
 
-@test('tandem_timed', 'as timed: a press let go in the pause is not recorded', features=TIMED, p1=TEAM, p2=TEAM)
+@test('tandem_timed', 'as timed: a press let go in the flash is not recorded', features=TIMED, p1=TEAM, p2=TEAM)
 def _(s):
-    go(s, [(5, [], 8), (5, ['LP'], 3), (5, [], 5)])
+    go(s, [(5, [], 4), (5, ['LP'], 3), (5, [], 5)])
     s.check('no attack', lambda r: r.true(not any(d['ken'] == NML and d['kenin'] for _, _, d in r.watches['w']), 'Ken', 'no normal', 'one'))
+    s.check('the whole pause', lambda r: r.true(abs(frozen(r) - 144) <= 4, 'screen frames', 144, frozen(r)))
 
 
-@test('tandem_timed', 'as timed: a press a little early and still held counts from the start', features=TIMED, p1=TEAM, p2=TEAM)
+@test('tandem_timed', 'as timed: a press in the flash, still held as it ends, starts the recording', features=TIMED, p1=TEAM, p2=TEAM)
 def _(s):
-    go(s, [(5, [], PAUSE - 8), (5, ['LP'], 14), (5, [], 5)])
+    go(s, [(5, [], 5), (5, ['LP'], 12), (5, [], 5)])
     s.check('at once', lambda r: r.true(wait(r) <= 4, 'screen frames', 'a few', wait(r)))
+    s.check('the pause is over', lambda r: r.true(frozen(r) <= 126, 'screen frames', 'about 120', frozen(r)))
+
+
+for _at in (14, 22, 30):
+    @test('tandem_timed', f'as timed: the first press starts the recording: {_at} screen frames after the command', features=TIMED, p1=TEAM, p2=TEAM)
+    def _(s, at=_at):
+        go(s, [(5, [], at), (5, ['LP'], 3), (5, [], 7), (5, ['LK'], 3), (5, [], 5)])
+        s.check('it is the first command', lambda r: r.true(wait(r) <= 4, 'screen frames', 'a few', wait(r)))
+        s.check('all the time from there', lambda r: r.true(abs(frozen(r) - at - 3 - 108) <= 4, 'screen frames', at + 111, frozen(r)))
+        s.check('a combo', lambda r: r.ge(gaps(r)[1], 2, 'combo hits'))
+
+
+def acts(r):
+    """Ken's attacks and jumps, in turn."""
+    out = []
+    for _, _, d in r.watches['w']:
+        if d['kenin'] and d['phase'] >= 3 and d['ken'] in (2, 3, 10, 20, 21) and (not out or out[-1] != d['ken']):
+            out.append(int(d['ken']))
+    return out
+
+
+FIRSTS = {'Hadouken': ([(2, [], 3), (3, [], 3), (6, [], 3), (6, ['LP'], 3)], [21]),
+          'Hadouken, the stick let go before the button': ([(2, [], 3), (3, [], 3), (6, [], 3), (5, [], 3), (5, ['LP'], 3)], [21]),
+          'Shoryuken': ([(6, [], 3), (2, [], 3), (3, [], 3), (3, ['HP'], 3)], [21]),
+          'a dash, then LP': ([(6, [], 3), (5, [], 3), (6, [], 3), (5, [], 4), (5, ['LP'], 3)], [10, 20])}
+for _name, (_seq, _want) in FIRSTS.items():
+    for _at in (8, 16):
+        @test('tandem_timed', f'as timed: {_name} in the pause, {_at} screen frames in', features=TIMED, p1=TEAM, p2=TEAM)
+        def _(s, seq=_seq, want=_want, at=_at):
+            go(s, [(5, [], at)] + seq + [(5, [], 5)])
+            s.check('it comes out', lambda r: r.eq(acts(r)[:len(want)], want, 'acts'))
+            s.check('it started early', lambda r: r.true(frozen(r) <= 140, 'screen frames', 'under 144', frozen(r)))
+
+
+for _gap in (3, 8):
+    @test('tandem_timed', f'as timed: a dash in the pause starts it, and the LP after it keeps its time: {_gap} between the taps', features=TIMED, p1=TEAM, p2=TEAM)
+    def _(s, gap=_gap):
+        go(s, [(5, [], 14), (6, [], 3), (5, [], gap), (6, [], 3), (5, [], 27), (5, ['LP'], 3), (5, [], 5)])
+        s.check('dash, LP', lambda r: r.eq(acts(r)[:2], [10, 20], 'acts'))
+        s.check('it started early', lambda r: r.true(frozen(r) <= 14 + 6 + gap + 112, 'screen frames', f'about {14 + 6 + gap + 108}', frozen(r)))
+
+        def later(r):
+            ts = [(t, d['ken']) for t, _, d in r.watches['w'] if d['kenin'] and d['phase'] >= 3]
+            return next(t for t, a in ts if a == NML) - next(t for t, a in ts if a == 10)
+        s.check('its time', lambda r: r.true(abs(later(r) - 30) <= 4, 'screen frames from the dash', 30, later(r)))
+
+
+@test('tandem_timed', 'as timed: a jump in the pause starts it, and the kick keeps its time', features=TIMED, p1=TEAM, p2=TEAM)
+def _(s):
+    go(s, [(5, [], 16), (8, [], 5), (5, [], 25), (5, ['HK'], 3), (5, [], 5)])
+    s.check('jump, kick', lambda r: r.true(acts(r)[-1] == 20 and acts(r)[0] in (2, 3), 'acts', 'a jump, then a normal', acts(r)))
+
+    def kick(r):
+        ds = [(t, d) for t, _, d in r.watches['w'] if d['kenin'] and d['phase'] >= 3]
+        return next(t for t, d in ds if d['ken'] == NML) - next(t for t, d in ds if d['ken'] in (2, 3))
+    s.check('its time', lambda r: r.true(abs(kick(r) - 30) <= 5, 'screen frames from the jump', 30, kick(r)))
+
+
+@test('tandem_timed', 'as timed: down held for long before LK does not delay it', features=TIMED, p1=TEAM, p2=TEAM)
+def _(s):
+    go(s, [(5, [], 6), (2, [], 20), (2, ['LK'], 3), (5, [], 5)])
+    s.check('at once', lambda r: r.true(wait(r) <= 5, 'screen frames', 'a few', wait(r)))
+
+
+@test('tandem_timed', 'as timed: the other assist in the pause, then a press: that partner alone', features=TIMED, p1=TEAM, p2=TEAM)
+def _(s):
+    go(s, [(5, [], 8), (5, ['A2'], 3), (5, [], 5), (5, ['LP'], 3), (5, [], 5)])
+    s.check('only Akuma', lambda r: r.eq((max(r.values('w', 'kenin')), max(r.values('w', 'akuin'))), (0, 1), '(Ken, Akuma) in'))
+    s.check('he hits', lambda r: r.ge(max(r.values('w', 'combo')), 1, 'combo hits'))
 
 
 @test('tandem_timed', 'as timed: down held from the pause and LK at the start: his crouching LK', features=TIMED, p1=TEAM, p2=TEAM)

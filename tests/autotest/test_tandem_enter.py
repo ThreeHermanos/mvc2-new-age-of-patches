@@ -1,6 +1,6 @@
 """Tandem Attack's way in (tools/tandem.py): the partner lands FRONT dots in front of the point, or GAP from
-the opponent if that is nearer. With forward held as the command is done it dashes at the opponent
-first, and its first move begins just before the two touch."""
+the opponent if that is nearer. A dash is one of the presses. In order the press after it waits until just before
+the two touch; as timed it comes when it was pressed."""
 from dsl import test, nz, VS
 
 TEAM = 'ryu+ken+akuma'
@@ -13,6 +13,11 @@ MODES = [('tandem', FEATS, 'in order'), ('tandem_timed', TIMED, 'as timed')]
 
 def hits(*buttons):
     return [e for b in buttons for e in ((5, [b], 3), (5, [], 5))]
+
+
+def taps(gap=3):
+    """Forward, forward."""
+    return [(6, [], 3), (5, [], gap), (6, [], 3), (5, [], 5)]
 
 
 def pause(s):
@@ -44,38 +49,25 @@ def rows(r):
 
 
 def lands(r):
-    """How far from the point and from the opponent it is as its way in is over: on its first dash frame or the list's first."""
-    ds = rows(r)
-    d = next(d for i, d in enumerate(ds) if d['phase'] >= 3 or d['phase'] == 2 and d['act'] == DASH)
+    """How far from the point and from the opponent it is as its list begins."""
+    d = next(d for d in rows(r) if d['phase'] >= 3)
     return round(abs(d['x'] - d['px'])), round(abs(d['x'] - d['fx']))
 
 
 def starts(r):
-    """How far from the opponent it is as the list begins."""
-    d = next(d for d in rows(r) if d['phase'] >= 3)
+    """How far from the opponent it is as its first attack begins."""
+    d = next(d for d in rows(r) if d['phase'] >= 3 and d['act'] == NML)
     return round(abs(d['x'] - d['fx']))
 
 
 def dashed(r):
-    return any(d['phase'] == 2 and d['act'] == DASH for d in rows(r))
+    return any(d['on'] and d['act'] == DASH for d in rows(r))
 
 
 def length(r):
-    """Screen frames from the dash's first to the list's."""
-    ts = [(t, d) for t, _, d in r.watches['e']]
-    return next(t for t, d in ts if d['phase'] >= 3) - next(t for t, d in ts if d['phase'] == 2 and d['act'] == DASH)
-
-
-def stands(r):
-    """The most screen frames in a row it stays in one place from the landing to its list's first."""
-    most = run = 0
-    last = None
-    for t, _, d in r.watches['e']:
-        if d['on'] and d['phase'] == 2 and d['act'] in (0, 4, DASH):
-            run = t - since if last is not None and abs(d['x'] - last) < 1 else 0
-            since = t if run == 0 else since
-            most, last = max(most, run), d['x']
-    return most
+    """Screen frames from the list's first to the first attack's."""
+    ts = [(t, d) for t, _, d in r.watches['e'] if d['phase'] >= 3]
+    return next(t for t, d in ts if d['act'] in (NML, 21)) - ts[0][0]
 
 
 for feat, feats, how in MODES:
@@ -86,55 +78,73 @@ for feat, feats, how in MODES:
         s.check('no dash', lambda r: r.eq(dashed(r), False, 'dashed'))
         s.check('out of reach', lambda r: r.eq(max(d['combo'] for d in rows(r)), 0, 'combo hits'))
 
-    @test(feat, f'{how}: with forward held it dashes in, and the moves hit', features=feats, p1=TEAM, p2=TEAM, priority=True)
+    @test(feat, f'{how}: forward held with the command is no dash', features=feats, p1=TEAM, p2=TEAM, priority=True)
     def _(s):
         go(s, d=6)
-        s.check('by the point', lambda r: r.true(abs(lands(r)[0] - FRONT) <= 25, '(from the point, from the opponent)', round(FRONT), lands(r)))
+        s.check('by the point', lambda r: r.true(abs(lands(r)[0] - FRONT) <= 6, '(from the point, from the opponent)', round(FRONT), lands(r)))
+        s.check('no dash', lambda r: r.eq(dashed(r), False, 'dashed'))
+
+    @test(feat, f'{how}: a dash, then moves', features=feats, p1=TEAM, p2=TEAM, priority=True)
+    def _(s, timed=feat == 'tandem_timed'):
+        go(s, moves=taps() + ([(5, [], 3)] if timed else []) + hits('LP', 'LK', 'HP'))
         s.check('a dash', lambda r: r.eq(dashed(r), True, 'dashed'))
-        s.check('to the opponent', lambda r: r.true(80 <= starts(r) <= 125, 'units away', 'just before the two touch (80)', starts(r)))
-        s.check('no stop on the way', lambda r: r.true(stands(r) <= 1, 'screen frames in one place', 'at most 1', stands(r)))
-        s.check('no longer than it takes', lambda r: r.true(length(r) <= 12, 'screen frames', 'about 8', length(r)))
         s.check('LP LK HP', lambda r: r.ge(max(d['combo'] for d in rows(r)), 3, 'combo hits'))
 
 
-@test('tandem', 'back held: no dash', features=FEATS, p1=TEAM, p2=TEAM)
-def _(s):
-    go(s, d=4)
-    s.check('no dash', lambda r: r.eq(dashed(r), False, 'dashed'))
+for _name, _gap, _then in (('quick', 2, []), ('slow', 7, []), ('a pause after it', 3, [(5, [], 25)]), ('forward held on', 3, [(6, [], 10)])):
+    @test('tandem', f'in order: a dash, then LP: {_name}', features=FEATS, p1=TEAM, p2=TEAM)
+    def _(s, gap=_gap, then=_then):
+        go(s, moves=taps(gap)[:3] + (then or [(5, [], 5)]) + hits('LP', 'LK', 'HP'))
+        s.check('just before the two touch', lambda r: r.true(80 <= starts(r) <= 125, 'units away', '80 to 125', starts(r)))
+        s.check('its time', lambda r: r.true(length(r) <= 20, 'screen frames from the landing', 'at most 20', length(r)))
+        s.check('LP LK HP', lambda r: r.ge(max(d['combo'] for d in rows(r)), 3, 'combo hits'))
 
 
-@test('tandem', 'up close: in front of the opponent, and forward adds no dash', features=FEATS, p1=TEAM, p2=TEAM)
+for _name, _seq, _want in (('Hadouken', [(2, [], 3), (3, [], 3), (6, [], 3), (6, ['LP'], 3)], 21), ('a low kick', [(2, [], 3), (2, ['LK'], 3)], NML)):
+    @test('tandem', f'in order: a dash, then {_name}', features=FEATS, p1=TEAM, p2=TEAM)
+    def _(s, seq=_seq, want=_want):
+        go(s, moves=taps() + seq + [(5, [], 5)])
+        s.check('a dash', lambda r: r.eq(dashed(r), True, 'dashed'))
+        s.check('it comes out', lambda r: r.eq(next(d['act'] for d in rows(r) if d['phase'] >= 3 and d['act'] in (NML, 21)), want, 'act'))
+        s.check('hits', lambda r: r.ge(max(d['combo'] for d in rows(r)), 1, 'combo hits'))
+
+
+@test('tandem', 'in order: a dash by both punches, then LP', features=FEATS, p1=TEAM, p2=TEAM)
 def _(s):
-    go(s, d=6, x=(-40.0, 40.0))
-    s.check('no dash', lambda r: r.eq(dashed(r), False, 'dashed'))
+    go(s, moves=[(6, ['LP', 'HP'], 3), (5, [], 5)] + hits('LP', 'LK', 'HP'))
+    s.check('a dash', lambda r: r.eq(dashed(r), True, 'dashed'))
+    s.check('LP LK HP', lambda r: r.ge(max(d['combo'] for d in rows(r)), 3, 'combo hits'))
+
+
+@test('tandem', 'in order: a dash up close, then LP', features=FEATS, p1=TEAM, p2=TEAM)
+def _(s):
+    go(s, x=(-40.0, 40.0), moves=taps() + hits('LP', 'LK', 'HP'))
     s.check('its place', lambda r: r.true(abs(lands(r)[1] - GAP) <= 12, '(from the point, from the opponent)', round(GAP), lands(r)))
     s.check('LP LK HP', lambda r: r.ge(max(d['combo'] for d in rows(r)), 3, 'combo hits'))
 
 
 @test('tandem', 'side 2, facing left, Akuma dashes in', features=FEATS, p1=TEAM, p2=TEAM)
 def _(s):
-    go(s, d=6, button='A2', side=1, x=(-100.0, 200.0))
+    go(s, button='A2', side=1, x=(-100.0, 200.0), moves=taps() + hits('LP', 'LK', 'HP'))
     s.check('a dash', lambda r: r.eq(dashed(r), True, 'dashed'))
     s.check('LP LK HP', lambda r: r.ge(max(d['combo'] for d in rows(r)), 3, 'combo hits'))
 
 
-@test('tandem', 'forward held, then a swap: Ken dashes in, Akuma lands by the opponent and does not', features=FEATS, p1=TEAM, p2=TEAM)
+@test('tandem', 'Ken dashes in, then a swap: Akuma goes on', features=FEATS, p1=TEAM, p2=TEAM)
 def _(s):
     aku = s.c[AKUMA]
-    s.watch('k', act=aku.act, on=nz(aku.be), y=aku.field(0x38, 'f32'), x=aku.field(0x34, 'f32'), fx=s.pt[1].field(0x34, 'f32'))
-    go(s, d=6, moves=hits('LP', 'LK', 'HP') + [(5, ['A2'], 3), (5, [], 5)] + hits('LP', 'LK'))
+    s.watch('k', act=aku.act, on=nz(aku.be))
+    go(s, moves=taps() + hits('LP', 'LK', 'HP') + [(5, ['A2'], 3), (5, [], 5)] + hits('LP', 'LK'))
     s.wait(150)
     s.check('Ken dashes', lambda r: r.eq(dashed(r), True, 'dashed'))
-    s.check('Akuma attacks, no dash', lambda r: r.true({DASH, NML} & {d['act'] for _, _, d in r.watches['k'] if d['on']} == {NML}, 'acts', 'a normal, no dash',
-                                                       sorted({d['act'] for _, _, d in r.watches['k'] if d['on']})))
     s.check('one combo', lambda r: r.ge(max(d['combo'] for d in rows(r)), 4, 'combo hits'))
 
 
-for _who, _foe, _least, _long in (('zangief', 'ryu', 2, 12), ('blackheart', 'ryu', 1, 50), ('sentinel', 'juggernaut', 1, 12), ('juggernaut', 'juggernaut', 1, 12),
-                                  ('sentinel', 'sentinel', 1, 12), ('servbot', 'roll', 1, 14), ('morrigan', 'ryu', 2, 12), ('sonson', 'ryu', 2, 12)):
+for _who, _foe, _least, _long in (('zangief', 'ryu', 2, 20), ('blackheart', 'ryu', 1, 60), ('sentinel', 'juggernaut', 1, 20), ('juggernaut', 'juggernaut', 1, 20),
+                                  ('sentinel', 'sentinel', 1, 20), ('servbot', 'roll', 1, 24), ('morrigan', 'ryu', 2, 20), ('sonson', 'ryu', 2, 20)):
     @test('tandem', f'{_who} dashes in at {_foe} and hits', features=FEATS, p1=f'ryu+{_who}+akuma', p2=f'{_foe}+guile+ken')
     def _(s, least=_least, long=_long):
-        go(s, d=6, moves=hits('LP', 'LK'))
+        go(s, moves=taps() + hits('LP', 'LK'))
         s.check('a dash', lambda r: r.eq(dashed(r), True, 'dashed'))
         s.check('its time', lambda r: r.true(length(r) <= long, 'screen frames', long, length(r)))
         s.check('hits', lambda r: r.ge(max(d['combo'] for d in rows(r)), least, 'combo hits'))
