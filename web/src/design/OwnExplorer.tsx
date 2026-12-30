@@ -18,6 +18,7 @@ import { afterOf, OwnStep, stateOf, useSecond, useSecondScene, verdictOf } from 
 import type { PairScene } from './pairscene';
 import { firstDecision } from './decided';
 import { aheadSays, cellLabel, LABEL } from './labels';
+import { ClockLine, ClockTag, useClock } from './clock';
 
 interface Bundle { psy: MoveInfo | null; chars: Profile[]; measured?: Measured }
 let bundled: Promise<Bundle> | null = null;
@@ -106,6 +107,7 @@ export function OwnExplorer({ att, def, tr, bad, call, best = false }: { att: nu
   const [pick, choose] = useState<[number, number]>([0, 0]);
   // the second step (OwnSecond.tsx): its overlay, and the pick in it
   const T2 = useSecond(slugOf(att), slugOf(def), att === MAGNETO_ID && def !== RYU_ID, call);
+  const skip = useClock(slugOf(att), slugOf(def));
   const [open, setOpen] = useState(false), [pick2, setPick2] = useState<[string, string] | null>(null);
   const setPick = (p: [number, number]) => { choose(p); setPick2(null); setOpen(false); };
   const close = useCallback(() => setOpen(false), []);
@@ -155,7 +157,7 @@ export function OwnExplorer({ att, def, tr, bad, call, best = false }: { att: nu
           <thead><tr className="grp"><th />{groups.map(([bad, n]) => <th key={String(bad)} colSpan={n} className={bad ? 'bad' : ''}>
             {bad ? 'Bad options' : 'Setups'}</th>)}</tr>
           <tr><th>{dn} ↓ / {an} →</th>{A.map((a, k) => <th key={a.id} className={(k === ai ? 'sel' : '') + (a.bad ? ' bad' : '') + gap(k)} title={a.desc}>
-            <button type="button" onClick={() => setPick([di, k])}>{a.short}{assumed.has(a.id) && <span className="asm" title="Rests on assumed values, not measured"> ≈</span>}</button></th>)}</tr></thead>
+            <button type="button" onClick={() => setPick([di, k])}>{a.short}{assumed.has(a.id) && <span className="asm" title="Rests on assumed values, not measured"> ≈</span>}</button><ClockTag of={skip?.[a.id]} bad={a.bad} /></th>)}</tr></thead>
           <tbody>{D.map((d, r) => <tr key={d.id}>
             <th className={r === di ? 'sel' : ''} title={d.desc}><button type="button" disabled={barred(r)} onClick={() => setPick([r, ai])}>{d.short}</button></th>
             {barred(r) ? <td className="na" colSpan={A.length} title="The raw tag needs every partner off the screen (pl_change_ck).">{LABEL.no}</td> : A.map((a, k) => {
@@ -170,7 +172,7 @@ export function OwnExplorer({ att, def, tr, bad, call, best = false }: { att: nu
           </tr>)}</tbody>
         </table>
         <div className="picked">
-          <div className="o"><span className="who">{an}</span><b>{A[ai].name}</b> <Info title={A[ai].name}><p>{A[ai].desc}</p>{assumed.has(A[ai].id) && <p><b>Assumed, not measured:</b> {assumed.get(A[ai].id)!.assumed!.join('; ')}.</p>}</Info></div>
+          <div className="o"><span className="who">{an}</span><b>{A[ai].name}</b> <Info title={A[ai].name}><p>{A[ai].desc}</p>{assumed.has(A[ai].id) && <p><b>Assumed, not measured:</b> {assumed.get(A[ai].id)!.assumed!.join('; ')}.</p>}</Info><ClockLine of={skip?.[A[ai].id]} bad={A[ai].bad} name={A[ai].name} /></div>
           <div className="o"><span className="who">{dn}</span><b>{D[di].name}</b> <Info title={D[di].name}><p>{D[di].desc}</p></Info></div>
         </div>
       </div>

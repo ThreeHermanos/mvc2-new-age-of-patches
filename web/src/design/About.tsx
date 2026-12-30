@@ -44,6 +44,8 @@ export function About() {
         <p>A cell holds its result alone: <b>Hit</b>, <b>Thrown</b>, <b>Punished</b>, <b>Blocked</b> (<b>Blocked, low</b> where he goes low after it), <b>Tech</b>, <b>Trade</b>,{' '}
           <b>Escapes</b>, <b>Neutral</b>, or, for the defender, <b>Hits back</b>, <b>Throws back</b> and <b>Assist hits</b>. Pick a cell for the rest: the detail pane has the
           moves, the frames and the reasons.</p>
+        <p><b>Fails 25%</b> under a setup's name is frame skip. The game can be on 8 different clocks when the defender gets up, and the setup misses on 2 of them. It is the best
+          timing found, played on all 8. The matrix itself is played without frame skip. Pick the setup and press its ⓘ to see what happens when it fails.</p>
         <p>With the Guaranteed outcome setting off, the scene stops on the moment that decides the cell: the first hit, throw, tech, trade or block, or the attack that meets
           nobody. With it on, it plays on through the follow-up.</p>
         <p>The second step's rows and columns name follow-ups in short: <b>BnB</b> (bread and butter) is a light chained to a medium with Psylocke's

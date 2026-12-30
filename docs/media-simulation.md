@@ -557,7 +557,7 @@ take their verdict from the recording itself (`up_seen`), their punish from `up_
 the same, 17 different, 16 left open, 2 a frame or more apart. `traced_check.ts` checks that every
 scene draws its fighters on every frame and has the contact its verdict names on that frame.
 
-**With the assist called** (Magneto's and Sentinel's pages, every defender): `test_pair_call.py` plays every option but the raw tag with
+**With the assist called** (Magneto's, Sentinel's, Storm's and Iron Man's pages, every defender): `test_pair_call.py` plays every option but the raw tag with
 A1 pressed in the get-up (`call_cells.ts` lists the cells, `call_tune.json` the spacings and presses that differ from the plain setup).
 `call_measured.py` reads the verdicts from the traces into `call_measured.json`, `call_scenes.py` makes `docs/wakeup/<attacker>_<defender>_call.js`,
 and `called.ts` puts both on the page. The first exchange decides a cell and what the assist did is said after it. A scene runs to
@@ -576,6 +576,22 @@ Magneto's and Sentinel's cells against every defender are played in Flycast from
    losing side guards from the moment his own move has started. `att_try.py` tries every normal, plain and out of a dash, where the first choice lands nothing.
 5. `att_measured.py` writes the verdicts to `docs/wakeup/<attacker>_cells.js`, and `att_scenes.py` the recordings to
    `docs/wakeup/<attacker>_<defender>.js`. A punish play whose loser does something else than in the first pass is not used.
+
+### How often frame skip makes a setup fail (`setup_clock`)
+
+Every other recording has the extra step off. `test_setup_clock.py` plays each attacker's setups at turbo, on each of the 8 places the clock can be in
+as the defender comes down from the knockdown: the extra step's place in its 4 pictures, and the side that moves first. The attacker's presses stay on
+the same pictures whatever the clock, as a player's do. The defender guards.
+
+1. `CLOCK_ROUND=nat PAIR_ATT=<attacker>` measures each get-up in steps, and `setup_clock.py nat` writes `clock_nat.json`.
+2. `CLOCK_ROUND=1` plays every setup with the extra step off and on the 8 places. `setup_clock.py <attacker> --next 2` lists other timings for the ones
+   that miss somewhere, and `CLOCK_ROUND=2` plays them. The timing that works on the most places counts.
+3. `setup_clock.py <attacker...> --write` writes `web/src/design/clock_measured.json`, which `clock.tsx` shows under each setup's name.
+
+A setup works on a place when the same thing lands on the same frame as with the extra step off, or on an earlier one from frame 1 on. A throw may land
+on frame 5 as well as 4. The late low, the mistimed throw and the Psy-Blade after a dash only have to land. `clock_show.json` lists the setups that pass
+over a crouching guard, which are played against a standing one. A play whose
+get-up is not on the pictures its clock gives is thrown out.
 
 ### Magneto's second step (`second_*`)
 

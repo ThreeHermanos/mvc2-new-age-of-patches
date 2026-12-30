@@ -75,7 +75,11 @@ export const SECTIONS: Section[] = [
           <li>Because the sides take turns, a held guard comes up on the frame an attack starts or on the one after, by whether the
             game's frame counter is even or odd.</li>
           <li>On an extra-step picture a button pressed for one picture counts for two steps, so whether a 1-frame link works can depend
-            on where the extra step falls. That is the usual Capcom turbo <Cite id="turbo" />; the code gives MvC2's intervals.</li></ul>}
+            on where the extra step falls. That is the usual Capcom turbo <Cite id="turbo" />; the code gives MvC2's intervals.</li>
+          <li>The second step of a doubled picture doesn't read the pad, so a press meant for it comes out a step late. A wake-up setup can
+            meet 8 clocks: 4 places of the extra step, and either side moving first. The <a href="#explorer">wake-up explorer</a> says how many of them each setup fails on (measured).</li>
+          <li>A meaty cr.LK has frames to spare and works on all 8 with one timing. A front tri-jump has to land on frame 1, so a press one step off misses or lands
+            late: against Ryu, Magneto's and Storm's work on 4 of the 8 at best (measured).</li></ul>}
         code={<><Code f="src/s_play.c" l="302-340" fn="play_move" />, <Code f="src/vs_sys.c" l="564-577" />, <Code f="src/all_move.c" l="15-50" fn="all_work_move" />, <Code f="src/pl_team.c" l="54-101" fn="pl_work_move" />, <Code f="src/hit.c" l="34-42" fn="hit_ck0" /></>}
         play={<>Everything moves, then boxes are compared once: two attacks that connect on the same frame both hit (a trade). A
           hit's reaction starts on the victim's next frame. <b>Throws are not part of the hit check</b>: a throw on frame N beats an
@@ -533,6 +537,9 @@ export const SECTIONS: Section[] = [
             frame 4; her blade starts on 26 and hits Ryu on 30 and 37, launching him, so Ryu is in hit stun from 1 to 85: one
             combo. After the cross-up j.HK hit, the same call on landing (16) with cr.LK → cr.MK hits on 20 and 33, and her
             blade on 44 and 51.</li>
+          <li>For one frame the called assist stands on his point's own spot, and his body counts: an opponent beside the point is pushed out to where
+            the two bodies no longer overlap. Captain Commando pushes Storm out to 93.3 units from him and Psylocke to 80, up to 17 units in one frame (measured). It can
+            take a close hit or a throw out of reach.</li>
           <li>The jump in (<code>pl_assist_in_set</code>) starts 64 dots up and 640 units behind, crosses in 21 frames and falls
             0.75 dots a frame more each frame, its rise set to come down in 20: the assist is down on its 21st frame (Captain
             Commando called on 1 lands on 23, measured). Captain's Corridor as an assist takes record 64 of his file
