@@ -8,6 +8,7 @@ the most defenders, and only where one combo runs through to its hit and the def
 into Magneto launching the assist over and over until he is KO'd (second_call.py launch).
 
   python tests/autotest/second_scenes.py [--round matrix] [--call] [defender ...]
+  SEC_ATT=storm python tests/autotest/second_scenes.py [--call] [defender ...]      an attacker's but Magneto's (second_any.py's rounds): what follows his hits
 """
 import collections
 import json
@@ -23,7 +24,7 @@ import second_call as SC  # noqa: E402
 import second_read as RD  # noqa: E402
 from wakeup2_results import game_of, score  # noqa: E402
 
-DIR, SIM = C.ROOT / 'build' / 'second', C.ROOT / 'build' / 'sim' / 'second'
+DIR, SIM = SC.DIR, SC.SIM
 C.MOST = 360                                 # (the air combos and the snapbacks end later than a first step does, and the relaunch after a double snapback later still)
 ORDER = ['pslam', 'launch', 'air', 'psj', 'psy', 'crmk', 'crhk', 'crhp', 'pfu', 'throw', 'shimmy', 'tj', 'capmk', 'flight', 'none', 'snap']
 ANSWERS = ['cg', 'sg', 'ub', 'mash', 'thr', 'pb', 'srk', 'pun']
@@ -31,6 +32,9 @@ SNAPS = ('snap', 'snapb', 'snapf', 'snapg', 'snaph')
 LOOPS = ('call_launch', 'call_launch1')
 SHOWN = 2                                    # the launchers a scene shows of the relaunch: it ends as the assist falls to the next, and loops
 FOLLOWS = 'a dash in, cr.LK as the assist lands, chained to the cr.HP launcher, then the cr.HP again each time the assist falls. The assist is never knocked down, and launcher {n} is the KO'
+#: the same off another attacker's double snapback, by how second_any.py's ways() gets him up the first time
+FOLLOWS_ANY = {'d': 'a dash in, {b} as the assist lands', 'm': 'a dash in, cr.LK as the assist lands, chained to {b}', 'x': 'a dash in, cr.LK as the assist lands, a second dash into {b}'}
+AGAIN_ANY = ', then {b} again each time the assist falls. The assist is never knocked down, and launcher {n} is the KO'
 
 
 def plain(m):
@@ -74,6 +78,14 @@ def best_snap(slug, rounds, S, N):
     return {st: (v, m, p) for st, (_, v, m, p) in got.items()}
 
 
+def follows(v, m):
+    """the relaunch in words"""
+    if SC.Q.ATT == 'magneto':
+        return FOLLOWS.format(n=v['fu']['n'])
+    way = {'b': 'd', 'q': 'm'}.get(w := m.rsplit('_', 1)[1][0], w)
+    return (FOLLOWS_ANY[way] + AGAIN_ANY).format(b='s.HK', n=v['fu']['n'])
+
+
 def called_cell(v, m):
     """a cell with the assist called: cell()'s, with what he did and what he took, who hit Magneto first, and a happy birthday"""
     c = snap_cell(v, m) if 'snap' in m else cell(v)
@@ -84,7 +96,7 @@ def called_cell(v, m):
         c['by'] = v['by']
     if v.get('hb'):
         # (played only where his follow-up was: second_call.py launch)
-        c['hb'] = {**v['hb'], **({'fu': FOLLOWS.format(n=v['fu']['n']) if v['fu']['up'] else False} if v['followed'] else {})}
+        c['hb'] = {**v['hb'], **({'fu': follows(v, m) if v['fu']['up'] else False} if v['followed'] else {})}
     if c['k'] in ('none', 'blocked', 'mblocked') and k['dmg']:
         c.update({'k': 'hitC', 'at': k['hits'][0][0]})
     c['side'], c['score'] = score(c)
@@ -163,6 +175,42 @@ def one_called(q):
     return slug, len(plays), len(cells), write(f'magneto_{slug}_2_call', table, cells, out), sum(1 for s in out.values() if s['k'] != 'hit' and not s['game']), misses
 
 
+def one_any(q):
+    """a defender's second steps against an attacker but Magneto: what follows his hits, from second_any.py's rounds"""
+    slug, S, call, W = q
+    import second_any as A
+    att, plays, ends, out, own = A.ATT, [], {}, {}, {}
+    R = A.reads(call, slug)
+    for st, s in S.items():
+        if s['k'] != 'hit':
+            continue
+        cells = {}
+        for n, m, k, v, rnd, say in A.shown(s, R.get((slug, st), {}), W, (slug, st)):
+            v = {**v, 'followed': 'relaunch' in rnd}
+            c = called_cell(v, m) if call else snap_cell(v, m) if n == 'snap' else cell(v)
+            if c.get('hb') and 'fu' not in c['hb'] and any(q.startswith(m + '_') for q in R[slug, st]):      # (relaunches were tried, and none reaches the KO)
+                c['hb']['fu'] = False
+            p = SIM / rnd / slug / f'{st}_{m}_cg.json.gz'
+            c['say'] = say
+            cells[n] = {'cg': c}
+            key = f'{st}|{n}|cg'
+            plays.append(Play(p, key))
+            own[key] = p, [h[0] for h in v['hits'] if h[1] == 'r' and s['at'] <= h[0] <= (v['last'] or 0)]
+            hb = v.get('hb') and v.get('fu')
+            ends[key] = (v['fu']['launchers'][SHOWN] - 2 if hb and v['followed'] and len(v['fu']['launchers']) > SHOWN else v['fu']['hits'][-1] + 40 if hb and v['fu']['hits'] else v['gone']['r'] + 6) if n == 'snap' else (v['last'] or s['last']) + 30
+        out[st] = {'a': s['a'], 'k': 'hit', 'at': s['at'], 'free': {'ryu': s['rf'], 'magneto': s['mf']}, 'covers': s['covers'], 'mags': list(cells), 'ryus': ['cg'] if cells else [], 'cells': cells}
+    misses = []
+    ids = {'r': C.IDS[slug], 'm': C.IDS[att], 'p': 0x08, 'c': 0x00 if slug == 'captain_commando' else 0x38}
+    table, cells = C.packed(plays, slug, ids, misses, ends=ends)
+    for key, (p, hits) in own.items():
+        # (a hit whose stop is what the one before it had left shows in the damage alone)
+        lost = [h for h in hits if not any(x[2] == 'r' and abs(x[0] - h) <= 1 for x in cells[key]['c'])]
+        if lost:
+            fr = C.frames_of(RD.load(p))
+            cells[key]['c'] = sorted([*cells[key]['c'], *([h, 'p' if fr[h].get('p_be') and fr[h]['p_act'] in (20, 21) else 'm', 'r', 'hit', int(fr[h]['r_hs'])] for h in lost)], key=lambda x: x[0])
+    return slug, len(plays), len(cells), write(f"{att}_{slug}_2{'_call' if call else ''}", table, cells, out), 0, misses
+
+
 def write(name, table, cells, out):
     js = json.dumps({'runs': table, 'cells': cells, 'states': out}, separators=(',', ':'))
     (C.OUT / f'{name}.js').write_text('/* Made by tests/autotest/second_scenes.py from Flycast traces. Do not edit by hand. */\n'
@@ -209,8 +257,18 @@ def main(argv):
     rnd = argv.pop(argv.index('--round') + 1) if '--round' in argv else 'matrix'
     call = '--call' in argv
     argv = [a for a in argv if a not in ('--round', '--call')]
-    S = json.loads((DIR / ('call_states.json' if call else 'shown.json')).read_text(encoding='utf-8'))
+    mag = SC.Q.ATT == 'magneto'
+    S = json.loads((DIR / ('call_states.json' if call else 'shown.json' if mag else 'states.json')).read_text(encoding='utf-8'))
     C.OUT.mkdir(parents=True, exist_ok=True)
+    if not mag:
+        import second_any as A
+        W = A.cover(S, A.reads(call))
+        todo = [d for d in S if not argv or d in argv]
+        for i in range(0, len(todo), 9):
+            with ProcessPoolExecutor(4) as ex:
+                for s, n, k, z, _, miss in ex.map(one_any, [(d, S[d], call, W) for d in todo[i:i + 9]]):
+                    print(f'{s}: {n} plays, {k} scenes, {z // 1024} KB' + (f', {len(miss)} frames without a sprite' if miss else ''), flush=True)
+        return
     N = SC.reach(SC.merged(*(('call_' if call else '') + x for x in SNAPS)), S)
     todo = [d for d in S if (not argv or d in argv) and (call or (SIM / rnd / d).exists())]
     # (each worker holds the sprites of the characters it draws, so a fresh pool every few defenders)

@@ -141,8 +141,8 @@ sc.save('clip.mp4')
   script (every 5th frame, and its places) against `tests/autotest/sim_hashes.json`. It also
   fails if the script's place jumps.
 
-`M.cells()` lists the 308 cells: 11 attacks against 13 defences, with and without the call, and
-True Reversals against the Shoryuken. `M.stem(a, d, tr, call)` names a cell's files.
+`M.cells()` lists the 290 cells: 10 attacks against 14 defences, with and without the call (a tag
+only without it), and True Reversals against the Shoryuken. `M.stem(a, d, tr, call)` names a cell's files.
 
 ### The state model
 
@@ -557,7 +557,7 @@ take their verdict from the recording itself (`up_seen`), their punish from `up_
 the same, 17 different, 16 left open, 2 a frame or more apart. `traced_check.ts` checks that every
 scene draws its fighters on every frame and has the contact its verdict names on that frame.
 
-**With the assist called** (Magneto's and Sentinel's pages, every defender): `test_pair_call.py` plays every option but the raw tag with
+**With the assist called** (Magneto's, Sentinel's, Storm's and Iron Man's pages, every defender): `test_pair_call.py` plays every option but the raw tag with
 A1 pressed in the get-up (`call_cells.ts` lists the cells, `call_tune.json` the spacings and presses that differ from the plain setup).
 `call_measured.py` reads the verdicts from the traces into `call_measured.json`, `call_scenes.py` makes `docs/wakeup/<attacker>_<defender>_call.js`,
 and `called.ts` puts both on the page. The first exchange decides a cell and what the assist did is said after it. A scene runs to
@@ -596,7 +596,7 @@ What Magneto goes on with after a setup hit or was blocked, for every defender, 
 of Psylocke's blade after the cr.HP, and `snap0f` and `snap0g` give every other hit the route that works on its kind.
 
 **With the assist called** (`second_call.py`, Captain Commando, or Ryu when Captain Commando defends) the same steps start from
-`test_pair_call.py`'s recordings (`CALL_REAL=magneto`: from the real knockdown), and nothing is carried over from the plays without the call:
+`test_pair_call.py`'s recordings (`CALL_REAL=<attacker>`: from the real knockdown), and nothing is carried over from the plays without the call:
 
 1. `states` groups them by what they leave. A third kind joins the hits and the blocks: the assist hits Magneto (`cor`).
 2. `probe` and `probeb` play the combos, `snap`, `snapb`, `snapf` and `snapg` the snapbacks, `block` both sides' choices after a block, and
@@ -606,9 +606,27 @@ of Psylocke's blade after the cr.HP, and `snap0f` and `snap0g` give every other 
    heights and timings for a play that loses him. The page's scene shows the first two launchers, ends as the assist falls to the third and loops. The assist is never knocked down there: he leaves the stage off it.
 4. `second_scenes.py --call` writes `docs/wakeup/magneto_<defender>_2_call.js`. `OwnSecond.tsx` and `ryusecond.ts` show it.
 
+**Storm, Iron Man and Sentinel** (`second_any.py`, `SEC_ATT=<attacker>`) have what follows their hits, with the call and without. A blocked setup shows the first step only.
+
+1. `second_plan.py states` and `second_call.py states` group their recordings the same way.
+2. `lab` plays every follow-up each attacker's moves allow on a few defenders: chains into a launcher and an air chain, Psylocke, the snapback by
+   every route, a special cancelled into a hyper, and links off a landing. A follow-up is a list of stages, each with what the attacker waits for (the hit,
+   being free, a height) and the presses that come then (`test_pair_second.py` do).
+3. `next <round>` gives every other state the follow-ups that work on the most states of its setup, and goes on to others where those miss.
+4. `relaunch <round> few` plays each double snapback on into the assist launched over and over, by every way in `ways()`: a dash into s.HK,
+   cr.LK chained to it, the dash buffered with two punches through the snapback's recovery, and s.HK pressed again at a height or mashed.
+   `relaunch <round> all:1:1` gives each state the way that wins most on its setup. Run it again for the next way on the states still without a KO.
+   The assist lands about 47 frames after the snapback hits him and leaves about ten later. A launcher that catches him in the air sends him high enough to
+   repeat, and one that catches him on the floor doesn't.
+5. `second_scenes.py` writes `docs/wakeup/<attacker>_<defender>_2.js` and `_2_call.js`. Each follow-up carries its own words, taken from its recording
+   (`said()`): only the moves that came out and hit in the combo are named, at the strength the game gave them. After s.LP a light kick is s.LK, and after
+   cr.LK it is a medium.
+6. `second_check.py [--call]` holds every follow-up on the page against its recording: the moves its words name, hit stun on every frame of the combo,
+   the defender off the screen, the assist hit and launched to the KO, and each hit marked in the scene.
+
 **What a hit comes to** (`best.ts`) is its kind, never its damage: a double snapback, a hit confirm, a snapback, or a hit nothing follows.
-`second_read.py goes_on` calls a combo a hit confirm where one of its hits launches the defender, or Magneto is free while the defender is
-still in its hit stun off the floor. A double snapback leads only where `second_read.py after_launch` sees the assist stay
+`second_read.py goes_on` calls a combo a hit confirm where one of its hits launches the defender, or the attacker is free while the defender is
+still in its hit stun off the floor. For Storm, Iron Man and Sentinel being free in time isn't enough, because every follow-up of theirs is played out: a hit has to launch the defender high, or lift him with the attacker free while he is still up. A launch or a snapback that lands after the defender has recovered is not part of the combo. A double snapback leads only where `second_read.py after_launch` sees the assist stay
 on the stage to his KO.
 
 **Where a scene stops** (`decided.ts`): with the Guaranteed outcome setting off, on the moment that decides the cell and a short hold after it, before

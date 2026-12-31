@@ -1,4 +1,4 @@
-/* The best guaranteed outcome of a step: Magneto's follow-up whose worst result, over every answer
+/* The best guaranteed outcome of a step: the attacker's follow-up whose worst result, over every answer
    of Ryu's, is the best (the maximin), played against the answer that gives that worst result.
    The post-hit list (SecondStep.tsx) ranks the follow-ups this way, and the Guaranteed outcome
    setting (Explorer.tsx) follows it through the later steps after a setup that hit.
@@ -15,13 +15,13 @@ export type Judged = { side: Side; kind?: Kind };
 const WORTH: Record<Kind, number> = { double: 5, confirm: 4, doubleNo: 3, snap: 2, hit: 1 };
 export const KIND: Record<Kind, string> = { double: 'double snapback', confirm: 'hit confirm', doubleNo: 'double snapback', snap: 'snapback', hit: 'hit' };
 /** why the double snapback leads, said behind the ⓘ of every second step */
-export const WHY_DOUBLE = 'Outcomes are ranked by kind: double snapback, hit confirm, snapback, then a hit nothing follows. The double snapback is the best because the defender is gone and the assist is left alone on the screen: it easily kills a whole character, usually their best assist. That holds only where Magneto can launch the assist over and over after it, on the stage to the KO: an assist can\'t guard, and leaves only once he is let up. Damage isn\'t counted, because any confirmed hit can go on into a combo that kills.';
+export const WHY_DOUBLE = 'Outcomes are ranked by kind: double snapback, hit confirm, snapback, then a hit nothing follows. The double snapback is the best because the defender is gone and the assist is left alone on the screen: it easily kills a whole character, usually their best assist. That holds only where the attacker can launch the assist over and over after it, on the stage to the KO: an assist can\'t guard, and leaves only once he is let up. Damage isn\'t counted, because any confirmed hit can go on into a combo that kills.';
 
-/** a result's worth to Magneto: the kind of hit he lands, less the kind he takes */
+/** a result's worth to the attacker: the kind of hit he lands, less the kind he takes */
 export const worth = (c: Judged) => c.side === 'N' ? 0 : (c.side === 'R' ? -1 : 1) * WORTH[c.kind ?? 'hit'];
 
 export type Line<C> = {
-  /** Magneto's follow-up, and Ryu's answer that gives its worst result */
+  /** the attacker's follow-up, and the defender's answer that gives its worst result */
   m: string; r: string;
   /** that cell, and the result it leads to (the cell's own, or the best guaranteed of the step after it) */
   c: C; out: Judged;

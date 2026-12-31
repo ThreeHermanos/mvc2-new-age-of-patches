@@ -14,7 +14,7 @@ import { castOf, MAGNETO_ID, RYU_ID, SCENE_ATTACKERS } from './Pairs';
 import { shownScene, type Casts } from './pairplay';
 import { Player } from './Player';
 import { shownOption } from './Settings';
-import { afterOf, OwnStep, stateOf, useSecond, useSecondScene, verdictOf } from './OwnSecond';
+import { afterOf, OwnStep, SECOND, stateOf, useSecond, useSecondScene, verdictOf } from './OwnSecond';
 import type { PairScene } from './pairscene';
 import { firstDecision } from './decided';
 import { aheadSays, cellLabel, LABEL } from './labels';
@@ -105,15 +105,15 @@ export function OwnExplorer({ att, def, tr, bad, call, best = false }: { att: nu
   const { S, cast } = useOwnPair(att, def, true, call);
   const [pick, choose] = useState<[number, number]>([0, 0]);
   // the second step (OwnSecond.tsx): its overlay, and the pick in it
-  const T2 = useSecond(slugOf(att), slugOf(def), att === MAGNETO_ID && def !== RYU_ID, call);
+  const T2 = useSecond(slugOf(att), slugOf(def), SECOND.has(slugOf(att)) && !(att === MAGNETO_ID && def === RYU_ID), call);
   const [open, setOpen] = useState(false), [pick2, setPick2] = useState<[string, string] | null>(null);
   const setPick = (p: [number, number]) => { choose(p); setPick2(null); setOpen(false); };
   const close = useCallback(() => setOpen(false), []);
   useEffect(() => { setPick2(null); setOpen(false); }, [att, def, tr, call]);
   const shownA = S && S !== 'none' ? S.set.attacks.filter(a => shownOption(a, bad)) : [], shownD = S && S !== 'none' ? S.set.defences : [];
   const st = shownA.length ? stateOf(T2, shownA[Math.min(pick[1], shownA.length - 1)].id, shownD[Math.min(pick[0], shownD.length - 1)].id, tr) : null;
-  const S2 = st && T2 ? T2.states[st] : null, name2 = S && S !== 'none' ? S.D.name : '', V2 = S2 ? verdictOf(S2, name2) : null;
-  const p2 = pick2 ?? (best ? V2?.pick ?? null : null), scene2 = useSecondScene(T2, st, p2, cast, name2);
+  const S2 = st && T2 ? T2.states[st] : null, name2 = S && S !== 'none' ? S.D.name : '', name1 = S && S !== 'none' ? S.A.name : '', V2 = S2 ? verdictOf(S2, name2, name1) : null;
+  const p2 = pick2 ?? (best ? V2?.pick ?? null : null), scene2 = useSecondScene(T2, st, p2, cast, name2, name1);
   const grid = useMemo(() => {
     if (!S || S === 'none') return null;
     const { set } = S;
@@ -128,7 +128,7 @@ export function OwnExplorer({ att, def, tr, bad, call, best = false }: { att: nu
   let pending = 0;
   const counts = { R: 0, M: 0, N: 0, H: 0 }, basis = { data: 0, rule: 0, inferred: 0, measured: 0 };
   /** what a cell's second step comes to (its state is there), shown in the cell with the Guaranteed outcome setting on */
-  const later = (r: number, k: number) => { const s = stateOf(T2, A[k].id, D[r].id, tr); return s && T2 ? verdictOf(T2.states[s], dn) : null; };
+  const later = (r: number, k: number) => { const s = stateOf(T2, A[k].id, D[r].id, tr); return s && T2 ? verdictOf(T2.states[s], dn, an) : null; };
   grid.forEach((r, k) => !barred(k) && r.forEach((x, j) => { const o = tr ? x.on : x.off; if (o.short === PENDING) { pending++; return; } const v = best ? later(k, j) : null; counts[v ? v.side : o.side]++; basis[o.basis]++; }));
   const firstBad = A.findIndex(a => a.bad), nGood = firstBad < 0 ? A.length : firstBad;
   const groups: [boolean, number][] = [[false, nGood], ...(nGood < A.length ? [[true, A.length - nGood] as [boolean, number]] : [])];
@@ -174,7 +174,7 @@ export function OwnExplorer({ att, def, tr, bad, call, best = false }: { att: nu
           <div className="o"><span className="who">{dn}</span><b>{D[di].name}</b> <Info title={D[di].name}><p>{D[di].desc}</p></Info></div>
         </div>
       </div>
-      {open && S2 && <OwnStep S={S2} dn={dn} title={`${D[di].name} against ${A[ai].name}`} pick={p2} setPick={setPick2} onClose={close} />}
+      {open && S2 && <OwnStep S={S2} dn={dn} an={an} title={`${D[di].name} against ${A[ai].name}`} pick={p2} setPick={setPick2} onClose={close} />}
       </div>
       <OwnPanel P={S} cast={cast} a={A[ai].id} d={D[di].id} tr={tr} scene2={scene2} whole={best}>
         {best && V2 && <><div className="step-of">Step 2, {afterOf(S2!)}</div><div className={'verdict ' + V2.side}>{V2.text}</div>

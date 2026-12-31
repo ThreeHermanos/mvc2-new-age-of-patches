@@ -1187,6 +1187,9 @@ explorer's scenes by these rules and scores them against the traces (docs/media-
 - **Captain Commando's Corridor** (`shl38_00.c shl38_00_corridor_init`): an assist's shot takes
   record 64 of his file (78 and 49 are his own special's), hit stop 12 and, its `atck_kind` 0x20,
   guard stun 18: Magneto blocking it on 37 is free on 68, as measured.
+- **An assist's first frame** (measured): the called slot is put on its point's own x (+0x34) at y 0 for one frame,
+  before `pl_assist_in_set` moves it off to its jump in. The push between bodies runs on that frame, so an opponent
+  beside the point is moved out: Captain Commando to Storm 93.3 units, to Psylocke 80, to Iron Man 106.7.
 - **An assist's jump in** (`pl_act.c pl_assist_in_set`): 64 dots up, 640 units behind, across in 21
   frames; falling 0.75 dots a frame more each frame, with the rise set to come down in 20, so he
   is down on his 21st frame: called on frame 1, Captain Commando lands on 23.

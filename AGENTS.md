@@ -27,6 +27,9 @@ The build applies byte patches to the player's own disc image.
   (`tools/caves.py`). Never pick free addresses by hand or write one as a plain
   number. Follow "How to add a feature with new code" in `patches/README.md`.
   Base fixes should change the game's own bytes and avoid new code.
+- **The tools as libraries:** `docs/toolkit-api.md` says which one to use for a job and how to call
+  it (disc files, hit records, SH-4, sprites, sounds, simulated scenes, Flycast tests, live memory).
+  Read it before writing a new script. Change it when you change one of those interfaces.
 - **Always run** `python tools/mvc2.py check` after changing a patch or a
   generator (0 problems; it writes the generated patches first), and build what
   you changed. The disc dump (`rom/`),
