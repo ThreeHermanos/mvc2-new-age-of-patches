@@ -95,8 +95,11 @@ def suite_checks():
                        capture_output=True, text=True)
     print(r.stdout.strip())
     gaps = [ln.strip()[5:] for ln in r.stdout.splitlines() if ln.strip().startswith('gap:')]
-    out.append(('coverage', r.returncode == 0, f'{len(gaps)} gap(s): ' + '; '.join(gaps[:5])
-                + (' ...' if len(gaps) > 5 else '')))
+    why = f'{len(gaps)} gap(s): ' + '; '.join(gaps[:5]) + (' ...' if len(gaps) > 5 else '')
+    if r.returncode and not gaps:              # it stopped before it could look for gaps
+        print(r.stderr.strip())
+        why = 'the check stopped: ' + (r.stderr.strip().splitlines() or [f'exit code {r.returncode}'])[-1]
+    out.append(('coverage', r.returncode == 0, why))
     scratch = WORK / 'conflict_check'
     pairs = [p for _, ps in coverage.conflict_pairs(coverage.features_data()) for p in ps]
     for a, b in pairs:
@@ -503,6 +506,7 @@ def main():
         args.file = SUITES[args.suite]
         started_suite = time.time()
         if not args.list and not args.dry and not args.no_suite_checks:
+            borrow_disc()                      # the checks read the game's files
             pre = suite_checks()
 
     global REPORT_NAME
