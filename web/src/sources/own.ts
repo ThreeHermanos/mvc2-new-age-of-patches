@@ -59,7 +59,7 @@ export const OWN: Topic[] = [
     '`docs/simulation-sources.md` lists what still comes from measurement.',
   ] },
   { title: 'Normals: hit stun, range and air moves', items: [
-    '`tests/autotest/test_hp_stun.py` hits and blocks every character\'s s.HP, c.HP and s.HK on Ryu and jumps in on him. It measures his hit stun, block stun and the advantage against the hit records\' figures from `tools/hit_data.py`, and plays the follow-ups after them. It also plays the cancels after Ryu\'s, Chun-Li\'s and Wolverine\'s heavies.',
+    '`tests/autotest/test_hp_stun.py` hits and blocks every character\'s s.HP, c.HP and s.HK on Ryu and jumps in on him. It measures his hit stun, block stun and the advantage against the hit records\' figures from `tools/hit_data.py`, and plays the follow-ups after them. It also plays the cancels after Ryu\'s, Chun-Li\'s, Wolverine\'s and Bone Wolverine\'s heavies, at normal speed and at turbo, with the opponent holding back from the hit on.',
     '`test_heavy_stun_loops.py` checks that a sped-up c.HP or s.HP doesn\'t loop into itself.',
     'The close and far normals\' range comes from `pl_sub.c` (`pl_far_ck`) and `s_pl25.c` (`near_range`).',
     'Which air normals set a vertical speed or gravity is traced from each character\'s attack tables in `s_plXX.c`. It is checked in Flycast for Anakaris, Morrigan and Hulk (`tests/autotest/test_flight_anakaris.py`).',
