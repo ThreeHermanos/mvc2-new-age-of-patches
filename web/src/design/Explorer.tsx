@@ -27,6 +27,7 @@ import { firstDecision } from './decided';
 import { aheadSays, averageLabel, cellLabel, kindLabel, LABEL } from './labels';
 import { afterOf, chosen, OwnStep, SECOND, stateOf, useSecond, useSecondScene, verdictOf } from './OwnSecond';
 import { nameOf, slugOf } from './allchars';
+import { ClockLine, ClockTag, useClock } from './clock';
 import { isRecorded, recordedSecond, withRecorded } from './ryusecond';
 
 /** a switch of the settings gear, kept in the browser */
@@ -116,6 +117,7 @@ export function Explorer() {
   const D2 = useMemo(() => measured2 && withRecorded(measured2, T2, call), [measured2, T2, call]);
   // Magneto's own columns (ownsets.ts), the ones ATTACKS doesn't have: beside the others, their second step from the recordings (OwnSecond.tsx)
   const { S: OP, cast: ownCast } = useOwnPair(MAGNETO_ID, RYU_ID, classic, call), ownP = OP && OP !== 'none' ? OP : null;
+  const skip = useClock('magneto', 'ryu');
   const owns = useMemo(() => ownP ? ownP.set.attacks.filter(a => !a.bad && !ATTACKS.some(x => x.id === a.id)) : [], [ownP]);
   useEffect(() => { loadAll().then(setL, () => setFailed(true)); }, []);
   const F = L?.moves ?? fallbackMoves();
@@ -132,7 +134,7 @@ export function Explorer() {
   const groups: [boolean, number][] = [[false, nGood + owns.length], ...(nGood < cols.length ? [[true, cols.length - nGood] as [boolean, number]] : [])];
     // (no raw tag with an assist on screen: its row isn't a choice with the call on)
   const barred = (r: number) => call && ROWS[r].id === 'tag';
-  const di = barred(pick[0]) ? 0 : pick[0], oc = classic && ROWS[di].id !== 'tag' ? owns.find(a => a.id === ownPick) ?? null : null;
+  const di = barred(pick[0]) ? 0 : pick[0], oc = classic ? owns.find(a => a.id === ownPick) ?? null : null;
   /** the second step of one of Magneto's own columns */
   const stOwn = (a: string, r: number) => stateOf(T2, a, ownRow(ROWS[r].id), tr);
   const vOwn = (a: string, r: number) => { const s = stOwn(a, r); return s && T2 ? verdictOf(T2.states[s], 'Ryu') : null; };
@@ -331,7 +333,7 @@ export function Explorer() {
   const rowsNow = outJ ? outJ.rows : scene3 ? scene3.rows : sceneN ? sceneN.rows : scene2 ? scene2.rows : out.rows;
   const counts = { R: 0, M: 0, N: 0, H: 0 };
   grid.forEach((row, r) => !barred(r) && cols.forEach(k => { const c = row[k]; counts[(later(r, k) ?? (tr ? c.on : c.off)).side]++; }));
-  ROWS.forEach((d, r) => !barred(r) && d.id !== 'tag' && owns.forEach(a => { counts[(best ? vOwn(a.id, r)?.side : null) ?? ownP!.set.judge(a.id, ownRow(d.id), tr).side]++; }));
+  ROWS.forEach((d, r) => !barred(r) && owns.forEach(a => { counts[(best ? vOwn(a.id, r)?.side : null) ?? ownP!.set.judge(a.id, ownRow(d.id), tr).side]++; }));
   const pn = pair[1] === CAPTAIN_COMMANDO ? 'Ryu' : 'Captain Commando';
   const settings: Setting[] = [
     { id: 'tr', label: 'True Reversals', on: tr, set: setTr, hint: 'True Reversals',
@@ -387,7 +389,7 @@ export function Explorer() {
           <tr><th className="corner">Ryu ↓ / Magneto → <a className="info" href="#about-explorer" title="Reading the matrix, on the About tab" aria-label="Reading the matrix (About)"><span aria-hidden="true">ⓘ</span></a></th>{cols.map(k => { const a = ATTACKS[k]; return <Fragment key={a.id}>{k === firstBad && ownHeads}<th className={(k === ai && !oc ? 'sel' : '') + (a.bad ? ' bad' : '') + (k === firstBad ? ' gap' : '')} title={a.desc}>
             <button type="button" onClick={() => setPick([di, k])}>{a.short}</button></th></Fragment>; })}{firstBad < 0 && ownHeads}</tr></thead>
           <tbody>{ROWS.map((d, r) => <tr key={d.id}>
-            <th className={r === di ? 'sel' : ''} title={d.desc}><button type="button" disabled={barred(r)} onClick={() => setCell([r, ai])}>{d.short}</button></th>
+            <th className={r === di ? 'sel' : ''} title={d.desc}><button type="button" disabled={barred(r)} onClick={() => setCell([r, ai])}>{d.short}</button>{!call && <ClockTag of={skip} d={ownRow(d.id)} tr={tr} />}</th>
             {barred(r) ? <td className="na" colSpan={cols.length + owns.length} title={grid[r][0].on.why.join(' ')}>{LABEL.no}</td> : cols.map(k => {
               const a = ATTACKS[k], c = grid[r][k], o = tr ? c.on : c.off, chg = c.on.side !== c.off.side, s2 = later(r, k), nx = hasNext(r, k), isN = !stOf(k, r) && nx;
               const st = stOf(k, r), after = st && D2?.states[st]?.kind === 'hit' ? ', after the hit' : ', after the block';
@@ -435,6 +437,7 @@ export function Explorer() {
         onClose={third.via === 'two' ? close : closeN} onBack={close3} pick={pick3} setPick={setPick3} />}
       </div>
       {oc && ownP ? <OwnPanel P={ownP} cast={ownCast} a={oc.id} d={ownRow(ROWS[di].id)} tr={tr} title={ROWS[di].name} scene2={sceneO} whole={best}>
+        {!call && <ClockLine of={skip} a={oc.id} d={ownRow(ROWS[di].id)} tr={tr} dn="Ryu" title={`${ROWS[di].name} against ${oc.name}`} />}
         {best && VO && <><div className="step-of">Step 2, {afterOf(SO!)}</div><div className={'verdict ' + VO.side}>{VO.text}</div>
           {VO.more?.map(x => <div key={x.pick[0]} className={'verdict ' + x.side}>{x.text}{' '}<button type="button" className="open2" onClick={() => setPickO(x.pick)}>Play it</button></div>)}</>}
         {sceneO && <div className="step-of">Playing both steps{pickO && <>{' '}<button type="button" className="open2" onClick={() => setPickO(null)}>Back to {best ? 'the guaranteed line' : 'step 1'}</button></>}</div>}
@@ -446,6 +449,7 @@ export function Explorer() {
           </Info></h3>
         {best && st2 && <div className="step-of">Step 1, the light</div>}
         <div className={'verdict ' + out.side}>{out.side === 'N' ? out.title : `${SIDE[out.side]}: ${out.title}`}{aheadSays(out) && `.${aheadSays(out)}`}</div>
+        {!call && <ClockLine of={skip} a={ATTACKS[ai].id} d={ownRow(ROWS[di].id)} tr={tr} dn="Ryu" title={`${ROWS[di].name} against ${ATTACKS[ai].name}`} />}
         {BL && <div className={'verdict ' + BL.side}>{BL.text}</div>}
         {best && MO.map(x => <div key={x.pick[0]} className={'verdict ' + x.side}>{x.text}{' '}<button type="button" className="open2" onClick={() => setPick2(x.pick)}>Play it</button></div>)}
         {best && !BL && st2 && sv && <>

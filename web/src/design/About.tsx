@@ -44,6 +44,10 @@ export function About() {
         <p>A cell holds its result alone: <b>Hit</b>, <b>Thrown</b>, <b>Punished</b>, <b>Blocked</b> (<b>Blocked, low</b> where he goes low after it), <b>Tech</b>, <b>Trade</b>,{' '}
           <b>Escapes</b>, <b>Neutral</b>, or, for the defender, <b>Hits back</b>, <b>Throws back</b> and <b>Assist hits</b>. Pick a cell for the rest: the detail pane has the
           moves, the frames and the reasons.</p>
+        <p><b>On time 75%</b> under a defender's option is about frame skip. The clock can be in 8 places when the defender gets up, and nobody can see which one it is. On 6 of the 8
+          the option comes out on time, with the best timing found. A late one can still win, so pick a cell to read how often it <b>works</b> there.</p>
+        <p>The matrix itself is played without frame skip. The attacker's setup lands on time in these plays, or one frame late where no press gives the exact frame. An option with
+          no number is held, or has no single press to time. A cell has none either where frame skip leaves the attacker standing somewhere else. These numbers are for the matrix without the assist called.</p>
         <p>With the Guaranteed outcome setting off, the scene stops on the moment that decides the cell: the first hit, throw, tech, trade or block, or the attack that meets
           nobody. With it on, it plays on through the follow-up.</p>
         <p>The second step's rows and columns name follow-ups in short: <b>BnB</b> (bread and butter) is a light chained to a medium with Psylocke's

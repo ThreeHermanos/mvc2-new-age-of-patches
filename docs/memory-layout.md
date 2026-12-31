@@ -176,6 +176,11 @@ each checked against the decomp:
   `game_speed = 1`). Normal speed is 6, not 0, so it has the extra step too
   (`vs_sys.c` 564-577). The extra step reruns the fight on the same pad reading
   (`s_play.c` `play_move`).
+- **A press and the extra step** (measured at turbo, 74,000 plays): a press is read on the first step of its picture,
+  so one meant for a doubled picture's second step comes out a step late. One fixed press after a knockdown brings a
+  move on frame 2 out in time on 2 to 8 of the 8 clocks, by the get-up's length. A ↓↑ charge move with one button
+  takes a press on any of 3 frames and is in time on all 8. A move with two buttons comes out one more step late when
+  the press's own picture is the doubled one. Which side moves first matters almost only for throws.
 - **Game frame counter** (0x8C26825C): one a picture, from the main loop
   (`sys_task.c`), so 600 in 600 vertical blanks at speed 4. A state load sets it back.
 - **Pad layout:** X LP, Y HP, A LK, B HK, the triggers (Flycast Lua axes 5, 6) A1 and A2;

@@ -632,6 +632,28 @@ on the stage to his KO.
 **Where a scene stops** (`decided.ts`): with the Guaranteed outcome setting off, on the moment that decides the cell and a short hold after it, before
 anyone's next action. With it on, at the end of the follow-up. It is a cut in the playback of the same scene.
 
+### How often a defender's option works with frame skip (`def_clock`)
+
+Every other recording has the extra step off. This one plays at turbo, on each of the 8 places the clock can be in as the defender comes down from the
+knockdown: the extra step's place in its 4 pictures, and the side that moves first. The defender presses on the same picture on all 8, as a player does.
+The attacker's press is the one that lands his setup on that place, so a miss is the defender's.
+
+1. `test_setup_clock.py` with `CLOCK_ROUND=nat PAIR_ATT=<attacker>` measures each get-up in steps, and `setup_clock.py nat` writes `clock_nat.json`.
+   `CLOCK_ROUND=1` and `2` play the setups, and `setup_clock.py hands` writes the attacker's press for each place to `clock_hands.json`. Where no press
+   gives the exact frame, a loose setup (the late low, the mistimed throw, the Psy-Blade after a dash) goes one frame later, never sooner.
+2. `test_def_clock.py` with `CLOCK_ROUND=table` plays each timed option around the extra step. `def_clock.py table` reads when it comes out, and
+   `def_clock.py timings` picks the press that is in time on the most places after each knockdown.
+3. `def_clock.py cells`, then `CLOCK_ROUND=cells`, plays the cells the defender doesn't already lose: a timed option on the places where it is not in time,
+   a mashed one (mash, push block, throw tech) on all 8. `def_clock.py rest`, then `CLOCK_ROUND=cells4`, plays the timed ones on
+   the places where they are in time (a raw tag with one side moving first: the order never changed who wins in 2,236 pairs of plays). `def_clock.py again`, then `CLOCK_ROUND=cells2`, plays the mashed ones that fail with a second timing.
+   `def_clock.py rehand`, then `CLOCK_ROUND=cells3`, replays the plays whose attacker's press in `clock_hands.json` is another one now.
+4. `def_clock.py read --write` writes the places missed to `web/src/design/defclock.json`, which `clock.tsx` shows as success rates under each option's name and beside a picked cell.
+
+A cell fails on a place when the exchange ends worse for the defender than with the extra step off. The first hit, throw, tech or trade decides it, and
+where none lands, the first block. An option that comes out sooner than planned is no failure. A play whose get-up is not on the pictures its clock gives
+is thrown out. A cell that fails on a place where the attacker stands more than 20 units from where he stands with the extra step off gets no number:
+that loss is his dash's or his jump's, not the option's (mostly Sentinel's dash-in setups). The matrix with the assist called is not measured.
+
 ## Any pair's scenes (`pairplay.ts`)
 
 `pairscene.ts` plans a cell of the all-character matrix, and `pairplay.ts` plays it: held guards

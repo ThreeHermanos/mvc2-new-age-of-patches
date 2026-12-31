@@ -75,7 +75,13 @@ export const SECTIONS: Section[] = [
           <li>Because the sides take turns, a held guard comes up on the frame an attack starts or on the one after, by whether the
             game's frame counter is even or odd.</li>
           <li>On an extra-step picture a button pressed for one picture counts for two steps, so whether a 1-frame link works can depend
-            on where the extra step falls. That is the usual Capcom turbo <Cite id="turbo" />; the code gives MvC2's intervals.</li></ul>}
+            on where the extra step falls. That is the usual Capcom turbo <Cite id="turbo" />; the code gives MvC2's intervals.</li>
+          <li>The second step of a doubled picture doesn't read the pad, so a press meant for it comes out a step late. A defender getting up can meet
+            8 clocks: 4 places of the extra step, and either side moving first. The <a href="#explorer">wake-up explorer</a> says how often each timed option comes out on time (measured).</li>
+          <li>With True Reversals a reversal has frames to spare, and almost every one works on all 8 clocks with one timing. A jump into a move on frame 2 has no spare
+            frame, and with some knockdowns no timing works on more than 2 of the 8 (measured).</li>
+          <li>A ↓↑ charge move with one button has spare frames in the original game too. Guile's Somersault Kick, Charlie's Somersault Shell and Jin's Saotome Dynamite
+            come out on frame 1 or 2 from a press on any of 3 frames, so one timing works on all 8 clocks (measured).</li></ul>}
         code={<><Code f="src/s_play.c" l="302-340" fn="play_move" />, <Code f="src/vs_sys.c" l="564-577" />, <Code f="src/all_move.c" l="15-50" fn="all_work_move" />, <Code f="src/pl_team.c" l="54-101" fn="pl_work_move" />, <Code f="src/hit.c" l="34-42" fn="hit_ck0" /></>}
         play={<>Everything moves, then boxes are compared once: two attacks that connect on the same frame both hit (a trade). A
           hit's reaction starts on the victim's next frame. <b>Throws are not part of the hit check</b>: a throw on frame N beats an
