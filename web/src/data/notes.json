@@ -490,13 +490,15 @@
    "Press Start to break out of any win pose and keep playing. Breaking out also extends the end of the round by an extra 6 seconds. The original game only lets you break out after a win by KO, with nobody else on the screen, and not in every pose.",
    "Win, then press Start. It works in the cases the original game refuses:\n\nPoses that ignore Start, such as Marrow's cracked screen. A second character the pose brought in may stay on the screen.\n\nA partner still on the screen. The partner stays, and copies the point character's inputs until the screen fades.\n\nA win on time. The loser stays helpless in the losing pose and can be hit.\n\nA draw on time. Each player breaks out with their own Start, and both can fight on.\n\nThe extra 6 seconds are at the default game speed. Without a press of Start, the round ends when it always did.\n\nThe result is already decided, so nothing after the win changes it. The game's ending and a win over Abyss are left as they are.",
    "escape_win_poses"
-  ],
+  ]
+ ],
+ "utility": [
   [
    "sys",
    "Testing",
-   "Quick Start (testing)",
-   "A testing convenience for checking patches in an emulator, not a gameplay change. The game boots straight into Training with both teams already chosen and both controllers playing: no logo, intro, title, menus or picking.",
-   "Pick the six characters on this card, three a side, point first, each with its assist type (α, β or γ); the command then carries them as quick_start.p1=ryu+ken+akuma quick_start.p2=guile+charlie+dan (:b or :g after a character for its beta or gamma assist). Until all six are picked, the command leaves Quick Start out. Each character gets its LP colour; in a mirror match the game moves the second one to the next colour. The stage is random, as in Training.\n\nThe memory card check at power on still runs. Character select still appears for a few seconds, already filled in, because it loads the fight. The second controller plays side 2, as with the training menu's 2P: HUMAN. It only happens once: after quitting Training or a soft reset, the game is as usual. It brings Quicker Training with it. In a build with it, every character select and VS screen is shorter. Without the six characters the build stops and says what it needs.",
+   "Quick Start",
+   "The game boots straight into a fight, with both teams already chosen and both controllers playing. No logo, intro, title, menus or picking. You pick Training or Versus.",
+   "Pick the six characters, three a side, point first, each with its assist type (α, β or γ). The command then carries them as quick_start.p1=ryu+ken+akuma quick_start.p2=guile+charlie+dan (:b or :g after a character for its beta or gamma assist). Until all six are picked, the command leaves Quick Start out. Each character gets its LP colour. In a mirror match the game moves the second one to the next colour.\n\nTraining: the training menu's 2P is on HUMAN, so the second controller plays side 2. The stage is always Training's own.\n\nVersus: the fight the mode menu's VERSUS starts, with its default settings. The round time, damage and game speed come from the options, and the speed is turbo unless the options fix another. Handicaps are even. The stage is random, one of the eight the select's RANDOM picks from. The command adds quick_start.mode=versus.\n\nThe memory card check at power on still runs. Character select still appears for a few seconds, already filled in, because it loads the fight. It only happens once: after leaving the fight or a soft reset, the game is as usual. It brings Quicker Training with it. In a build with it, every character select and VS screen is shorter. Without the six characters the build stops and says what it needs.",
    "quick_start"
   ]
  ],
@@ -7890,6 +7892,18 @@
    [
     "zangief",
     "Zangief"
+   ]
+  ]
+ },
+ "teamModes": {
+  "quick_start": [
+   [
+    "training",
+    "Training"
+   ],
+   [
+    "versus",
+    "Versus"
    ]
   ]
  }

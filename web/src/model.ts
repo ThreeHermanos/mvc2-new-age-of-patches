@@ -1,7 +1,7 @@
 /* The selection (what the build command builds) and its rules. Every change goes through
    App's `act`, which hands a fresh copy (a draft) to a function that changes it in place
    with the helpers below. */
-import { BYID, DEFAULT, G, O, ORDER, R, S, T, V, X, sRow, type CharSetting } from './data';
+import { BYID, DEFAULT, G, O, ORDER, R, S, T, TM, V, X, sRow, type CharSetting } from './data';
 
 export interface Sel {
   /** checked feature ids */
@@ -26,6 +26,8 @@ export interface Sel {
   /** two teams of three (Quick Start): team[feature] = six slots, side 1's point and assists then
    *  side 2's, each a character id with its assist type ('ryu', 'ryu:b', 'ryu:g'), or '' unpicked */
   team: Record<string, string[]>;
+  /** where a team feature starts the game: tm[feature] = one of its modes ('training', 'versus') */
+  tm: Record<string, string>;
 }
 
 const mapKeys = <T>(o: object, f: (k: string) => T): Record<string, T> =>
@@ -43,6 +45,7 @@ export const blank = (): Sel => {
     ov: mapKeys(O, () => new Set<string>()),
     gv: mapKeys(G, f => Object.fromEntries(G[f].chars.map(c => [c[0], c[2]]))),
     team: mapKeys(T, () => ['', '', '', '', '', '']),
+    tm: mapKeys(TM, f => TM[f][0][0]),
   };
   return d;
 };
@@ -207,10 +210,12 @@ const gIds = (s: Sel, f: string) => {
 export const oInv = (f: string, id: string) => !!(O[f].find(o => o[0] === id) ?? [])[3];
 export const oOn = (s: Sel, f: string, id: string) => s.ov[f].has(id) !== oInv(f, id);
 const oIds = (s: Sel, f: string) => O[f] ? O[f].map(o => o[0]).filter(id => s.ov[f].has(id)) : [];
-/** a team feature goes into the build only with all six picked: FEATURE FEATURE.p1=A+B+C FEATURE.p2=D+E+F */
+/** a team feature goes into the build only with all six picked: FEATURE FEATURE.p1=A+B+C FEATURE.p2=D+E+F,
+ *  and FEATURE.mode=M where it isn't the default */
 export const teamFull = (s: Sel, f: string) => s.team[f].every(Boolean);
 const tIds = (s: Sel, f: string) => teamFull(s, f)
-  ? [f, `${f}.p1=${s.team[f].slice(0, 3).join('+')}`, `${f}.p2=${s.team[f].slice(3).join('+')}`] : [];
+  ? [f, `${f}.p1=${s.team[f].slice(0, 3).join('+')}`, `${f}.p2=${s.team[f].slice(3).join('+')}`,
+    ...(TM[f] && s.tm[f] !== TM[f][0][0] ? [`${f}.mode=${s.tm[f]}`] : [])] : [];
 const sIds = (s: Sel, f: string) => s.sv[f] !== S[f].default ? [`${S[f].feature}.${S[f].key}=${s.sv[f]}`] : [];
 
 /** the command runs the patcher program (the release's mvc2-nap.exe / mvc2-nap: pasted into its window, or run in a terminal) or the Python script */
@@ -243,13 +248,13 @@ export const snap = (s: Sel) => ({
   rc: Object.fromEntries(Object.entries(s.rc).map(([f, c]) => [f, [...c]])),
   rsty: s.rsty, cv: s.cv, vv: s.vv, sv: s.sv,
   ov: Object.fromEntries(Object.entries(s.ov).map(([f, c]) => [f, [...c]])),
-  gv: s.gv, team: s.team,
+  gv: s.gv, team: s.team, tm: s.tm,
 });
 
 type Saved = Partial<{
   sel: unknown[]; rc: Record<string, unknown[]>; rsty: Record<string, Record<string, unknown>>;
   cv: Record<string, Record<string, unknown>[]>; vv: Record<string, unknown>; sv: Record<string, unknown>;
-  ov: Record<string, unknown[]>; gv: Record<string, Record<string, unknown>>; team: Record<string, unknown[]>;
+  ov: Record<string, unknown[]>; gv: Record<string, Record<string, unknown>>; team: Record<string, unknown[]>; tm: Record<string, unknown>;
 }>;
 
 /** a saved selection may be from an older page: anything it names that no longer exists is skipped */
@@ -292,6 +297,7 @@ export const restore = (raw: unknown): Sel | null => {
       return typeof v === 'string' && ok.has(v.replace(/:[bg]$/, '')) ? v : '';
     });
   }
+  for (const f in TM) { const m = s.tm?.[f]; if (TM[f].some(x => x[0] === m)) d.tm[f] = m as string; }
   fromSel(d);
   return d;
 };

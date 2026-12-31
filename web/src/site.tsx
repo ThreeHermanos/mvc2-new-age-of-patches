@@ -1,14 +1,17 @@
 /* The app's pages and the menu between them (the button at the top left of every page).
-   patch_notes.html is the players' page (in the repo's top folder, published on the website);
+   patch_notes.html is the players' page (in the repo's top folder, published on the website), and
+   mod_builder.html, beside it, is Mod Builder;
    the move viewer, the memory map and the sources are built into docs/ (the tools' data and
    the sprites from your disc load beside them, from docs/). */
 import { useEffect, useRef, useState } from 'react';
 
-export type SitePage = 'notes' | 'moves' | 'memory' | 'design' | 'sources';
+export type SitePage = 'notes' | 'builder' | 'moves' | 'memory' | 'design' | 'sources';
 
-const FILE: Record<SitePage, string> = { notes: 'patch_notes.html', moves: 'moves.html', memory: 'memory_map.html', design: 'design.html', sources: 'sources.html' };
-export const TITLE: Record<SitePage, string> = { notes: 'Patch Notes', moves: 'Move List', memory: 'Memory Map', design: 'Game Mechanics', sources: 'Sources' };
-const ORDER: SitePage[] = ['notes', 'moves', 'memory', 'design', 'sources'];
+const FILE: Record<SitePage, string> = { notes: 'patch_notes.html', builder: 'mod_builder.html', moves: 'moves.html', memory: 'memory_map.html', design: 'design.html', sources: 'sources.html' };
+export const TITLE: Record<SitePage, string> = { notes: 'Patch Notes', builder: 'Mod Builder', moves: 'Move List', memory: 'Memory Map', design: 'Game Mechanics', sources: 'Sources' };
+/** pages in the top folder; the others are in docs/ */
+const atTop = (p: SitePage) => p === 'notes' || p === 'builder';
+const ORDER: SitePage[] = ['notes', 'builder', 'moves', 'memory', 'design', 'sources'];
 /** pages still being checked against the game: marked EXPERIMENTAL in their title and the menu */
 const EXPERIMENTAL: Partial<Record<SitePage, true>> = { design: true };
 
@@ -18,8 +21,8 @@ export const Experimental = () => <span className="exptag" title="Still being ch
 /** where `to` is, seen from `from`: all at the root of the dev server; built, the others sit in docs/ */
 export const siteHref = (to: SitePage, from: SitePage): string => {
   if (import.meta.env.DEV) return '/' + FILE[to];
-  if (from === 'notes') return to === 'notes' ? FILE.notes : 'docs/' + FILE[to];
-  return to === 'notes' ? '../' + FILE.notes : FILE[to];
+  if (atTop(from)) return atTop(to) ? FILE[to] : 'docs/' + FILE[to];
+  return atTop(to) ? '../' + FILE[to] : FILE[to];
 };
 
 /** opened from this computer (a file, or a local server), where docs/ is beside the page, or
@@ -41,7 +44,7 @@ export function SiteMenu({ current }: { current: SitePage }) {
     document.addEventListener('keydown', key);
     return () => { document.removeEventListener('pointerdown', down); document.removeEventListener('keydown', key); };
   }, [open]);
-  const pages = ORDER.filter(p => p === 'notes' || current !== 'notes' || isLocal());
+  const pages = ORDER.filter(p => p === 'notes' || !atTop(current) || isLocal());
   return <div className="sitemenu" ref={box}>
     <button type="button" ref={btn} className="burger" aria-label="Menu" title="Menu" aria-haspopup="true"
       aria-expanded={open} aria-controls="sitemenu-list" onClick={() => setOpen(o => !o)}>

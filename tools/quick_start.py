@@ -2,21 +2,27 @@
 generator of the feature `quick_start` puts the team in it.
 
   python tools/mvc2.py build quick_start quick_start.p1=magneto+storm+sentinel quick_start.p2=cable+cyclops+captain_commando
+      quick_start.mode=versus             (or training, the default)
   python tools/quick_start.py [DIR]       (writes the patch; DIR defaults to patches/)
 
-The game boots straight into Training, both sides played by people (the training
-menu's 2P control on HUMAN: the second controller plays side 2), with the six
-characters given already chosen: p1 = side 1's point, then its two assists; p2 =
+The game boots straight into a fight, both sides played by people, with the six
+characters given already chosen. quick_start.mode picks which: `training` (the
+training menu's 2P control on HUMAN: the second controller plays side 2) or
+`versus`, the VERSUS of the mode menu with its settings as it starts them (the
+options' round time, damage and speed, turbo unless the options fix it, normal
+handicaps) on a stage the game's own RANDOM picks. The characters: p1 = side 1's point, then its two assists; p2 =
 side 2's. Exactly three a side, joined by '+'; a character may end in :a, :b or :g
 for its assist type (alpha, the default, beta, gamma). Colours are the LP colour,
 by the game's own colour choice (team_color_set), which moves a mirror match's
-character to the next free colour. The stage is random, as Training's always is.
+character to the next free colour. Training's stage is its own; Versus's RANDOM is
+one of the first eight.
 Built without p1 and p2 it stops with a message (`build all` leaves it out).
 
 It skips the logo, the intro, the title, the mode menu and the picking. The memory
 card check at power on still runs (it loads the options and what is unlocked), and
 so does the character select, already chosen: it is what reads the fight's files.
-Once: after quitting Training, or a soft reset, the game goes on as usual.
+Once: after leaving the fight, or a soft reset, the game goes on as usual (after a
+Versus fight, that is Versus's own character select).
 It needs Quicker Training (quick_training): its `human` hook makes the game start
 with two people (2P control HUMAN) when both sides are in.
 
@@ -26,11 +32,11 @@ How it works (1ST_READ.BIN; tools/caves.py places the pieces):
    memory card check (8) and 9 run, then the set-up (0) and the logo (1,
    0x8C036106). `boot` takes the logo's entry: the first time (and only when a
    team is set) it stops the attract's file reads (load_stop 0x8C027ADA), loads
-   the menu sounds as the title does (ex_sound_load 0x8C041D54), sets the mode to
-   Training (Sys+0x4C = 2) and runs the mode menu's decide (home_menu_decide
+   the menu sounds as the title does (ex_sound_load 0x8C041D54), sets the mode
+   (Sys+0x4C = 2 Training, 1 Versus) and runs the mode menu's decide (home_menu_decide
    0x8C012464) with Start pressed on the first pad (sw_work 0x8C2681DC +4, put
    back after): the training rules, the six player works and the game status, as
-   choosing TRAINING does. Then both sides are in, as the training menu's 2P:
+   choosing TRAINING or VERSUS does. Then both sides are in, as the training menu's 2P:
    HUMAN does (entry_side = new_side = join_side = 3, play_side = 0; both sides'
    entry state 1, pl_work +0x4BC), and the game task starts (Sys->r_no_0 = 2,
    r_no_1 = 0) as home_game_start does. Otherwise the logo, as before.
@@ -45,6 +51,16 @@ How it works (1ST_READ.BIN; tools/caves.py places the pieces):
    (fight_load_start(13 + side), 0x8C027B64), and the effects' textures
    (fight_load_start(2)) once both teams are set, as the picking does; then the
    step as usual.
+ - Versus chooses its stage before the characters: the select's step 2, whose own
+   steps are a table at 0x8C14D9DC, the first (0x8C03AC3A) both players' cursors.
+   `stage` takes its entry: while armed, it presses LP for side 1 (sel_sw_on
+   0x8C28C474), and the cursor starts on RANDOM (sel_w +0x4F = 0), so the game draws
+   the stage. Every boot takes the same path, so the random numbers would give the
+   same stage each time: the console's clock (0x8C178414, seconds) is added to their
+   seed (0x8C16BC2C) first. Then the step's wait is over at once (Sys+8, 60 frames -> 1). The
+   speed is asked when a team is picked by hand, so `stage` sets it (Sys+0x89): the
+   options' (Sys+0x49) or, when they leave it to the players, 1, turbo, where the
+   select's own choice starts. Training never comes here.
  - Shorter waits, in every select and start demo of a build with this feature:
    the select's opening hold (0x8C03A72A, 100 frames -> 1) and its pause before
    leaving (0x8C03BAD0, 20 -> 1); the start demo moves on as soon as the fight's
@@ -77,12 +93,18 @@ ATTRACT_LOGO_ENTRY = 0x8C14D1E4
 ATTRACT_LOGO = 0x8C036106
 MEMBER_ENTRY = 0x8C14D9F4
 MEMBER_SET = 0x8C03B16A
+STAGE_ENTRY = 0x8C14D9DC       # the versus's stage step: its first routine
+STAGE_INIT = 0x8C03AC3A
+SEL_SW = 0x8C28C474            # sel_sw_on[0]: side 1's new presses in the select (u16)
+KEY_LP = 0x0200
+CLOCK = 0x8C178414             # the library's read of the console's clock -> seconds
+SEED = 0x8C16BC2C              # the word nlRand (0x8C11E730) steps
 LOAD_STOP = 0x8C027ADA
 EX_SOUND = 0x8C041D54
 DECIDE = 0x8C012464
 TEAM_COLOR = 0x8C03D744
 FIGHT_LOAD = 0x8C027B64
-TRAINING = 2
+MODES = {'training': 2, 'versus': 1}     # Sys+0x4C home_mode; the first is the default
 
 # Shorter waits: (address, original, new, note)
 WAITS = [
@@ -92,9 +114,9 @@ WAITS = [
     (0x8C0404E0, b'\x3c\xe0', b'\x0a\xe0', "start demo: the fade out, 60 frames -> 10"),
 ]
 
-DATA = 'quick_start.data'          # 6 characters (0xFF unset), 6 assist types, done, armed
-UNSET = b'\xff' * 6 + bytes(6)
-DONE, ARMED = 12, 13
+DATA = 'quick_start.data'          # 6 characters (0xFF unset), 6 assist types, mode, done, armed
+UNSET = b'\xff' * 6 + bytes(6) + bytes([MODES['training']])
+MODE, DONE, ARMED = 12, 13, 14
 ABYSS = (0x18, 0x19, 0x1A)
 BY_SLUG = {slug(i): i for i in range(len(NAMES)) if i not in ABYSS}
 TYPES = {'a': 0, 'alpha': 0, 'b': 1, 'beta': 1, 'g': 2, 'gamma': 2}
@@ -124,9 +146,11 @@ def code_boot():
     a.w(0x0009)
     a.movl(8, 'GS')            # mov.l GS,r8
     a.w(0x6882)                # mov.l @r8,r8          Sys
+    a.movl(1, 'DATA')
+    a.w(0x8410 | MODE)         # mov.b @(12,r1),r0
+    a.w(0x6103)                # mov r0,r1
     a.w(0xE04C)                # mov #0x4C,r0
-    a.w(0xE100 | TRAINING)     # mov #2,r1
-    a.w(0x0814)                # mov.b r1,@(r0,r8)     home_mode = TRAINING
+    a.w(0x0814)                # mov.b r1,@(r0,r8)     home_mode = the mode given
     a.movl(1, 'SW')            # mov.l SW,r1
     a.w(0x8512)                # mov.w @(4,r1),r0      pad 1's new presses
     a.w(0x6903)                # mov r0,r9             kept
@@ -134,7 +158,7 @@ def code_boot():
     a.w(0x202B)                # or r2,r0
     a.w(0x8112)                # mov.w r0,@(4,r1)      Start, this once
     a.movl(0, 'DECIDE')
-    a.w(0x400B)                # jsr @r0               the mode menu decides TRAINING
+    a.w(0x400B)                # jsr @r0               the mode menu decides it
     a.w(0x0009)
     a.movl(1, 'SW')
     a.w(0x6093)                # mov r9,r0
@@ -278,6 +302,57 @@ def code_team():
     return a.build(), a.relocs
 
 
+def code_stage():
+    """The versus's stage step: both players' cursors."""
+    a = Asm(0x8C000000)
+    a.movl(1, 'DATA')          # mov.l DATA,r1
+    a.w(0x8410 | ARMED)        # mov.b @(14,r1),r0
+    a.w(0x2008)                # tst r0,r0
+    a.bt('orig')               # not armed: the step as usual
+    a.w(0x4F22)                # sts.l pr,@-r15
+    a.movl(2, 'GS')            # mov.l GS,r2
+    a.w(0x6222)                # mov.l @r2,r2          Sys
+    a.w(0xE049)                # mov #0x49,r0
+    a.w(0x012C)                # mov.b @(r0,r2),r1     the options' speed
+    a.w(0x2118)                # tst r1,r1
+    a.bf('speed')
+    a.w(0xE101)                # mov #1,r1             the players' to pick: turbo
+    a.label('speed')
+    a.movw(0, 'K89')           # mov.w 0x89,r0
+    a.w(0x0214)                # mov.b r1,@(r0,r2)     game_speed
+    a.movl(3, 'CLOCK')         # mov.l CLOCK,r3
+    a.w(0x430B)                # jsr @r3               the console's clock, in seconds
+    a.w(0x0009)
+    a.movl(1, 'SEED')          # mov.l SEED,r1
+    a.w(0x6212)                # mov.l @r1,r2
+    a.w(0x320C)                # add r0,r2
+    a.w(0x2122)                # mov.l r2,@r1          a stage of its own each boot
+    a.movl(1, 'SEL_SW')        # mov.l SEL_SW,r1
+    a.movw(0, 'KLP')           # mov.w 0x200,r0
+    a.movl(3, 'STAGE')         # mov.l STAGE,r3
+    a.w(0x430B)                # jsr @r3               the step, side 1 pressing LP on RANDOM
+    a.w(0x2101)                #  mov.w r0,@r1
+    a.movl(2, 'GS')
+    a.w(0x6222)                # mov.l @r2,r2
+    a.w(0xE001)                # mov #1,r0
+    a.w(0x4F26)                # lds.l @r15+,pr
+    a.w(0x000B)                # rts
+    a.w(0x8124)                #  mov.w r0,@(8,r2)     cnt_0: the step's wait, 60 frames -> 1
+    a.label('orig')
+    a.movl(3, 'STAGE')
+    a.w(0x432B)                # jmp @r3
+    a.w(0x0009)
+    a.word('K89', 0x89)
+    a.word('KLP', KEY_LP)
+    a.long('DATA', Sym(DATA))
+    a.long('GS', GS)
+    a.long('CLOCK', CLOCK)
+    a.long('SEED', SEED)
+    a.long('SEL_SW', SEL_SW)
+    a.long('STAGE', STAGE_INIT)
+    return a.build(), a.relocs
+
+
 def team(key, text):
     """'magneto+storm:b+sentinel' -> ([ids], [assist types])."""
     usage = (f'quick_start.{key}={text}: expected three characters joined by +, point first, '
@@ -299,23 +374,32 @@ def team(key, text):
 
 
 def edits(params):
-    """{'p1': team, 'p2': team} -> the patch entry that writes the team."""
-    unknown = sorted(set(params) - {'p1', 'p2'})
-    if unknown or set(params) != {'p1', 'p2'}:
+    """{'p1': team, 'p2': team, 'mode': ...} -> the patch entry that writes them."""
+    unknown = sorted(set(params) - {'p1', 'p2', 'mode'})
+    if unknown or not {'p1', 'p2'} <= set(params):
         sys.exit('quick_start needs the six characters, three a side: quick_start.p1=A+B+C '
                  'quick_start.p2=D+E+F (point first; e.g. quick_start.p1=magneto+storm+sentinel '
-                 'quick_start.p2=cable+cyclops+captain_commando)'
+                 'quick_start.p2=cable+cyclops+captain_commando), and takes quick_start.mode='
+                 + ' or '.join(MODES)
                  + (f'; unknown setting(s): {", ".join(unknown)}' if unknown else ''))
     c1, t1 = team('p1', params['p1'])
     c2, t2 = team('p2', params['p2'])
+    mode = params.get('mode', 'training').lower()
+    if mode not in MODES:
+        sys.exit(f'quick_start.mode={mode}: expected ' + ' or '.join(MODES))
     names = lambda cs, ts: '+'.join(slug(c) + ('', ':b', ':g')[t] for c, t in zip(cs, ts))
-    return [(FILE, Sym(DATA), UNSET, bytes(c1 + c2 + t1 + t2),
-             f'quick_start: {names(c1, t1)} vs {names(c2, t2)}')]
+    return [(FILE, Sym(DATA), UNSET, bytes(c1 + c2 + t1 + t2 + [MODES[mode]]),
+             f'quick_start: {names(c1, t1)} vs {names(c2, t2)}, {mode}')]
 
 
 def check_params():
     """Settings that write every byte this generator can, for `mvc2.py check`."""
-    return {'p1': 'magneto+storm:b+sentinel:g', 'p2': 'cable:g+cyclops:b+captain_commando'}
+    return {'p1': 'magneto+storm:b+sentinel:g', 'p2': 'cable:g+cyclops:b+captain_commando', 'mode': 'versus'}
+
+
+def row_modes():
+    """The page's choice of where the game starts: [[value, label], ...], the default first."""
+    return [[m, m.capitalize()] for m in MODES]
 
 
 def main():
@@ -325,31 +409,36 @@ def main():
     u32 = lambda a: struct.unpack('<I', word(a))[0]
     assert u32(ATTRACT_LOGO_ENTRY) == ATTRACT_LOGO
     assert u32(MEMBER_ENTRY) == MEMBER_SET
+    assert u32(STAGE_ENTRY) == STAGE_INIT
     for a, old, new, note in WAITS:
         assert d[a - LOAD:a - LOAD + len(old)] == old, hex(a)
     b, rb = code_boot()
     t, rt = code_team()
+    s, rs = code_stage()
     L = ['# Quick Start (a testing convenience). Generated by tools/quick_start.py; edit that, not this file.',
          '#',
-         '# The game boots straight into Training, both sides played by people, with the',
-         '# six characters given to the build (quick_start.p1=A+B+C quick_start.p2=D+E+F)',
-         '# already chosen. Needs quick_training. See tools/quick_start.py for how it works.',
+         '# The game boots straight into Training or Versus (quick_start.mode), both sides',
+         '# played by people, with the six characters given to the build (quick_start.p1=A+B+C',
+         '# quick_start.p2=D+E+F) already chosen. Needs quick_training. See tools/quick_start.py for how it works.',
          '', 'file ' + FILE,
          caves.edit_line(ATTRACT_LOGO_ENTRY, word(ATTRACT_LOGO_ENTRY), '{quick_start.boot}',
-                         'attract: the logo -> once, straight into Training'),
+                         'attract: the logo -> once, straight into the fight'),
          caves.edit_line(MEMBER_ENTRY, word(MEMBER_ENTRY), '{quick_start.team}',
                          "select: a side's next member -> the team given, then the step"),
+         caves.edit_line(STAGE_ENTRY, word(STAGE_ENTRY), '{quick_start.stage}',
+                         "select: the versus's stage -> once, RANDOM taken at once"),
          '', '# Shorter waits.']
     for a, old, new, note in WAITS:
         L.append(f'{a:08X}  {old.hex(" ")} -> {new.hex(" ")}   # {note}')
     L += ['', '# The code: pieces the build places in free space (tools/caves.py).']
-    L += caves.piece_lines('quick_start.boot', b, rb, note='once at power on: into Training, both sides in')
+    L += caves.piece_lines('quick_start.boot', b, rb, note='once at power on: into the mode, both sides in')
     L += caves.piece_lines('quick_start.team', t, rt, note="the select takes each side's team")
+    L += caves.piece_lines('quick_start.stage', s, rs, note="the versus's stage: RANDOM, and the speed")
     L += caves.piece_lines(DATA, UNSET + bytes(2),
-                           note='6 characters (FF: none), 6 assist types, done, armed (the build writes the team)')
+                           note='6 characters (FF: none), 6 assist types, mode, done, armed (the build writes the team and mode)')
     out = outdir / 'quick_start.patch'
     out.write_text('\n'.join(L) + '\n')
-    print(f'wrote {out}: {len(b) + len(t) + len(UNSET) + 2} bytes of code and data')
+    print(f'wrote {out}: {len(b) + len(t) + len(s) + len(UNSET) + 2} bytes of code and data')
 
 
 if __name__ == '__main__':

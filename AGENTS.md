@@ -2,7 +2,8 @@
 
 MvC2 New Age of Patches: bug-fix and balance patches for Marvel vs. Capcom 2 on
 Dreamcast (the `[base]` features), plus optional Marvelous Mayhem features
-(`[mayhem]`). The build applies byte patches to the player's own disc image.
+(`[mayhem]`) and testing conveniences (`[utility]`).
+The build applies byte patches to the player's own disc image.
 
 - **Layout:** `patches/*.patch` (byte patches with original-byte checks),
   `patches/features.txt` (which patches make up each feature), `tools/mvc2.py`

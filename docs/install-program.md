@@ -89,7 +89,7 @@ Every release is built from the code in this repository by
 ## Build the patched game
 
 1. Go to **[threehermanos.com/mvc2-new-age-of-patches](https://threehermanos.com/mvc2-new-age-of-patches)**
-   and tick the patches you want. Marvelous Mayhem has its own tab at the top.
+   and tick the patches you want. Marvelous Mayhem and Utility have their own tabs at the top.
    Then click **Generate command**, keep **Patcher program** selected, and click
    **Copy**.
 2. **Double-click `mvc2-nap.exe`.** Its window opens. On Linux, run

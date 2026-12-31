@@ -4,6 +4,7 @@
     site/
       index.html            the patch notes again, for the folder's own address
       patch_notes.html      the players' page, with links to the two tools
+      mod_builder.html      Mod Builder: sets of patches saved by name
       docs/moves.html       the move viewer
       docs/memory_map.html  the memory map
       docs/sources.html     the sources
@@ -44,7 +45,7 @@ def build(out):
     npx = 'npx.cmd' if os.name == 'nt' else 'npx'
     env = dict(os.environ, SITE_OUT=out, VITE_SITE_TOOLS='1')
     subprocess.run([npx, 'tsc', '--noEmit'], cwd=WEB, check=True)
-    for mode in ('production', 'moves', 'memory', 'sources', 'design'):
+    for mode in ('production', 'builder', 'moves', 'memory', 'sources', 'design'):
         subprocess.run([npx, 'vite', 'build', '--mode', mode, '--logLevel', 'warn'], cwd=WEB, env=env, check=True)
 
 

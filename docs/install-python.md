@@ -105,7 +105,7 @@ version.
 ## Build the patched game
 
 1. Go to **[threehermanos.com/mvc2-new-age-of-patches](https://threehermanos.com/mvc2-new-age-of-patches)**
-   and tick the patches you want. Marvelous Mayhem has its own tab at the top.
+   and tick the patches you want. Marvelous Mayhem and Utility have their own tabs at the top.
    Then click **Generate command**, choose **Python**, and click **Copy**. The
    page remembers that choice.
 2. Open a terminal in the repository folder and paste the command.

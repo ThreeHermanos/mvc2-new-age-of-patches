@@ -41,11 +41,14 @@ ruby_heart_flight_start: ruby_heart_flight_start
 samurai_crouch_throw: samurai_crouch_throw
 quick_training: quick_training
 
-[mayhem]
-# Quick Start, a testing convenience: boots straight into Training with six
-# characters chosen, both sides played by people (tools/quick_start.py):
-# quick_start.p1=A+B+C quick_start.p2=D+E+F (point first). Built only with them.
+[utility]
+# Quick Start, a testing convenience: boots straight into Training or Versus with
+# six characters chosen, both sides played by people (tools/quick_start.py):
+# quick_start.p1=A+B+C quick_start.p2=D+E+F (point first), and
+# quick_start.mode=versus for Versus. Built only with the six.
 quick_start: quick_start @quick_start +quick_training
+
+[mayhem]
 # >>> magic_rom: written by tools/magic_rom_gen.py
 # magic_rom = the first Magic ROM lineup; magic_rom.all = every character;
 # magic_rom.<character> = one character (any mix), which includes its 8-way

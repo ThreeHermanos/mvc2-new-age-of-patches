@@ -1,8 +1,12 @@
 /* A feature picked by character: its character list, each with a checkbox and any style or
    settings menus, and buttons that set everyone at once. Characters who already have it
-   (fixed) or can't take it (off) are listed locked, with the reason as a tooltip. */
-import type { CSSProperties } from 'react';
+   (fixed) or can't take it (off) are listed locked, with the reason as a tooltip. In a mod the
+   characters are picked on the arcade's character select, and only the picked ones are listed,
+   where they have settings. */
+import { useState, type CSSProperties } from 'react';
 import { R, type CharSetting } from '../data';
+import { CharSelect, Face } from './CharSelect';
+import { TeamMenu } from './Teams';
 import { useApp } from '../ctx';
 import { csOk, csv, rSync, add, fromSel, styOf, startClashes, dflyOn, cmdName, type Sel } from '../model';
 
@@ -65,7 +69,8 @@ export function rosterCount(f: string, picked: Set<string>, names: boolean) {
 }
 
 export function Roster({ f }: { f: string }) {
-  const { s, act, only } = useApp();
+  const { s, act, only, mod } = useApp();
+  const [list, setList] = useState<boolean | null>(null);
   const r = R[f], picked = s.rc[f];
   const many = (r.csets?.length ?? 0) > 3;
   const setAll = (w: 'rec' | 'all' | 'none') => act(d => {
@@ -89,14 +94,15 @@ export function Roster({ f }: { f: string }) {
     if (l.length) clash.set(c, [...(clash.get(c) ?? []), ...l]);
   });
 
-  return <div className={'roster' + (r.styles ? ' sty' : '') + (r.csets ? ' cs' : '') + (many ? ' cs1' : '')}>
-    <div className="rhd">
+  const cls = 'roster' + (r.styles ? ' sty' : '') + (r.csets ? ' cs' : '') + (many ? ' cs1' : '');
+  const head = <div className="rhd">
       <span className="rcount">{rosterCount(f, picked, false)}</span>
       <span className="rset">
         {r.rec && <button type="button" className="link" onClick={() => setAll('rec')}>Recommended {r.rec.length}</button>}
         <button type="button" className="link" onClick={() => setAll('all')}>All {r.chars.length}</button>
         <button type="button" className="link" onClick={() => setAll('none')}>None</button>
       </span>
+      {mod && <TeamMenu f={f} />}
       {r.styles && <span className="rset"><span>Style for everyone:</span>
         {r.styles.map(([, t], k) => <button key={k} type="button" className="link" onClick={() => act(d => {
           r.chars.forEach(([c]) => { d.rsty[f][c] = k; d.rc[f].add(c); });
@@ -117,9 +123,13 @@ export function Roster({ f }: { f: string }) {
             add(d, f); fromSel(d); });
         }}><option value="">{cs.name}…</option><Options cs={cs} /></select>)}
       </span>}
-    </div>
-    <div className="rgrid">
+    </div>;
+  const notes = why.size > 0 && !only && <div className="rwhy">{[...why].map(([w, names]) =>
+      <p key={w}><b>{names.join(', ')}</b>: {w}.</p>)}</div>;
+  const pick = (c: string, v: boolean) => act(d => { v ? d.rc[f].add(c) : d.rc[f].delete(c); rSync(d, f); });
+  const grid = <div className="rgrid">
       {rows.map(([c, nm, why, on]) => {
+        if (mod && !picked.has(c)) return null;
         if (why !== undefined) {
           if (only && !on) return null;
           return <label key={c} className={'fix' + (on ? '' : ' off')} title={why}>
@@ -127,10 +137,8 @@ export function Roster({ f }: { f: string }) {
           </label>;
         }
         if (only && !picked.has(c)) return null;
-        const box = <label key={c}><input type="checkbox" checked={picked.has(c)} onChange={e => {
-          const v = e.target.checked;
-          act(d => { v ? d.rc[f].add(c) : d.rc[f].delete(c); rSync(d, f); });
-        }} /><span>{nm}</span></label>;
+        const box = mod ? <span className="rnm"><Face c={c} />{nm}</span>
+          : <label key={c}><input type="checkbox" checked={picked.has(c)} onChange={e => pick(c, e.target.checked)} /><span>{nm}</span></label>;
         if (!r.styles && !r.csets) return box;
         return <div className="rch" key={c} style={{ '--n': (r.styles ? 1 : 0) + (r.csets?.length ?? 0) } as CSSProperties}>
           {box}
@@ -157,8 +165,23 @@ export function Roster({ f }: { f: string }) {
           {clash.has(c) && <p className="rcl" role="note">{'\u26A0'} {clash.get(c)!.join('; ')}</p>}
         </div>;
       })}
+    </div>;
+
+  if (!mod) return <div className={cls}>{head}{grid}{notes}</div>;
+  const sets = !!(r.styles || r.csets) && picked.size > 0;
+  /* a long list starts closed */
+  const shown = list ?? picked.size <= 12;
+  return <div className={cls}>
+    {head}
+    <div className={'cselrow' + (sets && !many ? ' two' : '')}>
+      <CharSelect label="Characters" picked={new Map([...picked].map(c => [c, []]))}
+        locked={new Map(rows.flatMap(([c, , w, on]) => w === undefined ? [] : [[c, { why: w, on }]]))}
+        onPick={c => pick(c, !picked.has(c))} foot={`${picked.size} picked`} />
+      {sets && <div className="cside">
+        <button type="button" className="fold" aria-expanded={shown} onClick={() => setList(!shown)}>Settings for each character <small>{picked.size}{clash.size > 0 && <span className="rcl">, {'\u26A0'} {clash.size} with a start command clash</span>}</small></button>
+        {shown && grid}
+      </div>}
     </div>
-    {why.size > 0 && !only && <div className="rwhy">{[...why].map(([w, names]) =>
-      <p key={w}><b>{names.join(', ')}</b>: {w}.</p>)}</div>}
+    {notes}
   </div>;
 }

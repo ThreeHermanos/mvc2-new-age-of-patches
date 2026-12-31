@@ -4,7 +4,7 @@ import raw from './data/notes.json';
 
 /** [kind, type, name, problem, fix, consequences, feature id] (New Age of Patches page) */
 export type PatchRow = [string, string, string, string, string, string, string];
-/** [kind, type, name, brief (the card), details (the Details dialog), feature id] (Marvelous Mayhem page) */
+/** [kind, type, name, brief (the card), details (the Details dialog), feature id] (Marvelous Mayhem and Utility pages) */
 export type MayhemRow = [string, string, string, string, string, string];
 
 /** A per-character setting of a roster: a menu beside every character (Flight's takeoff,
@@ -102,6 +102,8 @@ export type RowOption = [string, string, string, boolean?];
 interface Notes {
   patches: PatchRow[];
   mayhem: MayhemRow[];
+  /** the Utility page: conveniences, not gameplay changes */
+  utility: MayhemRow[];
   /** the Basics dialog: [topic, text] */
   basics?: [string, string][];
   rosters: Record<string, Roster>;
@@ -112,6 +114,8 @@ interface Notes {
   rowOptions: Record<string, RowOption[]>;
   /** a feature that takes two teams of three (Quick Start): the characters it accepts, [id, name] */
   teams?: Record<string, [string, string][]>;
+  /** where such a feature starts the game, [value, label]; the first is the default */
+  teamModes?: Record<string, [string, string][]>;
 }
 
 const notes = raw as unknown as Notes;
@@ -123,8 +127,12 @@ export const V = notes.variants;
 export const S = notes.rowSettings;
 export const O = notes.rowOptions;
 export const T = notes.teams ?? {};
+export const TM = notes.teamModes ?? {};
 
-export type Page = 'nap' | 'mm';
+export type Page = 'nap' | 'mm' | 'util';
+/** the sets of patches, in the order the pages and Mod Builder show them */
+export const PAGES: [Page, string][] = [['nap', 'New Age of Patches'], ['mm', 'Marvelous Mayhem'], ['util', 'Utility']];
+export const PAGE_NAME = Object.fromEntries(PAGES) as Record<Page, string>;
 
 export interface Item {
   page: Page;
@@ -149,8 +157,8 @@ export const sRow = (row: string) => Object.keys(S).filter(k => S[k].row === row
 export const items: Item[] = [
   ...notes.patches.map(([kind, type, name, problem, fix, cons, id]) =>
     ({ page: 'nap' as const, kind, type, name, problem, fix, cons, id, summary: fix, text: '' })),
-  ...notes.mayhem.map(([kind, type, name, brief, details, id]) =>
-    ({ page: 'mm' as const, kind, type, name, brief, details, id, summary: brief, text: '' })),
+  ...([['mm', notes.mayhem], ['util', notes.utility]] as const).flatMap(([page, rows]) =>
+    rows.map(([kind, type, name, brief, details, id]) => ({ page, kind, type, name, brief, details, id, summary: brief, text: '' }))),
 ];
 for (const it of items) {
   it.text = [it.type, it.name, it.problem, it.fix, it.cons, it.brief, it.details, it.id,

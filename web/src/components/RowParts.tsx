@@ -2,7 +2,7 @@
    row's version (radio buttons), a row's number setting, a row's on/off options and two teams
    of three (Quick Start). */
 import { useState } from 'react';
-import { BYID, G, O, S, T, V } from '../data';
+import { BYID, G, O, S, T, TM, V } from '../data';
 import { useApp } from '../ctx';
 import { add, changed, fromSel, oInv, oOn, pickedChars, teamFromPick, teamFull, teamSwap } from '../model';
 
@@ -62,8 +62,8 @@ export function GenEditor({ f }: { f: string }) {
   </div>;
 }
 
-const SLOT = ['Point', 'Assist 1', 'Assist 2'];
-const ASSIST: [string, string][] = [['', 'α'], [':b', 'β'], [':g', 'γ']];
+export const SLOT = ['Point', 'Assist 1', 'Assist 2'];
+export const ASSIST: [string, string][] = [['', 'α'], [':b', 'β'], [':g', 'γ']];
 
 /** two teams of three (Quick Start): a character and its assist type for each of the six slots;
  *  the feature goes into the build only with all six picked */
@@ -102,6 +102,17 @@ export function TeamBar({ f }: { f: string }) {
       })}
     </span></div>)}
     {!teamFull(s, f) && <p className="tneed">Pick all six characters: until then the command leaves this out.</p>}
+  </div>;
+}
+
+/** where a team feature starts the game: Training or Versus (Quick Start) */
+export function ModeBar({ f }: { f: string }) {
+  const { s, act } = useApp();
+  return <div className="rbar vbar" role="radiogroup" aria-label="Starts in"><span>Starts in:</span>
+    {TM[f].map(([m, t]) => <label key={m}>
+      <input type="radio" name={`m-${f}`} value={m} checked={s.tm[f] === m}
+        onChange={() => act(d => { d.tm[f] = m; add(d, f); fromSel(d); })} /><span>{t}</span>
+    </label>)}
   </div>;
 }
 
