@@ -52,6 +52,7 @@ patches/parry.patch
 patches/quick_training.patch
 patches/quick_start.patch
 patches/samurai_teleport.patch
+patches/captain_shield_throws.patch
 patches/partner_play.patch
 patches/tandem.patch
 patches/tandem_timed.patch

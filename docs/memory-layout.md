@@ -2086,6 +2086,46 @@ on 22/0's first picture. Jin's 7/3 and
 Servbot's 22/14 (the next sprite, 69% of its cells, 4 dots lower). The thrown poses 16/7 of
 Zangief, Anakaris, Hulk, Chun-Li and Sakura are their crouching hit pictures (13/7 or 13/8).
 
+### Captain America's cut Shield Slashes
+
+Marvel Super Heroes gives his Shield Slash three angles on the ground (low, straight, up) and three in
+the air (down, straight, up), one a punch
+([his page](https://rq87.flyingomelette.com/RQ/Marvel/MSH/cap.html)). This game keeps two of each. What is
+left of the other two, the low one on the ground and the upward one in the air:
+
+| Part | Low, on the ground | Up, in the air |
+|---|---|---|
+| Flight (`shl0b_00_hit_tbl` row, shield_sub) | 2 (state 3): from 98, 26 at 8 a frame, attack 0x47 | 4 (state 5): from 96, 128 at 9 and 3 up, attack 0x46 |
+| Pictures, in no animation | 450 to 460 | 390 to 400, 419 |
+| Shield in hand (section 4 of `PL0B_DAT.BIN`) | 0x171 to 0x176 | 0x178 to 0x17E |
+| Frame box with the arm's attack | 49 | 50 |
+
+The pictures match those of 21/0 (378 to 388) and 21/3 (401 to 411, 420) one for one. State 5 works as it
+is. State 3 has its own steps (`shl0b_00_throw_low_init`, `_fall`, `_fly`: the shield sinks to the
+floor over about 340 units, then goes along it to the edge of the screen), and three things keep them from running:
+
+- `shl0b_00_slash_low_move` (0x8C06DD56) is an empty routine. The other five branch to `shl0b_00_throw`.
+- `shl0b_00_slash_low_init` starts at step 0, the common throw. The low one is step 2 (the 0 at 0x8C06DD62).
+- `shl0b_00_throw_scr_end` (0x8C06DB48), which only the low steps use, always goes on into
+  `shl0b_00_throw_end`, so the flight ends after one frame. `shl0b_00_throw_fly` has the same lines with a
+  return, so a branch at 0x8C06DB58 to 0x8C06D9C4 mends it.
+
+What ends a throw (`shl0b_00_scr_ck`, 0x8C06E920) is the same for all of them: a hit, either side of the
+screen, the floor, or the top of the screen. The shield then goes into state 7, the rebound:
+`shl0b_00_rebound_init` sends it back at 8.33 a frame with an upward speed of 0.0335 for each unit to him and
+a gravity of 0.80, and it lies down once it is 16 dots (34.3) over the floor. That arc needs the height the
+game's own throws end at. A shield that ends on the floor, as the air LP's does, lies down at once, and one
+from far over him goes past. `shl0b_00_dm_ck` puts it back in his hand when it touches him.
+
+`shield_sub` is only the flight's number while `shield_st` is 1. In his hand (0) it picks from a list of
+three. The attack rows are mid: the low throw can be blocked standing. When the arm hits first
+(`hit_flag`), `slash_move` keeps the shield in his hand, in all of them. `tools/captain_shield_throws.py`
+starts both, with a level low flight and a way back of their own.
+
+Played from full screen at turbo (`tests/autotest/test_captain_shield_throws.py`): 34.3 over the floor the low
+shield goes under Guile's Sonic Boom and the standing HP of Cyclops and Iron Man, and hits them. His
+straight throw is stopped by all three. Ryu's Hadoken stops both.
+
 ## Unused engine code
 
 Engine code that no character owns, whole in the build, that never runs or never takes effect. Read

@@ -180,6 +180,7 @@ export const inGroup = (it: Item) => it.page === 'mm' && it.kind === 'chr';
 export const INPUT: Record<string, [string, string?][]> = {
   blackheart_dash_cancel: [['→→ / ←← / LP+HP', 'any dash, then act once he reappears']],
   samurai_teleport: [['→↓↘ + LK/HK', 'with Toki-Rai on']],
+  captain_shield_throws: [['↓↙← + LP/HP', 'low, on the ground'], ['↓↙← + LP/HP', 'up and forward, in the air']],
   dan_air_buraiken: [['↓↙← + LK+HK', 'in the air']],
   chun_li_shichisei: [['↓↘→ + LK+HK', 'in the air']],
   sakura_haru_ichiban: [['↓↘→ + LK+HK'], ['↓↙←↓↙← + LK/HK', 'in her dark form']],

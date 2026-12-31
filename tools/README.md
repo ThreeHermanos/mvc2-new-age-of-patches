@@ -41,6 +41,7 @@ You only ever run `mvc2.py`, or the release's program made from it. See the main
 | `partner_play.py` | A partner that plays from the point's controller, shared by Variable Cross and Always Escape Win Poses: `patches/partner_play.patch` | `game/` |
 | `variable_cross.py` | Variable Cross: `patches/variable_cross.patch` | `game/` |
 | `samurai_teleport.py` | Silver Samurai: Teleport: `patches/samurai_teleport.patch` | `game/` |
+| `captain_shield_throws.py` | Captain America: the low and upward Shield Slashes: `patches/captain_shield_throws.patch` | `game/` |
 | `rogue_steal_moves.py` | Rogue: Borrowed Moves: `patches/rogue_steal_moves.patch` | `game/` |
 | `rogue_plus_bar.py` | Rogue: Gauge Up: `patches/rogue_plus_bar.patch` (`rogue_plus_bar.core`), `patches/rogue_plus_bar/` | `game/` |
 | `quick_training.py` | Quicker Training Mode: `patches/quick_training.patch` | `game/` |
