@@ -62,21 +62,32 @@ def read(t):
 
 FREE = 31                                    # he is free this many frames after the snapback's hit
 RISE = 60                                    # a hit that lifts the defender this much (36 dots) launches him; the cr.HK's trip lifts him less
+HIGH = 140                                  # a launcher's or Psylocke's lift; a light or medium hit's is up to 110
 
 
 def goes_on(t, v):
-    """whether Magneto can keep going from the combo: one of his hits launches the defender, or he is free while the defender is still in its hit
-    stun, off the floor. None where there is no combo"""
+    """whether the attacker can keep going from the combo: one of its hits launches the defender, or he is free while the defender is still in its
+    hit stun, off the floor. Only the stun of the combo's own hits counts: a later hit on a defender who had recovered is another matter. None where
+    there is no combo"""
     if not v['combo']:
         return None
     fr, L = C.frames_of(t), v['last']
     own = [h[0] for h in v['hits'] if h[1] == 'r' and h[0] <= L]
-    for f, g in zip(own[1:], [*own[2:], L + 40]):
+    out = next((x for x in range(L + 1, max(fr) + 1) if x not in fr or fr[x]['r_r1'] not in (STUN, CAUGHT)), max(fr) + 1)      # he is out of its stun
+    if t['cell']['att'] != 'magneto':
+        # (every follow-up of theirs is played out, so being free in time isn't enough: a hit launches the defender high, or lifts him and the attacker is
+        # free while he is still up. Iron Man's cr.MP lifts him a little by itself, and he lands and recovers where the s.HK after it only finds the assist)
+        up = 0
+        for f, g in zip(own, [*own[1:], min(L + 40, out)]):
+            ys = [fr[x]['r_y'] for x in range(f, g) if x in fr and fr[x]['r_r1'] in (STUN, CAUGHT)]
+            up = max(up, max(ys) - ys[0] if ys else 0)
+        return up > HIGH or up > RISE and v['free']['m'] in fr and v['free']['m'] < out
+    for f, g in zip(own[1:], [*own[2:], min(L + 40, out)]):
         ys = [fr[x]['r_y'] for x in range(f, g) if x in fr and fr[x]['r_r1'] in (STUN, CAUGHT)]
         if ys and max(ys) - ys[0] > RISE:
             return True
     f = v['free']['m']
-    return f in fr and fr[f]['r_r1'] in (STUN, CAUGHT) and fr[f]['r_act'] not in DOWN
+    return f in fr and f < out and fr[f]['r_act'] not in DOWN
 
 
 def snapped(fr, f):
@@ -91,7 +102,7 @@ def called(t, v):
     fr, c = C.frames_of(t), t['job']['last']
     ch = [[f, n] for f, k, n in t['hp'] if k == 'c' and n > 0]
     go = next((f for f in sorted(fr) if f >= 1 and fr[f].get('c_be') and fr[f].get('c_act') == SPECIAL), None)
-    cs = [x for x in C.contacts(fr, [w for w in 'rmpc' if any(u.get(f'{w}_be') for u in fr.values())], t['cell']['def'], False, 'magneto') if x[0] >= -1]
+    cs = [x for x in C.contacts(fr, [w for w in 'rmpc' if any(u.get(f'{w}_be') for u in fr.values())], t['cell']['def'], False, t['cell']['att']) if x[0] >= -1]
     mine = next((x for x in cs if x[1] == 'c' and x[2] == 'm'), None)
     mh = [h for h in v['hits'] if h[1] == 'm']
     by = lambda f: 'c' if any(x[1] == 'c' and x[2] == 'm' and x[3] != 'guard' and abs(x[0] - f) <= 1 for x in cs) else 'r'
@@ -134,6 +145,10 @@ LIFE = 144
 SCREEN = 390                                 # half the screen (320) and the width of a fighter
 
 
+#: the launcher he does it with, as the traces name a normal (m_g, m_i): s.HK; Magneto's is cr.HP
+LAUNCHER = {'storm': (8, 2), 'iron_man': (8, 2), 'sentinel': (8, 2)}
+
+
 def after_launch(t, v):
     """the assist launched over and over after a snapback that caught both (test_pair_second.py relaunch): {hits: the frames he is hit on, launchers:
     those of the launchers, n: how many, ko: the frame the last of his life goes, left: the frame he starts to leave or is off the stage, up: he stays on it
@@ -142,7 +157,8 @@ def after_launch(t, v):
     got = [f for f, _ in v['cap']['hits'] if f >= a + FREE]
     ko = got[-1] if got and v['cap']['dmg'] >= LIFE else None
     left = next((f for f in sorted(fr) if f > a + FREE and (ko is None or f < ko) and (not fr[f].get('c_be') or fr[f].get('c_act') == 28)), None)
-    up = [f for f in got if any(fr[g]['m_g'] == 9 and fr[g]['m_i'] == 2 for g in range(f - 1, f + 2) if g in fr)]
+    mine = LAUNCHER.get(t['cell']['att'], (9, 2))
+    up = [f for f in got if any((fr[g]['m_g'], fr[g]['m_i']) == mine for g in range(f - 1, f + 2) if g in fr)]
     return {'hits': got, 'launchers': up, 'n': len(up), 'ko': ko, 'left': left, 'up': ko is not None and left is None}
 
 
@@ -155,15 +171,21 @@ def one(p):
         v = {**v, **called(t, v)}
         if v.get('hb'):
             v['fu'] = (after_launch if any(e[1] == 'relaunch' for e in j['mag']) else after_double)(t, v)
-    elif j.get('bars'):
+    elif j.get('bars') and not j.get('hyper'):
         fr = C.frames_of(t)
         v['snapped'] = any(h[1] == 'r' and h[0] > j['last'] and snapped(fr, h[0]) for h in v['hits'])
-    if j.get('bars'):
+    if j.get('bars') and not j.get('hyper'):
         fr = C.frames_of(t)
         v['gone'] = {w: next((f for f in sorted(fr) if f > (v['last'] or 0) and not fr[f].get(f'{w}_be')), None) for w in 'rc'}
         # (the partner waits for the assist to leave, and the defender's point off the screen with him: its place says it there)
         if not v['gone']['r'] and v.get('fu') and 'n' in v['fu']:
             v['gone']['r'] = next((f for f in sorted(fr) if f > v['hb']['at'] and fr[f].get('r_x') is not None and abs(fr[f]['r_x'] - fr[f]['cam_x']) > SCREEN), None)
+        # (the frame it lands on: past v['last'], the combo was over and it hit a defender who could have answered)
+        # (Psylocke, called by the same button, can hit while he does the snapback: its own hit is the last one of its act)
+        at = [h[0] for h in v['hits'] if h[1] == 'r' and h[0] > j['last'] and snapped(fr, h[0])]
+        v['snap_at'] = at[-1] if at else None
+        if v.get('hb') and t['cell']['att'] != 'magneto':
+            v['hb'].update({'at': [f for f, _ in v['cap']['hits'] if snapped(fr, f)][-1], 'ryu_hit': at[-1]})
         # (a snapback that lands sends the defender off the screen: where nobody leaves, it was Psylocke, called by the same button, who hit)
         if '_hit' in j['state'] and v['snapped'] and not v['gone']['r']:
             v['snapped'] = False

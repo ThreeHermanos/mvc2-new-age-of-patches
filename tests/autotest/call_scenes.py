@@ -9,14 +9,14 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import cast_scenes as C  # noqa: E402
-from call_measured import pairs  # noqa: E402
+from call_measured import pairs, split  # noqa: E402
 
 
 def main(only):
     C.OUT.mkdir(parents=True, exist_ok=True)
     total, size, misses = 0, 0, []
     for d in pairs(only):
-        att, slug = d.name.split('_', 1)
+        att, slug = split(d.name)
         ids = {'r': C.IDS[slug], 'm': C.IDS[att], 'p': 0x08, 'c': 0x00 if slug == 'captain_commando' else 0x38}
         table, cells = C.packed(sorted(d.glob('trace_*.json')), slug, ids, misses)
         js = json.dumps({'runs': table, 'cells': cells}, separators=(',', ':'))

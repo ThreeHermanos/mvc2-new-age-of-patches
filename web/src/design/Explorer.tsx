@@ -25,7 +25,8 @@ import { loadTraced, realScene, recordedRow, recordedScene, type TracedPair } fr
 import { shownCell, type Shown } from './ryureal';
 import { firstDecision } from './decided';
 import { aheadSays, averageLabel, cellLabel, kindLabel, LABEL } from './labels';
-import { afterOf, chosen, OwnStep, stateOf, useSecond, useSecondScene, verdictOf } from './OwnSecond';
+import { afterOf, chosen, OwnStep, SECOND, stateOf, useSecond, useSecondScene, verdictOf } from './OwnSecond';
+import { nameOf, slugOf } from './allchars';
 import { isRecorded, recordedSecond, withRecorded } from './ryusecond';
 
 /** a switch of the settings gear, kept in the browser */
@@ -342,8 +343,11 @@ export function Explorer() {
         attacking. Otherwise his attack starts and plays out whatever happens to the defender after{pair[1] === CAPTAIN_COMMANDO ? '' : ', reaching the attacker from frame 37'}.
         A single light hit on frame 1 leaves the defender free again on 23, so he still attacks. Every cell is measured
         in the game. There is no raw tag with him on the screen: it needs every partner off it.</> },
-    ...(pair[0] === MAGNETO_ID ? [{ id: 'best', label: 'Guaranteed outcome', on: best, set: setBest, hint: 'guaranteed outcome',
-      desc: <>Off, each cell shows its first step only, and its scene stops on the moment that settles it; its ② button opens the next step. On, each cell shows where its later
+    ...(SECOND.has(slugOf(pair[0])) ? [{ id: 'best', label: 'Guaranteed outcome', on: best, set: setBest, hint: 'guaranteed outcome',
+      desc: !classic ? <>Off, each cell shows its first step only, and its scene stops on the moment that settles it; its ② button opens the next step. On, each cell the
+        setup hit in shows the best guaranteed outcome of {nameOf(pair[0])}'s follow-ups: a double snapback, then a hit confirm, a snapback, a hit nothing follows.
+        Picking a cell plays both steps.</>
+        : <>Off, each cell shows its first step only, and its scene stops on the moment that settles it; its ② button opens the next step. On, each cell shows where its later
         steps end. Where Magneto's setup hit: his best guaranteed outcome, taking at
         every step the follow-up whose worst result is the best. Where it didn't, or where every follow-up of his can be
         punished: the average, who comes out ahead with both sides mixing their good options. Picking a cell plays the

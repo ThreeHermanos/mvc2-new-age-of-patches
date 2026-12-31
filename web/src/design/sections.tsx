@@ -533,6 +533,9 @@ export const SECTIONS: Section[] = [
             frame 4; her blade starts on 26 and hits Ryu on 30 and 37, launching him, so Ryu is in hit stun from 1 to 85: one
             combo. After the cross-up j.HK hit, the same call on landing (16) with cr.LK → cr.MK hits on 20 and 33, and her
             blade on 44 and 51.</li>
+          <li>For one frame the called assist stands on his point's own spot, and his body counts: an opponent beside the point is pushed out to where
+            the two bodies no longer overlap. Captain Commando pushes Storm out to 93.3 units from him and Psylocke to 80, up to 17 units in one frame (measured). It can
+            take a close hit or a throw out of reach.</li>
           <li>The jump in (<code>pl_assist_in_set</code>) starts 64 dots up and 640 units behind, crosses in 21 frames and falls
             0.75 dots a frame more each frame, its rise set to come down in 20: the assist is down on its 21st frame (Captain
             Commando called on 1 lands on 23, measured). Captain's Corridor as an assist takes record 64 of his file
@@ -575,6 +578,11 @@ export const SECTIONS: Section[] = [
             after it, starts to leave at 60 to 64 and is off the screen at 75 to 79. A dash and a cr.LK pressed 18 frames into it hits him as he lands,
             still in hit stun, and chains into the cr.HP launcher. Then the cr.HP again each time he falls past y 320, every 54 to 60
             frames, until he is KO'd: on launcher 11, 634 frames after the snapback's hit (Ryu as the assist 653). While he is on the stage the partner can't come in.</li>
+          <li><b>Storm, Iron Man and Sentinel do it too (measured):</b> their s.HK launches the assist again each time he falls. The KO comes on launcher 11 or 12 for Storm,
+            12 for Iron Man and 7 for Sentinel. It works after 413 of Storm's 436 different double snapbacks, 271 of Iron Man's 281 and all 382 of Sentinel's. Storm's misses are
+            20 cross-up tri-jumps and 3 dashes.</li>
+          <li><b>Iron Man's cr.MP pops the defender up a little (measured):</b> with the assist called, the s.HK after it can reach the assist alone, and the defender lands and recovers.
+            cr.LK straight into s.HK launches him.</li>
           <li><b>Why he can't get out:</b> an assist can't guard. After a launcher his hit stun ends 42 frames after the hit, still in the air, and the next
             launcher meets him before he lands, or, midscreen after the dash with Psylocke's call, just as he does. His stun meter moves 1 or 2 of 80 a launcher, so no dizzy comes before the KO, and Magneto has recovered 43 frames after his hit. In the corner the push
             doesn't matter. Midscreen Magneto walks in under him, and loses him if he stands still.</li>

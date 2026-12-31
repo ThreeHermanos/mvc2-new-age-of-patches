@@ -7,6 +7,7 @@ hit the defender and Captain Commando both), and what each side has where the Co
 """
 import collections
 import json
+import os
 import re
 import sys
 from concurrent.futures import ProcessPoolExecutor
@@ -19,7 +20,7 @@ import cast_scenes as C  # noqa: E402
 import second_plan as Q  # noqa: E402
 
 DIR, SIM = Q.DIR, Q.SIM
-REAL = Q.ROOT / 'build' / 'sim' / 'call_real'
+REAL = Path(os.environ.get('SEC_CALL_SRC') or Q.ROOT / 'build' / 'sim' / 'call_real')
 CORRIDOR = 28                               # the assist's attack comes no sooner (Ryu's Shoryuken 28, the Corridor 37)
 # the heavies: a normal is cancelled into Flight on any frame; a special (the EM Disruptor) into no other special
 CANCELS = ('crhp', 'thr1', 'thr4', 'ioh', 'ioh2', 'ji')
@@ -51,7 +52,7 @@ def seen(p):
 
 
 def states():
-    fs = sorted(p for p in REAL.glob('magneto_*/trace_*.json'))
+    fs = sorted(p for p in REAL.glob(f'{Q.ATT}_*/trace_*.json'))
     with ProcessPoolExecutor(6) as ex:
         got = list(ex.map(seen, fs, chunksize=40))
     g = collections.defaultdict(list)
@@ -67,6 +68,7 @@ def states():
         n[k[0], k[1], k[3]] += 1
         out.setdefault(k[0], {})[f"{k[1]}_{k[3]}{n[k[0], k[1], k[3]]}"] = {**{q: rep[q] for q in ('a', 'd', 'tr', 'at', 'last', 'k', 'air', 'crouch', 'gap', 'mf', 'rf', 'out', *(('cor', 'how') if k[3] == 'cor' else ()))},
                                                                           'covers': sorted(f"{x['d']}|{int(x['tr'])}" for x in l)}
+    DIR.mkdir(parents=True, exist_ok=True)
     (DIR / 'call_states.json').write_text(json.dumps(out), encoding='utf-8')
     print(sum(map(len, out.values())), 'states;', dict(collections.Counter(f"{s['a']} {s['k']}" for o in out.values() for s in o.values())))
 
