@@ -113,6 +113,9 @@ in full, with troubleshooting.
 
 ## For developers
 
+- [`docs/toolkit-api.md`](docs/toolkit-api.md) is the place to start: what the tools can do for you
+  (read the game's data, draw moves, build patches, test in the real game) and how to call them,
+  for developers and AI assistants.
 - [`docs/command-line.md`](docs/command-line.md) covers every build command and
   option.
 - [`patches/README.md`](patches/README.md) explains the patch file format and

@@ -115,8 +115,9 @@ for _d in NO_SLAM:
 
 
 # ---- the setups, each from where the knockdown leaves the two -------------------------------------------
+_n = len(dsl.REGISTRY)
 import test_pair_own as PO  # noqa: E402
-del dsl.REGISTRY[[i for i, t in enumerate(dsl.REGISTRY) if t.feature == 'pair_own'][0]:]
+del dsl.REGISTRY[_n:]
 
 NAT = OUT / 'nat.json'                  # where each knockdown leaves them (the probes, read)
 DIAG = {'slp': 'sg', 'thr4': 'sg', 'thr1': 'sg', 'dashpsy': 'sg'}       # the defence that shows the setup met him; else a crouching guard
