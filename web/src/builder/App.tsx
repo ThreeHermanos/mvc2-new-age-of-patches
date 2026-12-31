@@ -172,7 +172,7 @@ export function App() {
   const save = (): boolean => {
     if (!mod) return false;
     if (!saveMod(mod.id, writeMod(mod.name, mod.work))) { setError({ title: `${mod.name} wasn't saved`, text: NOT_SAVED }); return false; }
-    setMod({ ...mod, saved: now, release: RELEASE, issues: [], kept: false });
+    setMod(m => m && { ...m, saved: now, release: RELEASE, issues: [], kept: false });   // a change made meanwhile stays, unsaved
     refresh(); say(`Saved ${mod.name}.`);
     return true;
   };

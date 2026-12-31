@@ -40,6 +40,12 @@ npm run dev            # a live preview while editing: http://localhost:5173/ (t
 Commit the rebuilt `patch_notes.html` and `mod_builder.html` with the change. A build writes only its
 own page and touches nothing else (`vite.config.ts` picks the page by `--mode`).
 
+## Tests
+
+`python tests/web/test_mod_builder.py` (from the top folder) checks Mod Builder's rules in a few
+seconds, with no browser and no disc build: every patch with every value of its settings is saved and
+loaded back, what doesn't fit is named, and the build reads every command the page writes.
+
 ## Publishing the tools as a website
 
 `python tools/build_site.py` (from the top folder) builds all three pages and
