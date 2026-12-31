@@ -30,7 +30,7 @@ export function About() {
           again in a <b>second step</b>, which the <span className="two-mark">2</span> opens. The cell itself shows the first step;
           with the Guaranteed outcome setting on, it shows where the later steps end instead. A light that hits is decided in its
           cell (its chain combos).</p>
-        <p>With Magneto against anyone else, a light that hits has a <span className="two-mark">2</span> as well: it lists what
+        <p>With Magneto against anyone else, and with Storm, Iron Man or Sentinel against anyone, a setup that hits has a <span className="two-mark">2</span> as well: it lists what
           follows, the best kind of result first. With the Guaranteed outcome setting on, the cell names the best and any other kind he can choose.</p>
         <p>A hit is one of these, for either side. No damage is shown or counted, because any confirmed hit can go on into a combo that kills.</p>
         <ul>

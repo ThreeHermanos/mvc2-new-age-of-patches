@@ -7,6 +7,7 @@ defender's answers.
 import collections
 import gzip
 import json
+import os
 import re
 import shutil
 import sys
@@ -19,7 +20,9 @@ import att_measured as M  # noqa: E402
 import cast_scenes as C  # noqa: E402
 
 ROOT = HERE.parents[1]
-DIR, SIM = ROOT / 'build' / 'second', ROOT / 'build' / 'sim' / 'second'
+ATT = os.environ.get('SEC_ATT', 'magneto')    # (the others' follow-ups are second_any.py's)
+DIR, SIM = (ROOT / 'build' / x / ('' if ATT == 'magneto' else ATT) for x in ('second', 'sim/second'))
+SRC = Path(os.environ.get('SEC_SRC') or ROOT / 'build' / 'sim' / 'att')      # the first step's recordings
 STUN, CAUGHT = 3, 2
 LATEST = 14                                  # a setup's own contact comes by here; later is a punish
 LIGHT = ('meaty', 'late', 'slp')             # his light, which chains
@@ -58,7 +61,7 @@ def contact(p):
 
 
 def states():
-    fs = sorted((ROOT / 'build' / 'sim' / 'att').glob('magneto_*/trace_*.json'))
+    fs = sorted(SRC.glob(f'{ATT}_*/trace_*.json'))
     with ProcessPoolExecutor(4) as ex:
         cs = [x for x in ex.map(contact, fs, chunksize=40) if x]
     g = collections.defaultdict(list)
@@ -434,7 +437,7 @@ def low(S):
 def keep(name):
     """a retuned air combo that does more takes the place of the matrix's own"""
     new, old, n = probed(name), probed('matrix'), 0
-    a, b = (ROOT / 'build' / 'sim' / 'second' / x for x in (name, 'matrix'))
+    a, b = SIM / name, SIM / 'matrix'
     for (d, k), r in new.items():
         for kind in ('air', 'pslam', 'launch'):
             g, m = max(((q['cdmg'], m) for m, q in r.items() if q['combo'] and m.startswith(kind)), default=(0, None))

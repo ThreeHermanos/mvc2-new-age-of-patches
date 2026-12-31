@@ -30,10 +30,11 @@ _none, os.environ['CALL_CELLS'] = os.environ.get('CALL_CELLS', ''), 'none'
 import test_pair_call as PC  # noqa: E402
 os.environ['PAIR_ATT'], os.environ['CALL_CELLS'] = _att, _none
 del dsl.REGISTRY[_n:]
-WA, R, ATT = P.WA, P.R, 'magneto'
+WA, R, ATT = P.WA, P.R, os.environ.get('SEC_ATT', 'magneto')
 ROUND = os.environ.get('SEC_ROUND', '')
-JOBS = P.ROOT / 'build' / 'second' / f'{ROUND}.json'
-OUT = P.ROOT / 'build' / 'sim' / 'second' / ROUND
+_own = '' if ATT == 'magneto' else ATT
+JOBS = P.ROOT / 'build' / 'second' / _own / f'{ROUND}.json'
+OUT = P.ROOT / 'build' / 'sim' / 'second' / _own / ROUND
 _act = R.act
 
 
@@ -76,25 +77,74 @@ NO_KO = 0xA6
 
 def relaunch(s, o):
     """the called assist launched over and over: each time he falls to o['y'] with Magneto free, another cr.HP, at most o['n'] times, for as
-    long as he is on the stage (an assist can't guard, so one who recovers in the air is hit again as he falls). o['near']: he walks in to this distance first (None: he stands)"""
+    long as he is on the stage (an assist can't guard, so one who recovers in the air is hit again as he falls). o['mash']: or the button mashed, this many times 10 frames. o['near']: he walks in to this distance first (None: he stands)"""
     m, c = s.c[WA.ATT], s.c[PC.CAP]
     s.steps.append({'op': 'poke_gs', 'off': NO_KO, 'value': 0})      # (Training leaves the last point of life: dm_vital's Sys->no_ko_flag)
     over = f'({c.act}==28 or {c.be}==0 or {c.health}<=0)'     # (he leaves, or he is KO'd)
     gap = f'math.abs({m.x}-{c.x})'
+    b = o.get('btn', [2, 'HP'])
+    # (standing: ↓ held to the press would make it the crouching one)
+    still = s.p2.release if b[0] == 5 else lambda: s.p2.hold(2)
+    if o.get('first'):                      # (how he gets to him the first time: do())
+        do(s, o['first'])
+    if o.get('mash'):                       # (pressed all along: it comes out on the first frame he is free)
+        for i in range(o['mash']):
+            s.p2.pick(f'not {over}', [(b[0], [b[1]], 1), (b[0], [], 1)] * 5, [(5, [], 1)], label=f'mash {i}')
+        s.wait(60)
+        s.p2.hold(1, track=True)
+        return
     for i in range(o.get('n', 30)):
-        soft(s, f'{over} or {m.act}~={WA.ACT_NML} and {m.act}~=13', 70, f'free {i}')
+        soft(s, f'{over} or {when(s, "free")}' if ATT != 'magneto' else f'{over} or {m.act}~={WA.ACT_NML} and {m.act}~=13', 70, f'free {i}')
         if o.get('near'):
             s.p2.hold(6)
             soft(s, f'{over} or {gap}<{o["near"]} or (function() local y={c.y}; local d=y<(LAST_Y or 0); LAST_Y=y; return d and y<{o["y"]} end)()', 80, f'near {i}')
-            s.p2.hold(2)
+            still()
         soft(s, f'{over} or (function() local y={c.y}; local d=y<(LAST_Y or 0); LAST_Y=y; return d and y<{o["y"]} end)()', 90, f'falls {i}')
-        s.p2.pick(f'not {over}', [(2, [], 1), (2, ['HP'], 2), (2, [], 6)], [(5, [], 1)], label=f'launch {i}')
+        s.p2.pick(f'not {over}', [(b[0], [], 1), (b[0], [b[1]], 2), (b[0], [], 6)], [(5, [], 1)], label=f'launch {i}')
     s.wait(60)                              # (his fall, KO'd or away)
     s.p2.hold(1, track=True)
 
 
+#: what a fighter is doing when he can start a move on the ground (att_measured.py FREE)
+FREE = (0, 1, 4, 5, 6, 7, 8, 9)
+
+
+def when(s, cond):
+    """a stage's condition (do) in the game's own terms"""
+    m, c = s.c[WA.ATT], s.c[WA.DEF]
+    k, _, n = cond.partition(':')
+    return {'hit': f'(function() local h={c.health}; if h<STG_HP then STG_HP=h; return true end; return false end)()',
+            'free': f"({' or '.join(f'{m.act}=={x}' for x in FREE)}) and {WA.pt(s, WA.ATT, WA.R1)}==0 and {m.y}<=0", 'ground': f'{m.y}<=0',
+            'up': f'{m.y}>{n}', 'high': f'{c.y}>{n}', 'fall': f'(function() local y={c.y}; local d=y<STG_Y; STG_Y=y; return d and y<{n} end)()',
+            'dash': f'{m.act}=={WA.ACT_AIR_DASH}', 'dashing': f'{m.act}==10'}[k]
+
+
+def do(s, stages):
+    """an attacker's follow-up as a player reacts through it (second_any.py): [condition, the most frames to wait for it, what he then does]"""
+    s.until(f'(function() STG_HP, STG_Y = {s.c[WA.DEF].health}, 0; return true end)()', 2, 'his life now')
+    for cond, n, todo in stages:
+        if cond.startswith('wait:'):
+            s.wait(int(cond[5:]))
+        elif cond != 'now':
+            soft(s, when(s, cond), n, cond)
+        for t in todo:
+            if t[0] == 'seq':
+                s.p2.release()
+                s.p2.seq([tuple(x) for x in t[1]])
+            elif t[0] == 'release':
+                s.p2.release()
+            elif t[0] == 'press':           # (buffered: every other frame until it comes out. The condition, its input, the most presses)
+                s.p2.release()
+                for i in range(t[3]):
+                    s.p2.pick(f'not ({when(s, t[1])})', [(t[2][0], t[2][1], 1), (t[2][0], [], 1)], [], label=f'{t[1]} {i}')
+            else:                           # (guard and walk follow where the defender is)
+                s.p2.hold(t[1], track=t[0] != 'hold')
+
+
 def act(s, e, n, a, d):
     op = e[2]
+    if op == 'do':
+        return do(s, e[3])
     if op == 'rev':
         s.p1.pick(T2.srk_cond(s, False, e[4]), [tuple(x) for x in e[3]], [], label='rev', wait=False)
     elif op == 'air':

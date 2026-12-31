@@ -48,7 +48,8 @@ export const OWN: Topic[] = [
     '`bait_punish.py` works out his shimmy\'s punishes, and `up_punish.py` those of the ↑-then-a-move rows (`truelow.json`).',
     '`test_pair_att.py` plays Magneto\'s and Sentinel\'s whole matrices from their own knockdowns, timed by `att_tune.py`. `att_measured.py` gives their verdicts.',
     '`test_pair_second.py` plays what Magneto goes on with on every defender (for Ryu, only after a hit). `second_plan.py` plans it and `second_scenes.py` makes the scenes. `second_call.py` plans his snapbacks, and all of it with the defender\'s assist called.',
-    '`test_pair_call.py` plays the defender\'s assist call on Magneto\'s and Sentinel\'s pages, read by `call_scenes.py` and `call_measured.py`.',
+    '`test_pair_call.py` plays the defender\'s assist call on the pages of Magneto, Sentinel, Storm and Iron Man, read by `call_scenes.py` and `call_measured.py`.',
+    '`second_any.py` plans what Storm, Iron Man and Sentinel go on with after a hit, with the assist called and without, and `second_check.py` holds every follow-up on the page against its recording.',
   ] },
   { title: 'Simulation data', items: [
     '`tools/game_tables.py` reads the shared character tables from 1ST_READ.BIN: walking and jumping speeds, weights, knock-back steps, the push block\'s slide, armor and sizes. It finds them at the addresses in mvc2-naomi-dc\'s `symbols_dc.txt` and, where it has none, by their initializers in `chrdef.c`, `chrmove.c` and `pl_main.c`.',
