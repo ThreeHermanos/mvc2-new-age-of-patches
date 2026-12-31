@@ -21,6 +21,8 @@ button,input,select{font:inherit;color:inherit}
 .tabs a[aria-current]{color:var(--ink);background:var(--panel);border-color:var(--line)}
 .tabs a.util[aria-current]{color:var(--util);border-color:color-mix(in srgb,var(--util) 45%,transparent)}
 .tabs a.mm[aria-current]{color:var(--gold);border-color:color-mix(in srgb,var(--gold) 45%,transparent)}
+.tabs .tobuilder{color:var(--chr);text-decoration:none;font-weight:600;font-size:14px;white-space:nowrap;margin-left:6px;padding:6px 14px;border-radius:99px;border:1px solid color-mix(in srgb,var(--chr) 50%,transparent)}
+.tabs .tobuilder:hover{border-color:var(--chr);background:color-mix(in srgb,var(--chr) 12%,transparent)}
 .gen{margin-left:auto;display:flex;align-items:center;gap:12px}
 #count{color:var(--dim);font-size:13px}
 .btn{font-weight:600;font-size:14px;cursor:pointer;border-radius:99px;padding:7px 16px;border:1px solid var(--line);background:var(--panel);color:var(--ink)}

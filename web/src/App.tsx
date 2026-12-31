@@ -86,6 +86,7 @@ export function App() {
         onClick={() => setTimeout(() => scrollTo(0, 0))}>Marvelous Mayhem</a>
       <a href="#utility" data-page="util" className="util" aria-current={page === 'util' ? 'page' : undefined}
         onClick={() => setTimeout(() => scrollTo(0, 0))}>Utility</a>
+      {isLocal() && <a href={siteHref('builder', 'notes')} className="tobuilder" title="Make your own mods: named sets of patches with their settings">Mod Builder <span aria-hidden="true">→</span></a>}
       <div className="gen">
         <span id="count">{s.sel.size} of {items.length} patches checked</span>
         {cmd.button}
