@@ -647,7 +647,7 @@ The attacker's press is the one that lands his setup on that place, so a miss is
    a mashed one (mash, push block, throw tech) on all 8. `def_clock.py rest`, then `CLOCK_ROUND=cells4`, plays the timed ones on
    the places where they are in time (a raw tag with one side moving first: the order never changed who wins in 2,236 pairs of plays). `def_clock.py again`, then `CLOCK_ROUND=cells2`, plays the mashed ones that fail with a second timing.
    `def_clock.py rehand`, then `CLOCK_ROUND=cells3`, replays the plays whose attacker's press in `clock_hands.json` is another one now.
-4. `def_clock.py read --write` writes the places missed to `web/src/design/defclock.json`, which `clock.tsx` shows as success rates under each option's name and beside a picked cell.
+4. `def_clock.py read --write` writes the places missed to `web/src/design/defclock.json`, which `clock.tsx` shows under an option's name and beside a picked cell, only where it isn't 0.
 
 A cell fails on a place when the exchange ends worse for the defender than with the extra step off. The first hit, throw, tech or trade decides it, and
 where none lands, the first block. An option that comes out sooner than planned is no failure. A play whose get-up is not on the pictures its clock gives

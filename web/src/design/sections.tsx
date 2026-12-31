@@ -77,7 +77,7 @@ export const SECTIONS: Section[] = [
           <li>On an extra-step picture a button pressed for one picture counts for two steps, so whether a 1-frame link works can depend
             on where the extra step falls. That is the usual Capcom turbo <Cite id="turbo" />; the code gives MvC2's intervals.</li>
           <li>The second step of a doubled picture doesn't read the pad, so a press meant for it comes out a step late. A defender getting up can meet
-            8 clocks: 4 places of the extra step, and either side moving first. The <a href="#explorer">wake-up explorer</a> says how often each timed option comes out on time (measured).</li>
+            8 clocks: 4 places of the extra step, and either side moving first. The <a href="#explorer">wake-up explorer</a> notes how often each timed option comes out late (measured).</li>
           <li>With True Reversals a reversal has frames to spare, and almost every one works on all 8 clocks with one timing. A jump into a move on frame 2 has no spare
             frame, and with some knockdowns no timing works on more than 2 of the 8 (measured).</li>
           <li>A ↓↑ charge move with one button has spare frames in the original game too. Guile's Somersault Kick, Charlie's Somersault Shell and Jin's Saotome Dynamite
