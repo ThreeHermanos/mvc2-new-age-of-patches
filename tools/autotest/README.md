@@ -31,7 +31,9 @@ python tools/autotest/coverage.py                 # only rewrite tests/autotest/
    setting × character → tests. It fails on a gap: a Mayhem feature family with
    no test, a setting never tried at its default or at another value, or a
    character in its `REQUIRED` list (the ones a family treats differently) never
-   tested on point. So a new feature can't land untested.
+   tested on point. So a new feature can't land untested. The check reads the game's
+   files, so a new worktree is given the main checkout's first. If it stops on an
+   error, the suite's result names the error.
 2. **Conflict checks.** For every pair of features that `!conflict` in
    `patches/features.txt`, the build must refuse the pair. It refuses before it
    writes anything.
@@ -552,7 +554,9 @@ def _(s):
     `test_framework.py` checks the choice and the fallback.
 - **Options.** A generated feature's settings go in `features` as
   `'feature.key=value'`. Use `isolate=True` for a test that changes the teams,
-  and `preround=True` to hold forward through the round intro (`PRE_MOVE`).
+  and `preround=True` to hold forward through the round intro (`PRE_MOVE`) and the
+  first 60 frames after it (`LIVE_MOVE1` and `LIVE_MOVE2`: the frame each side first
+  steps, counted from the frame the round goes live).
 
 Useful game facts the tests rely on (from the calibration and traces):
 - **Pad.** X = LP, Y = HP, A = LK, B = HK; the triggers (axes 5 and 6) are A1 and A2.

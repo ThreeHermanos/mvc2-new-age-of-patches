@@ -768,6 +768,18 @@ local function main()
   -- the game's speed: an extra logic frame each speed_rate screen frames (6, 4, 2 by
   -- the turbo setting; 0 = none), on the same pad reading (s_play.c play_move)
   W('N', '-', string.format('game speed: speed_rate=%d speed_cnt=%d', u8(0x8C2895F0 + 0x30), u8(0x8C2895F0 + 0x31)))
+  if PLAN.preround then
+    -- still holding forward: the first frame each side steps once the round is live.
+    -- Timed from the frame it goes live, before the wall-clock wait below: walking in,
+    -- the two meet within about 25 frames, and a later start would see no step.
+    local live, x0 = vbl, { f32(PT(0) + 0x34), f32(PT(1) + 0x34) }
+    for _ = 1, math.max(PLAN.settle or 30, 60) do
+      yield()
+      if LIVE_MOVE1 < 0 and math.abs(f32(PT(0) + 0x34) - x0[1]) > 0.5 then LIVE_MOVE1 = vbl - live end
+      if LIVE_MOVE2 < 0 and math.abs(f32(PT(1) + 0x34) - x0[2]) > 0.5 then LIVE_MOVE2 = vbl - live end
+    end
+    clear_inputs()
+  end
   if PLAN.fast_boot then
     -- run.py fast-forwards the boot (Flycast's Tab); wait here, in the idle fight,
     -- until it has put the speed back (go.txt), or 15 s. In turbo (the default)
@@ -783,16 +795,6 @@ local function main()
     if not PLAN.turbo or film then
       pcall(function() flycast.config.video.SkipFrame = 0 end) -- draw every frame again
     end
-  end
-  if PLAN.preround then
-    -- still holding forward: the first frame each side steps once the round is live
-    local live, x0 = vbl, { f32(PT(0) + 0x34), f32(PT(1) + 0x34) }
-    for _ = 1, math.max(PLAN.settle or 30, 60) do
-      yield()
-      if LIVE_MOVE1 < 0 and math.abs(f32(PT(0) + 0x34) - x0[1]) > 0.5 then LIVE_MOVE1 = vbl - live end
-      if LIVE_MOVE2 < 0 and math.abs(f32(PT(1) + 0x34) - x0[2]) > 0.5 then LIVE_MOVE2 = vbl - live end
-    end
-    clear_inputs()
   end
   -- The first 48 frames of a live round refuse every throw (bit 8 of vs_sys_work's ctrl_flag,
   -- 0x8C2895F1: the throw check pl_catch_ck reads it). How far into them the wait above ends is

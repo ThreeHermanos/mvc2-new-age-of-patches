@@ -207,6 +207,13 @@ CELLS = [('sg', 'tjf', 12, 'cr.LK', None, 15),
          ('mash', 'bait', 27, 'cr.LP', None, 30)]
 
 
+# Magneto's set-ups that are not in the explorer's matrix, as test_wakeup.magneto gives them:
+# (the gap in dots on frame 0, his events).
+# psy: Psylocke called as he lands (the blade hits on frame 2, measured), then he walks back,
+# out of reach of anything Ryu does on waking. The follow-up has to dash in.
+SETUPS = {'psy': (150, [(-26, 2, 'seq', tw.press('A1')), (-24, 2, 'hold', 4), (40, 2, 'release')])}
+
+
 def emit_from(start):
     """test_wakeup.emit with Magneto's own inputs from `start` on replaced by s.punish, sent so
     its first input lands on `start` (as the hand-written follow-up's does). Ryu's play on."""
@@ -243,7 +250,8 @@ def cell_test(d, a, start, move, approach, hit_on):
         tw.emit = emit_from(start)
         try:
             # Ryu's own events run to the window's end; Magneto's stop where the choice starts
-            tw.setup(s, a, d, follow=[(start, 2, 'release')], cell_id=f'punish:{d}-vs-{a}')
+            tw.setup(s, a, d, mag_ev=SETUPS[a][1] if a in SETUPS else None,
+                     follow=[(start, 2, 'release')], cell_id=f'punish:{d}-vs-{a}')
         finally:
             tw.emit = real
 
