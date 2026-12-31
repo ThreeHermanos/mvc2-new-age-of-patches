@@ -1540,6 +1540,21 @@ explorer's scenes by these rules and scores them against the traces (docs/media-
     call goes through on frame 1's second pass (pressed on −13 or later; on −14 the count runs out
     there and no partner comes), and the frame-2 Shoryuken comes out on 2.
 
+## The character select's steps (Quick Start)
+
+`tools/quick_start.py` goes through the select with these; its docstring has the whole path.
+
+| What | Where | Notes |
+|---|---|---|
+| The select's steps | 0x8C14D9B4, by Sys+3 | Step 2 is the stage select (0x8C03AA2C), which Versus has and Training passes over |
+| The stage select's own steps | 0x8C14D9DC, by Sys+4 | 0x8C03AC3A the two cursors, 0x8C03AC66 a wait of 60 frames (Sys+8), 0x8C03AC9E the end |
+| New presses in the select | sel_sw_on 0x8C28C474, u16 a side | LP is 0x0200 |
+| RANDOM | nlRand (0x8C11E730) modulo 8, into stage_no 0x8C26A95C | One of the first eight stages. The cursor starts on it |
+| The random numbers' seed | 0x8C16BC2C | A boot with no input takes the same path every time, so it draws the same stage every time (measured in Flycast: stage 5 in five boots of five) |
+| The console's clock | 0x8C178414, no arguments | Returns the seconds in r0, from the AICA clock at 0xA0710000 |
+| Training's stage | stage_no 11 | Measured in one Quick Start boot; the decompilation has the same number |
+| Game speed | Sys+0x89: 0 normal, 1 turbo | The option that fixes it is Sys+0x49, 0 while the players choose |
+
 ## Shared character tables (1ST_READ.BIN)
 
 `tools/game_tables.py` reads these into `web/src/design/game_tables.json` (file offset = address −

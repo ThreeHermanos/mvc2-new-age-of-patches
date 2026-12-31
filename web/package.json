@@ -6,7 +6,7 @@
   "description": "The patch notes page (patch_notes.html) and the developer tools (docs/moves.html, docs/memory_map.html): one React app, each page built into one self-contained file",
   "scripts": {
     "dev": "vite",
-    "build": "tsc --noEmit && vite build",
+    "build": "tsc --noEmit && vite build && vite build --mode builder",
     "build:tools": "tsc --noEmit && vite build --mode moves && vite build --mode memory && vite build --mode sources && vite build --mode design",
     "build:all": "npm run build && npm run build:tools",
     "typecheck": "tsc --noEmit"

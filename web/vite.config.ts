@@ -4,8 +4,9 @@ import { viteSingleFile } from 'vite-plugin-singlefile';
 import fs from 'node:fs';
 import path from 'node:path';
 
-/* Five pages, each built into one self-contained file (the script and styles inlined):
-     npm run build        patch_notes.html → ../patch_notes.html (the players' page)
+/* Six pages, each built into one self-contained file (the script and styles inlined):
+     npm run build        patch_notes.html → ../patch_notes.html (the players' page), then Mod Builder
+     --mode builder       mod_builder.html → ../mod_builder.html (Mod Builder)
      --mode moves         moves.html       → ../docs/moves.html (move viewer)
      --mode memory        memory_map.html  → ../docs/memory_map.html (memory map)
      --mode sources       sources.html     → ../docs/sources.html (sources)
@@ -14,6 +15,7 @@ import path from 'node:path';
    (tools/build_site.py) the same pages go into that folder instead, for a static website. */
 const PAGES: Record<string, [string, string]> = {
   production: ['patch_notes.html', '..'],
+  builder: ['mod_builder.html', '..'],
   moves: ['moves.html', '../docs'],
   memory: ['memory_map.html', '../docs'],
   sources: ['sources.html', '../docs'],
@@ -32,7 +34,7 @@ const devPages: Plugin = {
     server.middlewares.use((req, res, next) => {
       const url = req.url ?? '/';
       if (url === '/' || url.startsWith('/?')) { req.url = '/patch_notes.html' + url.slice(1); return next(); }
-      const p = decodeURIComponent(url.split('?')[0]);
+      const p = decodeURIComponent(url.split('?')[0]).replace(/^\/docs\/sprites\//, '/sprites/');
       if (/^\/(move_names|move_sequences|move_sequences_hand|anim_audit|move_list|move_effects|palette_names|anim_groups)\.js$/.test(p) || /^\/sprites\/[\w.-]+\.js$/.test(p)) {
         const file = path.join(DOCS, p);
         if (!file.startsWith(DOCS) || !fs.existsSync(file)) { res.statusCode = 404; return res.end(); }

@@ -2,6 +2,8 @@
 import { useEffect, useRef, useState, type ReactNode } from 'react';
 import { BASICS, BYID, CH, CHN, ORDER, R, T, X } from '../data';
 import { useApp } from '../ctx';
+import { CharSelect } from './CharSelect';
+import { PickTeams } from './Teams';
 import { GROUND_ALL, SKEY, rSync, store, teamFromPick } from '../model';
 import { Cell, norm } from '../text';
 
@@ -9,16 +11,19 @@ const CloseIcon = () => <svg viewBox="0 0 24 24" width="18" height="18" aria-hid
   <path d="M6 6l12 12M18 6L6 18" stroke="currentColor" strokeWidth="2" strokeLinecap="round" /></svg>;
 
 /** a modal <dialog> that follows `open`; Escape, the close button or a click outside it closes it */
-function Modal({ id, open, onClose, title, children, describedBy }: {
-  id: string; open: boolean; onClose: () => void; title: ReactNode; children: ReactNode; describedBy?: string;
+export function Modal({ id, open, onClose, title, children, describedBy, className, focus }: {
+  id: string; open: boolean; onClose: () => void; title: ReactNode; children: ReactNode; describedBy?: string; className?: string;
+  /** what takes focus when it opens (a selector); the first button otherwise */
+  focus?: string;
 }) {
   const ref = useRef<HTMLDialogElement>(null);
   useEffect(() => {
     const d = ref.current!;
-    if (open && !d.open) d.showModal();
+    if (open && !d.open) { d.showModal(); if (focus) d.querySelector<HTMLElement>(focus)?.focus(); }
     else if (!open && d.open) d.close();
   }, [open]);
-  return <dialog ref={ref} id={id} aria-labelledby={id + '-hd'} aria-describedby={describedBy} onClose={onClose}
+  /* the close event comes late: by then the dialog may be open again */
+  return <dialog ref={ref} id={id} className={className} aria-labelledby={id + '-hd'} aria-describedby={describedBy} onClose={() => { if (!ref.current?.open) onClose(); }}
     onClick={e => { if (e.target === ref.current) onClose(); }}>
     <div className="dhd"><h2 id={id + '-hd'}>{title}</h2>
       <button type="button" className="iconbtn" aria-label="Close" onClick={onClose}><CloseIcon /></button></div>
@@ -76,7 +81,7 @@ const whyNot = (f: string, c: string) => (R[f].off ?? []).find(y => y[0] === c)?
 function Picker({ initial, startOnly, onApply, onCancel }: {
   initial: string[]; startOnly: boolean; onApply: (picked: string[]) => void; onCancel: () => void;
 }) {
-  const { s, act } = useApp();
+  const { s, act, mod } = useApp();
   const [pw, setPw] = useState(() => new Set(initial));
   const [skip, setSkip] = useState(() => new Set<string>());
   const [q, setQ] = useState('');
@@ -116,10 +121,11 @@ function Picker({ initial, startOnly, onApply, onCancel }: {
         <label><input type="checkbox" checked={pickedOnly} onChange={e => setPickedOnly(e.target.checked)} /><span>Picked only</span></label>
         <button type="button" className="link" onClick={() => setPw(new Set())}>Uncheck all</button>
       </div>
-      <div className="pgrid">
+      {mod ? <PickTeams onUse={(cs, only) => setPw(p => new Set([...(only ? [] : p), ...cs]))}><CharSelect label="Characters" picked={new Map([...pw].map(c => [c, []]))} onPick={flip} foot={`${pw.size} picked`}
+        faded={c => (!!qn && !norm(CHN[c]).includes(qn)) || (pickedOnly && !pw.has(c))} /></PickTeams> : <div className="pgrid">
         {CH.map(([c, n]) => (qn && !norm(n).includes(qn)) || (pickedOnly && !pw.has(c)) ? null :
           <label key={c}><input type="checkbox" checked={pw.has(c)} onChange={() => flip(c)} /><span>{n}</span></label>)}
-      </div>
+      </div>}
       <h4>What Apply does to the checked features (untick one to leave it as it is)</h4>
       <ul className="pprev">
         {feats.length ? feats.map(f => {

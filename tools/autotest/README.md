@@ -35,7 +35,7 @@ python tools/autotest/coverage.py                 # only rewrite tests/autotest/
 2. **Conflict checks.** For every pair of features that `!conflict` in
    `patches/features.txt`, the build must refuse the pair. It refuses before it
    writes anything.
-3. **Tests.** It runs the base parity, Mayhem, Variable Cross, Custom Combo,
+3. **Tests.** It runs the base parity, Quick Start, Mayhem, Variable Cross, Custom Combo,
    punish and framework tests at the default `--jobs`, without the wake-up
    matrices or probes. It prints `suite regression: N tests (… PASS, … FAIL)`,
    lists every failure, and ends with `suite PASSED` (exit 0) or `suite FAILED`

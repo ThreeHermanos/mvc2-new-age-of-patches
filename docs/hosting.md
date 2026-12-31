@@ -8,6 +8,7 @@ host can serve.
 
 ```
 python tools/sprite_dump.py rom/<your disc>   # once: the sprites, from your copy of the game
+python tools/select_screen.py                 # once: the character select's art, for Mod Builder
 python tools/build_site.py --gzip
 ```
 

@@ -58,6 +58,20 @@ Character names are written in lowercase with underscores, such as
 `captain_america`, `bb_hood` and `m_bison`. `./mvc2-nap features`
 lists them all.
 
+## Utility features
+
+These are conveniences for testing and practice, not gameplay changes.
+
+```
+./mvc2-nap build quick_start quick_start.p1=magneto+storm:b+sentinel:g quick_start.p2=cable+cyclops+captain_commando
+./mvc2-nap build quick_start quick_start.mode=versus quick_start.p1=ryu+ken+akuma quick_start.p2=guile+charlie+dan
+```
+
+Quick Start boots straight into a fight with both teams chosen: three
+characters a side, point first, `:b` or `:g` after one for its beta or gamma
+assist. It needs all six. `quick_start.mode` is `training` (the default) or
+`versus`, which starts on a random stage with the options' settings.
+
 ## Settings
 
 Some features take settings, written `FEATURE.KEY=VALUE` (no spaces). The patch
@@ -68,6 +82,8 @@ default.
 
 | Setting | Values | Default |
 |---|---|---|
+| `quick_start.p1=A+B+C`, `quick_start.p2=D+E+F` | Quick Start's two teams, point first; `:b` or `:g` after a character for its assist type | none: both are needed |
+| `quick_start.mode=training\|versus` | Where Quick Start starts the game | `training` |
 | `stamina.<character>=N` | Damage that character takes, in 1/32 steps (32 is 100%, 40 is 125%): 1 to 255 | the game's own (24 to 44) |
 | `air_dash_speed.<character>=N`, `air_dash_speed.all=N` | A forward-only air dash's speed (`air_dash_forward.<character>` or `air_dash_back_cancel.<character>`): 300 to 3000, or 0 | 0, the style's own |
 | `flight_time.<character>=N`, `flight_time.frames=N` (everyone) | How long flight lasts, in frames: 1 to 32767 | 600, or a flyer's own |

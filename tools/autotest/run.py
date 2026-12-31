@@ -74,8 +74,8 @@ def load_tests(files=None):
 
 # --suite: which test files. regression leaves out the wake-up matrices (hours) and probes.
 SUITES = {
-    'regression': ['framework', 'base', 'mayhem', 'mayhem_chars', 'variable_cross', 'custom_combo', 'punish'],
-    'full': ['framework', 'base', 'mayhem', 'mayhem_chars', 'variable_cross', 'custom_combo', 'punish', 'framedata',
+    'regression': ['framework', 'base', 'quick_start', 'mayhem', 'mayhem_chars', 'variable_cross', 'custom_combo', 'punish'],
+    'full': ['framework', 'base', 'quick_start', 'mayhem', 'mayhem_chars', 'variable_cross', 'custom_combo', 'punish', 'framedata',
              'wakeup', 'wakeup_all'],
     # one smoke test per per-character Mayhem id, generated from features.txt
     # (tests/autotest/test_chars_sweep.py): about 900 builds, so on its own

@@ -12,7 +12,8 @@ Feature ID) is 'patches' (/*P*/, the New Age of
 Patches page). Sheet 'Marvelous Mayhem' (header row 4: Type, Patch, Description,
 Details, Feature ID) is 'mayhem' (/*M*/, the Marvelous Mayhem
 page): Description is the short text on the card, Details the full explanation in
-the dialog the expanded card's Details button opens. Sheet 'Basics' (header row 4:
+the dialog the expanded card's Details button opens. Sheet 'Utility' has the same
+columns and is 'utility' (the Utility page: conveniences, not gameplay changes). Sheet 'Basics' (header row 4:
 Topic, Text) is 'basics': the page's Basics dialog, the facts many cards lean on, which a
 card's "(see Basics)" opens. 'rosters' is /*R*/,
 'conflicts' /*X*/, 'generated' /*G*/, 'variants' /*V*/, 'rowSettings' /*S*/ and
@@ -95,12 +96,20 @@ for r in wb['Patches'].iter_rows(min_row=5, values_only=True):
     kind = 'chr' if t.lower().startswith('char') else 'sys'
     rows.append([kind, t or ('Character' if kind == 'chr' else 'Gameplay'), n, p, f, c, fid])
 
-mayhem = []
-for r in wb['Marvelous Mayhem'].iter_rows(min_row=5, values_only=True):
-    t, n, ch, det, fid = [text(v) for v in r[:5]]
-    if n:
-        kind = 'chr' if t.lower().startswith('char') else 'sys'
-        mayhem.append([kind, t or ('Character' if kind == 'chr' else 'Gameplay'), n, ch, det, fid])
+
+def brief_rows(sheet):
+    """A sheet of Type, Patch, Description, Details, Feature ID."""
+    out = []
+    for r in wb[sheet].iter_rows(min_row=5, values_only=True):
+        t, n, ch, det, fid = [text(v) for v in r[:5]]
+        if n:
+            kind = 'chr' if t.lower().startswith('char') else 'sys'
+            out.append([kind, t or ('Character' if kind == 'chr' else 'Gameplay'), n, ch, det, fid])
+    return out
+
+
+mayhem = brief_rows('Marvelous Mayhem')
+utility = brief_rows('Utility')
 
 # The Basics dialog: [topic, text], in the sheet's order.
 basics = []
@@ -145,12 +154,12 @@ CHAR_TABLE = {'infinite_air': 'infinite_air', 'parry': 'parry', 'universal_cance
 
 generate()                       # the generated patches (not committed) are read below
 feats, default, order, needs, conflicts, gens = load_features()
-ids = [r[-1] for r in rows] + [r[-1] for r in mayhem]
+ids = [r[-1] for r in rows + mayhem + utility]
 vids = {v for f, (_, opts) in VARIANTS.items() for v, _ in opts[1:]}
 sids = {s['feature'] for s in ROW_SETTINGS.values()}
 oids = {o[0] for opts in ROW_OPTIONS.values() for o in opts}
 problems = [f'"{r[2]}" has no feature id' for r in rows if not r[-1]]
-problems += [f'"{r[2]}" has no feature id' for r in mayhem if not r[-1]]
+problems += [f'"{r[2]}" has no feature id' for r in mayhem + utility if not r[-1]]
 problems += [f'unknown feature id {i} (not in patches/features.txt)' for i in ids if i and i not in feats]
 problems += [f'feature id {i} is on more than one row' for i in sorted(set(ids)) if i and ids.count(i) > 1]
 problems += [f'{i} has no row on either page' for i in order
@@ -169,8 +178,8 @@ problems += [f'{o[0]} (an option of {f}) also has a row of its own' for f, opts 
 problems += [f'{f} has no row for its options' for f in ROW_OPTIONS if f not in ids]
 problems += [f'{s["feature"]} (the {s["name"]} of {s["row"]}) is not a generated feature in patches/features.txt'
              for s in ROW_SETTINGS.values() if s['feature'] not in gens]
-problems += [f'{r[-1]} is a [base] feature but sits on the Marvelous Mayhem sheet'
-             for r in mayhem if r[-1] in default]
+problems += [f'{r[-1]} is a [base] feature but sits on the {sheet} sheet'
+             for sheet, l in (('Marvelous Mayhem', mayhem), ('Utility', utility)) for r in l if r[-1] in default]
 problems += [f'{r[-1]} is not a [base] feature but sits on the Patches sheet'
              for r in rows if r[-1] in feats and r[-1] not in default]
 if problems:
@@ -250,11 +259,13 @@ for fid, g in gens.items():
 
 # Features that take two teams of three, picked on their row: the characters they accept.
 teams = {'quick_start': sorted(([k, mg.NAMES[i]] for k, i in quick_start.BY_SLUG.items()), key=lambda c: c[1])}
+# ... and where such a feature can start, FEATURE.mode: [[value, label], ...], the default first.
+team_modes = {'quick_start': quick_start.row_modes()}
 
-data = {'patches': rows, 'mayhem': mayhem, 'basics': basics, 'rosters': rom, 'conflicts': conf, 'generated': gen,
-        'variants': var, 'rowSettings': ROW_SETTINGS, 'rowOptions': ROW_OPTIONS, 'teams': teams}
+data = {'patches': rows, 'mayhem': mayhem, 'utility': utility, 'basics': basics, 'rosters': rom, 'conflicts': conf, 'generated': gen,
+        'variants': var, 'rowSettings': ROW_SETTINGS, 'rowOptions': ROW_OPTIONS, 'teams': teams, 'teamModes': team_modes}
 DATA.write_text(json.dumps(data, ensure_ascii=False, indent=1) + '\n', encoding='utf-8')
-print(f'{len(rows)} patches, {len(mayhem)} Marvelous Mayhem rows written to {DATA.relative_to(ROOT).as_posix()}')
+print(f'{len(rows)} patches, {len(mayhem)} Marvelous Mayhem and {len(utility)} Utility rows written to {DATA.relative_to(ROOT).as_posix()}')
 
 # The page itself is the React app in web/, built into one file: patch_notes.html.
 if '--no-build' in sys.argv:
