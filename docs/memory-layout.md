@@ -497,6 +497,13 @@ Measured with `run.py --file base`, every fix against the original game:
   - The s.HP is cancelled by it (action 29 starts 7 frames after the contact), but the defender is 330 units away as it comes out.
   - Its button calls the partner too where the cancel comes in the light's first frames, and her blade lifts the assist 10 and 17 frames
     after the snapback's hit.
+- **Storm's ways into the snapback with the assist called** (`tests/autotest/second_any.py` both, played on every defender, distances between the
+  two characters' x):
+  - Captain Commando lands beside her on frame 23 and pushes her back 34 units. Her snapback's hit comes 62 frames after its action starts (the freeze
+    is most of it), on the sprite 379. It hits once: where it meets the assist alone, the defender isn't hit later. It reaches Ryu at 235 units and misses him at 237.
+  - cr.LK (frame 1) → cr.MP (16) → snapback: Ryu stands at 237 as it comes out, Cable, who is wider, is hit at 244. It catches both on 90 of 150 meaties.
+  - cr.LK → cr.MP with Psylocke called: her blade lifts both on 29 and 36, and the snapback pressed as they fall through y 150 hits both on one frame.
+  - The meaty cr.LK cancelled by itself: on 13 the assist is still too high, and on 14 Ryu is out of its hit stun (frame 21). After a late low (8) a snapback that starts on 17 or 19 catches both.
 - **Incoming characters** (after a snapback) fall into view at y about 410 and land
   about 19 frames later (about 20 units a frame).
 - **A teched throw's knock-away** (action 27) leaves the two 265 apart; the knocked

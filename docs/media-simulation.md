@@ -610,7 +610,8 @@ of Psylocke's blade after the cr.HP, and `snap0f` and `snap0g` give every other 
 
 1. `second_plan.py states` and `second_call.py states` group their recordings the same way.
 2. `lab` plays every follow-up each attacker's moves allow on a few defenders: chains into a launcher and an air chain, Psylocke, the snapback by
-   every route, a special cancelled into a hyper, and links off a landing. A follow-up is a list of stages, each with what the attacker waits for (the hit,
+   every route, a special cancelled into a hyper, and links off a landing. `both` has Storm's routes that catch the assist too: a chain or a cancel a few
+   frames later, and the snapback as both fall from Psylocke's blade. A follow-up is a list of stages, each with what the attacker waits for (the hit,
    being free, a height) and the presses that come then (`test_pair_second.py` do).
 3. `next <round>` gives every other state the follow-ups that work on the most states of its setup, and goes on to others where those miss.
 4. `relaunch <round> few` plays each double snapback on into the assist launched over and over, by every way in `ways()`: a dash into s.HK,

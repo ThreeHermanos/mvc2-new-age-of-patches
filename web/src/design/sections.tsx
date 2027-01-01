@@ -585,8 +585,13 @@ export const SECTIONS: Section[] = [
             still in hit stun, and chains into the cr.HP launcher. Then the cr.HP again each time he falls past y 320, every 54 to 60
             frames, until he is KO'd: on launcher 11, 634 frames after the snapback's hit (Ryu as the assist 653). While he is on the stage the partner can't come in.</li>
           <li><b>Storm, Iron Man and Sentinel do it too (measured):</b> their s.HK launches the assist again each time he falls. The KO comes on launcher 11 or 12 for Storm,
-            12 for Iron Man and 7 for Sentinel. It works after 413 of Storm's 436 different double snapbacks, 271 of Iron Man's 281 and all 382 of Sentinel's. Storm's misses are
+            12 for Iron Man and 7 for Sentinel. It works after 729 of Storm's 752 different double snapbacks, 271 of Iron Man's 281 and all 382 of Sentinel's. Storm's misses are
             20 cross-up tri-jumps and 3 dashes.</li>
+          <li><b>Storm's ways into it from a cr.LK (measured on every defender):</b> cr.LK → cr.MP into the snapback catches both where the defender is wide enough: 90 of 150 meaties.
+            Captain Commando lands beside her on frame 23 and pushes her back 34 dots. Ryu then stands 237 away, and the snapback reaches him up to about 235. cr.LK → cr.MP with Psylocke's call,
+            then the snapback as both fall from her blade, has no such limit: together they cover 142 of the 150, and all 178 late lows.
+            A late low can also be cancelled straight into the snapback a few frames after it hits.
+            The 8 meaties left are against small characters: Servbot, SonSon, Roll, Felicia and Sakura.</li>
           <li><b>Iron Man's cr.MP pops the defender up a little (measured):</b> with the assist called, the s.HK after it can reach the assist alone, and the defender lands and recovers.
             cr.LK straight into s.HK launches him.</li>
           <li><b>Why he can't get out:</b> an assist can't guard. After a launcher his hit stun ends 42 frames after the hit, still in the air, and the next

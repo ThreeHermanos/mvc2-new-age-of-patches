@@ -116,6 +116,27 @@ def pool(a, k='hit'):
             for w in (0, 3, 6):
                 put('hsnap', say(f'{n}, snapback (1 bar)'), f'{n} → snap', [*pre, ['now', 0, [['seq', mash(p)]]], ['hit', 30, []], *([[f'wait:{w}', 0, []]] if w else []), ['now', 0, [['seq', SNAP]]], END], bars=1)
         put('snap', say('snapback (1 bar)'), 'Snapback', [*pre, ['now', 0, [['seq', SNAP]]], END], bars=1)
+        if ATT == 'storm':
+            both(pre, say, A)
+
+    def both(pre, say, A):
+        """Storm's ways to catch the assist too. He lands beside her on frame 23 and pushes her back, and a medium chained at once has sent the defender just out
+        of the snapback's reach by then: it is cancelled later, or the punch comes later, or meets them both"""
+        snap = lambda w=0: [*([[f'wait:{w}', 0, []]] if w else []), ['now', 0, [['seq', SNAP]]], END]
+        for w in (1, 2, 3, 4, 5, 6, 7, 8, 10, 12):
+            put('snap', say('snapback (1 bar)'), 'Snapback', [*pre, *snap(w)], bars=1)
+        for p, n in MID.items():
+            for d in (4, 8, 12):
+                for w in (0, 5):
+                    put('msnap', say(f'{n}, snapback (1 bar)'), 'chain → snap', [*pre, [f'wait:{d}', 0, []], ['now', 0, [['seq', mash(p, 3)]]], ['hit', 20, []], *snap(w)], bars=1)
+            for y in (150, 110, 70):
+                put('psysnap', say(f'{n}, {A}, snapback (1 bar)'), 'Psylocke snap', [*pre, ['now', 0, [['seq', mash(p, 6, 'A1')]]], ['high:25', 60, []], [f'fall:{y}', 80, [['seq', SNAP]]], END], bars=1)
+        for p, n, q, m in (('2LP', 'cr.MP', '2LK', 'cr.MK'), ('5LP', 's.MP', '2LK', 'cr.MK'), ('5LP', 's.MP', '5LK', 's.MK')):
+            for w in (0, 5):
+                put('msnap', say(f'{n} → {m}, snapback (1 bar)'), 'chain → snap', [*pre, ['now', 0, [['seq', mash(p)]]], ['hit', 24, []], ['now', 0, [['seq', mash(q)]]], ['hit', 24, []], *snap(w)], bars=1)
+        for p, n in (('2LP', 'cr.LP'), ('5LP', 's.LP'), ('2LK', 'cr.LK')):
+            for w in (0, 5):
+                put('msnap', say(f'link {n}, snapback (1 bar)'), 'link → snap', [*pre, ['free', 40, [['seq', mash(p, 3)]]], ['hit', 14, []], *snap(w)], bars=1)
 
     if a in LIGHT:
         from_light([], {'slp': 's.LP → '}.get(a, 'cr.LK → '))
@@ -377,7 +398,9 @@ def shown(s, r, C, at=None):
         if not x or 'relaunch' in rnd and not (v.get('fu') or {}).get('up'):
             continue
         n = 'snap' if x in ('double', 'snap') else m.rstrip('0123456789')
-        w = BEST[x], bool((v.get('fu') or {}).get('up')), C[a, m, x], m
+        # (Storm's chain straight into the snapback before one that spends Psylocke's call, where both go on to the KO: the others' brings her out anyway)
+        up = bool((v.get('fu') or {}).get('up'))
+        w = BEST[x], up, ATT == 'storm' and up and m.startswith('msnap'), C[a, m, x], m
         by.setdefault(n, []).append((w, m, x, v, rnd))
     for n, l in list(by.items()):
         for q in sorted(l, key=lambda q: q[0], reverse=True):
