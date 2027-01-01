@@ -75,7 +75,13 @@ export const SECTIONS: Section[] = [
           <li>Because the sides take turns, a held guard comes up on the frame an attack starts or on the one after, by whether the
             game's frame counter is even or odd.</li>
           <li>On an extra-step picture a button pressed for one picture counts for two steps, so whether a 1-frame link works can depend
-            on where the extra step falls. That is the usual Capcom turbo <Cite id="turbo" />; the code gives MvC2's intervals.</li></ul>}
+            on where the extra step falls. That is the usual Capcom turbo <Cite id="turbo" />; the code gives MvC2's intervals.</li>
+          <li>The second step of a doubled picture doesn't read the pad, so a press meant for it comes out a step late. A defender getting up can meet
+            8 clocks: 4 places of the extra step, and either side moving first. The <a href="#explorer">wake-up explorer</a> notes how often each timed option comes out late (measured).</li>
+          <li>With True Reversals a reversal has frames to spare, and almost every one works on all 8 clocks with one timing. A jump into a move on frame 2 has no spare
+            frame, and with some knockdowns no timing works on more than 2 of the 8 (measured).</li>
+          <li>A ↓↑ charge move with one button has spare frames in the original game too. Guile's Somersault Kick, Charlie's Somersault Shell and Jin's Saotome Dynamite
+            come out on frame 1 or 2 from a press on any of 3 frames, so one timing works on all 8 clocks (measured).</li></ul>}
         code={<><Code f="src/s_play.c" l="302-340" fn="play_move" />, <Code f="src/vs_sys.c" l="564-577" />, <Code f="src/all_move.c" l="15-50" fn="all_work_move" />, <Code f="src/pl_team.c" l="54-101" fn="pl_work_move" />, <Code f="src/hit.c" l="34-42" fn="hit_ck0" /></>}
         play={<>Everything moves, then boxes are compared once: two attacks that connect on the same frame both hit (a trade). A
           hit's reaction starts on the victim's next frame. <b>Throws are not part of the hit check</b>: a throw on frame N beats an
@@ -579,8 +585,13 @@ export const SECTIONS: Section[] = [
             still in hit stun, and chains into the cr.HP launcher. Then the cr.HP again each time he falls past y 320, every 54 to 60
             frames, until he is KO'd: on launcher 11, 634 frames after the snapback's hit (Ryu as the assist 653). While he is on the stage the partner can't come in.</li>
           <li><b>Storm, Iron Man and Sentinel do it too (measured):</b> their s.HK launches the assist again each time he falls. The KO comes on launcher 11 or 12 for Storm,
-            12 for Iron Man and 7 for Sentinel. It works after 413 of Storm's 436 different double snapbacks, 271 of Iron Man's 281 and all 382 of Sentinel's. Storm's misses are
+            12 for Iron Man and 7 for Sentinel. It works after 729 of Storm's 752 different double snapbacks, 271 of Iron Man's 281 and all 382 of Sentinel's. Storm's misses are
             20 cross-up tri-jumps and 3 dashes.</li>
+          <li><b>Storm's ways into it from a cr.LK (measured on every defender):</b> cr.LK → cr.MP into the snapback catches both where the defender is wide enough: 90 of 150 meaties.
+            Captain Commando lands beside her on frame 23 and pushes her back 34 dots. Ryu then stands 237 away, and the snapback reaches him up to about 235. cr.LK → cr.MP with Psylocke's call,
+            then the snapback as both fall from her blade, has no such limit: together they cover 142 of the 150, and all 178 late lows.
+            A late low can also be cancelled straight into the snapback a few frames after it hits.
+            The 8 meaties left are against small characters: Servbot, SonSon, Roll, Felicia and Sakura.</li>
           <li><b>Iron Man's cr.MP pops the defender up a little (measured):</b> with the assist called, the s.HK after it can reach the assist alone, and the defender lands and recovers.
             cr.LK straight into s.HK launches him.</li>
           <li><b>Why he can't get out:</b> an assist can't guard. After a launcher his hit stun ends 42 frames after the hit, still in the air, and the next

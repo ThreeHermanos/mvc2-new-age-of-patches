@@ -49,6 +49,7 @@ export const OWN: Topic[] = [
     '`test_pair_att.py` plays Magneto\'s and Sentinel\'s whole matrices from their own knockdowns, timed by `att_tune.py`. `att_measured.py` gives their verdicts.',
     '`test_pair_second.py` plays what Magneto goes on with on every defender (for Ryu, only after a hit). `second_plan.py` plans it and `second_scenes.py` makes the scenes. `second_call.py` plans his snapbacks, and all of it with the defender\'s assist called.',
     '`test_pair_call.py` plays the defender\'s assist call on the pages of Magneto, Sentinel, Storm and Iron Man, read by `call_scenes.py` and `call_measured.py`.',
+    '`test_def_clock.py` plays each defender\'s timed and mashed options on the 8 places of the game\'s clocks at turbo, against setups fitted to each place by `test_setup_clock.py`. `def_clock.py` counts how often they still work with frame skip (`web/src/design/defclock.json`).',
     '`second_any.py` plans what Storm, Iron Man and Sentinel go on with after a hit, with the assist called and without, and `second_check.py` holds every follow-up on the page against its recording.',
   ] },
   { title: 'Simulation data', items: [
