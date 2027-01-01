@@ -177,8 +177,8 @@ def one(p):
     if j.get('bars') and not j.get('hyper'):
         fr = C.frames_of(t)
         v['gone'] = {w: next((f for f in sorted(fr) if f > (v['last'] or 0) and not fr[f].get(f'{w}_be')), None) for w in 'rc'}
-        # (the partner waits for the assist to leave, and the defender's point off the screen with him: its place says it there)
-        if not v['gone']['r'] and v.get('fu') and 'n' in v['fu']:
+        # (the partner waits for the assist to leave, after the recording's end where the snapback comes late: the point's own place says he is off the screen)
+        if not v['gone']['r'] and v.get('hb'):
             v['gone']['r'] = next((f for f in sorted(fr) if f > v['hb']['at'] and fr[f].get('r_x') is not None and abs(fr[f]['r_x'] - fr[f]['cam_x']) > SCREEN), None)
         # (the frame it lands on: past v['last'], the combo was over and it hit a defender who could have answered)
         # (Psylocke, called by the same button, can hit while he does the snapback: its own hit is the last one of its act)

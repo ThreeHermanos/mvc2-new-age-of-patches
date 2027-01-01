@@ -21,6 +21,11 @@ FALL = {'iron_man': -46}               # the frame the swept defender comes down
 KEEPS = ('tjx', 'dashpsy')            # setups that end behind him: a guard held one way is the option there
 
 
+def ANCHOR_ORDER(n, kd):
+    """what the get-up's start sets game_timer0 to: its parity is the side that moves first"""
+    return WA.ANCHOR_TIMER + (n['rise'] - 29 if kd != 'slam' else 1)
+
+
 class Skip(WA.Skip):
     pass
 
@@ -103,8 +108,9 @@ def then_guard(ev, stick, until=None):
     return ev + [(end, ev[0][1], 'guard', stick)]
 
 
-def setup(s, a, d, att, de, gap, a_ev, d_ev, follow=None, window=110, kd='sweep', walk=True):
-    """gap: the spacing he walks to, in dots, or None to stay. a_ev, d_ev: each side's inputs by the matrix's frames."""
+def setup(s, a, d, att, de, gap, a_ev, d_ev, follow=None, window=110, kd='sweep', walk=True, clock=None):
+    """gap: the spacing he walks to, in dots, or None to stay. a_ev, d_ev: each side's inputs by the matrix's frames.
+    clock(s, todo, act): plays the inputs itself, from the knockdown on (test_setup_clock.py: the game's turbo)."""
     n, slug = nat(att['slug'], de['slug'], kd), att['slug']
     up_mv = WA.up_row(de['slug'], d)
     if d == 'roll' and kd != 'slam':
@@ -179,6 +185,10 @@ def setup(s, a, d, att, de, gap, a_ev, d_ev, follow=None, window=110, kd='sweep'
     send = lambda f: cal + f - 1 - WA.LAG - WA.ANCHOR_LATE
     # what is sent, by its time from the get-up's start
     todo = sorted(((send(e[0]), i, e) for i, e in enumerate(a_ev + d_ev)), key=lambda q: q[:2])
+    if clock:
+        clock(s, todo, lambda e: act(s, e, n, a, d))
+        s.unwatch('w')
+        return
     # a stick the attacker holds from his first free frame, before the defender lies: held through his recovery, it counts then
     held = [q for q in todo if q[2][1] == 2 and q[2][2] == 'hold' and q[2][0] <= free and n.get('lie') is not None and q[0] < n['lie'] - 1 + n['rise']]
     for q in held:
@@ -214,7 +224,7 @@ def setup(s, a, d, att, de, gap, a_ev, d_ev, follow=None, window=110, kd='sweep'
     s.until(f'{s.c[DEF].act}=={WA.ACT_GET_UP} and {WA.pt(s, DEF, WA.R1)}==0', 400, 'gets up')
     s.mark('anchor')
     # which side moves first swaps every frame: always the defender on frame 4, as test_wakeup_all.py has it
-    s.poke(WA.GAME_TIMER, 32, WA.ANCHOR_TIMER + (n['rise'] - 29 if kd != 'slam' else 1))
+    s.poke(WA.GAME_TIMER, 32, ANCHOR_ORDER(n, kd))
     s.snap('set', gap=dist)
     at = lambda t: f'VBL() - MARKS.anchor >= {t}'
     for t, _, e in todo:

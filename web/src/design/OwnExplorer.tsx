@@ -18,6 +18,7 @@ import { afterOf, OwnStep, SECOND, stateOf, useSecond, useSecondScene, verdictOf
 import type { PairScene } from './pairscene';
 import { firstDecision } from './decided';
 import { aheadSays, cellLabel, LABEL } from './labels';
+import { ClockLine, ClockTag, useClock } from './clock';
 
 interface Bundle { psy: MoveInfo | null; chars: Profile[]; measured?: Measured }
 let bundled: Promise<Bundle> | null = null;
@@ -106,6 +107,7 @@ export function OwnExplorer({ att, def, tr, bad, call, best = false }: { att: nu
   const [pick, choose] = useState<[number, number]>([0, 0]);
   // the second step (OwnSecond.tsx): its overlay, and the pick in it
   const T2 = useSecond(slugOf(att), slugOf(def), SECOND.has(slugOf(att)) && !(att === MAGNETO_ID && def === RYU_ID), call);
+  const skip = useClock(slugOf(att), slugOf(def));
   const [open, setOpen] = useState(false), [pick2, setPick2] = useState<[string, string] | null>(null);
   const setPick = (p: [number, number]) => { choose(p); setPick2(null); setOpen(false); };
   const close = useCallback(() => setOpen(false), []);
@@ -157,7 +159,7 @@ export function OwnExplorer({ att, def, tr, bad, call, best = false }: { att: nu
           <tr><th>{dn} ↓ / {an} →</th>{A.map((a, k) => <th key={a.id} className={(k === ai ? 'sel' : '') + (a.bad ? ' bad' : '') + gap(k)} title={a.desc}>
             <button type="button" onClick={() => setPick([di, k])}>{a.short}{assumed.has(a.id) && <span className="asm" title="Rests on assumed values, not measured"> ≈</span>}</button></th>)}</tr></thead>
           <tbody>{D.map((d, r) => <tr key={d.id}>
-            <th className={r === di ? 'sel' : ''} title={d.desc}><button type="button" disabled={barred(r)} onClick={() => setPick([r, ai])}>{d.short}</button></th>
+            <th className={r === di ? 'sel' : ''} title={d.desc}><button type="button" disabled={barred(r)} onClick={() => setPick([r, ai])}>{d.short}</button>{!call && <ClockTag of={skip} d={d.id} tr={tr} />}</th>
             {barred(r) ? <td className="na" colSpan={A.length} title="The raw tag needs every partner off the screen (pl_change_ck).">{LABEL.no}</td> : A.map((a, k) => {
               const x = grid[r][k], o = tr ? x.on : x.off, chg = x.on.side !== x.off.side, n = later(r, k), v = best ? n : null;
               return <td key={a.id} className={(v ? v.side : o.side) + (o.basis === 'inferred' ? ' guess' : '') + (n ? ' two' : '') + (r === di && k === ai ? ' sel' : '') + gap(k)} onClick={() => setPick([r, k])}
@@ -177,6 +179,7 @@ export function OwnExplorer({ att, def, tr, bad, call, best = false }: { att: nu
       {open && S2 && <OwnStep S={S2} dn={dn} an={an} title={`${D[di].name} against ${A[ai].name}`} pick={p2} setPick={setPick2} onClose={close} />}
       </div>
       <OwnPanel P={S} cast={cast} a={A[ai].id} d={D[di].id} tr={tr} scene2={scene2} whole={best}>
+        {!call && <ClockLine of={skip} a={A[ai].id} d={D[di].id} tr={tr} dn={dn} title={`${D[di].name} against ${A[ai].name}`} />}
         {best && V2 && <><div className="step-of">Step 2, {afterOf(S2!)}</div><div className={'verdict ' + V2.side}>{V2.text}</div>
           {V2.more?.map(x => <div key={x.pick[0]} className={'verdict ' + x.side}>{x.text}{' '}<button type="button" className="open2" onClick={() => setPick2(x.pick)}>Play it</button></div>)}</>}
         {scene2 && <div className="step-of">Playing both steps{pick2 && <>{' '}<button type="button" className="open2" onClick={() => setPick2(null)}>Back to {best ? 'the guaranteed line' : 'step 1'}</button></>}</div>}

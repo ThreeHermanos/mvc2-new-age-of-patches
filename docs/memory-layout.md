@@ -176,6 +176,11 @@ each checked against the decomp:
   `game_speed = 1`). Normal speed is 6, not 0, so it has the extra step too
   (`vs_sys.c` 564-577). The extra step reruns the fight on the same pad reading
   (`s_play.c` `play_move`).
+- **A press and the extra step** (measured at turbo, 74,000 plays): a press is read on the first step of its picture,
+  so one meant for a doubled picture's second step comes out a step late. One fixed press after a knockdown brings a
+  move on frame 2 out in time on 2 to 8 of the 8 clocks, by the get-up's length. A ↓↑ charge move with one button
+  takes a press on any of 3 frames and is in time on all 8. A move with two buttons comes out one more step late when
+  the press's own picture is the doubled one. Which side moves first matters almost only for throws.
 - **Game frame counter** (0x8C26825C): one a picture, from the main loop
   (`sys_task.c`), so 600 in 600 vertical blanks at speed 4. A state load sets it back.
 - **Pad layout:** X LP, Y HP, A LK, B HK, the triggers (Flycast Lua axes 5, 6) A1 and A2;
@@ -492,6 +497,13 @@ Measured with `run.py --file base`, every fix against the original game:
   - The s.HP is cancelled by it (action 29 starts 7 frames after the contact), but the defender is 330 units away as it comes out.
   - Its button calls the partner too where the cancel comes in the light's first frames, and her blade lifts the assist 10 and 17 frames
     after the snapback's hit.
+- **Storm's ways into the snapback with the assist called** (`tests/autotest/second_any.py` both, played on every defender, distances between the
+  two characters' x):
+  - Captain Commando lands beside her on frame 23 and pushes her back 34 units. Her snapback's hit comes 62 frames after its action starts (the freeze
+    is most of it), on the sprite 379. It hits once: where it meets the assist alone, the defender isn't hit later. It reaches Ryu at 235 units and misses him at 237.
+  - cr.LK (frame 1) → cr.MP (16) → snapback: Ryu stands at 237 as it comes out, Cable, who is wider, is hit at 244. It catches both on 90 of 150 meaties.
+  - cr.LK → cr.MP with Psylocke called: her blade lifts both on 29 and 36, and the snapback pressed as they fall through y 150 hits both on one frame.
+  - The meaty cr.LK cancelled by itself: on 13 the assist is still too high, and on 14 Ryu is out of its hit stun (frame 21). After a late low (8) a snapback that starts on 17 or 19 catches both.
 - **Incoming characters** (after a snapback) fall into view at y about 410 and land
   about 19 frames later (about 20 units a frame).
 - **A teched throw's knock-away** (action 27) leaves the two 265 apart; the knocked
