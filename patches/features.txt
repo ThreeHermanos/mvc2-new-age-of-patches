@@ -983,6 +983,7 @@ dan_air_buraiken: dan_air_buraiken
 chun_li_shichisei: chun_li_shichisei
 sakura_haru_ichiban: haru_sfa3
 colossus_lift: colossus_lift
+colossus_giant_swing: colossus_giant_swing
 dhalsim_counter: dhalsim_counter
 morrigan_shower: morrigan_shower
 quick_rise: quick_rise
