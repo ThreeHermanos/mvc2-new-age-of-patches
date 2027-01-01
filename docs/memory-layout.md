@@ -1883,6 +1883,32 @@ units over him in the window) or falling past him above his fists (700 to 386 up
 is not grabbed, nor is a standing Ryu or one jumping 400 units away. A flying Sentinel 205 up is
 grabbed 320 ahead, 274 up 242 ahead but not 258.
 
+His Giant Swing (`catch_no` 0 on the ground, 4 in the air) holds the opponent for 60 game frames (`timer0`, set by
+`rush_set` and `rush_air_set`), then rises (`rush_rise`; the air one drifts up while it holds) and throws from 15/2
+(`rush_top`). Its clock is `mash_ck`, on his work `tlocal`: a step comes after 9, 8, 7, 6, 5, 4, 3 or 2 frames by the mash
+level, 0 to 7. The level starts at 1. At each step it goes up one if the stick was pushed since the last step, and down
+one if not (holding one direction does the damage of no mashing: measured). Each step flips the drawing between 15/0's two frames (436, and 436 mirrored), and every second step plays
+voice 30. The level at the end of the hold sets the rise's speed (`rise_tbl`, 7 to 14), and the level at the throw its power
+(`toss_tbl`: 0x20 at levels 0 to 2, 0x28 at 3 to 5, 0x30 at 6 and 7). Measured: 27 damage on Iceman with no mashing and 40
+mashed, 25 and 38 on Spiral, 22 and 33 on Silver Samurai. The wind rings are effect `pls32_00`, types 2 (ground) and 3
+(air), set twice each (`pls32_00_set`, 0x8C0E8514); they only draw. `rush_hold_pos` (+0x3014 from the slot) places the
+opponent from its own table of three grips a victim: poses 13 and 14, turned by 0xC2 and 0xE4.
+
+The rest of the turn of Children of the Atom is in the files, and nothing plays it. Colossus's side is sprites 432 to
+439 on the ground, each facing one way, and 440 to 446 in the air, which has no drawing for the two front corners. The
+opponent's side, lying flat and seen from eight sides, is there for three fighters: Iceman 871 to 878, Spiral 688 to 695 and
+Silver Samurai 597 to 604 (drawn the other way round). By where the opponent's head points, as the sprites are drawn
+(facing left): 432 left, 433 front left, 434 front, 435 front right, 436 right, 437 back right, 438 back, 439 back left.
+
+The Mayhem feature `colossus_giant_swing` (`tools/colossus_giant_swing.py`) plays both sides against those three, one
+drawing for each step of `mash_ck`, holds them for 120 frames and leaves out the rings; against anyone else the swing is the
+game's own. Eight pointers in each of the six `S_PL32` files lead to its four pieces. The turns go in 15/9 and 15/25, which
+are empty. Their frames' grips are 64 on, which are empty in each victim's row of his hold table, and the held poses
+(group 16) of the three victims get eight more, 23 to 30. The new frames and tables go in the empty half (grips 64 to 127) of
+the first row of each file's hold table. A grip's prio above 0 draws the thrower over the victim. Tested
+(`tests/autotest/test_giant_swing.py`): the damage is the original's, on both sides of the screen, in the corner and from an
+air grab.
+
 Dhalsim's counter poses are in `PL25_DAT.BIN` (group 21, section 5): 21/8 (the pose for 60 frames,
 then five frames of 6: a lunging palm), 21/9 (the same crouching) and 21/10 (the pose
 hovering about 28 units up, then four frames of a flying lunge), all on his body frame boxes

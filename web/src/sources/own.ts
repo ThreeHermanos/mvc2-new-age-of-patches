@@ -74,6 +74,12 @@ export const OWN: Topic[] = [
     'The hits on the carried victim follow the multi-hit throws of Spider-Man and Zangief (`s_pl02.c`, `s_pl01.c`: `catch_damage` and `combo_hit` in `pl_dmg.c`), with the mark from `hit_mark.c` (`hit_mark_set`).',
     'The wall-hit sound and his yells come from `sound.c` (`down_se_req`, `pl_voice_req`).',
   ] },
+  { title: 'Colossus\'s full Giant Swing', items: [
+    '`tools/colossus_giant_swing.py` makes it, and `tests/autotest/test_giant_swing.py` plays it in Flycast, beside the game\'s own swing.',
+    'The swing\'s length, mashing and damage come from `s_pl32.c` (`rush_set`, `rush_hold`, `rush_rise`, `rush_top`, `mash_ck`).',
+    'The drawings are the game\'s own: `PL32_DAT.BIN` 432 to 446, `PL09_DAT.BIN` 871 to 878, `PL31_DAT.BIN` 688 to 695 and `PL2F_DAT.BIN` 597 to 604.',
+    'Which drawing goes with which is matched by eye: each of Colossus\'s eight ground drawings with one of the opponent\'s eight sides.',
+  ] },
   { title: 'Dhalsim\'s counters', items: [
     '`tools/dhalsim_counter.py` makes them, and `tests/autotest/test_dhalsim_counter.py` plays them in Flycast.',
     'They follow the counter stance in `hit.c` (`push_ck`, `box_ck`).',
