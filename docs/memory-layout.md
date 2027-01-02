@@ -1606,10 +1606,12 @@ and 1) are immediates in its code, not data.
 ## Unused animations and dead move routines
 
 Each character's animations sit in section 5 of `PLxx_DAT.BIN`, which the game keeps at the
-character's +0x168 (`tools/sprite_dump.py`). `docs/anim_groups.js` lists the 656 animations that
-nothing plays, 95 of them a single frame long. 230 of them are duplicates: each picture they show
+character's +0x168 (`tools/sprite_dump.py`). `docs/anim_groups.js` lists the 718 animations that
+nothing is known to play, 104 of them a single frame long. 239 of them are duplicates: each picture they show
 (a frame's sprite cells and zoom, with the marks an always-on overlay reads) is one another
-animation of the character shows, and the other way round; 213 copy a played animation. 3 of them are undetermined: Felicia's 27/4–27/6
+animation of the character shows, and the other way round; 220 copy a played animation. 60 of them are undetermined. 57 of
+those are far into the long groups of Spider-Man, Venom, B.B. Hood, Tron, Felicia and Servbot, and
+have not been read by hand. The other 3 are Felicia's 27/4–27/6, which
 come only from her special 21/20 at attack level 2, which only the computer opponent's script
 data could give. `tools/anim_verdicts.json` holds what was read by hand from the code: where and
 how the game plays 405 animations whose number the code works out in a match (an aim, a piece, a

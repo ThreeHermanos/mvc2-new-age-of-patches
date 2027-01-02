@@ -43,6 +43,7 @@ The format (PLxx_DAT.BIN starts with a table of 16 u32 section offsets):
              The effects' animations (groups 27 and 28, which the code plays with
              ef_char_set) have 8-byte frames, the first 8 of these; they are listed in
              'ef' and given here padded to 20 bytes.
+             'leftover' holds the timed frames no table and no animation reaches (leftovers).
              Before the group table: the zoom records (SPR_PRM, 16 bytes) a frame's byte
              +0xD (cg_zoom, 0 none) picks: u16 width and height in thousandths, u16 angle
              (0x10000 a turn), s16 x and y of the centre it turns about, u16 flip
@@ -193,6 +194,55 @@ def decode_part(d, a, e, tables):
 EF_GROUPS = {27, 28}
 EF_ANIMS = {(0x17, 23, 3), (0x17, 23, 4), (0x17, 23, 8), (0x17, 23, 9)}
 
+def leftovers(d, s5, first_anim, limit, anims, ef, sprites):
+    """The frames in section 5 that no table and no animation reaches, as {offset: [frames, next]}
+    like 'anims'. The data between the known animations is read frame by frame: 20-byte frames, or
+    8-byte ones (EF_CHAR_DATA) where those don't fit. A run counts when it ends on a frame marked
+    last, its next pointer is 0 or points into the animations, and every drawing it names exists.
+    A next pointer into the middle of an animation adds that part too, as [frames, next, 1]: only
+    what another one goes on to."""
+    spans = sorted((p, p + len(fr) * (8 if p in ef else 20) + 4) for p, (fr, _) in anims.items())
+    gaps, at = [], first_anim
+    for a, b in spans + [(limit, limit)]:
+        if a > at:
+            gaps.append((at, a))
+        at = max(at, b)
+
+    def run(p, end, size):
+        frames, a = [], p
+        while a + size + 4 <= end:
+            c = d[s5 + a:s5 + a + size]
+            no = struct.unpack_from('<H', c, 4)[0]
+            if (no & 0x7fff) >= sprites or c[3] & 0x7f:
+                return None
+            frames.append([c[2], no, (c + bytes(20 - size)).hex()])
+            a += size
+            if c[3] & 0x80:
+                nxt = u32(d, s5 + a)
+                return (frames, nxt, a + 4) if nxt == 0 or first_anim <= nxt < limit and nxt % 4 == 0 else None
+        return None
+
+    out = {}
+    for a, end in gaps:
+        while a < end:
+            r = run(a, end, 20) or run(a, end, 8)
+            # empty filler is not a frame
+            if r and any(any(bytes.fromhex(f[2])) for f in r[0]):
+                out[a] = [r[0], r[1]]
+                a = r[2]
+            else:
+                a += 4
+    todo = [v[1] for v in out.values()]
+    while todo:
+        p = todo.pop()
+        if p and p not in anims and p not in out:
+            r = run(p, limit, 20) or run(p, limit, 8)
+            if r:
+                out[p] = [r[0], r[1], 1]
+                todo.append(r[1])
+    return out
+
+
 def character(i, tables):
     d = (GAME / f'PL{i:02X}_DAT.BIN').read_bytes()
     S = struct.unpack_from('<16I', d, 0)
@@ -257,7 +307,7 @@ def character(i, tables):
             groups.append([])
             continue
         end = min([v for v in lists if v > o] + [first_anim])
-        ents = [u32(d, s5 + o + 4 * k) for k in range((end - o) // 4)][:64]
+        ents = [u32(d, s5 + o + 4 * k) for k in range((end - o) // 4)]
         ents = [e if first_anim <= e < limit else 0 for e in ents]
         groups.append(ents)
         # the animations the game plays with ef_char_set: 8-byte frames (EF_CHAR_DATA)
@@ -282,6 +332,7 @@ def character(i, tables):
             anims[p] = [frames, nxt]
             if nxt:
                 todo.append((nxt, is_ef))
+    left = leftovers(d, s5, first_anim, limit, anims, ef, len(sprites))
     records = [d[s8 + 28 * r:s8 + 28 * r + 28].hex() for r in range((s9 - s8) // 28)]
     s7 = S[7]
     frame_boxes = [list(struct.unpack_from('<8H', d, s6 + 16 * k)) for k in range((s7 - s6) // 16)]
@@ -289,7 +340,8 @@ def character(i, tables):
     return {'id': i, 'name': NAMES[i], 'sections': [hex(v) for v in S],
             'parts': parts, 'pixels': base64.b64encode(zlib.compress(packed, 9)).decode(),
             'sprites': sprites, 'palettes': pals, 'groups': groups,
-            'anims': {str(k): v for k, v in anims.items()}, 'ef': sorted(ef), 'zoom': zoom, 'records': records,
+            'anims': {str(k): v for k, v in anims.items()}, 'ef': sorted(ef),
+            'leftover': {str(k): v for k, v in left.items()}, 'zoom': zoom, 'records': records,
             'frame_boxes': frame_boxes, 'boxes': boxes}
 
 

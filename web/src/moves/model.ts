@@ -26,6 +26,9 @@ export interface CharData {
   /** the zoom records a frame's byte 13 picks (SPR_PRM, 0 none): [width and height in
    *  thousandths, angle (0x10000 a turn), x and y of the centre it turns about, flip] */
   zoom?: [number, number, number, number, number, number][];
+  /** timed frames no table and no animation reaches, by offset like anims; a third value: only a
+   *  part another of these goes on to (older dumps: none) */
+  leftover?: Record<string, [Frame[], number, number?]>;
   records: string[];
   frame_boxes: number[][];
   /** [centre x, half width, centre y, half height] */
@@ -186,8 +189,9 @@ export const animAt = (C: CharData, g: number, i: number) => (C.groups[g] || [])
 /** an animation followed through what it goes on to, stopping at a loop */
 export function chain(C: CharData, p: number) {
   const frames: Frame[] = [], seen = new Set<number>(), at = new Map<number, number>(); let loops = false, loopAt = 0;
-  while (p && !seen.has(p) && C.anims[p]) {
-    seen.add(p); at.set(p, frames.length); const [fr, nx] = C.anims[p]; frames.push(...fr); p = nx;
+  const of = (q: number) => C.anims[q] ?? C.leftover?.[q];
+  while (p && !seen.has(p) && of(p)) {
+    seen.add(p); at.set(p, frames.length); const [fr, nx] = of(p)!; frames.push(...fr); p = nx;
     if (p && seen.has(p)) { loops = true; loopAt = at.get(p) || 0; }
   }
   // loopAt: the frame the chain goes back to (Iron Man's 22/1 loops on its firing block, not
@@ -386,6 +390,9 @@ export interface Move {
   list?: { m: ListMove; n: number; v: number };
   /** an item of the animation catalogue */
   item?: { g: number; n: number; it: AnimItem };
+  /** drawings played on their own, not one of the game's animations: a run of numbers, d game
+   *  frames each, or the leftover timed frames at an offset */
+  run?: { a: number; b: number; d: number } | { off: number };
   /** a showcase: a custom move (showcase.ts) */
   show?: { n: number; name: string; note: string };
   /** each frame's first game frame, the total, the first and past-the-last active game frames */
@@ -609,6 +616,7 @@ export function effectNames(C: CharData) {
   return m;
 }
 export type Pick = { t: 'anim'; gr: number; ix: number } | { t: 'seq'; key: string; n: number; k: number; cs?: string }
+  | { t: 'spr'; a: number; b: number; d: number } | { t: 'left'; off: number }
   | { t: 'list'; n: number; v: number; cs?: string } | { t: 'show'; n: number } | { t: 'grp'; g: number; n: number; cs?: string };
 export const moveList = (C: CharData): ListMove[] => window.MVC2_MOVE_LIST?.[C.id] || [];
 // ---- the animation catalogue (anim_groups.js, tools/anim_groups.py): every animation sorted the way a player thinks of the character ----
@@ -697,6 +705,13 @@ export function buildMove(C: CharData, p: Pick, extra: Effect[] = []): Move | nu
   if (p.t === 'show') {
     const sc = showcasesOf(C)[p.n]; if (!sc || sc.base.t === 'show') return null;
     const m = buildMove(C, sc.base, sc.extra); return m && { ...m, show: { n: p.n, name: sc.name, note: sc.note } };
+  }
+  if (p.t === 'left') return C.leftover?.[p.off] ? analyse(C, { run: { off: p.off }, ...chain(C, p.off) }) : null;
+  if (p.t === 'spr') {
+    // no zoom record and no boxes (box record 0xffff is past the table): only the picture
+    const frames: Frame[] = [];
+    for (let n = p.a; n <= p.b; n++) if (C.sprites[n]?.length) frames.push([p.d, n, '0'.repeat(36) + 'ffff']);
+    return frames.length ? analyse(C, { run: { a: p.a, b: p.b, d: p.d }, frames, loops: true }) : null;
   }
   if (p.t === 'anim') {
     const a = animAt(C, p.gr, p.ix); if (!a) return null;
@@ -828,6 +843,7 @@ export function hitRows(rec: string): [string, string | number][] {
 /** the move's title, as the old page wrote it */
 export function moveTitle(C: CharData, m: Move) {
   if (m.show) return m.show.name + '  (showcase)';
+  if (m.run) return 'off' in m.run ? 'Leftover frames' : m.run.a === m.run.b ? `Drawing ${m.run.a}` : `Drawings ${m.run.a}–${m.run.b}`;
   if (m.item) return m.item.it.name;
   if (m.list) return `${m.list.m.name}${m.seq?.v.label ? ' (' + m.seq.v.label + ')' : ''}${m.list.m.input ? '  ' + m.list.m.input : ''}`;
   if (m.seq) return `${m.seq.s.name}${m.seq.s.variants.length > 1 ? ' (' + m.seq.v.label + ')' : ''}  (sequence)`;
