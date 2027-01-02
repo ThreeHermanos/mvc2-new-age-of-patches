@@ -7,6 +7,8 @@ import { CharPicker } from './CharPicker';
 import { Stage } from './Stage';
 import { NormalsGrid } from './Normals';
 import { MoveListPanel } from './MoveList';
+import { DrawingsPanel } from './DrawingsPanel';
+import { drawingsOf } from './drawings';
 import { Colours, StatusSelect } from './Colours';
 import { Info, Tabs, useTab } from './Info';
 import { CreditList } from '../credits';
@@ -204,6 +206,8 @@ function RepBar({ m, onCounts }: { m: Move; onCounts: (cs: number[]) => void }) 
   </div>;
 }
 
+type View = 'list' | 'anims' | 'raw' | 'draw';
+
 export function App() {
   const [index, setIndex] = useState<[number, string][] | null | undefined>(undefined);
   const [charId, setCharId] = useState<number | null>(null);
@@ -228,8 +232,8 @@ export function App() {
   const SIDE = ['Move', 'Effects', 'Colours', 'Frames', 'About'] as const;
   const [side, setSide] = useTab('mvc2moves.side', SIDE, 'Move');
   // the left panel: the arcade move list, or every animation (kept for next time)
-  const [view, setViewState] = useState<'list' | 'anims' | 'raw'>(() => { const v = localStorage.getItem('mvc2moves.view'); return v === 'anims' || v === 'raw' ? v : 'list'; });
-  const setView = (v: 'list' | 'anims' | 'raw') => { setViewState(v); try { localStorage.setItem('mvc2moves.view', v); } catch { /* private mode */ } };
+  const [view, setViewState] = useState<View>(() => { const v = localStorage.getItem('mvc2moves.view'); return v === 'anims' || v === 'raw' || v === 'draw' ? v : 'list'; });
+  const setView = (v: View) => { setViewState(v); try { localStorage.setItem('mvc2moves.view', v); } catch { /* private mode */ } };
   const tick = useRef(0), curRef = useRef(0), first = useRef<string[] | null>(null);
   curRef.current = cur;
 
@@ -254,6 +258,11 @@ export function App() {
       try { setEdits(JSON.parse(localStorage.getItem(editKey(C.id)) || '{}')); } catch { setEdits({}); }
       setL(next); setCol(c => ({ colour: C.palettes[c.colour * 8] ? c.colour : 0, status: -1, force: -1 }));
       const [hg, hi] = first.current ?? []; first.current = null;
+      if (hg === 'left' && hi && buildMove(C, { t: 'left', off: +hi })) { setViewState('draw'); return choose({ t: 'left', off: +hi }); }
+      if (hg === 'spr' && hi) {
+        const [a, b, d] = hi.split('-').map(Number); const p: Pick = { t: 'spr', a, b: b >= a ? b : a, d: d > 0 ? Math.min(60, d) : 4 };
+        if (a >= 0 && p.b < C.sprites.length && buildMove(C, p)) { setViewState('draw'); return choose(p); }
+      }
       if (hg === 'grp' && hi) { const [g, n] = hi.split('-').map(Number); if (buildMove(C, { t: 'grp', g, n })) return choose({ t: 'grp', g, n }); }
       if (hg === 'show' && hi && buildMove(C, { t: 'show', n: +hi })) return choose({ t: 'show', n: +hi });
       if (hg === 'list' && hi) {
@@ -276,7 +285,7 @@ export function App() {
   useEffect(() => {
     if (!L || !move || !pick) return;
     const cs = move.seq && seqCounts(move) ? '-' + seqCounts(move) : '';
-    history.replaceState(history.state, '', pick.t === 'show' ? `#${L.C.id}/show/${pick.n}` : pick.t === 'grp' ? `#${L.C.id}/grp/${pick.g}-${pick.n}` : pick.t === 'anim' ? `#${L.C.id}/${pick.gr}/${pick.ix}`
+    history.replaceState(history.state, '', pick.t === 'show' ? `#${L.C.id}/show/${pick.n}` : pick.t === 'left' ? `#${L.C.id}/left/${pick.off}` : pick.t === 'spr' ? `#${L.C.id}/spr/${pick.a}-${pick.b}-${pick.d}` : pick.t === 'grp' ? `#${L.C.id}/grp/${pick.g}-${pick.n}` : pick.t === 'anim' ? `#${L.C.id}/${pick.gr}/${pick.ix}`
       : pick.t === 'list' ? `#${L.C.id}/list/${pick.n}-${pick.v}${cs}`
       : `#${L.C.id}/seq/${pick.key}-${pick.n}-${pick.k}${cs}`);
   }, [L, move, pick]);
@@ -307,10 +316,11 @@ export function App() {
     const onKey = (e: KeyboardEvent) => {
       if ((e.key !== 'ArrowLeft' && e.key !== 'ArrowRight') || e.altKey || e.ctrlKey || e.metaKey || e.shiftKey) return;
       if ((e.target as HTMLElement).closest?.('input, select, textarea, [contenteditable]')) return;
-      const bs = [...document.querySelectorAll<HTMLButtonElement>('#moves button[data-nav]')].filter(b => b.offsetParent);
+      const bs = [...(document.querySelector('#moves dialog[open]') ?? document.getElementById('moves')!).querySelectorAll<HTMLButtonElement>('button[data-nav]')].filter(b => b.offsetParent);
       if (!bs.length) return;
       let at = navAt.current && navAt.current.classList.contains('on') ? bs.indexOf(navAt.current) : -1;
       if (at < 0) at = bs.findIndex(b => b.classList.contains('on'));
+      if (at < 0) at = bs.findIndex(b => b.classList.contains('in'));
       const n = at < 0 ? 0 : (at + (e.key === 'ArrowRight' ? 1 : -1) + bs.length) % bs.length;
       e.preventDefault(); navAt.current = bs[n]; bs[n].click(); bs[n].scrollIntoView({ block: 'nearest' });
     };
@@ -333,14 +343,14 @@ export function App() {
   const f = move?.frames[cur];
   const part = (k: number) => move?.seq ? seqPart(move, k) : null;
   const curPart = part(cur);
-  const a = C && move && !move.seq ? auditOf(C, L!.aud, move.gr!, move.ix!) : null;
-  const hand = C && move && !move.seq ? usedOf(C, move.gr!, move.ix!) : null;
+  const a = C && move && !move.seq && !move.run ? auditOf(C, L!.aud, move.gr!, move.ix!) : null;
+  const hand = C && move && !move.seq && !move.run ? usedOf(C, move.gr!, move.ix!) : null;
   const also = C && pick?.t === 'grp' ? usedOfItem(C, pick.g, pick.n) : [];
-  const dupT = C && move && !move.seq ? dupOf(C, move.gr!, move.ix!) : null;
+  const dupT = C && move && !move.seq && !move.run ? dupOf(C, move.gr!, move.ix!) : null;
   const linesT = C && move && !move.seq && move.gr != null ? linesOf(C, move.gr, move.ix!) : null;
-  const dupL = C && move ? dupsOfAll(C, move.seq ? move.seq.parts.map(p => [p.g, p.i] as [number, number]) : [[move.gr!, move.ix!]]) : [];
+  const dupL = C && move && !move.run ? dupsOfAll(C, move.seq ? move.seq.parts.map(p => [p.g, p.i] as [number, number]) : [[move.gr!, move.ix!]]) : [];
   const statRows: [string, ReactNode][] = [];
-  if (move) {
+  if (move && !(move.run && !('off' in move.run))) {
     if (move.first >= 0) statRows.push(['Start-up (first active frame)', move.first + 1], ['Active frames', move.lastA - move.first], ['Recovery frames', move.total - move.lastA]);
     else statRows.push(['No attack box in this animation', '—']);
     statRows.push(['Total frames' + (move.held ? ' (has held frames)' : ''), move.total + (move.held ? '+' : '')]);
@@ -372,8 +382,11 @@ export function App() {
           <button type="button" role="tab" aria-selected={view === 'list'} className={view === 'list' ? 'on' : undefined} onClick={() => setView('list')}>Move list</button>
           <button type="button" role="tab" aria-selected={view === 'anims'} className={view === 'anims' ? 'on' : undefined} onClick={() => setView('anims')}>Animation list</button>
           <button type="button" role="tab" aria-selected={view === 'raw'} className={view === 'raw' ? 'on' : undefined} onClick={() => setView('raw')} title="Every animation by the game's own numbering">Raw</button>
+          <button type="button" role="tab" aria-selected={view === 'draw'} className={view === 'draw' ? 'on' : undefined} onClick={() => setView('draw')} title="Every drawing in the file, those no animation shows too">Drawings</button>
         </div>
         {view === 'list' ? <MoveListPanel C={L.C} aud={L.aud} pick={pick} onPick={p => choose(p)} />
+          : view === 'draw' ? <DrawingsPanel C={L.C} pix={L.pix} aud={L.aud} col={col} edits={edits} pick={pick} onPick={p => choose(p)}
+            picker={<CharPicker id="full" steps chars={index ?? []} current={charId} onPick={setCharId} />} />
           : <AnimPanel key={view} raw={view === 'raw'} L={L} pick={pick} onPick={p => choose(p)} />}
       </section> : <section className="panel moves" id="moves" />}
       <section id="mid">
@@ -388,7 +401,7 @@ export function App() {
             <span className="note">{move && f ? (move.after != null && cur >= move.after
               ? `after the move: ${move.starts[cur] - move.total + 1} game frames on, standing while its projectiles fly`
               : `frame ${cur + 1}/${move.after ?? F.length} · game frame ${move.starts[cur] + 1}–${move.starts[cur] + dur(f)} of ${move.total}`
-                + (curPart ? ` · animation ${curPart.g}/${curPart.i}` : '')) : ''}</span>
+                + (curPart ? ` · animation ${curPart.g}/${curPart.i}` : '') + ` · drawing ${f[1] & 0x7fff}`) : ''}</span>
           </div>
           <div className="timeline">
             {C && move ? F.map((fr, k) => {
@@ -410,6 +423,9 @@ export function App() {
         <h2>{C && move ? moveTitle(C, move) : 'Move'}</h2>
         <Tabs tabs={SIDE} value={side} onChange={setSide} labels={{ Effects: <>Effects{move?.fx?.length ? <span className="ct">{move.fx.length}</span> : null}</> }} />
         {side === 'Move' ? <div id="info">
+          {move?.run && L ? <p className="showbox"><b>Not one of the game's animations.</b> {'off' in move.run ? <>Timed frames at 0x{move.run.off.toString(16)} in section 5 that no animation runs into. The timing is their own.</>
+            : <>The file gives drawings no timing of their own, so each is held for {move.run.d} game frames. {(() => { const r = move.run as { a: number; b: number }, l = drawingsOf(L.C, L.pix, L.aud).all.filter(d => d.no >= r.a && d.no <= r.b), n = l.filter(d => d.shown === 'none' || d.shown === 'left').length;
+              return n === l.length ? l.length === 1 ? 'No animation shows it.' : 'No animation shows any of them.' : n ? `No animation shows ${n} of these ${l.length}.` : ''; })()}</>}</p> : null}
           {move?.show ? <p className="showbox"><b>A custom move, not in the game.</b> {move.show.note}</p> : null}
           <Stats rows={statRows}>
             {a && !(hand && a.state === 'used' && a.hits.every(h => h[0] === 'the code, read by hand')) ? <div className="note"><b style={{ color: a.state === 'used' ? 'var(--ink)' : a.state === 'maybe' ? 'var(--gold)' : '#f7768e' }}>
@@ -432,8 +448,8 @@ export function App() {
                   onClick={() => choose({ t: 'anim', gr: p.g, ix: p.i })}>{p.g}/{p.i}{p.from ? ' from ' + p.from : ''}</button>{' '}</span>)}</div>
             </div> : null}
           </Stats>
-          <h3>Hit data<Info>Each attack's hit data is a 28-byte record in the hit record table, section 8 of the character's data file (<a href={MM + '#datfile'}>layout</a>), which the character struct points to at <Addr off="174" />. The move's code picks the record in use (<Addr off="1A1" />), so these are the records it sets, read from the code, with the strength or case that sets each when not all do. Normals use records 0–17. Projectiles carry records of their own.</Info></h3>
-          {C && move ? <HitData C={C} recs={movesRecs(C, move)} /> : null}
+          {move?.run ? null : <h3>Hit data<Info>Each attack's hit data is a 28-byte record in the hit record table, section 8 of the character's data file (<a href={MM + '#datfile'}>layout</a>), which the character struct points to at <Addr off="174" />. The move's code picks the record in use (<Addr off="1A1" />), so these are the records it sets, read from the code, with the strength or case that sets each when not all do. Normals use records 0–17. Projectiles carry records of their own.</Info></h3>}
+          {C && move && !move.run ? <HitData C={C} recs={movesRecs(C, move)} /> : null}
         </div> : null}
         {side === 'Effects' ? <div>
           {move?.fx?.length ? <>

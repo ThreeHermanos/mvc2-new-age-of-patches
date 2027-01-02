@@ -343,6 +343,16 @@ build/sprite_plan.mjs docs scene '{"a":"meaty","d":"sg","tr":true}'` gives one s
   - Colour C (LP 0, LK 1, HP 2, HK 3, A1 4, A2 5) uses palettes C×8 + line.
   - A layer's `pal` is added to the line.
   - A line past the end falls back to C×8 (`palFor` in `model.ts`).
+- **`leftover`**: timed frames in section 5 that no table and no animation reaches, by offset, in the
+  shape of `anims`: `[frames, next]`.
+  - A third value, 1, marks a part only another of these goes on to.
+  - 183 runs in all. The game never plays them.
+
+`sprites` holds every drawing in the file, and many are in no animation. The move viewer's Drawings
+tab shows them all by number, marks the ones no animation shows, and plays any run of them:
+`moves.html#27/spr/433-458-4` is Chun-Li's drawings 433 to 458 for 4 game frames each, and
+`moves.html#27/left/OFFSET` plays leftover frames with their own timing (`web/src/moves/drawings.ts`).
+Its Full screen button shows the whole list over the window, at three sizes.
 - **`anims`**: `anims[offset] = [frames, next]`. A frame is `[duration, sprite, hex]`.
   - Byte 13 of `hex` (`hex[26:28]`) is the zoom record.
   - Byte 0 is `cg_prm` and byte 1 is `cg_type`: the marks effects wait for.

@@ -55,6 +55,7 @@ export const OWN: Topic[] = [
   { title: 'Simulation data', items: [
     '`tools/game_tables.py` reads the shared character tables from 1ST_READ.BIN: walking and jumping speeds, weights, knock-back steps, the push block\'s slide, armor and sizes. It finds them at the addresses in mvc2-naomi-dc\'s `symbols_dc.txt` and, where it has none, by their initializers in `chrdef.c`, `chrmove.c` and `pl_main.c`.',
     'The throw holds come from each character\'s own hold table (`tools/sprite_dump.py`, section 3).',
+    '`tools/sprite_dump.py` also reads the timed frames that no table and no animation reaches: 183 runs in all. The move viewer\'s Drawings tab plays them, and shows every drawing in each character\'s file.',
     'Launches and air hits fly by the game\'s own knock-back code (`web/src/design/blow.ts`). `tests/autotest/blow_check.ts` holds it to the traced flights.',
     '`tests/autotest/box_contacts.ts` finds each matrix cell\'s contacts by the frames\' and shots\' boxes (`web/src/design/boxstep.ts`) and compares them with the planned ones.',
     '`docs/simulation-sources.md` lists what still comes from measurement.',
