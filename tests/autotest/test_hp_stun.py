@@ -11,12 +11,16 @@ Per character (side 1 point; side 2 is Ryu, standing at point blank after a walk
                             counts it (Ryu acts the frame after guard_timer reaches 0).
   link s.HP <character>     the s.HP hits; from the contact the attacker presses LP and LK in
                             turn, one a frame: does the first light that comes out combo?
-  cancel <character>: <move>  Ryu, Chun-Li, Wolverine: s.HP, cancelled during the hit stop
-                            into each special and hyper (3 bars): does it combo?
+  cancel <character>: <move>  Ryu, Chun-Li, Wolverine, Bone Wolverine: s.HP (c.HP for the last two),
+                            cancelled during the hit stop into each special and hyper (3 bars).
+  chain <character>: <move>  s.HP, then another heavy as the hit stop ends.
+In the link, cancel and chain tests Ryu holds back from the hit on, and it is a combo only when the
+counter never goes back to 0 before the next hit. The cancels and chains run at normal speed and at
+turbo, from each of the four places its frame skip can be (turbo 0 to 3); COMBOS says which combo.
 
 The checks pass when the game agrees with hit_data.py (ground reactions: hitstun and the hit
 advantage; every move: blockstun). The other numbers are reported for COMPARE and the docs.
-speed_rate is pinned to 0: one game frame a screen frame.
+speed_rate is pinned to 0, one game frame a screen frame, except in the turbo tests.
 """
 import sys
 from pathlib import Path
@@ -57,12 +61,33 @@ CANCELS = {
                   ('Berserker Slash', '214', ['LP']), ('Weapon X', '623', ['LP', 'HP']),
                   ('Berserker Barrage X', '236', ['LP', 'HP']), ('Fatal Claw', '623', ['LK', 'HK'])],
 }
+CANCELS['bone_wolverine'] = [x for x in CANCELS['wolverine'] if x[0] not in ('Berserker Slash', 'Fatal Claw')]  # he has neither
 # cancelled from c.HP instead: the s.HP of these knocks into the air, so c.HP is their grounded HP
-CANCEL_FROM = {'wolverine': 'c.HP'}
-# chains tried after s.HP, pressed during the hit stop
+CANCEL_FROM = {'wolverine': 'c.HP', 'bone_wolverine': 'c.HP'}
+# chains tried after s.HP, pressed as the hit stop ends
 CHAINS = {'ryu': [('s.HK', 5, 'HK'), ('launcher 3+HP', 3, 'HP')],
           'chun_li': [('s.HK', 5, 'HK'), ('launcher 3+HK', 3, 'HK')],
           'wolverine': [('s.HK', 5, 'HK'), ('launcher 3+HK', 3, 'HK')]}
+
+
+# what combos on the original game, at every speed; everything else in CANCELS and CHAINS doesn't
+COMBOS = {('ryu', 's.HP'): {'Hadouken', 'Tatsumaki', 'Shoryuken', 'Shinkuu Hadouken'},
+          ('chun_li', 's.HP'): {'Hyakuretsukyaku', 'launcher 3+HK'},
+          ('chun_li', 'c.HP'): {'Hyakuretsukyaku'},
+          ('wolverine', 'c.HP'): {'Tornado Claw', 'Berserker Barrage'},
+          ('bone_wolverine', 'c.HP'): {'Tornado Claw', 'Berserker Barrage'}}
+# and what heavy_stun adds
+HEAVY_ADDS = {('chun_li', 's.HP'): {'Kikou Ken', 'Tenshoukyaku', 'Senretsukyaku'},
+              ('chun_li', 'c.HP'): {'Kikou Ken', 'Tenshoukyaku', 'Senretsukyaku'},
+              ('bone_wolverine', 'c.HP'): {'Berserker Barrage X'}}
+# with heavy_stun it hits on some timings and misses on others: only reported
+HEAVY_VARIES = {'Hazan Tenshoukyaku'}
+
+
+def combos(sl, move, label, heavy=False):
+    if heavy and label in HEAVY_VARIES:
+        return None
+    return label in COMBOS.get((sl, move), ()) or heavy and label in HEAVY_ADDS.get((sl, move), ())
 
 
 def team(i):
@@ -92,8 +117,11 @@ def watch(s):
             d_hp=d.health)
 
 
-def setup(s, guard=0, walker=None):
-    s.pin(SPEED_RATE, 8, 0)
+def setup(s, guard=0, walker=None, turbo=None):
+    """turbo None: one game frame a screen frame. 0 to 3: the game's own turbo, with the attack
+    pressed that many screen frames after a doubled one (the four places its frame skip can be)."""
+    if turbo is None:
+        s.pin(SPEED_RATE, 8, 0)
     s.neutral()
     if walker == 'sentinel':          # his walk stalls between steps longer than close_in waits
         s.p1.walk_until(f'{s.dist()}<=160', timeout=900)
@@ -105,7 +133,20 @@ def setup(s, guard=0, walker=None):
     if guard:
         s.p2.hold(guard)
         s.wait(4)
+    if turbo is not None:
+        s.sync_speed()
+        if turbo:
+            s.wait(turbo)
     s.mark('go')
+
+
+def finish(s, turbo=None):
+    s.wait(WINDOW)
+    s.p1.release()
+    s.p2.release()
+    s.unwatch('w')
+    if turbo is None:
+        s.unpin(SPEED_RATE)
 
 
 def measure(r):
@@ -214,24 +255,62 @@ def block_body(move, i):
     return body
 
 
-def combo_check(label, kind):
+def combo_of(m):
+    """What follows the first hit, with the defender holding back from it on: the hits of the one
+    unbroken combo it starts, and why it ends there. The attacker's counter goes back to 0 when the
+    defender recovers, and a hyper that hits him later counts its own hits from 1, so the highest
+    count of the whole log says nothing about a combo."""
+    t, vs, c = m['t'], m['vs'], m['contact']
+    after = [v for v in vs if v >= c]
+    first = next((v for v in after if t[v]['a_cc'] > 0), None)
+    if first is None:
+        return {'combo': 0, 'drop': None, 'next': None, 'blocked': None, 'free': None}
+    drop = next((v for v in after if v > first and t[v]['a_cc'] == 0), None)
+    blocked = next((v for v in after if v > first and t[v]['d_gt'] > 0), None)
+    # the next hit by its damage: a hyper's flash also starts his hit stop again
+    nxt = next((v for v in after if v > first and t[v]['d_hp'] < t[v - 1]['d_hp'] and t[v]['d_gt'] == 0
+                and t.get(v + 1, t[v])['d_gt'] == 0), None)
+    free = next((v for v in after if v > first and t[v]['d_r1'] != PL_DAMAGE), None)
+    end = drop if drop is not None else vs[-1] + 1
+    combo = max(t[v]['a_cc'] for v in after if first <= v < end)
+    # a doubled turbo frame could hide the 0: the next hit must raise the count, not start it again
+    if nxt is not None and nxt < end and max(t[v]['a_cc'] for v in (nxt, nxt + 1) if v in t) < 2:
+        combo, drop = 1, nxt
+    return {'combo': combo, 'drop': drop, 'next': nxt, 'blocked': blocked, 'free': free}
+
+
+def combo_check(label, kind, want=None, speed='normal'):
+    """want: True, it must combo; False, it must not; None, only reported."""
     def check(r):
         m, why = measure(r)
         if m is None:
-            return r.true(False, 'the s.HP', 'a hit', why)
+            return r.true(False, 'the first hit', 'a hit', why)
         t, vs, c = m['t'], m['vs'], m['contact']
-        cc = max(t[v]['a_cc'] for v in vs)
-        acts = sorted({t[v]['a_act'] for v in vs if v > c})
-        rehit = next((v for v in vs if v > c + 2 and t[v]['d_hs'] > 0 and t[v - 1]['d_hs'] == 0), None)
-        dmg = t[vs[0]]['d_hp'] - min(t[v]['d_hp'] for v in vs)
+        k = combo_of(m)
         # a second normal or a special started (a whiff shows here with no next hit)
         nxt = next((v for v in vs if v > c and t[v]['a_act'] in (ACT_NML, ACT_SPECIAL, ACT_SUPER)
                     and t[v - 1]['a_act'] != t[v]['a_act']), None)
-        r.say(f"COMBOROW {kind} {label} | combo {cc} | next move on frame {nxt - m['start'] + 1 if nxt else None} | "
-              f"next hit on frame {rehit - m['start'] + 1 if rehit else None} | "
-              f"damage {dmg} | attacker actions {acts}")
-        return r.true(True, 'measured', 'a result', f'combo {cc}')
+
+        def at(v):
+            return v - c if v is not None else None
+        r.say(f"COMBOROW {kind} {label} | {speed} | combo {k['combo']} | after the hit: next move {at(nxt)}, next hit "
+              f"{at(k['next'])}, he is free {at(k['free'])}, counter at 0 {at(k['drop'])}, blocked {at(k['blocked'])} | gap {m['x0']:.0f} | "
+              f"damage {t[vs[0]]['d_hp'] - min(t[v]['d_hp'] for v in vs)} | highest count {max(t[v]['a_cc'] for v in vs)}")
+        said = f"combo {k['combo']}, " + ('blocked' if k['blocked'] else 'hit after he recovered' if k['next'] and k['combo'] < 2
+                                          else 'hits' if k['next'] else 'no next hit')
+        if want is None:
+            return r.true(True, 'measured', 'a result', said)
+        if nxt is None and kind != 'chain':        # a chain that isn't one: no second normal comes out
+            return r.true(False, 'the next move', 'comes out', 'none')
+        return r.true((k['combo'] >= 2) == want, 'the opponent holding back', 'a combo' if want else 'no combo', said)
     return check
+
+
+def hit_then_guard(s, move):
+    """The move, and the defender holding back (standing, away from the attacker) from its hit on."""
+    s.p1.seq(MOVES[move][:2], wait=False)          # c.HP: down, then down+HP (the crouch is held by the motion)
+    s.until(f'{s.pt[1].hitstop}>0', 60, 'contact')
+    s.p2.guard('stand')
 
 
 def link_body(i, phase=None):
@@ -239,47 +318,47 @@ def link_body(i, phase=None):
     (Chun-Li: pressing K again and again is her Hyakuretsukyaku)."""
     def body(s):
         setup(s, walker=hit_data.slug(i))
-        s.p1.seq(MOVES['s.HP'], wait=False)
-        s.until(f'{s.pt[1].hitstop}>0', 60, 'contact')
+        hit_then_guard(s, 's.HP')
         mash = [(5, ['LP'], 1), (5, ['LK'], 1)] if phase is None else [(5, ['LP'], 1), (5, [], 1)]
         s.p1.seq(([(5, [], 1)] if phase else []) + mash * 50, wait=False)
-        s.wait(WINDOW)
-        s.p1.release()
-        s.unwatch('w')
-        s.unpin(SPEED_RATE)
+        finish(s)
         s.check('s.HP, then the first light', combo_check('s.HP, light' + ('' if phase is None else f' {phase}'), 'link'))
     return body
 
 
-def cancel_body(motion, buttons, label, move='s.HP'):
+def cancel_body(motion, buttons, label, move='s.HP', turbo=None, want=None, walker=None, kind='cancel'):
     def body(s):
         s.meter(0, bars=3)
-        setup(s)
-        s.p1.seq(MOVES[move][:2], wait=False)          # c.HP: down, then down+HP (the crouch is held by the motion)
-        s.until(f'{s.pt[1].hitstop}>0', 60, 'contact')
+        setup(s, walker=walker, turbo=turbo)
+        hit_then_guard(s, move)
+        if move == 'c.HP':
+            s.wait(1)                              # a punch any sooner after the HP is lost
         if motion:
-            s.p1.motion(motion, *buttons, step=1, hold=2)
+            s.p1.motion(motion, *buttons, step=2 if len(motion) == 3 and move == 'c.HP' else 1, hold=2)
         else:
             s.p1.seq([(5, buttons, 1), (5, [], 1)] * 6)
-        s.wait(WINDOW)
-        s.unwatch('w')
-        s.unpin(SPEED_RATE)
-        s.check(f'{move}, {label}', combo_check(f'{move} xx {label}', 'cancel'))
+        finish(s, turbo)
+        w = want(s) if callable(want) else want
+        s.check(f'{move}, {label}', combo_check(f'{move} xx {label}', kind, w, speed_name(turbo)))
     return body
 
 
-def chain_body(d, button, label):
+def chain_body(d, button, label, turbo=None, want=None):
     def body(s):
-        setup(s)
-        s.p1.seq(MOVES['s.HP'], wait=False)
-        s.until(f'{s.pt[1].hitstop}>0', 60, 'contact')
+        setup(s, turbo=turbo)
+        hit_then_guard(s, 's.HP')
         s.until(f'{s.pt[0].hitstop}==0', 60, 'the hit stop over')   # a press in the hit stop is lost
         s.p1.seq([(d, [button], 2), (5, [], 1)])
-        s.wait(WINDOW)
-        s.unwatch('w')
-        s.unpin(SPEED_RATE)
-        s.check(f's.HP, {label}', combo_check(label, 'chain'))
+        finish(s, turbo)
+        s.check(f's.HP, {label}', combo_check(f's.HP, {label}', 'chain', want, speed_name(turbo)))
     return body
+
+
+SPEEDS = (None, 0, 1, 2, 3)          # setup's turbo
+
+
+def speed_name(turbo):
+    return 'normal' if turbo is None else f'turbo {turbo}'
 
 
 for i in hit_data.IDS:
@@ -295,11 +374,13 @@ for i in hit_data.IDS:
         test('hp_stun', f'link s.HP {sl}', features=['quick_training'], p1=p1, p2=P2, timeout=900)(link_body(i))
     for label, motion, buttons in CANCELS.get(sl, []):
         mv = CANCEL_FROM.get(sl, 's.HP')
-        test('hp_stun', f'cancel {sl}: {mv} xx {label}', features=['quick_training'], p1=p1, p2=P2,
-             timeout=900)(cancel_body(motion, buttons, label, mv))
+        for sp in SPEEDS:
+            test('hp_stun', f'cancel {sl}: {mv} xx {label}, {speed_name(sp)}', features=['quick_training'], p1=p1, p2=P2,
+                 timeout=900)(cancel_body(motion, buttons, label, mv, sp, combos(sl, mv, label)))
     for label, d, button in CHAINS.get(sl, []):
-        test('hp_stun', f'chain {sl}: {label}', features=['quick_training'], p1=p1, p2=P2,
-             timeout=900)(chain_body(d, button, label))
+        for sp in SPEEDS:
+            test('hp_stun', f'chain {sl}: s.HP, {label}, {speed_name(sp)}', features=['quick_training'], p1=p1, p2=P2,
+                 timeout=900)(chain_body(d, button, label, sp, combos(sl, 's.HP', label)))
 
 
 # --- heavy_stun: the fix, against the original game ---------------------------------------------
@@ -309,11 +390,10 @@ for i in hit_data.IDS:
 # heavy_stun (original=True).
 FIXED = [('chun_li', 's.HP', 24), ('chun_li', 'c.HP', 24), ('bone_wolverine', 'c.HP', 24),
          ('wolverine', 'c.HP', 11)]          # character, move, hitstun with heavy_stun
-FIX_CANCELS = [('chun_li', 's.HP', 'Kikou Ken', '41236', ['LP']),
-               ('chun_li', 's.HP', 'Tenshoukyaku', '623', ['LK']),
-               ('chun_li', 'c.HP', 'Kikou Ken', '41236', ['LP'])]
-# Bone Wolverine's specials combo after his c.HP either way (no Berserker Slash for him); what the heavy
-# reaction adds is a link once he recovers: s.LK and s.HP (measured; c.LK, c.LP and s.LP don't reach
+# every cancel of CANCELS with heavy_stun (on the original game: the hp_stun tests, and Chun-Li's c.HP here)
+FIX_CANCELS = [('chun_li', 's.HP'), ('chun_li', 'c.HP'), ('bone_wolverine', 'c.HP')]
+# Bone Wolverine's specials combo after his c.HP either way. Besides Berserker Barrage X, the heavy
+# reaction adds a link once he recovers: s.LK and s.HP (measured; c.LK, c.LP and s.LP don't reach
 # after the slide, and c.HK and s.HK don't link).
 FIX_LINKS = [('bone_wolverine', 'c.HP', b, [(5, [k], 1), (5, [], 1)]) for b, k in (('s.LK', 'LK'), ('s.HP', 'HP'))]
 FEATS = ['heavy_stun', 'quick_training']
@@ -371,63 +451,43 @@ def fixed_block_body(sl, move):
     return body
 
 
-def fixed_cancel_body(sl, move, label, motion, buttons):
-    def body(s):
-        setup(s, walker=sl)
-        s.p1.seq(MOVES[move][:2], wait=False)
-        s.until(f'{s.pt[1].hitstop}>0', 60, 'contact')
-        s.p1.motion(motion, *buttons, step=1, hold=2)
-        s.wait(WINDOW)
-        s.unwatch('w')
-        s.unpin(SPEED_RATE)
-        inner = combo_check(f'{move} xx {label}', 'fix')
-
-        def check(r):
-            inner(r)
-            m, _ = measure(r)
-            if m is None:
-                return r.true(False, 'the hit', 'a hit', 'none')
-            cc = max(m['t'][v]['a_cc'] for v in m['vs'])
-            if s.original:
-                return r.true(cc == 1, 'no combo (the light reaction)', 1, cc)
-            return r.true(cc >= 2, 'it combos', '2 or more hits', cc)
-        s.check(f'{move} xx {label}: {"no combo" if s.original else "combos"}', check)
-    return body
-
-
 for sl, move, fixed in FIXED:
     p1 = team(hit_data.BY_SLUG[sl])
     test('heavy_stun', f'hit {move} {sl}', features=FEATS, p1=p1, p2=P2, timeout=900, original=True)(fixed_hit_body(sl, move, fixed))
     test('heavy_stun', f'block {move} {sl}', features=FEATS, p1=p1, p2=P2, timeout=900, original=True)(fixed_block_body(sl, move))
+
+
 def fixed_link_body(sl, move, label, mash):
     def body(s):
         setup(s, walker=sl)
-        s.p1.seq(MOVES[move][:2], wait=False)
-        s.until(f'{s.pt[1].hitstop}>0', 60, 'contact')
+        hit_then_guard(s, move)
         s.p1.seq(mash * 40, wait=False)          # presses in the hit stop are lost; the first after it comes out
-        s.wait(WINDOW)
-        s.unwatch('w')
-        s.p1.release()
-        s.unpin(SPEED_RATE)
-
-        def check(r):
-            t = timeline(r)
-            cc = max((d['a_cc'] for d in t.values()), default=0)
-            r.say(f"LINKROW {sl} {move}, {label} | combo {cc}")
-            if s.original:
-                return r.true(cc == 1, 'no link (the light reaction)', 1, cc)
-            return r.true(cc >= 2, 'it links', '2 or more hits', cc)
-        s.check(f'{move}, {label}: {"no link" if s.original else "links"}', check)
+        finish(s)
+        s.check(f'{move}, {label}: {"no link" if s.original else "links"}',
+                combo_check(f'{move}, {label}', 'fix', not s.original))
     return body
 
 
 for sl, move, label, mash in FIX_LINKS:
     test('heavy_stun', f'{sl}: {move}, {label}', features=FEATS, p1=team(hit_data.BY_SLUG[sl]), p2=P2,
          timeout=900, original=True)(fixed_link_body(sl, move, label, mash))
-for sl, move, label, motion, buttons in FIX_CANCELS:
+
+
+def fix_want(sl, move, label):
+    return lambda s: combos(sl, move, label, heavy=not s.original)
+
+
+for sl, move in FIX_CANCELS:
     p1 = team(hit_data.BY_SLUG[sl])
-    test('heavy_stun', f'{sl}: {move} xx {label}', features=FEATS, p1=p1, p2=P2, timeout=900,
-         original=True)(fixed_cancel_body(sl, move, label, motion, buttons))
+    for label, motion, buttons in CANCELS[sl]:
+        for sp in SPEEDS:
+            test('heavy_stun', f'{sl}: {move} xx {label}, {speed_name(sp)}', features=FEATS, p1=p1, p2=P2, timeout=900,
+                 original=CANCEL_FROM.get(sl, 's.HP') != move)(cancel_body(motion, buttons, label, move, sp,
+                                                                              fix_want(sl, move, label), sl, 'fix'))
+for label, d, button in CHAINS['chun_li']:
+    for sp in SPEEDS:
+        test('heavy_stun', f'chun_li: s.HP, {label}, {speed_name(sp)}', features=FEATS, p1=team(hit_data.BY_SLUG['chun_li']),
+             p2=P2, timeout=900)(chain_body(d, button, label, sp, combos('chun_li', 's.HP', label, heavy=True)))
 
 
 # --- Jump-ins: the jumping HKs with a light reaction, against Ken's and Akuma's ---------------------

@@ -257,7 +257,7 @@ export const F: Field[] = [
 [0x25A,2,"s8[2]","change_timer",'team',"Frames left to release each tag button pair.",'NAOMI decomp',0,1],
 [0x25C,2,"s16","renda_timer",'in',"Mash count to break a hold (or to keep it).",'NAOMI decomp',0,1],
 [0x25E,2,"s16","renda_max",'in',"Thrower's mash count as set.",'NAOMI decomp',0,1],
-[0x260,2,"s16","combo_cnt",'hit',"Hits in this player's combo.",'NAOMI decomp',0,1],
+[0x260,2,"s16","combo_cnt",'hit',"Hits in this player's combo. Back to 0 when the opponent recovers.",'NAOMI decomp',0,1],
 [0x264,2,"s16","combo_kind",'hit',"Kinds of hit in the combo.",'NAOMI decomp',0,1],
 [0x266,2,"u16","combo_kind_old",'hit',"combo_kind before the last added kind.",'NAOMI decomp',0,1],
 [0x268,2,"s16","combo_vital",'hit',"Health when the combo on the player began.",'NAOMI decomp',0,1],

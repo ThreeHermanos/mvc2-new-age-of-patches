@@ -260,10 +260,13 @@ export const SECTIONS: Section[] = [
             once, is blocked (measured).</li></ul>
           <h5>The light reaction on a heavy costs a combo</h5>
           <p>Ryu's s.HP is +6 on hit and combos into his Hadouken, Tatsumaki, Shoryuken and Shinkuu Hadouken. Chun-Li's s.HP is −9 on
-            hit (−2 blocked) and slides Ryu 90 dots in its 11 frames: cancelled into Kikou Ken or Sen'en Shuu it doesn't combo, and
-            Tenshoukyaku and Hazan Tenshoukyaku miss; Hyakuretsukyaku, Kikoushou, Senretsukyaku and the chain into her ↘+HK launcher
-            still combo. Wolverine's c.HP is −4 on hit and +3 blocked; Tornado Claw, Berserker Barrage and his hypers still combo after
-            it, Berserker Slash doesn't (measured, each cancelled in the hit stop).</p></>}
+            hit (−2 blocked) and slides Ryu 90 dots in its 11 frames. Only Hyakuretsukyaku and the chain into her ↘+HK launcher combo
+            after it. Ryu blocks Kikou Ken, Sen'en Shuu, Kikoushou and Senretsukyaku, and Tenshoukyaku and Hazan Tenshoukyaku miss.
+            Wolverine's c.HP is −4 on hit and +3 blocked. Tornado Claw and Berserker Barrage combo after it. Ryu blocks Berserker
+            Slash, Weapon X, Berserker Barrage X and Fatal Claw. Measured from point blank at normal speed and at turbo, each move
+            cancelled in the hit stop and Ryu holding back from the hit on (<Tool f="tests/autotest/test_hp_stun.py">test_hp_stun.py</Tool>).</p>
+          <p>The combo counter goes back to 0 when the victim recovers, and a hyper that hits him after that counts from 1. A high
+            count alone doesn't show that the hit before the hyper was part of the combo.</p></>}
         code={<><Code f="src/pl_dmg.c" l="527-555" fn="guard_char_set" />, <Code f="src/pl_dmg.c" l="1568-1592" fn="dm_char_set" />, <Code f="src/pl_dm.c" l="298-345" fn="dm_buttobi_fly" />, <Code f="src/pl_main.c" l="924-966" fn="act_guard_hold" />, <Code f="src/pl_main.c" l="253-260" fn="hit stop" />, <Code f="src/pl_sub.c" l="1410-1431" fn="pl_frame_jump" /></>}
         play="Advantage on block = blockstun − the frames the attacker has left after contact, unless the attacker's animation runs on through the hit stop or the move is blocked twice. A heavy with the light reaction often drops its combo."
         note={<>This project's medium_stun (<Tool f="patches/strider_bison_smk.patch">strider_bison_smk</Tool> and two more patches)
@@ -273,8 +276,9 @@ export const SECTIONS: Section[] = [
           <Tool f="patches/iceman_jhk_stun.patch">iceman_jhk_stun</Tool>).{' '}
           <Info title="heavy_stun in play">
             <p>Chun-Li's s.HP and c.HP and Bone Wolverine's c.HP at 0x30: 24 frames of hitstun, Chun-Li's +4 on hit and Bone
-              Wolverine's +9, with the blockstun still 18 and a heavy's slide (78 dots). Her s.HP then combos into Kikou Ken and
-              Tenshoukyaku, and his c.HP links into his s.LK and s.HP (measured); Sen'en Shuu still doesn't combo.</p>
+              Wolverine's +9, with the blockstun still 18 and a heavy's slide (78 dots). Both of hers then combo into Kikou Ken,
+              Tenshoukyaku and Senretsukyaku, and his c.HP combos into Berserker Barrage X and links into his s.LK and s.HP. Ryu still
+              blocks her Sen'en Shuu and Kikoushou and his Weapon X, and her Hazan Tenshoukyaku hits on some timings only (measured).</p>
             <p>Wolverine's c.HP keeps 0x40: sped up (his Berserker Charge, or Speed-Up for anyone), a normal's routine runs twice a
               frame (<Code f="src/pl_main.c" l="1121-1131" fn="act_nml_atck" />), so a heavy c.HP links into itself, its step forward
               matching the push back, until the speed-up ends: 19 or 20 hits on Zangief and Roll, midscreen and in the corner
